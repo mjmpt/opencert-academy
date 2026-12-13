@@ -1,0 +1,20 @@
+id: lpiweb-q-0011
+exam: lpi-web
+lang: ja
+scenario: 診療所のページには、個人ごとの予約データが含まれています。チームは、ブラウザーにプライベートなコピーを保持させつつ、保存済みの応答を再利用する前にサーバーへ確認させたいと考えています。
+question: この方針に最も直接合致する Cache-Control ディレクティブの組み合わせはどれですか？
+options:
+- id: a
+  text: private, no-cache
+- id: b
+  text: no-store
+- id: c
+  text: public, max-age=86400
+- id: d
+  text: immutable
+explanation:
+  correct: private は保存先をプライベートキャッシュに限定し、no-cache は保存済みの応答を再利用する前に再検証するよう求めます。
+  wrong:
+    b: no-store はキャッシュに応答を保存しないよう指示します。これは、プライベートなコピーを保持するという要件より厳しい指定です。
+    c: public は共有キャッシュを許可し、鮮度の有効期間を指定すると、要求された再検証を行わずに再利用できるようになります。
+    d: immutable は、鮮度の有効期間中に新しい応答が変化しないことを示します。プライベートな保存と再検証を表すものではありません。

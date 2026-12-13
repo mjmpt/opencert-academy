@@ -1,0 +1,44 @@
+id: pcet-q-0059
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A function has an if/else decision. Existing tests execute the true outcome and the report shows its statements,
+  but reviewers need evidence that both outcomes ran.
+question: Which measurement setting most directly helps reveal whether both control-flow alternatives were exercised?
+options:
+- id: a
+  text: Exclude the function from the measured source list.
+- id: b
+  text: Increase the number of assertions without changing test inputs.
+- id: c
+  text: Generate an HTML report while keeping statement-only measurement.
+- id: d
+  text: Enable branch coverage when running the suite.
+answer:
+- d
+explanation:
+  correct: Branch measurement records control-flow alternatives and can expose a missing outcome that statement
+    coverage alone may not show.
+  wrong:
+    a: Excluding the function removes evidence instead of measuring its decision paths.
+    b: More assertions on the same path do not execute the untested alternative.
+    c: HTML changes report presentation, not the measurement mode.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace, Trace or track Python statement execution
+  checked: '2026-12-13'
+  expect:
+  - popular third-party coverage tool that provides HTML output along with advanced features such as branch coverage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: gcd-q-0014
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Standard GKE cluster has a maintenance exclusion that overlaps its recurring window.
+question: Which policy takes precedence for applicable automatic maintenance?
+options:
+- id: a
+  text: The recurring window takes precedence because it is evaluated every week.
+- id: b
+  text: The exclusion recurs automatically whenever the weekly window returns.
+- id: c
+  text: Both policies are ignored and the upgrade always starts immediately.
+- id: d
+  text: The exclusion takes precedence for its defined period.
+answer:
+- d
+explanation:
+  correct: GKE exclusions take precedence when they overlap a maintenance window, and exclusions do not recur automatically.
+  wrong:
+    a: The overlapping exclusion has precedence.
+    b: Exclusions have no recurrence; create each period separately.
+    c: GKE does not generally ignore both controls for applicable maintenance.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/maintenance-windows-and-exclusions
+  title: Maintenance windows and exclusions (GKE)
+  checked: '2026-12-13'
+  expect:
+  - exclusions have precedence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

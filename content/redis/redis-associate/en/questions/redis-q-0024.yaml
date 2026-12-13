@@ -1,0 +1,44 @@
+id: redis-q-0024
+exam: redis-associate
+objective_ids:
+- redis-associate-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A property service shares a Redis database with billing and needs building keys that support clear ownership
+  during support investigations.
+question: Which key best identifies a building with a stable tenant identifier?
+options:
+- id: a
+  text: building:active:42
+- id: b
+  text: '42'
+- id: c
+  text: property:Acme Towers:current
+- id: d
+  text: property:acme:building:42
+answer:
+- d
+explanation:
+  correct: The key includes application, tenant, entity type, and stable identifier segments. Colons are a readable
+    convention.
+  wrong:
+    a: The name omits application and tenant ownership and encodes a mutable status.
+    b: A bare identifier can collide with names written by other services and provides no visible entity context.
+    c: A display name can change, and the mutable word current does not identify a stable record.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/keyspace/
+  title: Keys and values (Redis)
+  checked: '2026-12-13'
+  expect:
+  - You can use this as a simple way to collect keys together into categories.
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

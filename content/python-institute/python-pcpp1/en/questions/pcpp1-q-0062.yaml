@@ -1,0 +1,45 @@
+id: pcpp1-q-0062
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A facilities feed contains `<asset id="ap-18"><room>north-2</room></asset>`. A parser has already selected
+  the `asset` Element and must obtain its room label.
+
+  '
+question: Which expression retrieves the text inside the room child element?
+options:
+- id: a
+  text: '`asset.attrib["room"]`'
+- id: b
+  text: '`asset.find("room").text`'
+- id: c
+  text: '`asset.get("room")`'
+- id: d
+  text: '`asset.tag["room"]`'
+answer:
+- b
+explanation:
+  correct: '`find("room")` selects the child Element, and its `text` property contains `north-2`.'
+  wrong:
+    a: '`attrib` contains attributes on the current element. The `room` value is child text, not an attribute.'
+    c: '`get` reads an attribute from the current Element. The asset has an `id` attribute, but not a `room` attribute.'
+    d: '`tag` is the current element''s tag name, `asset`; it is not a mapping of children.'
+sources:
+- url: https://docs.python.org/3/library/xml.etree.elementtree.html
+  title: xml.etree.ElementTree, The ElementTree XML API
+  checked: '2026-12-13'
+  expect:
+  - It also has children nodes over which we can iterate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

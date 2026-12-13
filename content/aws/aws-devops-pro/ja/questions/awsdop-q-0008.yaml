@@ -1,0 +1,20 @@
+id: awsdop-q-0008
+exam: aws-devops-pro
+lang: ja
+scenario: CodeBuildプロジェクトでJUnitテストを実行します。チームはCodeBuildのレポート画面で、名前付きのテスト失敗を確認する必要があります。
+question: エンジニアは何を設定すべきですか？
+options:
+- id: a
+  text: reportsセクションを設定せずに、XMLファイルを通常のビルドアーティファクトとして保存する。
+- id: b
+  text: テストログを解析する新しいCodePipelineのデプロイアクションを作成する。
+- id: c
+  text: CodeBuildが自動検出できるように、テスト出力の名前をbuildspec.ymlに変更する。
+- id: d
+  text: buildspecのreportsセクションに、テスト結果ファイルのパターンとJUnit XML形式を追加する。
+explanation:
+  correct: CodeBuildレポートでは、出力ファイルと形式を指定するbuildspecのレポート設定を使用します。
+  wrong:
+    a: 通常のアーティファクトとしてファイルを保存することはできますが、構造化されたテストレポートの設定にはなりません。
+    b: デプロイアクションでは、CodeBuildのテストレポート検出を設定できません。
+    c: buildspecはコマンドと設定を記述するファイルであり、テスト結果ではありません。

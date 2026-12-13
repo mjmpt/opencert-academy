@@ -1,0 +1,27 @@
+id: lfcs-q-0048
+exam: lfcs
+lang: de
+scenario: Ein Backend nimmt TCP-Verbindungen an, gibt aber einen Anwendungsfehler zurück, weil es seine Datenbank
+  nicht erreichen kann. Der Load Balancer prüft derzeit nur, ob der Backend-Port geöffnet ist.
+question: Welche Änderung prüft am besten, ob die Anwendung die für diesen Dienst erforderliche Bereitschaftsbedingung
+  erfüllt?
+options:
+- id: a
+  text: Die Prüfung durch ICMP-Echo ersetzen und jede Antwort als Anwendungsbereitschaft werten.
+- id: b
+  text: Die Backend-Portnummer erhöhen und dieselbe TCP-Verbindungsprüfung beibehalten.
+- id: c
+  text: Alle Prüfungen entfernen, damit der Load Balancer keinen Server aus der Rotation nimmt.
+- id: d
+  text: Eine HTTP-Integritätsprüfung für einen Endpunkt konfigurieren, der die erforderlichen Anwendungsabhängigkeiten
+    widerspiegelt.
+explanation:
+  correct: Eine HTTP-Prüfung kann eine Anwendungsantwort auswerten. Der Endpunkt sollte die maßgeblichen Bereitschaftsbedingungen
+    widerspiegeln, etwa die Verfügbarkeit erforderlicher Abhängigkeiten.
+  wrong:
+    a: ICMP-Erreichbarkeit zeigt nur eine Netzwerkantwort an und sagt nichts darüber aus, ob die HTTP-Anwendung
+      oder der Datenbankpfad funktioniert.
+    b: Eine Änderung des Ports bewirkt nicht, dass eine TCP-Prüfung das Anwendungsverhalten oder den Zustand von
+      Abhängigkeiten auswertet.
+    c: Ohne Prüfungen bleiben ausgefallene Backends für neuen Datenverkehr verfügbar, wodurch das angegebene Verfügbarkeitsziel
+      verfehlt wird.

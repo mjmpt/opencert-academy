@@ -1,0 +1,48 @@
+id: cnpe-q-0007
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform operator manages a shared cluster for several engineering teams. A new indexing workload would
+  push its namespace above the configured aggregate CPU request budget, while existing Pods remain healthy.
+question: What should the operator expect when the workload's Pod creation exceeds the namespace ResourceQuota?
+options:
+- id: a
+  text: The namespace is paused until an administrator deletes it.
+- id: b
+  text: The scheduler removes lower-usage Pods until the request fits.
+- id: c
+  text: Kubernetes silently raises the namespace quota for the controller.
+- id: d
+  text: The API request is rejected, and existing Pods continue running.
+answer:
+- d
+explanation:
+  correct: ResourceQuota admission rejects a request that would exceed the hard value. It does not evict already
+    admitted Pods to free quota.
+  wrong:
+    a: A quota limit does not suspend a namespace. Existing objects remain, while the over-budget object request
+      is rejected.
+    b: A quota rejection does not trigger scheduler eviction of existing workloads. The operator should review usage
+      and the requested change.
+    c: Quotas are not automatically expanded to accommodate a controller. A quota change requires an authorized
+      policy update.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - resource quotas
+  - quotas are a tool for administrators to address this concern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

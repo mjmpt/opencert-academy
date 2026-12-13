@@ -1,0 +1,43 @@
+id: lpidev-q-0059
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Service has port 80 and targetPort 8080. Its selector matches the application Pods, which listen on
+  TCP port 8080. In-cluster callers must connect to the Service.
+question: Which port should those callers use at the Service endpoint?
+options:
+- id: a
+  text: The node's kubelet port, because it owns Pod lifecycle.
+- id: b
+  text: Port 8080, because targetPort is always the client-facing port.
+- id: c
+  text: Port 80, because it is the Service port clients address.
+- id: d
+  text: Any port exposed by the Pod, because selectors choose the port automatically.
+answer:
+- c
+explanation:
+  correct: Clients address the Service port, and Kubernetes forwards to the selected backend's targetPort.
+  wrong:
+    a: The kubelet's management endpoint is unrelated to the application's Service port.
+    b: targetPort names the destination port on a backend Pod, not the port callers use at the Service.
+    d: A selector identifies backend Pods; it does not make every container port a Service port.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - targetPort
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

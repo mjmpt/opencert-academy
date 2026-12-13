@@ -1,0 +1,45 @@
+id: kcsa-q-0120
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A clean benchmark scan is attached to a compliance packet, but there is
+  no evidence of access reviews, cluster identity, or assessment date.
+question: What should the assessor do before claiming the control is supported?
+options:
+- id: a
+  text: Accept the scan because an empty findings list proves complete compliance.
+- id: b
+  text: Replace the scan with a general framework statement.
+- id: c
+  text: Capture scope and date, gather process evidence, and record remaining gaps.
+- id: d
+  text: Remove the benchmark version so the report applies to every cluster.
+answer:
+- c
+explanation:
+  correct: Evidence must identify the target and time period, and a technical scan
+    cannot cover process requirements such as access reviews by itself.
+  wrong:
+    a: A clean scan does not demonstrate the full requirement or the population assessed.
+    d: Omitting version and target weakens reproducibility rather than extending validity.
+    b: A framework describes outcomes and does not substitute for evidence that controls
+      operate.
+sources:
+- url: https://www.cisecurity.org/benchmark/kubernetes
+  title: CIS Kubernetes Benchmarks (CIS)
+  checked: '2026-12-13'
+  expect:
+  - secure configuration guidelines developed for Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

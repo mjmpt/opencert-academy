@@ -1,0 +1,44 @@
+id: tf-q-0096
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database appears in state show, but a console operator may have changed it afterward. The incident asks
+  what Terraform would propose now.
+question: What should the engineer do next?
+options:
+- id: a
+  text: Assume state show reflects current remote values and close the incident
+- id: b
+  text: Run state rm so Terraform rediscovers the database
+- id: c
+  text: Edit the state JSON to match the console
+- id: d
+  text: Review a plan in the verified workspace and compare its refreshed view with the desired configuration
+answer:
+- d
+explanation:
+  correct: State show displays recorded attributes. A plan provides the comparison and proposed reconciliation for
+    the selected working context.
+  wrong:
+    a: Stored state may not reflect later remote changes.
+    b: Removing the binding changes ownership records and does not refresh the object.
+    c: Manual state editing is not the supported diagnostic workflow.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/state/inspect
+  title: Inspect Terraform state overview
+  checked: '2026-12-12'
+  expect:
+  - terraform state show command displays detailed state data about one resource
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

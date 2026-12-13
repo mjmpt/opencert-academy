@@ -1,0 +1,44 @@
+id: prom-q-0007
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-tracing
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout request crosses the web, cart, and payment services. The team needs to inspect the timed operations
+  for one slow request.
+question: Which telemetry structure is designed to represent that request path?
+options:
+- id: a
+  text: A gauge containing the sum of all request latencies
+- id: b
+  text: A single counter series with one sample per service
+- id: c
+  text: A log file with one daily aggregate per service
+- id: d
+  text: A trace containing related spans across the services
+answer:
+- d
+explanation:
+  correct: A trace groups related spans to show timed operations and their relationships across services.
+  wrong:
+    a: A gauge can hold a value, but a latency sum does not represent individual operations or their relationships.
+    b: A counter records cumulative event totals, not the timed path of one request.
+    c: A daily aggregate loses the timing and per-request relationships needed to inspect this request.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A span represents a unit of work or operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

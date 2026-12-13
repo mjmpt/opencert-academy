@@ -1,0 +1,44 @@
+id: ghadmin-q-0021
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has repository read access and is listed in CODEOWNERS. Developers say it still cannot perform
+  write actions.
+question: Which explanation is accurate?
+options:
+- id: a
+  text: CODEOWNERS membership automatically grants write, so the repository role cache must be refreshed.
+- id: b
+  text: Code ownership routes review responsibility; the team’s repository role separately determines its capabilities.
+- id: c
+  text: A review request grants admin only while a pull request is open.
+- id: d
+  text: The team must be secret before it can receive review requests for private code.
+answer:
+- b
+explanation:
+  correct: CODEOWNERS identifies review ownership, while repository role grants access capabilities. Read access
+    can support requesting team reviews, but it does not grant write.
+  wrong:
+    a: CODEOWNERS routes review responsibility. It does not grant write or change the repository role.
+    c: A review request does not temporarily grant the team admin access.
+    d: Secret visibility is unrelated to write capability and is not required for review routing.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/organizing-members-into-teams/about-teams
+  title: About organization teams
+  checked: '2026-12-13'
+  expect:
+  - Teams can be designated as owners of certain types or areas of code in a CODEOWNERS file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

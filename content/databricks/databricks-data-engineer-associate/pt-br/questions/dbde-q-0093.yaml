@@ -1,0 +1,23 @@
+id: dbde-q-0093
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Durante uma revisão de acesso, um administrador revoga SELECT de uma tabela para um usuário, mas o usuário
+  ainda consegue consultá-la.
+question: Qual próxima etapa é mais útil?
+options:
+- id: a
+  text: Revogar USE CATALOG de todos os usuários do workspace.
+- id: b
+  text: Inspecionar a participação em grupos, as concessões herdadas de objetos ancestrais e outros caminhos de
+    acesso aplicáveis.
+- id: c
+  text: Excluir a tabela e recriá-la com o mesmo nome.
+- id: d
+  text: Conceder ALL PRIVILEGES ao usuário para que o resultado fique consistente.
+explanation:
+  correct: Uma revogação em um objeto protegível não remove outras concessões recebidas por meio de grupos, objetos
+    ancestrais, propriedade ou caminhos de política aplicáveis. Identifique os caminhos de acesso efetivos.
+  wrong:
+    a: Revogar um privilégio amplo de uso afetaria acessos válidos e não identificaria o caminho SELECT restante.
+    c: Recriar a tabela é uma medida disruptiva e não remove concessões herdadas de grupos ou objetos pai.
+    d: Adicionar ALL PRIVILEGES amplia o acesso e não esclarece por que a concessão existente continua efetiva.

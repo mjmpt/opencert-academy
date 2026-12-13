@@ -1,0 +1,51 @@
+id: tf-q-0057
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release pipeline changes the input to `lower()` from `PAYMENTS` to `ARCHIVE` before using it as a resource
+  `for_each` key. The plan shows destroy and create actions under different addresses.
+question: What is the key cause?
+options:
+- id: a
+  text: Changing the derived key changes the instance identity in the configuration
+- id: b
+  text: Terraform ignores case for all resource addresses
+- id: c
+  text: The lower function implicitly imports the old object
+- id: d
+  text: For expressions always recreate every resource on each plan
+answer:
+- a
+explanation:
+  correct: With `for_each`, each map key becomes part of the Terraform instance address. Changing a derived lowercased
+    key makes Terraform see the prior key as one instance and the new key as another, so the plan can destroy and
+    create instead of updating the same object.
+  wrong:
+    b: Terraform includes the configured instance key in the resource address, so case differences are not ignored
+      across all addresses.
+    c: String functions transform values and do not perform imports.
+    d: For expressions do not force recreation when their resulting identity and arguments are stable.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/for
+  title: For Expressions
+  checked: '2026-12-12'
+  expect:
+  - For Expressions
+- url: https://developer.hashicorp.com/terraform/language/functions
+  title: Built-in Functions
+  checked: '2026-12-12'
+  expect:
+  - Built-in Functions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: redis-q-0032
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A read misses Redis and fetches an old provider profile from the database, then pauses. A writer commits
+  a new phone number and deletes the cache key. The paused reader resumes and writes its old profile to Redis.
+question: Which statement best describes the resulting consistency risk?
+options:
+- id: a
+  text: The delete guarantees that no reader can write the old value afterward
+- id: b
+  text: The database transaction is rolled back when Redis accepts the old value
+- id: c
+  text: Redis automatically checks the database version before accepting each SET
+- id: d
+  text: The reader can repopulate stale data, which may remain until expiration or another invalidation
+answer:
+- d
+explanation:
+  correct: A simple delete is not coordinated with an in-flight reader, so that reader can write its earlier result
+    after invalidation.
+  wrong:
+    a: DEL removes the key at that moment but does not prevent a later SET from another request.
+    b: Redis key operations do not roll back an already committed transaction in a separate database.
+    c: Redis does not compare a cache value against an application database version automatically.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside
+  checked: '2026-12-13'
+  expect:
+  - with a TTL that bounds how long stale data can be served.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

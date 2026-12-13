@@ -1,0 +1,44 @@
+id: kcsa-q-0083
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A namespace's batch job creates Pods without CPU requests. Administrators add a quota that tracks CPU
+  requests, and new Pods are rejected during admission.
+question: Which change most directly resolves the mismatch while retaining the quota control?
+options:
+- id: a
+  text: Remove the namespace quota and rely on Pod labels to reserve node capacity.
+- id: b
+  text: Add appropriate CPU requests to the workload template and size the quota for approved batch capacity.
+- id: c
+  text: Add a NetworkPolicy that supplies a default CPU request to each Pod.
+- id: d
+  text: Increase the number of Deployment replicas to satisfy the quota admission check.
+answer:
+- b
+explanation:
+  correct: A quota enforcing CPU or memory can require new Pods to specify those resources. Appropriate requests
+    let admission account for the workload against the quota.
+  wrong:
+    a: Removing the quota discards the intended aggregate control, and labels do not reserve compute capacity.
+    c: NetworkPolicy does not set Pod resource requests; a LimitRange may set defaults where appropriate.
+    d: More replicas increase resource demand and do not add missing resource declarations.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-13'
+  expect:
+  - ResourceQuota
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

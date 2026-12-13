@@ -1,0 +1,16 @@
+id: pmp-q-0181
+exam: pmp
+lang: pl
+scenario: "Zatwierdzona zmiana wpływa na zakres i harmonogram, ale dokumenty projektu nadal zawierają poprzednią wartość bazową. Raporty są sprzeczne z rzeczywistym stanem realizacji."
+question: "Którego elementu wspomagającego brakuje?"
+options:
+- { id: a, text: "Realizować kontrolę zmian" }
+- { id: b, text: "Informować o statusie zmian" }
+- { id: c, text: "Wdrożyć zmianę" }
+- { id: d, text: "Zaktualizować dokumentację projektu tak, aby odzwierciedlała zatwierdzone zmiany" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest aktualizowanie dokumentacji tak, aby odzwierciedlała zmiany. Nieaktualne dokumenty prowadzą do błędnych decyzji na kolejnych etapach."
+  wrong:
+    a: "Kontrola zatwierdziła zmianę, ale dokumentacja nie została zaktualizowana."
+    b: "Informowanie o statusie na podstawie nieaktualnych dokumentów wprowadza w błąd."
+    c: "Wdrożenie bez aktualizacji dokumentacji powoduje rozbieżność między planem a rzeczywistością."

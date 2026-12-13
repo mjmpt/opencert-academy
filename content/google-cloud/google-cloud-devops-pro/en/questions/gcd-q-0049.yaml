@@ -1,0 +1,44 @@
+id: gcd-q-0049
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team adds request identifiers to a custom latency metric. Series count rises sharply after
+  traffic grows.
+question: Which instrumentation change best reduces cardinality while preserving useful latency comparisons?
+options:
+- id: a
+  text: Create a separate metric descriptor for each request identifier
+- id: b
+  text: Increase the alert evaluation window so fewer time series are created
+- id: c
+  text: Move the metric into a second dashboard with a narrower project filter
+- id: d
+  text: Replace the identifier with a bounded route template and retain request detail in structured logs
+answer:
+- d
+explanation:
+  correct: A bounded route template groups related requests into a stable set of series. Request-specific details
+    belong in logs or traces.
+  wrong:
+    a: A descriptor per request identifier creates even more distinct metric types and series.
+    b: An alert evaluation window changes notification timing, not the label combinations being ingested.
+    c: A dashboard filter changes what an operator views, not which time series the project ingests.
+sources:
+- url: https://docs.cloud.google.com/monitoring/api/v3/metric-model
+  title: Components of the metric model (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Components of the metric model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

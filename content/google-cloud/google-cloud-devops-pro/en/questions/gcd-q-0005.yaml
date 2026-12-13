@@ -1,0 +1,46 @@
+id: gcd-q-0005
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is replacing console-managed networks with a reviewed configuration workflow. They need
+  repeated development and production environments, with a record of who changed the desired configuration.
+question: Which practice best supports those requirements?
+options:
+- id: a
+  text: Run a nightly script that deletes and recreates every resource without retaining its inputs.
+- id: b
+  text: Keep a shared spreadsheet of resource names and let operators reproduce console clicks from memory.
+- id: c
+  text: Store declarative infrastructure configuration in version control and validate proposed changes before applying
+    them.
+- id: d
+  text: Give each project owner a separate local configuration with no shared history or review.
+answer:
+- c
+explanation:
+  correct: Versioned IaC makes configuration repeatable and records its history; automated validation supports controlled
+    changes.
+  wrong:
+    a: Deleting and recreating resources can cause disruption and does not provide a controlled review workflow.
+    b: A spreadsheet and remembered console steps do not reliably reproduce resource configuration or provide a
+      reviewable change history.
+    d: Separate untracked copies encourage drift and prevent a shared history of changes.
+sources:
+- url: https://docs.cloud.google.com/docs/terraform/iac-overview?hl=en
+  title: Infrastructure as Code on Google Cloud
+  checked: '2026-12-13'
+  expect:
+  - IaC lets you define your infrastructure with configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

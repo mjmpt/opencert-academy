@@ -1,0 +1,21 @@
+id: ghf-q-0051
+exam: github-foundations
+lang: pt-br
+scenario: Um fluxo de trabalho de pull request tem um job que faz checkout do código-fonte e depois executa um comando
+  de teste, nessa ordem.
+question: Qual descrição identifica corretamente essas partes do fluxo de trabalho?
+options:
+- id: a
+  text: O job é executado em um runner e contém etapas ordenadas.
+- id: b
+  text: O comando de teste é o fluxo de trabalho, e o checkout é o evento.
+- id: c
+  text: O runner é o gatilho, e o job é a ação.
+- id: d
+  text: Cada etapa é executada automaticamente como um fluxo de trabalho separado.
+explanation:
+  correct: Um job é executado em um runner e contém uma sequência de etapas.
+  wrong:
+    b: O fluxo de trabalho é a automação geral, e o checkout costuma ser uma ação reutilizável usada em uma etapa.
+    c: O runner fornece capacidade computacional; um evento aciona um fluxo de trabalho.
+    d: As etapas pertencem a um job e não criam, cada uma, um fluxo de trabalho separado.

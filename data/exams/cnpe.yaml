@@ -1,0 +1,65 @@
+exams:
+  - id: cnpe
+    vendor: Linux Foundation
+    name: "Certified Cloud Native Platform Engineer"
+    code: CNPE
+    version: "Current CNCF CNPE curriculum, unversioned"
+    target_for_content: true
+    version_notes: "The CNCF curriculum repository identifies CNPE_Curriculum.pdf as the current outline and does not publish a version number for this curriculum."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation CNPE FAQ says exam tasks are available in English. Polish is not listed as an available exam language. No other exam languages are confirmed by the cited official source."
+    question_count: "15 to 20 performance-based tasks"
+    question_types: [performance-based tasks]
+    duration_minutes: 120
+    passing_score: "64%"
+    aliases: [CNPE, "Certified Cloud Native Platform Engineer"]
+    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 64, percent: true, estimated: [questions, pass], note: "OCA practice estimates. The exam task range of 15 to 20 and 64% pass score are official. The 20-item course pool is an OCA design estimate, not the vendor simulator or exam length." }
+    price_usd: 445
+    retirement: "not stated on the current certification page or CNPE FAQ checked"
+    level: professional
+    checked: 2026-12-13
+    notes: "Online proctored, performance-based exam in a Linux remote desktop with terminal and web interfaces. Certification validity is two years. Exam eligibility is 12 months and one retake is included. No prerequisite is listed."
+    sources:
+      - https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/
+      - https://docs.linuxfoundation.org/tc-docs/certification/frequently-asked-questions-cnpe
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-cnpe
+      - https://github.com/cncf/curriculum/blob/main/cnpe/CNPE_Curriculum.pdf
+    domains:
+      - id: cnpe-domain-1
+        name: "Platform Architecture and Infrastructure"
+        weight: "15%"
+        objectives:
+          - { id: cnpe-1.1, name: "Apply platform architecture practices for networking, storage, and compute" }
+          - { id: cnpe-1.2, name: "Use cost management to right-size and scale platform resources" }
+          - { id: cnpe-1.3, name: "Optimize resource use in multi-tenant platforms" }
+      - id: cnpe-domain-2
+        name: "GitOps and Continuous Delivery"
+        weight: "25%"
+        objectives:
+          - { id: cnpe-2.1, name: "Implement GitOps workflows for application and infrastructure delivery" }
+          - { id: cnpe-2.2, name: "Build and configure CI/CD pipelines integrated with Kubernetes" }
+          - { id: cnpe-2.3, name: "Deploy applications with progressive delivery such as blue-green or canary" }
+      - id: cnpe-domain-3
+        name: "Platform APIs and Self-Service Capabilities"
+        weight: "25%"
+        objectives:
+          - { id: cnpe-3.1, name: "Design and create CRDs for platform services" }
+          - { id: cnpe-3.2, name: "Implement self-service provisioning workflows through platform APIs" }
+          - { id: cnpe-3.3, name: "Use Kubernetes operators for platform automation and integration" }
+          - { id: cnpe-3.4, name: "Use automation frameworks for self-service provisioning" }
+      - id: cnpe-domain-4
+        name: "Observability and Operations"
+        weight: "20%"
+        objectives:
+          - { id: cnpe-4.1, name: "Implement monitoring, alerting, logging, and tracing" }
+          - { id: cnpe-4.2, name: "Measure and improve platform efficiency using deployment and performance indicators" }
+          - { id: cnpe-4.3, name: "Diagnose and remediate platform issues and incidents" }
+      - id: cnpe-domain-5
+        name: "Security and Policy Enforcement"
+        weight: "15%"
+        objectives:
+          - { id: cnpe-5.1, name: "Configure secure service-to-service communication" }
+          - { id: cnpe-5.2, name: "Apply RBAC and security controls across platform resources" }
+          - { id: cnpe-5.3, name: "Generate audit trails and enforce policy compliance, including SBOMs and reports" }
+          - { id: cnpe-5.4, name: "Use policy engines and admission controllers for governance" }
+          - { id: cnpe-5.5, name: "Integrate security scanning and compliance checks into delivery pipelines" }

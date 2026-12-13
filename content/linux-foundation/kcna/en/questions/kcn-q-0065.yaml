@@ -1,0 +1,44 @@
+id: kcn-q-0065
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A research group wants to combine two open source services. Both publish APIs, but one uses a different
+  identity flow and data schema than the group expects. What is the best architectural response?
+question: Which approach reduces integration risk?
+options:
+- id: a
+  text: Remove interface tests because open source projects expose their implementation.
+- id: b
+  text: Choose the service with more stars and infer that its API is compatible.
+- id: c
+  text: Assume the CNCF stage guarantees compatible identity and schema behavior.
+- id: d
+  text: Document the required interface behavior and test the identity and data paths together.
+answer:
+- d
+explanation:
+  correct: Compatibility must be verified for the interfaces, versions, identity, and data paths used by the workload.
+  wrong:
+    a: Open source access does not eliminate the need for stable interfaces and testing.
+    b: Popularity does not prove that the two systems integrate as required.
+    c: Maturity stage does not guarantee feature or protocol compatibility.
+sources:
+- url: https://www.cncf.io/projects/
+  title: Graduated and Incubating Projects | CNCF
+  expect:
+  - Graduated Projects considered stable, widely adopted, and production ready
+  - Incubating Projects used successfully in production
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

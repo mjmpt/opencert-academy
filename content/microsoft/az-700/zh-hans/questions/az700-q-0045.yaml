@@ -1,0 +1,20 @@
+id: az700-q-0045
+exam: az-700
+lang: zh-hans
+scenario: 某软件提供商在 Azure 负载均衡器后运行其服务，希望来自不同虚拟网络的客户能够私下连接，而无需进行虚拟网络对等互连。
+question: 提供商应发布什么？
+options:
+- id: a
+  text: A service endpoint policy on each customer subnet
+- id: b
+  text: A public IP prefix shared with customer administrators
+- id: c
+  text: A Private Link service associated with the provider Standard Load Balancer
+- id: d
+  text: A VPN gateway connection from the provider VNet to every customer VNet
+explanation:
+  correct: Private Link 服务将 Standard Load Balancer 后面的提供商服务公开给使用者专用终结点。
+  wrong:
+    a: 服务终结点策略用于控制对受支持服务的访问，不能以私有方式发布提供商应用程序。
+    b: 公共 IP 前缀用于分配公共地址，不能建立使用者的专用连接。
+    d: 为每个客户建立 VPN 会创建范围较广的网络连接，这不属于 Private Link 服务模式。

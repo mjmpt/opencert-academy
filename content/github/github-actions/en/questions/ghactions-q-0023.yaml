@@ -1,0 +1,46 @@
+id: ghactions-q-0023
+exam: github-actions
+objective_ids:
+- gha-author-8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pull request title is used as a label in a test report. Contributors can choose the title, and the current
+  workflow inserts it directly into a run command.
+question: What change best reduces the risk that the title is interpreted as shell syntax?
+options:
+- id: a
+  text: Base64-encode the complete github context and print it for later review
+- id: b
+  text: Put the title in a job name so the runner can sanitize it
+- id: c
+  text: Move the title into a step environment variable, quote its shell use, and validate its allowed format
+- id: d
+  text: Add quotes around the expression inside the run script and keep direct interpolation
+answer:
+- c
+explanation:
+  correct: Passing the title as environment data separates it from generated script source; quoting and validation
+    constrain how the consumer handles it.
+  wrong:
+    a: Encoding and printing the whole context does not safely use the title and may expose sensitive context data.
+    b: A job name does not sanitize a separate shell interpolation of the same untrusted title.
+    d: Direct expression interpolation occurs before the shell parses the generated script, so those quotes do not
+      provide the intended boundary.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Avoid using the pull_request_target and workflow_run workflow triggers with untrusted pull requests or code
+    content
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

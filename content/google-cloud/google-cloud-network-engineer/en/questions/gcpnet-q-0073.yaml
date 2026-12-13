@@ -1,0 +1,43 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company is far from a Google colocation facility and needs hybrid connectivity through a carrier.
+question: Which option best matches?
+options:
+- id: a
+  text: Dedicated Interconnect
+- id: b
+  text: Cloud DNS peering
+- id: c
+  text: Cross-Cloud Interconnect
+- id: d
+  text: Partner Interconnect
+answer:
+- d
+explanation:
+  correct: Partner Interconnect uses a supported provider for on-premises-to-VPC connectivity.
+  wrong:
+    a: Dedicated requires a direct physical customer connection at a colocation facility.
+    b: DNS peering does not provide network connectivity.
+    c: Cross-Cloud targets a connection between Google and another cloud provider.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview
+  title: Partner Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Partner Interconnect provides connectivity between your on-premises network and your Virtual Private Cloud (VPC)
+    network through a supported service provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0073

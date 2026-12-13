@@ -1,0 +1,25 @@
+id: az700-q-0036
+exam: az-700
+lang: es
+scenario: Dos regiones web usan el enrutamiento por prioridad de Traffic Manager. La supervisión detecta que el
+  endpoint principal ha fallado, pero algunos usuarios siguen llegando a él durante varios minutos.
+question: ¿Qué explicación describe mejor este comportamiento?
+options:
+- id: a
+  text: Traffic Manager sigue enviando por proxy las sesiones establecidas a la región que ha fallado.
+- id: b
+  text: Un perfil de prioridad requiere una edición manual de la zona DNS antes de la conmutación por error.
+- id: c
+  text: Un respaldo en buen estado queda excluido hasta que su prioridad se cambie para igualarla a la del endpoint
+    principal.
+- id: d
+  text: Las respuestas DNS almacenadas en caché pueden seguir dirigiendo a los clientes al endpoint anterior.
+explanation:
+  correct: Traffic Manager devuelve respuestas DNS, y los resolutores recursivos o los clientes pueden conservar
+    los resultados en caché hasta que los actualicen.
+  wrong:
+    a: Traffic Manager no es un proxy de sesiones y no transporta la conexión de aplicación ya establecida.
+    b: La supervisión y el enrutamiento por prioridad seleccionan un endpoint disponible sin requerir una edición
+      manual de la zona.
+    c: Los endpoints de prioridad tienen un orden; se puede devolver un respaldo cuando los endpoints de prioridad
+      superior están degradados.

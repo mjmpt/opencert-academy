@@ -1,0 +1,20 @@
+id: kcn-q-0052
+exam: kcna
+lang: zh-hans
+scenario: 平台团队希望设置金丝雀发布，将少量生产请求发送到候选版本，其余请求仍由稳定版本处理。设计还必须具备什么能力？
+question: 金丝雀发布设计必须包含什么能力？
+options:
+- id: a
+  text: 能够将选定比例的流量路由到候选版本的流量路由层
+- id: b
+  text: 一个没有 Service 的第二命名空间
+- id: c
+  text: 提高稳定版 Deployment 的 `maxSurge` 值
+- id: d
+  text: 一个会更改镜像标签的就绪探针
+explanation:
+  correct: 金丝雀发布需要一种机制，将有限的一组用户或一定比例的流量路由到候选版本。仅有第二个 Deployment 并不能定义流量分配。
+  wrong:
+    b: 没有路由能力的命名空间无法拆分生产流量。
+    c: Surge 控制临时 Pod 数量，不控制不同版本之间的流量比例。
+    d: 就绪状态用于报告是否可以提供服务，不会更改镜像引用。

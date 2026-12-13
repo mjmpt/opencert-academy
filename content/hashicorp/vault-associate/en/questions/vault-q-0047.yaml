@@ -1,0 +1,46 @@
+id: vault-q-0047
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring integration must outlive its short-lived bootstrap token. It has a named owner and a cleanup
+  ticket.
+question: Which token property permits that lifecycle?
+options:
+- id: a
+  text: Make it periodic.
+- id: b
+  text: Use a token accessor as its secret.
+- id: c
+  text: Set a broader policy.
+- id: d
+  text: Create it as an orphan.
+answer:
+- d
+explanation:
+  correct: An orphan has no parent and can survive revocation of the bootstrap token. Its explicit owner and cleanup
+    ticket address the missing cascade.
+  wrong:
+    a: Periodicity controls renewal timing, but it does not remove the parent relationship.
+    b: An accessor is a reference for managing a token. It is not the bearer credential the service uses.
+    c: A broader policy grants more access and does not let the token outlive its parent.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens | Vault
+  checked: '2026-12-12'
+  expect:
+  - orphan tokens
+  - parent token
+  - token accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

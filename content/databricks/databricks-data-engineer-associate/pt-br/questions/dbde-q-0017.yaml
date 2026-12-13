@@ -1,0 +1,22 @@
+id: dbde-q-0017
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe quer tabelas de destino persistidas de um banco de dados operacional compatível e movimentação
+  incremental gerenciada.
+question: Qual padrão é adequado?
+options:
+- id: a
+  text: Ingestão gerenciada do Lakeflow Connect usando uma conexão governada e um pipeline.
+- id: b
+  text: Uma consulta à origem em um notebook com credenciais incorporadas.
+- id: c
+  text: Um conector de arquivos configurado para gravar diretamente no banco de dados de origem.
+- id: d
+  text: Somente Lakehouse Federation, porque sempre materializa tabelas de origem.
+explanation:
+  correct: Conectores gerenciados usam uma conexão e um pipeline de ingestão para mover dados de origem para tabelas
+    de destino do Unity Catalog.
+  wrong:
+    b: Credenciais incorporadas violam o modelo de conexão governada e deixam as novas tentativas sem gerenciamento.
+    c: A direção proposta e o tipo de conector não descrevem a ingestão do Lakeflow Connect.
+    d: A Federation permite consultar dados externos sem mover todos os dados para tabelas de destino.

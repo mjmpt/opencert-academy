@@ -1,0 +1,25 @@
+id: dbde-q-0045
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma agregação Gold lê fontes que podem receber correções e exclusões. O painel precisa de um resultado atual persistido,
+  mas não exige atualizações em milissegundos.
+question: Qual projeto é mais adequado?
+options:
+- id: a
+  text: Uma tabela de streaming somente para acréscimos que ignora correções na fonte
+- id: b
+  text: Uma visualização materializada atualizada por um pipeline Lakeflow
+- id: c
+  text: Uma visualização regular persistida automaticamente como tabela física
+- id: d
+  text: Uma visualização temporária consultada por painéis externos
+explanation:
+  correct: Uma visualização materializada é adequada para uma agregação persistida que deve refletir correções e exclusões
+    na fonte quando a latência de atualização for aceitável.
+  wrong:
+    a: Uma tabela de streaming somente para acréscimos não reconcilia inerentemente as correções e exclusões na fonte na agregação
+      atual.
+    c: Uma visualização regular calcula os resultados a partir das fontes quando consultada; ela não é persistida automaticamente
+      como tabela física.
+    d: Uma visualização temporária tem escopo limitado ao pipeline e não é o conjunto de dados persistido exigido pelos painéis
+      externos.

@@ -1,0 +1,53 @@
+id: pcpp1-q-0006
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A read-only record collection supports positions and slices. A caller passes a floating-point key, while
+  another caller asks for a valid position outside the collection length.
+question: Which exception policy best matches the sequence subscription protocol?
+options:
+- id: a
+  text: Raise KeyError for the floating-point key and return None for an absent position.
+- id: b
+  text: Convert the float to an integer and raise TypeError when that position is absent.
+- id: c
+  text: Return NotImplemented for both cases so Python can find a different collection.
+- id: d
+  text: Raise TypeError for the unsupported key type and IndexError for the out-of-range position.
+answer:
+- d
+explanation:
+  correct: A sequence should reject an inappropriate index type with TypeError and use IndexError when an integer
+    position is outside its valid range.
+  wrong:
+    a: KeyError is the conventional missing-key signal for mappings, and returning None hides an invalid sequence
+      position.
+    b: Silently coercing a float changes the requested key; the type should be rejected, and an invalid sequence
+      index uses IndexError.
+    c: NotImplemented is used by particular operator protocols and is not the normal missing-subscription result
+      for a sequence.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html#object.__getitem__
+  title: 'Python Data Model: Special Method Names'
+  checked: '2026-12-13'
+  expect:
+  - inappropriate type
+  - IndexError for sequences
+- url: https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
+  title: PCPP1-32-101 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - container access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: dbde-q-0099
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two distinct ABAC row-filter policies match the same user and table, and queries now fail with a policy
+  conflict.
+question: What is the best administrative response?
+options:
+- id: a
+  text: Remove all governed tags from the catalog immediately.
+- id: b
+  text: Use effective-policy inspection, then refine scope, conditions, tags, or principals so only the intended
+    filter resolves.
+- id: c
+  text: Grant the user MANAGE so policy evaluation is skipped.
+- id: d
+  text: Replace every table with a dynamic view without reviewing the matching policies.
+answer:
+- b
+explanation:
+  correct: Databricks identifies policy conflicts with effective-policy inspection. Refine conditions, tags, or
+    principal targeting, or consolidate overlapping policies.
+  wrong:
+    a: Removing all catalog tags may disable unrelated controls and does not isolate the conflicting matches.
+    c: MANAGE does not skip query-time policy evaluation or resolve two distinct matching filters.
+    d: Replacing tables is disruptive and leaves the overlapping policy conditions unresolved.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/policy-evaluation
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - When Databricks detects multiple distinct filters or masks during policy evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

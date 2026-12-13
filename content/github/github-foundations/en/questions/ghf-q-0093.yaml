@@ -1,0 +1,43 @@
+id: ghf-q-0093
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company depends on a project whose most useful work is documentation and issue triage.
+question: Which conclusion best fits GitHub Sponsors eligibility guidance?
+options:
+- id: a
+  text: The company must first fork the project and publish a competing release.
+- id: b
+  text: A sponsorship automatically makes the contributor a project maintainer.
+- id: c
+  text: Only contributors with merged code can be sponsored.
+- id: d
+  text: Non-code contributions can support eligibility, so the company can consider sponsoring that contributor.
+answer:
+- d
+explanation:
+  correct: Eligibility can include valuable non-code contributions such as documentation and issue triage, so the
+    company can consider sponsoring that contributor.
+  wrong:
+    a: Forking and publishing a competing release is unrelated to contributor eligibility.
+    b: Sponsorship does not automatically confer maintainer status.
+    c: Merged code is not the only contribution that can qualify for sponsorship.
+sources:
+- url: https://docs.github.com/en/sponsors/receiving-sponsorships-through-github-sponsors/about-github-sponsors-for-open-source-contributors
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - bug reports, issue triage, code, documentation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

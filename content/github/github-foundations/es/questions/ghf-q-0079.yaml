@@ -1,0 +1,22 @@
+id: ghf-q-0079
+exam: github-foundations
+lang: es
+scenario: Un contratista de documentación necesita etiquetar, asignar y organizar incidencias en un repositorio
+  de una organización, pero no debe poder enviar código.
+question: ¿Qué rol es adecuado?
+options:
+- id: a
+  text: Triaje
+- id: b
+  text: Lectura
+- id: c
+  text: Escritura
+- id: d
+  text: Propietario
+explanation:
+  correct: Triaje permite administrar incidencias, debates y solicitudes de incorporación de cambios sin acceso
+    de escritura.
+  wrong:
+    b: Lectura permite ver o participar en debates, pero no realizar las operaciones de triaje solicitadas.
+    c: Escritura incluye acceso para enviar cambios, que el contratista no necesita.
+    d: Propietario concede amplios permisos de administración de la organización.

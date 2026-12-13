@@ -1,0 +1,44 @@
+id: cca-q-0047
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Cilium agents have started after installation. The change ticket still requires evidence that network
+  paths work.
+question: What should the operator do next?
+options:
+- id: a
+  text: Disable NetworkPolicy resources during acceptance
+- id: b
+  text: Assume a successful Helm install proves all pod paths
+- id: c
+  text: Restart every node to force traffic tests
+- id: d
+  text: Run the version-matched Cilium connectivity test in the approved environment and record its result
+answer:
+- d
+explanation:
+  correct: A version-matched connectivity test exercises network paths and provides a result to record for acceptance.
+  wrong:
+    a: Disabling policies weakens the acceptance environment and does not provide valid evidence of normal network
+      behavior.
+    b: A successful Helm install confirms deployment, not that pod network paths work.
+    c: Restarting nodes does not test connectivity and can disrupt the cluster.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/troubleshooting/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - connectivity test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

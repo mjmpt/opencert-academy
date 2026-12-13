@@ -1,0 +1,27 @@
+id: ghf-q-0021
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro de plantão quer editar uma correção de uma linha no celular, mas a alteração afeta o comportamento
+  em produção e requer uma suíte de testes local e revisão em uma branch protegida.
+question: Qual é o fluxo de trabalho mais adequado?
+options:
+- id: a
+  text: Edite no Mobile e faça o merge imediatamente, pois a edição de arquivos é compatível
+- id: b
+  text: Desative a proteção da branch durante o incidente e restaure-a depois
+- id: c
+  text: Use o Desktop em uma estação de trabalho, execute os testes e envie um pull request para a revisão obrigatória
+- id: d
+  text: Publique o patch em uma notificação e peça a um colega de equipe para fazer o commit
+explanation:
+  correct: O Mobile permite editar arquivos em pull requests, mas esse recurso não elimina a validação nem as políticas
+    da branch. O engenheiro deve usar o fluxo de trabalho compatível em uma estação de trabalho para executar os
+    testes e enviar a alteração para a revisão obrigatória. Fazer o merge imediatamente e desativar a proteção contornam
+    os controles; uma notificação não é uma alteração de código versionada e revisada.
+  wrong:
+    a: A edição de arquivos no Mobile não atende ao requisito de executar a suíte de testes local nem ao de revisar
+      a branch protegida, e fazer o merge imediatamente contorna os controles especificados.
+    b: Desativar a proteção remove o controle justamente quando a alteração é arriscada e não é necessário para
+      implementar uma correção durante um incidente.
+    d: Uma notificação não é uma proposta de alteração versionada e não fornece evidências dos testes nem a revisão
+      obrigatória.

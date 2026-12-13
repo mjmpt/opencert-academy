@@ -1,0 +1,44 @@
+id: cks-q-0077
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A self-managed control plane needs an audit policy that records Pod changes with request and response
+  detail. A broad metadata catch-all currently appears before the Pod-specific rule.
+question: How should the policy be changed so Pod changes receive the intended detail?
+options:
+- id: a
+  text: Put a Pod-specific RequestResponse rule before the metadata catch-all.
+- id: b
+  text: Keep the catch-all first and add a second matching rule after it.
+- id: c
+  text: Replace the audit policy with a Kubernetes Event watcher.
+- id: d
+  text: Put the Pod-specific rule after the catch-all and increase log rotation.
+answer:
+- a
+explanation:
+  correct: Audit policy rules are evaluated in order, and the first matching rule sets the level, so the specific
+    rule must come first.
+  wrong:
+    b: The catch-all would match first and prevent the later specific rule from setting the level.
+    c: Kubernetes Events are not a substitute for API server audit records.
+    d: Rotation affects log retention, not rule precedence; the catch-all would still match first.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The first matching rule sets the audit level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

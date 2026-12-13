@@ -1,0 +1,48 @@
+id: jsec-q-0090
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a policy change, a test client reports certificate validation failures for several public sites.
+  An operator proposes disabling server authentication checks across the proxy profile to restore access quickly.
+question: Which response best preserves security while isolating the cause?
+options:
+- id: a
+  text: Enable ignore-server-auth-failure permanently and rely on the client to validate the sites.
+- id: b
+  text: Add all affected destinations to the allowlist before reviewing the certificate chain.
+- id: c
+  text: Replace the forward proxy root CA with the server certificate from one affected site.
+- id: d
+  text: Compare the proxy trust configuration and remote certificate failures, using authentication bypass only
+    as a limited diagnostic if required.
+answer:
+- d
+explanation:
+  correct: Juniper warns that ignoring server authentication errors means websites are not authenticated. Investigate
+    the trust and certificate cause first, and keep any bypass diagnostic narrow.
+  wrong:
+    a: Permanent bypass removes the firewall's authentication of remote websites and is not an appropriate general
+      repair.
+    b: An allowlist skips proxy processing, which hides the fault and creates an inspection exception without diagnosing
+      it.
+    c: A site leaf certificate is not a replacement for the forward proxy signing CA and would not address trust
+      for other destinations.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy-forward-reverse-proxy.html
+  title: Configuring SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - configuring it results in websites not being authenticated at all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

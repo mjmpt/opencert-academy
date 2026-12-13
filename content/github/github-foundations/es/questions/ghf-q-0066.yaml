@@ -1,0 +1,23 @@
+id: ghf-q-0066
+exam: github-foundations
+lang: es
+scenario: Un gerente de programa necesita analizar qué trabajo planificado se superpone con el período de lanzamiento
+  previsto. El equipo ya ha completado los elementos del proyecto con fechas previstas.
+question: ¿Qué diseño facilita más directamente esa conversación de planificación?
+options:
+- id: a
+  text: Una tabla filtrada para mostrar los elementos sin asignar
+- id: b
+  text: Un tablero agrupado por repositorio
+- id: c
+  text: Una tabla ordenada por número de incidencia
+- id: d
+  text: Una hoja de ruta que muestra el trabajo en una línea de tiempo
+explanation:
+  correct: La hoja de ruta es una vista de tipo línea de tiempo adecuada para la planificación basada en fechas
+    y para ver el trabajo en relación con un período de lanzamiento.
+  wrong:
+    a: Un filtro de elementos sin asignar responde a una pregunta sobre la asignación de responsables, no sobre
+      cómo se alinea el trabajo con fechas con un período de lanzamiento.
+    b: Agrupar por repositorio no muestra cuándo está planificado el trabajo de los elementos.
+    c: Ordenar por número de incidencia usa el orden de los identificadores y no revela los solapamientos de fechas.

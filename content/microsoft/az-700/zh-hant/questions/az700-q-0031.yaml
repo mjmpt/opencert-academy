@@ -1,0 +1,20 @@
+id: az700-q-0031
+exam: az-700
+lang: zh-hant
+scenario: 團隊提議將中樞放在與已連線分支網路相同的位址範圍內，理由是中樞由 Microsoft 管理。
+question: 正確的設計回應為何？
+options:
+- id: a
+  text: 保留唯一的中樞前綴，並與已連線的網路範圍核對
+- id: b
+  text: 允許位址重疊，因為中樞路由器會轉譯分支位址
+- id: c
+  text: 使用 Basic SKU，因為它接受重疊位址
+- id: d
+  text: 啟用 ExpressRoute Direct 以移除位址限制
+explanation:
+  correct: 保留未出現在 IPAM 配置中的前綴，讓中樞和分支路由保持明確且無歧義。
+  wrong:
+    b: Virtual WAN 不會自動透過轉譯，讓重疊的位址空間能以唯一方式路由。
+    c: Basic SKU 無法解決位址重疊問題。
+    d: ExpressRoute Direct 與中樞位址規劃無關。

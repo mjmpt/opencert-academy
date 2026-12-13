@@ -1,0 +1,45 @@
+id: lfcs-q-0098
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-users-and-groups-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A project directory needs to give the `reviewers` group read and traversal rights on newly created children.
+  Existing files are already correct.
+question: Which change matches the request?
+options:
+- id: a
+  text: Add an access ACL to every current file and remove the directory group
+- id: b
+  text: Set an ACL on the parent filesystem mount
+- id: c
+  text: Change the directory owner to reviewers and set mode 700
+- id: d
+  text: Set a default group ACL on the directory and verify a newly created child
+answer:
+- d
+explanation:
+  correct: A directory default ACL is the inheritance template for children created beneath it; verify actual child
+    permissions because creation mode constrains inherited rights.
+  wrong:
+    a: The ticket concerns future children, while existing files are already correct; changing ownership is unrelated
+      and overly broad.
+    b: A mount point ACL is not a substitute for the directory’s default ACL policy.
+    c: Mode 700 excludes group access, and changing owner does not create the requested inheritance rule.
+sources:
+- url: https://man7.org/linux/man-pages/man1/setfacl.1.html
+  title: Linux ACL manual page
+  checked: '2026-12-13'
+  expect:
+  - All operations apply to the Default ACL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

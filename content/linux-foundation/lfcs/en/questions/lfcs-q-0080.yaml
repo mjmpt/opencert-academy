@@ -1,0 +1,45 @@
+id: lfcs-q-0080
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new SSH login for the `reports` account receives a lower open-file limit than the application team expects.
+  The host uses PAM for SSH authentication.
+question: Which configuration mechanism is intended to set resource limits for applicable login sessions?
+options:
+- id: a
+  text: A `pam_limits` rule in `/etc/security/limits.conf` or a limits drop-in.
+- id: b
+  text: A `df` command in the user's shell profile.
+- id: c
+  text: A `du` summary of the application's data directory.
+- id: d
+  text: A `prlimit` command run once in a separate administrator terminal.
+answer:
+- a
+explanation:
+  correct: The PAM limits module applies configured resource limits to sessions when the authentication stack invokes
+    it. Its rules can reside in the main file or a drop-in.
+  wrong:
+    b: '`df` measures filesystem space and cannot set a process descriptor ceiling, regardless of where it is invoked.'
+    c: '`du` estimates file-space consumption. It does not configure login policy or inherited limits.'
+    d: A one-time command in another terminal affects that command or selected process only. It does not define
+      policy for future SSH sessions.
+sources:
+- url: https://man7.org/linux/man-pages/man5/limits.conf.5.html
+  title: limits.conf(5) Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - "The pam_limits.so module applies ulimit limits"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

@@ -1,0 +1,20 @@
+id: ghactions-q-0052
+exam: github-actions
+lang: ko
+scenario: 플랫폼 리포지토리에 여러 작업이 포함된 워크플로가 있습니다. 다른 리포지토리에서 자체 릴리스 실행의 일부로 해당 워크플로를 실행하고 배포 대상을 전달해야 합니다.
+question: 이 용도를 지원하려면 호출되는 워크플로에서 무엇을 선언해야 합니까?
+options:
+- id: a
+  text: runs 아래에 composite를 사용하는 복합 액션 선언
+- id: b
+  text: on 아래의 workflow_call 이벤트와 필요한 경우 선언된 입력
+- id: c
+  text: 호출자 옆에 있는 스타터 워크플로 메타데이터 파일
+- id: d
+  text: 대상을 수동 입력으로 받는 workflow_dispatch 이벤트
+explanation:
+  correct: 재사용 가능한 워크플로는 workflow_call을 선언해야 합니다. 입력을 정의하면 호출자가 호출된 워크플로에 값을 전달할 수 있습니다.
+  wrong:
+    a: 복합 액션 메타데이터는 단계를 패키징하며 작업 단계 안에서 호출됩니다. 완전한 워크플로로 호출되지는 않습니다.
+    c: 템플릿 메타데이터는 워크플로 설정 중에 표시되는 옵션을 설명하며, 런타임 호출 인터페이스를 정의하지 않습니다.
+    d: workflow_dispatch는 수동 시작을 활성화하며, 다른 워크플로에서 워크플로를 호출할 수 있게 하지는 않습니다.

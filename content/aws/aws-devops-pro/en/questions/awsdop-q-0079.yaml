@@ -1,0 +1,44 @@
+id: awsdop-q-0079
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An application event should be sent to a single enrichment function, which may add catalog data before
+  writing a normalized record to one destination. The source is a supported stream.
+question: Which integration is the most direct fit?
+options:
+- id: a
+  text: An EventBridge Pipe from the stream to the function target.
+- id: b
+  text: An SNS topic with one subscription and no filtering.
+- id: c
+  text: A scheduled EventBridge invocation that polls the stream.
+- id: d
+  text: An event bus with a separate rule for every record.
+answer:
+- a
+explanation:
+  correct: Pipes are intended for point-to-point source-to-target integrations and support filtering and enrichment.
+  wrong:
+    b: SNS does not by itself provide the requested stream source integration and enrichment path.
+    c: Polling adds an unnecessary schedule and custom stream-consumer behavior.
+    d: An event bus is optimized for routing events from sources to zero or more targets, not this direct one-to-one
+      shape.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Pipes is intended for point-to-point integrations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

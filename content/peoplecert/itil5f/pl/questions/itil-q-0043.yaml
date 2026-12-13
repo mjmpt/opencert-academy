@@ -1,0 +1,27 @@
+id: itil-q-0043
+exam: itil5f
+lang: pl
+scenario: Punkt obsługi mierzy czas do pierwszej odpowiedzi w minutach i świętuje
+  szybkość, a klienci oceniają, czy problemy pozostają rozwiązane. Liczba zgłoszeń
+  rośnie wraz z liczbą ponownych kontaktów.
+question: Które zasady powinny skorygować zestaw miar?
+options:
+- id: a
+  text: Skup się na wartości oraz postępuj iteracyjnie, uwzględniając informacje zwrotne.
+    Oceniaj wyniki klientów i ich opinie, a nie tylko wewnętrzną szybkość
+- id: b
+  text: Współpracuj i promuj widoczność
+- id: c
+  text: Zachowaj prostotę i mierz tylko jedną wartość
+- id: d
+  text: Optymalizuj i automatyzuj wszystko, czym zajmuje się punkt obsługi
+explanation:
+  correct: Skupienie na wartości ponownie kieruje uwagę na wyniki konsumentów. Iteracyjne
+    zbieranie informacji zwrotnych od klientów ujawnia ponowne kontakty, które umykają
+    miarom szybkości.
+  wrong:
+    b: Współpraca pomaga, ale korekta pomiarów wynika ze skupienia na wartości i pętli
+      informacji zwrotnych.
+    c: Jedna prosta liczba, która mierzy niewłaściwą rzecz, prowadzi do szkodliwego
+      uproszczenia.
+    d: Automatyzacja bez skupienia na wartości jedynie przyspiesza niewłaściwe działania.

@@ -1,0 +1,45 @@
+id: cgoa-q-0023
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an incident, an engineer changes a managed replica count directly in production. The team has automated
+  sync enabled, and the change may be undone before the service stabilizes.
+question: Which response best preserves safety while restoring an authoritative target?
+options:
+- id: a
+  text: Delete the repository manifest so the live replica count becomes unmanaged.
+- id: b
+  text: Disable the controller permanently and continue with console changes.
+- id: c
+  text: Repeatedly reapply the manual command after every controller sync.
+- id: d
+  text: Record the incident, assess the live change, update reviewed desired state if it should persist, and resume
+    reconciliation.
+answer:
+- d
+explanation:
+  correct: The team should assess intent, record the emergency action, and encode the approved lasting target in
+    the managed source.
+  wrong:
+    a: Removing the declaration can cause pruning or leave ownership unclear rather than establish a safe target.
+    b: Permanent disablement abandons reconciliation and does not restore a reviewable source of intent.
+    c: Repeatedly fighting the controller creates competing changes and can hide the actual incident resolution.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - live state in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

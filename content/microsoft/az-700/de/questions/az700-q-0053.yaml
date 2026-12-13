@@ -1,0 +1,22 @@
+id: az700-q-0053
+exam: az-700
+lang: de
+scenario: Eine API-Ebene wird wöchentlich horizontal skaliert, wodurch sich private IP-Adressen ändern. Die NSG-Regeln
+  sollen weiterhin nur Schnittstellen der Web-Ebene den Zugriff auf Schnittstellen der API-Ebene über TCP 8443 erlauben.
+question: Was sollte der Administrator verwenden?
+options:
+- id: a
+  text: Quell- und Ziel-Anwendungssicherheitsgruppen in der NSG-Regel referenzieren.
+- id: b
+  text: Ein Internet-Diensttag als Quelle verwenden und nur den Port einschränken.
+- id: c
+  text: Die API-VMs in einen Backendpool eines öffentlichen Load Balancers aufnehmen.
+- id: d
+  text: Für jede API-VM eine eigene NSG erstellen.
+explanation:
+  correct: ASGs ermöglichen NSG-Regeln, Netzwerkschnittstellen anhand ihrer Anwendungsrolle zu referenzieren. Dadurch
+    sinkt die Abhängigkeit von sich ändernden expliziten Adressen.
+  wrong:
+    b: Eine Internetquelle ist weiter gefasst als die Web-Ebene und verletzt die angegebene Einschränkung.
+    c: Ein öffentlicher Load Balancer ist nicht erforderlich, um eine NSG-Richtlinie zwischen Ebenen auszudrücken.
+    d: Eine NSG pro VM löst die wechselnde Mitgliedschaft nicht und erschwert die Richtlinienverwaltung.

@@ -1,0 +1,20 @@
+id: ckad-q-0053
+exam: ckad
+lang: ja
+scenario: レポート処理は設定ファイルを必要としています。Pod では、ConfigMap の application.yaml だけを /etc/report/app.yaml として公開する必要があります。
+question: この要件に合う Pod の設定はどれですか？
+options:
+- id: a
+  text: envFrom.configMapRef を設定し、キー名を application.yaml にする
+- id: b
+  text: command に kubectl get configmap を設定し、出力をリダイレクトする
+- id: c
+  text: ファイルの内容をイメージ プル Secret に格納する
+- id: d
+  text: application.yaml を app.yaml に対応付ける items を含む ConfigMap ボリュームを定義し、/etc/report にマウントする
+explanation:
+  correct: ConfigMap ボリュームはキーをファイルとして投影し、items を使って選択したキーを任意のパスに対応付けられます。
+  wrong:
+    a: envFrom は値をプロセス環境に取り込みます。ファイルとしては公開しません。
+    b: ワークロードは kubectl を実行するのではなく、Pod 仕様を通じて API オブジェクトを利用する必要があります。
+    c: イメージ プル Secret はレジストリ認証に使うもので、設定ファイルではありません。

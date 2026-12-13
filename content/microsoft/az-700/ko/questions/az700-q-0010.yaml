@@ -1,0 +1,20 @@
+id: az700-q-0010
+exam: az-700
+lang: ko
+scenario: 워크로드 서브넷은 0.0.0.0/0에 해당하는 IPv4 트래픽을 검사 NVA로 보내야 합니다. 경로 테이블에 경로가 있지만 VM은 여전히 다른 경로를 사용합니다.
+question: 가장 먼저 확인할 사항은 무엇입니까?
+options:
+- id: a
+  text: Add a public IP address to the VM so the route table can apply to internet traffic.
+- id: b
+  text: Enable route propagation on every subnet and remove the NVA route from the table.
+- id: c
+  text: Change the route next-hop type to Internet while keeping the NVA private address as the next hop.
+- id: d
+  text: Confirm that the route table is associated with the VM subnet, then inspect the NIC effective routes and NVA forwarding path.
+explanation:
+  correct: UDR은 경로 테이블이 해당 서브넷에 연결된 경우에만 그 서브넷의 트래픽에 영향을 줍니다. 유효 경로를 보면 VM 인터페이스에 적용된 결과를 확인할 수 있으며, NVA 전달은 별도로 점검해야 합니다.
+  wrong:
+    a: UDR이 NVA를 다음 홉으로 선택하는 데 공용 IP는 필요하지 않으며, 서브넷 연결 누락도 해결하지 않습니다.
+    b: 경로 전파는 별도의 설정입니다. 모든 곳에서 이를 사용하도록 설정해도 연결되지 않은 경로 테이블 문제는 해결되지 않습니다.
+    c: NVA의 프라이빗 IP를 대상으로 할 때는 Virtual appliance 다음 홉 형식이 적절한 UDR 구성입니다.

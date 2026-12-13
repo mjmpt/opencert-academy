@@ -1,0 +1,44 @@
+id: pcdb-q-0068
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a Cloud SQL failover exercise, the database reports healthy but the order service still returns
+  errors. Existing pooled sessions are stale.
+question: What should the service do?
+options:
+- id: a
+  text: Discard broken sessions, reconnect with bounded backoff, and verify an idempotent transaction.
+- id: b
+  text: Keep retrying each write immediately on the same connection.
+- id: c
+  text: Wait for the standby to become a read replica before reconnecting.
+- id: d
+  text: Change every client to a new IP address after failover.
+answer:
+- a
+explanation:
+  correct: Clients should reestablish connections after failover; bounded retries and idempotent writes handle uncertain
+    outcomes safely.
+  wrong:
+    b: Immediate retries on a stale connection can fail repeatedly and amplify load.
+    c: The HA standby is not converted into a read replica as a client recovery step.
+    d: The service should use the documented instance endpoint behavior rather than assume a new address is required.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/high-availability
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - failover replica
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

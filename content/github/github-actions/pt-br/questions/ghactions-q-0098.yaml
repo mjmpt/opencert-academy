@@ -1,0 +1,24 @@
+id: ghactions-q-0098
+exam: github-actions
+lang: pt-br
+scenario: Um workflow tem jobs de compilação e implantação separados. O job de implantação faz referência ao ambiente
+  de produção, que tem um revisor obrigatório e uma credencial com escopo do ambiente. O revisor ainda não tomou
+  nenhuma ação.
+question: Qual é o estado esperado do job de implantação e do acesso dele a essa credencial?
+options:
+- id: a
+  text: Ele é executado imediatamente, mas a credencial fica mascarada nos logs.
+- id: b
+  text: Ele falha porque segredos não podem ser associados a jobs de ambiente.
+- id: c
+  text: Ele aguarda as regras de proteção, e a credencial fica indisponível até que elas sejam aprovadas.
+- id: d
+  text: Ele é executado em um segundo runner que não compartilha o artefato de compilação.
+explanation:
+  correct: Um job que faz referência a um ambiente protegido aguarda o cumprimento das regras. Os segredos do ambiente
+    ficam disponíveis somente depois que as regras são aprovadas e o job é enviado a um runner.
+  wrong:
+    a: O mascaramento não é o controle de acesso. O job aguarda antes de ser enviado a um runner e antes de poder
+      acessar os segredos do ambiente.
+    b: Há suporte a segredos de ambiente, que têm escopo específico para jobs que fazem referência ao ambiente correspondente.
+    d: Uma aprovação pendente não implica um segundo runner nem desfaz a relação do workflow com o artefato.

@@ -1,0 +1,20 @@
+id: az700-q-0051
+exam: az-700
+lang: zh-hans
+scenario: 在一次设计评审中，团队比较了应用访问 Azure Storage 时使用服务终结点和 Private Link 的差异。
+question: 以下哪项陈述准确？
+options:
+- id: a
+  text: 服务终结点会将子网中的专用 IP 地址分配给 Storage 帐户。
+- id: b
+  text: 除非附加了服务终结点策略，否则服务终结点无法使用。
+- id: c
+  text: Storage 服务终结点会取代基于身份的数据授权。
+- id: d
+  text: 服务终结点会继续使用服务的公共终结点主机名。
+explanation:
+  correct: 服务终结点提供子网身份，同时应用继续使用服务终结点主机名。终结点策略可添加 Storage 资源筛选条件。
+  wrong:
+    a: 服务终结点不会在子网中为服务创建专用 IP 地址。
+    b: 终结点策略可以指定 Storage 资源，但这并不是对所选服务终结点行为的描述。
+    c: 网络可达性和数据授权仍是彼此独立的控制措施。

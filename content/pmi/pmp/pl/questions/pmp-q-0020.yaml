@@ -1,0 +1,16 @@
+id: pmp-q-0020
+exam: pmp
+lang: pl
+scenario: "Starszy architekt dominuje w decyzjach projektowych, a młodsi inżynierowie przestają zgłaszać pomysły. Jakość spada, ponieważ nikt nie zwraca uwagi na oczywiste błędy."
+question: "Jaka reakcja przywódcza będzie odpowiednia?"
+options:
+  - { id: a, text: "Zatwierdzić architekta jako jedynego projektanta, aby przyspieszyć pracę" }
+  - { id: b, text: "Dobrać styl przywództwa do obecnego etapu rozwoju zespołu, dać członkom uprawnienia i reprezentować głos mniej aktywnych specjalistów" }
+  - { id: c, text: "Usunąć architekta z projektu" }
+  - { id: d, text: "Dodać więcej spotkań przeglądowych prowadzonych przez architekta" }
+explanation:
+  correct: "Styl przywództwa musi odpowiadać potrzebom zespołu. Przyznanie członkom uprawnień i uwzględnianie głosu osób mniej aktywnych pomaga przywrócić wykrywanie błędów, które osłabło."
+  wrong:
+    a: "Szybsze projektowanie przez jedną osobę odbywa się kosztem wykrywania błędów."
+    c: "Usunięcie architekta pozbawia zespół jego wiedzy zamiast równoważyć wpływy."
+    d: "Więcej spotkań prowadzonych przez architekta pogłębia wzorzec jego dominacji."

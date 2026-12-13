@@ -1,0 +1,46 @@
+id: pcpp1-q-0041
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations library uses `class maintenance_window`, `def LoadSchedule()`, and `DEFAULT_TIMEOUT` for
+  a module-level setting. The project is adopting conventional PEP 8 names while preserving the constant's meaning.
+question: Which set of names best matches the stated roles?
+options:
+- id: a
+  text: '`MAINTENANCE_WINDOW`, `load_schedule`, and `DefaultTimeout`'
+- id: b
+  text: '`maintenance_window`, `LoadSchedule`, and `default_timeout`'
+- id: c
+  text: '`MaintenanceWindow`, `load_schedule`, and `DEFAULT_TIMEOUT`'
+- id: d
+  text: '`Maintenance_Window`, `loadSchedule`, and `default_timeout`'
+answer:
+- c
+explanation:
+  correct: PEP 8 uses CapWords for class names, lowercase with underscores for functions, and uppercase with underscores
+    for constants.
+  wrong:
+    a: The class is written like a constant, while the constant is written like a class.
+    b: The class and function forms are reversed, and the constant is written like a variable.
+    d: The class spelling is not conventional CapWords, and the function uses camelCase.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Class names should normally use the CapWords convention
+  - Function names should be lowercase, with words separated by underscores
+  - Constants are usually defined on a module level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: vault-q-0066
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team wants dynamic database credentials, but its client cannot renew credentials or recover
+  after expiry. The database role can also be maintained as a controlled static account.
+question: What is the sound deployment decision?
+options:
+- id: a
+  text: Improve client lease handling first, or use a controlled static credential the client can operate.
+- id: b
+  text: Deploy dynamic issuance unchanged because generated credentials remove client lifecycle work.
+- id: c
+  text: Grant the generated database user administrator rights so it survives expiry.
+- id: d
+  text: Wrap each issued credential so its lease becomes permanent.
+answer:
+- a
+explanation:
+  correct: Credential generation is viable when the workload can manage the lease. A static design may fit a client
+    that cannot.
+  wrong:
+    b: Dynamic issuance still requires the client to handle expiry and renewal behavior.
+    c: Broader database privileges do not repair lease handling and increase impact.
+    d: Wrapping protects response delivery. It does not change a credential's lease duration.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: Database Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+  - Set the TTL and max TTL expiry times.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

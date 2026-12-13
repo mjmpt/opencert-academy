@@ -1,0 +1,26 @@
+id: awsscs-q-0036
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma sub-rede de banco de dados em uma aplicação de três camadas deve aceitar conexões de listener somente
+  de instâncias da aplicação. A camada da aplicação tem um grupo de segurança dedicado, e cargas de trabalho não
+  relacionadas compartilham a VPC.
+question: Qual regra de entrada limita melhor o acesso ao banco de dados à camada pretendida?
+options:
+- id: a
+  text: Permitir a porta do banco de dados a partir de todo o CIDR da VPC
+- id: b
+  text: Permitir a porta do banco de dados a partir do gateway da internet
+- id: c
+  text: Permitir todas as portas TCP a partir da sub-rede do balanceador de carga
+- id: d
+  text: Permitir a porta do banco de dados a partir do grupo de segurança da aplicação
+explanation:
+  correct: Referenciar o grupo da camada da aplicação expressa a relação pretendida entre as cargas de trabalho
+    e evita conceder a mesma porta do banco de dados a recursos não relacionados da VPC.
+  wrong:
+    a: Um CIDR de toda a VPC inclui cargas de trabalho fora da camada da aplicação aprovada, ampliando assim o limite
+      de confiança.
+    b: Um gateway da internet é um componente de roteamento, não a identidade dos chamadores da aplicação, e isso
+      exporia o limite do banco de dados a origens públicas.
+    c: A sub-rede do balanceador de carga é a camada voltada para os clientes e não deve receber permissão direta
+      para o banco de dados em todas as portas TCP.

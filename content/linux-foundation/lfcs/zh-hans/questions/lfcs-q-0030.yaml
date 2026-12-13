@@ -1,0 +1,20 @@
+id: lfcs-q-0030
+exam: lfcs
+lang: zh-hans
+scenario: 管理员确认 systemd-timesyncd 是当前活动的时间服务。他们需要一份易于阅读的报告，了解该服务当前的同步状态。
+question: 哪个命令可以提供所需的状态视图？
+options:
+- id: a
+  text: chronyc sources -v
+- id: b
+  text: 运行 timedatectl set-ntp false。
+- id: c
+  text: 运行 ip route get 192.0.2.10。
+- id: d
+  text: 运行 timedatectl timesync-status。
+explanation:
+  correct: timedatectl timesync-status 会显示 systemd-timesyncd 的当前状态，适用于提供易于阅读的视图。
+  wrong:
+    a: chronyc sources 会报告 chronyd 对等节点，不是由 systemd-timesyncd 管理的时钟所使用的状态接口。
+    b: 禁用网络时间同步会更改服务配置，而不会显示所需的状态。
+    c: 路由查询会测试本地数据包路由，不会报告时间同步情况。

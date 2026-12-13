@@ -1,0 +1,26 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma função de aplicação pode chamar GetSecretValue para um segredo criptografado com uma chave KMS gerenciada
+  pelo cliente, mas a recuperação retorna um erro de acesso negado. A política do segredo permite o acesso à função,
+  e a chave está habilitada.
+question: Qual é a próxima etapa de investigação mais apropriada?
+options:
+- id: a
+  text: Substituir o segredo por um parâmetro String para que o KMS não esteja envolvido.
+- id: b
+  text: Verificar as autorizações KMS aplicáveis à função e a política da chave para o caminho de descriptografia
+    necessário.
+- id: c
+  text: Adicionar secretsmanager:PutSecretValue à função da aplicação.
+- id: d
+  text: Desabilitar o CloudTrail na conta e tentar a solicitação novamente.
+explanation:
+  correct: O Secrets Manager depende do KMS para descriptografar a chave de dados. A autorização da chave gerenciada
+    pelo cliente precisa permitir o uso do serviço relevante pelo chamador.
+  wrong:
+    a: Um parâmetro String contém configuração em texto simples e exporia a credencial, em vez de corrigir a cadeia
+      de autorização.
+    c: PutSecretValue permite alterar o material do segredo, mas não descriptografar o valor existente com o KMS.
+    d: O CloudTrail é útil para diagnosticar solicitações. Desabilitá-lo não concede acesso ao KMS nem resolve a
+      negação.

@@ -1,0 +1,44 @@
+id: cnpa-q-0030
+exam: cnpa
+objective_ids:
+- cnpa-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team configures SPIRE to issue an identity to the reporting workload only when runtime properties
+  match its registration.
+question: What role do the registration selectors serve in this process?
+options:
+- id: a
+  text: They choose the pod's network route to the destination service
+- id: b
+  text: They grant every process in the namespace the same identity
+- id: c
+  text: They decide which log backend stores the workload's output
+- id: d
+  text: They define workload properties used to verify identity before issuance
+answer:
+- d
+explanation:
+  correct: A registration entry maps a SPIFFE ID to selectors describing properties a workload must possess for
+    that identity.
+  wrong:
+    a: Selectors in workload registration are identity conditions, not network routing rules.
+    b: A selector should constrain the intended workload; namespace membership alone may be too broad.
+    c: Log storage is unrelated to the identity issuance decision.
+sources:
+- url: https://spiffe.io/docs/latest/spire-about/spire-concepts/
+  title: SPIRE Concepts
+  checked: '2026-12-13'
+  expect:
+  - set of properties known as selectors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

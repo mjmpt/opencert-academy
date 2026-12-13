@@ -1,0 +1,23 @@
+id: dbde-q-0055
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um varejista recebe arquivos de inventário em horários imprevisíveis em um volume do Unity Catalog. A
+  atualização deve começar depois que a atividade de entrega se estabilizar.
+question: Qual configuração de acionador corresponde melhor a esse requisito?
+options:
+- id: a
+  text: Use a chegada de arquivos e configure uma espera após a última alteração
+- id: b
+  text: Use uma agenda frequente e aceite execuções vazias
+- id: c
+  text: Use um acionador de atualização de tabela na tabela de saída final
+- id: d
+  text: Use um acionador contínuo e consulte o volume periodicamente
+explanation:
+  correct: A chegada de arquivos monitora uma localização governada, e a espera após a última alteração pode permitir
+    que um lote de arquivos se estabilize antes de o job começar.
+  wrong:
+    b: Uma agenda não reflete chegadas irregulares e pode iniciar execuções desnecessárias.
+    c: A tabela de saída é downstream do trabalho e não sinaliza a chegada no caminho de entrada.
+    d: O modo contínuo continua executando após a conclusão e não é o sinal apropriado de que os arquivos estão
+      prontos.

@@ -1,0 +1,21 @@
+id: ghf-q-0050
+exam: github-foundations
+lang: es
+scenario: Un equipo quiere que las pruebas unitarias se ejecuten automáticamente cada vez que una solicitud de incorporación
+  de cambios tenga como rama de destino su rama main.
+question: ¿Qué componente del flujo de trabajo especifica la actividad del repositorio que inicia la ejecución?
+options:
+- id: a
+  text: Ejecutor
+- id: b
+  text: Artefacto
+- id: c
+  text: Paso
+- id: d
+  text: Evento activador
+explanation:
+  correct: Un evento activador define la actividad que hace que se ejecute el flujo de trabajo.
+  wrong:
+    a: Un ejecutor proporciona el entorno de ejecución después de que se inicia una ejecución.
+    b: Un artefacto es el resultado de un flujo de trabajo, no el evento que lo inicia.
+    c: Un paso realiza trabajo dentro de un trabajo.

@@ -1,0 +1,26 @@
+id: ghactions-q-0087
+exam: github-actions
+lang: pt-br
+scenario: Uma organização registra um executor sem especificar um grupo. Um workflow em um repositório recém-adicionado
+  aguarda um executor, e o executor está visível no grupo padrão da organização.
+question: Qual investigação é a melhor para verificar se a política do grupo explica a espera na fila?
+options:
+- id: a
+  text: Adicione uma entrada `workflow_dispatch` que contenha o sistema operacional do executor.
+- id: b
+  text: Exclua o grupo de executores e registre o mesmo executor com um novo nome.
+- id: c
+  text: Compare os rótulos solicitados pelo job e a política de acesso ao repositório com os rótulos e o grupo do
+    executor.
+- id: d
+  text: 'Altere a permissão do token do workflow para `contents: write`.'
+explanation:
+  correct: O grupo restringe o acesso aos repositórios e os rótulos restringem a correspondência de executores.
+    Verificar ambos pode distinguir uma negação por política de uma incompatibilidade de direcionamento.
+  wrong:
+    a: Uma entrada manual altera os parâmetros do workflow. Ela não altera o registro, os rótulos nem o acesso ao
+      grupo do executor.
+    b: Para remover um grupo com executores registrados, é preciso primeiro movê-los ou removê-los, e um novo nome,
+      por si só, não diagnostica a incompatibilidade de acesso ao repositório ou de rótulos.
+    d: As permissões do token regem o acesso à API para operações do workflow, não a elegibilidade para agendar
+      um job em um executor.

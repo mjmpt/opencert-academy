@@ -1,0 +1,47 @@
+id: vaultadv-q-0065
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a rebuild, an operator generates a fresh activation token for a performance secondary and calls
+  update-primary. The secondary comes online, but a residency filter previously configured for the old activation
+  workflow is no longer present in the change record.
+question: What should the operator verify before sending workload traffic to this secondary?
+options:
+- id: a
+  text: Restore the old filter by placing the former human-readable region label in the API URL.
+- id: b
+  text: Wait for asynchronous replication to copy the old filter from the primary automatically.
+- id: c
+  text: Replace the performance secondary with a DR secondary because DR inherits its filter.
+- id: d
+  text: Recreate the path filter using the secondary ID reported by its current replication status.
+answer:
+- d
+explanation:
+  correct: HashiCorp documents that after generating a new activation token and updating the primary, the path filter
+    must be recreated using the secondary ID.
+  wrong:
+    a: The target is the cluster's `secondary_id`, not an arbitrary label, and the newly activated cluster must
+      be identified from status.
+    b: The filter is a primary-side configuration applied per secondary; the documented workflow requires recreating
+      it.
+    c: DR replication has a different purpose and does not inherit a performance secondary path filter as a replacement.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/replication/replication-performance
+  title: Performance replication API (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - path filters will need to be re-created
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

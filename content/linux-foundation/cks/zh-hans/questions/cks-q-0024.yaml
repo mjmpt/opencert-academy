@@ -1,0 +1,20 @@
+id: cks-q-0024
+exam: cks
+lang: zh-hans
+scenario: 运维人员正在验证一项针对工程师的拟议访问权限缩减。该工程师应能读取 staging 中的 Deployment，但不得在其中删除 Pod。
+question: 哪种验证方式能针对这两项要求提供最直接的授权证据？
+options:
+- id: a
+  text: 检查用户的 kubeconfig 上下文，并确认其中指定了 staging。
+- id: b
+  text: 提交一个 Deployment，并依靠准入机制拒绝不安全的更改。
+- id: c
+  text: 查看 ClusterRole 名称，并根据名称推断其权限。
+- id: d
+  text: 查询 `kubectl auth can-i`，检查在 staging 中读取 Deployment 和删除 Pod 的权限。
+explanation:
+  correct: '`kubectl auth can-i` 会查询指定身份是否可以执行每项操作，因此检查获准和被拒绝的动词可以验证预期的授权边界。'
+  wrong:
+    a: 上下文用于选择连接详情和默认命名空间；它不能证明授权允许哪些操作。
+    b: 准入机制不是直接检查调用方是否有权执行每项请求操作的机制。
+    c: 角色名称只是描述性标签；规则和绑定范围决定实际访问权限。

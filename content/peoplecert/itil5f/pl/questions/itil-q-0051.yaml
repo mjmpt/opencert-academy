@@ -1,0 +1,16 @@
+id: itil-q-0051
+exam: itil5f
+lang: pl
+scenario: "Narzędzie monitorujące zgłasza zapełniający się dysk na jednym serwerze. Godzinę później użytkownicy nie mogą się zalogować, więc powstaje zgłoszenie. Trzeci element łączy awarię logowania z wadliwą aktualizacją z poprzedniego tygodnia."
+question: "Która sekwencja prawidłowo nazywa te trzy elementy?"
+options:
+  - { id: a, text: "Problem, incident, event" }
+  - { id: b, text: "Change, release, test" }
+  - { id: c, text: "Event, incident, problem" }
+  - { id: d, text: "Incident, event, known error" }
+explanation:
+  correct: "Sygnał o dysku jest zdarzeniem. Brak możliwości logowania przez użytkowników to incydent. Wadliwa aktualizacja będąca przyczyną źródłową to badany problem."
+  wrong:
+    a: "Z perspektywy użytkownika sekwencja zaczyna się od zaobserwowanego sygnału, następnie pojawia się wpływ, a potem badana jest przyczyna."
+    b: "Nie opisano żadnych działań związanych ze zmianą ani wydaniem."
+    d: "Znany błąd jest rejestrowany po analizie problemu. Opisana sytuacja nie osiągnęła jeszcze tego etapu."

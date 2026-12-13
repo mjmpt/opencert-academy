@@ -1,0 +1,43 @@
+id: dbde-q-0051
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A job processes a list of independent store identifiers with the same notebook logic. Each iteration receives
+  one identifier and writes to a store-specific partition.
+question: Which task design avoids maintaining a separate copy of the notebook task for each store?
+options:
+- id: a
+  text: Configure an If/else task with a fixed comparison
+- id: b
+  text: Use a For each task with a parameterized nested task
+- id: c
+  text: Enable retries on the notebook and pass no parameters
+- id: d
+  text: Create a serial dependency chain of duplicate notebook tasks
+answer:
+- b
+explanation:
+  correct: A For each task runs a nested task repeatedly and passes different parameters to its iterations.
+  wrong:
+    a: If/else selects a path based on a condition and does not iterate across a collection.
+    c: Retries respond to task failures; they do not supply distinct store identifiers.
+    d: Duplicated tasks increase configuration maintenance and do not provide the intended parameterized iteration.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - For each tasks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

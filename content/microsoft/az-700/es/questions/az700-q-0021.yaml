@@ -1,0 +1,32 @@
+id: az700-q-0021
+exam: az-700
+lang: es
+scenario: Un nuevo centro regional necesita una puerta de enlace VPN con redundancia
+  de zona. La planificación de capacidad requiere aproximadamente 4 Gbps de rendimiento
+  VPN agregado entre sus conexiones. El equipo compara las SKU actuales de Azure VPN
+  Gateway para una nueva implementación.
+question: ¿Qué SKU es la más adecuada para evaluar primero en función de la carga
+  de trabajo y la disponibilidad regional?
+options:
+- id: a
+  text: VpnGw1AZ, porque la redundancia de zona elimina el límite de rendimiento
+- id: b
+  text: VpnGw2AZ, porque su referencia de 1.25 Gbps es suficientemente cercana al
+    objetivo de 4 Gbps
+- id: c
+  text: Basic, porque escala automáticamente el rendimiento a medida que se agregan
+    túneles
+- id: d
+  text: VpnGw4AZ, porque su referencia publicada de rendimiento agregado es de 5 Gbps
+explanation:
+  correct: VpnGw4AZ es la opción con redundancia de zona que figura con una referencia
+    de rendimiento agregado de 5 Gbps, por lo que es la candidata adecuada para validar
+    un requisito de 4 Gbps. Las referencias no son garantías, y el equipo debe probar
+    su perfil de tráfico real.
+  wrong:
+    a: VpnGw1AZ tiene una referencia de rendimiento agregado de 650 Mbps; la redundancia
+      de zona no elimina los límites de capacidad de la SKU.
+    b: VpnGw2AZ tiene una referencia de rendimiento agregado de 1.25 Gbps, inferior
+      al objetivo indicado.
+    c: Basic no es una SKU que escale automáticamente y no satisface el requisito
+      de capacidad indicado.

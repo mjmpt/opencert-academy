@@ -1,0 +1,44 @@
+id: pcet-q-0027
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release report covers a payment file importer. One external-service test could not run because the sandbox
+  endpoint was unavailable, while all local parser tests completed successfully. The report will be used to decide
+  whether to proceed.
+question: How should the report represent the unavailable external-service test?
+options:
+- id: a
+  text: Mark it blocked or skipped, explain the limitation, and state the remaining risk.
+- id: b
+  text: Remove it from the report so the completed checks remain easy to read.
+- id: c
+  text: Count it as passed because the local parser tests were successful.
+- id: d
+  text: Replace its result with the outcome of the last successful production run.
+answer:
+- a
+explanation:
+  correct: Reporting the blocked scope and its risk keeps the release evidence accurate and useful for a decision.
+  wrong:
+    b: Omitting planned scope can mislead readers about what the team evaluated.
+    c: Parser checks do not establish the behavior of an unavailable external integration.
+    d: A prior production result is not evidence that the current test executed on this build.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - A test runner is a component which orchestrates the execution of tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

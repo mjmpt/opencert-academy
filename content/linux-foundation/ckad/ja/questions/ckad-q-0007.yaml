@@ -1,0 +1,20 @@
+id: ckad-q-0007
+exam: ckad
+lang: ja
+scenario: レガシーアプリケーションはファイルにレコードを書き込み、補助プロセスがそれを継続的に転送する必要があります。補助プロセスは各アプリケーションレプリカに追随する必要があります。
+question: 最も適切な設計はどれですか？
+options:
+- id: a
+  text: ファイルを 1 日に 1 回ポーリングする独立した CronJob
+- id: b
+  text: ファイルを永久に tail する init コンテナ
+- id: c
+  text: 明示的に共有ボリュームを設定した sidecar コンテナ
+- id: d
+  text: Pod を変更せず、すべてのノードにマウントする DaemonSet
+explanation:
+  correct: sidecar は同じ Pod 内でアプリケーションと並行して実行され、宣言された共有ボリュームを読み取れます。
+  wrong:
+    b: 従来型の init コンテナは、アプリケーションの起動前に完了する必要があります。
+    d: ノード上の DaemonSet が Pod のファイルを自動的に参照することはありません。
+    a: 毎日の CronJob は継続的な処理ではありません。

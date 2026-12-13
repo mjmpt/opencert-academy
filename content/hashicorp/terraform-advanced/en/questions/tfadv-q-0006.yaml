@@ -1,0 +1,44 @@
+id: tfadv-q-0006
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CI job should create a review request when a plan contains changes, report a clean result when there
+  are none, and still fail when Terraform cannot plan because provider authentication is invalid.
+question: Which option lets the job distinguish those three outcomes through Terraform's exit status?
+options:
+- id: a
+  text: Use -json and treat every nonempty output stream as a successful plan with changes.
+- id: b
+  text: Use -target with each resource and treat any successful process launch as a change.
+- id: c
+  text: Use -refresh=false and infer changes from whether the terminal output contains a plus sign.
+- id: d
+  text: Use -detailed-exitcode and explicitly handle the no-change, change-present, and error statuses.
+answer:
+- d
+explanation:
+  correct: Detailed exit codes separate a successful plan with no changes, one with changes, and a planning error.
+    The caller must handle each result distinctly.
+  wrong:
+    a: JSON output is structured data, but nonempty output alone does not distinguish success from planning errors.
+    b: Targeting changes plan scope and does not provide the requested status distinction.
+    c: Disabling refresh can miss drift, and scraping formatted output is not the documented status interface.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-13'
+  expect:
+  - -detailed-exitcode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: kcn-q-0016
+exam: kcna
+lang: zh-hans
+scenario: 一个 Pod 处于 Pending 状态。某个节点上存在所需标签，但该节点没有足够的可请求内存。
+question: 值班操作员首先应检查什么？
+options:
+- id: a
+  text: 移除集群中的所有亲和性和污点
+- id: b
+  text: 将容器镜像拉取策略改为 Always
+- id: c
+  text: 检查 Pod 事件、节点标签，以及请求的内存与可分配内存
+- id: d
+  text: 不作审查便为每个节点污点添加容忍度
+explanation:
+  correct: 事件和容量证据可以验证此场景涉及的两项约束。
+  wrong:
+    a: 移除所有防护措施不是诊断，还可能导致不安全的节点放置。
+    b: 拉取镜像发生在分配节点之后，无法解决内存是否足够的问题。
+    d: 宽泛的容忍度不会增加内存容量，还可能让 Pod 被放置到不合适的节点上。

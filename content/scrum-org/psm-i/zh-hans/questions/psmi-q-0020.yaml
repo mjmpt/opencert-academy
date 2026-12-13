@@ -1,0 +1,20 @@
+id: psmi-q-0020
+exam: psm-i
+lang: zh-hans
+scenario: 三位部门主管想用每项待办事项排序都进行投票的方式取代 Product Owner。
+question: 哪种做法符合 Scrum？
+options:
+- id: a
+  text: Scrum Master 投决定票
+- id: b
+  text: 由一位 Product Owner 继续负责，并考虑利益相关者的意见
+- id: c
+  text: Developers 根据产能排列整个 Product Backlog 的顺序
+- id: d
+  text: 由主管投票，然后 Developers 执行结果
+explanation:
+  correct: 一位 Product Owner 仍对 Product Backlog 管理负责，并可以在排序时考虑利益相关者的意见。
+  wrong:
+    a: Scrum Master 不会接管 Product Backlog 排序，也不会裁决利益相关者的投票。
+    c: Developers 选择 Sprint 工作，但不会接管整个 Product Backlog 的排序。
+    d: 部门主管之间的投票不能取代 Product Owner 对待办事项排序所负的责任。

@@ -1,0 +1,43 @@
+id: redis-q-0021
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A redis-py service adds the same ticket ID to a group Set each time an idempotent assignment event is
+  retried.
+question: What is the resulting membership behavior?
+options:
+- id: a
+  text: Each retry adds another copy and increases the Set cardinality
+- id: b
+  text: The member is moved to the end of the Set in insertion order
+- id: c
+  text: Redis rejects the command because a Set cannot accept an existing member
+- id: d
+  text: The member remains unique and a duplicate addition does not create another copy
+answer:
+- d
+explanation:
+  correct: Set members are unique, so adding an existing member does not create a duplicate entry.
+  wrong:
+    a: Duplicate values are not stored as separate Set members.
+    b: Sets do not promise insertion order, so there is no end position to which the member moves.
+    c: Adding a member already present is permitted; it is not an error condition.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/sets/
+  title: Redis Sets
+  checked: '2026-12-13'
+  expect:
+  - A Redis Set is an unordered collection of unique strings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

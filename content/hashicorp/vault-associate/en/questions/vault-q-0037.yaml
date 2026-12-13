@@ -1,0 +1,45 @@
+id: vault-q-0037
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new Vault cluster has been initialized, and the security team is establishing scoped operator authentication.
+question: How should the initial root token be handled?
+options:
+- id: a
+  text: Bootstrap required controls, then revoke it when scoped access is established.
+- id: b
+  text: Keep it active to bypass future policy reviews.
+- id: c
+  text: Use it as the shared credential for routine operator shifts.
+- id: d
+  text: Install it in each application so policy setup remains simple.
+answer:
+- a
+explanation:
+  correct: Use the initial root token to bootstrap required controls, establish scoped administration, then revoke
+    the initial token.
+  wrong:
+    b: Keeping root active to bypass review defeats scoped administration and is not a sound operating model.
+    c: A shared root credential gives routine shifts unrestricted access and weakens accountability.
+    d: Applications should use workload authentication and scoped policies, not the initial root credential.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - service tokens
+  - batch tokens
+  - time-to-live
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

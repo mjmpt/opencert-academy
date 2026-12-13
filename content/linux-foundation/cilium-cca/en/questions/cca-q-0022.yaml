@@ -1,0 +1,49 @@
+id: cca-q-0022
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform group will own a shared listener while each application team proposes routing rules for its
+  own service. The cluster uses Cilium and the team wants an API with resources designed around those different
+  roles.
+question: Which API model best matches this ownership requirement?
+options:
+- id: a
+  text: Gateway API, with the platform managing a Gateway and teams attaching HTTPRoutes.
+- id: b
+  text: One shared Ingress object edited by every application team.
+- id: c
+  text: A separate ClusterIP Service for each team with no routing resource.
+- id: d
+  text: A CiliumNetworkPolicy per team that defines the shared listener.
+answer:
+- a
+explanation:
+  correct: Gateway API uses related resources for controller selection, Gateway listener configuration, and application
+    routing. This supports a role-oriented division of responsibility.
+  wrong:
+    b: A shared Ingress can work for routing, but having every team edit one object does not fit the requested separation
+      of listener and route ownership.
+    c: ClusterIP services expose backends inside the cluster and do not provide the shared HTTP listener or route
+      attachment model.
+    d: CiliumNetworkPolicy governs network access. It does not configure a shared Gateway listener or attach HTTP
+      routes.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  title: Gateway API Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - designed to be role-oriented, portable, expressive, and extensible
+  - GatewayClass
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

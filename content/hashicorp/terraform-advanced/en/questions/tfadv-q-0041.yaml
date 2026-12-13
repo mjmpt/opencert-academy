@@ -1,0 +1,45 @@
+id: tfadv-q-0041
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A healthcare team's production plan is approved for commit 8ab41c2, then a later pipeline job checks out
+  commit 8c0e773 and runs a new plan before applying.
+question: What should the deployment controller require before it proceeds?
+options:
+- id: a
+  text: Generate a plan for the approved revision and obtain review for that exact proposal.
+- id: b
+  text: Apply the new plan automatically because Terraform refreshed remote objects.
+- id: c
+  text: Replace the approval with a successful terraform validate result.
+- id: d
+  text: Keep the approval because both plans used the same workspace name.
+answer:
+- a
+explanation:
+  correct: Approval must refer to the configuration and plan being applied. A different commit can produce different
+    actions, so the new proposal needs review.
+  wrong:
+    b: Refreshing remote objects improves planning context but does not authorize the newly calculated actions.
+    c: Validation checks configuration structure and cannot substitute for reviewing proposed infrastructure changes.
+    d: A workspace identifies state context, but it does not make plans from different revisions equivalent.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+  title: Running Terraform in automation
+  checked: '2026-12-13'
+  expect:
+  - Have a human operator review that plan
+  - terraform apply -input=false tfplan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

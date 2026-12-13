@@ -1,0 +1,20 @@
+id: ckad-q-0036
+exam: ckad
+lang: zh-hans
+scenario: 团队需要调查昨天发生的一次崩溃，但 Pod 此后已被删除，其所在节点也已轮换。
+question: 关于 `kubectl logs`，可靠的结论是什么？
+options:
+- id: a
+  text: It can retrieve every restart from the Deployment ReplicaSet history.
+- id: b
+  text: The ordinary Pod log endpoint may no longer be available; durable history requires centralized logging.
+- id: c
+  text: The event list always contains the complete stdout and stderr stream.
+- id: d
+  text: '`--previous` downloads the deleted Pod output from the control plane.'
+explanation:
+  correct: 节点本地的容器日志检索在 Pod 或节点被移除后不具备持久性；集中式日志记录可提供保留能力。
+  wrong:
+    a: ReplicaSet 历史记录工作负载版本，不记录所有容器输出。
+    c: 事件是生命周期摘要，不会存储完整的应用程序日志流。
+    d: '`--previous` 指现存 Pod 中仍可访问的上一个容器实例，不提供已删除 Pod 的历史记录。'

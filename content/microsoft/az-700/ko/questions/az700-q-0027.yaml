@@ -1,0 +1,20 @@
+id: az700-q-0027
+exam: az-700
+lang: ko
+scenario: 네트워크 아키텍트가 ExpressRoute Direct와 Premium을 비교하고 있습니다. 요구 사항은 지원되는 피어링 사이트에서 전용 포트로 연결하는 것입니다.
+question: 이 요구 사항에 해당하는 옵션은 무엇입니까?
+options:
+- id: a
+  text: Premium 회로 계층
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct는 전용 포트 연결 모델입니다. Premium은 지리적 연결 범위를 확장하는 회로 계층입니다.
+  wrong:
+    a: Premium은 연결 범위와 관련 기능을 변경합니다. 전용 물리 연결 방식을 지정하지는 않습니다.
+    c: FastPath는 적격 gateway 트래픽 경로를 위한 기능입니다.
+    d: Global Reach는 ExpressRoute 회로를 통해 고객 사이트를 연결합니다.

@@ -1,0 +1,20 @@
+id: cks-q-0020
+exam: cks
+lang: zh-hans
+scenario: dispatch 命名空间中的控制器必须读取 maintenance 命名空间中的 Job 对象，并更新自身的状态对象。团队已创建专用 ServiceAccount 和用于更新状态的命名空间级 Role。
+question: 团队应在哪里绑定 Role，以授予控制器读取 maintenance 中 Job 的权限？
+options:
+- id: a
+  text: 在 dispatch 中创建一个引用该 Role 的 ClusterRoleBinding。
+- id: b
+  text: 在 maintenance 中创建一个 RoleBinding，并将 dispatch 中的 ServiceAccount 设为其主体。
+- id: c
+  text: 将读取 Job 的动词添加到 dispatch 中的 ServiceAccount 对象。
+- id: d
+  text: 在控制器 Pod 上将 automountServiceAccountToken 设置为 false。
+explanation:
+  correct: RoleBinding 应位于授予命名空间级 Job 访问权限的命名空间中，其主体可以标识另一个命名空间中的 ServiceAccount。
+  wrong:
+    a: 对于此命名空间级访问，ClusterRoleBinding 的范围不够有限，而且它引用的是 ClusterRole，而不是 Role。
+    c: ServiceAccount 对象不包含 RBAC 规则；绑定负责将主体关联到角色。
+    d: 禁用凭据挂载会使控制器无法出示其 Kubernetes 身份，而且不会授予授权。

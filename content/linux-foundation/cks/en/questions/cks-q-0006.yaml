@@ -1,0 +1,46 @@
+id: cks-q-0006
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A kubeadm team fixes a control-plane manifest during an incident. The same setting is later lost during
+  a planned cluster upgrade because the manifest was generated from stored configuration.
+question: What change best prevents the setting from disappearing during future maintenance?
+options:
+- id: a
+  text: Add the value to a workload ConfigMap so the control-plane component reads it automatically.
+- id: b
+  text: Increase the file permissions on the generated manifest so kubeadm cannot replace it.
+- id: c
+  text: Store a copy of the generated manifest in a ticket and restore it after every upgrade.
+- id: d
+  text: Update the durable kubeadm configuration and retained patch files, then validate them in an upgrade rehearsal.
+answer:
+- d
+explanation:
+  correct: Kubernetes documents the stored ClusterConfiguration as the main control-plane configuration source and
+    supports patches for static Pod manifest customization. Keeping that source and patches available makes the
+    change part of the maintenance process.
+  wrong:
+    a: A workload ConfigMap does not configure a control-plane static Pod unless that component is explicitly designed
+      to consume it.
+    b: File permissions do not make a generated manifest a durable source and can interfere with kubeadm operations.
+    c: A ticket copy does not update the configuration used to generate manifests and invites manual recovery errors.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/kubeadm/kubeadm-reconfigure/
+  title: Reconfiguring a kubeadm cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - main source of control plane configuration is the ClusterConfiguration object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

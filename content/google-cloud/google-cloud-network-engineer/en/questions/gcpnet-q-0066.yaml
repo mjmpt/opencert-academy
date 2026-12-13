@@ -1,0 +1,51 @@
+id: gcpnet-q-0066
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization wants to block outbound connections to unapproved website URLs from selected workloads.
+  Its current VPC firewall rule allows TCP port 443 to the internet.
+question: What change addresses the application-layer requirement?
+options:
+- id: a
+  text: Keep the port rule and add a more specific TCP 443 allow for each VM.
+- id: b
+  text: Enable Cloud NAT logging so it rejects unapproved URLs.
+- id: c
+  text: Use a supported Cloud NGFW Layer 7 inspection path with policy rules for the required web destinations.
+- id: d
+  text: Create a hierarchical firewall `goto_next` rule and assume it inspects TLS hostnames.
+answer:
+- c
+explanation:
+  correct: Port-based firewall rules control network flows. A supported Layer 7 inspection capability is needed
+    for application attributes such as URLs, with compatibility confirmed for the traffic path.
+  wrong:
+    a: A TCP 443 allow still does not evaluate the requested URL or hostname.
+    b: NAT logging reports translation events or errors; it does not enforce URL policy.
+    d: '`goto_next` delegates evaluation and does not itself perform Layer 7 inspection.'
+sources:
+- url: https://cloud.google.com/firewall/docs/about-firewalls
+  title: Cloud NGFW overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - stateful inspection
+  - Layer 7 application control
+- url: https://cloud.google.com/firewall/docs/firewall-policies
+  title: Hierarchical firewall policies (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Lower-level rules cannot override
+  - goto_next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

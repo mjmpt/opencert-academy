@@ -1,0 +1,20 @@
+id: ckad-q-0049
+exam: ckad
+lang: ja
+scenario: チームは、スケジューリング時にコンテナーが CPU の 4 分の 1 を要求するようにしたいと考えています。この要求を表す量はどれですか？
+question: requests.cpu に設定する値はどれですか？
+options:
+- id: a
+  text: 0.25Mi
+- id: b
+  text: 250Gi
+- id: c
+  text: 250m
+- id: d
+  text: '25'
+explanation:
+  correct: Kubernetes の CPU 値 250m は 250 ミリコア、つまり CPU の 4 分の 1 を表します。
+  wrong:
+    a: Mi はメモリ量の接尾辞であり、CPU の割合ではありません。
+    d: 単位のない 25 は 250 ミリコアではなく、25 個の CPU を意味します。
+    b: Gi はメモリ量の接尾辞であり、要求されている CPU 量よりはるかに大きな値です。

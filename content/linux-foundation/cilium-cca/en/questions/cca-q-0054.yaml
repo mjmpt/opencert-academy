@@ -1,0 +1,46 @@
+id: cca-q-0054
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service owner needs separate Service properties in each cluster and granular control over shared backends.
+question: Which option is the most direct fit?
+options:
+- id: a
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: b
+  text: Global Services use Cilium Service annotations and can support different local Service properties and granular
+    backend sharing.
+- id: c
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+- id: d
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+answer:
+- b
+explanation:
+  correct: Cilium Global Services use Service annotations and support distinct local Service properties with control
+    over which backends are shared.
+  wrong:
+    a: A shared API server does not directly provide per-cluster Service properties or granular sharing of backends.
+    c: A mandatory application proxy does not provide Cilium Global Services or backend-sharing controls.
+    d: Public load balancers and external DNS expose services externally but do not directly control shared Cilium
+      backends.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/load-balancing/
+  title: Load-balancing & Service Discovery, Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - ServiceExport and ServiceImport resources
+  - Cluster Mesh
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

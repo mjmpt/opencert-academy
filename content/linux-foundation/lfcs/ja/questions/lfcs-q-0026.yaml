@@ -1,0 +1,20 @@
+id: lfcs-q-0026
+exam: lfcs
+lang: ja
+scenario: サーバーは再起動後も固定のIPv4アドレスを使用する必要があります。NetworkManagerは現在アドレスを自動取得しており、変更後もアクティブな接続プロファイルによる管理を維持する必要があります。
+question: 永続的な静的IPv4アドレス設定を選択するプロファイル構成はどれですか？
+options:
+- id: a
+  text: ipv4.methodをmanualに設定し、必要なアドレスとプレフィックスを指定する。
+- id: b
+  text: ipv4.methodをautoに設定し、ip addressで一時的なアドレスを追加する。
+- id: c
+  text: ipv4.methodをsharedに設定し、ローカルDHCPサービスを利用する。
+- id: d
+  text: ipv4.methodをdisabledに設定し、デフォルトルートを追加する。
+explanation:
+  correct: NetworkManagerのmanualモードは静的IPv4設定用であり、プロファイルにアドレスとプレフィックスを指定する必要があります。
+  wrong:
+    b: プロファイルは引き続き自動設定を要求し、ip addressコマンドだけでは実行時のみの変更となります。
+    c: sharedモードはホスト上のクライアントに接続性を提供するものであり、このサーバーに固定アドレスを割り当てる通常のモードではありません。
+    d: IPv4を無効にすると、ルートエントリーにかかわらず、要求されたアドレスファミリーは設定されません。

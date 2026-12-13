@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator enabled DNSSEC on a public zone.
+question: Which additional check is needed to validate public resolution?
+options:
+- id: a
+  text: Add a private zone binding to every VPC
+- id: b
+  text: Confirm only that the zone appears in the console
+- id: c
+  text: Confirm the parent delegation and DS chain with a validating resolver
+- id: d
+  text: Disable recursive caching at all clients
+answer:
+- c
+explanation:
+  correct: Public DNSSEC validation depends on a valid chain through parent delegation.
+  wrong:
+    a: Private bindings do not affect public DNSSEC delegation.
+    b: Console state alone does not establish a valid trust chain.
+    d: Client caching is not the DNSSEC chain validation step.
+sources:
+- url: https://cloud.google.com/dns/docs/zones
+  title: Create, modify, and delete zones (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Each managed zone that you create is associated with a Google Cloud project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0039

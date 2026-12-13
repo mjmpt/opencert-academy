@@ -1,0 +1,20 @@
+id: psmi-q-0017
+exam: psm-i
+lang: zh-hans
+scenario: 一家交通机构的 Product Owner 将待办事项草拟工作委派给一名分析师。
+question: 谁仍对 Product Backlog 的有效管理负责？
+options:
+- id: a
+  text: 选择 Sprint 工作的 Developers
+- id: b
+  text: 草拟大多数待办事项的分析师
+- id: c
+  text: 主持细化工作的 Scrum Master
+- id: d
+  text: 委派这项工作的 Product Owner
+explanation:
+  correct: 即使草拟工作已被委派，Product Owner 仍对 Product Backlog 的有效管理负责。
+  wrong:
+    a: Developers 选择 Sprint 的工作，而不是管理 Product Backlog。
+    b: 草拟待办事项不会转移 Product Backlog 管理的责任。
+    c: Scrum Master 支持 Scrum，也可以主持细化工作，但不对 Product Backlog 管理负责。

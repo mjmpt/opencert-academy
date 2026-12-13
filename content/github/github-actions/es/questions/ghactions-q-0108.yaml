@@ -1,0 +1,28 @@
+id: ghactions-q-0108
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo de publicación debe crear una publicación en un segundo repositorio, pero la política de la
+  organización impide que `GITHUB_TOKEN` del repositorio actual acceda a ese repositorio. La tarea está aprobada para una
+  automatización de alcance limitado.
+question: ¿Qué siguiente paso aborda mejor el límite de acceso y mantiene el alcance de las credenciales sujeto a revisión?
+options:
+- id: a
+  text: Cambie cada trabajo del flujo de trabajo a `write-all` y vuelva a intentar la solicitud de publicación.
+- id: b
+  text: Incluya el PAT clásico de una persona mantenedora en el YAML del flujo de trabajo para que esté disponible en cada
+    ejecución.
+- id: c
+  text: Desactive la restricción de la organización y use el token actual sin cambiar el flujo de trabajo.
+- id: d
+  text: Use un token de instalación de una aplicación de GitHub aprobado o un PAT de alcance limitado, almacenado como secreto
+    y limitado al acceso requerido al repositorio.
+explanation:
+  correct: GitHub documenta un token de instalación de una aplicación de GitHub o un PAT como alternativas cuando el token
+    integrado carece de los permisos necesarios. Limite el alcance de la credencial al acceso necesario, almacénela como secreto
+    y gestione su ciclo de vida.
+  wrong:
+    a: '`write-all` cambia los permisos del contexto del token actual y no resuelve un límite impuesto por la política de
+      la organización para acceder a otro repositorio.'
+    b: No debe incluir un PAT en el código fuente del flujo de trabajo. El token amplio de una persona mantenedora también
+      corre el riesgo de exponer autoridad de usuario no relacionada.
+    c: Eludir el control no es un diseño de credenciales y elimina el límite de acceso previsto por la organización.

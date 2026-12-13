@@ -1,0 +1,45 @@
+id: awsdop-q-0030
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company wants a governed catalog of approved infrastructure products that internal teams can provision,
+  with controlled access to portfolios.
+question: Which AWS service best matches the consumer-facing governance requirement?
+options:
+- id: a
+  text: AWS Service Catalog
+- id: b
+  text: Amazon CloudWatch Logs
+- id: c
+  text: Systems Manager Run Command
+- id: d
+  text: AWS CloudTrail Lake
+answer:
+- a
+explanation:
+  correct: Service Catalog provides governed products for internal consumers, including portfolio access controls
+    and approved product versions.
+  wrong:
+    b: CloudWatch Logs collects and stores logs; it does not govern provisioning approved products.
+    c: Run Command executes commands on managed nodes and is not an infrastructure product catalog.
+    d: CloudTrail Lake supports audit event analysis, not controlled infrastructure provisioning.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - AWS Service Catalog
+  - reusable IaC templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

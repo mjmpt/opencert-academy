@@ -1,0 +1,20 @@
+id: kcn-q-0005
+exam: kcna
+lang: zh-hans
+scenario: 某个 Pod 一直处于 Pending 状态，且尚未分配节点。事件报告称，没有节点同时满足所请求的 CPU 和亲和性约束。操作员应首先调查什么？
+question: 哪些层面和证据与这个未调度的 Pod 相符？
+options:
+- id: a
+  text: 容器返回的 readiness probe 响应。
+- id: b
+  text: 应用进程的容器日志。
+- id: c
+  text: Service 端口与 targetPort 的映射。
+- id: d
+  text: scheduler 的放置要求和符合条件的节点容量。
+explanation:
+  correct: 尚未分配节点且事件指向调度问题，这表明应检查资源请求和放置约束。请将 requests 和亲和性与符合条件的节点容量进行比较。
+  wrong:
+    a: 容器尚未运行时，其 readiness 检查无法报告应用健康状况。
+    b: 应用尚未在任何节点上启动，因此其进程日志无法解释此次放置失败。
+    c: Service 端口会在工作负载运行并被选中后影响流量。

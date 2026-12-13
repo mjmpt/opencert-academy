@@ -1,0 +1,20 @@
+id: lfcs-q-0064
+exam: lfcs
+lang: zh-hans
+scenario: 某台工作站必须仅在用户打开目录时才挂载 /srv/docs。已有一个匹配的 .mount 单元定义该远程文件系统。
+question: 管理员应启动哪个单元，才能使访问操作触发挂载？
+options:
+- id: a
+  text: 启动 local-fs.target，它会创建匹配的网络挂载单元。
+- id: b
+  text: 启动 srv-docs.mount，它会等待路径被访问。
+- id: c
+  text: 启动 remote-fs.target，它会监视各个路径。
+- id: d
+  text: 启动 srv-docs.automount，它会监视挂载路径。
+explanation:
+  correct: automount 单元会监视该路径，并在路径被访问时激活匹配的 mount 单元。
+  wrong:
+    a: local-fs.target 涉及本地文件系统排序，不会为此网络路径创建触发器。
+    b: 启动 mount 单元会直接激活文件系统，而不是安装按需触发器。
+    c: remote-fs.target 用于远程文件系统排序，不是针对特定路径的 automount 监视器。

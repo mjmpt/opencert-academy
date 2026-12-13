@@ -1,0 +1,20 @@
+id: cks-q-0040
+exam: cks
+lang: ja
+scenario: プラットフォームチームは、古いPodがhostPathボリュームを使用している名前空間を移行しています。所有者が違反を修正する間、次のリリースをブロックせずにRestrictedポリシーへの違反を特定したいと考えています。
+question: この評価に最も適したPod Security Admissionの設定はどれですか？
+options:
+- id: a
+  text: 既存の強制レベルを維持したまま、RestrictedでWarnとAuditを設定する。
+- id: b
+  text: Restrictedを直ちにEnforceに設定し、ロールアウト中に拒否されたPodだけを確認する。
+- id: c
+  text: 名前空間を適用除外し、クラスターの状態から定期レポートを実行する。
+- id: d
+  text: 名前空間をPrivilegedに設定し、BaselineでAuditを有効にする。
+explanation:
+  correct: Warnは要求元に違反を報告し、Auditは要求を許可したまま注釈に記録するため、Restrictedの強制前に所有者が互換性対応を特定できます。
+  wrong:
+    b: 直ちに強制するとPodの作成がブロックされる可能性があり、ブロックしない移行期間を設けられません。
+    c: 適用除外するとAdmissionの動作がスキップされ、このモードでチームが必要とする証拠が得られません。
+    d: Privilegedによる強制ではRestrictedの評価として有用な結果が得られず、Baselineの監査は目標とするポリシーより制限が緩やかです。

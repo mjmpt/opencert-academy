@@ -1,0 +1,45 @@
+id: lfcs-q-0038
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public connection arrives at `wan0` for TCP 8443. The application listens on a separate server at `10.24.8.40:8443`,
+  and the Linux gateway routes between the uplink and LAN.
+question: Which NAT action should change the packet destination to the LAN server before the route decision?
+options:
+- id: a
+  text: Apply `masquerade` in postrouting so the gateway selects the server as the destination.
+- id: b
+  text: Apply `redirect` in prerouting so the packet reaches the gateway's local application.
+- id: c
+  text: Add a filter `accept` rule in the input chain for TCP destination port 8443.
+- id: d
+  text: Apply `dnat` in a NAT prerouting chain to `10.24.8.40:8443`.
+answer:
+- d
+explanation:
+  correct: DNAT changes the destination before route selection, directing the connection to the separately hosted
+    LAN service.
+  wrong:
+    a: Masquerade changes a source address on egress, not the incoming packet destination.
+    b: Redirect sends a packet to a local service on the gateway, while this application runs on another host.
+    c: The input chain handles traffic delivered to the gateway itself and an accept verdict does not translate
+      a destination.
+sources:
+- url: https://www.netfilter.org/projects/nftables/manpage.html
+  title: nftables manual page (Netfilter Project)
+  checked: '2026-12-13'
+  expect:
+  - dnat and redirect statements are only valid in the prerouting and output chains
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

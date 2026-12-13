@@ -1,0 +1,20 @@
+id: pmp-q-0148
+exam: pmp
+lang: pl
+scenario: Mierniki wskazują stan zielony, choć dostarczone przyrosty nie przechodzą odbioru użytkowników. Proces raportowania statusu mierzy wyłącznie ukończenie działań.
+question: Która korekta odpowiada ocenie statusu projektu?
+options:
+- id: a
+  text: Mierzyć i analizować wyniki względem celów oraz zaktualizować mierniki tak, aby obejmowały dowody akceptacji i wartości
+- id: b
+  text: Raportować bardziej optymistyczny stan działań, używając czytelniejszego formatowania
+- id: c
+  text: Usunąć odbiór użytkowników z mierników
+- id: d
+  text: Eskalować optymistyczny status do sponsora
+explanation:
+  correct: Ocena statusu wymaga mierników powiązanych z celami i rzeczywistymi postępami. Zielony status działań przy nieudanym odbiorze oznacza celowo wadliwy pomiar.
+  wrong:
+    b: Formatowanie nie naprawia wiarygodności pomiaru.
+    c: Usunięcie dowodów odbioru utrwala ślepotę organizacji.
+    d: Eskalowanie fałszywie optymistycznego statusu przenosi wprowadzanie w błąd wyżej.

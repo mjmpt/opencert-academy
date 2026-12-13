@@ -1,0 +1,20 @@
+id: ica-q-0004
+exam: istio-ica
+lang: zh-hans
+scenario: Istio base Helm release 已部署并验证。变更单接下来要求安装控制平面，并让 Helm 等待资源就绪。
+question: 哪条命令可以执行下一步安装？
+options:
+- id: a
+  text: istioctl install --set profile=minimal
+- id: b
+  text: helm install istio-base istio/base -n istio-system --wait
+- id: c
+  text: helm template istiod istio/istiod -n istio-system --wait
+- id: d
+  text: helm install istiod istio/istiod -n istio-system --wait
+explanation:
+  correct: 在 base release 之后，将 discovery chart 安装为 istiod release。wait 选项会让 Helm 等待资源就绪。
+  wrong:
+    a: 此命令会调用独立的 istioctl 生命周期管理流程，可能与 Helm 对相同资源的所有权冲突。
+    b: 此命令会重复安装 base chart，而不是安装后续所需的控制平面。
+    c: Helm template 会离线渲染清单，不会安装 release；wait 也不适用于所要求的安装工作流。

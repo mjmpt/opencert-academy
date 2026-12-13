@@ -1,0 +1,43 @@
+id: pcet-q-0051
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An on-call engineer sees an unhandled exception in a local reproduction and needs to inspect the active
+  traceback context. Production data is not connected to the reproduction.
+question: Which action is appropriate for interactive post-mortem inspection?
+options:
+- id: a
+  text: Rerun the same input with unittest assertion methods added to the application.
+- id: b
+  text: Start pdb after the exception and inspect the selected frame and locals.
+- id: c
+  text: Replace the traceback with a print statement and assume the first line is the cause.
+- id: d
+  text: Use a breakpoint in a different process because it shares the exception state.
+answer:
+- b
+explanation:
+  correct: pdb supports post-mortem debugging so the engineer can inspect the traceback frame interactively.
+  wrong:
+    a: Test assertions belong in tests and do not provide post-mortem access to an application frame.
+    c: A print statement may add evidence, but it does not establish cause or provide frame inspection.
+    d: A separate process does not share the failed process memory or active exception state.
+sources:
+- url: https://docs.python.org/3/library/pdb.html
+  title: pdb, The Python Debugger (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - single stepping at the source line level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

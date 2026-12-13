@@ -1,0 +1,46 @@
+id: cnpe-q-0015
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A GitOps-managed application is failing after a new image rollout. The Kubernetes Deployment has a prior
+  known-good ReplicaSet, but the release source still declares the failing image. An operator runs a live rollback
+  command and the old Pods return briefly.
+question: What should the platform team do to make the recovery durable?
+options:
+- id: a
+  text: Revert or update the watched configuration source, then verify reconciliation and service health.
+- id: b
+  text: Disable all Deployment controllers so they cannot change the live object again.
+- id: c
+  text: Delete the prior ReplicaSet and wait for Git to infer the intended image.
+- id: d
+  text: Change only the image pull policy so the current tag selects the previous image.
+answer:
+- a
+explanation:
+  correct: The declared Git state must reflect the recovery, or reconciliation can restore the failing template.
+    The team should verify both rollout and service behavior.
+  wrong:
+    b: Disabling controllers removes normal reconciliation and does not correct the source of truth.
+    c: Deleting the prior ReplicaSet removes a recovery option and Git does not infer a desired image from that
+      deletion.
+    d: Pull policy controls image retrieval behavior, not which image content a mutable tag identifies.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/ci_automation/
+  title: Automation from CI Pipelines (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - CI Pipelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

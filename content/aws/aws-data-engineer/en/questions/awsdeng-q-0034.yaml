@@ -1,0 +1,45 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0034
+objective_ids:
+- awsdeng-store-3
+difficulty_target: medium
+scenario: A shipping platform must find a parcel by carrier tracking reference. Its base table is keyed by customer
+  ID and parcel ID, and the tracking lookup is an operational requirement.
+question: Which design should the team evaluate for this alternate lookup?
+options:
+- id: a
+  text: Add a global secondary index with an appropriate tracking-reference key and review its distribution and
+    projected attributes.
+- id: b
+  text: Replace the customer partition key with tracking reference without evaluating existing reads.
+- id: c
+  text: Run a table scan and filter tracking reference for every lookup.
+- id: d
+  text: Add tracking reference as a non-key attribute and expect Query to find it efficiently.
+answer:
+- a
+explanation:
+  correct: A GSI can expose a different key schema for an additional query pattern; its traffic distribution and
+    projection should be reviewed.
+  wrong:
+    b: Replacing the primary key can disrupt existing customer-oriented access patterns and needs a broader redesign.
+    c: A scan is broad and is not the appropriate routine lookup path when a key index can serve it.
+    d: A non-key attribute alone does not provide a key-based Query access path.
+sources:
+- url: https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/data-modeling.html
+  title: Data modeling for DynamoDB tables
+  checked: '2026-12-13'
+  expect:
+  - A global secondary index (GSI) can have a different partition key

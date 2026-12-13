@@ -1,0 +1,49 @@
+id: prom-q-0036
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-selecting-data
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator wants to find metric series whose `cluster` label is absent or empty, and also considers a
+  broad selector with only a regex matcher.
+question: Which statement correctly describes these selector behaviors?
+options:
+- id: a
+  text: '`cluster=""` matches only an explicit empty label, while `{job=~".*"}` is valid because it names a label.'
+- id: b
+  text: '`cluster=~".+"` selects absent labels, while a matcher-only selector is always valid.'
+- id: c
+  text: '`cluster!=""` selects absent labels, while `{job=~".+"}` is invalid because it requires a value.'
+- id: d
+  text: '`cluster=""` matches absent or empty labels, while `{job=~".*"}` alone is invalid because its matcher can
+    match empty.'
+answer:
+- d
+explanation:
+  correct: Empty label values match series where the label is not set, and a metricless selector requires at least
+    one matcher that cannot match the empty string.
+  wrong:
+    a: Empty matching includes absent labels, and merely naming a label does not make the all-values regex non-empty.
+    b: The `.+` matcher requires one or more characters, so it does not select absent labels; matcher-only selectors
+      are not always valid.
+    c: The negative empty matcher excludes absent and empty labels, while `.+` requires a non-empty value and is
+      valid.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Label matchers that match empty label values also select all time series that do not have the specific label
+    set at all
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

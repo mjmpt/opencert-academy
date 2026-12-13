@@ -1,0 +1,48 @@
+id: psmi-q-0054
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team’s Sprint Backlog shows work assigned at Sprint Planning, but a new test reveals that two tasks
+  should be paired.
+question: Who decides how to reorganize that work?
+options:
+- id: a
+  text: The Product Owner, because the Product Owner orders the Product Backlog.
+- id: b
+  text: The Scrum Master, because the Scrum Master facilitates the events.
+- id: c
+  text: The Developers, as they adapt their plan toward the Sprint Goal.
+- id: d
+  text: The department manager, because the manager owns staff allocation.
+answer:
+- c
+explanation:
+  correct: Developers own the Sprint Backlog and adapt their plan as they learn how best to meet the Sprint Goal.
+  wrong:
+    a: The Product Owner orders the Product Backlog, not the Developers’ Sprint work plan.
+    b: Facilitating Scrum events does not give the Scrum Master authority to assign or reorganize Developers’ work.
+    d: The Developers are self-managing; the department manager does not decide how they organize Sprint work.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

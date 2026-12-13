@@ -1,0 +1,20 @@
+id: ckad-q-0026
+exam: ckad
+lang: zh-hans
+scenario: 某 Deployment 清单使用较旧的 Ingress API，其后端架构与受支持的版本不同。
+question: 迁移必须包含什么？
+options:
+- id: a
+  text: 只更新 apiVersion，保留所有旧字段不变
+- id: b
+  text: 更改 Ingress 名称以避开旧 API 组
+- id: c
+  text: 禁用准入控制，使旧架构能够通过
+- id: d
+  text: 更改 apiVersion 并将字段转换为替代版本的架构，然后针对目标 API 服务器进行验证
+explanation:
+  correct: API 迁移可能需要更改字段结构；应针对目标服务器验证更新后的对象。
+  wrong:
+    a: 较新的架构可能会拒绝旧字段名称或嵌套结构。
+    b: 对象名称不会决定 API 版本。
+    c: 禁用准入控制无法恢复 API 架构，还会削弱控制措施。

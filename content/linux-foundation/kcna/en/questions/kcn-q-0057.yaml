@@ -1,0 +1,45 @@
+id: kcn-q-0057
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The `inventory-api` Service resolves and has ready endpoints. Its `port` is 8080 and `targetPort` is 9090,
+  while the application listens on 8080.
+question: What correction addresses the mismatch?
+options:
+- id: a
+  text: Convert the Service to ClusterIP
+- id: b
+  text: Change the Service selector to match the namespace name
+- id: c
+  text: Set the Service targetPort to the actual backend listener port
+- id: d
+  text: Add more ready replicas without changing port mapping
+answer:
+- c
+explanation:
+  correct: The Service forwards traffic to targetPort on backend Pods. It must match the port where the application
+    listens, unless the Pod uses a named port that resolves to that listener.
+  wrong:
+    a: Changing exposure type does not correct backend port mapping.
+    b: The endpoints are already selected and ready, so this is not a selector mismatch.
+    d: Additional replicas keep the same incorrect targetPort.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Kubernetes documentation
+  expect:
+  - targetPort
+  - selector
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

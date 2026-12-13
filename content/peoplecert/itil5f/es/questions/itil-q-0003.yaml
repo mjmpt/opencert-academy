@@ -1,0 +1,20 @@
+id: itil-q-0003
+exam: itil5f
+lang: es
+scenario: Una plantilla de ticket pide al analista que indique el término para aquello que un servicio permite hacer al consumidor, en contraposición a la fiabilidad con la que lo hace.
+question: 'Escriba el término para aquello que el servicio permite hacer al consumidor: ____'
+options:
+- id: a
+  text: Output
+- id: b
+  text: Sponsor
+- id: c
+  text: Warranty
+- id: d
+  text: Utility
+explanation:
+  correct: La utilidad describe la adecuación vinculada a lo que permite hacer el servicio y a las restricciones que elimina.
+  wrong:
+    a: Output es un entregable tangible o intangible producido. La pregunta se refiere a la cualidad que permite hacer algo.
+    b: Un patrocinador es un rol que autoriza la inversión. No es una cualidad del servicio.
+    c: La garantía describe la seguridad del rendimiento, no aquello que se permite hacer.

@@ -1,0 +1,44 @@
+id: awsdop-q-0069
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A responder runs a Logs Insights query for a known failure but gets no matches.
+question: What should be verified before concluding no such events occurred?
+options:
+- id: a
+  text: That the query was saved to a dashboard
+- id: b
+  text: That the selected log groups, time range, field names, ingestion, and permissions are correct
+- id: c
+  text: That an anomaly detection alarm has entered ALARM state
+- id: d
+  text: That the metric stream includes every namespace
+answer:
+- b
+explanation:
+  correct: An empty result can reflect the wrong groups or interval, schema mismatch, missing ingestion, or access
+    limits. Dashboard saving, alarm state, and metric stream namespace selection do not validate the log query input.
+  wrong:
+    a: Saving a query changes how it is accessed later, but does not validate its groups, interval, fields, ingestion,
+      or permissions.
+    c: An alarm state does not establish whether the query selected the correct log data.
+    d: Metric stream namespace selection is unrelated to query inputs or log delivery.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - search them for specific error codes or patterns
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

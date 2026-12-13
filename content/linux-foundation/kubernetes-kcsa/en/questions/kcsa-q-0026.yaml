@@ -1,0 +1,43 @@
+id: kcsa-q-0026
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer is reviewing a scheduler incident. Several nodes pass the Pod's required constraints,
+  but one receives a higher rank because the active scoring behavior favors its placement characteristics.
+question: Which scheduler stage ranks the candidates that passed feasibility checks?
+options:
+- id: a
+  text: Kubelet reconciliation, which selects a node for an unbound Pod.
+- id: b
+  text: Binding, which writes the selected placement to the API server.
+- id: c
+  text: Scoring, which evaluates the remaining feasible nodes.
+- id: d
+  text: Admission, which validates the Pod after it has started.
+answer:
+- c
+explanation:
+  correct: Scoring ranks the nodes that survive filtering. The scheduler later binds the Pod to the chosen node.
+  wrong:
+    a: The kubelet runs assigned Pods and does not choose a node for an unbound Pod.
+    b: Binding records the decision after a node has been selected; it is not the ranking stage.
+    d: Admission control evaluates API requests and is not the scheduler's candidate ranking stage.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-13'
+  expect:
+  - In the scoring step, the scheduler ranks the remaining nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

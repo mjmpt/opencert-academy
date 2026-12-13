@@ -1,0 +1,20 @@
+id: ckad-q-0017
+exam: ckad
+lang: ja
+scenario: Deployment のイメージ更新後、新しい Pod が readiness に失敗しています。以前の ReplicaSet はスケールダウンされていますが、記録は残っています。
+question: 以前のテンプレートが正常と確認できている場合、適切な復旧操作は何ですか？
+options:
+- id: a
+  text: Delete the Deployment and recreate it with the same failing image.
+- id: b
+  text: Delete the failed Pods so the new ReplicaSet starts fresh copies.
+- id: c
+  text: Inspect rollout history, undo to the prior revision, then verify status and image.
+- id: d
+  text: Patch the Service selector to point at the old ReplicaSet name.
+explanation:
+  correct: rollout undo は Deployment を以前のテンプレート リビジョンに戻します。結果のロールアウトとイメージを検証してください。
+  wrong:
+    a: 同じイメージで再作成すると障害が繰り返され、コントローラーの継続性も失われます。
+    b: ReplicaSet は同じ問題のあるテンプレートから Pod を再作成します。
+    d: Service は Pod のラベルを選択します。リビジョンのロールバック手段として ReplicaSet 名を選択するものではありません。

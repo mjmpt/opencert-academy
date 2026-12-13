@@ -1,0 +1,28 @@
+id: ghactions-q-0077
+exam: github-actions
+lang: es
+scenario: El propietario de un repositorio concedió acceso de la organización a un flujo de trabajo reutilizable
+  privado. Aun así, se bloquea a su llamador porque la organización solo permite componentes de propiedad local,
+  y el flujo de trabajo compartido está alojado en otra organización.
+question: ¿Qué administrador debería cambiar la política efectiva para que el llamador pueda usar este flujo de
+  trabajo?
+options:
+- id: a
+  text: El responsable de la política de la organización debería revisar y permitir el flujo de trabajo reutilizable
+    externo específico.
+- id: b
+  text: El autor de la acción debería publicar en Marketplace una acción compuesta no relacionada.
+- id: c
+  text: El propietario del repositorio llamado debería hacer público el repositorio de inmediato.
+- id: d
+  text: El propietario del repositorio llamador debería aumentar el tiempo de espera del trabajo.
+explanation:
+  correct: La política de la organización determina qué acciones y flujos de trabajo reutilizables externos pueden
+    ejecutarse. Una actualización de la política limitada y revisada aborda esta restricción.
+  wrong:
+    b: Publicar otra acción no autoriza el flujo de trabajo reutilizable existente ni cambia la política de la organización
+      del llamador.
+    c: Hacer público el repositorio ampliaría la visibilidad y aun así no superaría una política que permite solo
+      componentes locales.
+    d: La configuración del tiempo de espera no puede cambiar la política de autorización de la organización que
+      bloquea el componente antes de que un trabajo pueda usarlo.

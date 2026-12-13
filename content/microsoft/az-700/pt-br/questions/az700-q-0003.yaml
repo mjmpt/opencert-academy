@@ -1,0 +1,24 @@
+id: az700-q-0003
+exam: az-700
+lang: pt-br
+scenario: Um parceiro aceita conexões de entrada somente de um conjunto documentado de endereços públicos da empresa.
+  O serviço do Azure usará seis recursos de IP público Standard estáticos em uma região.
+question: Qual design atende melhor ao requisito de um intervalo contíguo conhecido?
+options:
+- id: a
+  text: Criar seis endereços IP públicos Basic dinâmicos em regiões separadas
+- id: b
+  text: Atribuir IPs privados de uma sub-rede de aplicativo delegada
+- id: c
+  text: Criar um IP público e reutilizá-lo em todos os seis pontos de extremidade
+- id: d
+  text: Criar um Prefixo de IP Público Standard dimensionado para os endereços necessários e alocar IPs estáticos
+    a partir dele
+explanation:
+  correct: Um Prefixo de IP Público reserva um intervalo contíguo a partir do qual podem ser criados recursos de
+    IP público Standard estáticos, sujeito à compatibilidade dos recursos e da região.
+  wrong:
+    a: Endereços Basic dinâmicos não oferecem o design solicitado de alocação atual de prefixo Standard estático.
+    b: Endereços de sub-rede privados não são endereços públicos de lista de permissões roteáveis pela Internet.
+    c: Um endereço não pode atender como seis recursos de IP público independentes, a menos que a arquitetura do
+      serviço ofereça suporte específico a um frontend compartilhado, o que não foi informado.

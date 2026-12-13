@@ -1,0 +1,42 @@
+id: gdp-q-0059
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator uploads a lifecycle JSON file containing one new transition rule. Existing cleanup rules disappear.
+question: What best explains this result?
+options:
+- id: a
+  text: The file application replaced the bucket’s complete lifecycle configuration.
+- id: b
+  text: Lifecycle files only add rules, so an IAM policy must have hidden them.
+- id: c
+  text: Cloud Storage removes rules that have not yet triggered.
+- id: d
+  text: The bucket default class overwrote lifecycle actions.
+answer:
+- a
+explanation:
+  correct: Applying a configuration file replaces existing lifecycle rules unless they are included in the file.
+  wrong:
+    b: This is not append-only behavior.
+    c: Inactive rules are not removed simply because they have not triggered.
+    d: Bucket default class does not replace lifecycle configuration.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/managing-lifecycles
+  title: Manage object lifecycles
+  checked: '2026-12-13'
+  expect:
+  - Applying a configuration file replaces any existing lifecycle rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

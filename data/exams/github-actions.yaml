@@ -1,0 +1,90 @@
+# Verified against GitHub's published certification outline and program FAQ on 2026-12-12.
+exams:
+  - id: github-actions
+    vendor: GitHub
+    name: "GitHub Actions Certification"
+    code: GH-200
+    version: "Current GitHub Learn exam outline, checked 2026-12-12"
+    target_for_content: true
+    version_notes: "GitHub publishes a current outline but no numbered version or effective date on the official certification page."
+    exam_languages: [en, pt-br, es, ko, ja]
+    language_notes: "GitHub Learn lists English, Portuguese, Spanish, Korean, and Japanese. Polish is not listed."
+    question_count: "60 scored multiple-choice questions plus approximately 10 to 15 pretest items; varies by exam"
+    question_types: [multiple choice]
+    duration_minutes: 100
+    passing_score: "700 (scaled score)"
+    aliases: ["GitHub Actions Certification", "GitHub Actions"]
+    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [pass], note: "The vendor specifies 60 scored questions plus approximately 10 to 15 pretest items. Practice uses 60 scored-style questions in 100 minutes. The 70% practice mark is an estimate. The official passing score is 700 on a scaled exam." }
+    price_usd: "99 (regional pricing may vary)"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-13
+    notes: "GitHub labels the exam intermediate. OCA groups intermediate courses at the associate level. Exam delivery is proctored through Pearson VUE, at a test center or online. Certificate validity is 24 months per the exam page. No formal prerequisites."
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/github-actions/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-200
+      - https://learn.github.com/certification/ACTIONS
+      - https://learn.github.com/certifications
+    domains:
+      - id: gha-author
+        name: Author and Manage Workflows
+        weight: "20-25%"
+        objectives:
+          - { id: gha-author-1, name: "Configure workflow triggers, events, scope, permissions, and webhook, scheduled, manual, or repository initiation." }
+          - { id: gha-author-2, name: "Define workflow_dispatch inputs and pass inputs or secrets to reusable workflows." }
+          - { id: gha-author-3, name: "Structure jobs and steps with conditional logic and dependencies." }
+          - { id: gha-author-4, name: "Use workflow commands and environment variables." }
+          - { id: gha-author-5, name: "Configure service containers, ports, health checks, and container options." }
+          - { id: gha-author-6, name: "Build and control matrix strategies, including include, exclude, fail-fast, and max-parallel." }
+          - { id: gha-author-7, name: "Use workflow contexts and metadata, and account for version pinning requirements." }
+          - { id: gha-author-8, name: "Evaluate expressions and distinguish parse-time from runtime evaluation while preventing secret exposure." }
+          - { id: gha-author-9, name: "Use GitHub Actions editor tooling, YAML schemas, completion, metadata hints, and validation." }
+          - { id: gha-author-10, name: "Configure caches and artifact management, including retention policies." }
+          - { id: gha-author-11, name: "Pass data between jobs and steps with artifacts, outputs, and environment files." }
+          - { id: gha-author-12, name: "Create Markdown job summaries and workflow status badges, and apply environment protections." }
+      - id: gha-consume
+        name: Consume and Troubleshoot Workflows
+        weight: "15-20%"
+        objectives:
+          - { id: gha-consume-1, name: "Infer workflow triggers and effects from configuration, logs, and run history." }
+          - { id: gha-consume-2, name: "Expand YAML anchors, aliases, and merged mappings when inspecting workflows." }
+          - { id: gha-consume-3, name: "Interpret matrix expansions, map jobs to axes, compare variant failures, and rerun selected jobs." }
+          - { id: gha-consume-4, name: "Find, diagnose, and manage workflow runs, logs, and artifacts in the UI or API." }
+          - { id: gha-consume-5, name: "Use organization-level, reusable, and starter workflow templates appropriately." }
+          - { id: gha-consume-6, name: "Distinguish starter workflows, reusable workflows, and composite actions by how they are created and invoked." }
+          - { id: gha-consume-7, name: "Distinguish disabling a workflow from deleting it." }
+      - id: gha-actions
+        name: Author and Maintain Actions
+        weight: "15-20%"
+        objectives:
+          - { id: gha-actions-1, name: "Identify and implement JavaScript, Docker, and composite action types." }
+          - { id: gha-actions-2, name: "Troubleshoot custom action execution and errors." }
+          - { id: gha-actions-3, name: "Specify action files, directory structure, and metadata." }
+          - { id: gha-actions-4, name: "Use workflow commands within actions." }
+          - { id: gha-actions-5, name: "Select public, private, or Marketplace distribution models and publish to Marketplace." }
+          - { id: gha-actions-6, name: "Apply action versioning and release strategies." }
+      - id: gha-enterprise
+        name: Manage GitHub Actions for the Enterprise
+        weight: "20-25%"
+        objectives:
+          - { id: gha-enterprise-1, name: "Manage reusable components and templates, access controls, and organization action policies." }
+          - { id: gha-enterprise-2, name: "Configure and monitor GitHub-hosted and self-hosted runners." }
+          - { id: gha-enterprise-3, name: "Apply runner IP allow lists and networking settings." }
+          - { id: gha-enterprise-4, name: "Manage runner groups and diagnose runner issues." }
+          - { id: gha-enterprise-5, name: "Identify hosted-runner software and install tools at runtime or through custom images." }
+          - { id: gha-enterprise-6, name: "Define and scope encrypted secrets and variables at organization, repository, and environment levels." }
+          - { id: gha-enterprise-7, name: "Use secrets and variables in workflows or actions and manage them through REST APIs." }
+      - id: gha-secure
+        name: Secure and Optimize Automation
+        weight: "10-15%"
+        objectives:
+          - { id: gha-secure-1, name: "Apply environment protections and approval gates." }
+          - { id: gha-secure-2, name: "Select trustworthy Marketplace actions." }
+          - { id: gha-secure-3, name: "Mitigate script injection with input validation, least privilege, safe shell quoting, and careful use of run scripts." }
+          - { id: gha-secure-4, name: "Explain GITHUB_TOKEN lifecycle and scope, configure granular permissions, and distinguish it from a PAT." }
+          - { id: gha-secure-5, name: "Use OIDC federation to avoid long-lived cloud credentials." }
+          - { id: gha-secure-6, name: "Pin third-party actions to full commit SHAs and assess floating references." }
+          - { id: gha-secure-7, name: "Enforce action allow or deny policies and review requirements for unverified actions." }
+          - { id: gha-secure-8, name: "Generate and verify artifact attestations and provenance in deployment checks." }
+          - { id: gha-secure-9, name: "Use caching and artifact retention to improve efficiency and apply retention policies through APIs." }
+          - { id: gha-secure-10, name: "Recommend workflow scaling and optimization approaches." }

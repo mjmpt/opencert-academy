@@ -1,0 +1,27 @@
+id: awsscs-q-0030
+exam: aws-security-specialty
+lang: es
+scenario: Una API de venta de entradas recibe un pico de búsquedas repetidas. Una regla basada en tasas de AWS WAF
+  contabilizaría a los clientes mediante un encabezado de dirección reenviada, pero la aplicación acepta directamente
+  ese encabezado desde Internet sin sobrescribirlo.
+question: ¿Qué debe hacer el ingeniero de seguridad antes de confiar en ese encabezado para la agregación de tasas?
+options:
+- id: a
+  text: Configurar la aplicación para que confíe en el encabezado solo cuando la solicitud use HTTPS
+- id: b
+  text: Aumentar el umbral hasta que los valores falsificados dejen de aparecer en los registros
+- id: c
+  text: Deshabilitar la regla y confiar en el almacenamiento en caché de CloudFront para todas las respuestas de
+    la API
+- id: d
+  text: Establecer una ruta de proxy de confianza que defina o valide el valor de identidad del cliente
+explanation:
+  correct: Un encabezado proporcionado por el cliente se puede falsificar; la agregación de tasas debe usar una
+    identidad establecida por una ruta de proxy de confianza.
+  wrong:
+    a: HTTPS protege el transporte hasta el endpoint, pero no demuestra que un proxy de confianza haya insertado
+      el encabezado.
+    b: Un umbral más alto no hace confiable una identidad controlada por un atacante y puede reducir la protección
+      útil.
+    c: Las respuestas dinámicas o personalizadas de la API pueden no ser adecuadas para el almacenamiento en caché,
+      y el almacenamiento en caché no sustituye los controles de solicitudes.

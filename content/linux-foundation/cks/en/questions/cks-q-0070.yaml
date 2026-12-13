@@ -1,0 +1,43 @@
+id: cks-q-0070
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service container restarted after an error, and the on-call engineer needs output from the immediately
+  preceding instance.
+question: Which kubectl command requests that prior container instance's logs?
+options:
+- id: a
+  text: kubectl logs service-abc -n app --previous
+- id: b
+  text: kubectl describe pod service-abc -n app
+- id: c
+  text: kubectl get events -n app --watch
+- id: d
+  text: kubectl get pod service-abc -n app -o wide
+answer:
+- a
+explanation:
+  correct: The previous flag asks kubectl logs for a preceding terminated container instance when one is available.
+  wrong:
+    b: Describe reports status and events but does not retrieve the container's prior output stream.
+    c: Events show object activity and are not the previous container log stream.
+    d: Wide output adds placement details but does not return application logs.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Logging Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kubectl logs --previous
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

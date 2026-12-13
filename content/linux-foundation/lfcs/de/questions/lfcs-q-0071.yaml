@@ -1,0 +1,27 @@
+id: lfcs-q-0071
+exam: lfcs
+lang: de
+scenario: Ein versioniertes Skript hat eine gewünschte Version im Index vorgemerkt und erhält anschließend versehentlich
+  eine nicht vorgemerkte Änderung. Eine andere versionierte Datei hat eine eigene, unabhängige nicht vorgemerkte
+  Änderung, die erhalten bleiben muss.
+question: Wie kann die Administration nur die spätere Änderung am Skript verwerfen und die vorgemerkte Version behalten?
+options:
+- id: a
+  text: Führen Sie git restore --staged für das Skript und anschließend git clean aus.
+- id: b
+  text: Führen Sie git restore --source=HEAD --staged --worktree für jeden geänderten Pfad aus.
+- id: c
+  text: Führen Sie git restore für den Skriptpfad aus und prüfen Sie anschließend den Diff und den Repository-Status.
+- id: d
+  text: Führen Sie git reset --hard HEAD aus und erstellen Sie anschließend die vorgemerkte Skriptänderung aus dem
+    Gedächtnis neu.
+explanation:
+  correct: Ohne die Option --staged verwendet restore den Index als Quelle für den Pfad im Arbeitsbaum und ersetzt
+    die spätere Änderung durch die vorgemerkte Version.
+  wrong:
+    a: Beim Entfernen der Vormerkung bleibt der Inhalt des Arbeitsbaums erhalten, während clean nicht versionierte
+      Pfade betrifft und hier nicht erforderlich ist.
+    b: Damit werden sowohl Index als auch Arbeitsbaum ausgehend von HEAD wiederhergestellt. Das würde die gewünschte
+      vorgemerkte Version entfernen und unabhängige Pfade betreffen.
+    d: Ein Hard Reset verwirft Änderungen im Index und versionierte Änderungen im Arbeitsbaum umfassend, einschließlich
+      der unabhängigen Änderung.

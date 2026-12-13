@@ -1,0 +1,44 @@
+id: redis-q-0027
+exam: redis-associate
+objective_ids:
+- redis-associate-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A support dashboard must repeatedly list open ticket IDs for one tenant, including tickets whose status
+  changes after creation.
+question: Which design gives the application a direct membership structure for this query?
+options:
+- id: a
+  text: Maintain a tenant-scoped Set of open ticket IDs as ticket status changes.
+- id: b
+  text: Put open into each permanent ticket key and never rename it.
+- id: c
+  text: Scan every key in the database on each dashboard request.
+- id: d
+  text: Store the display label and status together as the key name.
+answer:
+- a
+explanation:
+  correct: A Set explicitly models unordered membership. The ticket lifecycle must update membership consistently
+    when status changes.
+  wrong:
+    b: Status changes over time, so embedding it in a permanent identity makes the name stale.
+    c: A full keyspace scan on every request is not a durable membership model and adds avoidable work.
+    d: Display labels and status are mutable attributes, not stable record identity.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Compare data types (Redis)
+  checked: '2026-12-13'
+  expect:
+  - store a collection of unique strings
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

@@ -1,0 +1,24 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma trilha do CloudTrail informa um valor em `LatestCloudWatchLogsDeliveryError`, enquanto a entrega ao
+  S3 está atualizada.
+question: Qual correção o responsável pela resposta deve investigar?
+options:
+- id: a
+  text: Corrigir a política da função do CloudWatch Logs usada pela trilha.
+- id: b
+  text: Adicionar permissões do CloudWatch Logs à política do bucket do S3.
+- id: c
+  text: Habilitar uma Região de adesão opcional em todas as contas membro sem verificar a Região da trilha.
+- id: d
+  text: Alterar somente a política de chave de criptografia do bucket do S3.
+explanation:
+  correct: A AWS identifica o campo de erro de entrega do CloudWatch Logs e orienta os operadores a verificar a
+    política da função do CloudWatch Logs.
+  wrong:
+    b: As políticas de bucket do S3 regem o acesso ao S3 e não autorizam a entrega ao CloudWatch Logs.
+    c: A adesão à Região é relevante para a falta de atividade de contas membro, mas o erro relatado identifica
+      o caminho do destino do Logs.
+    d: Uma política de chave de criptografia do S3 não trata o erro separado de autorização da função do CloudWatch
+      Logs.

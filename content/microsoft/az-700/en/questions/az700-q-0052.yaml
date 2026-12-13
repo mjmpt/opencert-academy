@@ -1,0 +1,45 @@
+id: az700-q-0052
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer reports that TCP 8443 from a web VM to an API VM is denied.
+question: Which Network Watcher feature identifies the matching NSG rule for that specific flow?
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+answer:
+- c
+explanation:
+  correct: IP flow verify evaluates a specified flow and reports whether it is allowed or denied and which security
+    rule matched.
+  wrong:
+    a: Packet capture records packets and does not directly identify the matching NSG rule as the primary result.
+    b: Connection Monitor evaluates connectivity over time, but the requested output is the matching security rule
+      for a supplied flow.
+    d: Topology visualizes network resources and relationships rather than evaluating this flow tuple.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

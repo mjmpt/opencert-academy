@@ -1,0 +1,43 @@
+id: ghf-q-0089
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization owner changes the base repository permission from write to read. A member had write access
+  only because of that default and belongs to no team with a higher grant.
+question: What effect should the owner expect for that member?
+options:
+- id: a
+  text: The member keeps write access until the next invitation
+- id: b
+  text: The member becomes an outside collaborator automatically
+- id: c
+  text: The member becomes an organization owner
+- id: d
+  text: The new base permission affects this existing member
+answer:
+- d
+explanation:
+  correct: Changes to organization base permissions affect both new and existing members.
+  wrong:
+    a: The updated base is not limited to people invited after the change.
+    b: A base permission change does not convert an organization member into an outside collaborator.
+    c: Repository base permissions do not change the member's organization-level role.
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/setting-base-permissions-for-an-organization
+  title: Setting base permissions for an organization
+  checked: '2026-12-13'
+  expect:
+  - new and existing members
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

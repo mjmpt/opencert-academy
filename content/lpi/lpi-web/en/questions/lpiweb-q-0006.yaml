@@ -1,0 +1,43 @@
+id: lpiweb-q-0006
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An equipment rental site sends a browser request for current availability. The application reads permitted
+  records and returns JSON, which JavaScript uses to update one panel without navigating away.
+question: What role does the API play in this design?
+options:
+- id: a
+  text: It provides the database engine that executes the reservation query.
+- id: b
+  text: It stores the authoritative reservation records on the staff member's device.
+- id: c
+  text: It replaces the browser and renders the user interface on the server.
+- id: d
+  text: It defines the application interface used to request and return availability data.
+answer:
+- d
+explanation:
+  correct: The API is the interface through which the browser requests data from application code.
+  wrong:
+    a: The API may use a database, but the interface and database engine are separate roles.
+    b: Persistent shared reservations belong in server-side storage, not in the API itself or a staff device.
+    c: The browser remains the client and updates its panel using the returned response.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Introduction
+  title: Introduction to web APIs (MDN)
+  checked: '2026-12-13'
+  expect:
+  - fetch data from the server to update small sections of a webpage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

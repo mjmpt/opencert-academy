@@ -1,0 +1,45 @@
+id: ghf-q-0044
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A responder wants to triage GitHub updates from a phone while keeping the same notification state in the
+  web inbox. The account currently has email delivery enabled but on-GitHub notifications disabled.
+question: What setting change is needed for the GitHub and mobile inbox workflow described in the documentation?
+options:
+- id: a
+  text: Disable email delivery and turn off all repository subscriptions.
+- id: b
+  text: Create a project board and assign each notification to a team.
+- id: c
+  text: Enable notifications for both Email and On GitHub in notification settings.
+- id: d
+  text: Mark every message Done before opening the mobile application.
+answer:
+- c
+explanation:
+  correct: GitHub's configuration guidance says both Email and On GitHub notifications must be enabled to use the
+    GitHub and GitHub Mobile inboxes.
+  wrong:
+    a: Turning off email and subscriptions does not enable the synced web and mobile inbox workflow.
+    b: A project board manages work items and does not configure notification delivery.
+    d: Done is an inbox triage action, not a setting that enables delivery or synchronization.
+sources:
+- url: https://docs.github.com/en/subscriptions-and-notifications/get-started/configuring-notifications
+  title: Configuring notifications (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To use the notifications inbox on GitHub and GitHub Mobile, you must enable notifications for both Email and
+    On GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

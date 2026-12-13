@@ -1,0 +1,50 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application role can call GetSecretValue for a secret encrypted with a customer managed KMS key, but
+  retrieval returns an access denied error. The secret policy permits the role, and the key is enabled.
+question: Which investigation is the most appropriate next step?
+options:
+- id: a
+  text: Replace the secret with a String parameter so KMS is not involved.
+- id: b
+  text: Check the role's applicable KMS authorization and the key policy for the required decrypt path.
+- id: c
+  text: Add secretsmanager:PutSecretValue to the application role.
+- id: d
+  text: Disable CloudTrail for the account and retry the request.
+answer:
+- b
+explanation:
+  correct: Secrets Manager relies on KMS to decrypt the data key. Customer managed key authorization must permit
+    the relevant service use by the caller.
+  wrong:
+    a: A String parameter is plaintext configuration and would expose the credential instead of correcting the authorization
+      chain.
+    c: PutSecretValue permits changing secret material, not decrypting the existing value with KMS.
+    d: CloudTrail is useful for diagnosing requests. Disabling it neither grants KMS access nor resolves the denial.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: ghactions-q-0089
+exam: github-actions
+lang: es
+scenario: Un equipo necesita una versión exacta de Node.js para un trabajo de prueba, mientras que la imagen estándar
+  de Ubuntu hospedada ya contiene varias versiones de Node.
+question: ¿Qué enfoque especifica de forma más directa el entorno de ejecución requerido en el flujo de trabajo?
+options:
+- id: a
+  text: Suponga que la versión de Node preinstalada más reciente seguirá seleccionada después de cada actualización
+    de la imagen.
+- id: b
+  text: Cambie el permiso del token del flujo de trabajo para solicitar la versión deseada del entorno de ejecución.
+- id: c
+  text: Copie todo el inventario de software de la imagen del ejecutor en una variable del repositorio.
+- id: d
+  text: Use una acción de configuración con la versión requerida de Node y muéstrela en el registro del trabajo.
+explanation:
+  correct: Una acción de configuración puede seleccionar una versión de una herramienta y mostrar esa selección
+    en la configuración y los registros del flujo de trabajo.
+  wrong:
+    a: El software preinstalado se actualiza, y depender de un valor predeterminado implícito no deja clara la selección
+      del entorno de ejecución.
+    b: Los permisos del token controlan el acceso a la API de GitHub. No instalan ni seleccionan Node.js.
+    c: Una variable que contiene un inventario no configura la máquina virtual ni selecciona el entorno de ejecución
+      que usa el trabajo.

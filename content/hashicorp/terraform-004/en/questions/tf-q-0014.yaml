@@ -1,0 +1,50 @@
+id: tf-q-0014
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A resource argument changes and the plan shows replacement.
+question: Which component defines the resource schema and lifecycle behavior Terraform evaluates?
+options:
+- id: a
+  text: The root module’s directory name.
+- id: b
+  text: The input variable’s description string.
+- id: c
+  text: The lock file checksum for the selected provider package.
+- id: d
+  text: The provider implementing that resource type.
+answer:
+- d
+explanation:
+  correct: The provider implements resource schema and behavior, including which changes require replacement. The
+    other items do not define lifecycle semantics.
+  wrong:
+    a: A directory name does not implement resource schemas or define lifecycle behavior.
+    b: A variable description is documentation for an input and does not define resource arguments or lifecycle
+      rules.
+    c: The lock file checksum verifies the selected package. The provider implementation in that package defines
+      the schema and resource behavior.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - plugins called providers to interact with cloud providers
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

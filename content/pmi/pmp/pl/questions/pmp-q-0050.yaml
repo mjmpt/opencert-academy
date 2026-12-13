@@ -1,0 +1,16 @@
+id: pmp-q-0050
+exam: pmp
+lang: pl
+scenario: "Oczekiwania uzgodniono w styczniu. W czerwcu zachowania użytkowników wskazują, że oczekują już dostępu mobilnego, który pierwotna umowa wykluczała."
+question: "Który czynnik wspierający ma zastosowanie?"
+options:
+  - { id: a, text: "Uznać oczekiwanie dostępu mobilnego za rozszerzenie zakresu i je odrzucić" }
+  - { id: b, text: "Badać satysfakcję wyłącznie raz w roku" }
+  - { id: c, text: "Monitorować oczekiwania i reagować w razie potrzeby, ponownie uzgadniając je na podstawie dowodów zmiany zachowań" }
+  - { id: d, text: "Traktować styczniową umowę jako niezmienną prawdę" }
+explanation:
+  correct: "Oczekiwania ewoluują. Monitorowanie zachowań i reagowanie pozwala dopasować wyniki do aktualnych potrzeb klienta."
+  wrong:
+    a: "Odrzucenie bez rozmowy oznacza zmarnowanie sygnału z rynku."
+    b: "Coroczne ankiety wykrywają zmianę z rocznym opóźnieniem."
+    d: "Niezmienne umowy nie opisują usług, które się zmieniają."

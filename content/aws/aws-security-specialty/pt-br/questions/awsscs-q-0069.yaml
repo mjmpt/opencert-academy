@@ -1,0 +1,25 @@
+id: awsscs-q-0069
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança planeja uma SCP que bloqueia uma ação de API em toda a raiz da organização. A
+  ação pode ser usada por processos de implantação e recuperação de produção, e a alteração ainda não foi testada.
+question: O que o administrador deve fazer antes de anexar a política amplamente?
+options:
+- id: a
+  text: Anexá-la agora e removê-la depois se as equipes relatarem falhas.
+- id: b
+  text: Adicionar a SCP primeiro à conta de gerenciamento, pois as SCPs também se aplicam a ela.
+- id: c
+  text: Testar seu impacto em uma OU piloto ou em um conjunto limitado de contas e inspecionar o uso de serviços.
+- id: d
+  text: Substituir a organização pelo faturamento consolidado para testar a restrição da ação.
+explanation:
+  correct: A AWS recomenda testar cuidadosamente o impacto das SCPs antes de anexá-las à raiz, usando uma OU de
+    teste ou grupos menores e revisando o uso dos serviços para evitar a interrupção de operações necessárias.
+  wrong:
+    a: A anexação ampla pode interromper várias contas de uma só vez; aguardar que ocorram interrupções não é um
+      método controlado de validação.
+    b: As SCPs não afetam identidades na conta de gerenciamento, portanto, essa aplicação não validaria o impacto
+      nas contas membro.
+    d: O faturamento consolidado, por si só, não oferece os recursos de política da organização necessários para
+      esse controle por SCP.

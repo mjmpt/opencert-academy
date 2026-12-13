@@ -1,0 +1,42 @@
+id: tf-q-0110
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer wants pull request plans from GitHub while retaining manual approval before production changes.
+question: Which approach fits?
+options:
+- id: a
+  text: Send run notifications to chat and assume that blocks application.
+- id: b
+  text: Connect the workspace to its repository and review workspace run and approval settings.
+- id: c
+  text: Give the VCS connection organization-wide access to every repository.
+- id: d
+  text: Use a project name ending in prod to require approval.
+answer:
+- b
+explanation:
+  correct: The workspace VCS association provides repository-driven configuration; run controls determine review
+    and application behavior.
+  wrong:
+    a: Notifications report events but do not inherently block application.
+    c: Broad repository access expands exposure and is not needed for this requirement.
+    d: A name is descriptive and does not enforce approval.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/vcs
+  title: Connect to VCS providers
+  checked: '2026-12-12'
+  expect:
+  - When someone submits a pull request or merge request to a branch, any workspaces or Stack based on that branch
+    performs a speculative plan
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/settings/vcs
+  title: Configure workspace VCS connections
+  checked: '2026-12-12'
+  expect:
+  - 'Manual apply: Terraform will ask for approval before applying changes from a successful plan'
+status: draft

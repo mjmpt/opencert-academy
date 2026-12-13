@@ -1,0 +1,44 @@
+id: gdp-q-0054
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A partner subscribes to an Analytics Hub listing and can query its linked dataset, but cannot create a
+  result table.
+question: What additional permission boundary should be checked?
+options:
+- id: a
+  text: The publisher’s Cloud Storage object ACLs only.
+- id: b
+  text: The consumer project’s BigQuery job and destination dataset permissions.
+- id: c
+  text: The source dataset’s delete permission.
+- id: d
+  text: The listing’s display title.
+answer:
+- b
+explanation:
+  correct: The consumer runs the query job and stores output in its own project, which needs the appropriate job
+    and destination permissions.
+  wrong:
+    a: Cloud Storage ACLs are unrelated unless the workload uses that bucket.
+    c: Consumers should not need source deletion authority to write their own output.
+    d: A title does not grant query job or destination write permission.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/analytics-hub-introduction
+  title: Subscribers can query standard tables and views in real time
+  checked: '2026-12-13'
+  expect:
+  - Introduction to BigQuery sharing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

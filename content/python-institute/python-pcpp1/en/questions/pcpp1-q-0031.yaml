@@ -1,0 +1,44 @@
+id: pcpp1-q-0031
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.11
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintenance utility stores instances of `RunRecord` with pickle. A new release moved the class from
+  `legacy_jobs.py` to `lab_records.py`, and the restore process can no longer resolve old records.
+question: Which change most directly supports restoring the existing instances?
+options:
+- id: a
+  text: Change the snapshot filename extension so Python detects the new module automatically.
+- id: b
+  text: Keep an importable compatibility name for the old class location while migrating stored records.
+- id: c
+  text: Set `writeback=True` when opening each snapshot with `pickle.load`.
+- id: d
+  text: Convert the pickle bytes to UTF-8 text before passing them to the new class.
+answer:
+- b
+explanation:
+  correct: Pickled class instances depend on resolving the recorded class reference. A compatibility import path
+    can support old data while an explicit migration is performed.
+  wrong:
+    a: A filename extension does not alter the class reference encoded in the pickle stream.
+    c: '`writeback` is an option of `shelve`, not `pickle.load`, and it does not repair class imports.'
+    d: Pickle is a binary serialization format and text decoding does not update the stored class location.
+sources:
+- url: https://docs.python.org/3/library/pickle.html
+  title: pickle, Python object serialization
+  checked: '2026-12-13'
+  expect:
+  - class definition must be importable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

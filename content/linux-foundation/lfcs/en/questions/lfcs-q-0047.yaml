@@ -1,0 +1,44 @@
+id: lfcs-q-0047
+exam: lfcs
+objective_ids:
+- lfcs-networking-8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two application servers have similar capacity, and request durations vary. Operators want new requests
+  to favor the server with fewer active connections.
+question: Which nginx HTTP load-balancing method most directly fits this requirement?
+options:
+- id: a
+  text: IP hash, which maps a client address to a selected server.
+- id: b
+  text: Least-connected, which favors a server with fewer active connections.
+- id: c
+  text: Round-robin, which distributes requests in turn without connection counts.
+- id: d
+  text: Static routing, which selects an IP next hop by destination prefix.
+answer:
+- b
+explanation:
+  correct: nginx least-connected selection considers active connection counts and is useful when requests take different
+    amounts of time.
+  wrong:
+    a: IP hash aims for address-based affinity; it does not select based on the number of active connections.
+    c: Round-robin distributes requests in sequence and does not account for a backend's current connection load.
+    d: Static routing controls packet paths at Layer 3 and is not an HTTP upstream balancing method.
+sources:
+- url: https://nginx.org/en/docs/http/load_balancing.html
+  title: Using nginx as HTTP load balancer (nginx)
+  checked: '2026-12-13'
+  expect:
+  - least-connected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

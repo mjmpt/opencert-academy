@@ -1,0 +1,23 @@
+id: pmp-q-0143
+exam: pmp
+lang: pl
+scenario: Harmonogram zostaje zatwierdzony jako baza, po czym daty zmieniają się co
+  tydzień bez rejestrowania zmian. Raporty odchyleń tracą sens.
+question: Który element umożliwiający działanie został naruszony?
+options:
+- id: a
+  text: Koordynować działania z operacjami
+- id: b
+  text: Ustalić bazę harmonogramu i realizować plan zarządzania nim w ramach kontroli
+    zmian
+- id: c
+  text: Utworzyć harmonogram
+- id: d
+  text: Oszacować zadania
+explanation:
+  correct: Ustalenie bazy i kontrolowana realizacja sprawiają, że odchylenia pozostają
+    miarodajne. Niezarejestrowane zmiany rozmywają bazę.
+  wrong:
+    a: Koordynacja jest odrębna od dyscypliny dotyczącej bazy harmonogramu.
+    c: Harmonogram utworzono. Zawiodła kontrola.
+    d: Szacunki istniały. Zawiodło zarządzanie zmianami.

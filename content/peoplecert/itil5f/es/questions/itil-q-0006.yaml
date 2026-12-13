@@ -1,0 +1,28 @@
+id: itil-q-0006
+exam: itil5f
+lang: es
+scenario: Un fabricante anuncia una estrategia digital, una declaración de misión
+  y un programa de transformación durante la misma semana. El personal usa las tres
+  expresiones indistintamente en las reuniones.
+question: ¿Qué correspondencia es correcta?
+options:
+- id: a
+  text: Los términos de liderazgo solo corresponden a la documentación para el consejo
+- id: b
+  text: La estrategia es un eslogan, la misión es un presupuesto y la transformación
+    son operaciones rutinarias
+- id: c
+  text: La actividad habitual significa transformación permanente
+- id: d
+  text: La misión expresa un propósito duradero, la visión describe el estado futuro
+    al que se aspira y la transformación es un cambio gestionado en la forma habitual
+    de trabajar de la organización
+explanation:
+  correct: La misión y la visión establecen el propósito y la dirección. La transformación
+    es un cambio significativo y gestionado que se aparta de la actividad habitual.
+  wrong:
+    a: El lenguaje de estrategia y liderazgo orienta las decisiones en todos los niveles,
+      no solo en los documentos del consejo.
+    b: El presupuesto corresponde a la planificación financiera. Las operaciones rutinarias
+      son la actividad habitual, lo contrario de un programa de transformación.
+    c: La actividad habitual es la operación estable que la transformación modifica.

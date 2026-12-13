@@ -1,0 +1,20 @@
+id: ckad-q-0013
+exam: ckad
+lang: zh-hans
+scenario: 发布经理希望先私下验证状态正常的 Pod，然后将所有生产 Service 流量从蓝色版本切换到绿色版本。
+question: 哪种做法符合蓝绿发布？
+options:
+- id: a
+  text: 就地更改绿色镜像后，删除蓝色 Pod。
+- id: b
+  text: 让两个颜色使用同一个选择器，并假定 Service 会平均分配流量。
+- id: c
+  text: 运行两个 Deployment，验证后修改生产 Service 的选择器。
+- id: d
+  text: 先将蓝色 Deployment 缩容到零，再创建带有相同标签的绿色 Deployment。
+explanation:
+  correct: 蓝绿发布会并行运行两个版本，并在候选版本通过验证后切换当前活动 Service 的选择器。
+  wrong:
+    a: 更改单个 Deployment 的镜像属于滚动更新，并非并行运行蓝绿版本。
+    b: 基础 Service 选择器无法配置精确比例或平均分流。
+    d: 绿色版本得到验证之前就将蓝色缩容到零，会失去可用的回滚实例。

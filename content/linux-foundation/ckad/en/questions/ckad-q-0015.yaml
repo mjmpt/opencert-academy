@@ -1,0 +1,45 @@
+id: ckad-q-0015
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a blue-green switch, the green version writes a new database format that blue cannot read. The release
+  manager wants to preserve rapid rollback.
+question: What must the deployment plan require?
+options:
+- id: a
+  text: Scale blue to zero before green handles any production request.
+- id: b
+  text: Use a backward-compatible expand-and-contract data change while both versions may run.
+- id: c
+  text: Keep the production Service selector pointed to blue during all green tests.
+- id: d
+  text: Increase green replicas so a selector rollback becomes unnecessary.
+answer:
+- b
+explanation:
+  correct: A traffic switch cannot reverse incompatible data writes. Versions and schema must remain compatible
+    through the rollback window.
+  wrong:
+    a: Removing blue eliminates the quick traffic rollback target.
+    c: Keeping all traffic on blue means the proposed production switch never occurs.
+    d: More green replicas do not make blue compatible with green-written data.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

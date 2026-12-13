@@ -1,0 +1,47 @@
+id: lpidev-q-0057
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reporting service has four ready Pods during a rolling update. The new image starts but fails its readiness
+  probe because it cannot reach a required database. The release manager needs to preserve service while the database
+  issue is investigated.
+question: Which action best matches the controller model and protects current availability?
+options:
+- id: a
+  text: Keep the old ReplicaSet available, inspect the failing new Pods, and repair or roll back the Deployment
+    through the approved change path.
+- id: b
+  text: Delete the unready Pods repeatedly so the ReplicaSet eventually schedules them on a better node.
+- id: c
+  text: Change the Service selector to exclude all old Pods and send requests to the new revision.
+- id: d
+  text: Scale the old ReplicaSet directly and leave the Deployment template unchanged.
+answer:
+- a
+explanation:
+  correct: An unready rollout should be investigated at its cause. The Deployment controls revisions, and the old
+    healthy ReplicaSet can continue serving while a reviewed repair or rollback is made.
+  wrong:
+    b: Recreated Pods use the same failing template, so deletion does not fix database connectivity.
+    c: Routing traffic to unready Pods risks failed requests and bypasses the intended readiness behavior.
+    d: Directly changing an owned ReplicaSet conflicts with Deployment reconciliation and does not resolve the template
+      defect.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - the Deployment gradually scales it up while scaling down the old ReplicaSet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

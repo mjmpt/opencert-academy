@@ -1,0 +1,24 @@
+id: ghactions-q-0007
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo de publicación tiene trabajos independientes de lint y prueba. El trabajo de empaquetado debe
+  esperar a las pruebas, mientras que un trabajo de diagnóstico debe recopilar el estado después del resultado de las pruebas,
+  incluso si estas fallan.
+question: ¿Qué diseño expresa esta política?
+options:
+- id: a
+  text: Incluir package después de test en YAML y diagnostics después de package, confiando en el orden de declaración.
+- id: b
+  text: Establecer package.needs en test y diagnostics.needs en test con una condición que permita la ejecución después de
+    un fallo.
+- id: c
+  text: Establecer continue-on-error en test y dejar que package y diagnostics se ejecuten normalmente.
+- id: d
+  text: Hacer que package y diagnostics dependan de lint y luego inspeccionar manualmente el registro de pruebas.
+explanation:
+  correct: La dependencia hace que test sea un requisito para el empaquetado, mientras que una condición explícita de estado
+    permite que diagnostics se ejecute después de un resultado fallido.
+  wrong:
+    a: El orden de declaración en YAML no crea dependencias entre trabajos, por lo que package podría iniciarse en paralelo.
+    c: Ignorar el fallo de las pruebas también elimina su protección para el empaquetado.
+    d: Las pruebas no son una dependencia en este diseño, por lo que no pueden bloquear el trabajo de empaquetado.

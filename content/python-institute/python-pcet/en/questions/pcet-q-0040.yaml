@@ -1,0 +1,44 @@
+id: pcet-q-0040
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python 3 static checker reports that a local variable may be referenced before assignment when a records
+  file is empty. Inspection confirms assignment occurs only inside a loop.
+question: What is the best first repair?
+options:
+- id: a
+  text: Disable the checker rule repository-wide.
+- id: b
+  text: Initialize the variable before the loop and add an empty-file test.
+- id: c
+  text: Add a comment claiming every file has a row.
+- id: d
+  text: Catch every exception and return a count of one.
+answer:
+- b
+explanation:
+  correct: Initializing before the loop ensures the variable exists when there are no rows; an empty-file test checks
+    that case.
+  wrong:
+    a: Disabling the rule hides a real path where the variable can be unassigned.
+    c: A comment cannot guarantee the file has a row or prevent an unbound local reference.
+    d: Catching every exception masks unrelated failures, and returning one gives an unjustified count.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

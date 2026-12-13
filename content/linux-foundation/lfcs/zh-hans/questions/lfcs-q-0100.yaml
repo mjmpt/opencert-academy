@@ -1,0 +1,20 @@
+id: lfcs-q-0100
+exam: lfcs
+lang: zh-hans
+scenario: 新的 RHEL 主机必须通过 SSSD 解析 LDAP 用户和组。
+question: 哪个文件包含 SSSD 域和提供程序配置？
+options:
+- id: a
+  text: /etc/sssd/sssd.conf
+- id: b
+  text: /etc/passwd
+- id: c
+  text: /etc/hosts.allow
+- id: d
+  text: /etc/security/limits.conf
+explanation:
+  correct: SSSD 域及其身份提供程序设置配置在`/etc/sssd/sssd.conf`中。
+  wrong:
+    b: '`/etc/passwd`存储本地账户记录；手动将远程身份复制到其中会造成权限来源重复。'
+    c: 这不是 SSSD 域配置文件，也不定义 LDAP 搜索设置。
+    d: 此文件涉及资源限制，无法配置 LDAP 身份提供程序。

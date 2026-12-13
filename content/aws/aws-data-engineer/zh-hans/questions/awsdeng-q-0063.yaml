@@ -1,0 +1,20 @@
+id: awsdeng-q-0063
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某数据团队在 Amazon S3 中存储敏感文件，并通过 HTTPS 向 AWS 服务发送请求。审核人员询问，仅保护传输过程是否满足静态数据加密要求。
+question: 哪项控制可以满足存储对象的加密要求？
+options:
+- id: a
+  text: 为存储的对象配置 S3 服务器端加密选项。
+- id: b
+  text: 向 Glue Data Catalog 表添加行筛选器。
+- id: c
+  text: 启用 CloudTrail 数据事件，但不更改存储设置。
+- id: d
+  text: 要求分析师使用浏览器的隐私窗口。
+explanation:
+  correct: 服务器端加密可以保护存储在 S3 中的对象数据。TLS 保护通过网络传输的数据，这是另一项独立控制。
+  wrong:
+    b: Glue Catalog 行筛选器控制数据可见性，不负责 S3 静态数据加密。
+    c: CloudTrail 记录活动，但不会配置对象加密。
+    d: 隐私浏览窗口不会加密存储的对象。

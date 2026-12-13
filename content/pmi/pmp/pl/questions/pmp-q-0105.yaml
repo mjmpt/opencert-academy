@@ -1,0 +1,16 @@
+id: pmp-q-0105
+exam: pmp
+lang: pl
+scenario: "Dwa projekty współdzielą środowisko testowe. W planie każdego z nich założono wyłączny dostęp. Pojawiają się opóźnienia w kolejce, a za wspólne ograniczenie nikt nie odpowiada."
+question: "Który czynnik wspierający dotyczący zasobów rozwiązuje problem współdzielonej przepustowości?"
+options:
+  - { id: a, text: "Pozwolić projektom codziennie rywalizować o środowisko" }
+  - { id: b, text: "Kupić drugie środowisko bez analizy" }
+  - { id: c, text: "Usunąć współdzielone zasoby z planów" }
+  - { id: d, text: "Jawnie zarządzać potrzebami i dostępnością współdzielonych zasobów oraz je optymalizować, ustalając zasady przydziału" }
+explanation:
+  correct: "Współdzielone zasoby wymagają jawnego zarządzania dostępnością i zasad przydziału. Rywalizacja odtwarza konflikt każdego dnia."
+  wrong:
+    a: "Codzienna rywalizacja marnuje ograniczony zasób na spory o dostęp."
+    b: "Zakup może być właściwy, ale dopiero po analizie optymalizacyjnej, którą scenariusz pomija."
+    c: "Niewidoczne zasoby nadal ograniczają realizację."

@@ -1,0 +1,46 @@
+id: ghactions-q-0018
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release matrix expands to 12 supported builds. The runner pool can safely execute three builds at once.
+  The team also wants every platform result even if one build fails.
+question: Which strategy settings match both requirements?
+options:
+- id: a
+  text: '`fail-fast: true` and `max-parallel: 3`'
+- id: b
+  text: '`fail-fast: false` and `max-parallel: 3`'
+- id: c
+  text: '`fail-fast: false` and `max-parallel: 12`, because this limits the matrix to three total jobs.'
+- id: d
+  text: '`exclude` nine builds and leave the default failure behavior.'
+answer:
+- b
+explanation:
+  correct: 'Disabling fail-fast allows other matrix runs to finish after a failure, while max-parallel: 3 caps simultaneous
+    jobs. All 12 combinations remain scheduled.'
+  wrong:
+    a: With fail-fast enabled, a failure can cancel other matrix jobs, so the team may not receive every result.
+    c: A max-parallel value of 12 allows up to 12 simultaneous runs; it does not mean three total jobs.
+    d: Excluding nine combinations removes coverage and does not control failure cancellation or the runner concurrency
+      cap.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - jobs.<job_id>.strategy.max-parallel
+  - jobs.<job_id>.strategy.fail-fast
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

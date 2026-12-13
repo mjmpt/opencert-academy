@@ -1,0 +1,44 @@
+id: dbde-q-0055
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer receives inventory files at unpredictable times in a Unity Catalog volume. The refresh should
+  start after delivery activity settles.
+question: Which trigger configuration best matches this requirement?
+options:
+- id: a
+  text: Use file arrival and configure a wait after last change
+- id: b
+  text: Use a frequent schedule and accept empty runs
+- id: c
+  text: Use a table update trigger on the final output table
+- id: d
+  text: Use a continuous trigger and poll the volume
+answer:
+- a
+explanation:
+  correct: File arrival watches a governed location, and the wait after last change can allow a burst to settle
+    before the job starts.
+  wrong:
+    b: A schedule does not reflect irregular arrival and can launch unnecessary runs.
+    c: The output table is downstream of the work and does not signal arrival at the input path.
+    d: Continuous mode keeps rerunning after completion and is not the appropriate file readiness signal.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/file-arrival-triggers
+  title: Trigger jobs when new files arrive (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Wait after last change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

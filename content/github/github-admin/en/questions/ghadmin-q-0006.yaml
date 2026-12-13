@@ -1,0 +1,42 @@
+id: ghadmin-q-0006
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The SAML enforcement review lists an unconfigured release bot that has no external identity.
+question: What should the owner do before confirming enforcement?
+options:
+- id: a
+  text: Resolve the bot identity’s access plan and verify the enforcement impact before proceeding.
+- id: b
+  text: Share an owner’s recovery code with the bot account.
+- id: c
+  text: Remove every outside collaborator to simplify the change.
+- id: d
+  text: Confirm enforcement because bots are exempt from SAML impact.
+answer:
+- a
+explanation:
+  correct: The bot must have a supported identity plan or be intentionally retired before enforcing.
+  wrong:
+    b: Recovery codes are for secure recovery, not shared automation credentials.
+    c: Broad removal is unnecessary and may disrupt collaborators.
+    d: GitHub warns that bots without external identities can be removed during enforcement.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-saml-single-sign-on-for-your-organization/enforcing-saml-single-sign-on-for-your-organization
+  title: Enforcing SAML single sign-on for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Enforcement removes any members and administrators who have not authenticated via your IdP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

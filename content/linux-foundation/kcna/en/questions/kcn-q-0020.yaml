@@ -1,0 +1,47 @@
+id: kcn-q-0020
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod moved to a replacement node and now reports `ImagePullBackOff`.
+question: Which evidence should the operator investigate first?
+options:
+- id: a
+  text: Registry reachability, image reference, and pull credentials
+- id: b
+  text: The Pod anti-affinity selector
+- id: c
+  text: The application response code after startup
+- id: d
+  text: Readiness probe timing only
+answer:
+- a
+explanation:
+  correct: The state points to repeated image retrieval failure, so inspect the image and registry access.
+  wrong:
+    b: Anti-affinity affects placement, not image retrieval on the assigned node.
+    c: An application response requires a process that has started.
+    d: Readiness is checked after image retrieval and cannot correct a pull failure.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

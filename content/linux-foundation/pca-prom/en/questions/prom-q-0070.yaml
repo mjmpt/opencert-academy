@@ -1,0 +1,37 @@
+id: prom-q-0070
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-rules
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A rule expression matches the same labeled time series at each evaluation, and the rule has `for: 5m`.'
+question: What state describes the alert before the five-minute duration has elapsed?
+options:
+- id: a
+  text: Resolved
+- id: b
+  text: Firing
+- id: c
+  text: Silenced
+- id: d
+  text: Pending
+answer:
+- d
+explanation:
+  correct: A matching alert remains pending until it has stayed active for the configured `for` duration.
+  wrong:
+    a: Resolved does not describe an expression that is still matching and waiting for its duration.
+    b: The alert becomes firing only after the configured duration has completed.
+    c: Silencing is notification behavior associated with Alertmanager, not the rule's pre-firing state.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+  title: Alerting rules (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - pending state
+  - active during each evaluation
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+status: draft

@@ -1,0 +1,46 @@
+id: ghf-q-0025
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A department wants each new service repository to start with the same folders and guidance, while each
+  service develops independently.
+question: Which setup meets the requirement?
+options:
+- id: a
+  text: Fork the first service and keep all projects tied to its upstream
+- id: b
+  text: Create one branch per service in a single repository
+- id: c
+  text: Mark a starter repository as a template and generate new repositories from it
+- id: d
+  text: Import the starter repository repeatedly and initialize duplicate files
+answer:
+- c
+explanation:
+  correct: A template repository lets authorized users generate a repository with the starter directory structure
+    and files. Generated repositories have unrelated histories. Forks are for related upstream contribution; branches
+    remain in one repository; duplicate initialization can conflict with imported history.
+  wrong:
+    a: Forks retain an upstream relationship for contribution; the requirement is independent repositories with
+      reusable starter structure.
+    b: Branches separate work inside one repository and do not create independent repositories for each service.
+    d: Repeated imports are not the template workflow and duplicate initialization can conflict with existing history.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating A Template Repository
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

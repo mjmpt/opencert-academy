@@ -1,0 +1,47 @@
+id: ghactions-q-0065
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository stores a composite action in `.github/actions/report`. The calling job fails because GitHub
+  cannot load the action directory. The job has no checkout step.
+question: What should the maintainer add before the local action call?
+options:
+- id: a
+  text: A step that enables ACTIONS_STEP_DEBUG, because local actions require verbose logs before loading.
+- id: b
+  text: A `workflow_dispatch` event that copies action files into the runner image.
+- id: c
+  text: A checkout step that places the repository files in the job workspace.
+- id: d
+  text: An output declaration on the job that makes the local action path available.
+answer:
+- c
+explanation:
+  correct: A local action is loaded from the repository workspace, so the job must check out the repository before
+    referencing its action directory.
+  wrong:
+    a: Step debug logging changes log verbosity. It does not place the repository content on the runner.
+    b: '`workflow_dispatch` controls how a workflow starts. It does not copy files into the workspace or runner
+      image.'
+    d: A job output passes a value between jobs. It cannot supply an action directory that has not been checked
+      out.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/create-actions/create-a-javascript-action
+  title: Creating a JavaScript action (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To use this repository's private action
+  - you must check out the repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

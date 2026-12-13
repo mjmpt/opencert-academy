@@ -1,0 +1,25 @@
+id: lfcs-q-0053
+exam: lfcs
+lang: de
+scenario: Ein Host-Administrator hat `/etc/fstab` bearbeitet, um ein Daten-Volume hinzuzufügen. Ein Diensteigentümer
+  fragt, ob das Dateisystem jetzt, vor dem nächsten Neustart, eingebunden ist.
+question: Welche Prüfung untersucht direkt die aktive Einbindung am Dienstpfad?
+options:
+- id: a
+  text: Verwenden Sie `findmnt --target /srv/data` und prüfen Sie die gemeldete aktive Quelle.
+- id: b
+  text: Lesen Sie nur die Zeile in fstab und betrachten Sie sie als Beweis für den aktuellen Einbindungsstatus.
+- id: c
+  text: Führen Sie `pvdisplay` aus und leiten Sie die Einbindung aus dem Status des physischen Volumes ab.
+- id: d
+  text: Führen Sie `mkfs` auf der konfigurierten Quelle aus, um eine Aktualisierung der Einbindungstabelle zu erzwingen.
+explanation:
+  correct: findmnt ohne die Auswahl nur von fstab-Einträgen untersucht die aktuellen Einbindungsinformationen und
+    kann das Dateisystem ermitteln, das einen Zielpfad abdeckt.
+  wrong:
+    b: fstab beschreibt konfigurierte Einbindungen, aber ein Eintrag kann fehlschlagen oder nicht eingebunden bleiben.
+      Die Datei ist nicht die aktive Kernel-Einbindungstabelle.
+    c: pvdisplay meldet LVM-Metadaten physischer Volumes. Ein PV kann vorhanden sein, ohne dass am angeforderten
+      Pfad ein Dateisystem eingebunden ist.
+    d: mkfs erstellt ein Dateisystem und birgt das Risiko, Daten zu zerstören. Der Befehl aktualisiert weder den
+      Einbindungsstatus noch bestätigt er die aktive Quelle.

@@ -1,0 +1,20 @@
+id: ghactions-q-0059
+exam: github-actions
+lang: ja
+scenario: カスタムアクションはGitHub APIを呼び出し、ホストランナーのUbuntu、Windows、macOSで実行する必要があります。コードはJavaScriptとしてパッケージ化でき、外部のシステムバイナリは必要ありません。
+question: 移植性の要件を満たす実装はどれですか？
+options:
+- id: a
+  text: LinuxコンテナイメージをベースにしたDockerアクション
+- id: b
+  text: オペレーティングシステムのイメージをインストールする複合アクション
+- id: c
+  text: 各ランナー上で直接実行するようパッケージ化されたJavaScriptアクション
+- id: d
+  text: すべてのランナーでBashが使えることを前提とするシェルスクリプトアクション
+explanation:
+  correct: GitHubの文書によると、JavaScriptアクションはランナー上で直接実行され、純粋なJavaScriptであればホストランナーのUbuntu、Windows、macOSをサポートします。
+  wrong:
+    a: DockerコンテナアクションはLinuxランナー上でのみ実行されるため、3つのプラットフォームの要件を満たせません。
+    b: 複合アクションはステップを組み合わせますが、別のオペレーティングシステムイメージをインストールしたりパッケージ化したりはしません。
+    d: 要件ではJavaScriptによるパッケージ化と幅広いランナーのサポートが指定されています。Bashを前提とすると、Windowsの構成で失敗する可能性があります。

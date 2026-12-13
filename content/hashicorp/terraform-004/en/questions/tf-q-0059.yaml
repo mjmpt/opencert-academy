@@ -1,0 +1,42 @@
+id: tf-q-0059
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service must wait for a separate access attachment, and it has no argument that references the attachment.
+question: Which declaration addresses the hidden ordering requirement?
+options:
+- id: a
+  text: Place the service block later in the file
+- id: b
+  text: A narrow `depends_on` reference to the attachment resource
+- id: c
+  text: Copy the attachment ID into a local string
+- id: d
+  text: Add a dependency on every resource in the configuration
+answer:
+- b
+explanation:
+  correct: A narrow explicit dependency represents an ordering edge Terraform cannot infer from data flow.
+  wrong:
+    a: Block position does not determine graph ordering.
+    c: A copied string does not reference the managed attachment.
+    d: A broad dependency chain is unnecessary and reduces parallelism.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+  title: depends_on Meta-Argument
+  checked: '2026-12-12'
+  expect:
+  - depends_on
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: awsscs-q-0032
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de contêineres quer receber descobertas quando uma nova vulnerabilidade em um pacote de linguagem
+  é divulgada, inclusive para imagens enviadas antes da divulgação. O repositório contém imagens ativas e arquivadas.
+question: Qual projeto de verificação atende melhor ao requisito para imagens ativas?
+options:
+- id: a
+  text: Usar somente a verificação básica do ECR quando os desenvolvedores enviarem uma imagem.
+- id: b
+  text: Usar a verificação aprimorada do ECR com verificação contínua para os repositórios.
+- id: c
+  text: Executar o Patch Manager no repositório do ECR todas as noites.
+- id: d
+  text: Ativar o monitoramento de runtime do GuardDuty sem configurar a verificação de imagens.
+explanation:
+  correct: A verificação aprimorada integra-se ao Inspector, inclui vulnerabilidades em pacotes de linguagens de
+    programação e pode atualizar continuamente os resultados à medida que novas vulnerabilidades surgem.
+  wrong:
+    a: A verificação básica cobre vulnerabilidades do sistema operacional, e seu modo de verificação ao enviar a
+      imagem não atende ao requisito contínuo declarado para pacotes de linguagem.
+    c: O Patch Manager aplica atualizações a nós gerenciados. Ele não é o controle que verifica imagens do registro
+      em busca de vulnerabilidades em pacotes.
+    d: O monitoramento de runtime procura comportamentos suspeitos das cargas de trabalho. Ele não fornece as descobertas
+      contínuas solicitadas sobre pacotes de imagens ativas.

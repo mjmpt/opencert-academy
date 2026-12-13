@@ -1,0 +1,20 @@
+id: pmp-q-0147
+exam: pmp
+lang: pl
+scenario: "Artefaktów przybywa: są cztery rejestry, trzy dzienniki ryzyka i dwa plany, ale żaden nie jest aktualny. Podczas podejmowania decyzji przywołuje się tę kopię, która pasuje do sytuacji."
+question: Który czynnik wspomagający ma zastosowanie?
+options:
+- id: a
+  text: "Zaprzestać dokumentowania, aby zaoszczędzić czas"
+- id: b
+  text: "Zapewnić tworzenie, przeglądanie, aktualizowanie i dokumentowanie artefaktów oraz oceniać skuteczność zarządzania nimi"
+- id: c
+  text: "Tworzyć więcej artefaktów na wszelki wypadek"
+- id: d
+  text: "Pozwolić każdemu zespołowi prowadzić własny rejestr"
+explanation:
+  correct: Dyscyplina w zarządzaniu artefaktami, obejmująca ich tworzenie, przeglądanie, aktualizowanie, dokumentowanie, dostępność i skuteczność, jest wyraźnie wskazana. Powielone, nieaktualne kopie niszczą zaufanie do informacji o statusie.
+  wrong:
+    a: Brak dokumentacji usuwa podstawę dowodową.
+    c: Więcej kopii powoduje większe rozbieżności.
+    d: Lokalne rejestry zespołów bez konsolidacji odtwarzają ten sam problem.

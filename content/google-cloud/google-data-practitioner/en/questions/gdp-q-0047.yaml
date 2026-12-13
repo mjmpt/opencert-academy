@@ -1,0 +1,43 @@
+id: gdp-q-0047
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud Storage manifest should start a short validation flow and then invoke a service.
+question: Which design matches this event-driven need?
+options:
+- id: a
+  text: A BigQuery scheduled query polling every minute.
+- id: b
+  text: A Cloud Storage ACL that calls the service.
+- id: c
+  text: A BigQuery dataset label.
+- id: d
+  text: Eventarc trigger routed to a Workflows destination.
+answer:
+- d
+explanation:
+  correct: Eventarc can route a direct Cloud Storage event to Workflows, which can coordinate subsequent service
+    steps.
+  wrong:
+    a: A polling query does not route the object event directly and adds unnecessary delay.
+    b: A Cloud Storage ACL controls access to the object. It cannot invoke a service when the manifest arrives.
+    c: A label is metadata and does not trigger a workflow.
+sources:
+- url: https://docs.cloud.google.com/eventarc/standard/docs/workflows/quickstart-storage
+  title: The Eventarc trigger sends events from the Cloud Storage bucket to the Workflows destination
+  checked: '2026-12-13'
+  expect:
+  - Trigger Workflows with direct events from Cloud Storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

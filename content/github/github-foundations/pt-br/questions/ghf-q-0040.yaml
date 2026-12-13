@@ -1,0 +1,25 @@
+id: ghf-q-0040
+exam: github-foundations
+lang: pt-br
+scenario: O pull request de um desenvolvedor contém a correção completa do issue 42 no mesmo repositório. O revisor
+  confirma que o PR deve fechar o issue somente se a alteração for mesclada na branch padrão.
+question: Qual referência na descrição do PR o desenvolvedor deve usar para vincular a correção ao issue 42 e solicitar
+  seu fechamento após a mesclagem?
+options:
+- id: a
+  text: 'Related to #42, que marca o issue como concluído quando o PR é aberto.'
+- id: b
+  text: 'Fixes #42, uma referência de fechamento compatível.'
+- id: c
+  text: 'Subscribe #42, que bloqueia o issue até a revisão.'
+- id: d
+  text: 'Watch #42, que atribui o issue ao autor do PR.'
+explanation:
+  correct: 'Uma palavra-chave de fechamento, como Fixes #42, vincula o pull request ao issue. O GitHub fecha o issue
+    vinculado quando a alteração é mesclada na branch padrão.'
+  wrong:
+    a: Uma referência simples de relação conecta o contexto, mas não indica que o issue deve ser fechado após a
+      mesclagem.
+    c: A inscrição controla as atualizações da conversa e não bloqueia nem fecha o issue.
+    d: A opção de acompanhar controla as assinaturas de notificações e não é uma referência de fechamento de PR
+      nem uma ação de atribuição.

@@ -1,0 +1,20 @@
+id: awsscs-q-0011
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 组织跟踪将文件传送到 S3，但其中一个成员账户没有任何事件。跟踪的主区域为选择加入区域，而该账户尚未启用该区域。
+question: 管理员首先应纠正什么？
+options:
+- id: a
+  text: 为成员账户角色附加 CloudWatch Logs 权限。
+- id: b
+  text: 扩大 S3 存储桶策略的写入权限。
+- id: c
+  text: 为成员账户启用跟踪的主区域，然后验证是否有新活动。
+- id: d
+  text: 将组织跟踪替换为单区域跟踪。
+explanation:
+  correct: CloudTrail 说明，如果组织多区域跟踪基于主区域，则成员账户必须选择加入该区域。此症状涉及账户覆盖范围，而非 S3 传送授权。
+  wrong:
+    a: 此问题涉及 CloudTrail 组织跟踪的覆盖范围，而非 CloudWatch Logs 传送。
+    b: 存储桶策略无法让账户发送其尚未启用区域中的活动。
+    d: 单区域跟踪会缩小覆盖范围，也无法解决缺少区域注册的问题。

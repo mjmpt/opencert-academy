@@ -1,0 +1,44 @@
+id: cnpe-q-0029
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team wants one approved monitoring configuration reused by three application groups. Requesters
+  may choose an environment label, but they must not rewrite privileged tasks or target arbitrary hosts.
+question: Which design best supports reuse while keeping the platform capability controlled?
+options:
+- id: a
+  text: Maintain a platform-owned role and expose only validated environment inputs through the request workflow.
+- id: b
+  text: Place the whole playbook in a shared writable folder and rely on naming conventions.
+- id: c
+  text: Give each requester the runner's credentials so they can launch any playbook.
+- id: d
+  text: Copy the full task list into each team's request file and let each team edit it.
+answer:
+- a
+explanation:
+  correct: A role groups reusable automation while platform-owned code retains control of implementation and target
+    boundaries. Validated inputs form a narrower self-service contract.
+  wrong:
+    b: A shared writable folder does not establish ownership, review, or enforcement of target scope.
+    c: Sharing runner credentials removes the workflow boundary and grants broader access than the request requires.
+    d: Copying tasks creates divergent implementations and grants requesters direct control over privileged behavior.
+sources:
+- url: https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_reuse_roles.html
+  title: Roles
+  checked: '2026-12-13'
+  expect:
+  - Roles let you automatically load related vars, files, tasks, handlers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

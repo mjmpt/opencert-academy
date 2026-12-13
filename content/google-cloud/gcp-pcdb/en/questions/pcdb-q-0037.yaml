@@ -1,0 +1,44 @@
+id: pcdb-q-0037
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A database team wants a notification when production latency remains above its reviewed service threshold
+  for a sustained interval. Brief spikes should not page the on-call engineer.
+question: Which alert policy design best matches this requirement?
+options:
+- id: a
+  text: Notify on every individual metric sample above the threshold
+- id: b
+  text: Use a metric threshold with a retest window and a production resource filter
+- id: c
+  text: Create a log alert for any informational engine message
+- id: d
+  text: Use a metric-absence condition for the latency time series
+answer:
+- b
+explanation:
+  correct: A threshold condition with a retest window detects sustained latency, while the resource filter scopes
+    the policy to production.
+  wrong:
+    a: A single-sample condition reacts to transient spikes and does not encode the sustained-impact requirement.
+    c: An informational log message does not measure latency duration and would produce unrelated notifications.
+    d: Metric absence detects missing data, not a reported latency value remaining above a threshold.
+sources:
+- url: https://docs.cloud.google.com/monitoring/alerts
+  title: Alerting overview
+  checked: '2026-12-13'
+  expect:
+  - Metric-threshold conditions are met when the values of a metric are more than, or less than, a threshold
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

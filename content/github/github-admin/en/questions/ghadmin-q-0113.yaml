@@ -1,0 +1,55 @@
+id: ghadmin-q-0113
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance analyst must reconcile GitHub Actions charges by repository and identify the workflow path and
+  user associated with each applicable usage record.
+question: Which billing report provides the required attribution?
+options:
+- id: a
+  text: Use Actions performance metrics because they include invoice line items.
+- id: b
+  text: Retrieve the organization’s REST billing usage items and group them by repository name.
+- id: c
+  text: Sum all product quantities from the annual summary.
+- id: d
+  text: Request the detailed usage report through the GitHub billing interface.
+answer:
+- d
+explanation:
+  correct: The detailed usage report adds username, user ID and workflow path to the summarized report fields. Request
+    it through the billing interface.
+  wrong:
+    a: Performance metrics describe workflow reliability and timing, not billing line items.
+    b: The organization usage API can identify the repository and SKU. Grouping those items cannot supply the additional
+      workflow and user fields in the detailed report.
+    c: An annual aggregate loses the SKU and repository detail needed for diagnosis.
+sources:
+- url: https://docs.github.com/en/billing/tutorials/gather-insights
+  title: Gathering insights on your spending
+  checked: '2026-12-13'
+  expect:
+  - Data for the detailed usage report is available only through the GitHub web interface
+- url: https://docs.github.com/en/billing/reference/billing-reports
+  title: Billing reports reference
+  checked: '2026-12-13'
+  expect:
+  - The detailed usage report includes the same fields as the summarized report
+- url: https://docs.github.com/en/rest/billing/usage
+  title: REST API endpoints for billing usage
+  checked: '2026-12-13'
+  expect:
+  - Get billing usage summary for an organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

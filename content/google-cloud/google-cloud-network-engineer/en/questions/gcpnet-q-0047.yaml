@@ -1,0 +1,44 @@
+id: gcpnet-q-0047
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A regional workload receives a prefix through a Cloud Router in another region. The network currently
+  uses regional dynamic routing, and the design requires cross-region route visibility.
+question: Which VPC routing mode should the engineer evaluate?
+options:
+- id: a
+  text: Regional dynamic routing, which exports every route to all regions.
+- id: b
+  text: Global dynamic routing, which can distribute best paths between regions.
+- id: c
+  text: Classic VPN mode, which shares learned routes across the VPC.
+- id: d
+  text: BFD mode, which installs routes in remote regions.
+answer:
+- b
+explanation:
+  correct: Global dynamic routing lets regional route control planes share best paths, so resulting routes can use
+    next hops in another region. Regional mode keeps next hops within the region.
+  wrong:
+    a: Regional dynamic routing, which exports every route to all regions.
+    c: Classic VPN mode, which shares learned routes across the VPC.
+    d: BFD mode, which installs routes in remote regions.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/learned-routes
+  title: Learned routes
+  checked: '2026-12-13'
+  expect:
+  - Global dynamic routing mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,86 @@
+# GitHub Administration GH-100. Facts and skills outline verified on 2026-12-12.
+# Objectives are short paraphrases of the official July 2026 skills measured.
+exams:
+  - id: github-admin
+    vendor: GitHub
+    name: "GitHub Administration"
+    code: GH-100
+    version: "GH-100 skills measured as of July 2026"
+    target_for_content: true
+    version_notes: "The official study guide says the exam changed significantly in July 2026. Use that skills measured outline."
+    exam_languages: [en]
+    language_notes: "The exam-specific Microsoft Learn credential page lists English only, checked 2026-12-12. Polish and other languages are not listed there."
+    question_count: "to confirm (not stated on official pages checked)"
+    question_types: [multiple choice, interactive components may be included]
+    duration_minutes: 100
+    passing_score: "700 (scaled score; scale maximum not stated on the cited pages)"
+    aliases: [GH-100, "GitHub Administration"]
+    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The official question count is not stated. 60 practice items is an OCA estimate. The official passing threshold is a scaled score of 700; 70% is an OCA practice estimate, not the vendor's raw-percentage rule. The 100-minute practice duration matches the stated exam duration." }
+    price_usd: "to confirm (price varies by country or region)"
+    retirement: "not stated on the pages checked"
+    level: associate
+    checked: 2026-12-12
+    notes: "Intermediate-level administration of GitHub Enterprise Cloud and Server environments. The proctored exam may include interactive components. Certification validity is listed as two years during the recertification transition. Defensive security administration only."
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/github-administration/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-100
+    domains:
+      - id: gha-1
+        name: "Manage GitHub identities and access"
+        weight: "15-20%"
+        objectives:
+          - { id: gha-1.1, name: "Distinguish enterprise-managed users from personal accounts" }
+          - { id: gha-1.2, name: "Configure and enforce SAML SSO and two-factor authentication" }
+          - { id: gha-1.3, name: "Explain SCIM provisioning and team synchronization, including differences" }
+          - { id: gha-1.4, name: "Select and configure identity providers" }
+          - { id: gha-1.5, name: "Explain GitHub authentication and authorization" }
+          - { id: gha-1.6, name: "Configure organization and repository roles" }
+          - { id: gha-1.7, name: "Create and manage enterprise teams" }
+          - { id: gha-1.8, name: "Audit user access and permissions" }
+          - { id: gha-1.9, name: "Manage settings, policies, rulesets, and roles" }
+      - id: gha-2
+        name: "Administer GitHub Enterprise environment"
+        weight: "10-15%"
+        objectives:
+          - { id: gha-2.1, name: "Determine whether an issue belongs to an administrator or GitHub Support" }
+          - { id: gha-2.2, name: "Generate support bundles and diagnostic data" }
+          - { id: gha-2.3, name: "Recommend standards for developer processes" }
+          - { id: gha-2.4, name: "Set standards for workflows, branching, reviews, and releases" }
+          - { id: gha-2.5, name: "Compare Enterprise Cloud deployment patterns and Enterprise Server" }
+          - { id: gha-2.6, name: "Explain GitHub Enterprise licensing and billing models" }
+          - { id: gha-2.7, name: "Monitor license use and consumption" }
+      - id: gha-3
+        name: "Implement secure software development and compliance"
+        weight: "25-30%"
+        objectives:
+          - { id: gha-3.1, name: "Define organization and enterprise security policies" }
+          - { id: gha-3.2, name: "Improve enterprise security posture and protect data" }
+          - { id: gha-3.3, name: "Configure audit logging and reporting" }
+          - { id: gha-3.4, name: "Configure vulnerability alerts, secret scanning, and CodeQL code scanning" }
+          - { id: gha-3.5, name: "Manage Dependabot and security advisories" }
+          - { id: gha-3.6, name: "Define and implement a security response plan" }
+          - { id: gha-3.7, name: "Configure personal access tokens" }
+          - { id: gha-3.8, name: "Explain rate limits for personal access tokens and GitHub Apps" }
+          - { id: gha-3.9, name: "Compare GitHub Apps and OAuth Apps" }
+          - { id: gha-3.10, name: "Approve or deny app use according to policy" }
+      - id: gha-4
+        name: "Manage GitHub Actions"
+        weight: "20-25%"
+        objectives:
+          - { id: gha-4.1, name: "Configure reusable actions and workflows for enterprise repositories" }
+          - { id: gha-4.2, name: "Apply organization policies to GitHub Actions" }
+          - { id: gha-4.3, name: "Manage runner groups and GitHub-hosted or self-hosted runner options" }
+          - { id: gha-4.4, name: "Apply IP allow lists and configure runner networking, including Azure private networking" }
+          - { id: gha-4.5, name: "Monitor and troubleshoot runner performance" }
+          - { id: gha-4.6, name: "Define secret scope and access" }
+          - { id: gha-4.7, name: "Configure organization and repository secrets" }
+          - { id: gha-4.8, name: "Integrate third-party vaults with encrypted secrets" }
+      - id: gha-5
+        name: "Monitor and optimize GitHub usage"
+        weight: "10-15%"
+        objectives:
+          - { id: gha-5.1, name: "Analyze enterprise audit logs and API usage" }
+          - { id: gha-5.2, name: "Separate administrator responsibilities from Support and generate diagnostics" }
+          - { id: gha-5.3, name: "Assess adoption, activity, and underused enterprise features" }
+          - { id: gha-5.4, name: "Interpret metered-product usage reports" }
+          - { id: gha-5.5, name: "Recommend license and resource optimization strategies" }

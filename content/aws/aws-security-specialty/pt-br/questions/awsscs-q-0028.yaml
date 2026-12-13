@@ -1,0 +1,23 @@
+id: awsscs-q-0028
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um responsável pela resposta a incidentes precisa determinar qual regra do AWS WAF correspondeu a uma
+  solicitação e inspecionar os detalhes da solicitação para uma ACL da web. O registro detalhado em log foi ativado
+  antes do incidente e é entregue a um destino aprovado.
+question: Qual fonte de evidências foi projetada para fornecer esses detalhes?
+options:
+- id: a
+  text: Histórico de invalidações de cache do CloudFront
+- id: b
+  text: Um log de acesso do servidor do S3 para um bucket de arquivo não relacionado
+- id: c
+  text: Logs de tráfego da ACL da web do AWS WAF
+- id: d
+  text: Histórico do status de uma verificação de integridade do Route 53
+explanation:
+  correct: O registro em log do AWS WAF pode incluir detalhes da solicitação e as regras que corresponderam a ela.
+  wrong:
+    a: Um registro de invalidação diz respeito a objetos de cache e não informa a avaliação de regras do WAF.
+    b: Um log de acesso ao bucket informa o acesso a esse bucket, não as decisões da ACL da web para a aplicação.
+    d: Uma verificação de integridade informa o status de integridade do endpoint e não pode identificar a regra
+      do WAF que correspondeu à solicitação.

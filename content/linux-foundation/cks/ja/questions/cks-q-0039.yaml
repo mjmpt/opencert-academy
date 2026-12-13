@@ -1,0 +1,20 @@
+id: cks-q-0039
+exam: cks
+lang: ja
+scenario: サムネイル処理ワーカーは、承認済みのAppArmorプロファイルがすでにインストールされているLinuxノードで動作しています。チームは、プロセスが利用できるシステムコールも制限したいと考えています。
+question: 2つの制御を組み合わせる方法を正しく説明している記述はどれですか？
+options:
+- id: a
+  text: AppArmorはシステムコールを制限し、seccompはマウントされたファイルパスへのアクセスを制御する。
+- id: b
+  text: AppArmorとseccompは置き換え可能なので、両方を有効にすると通常のファイルシステムチェックが無効になる。
+- id: c
+  text: AppArmorはKubernetes APIの権限を制御し、seccompはネットワークポリシーをフィルタリングする。
+- id: d
+  text: AppArmorはプログラムのリソースアクセスを制限し、seccompはシステムコールをフィルタリングする。
+explanation:
+  correct: AppArmorはパスなどのリソースに対するプログラム固有のアクセスルールを適用し、seccompはシステムコールをフィルタリングします。それぞれ異なる境界に対処するため、併用できます。
+  wrong:
+    a: これはAppArmorとseccompの主な違いを逆に説明しています。
+    b: これらの制御は置き換え可能ではなく、どちらも通常のファイルシステム権限チェックをなくしません。
+    c: Kubernetes APIの認可とネットワークポリシーは、それぞれ独立した制御です。

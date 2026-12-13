@@ -1,0 +1,20 @@
+id: ghf-q-0061
+exam: github-foundations
+lang: ja
+scenario: レビュー担当者がブラウザーから Markdown ファイルの誤字を修正する必要があります。この変更ではビルドやテストは不要です。
+question: どのツールが最適ですか？
+options:
+- id: a
+  text: 大規模な仮想マシンを備えた Codespace
+- id: b
+  text: 手動で起動した GitHub Actions ランナー
+- id: c
+  text: 本番デプロイ環境
+- id: d
+  text: github.dev から開いた VS Code for the Web
+explanation:
+  correct: VS Code for the Web は、シンプルなリポジトリの変更に適した軽量なブラウザー編集環境です。
+  wrong:
+    a: Codespace はリモートの計算リソースやターミナルが必要な場合に便利ですが、この作業では必要ありません。
+    b: ランナーは自動化のためのもので、単純な編集には不要です。
+    c: 本番環境は編集用のワークスペースではありません。

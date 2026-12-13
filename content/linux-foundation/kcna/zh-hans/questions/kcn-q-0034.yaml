@@ -1,0 +1,20 @@
+id: kcn-q-0034
+exam: kcna
+lang: zh-hans
+scenario: 某个 ServiceAccount 需要读取一个命名空间中的一个 ConfigMap。哪种绑定设计能将授权范围限制在该命名空间内？
+question: 哪种 RBAC 绑定设计符合所述范围？
+options:
+- id: a
+  text: 为该 ServiceAccount 创建 ClusterRoleBinding
+- id: b
+  text: 使用 ClusterRoleBinding 绑定 Role
+- id: c
+  text: 在目标命名空间中使用 RoleBinding 绑定 ClusterRole
+- id: d
+  text: 将该 ServiceAccount 添加到 system:masters 组
+explanation:
+  correct: RoleBinding 可以引用 ClusterRole，同时将其授权限制在 RoleBinding 所在的命名空间内。
+  wrong:
+    a: ClusterRoleBinding 会在整个集群范围内授予其权限，超出需求。
+    b: ClusterRoleBinding 不适合引用 Role，而且会授予集群范围的权限。
+    d: 加入广泛的管理员组，权限远超读取单个 ConfigMap 的需要。

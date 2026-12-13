@@ -1,0 +1,44 @@
+id: lfcs-q-0056
+exam: lfcs
+objective_ids:
+- lfcs-storage-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A server cannot create new small files under /var/cache. df -h shows substantial free space, and the filesystem
+  is mounted read-write.
+question: Which check best tests whether the filesystem has exhausted its file metadata entries?
+options:
+- id: a
+  text: Run lsblk -f to compare the block-device sizes.
+- id: b
+  text: Run du -sh /var/cache to measure directory space.
+- id: c
+  text: Run df -i on the filesystem containing /var/cache.
+- id: d
+  text: Run mount -a to remount all configured filesystems.
+answer:
+- c
+explanation:
+  correct: df -i reports inode use, which can reveal exhaustion even when data blocks remain free.
+  wrong:
+    a: lsblk reports block-device layout and filesystem identifiers, not available inode counts.
+    b: du estimates storage used by directory contents and does not report the filesystem inode pool.
+    d: mount -a attempts configured mounts and does not diagnose inode availability on an already mounted filesystem.
+sources:
+- url: https://man7.org/linux/man-pages/man1/df.1.html
+  title: df(1), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - file system space usage
+  - amount of space available on the file system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

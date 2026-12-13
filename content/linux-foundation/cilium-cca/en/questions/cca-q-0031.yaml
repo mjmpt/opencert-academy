@@ -1,0 +1,44 @@
+id: cca-q-0031
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A small cluster has stable host and path routes managed by Cilium Ingress. The team has no ownership conflict
+  and no requirement beyond those routes. A proposed change would introduce Gateway and HTTPRoute resources.
+question: What is the soundest API selection decision for the current requirement?
+options:
+- id: a
+  text: Keep Ingress unless a specific requirement justifies Gateway API's added model.
+- id: b
+  text: Replace Cilium with a different data plane before changing any route.
+- id: c
+  text: Migrate immediately because Ingress cannot route HTTP traffic.
+- id: d
+  text: Convert every Ingress to a Kubernetes NetworkPolicy.
+answer:
+- a
+explanation:
+  correct: Ingress supports basic HTTP and HTTPS routing. Gateway API is useful when its richer model or role separation
+    solves a defined need, while migration adds operational work.
+  wrong:
+    b: A data plane replacement is not implied by the stated routing requirement.
+    c: Ingress is specifically an API for HTTP and HTTPS routing through a controller.
+    d: NetworkPolicy governs allowed network connections and does not replace ingress routing.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Ingress exposes HTTP and HTTPS routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

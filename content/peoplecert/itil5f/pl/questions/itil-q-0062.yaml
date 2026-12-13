@@ -1,0 +1,16 @@
+id: itil-q-0062
+exam: itil5f
+lang: pl
+scenario: "Rejestr doskonalenia pokazuje zrealizowane działania, ale wyniki dotyczące konsumentów pozostają bez zmian. Komisja przeglądowa ma ustalić, co poszło nie tak w kategoriach modelu."
+question: "Która diagnoza pasuje?"
+options:
+  - { id: a, text: "Actions were executed without measuring outcomes against baseline, so the check stage never tested improvement" }
+  - { id: b, text: "Consumer outcomes are outside the improvement model" }
+  - { id: c, text: "Execution alone proves improvement" }
+  - { id: d, text: "Targets should always rise after completion" }
+explanation:
+  correct: "Zrealizowanie działań oznacza wykonanie. Doskonalenie jest potwierdzone dopiero wtedy, gdy w rzeczywistych warunkach mierniki zmieniają się w kierunku celu."
+  wrong:
+    b: "Wyniki osiągane przez konsumentów są istotą tego modelu."
+    c: "Zakończenie działań nie oznacza poprawy wyników."
+    d: "Podnoszenie celów bez dowodów ukrywa niepowodzenie."

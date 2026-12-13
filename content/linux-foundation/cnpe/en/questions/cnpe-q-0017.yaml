@@ -1,0 +1,44 @@
+id: cnpe-q-0017
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic scheduling team wants to expose a small part of live request volume to a new router, observe
+  errors, and increase exposure in stages while the current version continues serving other requests.
+question: Which progressive delivery strategy best matches this traffic plan?
+options:
+- id: a
+  text: A standard Deployment rollout with no traffic analysis or staged checks.
+- id: b
+  text: Blue-green, with a preview-only candidate followed by one active Service switch.
+- id: c
+  text: Canary, with staged exposure and evaluation before further promotion.
+- id: d
+  text: A headless Service that returns direct Pod addresses through DNS.
+answer:
+- c
+explanation:
+  correct: Canary delivery sends a subset of traffic to the new version and can increase exposure after evaluation.
+  wrong:
+    a: A basic Deployment update does not itself implement the requested staged traffic analysis workflow.
+    b: Blue-green typically validates a preview version before switching the active route, rather than gradually
+      sharing production traffic.
+    d: A headless Service changes service discovery and does not define progressive release stages.
+sources:
+- url: https://argo-rollouts.readthedocs.io/en/stable/concepts/
+  title: Argo Rollouts concepts
+  checked: '2026-12-13'
+  expect:
+  - subset of users to the new version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

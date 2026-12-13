@@ -1,0 +1,20 @@
+id: awsdop-q-0094
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某零售商有 18 个 AWS 账户，并使用劳动力身份提供商。工程师应能临时访问指定账户，同时将入职和移除流程集中管理。
+question: 哪种方法最能满足访问要求？
+options:
+- id: a
+  text: 在每个账户中为每位工程师创建 IAM 用户，并每月轮换访问密钥。
+- id: b
+  text: 使用 IAM Identity Center 群组分配和权限集来预置账户角色。
+- id: c
+  text: 在公司密码库中为工程团队存储一个管理员访问密钥。
+- id: d
+  text: 附加一个组织 SCP，在每个账户中授予工程师只读权限。
+explanation:
+  correct: IAM Identity Center 群组分配和权限集可集中为指定账户预置临时角色访问权限。
+  wrong:
+    a: 在每个账户中使用 IAM 用户和长期密钥，会使入职和移除流程必须逐个账户进行。
+    c: 共享管理员密钥是长期有效的，难以追溯到具体用户，而且授予的访问权限过多。
+    d: SCP 设置组织级防护栏；它不会授予工程师账户访问权限。

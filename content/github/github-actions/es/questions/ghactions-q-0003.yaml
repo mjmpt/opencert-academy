@@ -1,0 +1,25 @@
+id: ghactions-q-0003
+exam: github-actions
+lang: es
+scenario: Un informe de cumplimiento debe ejecutarse semanalmente a las 02:00 UTC. El equipo acepta que GitHub pueda retrasar
+  el trabajo programado durante periodos de carga elevada.
+question: ¿Qué desencadenador está diseñado para este inicio periódico?
+options:
+- id: a
+  text: repository_dispatch con una carga útil que contenga la hora de la siguiente ejecución.
+- id: b
+  text: workflow_dispatch con una confirmación obligatoria del operador.
+- id: c
+  text: schedule con una expresión cron que represente las 02:00 UTC semanales.
+- id: d
+  text: push con un filtro de rama que coincida con la rama del informe.
+explanation:
+  correct: El evento schedule está pensado para iniciar flujos de trabajo según una programación periódica, y su programación
+    cron se interpreta en UTC.
+  wrong:
+    a: repository_dispatch lo inicia una persona que realiza una llamada a una API externa, por lo que se necesitaría otro
+      programador para proporcionar una temporización periódica.
+    b: workflow_dispatch es un mecanismo iniciado por un operador y espera a una persona o a una persona que realice una llamada
+      a una API, en lugar de ejecutarse periódicamente por sí solo.
+    d: Un desencadenador push depende de los cambios en el repositorio, por lo que las semanas sin actividad no generarían
+      la ejecución del informe solicitada.

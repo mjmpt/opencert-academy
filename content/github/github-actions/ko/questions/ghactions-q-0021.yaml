@@ -1,0 +1,20 @@
+id: ghactions-q-0021
+exam: github-actions
+lang: ko
+scenario: 실패 후 풀 리퀘스트 워크플로를 다시 실행합니다. 인시던트 기록에서는 동일한 워크플로 실행 ID를 유지하면서 이번 시도를 최초 시도와 구분해야 합니다.
+question: 이 두 가지 사실을 나타내는 컨텍스트 속성 쌍은 무엇인가요?
+options:
+- id: a
+  text: 시도에는 github.run_id, 안정적인 실행 ID에는 github.sha
+- id: b
+  text: 안정적인 워크플로 실행에는 github.run_id, 재실행 시도에는 github.run_attempt
+- id: c
+  text: 시도에는 github.sha, 안정적인 실행 ID에는 github.run_attempt
+- id: d
+  text: 시도에는 github.run_number, 안정적인 실행 ID에는 github.ref
+explanation:
+  correct: run_id는 해당 워크플로 실행의 식별자로 유지되고, run_attempt는 재실행할 때마다 증가합니다.
+  wrong:
+    a: github.sha는 커밋을 식별하며 재실행 횟수를 세지 않습니다.
+    c: github.sha는 시도 횟수 카운터가 아니며, run_attempt는 안정적인 실행 ID가 아닙니다.
+    d: run_number는 워크플로의 실행 횟수를 세고, ref는 브랜치 또는 태그를 식별합니다.

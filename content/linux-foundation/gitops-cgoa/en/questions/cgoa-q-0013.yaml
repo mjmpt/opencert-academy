@@ -1,0 +1,44 @@
+id: cgoa-q-0013
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital cluster is reconciled from a reviewed repository path. The live deployment reports three replicas,
+  while the repository declares two. The team needs to identify the record that expresses approved intent.
+question: Which record should the team inspect first to determine the declared desired replica count?
+options:
+- id: a
+  text: The current deployment object returned by the Kubernetes API.
+- id: b
+  text: The versioned configuration selected by the cluster reconciler.
+- id: c
+  text: The controller event describing its latest apply attempt.
+- id: d
+  text: The container log emitted by one running application pod.
+answer:
+- b
+explanation:
+  correct: The reconciler's selected, versioned configuration expresses desired state. The live object shows observed
+    state, while events and logs provide operational evidence.
+  wrong:
+    a: The API object reports the current observed replica count, which may differ from declared intent.
+    c: An event can explain controller activity but does not replace the source configuration.
+    d: Application logs can help diagnose behavior but do not define cluster configuration.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - Versioned and Immutable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

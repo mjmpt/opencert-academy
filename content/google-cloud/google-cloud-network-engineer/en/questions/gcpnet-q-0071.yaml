@@ -1,0 +1,49 @@
+id: gcpnet-q-0071
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A healthcare team needs managed threat alerts for traffic within one workload region. It does not need
+  the inspection service to drop packets, and it wants to avoid installing detection software on each workload VM.
+question: Which design meets the team's stated detection requirement?
+options:
+- id: a
+  text: Create a policy based route for TCP and use its priority as the threat detection setting.
+- id: b
+  text: Add a static route that sends every workload packet to a single VM running custom firewall software.
+- id: c
+  text: Create a Cloud IDS endpoint in the region and attach a Packet Mirroring policy for the selected workload
+    traffic.
+- id: d
+  text: Add a second network interface to each workload VM and treat it as a managed IDS endpoint.
+answer:
+- c
+explanation:
+  correct: Cloud IDS provides managed threat detection over mirrored VPC traffic. Its endpoint receives selected
+    mirrored traffic, so workload VMs do not each need a detection agent for this design.
+  wrong:
+    a: A policy based route steers matching packets to a next hop. Its priority controls route selection, not threat
+      analysis or alert generation.
+    b: A static route changes the original packet path and points traffic at a self-managed appliance. It does not
+      provide the requested managed threat detection service.
+    d: A second interface does not create a Cloud IDS endpoint. Multi NIC instances require guest and cloud routing
+      and still need inspection software.
+sources:
+- url: https://docs.cloud.google.com/intrusion-detection-system/docs/configuring-ids
+  title: Configure Cloud IDS (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - To configure Cloud IDS, you must set up Identity and Access Management (IAM) permission, enable private services
+    access, create endpoints, and configure packet mirroring.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

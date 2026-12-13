@@ -1,0 +1,53 @@
+id: kca-q-0015
+exam: kca
+objective_ids:
+- kca-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster team wants higher availability for Kyverno admission decisions. Its installation has separate
+  deployments for admission, background processing, reports, and cleanup, and workload measurements show admission
+  is the critical path.
+question: Which Helm configuration decision most directly addresses the stated availability need?
+options:
+- id: a
+  text: Increase replicas for every controller to the same value without reviewing their roles.
+- id: b
+  text: Increase the number of Kubernetes namespaces that contain Kyverno.
+- id: c
+  text: Remove the admission controller and increase reports controller replicas.
+- id: d
+  text: Configure multiple replicas for the admission controller and assess other controllers separately.
+answer:
+- d
+explanation:
+  correct: Kyverno availability is configured per controller. The admission controller is the required component
+    handling admission webhooks, so its replicas directly address the stated path.
+  wrong:
+    a: Identical replica counts may be unnecessary. Each controller has a distinct role and should be considered
+      against workload and availability needs.
+    b: Kyverno belongs in a dedicated namespace. Duplicating the installation across namespaces is not the documented
+      scaling approach.
+    c: The admission controller is required for admission processing. Reports controller replicas do not replace
+      it.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Since Kyverno is comprised of different controllers where each is contained in separate Kubernetes Deployments
+- url: https://kyverno.io/docs/installation/scaling/
+  title: Scaling Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Horizontal scaling refers to increasing the number of replicas of a given controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

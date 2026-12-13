@@ -1,0 +1,44 @@
+id: dbde-q-0079
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Spark stage has 200 tasks. The 75th-percentile task duration is 42 seconds, while the maximum is 110
+  seconds.
+question: Which issue should the engineer investigate first?
+options:
+- id: a
+  text: A job-level schedule overlap only
+- id: b
+  text: Cluster startup time before the stage began
+- id: c
+  text: Possible skew causing a small number of slow tasks
+- id: d
+  text: A missing task graph in Lakeflow Jobs
+answer:
+- c
+explanation:
+  correct: A maximum much greater than the 75th percentile can indicate skew, which should be confirmed with data
+    distribution.
+  wrong:
+    a: Scheduling overlap might affect queueing, but does not explain this within-stage task tail.
+    b: Cluster startup is outside an executing stage’s task-duration distribution.
+    d: The Spark stage exists regardless of the Lakeflow task graph display.
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page
+  title: Long Spark Stage Page
+  checked: '2026-12-13'
+  expect:
+  - Summary Metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

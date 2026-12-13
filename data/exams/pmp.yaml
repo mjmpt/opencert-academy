@@ -8,8 +8,8 @@ exams:
     version: "Exam Content Outline, July 2026 update"
     target_for_content: true
     version_notes: "The July 2026 update changed domain weights to People 33%, Process 41% and Business Environment 26%, and adds AI and sustainability in project scenarios (PMI, read 2026-12-11). Content is built for the 2026 outline only."
-    exam_languages: [en, ar, pt-br, zh-hans, zh-hant, fr, de, id, it, ja, ko, ru, es]
-    language_notes: "PMI lists English, Arabic, Brazilian Portuguese, Chinese (Simplified), Chinese (Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Russian, Spanish and Turkish. Polish is not yet a platform content language, so it is not recorded here. Only English content ships in this round."
+    exam_languages: [en, ar, pt-br, zh-hans, zh-hant, fr, de, id, it, pl, ja, ko, ru, es]
+    language_notes: "PMI lists Polish among the PMP exam languages. Turkish is also offered but is not a platform content language. PMI exam page checked 2026-12-12."
     question_count: "180"
     question_types: [multiple choice, multiple response, fill-in and scenario item types as published by PMI]
     duration_minutes: 240

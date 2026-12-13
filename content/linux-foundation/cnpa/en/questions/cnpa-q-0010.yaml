@@ -1,0 +1,43 @@
+id: cnpa-q-0010
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An audit requires that production workloads cannot be affected by a cluster-wide test control-plane outage.
+  The current design places both stages in separate namespaces on one cluster.
+question: What design change most directly addresses the stated failure boundary?
+options:
+- id: a
+  text: Add a second namespace and a different label selector to production.
+- id: b
+  text: Add a stricter Pod quota to the test namespace in the same cluster.
+- id: c
+  text: Move production to a separately operated cluster with its own access boundary.
+- id: d
+  text: Use a separate Deployment name for each stage in the same namespace.
+answer:
+- c
+explanation:
+  correct: Separate clusters provide a distinct control-plane and lifecycle boundary, matching the stated concern.
+  wrong:
+    a: Namespaces and labels organize resources but still share the cluster control plane.
+    b: A quota can limit resource use, but it does not isolate a cluster-wide control-plane failure.
+    d: Different workload names do not establish environment or failure isolation.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/
+  title: Cluster Administration (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Cluster Administration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

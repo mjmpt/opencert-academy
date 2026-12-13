@@ -1,0 +1,45 @@
+id: cgoa-q-0031
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer’s GitOps controller has applied revision 42. A responder then changes the live replica count
+  with kubectl during an outage, while revision 42 still declares the previous count. The controller is active and
+  manages this Deployment.
+question: What should the team expect from continuous reconciliation when correction is enabled?
+options:
+- id: a
+  text: The controller ignores live changes until a new pull request changes the repository.
+- id: b
+  text: The controller treats the manual edit as a new Git revision and records it automatically.
+- id: c
+  text: The controller compares live state with revision 42 and attempts to restore its declared replica count.
+- id: d
+  text: The controller changes every object in the cluster to match the same replica count.
+answer:
+- c
+explanation:
+  correct: The reconciler compares the managed target with declared desired state and attempts correction of drift.
+    A durable count change should be made in the source.
+  wrong:
+    a: The controller acts within its managed resources and does not impose one value on the whole cluster.
+    b: Periodic or event driven reconciliation can detect drift without a new source revision.
+    d: A reconciler is scoped to resources it manages; it does not set one replica count across the cluster.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux core concepts
+  checked: '2026-12-13'
+  expect:
+  - Reconciliation refers to ensuring that a given state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

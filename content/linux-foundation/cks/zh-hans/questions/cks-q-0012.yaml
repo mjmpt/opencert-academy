@@ -1,0 +1,20 @@
+id: cks-q-0012
+exam: cks
+lang: zh-hans
+scenario: 某个 GKE 工作负载需要调用一个 Google Cloud API。团队希望避免分发长期有效的服务账号密钥，并阻止应用使用无关的节点身份数据。
+question: 哪种方法最能使工作负载的云访问权限与其 Kubernetes 身份相匹配？
+options:
+- id: a
+  text: 使用 Workload Identity Federation，并仅向映射后的工作负载身份授予所需的 API 角色。
+- id: b
+  text: 将 JSON 密钥放入挂载的 Secret 中，并在每次发布后手动轮换。
+- id: c
+  text: 为 Kubernetes 节点服务账号授予项目范围的权限，并依靠命名空间隔离。
+- id: d
+  text: 允许不受限制地访问元数据，并使用 NetworkPolicy 过滤 Google API 响应。
+explanation:
+  correct: Workload Identity Federation 会将 Kubernetes 工作负载身份映射为云 IAM 访问权限，无需分发服务账号密钥。授予的角色应限定在最小必要范围。
+  wrong:
+    b: 挂载的密钥仍是长期有效的凭据，可能被复制或泄露。工作负载身份无需分发此密钥。
+    c: 节点身份在机器边界内共享，可能授予超出此应用所需范围的访问权限。
+    d: NetworkPolicy 控制网络流量，而不控制元数据响应所代表的云身份，也不控制 API 授予的权限。

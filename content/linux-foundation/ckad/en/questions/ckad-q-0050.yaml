@@ -1,0 +1,44 @@
+id: ckad-q-0050
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A container starts successfully but is repeatedly terminated with reason OOMKilled. Its memory request
+  is 128Mi and its memory limit is 256Mi. Representative traces show peaks near 400Mi.
+question: Which change best addresses the observed failure?
+options:
+- id: a
+  text: Increase the memory request only, keeping the 256Mi limit
+- id: b
+  text: Remove the CPU request so the scheduler can place it on any node
+- id: c
+  text: Increase the namespace Service quota because termination is an admission failure
+- id: d
+  text: Review the peak data and raise the memory limit to a tested value above normal demand
+answer:
+- d
+explanation:
+  correct: The observed peak exceeds the current memory limit. After validating the workload profile, a suitable
+    tested limit can prevent this limit-triggered termination, while the request should also be reviewed for placement.
+  wrong:
+    a: A larger request helps scheduling but does not raise the runtime memory ceiling.
+    b: CPU requests do not control memory use or fix a memory termination.
+    c: A running container termination is not a Service quota admission failure.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - memory limit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

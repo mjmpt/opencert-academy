@@ -1,0 +1,26 @@
+id: ghactions-q-0031
+exam: github-actions
+lang: pt-br
+scenario: Um job de build calcula uma versão curta do pacote, e um job de publicação posterior precisa desse valor.
+  O workflow já usa `needs` para ordenar os jobs.
+question: Qual configuração adicional expõe a string da versão ao job de publicação?
+options:
+- id: a
+  text: Acrescente o valor a GITHUB_ENV no job de build e faça referência a env.version no job de publicação.
+- id: b
+  text: Defina uma variável de shell na última etapa de build e use o mesmo nome de variável no job de publicação.
+- id: c
+  text: Envie um arquivo chamado version.txt e leia-o no job de publicação sem baixá-lo.
+- id: d
+  text: Atribua um id à etapa que produz o valor, escreva em GITHUB_OUTPUT e mapeie essa saída da etapa como uma
+    saída do job.
+explanation:
+  correct: Uma saída de etapa gravada por meio de GITHUB_OUTPUT pode ser mapeada para uma saída do job, que o job
+    dependente lê usando o contexto needs.
+  wrong:
+    a: GITHUB_ENV define um valor de ambiente para etapas posteriores no mesmo job. Ele não expõe um valor a outro
+      job.
+    b: Variáveis de shell pertencem ao ambiente de um processo e não são compartilhadas entre jobs separados ou
+      máquinas runner.
+    c: Um artefato precisa ser baixado explicitamente pelo consumidor. Apenas enviá-lo não faz o arquivo aparecer
+      no workspace de outro runner.

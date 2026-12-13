@@ -1,0 +1,19 @@
+id: az700-q-0020
+exam: az-700
+lang: it
+scenario: Un’azienda sta configurando l’autenticazione RADIUS P2S per un nuovo gateway. La revisione del progetto richiede due verifiche prima dei test con gli utenti.
+question: Quali due condizioni deve convalidare il team affinché il gateway esegua l’autenticazione tramite RADIUS?
+options:
+- id: a
+  text: Il server RADIUS ha un IP pubblico anche quando è disponibile un percorso instradato privato
+- id: b
+  text: Il gateway può raggiungere il server RADIUS configurato attraverso il percorso di rete previsto
+- id: c
+  text: Il gateway e il server RADIUS usano una configurazione corrispondente della chiave segreta condivisa
+- id: d
+  text: Un NSG contiene il nome utente come tag di servizio
+explanation:
+  correct: Il gateway deve poter raggiungere l’endpoint RADIUS e la configurazione del gateway e del server deve includere la stessa chiave segreta corretta. Entrambi gli elementi fanno parte della configurazione della connessione RADIUS.
+  wrong:
+    a: Non è richiesto un indirizzo pubblico quando il gateway dispone di un percorso privato instradato supportato verso il server.
+    d: I tag di servizio NSG rappresentano intervalli di rete dei servizi, non identità utente.

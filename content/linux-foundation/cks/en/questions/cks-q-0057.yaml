@@ -1,0 +1,43 @@
+id: cks-q-0057
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team sees an SBOM scan with no known vulnerable packages and is asked whether the image can
+  be declared safe.
+question: What is the most accurate conclusion from this scan result?
+options:
+- id: a
+  text: The image is safe because an SBOM scan covers every possible risk.
+- id: b
+  text: The image needs no provenance because its inventory was clean.
+- id: c
+  text: The image should be trusted if its repository tag is unchanged.
+- id: d
+  text: The result is useful evidence, but scope, completeness, and runtime context still need review.
+answer:
+- d
+explanation:
+  correct: An SBOM can support component analysis, but its coverage and applicability require validation.
+  wrong:
+    a: An inventory is not a guarantee against all vulnerabilities or configuration risks.
+    b: A component list does not establish who built the image or from which inputs.
+    c: Tags can be moved and do not establish artifact trust.
+sources:
+- url: https://kubernetes-sigs.github.io/bom/cli-reference/
+  title: BOM CLI Reference (Kubernetes SIGs)
+  checked: '2026-12-13'
+  expect:
+  - bom document query
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

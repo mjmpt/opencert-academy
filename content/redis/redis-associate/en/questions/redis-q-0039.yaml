@@ -1,0 +1,45 @@
+id: redis-q-0039
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The permit portal caches a serialized department search result for five minutes. A developer currently
+  calls SET and then EXPIRE in a second request.
+question: Which change makes the value write and its lifetime one Redis operation?
+options:
+- id: a
+  text: Call client.ttl(key) before the SET so Redis reserves five minutes.
+- id: b
+  text: Call client.set(key, payload), then schedule client.expire from a background worker.
+- id: c
+  text: Call client.persist(key) immediately after writing the value.
+- id: d
+  text: Call client.set(key, payload, ex=300).
+answer:
+- d
+explanation:
+  correct: Passing ex with set sends the value and relative expiration together. A separate worker creates a failure
+    gap, PERSIST removes expiry, and TTL only observes a current lifetime.
+  wrong:
+    a: TTL only reads the current remaining lifetime and does not reserve a deadline.
+    b: A second request leaves a gap between storing the value and applying its deadline.
+    c: PERSIST removes an existing timeout instead of adding one.
+sources:
+- url: https://redis.io/docs/latest/commands/set/
+  title: Redis Strings (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Sets the string value of a key, ignoring its type.
+  - EX = seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

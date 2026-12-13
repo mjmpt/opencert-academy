@@ -1,0 +1,43 @@
+id: ghactions-q-0057
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A repository owner has disabled a workflow after a failed deployment. The fix is merged, and the owner
+  wants to rerun a failed job from the previous run to compare behavior.
+question: What must happen before GitHub permits that rerun?
+options:
+- id: a
+  text: Re-enable the workflow before rerunning the run or job
+- id: b
+  text: Rename the workflow file so it receives a new workflow identifier
+- id: c
+  text: Delete the previous run from the Actions history
+- id: d
+  text: Add a second schedule trigger to the workflow file
+answer:
+- a
+explanation:
+  correct: GitHub does not allow rerunning a run or its jobs while the workflow is disabled, so enable it first.
+  wrong:
+    b: Renaming is not the documented prerequisite and introduces an unnecessary repository change.
+    c: Removing history is not required; the workflow's enabled state governs rerun availability.
+    d: A schedule affects future triggering and does not satisfy the requirement for rerunning a disabled workflow.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - can't re-run those runs or their jobs while the workflow is disabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

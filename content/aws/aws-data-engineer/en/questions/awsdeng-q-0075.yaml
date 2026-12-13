@@ -1,0 +1,43 @@
+id: awsdeng-q-0075
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A privacy team wants to locate S3 objects that may contain personal identifiers and review potential bucket
+  exposure findings.
+question: Which AWS service is designed for this discovery work?
+options:
+- id: a
+  text: AWS CloudTrail
+- id: b
+  text: Amazon Macie
+- id: c
+  text: AWS Lake Formation
+- id: d
+  text: AWS Glue Data Catalog
+answer:
+- b
+explanation:
+  correct: Macie discovers sensitive data in S3 and reports potential security and privacy issues for review.
+  wrong:
+    a: CloudTrail records account activity and API events rather than discovering sensitive content in S3 objects.
+    c: Lake Formation governs data access and sharing, but it is not the sensitive-data discovery service.
+    d: Glue Data Catalog manages metadata and schemas rather than scanning for sensitive identifiers.
+sources:
+- url: https://docs.aws.amazon.com/macie/latest/user/what-is-macie.html
+  title: What is Amazon Macie?
+  checked: '2026-12-13'
+  expect:
+  - Macie generates a finding for you to review and remediate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

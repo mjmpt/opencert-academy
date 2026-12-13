@@ -1,0 +1,44 @@
+id: psmi-q-0021
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Scrum Team cannot access a required test environment because another department has not approved an
+  account.
+question: Which Scrum Master service is most relevant?
+options:
+- id: a
+  text: Order the Product Backlog around the blocker
+- id: b
+  text: Assign a Developer to bypass the approval
+- id: c
+  text: Cancel the Sprint on behalf of the team
+- id: d
+  text: Help cause removal of the impediment
+answer:
+- d
+explanation:
+  correct: The Scrum Master serves the team by helping cause impediments to be removed, such as an access approval
+    blockage.
+  wrong:
+    a: Reordering the Product Backlog does not remove the team's blocked access to the test environment.
+    b: Bypassing an approval is not the Scrum Master's service and may violate required controls.
+    c: The Scrum Master does not cancel the Sprint; only the Product Owner can cancel it.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - removal of impediments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

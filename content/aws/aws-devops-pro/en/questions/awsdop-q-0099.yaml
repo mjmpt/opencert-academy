@@ -1,0 +1,45 @@
+id: awsdop-q-0099
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance team needs to prevent deletion of each signed monthly report for a fixed retention period.
+  The reports are stored in a new S3 bucket.
+question: Which configuration is required for S3 Object Lock protection?
+options:
+- id: a
+  text: Enable lifecycle expiration and disable S3 Versioning after each upload.
+- id: b
+  text: Use a bucket policy that denies simple DELETE requests without enabling versioning.
+- id: c
+  text: Enable S3 Versioning and Object Lock, then apply an approved retention mode and period.
+- id: d
+  text: Enable default encryption only, because encrypted objects cannot be overwritten.
+answer:
+- c
+explanation:
+  correct: Object Lock requires versioning and an applied retention mode and period to protect object versions for
+    the fixed term.
+  wrong:
+    a: Lifecycle expiration deletes objects and disabling versioning removes a prerequisite for Object Lock.
+    b: A bucket policy can restrict requests but does not provide Object Lock's retention enforcement.
+    d: Encryption protects confidentiality, not against deletion or overwrite.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html
+  title: Locking objects with Object Lock
+  checked: '2026-12-13'
+  expect:
+  - Object Lock works only in buckets that have S3 Versioning enabled
+  - Object Lock provides two ways to manage object retention
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

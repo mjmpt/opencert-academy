@@ -1,0 +1,46 @@
+id: vault-q-0032
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payments service receives permission denied on secret/data/payments after its policy edit succeeded.
+  The service uses a token issued by AppRole.
+question: What should the operator verify?
+options:
+- id: a
+  text: Whether the client token has the policy and the exact requested path capability.
+- id: b
+  text: Whether the root token can read the application path.
+- id: c
+  text: Whether every token in the cluster was restarted.
+- id: d
+  text: Whether the policy editor automatically mounted a secrets engine.
+answer:
+- a
+explanation:
+  correct: The saved policy document is separate from a token’s attached policies and its capabilities on an exact
+    path. Verify the service token and path capability.
+  wrong:
+    b: A root token’s access says nothing about the AppRole token’s effective capabilities.
+    c: Tokens do not need cluster-wide restarts after a policy edit; check the token’s policies and requested path.
+    d: Editing a policy does not mount a secrets engine; mount state is a separate configuration concern.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy/write
+  title: policy write command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault policy write
+  - PATH
+  - policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

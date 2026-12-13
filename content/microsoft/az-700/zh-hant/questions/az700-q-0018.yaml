@@ -1,0 +1,20 @@
+id: az700-q-0018
+exam: az-700
+lang: zh-hant
+scenario: 合作夥伴使用舊式 VPN 設備，要求固定的本機和遠端流量選取器。該設備無法使用提議的 BGP 設計所需的路由式設定。Azure 團隊必須選擇可互通的 VPN 類型。
+question: 團隊應先評估什麼？
+options:
+- id: a
+  text: 使用 P2S 閘道，因為它接受任意流量選取器
+- id: b
+  text: 使用 ExpressRoute 私人對等互連承載 IPsec 選取器
+- id: c
+  text: 維持路由式模式，因為所有 Azure VPN 閘道都要求使用此模式
+- id: d
+  text: 確認受支援的原則式閘道設定是否符合合作夥伴需求，並檢查其功能限制
+explanation:
+  correct: 原則式 VPN 使用流量選取器，可處理受限制的互通性情況，但其支援的 SKU 和功能較少，必須確認是否符合需求。
+  wrong:
+    a: P2S 用於連線個別用戶端，不能讓任意的 S2S 選取器因此有效。
+    b: ExpressRoute 是不同的連線服務，不會如題述般承載合作夥伴的 IPsec 交涉。
+    c: Azure 在受限制的情境中支援原則式設定；路由式是常見設計，但不是唯一選項。

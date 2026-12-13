@@ -1,0 +1,20 @@
+id: ckad-q-0010
+exam: ckad
+lang: zh-hans
+scenario: 某由声明式存储提供支持的上传目录，在 API Pod 重建后仍必须可用。集群有一个默认 StorageClass。
+question: 哪种设计能满足生命周期要求？
+options:
+- id: a
+  text: 将文件存储在容器可写层中，并重复使用镜像标签。
+- id: b
+  text: 创建 PVC，并在替换后的 Pod 卷中引用它。
+- id: c
+  text: 创建 emptyDir，并将 Deployment 副本数保持为 1。
+- id: d
+  text: 在上传路径挂载 ConfigMap 卷，并将文件写入其中。
+explanation:
+  correct: PVC 表示可独立于单个 Pod 存在的存储请求，Pod 可以通过声明名称挂载它。
+  wrong:
+    c: 只有一个副本并不能让 emptyDir 在 Pod 替换后继续存在。
+    d: ConfigMap 用于提供配置数据，并非可写的上传存储。
+    a: 容器可写层属于某个容器实例。

@@ -1,0 +1,45 @@
+id: cks-q-0022
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release job connects to the expected API endpoint and receives HTTP 401 before any resource operation
+  is evaluated.
+question: Which part of the API access path should the administrator investigate first?
+options:
+- id: a
+  text: The Pod admission policy for the manifest being submitted.
+- id: b
+  text: The credential and authenticator path that establishes the caller identity.
+- id: c
+  text: The RoleBinding namespace selected for the deployment.
+- id: d
+  text: The requested resource verb in the ClusterRole rules.
+answer:
+- b
+explanation:
+  correct: A 401 indicates that the request was not successfully authenticated, so inspect its credential source
+    and configured authenticator.
+  wrong:
+    a: Admission evaluates object requests later, after identity and authorization processing.
+    c: A RoleBinding scope affects authorization after the caller has been authenticated.
+    d: A missing authorized verb generally produces a forbidden response for an authenticated identity.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-13'
+  expect:
+  - HTTP status code 401
+  - Authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

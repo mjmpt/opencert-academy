@@ -1,0 +1,20 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 只有在 GuardDuty 调查发现符合团队批准的严重性阈值时，才应创建工单。检测器正在生成调查发现，但没有创建工单。
+question: 工程师应首先检查哪个组件，以确定匹配的事件是否被路由到工单系统目标？
+options:
+- id: a
+  text: EventBridge 规则模式及其配置的目标权限。
+- id: b
+  text: 所有调查发现的 GuardDuty 聚合间隔。
+- id: c
+  text: 成员账户中的 CloudTrail Event history 保留期限。
+- id: d
+  text: 成员账户的 CloudWatch 复合警报状态。
+explanation:
+  correct: EventBridge 会根据规则评估每个传入事件，并将匹配事件发送到已配置的目标。规则模式和目标授权决定了此路由。
+  wrong:
+    b: GuardDuty 会聚合后续发生的情况，但路由步骤仍取决于 EventBridge 规则和目标。
+    c: CloudTrail Event history 可能有助于调查 API 活动，但它不会决定 GuardDuty 事件是否匹配 EventBridge 规则。
+    d: 复合警报会组合 CloudWatch 警报状态，与 GuardDuty 的 EventBridge 工单路由无关。

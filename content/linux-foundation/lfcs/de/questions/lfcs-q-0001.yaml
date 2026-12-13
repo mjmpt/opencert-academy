@@ -1,0 +1,26 @@
+id: lfcs-q-0001
+exam: lfcs
+lang: de
+scenario: Ein Gateway-Administrator muss die IPv4-Weiterleitung dauerhaft aktivieren, auch nach Neustarts. Der aktuelle
+  Wert wurde mit einem Laufzeitbefehl geändert und nach Wartungsarbeiten zurückgesetzt.
+question: Welcher Konfigurationsansatz macht diese unterstützte sysctl-Einstellung auf einem systemd-Host dauerhaft?
+options:
+- id: a
+  text: Fügen Sie die Zuweisung zum Shell-Profil des Root-Kontos hinzu.
+- id: b
+  text: Fügen Sie die Zuweisung einer lokalen .conf-Datei unter /etc/sysctl.d hinzu und wenden Sie sie an oder laden
+    Sie sie neu.
+- id: c
+  text: Führen Sie sysctl -w erneut aus und lassen Sie die Terminalsitzung geöffnet.
+- id: d
+  text: Fügen Sie den Schlüssel als Argument zum nächsten Dienstneustartbefehl hinzu.
+explanation:
+  correct: Die sysctl.d-Konfiguration wird beim Systemstart von systemd-sysctl eingelesen. Die geänderte Datei kann
+    vor dem Neustart angewendet werden, um die Einstellung zu überprüfen.
+  wrong:
+    a: Ein Shell-Profil wird bei ausgewählten Anmeldeshells ausgeführt und stellt keine systemweite Startkonfiguration
+      für Kernel-Steuerungen bereit.
+    c: Ein Laufzeitschreibvorgang ändert den aktiven Kernelwert, speichert aber keine dauerhafte Einstellung für
+      den nächsten Systemstart.
+    d: Der Neustart eines nicht zugehörigen Dienstes konfiguriert keinen Kernelparameter und erhält dessen Wert
+      nicht über einen Neustart hinweg.

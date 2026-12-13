@@ -1,0 +1,44 @@
+id: tf-q-0104
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer needs permission to queue runs in one project but should not administer organization-wide
+  settings.
+question: What is the best access design?
+options:
+- id: a
+  text: Use team membership and a narrowly scoped project or workspace permission for the needed action
+- id: b
+  text: Grant organization-wide admin access to every developer
+- id: c
+  text: Share one administrator token across the engineering team
+- id: d
+  text: Make the project public so no permission configuration is needed
+answer:
+- a
+explanation:
+  correct: HCP Terraform permissions can be managed across organization, project, and workspace scopes. Grant only
+    the access needed.
+  wrong:
+    b: Broad administrator access exceeds the requested scope.
+    c: Shared credentials undermine individual access control and auditability.
+    d: Public visibility does not provide a least-privilege permission design.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/users-teams-organizations/permissions
+  title: Permission model in HCP Terraform
+  checked: '2026-12-12'
+  expect:
+  - Permission model in HCP Terraform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

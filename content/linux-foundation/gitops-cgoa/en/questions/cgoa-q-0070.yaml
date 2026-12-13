@@ -1,0 +1,45 @@
+id: cgoa-q-0070
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Flux team wants successful and failed reconciliation events sent to a chat destination. Operators need
+  the message channel configured in one resource and event selection in another.
+question: Which pairing assigns those responsibilities correctly?
+options:
+- id: a
+  text: A Receiver selects outgoing events, while a GitRepository sets the chat channel.
+- id: b
+  text: A Kustomization sets the provider channel, while a Source sets alert severity.
+- id: c
+  text: An Alert stores the chat credential, while a Provider selects watched objects.
+- id: d
+  text: A Provider defines the destination, while an Alert selects events and sources.
+answer:
+- d
+explanation:
+  correct: Flux Provider configuration identifies a notification destination, while an Alert selects event sources
+    and severity for that route.
+  wrong:
+    a: A Receiver accepts incoming webhook events and triggers reconciliation; it is not the outgoing alert selector.
+    b: Kustomization and Source objects participate in reconciliation, not the Provider and Alert notification roles
+      described.
+    c: This reverses the roles. The Provider configures delivery, and the Alert specifies relevant events and sources.
+sources:
+- url: https://fluxcd.io/flux/monitoring/alerts/
+  title: Flux alerts
+  checked: '2026-12-13'
+  expect:
+  - Create an alert definition for all repositories and kustomizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

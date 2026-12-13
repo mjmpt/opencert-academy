@@ -1,0 +1,20 @@
+id: kcn-q-0047
+exam: kcna
+lang: zh-hans
+scenario: 操作员正在清理一个应用命名空间。某个 PVC 已不再被 Pod 引用，其 PV 显示 Retain 回收策略。审计恢复可能需要这些数据。
+question: 下一步采取什么行动最安全？
+options:
+- id: a
+  text: 由于该声明已不再使用，立即删除 PV
+- id: b
+  text: 将 PV 修补为 Delete，以便 Kubernetes 删除存储
+- id: c
+  text: 确认恢复负责人，并在获准处置前保留该卷
+- id: d
+  text: 创建同名 PVC，以自动挂载旧数据
+explanation:
+  correct: Retain 会保留底层存储，以便有意恢复或重用，因此在清理之前需要确认所有者和保留要求。
+  wrong:
+    a: 移除 PV 对象可能会丢失管理证据，也无法满足审计恢复需求。
+    b: 改为 Delete 可能会导致配置器删除存储并造成数据丢失。
+    d: 同名的新声明并不能保证它会绑定到已保留的 PV，也不能保证安全地访问其中的数据。

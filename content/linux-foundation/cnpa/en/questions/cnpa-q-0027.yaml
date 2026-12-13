@@ -1,0 +1,44 @@
+id: cnpa-q-0027
+exam: cnpa
+objective_ids:
+- cnpa-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service writes JSON logs, but field names and types vary between releases. Queries for severity and
+  service name miss some records.
+question: Which improvement most directly makes those logs dependable for automated analysis?
+options:
+- id: a
+  text: Adopt a stable schema with consistent field names and types
+- id: b
+  text: Increase trace sampling until all records appear
+- id: c
+  text: Compress each JSON record before sending it
+- id: d
+  text: Replace the records with a host CPU metric
+answer:
+- a
+explanation:
+  correct: A stable schema makes fields predictable for parsers, queries, and correlation. JSON encoding alone does
+    not guarantee consistent structure.
+  wrong:
+    b: Trace sampling governs retained traces and does not normalize log records.
+    c: Compression changes transport size, not the inconsistent meaning and shape of fields.
+    d: CPU metrics answer a different question and cannot retain the log's event details.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/logs/
+  title: OpenTelemetry logs
+  checked: '2026-12-13'
+  expect:
+  - stable schema
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,45 @@
+id: tfadv-q-0004
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production change needs an approval record tied to the exact proposal that the deployment job will execute.
+  The plan includes sensitive network values, so the artifact must stay restricted.
+question: Which workflow best preserves the reviewed proposal for the later apply step?
+options:
+- id: a
+  text: Run terraform plan -refresh=false in the apply job and rely on the earlier terminal output.
+- id: b
+  text: Save a plan with -out, restrict the artifact, review it, and apply that same file.
+- id: c
+  text: Run terraform apply immediately, then save the terminal output as the approval record.
+- id: d
+  text: Copy the state file to the ticket and run an unreviewed normal apply later.
+answer:
+- b
+explanation:
+  correct: A saved plan can be reviewed and supplied to apply so the approved proposal is the one executed. Plan
+    artifacts need restricted access because they may contain sensitive values.
+  wrong:
+    a: A new plan is not the previously reviewed proposal, and disabling refresh can miss remote changes.
+    c: Applying before review reverses the intended control, and terminal output is not the saved approved plan.
+    d: State is not a proposed change, and the later apply would not consume the reviewed plan artifact.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-13'
+  expect:
+  - The plan command alone does not actually carry out the proposed changes
+  - -out=path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

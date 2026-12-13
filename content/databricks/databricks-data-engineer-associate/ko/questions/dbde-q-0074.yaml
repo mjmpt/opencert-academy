@@ -1,0 +1,20 @@
+id: dbde-q-0074
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 다중 작업 작업의 보고서에는 레거시 작업 수준 실행 기간 필드가 0으로 표시되지만, 실행에는 18분이 걸렸습니다. 팀은 과거 작업별 소요 시간을 알고 싶어 합니다.
+question: 팀은 다중 작업 분석에 어떤 데이터 소스를 사용해야 합니까?
+options:
+- id: a
+  text: 레거시 job_run_timeline duration 필드만 사용합니다
+- id: b
+  text: 작업 정의에 구성된 제한 시간을 사용합니다
+- id: c
+  text: Spark 작업 수를 기간 추정치로 사용합니다
+- id: d
+  text: job_task_run_timeline 테이블
+explanation:
+  correct: Databricks는 레거시가 아닌 작업이나 다중 작업의 기간을 분석할 때 작업 타임라인 테이블을 사용하도록 안내합니다.
+  wrong:
+    a: 일부 작업 수준 기간 열은 레거시 단일 작업에만 적용됩니다.
+    b: 제한 시간은 한도이지 실제 실행 시간 기록이 아닙니다.
+    c: 작업 수로는 경과 시간을 알 수 없습니다.

@@ -1,0 +1,48 @@
+id: awsscs-q-0051
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data pipeline sends object requests to an Amazon S3 bucket. A review finds that one client uses HTTP,
+  and the team wants the bucket itself to reject plaintext requests even if an identity policy allows access.
+question: Which bucket policy condition best enforces HTTPS without specifying a minimum TLS version?
+options:
+- id: a
+  text: Require server-side encryption on every PutObject request.
+- id: b
+  text: Deny requests when s3:TlsVersion is greater than 1.2.
+- id: c
+  text: Allow requests only when the source IP is inside the VPC CIDR.
+- id: d
+  text: Deny requests when aws:SecureTransport is false.
+answer:
+- d
+explanation:
+  correct: aws:SecureTransport evaluates whether the request used HTTPS. An explicit deny for false blocks plaintext
+    transport while leaving the exact TLS version unconstrained.
+  wrong:
+    a: Server-side encryption protects stored objects after receipt. It does not prevent the request payload from
+      arriving over HTTP.
+    b: A greater-than comparison on TLS version does not express HTTPS-only behavior and would constrain versions
+      in the wrong direction for a minimum requirement.
+    c: A source IP condition limits network origin, but it does not determine whether the request uses encrypted
+      transport.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/UsingEncryptionInTransit.html
+  title: Protecting data in transit with encryption (Amazon S3)
+  checked: '2026-12-13'
+  expect:
+  - You can enforce HTTPS-only communication
+  - aws:SecureTransport
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

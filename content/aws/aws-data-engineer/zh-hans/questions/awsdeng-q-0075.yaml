@@ -1,0 +1,20 @@
+id: awsdeng-q-0075
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 隐私团队希望查找可能包含个人标识符的 S3 对象，并审核潜在的存储桶暴露问题发现。
+question: 哪项 AWS 服务专为此类发现工作而设计？
+options:
+- id: a
+  text: AWS CloudTrail
+- id: b
+  text: Amazon Macie
+- id: c
+  text: AWS Lake Formation
+- id: d
+  text: AWS Glue Data Catalog
+explanation:
+  correct: Macie 可发现 S3 中的敏感数据，并报告潜在的安全和隐私问题以供审核。
+  wrong:
+    a: CloudTrail 记录账户活动和 API 事件，而非发现 S3 对象中的敏感内容。
+    c: Lake Formation 用于管理数据访问和共享，但不是敏感数据发现服务。
+    d: Glue Data Catalog 用于管理元数据和架构，而非扫描敏感标识符。

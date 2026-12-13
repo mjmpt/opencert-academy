@@ -1,0 +1,17 @@
+id: pmp-q-0004
+exam: pmp
+lang: pl
+scenario: "Wizja programu istnieje na papierze, ale podczas wspólnej sesji planowania partnerzy będący dostawcami opisują cel projektu w sposób, który jest jego dokładnym przeciwieństwem."
+question: "Jakiego czynnika umożliwiającego realizację brakuje?"
+options:
+  - { id: a, text: "Większego komitetu sterującego" }
+  - { id: b, text: "Promowania wspólnej wizji, aby partnerzy mogli ją powtarzać i konsekwentnie stosować" }
+  - { id: c, text: "Nowego postanowienia umownego" }
+  - { id: d, text: "Bardziej szczegółowych specyfikacji technicznych" }
+explanation:
+  correct: "Promowanie wspólnej wizji wśród kluczowych interesariuszy, w tym partnerów, jest wyraźnie wskazanym czynnikiem umożliwiającym. Rozbieżne opisy partnerów pokazują, że promocja wizji się nie powiodła."
+  wrong:
+    a: "Wielkość komitetu nie zapewnia wspólnego zrozumienia."
+    c: "Umowy określają zobowiązania, ale nie zastępują promowania wspólnej wizji."
+    d: "Specyfikacje opisują produkt. Problem dotyczy zgodności rozumienia celu."
+---

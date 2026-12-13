@@ -1,0 +1,44 @@
+id: az700-q-0015
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An internet-facing service is hosted on public IP resources in a VNet. The security team requires network-layer
+  protection against distributed denial-of-service attacks.
+question: Which action addresses the stated availability requirement?
+options:
+- id: a
+  text: Enable a WAF policy and treat its HTTP rule set as network-layer DDoS mitigation.
+- id: b
+  text: Configure DDoS Network Protection for the VNet and verify that the public resources are in scope.
+- id: c
+  text: Add an NSG deny rule for all inbound traffic from unfamiliar source addresses.
+- id: d
+  text: Create a private DNS zone and link it to the VNet containing the public service.
+answer:
+- b
+explanation:
+  correct: DDoS Network Protection is the Azure control for network-layer DDoS protection of eligible public resources
+    in the associated VNet scope.
+  wrong:
+    a: A WAF addresses application-layer HTTP traffic and is distinct from network-layer DDoS protection.
+    c: A broad source deny rule is not equivalent to managed DDoS mitigation and may block legitimate users.
+    d: Private DNS supports private name resolution and does not mitigate volumetric attacks against public endpoints.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/ddos-protection/ddos-protection-overview
+  title: Azure DDoS Protection overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides enhanced DDoS mitigation features to defend against DDoS attacks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

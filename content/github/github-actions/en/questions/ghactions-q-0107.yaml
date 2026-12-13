@@ -1,0 +1,46 @@
+id: ghactions-q-0107
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A team sees an action call with no `token` input and assumes the action cannot use the workflow token.
+  The action runs in a job that has `packages: write` permission.'
+question: What should the security reviewer conclude?
+options:
+- id: a
+  text: The action cannot access any token because a token input is absent.
+- id: b
+  text: The action may access `GITHUB_TOKEN` through the `github.token` context, so job permissions still matter.
+- id: c
+  text: The token is a PAT because all action inputs are backed by user credentials.
+- id: d
+  text: The token is unavailable until an administrator copies it into a repository variable.
+answer:
+- b
+explanation:
+  correct: GitHub notes that an action can access the token through `github.token` even when it is not explicitly
+    passed. Review the action and restrict the job's granted permissions.
+  wrong:
+    a: Absence of an explicit token input does not establish the action cannot access the context token.
+    c: '`GITHUB_TOKEN` is distinct from a personal access token and is not converted into a PAT by invoking an action.'
+    d: GitHub provides the workflow token for workflow authentication. A repository variable is not the mechanism
+      that creates it.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - github.token context
+  - limiting the permissions granted to the GITHUB_TOKEN
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

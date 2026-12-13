@@ -1,0 +1,45 @@
+id: awsdop-q-0077
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants AWS Config to detect storage resources that violate an approved encryption rule, then correct
+  eligible resources automatically. Some resources may have documented exceptions.
+question: How should the team structure the response?
+options:
+- id: a
+  text: Evaluate with a Config rule, then use scoped remediation with exception checks and an observable failure
+    path.
+- id: b
+  text: Treat the Config compliance result itself as proof that remediation completed.
+- id: c
+  text: Use a CloudWatch alarm on CPU and replace every resource that enters alarm state.
+- id: d
+  text: Have an EventBridge rule delete every noncompliant resource immediately.
+answer:
+- a
+explanation:
+  correct: Config evaluates compliance; remediation is a separate action that should check scope, exceptions, permissions,
+    and result.
+  wrong:
+    b: Detection status does not establish that a corrective action ran or succeeded.
+    c: CPU is unrelated to the encryption configuration condition.
+    d: Deletion is overly broad and does not safely remediate an exception-aware finding.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Configuring AWS Config rules to remediate issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

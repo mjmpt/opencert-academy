@@ -1,0 +1,52 @@
+id: ckad-q-0045
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.2
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A deployment job in namespace `staging` needs a Role named `deploy-patcher`. The approved change
+  request specifies exactly one resource verb: `patch` on Deployments.'
+question: Complete `kubectl create role deploy-patcher ____ --resource=deployments -n staging` with the
+  flag for that verb.
+options:
+- id: a
+  text: --verb=patch
+- id: b
+  text: --verb=get
+- id: c
+  text: --verb=*
+- id: d
+  text: --verb=update
+answer:
+- a
+explanation:
+  correct: '`--verb=patch` grants the verb authorized by the ticket on Deployments in `staging`.'
+  wrong:
+    b: '`--verb=get` grants read access, not the patch operation in the ticket.'
+    c: '`--verb=*` is broader than the one authorized verb.'
+    d: '`--verb=update` is a different permission from patch.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_create/kubectl_create_role/
+  title: kubectl create role (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Create a role with single rule
+  - kubectl create role NAME --verb=verb --resource=resource.group/subresource
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC good practices (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Ideally, minimal RBAC rights should be assigned to users and service accounts.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- --verb=patch

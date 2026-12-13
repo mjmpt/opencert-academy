@@ -1,0 +1,44 @@
+id: pcpp1-q-0001
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An asset import creates two Laptop objects. The operator changes the status of the first device, and the
+  second device must retain its own status.
+question: Where should each device's status be stored?
+options:
+- id: a
+  text: In a class-level list shared by every Laptop instance
+- id: b
+  text: As an instance attribute assigned through self during initialization
+- id: c
+  text: As a local variable inside the constructor that is discarded afterward
+- id: d
+  text: As a module variable that each method overwrites before returning
+answer:
+- b
+explanation:
+  correct: An instance attribute belongs to the individual object. Each constructor call receives a different instance
+    as self, so the two statuses remain independent.
+  wrong:
+    a: A class-level mutable value is shared and can cause changes for one device to appear in other records.
+    c: A local variable does not remain available as object state after initialization finishes.
+    d: A module variable is shared application state, not a field owned by each Laptop object.
+sources:
+- url: https://docs.python.org/3/tutorial/classes.html
+  title: Python Tutorial, Classes
+  checked: '2026-12-13'
+  expect:
+  - Each class instance can have attributes attached to it for maintaining its state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

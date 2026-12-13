@@ -1,0 +1,44 @@
+id: awsdop-q-0060
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Route 53 active-passive design routes to a secondary endpoint during a disruption, but users report
+  that the secondary application cannot read data.
+question: Which validation should precede directing users to the secondary endpoint?
+options:
+- id: a
+  text: Check endpoint reachability only, because DNS health proves application readiness
+- id: b
+  text: Disable health checks so both endpoints always receive traffic
+- id: c
+  text: Lower the record TTL and treat that as a data recovery test
+- id: d
+  text: Validate application workflow and data readiness in the secondary Region before routing
+answer:
+- d
+explanation:
+  correct: Testing the application workflow and confirming required data is available in the secondary Region verifies
+    readiness before failover.
+  wrong:
+    a: Endpoint reachability does not prove that the application workflow or its data dependencies are ready.
+    b: Disabling health checks can direct traffic to an unhealthy endpoint and does not validate its data.
+    c: A lower TTL can shorten DNS caching delays, but it does not test data recovery or application readiness.
+sources:
+- url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/dns-failover-types.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - active-passive failover
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

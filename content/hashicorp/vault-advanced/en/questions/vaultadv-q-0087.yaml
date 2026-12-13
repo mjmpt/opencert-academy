@@ -1,0 +1,45 @@
+id: vaultadv-q-0087
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application needs a new certificate only when its current rendered certificate is absent or expired.
+  Agent restarts and token reauthentication should not trigger unnecessary issuance.
+question: Which template function best fits this certificate workflow?
+options:
+- id: a
+  text: Use `pkiCert` for the PKI issue path and let Agent evaluate the rendered certificate's validity.
+- id: b
+  text: Read the certificate from KV and use `lease_renewal_threshold` to create a replacement.
+- id: c
+  text: Use `secret` and disable all template refresh behavior globally.
+- id: d
+  text: Use `secret` for the PKI issue path so every Agent startup requests a new certificate.
+answer:
+- a
+explanation:
+  correct: '`pkiCert` is intended for PKI-issued certificates and avoids fetching a replacement on startup or reauthentication
+    when the rendered certificate remains valid.'
+  wrong:
+    b: KV retrieval does not issue a PKI certificate, and a threshold only affects refresh timing.
+    c: Disabling refresh globally prevents required renewal and is not the documented certificate-specific approach.
+    d: The described `secret` behavior can issue a new certificate on startup even when the previous one remains
+      valid.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template
+  title: Use Vault Agent templates
+  checked: '2026-12-13'
+  expect:
+  - function is intended to work specifically for certificates issued by the PKI Secrets Engine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: pcpp1-q-0037
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer finds a PEP describing a proposed Python change and wants to schedule its use in a service
+  before checking the interpreter version.
+question: Which check should the team make before treating the feature as available in production?
+options:
+- id: a
+  text: Confirm the PEP is published, because publication means the feature ships in all supported Python versions.
+- id: b
+  text: Check the PEP status and confirm the feature is implemented in the service's supported Python version.
+- id: c
+  text: Confirm the PEP has an informational status, because informational PEPs define runtime syntax.
+- id: d
+  text: Search the discussion archive for a positive comment, because that records the final language decision.
+answer:
+- b
+explanation:
+  correct: The proposal's status indicates its process outcome, while the supported interpreter version determines
+    whether deployed code can use an implemented feature.
+  wrong:
+    a: Publication makes the document available for review. It does not establish acceptance or implementation in
+      every Python release.
+    c: Informational PEPs explain or record information and do not by themselves define new runtime syntax.
+    d: A discussion comment is not a substitute for the decision and status recorded through the PEP process.
+sources:
+- url: https://peps.python.org/pep-0001/
+  title: PEP 1, PEP Purpose and Guidelines (Python)
+  checked: '2026-12-13'
+  expect:
+  - Python Enhancement Proposal
+  - PEP process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

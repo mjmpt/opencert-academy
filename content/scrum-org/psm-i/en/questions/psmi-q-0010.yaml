@@ -1,0 +1,43 @@
+id: psmi-q-0010
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a Sprint, a sales leader asks the team to add an unrelated promotion directly to its plan.
+question: What is the best next step?
+options:
+- id: a
+  text: Discuss its value and impact with the Product Owner while keeping the Sprint Goal in view.
+- id: b
+  text: Add it immediately because stakeholders fund the product.
+- id: c
+  text: Tell the leader that stakeholder input is not allowed.
+- id: d
+  text: Ask the Scrum Master to reorder the Product Backlog.
+answer:
+- a
+explanation:
+  correct: Product Backlog ordering is the Product Owner accountability; collaboration can assess new information
+    and goal impact.
+  wrong:
+    b: A request does not automatically bypass ordering or the team plan.
+    c: Stakeholders can collaborate and provide input.
+    d: The Scrum Master does not own Product Backlog ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

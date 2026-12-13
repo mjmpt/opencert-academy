@@ -1,0 +1,49 @@
+id: vaultadv-q-0018
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator has just initialized a Vault deployment using auto-unseal backed by an external key management
+  service. The init response contains recovery keys and an initial root token. A restart is planned after bootstrap.
+question: Which plan best preserves the distinction between seal availability and privileged recovery?
+options:
+- id: a
+  text: Ignore the key management service after initialization because recovery keys replace its role during routine
+    restarts.
+- id: b
+  text: Distribute recovery keys as ordinary Shamir unseal shares and use the root token to unseal after each restart.
+- id: c
+  text: Store the root token in the service unit so it can satisfy the external seal dependency after reboot.
+- id: d
+  text: Confirm the external key management dependency is configured and reachable for normal auto-unseal, protect
+    recovery keys for recovery procedures, and restrict the initial root token to bootstrap use.
+answer:
+- d
+explanation:
+  correct: Auto-unseal depends on its configured external seal mechanism. Recovery keys support recovery operations,
+    while the initial root token is a separate privileged credential for bootstrap.
+  wrong:
+    a: Recovery keys do not replace the external key management dependency for ordinary auto-unseal behavior.
+    b: Recovery keys in an auto-unseal design are not routine Shamir unseal shares, and the root token does not
+      perform unseal operations.
+    c: A root token is not the external seal key and embedding it in a service unit exposes a highly privileged
+      credential.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal and unseal
+  checked: '2026-12-13'
+  expect:
+  - When you initialize Vault using an HSM or KMS, Vault returns recovery keys to the operator rather than unseal
+    keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

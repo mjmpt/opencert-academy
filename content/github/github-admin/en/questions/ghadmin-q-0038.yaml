@@ -1,0 +1,44 @@
+id: ghadmin-q-0038
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release team uses a third-party action approved after review. Administrators want to permit the exact
+  reviewed code version and reject mutable action references.
+question: What policy should the administrator require?
+options:
+- id: a
+  text: Require actions to be pinned to a full-length commit SHA
+- id: b
+  text: Allow all Marketplace actions and workflows
+- id: c
+  text: Allow only repositories created by the release team
+- id: d
+  text: Require each workflow to use workflow_dispatch
+answer:
+- a
+explanation:
+  correct: The enterprise policy can require actions to be pinned to a full-length commit SHA, identifying the reviewed
+    revision.
+  wrong:
+    b: Allowing all Marketplace actions does not restrict mutable references to reviewed code.
+    c: Repository ownership does not pin the version of an action used by a workflow.
+    d: A trigger choice does not make an action reference immutable.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-github-actions-in-your-enterprise
+  title: Enforcing policies for GitHub Actions in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - Require actions to be pinned to a full-length commit SHA
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

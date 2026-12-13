@@ -1,0 +1,20 @@
+id: awsdeng-q-0056
+exam: aws-data-engineer
+lang: ja
+scenario: チームは、カタログに登録されたテーブルをスケジュールに従って評価し、既存データから導出された候補ルールを受け取りたいと考えています。
+question: これらの要件に適した AWS Glue Data Quality のエントリーポイントはどれですか？
+options:
+- id: a
+  text: Glue ETL ジョブの評価のみ
+- id: b
+  text: テーブルのプレフィックスに設定された S3 Inventory
+- id: c
+  text: ルールセットを使用しない CloudWatch 異常検出
+- id: d
+  text: Data Catalog の評価
+explanation:
+  correct: Data Catalog の評価では、ルールの推奨と、カタログに登録されたデータのスケジュール評価がサポートされています。ETL 評価は処理内で予防的なチェックを行うのに役立ちますが、ジョブ機能としてルールを推奨するものではありません。
+  wrong:
+    a: この選択肢は Glue ETL ジョブの評価のみに焦点を当てており、シナリオに示された運用上の証拠や要件を解決しません。
+    b: この選択肢はテーブルのプレフィックスに設定された S3 Inventory に焦点を当てており、シナリオに示された運用上の証拠や要件を解決しません。
+    c: この選択肢はルールセットを使用しない CloudWatch 異常検出に焦点を当てており、シナリオに示された運用上の証拠や要件を解決しません。

@@ -1,0 +1,20 @@
+id: psmi-q-0052
+exam: psm-i
+lang: zh-hans
+scenario: 在开发人员调查复杂迁移之前，一位高管要求先确定固定的实施设计。
+question: 哪种回应最符合自我管理的 Scrum 团队？
+options:
+- id: a
+  text: 请这位高管定义每项技术任务，因为截止日期由外部设定。
+- id: b
+  text: 澄清期望的结果和约束，然后由开发人员决定如何创建增量。
+- id: c
+  text: 请 Scrum Master 制定技术计划，供管理层审批。
+- id: d
+  text: 让每位开发人员各自选择工作，而不考虑 Sprint 目标。
+explanation:
+  correct: 结果和约束可以为工作提供指引，同时由开发人员决定如何构建增量。
+  wrong:
+    a: 外部截止日期并不会使由高管分配任务符合开发人员自我管理的原则。
+    c: Scrum Master 服务于团队，不会为管理层审批而制定团队的技术计划。
+    d: 忽视 Sprint 目标的独立工作会削弱共同的 Sprint 重点。

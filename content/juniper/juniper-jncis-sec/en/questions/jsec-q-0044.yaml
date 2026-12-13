@@ -1,0 +1,47 @@
+id: jsec-q-0044
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After enabling ETI for a pilot zone, the change owner wants to confirm that metadata sessions are being
+  inspected and submitted, even though no malicious detections have appeared.
+question: Which command pair provides the most direct operational evidence?
+options:
+- id: a
+  text: show security flow session summary; show system uptime
+- id: b
+  text: show security policies; show interfaces terse
+- id: c
+  text: show services security-metadata-streaming http statistics; show services security-metadata-streaming http
+    whitelist
+- id: d
+  text: show system users; show system commit
+answer:
+- c
+explanation:
+  correct: The statistics command reports streaming inspection and submission counters, and the whitelist command
+    displays ETI allowlisted servers.
+  wrong:
+    a: Flow summaries and uptime are useful general health data but do not show ETI submission or allowlist counters.
+    b: Policy and interface output can help with broader troubleshooting but do not directly report metadata-streaming
+      statistics.
+    d: User and commit history do not establish whether ETI sessions were inspected or submitted.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/task/atp-cloud-encrypted-traffic-insights-configure.html
+  title: Configure Encrypted Traffic Insights
+  checked: '2026-12-13'
+  expect:
+  - show services security-metadata-streaming http statistics
+  - show services security-metadata-streaming http whitelist
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

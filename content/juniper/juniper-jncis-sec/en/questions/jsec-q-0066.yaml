@@ -1,0 +1,45 @@
+id: jsec-q-0066
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A site has healthy configuration synchronization, but a long-lived flow drops during a redundancy-group
+  transition. The standby node becomes primary and a separate new connection succeeds.
+question: Which conclusion is best supported by these observations?
+options:
+- id: a
+  text: The configuration copy proves every application flow must persist
+- id: b
+  text: The successful new flow proves the earlier flow was never tracked
+- id: c
+  text: The issue is limited to the upstream router because the new flow succeeded
+- id: d
+  text: Configuration synchronization and continuity of an established flow are separate checks
+answer:
+- d
+explanation:
+  correct: A healthy configuration sync does not establish that runtime state for a particular flow was synchronized
+    or usable at transition time.
+  wrong:
+    a: Static configuration alignment cannot prove that each live session will persist through a transition.
+    b: A later connection's success says nothing conclusive about whether the earlier session had been tracked.
+    c: New-flow success narrows the symptom but does not rule out a cluster state, application, or asymmetric-path
+      cause for the earlier flow.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-verification.html
+  title: Configure Chassis Cluster and Verification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - show chassis cluster information configuration-synchronization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

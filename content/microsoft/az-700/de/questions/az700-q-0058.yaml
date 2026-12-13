@@ -1,0 +1,22 @@
+id: az700-q-0058
+exam: az-700
+lang: de
+scenario: Eine neue WAF-Richtlinie für Application Gateway wird geprüft, während das
+  Team nach falsch positiven Treffern sucht.
+question: Welcher Modus protokolliert passende Anforderungen, ohne sie zu blockieren?
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+explanation:
+  correct: Der Detection-Modus überwacht und protokolliert passende Anforderungen
+    und lässt sie weiterlaufen.
+  wrong:
+    a: Prevention wendet konfigurierte Aktionen auf passende Anforderungen an.
+    b: Disabled setzt die Prüfung aus und umgeht die WAF-Auswertung.
+    d: Redirect ist eine Aktionseinstellung und nicht der hier beschriebene WAF-Betriebsmodus.

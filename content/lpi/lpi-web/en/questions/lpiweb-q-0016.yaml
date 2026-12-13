@@ -1,0 +1,44 @@
+id: lpiweb-q-0016
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A clinic page is displayed on a phone using a wide virtual layout that is scaled down, making text difficult
+  to read. The page has no fixed-width content yet.
+question: Which metadata declaration sets the layout viewport width to the device width?
+options:
+- id: a
+  text: <meta name="viewport" content="initial-scale=1">
+- id: b
+  text: <meta name="mobile" content="width=device-width">
+- id: c
+  text: <meta name="screen" content="width=device-width">
+- id: d
+  text: <meta name="viewport" content="width=device-width, initial-scale=1">
+answer:
+- d
+explanation:
+  correct: The viewport metadata uses the viewport name and the width=device-width setting, with an initial scale
+    of one.
+  wrong:
+    a: This sets an initial scale but does not set the viewport width to the device width.
+    b: mobile is not the metadata name used to configure the viewport.
+    c: screen is not the metadata name used to configure the viewport.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Getting_started/Your_first_website/Creating_the_content
+  title: 'HTML: Creating the content (MDN Web Docs)'
+  checked: '2026-12-13'
+  expect:
+  - This viewport element ensures the page renders at the width of the browser viewport
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

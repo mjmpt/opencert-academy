@@ -69,6 +69,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-linux
+          compression-level: 0
           path: app/dist/desktop/OpenCertAcademy-*
           if-no-files-found: error
 
@@ -100,6 +101,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-windows
+          compression-level: 0
           path: app/dist/desktop/OpenCertAcademy-*
           if-no-files-found: error
 
@@ -129,6 +131,7 @@ jobs:
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: desktop-macos
+          compression-level: 0
           path: app/dist/desktop/OpenCertAcademy-*
           if-no-files-found: error
 

@@ -1,0 +1,44 @@
+id: ghadmin-q-0070
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A REST API job authenticates with a personal access token.
+question: Which budget does the request generally consume?
+options:
+- id: a
+  text: The originating IP address unauthenticated budget.
+- id: b
+  text: A unique installation budget created for every PAT.
+- id: c
+  text: The GraphQL primary budget shared with all REST requests.
+- id: d
+  text: The personal authenticated rate limit of the token owner.
+answer:
+- d
+explanation:
+  correct: PAT API requests are authenticated as the user and count toward that user personal rate limit.
+  wrong:
+    a: Authenticated requests are not attributed to the unauthenticated IP pool.
+    b: PATs do not create GitHub App installation budgets.
+    c: GraphQL has a separate primary limit from REST.
+sources:
+- url: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+  title: Rate limits for the REST API
+  checked: '2026-12-13'
+  expect:
+  - All of these requests count towards your personal rate limit of 5,000 requests per hour
+  - Primary rate limits for GitHub App user access tokens
+  - The x-ratelimit-remaining header
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

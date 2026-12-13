@@ -1,0 +1,20 @@
+id: kcn-q-0044
+exam: kcna
+lang: zh-hans
+scenario: 一个声明使用支持拓扑感知的 CSI 类，并设置了 WaitForFirstConsumer。在任何 Pod 引用它之前，PVC 一直处于 Pending 状态，且其事件中没有配置错误。
+question: 操作员接下来应采取什么措施？
+options:
+- id: a
+  text: 创建使用该声明的 Pod，并检查调度和绑定事件
+- id: b
+  text: 不检查驱动程序支持情况，就将访问模式更改为 ReadWriteMany
+- id: c
+  text: 删除 PVC，因为有效的声明必须立即绑定
+- id: d
+  text: 在任意可用区手动创建第二个 PV
+explanation:
+  correct: WaitForFirstConsumer 会延迟绑定或配置，直到 Pod 提供调度上下文，这使拓扑信息能够影响放置位置。
+  wrong:
+    b: 访问模式无法解决拓扑延迟绑定问题，而且必须获得具体实现的支持。
+    c: 延迟绑定在等待使用者时，Pending 状态可能是预期行为；删除可能会丢失有用状态。
+    d: 位于任意可用区的 PV 可能与使用者的拓扑冲突，并绕过预期的配置器策略。

@@ -1,0 +1,23 @@
+id: ghf-q-0107
+exam: github-foundations
+lang: es
+scenario: Un colaborador no puede escribir en un repositorio de origen y necesita proponer una corrección desde
+  un espacio de trabajo separado.
+question: ¿Qué vía de colaboración es adecuada?
+options:
+- id: a
+  text: Crear un tema y adjuntar un parche a su descripción.
+- id: b
+  text: Crear una bifurcación y proponer el cambio al repositorio de origen.
+- id: c
+  text: Crear una rama en el repositorio de origen sin tener acceso.
+- id: d
+  text: Crear una plantilla y pedir al encargado de mantenimiento que copie los cambios.
+explanation:
+  correct: Una bifurcación proporciona al colaborador un espacio de trabajo separado donde puede confirmar cambios
+    y proponerlos al repositorio de origen mediante una solicitud de incorporación de cambios.
+  wrong:
+    a: Los temas clasifican repositorios y no pueden incluir ni proponer cambios de código.
+    c: Crear una rama en el repositorio de origen requiere permiso de escritura, del que carece el colaborador.
+    d: Una plantilla sirve para generar repositorios a partir de contenido inicial, no para enviar un cambio a un
+      proyecto de origen.

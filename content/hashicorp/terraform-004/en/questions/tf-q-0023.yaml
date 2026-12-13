@@ -1,0 +1,50 @@
+id: tf-q-0023
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A configuration passes validation, but the team needs evidence about remote differences and proposed replacements.
+question: What should happen next?
+options:
+- id: a
+  text: Create and review a plan with the intended backend and inputs.
+- id: b
+  text: Reinitialize with no configuration changes.
+- id: c
+  text: Apply immediately because validation passed.
+- id: d
+  text: Run `terraform fmt` and assume the remote state is current.
+answer:
+- a
+explanation:
+  correct: A plan evaluates remote differences and presents proposed actions for review.
+  wrong:
+    b: Reinitialization prepares dependencies and backend setup; it does not show remote differences or proposed
+      replacements.
+    c: Validation checks configuration structure, not whether remote changes are safe. Apply only after a plan has
+      been reviewed and approved.
+    d: Formatting checks source layout only. It does not refresh remote objects or calculate infrastructure actions.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

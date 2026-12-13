@@ -1,0 +1,20 @@
+id: ckad-q-0069
+exam: ckad
+lang: zh-hans
+scenario: 基于选择器的 Service 可以通过 DNS 解析，但 EndpointSlice 中没有就绪地址。
+question: 首先应采取哪项诊断措施？
+options:
+- id: a
+  text: 将 Service 选择器与实时 Pod 标签进行比较，然后检查 Pod 就绪状态。
+- id: b
+  text: 将 Service DNS 名称替换为最近观察到的 Pod IP。
+- id: c
+  text: 将 Service 类型改为 LoadBalancer，以创建端点。
+- id: d
+  text: 删除 EndpointSlice，以便控制平面重新创建匹配的 Pod。
+explanation:
+  correct: 即使没有可用后端，DNS 仍可能解析到 Service。应先检查选择器是否匹配以及 Pod 是否就绪，再排查后续网络跳点。
+  wrong:
+    b: Pod IP 是可能变化的临时绕行方式，也绕过了 Service 发现；应先查明为何没有就绪端点。
+    c: 改成 LoadBalancer 不会修复选择器不匹配或 Pod 未就绪的问题，因此仍可能没有可用端点。
+    d: EndpointSlice 由控制器管理；删除它既不会创建匹配的 Pod，也不会修复选择器或就绪状态问题。

@@ -1,0 +1,21 @@
+id: az700-q-0048
+exam: az-700
+lang: zh-hant
+scenario: 內部部署的組建主機透過 ExpressRoute 連線至 Azure。其儲存體主機名稱仍解析為公用位址，而端點 VNet 中的 VM 則解析為私人位址。
+question: DNS 團隊應為混合式用戶端設定什麼？
+options:
+- id: a
+  text: 在內部部署網路中建立第二個私人端點
+- id: b
+  text: 為服務的 Private Link DNS 後置字串設定條件式轉寄站，並將其指向可查詢已連結私人區域的 Azure 解析程式
+- id: c
+  text: 建立公用 DNS A 記錄，將儲存體主機名稱對應至端點私人 IP
+- id: d
+  text: 為公用儲存體服務 DNS 區域 `blob.core.windows.net` 設定條件式轉寄站，並將其指向可解析已連結私人 DNS 區域的 Azure Private Resolver 輸入端點
+explanation:
+  correct: 對於 Azure Storage Blob 端點，Microsoft 建議將公用服務 DNS 區域 `blob.core.windows.net` 條件式轉送至 Azure Private Resolver。解析程式可以查詢
+    Azure DNS 和已連結的私人 DNS 區域，讓混合式用戶端將儲存體主機名稱解析為私人端點位址。ExpressRoute 提供網路傳輸。
+  wrong:
+    a: 私人端點部署於 Azure VNet 中，不會直接部署在內部部署網路內。
+    b: 路由不會變更 DNS 解析。此外，公用端點可能遭原則封鎖。
+    c: 在公用 DNS 發佈私人端點 IP 會暴露私人位址，並非受支援的私人區域設計。

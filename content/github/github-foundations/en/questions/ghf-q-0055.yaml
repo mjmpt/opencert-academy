@@ -1,0 +1,44 @@
+id: ghf-q-0055
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A 25-person engineering organization needs administrators to assign Copilot seats and apply organization
+  policy controls.
+question: Which plan best matches this requirement?
+options:
+- id: a
+  text: Copilot Enterprise without an enterprise account
+- id: b
+  text: Copilot Pro for each developer
+- id: c
+  text: Copilot Free for every developer
+- id: d
+  text: Copilot Business for organization members
+answer:
+- d
+explanation:
+  correct: Copilot Business is designed for organizations and provides centralized management and policy controls.
+  wrong:
+    a: Enterprise is designed for enterprises using GitHub Enterprise Cloud, and the scenario does not establish
+      that context.
+    b: Pro is an individual plan and does not provide the stated organization seat boundary.
+    c: Free is an individual access option and does not meet the stated centralized management need.
+sources:
+- url: https://docs.github.com/en/copilot/get-started/plans
+  title: Plans for GitHub Copilot (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - centralized management and Copilot policy control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

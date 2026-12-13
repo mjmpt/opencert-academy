@@ -1,0 +1,42 @@
+id: redis-q-0051
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A key found by SCAN is reported as a hash, but an inspection script plans to call LRANGE on every candidate.
+question: What is the safest next inspection step?
+options:
+- id: a
+  text: Rename the key to a list-specific prefix.
+- id: b
+  text: Run LRANGE repeatedly until Redis accepts the request.
+- id: c
+  text: Run TYPE and use a command appropriate to the confirmed type.
+- id: d
+  text: Run FLUSHDB to remove the unexpected type.
+answer:
+- c
+explanation:
+  correct: TYPE identifies the current value type, allowing the operator to select a compatible, approved read command.
+  wrong:
+    a: Renaming changes application data and does not establish a safe inspection path.
+    b: LRANGE is for lists and will fail with a wrong-type error against a hash.
+    d: FLUSHDB removes database contents and is destructive, not diagnostic.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/keyspace/
+  title: Keys and values
+  checked: '2026-12-13'
+  expect:
+  - Use TYPE to check what a key holds.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

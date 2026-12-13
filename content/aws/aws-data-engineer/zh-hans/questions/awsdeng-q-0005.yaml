@@ -1,0 +1,20 @@
+id: awsdeng-q-0005
+exam: aws-data-engineer
+lang: zh-hans
+scenario: S3 分析目标收到许多很小的对象。团队可以接受一定程度的额外交付延迟，并希望减少文件数量、增大文件大小。
+question: 团队应首先评估哪项 Firehose 设置？
+options:
+- id: a
+  text: 将缓冲间隔缩短到最小值。
+- id: b
+  text: 禁用数据流的 CloudWatch 指标。
+- id: c
+  text: 将 S3 目标替换为 AWS Glue 爬网程序。
+- id: d
+  text: 在目标的指导范围内提高目标缓冲提示值。
+explanation:
+  correct: 缓冲配置控制传输前的聚合过程，可在延迟和对象大小之间进行权衡。
+  wrong:
+    a: 较短的间隔通常有利于降低延迟，而不是减少对象数量、增大对象大小。
+    b: 指标可见性不会控制对象聚合。
+    c: 爬网程序用于编目数据，并非 Firehose 传输目标。

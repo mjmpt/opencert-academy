@@ -1,0 +1,44 @@
+id: awsdop-q-0006
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Security review finds that a deployment action can read its S3 artifact but receives a KMS access denial.
+  S3 bucket access is already confirmed. The release owner is reviewing key authorization.
+question: What is the most direct correction?
+options:
+- id: a
+  text: Give the deployment action access to every key in the account
+- id: b
+  text: Disable artifact encryption for all pipeline executions
+- id: c
+  text: Add the required key use permissions to the relevant IAM and KMS key policies for the pipeline or target
+    role
+- id: d
+  text: Move the pipeline to a new Region without changing policies
+answer:
+- c
+explanation:
+  correct: Encrypted cross-account artifacts require compatible KMS permissions in addition to S3 access.
+  wrong:
+    a: Account-wide key access is excessive.
+    b: Disabling encryption broadly is an unnecessary weakening and does not correct policy design.
+    d: A Region move does not resolve missing key authorization.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - customer managed AWS KMS key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

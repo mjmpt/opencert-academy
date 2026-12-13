@@ -1,0 +1,44 @@
+id: ckad-q-0002
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod reports ImagePullBackOff after a registry migration. The developer
+  can pull the image from a laptop.
+question: What is the best first diagnostic step?
+options:
+- id: a
+  text: Increase the Deployment replica count to trigger more pulls
+- id: b
+  text: Inspect Pod events for the precise registry pull failure
+- id: c
+  text: Change the readiness probe to delay traffic
+- id: d
+  text: Read application logs from the container process
+answer:
+- b
+explanation:
+  correct: Pod events distinguish missing image, authorization, and connectivity failures
+    before the process starts.
+  wrong:
+    a: More replicas repeat the same pull failure
+    c: Readiness does not fix image retrieval
+    d: Application logs may not exist until the image starts.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A container image represents binary data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

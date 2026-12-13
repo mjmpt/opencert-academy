@@ -1,0 +1,26 @@
+id: ghactions-q-0049
+exam: github-actions
+lang: es
+scenario: Una organización quiere que su flujo de trabajo de CI recomendado aparezca en el selector de configuración
+  de Actions para los repositorios de toda la empresa. Los responsables de mantenimiento deberían recibir un archivo
+  que puedan personalizar.
+question: ¿Dónde debería colocar la organización sus archivos de plantilla?
+options:
+- id: a
+  text: En el repositorio .github de la organización, dentro de workflow-templates
+- id: b
+  text: En el directorio .github/workflows de cada repositorio como un flujo de trabajo invocado
+- id: c
+  text: En el directorio .github/actions de un repositorio como metadatos de una acción compuesta
+- id: d
+  text: En un secreto de la organización llamado workflow-templates
+explanation:
+  correct: Las plantillas de flujos de trabajo de la organización se proporcionan desde el repositorio .github de
+    la organización, en su directorio workflow-templates, con metadatos que describen la entrada del selector.
+  wrong:
+    b: Un flujo de trabajo en un repositorio de destino es el archivo de flujo de trabajo resultante, no la ubicación
+      de la plantilla compartida de la organización.
+    c: El directorio .github/actions se usa para el contenido de acciones, y los metadatos de una acción compuesta
+      definen una acción en lugar de una plantilla de flujo de trabajo para el selector.
+    d: Los secretos contienen valores confidenciales para los flujos de trabajo y no pueden publicar archivos de
+      plantillas de flujos de trabajo.

@@ -1,0 +1,44 @@
+id: cca-q-0068
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A rollout adds an egress gateway policy for a newly created workload. During startup, the external service
+  briefly records the pod address rather than the approved gateway address.
+question: What is the most appropriate operational response?
+options:
+- id: a
+  text: Treat the policy as a BGP failure and withdraw all cluster advertisements.
+- id: b
+  text: Account for the documented policy application delay and validate startup traffic and external address handling.
+- id: c
+  text: Remove the pod selector so the policy matches every workload immediately.
+- id: d
+  text: Disable network policy enforcement until the application is stable.
+answer:
+- b
+explanation:
+  correct: Egress gateway policy changes can take time to reach newly created workloads, so validate startup traffic
+    and the externally observed source address during that interval.
+  wrong:
+    a: The symptom is a startup timing issue, not evidence that BGP route advertisements failed.
+    c: Removing the selector broadens policy scope and does not ensure the policy is applied before startup traffic.
+    d: Disabling network policy is unrelated to the timing issue and weakens enforcement.
+sources:
+- url: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+  title: Egress Gateway (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - there is a delay before egress gateway policies are applied
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

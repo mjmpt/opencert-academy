@@ -1,0 +1,42 @@
+id: gcd-q-0021
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants each push to its application branch to run unit tests using a checked-in Cloud Build configuration.
+question: Which Cloud Build component should connect the repository event to that configuration?
+options:
+- id: a
+  text: A workstation configuration
+- id: b
+  text: An Artifact Registry repository
+- id: c
+  text: A persistent home directory
+- id: d
+  text: A build trigger
+answer:
+- d
+explanation:
+  correct: A build trigger listens for configured events, such as repository pushes, and starts the build.
+  wrong:
+    a: A workstation configuration defines a development environment.
+    b: Artifact Registry stores artifacts; it does not select source events.
+    c: Persistent home storage retains selected workstation data and is unrelated to repository event handling.
+sources:
+- url: https://docs.cloud.google.com/build/docs/triggers
+  title: Cloud Build triggers
+  checked: '2026-12-13'
+  expect:
+  - build triggers to enable CI/CD automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

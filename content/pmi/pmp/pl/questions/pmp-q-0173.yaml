@@ -1,0 +1,20 @@
+id: pmp-q-0173
+exam: pmp
+lang: pl
+scenario: Platforma danych będzie przetwarzać dane osobowe w dwóch krajach, które mają różne przepisy dotyczące okresu przechowywania. Plan zgodności przywołuje jedynie bardziej rygorystyczny przepis, stosowany globalnie.
+question: Które elementy wspomagające zapewnienie zgodności są tu realizowane?
+options:
+- id: a
+  text: Zastosować wszędzie najbardziej rygorystyczny przepis i zakończyć analizę
+- id: b
+  text: Pozostawić zapewnienie zgodności dostawcy hostingu
+- id: c
+  text: Zmierzyć zgodność dopiero podczas audytu
+- id: d
+  text: Potwierdzić wymagania w każdej jurysdykcji, sklasyfikować kategorie i określić podejście do każdej z nich
+explanation:
+  correct: Dyscyplina planowania zgodności obejmuje potwierdzenie wymagań dla każdej jurysdykcji, ich klasyfikację i dobór metod dla poszczególnych kategorii. Jednolite stosowanie najbardziej rygorystycznej reguły może pomijać obowiązki właściwe dla konkretnych kategorii.
+  wrong:
+    a: Globalne kopiowanie najbardziej rygorystycznego przepisu może pominąć lokalne obowiązki i niepotrzebnie zwiększyć koszty.
+    b: Dostawcy nie przejmują odpowiedzialności za zgodność projektu.
+    c: Pomiar wyłącznie podczas audytu wykrywa naruszenia zbyt późno.

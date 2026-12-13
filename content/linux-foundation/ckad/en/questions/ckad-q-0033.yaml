@@ -1,0 +1,42 @@
+id: ckad-q-0033
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: '`kubectl top pods -n finance` reports that the metrics API is unavailable.'
+question: What is the sound interpretation before drawing conclusions about application usage?
+options:
+- id: a
+  text: The metrics source is unavailable, so usage cannot be inferred from this result.
+- id: b
+  text: The namespace has exceeded its ResourceQuota.
+- id: c
+  text: All finance Pods are currently using zero CPU and memory.
+- id: d
+  text: The Pods must be restarted to refresh their metrics.
+answer:
+- a
+explanation:
+  correct: An unavailable metrics API means the command could not retrieve readings; it does not report zero usage.
+  wrong:
+    b: Restarting Pods is not justified by a metrics API availability error.
+    c: The error does not establish a quota condition.
+    d: The result says nothing about whether individual Pods need restart.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/resource-metrics-pipeline/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - resource usage for node and pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

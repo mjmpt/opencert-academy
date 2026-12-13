@@ -1,0 +1,20 @@
+id: awsscs-q-0030
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某工单处理 API 收到一阵重复搜索请求。一个基于速率的 AWS WAF 规则会使用转发地址标头来统计客户端请求，但应用程序会直接接受来自互联网的该标头，且不会覆盖它。
+question: 在依赖该标头进行速率聚合之前，安全工程师应采取什么措施？
+options:
+- id: a
+  text: 配置应用程序，仅当请求使用 HTTPS 时才信任该标头
+- id: b
+  text: 提高阈值，直到日志中不再出现伪造值
+- id: c
+  text: 禁用该规则，并依靠 CloudFront 缓存所有 API 响应
+- id: d
+  text: 建立可信的代理路径，由其设置或验证客户端身份值
+explanation:
+  correct: 客户端提供的标头可以被伪造；速率聚合应使用由可信代理路径建立的身份。
+  wrong:
+    a: HTTPS 可保护到端点的传输，但不能证明该标头由可信代理插入。
+    b: 提高阈值并不能让攻击者控制的身份变得可信，还可能削弱有效保护。
+    c: 动态或个性化的 API 响应可能不适合缓存，而且缓存不能替代请求控制。

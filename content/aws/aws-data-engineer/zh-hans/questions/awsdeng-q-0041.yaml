@@ -1,0 +1,20 @@
+id: awsdeng-q-0041
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 合作伙伴会在不固定的时间上传最终提取文件，运维团队希望在文件到达后尽快开始处理。
+question: 哪种启动机制最符合这一时间安排？
+options:
+- id: a
+  text: 每次都需要操作员启动的按需触发器
+- id: b
+  text: 每天午夜运行的 Glue 定时触发器
+- id: c
+  text: 针对相关到达事件配置 EventBridge 事件触发器
+- id: d
+  text: 持续轮询新对象的爬网程序
+explanation:
+  correct: 事件触发器旨在于收到匹配的 EventBridge 事件时启动 Glue 工作流。
+  wrong:
+    a: 手动启动无法自动响应文件到达。
+    b: 固定计划可能会在不定时的文件到达之前或之后运行。
+    d: 爬网程序用于编录数据；在这种工作流模式中，它不会持续轮询。

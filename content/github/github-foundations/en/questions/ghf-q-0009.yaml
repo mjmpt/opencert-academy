@@ -1,0 +1,45 @@
+id: ghf-q-0009
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The library's catalog team wants to build a search feature without changing the default branch until reviewers
+  accept the work.
+question: Which concept should the developer use to maintain a separate line of work within the existing project?
+options:
+- id: a
+  text: A commit, because each commit stays outside the repository until review.
+- id: b
+  text: A branch, because it supports isolated development within the repository.
+- id: c
+  text: A repository, because each proposed feature requires a separate project container.
+- id: d
+  text: A remote, because remote copies prevent edits to the default branch.
+answer:
+- b
+explanation:
+  correct: A branch provides a separate line of development within a repository, allowing the feature work to be
+    proposed for review before integration.
+  wrong:
+    a: A commit records a snapshot. It does not by itself create a separate line of development.
+    c: The feature can be developed on a branch in the existing repository; a separate repository is not required
+      for this workflow.
+    d: A remote is a repository stored elsewhere. It is not the mechanism for separating a feature's line of work.
+sources:
+- url: https://docs.github.com/en/pull-requests/reference/branches
+  title: Branches (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Branches let you develop features, fix bugs, or safely experiment with new ideas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

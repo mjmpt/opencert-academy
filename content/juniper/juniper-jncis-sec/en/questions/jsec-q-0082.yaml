@@ -1,0 +1,46 @@
+id: jsec-q-0082
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A managed laptop reports an unknown issuer after an SRX begins outbound TLS inspection. The displayed
+  certificate names the requested website.
+question: What change addresses the trust failure while preserving certificate validation?
+options:
+- id: a
+  text: Disable server certificate checking in the SSL proxy profile for all outbound sessions.
+- id: b
+  text: Load the laptop certificate as the SRX trusted server CA profile.
+- id: c
+  text: Replace the website certificate with the SRX service certificate.
+- id: d
+  text: Distribute the approved proxy root CA certificate to the managed laptop trust store.
+answer:
+- d
+explanation:
+  correct: The SRX signs the generated client-facing certificate with its proxy root CA, so the managed client must
+    trust that issuer.
+  wrong:
+    a: Disabling server validation affects the SRX-to-website check and does not establish client trust in the generated
+      certificate.
+    b: A client certificate is not the CA certificate that validates the generated issuer in the laptop trust store.
+    c: The external website owns its certificate; replacing it is unrelated to installing the organization’s proxy
+      trust anchor.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/managing-keys-certificates-ssl-proxy.html
+  title: SSL Certificates Support on SRX Series Firewalls
+  checked: '2026-12-13'
+  expect:
+  - public key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

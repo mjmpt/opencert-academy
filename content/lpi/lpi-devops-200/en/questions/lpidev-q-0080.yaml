@@ -1,0 +1,44 @@
+id: lpidev-q-0080
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations team needs to enrich and normalize web log records before analysis in OpenSearch. The team
+  is considering a server-side component between its collector and index.
+question: Which component is designed for that processing role in the documented OpenSearch log path?
+options:
+- id: a
+  text: Data Prepper, which can process records before downstream analysis.
+- id: b
+  text: Prometheus, which normalizes documents for an OpenSearch index.
+- id: c
+  text: LogQL, which transforms records before the collector reads them.
+- id: d
+  text: OpenSearch Dashboards, which buffers events during transport outages.
+answer:
+- a
+explanation:
+  correct: Data Prepper supports processing such as filtering, enrichment, transformation, and normalization for
+    downstream analysis.
+  wrong:
+    b: Prometheus is a metrics monitoring system, not the described document processing tier.
+    c: LogQL is Loki's query language and is not the server-side processing component in the OpenSearch flow.
+    d: Dashboards is used to explore and visualize data; it is not the event transport buffer in this pipeline.
+sources:
+- url: https://docs.opensearch.org/latest/data-prepper/
+  title: OpenSearch Data Prepper
+  checked: '2026-12-13'
+  expect:
+  - filtering, enriching, transforming, normalizing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

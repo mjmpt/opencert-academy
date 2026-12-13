@@ -1,0 +1,45 @@
+id: kcn-q-0064
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer sees a project move from Incubating to Graduated and assumes the university now has
+  a support contract. What is the correct interpretation?
+question: What does the project stage establish?
+options:
+- id: a
+  text: The project stage creates a guaranteed response time for every deployment.
+- id: b
+  text: The project stage proves the university configuration is secure.
+- id: c
+  text: The project stage fixes the version that every downstream distribution must use.
+- id: d
+  text: The project stage is a maturity signal; support terms must be checked separately.
+answer:
+- d
+explanation:
+  correct: CNCF stages communicate project maturity under its processes. They do not create an organization-specific
+    commercial support agreement.
+  wrong:
+    a: A maturity stage is not a response-time commitment.
+    b: Security still depends on configuration, deployment, and maintenance.
+    c: Downstream distributions select and maintain versions under their own policies.
+sources:
+- url: https://www.cncf.io/projects/
+  title: Graduated and Incubating Projects | CNCF
+  expect:
+  - Graduated Projects considered stable, widely adopted, and production ready
+  - Incubating Projects used successfully in production
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

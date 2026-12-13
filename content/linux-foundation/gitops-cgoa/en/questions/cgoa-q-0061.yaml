@@ -1,0 +1,43 @@
+id: cgoa-q-0061
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network team maintains the same Deployment in two clusters, with a different replica count and hostname
+  in production. Most fields should remain identical.
+question: Which format best represents the shared resources and the small environment-specific changes?
+options:
+- id: a
+  text: Use a shared Kustomize base with a production overlay for the differing values.
+- id: b
+  text: Copy the full manifest tree and edit each copy independently.
+- id: c
+  text: Store only the production hostname in a Helm values file and omit the Deployment.
+- id: d
+  text: Use a shell script that applies manual kubectl edits after each release.
+answer:
+- a
+explanation:
+  correct: A shared base keeps common resources together, while an overlay expresses the deliberate production delta.
+  wrong:
+    b: Independent copies drift as common changes are applied inconsistently.
+    c: A values file without a chart that defines the Deployment does not describe the complete desired resources.
+    d: Imperative edits are not a durable declarative description and can be lost or repeated unpredictably.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/kustomize/
+  title: Kustomize (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - If the kustomization.yaml file exists
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

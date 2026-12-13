@@ -1,0 +1,20 @@
+id: itil-q-0054
+exam: itil5f
+lang: es
+scenario: Un pipeline reconstruye, prueba y promueve a diario un cambio de nómina, mientras los entornos se crean y eliminan automáticamente. El responsable del servicio debe nombrar el patrón de entrega.
+question: ¿Qué términos describen este patrón?
+options:
+- id: a
+  text: Release manual y pruebas trimestrales
+- id: b
+  text: Diseño del modelo operativo
+- id: c
+  text: Prácticas de integración continua, entrega continua y despliegue continuo
+- id: d
+  text: Solo recuperación ante desastres
+explanation:
+  correct: CI, CD y la automatización del despliegue describen el traslado frecuente, automatizado y respaldado por evidencias desde la compilación hasta los entornos activos.
+  wrong:
+    a: Los pipelines automatizados diarios son lo contrario de las ceremonias manuales trimestrales.
+    b: El diseño del modelo operativo es un tema de gobernanza. No nombra el patrón del pipeline.
+    d: La recuperación ante desastres se ocupa de restablecer el servicio tras una interrupción grave, no de la cadencia habitual de entrega.

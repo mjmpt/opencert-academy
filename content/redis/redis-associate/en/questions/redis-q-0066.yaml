@@ -1,0 +1,44 @@
+id: redis-q-0066
+exam: redis-associate
+objective_ids:
+- redis-associate-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A worker sends an increment command to Redis, then loses the socket before receiving a reply. The job
+  runner proposes immediate replay.
+question: What should the service determine before retrying the command?
+options:
+- id: a
+  text: Whether the client has response decoding enabled
+- id: b
+  text: Whether the Python client was imported without an exception
+- id: c
+  text: Whether Redis could have applied the increment before the reply was lost
+- id: d
+  text: Whether another worker uses a different connection URL
+answer:
+- c
+explanation:
+  correct: 'A lost reply leaves the command outcome unknown: Redis may have applied the increment, so replaying
+    it could increment twice.'
+  wrong:
+    a: Response decoding affects how replies are represented, not whether the increment was applied.
+    b: Successful import says nothing about whether Redis executed the command before the socket failed.
+    d: A different connection URL does not establish whether this command took effect.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/connect/
+  title: Connect to the server, Redis documentation
+  checked: '2026-12-13'
+  expect:
+  - redis-py
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

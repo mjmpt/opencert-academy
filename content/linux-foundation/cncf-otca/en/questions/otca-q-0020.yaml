@@ -1,0 +1,40 @@
+id: otca-q-0020
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A message consumer processes a batch containing records produced by several independent request traces.
+  The team wants one trace for the batch processing interval while retaining causal references to each originating
+  request.
+question: Which span relationship should the consumer use for the producer contexts?
+options:
+- id: a
+  text: Add links to the producer span contexts while keeping the consumer trace distinct.
+- id: b
+  text: Reuse one producer trace ID for the entire consumer operation.
+- id: c
+  text: Create separate child spans for each producer and discard the batch span.
+- id: d
+  text: Set every producer span ID as the consumer span's parent ID.
+answer:
+- a
+explanation:
+  correct: Links can represent multiple causal relationships without making the consumer a child of one producer
+    or merging trace membership.
+  wrong:
+    b: Reusing a producer trace ID would incorrectly assign the batch operation to one source trace rather than
+      preserving the distinct causes.
+    c: Child spans can describe suboperations, but discarding the batch span loses the operation that represents
+      processing the batch.
+    d: A span has at most one direct parent, so several producer contexts cannot all be represented as its parent.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/data-model/
+  title: Traces Data Model (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Links allow additional types of span relationships
+status: draft

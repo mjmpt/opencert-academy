@@ -1,0 +1,44 @@
+id: jsec-q-0048
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer selects sinkholing for a DNS detection rule. The change review finds no site-specific
+  sinkhole destination in the SRX configuration.
+question: What is the safest next step before deploying the action?
+options:
+- id: a
+  text: Copy the example sinkhole FQDN from the guide into production
+- id: b
+  text: Configure and validate the intended sinkhole target for the site
+- id: c
+  text: Replace the DNS rule with an unrestricted permit policy
+- id: d
+  text: Assume the action will use the corporate resolver automatically
+answer:
+- b
+explanation:
+  correct: Juniper documents sinkhole configuration as required when sinkhole is the selected action. The production
+    destination must be selected and validated for the site.
+  wrong:
+    a: The documented example value is illustrative and should not be copied as an operational destination.
+    c: An unrestricted permit policy does not provide the selected DNS protection.
+    d: The guide does not say that the corporate resolver is automatically chosen as the sinkhole target.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-dns-sinkhole-overview.html
+  title: DNS Sinkhole Overview
+  checked: '2026-12-13'
+  expect:
+  - redirect malicious requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,85 @@
+---
+exam: aws-security-specialty
+lang: es
+id: awsscs-l-037
+title: Implementación de líneas base de cuentas con StackSets
+summary: Use StackSets compatibles con la organización para implementar líneas base de seguridad aprobadas de manera uniforme
+  a medida que se incorporan cuentas y estas cambian de unidad organizativa.
+---
+
+## Escenario
+
+Una empresa de software sanitario tiene cuentas independientes de producción, desarrollo y seguridad en AWS Organizations. Los auditores descubren que algunas cuentas carecen de un registrador de configuración estándar y de un parámetro de contacto para incidentes. El equipo de plataforma debe implementar una línea base aprobada en las cuentas miembro existentes y garantizar que las cuentas recién creadas también la reciban, sin depender de que un ingeniero recuerde una lista de verificación.
+
+## Lo que necesita saber
+
+### El modelo de StackSet
+
+AWS CloudFormation StackSets amplía las pilas a través de cuentas y regiones. Un StackSet contiene una plantilla y parámetros de implementación. Cada instancia de pila representa ese StackSet implementado en una cuenta y región de destino. Este modelo resulta útil cuando la misma línea base debe administrarse de forma centralizada, mientras los equipos de aplicaciones conservan el control de sus propias pilas.
+
+Para las cuentas de AWS Organizations, los permisos administrados por el servicio permiten que CloudFormation cree y use los roles de servicio necesarios. Se requiere acceso de confianza entre CloudFormation StackSets y Organizations. La organización debe tener habilitadas todas las características; la facturación consolidada por sí sola no es suficiente. Un administrador de la cuenta de administración activa el acceso de confianza. Una vez habilitado, la cuenta de administración y los administradores delegados registrados pueden crear y administrar StackSets administrados por el servicio.
+
+El alcance de los permisos administrados por el servicio está limitado a la organización. Un StackSet puede tener como destino la organización o unidades organizativas (OU) seleccionadas, y un destino de OU principal incluye las OU secundarias. Los filtros de cuenta pueden precisar los destinos. La cuenta de administración no es un destino de implementación para los StackSets administrados por el servicio, aunque pertenezca a la organización. No se pueden seleccionar como destino cuentas ajenas a la organización. Este límite permite incorporar la estructura de la organización al diseño de la implementación.
+
+### Cómo elegir un destino de implementación
+
+Use una OU cuando la pertenencia represente un límite de políticas estable, como las cuentas de producción. Un destino que abarque toda la organización es adecuado para una línea base verdaderamente universal, pero también puede dificultar la administración de excepciones. Si un recurso de seguridad no debe aparecer en una OU de entorno aislado, seleccione las OU adecuadas en lugar de depender de que los operadores excluyan cuentas después de la implementación.
+
+La implementación automática puede agregar instancias de StackSet cuando se incorporan cuentas a una organización o a una OU seleccionada como destino. También puede gestionar cuentas trasladadas entre OU, según la configuración de implementación automática de StackSet. Considérela una automatización del ciclo de vida, no un sustituto de probar la plantilla ni de definir un comportamiento seguro de eliminación. Al eliminar una instancia de pila, se pueden eliminar los recursos administrados por la pila. Revise las políticas de retención y eliminación, y organice los cambios de destino por etapas cuando una línea base administre recursos persistentes.
+
+La administración delegada separa las operaciones rutinarias de StackSet de la cuenta de administración. No es un privilegio limitado a una OU específica: AWS documenta que los administradores delegados pueden implementar en cualquier cuenta de la organización y que la cuenta de administración no puede restringirlos a determinadas OU u operaciones de StackSet. Delegue la administración únicamente a una cuenta de plataforma estrictamente controlada y gobierne a sus operadores con permisos de IAM, revisiones y supervisión.
+
+### Contenido y propiedad de la línea base
+
+Una línea base debe contener recursos cuya propiedad central esté claramente definida. Algunos ejemplos son los roles de IAM estándar para operaciones de seguridad, recopilación de configuración y destinos de registro para toda la organización. Evite incluir recursos específicos de aplicaciones en el mismo StackSet solo por la comodidad de la implementación. Compartir la propiedad del ciclo de vida dificulta comprender los errores y las eliminaciones.
+
+Los StackSets con permisos administrados por el servicio tienen restricciones documentadas para las plantillas. No admiten pilas anidadas ni plantillas que contengan macros o transformaciones. Compruebe estas restricciones antes de adoptar una plantilla existente. Si una plantilla requiere características no admitidas, simplifíquela o divídala, o use otro modelo de implementación cuyas ventajas y desventajas operativas estén claras.
+
+## Cómo funciona en la práctica
+
+La empresa primero clasifica las cuentas en OU y aprueba una plantilla de línea base en el control de código fuente. El equipo de seguridad la prueba en una OU de entornos no productivos. Un administrador de la cuenta de administración de Organizations activa el acceso de confianza mediante CloudFormation StackSets. Luego, el equipo de plataforma crea un StackSet con permisos administrados por el servicio, selecciona solo las OU de producción y desarrollo, y elige las regiones donde se requiere la línea base.
+
+Por ejemplo, la plantilla puede crear un rol de IAM utilizado por la cuenta central de seguridad. La política de confianza debe identificar la entidad principal central aprobada y limitar los permisos del rol a las tareas previstas de lectura o respuesta. La revisión de la plantilla comprueba tanto la configuración de los recursos como el destino de implementación. Una política de confianza incorrecta replicada en todas las cuentas expone a toda la flota, por lo que el proceso de cambios trata la revisión de la plantilla y la revisión de la implementación como controles independientes.
+
+Antes de aprobar la primera implementación, defina un límite de propiedad para cada recurso. StackSets realiza el seguimiento de los recursos mediante instancias de pila, por lo que las ediciones directas de recursos administrados de forma centralizada pueden sobrescribirse o generar desviaciones que deban resolverse en la siguiente actualización. Informe a los equipos de cuentas qué recursos se administran de forma centralizada y proporcione un canal para solicitar cambios. Para las ediciones de emergencia, registre el motivo y luego concilie deliberadamente la plantilla y la instancia de pila. Este acuerdo operativo reduce las sorpresas durante la respuesta a incidentes y facilita las auditorías posteriores.
+
+Una implementación segura se realiza por etapas:
+
+1. Valide la sintaxis de la plantilla y el diseño de seguridad, incluido el alcance de las políticas de IAM y el comportamiento de eliminación de recursos.
+2. Implemente en una OU de prueba dedicada e inspeccione el estado de las instancias de pila en cada región de destino.
+3. Confirme los recursos resultantes y el acceso central esperado mediante una sesión de prueba con un rol.
+4. Amplíe a una OU de producción limitada, supervise los errores y, luego, agregue otras OU cuando el equipo de operaciones acepte el resultado.
+5. Habilite la implementación automática solo después de decidir qué ocurrirá cuando las cuentas entren en la OU seleccionada como destino o salgan de ella.
+
+Si una instancia falla, no amplíe de inmediato los permisos ni vuelva a intentarlo en toda la organización. Determine si la causa es un error de plantilla, una elección de región, una restricción de cuenta o un conflicto a nivel de cuenta. Resuelva la causa en la plantilla o en el plan de implementación y, luego, vuelva a intentarlo con un destino limitado. Conserve el registro de la operación de StackSet junto con la solicitud de cambio para que quienes respondan puedan identificar la versión exacta de la plantilla y los pares de cuenta y región afectados.
+
+| Enfoque de implementación | Configuración de permisos | Límite del destino | Ciclo de vida de las cuentas |
+|---|---|---|---|
+| StackSet administrado por el servicio | Acceso de confianza y roles administrados por AWS | OU de Organizations o cuentas dentro de la organización | Puede implementar automáticamente en cuentas nuevas aptas |
+| StackSet autoadministrado | El equipo crea los roles de administración y ejecución | Cuentas donde estén configurados los roles y la relación de confianza | El equipo mantiene la configuración de roles y la selección de destinos |
+| Pila manual por cuenta | Credenciales y permisos locales | Cuenta seleccionada individualmente | Las cuentas nuevas requieren una acción independiente |
+
+## Errores comunes
+
+- **Seleccionar toda la organización como destino por costumbre.** Primero determine qué OU deben tener el recurso y si se excluye deliberadamente la cuenta de administración.
+- **Suponer que los administradores delegados están limitados a las OU.** AWS les concede amplias capacidades de implementación en la organización; proteja debidamente la cuenta delegada.
+- **Olvidar los requisitos previos del acceso de confianza.** Verifique que Organizations esté en modo de todas las características y active el acceso desde una cuenta de administración autorizada.
+- **Tratar la implementación automática como inocua.** Los traslados y las eliminaciones de cuentas pueden cambiar las instancias de pila. Defina la retención de recursos y el comportamiento de eliminación antes de habilitarla.
+- **Reutilizar características de plantilla no admitidas.** Los StackSets administrados por el servicio no admiten pilas anidadas, macros ni transformaciones. Pruebe pronto el flujo real de la plantilla.
+- **Mezclar la propiedad central con la de las aplicaciones.** Mantenga separados los recursos de la línea base para que una actualización de StackSet no administre accidentalmente cargas de trabajo que pertenecen a otro equipo.
+
+## Enfoque del examen
+
+- Seleccione permisos administrados por el servicio para implementar de forma centralizada en cuentas administradas por AWS Organizations.
+- Distinga la selección de destinos por organización y OU de la implementación entre organizaciones.
+- Reconozca el alcance del acceso de confianza y de los administradores delegados.
+- Tenga en cuenta la implementación automática cuando se agregan cuentas a las OU seleccionadas como destino o se trasladan dentro de ellas.
+- Identifique las restricciones de las características de plantilla antes de elegir StackSets.
+
+## Resumen
+
+- StackSets crea y administra instancias de pila en varias cuentas y regiones a partir de una definición central.
+- Los permisos administrados por el servicio se basan en el acceso de confianza con AWS Organizations.
+- La selección de destinos por OU puede expresar límites de seguridad, mientras que los administradores delegados conservan un amplio alcance de implementación en la organización.
+- La implementación automática admite cuentas nuevas, pero requiere planificar deliberadamente el ciclo de vida y las eliminaciones.
+- Pruebe las plantillas y el alcance de implementación por separado antes de ampliar una línea base.

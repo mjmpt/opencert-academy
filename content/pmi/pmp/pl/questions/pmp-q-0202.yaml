@@ -1,0 +1,20 @@
+id: pmp-q-0202
+exam: pmp
+lang: pl
+scenario: Podczas retrospektywy zebrano jedenaście wniosków. Żadnemu nie przypisano właściciela ani terminu i nie sprawdzono ich realizacji. W kolejnej fazie powtarza się ten sam błąd w szacowaniu.
+question: Których elementów ciągłego doskonalenia brakuje?
+options:
+- id: a
+  text: Zapisania wniosków w repozytorium projektu
+- id: b
+  text: Przedstawienia wniosków przy zamknięciu projektu
+- id: c
+  text: Wykorzystania wniosków przez przypisanie właścicieli, aktualizowanie procesów doskonalenia i aktualizowanie organizacyjnych zasobów procesowych
+- id: d
+  text: Organizowania większej liczby retrospektyw
+explanation:
+  correct: Wykorzystywanie wniosków oznacza przypisywanie właścicieli, aktualizowanie procesów i uzupełnianie zasobów procesowych organizacji. Wnioski bez przypisanych działań są nekrologami, a nie usprawnieniami.
+  wrong:
+    a: Zapisanie informacji oznacza ich przechowywanie, a nie wykorzystanie.
+    b: Przedstawienie wniosków bez ich wdrożenia niczego nie zmienia.
+    d: Więcej retrospektyw bez dalszych działań utrwala ten sam schemat.

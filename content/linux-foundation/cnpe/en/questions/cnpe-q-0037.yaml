@@ -1,0 +1,39 @@
+id: cnpe-q-0037
+exam: cnpe
+objective_ids:
+- cnpe-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+status: draft
+lang: en
+scenario: A payment platform reports intermittent failures after a release. One Pod is restarting, while the other
+  replicas and unrelated services appear healthy. The incident lead asks for a first step that narrows the cause
+  without changing production state.
+question: Which investigation best establishes whether the failure is isolated to the workload?
+options:
+- id: a
+  text: Drain every node hosting a payment Pod and wait for replacement replicas.
+- id: b
+  text: Delete the payment Deployment so the cluster recreates its desired state.
+- id: c
+  text: Describe the affected Pod, inspect its events and logs, and compare peer Pod and node status.
+- id: d
+  text: Increase the liveness probe delay for every workload in the namespace.
+answer:
+- c
+explanation:
+  correct: Pod details and events can expose lifecycle or probe clues, while peer and node comparisons test whether
+    the symptom is local or broader. This gathers evidence before a disruptive remediation.
+  wrong:
+    a: Draining nodes changes scheduling and availability before the incident scope or node health has been established.
+    b: Deleting the controller disrupts all replicas and removes a useful point of comparison without testing a
+      supported cause.
+    d: A namespace-wide probe change masks symptoms across workloads and does not explain why one Pod is restarting.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/
+  title: Troubleshooting Applications
+  checked: '2026-12-13'
+  expect:
+  - common issues with Kubernetes resources
+exam_version: Current CNCF CNPE curriculum, unversioned

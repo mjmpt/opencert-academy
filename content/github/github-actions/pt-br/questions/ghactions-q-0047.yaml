@@ -1,0 +1,23 @@
+id: ghactions-q-0047
+exam: github-actions
+lang: pt-br
+scenario: A primeira tentativa de uma execução executou os jobs `build` e `package`. Um engenheiro executou novamente
+  apenas o job `package` com falha e baixou o arquivo compactado de logs da tentativa repetida.
+question: Por que esse arquivo pode não incluir os logs do job `build` original?
+options:
+- id: a
+  text: O GitHub remove os logs de jobs bem-sucedidos assim que outra tentativa é iniciada.
+- id: b
+  text: Os arquivos compactados de execuções parciais incluem apenas os jobs executados naquela tentativa.
+- id: c
+  text: Os logs dos jobs são armazenados apenas quando o workflow tem artefatos.
+- id: d
+  text: Executar um job novamente exclui os logs de todas as tentativas anteriores.
+explanation:
+  correct: O arquivo compactado de uma execução parcial abrange os jobs executados novamente; portanto, os logs
+    de compilação da tentativa anterior precisam ser obtidos separadamente.
+  wrong:
+    a: O status de sucesso não faz com que os logs desapareçam apenas porque outro job foi executado novamente.
+    c: Logs e artefatos enviados são dados separados da execução; artefatos não são um pré-requisito para os logs
+      dos jobs.
+    d: A tentativa anterior continua relevante, e seu arquivo compactado pode ser baixado para completar o registro.

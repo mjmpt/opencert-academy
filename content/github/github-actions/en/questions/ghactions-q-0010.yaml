@@ -1,0 +1,42 @@
+id: ghactions-q-0010
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Bash step calculates `RELEASE_CHANNEL=stable`. The next step in the same job must read it.
+question: Which action should the first step take?
+options:
+- id: a
+  text: Assign the value only to a shell variable in the first step.
+- id: b
+  text: Append `RELEASE_CHANNEL=stable` to the file named by `GITHUB_ENV`.
+- id: c
+  text: Write it to `GITHUB_OUTPUT` without assigning a step ID, then use `$RELEASE_CHANNEL` in any job.
+- id: d
+  text: Add it to the runner machine profile manually.
+answer:
+- b
+explanation:
+  correct: Writing the entry to `GITHUB_ENV` makes it available to subsequent steps in that job.
+  wrong:
+    a: A shell variable in one step is local to that process. The next step starts a new shell.
+    c: GITHUB_OUTPUT defines a step output. It does not set a shell variable for other jobs.
+    d: Manually changing a runner profile is unnecessary and not a workflow-scoped communication method.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - subsequent steps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

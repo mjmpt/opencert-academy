@@ -1,0 +1,44 @@
+id: tfadv-q-0040
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance platform's CI job hangs because an input variable is unset, although the team expects all deployment
+  values to be supplied by the pipeline.
+question: Which change makes the run fail clearly instead of waiting for terminal input?
+options:
+- id: a
+  text: Run terraform apply with -auto-approve so missing variables receive defaults.
+- id: b
+  text: Set TF_IN_AUTOMATION and rely on it to supply every required variable.
+- id: c
+  text: Run terraform fmt -check before initialization to populate input values.
+- id: d
+  text: Pass -input=false and provide required values through controlled pipeline inputs.
+answer:
+- d
+explanation:
+  correct: The -input=false option disables interactive prompting. The pipeline must provide required variables
+    through configuration or explicit arguments.
+  wrong:
+    a: Auto-approval skips the approval prompt, but it does not invent values for required variables.
+    b: TF_IN_AUTOMATION adjusts some output messages. It does not provide missing inputs.
+    c: Formatting checks layout and does not initialize providers or assign variable values.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/automation/automate-terraform
+  title: Running Terraform in automation
+  checked: '2026-12-13'
+  expect:
+  - The -input=false option indicates that Terraform should not attempt to prompt for input
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

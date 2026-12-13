@@ -1,0 +1,22 @@
+id: ghf-q-0028
+exam: github-foundations
+lang: pt-br
+scenario: Um coordenador de lançamento precisa adicionar um guia operacional curto em Markdown a um repositório
+  no qual tem acesso de gravação. A ramificação padrão está protegida.
+question: Qual fluxo de trabalho deve ser usado?
+options:
+- id: a
+  text: Aguardar um administrador copiar o arquivo sem criar um registro de revisão.
+- id: b
+  text: Enviá-lo diretamente para a ramificação padrão protegida e pedir uma revisão depois.
+- id: c
+  text: Criá-lo em um repositório pessoal e substituir o link do repositório da equipe.
+- id: d
+  text: Criar o arquivo em uma nova ramificação, visualizá-lo e, em seguida, propor a alteração para revisão.
+explanation:
+  correct: Criar em uma ramificação e propor uma alteração segue o fluxo documentado ao trabalhar com uma ramificação
+    padrão protegida.
+  wrong:
+    a: A cópia feita por um administrador é desnecessária e elimina o processo normal de revisão da alteração proposta.
+    b: Criar arquivos não substitui a proteção da ramificação.
+    c: Uma cópia pessoal não é a alteração oficial da equipe.

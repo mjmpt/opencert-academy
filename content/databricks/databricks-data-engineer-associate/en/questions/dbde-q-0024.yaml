@@ -1,0 +1,46 @@
+id: dbde-q-0024
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A governance team must retain an independent Delta snapshot of data from a supported SaaS source, but
+  wants to minimize custom authentication and incremental-read code.
+question: What should the engineer assess first?
+options:
+- id: a
+  text: Lakehouse Federation, because it always creates a retained physical copy.
+- id: b
+  text: A managed Lakeflow Connect connector for the SaaS source, including its prerequisites and destination behavior.
+- id: c
+  text: A continuous Spark job with an empty source and a manually uploaded CSV.
+- id: d
+  text: An ODBC client installed on the SaaS application server.
+answer:
+- b
+explanation:
+  correct: A managed Lakeflow Connect connector is designed to reduce custom ingestion operations such as authentication
+    and incremental reads. The team must confirm the connector supports its source and requirements.
+  wrong:
+    a: Federation is for querying supported external data in place and does not itself satisfy the requirement for
+      an independent landed snapshot.
+    c: The design has no source connection and would not implement the feed.
+    d: An ODBC driver is for database client connectivity and does not provide the managed SaaS ingestion design
+      requested.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect/saas-overview
+  title: Managed SaaS connectors (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - Each connector handles source-specific authentication, incremental reads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

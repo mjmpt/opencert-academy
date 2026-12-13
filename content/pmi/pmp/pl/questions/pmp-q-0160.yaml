@@ -1,0 +1,20 @@
+id: pmp-q-0160
+exam: pmp
+lang: pl
+scenario: Zasoby zostają zwolnione dzień po uruchomieniu usługi. Zespół operacyjny, który ją przejmuje, odkrywa, że jedyne osoby znające konfigurację pracują już przy innych projektach.
+question: Który czynnik wspomagający zamknięcie obsłużono niewłaściwie?
+options:
+- id: a
+  text: Przed zamknięciem i zwolnieniem zasobów potwierdzić gotowość do przekazania, w tym ciągłość wiedzy i obsady
+- id: b
+  text: Szybciej zamknąć konta finansowe
+- id: c
+  text: Wcześniej uzyskać zatwierdzenie ukończenia
+- id: d
+  text: Wcześniej zarejestrować wnioski wyciągnięte z doświadczeń
+explanation:
+  correct: Potwierdzenie gotowości obejmuje ciągłość obsady. Przedwczesne zwolnienie zasobów pozostawia zespół operacyjny bez wsparcia, czemu właśnie mają zapobiegać kontrole przekazania.
+  wrong:
+    b: Szybsze zamknięcie finansów nie przekazuje kompetencji.
+    c: Wcześniejsze zatwierdzenie bez potwierdzenia gotowości pogłębia problem.
+    d: Zarejestrowane wnioski nie zapewniają obsady zespołu operacyjnego.

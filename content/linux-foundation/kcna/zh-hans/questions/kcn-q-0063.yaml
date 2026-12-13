@@ -1,0 +1,20 @@
+id: kcn-q-0063
+exam: kcna
+lang: zh-hans
+scenario: 一所大学的团队在 CNCF Cloud Native Landscape 中发现了一款日志工具。该项目没有与大学身份提供方进行集成测试的文档记录。团队应得出什么结论？
+question: 哪项后续步骤最有助于支持生产环境决策？
+options:
+- id: a
+  text: Treat its landscape placement as confirmation that it is the standard choice.
+- id: b
+  text: Test the required identity and telemetry flows in a representative environment.
+- id: c
+  text: Assume open source licensing guarantees compatible authentication.
+- id: d
+  text: Reject every landscape-listed project because categories are marketing.
+explanation:
+  correct: Landscape 可以按类别帮助查找工具，但无法证明工具适合本地环境。团队应验证所依赖的接口和行为。
+  wrong:
+    a: Landscape 条目是发现工具的辅助信息，不代表推荐，也不等同于集成测试。
+    c: 许可证不能证明协议兼容性或身份验证行为。
+    d: Landscape 对发现工具很有帮助。项目被列入其中并不意味着它不适用。

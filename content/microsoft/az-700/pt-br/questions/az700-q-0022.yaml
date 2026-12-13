@@ -1,0 +1,26 @@
+id: az700-q-0022
+exam: az-700
+lang: pt-br
+scenario: Uma migração de datacenter inclui um pequeno grupo de máquinas virtuais cujas licenças de aplicativo estão
+  vinculadas aos endereços IP privados atuais. A equipe de rede pode rotear a sub-rede de destino pela conexão S2S,
+  mas o responsável pelo aplicativo não pode aprovar mudanças de endereço durante esta migração.
+question: Qual projeto a equipe deve avaliar para este caso de migração com essa restrição?
+options:
+- id: a
+  text: Substituir a conexão S2S por um gateway point-to-site para a sub-rede dos servidores
+- id: b
+  text: Avaliar o Azure Extended Network para a sub-rede, incluindo os limites e pré-requisitos documentados
+- id: c
+  text: Anunciar a mesma sub-rede do Azure e do ambiente local por BGP sem alterar a topologia
+- id: d
+  text: Criar um segundo gateway de rede local com os mesmos prefixos para preservar os endereços
+explanation:
+  correct: O Azure Extended Network destina-se a casos em que as máquinas não podem alterar seus endereços IP durante
+    a migração. Antes de escolhê-lo, a equipe deve confirmar os requisitos de sub-rede, dispositivo de rede, roteamento
+    e capacidade.
+  wrong:
+    a: A VPN point-to-site conecta computadores clientes individuais e não estende a sub-rede dos servidores para
+      as cargas de trabalho migradas.
+    c: Anunciar o mesmo prefixo dos dois locais cria roteamento ambíguo e, por si só, não preserva a conectividade
+      das máquinas.
+    d: Definições duplicadas de gateway de rede local não estendem uma sub-rede nem tornam seguras as rotas sobrepostas.

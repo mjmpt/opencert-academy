@@ -1,0 +1,22 @@
+id: awsscs-q-0047
+exam: aws-security-specialty
+lang: es
+scenario: Una política de plataforma concede ec2:RunInstances a un rol de desarrollador. El límite de permisos de
+  la cuenta permite acciones de S3 y CloudWatch, pero no permite acciones de EC2. No hay ninguna denegación explícita.
+question: ¿Cuál es el resultado efectivo cuando el rol intenta lanzar una instancia?
+options:
+- id: a
+  text: La solicitud se deniega porque la concesión de identidad excede el límite
+- id: b
+  text: La solicitud se permite porque la política de identidad la concede
+- id: c
+  text: El límite concede el lanzamiento porque define el máximo
+- id: d
+  text: La solicitud se permite a menos que una SCP también la deniegue
+explanation:
+  correct: Los permisos de identidad y un límite se intersectan. El límite no incluye la acción de EC2, por lo que
+    el rol no puede realizarla.
+  wrong:
+    b: Una concesión de identidad no basta cuando un límite de permisos no permite la misma acción.
+    c: Un límite establece un máximo y no concede acciones por sí mismo.
+    d: El límite ya restringe esta solicitud. No se necesita una SCP para denegarla.

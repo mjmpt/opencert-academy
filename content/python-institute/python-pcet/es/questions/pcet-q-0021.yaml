@@ -1,0 +1,24 @@
+id: pcet-q-0021
+exam: python-pcet
+lang: es
+scenario: Un equipo de versiones cuenta con un pequeño conjunto de comprobaciones unitarias y de integración estables. Su
+  conjunto de pruebas de extremo a extremo consume la mayor parte del tiempo de compilación, y varias pruebas repiten los
+  mismos casos límite de cálculo mediante la interfaz web.
+question: ¿Qué cambio mejora más el conjunto de pruebas y conserva evidencia útil de extremo a extremo?
+options:
+- id: a
+  text: Traslade los casos aritméticos detallados a pruebas unitarias y conserve algunos flujos de trabajo completos representativos.
+- id: b
+  text: Elimine todas las pruebas que abarquen más de una función de Python.
+- id: c
+  text: Reemplace los cálculos de producción en todas las pruebas por simulaciones configuradas.
+- id: d
+  text: Ejecute las mismas pruebas de flujos de trabajo completos con mayor frecuencia, sin cambiar su alcance.
+explanation:
+  correct: Las reglas deterministas detalladas corresponden a una capa acotada. Un pequeño conjunto representativo de rutas
+    completas sigue comprobando la conexión entre componentes y el comportamiento entregado.
+  wrong:
+    b: Algunos defectos se producen entre componentes, por lo que eliminar todas las comprobaciones de mayor alcance dejaría
+      los contratos de integración sin evidencia directa.
+    c: Simular el cálculo en sí impediría que las pruebas verificaran el comportamiento que se supone que deben proteger.
+    d: Aumentar la frecuencia no reduce la duplicación del alcance ni facilita el diagnóstico de una prueba lenta.

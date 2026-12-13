@@ -1,0 +1,20 @@
+id: awsdeng-q-0047
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某状态机定义使用了优化的 Glue 集成，但执行报告称作业名称字段的参数大小写无效。
+question: 作者应使用哪种字段形式？
+options:
+- id: a
+  text: glue:JobName
+- id: b
+  text: JobName
+- id: c
+  text: JOB_NAME
+- id: d
+  text: jobName
+explanation:
+  correct: 优化的 Glue 集成在状态机请求中使用小驼峰形式的字段 jobName。
+  wrong:
+    a: glue:JobName 不是请求字段；它类似于带服务前缀的操作表示法。
+    b: JobName 使用的是服务 API 的大小写形式，而不是优化集成所要求的字段大小写形式。
+    c: JOB_NAME 不是预期的 Step Functions 集成参数名称。

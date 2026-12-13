@@ -1,0 +1,24 @@
+id: dbde-q-0071
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline é validado com o destino dev, mas depois executa deploy sem um destino. O padrão configurado
+  é dev, enquanto o chamado de release exige prod.
+question: Qual é a correção mais segura?
+options:
+- id: a
+  text: Altere o destino padrão para prod e omita as flags de destino em todos os lugares
+- id: b
+  text: Use -t prod para validação e implantação, depois verifique o workspace informado
+- id: c
+  text: Execute bundle deploy pela interface do workspace de produção
+- id: d
+  text: Use bundle run sem um destino para inferir produção pelo nome do job
+explanation:
+  correct: Passar -t prod tanto para a validação quanto para a implantação torna explícito o destino pretendido;
+    verificar o workspace informado confirma o destino.
+  wrong:
+    a: Alterar um padrão pode afetar outros fluxos de trabalho, e omitir a flag de destino deixa o release dependente
+      de uma configuração implícita.
+    c: Iniciar o comando pela interface de um workspace não corrige, por si só, a seleção do destino da CLI nesse
+      fluxo de trabalho de release.
+    d: O nome de um job não seleciona um destino do bundle; o comando ainda pode usar o padrão dev configurado.

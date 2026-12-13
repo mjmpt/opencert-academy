@@ -1,0 +1,44 @@
+id: dbde-q-0053
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two independent preparation tasks refresh meter events and service-area reference data. A report-building
+  task reads both outputs, so it must wait for each refresh to finish.
+question: How should the job graph represent this requirement?
+options:
+- id: a
+  text: Make the two preparation tasks depend on each other
+- id: b
+  text: Leave all tasks unconnected and rely on their display order
+- id: c
+  text: Make the report task depend on both preparation tasks
+- id: d
+  text: Make one preparation task depend on the report task
+answer:
+- c
+explanation:
+  correct: Both upstream tasks are prerequisites for the report, so both dependency edges should lead to the report
+    task.
+  wrong:
+    a: The preparations are independent and do not require ordering between themselves.
+    b: Graph position does not encode a prerequisite; explicit dependencies are required.
+    d: This reverses the required flow and could start reporting before its input is ready.
+sources:
+- url: https://docs.databricks.com/gcp/en/jobs
+  title: Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - tasks in a job and their dependencies form a directed acyclic graph
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

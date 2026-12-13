@@ -1,0 +1,49 @@
+id: otca-q-0004
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A worker team wants to compare queue depth, inspect one delayed job path, and read the related timeout
+  message.
+question: Which investigation sequence best matches the telemetry data types?
+options:
+- id: a
+  text: Use a trace for the queue total, a log for every job duration, and a resource to identify the timeout cause.
+- id: b
+  text: Use a queue-depth gauge, a trace for the delayed job, and a correlated log for the timeout event.
+- id: c
+  text: Use a log count for queue depth, a profile for the job path, and a metric for the message text.
+- id: d
+  text: Use a resource attribute for queue depth, a histogram for one exact job, and a span name for the full error
+    message.
+answer:
+- b
+explanation:
+  correct: The gauge shows the current queue level, a trace shows timed spans for one job, and a correlated log
+    gives the timeout event detail. The sequence moves from aggregate scope to an individual path and then to a
+    recorded event. The other combinations confuse aggregates and producer identity with event detail.
+  wrong:
+    a: A trace is not the direct aggregate representation of queue depth, logs do not automatically provide every
+      duration, and a resource identifies a producer rather than a cause.
+    c: A log count is not as direct as a gauge for current queue depth, a profile is not a request path, and a metric
+      does not preserve message text.
+    d: A resource does not measure queue depth, a histogram aggregates many jobs, and a span name is not necessarily
+      a detailed error message.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/
+  title: Signals | OpenTelemetry
+  checked: '2026-12-13'
+  expect:
+  - The purpose of OpenTelemetry is to collect, process, and export
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cba-q-0011
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage monorepo's shared plugin package type-checks successfully. A release job must also compile
+  all packages, including the frontend and backend bundles, before packaging.
+question: Which repository build invocation includes those bundled package roles?
+options:
+- id: a
+  text: Run backstage-cli package build from the shared library directory.
+- id: b
+  text: Run backstage-cli repo build with its documented default options.
+- id: c
+  text: Run backstage-cli repo build --all from the repository root.
+- id: d
+  text: Run backstage-cli package lint from the repository root.
+answer:
+- c
+explanation:
+  correct: The repository build default excludes bundled frontend and backend packages. The --all option includes
+    them.
+  wrong:
+    a: This builds one package according to its role, not the complete repository and both application bundles.
+    b: The documented default excludes frontend and backend bundled packages.
+    d: Lint analyzes source files and does not compile all packages or produce runtime bundles.
+sources:
+- url: https://backstage.io/docs/tutorials/package-role-migration/
+  title: Backstage build system
+  checked: '2026-12-13'
+  expect:
+  - "backstage-cli repo build --all"
+  - "The --all flag signals that bundled packages like packages/app and packages/backend should be built as well"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

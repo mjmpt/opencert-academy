@@ -1,0 +1,20 @@
+id: cks-q-0077
+exam: cks
+lang: zh-hans
+scenario: 自管理控制平面需要一项审计策略，以记录 Pod 更改的请求和响应详细信息。目前，一条宽泛的元数据兜底规则出现在 Pod 专用规则之前。
+question: 应如何更改策略，才能让 Pod 更改获得预期的详细信息？
+options:
+- id: a
+  text: 将 Pod 专用的 RequestResponse 规则放在元数据兜底规则之前。
+- id: b
+  text: 保留兜底规则在首位，并在其后添加第二条匹配规则。
+- id: c
+  text: 用 Kubernetes Event 监视器替换审计策略。
+- id: d
+  text: 将 Pod 专用规则放在兜底规则之后，并增加日志轮转。
+explanation:
+  correct: 审计策略规则按顺序评估，第一条匹配规则会设置级别，因此专用规则必须放在首位。
+  wrong:
+    b: 兜底规则会先匹配，从而阻止后面的专用规则设置级别。
+    c: Kubernetes Events 不能替代 API 服务器审计记录。
+    d: 轮转影响日志保留，而不影响规则优先顺序；兜底规则仍会先匹配。

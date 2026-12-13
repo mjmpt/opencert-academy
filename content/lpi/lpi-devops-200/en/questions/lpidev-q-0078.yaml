@@ -1,0 +1,43 @@
+id: lpidev-q-0078
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is configuring Fluent Bit to collect application files, enrich selected records, and send
+  them to a central log service.
+question: Which sequence describes the core Fluent Bit pipeline stages?
+options:
+- id: a
+  text: Parse, retain, and expire.
+- id: b
+  text: Index, shard, and query.
+- id: c
+  text: Scrape, aggregate, and alert.
+- id: d
+  text: Input, filter, and output.
+answer:
+- d
+explanation:
+  correct: Fluent Bit separates collection inputs, record-processing filters, and destination outputs.
+  wrong:
+    a: Parsing can be a filter task, while retention and expiry belong to storage policy.
+    b: These are storage and search concepts, not Fluent Bit's core pipeline stages.
+    c: This describes activities from monitoring workflows, not the Fluent Bit pipeline model.
+sources:
+- url: https://docs.fluentbit.io/manual/concepts/data-pipeline
+  title: Data pipeline (Fluent Bit)
+  checked: '2026-12-13'
+  expect:
+  - Data processing flows through the pipeline following these concepts in order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

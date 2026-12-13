@@ -1,0 +1,32 @@
+id: itil-q-0007
+exam: itil5f
+lang: es
+scenario: Un proveedor de servicios promete un acuerdo de nivel de experiencia medido
+  únicamente por la rapidez con que se cierran los tickets. El personal de primera
+  línea cierra los tickets deprisa, mientras los clientes siguen reabriendo los mismos
+  problemas.
+question: ¿Cuál es el defecto de este acuerdo?
+options:
+- id: a
+  text: Un acuerdo de nivel de experiencia debe reflejar resultados y medidas de experiencia,
+    como la calidad de la resolución, ya que la rapidez por sí sola incentiva la manipulación
+    de las métricas y perjudica la confianza
+- id: b
+  text: Los tickets reabiertos demuestran que la medición es imposible
+- id: c
+  text: La rapidez de cierre es una medida válida de experiencia, así que no hace
+    falta ningún cambio
+- id: d
+  text: Los acuerdos de nivel de experiencia sustituyen siempre a los acuerdos de
+    nivel de servicio
+explanation:
+  correct: Las medidas de experiencia deben reflejar lo que valoran los consumidores,
+    incluida la calidad de la resolución. La rapidez por sí sola se puede manipular
+    y destruye la confianza cuando los problemas reaparecen.
+  wrong:
+    b: El trabajo reabierto se puede medir y aporta información. Demuestra que el
+      conjunto de medidas está incompleto, no que la medición falle.
+    c: Cerrar deprisa los tickets cuando los problemas reaparecen produce malos resultados.
+      La medida registra actividad, no experiencia.
+    d: Las medidas de experiencia complementan el enfoque de los niveles de servicio.
+      No eliminan los compromisos operativos.

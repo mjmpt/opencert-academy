@@ -1,0 +1,26 @@
+id: itil-q-0061
+exam: itil5f
+lang: es
+scenario: Se establece un estado objetivo basándose únicamente en referencias de proveedores.
+  Los resultados actuales no alcanzan el objetivo, pero el equipo insiste en que la
+  referencia demuestra que pronto se logrará.
+question: ¿Cómo debe aplicarse el modelo?
+options:
+- id: a
+  text: Declarar que se ha alcanzado el objetivo por el esfuerzo realizado
+- id: b
+  text: Continuar sin cambios. Las referencias prevalecen sobre los datos actuales
+- id: c
+  text: Abandonar las mediciones porque las referencias no son fiables
+- id: d
+  text: Revisar el plan, y posiblemente el objetivo, usando mediciones actuales verificadas
+    frente a la línea base registrada
+explanation:
+  correct: La etapa de comprobación compara los resultados actuales con la línea base
+    y adapta las acciones o los objetivos. Las referencias orientan la ambición, pero
+    no prevalecen sobre los datos.
+  wrong:
+    a: El esfuerzo no mide resultados. El modelo comprueba los resultados.
+    b: En el modelo, la adaptación se rige por los datos de la operación actual.
+    c: Las referencias siguen siendo un contexto útil. Simplemente no pueden sustituir
+      los datos del estado actual.

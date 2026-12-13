@@ -1,0 +1,43 @@
+id: dbde-q-0088
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pipeline creates a new Delta table that Databricks should locate and maintain.
+question: Which table type matches the requirement?
+options:
+- id: a
+  text: An external table with an explicitly chosen path and file lifecycle delegated to the bucket team.
+- id: b
+  text: A Unity Catalog managed table in the intended catalog and schema.
+- id: c
+  text: A foreign table registered from another catalog, which gives Databricks control of the data files.
+- id: d
+  text: A table registered only by its cloud path, without a Unity Catalog object.
+answer:
+- b
+explanation:
+  correct: A managed table uses Unity Catalog managed storage and lifecycle while data remains in the customer cloud
+    account.
+  wrong:
+    a: External tables leave location and file lifecycle responsibilities with the organization.
+    c: A foreign table does not make the external system files a managed table.
+    d: Path-only access does not provide the requested managed Unity Catalog object.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/managed-versus-external
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - Unity Catalog determines where within your account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

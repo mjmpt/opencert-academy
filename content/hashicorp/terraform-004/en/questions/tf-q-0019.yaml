@@ -1,0 +1,50 @@
+---
+id: tf-q-0019
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: After a runner interruption, a remote database exists but the active state mapping is uncertain.
+question: What is the safest next step?
+options:
+- id: a
+  text: Delete the database and rerun the pipeline.
+- id: b
+  text: Edit the state JSON until the resource appears.
+- id: c
+  text: Identify the backend and workspace, inspect state and remote object identity, then plan recovery.
+- id: d
+  text: Run `terraform state rm` to detach the uncertain database binding.
+answer:
+- c
+explanation:
+  correct: Verify the selected backend and workspace, inspect the remote object and state, then plan a supported recovery such as import when appropriate.
+  wrong:
+    a: Deleting a live database risks data loss and does not restore a reliable state binding. First identify the backend, workspace, and object.
+    b: Hand-editing state JSON is unsupported and can corrupt the state. Use supported inspection and recovery commands.
+    d: '`terraform state rm` removes Terraform’s binding but leaves the remote object unmanaged; it is not a recovery import.'
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State
+  checked: '2026-12-12'
+  expect:
+  - mapping between configured resource instances and remote objects
+  - state
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

@@ -1,0 +1,20 @@
+id: lfcs-q-0076
+exam: lfcs
+lang: zh-hans
+scenario: 数据库主机的负载平均值高于其 CPU 数量，但 `top` 显示 CPU 有大量空闲。此次故障始于一个存储密集型报告任务运行期间。
+question: 接下来最有用的哪项测量可以检查设备 I/O 是否导致了负载？
+options:
+- id: a
+  text: 只运行一次 `free -h`，不记录基线
+- id: b
+  text: '`systemctl enable database.service`'
+- id: c
+  text: '`iostat -xz 2 5`'
+- id: d
+  text: 按进程启动时间排序的 `ps -ef`
+explanation:
+  correct: 重复查看扩展设备统计信息，可以显示存储设备在报告的时间段内是否一直处于繁忙状态，从而为 I/O 等待假设提供支持或削弱其可信度。
+  wrong:
+    a: 一次性内存摘要无法显示设备活动情况，而且仅凭可用内存较低，不能证明存储已饱和。
+    b: 启用控制开机时是否激活，不会测量存储状况，也无法诊断当前负载。
+    d: 按启动时间排序的进程列表不包含设备统计信息，也无法检验所提出的 I/O 原因。

@@ -1,0 +1,46 @@
+id: ckad-q-0025
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An apply fails with an API version error after a cluster upgrade. First establish which API
+  version strings the server currently serves.
+question: 'Complete `kubectl api-____` with the command that prints the API version strings served by
+  the cluster.'
+options:
+- id: a
+  text: versions
+- id: b
+  text: resources
+- id: c
+  text: groups
+- id: d
+  text: objects
+answer:
+- a
+explanation:
+  correct: '`api-versions` lists the API group/version strings served by the server.'
+  wrong:
+    b: '`api-resources` lists resource kinds and their API groups, not the version list requested.'
+    c: '`api-groups` is not the kubectl subcommand for listing served API version strings.'
+    d: '`api-objects` is not the kubectl subcommand for listing served API version strings.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/
+  title: kubectl reference (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Print the supported API versions on the server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- versions

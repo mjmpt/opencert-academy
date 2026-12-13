@@ -1,0 +1,44 @@
+id: cks-q-0051
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service mesh migration has reached a point where all intended workloads have proxies, but operators
+  still observe plaintext connections in telemetry.
+question: Which policy transition best enforces encrypted peer connections after compatibility is confirmed?
+options:
+- id: a
+  text: Keep permissive peer authentication and rely on namespace NetworkPolicy.
+- id: b
+  text: Apply strict peer authentication to the intended workload scope and monitor failures.
+- id: c
+  text: Remove the proxies and configure a ClusterIP for each service.
+- id: d
+  text: Enable request authentication for JWTs without changing peer transport policy.
+answer:
+- b
+explanation:
+  correct: Strict peer authentication requires mTLS for workloads governed by that policy. Telemetry and staged
+    rollout help identify clients that still need remediation.
+  wrong:
+    a: Permissive mode accepts plaintext as well as mTLS, so it does not enforce encryption for every accepted connection.
+    c: A ClusterIP supplies service discovery and load balancing, not transport encryption.
+    d: JWT request authentication addresses request identity. It does not make the peer transport require mTLS.
+sources:
+- url: https://istio.io/latest/docs/ops/best-practices/security/
+  title: Security Best Practices (Istio)
+  checked: '2026-12-13'
+  expect:
+  - recommended to migrate to strict mode when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

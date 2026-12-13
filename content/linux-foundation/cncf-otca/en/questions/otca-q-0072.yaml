@@ -1,0 +1,44 @@
+id: otca-q-0072
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A proposed schema update maps an old HTTP duration field to a new field whose unit and interpretation
+  may differ. The dashboard owner wants a continuous time series.
+question: What should the owner do before combining the old and new values?
+options:
+- id: a
+  text: Copy every old value to the new key and assume the dashboard will normalize units.
+- id: b
+  text: Convert the values based only on the attribute names.
+- id: c
+  text: Drop schema metadata so the backend treats both versions as identical.
+- id: d
+  text: Compare semantics and units, test a defined mapping, and keep separate series if equivalence is unsafe.
+answer:
+- d
+explanation:
+  correct: A transformation is appropriate only when its semantics are known. If equivalence cannot be established,
+    separate series preserve honest interpretation.
+  wrong:
+    a: Dashboards do not necessarily normalize units, and copying could create misleading values.
+    b: Names alone do not establish units, data type, or meaning.
+    c: Removing metadata hides compatibility context rather than resolving the difference.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/schemas/
+  title: Telemetry Schemas
+  checked: '2026-12-13'
+  expect:
+  - When conversions are not possible it constitutes a breaking change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

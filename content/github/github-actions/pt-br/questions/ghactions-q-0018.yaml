@@ -1,0 +1,25 @@
+id: ghactions-q-0018
+exam: github-actions
+lang: pt-br
+scenario: Uma matriz de lançamento expande para 12 builds compatíveis. O conjunto de executores pode executar três
+  builds simultaneamente com segurança. A equipe também quer o resultado de cada plataforma, mesmo que um build
+  falhe.
+question: Quais configurações de estratégia atendem aos dois requisitos?
+options:
+- id: a
+  text: '`fail-fast: true` e `max-parallel: 3`'
+- id: b
+  text: '`fail-fast: false` e `max-parallel: 3`'
+- id: c
+  text: '`fail-fast: false` e `max-parallel: 12`, porque isso limita a matriz a três jobs no total.'
+- id: d
+  text: '`exclude` nove builds e manter o comportamento padrão em caso de falha.'
+explanation:
+  correct: 'Desativar fail-fast permite que outras execuções da matriz terminem após uma falha, enquanto max-parallel:
+    3 limita os jobs simultâneos. Todas as 12 combinações continuam agendadas.'
+  wrong:
+    a: Com fail-fast ativado, uma falha pode cancelar outros jobs da matriz, portanto a equipe talvez não receba
+      todos os resultados.
+    c: Um valor max-parallel de 12 permite até 12 execuções simultâneas; isso não significa três jobs no total.
+    d: Excluir nove combinações remove cobertura e não controla o cancelamento por falha nem o limite de concorrência
+      dos executores.

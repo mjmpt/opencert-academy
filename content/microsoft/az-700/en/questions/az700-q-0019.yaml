@@ -1,0 +1,49 @@
+id: az700-q-0019
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company needs employees to connect from managed Windows and macOS laptops.
+  Its design requires Microsoft Entra sign-in for individual users. The network engineer
+  is selecting a P2S tunnel and preparing the client package.
+question: Which tunnel and client combination should be validated against Microsoft
+  requirements?
+options:
+- id: a
+  text: OpenVPN with the supported Azure VPN Client and Entra gateway configuration
+- id: b
+  text: SSTP with the built-in macOS client and a shared pre-shared key
+- id: c
+  text: IKEv2 with an NSG rule that authenticates users through Entra ID
+- id: d
+  text: Any tunnel type, because Entra authentication is independent of gateway configuration
+answer:
+- a
+explanation:
+  correct: The documented Entra P2S flow uses a supported OpenVPN configuration and
+    compatible Azure VPN Client settings. The team must verify current client and
+    gateway requirements.
+  wrong:
+    b: SSTP client support is platform limited and a shared key is not Microsoft Entra
+      user authentication.
+    c: An NSG filters network traffic; it does not authenticate P2S users.
+    d: Tunnel, gateway, tenant, and client configuration compatibility must be checked.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-entra-gateway
+  title: Microsoft Entra authentication for P2S VPN (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - using the new Microsoft-registered Azure VPN Client App ID
+  - Configure P2S VPN gateway for Microsoft Entra ID authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+lang: ko
+scenario: 회사는 알려진 테스트 리소스에 GuardDuty 억제 규칙을 사용합니다. 팀은 억제된 조사 결과도 월간 추세 검토를 위해 EventBridge 티켓을 생성할 것으로 예상하지만, 테스트
+  결과 티켓이 도착하지 않습니다.
+question: 팀의 다음 설계 결정을 이끌어야 할 설명은 무엇입니까?
+options:
+- id: a
+  text: GuardDuty 조사 결과는 CloudWatch 경보 상태가 변경된 후에만 EventBridge로 전달됩니다.
+- id: b
+  text: SNS 이메일 구독이 확인된 경우에만 GuardDuty가 EventBridge로 조사 결과를 전송합니다.
+- id: c
+  text: 억제 규칙으로 자동 보관된 조사 결과는 EventBridge로 전송되지 않습니다.
+- id: d
+  text: Security Hub 집계는 연결된 모든 리전에서 EventBridge 전송을 비활성화합니다.
+explanation:
+  correct: GuardDuty 문서에 따르면 억제 규칙으로 자동 보관된 조사 결과는 억제 후의 후속 발생을 포함하여 EventBridge로 전송되지 않습니다.
+  wrong:
+    a: GuardDuty는 조사 결과 이벤트를 EventBridge로 직접 게시합니다. 이벤트 생성에 CloudWatch 경보는 필요하지 않습니다.
+    b: SNS를 선택한 대상으로 사용하는 경우 SNS 구독 확인은 중요하지만, GuardDuty가 EventBridge에 이벤트를 게시하는지는 제어하지 않습니다.
+    d: Security Hub 교차 리전 집계가 별도의 GuardDuty EventBridge 이벤트 경로를 일반적으로 비활성화하지는 않습니다.

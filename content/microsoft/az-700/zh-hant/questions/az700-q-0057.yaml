@@ -1,0 +1,43 @@
+id: az700-q-0057
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hant
+scenario: 設計審查要求指出 Azure Firewall Manager 和 Azure Firewall 的兩項正確描述。
+question: 選取兩項敘述。
+options:
+- id: a
+  text: Firewall Manager provides central security policy and route management
+- id: b
+  text: Azure Firewall evaluates traffic against configured rules
+- id: c
+  text: Firewall Manager is the stateful packet inspection engine
+- id: d
+  text: A firewall policy automatically changes every route in a VNet
+answer:
+- a
+- b
+explanation:
+  correct: Firewall Manager 提供集中式安全性原則與路由管理。Azure Firewall 是評估流量的檢查服務。
+  wrong:
+    c: 這是 Firewall Manager 文件所述的管理職責。
+    d: Azure Firewall 會執行流量檢查與規則評估。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall-manager/overview
+  title: What is Azure Firewall Manager? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall Manager is a security management service
+  - central security policy and route management for cloud-based security perimeters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cks-q-0064
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Falco alert reports a shell process in a billing container during an overnight window. The workload
+  owner says a diagnostic might have been run.
+question: Which next step best distinguishes approved work from unexplained behavior?
+options:
+- id: a
+  text: Delete the alert because the owner recalls a possible diagnostic.
+- id: b
+  text: Disable process monitoring for the billing namespace.
+- id: c
+  text: Raise every shell alert to critical severity before reviewing context.
+- id: d
+  text: Correlate process and workload fields with change records and API audit events.
+answer:
+- d
+explanation:
+  correct: Process identity, workload context, change records, and audit events help establish whether the activity
+    matches authorized work.
+  wrong:
+    a: An unverified recollection does not establish authorization or preserve incident evidence.
+    b: Disabling monitoring would hide later events across the namespace.
+    c: Increasing severity does not improve attribution or validate the activity.
+sources:
+- url: https://falco.org/docs/concepts/rules/conditions/
+  title: Condition Syntax (Falco)
+  checked: '2026-12-13'
+  expect:
+  - proc.name
+  - process context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

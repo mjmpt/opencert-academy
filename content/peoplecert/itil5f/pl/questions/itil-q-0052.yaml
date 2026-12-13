@@ -1,0 +1,16 @@
+id: itil-q-0052
+exam: itil5f
+lang: pl
+scenario: "Powtarzające się problemy z drukowaniem powiązano z błędem sterownika. Przyczynę udokumentowano, opublikowano obejście, a na trwałą poprawkę trzeba poczekać do następnego wydania dostawcy."
+question: "Jak na tym etapie nazywa się udokumentowana przyczyna?"
+options:
+  - { id: a, text: "An incident" }
+  - { id: b, text: "A known error" }
+  - { id: c, text: "A disaster" }
+  - { id: d, text: "A problem" }
+explanation:
+  correct: "Po zbadaniu problemu i udokumentowaniu jego przyczyny wraz z obejściem zapis ma status znanego błędu do czasu wdrożenia trwałej poprawki."
+  wrong:
+    a: "Każda awaria drukowania jest incydentem. Udokumentowana przyczyna leżąca u jej podstaw to znany błąd."
+    c: "Katastrofa oznacza poważne zakłócenie. Opisana sytuacja dotyczy ograniczonej, powtarzającej się usterki."
+    d: "Problem to badanie incydentów. Znany błąd to stan po zapisaniu przyczyny źródłowej."

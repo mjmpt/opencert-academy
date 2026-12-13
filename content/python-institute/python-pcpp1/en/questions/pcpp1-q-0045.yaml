@@ -1,0 +1,47 @@
+id: pcpp1-q-0045
+exam: python-pcpp1
+objective_ids:
+- python-pcpp1-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring library accepts a measurement that may be absent and returns whether an alert is required.
+  Its annotation shows float | None and bool, while the operational contract says the value is measured in milligrams
+  per liter and equality with the limit triggers an alert.
+question: Which documentation plan best communicates the complete contract to a maintainer?
+options:
+- id: a
+  text: Replace the annotations with a longer signature that includes units and comparison behavior.
+- id: b
+  text: Keep the annotations and add comments only to the call sites that use the function.
+- id: c
+  text: Remove the docstring because the optional type already describes every possible behavior.
+- id: d
+  text: Keep the annotations, document units and comparison semantics in the docstring, and implement the stated
+    behavior.
+answer:
+- d
+explanation:
+  correct: Annotations describe broad parameter and return shapes, while prose can explain units and domain rules
+    that the types do not encode.
+  wrong:
+    a: A signature's annotation syntax is for type information and is not an appropriate replacement for domain
+      documentation.
+    b: Call-site comments do not establish a discoverable contract on the public function.
+    c: The union type indicates possible absence but does not explain units or the inclusive threshold rule.
+sources:
+- url: https://peps.python.org/pep-0484/
+  title: PEP 484 Type Hints
+  checked: '2026-12-13'
+  expect:
+  - static type analysis
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101

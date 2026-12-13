@@ -1,0 +1,47 @@
+id: ica-q-0047
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-7
+type: single
+origin: ai-draft
+lang: en
+difficulty_target: hard
+scenario: A platform engineer configures a 10 percent delay on a catch-all route. The service receives both customer
+  requests and test traffic. The change request requires customer traffic to remain unaffected.
+question: Which change best meets the requirement?
+options:
+- id: a
+  text: Keep the catch-all match and lower the delay percentage to one percent.
+- id: b
+  text: Add a narrow test-client match, such as an internal test header, and verify an unmarked control request
+    does not match.
+- id: c
+  text: Move the percentage into a DestinationRule and keep the catch-all route.
+- id: d
+  text: Add an HTTP retry policy so customer calls recover from the delay.
+answer:
+- b
+explanation:
+  correct: Percentage applies to the requests selected by the route match. A dedicated test match narrows the candidate
+    population, and an unmarked control confirms the scope.
+  wrong:
+    a: A smaller percentage still exposes some customer requests because the catch-all defines both groups as eligible.
+    c: DestinationRule is not where HTTP route fault matching belongs, and moving the percentage does not constrain
+      the cohort.
+    d: Retries alter caller behavior and can increase traffic. They do not prevent customer requests from receiving
+      the configured delay.
+sources:
+- url: https://istio.io/v1.26/docs/tasks/traffic-management/fault-injection/
+  title: Fault Injection (Istio v1.26)
+  checked: '2026-12-13'
+  expect:
+  - percentage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,48 @@
+id: awsscs-q-0045
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance application on an EC2 instance successfully assumes its role, but the SDK stops making S3 requests
+  after several hours. The team previously copied credentials from instance metadata into a local file during startup.
+question: What change best addresses the authentication failure while retaining role-based access?
+options:
+- id: a
+  text: Configure the application to use an SDK credential provider that obtains and refreshes the instance role's
+    temporary credentials.
+- id: b
+  text: Replace the instance role with a root access key that does not expire.
+- id: c
+  text: Increase the S3 bucket policy's maximum session duration so the copied credentials remain valid.
+- id: d
+  text: Add the expired credentials to the EC2 role trust policy as an additional trusted principal.
+answer:
+- a
+explanation:
+  correct: Role credentials delivered to EC2 are temporary and updated automatically. A supported SDK credential
+    provider retrieves current credentials instead of relying on a stale startup copy.
+  wrong:
+    b: A root access key is highly privileged and long-lived, and it would replace a safer workload identity with
+      a major secret exposure risk.
+    c: A bucket policy does not extend the expiration of STS credentials; session validity is not a bucket setting.
+    d: A trust policy controls who may assume a role. It cannot make expired credentials valid or repair the application's
+      refresh behavior.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - role credentials are temporary and updated automatically
+  - SDK to manage credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

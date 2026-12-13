@@ -1,0 +1,23 @@
+id: awsscs-q-0075
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de segurança implanta uma regra do AWS Config para verificar se os buckets de produção atendem
+  ao controle de acesso público. Vários recursos mostram INSUFFICIENT_DATA após a integração.
+question: Como a equipe deve classificar esses recursos enquanto investiga a falta de evidências de avaliação?
+options:
+- id: a
+  text: Contá-los como compatíveis porque nenhuma violação foi detectada.
+- id: b
+  text: Removê-los do inventário da conta até a próxima auditoria.
+- id: c
+  text: Tratá-los como não avaliados e investigar a gravação ou a cobertura da regra.
+- id: d
+  text: Alterar o acionador da regra para periódico e marcá-los como compatíveis imediatamente.
+explanation:
+  correct: INSUFFICIENT_DATA significa que o Config não consegue determinar a conformidade com base nas evidências
+    de avaliação disponíveis. A equipe deve resolver a lacuna de evidências em vez de declarar aprovação.
+  wrong:
+    a: A ausência de uma violação detectada não comprova que o recurso passou na avaliação.
+    b: Remover recursos oculta o escopo e não restaura o histórico de configuração ausente.
+    d: Um acionador periódico pode ajudar a avaliar os recursos, mas, por si só, não produz imediatamente um resultado
+      de conformidade.

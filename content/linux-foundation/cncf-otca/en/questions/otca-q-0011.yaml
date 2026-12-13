@@ -1,0 +1,44 @@
+id: otca-q-0011
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout team adds a span around payment authorization, but traces show it as a separate root instead
+  of beneath the incoming request span.
+question: What should the team check first in its manual instrumentation?
+options:
+- id: a
+  text: Whether the current context is passed when the child span is started.
+- id: b
+  text: Whether the span name contains the customer account identifier.
+- id: c
+  text: Whether the backend retention period is longer than the request duration.
+- id: d
+  text: Whether the metric counter uses a histogram instrument.
+answer:
+- a
+explanation:
+  correct: Starting the operation with the active context preserves its relationship to the incoming request span.
+  wrong:
+    b: Unique identifiers should not be placed in span names, but that does not establish trace parenting.
+    c: Retention affects how long stored telemetry remains available, not parent-child relationships.
+    d: Counter and histogram selection concerns metric measurements, not trace context.
+sources:
+- url: https://opentelemetry.io/docs/concepts/instrumentation/
+  title: Instrumentation (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - code-based instrumentation
+  - OpenTelemetry facilitates instrumentation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

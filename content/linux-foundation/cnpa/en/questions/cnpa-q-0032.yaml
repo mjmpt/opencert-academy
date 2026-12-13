@@ -1,0 +1,44 @@
+id: cnpa-q-0032
+exam: cnpa
+objective_ids:
+- cnpa-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduling service completes a mutual TLS handshake with billing, but its request to export every customer's
+  records is rejected by billing.
+question: Which security decision most likely explains this result?
+options:
+- id: a
+  text: The TLS handshake proved the caller could invoke every method
+- id: b
+  text: The network policy automatically revoked its SVID
+- id: c
+  text: The authenticated identity lacks authorization for that API operation
+- id: d
+  text: The request metric has too few dimensions
+answer:
+- c
+explanation:
+  correct: Authentication establishes the peer identity, while authorization determines which actions that identity
+    may perform.
+  wrong:
+    a: A successful mutual TLS handshake authenticates peers but does not grant every application permission.
+    b: A network policy controls reachability and does not automatically revoke an identity document.
+    d: Metric dimension count does not determine API access control.
+sources:
+- url: https://spiffe.io/docs/latest/spiffe-about/overview/
+  title: SPIFFE Overview
+  checked: '2026-12-13'
+  expect:
+  - mutually authenticate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

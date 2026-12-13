@@ -1,0 +1,20 @@
+id: gcpnet-q-0051
+exam: google-cloud-network-engineer
+lang: ja
+scenario: ネットワークアーキテクトは、ブランチネットワーク用の外部ルーティングアプライアンスVMをNCCハブに接続する必要があります。VMはすでに、対象のルーティングVPCとリージョンに配置されています。
+question: この接続リソースを表すNCCスポークの種類はどれですか？
+options:
+- id: a
+  text: プロデューサーVPCスポーク
+- id: b
+  text: VPCスポーク
+- id: c
+  text: ルーターアプライアンスVMをバックエンドとするハイブリッドスポーク
+- id: d
+  text: ゲートウェイスポーク
+explanation:
+  correct: ルーターアプライアンスVMは、NCCハイブリッドスポークのバックエンドリソースとしてサポートされています。
+  wrong:
+    a: プロデューサーVPCスポークは、プロデューサーネットワークサービスを他のハブスポークに公開します。
+    b: VPCスポークはVPCネットワークを表し、サブネットルートを交換します。
+    d: NCCゲートウェイスポークは、Cross-Cloud Networkのセキュリティ検査ユースケースをサポートします。

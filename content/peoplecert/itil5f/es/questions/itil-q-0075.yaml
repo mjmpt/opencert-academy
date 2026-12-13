@@ -1,0 +1,27 @@
+id: itil-q-0075
+exam: itil5f
+lang: es
+scenario: Un equipo de producto sostiene que debe abandonarse ITIL porque ahora DevOps
+  se encarga de la entrega. El responsable del servicio pide una opinión consultiva
+  antes de la próxima ronda de planificación.
+question: ¿Qué enfoque se ajusta a ITIL (Version 5)?
+options:
+- id: a
+  text: DevOps sustituye por completo a ITIL
+- id: b
+  text: ITIL prohíbe las prácticas de DevOps
+- id: c
+  text: En una organización solo puede utilizarse un marco de trabajo
+- id: d
+  text: 'ITIL y DevOps se complementan: la retroalimentación y la automatización de
+    DevOps se integran en un ciclo de vida cuyo gobierno se orienta a los resultados
+    del servicio'
+explanation:
+  correct: Los marcos se complementan en el ciclo de vida del producto y el servicio.
+    DevOps aporta retroalimentación rápida y basada en evidencias. ITIL aporta gobierno
+    del servicio, objetivos y prácticas.
+  wrong:
+    a: Hablar de sustitución ignora la rendición de cuentas operativa que la velocidad
+      de entrega por sí sola no proporciona.
+    b: ITIL admite formas de trabajo de DevOps dentro de la gestión de servicios.
+    c: Los marcos complementarios suelen coexistir cuando cada uno cumple su función.

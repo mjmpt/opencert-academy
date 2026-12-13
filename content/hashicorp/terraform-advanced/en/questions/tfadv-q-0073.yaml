@@ -1,0 +1,45 @@
+id: tfadv-q-0073
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer needs production networking and application development to use separate Terraform
+  configurations, states, and variable values.
+question: Which HCP Terraform design best matches those requirements?
+options:
+- id: a
+  text: Use one shared workspace and give each team a separate local directory.
+- id: b
+  text: Use one HCP Terraform workspace and rename two Terraform CLI workspaces.
+- id: c
+  text: Put both configurations in one workspace and rely on project names to isolate state.
+- id: d
+  text: Use separate HCP Terraform workspaces for the owned infrastructure collections.
+answer:
+- d
+explanation:
+  correct: HCP Terraform workspaces are separate infrastructure collections with their own configuration context,
+    variables, and state.
+  wrong:
+    a: Local directories do not create separate HCP Terraform workspace state or access boundaries.
+    b: CLI workspaces and HCP Terraform workspaces are different features; CLI workspace names do not create the
+      requested HCP boundaries.
+    c: Projects group workspaces. They do not divide a workspace into independent state contexts.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces
+  title: Workspaces (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - HCP Terraform manages infrastructure collections with workspaces instead of directories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

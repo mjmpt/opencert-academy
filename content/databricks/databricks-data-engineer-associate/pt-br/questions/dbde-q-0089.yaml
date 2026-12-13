@@ -1,0 +1,24 @@
+id: dbde-q-0089
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um conjunto de dados de conformidade já existe em um caminho de nuvem governado. Outra plataforma aprovada
+  é responsável pela retenção dos arquivos, e o Databricks deve registrar os dados sem movê-los.
+question: Qual opção atende ao requisito?
+options:
+- id: a
+  text: Criar uma tabela gerenciada e apontá-la para o caminho para que o Unity Catalog assuma a responsabilidade
+    pelo ciclo de vida.
+- id: b
+  text: Criar uma tabela gerenciada e conceder à outra plataforma acesso direto ao caminho.
+- id: c
+  text: Criar uma tabela externa usando o local externo registrado e documentar o sistema externo como responsável
+    pelo ciclo de vida dos arquivos.
+- id: d
+  text: Copiar os dados para o armazenamento gerenciado antes de registrar uma tabela.
+explanation:
+  correct: Uma tabela externa registra um caminho existente e deixa o ciclo de vida dos arquivos sob a responsabilidade
+    de seu proprietário.
+  wrong:
+    a: O armazenamento gerenciado é selecionado pelo Unity Catalog; não é um caminho externo arbitrário.
+    b: O acesso direto pelo caminho a uma tabela gerenciada não é o padrão de acesso governado preferencial.
+    d: O requisito é registrar os dados existentes sem movê-los.

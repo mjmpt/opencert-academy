@@ -1,0 +1,43 @@
+id: vaultadv-q-0072
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A read-only automation token can read `kv/data/apps/payments/db`, but a UI request to display keys under
+  `apps/payments` fails. The mount is KV v2 and the token has no list capability.
+question: Which least-privilege change addresses the list request?
+options:
+- id: a
+  text: Add `list` on `kv/metadata/apps/payments`'
+- id: b
+  text: Add `list` on `kv/data/apps/payments`'
+- id: c
+  text: Add `update` on `kv/data/apps/payments/*`'
+- id: d
+  text: Add `sudo` on `kv/*`'
+answer:
+- a
+explanation:
+  correct: KV v2 key listing uses the metadata route, and the request needs list capability there.
+  wrong:
+    b: This path omits the KV v2 metadata API segment, so it does not match the listing request.
+    c: Update changes data and does not authorize metadata listing.
+    d: Sudo is not the needed operation and the wildcard scope is far too broad.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - path-based matching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

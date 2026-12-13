@@ -1,0 +1,23 @@
+id: lfcs-q-0102
+exam: lfcs
+lang: de
+scenario: Ein Benutzer aus einem Remote-Verzeichnis wird auf einem Linux-Host aufgelöst, hat auf einem anderen jedoch
+  eine andere numerische UID.
+question: Was sollte das Team vor einer breiten Bereitstellung untersuchen?
+options:
+- id: a
+  text: Ob beide Hosts dasselbe Design für die Shell-Eingabeaufforderung verwenden
+- id: b
+  text: Das Identitätsschema und die UID/GID-Zuordnungsrichtlinie, die von beiden Clients verwendet werden
+- id: c
+  text: Ob für den Benutzer ein SSH-Schlüssel installiert ist
+- id: d
+  text: Nur das Anzeigeformat für lokale Dateibesitzverhältnisse
+explanation:
+  correct: Der Dateibesitz unter Linux verwendet numerische IDs. Eine uneinheitliche Identitätszuordnung kann daher
+    dazu führen, dass derselbe Name auf verschiedenen Hosts unterschiedliche Dateien besitzt.
+  wrong:
+    a: Das Erscheinungsbild der Eingabeaufforderung hat keinen Einfluss auf die Kontoidentität oder den numerischen
+      Besitz.
+    c: SSH-Schlüssel betreffen eine Authentifizierungsmethode und korrigieren die UID-Zuordnung nicht.
+    d: Dies ist ein Problem mit der Identitätszuordnung und nicht lediglich ein Problem mit der Anzeigeformatierung.

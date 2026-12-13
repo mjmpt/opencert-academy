@@ -1,0 +1,23 @@
+id: pcet-q-0037
+exam: python-pcet
+lang: es
+scenario: Un revisor ve un auxiliar de Python llamado `parse_value` que convierte una cadena de pago en centavos enteros.
+  El proyecto sigue PEP 8.
+question: ¿Qué cambio comunica mejor la función del auxiliar?
+options:
+- id: a
+  text: Cambiarle el nombre a `parse_amount_cents`.
+- id: b
+  text: Cambiarle el nombre a `ParseAmountCents`.
+- id: c
+  text: Conservar el nombre porque los identificadores cortos siempre son más claros.
+- id: d
+  text: Cambiarle el nombre a `parseAmountCents`.
+explanation:
+  correct: '`parse_amount_cents` sigue el estilo de PEP 8 de minúsculas con guiones bajos y deja claro el valor y la unidad.'
+  wrong:
+    b: '`ParseAmountCents` usa CapWords, que PEP 8 reserva principalmente para los nombres de clases.'
+    c: Un nombre corto puede ocultar la finalidad; el nombre de este auxiliar debería indicar que convierte un importe en
+      centavos.
+    d: '`parseAmountCents` usa mayúsculas y minúsculas mezcladas en vez del estilo recomendado por PEP 8 para las funciones,
+      con minúsculas y guiones bajos.'

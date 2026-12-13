@@ -1,0 +1,46 @@
+id: ica-q-0071
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The client route and cluster are present, endpoints are healthy, and proxy status is synchronized. Requests
+  still receive HTTP 500 responses, and the destination application logs the matching request ID.
+question: Which investigation best distinguishes a proxy configuration fault from an application response fault?
+options:
+- id: a
+  text: Restart Istiod before collecting any more request evidence.
+- id: b
+  text: Remove the DestinationRule and disable mesh policy for the whole namespace.
+- id: c
+  text: Correlate destination proxy observations with the application log for the same request ID.
+- id: d
+  text: Replace the client route with a direct pod IP and declare the mesh healthy.
+answer:
+- c
+explanation:
+  correct: Matching destination-side proxy evidence and application logs can establish whether the request traversed
+    the proxy and which component returned the error.
+  wrong:
+    a: The proxies are synchronized and the request reaches the application, so a restart would erase evidence without
+      testing the likely fault.
+    b: Broadly removing policy changes the incident conditions and does not isolate the component returning the
+      response.
+    d: A pod IP bypasses the normal service route and cannot demonstrate that the intended mesh path is healthy.
+sources:
+- url: https://istio.io/latest/docs/ops/common-problems/
+  title: Common Problems (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Common Problems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

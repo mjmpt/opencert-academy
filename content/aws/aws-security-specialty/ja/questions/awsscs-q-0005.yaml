@@ -1,0 +1,20 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+lang: ja
+scenario: ある会社は、既知のテストリソースに対して GuardDuty 抑制ルールを使用しています。チームは、抑制された検出結果でも月次傾向のレビュー用に EventBridge チケットが作成されると想定していますが、テストではチケットが届きません。
+question: 次の設計判断の指針とすべき説明はどれですか？
+options:
+- id: a
+  text: EventBridge が GuardDuty の検出結果を受信するのは、CloudWatch アラームの状態が変化した後だけです。
+- id: b
+  text: GuardDuty が EventBridge に検出結果を送信するのは、SNS のメールサブスクリプションが確認された場合だけです。
+- id: c
+  text: 抑制ルールによって自動的にアーカイブされた検出結果は、EventBridge に送信されません。
+- id: d
+  text: Security Hub の集約によって、リンクされたすべてのリージョンで EventBridge 配信が無効になります。
+explanation:
+  correct: GuardDuty のドキュメントによると、抑制ルールによって自動的にアーカイブされた検出結果は EventBridge に送信されません。これには、抑制後に発生した後続の検出も含まれます。
+  wrong:
+    a: GuardDuty は検出結果イベントを EventBridge に直接発行します。イベント生成に CloudWatch アラームは前提条件ではありません。
+    b: SNS サブスクリプションの確認は、SNS が選択されたターゲットの場合には重要ですが、GuardDuty が EventBridge にイベントを発行するかどうかは左右しません。
+    d: Security Hub のリージョン間集約によって、別経路である GuardDuty の EventBridge イベント配信が一般に無効になることはありません。

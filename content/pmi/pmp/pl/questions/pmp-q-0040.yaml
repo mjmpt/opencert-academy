@@ -1,0 +1,20 @@
+id: pmp-q-0040
+exam: pmp
+lang: pl
+scenario: Klinicyści oczekują, że nowy system harmonogramowania skróci kolejki telefoniczne o połowę. W uzasadnieniu biznesowym obiecano jedynie bezpieczniejsze układanie grafików. Nikt nie porównał jawnie tych oczekiwań.
+question: Jakie działanie pozwoli uzgodnić oczekiwania?
+options:
+- id: a
+  text: Poprowadzić rozmowę, która zestawi oba oczekiwania z celami projektu i pozwoli uzgodnić, co projekt zapewni, a czego nie zapewni
+- id: b
+  text: Pozwolić klinicystom poznać rzeczywisty zakres dopiero podczas uruchomienia systemu
+- id: c
+  text: Ponownie wysłać uzasadnienie biznesowe
+- id: d
+  text: Obniżyć oczekiwania klinicystów notatką, bez rozmowy
+explanation:
+  correct: Uzgadnianie oczekiwań polega na poprowadzeniu rozmowy prowadzącej do porozumienia w sprawie zakresu i rezultatów. Poznanie ich dopiero przy uruchomieniu systemu zamienia rozbieżności w poczucie zawodu.
+  wrong:
+    b: Poznanie zakresu dopiero przy uruchomieniu systemu to właśnie problem, któremu zapobiega uzgadnianie oczekiwań.
+    c: Ponowne wysłanie dokumentów nie godzi rozbieżnych oczekiwań.
+    d: Notatka bez rozmowy rzadko zmienia oczekiwania osób wykonujących pracę.

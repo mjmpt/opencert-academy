@@ -1,0 +1,43 @@
+id: cks-q-0058
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production Pod requests an image from a public personal repository. Platform policy allows only the
+  company's registry and named system registries.
+question: Which control directly enforces the approved image-source list for submitted workloads?
+options:
+- id: a
+  text: A namespace label that records the owning department.
+- id: b
+  text: A registry allowlist enforced during workload admission.
+- id: c
+  text: A pull secret that authenticates to the public repository.
+- id: d
+  text: A vulnerability report generated after the Pod starts.
+answer:
+- b
+explanation:
+  correct: Admission policy can evaluate the requested image reference and reject disallowed sources.
+  wrong:
+    a: Ownership metadata does not restrict image references by itself.
+    c: Authentication permits retrieval but does not make the source approved.
+    d: A later scan does not directly prevent an unapproved source from being submitted.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - imagePullSecrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

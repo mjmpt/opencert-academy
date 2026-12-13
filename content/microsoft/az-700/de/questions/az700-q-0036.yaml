@@ -1,0 +1,48 @@
+id: az700-q-0036
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Zwei Webregionen verwenden das Prioritätsrouting von Traffic Manager. Die Überwachung erkennt einen Ausfall
+  des primären Endpunkts, aber einige Benutzer erreichen ihn noch mehrere Minuten lang.
+question: Welche Erklärung passt am besten zu diesem Verhalten?
+options:
+- id: a
+  text: Traffic Manager leitet bestehende Sitzungen weiterhin an die ausgefallene Region weiter.
+- id: b
+  text: Ein Prioritätsprofil erfordert vor dem Failover eine manuelle DNS-Zonenänderung.
+- id: c
+  text: Ein fehlerfreier Sicherungsendpunkt wird erst berücksichtigt, wenn seine Priorität an die des primären Endpunkts
+    angepasst wurde.
+- id: d
+  text: Zwischengespeicherte DNS-Antworten können Clients weiterhin an den vorherigen Endpunkt leiten.
+answer:
+- d
+explanation:
+  correct: Traffic Manager gibt DNS-Antworten zurück. Rekursive Resolver oder Clients können die zwischengespeicherten
+    Ergebnisse behalten, bis sie diese aktualisieren.
+  wrong:
+    a: Traffic Manager ist kein Sitzungsproxy und überträgt die bestehende Anwendungsverbindung nicht.
+    b: Überwachung und Prioritätsrouting wählen einen verfügbaren Endpunkt aus, ohne dass eine manuelle Zonenänderung
+      erforderlich ist.
+    c: Prioritätsendpunkte sind geordnet. Ein Sicherungsendpunkt kann zurückgegeben werden, wenn höher priorisierte
+      Endpunkte beeinträchtigt sind.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Clients and the recursive DNS servers that clients use
+  - caching can significantly skew the traffic distribution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

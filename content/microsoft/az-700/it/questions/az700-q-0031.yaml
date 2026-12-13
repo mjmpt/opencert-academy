@@ -1,0 +1,23 @@
+id: az700-q-0031
+exam: az-700
+lang: it
+scenario: Un team propone di collocare un hub nello stesso intervallo di indirizzi di una rete di filiale connessa,
+  perché l’hub è gestito da Microsoft.
+question: Qual è la risposta progettuale corretta?
+options:
+- id: a
+  text: Riservare un prefisso univoco per l’hub e verificarlo rispetto agli intervalli delle reti connesse
+- id: b
+  text: Consentire la sovrapposizione perché il router dell’hub traduce gli indirizzi della filiale
+- id: c
+  text: Usare lo SKU Basic perché accetta indirizzi sovrapposti
+- id: d
+  text: Abilitare ExpressRoute Direct per eliminare il vincolo di indirizzamento
+explanation:
+  correct: Riservare un prefisso assente dalle allocazioni IPAM, in modo che le route dell’hub e della filiale restino
+    univoche.
+  wrong:
+    b: Virtual WAN non rende automaticamente instradabili in modo univoco gli spazi di indirizzi sovrapposti tramite
+      traduzione.
+    c: Lo SKU Basic non risolve la sovrapposizione degli indirizzi.
+    d: ExpressRoute Direct non è pertinente alla pianificazione degli indirizzi dell’hub.

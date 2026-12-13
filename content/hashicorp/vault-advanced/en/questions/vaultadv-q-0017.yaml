@@ -1,0 +1,48 @@
+id: vaultadv-q-0017
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a controlled first-start ceremony, Vault was initialized with Shamir sealing and a threshold
+  of three shares. The service reports initialized and sealed. One custodian has entered a valid share,
+  and no secret values were copied into the change ticket.
+question: What should the operator do next to progress toward an unsealed state?
+options:
+- id: a
+  text: Run initialization again with a threshold of one.
+- id: b
+  text: Use the initial root token as the second unseal share.
+- id: c
+  text: Wait for an automatic leader election to satisfy the seal threshold.
+- id: d
+  text: Coordinate two additional authorized custodians to submit their separate valid shares through
+    the approved unseal workflow.
+answer:
+- d
+explanation:
+  correct: With Shamir sealing, the configured threshold must be met by submitting the required number
+    of key shares. Separate custodians should use the controlled workflow.
+  wrong:
+    a: The backend is already initialized. Reinitializing is not a way to change the threshold and can
+      endanger the deployment.
+    b: The root token authorizes Vault operations; it is not an unseal key share.
+    c: Leader election concerns cluster operation and does not provide key material or satisfy a Shamir
+      threshold.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/unseal
+  title: operator unseal command
+  checked: '2026-12-13'
+  expect:
+  - portion of the root key to unseal a Vault server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

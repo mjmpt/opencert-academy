@@ -1,0 +1,20 @@
+id: cks-q-0037
+exam: cks
+lang: ja
+scenario: 決済サービスチームはコンテナ用の基本的なシステムコールフィルターを必要としていますが、カスタムプロファイルは作成していません。クラスターでは、サポート対象のコンテナランタイムが使用されています。
+question: チームは開始点としてどのプロファイルタイプを選択すべきですか？
+options:
+- id: a
+  text: Unconfined。ホストのデフォルトポリシーを継承するため
+- id: b
+  text: Localhost。Kubernetesが各ノード上でプロファイルを生成するため
+- id: c
+  text: RuntimeDefault。ランタイムのデフォルトseccompプロファイルを要求するため
+- id: d
+  text: Pod Security Admissionラベル。システムコールルールを選択するため
+explanation:
+  correct: RuntimeDefaultは、コンテナランタイムのデフォルトseccompプロファイルを要求します。チームは、サポート対象のランタイムで動作を引き続き検証する必要があります。
+  wrong:
+    a: Unconfinedはランタイムのデフォルトフィルターを要求しません。
+    b: Localhostは、すでにノードにインストールされているプロファイルファイルを参照します。Kubernetesがそのファイルを生成することはありません。
+    d: Pod Security AdmissionはPodセキュリティ標準を管理しますが、それ自体ではseccompプロファイルを選択しません。

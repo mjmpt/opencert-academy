@@ -1,0 +1,47 @@
+id: vault-q-0021
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service token has policies named `base` and `reports`. The `reports` policy was narrowed, but a capability
+  check still shows delete on the target path.
+question: Which review best explains why `delete` is still effective?
+options:
+- id: a
+  text: Review only `reports`, because Vault discards other token policies.
+- id: b
+  text: Inspect the auth mount, because policies are not evaluated together.
+- id: c
+  text: Inspect the secret value, because data contents determine delete access.
+- id: d
+  text: Review every applicable token and identity policy grant for that path.
+answer:
+- d
+explanation:
+  correct: A different applicable policy or identity grant can still supply `delete`. Review the complete effective
+    grant set for this token and path.
+  wrong:
+    a: The `base` policy may still grant delete, so reviewing only `reports` is incomplete.
+    b: Auth mount configuration does not replace policy evaluation. Inspect the grants attached to this identity
+      and token.
+    c: Secret contents do not determine capabilities; policy rules do.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: kcn-q-0041
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A client Pod resolves `ledger.reporting.svc.cluster.local` to a Service address, but a connection to port
+  8443 times out. The Service has ready endpoints. What should the operator check next?
+question: With DNS and ready endpoints confirmed, which service-path checks should come next?
+options:
+- id: a
+  text: Delete the EndpointSlices so the controller creates a fresh route
+- id: b
+  text: Replace the Service with a headless Service to bypass DNS
+- id: c
+  text: Increase the API server CPU request to improve packet forwarding
+- id: d
+  text: Compare Service port and targetPort with the application listener, then inspect policy and the client path
+answer:
+- d
+explanation:
+  correct: DNS and endpoints are present, so compare port mapping and listener behavior, then evaluate the network
+    path and applicable policies.
+  wrong:
+    a: EndpointSlices are controller-managed evidence. Deleting them is disruptive and does not target the demonstrated
+      layer.
+    b: A headless Service changes discovery behavior and does not establish why the current connection times out.
+    c: The API server is not the normal data path for each Service connection.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-service/
+  title: Kubernetes documentation
+  expect:
+  - targetPort
+  - EndpointSlices
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

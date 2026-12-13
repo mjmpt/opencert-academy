@@ -1,0 +1,44 @@
+id: cgoa-q-0010
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment keeps changing between three and five replicas. Git declares three, while an autoscaler is
+  configured to adjust live capacity. Both controllers report successful writes.
+question: What should the platform team investigate first?
+options:
+- id: a
+  text: Whether the repository has enough commit history to support reconciliation.
+- id: b
+  text: Which controller owns the replica field and whether the declarations conflict.
+- id: c
+  text: Whether readiness checks should be removed to avoid repeated observations.
+- id: d
+  text: Whether a console edit can permanently disable the autoscaler.
+answer:
+- b
+explanation:
+  correct: Two writers can continually overwrite the same field. Establishing ownership and aligning declarations
+    prevents the repeated mismatch.
+  wrong:
+    a: The scenario describes active controllers and does not indicate missing source history.
+    c: Readiness checks provide health evidence and do not resolve competing writes.
+    d: A console edit does not define durable ownership and can be reverted or overwritten.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - desired state declarations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

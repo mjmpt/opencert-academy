@@ -1,0 +1,46 @@
+id: pcet-q-0038
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst makes a readability change to a Python billing function. Its calculation is covered by tests,
+  but a local variable has a misleading name.
+question: What review approach best limits regression risk?
+options:
+- id: a
+  text: Rename the variable and change rounding in the same patch.
+- id: b
+  text: Reformat every module and skip tests because the edit is cosmetic.
+- id: c
+  text: Rename the variable, preserve calculation behavior, and run representative and boundary tests.
+- id: d
+  text: Change the function signature without checking callers.
+answer:
+- c
+explanation:
+  correct: A focused rename preserves the calculation, while representative and boundary tests check that behavior
+    remains intact.
+  wrong:
+    a: Changing rounding alongside a rename mixes a behavior change with a readability edit and increases regression
+      risk.
+    b: Broad reformatting adds unrelated changes, and skipping tests leaves regressions undetected.
+    d: Changing the signature can break callers and requires checking them; it is unrelated to correcting a misleading
+      local name.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Many projects have their own coding style guidelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

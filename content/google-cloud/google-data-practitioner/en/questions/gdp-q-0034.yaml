@@ -1,0 +1,47 @@
+id: gdp-q-0034
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team wants Gemini to summarize documents stored in BigQuery object tables using a remote model.
+question: Which planning detail is specifically important?
+options:
+- id: a
+  text: Assume any model endpoint can read every object table in every region.
+- id: b
+  text: Confirm the model, connection, dataset location, and required IAM access for the selected input path.
+- id: c
+  text: Store a service account key in each prompt row.
+- id: d
+  text: Use ML.EVALUATE as the generation function for every remote model.
+answer:
+- b
+explanation:
+  correct: Remote model setup depends on supported endpoints, connections, location compatibility, and permissions.
+    Access is not implicit across resources; credentials should not be embedded in prompts; evaluation and inference
+    functions vary by model category.
+  wrong:
+    a: Remote-model support is not universal; verify that the chosen model and BigQuery object-table input path
+      are supported and that the connection and dataset locations are compatible.
+    c: Service-account keys in prompt data expose credentials and are not the supported way to authorize the remote-model
+      connection; configure access through the connection and IAM.
+    d: ML.EVALUATE evaluates supported models; it is not the text-generation function. Verify the supported inference
+      function for the selected remote model.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/generate-text
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - same location as the connection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

@@ -1,0 +1,45 @@
+id: az700-q-0050
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team enables a Storage service endpoint on a subnet. Requests to an approved account still fail because
+  the account firewall does not list the subnet.
+question: What should the administrator change?
+options:
+- id: a
+  text: Add the virtual network or subnet to the Storage account network access rules.
+- id: b
+  text: Create an NSG outbound allow rule for the Storage public IP.
+- id: c
+  text: Convert the service endpoint to an application security group.
+- id: d
+  text: Grant the workload Storage Blob Data Contributor and leave the firewall unchanged.
+answer:
+- a
+explanation:
+  correct: The destination Storage firewall must permit the subnet for the intended service endpoint access. Identity
+    permissions do not remove that network restriction.
+  wrong:
+    b: An NSG rule alone does not add the subnet to the Storage account network access configuration.
+    c: An ASG groups VM interfaces for NSG rules and is unrelated to service endpoint configuration.
+    d: Data-plane authorization does not override the account network firewall.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - Enable this resource from the subnet side
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

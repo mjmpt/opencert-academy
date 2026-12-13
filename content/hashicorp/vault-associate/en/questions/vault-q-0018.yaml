@@ -1,0 +1,51 @@
+id: vault-q-0018
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An automation job successfully stores a policy, but the application still receives permission
+  denied on a secret request.
+question: Which check most directly distinguishes policy attachment from path or capability errors?
+options:
+- id: a
+  text: Repeat the write with a broader wildcard and skip checking the token.
+- id: b
+  text: Use the automation administrator token to read the application secret.
+- id: c
+  text: Check the application token capabilities on the exact API path and confirm the named policy is
+    attached.
+- id: d
+  text: Change the auth method because policy storage always controls login.
+answer:
+- c
+explanation:
+  correct: Policy storage, attachment, and effective authorization are separate. Checking capabilities
+    for the application token and exact request path distinguishes those issues. Broadening without diagnosis
+    increases scope. An administrator check does not represent the client, and policies do not configure
+    authentication.
+  wrong:
+    a: A broader wildcard increases access without identifying whether attachment, path, or capability
+      caused the denial.
+    b: The administrator token does not represent the application token and can mask the missing grant.
+    d: Auth methods establish identity. The job already authenticated, so inspect authorization and its
+      effective policy set.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy
+  title: policy command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Users can write, read, and list policies in Vault
+  - vault policy write
+  - vault policy list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

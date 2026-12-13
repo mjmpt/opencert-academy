@@ -1,0 +1,20 @@
+id: lfcs-q-0065
+exam: lfcs
+lang: ja
+scenario: 管理者がネイティブ systemd ユニットとして /data/archive の automount を作成しました。パスにアクセスしてもマウントが有効になりません。
+question: このパスについて、automount ユニットを先に、一致する mount ユニットを次に示す組み合わせはどれですか？
+options:
+- id: a
+  text: data-archive.mount と data-archive.automount
+- id: b
+  text: data/archive.mount と data/archive.automount
+- id: c
+  text: data-archive.automount と data-archive.mount
+- id: d
+  text: archive-data.automount と archive-data.mount
+explanation:
+  correct: ユニット名ではパス区切り文字がハイフンになり、automount と mount は同じエスケープ済みパス名を共有します。
+  wrong:
+    a: 名前のエスケープは正しいものの、指定された順序では、アクセスを監視するサフィックスとマウントを実行するサフィックスが逆になっています。
+    b: このパスの systemd ユニットファイル名では、スラッシュ文字は区切り文字として保持されません。
+    d: パスの構成要素を逆にすると別のディレクトリを指すため、/data/archive には一致しません。

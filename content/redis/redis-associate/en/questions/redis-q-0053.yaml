@@ -1,0 +1,43 @@
+id: redis-q-0053
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python audit prints byte strings for key names, making a text report difficult to read. The keys are
+  known to contain UTF-8 text.
+question: Which redis-py setting returns decoded text responses?
+options:
+- id: a
+  text: response_snapshot=True
+- id: b
+  text: scan_timeout=True
+- id: c
+  text: key_namespace=True
+- id: d
+  text: decode_responses=True
+answer:
+- d
+explanation:
+  correct: redis-py documents decode_responses=True for receiving decoded strings instead of byte responses.
+  wrong:
+    a: A response snapshot is not the documented redis-py decoding setting.
+    b: scan_timeout is not the documented decoding option and would not convert bytes to text.
+    c: Redis does not enforce key namespaces, and this is not a redis-py response decoding parameter.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide
+  checked: '2026-12-13'
+  expect:
+  - decode_responses=True
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

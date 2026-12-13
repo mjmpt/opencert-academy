@@ -1,0 +1,45 @@
+id: psmi-q-0023
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Product Owner actively works on a Sprint Backlog item.
+question: How does that person participate in the Daily Scrum?
+options:
+- id: a
+  text: As a stakeholder observing Developers
+- id: b
+  text: As facilitator, because all Product Owners lead the event
+- id: c
+  text: As a Developer while actively working on the item
+- id: d
+  text: Not at all, because Product Owners are excluded
+answer:
+- c
+explanation:
+  correct: Anyone actively working on a Sprint Backlog item is a Developer and participates in the Daily Scrum as
+    one.
+  wrong:
+    a: A Product Owner observing as a stakeholder does not reflect their role while they are actively doing Sprint
+      Backlog work.
+    b: The Product Owner does not automatically facilitate the Daily Scrum; it is a Developers’ event.
+    d: Product Owners are not categorically excluded; they participate as Developers when actively working on Sprint
+      Backlog items.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - actively working on items in the Sprint Backlog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

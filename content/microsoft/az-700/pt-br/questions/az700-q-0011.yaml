@@ -1,0 +1,22 @@
+id: az700-q-0011
+exam: az-700
+lang: pt-br
+scenario: Uma organização opera NVAs compatíveis cujos anúncios de rotas mudam à medida que redes de filiais são
+  adicionadas. Atualmente, os engenheiros atualizam listas de rotas estáticas em cada dispositivo.
+question: Qual serviço do Azure foi projetado para trocar rotas dinamicamente com os dispositivos?
+options:
+- id: a
+  text: Connection troubleshoot do Network Watcher executado em uma agenda.
+- id: b
+  text: Azure NAT Gateway com um prefixo de IP público associado.
+- id: c
+  text: Azure Route Server usando troca de rotas BGP com a NVA compatível.
+- id: d
+  text: Uma zona DNS pública com registros para cada prefixo de filial.
+explanation:
+  correct: O Azure Route Server troca rotas entre o Azure e NVAs compatíveis usando BGP, reduzindo a manutenção
+    manual de rotas para prefixos que mudam.
+  wrong:
+    a: O Connection troubleshoot diagnostica a conectividade. Ele não é um serviço de roteamento dinâmico.
+    b: O NAT Gateway fornece tradução de endereços de origem para tráfego de saída. Ele não troca rotas de rede.
+    d: Os registros DNS associam nomes a endereços e não instalam rotas de rede.

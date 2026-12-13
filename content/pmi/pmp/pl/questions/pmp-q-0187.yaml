@@ -1,0 +1,16 @@
+id: pmp-q-0187
+exam: pmp
+lang: pl
+scenario: "Przeszkodami są brak licencji, opóźnione zatwierdzenie i uszkodzony serwer kompilacji. W tym tygodniu zespół może zająć się tylko jedną z nich."
+question: "Jaka logika wyboru jest zgodna z ECO?"
+options:
+- { id: a, text: "Zająć się pobieżnie wszystkimi trzema przeszkodami" }
+- { id: b, text: "Ustalić priorytet i uwidocznić przeszkodę o największym wpływie na cele, podjąć interwencję i stale ponownie oceniać sytuację" }
+- { id: c, text: "Wybrać tę, na którą najłatwiej narzekać" }
+- { id: d, text: "Co tydzień zmieniać przeszkodę, którą zespół próbuje usunąć, aby zachować sprawiedliwość" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest ustalanie priorytetów według wpływu i ciągła ponowna ocena sytuacji. Rotacja dla zachowania sprawiedliwości wykorzystuje ograniczone możliwości interwencji tam, gdzie mają najmniejsze znaczenie."
+  wrong:
+    a: "Pobieżne zajęcie się problemami nie usuwa żadnego z nich."
+    c: "Łatwość narzekania nie świadczy o wpływie."
+    d: "Rotacja pomija krytyczność przeszkód."

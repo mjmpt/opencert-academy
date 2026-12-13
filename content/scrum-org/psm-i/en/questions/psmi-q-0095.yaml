@@ -1,0 +1,45 @@
+id: psmi-q-0095
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A financial services product has customers, compliance staff, support agents, and executives.
+question: How should the Scrum Team use these perspectives?
+options:
+- id: a
+  text: Treat the executive as the only stakeholder because that role funds the product.
+- id: b
+  text: Invite only people who agree on the proposed solution.
+- id: c
+  text: Have each group maintain an independent ordered backlog for the same Scrum Team.
+- id: d
+  text: Use relevant perspectives and evidence to inspect product outcomes; let the Product Owner synthesize backlog
+    choices.
+answer:
+- d
+explanation:
+  correct: Relevant stakeholder perspectives help inspect outcomes and context; the Product Owner synthesizes them
+    into Product Backlog decisions.
+  wrong:
+    a: Executives are one perspective, but funding does not make them the only relevant stakeholders.
+    b: Restricting input to people who agree prevents useful inspection and learning from differing perspectives.
+    c: A Scrum Team works from one Product Backlog, with the Product Owner accountable for its ordering.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Owner is one person, not a committee
+  - The Product Owner may represent the needs of many stakeholders
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

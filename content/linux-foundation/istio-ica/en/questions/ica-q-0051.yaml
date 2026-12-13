@@ -1,0 +1,44 @@
+id: ica-q-0051
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A mesh operator wants a common access rule for every workload in namespace analytics. The policy should
+  not depend on pod labels because teams add services frequently.
+question: Where should it be placed and how should it be scoped?
+options:
+- id: a
+  text: Create an AuthorizationPolicy in analytics without a workload selector
+- id: b
+  text: Create an AuthorizationPolicy in analytics with a selector for app=reports
+- id: c
+  text: Create a RequestAuthentication in analytics without a JWT provider
+- id: d
+  text: Create a PeerAuthentication in the root namespace without a selector
+answer:
+- a
+explanation:
+  correct: A namespace policy without a selector applies to workloads in that namespace. Teams should still review
+    its impact as services are added.
+  wrong:
+    b: The selector limits the policy to workloads labeled app=reports. Other workloads would be outside its scope.
+    c: RequestAuthentication needs JWT provider configuration and does not define workload authorization.
+    d: PeerAuthentication configures inbound mTLS behavior and does not express access rules.
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/authorization-policy/
+  title: Istio security documentation
+  checked: '2026-12-13'
+  expect:
+  - the selector will match all workloads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

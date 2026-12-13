@@ -1,0 +1,20 @@
+id: pmp-q-0151
+exam: pmp
+lang: pl
+scenario: "Podczas planowania artefakty dostosowano prawidłowo: wybrano minimalny zestaw i właściwe formaty. W połowie projektu wymóg regulatora sprawia, że połowa zestawu staje się nieaktualna."
+question: Który czynnik wspomagający jest właściwą reakcją?
+options:
+- id: a
+  text: "Pod presją zaprzestać utrzymywania artefaktów"
+- id: b
+  text: "Stale oceniać skuteczność zarządzania artefaktami i ponownie dostosowywać je do zmieniających się potrzeb"
+- id: c
+  text: "Bronić pierwotnego dostosowania jako przejawu dyscypliny"
+- id: d
+  text: "Nieformalnie dodawać artefakty wymagane przez regulatora w wiadomościach e-mail"
+explanation:
+  correct: Ciągła ocena skuteczności artefaktów jest wyraźnie wskazana. Dostosowanie jest bieżącą decyzją, a nie skamieliną z etapu planowania.
+  wrong:
+    a: Porzucenie artefaktów pod presją niszczy dowody potrzebne do oceny statusu.
+    c: Obrona nieaktualnego zestawu oznacza rezygnację ze zgodności z wymaganiami.
+    d: Nieformalne artefakty w wiadomościach e-mail nie zapewniają dostępności ani możliwości audytu.

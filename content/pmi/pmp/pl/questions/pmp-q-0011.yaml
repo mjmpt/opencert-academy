@@ -1,0 +1,17 @@
+id: pmp-q-0011
+exam: pmp
+lang: pl
+scenario: "Lider zespołu regularnie przerywa spokojniejszemu specjaliście podczas spotkań. Pozostali przestają zabierać głos. Takie zachowanie narusza zasady współpracy uzgodnione przez zespół na początku."
+question: "Który czynnik umożliwiający ma tu zastosowanie?"
+options:
+  - { id: a, text: "Przenieść specjalistę do przekazywania informacji wyłącznie na piśmie" }
+  - { id: b, text: "Stworzyć środowisko sprzyjające przestrzeganiu wspólnych zasad współpracy oraz reagować na ich naruszenia i je korygować" }
+  - { id: c, text: "Zignorować problem, ponieważ zasady współpracy są dobrowolne" }
+  - { id: d, text: "Zmienić zasady współpracy zespołu tak, aby dopuszczały przerywanie innym" }
+explanation:
+  correct: "Zarządzanie konfliktami obejmuje wspieranie przestrzegania wspólnych zasad współpracy i korygowanie ich naruszeń. Reakcja powinna dotyczyć zachowania niezgodnego z uzgodnionym standardem."
+  wrong:
+    a: "Odsunięcie osoby, której to dotyczy, nagradza naruszenie i pozbawia zespół jej wiedzy."
+    c: "Uzgodnione zasady stanowią punkt odniesienia. Ignorowanie naruszeń uczy, że można ich nie przestrzegać."
+    d: "Zmiana zasad po to, by usankcjonować naruszenie, oznacza porzucenie standardu zamiast jego egzekwowania."
+---

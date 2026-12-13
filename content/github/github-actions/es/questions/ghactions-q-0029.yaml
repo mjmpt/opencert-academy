@@ -1,0 +1,24 @@
+id: ghactions-q-0029
+exam: github-actions
+lang: es
+scenario: Un trabajo de compilación produce un paquete de pruebas que un trabajo de integración independiente debe
+  consumir desde la misma ejecución del flujo de trabajo.
+question: ¿Qué debería configurar la persona autora?
+options:
+- id: a
+  text: Guarde el paquete solo en una caché de dependencias y suponga que el segundo trabajo tiene la misma entrada
+    de caché.
+- id: b
+  text: Coloque el paquete en una variable de entorno para transferirlo entre trabajos.
+- id: c
+  text: Cargue el paquete como artefacto en el trabajo de compilación y descárguelo en el trabajo de integración.
+- id: d
+  text: Escriba el paquete en el espacio de trabajo del ejecutor y omita un paso de carga.
+explanation:
+  correct: Los artefactos conservan los resultados de un trabajo y los comparten con otro trabajo del flujo de trabajo.
+  wrong:
+    a: Una caché puede no tener una coincidencia o restaurar una compilación distinta. El trabajo de integración
+      necesita el paquete exacto de esta ejecución.
+    b: Las variables de entorno no son una forma práctica de transferir un directorio binario.
+    d: Los trabajos pueden ejecutarse en ejecutores limpios distintos, por lo que un espacio de trabajo no se comparte
+      automáticamente.

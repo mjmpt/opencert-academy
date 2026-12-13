@@ -1,0 +1,24 @@
+id: ghf-q-0024
+exam: github-foundations
+lang: es
+scenario: Un investigador encuentra una vulnerabilidad que aún no se ha corregido. Los responsables de mantenimiento quieren
+  recibir los informes de forma privada, en lugar de publicarlos con detalles de explotación en una incidencia pública.
+question: ¿Qué archivo debería explicar el procedimiento para informar sobre ella?
+options:
+- id: a
+  text: SECURITY.md
+- id: b
+  text: Solo README.md
+- id: c
+  text: CODEOWNERS
+- id: d
+  text: Un aviso de licencia
+explanation:
+  correct: Una política de seguridad proporciona el procedimiento para informar sobre vulnerabilidades del proyecto y puede
+    dirigir a las personas a un canal privado. README puede incluir un enlace, pero no sustituye a una política clara. CODEOWNERS
+    dirige las revisiones de código y una licencia establece las condiciones de reutilización.
+  wrong:
+    b: README puede enlazar a las instrucciones para informar sobre vulnerabilidades, pero confiar únicamente en ese archivo
+      no establece una política clara para informar sobre ellas.
+    c: CODEOWNERS dirige las solicitudes de revisión de código y no explica cómo informar confidencialmente sobre vulnerabilidades.
+    d: Una licencia define las condiciones de reutilización, no el procedimiento para divulgar vulnerabilidades.

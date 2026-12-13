@@ -1,0 +1,16 @@
+id: itil-q-0073
+exam: itil5f
+lang: pl
+scenario: "Jednostki banku chcą rozszerzyć wykorzystanie AI. Ocena zdolności wykazuje dobre narzędzia, ale słabe zasady jakości danych i brak praktyki wyrywkowego pomiaru trafności."
+question: "Do czego kieruje model zdolności w zakresie AI?"
+options:
+  - { id: a, text: "Wdrożyć AI wszędzie, ponieważ narzędzia są dobre" }
+  - { id: b, text: "Ocenić wyłącznie wymiar technologiczny" }
+  - { id: c, text: "Zakazać AI do czasu, aż każdy element będzie doskonały" }
+  - { id: d, text: "Poprawić najsłabsze elementy zdolności, czyli zasady dotyczące danych i wyrywkową kontrolę jakości, zanim rozszerzy się zakres zastosowań" }
+explanation:
+  correct: "Ocena zdolności wskazuje najsłabszy element. Rozszerzenie zastosowań przed poprawą jakości danych i pomiarów zwiększa ryzyko, którym nikt nie zarządza."
+  wrong:
+    a: "Dobre narzędzia nie zrekompensują niekontrolowanych danych i niezmierzonych wyników."
+    b: "Zdolność obejmuje łącznie odpowiedzialność, dane, narzędzia, umiejętności i pomiary."
+    c: "Proporcjonalne etapowanie jest lepsze zarówno od lekkomyślności, jak i całkowitego zakazu."

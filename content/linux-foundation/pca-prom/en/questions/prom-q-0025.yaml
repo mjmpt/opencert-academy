@@ -1,0 +1,46 @@
+id: prom-q-0025
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-limitations
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer's nightly reconciliation process runs for two minutes and usually finishes between Prometheus
+  scrapes. Operators need its last successful run time for a dashboard.
+question: Which collection design best fits this short-lived job?
+options:
+- id: a
+  text: Publish selected job metrics to Pushgateway for Prometheus to scrape
+- id: b
+  text: Add every reconciliation record as a label on a server metric
+- id: c
+  text: Replace the job with a remote-write receiver that stores its logs
+- id: d
+  text: Increase the Prometheus retention period until the job remains running
+answer:
+- a
+explanation:
+  correct: Prometheus documentation describes Pushgateway as an intermediary for metrics from short-lived jobs that
+    may not be present during a scrape.
+  wrong:
+    b: Individual records are event data, and high-cardinality labels are not a suitable job-result store.
+    c: Remote write transports samples to remote storage; it does not convert logs into metrics or keep the process
+      alive.
+    d: Retention controls stored sample history. It cannot make a completed process available to scrape.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - pushing time series is supported via an intermediary gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

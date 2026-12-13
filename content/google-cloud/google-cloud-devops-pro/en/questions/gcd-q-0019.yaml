@@ -1,0 +1,44 @@
+id: gcd-q-0019
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer configures an MCP server for Gemini Code Assist. The server package can execute code and the
+  developer's workstation identity can access several cloud projects.
+question: Which control most directly limits the impact if the server behaves unexpectedly?
+options:
+- id: a
+  text: Add the server to the editor settings without changing identity permissions.
+- id: b
+  text: Run the server with a dedicated identity limited to the required development operations.
+- id: c
+  text: Give the workstation owner project-wide Editor access for troubleshooting.
+- id: d
+  text: Ask the assistant to ignore any tool instructions that look unsafe.
+answer:
+- b
+explanation:
+  correct: MCP servers can run code with the permissions available to the user, so a dedicated least-privilege identity
+    constrains its potential access.
+  wrong:
+    a: Editor configuration does not reduce permissions inherited by the server process.
+    c: Broad Editor access increases the possible impact.
+    d: Prompt wording does not enforce an access boundary on executable tools.
+sources:
+- url: https://docs.cloud.google.com/gemini/docs/codeassist/use-agentic-chat-pair-programmer
+  title: Use Gemini Code Assist agent mode
+  checked: '2026-12-13'
+  expect:
+  - MCP servers can run arbitrary code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

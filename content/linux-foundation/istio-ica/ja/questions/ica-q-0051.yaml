@@ -1,0 +1,20 @@
+id: ica-q-0051
+exam: istio-ica
+lang: ja
+scenario: メッシュ運用者は、analytics 名前空間内のすべてのワークロードに共通のアクセスルールを適用したいと考えています。チームが頻繁にサービスを追加するため、ポリシーは Pod ラベルに依存しないようにする必要があります。
+question: どこに配置し、どのようにスコープを設定すべきですか？
+options:
+- id: a
+  text: ワークロードセレクターなしで analytics に AuthorizationPolicy を作成する
+- id: b
+  text: app=reports のセレクターを指定して analytics に AuthorizationPolicy を作成する
+- id: c
+  text: JWT プロバイダーなしで analytics に RequestAuthentication を作成する
+- id: d
+  text: ルート名前空間にセレクターなしで PeerAuthentication を作成する
+explanation:
+  correct: セレクターなしの名前空間ポリシーは、その名前空間内のワークロードに適用されます。サービスが追加された際には、チームは引き続きその影響を確認する必要があります。
+  wrong:
+    b: セレクターによって、ポリシーの対象は app=reports のラベルが付いたワークロードに限定されます。それ以外のワークロードは対象外になります。
+    c: RequestAuthentication には JWT プロバイダーの設定が必要で、ワークロードの認可は定義しません。
+    d: PeerAuthentication はインバウンド mTLS の動作を設定するもので、アクセスルールを表現するものではありません。

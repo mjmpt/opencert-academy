@@ -1,0 +1,44 @@
+id: otca-q-0039
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application library needs to add an execution-scoped correlation value while preserving values already
+  present in the current context.
+question: Which property of OpenTelemetry Context should guide the implementation?
+options:
+- id: a
+  text: Updating a context mutates the shared instance for every component.
+- id: b
+  text: Context exists only as serialized HTTP headers.
+- id: c
+  text: A write creates a new context containing prior values and the update.
+- id: d
+  text: Context values are automatically written to the service resource.
+answer:
+- c
+explanation:
+  correct: Context is immutable. A write operation creates a new context that retains original values with the selected
+    value updated.
+  wrong:
+    a: Mutation of the shared instance contradicts the immutability requirement.
+    b: Context is an in-process propagation mechanism; headers are one possible cross-process carrier.
+    d: Context and resource describe different kinds of information and are not automatically interchangeable.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/context/
+  title: OpenTelemetry Context specification
+  checked: '2026-12-13'
+  expect:
+  - A Context MUST be immutable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

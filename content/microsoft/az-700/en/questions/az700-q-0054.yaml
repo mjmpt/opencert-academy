@@ -1,0 +1,45 @@
+id: az700-q-0054
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A VNet Manager security admin rule denies a management flow. An administrator adds an NSG allow rule,
+  but the flow remains denied.
+question: What explains this result?
+options:
+- id: a
+  text: NSG rules are evaluated before VNet Manager rules, so the allow has a higher priority.
+- id: b
+  text: ASGs always override both security admin rules and NSG rules.
+- id: c
+  text: Bastion automatically denies all management traffic when an NSG is attached.
+- id: d
+  text: Security admin rules are evaluated before NSG rules.
+answer:
+- d
+explanation:
+  correct: VNet Manager security admin rules are evaluated before NSG rules, so a central deny cannot be reversed
+    by a local NSG allow.
+  wrong:
+    a: The evaluation order is the reverse of the stated explanation.
+    b: ASGs are references used in NSG rules and do not override central or NSG policy.
+    c: Bastion does not automatically deny flows because an NSG is associated.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

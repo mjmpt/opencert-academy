@@ -1,0 +1,47 @@
+id: pcdb-q-0029
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Run service uses the Auth Proxy to reach a Cloud SQL instance. The proxy logs an authorization
+  failure before PostgreSQL reports a database login attempt.
+question: Which IAM permission should the platform team inspect first for the service account's connection to the
+  instance?
+options:
+- id: a
+  text: serviceusage.services.enable, included in Service Usage Admin
+- id: b
+  text: cloudsql.instances.login, included in the Cloud SQL Instance User role
+- id: c
+  text: A PostgreSQL SELECT grant on the application's reporting schema
+- id: d
+  text: cloudsql.instances.connect, included in the Cloud SQL Client role
+answer:
+- d
+explanation:
+  correct: The failure occurs while establishing the Cloud SQL connection. Cloud SQL Client includes cloudsql.instances.connect,
+    which authorizes this connection path.
+  wrong:
+    a: This permission enables APIs. The question reports a connection authorization failure, not an API enablement
+      error.
+    b: This permission supports IAM database login. The described failure occurs before PostgreSQL attempts a database
+      login.
+    c: A SQL grant is checked after authentication and connection. It cannot authorize the proxy's Cloud SQL connection.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/connect-auth-proxy
+  title: Connect using the Cloud SQL Auth Proxy
+  checked: '2026-12-13'
+  expect:
+  - the account has the Cloud SQL Client role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: awsdop-q-0037
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team needs a searchable list of installed agent versions across several accounts and Regions.
+question: Which Systems Manager capability should it configure?
+options:
+- id: a
+  text: State Manager
+- id: b
+  text: Inventory
+- id: c
+  text: Maintenance Windows
+- id: d
+  text: Run Command
+answer:
+- b
+explanation:
+  correct: Inventory collects metadata such as installed applications and their versions, making it searchable across
+    managed nodes.
+  wrong:
+    a: State Manager maintains node configuration through associations; it is not the capability for collecting
+      searchable software inventory.
+    c: Maintenance Windows schedule operational tasks and do not collect installed agent versions.
+    d: Run Command executes commands on nodes but does not provide ongoing, searchable inventory collection.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - configure and view inventory data from multiple AWS Regions and AWS accounts by using Amazon Athena
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

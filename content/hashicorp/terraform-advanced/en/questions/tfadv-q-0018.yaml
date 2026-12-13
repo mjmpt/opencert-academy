@@ -1,0 +1,48 @@
+id: tfadv-q-0018
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a scheduled database deployment, a final HTTP health assertion may fail because an unrelated monitoring
+  endpoint is temporarily unavailable. The change should still complete, while the run records the unhealthy endpoint
+  for operators.
+question: Which Terraform condition behavior matches this requirement?
+options:
+- id: a
+  text: Put the assertion in a variable validation so Terraform skips it on failure.
+- id: b
+  text: Put the assertion in a precondition because preconditions only emit warnings.
+- id: c
+  text: Put the assertion in a check block because a failed check warns and continues.
+- id: d
+  text: Put the assertion in a postcondition because postconditions never affect dependent resources.
+answer:
+- c
+explanation:
+  correct: Terraform runs check assertions at the end of plan or apply. A failed assertion emits a warning and does
+    not block the current operation.
+  wrong:
+    a: Variable validation failures are errors that stop the operation. They are intended for caller input requirements.
+    b: Preconditions enforce requirements for an associated object and can block its planned action when the condition
+      fails.
+    d: A failed postcondition can halt downstream processing that relies on the object, so it does not match the
+      requirement to continue.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/validate
+  title: Validate your infrastructure in Terraform (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - check blocks do not block operations
+  - warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ckad-q-0054
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team mounts one ConfigMap key through subPath and later changes the ConfigMap. The application still
+  reads old file content.
+question: What is the appropriate operational response?
+options:
+- id: a
+  text: Restart the Pod after updating the ConfigMap because subPath does not receive automated updates
+- id: b
+  text: Change the ConfigMap kind to Secret to enable file refresh
+- id: c
+  text: Increase the volume size so kubelet can refresh the file
+- id: d
+  text: Add an environment variable with the same key and expect the file to change
+answer:
+- a
+explanation:
+  correct: A subPath-mounted ConfigMap file does not receive automated projected updates. Recreate the Pod to consume
+    the changed content.
+  wrong:
+    b: Changing object kind does not alter subPath update behavior.
+    c: ConfigMap volumes are not resized to trigger updates.
+    d: An environment variable does not rewrite a mounted file.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/configmap/
+  title: ConfigMaps (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - subPath
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

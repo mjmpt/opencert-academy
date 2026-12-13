@@ -1,0 +1,25 @@
+id: ghactions-q-0120
+exam: github-actions
+lang: es
+scenario: El trabajo de atestación tiene actualmente acceso de solo lectura al contenido. El equipo quiere habilitar
+  la generación de procedencia sin conceder acceso amplio de escritura al repositorio.
+question: ¿Qué ajuste de permisos se ajusta a las necesidades del flujo de trabajo de atestación?
+options:
+- id: a
+  text: 'Establecer `contents: write` para todos los trabajos del repositorio.'
+- id: b
+  text: 'Conceder `actions: write` y eliminar todos los demás permisos de los trabajos.'
+- id: c
+  text: 'Conceder `id-token: write` y `attestations: write` al trabajo que crea la atestación.'
+- id: d
+  text: Almacenar como secreto un token de acceso personal con acceso de administrador al repositorio.
+explanation:
+  correct: La generación de atestaciones necesita un token de identidad y permiso para escribir atestaciones. Cuando
+    sea posible, limite esos permisos al trabajo responsable.
+  wrong:
+    a: El permiso de escritura de contenido concede una capacidad más amplia para modificar el repositorio y no
+      expresa los permisos específicos para las atestaciones.
+    b: El permiso de escritura de acciones controla operaciones relacionadas con flujos de trabajo y no sustituye
+      los permisos de identidad y de atestación.
+    d: Un token de administrador de larga duración crea un riesgo innecesario relacionado con las credenciales y
+      no es el enfoque de privilegio mínimo para la generación de atestaciones compatible.

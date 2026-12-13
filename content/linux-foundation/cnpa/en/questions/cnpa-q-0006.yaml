@@ -1,0 +1,46 @@
+id: cnpa-q-0006
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform template works for most web services, but a product team has a documented need for a different
+  managed database. The default workflow does not support that database.
+question: How should the platform team handle this request?
+options:
+- id: a
+  text: Keep the supported default and provide a safe way for the product team to manage a justified capability
+    outside it.
+- id: b
+  text: Remove the database guardrails from every platform workflow.
+- id: c
+  text: Decline the request until the platform team has staffed a new database operations group.
+- id: d
+  text: Require the product team to redesign its service to fit the existing database option.
+answer:
+- a
+explanation:
+  correct: A platform should make common work easier without becoming an impediment. Teams may need to provide and
+    manage a capability outside the platform’s current offerings.
+  wrong:
+    b: Removing guardrails broadly discards useful governance instead of addressing the specific need.
+    c: A platform team need not operate every service requested by a product team. The paper describes using capabilities
+      outside the platform when necessary.
+    d: A rigid default can obstruct a valid product requirement and is not the purpose of a platform.
+sources:
+- url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  title: CNCF Platforms White Paper
+  checked: '2026-12-13'
+  expect:
+  - it should also enable product teams to provide and manage their own capabilities outside of the platform’s offerings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

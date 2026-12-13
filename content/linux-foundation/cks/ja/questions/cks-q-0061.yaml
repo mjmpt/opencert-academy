@@ -1,0 +1,20 @@
+id: cks-q-0061
+exam: cks
+lang: ja
+scenario: リリースパイプラインがTrivyでKubernetes YAMLをスキャンしていますが、レビュー担当者は、設定ミスのチェックを選択せずにジョブが`trivy fs`を実行していることに気付きました。
+question: ファイルシステムを対象に、このスキャナーのカテゴリを有効にする変更はどれですか？
+options:
+- id: a
+  text: 対象をKubernetes監査ポリシーに置き換えます。
+- id: b
+  text: '`trivy fs`コマンドに`--scanners misconfig`を追加します。'
+- id: c
+  text: スキャナーのコンテナにPod Securityラベルを追加します。
+- id: d
+  text: ファイルを本番環境に適用した後にのみスキャンを実行します。
+explanation:
+  correct: Trivyのドキュメントでは、ファイルシステムのスキャンにはスキャナーの選択で設定ミスの検出を有効にする必要があると説明されています。
+  wrong:
+    a: 監査ポリシーは選択されたAPIアクティビティを記録するもので、静的ファイル分析を有効にするものではありません。
+    c: 名前空間ラベルが影響するのはPod Security Admissionであり、実行するTrivyスキャナーの種類ではありません。
+    d: ファイルシステムのスキャンにファイルの適用は不要であり、変更リスクを高めます。

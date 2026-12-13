@@ -1,0 +1,20 @@
+id: awsscs-q-0048
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 组织成员账户为操作员角色附加了 AdministratorAccess。该角色仍因一项服务操作收到 AccessDenied，并且组织的 SCP 允许列表排除了该服务。
+question: 要解决组织级限制，同时保留必须授予身份权限这一要求，应进行哪项更改？
+options:
+- id: a
+  text: 为操作员角色再附加一个管理员策略
+- id: b
+  text: 经过影响评估后，将所需操作添加到适用的 SCP 允许列表
+- id: c
+  text: 将该操作添加到角色信任策略
+- id: d
+  text: 在账户中不相关的资源上创建资源策略
+explanation:
+  correct: SCP 为成员账户设置可用权限的上限。该操作必须得到 SCP 允许，并且仍须由角色的 IAM 策略授予。
+  wrong:
+    a: 额外的身份权限授予不能超出 SCP 设定的组织级权限上限。
+    c: 信任策略控制谁可以代入角色，而不控制其会话可以调用哪些服务操作。
+    d: 针对不相关资源的策略无法更改适用于此操作的组织策略。

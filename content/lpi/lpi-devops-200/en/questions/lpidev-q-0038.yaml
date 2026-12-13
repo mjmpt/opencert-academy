@@ -1,0 +1,46 @@
+id: lpidev-q-0038
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A small clinic uses Compose for an API and database. The database must not be reachable from the host
+  network, but the API needs to query it on the project network. The current file publishes both services' ports.
+question: Which change best meets the clinic's stated network requirement?
+options:
+- id: a
+  text: Map the database container port to a different host port.
+- id: b
+  text: Remove the database host port mapping and keep both services on the project network.
+- id: c
+  text: Configure the API to connect to the database through the host gateway.
+- id: d
+  text: Assign the database a fixed container IP and retain its published port.
+answer:
+- b
+explanation:
+  correct: Services on the project network can communicate using the database service name and container port without
+    publishing a database port on the host.
+  wrong:
+    a: A different host port is still a published access path from the host.
+    c: Routing through the host gateway is unnecessary for peers on their shared Compose network and depends on
+      host routing.
+    d: A fixed container address does not remove host exposure, and service-name discovery is the stable Compose
+      pattern.
+sources:
+- url: https://docs.docker.com/compose/how-tos/networking/
+  title: Networking in Compose (Docker)
+  checked: '2026-12-13'
+  expect:
+  - The host port is only used when accessing the service from outside the network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

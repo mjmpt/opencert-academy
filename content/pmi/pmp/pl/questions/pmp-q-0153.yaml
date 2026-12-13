@@ -1,0 +1,20 @@
+id: pmp-q-0153
+exam: pmp
+lang: pl
+scenario: "W małym projekcie wewnętrznym mocno ograniczono artefakty: jest jednostronicowy plan, jedna lista ryzyk i cotygodniowe demo. Duży program kopiuje ten sam minimalny zestaw."
+question: Który czynnik wspomagający został w programie zastosowany niewłaściwie?
+options:
+- id: a
+  text: "Tworzyć artefakty"
+- id: b
+  text: "Aktualizować artefakty"
+- id: c
+  text: "Dokumentować artefakty"
+- id: d
+  text: "Dostosowywać artefakty do potrzeb i złożoności projektu"
+explanation:
+  correct: Wyraźnie wskazano dostosowywanie artefaktów do potrzeb. Przeniesienie minimalnego zestawu do złożonego programu pozbawia nadzór wymaganych dowodów.
+  wrong:
+    a: Artefakty utworzono. Nie pasują jednak do potrzeb.
+    b: Aktualizowanie nieprzydatnych artefaktów nie pomaga.
+    c: Dokumentowanie niewłaściwego zestawu nadal oznacza błąd.

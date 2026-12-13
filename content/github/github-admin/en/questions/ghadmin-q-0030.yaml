@@ -1,0 +1,46 @@
+id: ghadmin-q-0030
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Enterprise Cloud issue reproduces across two networks, local policy review finds no recent change,
+  and the status page is clear. The admin has enterprise support entitlement.
+question: What is the strongest escalation package?
+options:
+- id: a
+  text: A public issue containing user names, private repository URLs, and unredacted browser data.
+- id: b
+  text: A screenshot that says “GitHub is broken,” with no time or repository details.
+- id: c
+  text: An enterprise case with UTC times, exact URLs and errors, reproduction steps, scope, impact, and a working
+    comparison.
+- id: d
+  text: A request to disable all organization rulesets so Support can observe the behavior.
+answer:
+- c
+explanation:
+  correct: UTC timestamps, exact errors and URLs, reproduction steps, scope, impact, and a working comparison give
+    Support actionable evidence in the entitled enterprise channel.
+  wrong:
+    a: Publicly posting user names, private repository URLs, and unredacted browser data can expose sensitive information
+      and is not a support case.
+    b: A vague screenshot without timing or repository context cannot establish or reproduce the failure.
+    d: Disabling all rulesets is a broad security change and could alter the behavior being investigated.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/support/contacting-github-support/creating-a-support-ticket
+  title: Creating a support ticket
+  checked: '2026-12-13'
+  expect:
+  - copy exact wording of all error messages
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

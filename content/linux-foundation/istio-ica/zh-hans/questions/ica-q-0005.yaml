@@ -1,0 +1,20 @@
+id: ica-q-0005
+exam: istio-ica
+lang: zh-hans
+scenario: 发布经理要求操作人员确认 Istio 控制平面 Helm release 已完成，然后应用团队再开始测试。
+question: 在指定命名空间中，哪条 Helm 命令可以报告具名控制平面 release 的状态？
+options:
+- id: a
+  text: helm repo update istio-system
+- id: b
+  text: helm show values istio/istiod
+- id: c
+  text: helm get values istiod -n istio-system
+- id: d
+  text: helm status istiod -n istio-system
+explanation:
+  correct: status 命令会报告指定命名空间中具名 Helm release 的状态及相关信息。
+  wrong:
+    a: 仓库更新会刷新 chart 元数据，不会报告已安装 release 的状态。
+    b: Show values 会显示 chart 默认值，适用于安装前查看，不适用于检查已部署的 release。
+    c: Get values 会报告与 release 关联的值；它不是题目所要求的直接 release 状态检查命令。

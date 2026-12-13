@@ -1,0 +1,46 @@
+id: kcn-q-0071
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A procurement reviewer sees CNCF affiliation and concludes that two projects share the same governance
+  and support guarantees. What evidence should the platform lead request?
+question: What project-specific evidence can establish governance and support expectations?
+options:
+- id: a
+  text: Each project’s current governance, release, security, and support documentation, plus any applicable contract.
+- id: b
+  text: A list of all contributors, since contributor identity determines each project’s support terms.
+- id: c
+  text: A community meeting recording, which replaces project policies and contract review.
+- id: d
+  text: The foundation logo and download counts, which establish common support and lifecycle commitments.
+answer:
+- a
+explanation:
+  correct: Project practices and support models can differ, so evaluate each project’s own documentation and any
+    separately negotiated agreement.
+  wrong:
+    b: Contributor lists do not define project policy or contractual obligations.
+    c: A meeting can add context but does not replace current written policies or the support contract.
+    d: Branding and popularity do not establish technical governance or a support commitment.
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

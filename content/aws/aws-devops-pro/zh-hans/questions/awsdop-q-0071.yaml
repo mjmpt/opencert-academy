@@ -1,0 +1,20 @@
+id: awsdop-q-0071
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 服务每分钟可接受的最大错误数是明确的。运维人员希望在测得的错误数超过该界限时收到通知。
+question: 应配置什么？
+options:
+- id: a
+  text: 将 CloudWatch Logs 保留期设置为一分钟
+- id: b
+  text: 针对每个应用程序错误执行一次 CloudTrail 查找
+- id: c
+  text: 评估请求数的 AWS Config 规则
+- id: d
+  text: 与错误指标关联并设置适当阈值的 CloudWatch 警报
+explanation:
+  correct: CloudWatch 警报会持续将指标与用户定义的阈值进行比较，并可在超过阈值时发出提醒。保留期控制存储的日志保留时长，CloudTrail 捕获 AWS API 活动，而 Config 评估资源配置，而非应用程序错误数。
+  wrong:
+    a: 日志保留控制存储时长，不会判断错误计数指标是否超过运行阈值。
+    b: CloudTrail 记录 AWS API 活动，不记录每个应用程序错误的数量。
+    c: AWS Config 评估资源配置，不评估请求计数指标。

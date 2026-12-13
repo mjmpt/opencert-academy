@@ -1,0 +1,20 @@
+id: lfcs-q-0082
+exam: lfcs
+lang: zh-hans
+scenario: 向 `/srv/archive` 写入失败，提示空间不足。主机有多个文件系统，而且 `/` 仍显示有可用容量。
+question: 哪条命令最适合检查包含失败路径的文件系统的可用空间？
+options:
+- id: a
+  text: '`du -sh /srv/archive` 用于显示文件系统的空闲块。'
+- id: b
+  text: '`lsblk` 用于报告已挂载目录中的可用容量。'
+- id: c
+  text: '`find /srv/archive -type f | wc -l` 用于报告可用字节数。'
+- id: d
+  text: '`df -h /srv/archive` 用于报告包含该路径的已挂载文件系统。'
+explanation:
+  correct: '`df` 会报告包含所提供路径的文件系统的空间，从而区分 `/srv/archive` 和根挂载点。'
+  wrong:
+    a: '`du` 会估算目录中可见内容所占用的空间。它不会报告文件系统的可用容量。'
+    b: '`lsblk` 会列出块设备及其布局。它不会报告目录所在已挂载文件系统的可用空间。'
+    c: 统计文件数量无法说明数据块是否可用，而且在大型目录树上可能很慢。

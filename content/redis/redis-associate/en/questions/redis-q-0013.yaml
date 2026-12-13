@@ -1,0 +1,44 @@
+id: redis-q-0013
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python service stores a rental contract with a nested customer address and a list of devices. The service
+  needs Redis to support structured access to both parts.
+question: Which Redis representation best fits this record when the service needs nested path operations?
+options:
+- id: a
+  text: A Redis Set containing one serialized contract string.
+- id: b
+  text: A Redis Hash with each nested object encoded as a field name.
+- id: c
+  text: A Redis JSON document with an object root and nested values.
+- id: d
+  text: A Redis List containing separate strings for every contract field.
+answer:
+- c
+explanation:
+  correct: Redis JSON represents hierarchical objects and arrays and supports path operations within the document.
+  wrong:
+    a: A Set stores unique string members and does not model nested fields for path access.
+    b: A Hash is a flat field and value structure. Encoding nesting into field names does not provide JSON path
+      behavior.
+    d: A List is an ordered sequence of strings, not a nested record model.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Compare data types (Redis)
+  checked: '2026-12-13'
+  expect:
+  - structured, hierarchical arrays and key-value objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

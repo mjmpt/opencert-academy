@@ -1,0 +1,20 @@
+id: kcn-q-0043
+exam: kcna
+lang: zh-hans
+scenario: 一个批处理 Pod 会写入可重新生成的中间缩略图。Pod 运行期间，该目录必须由一个 sidecar 共享，但 Pod 移除后无需保留。
+question: 哪种卷类型最符合这一生命周期？
+options:
+- id: a
+  text: 为每次批处理运行配置一个带保留 PV 的 PVC
+- id: b
+  text: 在工作节点之间共享的 hostPath 目录
+- id: c
+  text: 由两个容器共同挂载的 emptyDir 卷
+- id: d
+  text: 为批处理 Pod 配置 StatefulSet 声明模板
+explanation:
+  correct: emptyDir 是 Pod 范围内的临时存储，且可由该 Pod 中的多个容器挂载。
+  wrong:
+    a: 保留 PV 会增加持久化生命周期和清理工作，而这些可重新生成的文件并不需要它们。
+    b: hostPath 指向特定节点，不能提供可跨节点移植的共享存储。
+    d: StatefulSet 声明模板会为 StatefulSet Pod 创建各副本的声明，不适用于这种短期批处理 Pod。

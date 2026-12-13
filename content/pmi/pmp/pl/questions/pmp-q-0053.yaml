@@ -1,0 +1,16 @@
+id: pmp-q-0053
+exam: pmp
+lang: pl
+scenario: "Klient zewnętrzny oczekuje proaktywnej informacji o awarii w ciągu piętnastu minut. Umowa serwisowa określa powiadomienie w ciągu czterech godzin. Zespół wsparcia przestrzega umowy, a klient wielokrotnie eskaluje sprawę."
+question: "Jakie działanie właściwie rozwiąże rozbieżność oczekiwań?"
+options:
+  - { id: a, text: "Jawnie uzgodnić oczekiwania wewnętrzne i zewnętrzne: ustalić tymczasową praktykę komunikacji, zapisać rozbieżność względem umowy i skierować zmianę umowy do właściwego procesu zarządzania" }
+  - { id: b, text: "Powiedzieć klientowi, że umowa jest umową" }
+  - { id: c, text: "Obniżać oczekiwania klienta przez kolejne opóźnienia" }
+  - { id: d, text: "Polecić zespołowi wsparcia zignorowanie umowy i improwizowanie" }
+explanation:
+  correct: "Zarządzanie oczekiwaniami oznacza uzgadnianie wyników poprzez wyraźne porozumienie oraz formalną ścieżkę rozwiązywania rozbieżności kontraktowych, a nie improwizację lub odmowę."
+  wrong:
+    b: "Samo powtarzanie treści umowy bez uzgodnień nie powstrzyma eskalacji."
+    c: "Uczenie klienta oczekiwań przez opóźnienia niszczy zaufanie."
+    d: "Improwizacja tworzy nieaudytowane zobowiązania i niespójne praktyki."

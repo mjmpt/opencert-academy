@@ -1,0 +1,43 @@
+id: ghf-q-0076
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer enables 2FA and wants a one-step browser sign-in that satisfies both the password and second-factor
+  requirements.
+question: What should the engineer configure?
+options:
+- id: a
+  text: A repository deploy key
+- id: b
+  text: A personal access token
+- id: c
+  text: An SSH agent
+- id: d
+  text: A passkey
+answer:
+- d
+explanation:
+  correct: With 2FA enabled, a passkey can satisfy password and 2FA requirements for browser sign-in.
+  wrong:
+    a: A deploy key grants repository access for automation.
+    b: A token supports API or HTTPS workflows, not browser sign-in.
+    c: An SSH agent manages SSH credentials, not browser 2FA.
+sources:
+- url: https://docs.github.com/en/authentication/securing-your-account-with-two-factor-authentication-2fa/configuring-two-factor-authentication
+  title: Configuring two-factor authentication (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - passkeys satisfy both password and 2FA requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

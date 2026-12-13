@@ -1,0 +1,45 @@
+id: dbde-q-0022
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A supplier places a few thousand CSV files in cloud object storage each month. The business needs a nightly
+  incremental load and sometimes asks the team to reload a selected group of files.
+question: Which method is the best starting point?
+options:
+- id: a
+  text: Use a JDBC connection to query the object storage path.
+- id: b
+  text: Run a continuous stream that repeatedly scans the complete source location.
+- id: c
+  text: Use a custom REST client to download each file and track state in notebook variables.
+- id: d
+  text: Use COPY INTO in a triggered job.
+answer:
+- d
+explanation:
+  correct: COPY INTO incrementally and idempotently loads cloud object storage files into Delta and is a reasonable
+    fit for modest file populations with selected-file replay needs.
+  wrong:
+    a: JDBC connects to database systems and does not read object storage paths.
+    b: A continuous full-location scan is unnecessary for a nightly arrival pattern and is not the recommended way
+      to handle growing file sets.
+    c: A custom downloader adds state, retry, and file handling work without a need stated in the scenario.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage
+  title: Databricks ingestion documentation
+  checked: '2026-12-13'
+  expect:
+  - SQL users can idempotently and incrementally ingest data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

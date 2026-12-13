@@ -1,0 +1,20 @@
+id: cks-q-0042
+exam: cks
+lang: zh-hans
+scenario: 安全审查发现 Pod 和容器级别都未设置用户身份后，某服务的 Pod 在 Restricted 策略下被拒绝。已批准的镜像以 UID 12004 运行，其挂载的数据目录归该身份所有。
+question: 哪项 Pod 级设置可以满足非 root 要求，同时允许容器继承该设置？
+options:
+- id: a
+  text: 在 spec.securityContext 中将 runAsNonRoot 设为 true。
+- id: b
+  text: 在 spec.securityContext 中将 allowPrivilegeEscalation 设为 false。
+- id: c
+  text: 将 Pod 的 seccomp 配置文件类型设为 Unconfined。
+- id: d
+  text: 为每个容器添加 NET_BIND_SERVICE capability。
+explanation:
+  correct: 如果 Pod 级 securityContext 将 runAsNonRoot 设为 true，Restricted 允许容器级 runAsNonRoot 字段未定义。
+  wrong:
+    b: 禁用特权提升是一项独立控制，不要求以非 root 身份运行。
+    c: Unconfined 不是 Restricted 允许的 seccomp 配置文件。该配置文件也不会设置用户身份。
+    d: 添加 capability 不会设置进程身份，而且在没有明确需求时会增加权限。

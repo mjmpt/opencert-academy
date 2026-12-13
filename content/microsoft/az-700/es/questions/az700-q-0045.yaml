@@ -1,0 +1,23 @@
+id: az700-q-0045
+exam: az-700
+lang: es
+scenario: Un proveedor de software ejecuta su servicio detrás de un equilibrador de carga de Azure y quiere que
+  los clientes de distintas redes virtuales se conecten de forma privada sin emparejamiento de redes virtuales.
+question: ¿Qué debe publicar el proveedor?
+options:
+- id: a
+  text: Una directiva de punto de conexión de servicio en cada subred de cliente
+- id: b
+  text: Un prefijo de IP pública compartido con los administradores de los clientes
+- id: c
+  text: Un servicio Private Link asociado al equilibrador de carga Standard del proveedor
+- id: d
+  text: Una conexión de puerta de enlace VPN desde la red virtual del proveedor a cada red virtual de cliente
+explanation:
+  correct: Un servicio Private Link expone un servicio del proveedor detrás de un Standard Load Balancer a los puntos
+    de conexión privados de los consumidores.
+  wrong:
+    a: Las directivas de puntos de conexión de servicio controlan el acceso a servicios compatibles y no publican
+      de forma privada la aplicación del proveedor.
+    b: Un prefijo de IP pública asigna direcciones públicas y no crea conectividad privada para los consumidores.
+    d: Las VPN por cliente crean conexiones de red amplias y no corresponden al patrón de servicio Private Link.

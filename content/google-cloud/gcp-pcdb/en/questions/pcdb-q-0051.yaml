@@ -1,0 +1,47 @@
+id: pcdb-q-0051
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Bigtable cluster's CPU recommendation is below its provisioned node count, but its storage recommendation
+  is higher and latency has begun to rise as data grows.
+question: Which adjustment best addresses the capacity signal described?
+options:
+- id: a
+  text: Review the storage target and node bounds because storage can independently drive scaling
+- id: b
+  text: Disable autoscaling and wait for CPU to exceed its previous peak
+- id: c
+  text: Add a replica cluster because replication removes storage pressure
+- id: d
+  text: Raise the CPU target because storage does not affect cluster recommendations
+answer:
+- a
+explanation:
+  correct: Bigtable autoscaling considers CPU and storage requirements, and the highest node recommendation governs
+    the cluster size within its bounds.
+  wrong:
+    b: Disabling automatic adjustment does not address the storage recommendation and delays a response to data
+      growth.
+    c: A replicated cluster has its own resources and replication work; adding it does not remove the original cluster's
+      storage requirement.
+    d: Storage is one of the dimensions considered by autoscaling, so a CPU-only adjustment ignores the signal already
+      above capacity.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/autoscaling
+  title: Autoscaling (Google Cloud Bigtable)
+  checked: '2026-12-13'
+  expect:
+  - Each scaling dimension generates a recommended node count
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

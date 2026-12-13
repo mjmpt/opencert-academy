@@ -1,0 +1,52 @@
+id: awsscs-q-0035
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company deploys a generative AI assistant that can retrieve support records and invoke a refund tool.
+  A prompt injection in a retrieved document persuades the model to request refunds for unrelated accounts.
+question: Which change most effectively limits the impact of this attack?
+options:
+- id: a
+  text: Enforce user authorization and refund constraints in server-side tool code.
+- id: b
+  text: Give the model a broader role so it can verify more customer data.
+- id: c
+  text: Add a stronger system prompt saying that refund requests must be safe.
+- id: d
+  text: Store all retrieved records in the prompt so the model has more context.
+answer:
+- a
+explanation:
+  correct: The application must enforce identity, account scope, and business rules before a state-changing tool
+    executes. Model text is untrusted and cannot serve as the authorization boundary.
+  wrong:
+    b: Broader permissions increase the damage possible from a compromised or manipulated request and still do not
+      establish which customer the user may affect.
+    c: A prompt instruction can guide behavior but does not reliably prevent malicious content from influencing
+      a model or confer enforceable access control.
+    d: Adding more records can expose sensitive information and does nothing to constrain the refund operation's
+      authority.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Implement protections and guardrails for generative AI applications
+- url: https://docs.aws.amazon.com/whitepapers/latest/navigating-security-landscape-genai/scoping-generative-ai-use-cases.html
+  title: Generative AI security scoping matrix
+  checked: '2026-12-13'
+  expect:
+  - Scoping generative AI use cases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

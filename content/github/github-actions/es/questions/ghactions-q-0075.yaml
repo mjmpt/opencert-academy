@@ -1,0 +1,27 @@
+id: ghactions-q-0075
+exam: github-actions
+lang: es
+scenario: Un equipo regulado exige que cada actualización del flujo de trabajo identifique una confirmación exacta
+  de la acción. El publicador de la acción aún quiere ofrecer lanzamientos legibles para otros consumidores.
+question: ¿Cómo puede quien invoca la acción cumplir el requisito del equipo de usar una referencia fija?
+options:
+- id: a
+  text: Hacer referencia a la rama predeterminada de la acción porque los nombres de las ramas son identificadores
+    estables.
+- id: b
+  text: Usar la etiqueta mayor móvil y copiar su nombre actual en una excepción de la política.
+- id: c
+  text: Fijar la referencia de uso de la acción al SHA completo de la confirmación verificada para el lanzamiento
+    aprobado.
+- id: d
+  text: Conservar una etiqueta específica del lanzamiento y suponer que su nombre demuestra que no puede cambiar.
+explanation:
+  correct: Un SHA completo de confirmación identifica la confirmación exacta que usa quien invoca la acción. El
+    equipo debe verificar ese SHA con respecto al lanzamiento aprobado antes de fijarlo.
+  wrong:
+    a: El nombre de una rama sigue el extremo de la rama y puede corresponder a distintas confirmaciones con el
+      paso del tiempo.
+    b: Un alias mayor puede avanzar intencionalmente a medida que se publican versiones compatibles, por lo que
+      no cumple la regla indicada de usar una confirmación fija.
+    d: Una etiqueta con aspecto de versión es legible, pero el nombre de la etiqueta por sí solo no demuestra que
+      sea inmutable. Son importantes los controles de lanzamiento del repositorio.

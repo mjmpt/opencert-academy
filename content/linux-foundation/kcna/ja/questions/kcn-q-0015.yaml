@@ -1,0 +1,20 @@
+id: kcn-q-0015
+exam: kcna
+lang: ja
+scenario: ある Service は zone-a を優先しますが、容量が不足している場合は別のゾーンも利用できます。
+question: このフォールバックを表す node affinity のモードはどれですか？
+options:
+- id: a
+  text: Required node affinity
+- id: b
+  text: zone-a を指定する nodeSelector
+- id: c
+  text: Preferred node affinity
+- id: d
+  text: Required Pod anti-affinity
+explanation:
+  correct: Preferred node affinity は一致する Node の優先度を高めながら、他の条件を満たす Node も許可します。
+  wrong:
+    a: Required affinity を使うと、他のゾーンへのフォールバックができません。
+    b: nodeSelector は優先設定ではなく、必須の一致条件です。
+    d: Pod anti-affinity は Pod と他の Pod との関係を指定します。

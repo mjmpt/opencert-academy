@@ -1,0 +1,42 @@
+id: cca-q-0042
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: One node has intermittent DNS failures while peer nodes work.
+question: Which next action gives the most focused agent diagnostic?
+options:
+- id: a
+  text: Reinstall Cilium across the cluster
+- id: b
+  text: Run cilium-dbg status inside the Cilium pod on the affected node
+- id: c
+  text: Delete all Cilium pods at once
+- id: d
+  text: Change IPAM mode immediately
+answer:
+- b
+explanation:
+  correct: Checks the agent on the affected node and provides focused status details for diagnosing its DNS issue.
+  wrong:
+    a: Reinstalling the cluster-wide deployment is broad and does not first identify the node-specific fault.
+    c: Deleting every agent at once disrupts the cluster and loses the chance to inspect the affected agent in place.
+    d: Changing IPAM mode is unrelated to diagnosing intermittent DNS failures and risks introducing new issues.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/troubleshooting/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - cilium-dbg status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

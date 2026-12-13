@@ -1,0 +1,20 @@
+id: awsdeng-q-0081
+exam: aws-data-engineer
+lang: ja
+scenario: クエリのソーステーブルは正しいバケットを参照しているのに、出力が予期しないS3プレフィックスに書き込まれます。
+question: アナリストはどの設定領域を確認すべきですか？
+options:
+- id: a
+  text: テーブル列の並べ替え順のみ
+- id: b
+  text: ソースのGlueジョブブックマーク
+- id: c
+  text: 選択されているワークグループとそのクエリ結果設定
+- id: d
+  text: Redshiftクエリエディタの接続
+explanation:
+  correct: ワークグループではクエリ結果の保存先を設定でき、選択したワークグループはクエリ実行の設定に影響します。
+  wrong:
+    a: 列の順序では結果のプレフィックスは選択されません。
+    b: ジョブブックマークはGlueジョブに適用され、Athenaの結果には適用されません。
+    d: Redshiftの接続はAthenaの結果出力とは関係ありません。

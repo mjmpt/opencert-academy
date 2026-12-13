@@ -1,0 +1,46 @@
+id: kcn-q-0066
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations team is comparing two candidate controllers. One is Graduated but adds a privileged node
+  component. The other is Incubating and passes the team’s integration tests with fewer permissions. What is the
+  best decision method?
+question: How should the team compare them?
+options:
+- id: a
+  text: Select the Graduated project automatically because stage overrides operational requirements.
+- id: b
+  text: Select the Incubating project automatically because fewer permissions always wins.
+- id: c
+  text: Weigh maturity with security, support, failure behavior, and tested workload fit.
+- id: d
+  text: Ignore both project stages and compare only install commands.
+answer:
+- c
+explanation:
+  correct: Project maturity is one signal. The team must also assess the required permissions, support model, failure
+    behavior, and test evidence.
+  wrong:
+    a: A maturity signal cannot override the organization’s requirements and risks.
+    b: Reduced permissions matter, but the full lifecycle, support, and failure behavior still need review.
+    d: Install simplicity is only one small part of an operational evaluation.
+sources:
+- url: https://www.cncf.io/projects/
+  title: Graduated and Incubating Projects | CNCF
+  expect:
+  - Graduated Projects considered stable, widely adopted, and production ready
+  - Incubating Projects used successfully in production
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

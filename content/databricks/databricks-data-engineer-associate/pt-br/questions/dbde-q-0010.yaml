@@ -1,0 +1,22 @@
+id: dbde-q-0010
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um carregamento noturno atinge o tempo limite após a confirmação Delta talvez já ter sido concluída. Os
+  arquivos de origem mantêm seus caminhos originais.
+question: O que o operador deve fazer primeiro?
+options:
+- id: a
+  text: Desativar o rastreamento de arquivos e anexar o lote novamente.
+- id: b
+  text: Renomear os arquivos e executar novamente para que o carregador detecte novos objetos.
+- id: c
+  text: Excluir a tabela de destino e recarregar todo o prefixo de origem.
+- id: d
+  text: Executar novamente a mesma seleção COPY INTO e inspecionar o resultado da operação.
+explanation:
+  correct: COPY INTO permite novas tentativas e ignora arquivos já carregados. Reutilizar os mesmos caminhos de
+    origem evita que uma nova tentativa se torne uma entrega distinta.
+  wrong:
+    a: Desativar o rastreamento elimina o comportamento de nova tentativa idempotente e cria risco de duplicatas.
+    b: Renomear altera a identidade do arquivo e pode anexar registros duplicados.
+    c: Excluir a tabela é desnecessário e destrói dados e metadados existentes.

@@ -1,0 +1,44 @@
+id: lpiweb-q-0012
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reverse proxy terminates HTTPS before forwarding a clinic request to an application. The application
+  issues a session cookie that must not be sent over an unencrypted browser connection.
+question: Which cookie attribute instructs the browser to send that cookie only over a secure connection?
+options:
+- id: a
+  text: HttpOnly
+- id: b
+  text: SameSite
+- id: c
+  text: Secure
+- id: d
+  text: Path
+answer:
+- c
+explanation:
+  correct: Secure restricts cookie transmission to secure connections such as HTTPS.
+  wrong:
+    a: HttpOnly prevents ordinary script access to the cookie but does not itself restrict transport to HTTPS.
+    b: SameSite controls cookie sending in cross-site contexts and addresses a different browser behavior.
+    d: Path scopes the request paths for which the browser sends the cookie, not whether the connection is encrypted.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies
+  title: Using HTTP cookies (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Secure attribute
+  - HttpOnly attribute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

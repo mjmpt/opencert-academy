@@ -1,0 +1,46 @@
+id: kcsa-q-0110
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team is onboarding a new internal API client. A developer submits a Kubernetes CertificateSigningRequest
+  containing the client's public key and requested identity, and asks the on-call engineer to treat the request
+  as immediately usable.
+question: What is the correct next step before the client can rely on a trusted certificate?
+options:
+- id: a
+  text: Place the CSR in a ConfigMap so workloads can use it as their trust bundle.
+- id: b
+  text: Bind the CSR object to the system:masters group so the API server signs it.
+- id: c
+  text: Approve the request under the relevant identity policy and have an appropriate signer issue it.
+- id: d
+  text: Copy the CSR into kubeconfig because it already proves the requested identity.
+answer:
+- c
+explanation:
+  correct: A CSR is a request. An authorized approval process and suitable signer must issue the certificate before
+    clients can use it as trusted identity material.
+  wrong:
+    a: A ConfigMap can distribute public trust material, but storing an unsigned request there does not issue a
+      certificate.
+    b: A group binding is not a certificate approval or signing mechanism and would grant unrelated authorization.
+    d: A CSR contains a requested public key and identity information, but it is not a signed, trusted certificate.
+sources:
+- url: https://kubernetes.io/docs/tasks/tls/managing-tls-in-a-cluster/
+  title: Manage TLS Certificates in a Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Generate a private key and certificate signing request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

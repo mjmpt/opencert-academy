@@ -1,0 +1,47 @@
+id: ica-q-0018
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team discovers that its running Istio version is three minor releases behind the target. The change
+  board asks whether it can combine the entire transition into one maintenance step.
+question: What should the operator recommend?
+options:
+- id: a
+  text: Skip directly to the target because all minor releases share the same upgrade procedure.
+- id: b
+  text: Convert the installation to Helm first, then upgrade without checking compatibility.
+- id: c
+  text: Install a new control plane and immediately remove every old revision.
+- id: d
+  text: Plan intermediate transitions and use the release-specific guidance for each supported step.
+answer:
+- d
+explanation:
+  correct: Istio says upgrades across more than two minor versions in one step are not officially tested or recommended,
+    so the operator should plan intermediate transitions and validate each one.
+  wrong:
+    a: The documentation does not claim that all minor releases share an identical process; it cautions against
+      large jumps.
+    b: Changing installation ownership is a separate migration with its own risks and does not resolve source-to-target
+      compatibility.
+    c: A new control plane does not make an unsupported jump safe, and immediate cleanup removes recovery options
+      before validation.
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrading across more than two minor versions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

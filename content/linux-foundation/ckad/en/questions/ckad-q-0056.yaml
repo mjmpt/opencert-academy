@@ -1,0 +1,43 @@
+id: ckad-q-0056
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator sees a Secret data value ending in equals signs and assumes it is encrypted.
+question: What does the base64-looking Secret value establish about its protection?
+options:
+- id: a
+  text: The value is protected by base64 because Kubernetes cannot decode it
+- id: b
+  text: Only volume-mounted Secret values need RBAC protection
+- id: c
+  text: Base64 is an encoding; protect read access and configure encryption at rest as appropriate
+- id: d
+  text: The Secret type automatically encrypts every value with a unique key
+answer:
+- c
+explanation:
+  correct: Secret data uses base64 representation, which is reversible. RBAC and cluster encryption settings remain
+    important.
+  wrong:
+    a: Base64 is readily decoded and is not confidentiality protection.
+    b: API readers can expose Secret data regardless of the Pod consumption method.
+    d: The Secret type does not itself encrypt the stored value.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Secrets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - base64
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

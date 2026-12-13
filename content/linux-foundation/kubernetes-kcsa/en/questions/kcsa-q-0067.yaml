@@ -1,0 +1,45 @@
+id: kcsa-q-0067
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team applies a NetworkPolicy that selects the billing namespace's database Pods for ingress.
+  Its review asks whether that policy also restricts connections those database Pods initiate to external services.
+question: Which conclusion should the reviewer reach?
+options:
+- id: a
+  text: The policy governs both directions because the same Pod selector is used.
+- id: b
+  text: The policy governs the selected Pods' inbound connections only, unless it also defines egress isolation.
+- id: c
+  text: The policy affects only traffic sent through a Kubernetes Service object.
+- id: d
+  text: The policy blocks all network connections, including DNS, for every Pod in the cluster.
+answer:
+- b
+explanation:
+  correct: Ingress and egress isolation are separate. A policy must select the Pod for the direction being restricted,
+    with the corresponding policy type.
+  wrong:
+    a: A matching Pod selector alone does not make ingress rules govern outbound traffic.
+    c: NetworkPolicy concerns connections to or from selected Pods, not only Service-routed traffic.
+    d: The policy's namespace and selector scope is limited, and the described ingress control does not automatically
+      block egress.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

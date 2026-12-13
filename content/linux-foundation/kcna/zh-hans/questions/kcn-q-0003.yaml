@@ -1,0 +1,20 @@
+id: kcn-q-0003
+exam: kcna
+lang: zh-hans
+scenario: 团队修改了由 Deployment 创建的 Pod，试图更改其镜像。Pod 被替换后，旧镜像又出现了。怎样修改才能使修复持久生效？
+question: 应在哪里进行持久的镜像修正？
+options:
+- id: a
+  text: 删除 ReplicaSet，使修改后的 Pod 不再受管理。
+- id: b
+  text: 更新 Deployment Pod 模板中的镜像，并观察其滚动更新。
+- id: c
+  text: 将 Service 的 targetPort 改为镜像标签。
+- id: d
+  text: 在运行中的 Pod 上添加镜像名称注解。
+explanation:
+  correct: Deployment 模板是创建替代 Pod 时使用的期望状态来源。更新该模板会记录更改，并触发控制器协调。
+  wrong:
+    a: 删除 ReplicaSet 并不能让受其管理的 Pod 成为可靠且持久的配置来源；Deployment 可以根据自己的模板再创建一个 ReplicaSet。
+    c: targetPort 将网络流量映射到端口，不负责选择容器镜像。
+    d: 注解不会更改容器镜像字段或控制器模板。

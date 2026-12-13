@@ -1,0 +1,24 @@
+id: awsscs-q-0078
+exam: aws-security-specialty
+lang: es
+scenario: Un informe de auditoría muestra un porcentaje de conformidad de Config más alto este mes. Se cerraron
+  dos cuentas y los parámetros de la regla de cifrado se modificaron durante el mes.
+question: ¿Qué debe hacer el analista antes de presentar el porcentaje como una mejora?
+options:
+- id: a
+  text: Comparar los porcentajes directamente porque Config calcula ambos valores.
+- id: b
+  text: Documentar la población y las definiciones de las reglas de ambos períodos y, luego, comparar ámbitos equivalentes.
+- id: c
+  text: Excluir todos los recursos no conformes de ambos meses para normalizar los totales.
+- id: d
+  text: Sustituir los datos de conformidad por un recuento de hallazgos de Security Hub.
+explanation:
+  correct: La población de cuentas y los parámetros de las reglas afectan lo que representa el porcentaje. El analista
+    debe describir estas dimensiones y comparar ámbitos equivalentes antes de concluir que hay una tendencia.
+  wrong:
+    a: Que el porcentaje esté calculado no garantiza que el denominador o la definición del control se hayan mantenido
+      constantes.
+    c: Excluir los recursos que no cumplen los requisitos sesga la medición y oculta el resultado del control.
+    d: El recuento de hallazgos de otro servicio mide un conjunto de datos distinto y no puede normalizar los resultados
+      de Config.

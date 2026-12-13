@@ -1,0 +1,22 @@
+id: pcet-q-0010
+exam: python-pcet
+lang: es
+scenario: Un sistema bibliotecario cambia su regla de renovación de libros. También cambió un tema de color poco
+  utilizado en el mismo parche, y el evaluador tiene poco tiempo.
+question: ¿Qué factor debería guiar con mayor peso el orden de las primeras comprobaciones de prueba?
+options:
+- id: a
+  text: La probabilidad y las consecuencias de una falla para cada comportamiento.
+- id: b
+  text: Qué cambio se confirmó primero en el repositorio.
+- id: c
+  text: Qué comprobación puede completarse con menos clics.
+- id: d
+  text: Qué pantalla tiene más líneas de código Python.
+explanation:
+  correct: La priorización basada en riesgos considera qué tan plausible es una falla y cuáles serían sus consecuencias.
+  wrong:
+    b: El orden de confirmación no mide el riesgo del producto.
+    c: La facilidad de ejecución puede orientar el esfuerzo, pero por sí sola no establece el impacto para los usuarios
+      ni la probabilidad de una falla.
+    d: El tamaño del código por sí solo no indica la probabilidad ni el impacto de un defecto.

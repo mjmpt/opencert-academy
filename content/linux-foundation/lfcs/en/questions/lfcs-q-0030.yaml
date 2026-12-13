@@ -1,0 +1,45 @@
+id: lfcs-q-0030
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator confirms systemd-timesyncd is the active time service. They need a human-readable report
+  of that service's current synchronization status.
+question: Which command provides the requested status view?
+options:
+- id: a
+  text: chronyc sources -v
+- id: b
+  text: Run timedatectl set-ntp false.
+- id: c
+  text: Run ip route get 192.0.2.10.
+- id: d
+  text: Run timedatectl timesync-status.
+answer:
+- d
+explanation:
+  correct: timedatectl timesync-status shows the current status of systemd-timesyncd and is intended for a human-readable
+    view.
+  wrong:
+    a: chronyc sources reports chronyd peers and is not the status interface for a systemd-timesyncd-managed clock.
+    b: Disabling network time synchronization changes service configuration instead of displaying the requested
+      status.
+    c: A route lookup tests local packet routing and does not report time synchronization.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/timedatectl.html
+  title: timedatectl manual
+  checked: 2026-12-13
+  expect:
+  - Show current status of systemd-timesyncd.service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

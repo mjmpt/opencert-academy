@@ -1,0 +1,26 @@
+id: ghactions-q-0085
+exam: github-actions
+lang: es
+scenario: Un repositorio de implementación necesita acceso a un grupo de ejecutores autohospedados que se usa para
+  una red de integración aislada. Actualmente, el grupo solo permite otros dos repositorios.
+question: ¿Qué debería cambiar el propietario de la organización para conceder acceso a este repositorio y mantener
+  el alcance del grupo?
+options:
+- id: a
+  text: Agregar una etiqueta personalizada de ejecutor al flujo de trabajo del repositorio.
+- id: b
+  text: Agregar el repositorio a la política de acceso a repositorios seleccionados del grupo.
+- id: c
+  text: Agregar el nombre del grupo de ejecutores como secreto del repositorio.
+- id: d
+  text: Mover el repositorio al grupo predeterminado del ejecutor cambiando `runs-on`.
+explanation:
+  correct: La configuración de los grupos de ejecutores controla qué repositorios pueden acceder al grupo. Agregar
+    este repositorio a la lista seleccionada concede el acceso solicitado con el alcance definido.
+  wrong:
+    a: Las etiquetas ayudan a asignar trabajos a ejecutores compatibles, pero no cambian la política de acceso a
+      repositorios del grupo.
+    c: Un secreto almacena un valor para que lo use el flujo de trabajo. No concede permiso para usar un grupo de
+      ejecutores.
+    d: '`runs-on` selecciona los requisitos del ejecutor. No puede mover un repositorio ni eludir la política del
+      grupo.'

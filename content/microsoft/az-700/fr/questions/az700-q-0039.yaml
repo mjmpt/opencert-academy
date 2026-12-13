@@ -1,0 +1,28 @@
+id: az700-q-0039
+exam: az-700
+lang: fr
+scenario: Une entreprise héberge plusieurs sites HTTPS sur une même interface frontale
+  Application Gateway. Chaque site a un nom d’hôte et un certificat distincts, et
+  `/api/*` d’un site doit atteindre un pool séparé.
+question: Quelles sont les deux décisions de configuration qui prennent en charge
+  cette conception ? Sélectionnez-en deux.
+options:
+- id: a
+  text: Utiliser un seul écouteur de base et supposer qu’il sélectionne le certificat
+    propre au nom d’hôte.
+- id: b
+  text: Utiliser des écouteurs fondés sur l’hôte avec des certificats couvrant leurs
+    noms respectifs.
+- id: c
+  text: Utiliser une règle fondée sur le chemin pour `/api/*` sur l’écouteur concerné.
+- id: d
+  text: Utiliser une règle Load Balancer pour inspecter le chemin d’URL HTTPS.
+explanation:
+  correct: Les écouteurs fondés sur l’hôte distinguent les noms des sites et associent
+    les certificats adaptés. Une carte de chemins peut acheminer `/api/*` vers son
+    propre backend.
+  wrong:
+    a: Un écouteur de base ne fournit pas la sélection de site propre à l’hôte ni
+      l’association de certificat requises.
+    d: Azure Load Balancer fonctionne au niveau de la couche 4 et n’inspecte pas les
+      chemins d’URL HTTPS.

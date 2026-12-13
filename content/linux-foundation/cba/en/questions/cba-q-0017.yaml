@@ -1,0 +1,43 @@
+id: cba-q-0017
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A CI job runs from the packages/backend directory and the Dockerfile cannot copy the root yarn.lock file.
+question: Which build context should the pipeline use for the documented backend image?
+options:
+- id: a
+  text: The local Yarn cache directory, because dependencies are installed there.
+- id: b
+  text: The packages/backend directory, because it contains the Dockerfile.
+- id: c
+  text: The packages/backend/dist directory, because it contains the bundle.
+- id: d
+  text: The repository root, while selecting the backend Dockerfile with -f.
+answer:
+- d
+explanation:
+  correct: The Dockerfile is under packages/backend, but the build context must include root dependency files, so
+    the repository root is used.
+  wrong:
+    a: A package cache is not the application source context and cannot supply the project files.
+    b: A Dockerfile's directory does not automatically provide the repository root files required by COPY.
+    c: The bundle directory omits the root manifests and other build inputs.
+sources:
+- url: https://backstage.io/docs/deployment/docker/
+  title: Building a Docker image (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - needs to be executed with the root of the repo as the build context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

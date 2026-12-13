@@ -1,0 +1,23 @@
+id: az700-q-0031
+exam: az-700
+lang: es
+scenario: Un equipo propone colocar un hub en el mismo rango de direcciones que una red de sucursal conectada porque
+  Microsoft administra el hub.
+question: ¿Cuál es la respuesta de diseño correcta?
+options:
+- id: a
+  text: Reservar un prefijo único para el hub y comprobarlo frente a los rangos de las redes conectadas
+- id: b
+  text: Permitir la superposición porque el enrutador del hub traduce las direcciones de la sucursal
+- id: c
+  text: Usar la SKU Básica porque acepta direcciones superpuestas
+- id: d
+  text: Habilitar ExpressRoute Direct para eliminar la restricción de direccionamiento
+explanation:
+  correct: Reserve un prefijo que no figure en las asignaciones de IPAM para que las rutas del hub y de la sucursal
+    sigan siendo inequívocas.
+  wrong:
+    b: Virtual WAN no hace que los espacios de direcciones superpuestos se puedan enrutar de forma inequívoca mediante
+      traducción.
+    c: La SKU Básica no resuelve la superposición de direcciones.
+    d: ExpressRoute Direct no guarda relación con la planificación de direcciones del hub.

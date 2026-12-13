@@ -1,0 +1,44 @@
+id: jsec-q-0031
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall receives an ATP Cloud malware verdict, but its administrator assumes the verdict itself enforces
+  a block without a local policy decision.
+question: Which device is responsible for applying the configured action to traffic?
+options:
+- id: a
+  text: The cloud malware analysis cache
+- id: b
+  text: The SRX firewall security policy
+- id: c
+  text: The SecIntel feed collector
+- id: d
+  text: The portal's user profile service
+answer:
+- b
+explanation:
+  correct: ATP Cloud returns analysis evidence, while the SRX policy applies the configured action and logging.
+  wrong:
+    a: A cache is part of analysis support and does not replace firewall policy enforcement.
+    c: SecIntel feeds provide intelligence inputs; the SRX policy still enforces traffic decisions.
+    d: Portal user profiles control administration and do not process network traffic.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-policy-overview.html
+  title: Juniper ATP Cloud Policy Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - policies are an extension to the Junos OS security policies
+  - action and notification
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

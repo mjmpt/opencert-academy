@@ -1,0 +1,21 @@
+id: dbde-q-0036
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 파이프라인은 `distinct`를 사용해 device_id 및 event_time마다 한 행만 남깁니다. 충돌하는 행은 센서 값이 서로 다릅니다.
+question: 결과가 결정적이 되도록 어떤 변경을 해야 합니까?
+options:
+- id: a
+  text: Spark는 나열된 키 열만 비교하므로 `distinct`를 유지합니다.
+- id: b
+  text: distinct를 호출하기 전에 센서 값을 제거하고 임의의 원본 행에서 값을 복원합니다.
+- id: c
+  text: DataFrame을 정렬하고 distinct를 호출합니다.
+- id: d
+  text: 비즈니스 키와 충돌하는 행 중에서 선택할 결정적 규칙을 정의합니다.
+explanation:
+  correct: Distinct는 임의의 부분 키가 아니라 전체 행을 비교합니다. 파이프라인에는 원본 우선순위나 이벤트 버전과 같은 명시적 키와 동점 처리 규칙이 필요합니다. 정렬만으로는 중복 행을
+    결정적으로 처리할 수 없습니다.
+  wrong:
+    a: 이 선택은 명시된 변환 요구사항을 충족하지 않습니다. Spark는 나열된 키 열만 비교하므로 `distinct`를 유지합니다.
+    b: 이 선택은 명시된 변환 요구사항을 충족하지 않습니다. distinct를 호출하기 전에 센서 값을 제거하고 임의의 원본 행에서 값을 복원합니다.
+    c: 이 선택은 명시된 변환 요구사항을 충족하지 않습니다. DataFrame을 정렬하고 distinct를 호출합니다.

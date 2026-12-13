@@ -9,6 +9,9 @@ import (
 )
 
 func TestNormalizeLang(t *testing.T) {
+	if !ContentLanguages["pl"] {
+		t.Fatal("Polish is missing from the content language allowlist")
+	}
 	cases := map[string]string{
 		"en":         "en",
 		"EN":         "en",
@@ -40,6 +43,9 @@ func TestNormalizeLang(t *testing.T) {
 		"de":         "de",
 		"id":         "id",
 		"it":         "it",
+		"pl":         "pl",
+		"pl-PL":      "pl",
+		"PL_pl":      "pl",
 		"ru":         "ru",
 		"  pt-BR  ":  "pt-br",
 		"":           "",

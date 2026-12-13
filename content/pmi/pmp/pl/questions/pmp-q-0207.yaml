@@ -1,0 +1,20 @@
+id: pmp-q-0207
+exam: pmp
+lang: pl
+scenario: Nowy system zmieni sposób pracy oddziału szpitalnego, ale nikt nie ocenił kultury organizacyjnej oddziału, obaw związanych z obciążeniem pracą ani gotowości na zmianę.
+question: Jaki jest pierwszy krok wspierający zmianę organizacyjną?
+options:
+- id: a
+  text: Zmierzyć stopień wdrożenia zmiany przy zamknięciu projektu
+- id: b
+  text: Ocenić kulturę organizacyjną i wpływ zmiany na interesariuszy oraz projekt
+- id: c
+  text: Opublikować datę uruchomienia systemu
+- id: d
+  text: Przeszkolić personel z obsługi nowych ekranów
+explanation:
+  correct: Wsparcie zmiany organizacyjnej zaczyna się od oceny kultury organizacyjnej i wpływu zmiany. Szkolenia i ustalenie dat bez zrozumienia tego wpływu pomijają czynnik ludzki.
+  wrong:
+    a: Pomiar przy zamknięciu projektu następuje dopiero po tym, jak opór zdąży wyrządzić szkody.
+    c: Podanie daty informuje o terminie, ale nie ocenia gotowości.
+    d: Szkolenie przed analizą wpływu może przygotowywać do niewłaściwej zmiany.

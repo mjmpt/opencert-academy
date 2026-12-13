@@ -1,0 +1,28 @@
+id: awsscs-q-0007
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um analista de incidentes precisa determinar se os arquivos do CloudTrail já entregues ao S3 foram alterados
+  ou removidos. A trilha está configurada para criar arquivos de resumo, mas nenhum processo de validação foi executado.
+question: O que o analista deve fazer para testar os arquivos entregues?
+options:
+- id: a
+  text: Consulte os arquivos de resumo com o CloudWatch Logs Insights e considere uma consulta bem-sucedida como
+    validação.
+- id: b
+  text: Ative novamente a validação de integridade dos arquivos de log, que valida automaticamente todos os objetos
+    armazenados.
+- id: c
+  text: Habilite o registro de acesso do servidor do S3, que verifica retrospectivamente os objetos existentes do
+    CloudTrail.
+- id: d
+  text: Use a operação de validação de integridade da AWS CLI no local onde o CloudTrail entregou os arquivos.
+explanation:
+  correct: A validação de integridade do CloudTrail deve ser realizada com a AWS CLI ou uma implementação adequada.
+    A CLI valida os arquivos no local de entrega.
+  wrong:
+    a: O CloudWatch Logs Insights pesquisa eventos de log ingeridos. Ele não verifica assinaturas dos arquivos de
+      resumo nem hashes de arquivos do CloudTrail.
+    b: Habilitar o recurso faz com que os arquivos de resumo sejam entregues, mas a AWS distingue explicitamente
+      a habilitação da validação dos arquivos.
+    c: O registro de acesso do servidor do S3 registra solicitações feitas a um bucket. Ele não valida retrospectivamente
+      a integridade dos objetos do CloudTrail.

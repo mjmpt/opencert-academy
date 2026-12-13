@@ -1,0 +1,45 @@
+id: cca-q-0037
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-observability-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator runs a Hubble query from one Cilium agent pod and sees only flows handled by that node. The
+  incident lead asks for a cluster-wide view of traffic across nodes.
+question: Which change provides the appropriate observation scope?
+options:
+- id: a
+  text: Restart the workload so its pod receives a new identity.
+- id: b
+  text: Repeat the local query with a longer terminal scrollback buffer.
+- id: c
+  text: Enable HTTP protocol filtering on the node-local API.
+- id: d
+  text: Deploy Hubble Relay and direct the Hubble client to its service.
+answer:
+- d
+explanation:
+  correct: Hubble Relay enables cluster-level visibility by providing access across agents. A node-local API remains
+    limited to traffic observed by its agent.
+  wrong:
+    a: Restarting a workload does not make the agent API aggregate cluster traffic.
+    b: More terminal history changes output retention in the terminal, not the API observation scope.
+    c: A protocol filter narrows matching flows and does not add other nodes to a local API view.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/
+  title: Network Observability with Hubble
+  checked: '2026-12-13'
+  expect:
+  - Hubble API operates within the scope of the individual node
+  - Upon deploying Hubble Relay, network visibility is provided for the entire cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

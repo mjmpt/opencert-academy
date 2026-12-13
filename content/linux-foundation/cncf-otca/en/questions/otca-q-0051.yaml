@@ -1,0 +1,44 @@
+id: otca-q-0051
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated services team needs each application pod's telemetry handling to fail and roll out independently.
+  Its node count is low, but each node hosts many application pods.
+question: Which Collector placement most directly fits this isolation requirement?
+options:
+- id: a
+  text: A shared Collector process embedded in the backend
+- id: b
+  text: One DaemonSet Collector for every application pod
+- id: c
+  text: One gateway replica for the whole environment
+- id: d
+  text: A sidecar Collector within each application pod
+answer:
+- d
+explanation:
+  correct: A sidecar is placed in the workload pod and can give each workload a separate Collector lifecycle.
+  wrong:
+    a: Embedding collection in a backend does not provide the requested per-application placement.
+    b: A DaemonSet places an agent per node, not one independently managed Collector per pod.
+    c: A single gateway centralizes the failure and rollout boundary rather than isolating each pod.
+sources:
+- url: https://opentelemetry.io/docs/collector/scaling/
+  title: Scaling the Collector (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Sidecars might make more sense
+  - sidecar pattern consists in adding a container into the workload pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

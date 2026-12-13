@@ -1,0 +1,32 @@
+id: az700-q-0010
+exam: az-700
+lang: es
+scenario: Una subred de carga de trabajo debe enviar el tráfico IPv4 para 0.0.0.0/0
+  a una NVA de inspección. La tabla de rutas contiene la ruta, pero la máquina virtual
+  sigue usando otra ruta.
+question: ¿Qué comprobación es el mejor primer paso?
+options:
+- id: a
+  text: Agregar una dirección IP pública a la máquina virtual para que la tabla de
+    rutas se aplique al tráfico de Internet.
+- id: b
+  text: Habilitar la propagación de rutas en todas las subredes y quitar de la tabla
+    la ruta de la NVA.
+- id: c
+  text: Cambiar el tipo de siguiente salto de la ruta a Internet y mantener la dirección
+    privada de la NVA como siguiente salto.
+- id: d
+  text: Confirmar que la tabla de rutas esté asociada a la subred de la máquina virtual
+    y, luego, inspeccionar las rutas efectivas de la NIC y la ruta de reenvío de la
+    NVA.
+explanation:
+  correct: Una UDR afecta al tráfico de una subred solo cuando la tabla está asociada
+    a esa subred. Las rutas efectivas muestran el resultado aplicado a la interfaz
+    de la máquina virtual; el reenvío de la NVA requiere una comprobación independiente.
+  wrong:
+    a: No se necesita una IP pública para que una UDR seleccione una NVA como siguiente
+      salto, y no resuelve la falta de asociación con la subred.
+    b: La propagación de rutas es una configuración independiente. Habilitarla en
+      todas partes no corrige una tabla de rutas sin asociar.
+    c: El tipo de siguiente salto Virtual appliance es la forma adecuada de UDR cuando
+      el destino es una IP privada de una NVA.

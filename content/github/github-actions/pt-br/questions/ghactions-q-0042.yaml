@@ -1,0 +1,25 @@
+id: ghactions-q-0042
+exam: github-actions
+lang: pt-br
+scenario: Uma alteração atualiza uma âncora `&build_defaults` compartilhada. Quatro mapeamentos de job reutilizam
+  esse mapeamento ancorado por meio de aliases YAML.
+question: O que o revisor deve fazer para avaliar o provável escopo da alteração?
+options:
+- id: a
+  text: Inspecionar apenas o primeiro job porque âncoras YAML se aplicam uma vez.
+- id: b
+  text: Verificar apenas se o YAML editado é analisado corretamente e, em seguida, aprovar automaticamente.
+- id: c
+  text: Tratar a âncora como um workflow reutilizável separado, com seu próprio histórico de execuções.
+- id: d
+  text: Pesquisar todas as referências e expandir o mapeamento efetivo de cada job afetado.
+explanation:
+  correct: Cada alias que se refere à âncora alterada reutiliza o mapeamento atualizado. Inspecione todos os jobs
+    afetados para confirmar que os valores compartilhados são apropriados em todos os locais em que são reutilizados.
+  wrong:
+    a: Uma âncora pode ser referenciada em vários locais do documento YAML, então uma definição pode influenciar
+      vários jobs.
+    b: A análise pode detectar erros de sintaxe, mas não mostra o alcance operacional da alteração nem se as configurações
+      efetivas dos jobs são apropriadas.
+    c: Uma âncora é uma estrutura YAML dentro do documento do workflow. Um workflow reutilizável é um arquivo de
+      workflow separado, invocado por outro workflow.

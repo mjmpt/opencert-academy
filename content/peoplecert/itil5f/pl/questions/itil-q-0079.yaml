@@ -1,0 +1,16 @@
+id: itil-q-0079
+exam: itil5f
+lang: pl
+scenario: "Podczas przeglądu bramki etapowej trzeba zdecydować, czy kontynuować projekt zmiany usługi. Dowody wskazują, że szkolenia są nieukończone, a dyżury wsparcia nieobsadzone, mimo że kamienie milowe budowy są oznaczone na zielono."
+question: "Która decyzja łączy zasady PRINCE2 i ITIL?"
+options:
+  - { id: a, text: "Po cichu przekazać ryzyka zespołowi usługi" }
+  - { id: b, text: "Kontynuować, ponieważ etap budowy jest oznaczony na zielono" }
+  - { id: c, text: "Przekazać sprawę wyżej, jeśli przekroczono tolerancje, albo wstrzymać projekt na bramce, ponieważ gotowość operacyjna jest częścią dostarczenia wykonalnej zmiany usługi" }
+  - { id: d, text: "Ograniczyć prace nad gotowością, aby dotrzymać terminu" }
+explanation:
+  correct: "Zarządzanie etapowe służy zatrzymywaniu lub korygowaniu prac na podstawie dowodów. Gotowość decyduje o powodzeniu przejścia do eksploatacji, więc sam zielony status budowy nie uzasadnia kontynuacji."
+  wrong:
+    a: "Ciche przekazanie ryzyka przenosi wady projektu do operacji."
+    b: "Kolor kamienia milowego pomija ryzyka uruchomienia, które bramki etapowe mają wykrywać."
+    d: "Ograniczenie prac nad gotowością pozwala dotrzymać terminu kosztem wyniku."

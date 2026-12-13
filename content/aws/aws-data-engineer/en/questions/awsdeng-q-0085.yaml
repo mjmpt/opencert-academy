@@ -1,0 +1,42 @@
+id: awsdeng-q-0085
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A report query became slower after a join change, and the engineer wants to inspect the planned operations.
+question: Which editor feature should be enabled?
+options:
+- id: a
+  text: Limit 100
+- id: b
+  text: Shared connection mode
+- id: c
+  text: Explain, optionally with Explain graph
+- id: d
+  text: Query export
+answer:
+- c
+explanation:
+  correct: Query Editor v2 can display a query plan when Explain is enabled.
+  wrong:
+    a: Result row display does not explain execution plan shape.
+    b: Connection sharing changes session visibility, not plan presentation.
+    d: Export copies results rather than explaining plan operations.
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Authoring queries with Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - To display a query plan in the results area, turn on Explain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

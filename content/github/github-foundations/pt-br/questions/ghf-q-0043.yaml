@@ -1,0 +1,23 @@
+id: ghf-q-0043
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro recebe uma atualização sobre um pull request depois de ser solicitado diretamente a revisá-lo.
+  O engenheiro não sabe por que o GitHub o adicionou à caixa de entrada de notificações.
+question: Qual é a melhor explicação para a notificação?
+options:
+- id: a
+  text: Todos os eventos do repositório são enviados a todos os usuários do GitHub.
+- id: b
+  text: As notificações são geradas somente depois que um administrador atribui uma função.
+- id: c
+  text: As notificações são cópias de todas as issues abertas na organização.
+- id: d
+  text: O engenheiro está inscrito ou diretamente envolvido em atividades relevantes.
+explanation:
+  correct: As notificações fornecem atualizações sobre atividades do GitHub nas quais a pessoa está inscrita ou
+    que são diretamente relevantes para ela, como uma solicitação de revisão.
+  wrong:
+    a: As notificações do GitHub não são uma transmissão de todos os eventos para todas as contas.
+    b: A atribuição de uma função no repositório não é necessária para todas as notificações; a participação e as
+      inscrições podem acioná-las.
+    c: A caixa de entrada contém atualizações sobre atividades relevantes, não uma cópia de todas as issues abertas.

@@ -1,0 +1,20 @@
+id: lfcs-q-0087
+exam: lfcs
+lang: zh-hans
+scenario: 续订证书的 `notAfter` 日期在 45 天后。维护策略要求在剩余时间少于 60 天时发出警告，但主机名和证书链会分别检查。
+question: 哪项检查会针对 60 天的到期窗口测试证书？
+options:
+- id: a
+  text: '`openssl x509 -in edge.pem -noout -checkhost portal.example.net`'
+- id: b
+  text: '`openssl x509 -in edge.pem -noout -fingerprint -sha256`'
+- id: c
+  text: '`openssl verify -show_chain -CAfile roots.pem edge.pem`'
+- id: d
+  text: '`openssl x509 -in edge.pem -noout -checkend 5184000`'
+explanation:
+  correct: 60 天包含 5,184,000 秒，这是 `-checkend` 用于判断证书是否即将到期的时间间隔。
+  wrong:
+    a: 主机检查会验证名称标识，不会将到期时间与未来时间间隔进行比较。
+    b: 指纹用于标识证书字节，无法确定证书距离到期还有多久。
+    c: 证书链验证会测试信任关系和证书当前是否有效；它不是所需的阈值提醒。

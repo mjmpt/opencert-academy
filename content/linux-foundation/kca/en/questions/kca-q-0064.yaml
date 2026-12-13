@@ -1,0 +1,44 @@
+id: kca-q-0064
+exam: kca
+objective_ids:
+- kca-5.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer needs to set a specific annotation key whose name contains a slash using a JSON Patch
+  mutation.
+question: Which JSON Pointer path correctly encodes the slash within the annotation key `platform.example/owner`?
+options:
+- id: a
+  text: /metadata/annotations/platform.example/owner
+- id: b
+  text: /metadata~1annotations/platform.example~1owner
+- id: c
+  text: /metadata/annotations/platform.example~1owner
+- id: d
+  text: /metadata/annotations/platform.example~0owner
+answer:
+- c
+explanation:
+  correct: JSON Pointer encodes a slash inside one path component as `~1`, preserving the full annotation key.
+  wrong:
+    a: The unescaped slash becomes a path separator, so it addresses another level.
+    b: The slash between metadata and annotations is structural and must remain a separator.
+    d: '`~0` represents a tilde, not a slash.'
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/mutate/
+  title: Mutate Rules
+  checked: '2026-12-13'
+  expect:
+  - RFC 6902 JSONPatch
+  - patchesJson6902
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

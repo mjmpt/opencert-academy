@@ -1,0 +1,37 @@
+id: prom-q-0069
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-dashboard-basics
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard shows no error-ratio series during a quiet overnight period, and a reviewer wants to ensure
+  that missing traffic is not presented as a measured healthy zero.
+question: What is the best first interpretation and dashboard practice?
+options:
+- id: a
+  text: Treat the absent result as evidence of zero errors and label the panel healthy
+- id: b
+  text: Replace the numerator with `up` so the error ratio always has a value
+- id: c
+  text: Aggregate away every label so Prometheus returns a single series
+- id: d
+  text: Distinguish no matching samples from a numeric zero and make missing telemetry visible
+answer:
+- d
+explanation:
+  correct: An absent series can mean no matching data or a telemetry issue; it is not equivalent to a measured zero.
+  wrong:
+    a: Absence alone does not establish that the measured error count was zero.
+    b: '`up` measures scrape success and does not provide the request error numerator.'
+    c: Removing labels cannot create samples that are absent and can conceal useful diagnostic dimensions.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - bare metric name selector
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+status: draft

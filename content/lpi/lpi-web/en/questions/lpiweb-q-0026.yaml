@@ -1,0 +1,44 @@
+id: lpiweb-q-0026
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repair portal asks a tenant to choose exactly one of three visit windows. The server expects the selected
+  value under the key window.
+question: Which control design produces a single choice with a consistent submitted key?
+options:
+- id: a
+  text: Three radio inputs sharing name window, each with a distinct value.
+- id: b
+  text: Three text inputs with different names and placeholder times.
+- id: c
+  text: Three checkboxes with the same name and values morning, afternoon, and evening.
+- id: d
+  text: Three submit buttons whose captions are the visit windows.
+answer:
+- a
+explanation:
+  correct: Radio controls with one shared name form a single-choice group, and each value identifies the selected
+    window for the server.
+  wrong:
+    b: Separate text fields do not constrain the tenant to one valid option or use the expected key.
+    c: Checkboxes allow independent selections and may submit more than one value.
+    d: Submit buttons trigger submission actions and are not an appropriate mutually exclusive choice group.
+sources:
+- url: https://html.spec.whatwg.org/multipage/forms.html
+  title: HTML Standard, Forms
+  checked: '2026-12-13'
+  expect:
+  - To make the radio buttons work as a group, they are given a common name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

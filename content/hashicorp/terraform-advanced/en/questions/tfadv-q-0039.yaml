@@ -1,0 +1,48 @@
+id: tfadv-q-0039
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a backend migration, the post-migration plan proposes creating nearly every production resource.
+  The operator expected the move to preserve existing resource mappings.
+question: What is the safest next action?
+options:
+- id: a
+  text: Apply the plan so Terraform can rebuild its state from the remote objects.
+- id: b
+  text: Stop and verify the backend path, workspace, and migrated state before any apply.
+- id: c
+  text: Disable state locking and rerun the plan against the same configuration.
+- id: d
+  text: Change every resource address to match the proposed creates.
+answer:
+- b
+explanation:
+  correct: A broad create plan after migration can indicate Terraform selected an empty or different state. Verify
+    backend identity and state mappings, then correct the selection before considering an apply.
+  wrong:
+    a: Applying a plan against the wrong or empty state can create duplicates or disrupt production. The state selection
+      must be resolved first.
+    c: Disabling locking does not fix a wrong state location and creates additional risk if another operation is
+      active.
+    d: Changing addresses to accommodate an unexpected plan would conceal the backend selection problem and could
+      detach real objects from their managed addresses.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command reference
+  checked: '2026-12-13'
+  expect:
+  - Backend Initialization
+  - Either -reconfigure or -migrate-state must be supplied
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

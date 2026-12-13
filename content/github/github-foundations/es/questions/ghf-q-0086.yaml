@@ -1,0 +1,22 @@
+id: ghf-q-0086
+exam: github-foundations
+lang: es
+scenario: Un repositorio público contiene una credencial que se confirmó por accidente. El propietario de la organización
+  planea hacer privado el repositorio y ha descubierto que otros usuarios ya lo bifurcaron.
+question: ¿Qué respuesta aborda de forma más directa la exposición de la credencial?
+options:
+- id: a
+  text: Rotar la credencial y evaluar la exposición por separado
+- id: b
+  text: Cambiar el nombre de la rama predeterminada y confiar en la configuración de privacidad
+- id: c
+  text: Eliminar la regla del repositorio que permite las bifurcaciones
+- id: d
+  text: Cambiar la visibilidad del repositorio a interna
+explanation:
+  correct: Cambiar la visibilidad no puede revocar una credencial ni deshacer el acceso que ya se obtuvo, por lo
+    que la credencial debe revocarse o rotarse y se debe evaluar la exposición.
+  wrong:
+    b: El nombre de la rama y la visibilidad del repositorio no invalidan una credencial confirmada.
+    c: Una configuración de bifurcación no elimina las copias existentes ni hace que la credencial sea segura.
+    d: La visibilidad interna cambia el acceso actual, pero no revoca un secreto que quedó expuesto.

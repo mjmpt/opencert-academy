@@ -1,0 +1,44 @@
+id: lpidev-q-0064
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A chart deployment rolled back its manifests, but the prior application version cannot read a schema migration
+  already committed to the database.
+question: What should the incident team conclude before relying on the rollback?
+options:
+- id: a
+  text: The database migration needs a separate compatibility and recovery plan
+- id: b
+  text: Helm history removes the incompatible schema from the database
+- id: c
+  text: Reinstalling the chart guarantees application data compatibility
+- id: d
+  text: Helm rollback also reverses database data changes automatically
+answer:
+- a
+explanation:
+  correct: Helm rollback changes the managed release revision, while external data changes require separate operational
+    handling.
+  wrong:
+    b: Release history records revisions and cannot modify database schema by itself.
+    c: Reinstalling a package does not prove that the application can safely use existing data.
+    d: A chart rollback does not automatically reverse arbitrary database mutations.
+sources:
+- url: https://helm.sh/docs/helm/helm_rollback/
+  title: helm rollback (Helm)
+  checked: '2026-12-13'
+  expect:
+  - rolls back a release to a previous revision
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

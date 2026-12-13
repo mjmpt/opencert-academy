@@ -1,0 +1,20 @@
+id: ckad-q-0040
+exam: ckad
+lang: zh-hans
+scenario: 清单引用了自定义 kind `InvoicePlan`，但 API server 在进行 schema 验证前就拒绝了它。
+question: 请补全 `kubectl ____`，填入用于列出 API discovery 所公开资源类型的命令。
+options:
+- id: a
+  text: api-resources
+- id: b
+  text: api-versions
+- id: c
+  text: api-objects
+- id: d
+  text: resources
+explanation:
+  correct: '`api-resources` 会列出 API server 提供的资源类型。'
+  wrong:
+    b: '`api-versions` 会列出已提供服务的 API group/version 字符串，而不是资源类型。'
+    c: '`api-objects` 不是 kubectl 子命令。'
+    d: 单独使用 `resources` 不是 API discovery 子命令。

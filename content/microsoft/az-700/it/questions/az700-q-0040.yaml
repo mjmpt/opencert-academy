@@ -1,0 +1,23 @@
+id: az700-q-0040
+exam: az-700
+lang: it
+scenario: Un client legacy richiede `/old/catalog?region=eu`. Il backend si aspetta `/catalog?region=eu`, mentre
+  il browser deve continuare a visualizzare l’indirizzo originale.
+question: Quale azione di Application Gateway soddisfa questo requisito?
+options:
+- id: a
+  text: Reindirizzare il client al nuovo URL e terminare la richiesta corrente
+- id: b
+  text: Applicare una riscrittura dell’URL che modifica il percorso e conserva la stringa di query
+- id: c
+  text: Modificare il certificato del listener con quello del backend
+- id: d
+  text: Aggiungere il nuovo percorso come alias DNS del backend
+explanation:
+  correct: Una riscrittura dell’URL modifica la richiesta inoltrata attraverso il gateway mantenendo invariato l’URL
+    visibile al client. È possibile conservare la stringa di query.
+  wrong:
+    a: Un reindirizzamento chiede al client di inviare una nuova richiesta e modifica la destinazione di navigazione
+      visibile al client.
+    c: La selezione del certificato protegge TLS e non modifica il contenuto dell’URL della richiesta.
+    d: Gli alias DNS risolvono nomi in endpoint e non trasformano i percorsi URL HTTP.

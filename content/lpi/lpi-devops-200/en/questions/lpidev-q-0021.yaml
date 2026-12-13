@@ -1,0 +1,43 @@
+id: lpidev-q-0021
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build job creates a tested archive. A later deployment job runs on another worker and cannot see files
+  left in the build job's workspace.
+question: What should the workflow do to make the intended archive available to deployment?
+options:
+- id: a
+  text: Add a longer sleep before deployment starts.
+- id: b
+  text: Store the archive only in the dependency cache and assume it is permanent.
+- id: c
+  text: Upload the archive as a named workflow artifact and download it in the deployment job.
+- id: d
+  text: Rename the build workspace to match the deployment workspace.
+answer:
+- c
+explanation:
+  correct: Workflow artifacts provide an explicit way to share data between jobs and preserve outputs after a run.
+  wrong:
+    a: Waiting does not transfer files between separate job workspaces.
+    b: A cache is an optimization and is not the authoritative release output.
+    d: Similar workspace names do not make separate workers share a filesystem.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow and store data once that workflow has completed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

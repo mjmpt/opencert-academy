@@ -1,0 +1,44 @@
+id: lfcs-q-0089
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An existing account `jpatel` belongs to `deploy` and `monitoring`. A change ticket adds `backup-read`,
+  and requires both current memberships to remain.
+question: Which `usermod` invocation appends the requested group without replacing the existing supplementary list?
+options:
+- id: a
+  text: '`usermod -G backup-read jpatel`'
+- id: b
+  text: '`usermod -aG backup-read jpatel`'
+- id: c
+  text: '`usermod -g backup-read jpatel`'
+- id: d
+  text: '`useradd -G backup-read jpatel`'
+answer:
+- b
+explanation:
+  correct: '`-aG` appends the user to the named supplementary group while retaining existing supplementary memberships.'
+  wrong:
+    a: '`-G` without append sets the supplementary group list to the provided list, potentially removing deploy
+      and monitoring.'
+    c: '`-g` changes the primary group, which is not the requested supplementary membership change.'
+    d: '`useradd` creates a new account and is not the modification command for an existing login.'
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/usermod.8.html
+  title: usermod(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - Add the user to the supplementary group(s). Use only with the -G option.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

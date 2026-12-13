@@ -1,0 +1,44 @@
+id: lpidev-q-0043
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A backend team compiles a Go service in a Docker build stage. The production image must omit the compiler
+  and module cache while retaining the executable.
+question: Which Dockerfile design best meets this requirement?
+options:
+- id: a
+  text: Use one base image and remove compiler files in a later RUN instruction.
+- id: b
+  text: Run the compiler as the container ENTRYPOINT after deployment.
+- id: c
+  text: Use named build and runtime stages, then COPY the executable from the build stage.
+- id: d
+  text: Put the executable in a volume and omit it from the image.
+answer:
+- c
+explanation:
+  correct: A later FROM creates a separate stage, and COPY --from transfers only the selected artifact into the
+    runtime stage.
+  wrong:
+    a: Removing files in a later layer does not remove their bytes from earlier image layers.
+    b: This keeps build tooling in the runtime path and compiles after deployment.
+    d: A runtime volume does not provide a reproducible build artifact inside the published image.
+sources:
+- url: https://docs.docker.com/build/building/multi-stage/
+  title: Multi-stage builds (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Each FROM instruction can use a different base
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

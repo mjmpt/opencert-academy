@@ -1,0 +1,20 @@
+id: lfcs-q-0024
+exam: lfcs
+lang: zh-hans
+scenario: 已批准对 `/srv/records-site` 添加本地文件上下文规则。该目录中已有标签过时的文件，管理员必须应用此映射，同时不更改无关路径。
+question: 添加规则后，管理员应做什么？
+options:
+- id: a
+  text: 立即重启，并假定服务会在启动期间重新标记该目录。
+- id: b
+  text: 对整个文件系统运行 restorecon，使新规则生效。
+- id: c
+  text: 对 `/srv/records-site` 递归运行 restorecon，并检查生成的标签。
+- id: d
+  text: 使用 chcon 将每个文件更改为通用默认类型。
+explanation:
+  correct: 对预期目录树应用 restorecon，会使用策略的路径映射处理现有文件；检查可确认结果。
+  wrong:
+    a: 重启并不是将新的本地文件上下文规则应用到现有目录树的规定步骤。
+    b: 对于仅适用于一个应用程序目录的规则，重新标记整个文件系统范围过大且没有必要。
+    d: 通用标签不会应用已批准的映射，直接使用 chcon 更改也不能替代持久规则。

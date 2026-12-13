@@ -1,0 +1,42 @@
+id: redis-q-0006
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python endpoint needs only one field named state from a hash that may contain many fields.
+question: Which redis-py operation avoids retrieving every field?
+options:
+- id: a
+  text: r.keys("facility:job:*")
+- id: b
+  text: r.hgetall(job_key)
+- id: c
+  text: r.hget(job_key, "state")
+- id: d
+  text: r.zrange(job_key, 0, -1)
+answer:
+- c
+explanation:
+  correct: HGET returns the requested hash field, matching the endpoint’s narrow read.
+  wrong:
+    a: KEYS searches key names and does not read a hash field.
+    b: HGETALL returns the full field-value map, which is unnecessary here.
+    d: ZRANGE is a sorted-set operation, not a hash field read.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/hashes/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Returns all fields and values in a hash
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

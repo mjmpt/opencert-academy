@@ -1,0 +1,46 @@
+id: vault-q-0082
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5h
+lang: en
+difficulty_target: easy
+type: fill
+scenario: A service must read the `benefits` secret from the `payroll-kv` KV v2 mount using the Vault
+  CLI.
+question: 'Complete the command that reads the value: ____'
+options:
+- id: a
+  text: vault read payroll-kv/benefits
+- id: b
+  text: vault write payroll-kv/data/benefits read=true
+- id: c
+  text: vault kv get -mount=payroll-kv benefits
+- id: d
+  text: vault secrets list -detailed benefits
+answer:
+- c
+explanation:
+  correct: '`kv get` reads a secret; `-mount` names the mount and the operand is the secret path.'
+  wrong:
+    a: This generic path does not use the KV CLI helper syntax for reading a KV v2 value.
+    b: This is a write request and would not perform the requested read.
+    d: '`secrets list` lists mounted engines rather than reading a secret value.'
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/kv/get
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - vault kv get -mount=secret
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- vault kv get -mount=payroll-kv benefits
+fold_case: true

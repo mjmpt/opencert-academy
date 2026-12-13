@@ -1,0 +1,26 @@
+id: az700-q-0034
+exam: az-700
+lang: fr
+scenario: Une entreprise souhaite migrer progressivement son point de terminaison web de centre de données vers
+  un point de terminaison Azure sain. Elle observera les réponses DNS à chaque étape du déploiement.
+question: Quelle méthode de routage Traffic Manager permet le mieux d’attribuer une part relative à chaque point
+  de terminaison disponible ?
+options:
+- id: a
+  text: Priorité, en attribuant la valeur de priorité la plus basse au point de terminaison Azure
+- id: b
+  text: Performances, en plaçant le point de terminaison Azure dans la région la plus proche
+- id: c
+  text: Pondéré, en ajustant les pondérations des points de terminaison entre les étapes du déploiement
+- id: d
+  text: Géographique, en attribuant les points de terminaison à des pays distincts
+explanation:
+  correct: Le routage pondéré choisit les points de terminaison disponibles selon les pondérations configurées,
+    ce qui permet de déplacer progressivement le trafic dans les réponses DNS.
+  wrong:
+    a: Le routage par priorité renvoie le point de terminaison sain préféré et utilise les suivants pour le basculement,
+      sans répartir le trafic entre les deux.
+    b: Le routage par performances effectue une sélection selon l’emplacement de la requête et la région du point
+      de terminaison, pas selon un pourcentage de migration.
+    d: Le routage géographique associe les emplacements des requêtes DNS à des points de terminaison pour appliquer
+      une stratégie fondée sur l’emplacement, et non un déploiement pondéré.

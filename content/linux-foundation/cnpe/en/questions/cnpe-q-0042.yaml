@@ -1,0 +1,48 @@
+id: cnpe-q-0042
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Kubernetes cluster has an ingress-isolated database pod. The security team wants packets from the reporting
+  pods in the same namespace to reach TCP port 8443. The cluster network plugin supports NetworkPolicy.
+question: Which rule provides that network-layer exception without claiming to authorize an HTTP operation?
+options:
+- id: a
+  text: A Kubernetes Service selecting reporting pods and exposing TCP 8443.
+- id: b
+  text: A PeerAuthentication policy requiring STRICT mTLS for database pods.
+- id: c
+  text: An AuthorizationPolicy allowing the reports principal to issue GET on the database path.
+- id: d
+  text: An ingress NetworkPolicy selecting the database pods and allowing the reporting pod selector on TCP 8443.
+answer:
+- d
+explanation:
+  correct: An ingress NetworkPolicy selects the destination pods and allows packets from matching same-namespace
+    pods on the specified TCP port.
+  wrong:
+    a: A Service creates a stable destination for selected pods; it does not permit ingress to database pods based
+      on the reporting pod selector.
+    b: PeerAuthentication controls whether incoming workload connections must use mTLS; it does not create a network
+      reachability exception.
+    c: AuthorizationPolicy evaluates mesh identity and operations after traffic reaches the workload proxy, not
+      pod-level packet reachability.
+sources:
+- url: https://kubernetes.io/docs/reference/kubernetes-api/networking/network-policy-v1/
+  title: NetworkPolicy API reference (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Traffic is allowed to a pod if there are no NetworkPolicies selecting the pod
+  - traffic matches at least one ingress rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: awsdeng-q-0002
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A telemetry team sends a record, times out before receiving acknowledgment, and retries. The destination
+  shows two records with the same business event.
+question: Which design most directly prevents the repeated event from applying the business update twice?
+options:
+- id: a
+  text: Increase the stream retention period so the consumer has more time to read.
+- id: b
+  text: Include a stable event identifier and make the destination update idempotent by that key.
+- id: c
+  text: Increase the consumer polling interval so fewer records arrive per request.
+- id: d
+  text: Send the event to a second stream before writing the destination.
+answer:
+- b
+explanation:
+  correct: Retries can create duplicate records, so a stable key and idempotent destination operation prevent duplicate
+    business effects.
+  wrong:
+    a: More retention can help replay but does not deduplicate repeated events.
+    c: Polling interval changes read behavior and does not guarantee unique producer writes.
+    d: Another stream adds a hop but does not remove the duplicate event.
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  title: Handle duplicate records (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Your application must anticipate and appropriately handle processing individual records multiple times
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

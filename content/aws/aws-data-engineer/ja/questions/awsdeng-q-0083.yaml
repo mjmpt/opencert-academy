@@ -1,0 +1,20 @@
+id: awsdeng-q-0083
+exam: aws-data-engineer
+lang: ja
+scenario: 開発者が同じクエリをJDBCとコンソールから実行しますが、実行には異なるワークグループが使用されます。
+question: JDBCでワークグループを指定できる設定はどれですか？
+options:
+- id: a
+  text: Redshiftデータベースの検索パス
+- id: b
+  text: SQLカタログテーブルのプロパティ
+- id: c
+  text: Glueワークフローの実行プロパティ
+- id: d
+  text: Workgroup接続パラメータ
+explanation:
+  correct: AthenaのJDBCまたはODBC接続では、Workgroup設定パラメータでワークグループを指定できます。
+  wrong:
+    a: Redshiftの検索パスは関係ありません。
+    b: テーブルプロパティでは実行ワークグループは選択されません。
+    c: GlueワークフローのプロパティではJDBCは設定されません。

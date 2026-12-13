@@ -1,0 +1,43 @@
+id: dbde-q-0077
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A dependency job shows its final task as skipped. In the run graph, an upstream reconciliation task failed
+  before the final task started.
+question: What is the best first diagnostic step?
+options:
+- id: a
+  text: Rerun the final task repeatedly until it starts
+- id: b
+  text: Open the earliest failed task and inspect its error and run context
+- id: c
+  text: Increase worker memory before reading task details
+- id: d
+  text: Treat the skipped task as the original failure
+answer:
+- b
+explanation:
+  correct: The first failing task in dependency order is the best starting point for root-cause analysis.
+  wrong:
+    a: The final task is blocked by its dependency and may not be independently runnable.
+    c: There is no memory evidence yet.
+    d: A skipped downstream task is a consequence, not necessarily the root cause.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/repair-job-failures
+  title: Repair Job Failures
+  checked: '2026-12-13'
+  expect:
+  - failed task
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

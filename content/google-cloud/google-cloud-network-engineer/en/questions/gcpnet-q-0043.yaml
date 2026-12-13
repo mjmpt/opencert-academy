@@ -1,0 +1,49 @@
+id: gcpnet-q-0043
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics company needs dynamic exchange of its private prefixes and wants redundant encrypted paths
+  to a data center. The peer has two interfaces and supports BGP.
+question: Which design meets the stated requirement?
+options:
+- id: a
+  text: An HA VPN gateway with one interface active and a static route to the peer.
+- id: b
+  text: A Classic VPN gateway with two policy selectors and a single static route.
+- id: c
+  text: A Classic VPN gateway with forwarding rules and one route-based tunnel.
+- id: d
+  text: An HA VPN gateway with one BGP tunnel from each Google interface to a separate peer interface.
+answer:
+- d
+explanation:
+  correct: HA VPN uses Cloud Router BGP. A two-interface design uses a tunnel on each interface, and the peer has
+    a separate interface for each path. The stated availability design requires both tunnels.
+  wrong:
+    a: An HA VPN gateway with one interface active and a static route to the peer.
+    b: A Classic VPN gateway with two policy selectors and a single static route.
+    c: A Classic VPN gateway with forwarding rules and one route-based tunnel.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/concepts/overview
+  title: Cloud VPN overview
+  checked: '2026-12-13'
+  expect:
+  - Only dynamic routing (BGP)
+- url: https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn
+  title: Create an HA VPN gateway to a peer VPN gateway
+  checked: '2026-12-13'
+  expect:
+  - configure VPN tunnels on both HA VPN gateway interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

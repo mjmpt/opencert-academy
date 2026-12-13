@@ -1,0 +1,44 @@
+id: cba-q-0049
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator adds a URL location under catalog.locations in app-config.yaml. Later, the catalog locations
+  API does not remove that entry when the operator issues a delete request.
+question: How should the operator remove this source?
+options:
+- id: a
+  text: 'Add backstage.io/orphan: true to the descriptor.'
+- id: b
+  text: Remove the entry from configuration and deploy the reviewed change.
+- id: c
+  text: Delete the Component directly from the catalog database.
+- id: d
+  text: Change the URL location type to file and retry the API request.
+answer:
+- b
+explanation:
+  correct: Static locations cannot be removed through the catalog locations API; the configuration entry must be
+    removed.
+  wrong:
+    a: Orphan is a catalog-maintained marker and does not remove static configuration.
+    c: Direct database edits bypass the supported catalog lifecycle and do not remove the configured source.
+    d: Changing the location type does not change the static configuration removal procedure.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - cannot be removed through the catalog locations API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

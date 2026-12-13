@@ -1,0 +1,45 @@
+id: prom-q-0045
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-dimension-aggregation
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator needs the five highest per-route request rates for a current incident snapshot. The dashboard
+  must still show that this is a ranked subset.
+question: Which query shape returns a top-five ranking after combining instance rates by route?
+options:
+- id: a
+  text: topk(5, rate(http_requests_total[5m]))
+- id: b
+  text: topk(5, sum by (route) (rate(http_requests_total[5m])))
+- id: c
+  text: count by (route) (rate(http_requests_total[5m]))
+- id: d
+  text: sum by (route) (topk(5, rate(http_requests_total[5m])))
+answer:
+- b
+explanation:
+  correct: The inner sum creates one rate per route; `topk` then selects the five largest route values.
+  wrong:
+    a: This ranks individual series, so multiple replicas of one route can occupy slots.
+    c: This counts vector elements and does not rank traffic volume.
+    d: This ranks per-instance samples first and then sums only the selected instances, omitting other traffic.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - topk(k, v)
+  - calculate sum over dimensions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

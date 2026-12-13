@@ -1,0 +1,46 @@
+id: ghadmin-q-0019
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software organization wants platform and analytics groups to share a broad parent grant, but its incident
+  response roster must remain hidden and must not inherit unrelated access.
+question: Which design best fits?
+options:
+- id: a
+  text: Create one secret parent and nest Platform, Analytics, and Incident Response beneath it.
+- id: b
+  text: Place all three groups beneath a visible Engineering parent and grant the parent write access.
+- id: c
+  text: Create Platform and Analytics as nested children, and keep Incident Response as an independent secret team.
+- id: d
+  text: Use one visible team for repository access and a secret team only for review mentions.
+answer:
+- c
+explanation:
+  correct: Nested children can inherit permissions from a parent, while a secret team cannot be nested. Keeping
+    the response team independent avoids inherited grants and limits team visibility.
+  wrong:
+    a: Secret teams cannot have parents or children, so this hierarchy cannot be created.
+    b: A visible parent exposes the team to organization members and its write grant would flow to all descendants,
+      including the response roster.
+    d: A secret team does not replace repository authorization, and a visible access team does not satisfy the hidden-roster
+      requirement.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/organizing-members-into-teams/about-teams
+  title: About organization teams
+  checked: '2026-12-13'
+  expect:
+  - Child teams inherit the parent's access permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

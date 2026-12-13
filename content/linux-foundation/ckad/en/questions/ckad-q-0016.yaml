@@ -1,0 +1,47 @@
+id: ckad-q-0016
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The release ticket for storefront requires a clear signal before traffic is shifted to the new
+  payments-api revision.
+question: 'Complete `kubectl rollout ____ deployment/payments-api -n storefront` with the subcommand
+  that waits for the latest rollout to finish.'
+options:
+- id: a
+  text: status
+- id: b
+  text: history
+- id: c
+  text: pause
+- id: d
+  text: restart
+answer:
+- a
+explanation:
+  correct: '`status` watches the rollout condition until completion.'
+  wrong:
+    b: History lists revisions but does not wait for the current rollout.
+    c: Pause suspends a Deployment rollout rather than waiting for completion.
+    d: Restart triggers a rollout; it does not wait for the existing rollout to finish.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_rollout/kubectl_rollout_status/
+  title: kubectl rollout status (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Show the status of the rollout
+  - kubectl rollout status deployment/nginx
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- status

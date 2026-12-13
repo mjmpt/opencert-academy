@@ -1,0 +1,45 @@
+id: psmi-q-0087
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a pilot, users reveal that an item near the bottom of the Product Backlog addresses a serious access
+  barrier.
+question: What should the Product Owner do?
+options:
+- id: a
+  text: Revisit the evidence and make a transparent ordering change if it now best supports the Product Goal.
+- id: b
+  text: Keep the original order because it was agreed before the pilot.
+- id: c
+  text: Ask Developers to move the item directly to the top without informing anyone.
+- id: d
+  text: Cancel the Product Goal and create a new one for every new finding.
+answer:
+- a
+explanation:
+  correct: The Product Owner can adapt Product Backlog ordering as new evidence emerges, keeping it transparent
+    and aligned with the Product Goal.
+  wrong:
+    b: The Product Backlog is emergent, so earlier agreement does not freeze its order.
+    c: Developers do not independently change the ordering, and an undisclosed change undermines transparency.
+    d: A new finding does not automatically require canceling the Product Goal.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The rest of the Product Backlog emerges
+  - The Product Goal describes a future state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

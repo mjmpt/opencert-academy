@@ -1,0 +1,45 @@
+id: ghf-q-0035
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central team publishes a starter repository for new internal services. Teams that created copies last
+  quarter must receive future template improvements.
+question: What should the maintainer plan for?
+options:
+- id: a
+  text: Convert every copy into a fork of the template without reviewing its changes.
+- id: b
+  text: Archive the template so GitHub propagates updates to all copies.
+- id: c
+  text: Communicate and distribute updates separately because existing copies do not automatically synchronize with
+    the template.
+- id: d
+  text: Rename the template because that pushes changes into created repositories.
+answer:
+- c
+explanation:
+  correct: A template supplies a starting point. Existing repositories created from it are separate and do not automatically
+    receive later changes.
+  wrong:
+    a: Changing relationships without reviewing independent work risks overwriting or confusing ownership.
+    b: Archiving does not propagate updates.
+    d: Renaming a template does not update copies.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - You can make an existing repository a template
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

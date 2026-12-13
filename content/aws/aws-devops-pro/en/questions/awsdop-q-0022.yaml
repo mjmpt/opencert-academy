@@ -1,0 +1,45 @@
+id: awsdop-q-0022
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team needs to test a new Lambda function version with a small fraction of requests while retaining a
+  fast traffic reversal path.
+question: What should it configure?
+options:
+- id: a
+  text: Point the production alias directly at `$LATEST` and inspect the source branch.
+- id: b
+  text: Publish two function versions and route an alias between them with a weighted additional version.
+- id: c
+  text: Copy the function package over the existing version without publishing a version.
+- id: d
+  text: Use an EC2 minimum healthy hosts setting to divide Lambda requests.
+answer:
+- b
+explanation:
+  correct: A weighted alias can split traffic between published versions and can be shifted back quickly if metrics
+    degrade.
+  wrong:
+    a: Aliases cannot point to $LATEST, and inspecting a branch does not safely split production traffic.
+    c: Published versions are immutable snapshots; overwriting a package without publishing a version does not provide
+      versioned weighted routing.
+    d: Minimum healthy host settings apply to EC2 deployments, not Lambda request routing.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuring-alias-routing.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Both versions must be published
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

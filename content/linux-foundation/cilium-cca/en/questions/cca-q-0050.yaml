@@ -1,0 +1,45 @@
+id: cca-q-0050
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-cluster-mesh-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security review finds a connected development cluster has weaker controls than production. The team
+  relies on Cilium sanity checks for remote information.
+question: What is the key risk the review should address?
+options:
+- id: a
+  text: Connected clusters form a trust domain, and checks cannot fully prevent a compromised remote control plane
+    from propagating malicious information.
+- id: b
+  text: Expose every workload through a public load balancer and rely on external DNS only.
+- id: c
+  text: Enable a single shared Kubernetes API server so both clusters use one control plane.
+- id: d
+  text: Replace the Cilium datapath with a mandatory application proxy between every pod.
+answer:
+- a
+explanation:
+  correct: Connected clusters share a trust domain, and sanity checks cannot fully protect against a compromised
+    remote control plane sending malicious information.
+  wrong:
+    b: Public load balancers and external DNS do not address propagation of malicious remote information.
+    c: A shared Kubernetes API server is not the security risk described by Cluster Mesh trust boundaries.
+    d: Cluster Mesh does not replace the datapath with mandatory application proxies.
+sources:
+- url: https://docs.cilium.io/en/stable/network/clustermesh/intro/
+  title: Multi-Cluster (Cluster Mesh), Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - single trust domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

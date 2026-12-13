@@ -1,0 +1,44 @@
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2b
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: vaultadv-q-0029
+difficulty_target: medium
+scenario: A Vault operations analyst is reviewing audit evidence during a production incident.
+question: A SIEM ingests one Vault API transaction from a file device and a syslog device. Both copies have the
+  same `.request.id`. How should the analyst count and retain this evidence?
+options:
+- id: a
+  text: Count two independent API requests because two audit devices received data.
+- id: b
+  text: Count one transaction for request-volume analysis and preserve both device provenance records.
+- id: c
+  text: Delete the syslog copy because only file devices contain authoritative events.
+- id: d
+  text: Merge the records by nearest timestamp and discard the request ID.
+answer:
+- b
+explanation:
+  correct: Vault sends entries to all enabled devices. Copies can be deduplicated by `.request.id`, while device
+    provenance remains useful for collection health and evidence.
+  wrong:
+    a: One API request can be written to multiple configured devices, so device copies do not mean separate requests.
+    c: The guidance calls for analysis across all configured devices; neither type should be discarded categorically.
+    d: The request ID is the documented deduplication key. Timestamp-only joining risks combining concurrent requests.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/audit/best-practices
+  title: Best practices for audit logging (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - You may deduplicate audit log entries

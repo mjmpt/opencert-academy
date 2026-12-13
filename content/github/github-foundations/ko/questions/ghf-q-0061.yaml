@@ -1,0 +1,20 @@
+id: ghf-q-0061
+exam: github-foundations
+lang: ko
+scenario: 검토자가 브라우저에서 Markdown 파일의 오타를 수정해야 합니다. 이 변경에는 빌드나 테스트가 필요하지 않습니다.
+question: 어떤 도구가 가장 적합할까요?
+options:
+- id: a
+  text: 대형 가상 머신을 사용하는 Codespace
+- id: b
+  text: 수동으로 시작한 GitHub Actions 실행기
+- id: c
+  text: 프로덕션 배포 환경
+- id: d
+  text: github.dev를 통해 연 VS Code for the Web
+explanation:
+  correct: VS Code for the Web은 간단한 저장소 변경에 적합한 가벼운 브라우저 편집 환경입니다.
+  wrong:
+    a: Codespace는 원격 컴퓨팅이나 터미널이 필요할 때 유용하지만, 이 작업에는 필요하지 않습니다.
+    b: 실행기는 자동화용이므로 간단한 편집에는 필요하지 않습니다.
+    c: 프로덕션 환경은 편집 작업 공간이 아닙니다.

@@ -1,0 +1,43 @@
+id: gcpnet-q-0026
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise uses NCC VPC spokes but wants only approved subnet prefixes from one spoke advertised. Firewall
+  policy remains managed separately.
+question: Which NCC setting should the engineer adjust?
+options:
+- id: a
+  text: Import filter on a hybrid spoke
+- id: b
+  text: Firewall ingress rule
+- id: c
+  text: Export filter on the VPC spoke
+- id: d
+  text: Cloud NAT source subnet
+answer:
+- c
+explanation:
+  correct: VPC spoke export filters control which subnet ranges the spoke sends to the hub.
+  wrong:
+    a: This controls routes a hybrid spoke imports, not which prefixes this VPC spoke exports.
+    b: A firewall rule controls packet permission, not route advertisement to the hub.
+    d: Cloud NAT configuration changes outbound translation, not NCC route propagation.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - export filters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

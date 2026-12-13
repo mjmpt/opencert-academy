@@ -1,0 +1,44 @@
+id: ica-q-0062
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A route update was sent to one workload proxy. `istioctl proxy-status` marks that proxy STALE, while peer
+  proxies are SYNCED.
+question: Which next investigation is most targeted?
+options:
+- id: a
+  text: Inspect connectivity between that proxy and Istiod and compare the affected pod with a healthy peer.
+- id: b
+  text: Restart Istiod immediately because any STALE proxy proves the whole control plane is down.
+- id: c
+  text: Change the route destination port because STALE means the Service has no ready endpoints.
+- id: d
+  text: Ignore the status because STALE means Istiod has not sent any configuration.
+answer:
+- a
+explanation:
+  correct: STALE indicates an update was sent but not acknowledged, and a single affected proxy points to a localized
+    connectivity or proxy issue.
+  wrong:
+    b: One stale proxy does not establish a global Istiod outage; gather targeted evidence first.
+    c: Endpoint availability and route port correctness do not define the proxy synchronization state.
+    d: NOT SENT can mean no configuration was sent; STALE specifically means the update lacked acknowledgement.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod
+  checked: '2026-12-13'
+  expect:
+  - SYNCED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

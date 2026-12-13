@@ -1,0 +1,94 @@
+# Verified against GitHub and Microsoft Learn official pages on 2026-12-12.
+# Exam outline is the January 2026 GH-900 study guide. Objective text is paraphrased.
+exams:
+  - id: github-foundations
+    vendor: GitHub
+    name: "GitHub Foundations"
+    code: GH-900
+    version: "Skills measured as of January 2026"
+    target_for_content: true
+    version_notes: "The study guide states the exam changed significantly in January 2026. This registry follows that version."
+    exam_languages: [en, es, pt-br, ko, ja]
+    language_notes: "The current certification details page lists English, Spanish, Portuguese (Brazil), Korean and Japanese. Polish is not listed as an exam language; a Polish-localized study guide does not establish a Polish exam offer."
+    question_count: "60 scored multiple-choice questions plus approximately 10 to 15 pretest items"
+    question_types: [multiple choice]
+    duration_minutes: 100
+    passing_score: "700 (scaled score on a 1 to 1000 scale; not equivalent to 70%)"
+    aliases: ["GH-900", "GitHub Foundations Certification"]
+    practice: { questions: 60, minutes: 100, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice set size, time limit and local practice threshold are estimates. The actual exam has 60 scored items plus approximately 10 to 15 unscored pretest items in 100 minutes, and uses a scaled passing score of 700. The practice percentage is not equivalent to the vendor threshold." }
+    price_usd: "99 (regional pricing may vary)"
+    retirement: "No retirement date stated; credential does not require renewal."
+    level: fundamentals
+    checked: 2026-12-12
+    notes: "No formal prerequisites. Closed-book and proctored. The current Microsoft Learn details page states 100 minutes; GitHub credentials FAQ describes 60 scored multiple-choice items plus approximately 10 to 15 pretest items."
+    sources:
+      - https://learn.github.com/certification/GHF
+      - https://learn.github.com/certifications
+      - https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-900
+      - https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports
+    domains:
+      - id: ghf-1
+        name: "Understand Git and GitHub basics"
+        weight: "25-30%"
+        objectives:
+          - { id: ghf-1.1, name: "Describe why version control is used and its benefits" }
+          - { id: ghf-1.2, name: "Explain how Git differs from GitHub" }
+          - { id: ghf-1.3, name: "Identify repositories, commits and branches as core Git concepts" }
+          - { id: ghf-1.4, name: "Describe GitHub accounts, organizations and enterprise options" }
+          - { id: ghf-1.5, name: "Explain GitHub Flow as a collaboration workflow" }
+          - { id: ghf-1.6, name: "Identify how Markdown supports clear issue and pull request communication" }
+          - { id: ghf-1.7, name: "Recognize appropriate uses for GitHub Desktop and GitHub Mobile" }
+      - id: ghf-2
+        name: "Work with GitHub repositories"
+        weight: "10-15%"
+        objectives:
+          - { id: ghf-2.1, name: "Describe repository structure and key files, including README, LICENSE, CONTRIBUTING, CODEOWNERS and SECURITY" }
+          - { id: ghf-2.2, name: "Explain repository creation, organization and maintenance with templates and branches" }
+          - { id: ghf-2.3, name: "Explain how files are added to and managed in a repository" }
+          - { id: ghf-2.4, name: "Describe insights, stars, feature previews, metrics dashboards and dependency insights for repository visibility" }
+          - { id: ghf-2.5, name: "Recognize good practices for repository maintenance and collaboration" }
+      - id: ghf-3
+        name: "Collaborate using GitHub"
+        weight: "10-15%"
+        objectives:
+          - { id: ghf-3.1, name: "Describe collaboration using issues, pull requests and discussions" }
+          - { id: ghf-3.2, name: "Explain linking pull requests to issues and managing templates, filters and assignments" }
+          - { id: ghf-3.3, name: "Identify notification purposes and configuration for workflow management" }
+          - { id: ghf-3.4, name: "Describe sharing and documentation with Gists, Wikis and GitHub Pages" }
+      - id: ghf-4
+        name: "Apply modern development practices"
+        weight: "10-15%"
+        objectives:
+          - { id: ghf-4.1, name: "Describe the purpose and capabilities of GitHub Actions" }
+          - { id: ghf-4.2, name: "Identify Copilot code assistance, agents, Agent Mode and multi-model support" }
+          - { id: ghf-4.3, name: "Explain differences among Copilot for Individuals, Business and Enterprise" }
+          - { id: ghf-4.4, name: "Describe Codespaces and setting up, customizing and using dev containers" }
+          - { id: ghf-4.5, name: "Explain when to use github.dev and how it differs from Codespaces" }
+      - id: ghf-5
+        name: "Manage projects with GitHub"
+        weight: "5-10%"
+        objectives:
+          - { id: ghf-5.1, name: "Describe GitHub Projects and its layout options" }
+          - { id: ghf-5.2, name: "Explain configuring projects, labels, milestones and workflows" }
+          - { id: ghf-5.3, name: "Identify how saved replies and assignees streamline communication" }
+          - { id: ghf-5.4, name: "Describe using project insights to track progress and productivity" }
+      - id: ghf-6
+        name: "Understand privacy, security and administration"
+        weight: "10-15%"
+        objectives:
+          - { id: ghf-6.1, name: "Describe account protection with two-factor authentication and passkeys" }
+          - { id: ghf-6.2, name: "Identify repository and organization access permissions and roles" }
+          - { id: ghf-6.3, name: "Explain Enterprise Managed Users and organization-wide Copilot policy management" }
+          - { id: ghf-6.4, name: "Describe repository privacy, visibility and branch protection rules" }
+          - { id: ghf-6.5, name: "Recognize management of organization settings, teams and roles" }
+      - id: ghf-7
+        name: "Explore the GitHub community"
+        weight: "5-10%"
+        objectives:
+          - { id: ghf-7.1, name: "Describe open-source benefits and GitHub Sponsors" }
+          - { id: ghf-7.2, name: "Explain how GitHub supports and advances open-source projects" }
+          - { id: ghf-7.3, name: "Identify how following users and organizations surfaces their activity" }
+          - { id: ghf-7.4, name: "Describe GitHub Marketplace and its purpose" }
+          - { id: ghf-7.5, name: "Explain how InnerSource applies open-source principles inside organizations" }
+          - { id: ghf-7.6, name: "Recognize use of forks, templates and discoverable repositories to encourage collaboration" }

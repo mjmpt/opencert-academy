@@ -1,0 +1,20 @@
+id: lpiweb-q-0050
+exam: lpi-web
+lang: ja
+scenario: サービスのステータスラベルには、サーバー状態の検証済みセットから返されたプレーンな文字列が表示されます。開発者はマークアップを作成せずに、その文字列を既存の段落に設定したいと考えています。
+question: この更新に最適な DOM プロパティはどれですか？
+options:
+- id: a
+  text: innerHTML。すべての文字列をドキュメントのマークアップとして解析するため
+- id: b
+  text: querySelector。選択した値をページに書き込むため
+- id: c
+  text: classList。段落のテキストノードを置き換えるため
+- id: d
+  text: textContent。値をプレーンテキストとして表示するため
+explanation:
+  correct: textContent は、指定された文字列をマークアップとして解析せずに、要素のテキスト内容として設定します。
+  wrong:
+    a: プレーンテキストに値を HTML として解析する必要はなく、インジェクションのリスクが生じる可能性があります。
+    b: querySelector は要素を検索するものであり、その要素に値を書き込みません。
+    c: classList は CSS クラスを管理するものであり、メッセージのテキストを置き換えません。

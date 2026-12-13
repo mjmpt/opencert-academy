@@ -1,0 +1,19 @@
+id: az700-q-0039
+exam: az-700
+lang: zh-hant
+scenario: 某公司在一個 Application Gateway 前端上託管多個 HTTPS 網站。每個網站有不同的主機名稱和憑證，其中一個網站的 `/api/*` 必須連至個別集區。
+question: 哪兩項設定決策可支援此設計？選取兩項。
+options:
+- id: a
+  text: 使用單一基本接聽程式，並假設它會選取主機名稱專屬的憑證。
+- id: b
+  text: 使用主機型接聽程式，並設定涵蓋對應名稱的憑證。
+- id: c
+  text: 在相關接聽程式上使用 `/api/*` 的路徑型規則。
+- id: d
+  text: 使用 Load Balancer 規則檢查 HTTPS URL 路徑。
+explanation:
+  correct: 主機型接聽程式可區分網站名稱並繫結適當的憑證；路徑對應可將 `/api/*` 路由至專屬後端。
+  wrong:
+    a: 基本接聽程式無法提供所需的主機專屬網站選取和憑證對應。
+    d: Azure Load Balancer 在第 4 層運作，不會檢查 HTTPS URL 路徑。

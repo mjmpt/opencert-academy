@@ -1,0 +1,23 @@
+id: ghf-q-0103
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa quer que engenheiros de diferentes departamentos reutilizem um fluxo de trabalho interno de implantação
+  sem publicar código proprietário.
+question: Qual abordagem é adequada?
+options:
+- id: a
+  text: Crie um repositório interno com documentação e um processo para contribuições.
+- id: b
+  text: Crie um repositório público e confie em uma URL não listada.
+- id: c
+  text: Copie o fluxo de trabalho para o repositório privado de cada equipe.
+- id: d
+  text: Conceda a todos os funcionários acesso de administrador à organização da plataforma.
+explanation:
+  correct: Um repositório interno mantém privado o código proprietário do fluxo de trabalho, enquanto a documentação e as
+    orientações para contribuições permitem que as equipes o reutilizem e aprimorem.
+  wrong:
+    b: Uma URL não listada não torna privado um repositório público, portanto o código proprietário continua acessível publicamente.
+    c: Cópias separadas duplicam a manutenção e podem divergir, em vez de fornecer um único fluxo de trabalho reutilizável.
+    d: O acesso de administrador em toda a organização concede muito mais controle do que os engenheiros precisam para reutilizar
+      um fluxo de trabalho.

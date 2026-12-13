@@ -1,0 +1,20 @@
+id: pmp-q-0152
+exam: pmp
+lang: pl
+scenario: "Status jest przekazywany co miesiąc za pomocą wykresów. Zainteresowani nadal nie wiedzą, jakie decyzje są potrzebne, do kiedy i kto ma je podjąć."
+question: Który czynnik wspomagający uzupełnia ocenę statusu projektu?
+options:
+- id: a
+  text: "Przekazywać status projektu w formie wspierającej decyzje: bieżąca sytuacja, odchylenia, prognoza oraz potrzebne decyzje wraz z osobami odpowiedzialnymi i terminami"
+- id: b
+  text: "Częściej przekazywać te same wykresy"
+- id: c
+  text: "Przekazywać tylko dobre wiadomości, aby chronić morale"
+- id: d
+  text: "Przekazywać mierniki bez analizy"
+explanation:
+  correct: Przekazywanie informacji o statusie zamyka ocenę i włącza ją w nadzór. Raportowanie w formie wspierającej decyzje przekłada dane na działania.
+  wrong:
+    b: Częstsze raportowanie bez treści związanej z decyzjami jedynie powiela szum informacyjny.
+    c: Selektywne przekazywanie dobrych wiadomości niszczy zaufanie do nadzoru.
+    d: Surowe mierniki bez analizy przerzucają na organ nadzorczy pracę, którą należy wykonać wcześniej.

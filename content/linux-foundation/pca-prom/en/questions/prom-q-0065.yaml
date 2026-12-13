@@ -1,0 +1,45 @@
+id: prom-q-0065
+exam: pca-prom
+objective_ids:
+- pca-prom-instrumentation-naming
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An authentication service wants to compare request counts by operation. Engineers proposed a separate
+  metric name for each operation, although the operation set is limited to login, logout, and refresh.
+question: Which design best supports filtering while keeping the metric family coherent?
+options:
+- id: a
+  text: Put each operation name into a new label key on auth_requests_total.
+- id: b
+  text: Create one metric named auth_requests_total with a bounded operation label.
+- id: c
+  text: Add the operation value to a unique metric name for each request.
+- id: d
+  text: Store the operation name in a label containing the full request path.
+answer:
+- b
+explanation:
+  correct: The operation is a bounded characteristic of the request count and can be represented as a label value
+    on one metric family.
+  wrong:
+    a: Varying label keys creates inconsistent schemas and does not model operation as a value of one dimension.
+    c: Separate generated names make filtering and aggregation less consistent and cause name growth.
+    d: Full request paths may contain unbounded or variable values, creating unnecessary series diversity.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Use labels to differentiate the characteristics of the thing that is being measured
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

@@ -1,0 +1,20 @@
+id: awsdop-q-0027
+exam: aws-devops-pro
+lang: ko
+scenario: 한 팀이 중앙에서 관리하는 하나의 템플릿을 사용해 네 개 리전과 열두 개 멤버 계정에 동일한 기준 스택을 배포하려고 합니다.
+question: 이 배포를 직접 수행하는 서비스 기능은 무엇입니까?
+options:
+- id: a
+  text: AWS Config 적합성 팩
+- id: b
+  text: AWS AppConfig 호스팅 구성
+- id: c
+  text: CloudFormation StackSets
+- id: d
+  text: CloudFormation 모듈만 사용
+explanation:
+  correct: StackSets는 공유 템플릿을 사용해 지정된 계정과 리전에 걸쳐 스택을 생성, 업데이트 또는 삭제합니다.
+  wrong:
+    a: AWS Config는 리소스 구성을 평가하며 CloudFormation 스택을 배포하지는 않습니다.
+    b: AppConfig는 애플리케이션 구성 배포를 관리하며 리전별 인프라 스택을 관리하지는 않습니다.
+    d: 모듈은 재사용 가능한 템플릿 구성 요소를 지원하지만 계정과 리전 조합을 대상으로 지정하지는 않습니다.

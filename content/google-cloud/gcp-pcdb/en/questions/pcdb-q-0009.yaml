@@ -1,0 +1,46 @@
+id: pcdb-q-0009
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application has regional Cloud SQL HA. The business continuity plan also requires database service
+  if the entire primary region becomes unavailable.
+question: What additional database design should the architect evaluate for cross-region recovery?
+options:
+- id: a
+  text: Add a read replica in a secondary region and test its promotion and application routing.
+- id: b
+  text: Increase the primary instance storage size in its current zone.
+- id: c
+  text: Move the HA standby into another region without changing the HA design.
+- id: d
+  text: Increase the frequency of same-region automated backups only.
+answer:
+- a
+explanation:
+  correct: A cross-region read replica is a prepared DR target. The team must account for asynchronous lag, promotion,
+    and application routing.
+  wrong:
+    b: More storage does not create a recovery resource outside the failed region.
+    c: Cloud SQL HA places the primary and standby in separate zones of one configured region. A cross-region replica
+      is a distinct DR pattern.
+    d: Same-region backups can help restore data but do not alone provide the tested minute-level cross-region path
+      described.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/intro-to-cloud-sql-disaster-recovery
+  title: About disaster recovery in Cloud SQL
+  checked: '2026-12-13'
+  expect:
+  - configure a cross-region read replica in Cloud SQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

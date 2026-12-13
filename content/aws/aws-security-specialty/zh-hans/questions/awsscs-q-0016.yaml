@@ -1,0 +1,20 @@
+id: awsscs-q-0016
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一家公司将一个现有 AWS 账户邀请加入其组织。在一次响应演练中，中央安全团队发现预期的成员账户角色不存在。
+question: 账户团队在宣布响应人员工作流程已准备就绪之前应做什么？
+options:
+- id: a
+  text: 请求 AWS Support 从管理账户重新创建组织。
+- id: b
+  text: 等待组织在下一次策略刷新时创建默认角色。
+- id: c
+  text: 在受邀账户中创建并测试经批准的跨账户响应角色，然后记录其信任边界和权限边界。
+- id: d
+  text: 为安全团队创建永久访问密钥，并将其存储在共享操作手册中。
+explanation:
+  correct: AWS 说明，受邀账户不会自动获得 OrganizationAccountAccessRole。团队需要有意设置并经过测试的访问路径。
+  wrong:
+    a: 重新创建组织与缺少账户角色无关，而且会是一个造成中断的应对措施。
+    b: 默认角色的创建行为不是延迟的组织策略刷新。它不适用于受邀账户。
+    d: 共享长期访问密钥会削弱受控身份管理，也不能替代经过测试的角色担任方式。

@@ -1,0 +1,25 @@
+id: itil-q-0046
+exam: itil5f
+lang: es
+scenario: Un equipo automatiza un informe mensual que nadie lee mediante un robot
+  complejo, aunque un resumen de una página bastaría para satisfacer al patrocinador.
+question: ¿Qué principio se incumple de forma más directa?
+options:
+- id: a
+  text: Centrarse en el valor nunca se aplica a los informes
+- id: b
+  text: Colaborar y promover la visibilidad
+- id: c
+  text: Empezar desde donde se está prohíbe la automatización
+- id: d
+  text: Mantenerlo simple y práctico
+explanation:
+  correct: Mantenerlo simple y práctico exige elegir la solución menos compleja que
+    satisfaga la necesidad, en proporción al valor.
+  wrong:
+    a: Centrarse en el valor también llevaría a cuestionar el informe. El principio
+      que aborda directamente una solución excesivamente compleja es la simplicidad.
+    b: La colaboración es adecuada. El defecto consiste en diseñar en exceso un artefacto
+      de poco valor.
+    c: Empezar desde donde se está permite automatizar cuando la evaluación del estado
+      actual lo respalda.

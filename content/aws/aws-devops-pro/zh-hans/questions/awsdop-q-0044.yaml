@@ -1,0 +1,20 @@
+id: awsdop-q-0044
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某工作负载需要一个用于故障转移的备用数据库，且报告读取仍在主数据库上进行。
+question: 哪种 RDS 部署描述符合此需求？
+options:
+- id: a
+  text: Multi-AZ DB 集群，其中每个备用实例都必须用于读取
+- id: b
+  text: 带有 ALB 运行状况检查的单可用区数据库
+- id: c
+  text: 具有一个不提供读取流量服务的备用实例的 Multi-AZ DB 实例部署
+- id: d
+  text: 用于存储数据库备份的 Route 53 运行状况检查
+explanation:
+  correct: Multi-AZ DB 实例部署具有一个用于支持故障转移的备用实例，该实例不提供读取流量服务。
+  wrong:
+    a: Multi-AZ DB 集群备用实例也可以提供读取流量服务，因此此描述不准确。
+    b: 单可用区数据库无法提供所述的 Multi-AZ 备用实例。
+    d: Route 53 运行状况检查不会存储数据库备份。

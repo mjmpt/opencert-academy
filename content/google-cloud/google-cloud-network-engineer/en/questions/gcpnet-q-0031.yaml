@@ -1,0 +1,43 @@
+id: gcpnet-q-0031
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer serves customers worldwide over HTTPS, with healthy backends in two regions. The design calls
+  for one global public frontend and HTTP host routing.
+question: Which load-balancer direction fits?
+options:
+- id: a
+  text: Use a regional internal passthrough Network Load Balancer.
+- id: b
+  text: Select a global external Application Load Balancer.
+- id: c
+  text: Use Cloud NAT as the HTTPS frontend.
+- id: d
+  text: Use a regional external Application Load Balancer in one region.
+answer:
+- b
+explanation:
+  correct: Use a global external Application Load Balancer for the stated global public HTTP(S) path.
+  wrong:
+    a: An internal passthrough design does not provide the requested global public HTTP-aware frontend.
+    c: Cloud NAT provides outbound translation, not an inbound HTTPS application frontend.
+    d: Regional external scope does not meet the stated global frontend requirement.
+sources:
+- url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - global external Application Load Balancer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

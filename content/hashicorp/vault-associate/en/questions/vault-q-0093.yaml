@@ -1,0 +1,44 @@
+id: vault-q-0093
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7a
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/internals/architecture
+  title: Vault Architecture | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault’s encryption layer
+  - encrypting and decrypting Vault data
+origin: ai-draft
+lang: en
+scenario: A backend copy is encrypted, but a storage operator can delete files.
+question: Which risk remains despite barrier encryption?
+options:
+- id: a
+  text: The operator can directly read all plaintext KV values from the backend.
+- id: b
+  text: The operator can silently create a policy-authorized Vault identity.
+- id: c
+  text: The operator can use the root token because it is stored in each record.
+- id: d
+  text: The operator may disrupt availability or recovery by deleting or corrupting persisted records.
+answer:
+- d
+explanation:
+  correct: Encryption at rest addresses disclosure from backend inspection, not the integrity and availability impact
+    of destructive backend access.
+  wrong:
+    a: Barrier encryption means backend inspection alone does not provide the plaintext KV value.
+    b: Deleting backend files does not authenticate a caller or create a policy-authorized identity.
+    c: The root token is not used as a backend record or granted by deleting a record.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

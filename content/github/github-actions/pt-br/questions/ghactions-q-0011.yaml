@@ -1,0 +1,22 @@
+id: ghactions-q-0011
+exam: github-actions
+lang: pt-br
+scenario: Uma tarefa de empacotamento calcula uma tag curta de imagem que uma tarefa de publicação dependente precisa
+  como string.
+question: Qual mecanismo deve transportar o valor entre as tarefas?
+options:
+- id: a
+  text: Mapeie uma saída de etapa para uma saída de tarefa e leia-a de `needs.package.outputs`.
+- id: b
+  text: Grave o valor em `GITHUB_ENV` e presuma que o executor da publicação o herdará.
+- id: c
+  text: Uma variável de shell na etapa de empacotamento.
+- id: d
+  text: Envie o valor como artefato de imagem e procure-o no binário.
+explanation:
+  correct: Mapear uma saída de etapa para uma saída de tarefa é o caminho previsto para transportar um valor pequeno
+    entre tarefas dependentes.
+  wrong:
+    b: '`GITHUB_ENV` se aplica somente às etapas seguintes da mesma tarefa.'
+    c: Variáveis de shell não atravessam processos de etapas ou tarefas.
+    d: Um artefato é desnecessário para um valor escalar e não é a interface apropriada.

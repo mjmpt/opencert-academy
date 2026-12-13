@@ -1,0 +1,26 @@
+id: awsscs-q-0054
+exam: aws-security-specialty
+lang: es
+scenario: Una migración de clúster cambia la configuración de seguridad del tráfico entre nodos. Los ingenieros
+  muestran que todos los nodos están en subredes privadas y que los Flow Logs registran las conexiones aceptadas.
+  El arquitecto necesita pruebas de que los datos intercambiados entre los nodos están cifrados.
+question: ¿Qué prueba responde más directamente a la pregunta del arquitecto?
+options:
+- id: a
+  text: La configuración de cifrado entre nodos documentada para el servicio del clúster y su valor implementado.
+- id: b
+  text: Un registro de Flow Log que muestra el tráfico aceptado entre dos interfaces de nodo.
+- id: c
+  text: Una regla de grupo de seguridad que solo permite el grupo de seguridad de los nodos del clúster.
+- id: d
+  text: Una tabla de rutas que muestra que el clúster no tiene ninguna ruta a una puerta de enlace de Internet.
+explanation:
+  correct: El cifrado entre nodos depende del servicio. La configuración documentada y su valor implementado establecen
+    si la configuración del clúster habilita esa protección.
+  wrong:
+    b: Los Flow Logs muestran metadatos y aceptación del tráfico de red, no la negociación TLS ni el cifrado de
+      las cargas útiles.
+    c: Un grupo de seguridad con reglas restrictivas limita qué interfaces pueden conectarse, pero la autorización
+      en la capa de red no cifra el tráfico.
+    d: Una ruta privada limita la exposición de red, pero no indica si las cargas útiles están protegidas criptográficamente
+      entre los nodos.

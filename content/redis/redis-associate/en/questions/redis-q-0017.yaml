@@ -1,0 +1,44 @@
+id: redis-q-0017
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintenance API receives a JSON path from an external request and uses redis-py to update a document.
+  The application must keep writes within an authorized field.
+question: What is the safest path-handling design?
+options:
+- id: a
+  text: Append the supplied path to the Redis key so it becomes a new record.
+- id: b
+  text: Allow any path and rely on the Redis key prefix to limit field access.
+- id: c
+  text: Convert the path to a Python dictionary key and write the whole root.
+- id: d
+  text: Map approved operations to application-controlled paths after authorization.
+answer:
+- d
+explanation:
+  correct: Authorization and an application-controlled mapping keep callers from selecting unintended document locations.
+  wrong:
+    a: Turning a path into part of a key changes the data model and does not authorize a document mutation.
+    b: A key prefix selects a document, not which fields within that document a caller may change.
+    c: A dictionary-key conversion does not preserve nested path semantics and a root rewrite can replace unrelated
+      data.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/
+  title: redis-py guide (Python) (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Connect your Python application to a Redis database
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

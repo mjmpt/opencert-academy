@@ -1,0 +1,20 @@
+id: psmi-q-0003
+exam: psm-i
+lang: zh-hans
+scenario: 在 Sprint 评审中，利益相关者观看了演示，却无法判断演示是否包含所有符合产品质量标准的工作。
+question: 哪项工件承诺最直接地提供了对增量的共同质量描述？
+options:
+- id: a
+  text: 产品目标
+- id: b
+  text: Sprint 目标
+- id: c
+  text: 完成定义
+- id: d
+  text: 产品待办事项列表排序
+explanation:
+  correct: 完成定义描述了增量达到所需质量度量时的状态。
+  wrong:
+    a: 产品目标描述产品的未来状态。
+    b: Sprint 目标是本次 Sprint 的单一目标。
+    d: 排序有助于明确所需内容，但不描述增量的质量状态。

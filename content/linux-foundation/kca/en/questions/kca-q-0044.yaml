@@ -1,0 +1,45 @@
+id: kca-q-0044
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A ClusterPolicy rule must select Deployments in production namespaces. The namespace label must match,
+  and the request must be either CREATE or UPDATE.
+question: How do the kind and namespace selector criteria combine when they are peers in one resource match block?
+options:
+- id: a
+  text: They combine with AND, so both the Deployment kind and namespace label must match.
+- id: b
+  text: They combine with OR, so either the kind or namespace label is sufficient.
+- id: c
+  text: The namespace selector replaces the kind once a label is present.
+- id: d
+  text: The kind is checked only for background scans, not for admission requests.
+answer:
+- a
+explanation:
+  correct: The documented selection logic evaluates `kinds` and `namespaceSelector` as peer criteria using logical
+    AND.
+  wrong:
+    b: The two peer criteria do not form alternatives; the resource must satisfy both.
+    c: The namespace selector adds a constraint and does not replace the kind criterion.
+    d: The kind criterion is used to select resources for rule evaluation, including admission use.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/match-exclude/
+  title: Selecting Resources
+  checked: '2026-12-13'
+  expect:
+  - kinds and namespaceSelector are peer elements under match.resources and are evaluated using a logical
+    AND operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

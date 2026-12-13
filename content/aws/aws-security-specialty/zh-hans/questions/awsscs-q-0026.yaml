@@ -1,0 +1,20 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某零售商通过 CloudFront 分配提供 HTTPS 流量，并希望在请求到达其应用程序之前检查请求路径和查询内容。团队需要将托管式 AWS 控制附加到该边缘资源。
+question: 安全工程师应配置哪种控制来匹配请求？
+options:
+- id: a
+  text: 用于定义对象过期时间的 CloudFront 缓存策略
+- id: b
+  text: 与 CloudFront 分配关联的 AWS WAF Web ACL
+- id: c
+  text: 附加到应用程序日志存储桶的 Amazon S3 存储桶策略
+- id: d
+  text: 未关联 Web ACL 的 AWS Shield 响应计划
+explanation:
+  correct: AWS WAF Web ACL 会检查 HTTP(S) 请求属性，并可与 CloudFront 资源关联。
+  wrong:
+    a: 缓存策略控制缓存行为，不提供 WAF 规则匹配功能。
+    c: 存储桶策略控制 S3 访问，不负责在 CloudFront 上评估查看者请求。
+    d: Shield 用于防范 DDoS，不能替代 Web ACL 来实施请求条件规则。

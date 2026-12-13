@@ -1,0 +1,23 @@
+id: az700-q-0004
+exam: az-700
+objective_ids:
+- az700-core-1
+type: multi
+difficulty_target: hard
+lang: zh-hans
+scenario: 某平台服务必须部署到一个子网中。该服务文档要求进行子网委派，网络团队正在为未来扩展规划容量。
+question: 团队应采取哪两项措施？选择两项。
+options:
+- id: a
+  text: 确认该服务的委派命名空间和子网限制
+- id: b
+  text: 假定委派等同于服务终结点
+- id: c
+  text: 为预期的服务增长预留足够且不重叠的子网容量
+- id: d
+  text: 不检查服务规则就将无关网络设备放入该子网
+explanation:
+  correct: 委派和容量要求因服务而异，子网容量应考虑预期增长。
+  wrong:
+    b: 委派与服务终结点是用途不同的两种网络机制。
+    d: 委派子网可能有特定服务的放置限制；必须根据服务文档确认能否共享。

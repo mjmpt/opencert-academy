@@ -1,0 +1,20 @@
+id: ckad-q-0031
+exam: ckad
+lang: zh-hans
+scenario: 在容量评审期间，工程师需要查看 `storefront` 中运行的 Pod 最近一次 CPU 和内存指标。
+question: 请补全 `kubectl ____ pods -n storefront`，填入用于显示 Pod 当前 CPU 和内存指标的命令。
+options:
+- id: a
+  text: top
+- id: b
+  text: describe
+- id: c
+  text: get
+- id: d
+  text: logs
+explanation:
+  correct: 当 metrics API 可用时，`top pods` 会报告 Pod 当前的 CPU 和内存指标。
+  wrong:
+    b: Describe 会报告对象详情和事件，不会报告当前使用指标。
+    c: Get 会列出对象数据，不会报告当前使用指标。
+    d: 日志包含容器输出，不包含 CPU 和内存读数。

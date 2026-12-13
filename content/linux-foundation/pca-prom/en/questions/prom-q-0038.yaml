@@ -1,0 +1,44 @@
+id: prom-q-0038
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-rates-derivatives
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service exports a monotonically increasing request counter from each of four replicas. One replica restarted
+  during the graph window, and the dashboard needs a service-wide rate.
+question: How should the expression preserve reset detection before producing one service value?
+options:
+- id: a
+  text: Apply rate to each counter series first, then sum the resulting rates.
+- id: b
+  text: Sum the counters first, then apply rate to the aggregated result.
+- id: c
+  text: Apply sum_over_time to all four counters, then divide by the window length.
+- id: d
+  text: Apply deriv to each counter series, then average the resulting slopes.
+answer:
+- a
+explanation:
+  correct: Rate must see each original counter's samples so it can detect a reset before the series are combined.
+  wrong:
+    b: Aggregating first can hide a reset on one replica behind increases on the others.
+    c: sum_over_time adds counter snapshots, not the counter increase across the interval.
+    d: deriv is intended for gauge trends and does not provide counter reset adjustment.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - always take a rate() first, then aggregate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

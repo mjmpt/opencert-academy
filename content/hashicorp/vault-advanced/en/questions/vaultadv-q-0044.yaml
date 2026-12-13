@@ -1,0 +1,44 @@
+id: vaultadv-q-0044
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator is preparing to connect a newly provisioned Vault Enterprise cluster as a DR secondary.
+  The target cluster contains an old test environment that may still have data another team needs.
+question: What must the change owner confirm before enabling replication on the secondary?
+options:
+- id: a
+  text: That the secondary has a local root token saved for future client access.
+- id: b
+  text: That the target is correct and its existing data may be replaced.
+- id: c
+  text: That the primary and secondary use identical storage hardware.
+- id: d
+  text: That automatic promotion is enabled on the secondary.
+answer:
+- b
+explanation:
+  correct: Enabling replication on the secondary deletes its existing data, so verify target identity and data disposition
+    first.
+  wrong:
+    a: The secondary's previous local root token stops working after replication is enabled.
+    c: Clusters can use different supported transactional backends; identical hardware is not the stated prerequisite.
+    d: Vault does not promote a DR secondary automatically.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication
+  title: Vault Enterprise replication
+  checked: '2026-12-13'
+  expect:
+  - This step deletes all existing data on the secondary
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

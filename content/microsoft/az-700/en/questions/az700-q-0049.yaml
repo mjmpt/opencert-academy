@@ -1,0 +1,46 @@
+id: az700-q-0049
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A subnet uses a Microsoft.Storage service endpoint. Its application must reach two approved storage accounts
+  while blocking other accounts.
+question: Which control should restrict the subnet to those named accounts?
+options:
+- id: a
+  text: Add a private endpoint for each account and keep all traffic pointed at the public hostname.
+- id: b
+  text: Disable the Storage firewall so the service endpoint can route traffic.
+- id: c
+  text: Add an NSG rule that allows the regional Storage service tag.
+- id: d
+  text: Associate a service endpoint policy that lists the approved Storage resource IDs.
+answer:
+- d
+explanation:
+  correct: A service endpoint policy can restrict subnet egress to specified Azure Storage resources. A service
+    endpoint alone does not express an account allowlist.
+  wrong:
+    a: Private endpoints provide private addressing, but this choice does not create the requested service endpoint
+      policy allowlist.
+    b: Disabling the firewall removes a destination control instead of narrowing access.
+    c: A regional service tag identifies a broad service address range rather than the two named accounts.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoint-policies-overview
+  title: Virtual network service endpoint policies for Azure Storage (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Endpoint policies allow you to specify the Azure Storage accounts
+  - restricts access to all the other storage accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

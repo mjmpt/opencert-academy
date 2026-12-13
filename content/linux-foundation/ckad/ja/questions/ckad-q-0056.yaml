@@ -1,0 +1,20 @@
+id: ckad-q-0056
+exam: ckad
+lang: ja
+scenario: 運用担当者は、Secret のデータ値が等号で終わっているのを見て、暗号化されていると考えています。
+question: base64 のように見える Secret 値から、その保護について何が分かりますか？
+options:
+- id: a
+  text: Kubernetes ではデコードできないため、値は base64 によって保護されている
+- id: b
+  text: RBAC による保護が必要なのは、ボリュームとしてマウントされた Secret 値だけである
+- id: c
+  text: base64 はエンコード方式である。必要に応じて読み取りアクセスを保護し、保存時の暗号化を設定する
+- id: d
+  text: Secret の種類によって、すべての値が一意のキーで自動的に暗号化される
+explanation:
+  correct: Secret データは base64 形式で表されますが、元に戻すことができます。RBAC とクラスターの暗号化設定が引き続き重要です。
+  wrong:
+    a: base64 は簡単にデコードでき、機密性を保護するものではありません。
+    b: Pod での利用方法にかかわらず、API の読み取り権限があれば Secret データを参照できます。
+    d: Secret の種類自体は、保存された値を暗号化しません。

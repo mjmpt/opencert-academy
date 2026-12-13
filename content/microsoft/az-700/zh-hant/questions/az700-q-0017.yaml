@@ -1,0 +1,20 @@
+id: az700-q-0017
+exam: az-700
+lang: zh-hant
+scenario: 網路工程師要建立 Azure S2S VPN 連線至分公司。分公司的公用端點為 203.0.113.40，可連線的 LAN 為 10.44.0.0/16。Azure VNet 使用 10.70.0.0/16。
+question: 應使用哪個 Azure 資源來描述分公司的端點和 LAN 前綴？
+options:
+- id: a
+  text: 與分公司子網路相關聯的路由表
+- id: b
+  text: 為每部分公司路由器建立 Azure VPN 用戶端設定檔
+- id: c
+  text: 包含公用端點和遠端前綴的區域網路閘道
+- id: d
+  text: 將遠端網路設為服務標籤的網路安全性群組
+explanation:
+  correct: 區域網路閘道會在 Azure 設定中代表遠端 VPN 裝置，並記錄其公用位址和可連線的前綴。
+  wrong:
+    a: 路由表會控制 Azure 子網路路由，不代表遠端 VPN 對等裝置。
+    b: P2S 用戶端設定檔供個別用戶端使用，不會定義 S2S 遠端站台。
+    d: NSG 會篩選流量，無法定義遠端 VPN 端點或路由前綴。

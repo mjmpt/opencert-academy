@@ -1,0 +1,16 @@
+id: pmp-q-0192
+exam: pmp
+lang: pl
+scenario: "Ryzyko niewypłacalności dostawcy zmaterializowało się w postaci pominiętych dostaw. Zespół nadal zarządza nim w rejestrze ryzyk, stosując działania opisane jako reakcje na przyszłe zdarzenia."
+question: "Na czym polega błąd?"
+options:
+- { id: a, text: "Nie ma błędu. Rejestry mogą zawierać problemy" }
+- { id: b, text: "Zmaterializowane ryzyko jest teraz problemem wymagającym niezwłocznego wspólnego rozwiązania, a rejestr służy do śledzenia pozostałego narażenia" }
+- { id: c, text: "Problemy dotyczą wyłącznie działalności operacyjnej" }
+- { id: d, text: "Problemów z dostawcami nie można eskalować" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest rozpoznanie, że ryzyko stało się problemem. Rozwiązanie problemu dotyczy bieżącego wpływu, a zarządzanie ryzykiem nadal obejmuje pozostałe narażenie."
+  wrong:
+    a: "Miejsce zapisu nie zmienia wymaganego sposobu zarządzania sytuacją."
+    c: "Problemy projektowe są istotną częścią zarządzania środowiskiem biznesowym."
+    d: "Ścieżki eskalacji istnieją właśnie po to, by reagować na problemy z dostawcami."

@@ -1,0 +1,49 @@
+id: az700-q-0037
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Eine Einzelhandelswebsite verwendet einen Hostnamen für ihren Webshop und
+  einen separaten Backendpool für Anfragen unter `/orders/`. Beide Dienste nutzen
+  dasselbe Application Gateway-Frontend.
+question: Welche Routingkonfiguration erfüllt die Anforderung?
+options:
+- id: a
+  text: Eine pfadbasierte Regel mit passender Pfadzuordnung und Backendpools
+- id: b
+  text: Eine einfache Regel, die einen Pool anhand der Abfragezeichenfolge auswählt
+- id: c
+  text: Ein gewichtetes Traffic-Manager-Profil für die beiden URL-Pfade
+- id: d
+  text: Eine eingehende NAT-Regel für das Orders-Backend
+answer:
+- a
+explanation:
+  correct: Eine pfadbasierte Application Gateway-Regel kann URL-Pfade über den Listener
+    an unterschiedliche Backendpools weiterleiten.
+  wrong:
+    b: Eine einfache Regel leitet Listeneranfragen nach einem einzigen Backendverhalten
+      weiter. Application Gateway-Pfadzuordnungen gleichen Pfade ab, keine Abfragezeichenfolgen.
+    c: Traffic Manager gibt DNS-Endpunktantworten zurück und kann keinen Backendpool
+      anhand eines HTTP-URL-Pfads auswählen.
+    d: Eingehendes NAT ordnet einen Frontendport einer bestimmten Instanz zu. Es leitet
+      keine HTTP-Pfade über mehrere Pools.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+  title: How an application gateway works (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - route requests to different backend pools based on the URL path
+  - request routing rule that's associated with the listener
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

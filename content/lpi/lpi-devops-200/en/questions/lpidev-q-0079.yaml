@@ -1,0 +1,45 @@
+id: lpidev-q-0079
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Loki deployment creates a separate stream for nearly every request because the collector labels records
+  with request identifiers. Search performance has degraded as traffic grows.
+question: What change best addresses the stream-cardinality problem while preserving the identifiers for investigation?
+options:
+- id: a
+  text: Remove the request identifier from each event before sending it.
+- id: b
+  text: Add the request identifier to every query selector.
+- id: c
+  text: Move the identifier to structured metadata or the log record, and keep bounded source labels.
+- id: d
+  text: Increase the retention period so Loki reuses older streams.
+answer:
+- c
+explanation:
+  correct: Loki recommends low-cardinality labels and structured metadata for frequently searched high-cardinality
+    values.
+  wrong:
+    a: Removing the identifier loses useful investigation context when it can be retained safely outside labels.
+    b: Querying on a high-cardinality label does not correct the excessive number of streams created at ingestion.
+    d: Retention controls data lifetime and does not make an unbounded label low-cardinality.
+sources:
+- url: https://grafana.com/docs/loki/latest/get-started/labels/
+  title: Understand labels (Grafana Loki)
+  checked: '2026-12-13'
+  expect:
+  - low-cardinality values
+  - structured metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

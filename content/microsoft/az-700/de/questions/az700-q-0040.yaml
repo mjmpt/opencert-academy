@@ -1,0 +1,45 @@
+id: az700-q-0040
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein älterer Client fordert `/old/catalog?region=eu` an. Das Backend erwartet `/catalog?region=eu`, während
+  der Browser weiterhin die ursprüngliche Adresse anzeigen soll.
+question: Welche Application Gateway-Aktion erfüllt diese Anforderung?
+options:
+- id: a
+  text: Den Client zur neuen URL umleiten und die aktuelle Anfrage beenden
+- id: b
+  text: Eine URL-Umschreibung anwenden, die den Pfad ändert und die Abfragezeichenfolge beibehält
+- id: c
+  text: Das Listenerzertifikat in das Backendzertifikat ändern
+- id: d
+  text: Den neuen Pfad als DNS-Alias für das Backend hinzufügen
+answer:
+- b
+explanation:
+  correct: Eine URL-Umschreibung ändert die über das Gateway weitergeleitete Anfrage, während die für den Client
+    sichtbare URL erhalten bleibt. Die Abfragezeichenfolge kann beibehalten werden.
+  wrong:
+    a: Eine Umleitung fordert den Client zu einer neuen Anfrage auf und ändert das für den Client sichtbare Navigationsziel.
+    c: Die Auswahl des Zertifikats schützt TLS und ändert nicht den Inhalt der Anfrage-URL.
+    d: DNS-Aliase lösen Namen zu Endpunkten auf und verändern keine HTTP-URL-Pfade.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

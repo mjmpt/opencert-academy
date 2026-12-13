@@ -1,0 +1,26 @@
+id: awsscs-q-0025
+exam: aws-security-specialty
+lang: es
+scenario: Un rol de IAM compartido tiene sesiones activas para una canalización de publicación y un analista. GuardDuty
+  confirma que una sesión se está usando para realizar llamadas de API no autorizadas, y el propietario de la canalización
+  puede pausar las publicaciones.
+question: ¿Qué decisión de contención limita mejor el riesgo de las credenciales y tiene en cuenta el rol compartido?
+options:
+- id: a
+  text: Elimine permanentemente la política de confianza del rol sin comprobar las cargas de trabajo dependientes.
+- id: b
+  text: Cambie el nombre del rol y deje intactas todas las sesiones emitidas.
+- id: c
+  text: Revoque las sesiones activas del rol, coordine la pausa de la canalización y verifique que se deniegue la
+    sesión.
+- id: d
+  text: Espere a que todas las sesiones caduquen de forma natural antes de investigar las llamadas de API.
+explanation:
+  correct: La revocación deniega las sesiones actuales emitidas antes de la hora seleccionada, por lo que coordinar
+    el impacto conocido en la canalización permite controlar operativamente la respuesta específica.
+  wrong:
+    a: Eliminar la confianza permanentemente puede interrumpir el acceso legítimo futuro y no sustituye la comprobación
+      del comportamiento de la sesión actual.
+    b: Cambiar el nombre no invalida las credenciales temporales ya emitidas para el rol.
+    d: Esperar deja utilizable una sesión no autorizada confirmada mientras el equipo retrasa la contención y la
+      determinación del alcance.

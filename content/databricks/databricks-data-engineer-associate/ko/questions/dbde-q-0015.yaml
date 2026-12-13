@@ -1,0 +1,20 @@
+id: dbde-q-0015
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 제공된 스키마가 구성되어 있으며 작성자는 기본적으로 addNewColumns 동작이 적용될 것으로 예상합니다.
+question: 검토자가 수정해야 할 내용은 무엇입니까?
+options:
+- id: a
+  text: 제공된 스키마는 기존 유형을 항상 자동으로 확장합니다.
+- id: b
+  text: 스키마 진화는 체크포인트 위치만으로 제어됩니다.
+- id: c
+  text: 제공된 스키마의 기본값은 none이며, 제공된 스키마에서는 addNewColumns를 사용할 수 없습니다.
+- id: d
+  text: 스키마를 지정하면 Auto Loader가 JSON을 처리할 수 없습니다.
+explanation:
+  correct: 스키마를 제공하면 기본 진화 모드는 none입니다. 제공된 스키마에서는 addNewColumns를 사용할 수 없지만 스키마 힌트로 추론을 안내할 수 있습니다.
+  wrong:
+    a: addNewColumns를 사용해도 기존 유형은 자동으로 확장되지 않습니다.
+    b: 체크포인트 상태는 진행 상황을 추적하며 스키마 진화는 별도로 구성합니다.
+    d: JSON은 지원됩니다. 스키마를 제공해도 해당 형식을 사용할 수 있습니다.

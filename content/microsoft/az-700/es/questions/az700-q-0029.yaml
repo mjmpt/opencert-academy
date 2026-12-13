@@ -1,0 +1,22 @@
+id: az700-q-0029
+exam: az-700
+lang: es
+scenario: Un minorista necesita conectividad VPN para sucursales, tránsito de redes virtuales y directivas avanzadas
+  de enrutamiento del concentrador entre regiones de Azure.
+question: ¿Qué SKU de Virtual WAN debería seleccionar el arquitecto?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard admite las capacidades más amplias de Virtual WAN que se usan en diseños de tránsito de producción,
+    incluida la conectividad de redes virtuales y el enrutamiento avanzado del concentrador.
+  wrong:
+    b: Basic está pensado para una arquitectura VPN de sitio a sitio limitada.
+    c: Local es un nivel de ExpressRoute, no una SKU de Virtual WAN.
+    d: Premium es un nivel de ExpressRoute, no una SKU de Virtual WAN.

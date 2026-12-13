@@ -1,0 +1,45 @@
+id: lpidev-q-0067
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment API does not call the Kubernetes API, but its Pod receives a mounted ServiceAccount token. The
+  security team wants to reduce credential exposure without changing the application.
+question: Which Pod setting directly prevents automatic mounting of its ServiceAccount token?
+options:
+- id: a
+  text: Bind the default ServiceAccount to cluster-admin.
+- id: b
+  text: Set automountServiceAccountToken to false.
+- id: c
+  text: Set the container runAsUser value to zero.
+- id: d
+  text: Add an ingress-only NetworkPolicy.
+answer:
+- b
+explanation:
+  correct: Setting automountServiceAccountToken to false prevents automatic token mounting when the workload does
+    not need Kubernetes API access.
+  wrong:
+    a: A cluster-admin binding grants extensive API permissions and increases risk rather than reducing credential
+      exposure.
+    c: A Linux process user setting does not control whether a Kubernetes API token is mounted.
+    d: NetworkPolicy filters selected network connections and does not control token projection into a Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Avoid the default auto-mounting of service account tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

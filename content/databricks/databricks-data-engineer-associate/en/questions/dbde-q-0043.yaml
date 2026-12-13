@@ -1,0 +1,43 @@
+id: dbde-q-0043
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pipeline author creates an intermediate cleaned expression used only by later datasets inside that same
+  pipeline. It does not need stored results.
+question: Which dataset type best fits this intermediate step?
+options:
+- id: a
+  text: Materialized view
+- id: b
+  text: Temporary view
+- id: c
+  text: Streaming table
+- id: d
+  text: Directly managed table
+answer:
+- b
+explanation:
+  correct: A view is evaluated on demand and is suitable for pipeline-local intermediate logic.
+  wrong:
+    a: A materialized view stores results and adds refresh work when persistence is unnecessary.
+    c: A streaming table is a persisted streaming target, not a transient intermediate expression.
+    d: A directly managed table persists data and requires a write lifecycle.
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/concepts
+  title: Lakeflow pipeline concepts
+  checked: '2026-12-13'
+  expect:
+  - A materialized view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

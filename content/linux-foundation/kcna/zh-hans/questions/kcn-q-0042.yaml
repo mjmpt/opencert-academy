@@ -1,0 +1,20 @@
+id: kcn-q-0042
+exam: kcna
+lang: zh-hans
+scenario: 多个命名空间中的若干无关工作负载都报告故障，且大多数受影响的 Pod 都被分配到同一个节点。该节点报告 MemoryPressure。下一步采取什么行动最合适？
+question: 操作员应如何对该事件分类并展开调查？
+options:
+- id: a
+  text: 将节点状况和事件与受影响的 Pod 关联起来，然后遵循集群节点的补救流程
+- id: b
+  text: 立即更改每个受影响 Service 的 selector，将该节点排除
+- id: c
+  text: 在整个集群中禁用 NetworkPolicy，以排除策略因素
+- id: d
+  text: 由于涉及多个命名空间，重启控制平面
+explanation:
+  correct: 按节点关联的故障加上节点压力状况，足以支持开展节点范围的调查。应遵循集群流程并保留证据。
+  wrong:
+    b: Service selector 根据标签选择对象，并不直接反映节点健康状况；全面修改它们不属于诊断。
+    c: 全面禁用策略并不安全，而且现有证据指向节点范围的问题。
+    d: 涉及多个命名空间本身不能证明控制平面故障，重启也没有证据依据。

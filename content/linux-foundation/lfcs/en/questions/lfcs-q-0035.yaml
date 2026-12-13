@@ -1,0 +1,47 @@
+id: lfcs-q-0035
+exam: lfcs
+objective_ids:
+- lfcs-networking-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A configuration change disables password authentication on a Linux server. The administrator wants to
+  confirm syntax before reloading the SSH daemon while keeping the current session open.
+question: Which command checks the daemon configuration for syntax errors without applying a reload?
+options:
+- id: a
+  text: ssh -G server-alias
+- id: b
+  text: sudo sshd -t
+- id: c
+  text: ssh-keygen -R server.example.net
+- id: d
+  text: sudo systemctl restart sshd
+answer:
+- b
+explanation:
+  correct: '`sshd -t` tests the daemon configuration and host keys for validity without starting a new service instance
+    or reloading the running daemon.'
+  wrong:
+    a: '`ssh -G` prints the client''s evaluated configuration for a destination. It does not parse the server daemon
+      configuration.'
+    c: This removes a host entry from the client's known-hosts data. It weakens identity history and does not check
+      daemon syntax.
+    d: Restarting applies service changes and may terminate access. It is not a syntax-only validation step.
+sources:
+- url: https://man.openbsd.org/sshd
+  title: sshd(8), OpenBSD manual pages
+  checked: '2026-12-13'
+  expect:
+  - sshd (OpenSSH Daemon) is the daemon program for
+  - Test mode. Only check the validity of the configuration file and sanity of the keys.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

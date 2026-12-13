@@ -1,0 +1,27 @@
+id: awsscs-q-0020
+exam: aws-security-specialty
+lang: es
+scenario: Un ejercicio de mesa revela un contacto de guardia desactualizado y la falta de acceso al archivo para
+  una cuenta aprovisionada recientemente.
+question: ¿Qué debería hacer el responsable del ejercicio?
+options:
+- id: a
+  text: Registrar ambos problemas como riesgos aceptados porque no se produjo ningún incidente de producción.
+- id: b
+  text: Ampliar el rol central para que tenga permisos de administrador en todas las cuentas y así evitar futuras
+    brechas de acceso.
+- id: c
+  text: Asignar responsables y fechas límite, corregir el contacto y la configuración de acceso de la cuenta y,
+    luego, volver a probar la vía de respuesta.
+- id: d
+  text: Reescribir la escala de gravedad de incidentes para que la página no atendida deje de considerarse un fallo.
+explanation:
+  correct: Las actividades posteriores a los incidentes y los ejercicios deberían impulsar mejoras con responsables
+    asignados. Una nueva prueba confirma que la corrección funciona.
+  wrong:
+    a: El propósito de un ejercicio es revelar brechas de preparación antes de que ocurra un incidente real. Dejarlas
+      sin resolver mantiene fallos conocidos.
+    b: El acceso amplio de administrador no es proporcional a datos de contacto desactualizados ni a una brecha
+      específica de permisos del archivo.
+    d: Cambiar las definiciones de gravedad no corrige el enrutamiento ni el acceso a las pruebas, y ocultaría el
+      defecto.

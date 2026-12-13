@@ -1,0 +1,23 @@
+id: az700-q-0060
+exam: az-700
+lang: fr
+scenario: Une règle gérée bloque une requête de recherche légitime parce qu’un paramètre de requête utilise un format
+  ancien documenté.
+question: Quelle approche de réglage est la plus sûre ?
+options:
+- id: a
+  text: Consulter les journaux pour identifier la règle et le champ exacts, puis créer l’exclusion la plus ciblée
+    qui soit justifiée
+- id: b
+  text: Désactiver l’ensemble de règles gérées et s’appuyer uniquement sur les NSG
+- id: c
+  text: Exclure la chaîne de requête entière de toutes les règles gérées
+- id: d
+  text: Conserver indéfiniment le mode Détection afin que les requêtes ne soient jamais bloquées
+explanation:
+  correct: Utilisez les journaux WAF pour confirmer le faux positif, puis excluez de manière ciblée uniquement le
+    champ nécessaire pour la règle concernée.
+  wrong:
+    b: Les NSG filtrent les flux réseau et ne remplacent pas l’inspection WAF au niveau applicatif.
+    c: Une exclusion trop large supprime l’inspection de données de requête sans rapport avec le problème.
+    d: Le mode Détection observe le trafic, mais n’offre pas de protection par blocage.

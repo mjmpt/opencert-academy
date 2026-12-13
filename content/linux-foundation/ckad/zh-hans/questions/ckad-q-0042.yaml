@@ -1,0 +1,20 @@
+id: ckad-q-0042
+exam: ckad
+lang: zh-hans
+scenario: 运维人员准备在 `media` 命名空间中应用自定义资源。
+question: 什么决定该命名空间对该资源是否有效？
+options:
+- id: a
+  text: kubectl 当前配置使用的命名空间。
+- id: b
+  text: 控制器 Deployment 的名称。
+- id: c
+  text: 仅 API 组名称。
+- id: d
+  text: 其 CustomResourceDefinition 声明的作用域。
+explanation:
+  correct: CRD 声明自定义类型是 Namespaced 作用域还是 Cluster 作用域。当前上下文和 API 组不会决定作用域，控制器名称也与对象作用域无关。
+  wrong:
+    a: 当前命名空间会影响省略 namespace 时对象的创建位置，但不会改变 CRD 声明的作用域。
+    b: 控制器 Deployment 的名称不会决定 CRD 声明的自定义资源作用域。
+    c: API 组用于标识一组资源类型，但不能说明某类型是命名空间级还是集群级。

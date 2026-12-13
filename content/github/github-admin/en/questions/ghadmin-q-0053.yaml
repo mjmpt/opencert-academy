@@ -1,0 +1,44 @@
+id: ghadmin-q-0053
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance analyst reruns last month's security overview report and sees a different historical total
+  after repositories were archived.
+question: Which source should the analyst use for a consistent compliance audit trail?
+options:
+- id: a
+  text: A repository contributor graph for the same month.
+- id: b
+  text: A new screenshot of the current security overview only.
+- id: c
+  text: A dated enterprise audit log covering the relevant events.
+- id: d
+  text: A CSV export without its filters or extraction date.
+answer:
+- c
+explanation:
+  correct: Security overview metrics can change for a historical period as repository or alert data changes; the
+    documentation directs users to the audit log for consistent compliance reporting.
+  wrong:
+    a: Contributor activity does not record audited security events.
+    b: A current screenshot does not establish a stable historical record.
+    d: Without date and scope, an export is difficult to interpret or reproduce.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+  title: Security overview
+  checked: '2026-12-13'
+  expect:
+  - use the audit log instead
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

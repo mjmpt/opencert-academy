@@ -1,0 +1,45 @@
+id: psmi-q-0079
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An executive asks the team to prioritize a feature because a competitor launched something similar.
+question: What is the best Product Owner action?
+options:
+- id: a
+  text: Ask Developers to decide product strategy during implementation.
+- id: b
+  text: Add it immediately to the top of the backlog.
+- id: c
+  text: Reject it because stakeholders cannot influence the backlog.
+- id: d
+  text: Consider the request against the Product Goal, user evidence, risks, and alternatives, then explain the
+    ordering.
+answer:
+- d
+explanation:
+  correct: The Product Owner orders the backlog to maximize value, weighing the request against the Product Goal,
+    evidence, risks, and alternatives, then making the ordering clear.
+  wrong:
+    a: Developers decide how to build selected work, while product strategy and backlog ordering belong to the Product
+      Owner.
+    b: A competitor’s launch alone does not establish that this feature is the highest-value next item.
+    c: Stakeholder requests can inform backlog decisions; rejecting input categorically discards useful evidence.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

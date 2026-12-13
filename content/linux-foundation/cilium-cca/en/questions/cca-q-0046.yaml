@@ -1,0 +1,42 @@
+id: cca-q-0046
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release manager wants repeatable Helm installs from the Cilium OCI chart.
+question: Which practice best supports reproducibility?
+options:
+- id: a
+  text: Install the newest chart on every run without recording it
+- id: b
+  text: Use a container image tag in place of the chart version
+- id: c
+  text: Run helm search against the OCI registry to resolve a version
+- id: d
+  text: Pin the approved chart version and record the selected values
+answer:
+- d
+explanation:
+  correct: Pinning the approved chart version and recording values makes the chart and configuration repeatable.
+  wrong:
+    a: An unpinned newest chart can change between runs, making installs less repeatable.
+    b: An image tag identifies a container image, not the Helm chart version to install.
+    c: Helm search does not resolve versions from an OCI registry in the documented workflow.
+sources:
+- url: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - helm install
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,24 @@
+id: pcet-q-0022
+exam: python-pcet
+lang: es
+scenario: Una sucursal informa que la importación nocturna de membresías envió un aviso de renovación a un miembro
+  suspendido. El requisito establece que solo los miembros activos pueden recibir avisos, pero actualmente ninguna
+  prueba cubre el estado de suspensión.
+question: ¿Qué debería hacer primero el analista de pruebas para convertir este informe en una condición de prueba?
+options:
+- id: a
+  text: Marcar el incidente como resuelto porque el proceso de importación se completó correctamente.
+- id: b
+  text: Definir la condición del miembro suspendido y el resultado observable esperado.
+- id: c
+  text: Añadir una comprobación para que cada registro de entrada genere un aviso.
+- id: d
+  text: Reescribir el ejecutor de pruebas antes de decidir qué comportamiento se requiere.
+explanation:
+  correct: Una condición de prueba especifica el comportamiento que se examinará. En este caso, el analista debería
+    dejar explícitos el estado de suspensión y la supresión esperada antes de diseñar un caso.
+  wrong:
+    a: La finalización correcta del proceso no demuestra que se haya cumplido la regla de negocio; el aviso informado
+      es evidencia de una discrepancia de comportamiento.
+    c: Enviar un aviso por cada registro contradice la restricción indicada y mantendría el defecto.
+    d: El ejecutor ejecuta comprobaciones, pero no determina el requisito ni el resultado esperado.

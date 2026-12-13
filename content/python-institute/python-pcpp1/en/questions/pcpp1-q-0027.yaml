@@ -1,0 +1,46 @@
+id: pcpp1-q-0027
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service catches a ValueError and creates a domain exception with 'raise ImportFailure(...) from exc'.
+  A diagnostic hook inside that handler needs the explicit original exception object for a type-specific metric.
+question: Which attribute on the new exception refers to the explicitly supplied original exception?
+options:
+- id: a
+  text: __cause__
+- id: b
+  text: __traceback__
+- id: c
+  text: __context__
+- id: d
+  text: args
+answer:
+- a
+explanation:
+  correct: The from clause assigns the supplied original exception to __cause__, which represents the explicit cause
+    of the translated failure.
+  wrong:
+    b: __traceback__ refers to traceback frames for the exception itself, not the linked original exception.
+    c: __context__ represents the exception being handled when another exception is raised. Explicit chaining uses
+      __cause__ for the stated cause.
+    d: args contains constructor arguments for this exception and does not represent its chained cause.
+sources:
+- url: https://docs.python.org/3/library/exceptions.html
+  title: Built-in Exceptions, Python Library Reference
+  checked: '2026-12-13'
+  expect:
+  - __cause__
+  - __context__
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

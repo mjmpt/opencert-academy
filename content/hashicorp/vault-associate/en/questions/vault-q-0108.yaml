@@ -1,0 +1,45 @@
+id: vault-q-0108
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8c
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/init
+  title: vault operator init | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - The operator init command initializes a Vault server
+  - Number of key shares to split the generated master key into
+  - Number of key shares required to reconstruct the root key
+origin: ai-draft
+lang: en
+scenario: A change record contains a terminal transcript from a Vault initialization. The transcript includes every
+  returned key share and a root token. The security reviewer asks how to reduce the exposure.
+question: Which response best addresses the handling failure?
+options:
+- id: a
+  text: Remove the values from ordinary records and follow the approved protected key-custody process.
+- id: b
+  text: Rotate the Vault listener certificate and retain the transcript for audit.
+- id: c
+  text: Increase the share threshold without changing where the transcript is stored.
+- id: d
+  text: Keep the transcript but restrict the ticket to the on-call group.
+answer:
+- a
+explanation:
+  correct: Key shares and root tokens are sensitive values. They should not be stored in ordinary tickets or transcripts.
+  wrong:
+    b: A listener certificate does not remediate exposed key values.
+    c: Changing threshold does not make exposed values safe.
+    d: A restricted ticket remains an unsuitable repository for key material and may have broad retention.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

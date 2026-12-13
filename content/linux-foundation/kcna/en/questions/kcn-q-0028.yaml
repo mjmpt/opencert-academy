@@ -1,0 +1,44 @@
+id: kcn-q-0028
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A policy selects Pods labelled `app: api` and declares `policyTypes: [Ingress]` with an empty ingress
+  rule list. No other policy selects those Pods.'
+question: What is the expected NetworkPolicy effect on ingress?
+options:
+- id: a
+  text: Ingress remains unrestricted because the rule list is empty
+- id: b
+  text: Only same-namespace traffic is allowed by default
+- id: c
+  text: The selected Pods are ingress-isolated and no ingress flow is allowed by this policy
+- id: d
+  text: Egress is isolated while ingress remains open
+answer:
+- c
+explanation:
+  correct: Selecting Pods for ingress isolation with no allowing ingress rule permits no ingress through this policy.
+  wrong:
+    a: An empty rule list does not mean allow all.
+    b: There is no same-namespace default allowance in this policy model.
+    d: The policyTypes field specifies Ingress, not Egress.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Kubernetes networking documentation
+  checked: '2026-12-12'
+  expect:
+  - non-isolated for ingress
+  - all inbound connections are allowed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

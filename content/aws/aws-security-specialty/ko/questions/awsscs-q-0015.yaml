@@ -1,0 +1,21 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+lang: ko
+scenario: 새로 호출된 Lambda 함수에 예상 가시성 시간 이후에도 로그 그룹이 없습니다. 실행 역할에는 `logs:CreateLogGroup` 및 `logs:CreateLogStream` 권한이
+  있지만 `logs:PutLogEvents` 권한은 없습니다.
+question: 가능성이 가장 높은 최소 범위의 수정은 무엇입니까?
+options:
+- id: a
+  text: 함수 실행 역할에 `cloudtrail:PutEventSelectors`를 부여합니다.
+- id: b
+  text: CloudWatch 경보의 누락 데이터 설정을 위반 데이터로 처리하도록 변경합니다.
+- id: c
+  text: Lambda가 로그 스트림을 생성할 수 있도록 `sns:Publish`을 추가합니다.
+- id: d
+  text: 함수에 구성된 로그 리소스에 대해 `logs:PutLogEvents`를 허용합니다.
+explanation:
+  correct: Lambda가 로그 이벤트를 업로드하려면 `logs:PutLogEvents`이 필요합니다. 다른 생성 작업은 이미 있으므로 적절한 범위에 누락된 쓰기 작업을 추가합니다.
+  wrong:
+    a: CloudTrail 이벤트 선택기는 Lambda 로그 전송 권한을 부여하지 않습니다.
+    b: 경보 처리 설정은 평가 동작을 변경할 뿐, 누락된 생산자 로그 이벤트를 생성할 수 없습니다.
+    c: SNS 게시 권한은 Lambda가 CloudWatch Logs에 쓰는 데 사용하는 권한이 아닙니다.

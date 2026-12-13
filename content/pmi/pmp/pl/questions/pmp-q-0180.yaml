@@ -1,0 +1,16 @@
+id: pmp-q-0180
+exam: pmp
+lang: pl
+scenario: "Oczekują trzy zmiany. Interesariusze wciąż pytają o status swoich wniosków, w tym jednego zatwierdzonego dwa tygodnie temu, po którym nie widać żadnego efektu."
+question: "Który element wspomagający pozwala wyjaśnić tę sytuację?"
+options:
+- { id: a, text: "Informować o statusie proponowanych zmian i wdrażać zatwierdzone zmiany z możliwością prześledzenia ich skutków" }
+- { id: b, text: "Zatwierdzać mniej zmian" }
+- { id: c, text: "Ukrywać oczekujące zmiany do czasu ich wdrożenia" }
+- { id: d, text: "Pozwolić każdemu wnioskodawcy samodzielnie śledzić własną zmianę" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest informowanie o statusie zmian oraz zapewnienie możliwości śledzenia wdrożonych zmian. Brak widocznych skutków zatwierdzenia podważa zaufanie do kontroli."
+  wrong:
+    b: "Mniejsza liczba zatwierdzeń nie wyjaśnia statusu oczekujących zmian."
+    c: "Ukrywanie oczekujących zmian podtrzymuje niejasność."
+    d: "Samodzielne śledzenie przez wnioskodawców rozprasza jeden wspólny rejestr kontroli."

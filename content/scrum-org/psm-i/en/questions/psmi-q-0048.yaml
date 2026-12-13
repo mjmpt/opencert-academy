@@ -1,0 +1,49 @@
+id: psmi-q-0048
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data platform team discovers a failed integration test during its Sprint. The department head asks the
+  Scrum Master to assign the repair to the most experienced Developer.
+question: What is the best response?
+options:
+- id: a
+  text: Help the Developers inspect the Sprint Goal and choose how to adapt their plan.
+- id: b
+  text: Assign the repair to the specialist and require a status update each hour.
+- id: c
+  text: Ask the Product Owner to take over the technical work until the test passes.
+- id: d
+  text: Freeze the Sprint Backlog so the original forecast remains comparable.
+answer:
+- a
+explanation:
+  correct: Developers decide how to adapt their work while keeping the Sprint Goal in view; the Scrum Master can
+    facilitate that discussion.
+  wrong:
+    b: The Scrum Master does not assign Developers or impose hourly reporting.
+    c: The Product Owner orders the Product Backlog and does not take over technical work.
+    d: The Sprint Backlog is updated as the Developers learn and adapt their plan.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

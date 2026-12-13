@@ -1,0 +1,45 @@
+id: gcd-q-0003
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations team needs to chart metrics from five application projects in one Cloud Monitoring view.
+  Workload resources and metric sources should remain in their current projects.
+question: What should the administrator configure?
+options:
+- id: a
+  text: Move all application resources into the operations project before creating dashboards.
+- id: b
+  text: Configure a multi-project metrics scope with the operations project as the scoping project.
+- id: c
+  text: Export every time series to a new project and remove access to the source projects.
+- id: d
+  text: Create a Shared VPC host project and attach the operations project to every workload.
+answer:
+- b
+explanation:
+  correct: A multi-project metrics scope uses the operations project as its scoping project while retaining metric
+    sources in their existing projects.
+  wrong:
+    a: Moving resources changes workload placement and is unnecessary for viewing their metrics together.
+    c: Exporting time series is unnecessary; a metrics scope can query metrics from monitored projects directly.
+    d: Shared VPC is for network sharing, not aggregating Cloud Monitoring metrics.
+sources:
+- url: https://docs.cloud.google.com/monitoring/settings
+  title: Metrics scopes overview
+  checked: '2026-12-13'
+  expect:
+  - A metrics scope in Cloud Monitoring lets you define the Google Cloud projects whose metric data your project
+    can chart and monitor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

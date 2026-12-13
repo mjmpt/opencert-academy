@@ -1,0 +1,44 @@
+id: dbde-q-0066
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production deployment requires an explicit warehouse ID for a one-time controlled validation.
+  The target mapping already sets warehouse_id.
+question: Which command value takes precedence?
+options:
+- id: a
+  text: The top-level default in databricks.yml
+- id: b
+  text: The target variable mapping
+- id: c
+  text: The variable-overrides.json value
+- id: d
+  text: The --var value supplied to the bundle command
+answer:
+- d
+explanation:
+  correct: An explicit --var value on the bundle command takes precedence over environment values, override
+    files, target mappings, and defaults.
+  wrong:
+    a: The top-level default is the fallback when no higher-precedence value is provided.
+    b: A target mapping is lower precedence than an explicit --var supplied to the command.
+    c: A variable override file is lower precedence than the command-line --var value.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/variables
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - --var
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0019
+exam: aws-devops-pro
+lang: zh-hans
+scenario: EC2 部署组未指定部署配置。
+question: CodeDeploy 默认使用哪种预定义配置？
+options:
+- id: a
+  text: CodeDeployDefault.OneAtATime
+- id: b
+  text: CodeDeployDefault.HalfAtATime
+- id: c
+  text: CodeDeployDefault.AllAtOnce
+- id: d
+  text: 每次更新一个可用区的自定义配置。
+explanation:
+  correct: 对于 EC2/本地部署，如果未指定部署配置，CodeDeploy 会使用 OneAtATime。
+  wrong:
+    b: HalfAtATime 是另一种独立的预定义选项。
+    c: 必须选择 AllAtOnce，它并非文档所述的默认配置。
+    d: 当需要按可用区控制运行状况正常的主机行为时，必须创建自定义的可用区配置。

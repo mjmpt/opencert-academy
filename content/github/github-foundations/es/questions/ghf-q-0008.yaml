@@ -1,0 +1,21 @@
+id: ghf-q-0008
+exam: github-foundations
+lang: es
+scenario: Un desarrollador prepara dos archivos relacionados y los registra en un único cambio guardado antes de
+  compartir el trabajo.
+question: ¿Qué concepto describe esa captura registrada en el historial del repositorio?
+options:
+- id: a
+  text: Un remoto, que es el repositorio almacenado en GitHub en lugar de estar almacenado localmente.
+- id: b
+  text: Un clon, que es una única edición guardada sin historial previo.
+- id: c
+  text: Una rama, que es la vista de comparación de un cambio propuesto.
+- id: d
+  text: Un commit, que registra una captura de los cambios preparados del proyecto.
+explanation:
+  correct: Un commit registra una captura de los cambios preparados en el historial del proyecto.
+  wrong:
+    a: Un remoto es un repositorio almacenado en otro lugar, a menudo en GitHub. No es la captura en sí.
+    b: Un clon es una copia local de los datos y el historial de un repositorio, no una única edición.
+    c: Una rama es una línea de desarrollo. Un pull request proporciona una vista de comparación y revisión.

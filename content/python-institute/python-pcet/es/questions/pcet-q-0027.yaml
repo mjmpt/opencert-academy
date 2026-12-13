@@ -1,0 +1,23 @@
+id: pcet-q-0027
+exam: python-pcet
+lang: es
+scenario: Un informe de versión cubre un importador de archivos de pago. No se pudo ejecutar una prueba de servicio
+  externo porque el punto de conexión del entorno aislado no estaba disponible, mientras que todas las pruebas locales
+  del analizador finalizaron correctamente. El informe se usará para decidir si se continúa.
+question: ¿Cómo debe representar el informe la prueba de servicio externo no disponible?
+options:
+- id: a
+  text: Marcarla como bloqueada u omitida, explicar la limitación e indicar el riesgo restante.
+- id: b
+  text: Eliminarla del informe para que las comprobaciones completadas sean fáciles de leer.
+- id: c
+  text: Contarla como aprobada porque las pruebas locales del analizador tuvieron éxito.
+- id: d
+  text: Sustituir su resultado por el de la última ejecución correcta en producción.
+explanation:
+  correct: Informar del alcance bloqueado y su riesgo mantiene las pruebas de la versión precisas y útiles para
+    tomar una decisión.
+  wrong:
+    b: Omitir el alcance planificado puede inducir a error a quienes leen el informe sobre lo que evaluó el equipo.
+    c: Las comprobaciones del analizador no establecen el comportamiento de una integración externa no disponible.
+    d: Un resultado anterior en producción no demuestra que la prueba actual se haya ejecutado en esta compilación.

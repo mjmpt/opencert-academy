@@ -1,0 +1,23 @@
+id: ghactions-q-0012
+exam: github-actions
+lang: pt-br
+scenario: Uma etapa do executor Windows PowerShell lê uma variável declarada em `env` com `$RELEASE_TAG`, que está
+  vazio.
+question: Qual é a correção direta?
+options:
+- id: a
+  text: Use `${{ needs.build.outputs.RELEASE_TAG }}` em toda expressão do PowerShell.
+- id: b
+  text: Altere o valor para um segredo do repositório, pois todas as variáveis de ambiente ficam ocultas.
+- id: c
+  text: Acrescente a variável a `GITHUB_PATH`.
+- id: d
+  text: Leia a variável de ambiente do processo usando `$env:RELEASE_TAG`.
+explanation:
+  correct: O PowerShell acessa variáveis de ambiente do processo por meio de `$env:NAME`.
+  wrong:
+    a: Uma saída de tarefa só é apropriada se o produtor a exportar explicitamente, e a sintaxe de expressão não
+      é necessária para esta leitura no shell local.
+    b: Uma configuração comum não se torna secreta só por ser armazenada em `env`; segredos são usados para credenciais
+      sensíveis.
+    c: '`GITHUB_PATH` modifica os caminhos de busca de executáveis, não os valores de ambiente.'

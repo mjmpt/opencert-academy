@@ -1,0 +1,20 @@
+id: ckad-q-0006
+exam: ckad
+lang: zh-hans
+scenario: 某节点代理在一个节点池中缺失。DaemonSet 中就绪的 Pod 数少于期望数量。
+question: 应首先检查哪些证据？
+options:
+- id: a
+  text: 同一命名空间中的 CronJob 计划
+- id: b
+  text: 节点标签、污点、容忍度以及 Pod 调度事件
+- id: c
+  text: API Deployment 的副本数
+- id: d
+  text: 应用程序使用的 Service 类型
+explanation:
+  correct: DaemonSet 的放置取决于节点是否符合条件以及调度约束，因此应检查节点和事件。
+  wrong:
+    a: CronJob 计划与此无关。
+    c: Deployment 副本数不会控制 DaemonSet Pod。
+    d: Service 类型影响访问方式，不影响节点放置。

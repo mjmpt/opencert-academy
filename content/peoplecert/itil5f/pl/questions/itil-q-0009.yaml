@@ -1,0 +1,16 @@
+id: itil-q-0009
+exam: itil5f
+lang: pl
+scenario: "Dostawca usług obiektowych przyznaje klientowi dostęp do systemów rezerwacji, przekazuje wydrukowane przepustki w recepcji i prowadzi szkolenia dla personelu obiektu. Osoba dokonująca przeglądu ma sklasyfikować każdy element."
+question: "Która klasyfikacja jest poprawna?"
+options:
+  - { id: a, text: "Szkolenia z definicji nie należą do żadnej oferty usługowej" }
+  - { id: b, text: "Wydrukowane przepustki są samą usługą" }
+  - { id: c, text: "Wszystkie trzy elementy to wewnętrzne narzędzia bez znaczenia dla usługi" }
+  - { id: d, text: "Dostęp do zasobów, przekazywanie towarów i działania usługowe to trzy typy interakcji, które może łączyć oferta usługowa" }
+explanation:
+  correct: "Interakcje usługowe łączą działania usługowe, przekazywanie towarów i dostęp do zasobów. W tym scenariuszu występuje po jednym przykładzie każdego typu."
+  wrong:
+    a: "Szkolenie jest działaniem usługowym, jeśli należy do tego, co dostawca robi dla konsumenta."
+    b: "Przepustka jest towarem przekazywanym podczas interakcji. Usługa to umożliwiana wartość, a nie karta."
+    c: "Każdy z tych elementów uczestniczy w relacji usługowej. Żaden nie jest pozbawiony znaczenia."

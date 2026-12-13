@@ -1,0 +1,23 @@
+id: az700-q-0051
+exam: az-700
+lang: it
+scenario: Durante una revisione del progetto, si confrontano gli endpoint di servizio e Private Link per un’applicazione
+  che accede ad Azure Storage.
+question: Quale affermazione è corretta?
+options:
+- id: a
+  text: Un endpoint di servizio assegna all’account Storage un indirizzo IP privato dalla subnet.
+- id: b
+  text: Un endpoint di servizio non è utilizzabile se non è associato un criterio per endpoint di servizio.
+- id: c
+  text: Un endpoint di servizio Storage sostituisce l’autorizzazione dei dati basata sull’identità.
+- id: d
+  text: Un endpoint di servizio mantiene in uso il nome host dell’endpoint pubblico del servizio.
+explanation:
+  correct: Un endpoint di servizio fornisce l’identità della subnet, mentre l’applicazione continua a usare il nome
+    host dell’endpoint del servizio. I criteri per endpoint aggiungono un filtro per le risorse Storage.
+  wrong:
+    a: Un endpoint di servizio non crea nella subnet un indirizzo IP privato per il servizio.
+    b: I criteri per endpoint possono specificare le risorse Storage, ma questa affermazione non descrive il comportamento
+      selezionato dell’endpoint di servizio.
+    c: La raggiungibilità di rete e l’autorizzazione dei dati restano controlli distinti.

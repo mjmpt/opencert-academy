@@ -1,0 +1,120 @@
+exams:
+- id: lpi-web
+  vendor: Linux Professional Institute
+  name: Web Development Essentials
+  code: 030-100
+  version: 1.0 (objectives version 1.0.0)
+  target_for_content: true
+  version_notes: Current LPI exam overview lists version 1.0 and code 030-100. The official objectives page labels the outline
+    version 1.0.0.
+  exam_languages:
+  - en
+  - ja
+  language_notes: The current LPI overview explicitly lists English and Japanese for VUE test centers and OnVUE. Polish is
+    not listed in either delivery mode. Translated objective pages are not evidence of an exam language.
+  question_count: 40
+  question_types:
+  - to confirm
+  duration_minutes: 60
+  passing_score: to confirm (not stated on current official pages checked)
+  aliases:
+  - 030-100
+  - Web Development Essentials
+  practice:
+    questions: 50
+    minutes: 60
+    scale_min: 0
+    scale_max: 100
+    pass: 70
+    percent: true
+    estimated:
+    - questions
+    - pass
+    note: Practice count 50 and practice pass mark 70% are OpenCert Academy estimates, not LPI exam facts. Practice time matches
+      the official 60-minute duration.
+  price_usd: to confirm (LPI pricing page directs candidates to country-specific pricing; no fixed USD price established)
+  retirement: not stated on current official pages checked
+  level: fundamentals
+  checked: 2026-12-13
+  notes: No prerequisites. Certificate validity is lifetime. The current public outline weights each objective with an integer
+    value, not a percentage. Domain weights sum the published LPI objective weights within each topic. They are relative weights,
+    not percentages.
+  sources:
+  - https://www.lpi.org/our-certifications/web-development-essentials-overview/
+  - https://www.lpi.org/our-certifications/test-wde-objectives/
+  - https://learning.lpi.org/en/learning-materials/030-100/
+  domains:
+  - id: lpi-web-031
+    name: Software Development and Web Technologies
+    weight: '6'
+    objectives:
+    - id: lpi-web-031.1
+      name: Explain software development fundamentals, tools, testing, version control, and common programming languages
+      weight: 1
+    - id: lpi-web-031.2
+      name: Describe web application architecture, browsers, servers, APIs, databases, and common web technologies
+      weight: 2
+    - id: lpi-web-031.3
+      name: Explain HTTP methods, status codes, URLs, caching, cookies, TLS, sessions, and web delivery concerns
+      weight: 3
+  - id: lpi-web-032
+    name: HTML Document Markup
+    weight: '8'
+    objectives:
+    - id: lpi-web-032.1
+      name: Create a basic HTML document and explain its structure, syntax, metadata, and character encoding
+      weight: 2
+    - id: lpi-web-032.2
+      name: Structure content with semantic HTML and appropriate document hierarchy
+      weight: 2
+    - id: lpi-web-032.3
+      name: Link documents and anchors and embed images and other resources
+      weight: 2
+    - id: lpi-web-032.4
+      name: Build simple forms with common controls and attributes
+      weight: 2
+  - id: lpi-web-033
+    name: CSS Content Styling
+    weight: '8'
+    objectives:
+    - id: lpi-web-033.1
+      name: Explain CSS syntax, application methods, comments, and accessibility considerations
+      weight: 1
+    - id: lpi-web-033.2
+      name: Use CSS selectors and explain pseudo-classes, inheritance, order, and precedence
+      weight: 3
+    - id: lpi-web-033.3
+      name: Apply common CSS properties and units to style document content
+      weight: 2
+    - id: lpi-web-033.4
+      name: Explain the box model, document flow, positioning, and basic responsive layout concepts
+      weight: 2
+  - id: lpi-web-034
+    name: JavaScript Programming
+    weight: '10'
+    objectives:
+    - id: lpi-web-034.1
+      name: Run inline and external JavaScript and use basic syntax and the browser console
+      weight: 1
+    - id: lpi-web-034.2
+      name: Use JavaScript variables, values, data types, arrays, objects, and conversions
+      weight: 3
+    - id: lpi-web-034.3
+      name: Use conditions, loops, comparisons, and functions with parameters and return values
+      weight: 4
+    - id: lpi-web-034.4
+      name: Use the DOM, JavaScript, and events to change page content, attributes, and styling
+      weight: 2
+  - id: lpi-web-035
+    name: Node.js Server Programming
+    weight: '8'
+    objectives:
+    - id: lpi-web-035.1
+      name: Run Node.js applications and install packages with npm
+      weight: 1
+    - id: lpi-web-035.2
+      name: Create simple Express routes and render static and EJS content while processing form input
+      weight: 4
+    - id: lpi-web-035.3
+      name: Connect Node.js to SQLite and perform basic single-table SQL operations safely
+      weight: 3

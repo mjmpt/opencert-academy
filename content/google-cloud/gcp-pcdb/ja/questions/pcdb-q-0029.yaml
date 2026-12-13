@@ -1,0 +1,20 @@
+id: pcdb-q-0029
+exam: gcp-pcdb
+lang: ja
+scenario: Cloud RunサービスはAuth Proxyを使ってCloud SQLインスタンスに接続します。PostgreSQLでデータベースへのログイン試行が報告される前に、プロキシが認可エラーを記録します。
+question: サービスアカウントによるインスタンスへの接続について、プラットフォームチームはまずどのIAM権限を確認すべきですか？
+options:
+- id: a
+  text: serviceusage.services.enable。Service Usage Adminに含まれる
+- id: b
+  text: cloudsql.instances.login。Cloud SQL Instance Userロールに含まれる
+- id: c
+  text: アプリケーションのレポート用スキーマに対するPostgreSQLのSELECT権限
+- id: d
+  text: cloudsql.instances.connect。Cloud SQL Clientロールに含まれる
+explanation:
+  correct: エラーはCloud SQL接続の確立中に発生しています。Cloud SQL Clientにはcloudsql.instances.connectが含まれ、この接続経路を認可します。
+  wrong:
+    a: この権限はAPIを有効にします。問題で報告されているのは接続の認可エラーであり、API有効化のエラーではありません。
+    b: この権限はIAMデータベースログインを許可します。説明されたエラーは、PostgreSQLがデータベースへのログインを試みる前に発生しています。
+    c: SQL権限は認証と接続の後に確認されます。プロキシによるCloud SQL接続を認可することはできません。

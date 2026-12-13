@@ -1,0 +1,48 @@
+id: kcsa-q-0079
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance team deletes a suspicious Pod, but its Deployment creates a replacement
+  with the same unexpected command. The controller template still contains that command.
+question: What should the incident responder correct first to stop this recurrence?
+options:
+- id: a
+  text: Update or suspend the owning workload after preserving evidence and validating
+    the approved template.
+- id: b
+  text: Increase the Deployment replica count so the new Pod becomes stable.
+- id: c
+  text: Delete the node that hosted the original Pod and leave the template unchanged.
+- id: d
+  text: Remove the namespace labels so the Deployment loses its selector.
+answer:
+- a
+explanation:
+  correct: The Deployment controller reconciles Pods from its template. The unsafe
+    desired state must be corrected or suspended, with incident evidence preserved.
+  wrong:
+    b: More replicas reproduce the same command and expand the affected workload.
+    c: Removing a node does not change the Deployment template, so the controller
+      can create the same Pod elsewhere.
+    d: Changing labels can disrupt selection and service routing, but does not remediate
+      the unauthorized template.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  checked: '2026-12-13'
+  expect:
+  - desired state
+  - ReplicaSet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

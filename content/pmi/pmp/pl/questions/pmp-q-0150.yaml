@@ -1,0 +1,19 @@
+id: pmp-q-0150
+exam: pmp
+lang: pl
+scenario: Podczas przeglądu statusu trzeba uzgodnić sprzeczne informacje od zespołu realizującego, działu finansowego i dostawców.
+question: Które dwie praktyki najlepiej służą ocenie statusu? (Wybierz dwie.)
+options:
+- id: a
+  text: Raportować średnią ze sprzecznych deklaracji
+- id: b
+  text: Pozwolić każdemu źródłu osobno raportować do organu nadzorczego
+- id: c
+  text: Uzgodnić mierniki pochodzące z różnych źródeł i zbadać rozbieżności przed raportowaniem
+- id: d
+  text: Ocenić bieżące postępy względem celów bazowych na podstawie dowodów
+explanation:
+  correct: Uzgadnianie danych i oparta na dowodach ocena postępów stanowią dyscyplinę oceny. Uśrednianie sprzecznych danych i równoległe raporty ukrywają rozbieżności przed osobami podejmującymi decyzje.
+  wrong:
+    a: Uśrednienie prawdziwych i fałszywych danych daje błędny wynik, któremu towarzyszy fałszywa pewność.
+    b: Równoległe raporty zmuszają organ nadzorczy do rozstrzygania bez przeprowadzonej analizy.

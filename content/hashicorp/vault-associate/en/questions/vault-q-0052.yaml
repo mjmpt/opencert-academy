@@ -1,0 +1,45 @@
+id: vault-q-0052
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database secrets engine returns a username, password, lease ID, and lease duration. The application
+  must renew this issued credential.
+question: Which value identifies the lease to renew?
+options:
+- id: a
+  text: The database username.
+- id: b
+  text: The secret engine mount path.
+- id: c
+  text: The token display name.
+- id: d
+  text: The returned lease ID.
+answer:
+- d
+explanation:
+  correct: The lease ID identifies the specific leased issuance used by renewal and revocation operations.
+  wrong:
+    a: The username is part of the issued database credential, not the Vault lease lifecycle identifier.
+    b: The mount path identifies an engine location or role area, not this particular issuance.
+    c: A token display name describes an authentication token and does not identify a secret lease.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease ID
+  - renew the lease
+  - revoked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

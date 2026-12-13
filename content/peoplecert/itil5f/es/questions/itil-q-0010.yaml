@@ -1,0 +1,30 @@
+id: itil-q-0010
+exam: itil5f
+lang: es
+scenario: Un proveedor de software desagrega las funciones en módulos seleccionables.
+  Un comprador añade un módulo de soporte, pero no el de alojamiento; después culpa
+  al proveedor cuando falla el alojamiento.
+question: ¿Qué afirmación explica el problema de rendición de cuentas?
+options:
+- id: a
+  text: Por definición, las ofertas de servicios requieren un único proveedor
+- id: b
+  text: El comprador es el único responsable de los resultados cuando los módulos
+    se pueden seleccionar
+- id: c
+  text: Cuando las partes de una oferta se contratan por separado, la relación de
+    servicio se vuelve compleja y la rendición de cuentas por los resultados debe
+    regirse explícitamente entre los proveedores
+- id: d
+  text: La desagregación elimina toda responsabilidad de los proveedores
+explanation:
+  correct: Los componentes seleccionables distribuyen la prestación entre varias partes.
+    Por ello, la rendición de cuentas por los resultados requiere una gobernanza explícita
+    entre los proveedores implicados.
+  wrong:
+    a: Las ofertas pueden combinar recursos de varios proveedores. La gobernanza permite
+      que esto funcione.
+    b: El comprador es responsable de su parte de la relación, pero se mantienen las
+      responsabilidades de los proveedores respecto de sus propias partes.
+    d: Los módulos seleccionables aumentan la necesidad de una rendición de cuentas
+      clara. No la eliminan.

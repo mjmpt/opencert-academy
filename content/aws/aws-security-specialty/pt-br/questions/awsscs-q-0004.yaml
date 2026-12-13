@@ -1,0 +1,28 @@
+id: awsscs-q-0004
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um alarme do CloudWatch para um volume do EBS mostra INSUFFICIENT_DATA depois que o volume é desanexado
+  durante uma migração planejada. O proprietário do alarme espera que o volume publique métricas somente enquanto
+  estiver anexado e quer distinguir a inatividade normal de uma falha no caminho de telemetria.
+question: Qual é a alteração de design de monitoramento mais apropriada?
+options:
+- id: a
+  text: Defina o comportamento para dados ausentes de modo a refletir a inatividade esperada e monitore a integridade
+    da telemetria separadamente.
+- id: b
+  text: Desabilite o alarme porque um volume desanexado não pode produzir evidências de segurança.
+- id: c
+  text: Crie um alarme composto que execute diretamente uma ação de recuperação do EC2.
+- id: d
+  text: Trate cada ponto de dados ausente como um alarme e envie um alerta à equipe de segurança.
+explanation:
+  correct: O tratamento de dados ausentes deve refletir o padrão esperado de publicação do sinal. Um heartbeat independente
+    ou um alarme de integridade da telemetria pode identificar falhas de coleta sem tratar a inatividade esperada
+    como uma violação.
+  wrong:
+    b: Remover o alarme descarta uma cobertura útil quando o volume for anexado novamente e não resolve falhas no
+      caminho de telemetria.
+    c: Alarmes compostos combinam estados e não podem executar ações do EC2. Eles também não substituem a semântica
+      apropriada para dados ausentes.
+    d: Enviar um alerta para cada ponto ausente cria alarmes falsos no caso documentado em que um volume do EBS
+      disponível, mas desanexado, pode não emitir dados de métricas.

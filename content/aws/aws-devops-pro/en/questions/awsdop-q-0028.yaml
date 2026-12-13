@@ -1,0 +1,45 @@
+id: awsdop-q-0028
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations lead needs to continuously evaluate AWS resource configurations against rules and identify
+  noncompliant settings.
+question: Which service is the closest fit for this ongoing evaluation?
+options:
+- id: a
+  text: AWS Config
+- id: b
+  text: AWS SAM
+- id: c
+  text: CloudFormation change sets
+- id: d
+  text: AWS CDK
+answer:
+- a
+explanation:
+  correct: AWS Config evaluates resource configurations and compliance. It addresses ongoing evaluation rather than
+    authoring or deploying infrastructure.
+  wrong:
+    b: SAM supports serverless application modeling and deployment, not general compliance evaluation.
+    c: Change sets preview a proposed stack update and are not continuous compliance monitoring.
+    d: CDK is an infrastructure authoring framework that synthesizes CloudFormation templates.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+  title: DOP-C02 Domain 2 task statements
+  checked: '2026-12-13'
+  expect:
+  - AWS Config
+  - configuration management services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

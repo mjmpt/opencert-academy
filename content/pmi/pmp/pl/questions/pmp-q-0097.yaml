@@ -1,0 +1,16 @@
+id: pmp-q-0097
+exam: pmp
+lang: pl
+scenario: "Istnieje pulpit korzyści, ale pokazuje tylko wydatki projektu. Sponsor pyta, czy dostarczana jest wartość."
+question: "Która korekta odpowiada dostarczaniu wartości?"
+options:
+  - { id: a, text: "Sprawdź, czy system pomiarowy śledzi korzyści i wyniki, a nie tylko poniesione koszty" }
+  - { id: b, text: "Usuń pulpit, aby ograniczyć nieporozumienia" }
+  - { id: c, text: "Przedstaw liczbę ukończonych funkcji jako wartość" }
+  - { id: d, text: "Dodaj miesięczne wydatki, aby pokazać trend" }
+explanation:
+  correct: "Sprawdzenie, czy system pomiarowy śledzi korzyści, oznacza uwzględnienie mierników wyników obok kosztów. Raport pokazujący wyłącznie wydatki nie odpowiada na pytanie sponsora."
+  wrong:
+    b: "Usunięcie dowodów pogarsza nadzór."
+    c: "Liczba funkcji to produkty pracy, a nie wartość."
+    d: "Dodatkowy trend wydatków nadal mierzy zużycie środków."

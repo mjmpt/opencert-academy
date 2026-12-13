@@ -1,0 +1,45 @@
+id: prom-q-0075
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-alertmanager
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company runs three Alertmanager peers. Its Prometheus configuration sends alerts through a network load
+  balancer that forwards each request to only one peer.
+question: Which change aligns Prometheus delivery with the documented high-availability pattern?
+options:
+- id: a
+  text: Send alerts only to the peer with the most active connections.
+- id: b
+  text: Configure each peer to forward alerts through the load balancer.
+- id: c
+  text: Point Prometheus to every Alertmanager instance directly.
+- id: d
+  text: Disable peer clustering and rely on Prometheus retries.
+answer:
+- c
+explanation:
+  correct: The documented pattern is for Prometheus to address all Alertmanager instances rather than load balance
+    between Prometheus and them.
+  wrong:
+    a: Selecting one peer does not provide direct delivery to all members as recommended.
+    b: Forwarding through the same load balancer keeps the indirection and is not the documented client pattern.
+    d: Disabling clustering removes the peer design and retries do not replace the recommended fan-out.
+sources:
+- url: https://prometheus.io/docs/alerting/latest/alertmanager/
+  title: Alertmanager (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - not to load balance traffic between Prometheus and its Alertmanagers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

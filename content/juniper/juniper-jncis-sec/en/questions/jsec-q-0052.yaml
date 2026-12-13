@@ -1,0 +1,44 @@
+id: jsec-q-0052
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A firewall reports no new ATP Cloud verdicts after a routing change. User traffic still passes, and the
+  administrator wants to check the service connection before editing a security policy.
+question: Which operational command directly displays the connection status between ATP Cloud and the SRX?
+options:
+- id: a
+  text: show chassis cluster status
+- id: b
+  text: show security flow session summary
+- id: c
+  text: show services advanced-anti-malware status
+- id: d
+  text: show services application-identification status
+answer:
+- c
+explanation:
+  correct: The advanced anti-malware status command reports the connection status between Juniper ATP Cloud and
+    the SRX firewall.
+  wrong:
+    a: Chassis cluster status reports cluster roles and failover state, not ATP Cloud connectivity.
+    b: A flow session summary concerns active sessions, not the ATP Cloud service connection.
+    d: Application identification status does not show the ATP Cloud connection state.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/srx-firewall-commands-for-atp-cloud.html
+  title: SRX Series Firewall Commands to Configure Juniper ATP Cloud
+  checked: 2026-12-13
+  expect:
+  - show services advanced-anti-malware status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

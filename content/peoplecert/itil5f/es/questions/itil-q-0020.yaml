@@ -1,0 +1,29 @@
+id: itil-q-0020
+exam: itil5f
+lang: es
+scenario: Un hospital digitaliza los relevos junto a la cama del paciente. El software
+  funciona, pero el personal de enfermería sigue tomando notas en papel porque los
+  dispositivos comparten un único inicio de sesión y los nuevos pasos añaden cuatro
+  minutos por paciente.
+question: ¿Qué dimensiones limitan el resultado?
+options:
+- id: a
+  text: Solo información y tecnología, porque interviene software
+- id: b
+  text: Socios y proveedores, porque el proveedor entregó el software
+- id: c
+  text: Organizaciones y personas (inicio de sesión compartido, carga de trabajo)
+    y flujos de valor y procesos (pasos añadidos), no solo tecnología
+- id: d
+  text: No interviene ninguna dimensión porque el software superó las pruebas
+explanation:
+  correct: Los inicios de sesión compartidos y la carga de trabajo añadida corresponden
+    a organizaciones y personas. Los pasos rediseñados corresponden a flujos de valor
+    y procesos. Que la tecnología supere las pruebas no garantiza los resultados.
+  wrong:
+    a: La tecnología funciona. El comportamiento y el diseño del proceso bloquean
+      el valor.
+    b: El proveedor entregó software funcional. La limitación está en la adopción
+      local y el diseño del flujo de trabajo.
+    d: Las pruebas demuestran que el producto funciona. Las dimensiones explican por
+      qué un producto funcional puede seguir fallando al utilizarse.

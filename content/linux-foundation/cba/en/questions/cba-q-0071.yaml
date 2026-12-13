@@ -1,0 +1,44 @@
+id: cba-q-0071
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team changes a shared Material UI card's padding, typography, and colors across the portal. One engineer
+  proposes a selector scoped to a single service route, while another proposes a shared theme adjustment.
+question: Which approach best matches the application-wide scope of this design decision?
+options:
+- id: a
+  text: Add a local selector to one route and copy it to each other page by hand.
+- id: b
+  text: Replace every card with a custom HTML element using inline pixel values.
+- id: c
+  text: Change the catalog ingestion processor to add spacing metadata to entities.
+- id: d
+  text: Evaluate a shared theme or component override for the reused card styles.
+answer:
+- d
+explanation:
+  correct: Shared presentation changes belong in a shared theme or component override so the scope matches the design
+    decision.
+  wrong:
+    a: A route-local selector does not express a shared rule and requires fragile manual duplication.
+    b: Replacing components with fixed HTML bypasses the theme and spreads custom styling across the app.
+    c: Catalog ingestion manages entity data and should not carry visual presentation rules.
+sources:
+- url: https://backstage.io/docs/conf/user-interface/
+  title: Customizing Your App's UI (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - define your own theme by extending the built-in light or dark themes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

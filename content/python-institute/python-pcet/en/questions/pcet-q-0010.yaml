@@ -1,0 +1,43 @@
+id: pcet-q-0010
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A library system changes its book-renewal rule. A low-use color theme also changed in the same patch,
+  and the tester has limited time.
+question: Which factor should most strongly guide the order of the first test checks?
+options:
+- id: a
+  text: The likelihood and consequences of failure for each behavior.
+- id: b
+  text: Which change was committed first in the repository.
+- id: c
+  text: Which check can be completed with the fewest clicks.
+- id: d
+  text: Which screen has the most lines of Python code.
+answer:
+- a
+explanation:
+  correct: Risk-based prioritization considers how plausible a failure is and what its consequences would be.
+  wrong:
+    b: Commit order is not a measure of product risk.
+    c: Execution convenience can inform effort, but it does not by itself establish user impact or failure likelihood.
+    d: Code size alone does not show the likelihood or impact of a defect.
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - high-risk areas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

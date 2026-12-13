@@ -1,0 +1,43 @@
+id: dbde-q-0041
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A batch aggregation has many tiny shuffle tasks. The engineer confirms AQE is enabled and wants Spark
+  to choose shuffle partitioning from the plan and input size.
+question: Which configuration is the documented choice for auto-optimized shuffle?
+options:
+- id: a
+  text: spark.sql.shuffle.partitions = 200
+- id: b
+  text: spark.sql.shuffle.partitions = auto
+- id: c
+  text: spark.databricks.optimizer.adaptive.enabled = false
+- id: d
+  text: spark.sql.adaptive.coalescePartitions.enabled = false
+answer:
+- b
+explanation:
+  correct: The AQE documentation says auto enables auto-optimized shuffle for supported workloads.
+  wrong:
+    a: 200 is the documented default, not the auto-optimized setting.
+    c: Disabling AQE removes adaptive behavior rather than asking it to choose shuffle partitioning.
+    d: Disabling coalescing works against reducing excessive shuffle partitions.
+sources:
+- url: https://docs.databricks.com/gcp/en/optimizations/aqe
+  title: Adaptive query execution
+  checked: '2026-12-13'
+  expect:
+  - Set it to auto to enable auto-optimized shuffle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

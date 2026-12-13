@@ -1,0 +1,24 @@
+id: ghf-q-0009
+exam: github-foundations
+lang: pt-br
+scenario: A equipe de catálogo da biblioteca quer criar um recurso de pesquisa sem alterar a ramificação padrão
+  até que os revisores aceitem o trabalho.
+question: Qual conceito o desenvolvedor deve usar para manter uma linha de trabalho separada dentro do projeto existente?
+options:
+- id: a
+  text: Um commit, porque cada commit permanece fora do repositório até a revisão.
+- id: b
+  text: Uma ramificação, porque ela permite o desenvolvimento isolado dentro do repositório.
+- id: c
+  text: Um repositório, porque cada recurso proposto exige um contêiner de projeto separado.
+- id: d
+  text: Um remoto, porque cópias remotas impedem edições na ramificação padrão.
+explanation:
+  correct: Uma ramificação oferece uma linha de desenvolvimento separada dentro de um repositório, permitindo que
+    o trabalho no recurso seja proposto para revisão antes da integração.
+  wrong:
+    a: Um commit registra um instantâneo. Ele não cria, por si só, uma linha de desenvolvimento separada.
+    c: O recurso pode ser desenvolvido em uma ramificação do repositório existente; não é necessário um repositório
+      separado para esse fluxo de trabalho.
+    d: Um remoto é um repositório armazenado em outro lugar. Ele não é o mecanismo para separar a linha de trabalho
+      de um recurso.

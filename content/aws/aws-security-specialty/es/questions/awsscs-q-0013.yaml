@@ -1,0 +1,25 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+lang: es
+scenario: Un registro de seguimiento de CloudTrail informa un valor en `LatestCloudWatchLogsDeliveryError`, mientras
+  que la entrega a S3 está al día.
+question: ¿Qué reparación debería investigar quien responde?
+options:
+- id: a
+  text: Corregir la política de rol de CloudWatch Logs que utiliza el registro de seguimiento.
+- id: b
+  text: Agregar permisos de CloudWatch Logs a la política del bucket de S3.
+- id: c
+  text: Habilitar una Región de suscripción en todas las cuentas miembro sin comprobar la Región del registro de
+    seguimiento.
+- id: d
+  text: Cambiar únicamente la política de clave de cifrado del bucket de S3.
+explanation:
+  correct: AWS identifica el campo de error de entrega de CloudWatch Logs e indica a los operadores que comprueben
+    la política de rol de CloudWatch Logs.
+  wrong:
+    b: Las políticas de bucket de S3 rigen el acceso a S3 y no autorizan la entrega a CloudWatch Logs.
+    c: La inscripción en la Región es pertinente cuando falta actividad de cuentas miembro, pero el error informado
+      identifica la ruta de destino de Logs.
+    d: Una política de clave de cifrado de S3 no aborda el error de autorización independiente del rol de CloudWatch
+      Logs.

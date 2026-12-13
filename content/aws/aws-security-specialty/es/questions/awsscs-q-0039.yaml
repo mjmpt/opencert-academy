@@ -1,0 +1,25 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+lang: es
+scenario: Una revisión de seguridad detecta que una instancia de prueba antigua podría ser accesible desde una puerta
+  de enlace de Internet. El propietario cree que se eliminó su ruta pública, pero no puede identificar qué ruta
+  o control todavía lo permite.
+question: ¿Qué servicio está diseñado para analizar rutas de red según un alcance de acceso definido?
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+explanation:
+  correct: Network Access Analyzer evalúa las rutas de red según los alcances de acceso especificados, por lo que
+    resulta adecuado para investigar si un límite permite una ruta no prevista.
+  wrong:
+    a: Flow Logs proporciona metadatos del tráfico observado. Constituye evidencia útil, pero no realiza el análisis
+      de rutas especificado.
+    b: Site-to-Site VPN conecta redes; no analiza si una instancia tiene una ruta de Internet no prevista.
+    c: Verified Access controla el acceso a aplicaciones en escenarios de usuario compatibles y no es la herramienta
+      de análisis de rutas solicitada aquí.

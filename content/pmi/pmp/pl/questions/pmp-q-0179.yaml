@@ -1,0 +1,16 @@
+id: pmp-q-0179
+exam: pmp
+lang: pl
+scenario: "Kierownik projektu otrzymuje e-mailem wniosek o zmianę bez analizy jej wpływu. Zatwierdza go ustnie na korytarzu."
+question: "Który element wspomagający kontrolę zmian został naruszony?"
+options:
+- { id: a, text: "Szybko wdrażać zatwierdzone zmiany" }
+- { id: b, text: "Realizować proces kontroli zmian: oceniać wpływ, uzyskiwać właściwe zatwierdzenie i rejestrować decyzję" }
+- { id: c, text: "Informować o statusie proponowanych zmian" }
+- { id: d, text: "Aktualizować dokumentację po wdrożeniu" }
+explanation:
+  correct: "Realizacja procesu kontroli zmian jest pierwszym elementem wspomagającym. Zatwierdzenie na korytarzu pomija ocenę wpływu i udokumentowane upoważnienie."
+  wrong:
+    a: "Szybkie wdrożenie nie usprawiedliwia pominięcia procesu."
+    c: "Informowanie o nieocenionej zmianie upowszechnia jej wadę."
+    d: "Dokumentacja sporządzona po fakcie utrwala stan dokonany."

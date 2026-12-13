@@ -1,0 +1,49 @@
+id: kcsa-q-0001
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer finds that a container runs as root, its image is old, and the
+  application uses a vulnerable library. The security lead wants to group the issues
+  by the four Cs.
+question: Which layer primarily addresses the process identity and privilege settings
+  inside the container?
+options:
+- id: a
+  text: Cluster, because every Pod is a Kubernetes API object.
+- id: b
+  text: Code, because the application was built from source files.
+- id: c
+  text: Container, because runtime identity and privilege affect the packaged process.
+- id: d
+  text: Cloud, because the provider supplies the worker virtual machine.
+answer:
+- c
+explanation:
+  correct: Container controls include runtime identity and privilege settings. The
+    image and process configuration are evaluated at this layer.
+  wrong:
+    d: Cloud covers provider infrastructure and its configuration, but it does not
+      set the process identity in this workload specification.
+    a: Kubernetes manages the Pod, but the control in question concerns the container
+      process security context.
+    b: Code review may identify unsafe assumptions, but process identity is enforced
+      by runtime configuration.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Security Checklist (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - access from pods to the cloud metadata api
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

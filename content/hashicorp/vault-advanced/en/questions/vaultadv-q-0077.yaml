@@ -1,0 +1,44 @@
+id: vaultadv-q-0077
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A policy grants read and update on a controlled record. Compliance wants reads to remain direct but updates
+  to require one admin group approval.
+question: Which control group setting scopes the factor to updates?
+options:
+- id: a
+  text: Set approvals to zero for the read capability
+- id: b
+  text: Set controlled_capabilities to ["update"]
+- id: c
+  text: Remove update from the ACL capabilities
+- id: d
+  text: Set the factor TTL to the change window
+answer:
+- b
+explanation:
+  correct: controlled_capabilities can select which granted operations invoke the factor, and update is the requested
+    operation.
+  wrong:
+    a: Approval counts are not a capability-scoping mechanism, and zero approvals does not express this policy clearly.
+    c: Removing update prevents the operation rather than requiring additional authorization for it.
+    d: TTL controls the pending workflow duration, not which capability triggers it.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/control-groups
+  title: Use control groups for authorization
+  checked: '2026-12-13'
+  expect:
+  - controlled_capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: psmi-q-0025
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Developers need to inspect progress toward their Sprint Goal and agree their next-day plan.
+question: Which event serves this purpose?
+options:
+- id: a
+  text: Sprint Planning
+- id: b
+  text: Daily Scrum
+- id: c
+  text: Sprint Review
+- id: d
+  text: Sprint Retrospective
+answer:
+- b
+explanation:
+  correct: The Daily Scrum lets Developers inspect progress toward the Sprint Goal and adapt their plan for the
+    next day.
+  wrong:
+    a: Sprint Planning establishes the Sprint Goal and plans the work for the Sprint.
+    c: The Sprint Review inspects the Sprint outcome and discusses future adaptations with stakeholders.
+    d: The Sprint Retrospective identifies ways to improve quality and effectiveness.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - purpose of the Daily Scrum
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

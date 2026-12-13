@@ -1,0 +1,46 @@
+id: pcdb-q-0059
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL primary has a planned maintenance event. The application team expects an order write to return
+  an error if its connection drops during the restart.
+question: What retry design best avoids creating a duplicate order when the client cannot tell whether the write
+  committed?
+options:
+- id: a
+  text: Retry every failed write until the client receives a success response
+- id: b
+  text: Increase the database CPU allocation before enabling retries
+- id: c
+  text: Use an idempotency key and check the recorded outcome before repeating the write
+- id: d
+  text: Disable connection pooling so each request creates a new connection
+answer:
+- c
+explanation:
+  correct: A stable idempotency key lets the application determine whether the original operation already took effect
+    before it submits the request again.
+  wrong:
+    a: A lost response does not prove that the transaction failed, so unconditional retries can create duplicate
+      orders.
+    b: More CPU does not resolve an ambiguous commit result or make a retry safe.
+    d: Changing pool behavior may affect reconnection but does not prevent duplicate application writes.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/maintenance
+  title: Maintenance updates on Cloud SQL instances (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Client-side connection strings and query settings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cgoa-q-0002
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team sees a new Git revision in its source object. The application still runs the old image,
+  and the reconciliation resource reports a build error for a missing path.
+question: Which action best addresses the current failure?
+options:
+- id: a
+  text: Repair the configured source path or committed layout, then observe a fresh reconciliation.
+- id: b
+  text: Patch the live Deployment repeatedly until the new image stays in place.
+- id: c
+  text: Enable automatic pruning so the controller can build the missing directory.
+- id: d
+  text: Increase the polling interval so the controller has more time to fetch files.
+answer:
+- a
+explanation:
+  correct: The controller has obtained a revision but cannot build from the configured path. Correct the path or
+    source layout, then verify the next reconciliation.
+  wrong:
+    b: A live patch does not fix a build error and may be reverted later.
+    c: Pruning concerns removal of resources, not locating a missing build path.
+    d: A longer interval does not correct an invalid path.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Kustomize Controller, Flux
+  checked: '2026-12-13'
+  expect:
+  - specified path does not exist in the Artifact
+  - Building the kustomization fails
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: lpidev-q-0054
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team owns a version-controlled Deployment manifest and has approved its reviewed diff.
+question: Which kubectl command submits the reviewed manifest configuration to the API?
+options:
+- id: a
+  text: kubectl diff -f reports.yaml
+- id: b
+  text: kubectl apply -f reports.yaml
+- id: c
+  text: kubectl get deployment reports -n finance
+- id: d
+  text: kubectl describe deployment reports -n finance
+answer:
+- b
+explanation:
+  correct: Apply submits the configuration in the manifest. The operator should then inspect the live object and
+    rollout status because API acceptance alone does not establish application health.
+  wrong:
+    a: Diff previews differences and does not submit the configuration as a persisted change.
+    c: Get reads a summary of the live object and does not change it.
+    d: Describe reads object detail and recent events; it does not apply the manifest.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/object-management/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - kubectl apply
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

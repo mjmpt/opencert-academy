@@ -1,0 +1,22 @@
+id: ghf-q-0030
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor tem um pacote de diagnóstico de 32 MiB que precisa ser enviado a um repositório. O envio
+  pelo navegador o rejeita. A equipe confirma que a política do repositório permite esse artefato.
+question: Qual método documentado é adequado ao tamanho do arquivo?
+options:
+- id: a
+  text: Dividir o arquivo em vários envios pelo navegador e juntá-lo depois do commit.
+- id: b
+  text: Renomeá-lo com a extensão .txt e tentar enviá-lo pelo navegador novamente.
+- id: c
+  text: Usar a linha de comando do Git para um arquivo com menos de 100 MiB ou o Git LFS se ele exceder esse limite.
+- id: d
+  text: Criar um novo repositório para cada parte do pacote.
+explanation:
+  correct: O limite do navegador é de 25 MiB por arquivo. A linha de comando do Git aceita até 100 MiB por arquivo;
+    para arquivos maiores, use o Git LFS.
+  wrong:
+    a: Dividir um artefato cria riscos evitáveis para sua integridade e seu manuseio.
+    b: Alterar a extensão do nome do arquivo não reduz seu tamanho nem o torna adequado para envio.
+    d: Vários repositórios tornam mais difícil acompanhar um único artefato e não resolvem o limite de tamanho.

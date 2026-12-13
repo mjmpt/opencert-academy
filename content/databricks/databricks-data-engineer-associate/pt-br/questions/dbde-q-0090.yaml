@@ -1,0 +1,21 @@
+id: dbde-q-0090
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um operador exclui uma tabela externa do Unity Catalog depois que a equipe de análise desativa sua entrada no catálogo.
+question: O que a equipe de armazenamento deve esperar?
+options:
+- id: a
+  text: O Unity Catalog exclui os arquivos externos após o período de recuperação.
+- id: b
+  text: O Unity Catalog retém os metadados e os arquivos até que o proprietário da tabela os remova manualmente.
+- id: c
+  text: O Unity Catalog move os arquivos para o armazenamento gerenciado antes de remover a tabela.
+- id: d
+  text: O Unity Catalog remove os metadados da tabela; os arquivos subjacentes permanecem sujeitos a um gerenciamento separado
+    do ciclo de vida.
+explanation:
+  correct: Excluir uma tabela externa remove seus metadados, mas mantém os arquivos subjacentes.
+  wrong:
+    a: Isso descreve o comportamento de uma tabela gerenciada, não de uma tabela externa.
+    b: A exclusão remove os metadados em vez de retê-los para uma remoção posterior.
+    c: Excluir uma tabela externa não migra os arquivos.

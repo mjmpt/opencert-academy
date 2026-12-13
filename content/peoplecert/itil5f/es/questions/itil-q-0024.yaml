@@ -1,0 +1,27 @@
+id: itil-q-0024
+exam: itil5f
+lang: es
+scenario: Una revisión enumera una oleada de ciberataques, una fluctuación monetaria
+  y una reorganización interna como causas equivalentes del aumento de los costes
+  del servicio, sin distinguirlas.
+question: ¿Qué corrección mejora el análisis?
+options:
+- id: a
+  text: Los factores internos son más importantes, así que hay que ignorar los externos
+- id: b
+  text: Los costes causados por factores externos no se pueden gestionar
+- id: c
+  text: Los tres son factores externos y no hace falta distinguirlos
+- id: d
+  text: La oleada de ataques y la fluctuación monetaria son factores externos, mientras
+    que la reorganización es interna; cada uno requiere una vía de respuesta distinta
+explanation:
+  correct: 'El análisis de tipo PESTLE separa las influencias externas de la situación
+    interna. La responsabilidad de respuesta es distinta: adaptarse a las influencias
+    externas e influir en ellas, y decidir y rediseñar internamente.'
+  wrong:
+    a: Ambas categorías importan. La corrección consiste en clasificarlas, no en priorizarlas
+      solo por su origen.
+    b: Los factores externos exigen estrategias de adaptación, contingencia e influencia.
+      Se pueden gestionar, aunque de otra manera.
+    c: Agrupar causas distintas oculta cuáles puede controlar directamente la organización.

@@ -1,0 +1,44 @@
+id: dbde-q-0089
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance dataset already exists at a governed cloud path. Another approved platform owns file retention,
+  and Databricks must register the data without moving it.
+question: Which choice fits?
+options:
+- id: a
+  text: Create a managed table and point it at the path so Unity Catalog assumes lifecycle ownership.
+- id: b
+  text: Create a managed table and grant the other platform direct path access.
+- id: c
+  text: Create an external table using the registered external location and document the external system as file
+    lifecycle owner.
+- id: d
+  text: Copy the data into managed storage before registering a table.
+answer:
+- c
+explanation:
+  correct: An external table registers an existing path and leaves file lifecycle to its owner.
+  wrong:
+    a: Managed storage is selected through Unity Catalog; it is not an arbitrary external path.
+    b: Direct path access to a managed table is not the preferred governed access pattern.
+    d: The requirement is to register existing data without moving it.
+sources:
+- url: https://docs.databricks.com/aws/en/tables/tables-concepts
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - Use external tables when
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

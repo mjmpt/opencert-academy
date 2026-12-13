@@ -1,0 +1,45 @@
+id: ckad-q-0014
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team asks for exactly 10 percent of requests to reach a canary. They propose one canary Pod and nine
+  stable Pods behind a standard Service.
+question: What is the best response?
+options:
+- id: a
+  text: Accept the ratio because Service traffic is always divided evenly by Pod count.
+- id: b
+  text: Set the canary Pod readiness probe slower to reduce its traffic share.
+- id: c
+  text: Use a routing layer with explicit weighting; replica count alone does not guarantee request percentage.
+- id: d
+  text: Create a second Deployment and rely on the Deployment controller to split requests.
+answer:
+- c
+explanation:
+  correct: A standard Service selects endpoints but does not express weighted request routing. Use a component that
+    supports explicit weights.
+  wrong:
+    a: Endpoint selection is not a guaranteed business percentage across clients and connections.
+    b: Readiness controls endpoint eligibility, not a predictable traffic weight.
+    d: Deployments reconcile replicas; they do not route requests.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

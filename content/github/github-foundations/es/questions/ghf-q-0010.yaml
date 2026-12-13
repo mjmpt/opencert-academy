@@ -1,0 +1,23 @@
+id: ghf-q-0010
+exam: github-foundations
+lang: es
+scenario: Una empresa de ingeniería regional está revisando cómo representar en GitHub a las personas y los repositorios
+  de las distintas divisiones.
+question: ¿Qué organización de cuentas conserva la atribución personal y, al mismo tiempo, otorga a cada división
+  la propiedad compartida?
+options:
+- id: a
+  text: Cada división usa una organización y cada empleado inicia sesión con una cuenta de usuario
+- id: b
+  text: Una cuenta de usuario compartida es propietaria de todos los repositorios de las divisiones
+- id: c
+  text: Cada división crea una cuenta empresarial para cada repositorio
+- id: d
+  text: Los empleados inician sesión en la cuenta de su organización
+explanation:
+  correct: Las organizaciones pueden ser propietarias de recursos compartidos, mientras que las personas inician
+    sesión con cuentas de usuario y sus acciones se les atribuyen.
+  wrong:
+    b: Un inicio de sesión compartido oculta la atribución individual y no corresponde al modelo de organización.
+    c: Las cuentas empresariales coordinan varias organizaciones; no se crean por repositorio.
+    d: Las personas no inician sesión en una cuenta de organización.

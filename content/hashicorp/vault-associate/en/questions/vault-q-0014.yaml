@@ -1,0 +1,45 @@
+id: vault-q-0014
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support engineer has a valid CLI token and needs to inspect its policies and metadata without changing
+  or revoking it.
+question: Which command performs a lookup of the current token?
+options:
+- id: a
+  text: '`vault token revoke`'
+- id: b
+  text: '`vault token lookup`'
+- id: c
+  text: '`vault status`'
+- id: d
+  text: '`vault auth list`'
+answer:
+- b
+explanation:
+  correct: '`vault token lookup` with no token argument looks up the caller''s current token and reports its metadata,
+    including attached policies.'
+  wrong:
+    a: This revokes a token rather than inspecting it.
+    c: This reports Vault server status, not the caller's token.
+    d: This lists enabled auth methods, not token metadata.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth
+  title: Auth Methods (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Auth methods can be enabled/disabled using the CLI or the API.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

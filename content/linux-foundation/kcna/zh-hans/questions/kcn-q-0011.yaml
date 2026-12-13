@@ -1,0 +1,20 @@
+id: kcn-q-0011
+exam: kcna
+lang: zh-hans
+scenario: 清单成功应用，但新建的 Deployment 中处于 Ready 状态的 Pod 少于请求数量。成功应用说明了什么？
+question: 当处于 Ready 状态的副本少于请求数量时，成功应用确认了什么？
+options:
+- id: a
+  text: 应用程序正通过每个副本提供流量服务。
+- id: b
+  text: API 已接受该请求；仍需检查控制器和应用是否已收敛。
+- id: c
+  text: 调度器已永久预留所有请求的资源。
+- id: d
+  text: 客户端已验证 Service 选择器和端点。
+explanation:
+  correct: 应用成功说明 API 接受了请求。要验证后续阶段，请查看状态、事件、滚动更新情况以及端点证据。
+  wrong:
+    a: Ready Pod 数量不足与此说法直接矛盾，而且还必须单独检查流量情况。
+    c: API 接受请求并不能证明调度已完成；Kubernetes 的放置也不代表永久预留资源。
+    d: Service 和客户端行为与清单是否被接受是不同的问题。

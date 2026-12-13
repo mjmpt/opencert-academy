@@ -1,0 +1,27 @@
+id: ghactions-q-0033
+exam: github-actions
+lang: pt-br
+scenario: Uma etapa de teste produz um pequeno valor `coverage_percent` para outra etapa no mesmo job. A etapa posterior
+  precisa decidir se deve enviar um relatório.
+question: Qual configuração disponibiliza o valor como uma saída de etapa nomeada?
+options:
+- id: a
+  text: Envie um artefato de texto na etapa que produz o valor e leia seu nome de arquivo automaticamente como uma
+    saída da etapa.
+- id: b
+  text: Acrescente o valor a GITHUB_ENV e faça referência a ele pelo contexto steps como uma saída.
+- id: c
+  text: Atribua um id à etapa que produz o valor, acrescente coverage_percent=value a GITHUB_OUTPUT e faça referência
+    à saída dessa etapa posteriormente.
+- id: d
+  text: Defina o valor no mapeamento env do nível do job depois que a etapa for concluída.
+explanation:
+  correct: GITHUB_OUTPUT registra saídas nomeadas para a etapa atual. Um id nessa etapa permite que expressões posteriores
+    do workflow façam referência às saídas dela.
+  wrong:
+    a: Artefatos transferem arquivos, mas enviar um deles não cria uma saída de etapa nomeada a partir do nome do
+      arquivo.
+    b: GITHUB_ENV disponibiliza variáveis de ambiente para etapas posteriores, não entradas no mapeamento de saídas
+      da etapa que as produz.
+    d: Um mapeamento de ambiente no nível do job é uma configuração do workflow avaliada para o job. Uma etapa concluída
+      não pode reescrever esse mapeamento.

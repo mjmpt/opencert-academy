@@ -1,0 +1,21 @@
+id: az700-q-0019
+exam: az-700
+lang: zh-hans
+scenario: 公司需要员工通过受管理的 Windows 和 macOS 笔记本电脑进行连接。设计要求个人用户使用 Microsoft Entra 登录。网络工程师正在选择
+  P2S 隧道并准备客户端包。
+question: 应根据 Microsoft 要求验证哪种隧道和客户端组合？
+options:
+- id: a
+  text: OpenVPN，搭配受支持的 Azure VPN Client 和 Entra 网关配置
+- id: b
+  text: SSTP，搭配 macOS 内置客户端和共享预共享密钥
+- id: c
+  text: IKEv2，搭配通过 Entra ID 对用户进行身份验证的 NSG 规则
+- id: d
+  text: 任意隧道类型，因为 Entra 身份验证独立于网关配置
+explanation:
+  correct: 文档所述的 Entra P2S 流程使用受支持的 OpenVPN 配置以及兼容的 Azure VPN Client 设置。团队必须核实当前的客户端和网关要求。
+  wrong:
+    b: SSTP 客户端的平台支持有限，而且共享密钥不属于 Microsoft Entra 用户身份验证。
+    c: NSG 用于筛选网络流量，不会对 P2S 用户进行身份验证。
+    d: 必须检查隧道、网关、租户和客户端配置之间的兼容性。

@@ -1,0 +1,44 @@
+id: lpidev-q-0012
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A worker fleet scales from two to twenty replicas when a scheduled import begins. Database connection
+  exhaustion follows, although worker CPU remains low.
+question: Which scaling control best addresses the observed downstream pressure?
+options:
+- id: a
+  text: Remove all worker readiness checks so every replica starts receiving work.
+- id: b
+  text: Raise the per-worker retry count to complete more database requests.
+- id: c
+  text: Add a maximum replica bound based on tested database capacity.
+- id: d
+  text: Store database credentials in the image so connection setup is faster.
+answer:
+- c
+explanation:
+  correct: A tested replica ceiling limits aggregate demand on the database while preserving controlled horizontal
+    scaling.
+  wrong:
+    a: Readiness checks do not control total database capacity and can route traffic to unready workers.
+    b: More retries can amplify load on an already exhausted dependency.
+    d: Credential placement does not solve connection capacity and embeds sensitive material in the image.
+sources:
+- url: https://kubernetes.io/docs/tutorials/
+  title: Kubernetes Tutorials
+  checked: '2026-12-13'
+  expect:
+  - Scale Your App
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

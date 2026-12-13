@@ -1,0 +1,20 @@
+id: awsdop-q-0027
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某团队希望在四个区域和十二个成员账户中部署相同的基准堆栈，并使用一个集中维护的模板。
+question: 哪项服务功能可以直接执行这种分发？
+options:
+- id: a
+  text: AWS Config 一致性包
+- id: b
+  text: AWS AppConfig 托管配置
+- id: c
+  text: CloudFormation StackSets
+- id: d
+  text: 仅使用 CloudFormation 模块
+explanation:
+  correct: StackSets 使用共享模板，在指定的账户和区域中创建、更新或删除堆栈。
+  wrong:
+    a: AWS Config 会评估资源配置，但不会分发 CloudFormation 堆栈。
+    b: AppConfig 管理应用程序配置部署，不管理区域基础设施堆栈。
+    d: 模块支持可复用的模板组件，但不能指定账户和区域组合。

@@ -1,0 +1,28 @@
+id: ghactions-q-0078
+exam: github-actions
+lang: es
+scenario: Se habilita un flujo de trabajo compartido privado para los repositorios de una organización. Un repositorio
+  llamador incluye colaboradores externos, y la revisión de seguridad pregunta qué exposición indirecta documenta
+  GitHub.
+question: ¿Qué riesgo debería tener en cuenta el equipo de la plataforma al permitir que se comparta el flujo de
+  trabajo?
+options:
+- id: a
+  text: Los colaboradores externos reciben automáticamente permisos de propietario de la organización.
+- id: b
+  text: El token de escritura del repositorio compartido permanece activo en el ejecutor indefinidamente.
+- id: c
+  text: Es posible que los colaboradores externos puedan ver los registros de ejecución cuando se usa el componente
+    privado.
+- id: d
+  text: Los flujos de trabajo reutilizables privados se copian permanentemente en cada repositorio llamador.
+explanation:
+  correct: GitHub advierte que los colaboradores externos de repositorios llamadores pueden obtener acceso indirecto
+    al repositorio privado al ver los registros de ejecuciones que usan sus componentes.
+  wrong:
+    a: Compartir no concede a los colaboradores externos la propiedad de la organización ni permisos administrativos
+      generales.
+    b: GitHub describe un token de instalación de alcance limitado con acceso de lectura que vence después de una
+      hora, no un token de escritura persistente.
+    d: El ejecutor descarga el componente para ejecutarlo. Compartirlo no copia permanentemente el flujo de trabajo
+      privado en cada repositorio llamador.

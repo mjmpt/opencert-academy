@@ -1,0 +1,20 @@
+id: lfcs-q-0008
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Debian 数据库主机必须在计划中的兼容性测试完成前保持其已测试的客户端软件包不变。管理员需要一种范围明确的临时控制方式。
+question: 哪个命令可以在 APT 中记录该软件包保持状态？
+options:
+- id: a
+  text: 运行 apt-mark hold postgresql-client，并安排审查此例外。
+- id: b
+  text: 运行 apt purge postgresql-client，并在测试后重新安装。
+- id: c
+  text: 运行 dpkg -i postgresql-client 来固定当前版本。
+- id: d
+  text: 从 APT 源配置中移除 Ubuntu 归档。
+explanation:
+  correct: apt-mark hold 会将软件包选择状态设为保持，使 APT 不会正常处理该软件包。设置审查日期可避免此兼容性例外悄无声息地延误后续修复。
+  wrong:
+    b: 清除操作会移除软件包及其软件包配置，造成不必要的服务风险，也无法保留已测试的安装版本。
+    c: dpkg -i 用于安装提供的归档文件。它不是文档所述的用于保持已安装软件包的 APT 机制。
+    d: 移除归档会影响许多软件包的候选版本可用性，无法表达针对特定软件包的例外。

@@ -1,0 +1,46 @@
+id: ghactions-q-0033
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A test step produces a small `coverage_percent` value for another step in the same job. The later step
+  needs to decide whether to upload a report.
+question: Which setup makes the value available as a named step output?
+options:
+- id: a
+  text: Upload a text artifact in the producing step and read its filename as a step output automatically.
+- id: b
+  text: Append the value to GITHUB_ENV and reference it through the steps context as an output.
+- id: c
+  text: Assign an id to the producing step, append coverage_percent=value to GITHUB_OUTPUT, and reference that step
+    output later.
+- id: d
+  text: Set the value in the job-level env mapping after the step has completed.
+answer:
+- c
+explanation:
+  correct: GITHUB_OUTPUT records named outputs for the current step. An id on that step lets later workflow expressions
+    reference its outputs.
+  wrong:
+    a: Artifacts transfer files, but uploading one does not create a named step output from its filename.
+    b: GITHUB_ENV exposes environment variables to later steps, not entries under the producing step's outputs mapping.
+    d: A job-level environment mapping is workflow configuration evaluated for the job. A completed step cannot
+      rewrite that mapping.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GITHUB_OUTPUT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

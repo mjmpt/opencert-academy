@@ -1,0 +1,25 @@
+id: az700-q-0056
+exam: az-700
+lang: fr
+scenario: Une équipe associe une stratégie Azure Firewall à un hub Virtual WAN sécurisé, mais le trafic Internet
+  des agences continue de sortir localement.
+question: Que doit vérifier l’ingénieur en premier ?
+options:
+- id: a
+  text: La stratégie de pare-feu comporte une règle réseau pour chaque destination publique
+- id: b
+  text: La configuration de sécurité et de routage du hub envoie le trafic Internet via Azure Firewall
+- id: c
+  text: Le sous-réseau de la charge de travail a été renommé AzureFirewallSubnet
+- id: d
+  text: La stratégie WAF est définie sur le mode Prévention
+explanation:
+  correct: L’association d’une stratégie ne prouve pas à elle seule que le trafic prévu est acheminé via le pare-feu.
+    Vérifiez la configuration de routage du hub sécurisé.
+  wrong:
+    a: Le comportement décrit relève du cheminement du trafic, et non de la création d’une règle générale pour toutes
+      les destinations publiques.
+    c: AzureFirewallSubnet est un sous-réseau de déploiement d’un pare-feu dans un réseau virtuel. Ce renommage
+      ne corrige pas le routage des agences dans Virtual WAN.
+    d: WAF contrôle le trafic des applications HTTP et n’achemine pas le trafic Internet des agences dans Virtual
+      WAN.

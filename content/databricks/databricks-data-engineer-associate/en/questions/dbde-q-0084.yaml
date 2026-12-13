@@ -1,0 +1,43 @@
+id: dbde-q-0084
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer changes clustering keys on a large existing table and expects all old files to reorganize
+  immediately.
+question: What should the engineer do?
+options:
+- id: a
+  text: Run VACUUM to rewrite files into the new clustering order.
+- id: b
+  text: Add partitioning on the same columns and let predictive optimization choose the layout.
+- id: c
+  text: Set the new keys, trigger OPTIMIZE, then measure which files and queries benefit.
+- id: d
+  text: Assume that changing the key metadata synchronously reclusters every file.
+answer:
+- c
+explanation:
+  correct: Setting keys changes the layout definition; OPTIMIZE performs clustering work for files that need it.
+  wrong:
+    a: VACUUM removes eligible unreferenced files; it does not recluster data.
+    b: Liquid clustering is not compatible with partitioning.
+    d: Changing the key declaration does not synchronously rewrite all existing data.
+sources:
+- url: https://docs.databricks.com/aws/en/tables/clustering
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - not compatible with partitioning or ZORDER
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

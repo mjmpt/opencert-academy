@@ -1,0 +1,22 @@
+id: ghf-q-0097
+exam: github-foundations
+lang: es
+scenario: Un ingeniero quiere que la actividad pública de un responsable de mantenimiento específico aparezca en
+  su panel personal.
+question: ¿Qué acción se ajusta a este objetivo?
+options:
+- id: a
+  text: Bifurque el repositorio del responsable de mantenimiento.
+- id: b
+  text: Suscriba a toda la empresa al perfil del usuario.
+- id: c
+  text: Marque con una estrella el repositorio de la organización del responsable de mantenimiento.
+- id: d
+  text: Siga la cuenta de usuario del responsable de mantenimiento.
+explanation:
+  correct: Seguir a un usuario hace que su actividad pública aparezca en su panel personal.
+  wrong:
+    a: Bifurcar crea una copia del repositorio; no agrega la actividad del responsable de mantenimiento a su panel.
+    b: No es posible suscribirse a perfiles de GitHub en nombre de toda una empresa de esta manera.
+    c: Marcar un repositorio con una estrella lo guarda, pero no permite seguir la actividad del responsable de
+      mantenimiento.

@@ -1,0 +1,22 @@
+id: dbde-q-0086
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pacote é instalado em um laptop de desenvolvedor, mas falha durante a inicialização de um cluster de trabalhos
+  em um workspace com acesso de saída restrito.
+question: Qual é a melhor primeira investigação?
+options:
+- id: a
+  text: Aumentar a memória dos executores para que a instalação do pacote tenha mais recursos.
+- id: b
+  text: Aumentar o número de workers para que o cluster possa tentar baixar o pacote novamente em paralelo.
+- id: c
+  text: Substituir o pacote antes de coletar os detalhes do instalador.
+- id: d
+  text: Inspecionar a saída da instalação da biblioteca e verificar se o repositório está acessível pela rede de computação.
+explanation:
+  correct: A saída do instalador e o teste de acesso pela rede de computação ajudam a identificar causas comuns de falha na
+    instalação de bibliotecas.
+  wrong:
+    a: A memória dos executores não resolve problemas de acesso ao repositório nem de configuração do pacote.
+    b: O número de workers não garante o acesso à rede.
+    c: Alterar as dependências antes de entender a falha pode ocultar sua causa.

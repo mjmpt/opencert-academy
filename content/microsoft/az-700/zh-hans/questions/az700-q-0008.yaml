@@ -1,0 +1,24 @@
+id: az700-q-0008
+exam: az-700
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: hard
+lang: zh-hans
+scenario: 专用 DNS 区域包含正确的数据库记录，并且已链接到应用程序 VNet。应用程序 VM 使用直接在 VNet 上配置的自定义 DNS 服务器，但无法解析该名称。
+question: 接下来最应检查哪项设计？
+options:
+- id: a
+  text: 配置自定义解析器，通过 Azure DNS Private Resolver 入站终结点转发专用后缀
+- id: b
+  text: 用公共 DNS 区域替换专用区域
+- id: c
+  text: 确认 VM 是否具有面向 Internet 的公共 IP 地址
+- id: d
+  text: 将 VNet 与自身建立对等互连，以应用专用区域链接
+explanation:
+  correct: VM 会将查询发送到自定义解析器。该解析器需要一条通往 Azure DNS 的转发路径，例如将条件转发器指向解析器的入站终结点。
+  wrong:
+    b: 将区域改为公共区域会暴露命名空间，仍无法修正自定义 DNS 查询路径。
+    c: 面向 Internet 的地址与专用区域解析无关，也无法修复自定义 DNS 查询路径。
+    d: 专用 DNS 区域链接和 VNet 对等互连用途不同；VNet 与自身建立对等互连并不能解决 DNS 问题。

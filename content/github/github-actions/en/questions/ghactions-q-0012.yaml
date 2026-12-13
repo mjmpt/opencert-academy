@@ -1,0 +1,44 @@
+id: ghactions-q-0012
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Windows PowerShell runner step reads a variable declared under `env` with `$RELEASE_TAG`, which is empty.
+question: What is the direct correction?
+options:
+- id: a
+  text: Use `${{ needs.build.outputs.RELEASE_TAG }}` in every PowerShell expression.
+- id: b
+  text: Change the value to a repository secret because all environment variables are hidden.
+- id: c
+  text: Append the variable to `GITHUB_PATH`.
+- id: d
+  text: Read the process environment using `$env:RELEASE_TAG`.
+answer:
+- d
+explanation:
+  correct: PowerShell accesses process environment variables through `$env:NAME`.
+  wrong:
+    a: A job output is only appropriate if the producer explicitly exports it, and expression syntax is not required
+      for this local shell read.
+    b: Ordinary configuration does not become secret merely by being stored in `env`; secrets are for sensitive
+      credentials.
+    c: '`GITHUB_PATH` modifies executable search paths, not environment values.'
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-variables
+  title: Store information in variables
+  checked: '2026-12-13'
+  expect:
+  - PowerShell
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

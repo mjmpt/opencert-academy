@@ -1,0 +1,47 @@
+id: ghadmin-q-0012
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'Public-sector engineering office: An enterprise using personal accounts plans to enable SAML at enterprise
+  scope. Several organizations already have their own SAML settings.'
+question: What should the administrator do before enforcement?
+options:
+- id: a
+  text: Delete every organization and recreate it after enterprise SAML is enabled.
+- id: b
+  text: Assume enterprise SAML leaves organization configurations unchanged and no review is needed.
+- id: c
+  text: Review each organization configuration, validate the enterprise IdP values, test the configuration, and
+    plan for enterprise enforcement to override organization settings.
+- id: d
+  text: Disable all SAML protections permanently, because enterprise scope cannot support them.
+answer:
+- c
+explanation:
+  correct: GitHub documents that enterprise enforcement overrides existing organization-level SAML configurations.
+    Administrators should inspect current configurations and successfully test the new SAML configuration before
+    enabling it.
+  wrong:
+    a: Deleting organizations is unnecessary and destructive; GitHub provides a configuration review path.
+    b: Enterprise SAML does override existing organization-level configurations, so ignoring them risks an unexpected
+      change.
+    d: Enterprise SAML is supported; the task is to manage the transition safely.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/managing-iam/using-saml-for-enterprise-iam/configuring-saml-single-sign-on-for-your-enterprise
+  title: Configuring SAML single sign-on for your enterprise (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - enterprise configuration will override any existing organization-level SAML configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

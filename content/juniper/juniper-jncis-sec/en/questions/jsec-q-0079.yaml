@@ -1,0 +1,45 @@
+id: jsec-q-0079
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing portal policy refers to role `finance-read`. The candidate configuration commits, but the role
+  is not present in the identity source during a pilot.
+question: What should the operator conclude from the successful commit?
+options:
+- id: a
+  text: Junos has confirmed that every finance user already has a current SRX identity entry.
+- id: b
+  text: The policy is syntactically accepted, but the referenced role may still be unavailable at runtime.
+- id: c
+  text: The SRX has automatically created the missing directory group and assigned it to users.
+- id: d
+  text: The identity source is unnecessary because role names are resolved from destination addresses.
+answer:
+- b
+explanation:
+  correct: Junos can commit a policy even when a referenced user or role is not defined, while warning about the
+    missing name. Runtime identity availability must be verified separately.
+  wrong:
+    a: A successful commit does not validate live identity table entries for every user or address.
+    c: The firewall does not create directory groups as a side effect of accepting a policy configuration.
+    d: Identity names are supplied by configured identity sources or tables, not inferred from destination addresses.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/topic-map/security-user-role-firewall-policy.html
+  title: User Role Firewall Security Policies (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - policy is committed even if a user or role is not yet defined
+  - warning identifies the missing user or role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

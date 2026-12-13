@@ -1,0 +1,42 @@
+id: awsdeng-q-0084
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance analyst sees 100 rows in Query Editor v2 and assumes the source table contains only 100 records.
+question: What should the analyst verify?
+options:
+- id: a
+  text: Whether the query was saved as a notebook
+- id: b
+  text: Whether the Glue job has a crawler trigger
+- id: c
+  text: Whether the editor display limit is active and whether the SQL itself limits rows
+- id: d
+  text: Whether the database uses an S3 result bucket
+answer:
+- c
+explanation:
+  correct: Query Editor v2 defaults to Limit 100 for results, while SQL LIMIT is a separate query choice.
+  wrong:
+    a: Saved-query form does not establish table cardinality.
+    b: Glue trigger settings do not determine displayed warehouse rows.
+    d: Redshift query results are not configured through Athena’s S3 result bucket.
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Authoring queries with Amazon Redshift
+  checked: '2026-12-13'
+  expect:
+  - By default, Limit 100 is set to limit the results to 100 rows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

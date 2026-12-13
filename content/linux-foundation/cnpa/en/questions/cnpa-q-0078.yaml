@@ -1,0 +1,44 @@
+id: cnpa-q-0078
+exam: cnpa
+objective_ids:
+- cnpa-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A database Operator receives the same update event twice after a controller restart. Its first pass created
+  a backup Job, and that Job is already running.
+question: What controller design property helps prevent duplicate side effects during repeated reconciliation?
+options:
+- id: a
+  text: Make reconciliation idempotent by checking observed state before creating work
+- id: b
+  text: Reconcile only once and ignore all later events
+- id: c
+  text: Disable status updates so the API server cannot trigger another pass
+- id: d
+  text: Store the desired database state only in the controller process memory
+answer:
+- a
+explanation:
+  correct: Idempotent reconciliation checks current state and can safely run again without duplicating an already-created
+    action.
+  wrong:
+    b: Controllers must continue to respond to changes and retries rather than assuming one event only.
+    c: Status is useful for reporting progress and is not a sound way to prevent controller retries.
+    d: Process memory is lost during restart and cannot be the durable source of desired state.
+sources:
+- url: https://book.kubebuilder.io/reference/good-practices.html
+  title: Good Practices
+  checked: '2026-12-13'
+  expect:
+  - reconciliation loop needs to be idempotent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

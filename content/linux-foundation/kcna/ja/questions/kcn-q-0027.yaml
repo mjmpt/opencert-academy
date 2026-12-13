@@ -1,0 +1,21 @@
+id: kcn-q-0027
+exam: kcna
+lang: ja
+scenario: 'Service オブジェクトは存在しますが、リクエストがアプリケーションのレプリカに届きません。Service のセレクターは `app: billing`
+  ですが、Pod は Ready で、`app: biller` というラベルが付いています。'
+question: オペレーターが最初に修正すべき点はどれですか？
+options:
+- id: a
+  text: Pod を ClusterIP アドレスに変更する
+- id: b
+  text: '対象の Pod に一致する `app: billing` ラベルを追加するか、セレクターを一致させる'
+- id: c
+  text: '`externalTrafficPolicy` を Local に設定する'
+- id: d
+  text: Service を ExternalName に置き換える
+explanation:
+  correct: Service のセレクターは、対象となるバックエンド Pod のラベルと一致する必要があります。
+  wrong:
+    a: ClusterIP は Service の種類であり、ラベルの不一致を修正する方法ではありません。
+    c: この設定ではセレクターは一致しません。
+    d: ExternalName は DNS エイリアスを対応付けるものであり、Pod を選択しません。

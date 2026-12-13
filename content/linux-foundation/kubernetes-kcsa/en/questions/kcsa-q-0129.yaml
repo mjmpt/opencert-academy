@@ -1,0 +1,44 @@
+id: kcsa-q-0129
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team deploys a validating admission webhook. During a control review, an auditor asks whether
+  it protects reads of Secret objects.
+question: Which conclusion should the team report about admission control coverage?
+options:
+- id: a
+  text: Admission validates watch requests but not direct get requests.
+- id: b
+  text: Admission blocks reads only when a workload uses a privileged container.
+- id: c
+  text: Admission does not block ordinary reads such as get, watch, or list.
+- id: d
+  text: Admission validates get and list requests after checking the caller’s roles.
+answer:
+- c
+explanation:
+  correct: Kubernetes admission applies to modifying requests and does not block ordinary read requests, which bypass
+    that layer.
+  wrong:
+    a: Watch and get requests both bypass the admission layer.
+    b: Privileged workload checks do not change the request types admission can intercept.
+    d: Read authorization occurs, but ordinary reads do not pass through admission for validation.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/admission-controllers/
+  title: Admission Control in Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - after the request is authenticated and authorized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

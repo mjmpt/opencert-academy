@@ -1,0 +1,24 @@
+id: ghf-q-0099
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe precisa de alertas confiáveis sobre avisos de vulnerabilidade que afetam uma dependência. Um
+  engenheiro segue o mantenedor do projeto e vê as atividades no painel.
+question: O que a equipe deve fazer em seguida?
+options:
+- id: a
+  text: Presuma que seguir dá acesso a avisos privados e repositórios da organização.
+- id: b
+  text: Trate o painel pessoal como um registro de auditoria completo de todos os eventos do repositório.
+- id: c
+  text: Mantenha o acompanhamento para descobrir atividades e use o processo aprovado de monitoramento do repositório
+    ou de segurança para os alertas necessários.
+- id: d
+  text: Remova a dependência porque seguir não substitui um processo de segurança.
+explanation:
+  correct: Seguir ajuda a descobrir atividades públicas, enquanto os alertas necessários sobre vulnerabilidades
+    devem vir de um processo aprovado de segurança ou monitoramento do repositório.
+  wrong:
+    a: Seguir não concede acesso a avisos ou repositórios privados.
+    b: Um feed do painel não é um registro completo e duradouro de todos os eventos do repositório.
+    d: Seguir não substitui o monitoramento de segurança, mas isso, por si só, não significa que a dependência deva
+      ser removida.

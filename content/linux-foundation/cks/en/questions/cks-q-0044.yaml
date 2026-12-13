@@ -1,0 +1,44 @@
+id: cks-q-0044
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment team has enabled encryption for Secret writes during a maintenance window. Existing Secret
+  objects were created before the change.
+question: What action makes the existing objects pass through the configured storage encryption path?
+options:
+- id: a
+  text: Restart every application Pod that reads a Secret.
+- id: b
+  text: Add an owner reference to each Secret manifest.
+- id: c
+  text: Change each Secret value from data to stringData.
+- id: d
+  text: Rewrite each existing Secret through the Kubernetes API.
+answer:
+- d
+explanation:
+  correct: Existing objects are not automatically rewritten when encryption is enabled; updating them through the
+    API applies the configured write path.
+  wrong:
+    a: Pod restarts do not rewrite the stored API objects.
+    b: Owner references do not cause the API server to re-encrypt an object.
+    c: stringData is a manifest input convenience and does not migrate stored objects by itself.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  title: Encrypting Confidential Data at Rest
+  checked: '2026-12-13'
+  expect:
+  - Performing a replace operation for each Secret will encrypt that content at rest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

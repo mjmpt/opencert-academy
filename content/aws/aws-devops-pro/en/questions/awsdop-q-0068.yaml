@@ -1,0 +1,45 @@
+id: awsdop-q-0068
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident review must identify which role changed a security group shortly before an outage.
+question: Which evidence source is most directly suited to locating the AWS API activity?
+options:
+- id: a
+  text: AWS Config compliance evaluation
+- id: b
+  text: Application request logs
+- id: c
+  text: CloudWatch metric filters
+- id: d
+  text: CloudTrail event records
+answer:
+- d
+explanation:
+  correct: CloudTrail records AWS API activity and can identify the calling identity and event time. Config evaluates
+    resource configuration, metric filters summarize matching logs, and application logs describe application behavior
+    rather than necessarily identifying an AWS API caller.
+  wrong:
+    a: AWS Config evaluates resource configuration and compliance, but does not directly identify the API caller.
+    b: Application request logs describe application behavior and may not record the principal that made a control-plane
+      API call.
+    c: Metric filters turn matching log events into metrics; they do not provide the API actor and event record.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - AWS CloudTrail log events
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

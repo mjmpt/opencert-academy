@@ -1,0 +1,20 @@
+id: awsdop-q-0025
+exam: aws-devops-pro
+lang: ko
+scenario: 플랫폼 팀이 여러 애플리케이션 스택에서 사용할 승인된 S3 로깅 기준을 마련하려 합니다. 형식이 지정된 인터페이스와 독립적인 버전 관리도 필요합니다.
+question: 이러한 재사용 가능한 리소스 패턴에 가장 적합한 CloudFormation 기능은 무엇입니까?
+options:
+- id: a
+  text: Systems Manager 유지 관리 기간
+- id: b
+  text: 모든 계정을 대상으로 하는 StackSet 작업
+- id: c
+  text: 워크로드 OU에 연결된 서비스 제어 정책
+- id: d
+  text: 입력이 정의된 CloudFormation 모듈
+explanation:
+  correct: CloudFormation 모듈은 템플릿에서 사용할 수 있도록 인터페이스를 통해 재사용 가능한 리소스 구성을 패키징합니다. 버전을 관리하고 의도적으로 선택된 입력을 노출할 수 있습니다.
+  wrong:
+    a: 유지 관리 기간은 Systems Manager 작업을 예약하며 재사용 가능한 CloudFormation 패턴을 모델링하지 않습니다.
+    b: StackSet은 계정과 리전에 걸쳐 스택을 배포하며, 호출자 템플릿을 위한 형식 지정 컴포넌트를 정의하지 않습니다.
+    c: SCP는 최대 권한을 제한하며 인프라 리소스를 패키징하지 않습니다.

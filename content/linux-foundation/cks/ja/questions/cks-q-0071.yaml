@@ -1,0 +1,20 @@
+id: cks-q-0071
+exam: cks
+lang: ja
+scenario: 対応担当者は通常のPodにパッチを適用できますが、実行中のワークロードに承認済みの診断用コンテナを追加しようとすると、Forbidden応答を受け取ります。
+question: この操作について、クラスター管理者はどの権限を確認すべきですか？
+options:
+- id: a
+  text: ワークロードの名前空間にあるservicesに対するget。
+- id: b
+  text: ワークロードの名前空間にあるdeploymentsに対するcreate。
+- id: c
+  text: pods/ephemeralcontainersに対するpatchとupdate。
+- id: d
+  text: クラスター内のnodesに対するlist。
+explanation:
+  correct: 一時コンテナの追加にはpods/ephemeralcontainersサブリソースを使用し、明示的な認可が必要です。
+  wrong:
+    a: Servicesの読み取り権限では、Podの一時コンテナサブリソースを更新する権限は付与されません。
+    b: Deploymentの作成権限では、別個のephemeralcontainers操作は許可されません。
+    d: Nodeの一覧表示ではインベントリへのアクセスが可能になりますが、Podサブリソースへのリクエストは許可されません。

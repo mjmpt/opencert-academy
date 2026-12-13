@@ -1,0 +1,43 @@
+id: az700-q-0052
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: zh-hant
+scenario: 開發人員回報，從 Web VM 傳送至 API VM 的 TCP 8443 流量遭到拒絕。
+question: Network Watcher 的哪項功能可找出符合該特定流量的 NSG 規則？
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+answer:
+- c
+explanation:
+  correct: IP flow verify 會評估指定的流量，回報其是否獲准或遭拒，並指出符合的安全性規則。
+  wrong:
+    a: 封包擷取會記錄封包，不會以直接識別符合的 NSG 規則作為主要結果。
+    b: Connection Monitor 會隨時間評估連線能力，但題目要求的是針對指定流量回報符合的安全性規則。
+    d: Topology 會呈現網路資源及其關係，而不是評估這組流量資訊。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/diagnose-vm-network-traffic-filtering-problem
+  title: Diagnose a virtual machine network traffic filtering problem (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Using the IP flow verify results, you determine the security rule
+  - effective security rules for a network interface to determine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

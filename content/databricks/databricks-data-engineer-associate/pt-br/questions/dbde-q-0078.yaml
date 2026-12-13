@@ -1,0 +1,22 @@
+id: dbde-q-0078
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma tarefa grava dados em uma tabela Delta usando a semântica append, sem uma chave de deduplicação. As
+  permissões da fonte acabaram de ser restauradas, e um operador está considerando reparar a execução.
+question: O que o operador deve verificar antes de reparar a tarefa?
+options:
+- id: a
+  text: Se o nome da tarefa é o primeiro em ordem alfabética
+- id: b
+  text: Se repetir a gravação pode criar registros duplicados
+- id: c
+  text: Se o job tem um tempo limite maior
+- id: d
+  text: Se a execução começou em um dia útil
+explanation:
+  correct: O comportamento append pode duplicar dados ao tentar novamente, então é preciso estabelecer a segurança
+    da gravação antes do reparo.
+  wrong:
+    a: A ordenação das tarefas por nome não determina a segurança dos dados.
+    c: Um tempo limite maior não torna segura uma repetição que não é segura.
+    d: O dia da semana não tem relação com o comportamento de gravação duplicada.

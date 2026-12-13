@@ -1,0 +1,45 @@
+id: pcdb-q-0072
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Bigtable recovery drill shifts traffic to a second cluster. That cluster is healthy, but p99 latency
+  rises sharply and one row range dominates requests.
+question: What is the best next step?
+options:
+- id: a
+  text: Assume replication is broken and restore the whole instance from backup.
+- id: b
+  text: Inspect key distribution and transferred workload capacity, then adjust the design or traffic shift based
+    on measurements.
+- id: c
+  text: Increase capacity without checking traffic distribution.
+- id: d
+  text: Route all reads and writes to both clusters simultaneously from every client.
+answer:
+- b
+explanation:
+  correct: A hotspot and transferred load can create latency; assess key distribution and capacity before expanding
+    the shift.
+  wrong:
+    a: A healthy cluster with a hot row range does not by itself indicate data loss requiring restore.
+    c: More capacity may not resolve skew and should be justified by measurements.
+    d: Uncoordinated dual routing can violate intended client behavior and consistency assumptions.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/replication-overview
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - clusters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

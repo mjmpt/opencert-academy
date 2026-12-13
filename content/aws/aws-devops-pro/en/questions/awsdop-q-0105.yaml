@@ -1,0 +1,44 @@
+id: awsdop-q-0105
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An audit team enabled CloudTrail log file integrity validation on a trail.
+question: What additional step demonstrates whether delivered log files were modified or deleted?
+options:
+- id: a
+  text: Run the CloudTrail log file validation procedure against delivered files and digests
+- id: b
+  text: Route trail events through EventBridge and inspect the target status
+- id: c
+  text: Enable an AWS Config rule for each S3 object
+- id: d
+  text: Enable GuardDuty malware protection for the archive bucket
+answer:
+- a
+explanation:
+  correct: CloudTrail validation checks the delivered log files against their digest files to identify changes or
+    missing files.
+  wrong:
+    b: EventBridge target status concerns event delivery and does not detect modification or deletion of delivered
+      log files.
+    c: Config evaluates resource configuration and does not validate CloudTrail log file integrity.
+    d: GuardDuty malware protection scans for malware and does not validate CloudTrail digests.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html
+  title: Validating CloudTrail log file integrity
+  checked: '2026-12-13'
+  expect:
+  - To determine whether a log file was modified
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

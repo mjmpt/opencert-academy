@@ -1,0 +1,43 @@
+id: gdp-q-0063
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service owner says the acceptable loss window is 12 hours and the recovery team must restore service
+  within four hours.
+question: Which interpretation is correct?
+options:
+- id: a
+  text: The 12-hour value is the RPO and the four-hour value is the RTO.
+- id: b
+  text: The 12-hour value is the RTO and the four-hour value is the RPO.
+- id: c
+  text: Both values are storage class minimum durations.
+- id: d
+  text: Both values describe replication locations.
+answer:
+- a
+explanation:
+  correct: RPO concerns acceptable data loss; RTO concerns time to restore service.
+  wrong:
+    b: These definitions are reversed.
+    c: Minimum storage duration is unrelated.
+    d: The values describe recovery objectives.
+sources:
+- url: https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/backup-dr
+  title: Backup and DR overview
+  checked: '2026-12-13'
+  expect:
+  - Backup vault enforces write once, read many (WORM) immutability and indelibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

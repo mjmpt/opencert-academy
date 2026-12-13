@@ -1,0 +1,48 @@
+id: vault-q-0041
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident record maps a compromised service token to its accessor. The responder must invalidate
+  that token without copying its secret value.
+question: What action should the responder take?
+options:
+- id: a
+  text: Use the accessor to authenticate, then revoke the current token.
+- id: b
+  text: Wait for the accessor TTL to expire.
+- id: c
+  text: Revoke the token by accessor after confirming its owner mapping.
+- id: d
+  text: List every policy and delete the one with the same name.
+answer:
+- c
+explanation:
+  correct: Revoke the token by its accessor after confirming the inventory mapping to the compromised
+    owner.
+  wrong:
+    a: An accessor does not authenticate a caller; use an authorized operator token for the revoke operation.
+    b: An accessor has no TTL whose expiry revokes the associated token; wait would leave the credential
+      active.
+    d: Policies are separate from tokens, and deleting a similarly named policy would not revoke this
+      credential.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/revoke
+  title: token revoke command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token revoke
+  - accessor
+  - orphan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

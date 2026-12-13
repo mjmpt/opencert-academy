@@ -1,0 +1,20 @@
+id: psmi-q-0040
+exam: psm-i
+lang: zh-hans
+scenario: 一个已选条目不再符合冲刺计划，但开发人员和产品负责人一致认为冲刺目标仍可实现。
+question: 适当的应对方式是什么？
+options:
+- id: a
+  text: 由于冲刺已经开始，保持冲刺待办列表不变。
+- id: b
+  text: 通过协作重新协商冲刺待办列表的范围，同时不危及冲刺目标。
+- id: c
+  text: 请 Scrum Master 替换冲刺目标。
+- id: d
+  text: 由于已选工作发生变化，取消冲刺。
+explanation:
+  correct: 开发人员可以与产品负责人协作，协商冲刺待办列表的范围，同时保护冲刺目标。
+  wrong:
+    a: 随着了解增多，冲刺待办列表会更新。
+    c: Scrum Master 不会替换冲刺目标。
+    d: 仅范围发生变化并不意味着目标过时，也不要求取消冲刺。

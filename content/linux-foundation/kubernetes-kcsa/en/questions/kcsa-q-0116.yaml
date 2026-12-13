@@ -1,0 +1,43 @@
+id: kcsa-q-0116
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator created a ValidatingAdmissionPolicy, but matching Pods are still admitted without checks.
+  The policy has no binding.
+question: What change makes the policy take effect for the intended namespaces?
+options:
+- id: a
+  text: Create a ValidatingAdmissionPolicyBinding with scope and validation actions
+- id: b
+  text: Add a ClusterRole granting the policy object update permission
+- id: c
+  text: Restart every kubelet so it reloads the policy
+- id: d
+  text: Add a NetworkPolicy that selects the application Pods
+answer:
+- a
+explanation:
+  correct: The binding connects the policy to resources and scope, and declares how validation results are enforced.
+  wrong:
+    b: An operator permission does not connect a policy to admission requests.
+    c: The API server evaluates admission configuration; kubelets do not load this binding.
+    d: NetworkPolicy affects network traffic, not API admission behavior.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+  title: Validating Admission Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Validation failure is reported to the request client as a warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: gdp-q-0009
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A source file contains newline-delimited JSON. Each sale has a nested store object and a repeated items
+  array, and the analyst wants to preserve that structure in BigQuery.
+question: What should the ingestion owner do first?
+options:
+- id: a
+  text: Use a JSON load configuration and validate the record schema with a representative sample.
+- id: b
+  text: Load it as CSV and map each line to a single string column.
+- id: c
+  text: Create a CSV external table because external tables infer nested arrays.
+- id: d
+  text: Flatten every item into separate files before determining how the report aggregates sales.
+answer:
+- a
+explanation:
+  correct: Newline-delimited JSON represents records with nested fields; sample validation checks the actual schema.
+  wrong:
+    b: CSV does not preserve the nested and repeated structure described here.
+    c: The source is JSON, and external CSV does not provide repeated nested arrays.
+    d: Flattening can alter row cardinality and aggregation; decide the target model before transforming.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/loading-data
+  title: Introduction to loading data (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Avro, CSV, JSON, ORC, or Parquet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

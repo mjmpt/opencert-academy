@@ -1,0 +1,46 @@
+id: gcd-q-0007
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An agent service uses direct Gemini model calls plus a grounding tool. During peak hours, model requests
+  spill over while grounding reports quota errors. The model reservation has spare capacity on some days.
+question: Which operational response best addresses both symptoms?
+options:
+- id: a
+  text: Measure model input and output demand for the supported model version, review PT sizing, and assess grounding
+    quota separately.
+- id: b
+  text: Change the model alias and leave the reservation unchanged, because aliases always inherit the reservation.
+- id: c
+  text: Increase Provisioned Throughput until grounding errors stop, because the reservation covers all tools called
+    by an agent.
+- id: d
+  text: Disable request metrics and use query count alone to determine whether the service is healthy.
+answer:
+- a
+explanation:
+  correct: PT sizing depends on model-specific request throughput and shape. Tool quotas such as grounding must
+    be assessed separately, so both symptoms need their own evidence.
+  wrong:
+    b: The documented supported path requires a specific model version ID rather than a model alias.
+    c: Provisioned Throughput does not include or bypass quotas for other tools such as grounding.
+    d: Query count omits input and output workload, spillover, tool health, and user-visible outcomes.
+sources:
+- url: https://docs.cloud.google.com/gemini/platform/models/consumption-options/provisioned-throughput/supported-models
+  title: Supported models
+  checked: '2026-12-13'
+  expect:
+  - doesn't include or bypass quotas for other tools
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

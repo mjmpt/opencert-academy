@@ -1,0 +1,20 @@
+id: ica-q-0065
+exam: istio-ica
+lang: zh-hans
+scenario: 团队应用了一个 VirtualService，但分析器报告其引用的主机不在网格中。该对象已存储在 Kubernetes 中，且看不到流量变化。
+question: 操作员首先应检查什么？
+options:
+- id: a
+  text: VirtualService 和相关服务资源中的主机名及命名空间引用。
+- id: b
+  text: 集群中每个工作负载的 Envoy 访问日志格式。
+- id: c
+  text: 每个 Istiod 容器配置的 CPU 请求量。
+- id: d
+  text: 公共入口网关上 TLS 证书的到期日期。
+explanation:
+  correct: 报告指出主机缺失，这是配置关系问题。应检查拼写、命名空间和对应服务，然后再调查无关的运行时设置。
+  wrong:
+    b: 访问日志可能有助于解释已观察到的请求，但分析器已指出存在缺失的配置引用。
+    c: 资源规格无法解决 VirtualService 主机在网格中没有匹配服务的问题。
+    d: Gateway 证书有效性会影响边缘处的 TLS，而不会影响此路由主机能否解析到网格服务。

@@ -1,0 +1,22 @@
+id: dbde-q-0072
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: A validação do bundle termina com êxito, mas apresenta um aviso de que uma propriedade de recurso não
+  foi encontrada no esquema do objeto.
+question: O que o engenheiro de release deve fazer?
+options:
+- id: a
+  text: Consulte a referência de configuração e corrija ou explique a propriedade não compatível antes da implantação
+- id: b
+  text: Ignore o aviso porque um código de saída zero prova que a propriedade foi aplicada
+- id: c
+  text: Implante primeiro e inspecione a propriedade somente se o job falhar
+- id: d
+  text: Substitua a validação por bundle run para que o job resolva a propriedade
+explanation:
+  correct: Um aviso de esquema significa que talvez a propriedade não seja reconhecida pelo esquema do recurso;
+    consulte a referência de configuração e resolva a questão antes da implantação.
+  wrong:
+    b: O código de saída de validação bem-sucedida não prova que uma propriedade não compatível foi aceita ou aplicada.
+    c: Implantar antes de investigar pode publicar uma configuração cuja propriedade seja ignorada ou inválida.
+    d: Executar o job não substitui a validação do esquema nem confirma que a propriedade do recurso é compatível.

@@ -1,0 +1,44 @@
+id: awsdeng-q-0065
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security engineer reviews a customer managed KMS key used by the data lake. The team wants to know which
+  policy is the primary resource-level mechanism controlling use of that key.
+question: Which policy should the engineer inspect first?
+options:
+- id: a
+  text: The IAM permissions boundary attached to the query user.
+- id: b
+  text: The KMS key policy attached to the key.
+- id: c
+  text: The S3 lifecycle configuration for the data prefix.
+- id: d
+  text: The Lake Formation row filter expression.
+answer:
+- b
+explanation:
+  correct: KMS key policies are the primary way to control access to KMS keys. IAM policies and grants can also
+    contribute to authorization.
+  wrong:
+    a: A permissions boundary can constrain an IAM identity, but it is not the key's primary resource policy.
+    c: An S3 lifecycle rule manages object retention actions, not KMS key authorization.
+    d: A row filter controls which rows a query returns, not permission to use a KMS key.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/key-policies.html
+  title: Key policies in AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - Key policies are the primary way to control access to KMS keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0070
+objective_ids:
+- ghf-5.3
+difficulty_target: easy
+scenario: A maintainer repeatedly asks new accessibility issue reporters for the affected page URL and reproduction
+  steps. Each response still needs a brief review before posting.
+question: Which feature best reduces repetitive typing while preserving that review?
+options:
+- id: a
+  text: An assignee added automatically to every new issue
+- id: b
+  text: A saved reply that the maintainer selects and edits before posting
+- id: c
+  text: A milestone containing all accessibility reports
+- id: d
+  text: A project view grouped by repository
+answer:
+- b
+explanation:
+  correct: A saved reply provides reusable comment text and can be edited before it is posted to a specific issue.
+  wrong:
+    a: An assignee records ownership rather than reusable communication text.
+    c: A milestone groups issues and pull requests but does not provide a response template.
+    d: A project view changes how items are presented and does not prepare a comment.
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/working-with-saved-replies/about-saved-replies
+  title: About saved replies
+  checked: '2026-12-13'
+  expect:
+  - reusable response to issues and pull requests
+  - Save time

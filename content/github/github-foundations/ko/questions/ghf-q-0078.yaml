@@ -1,0 +1,20 @@
+id: ghf-q-0078
+exam: github-foundations
+lang: ko
+scenario: 한 개발자가 2FA를 활성화하면 기존 SSH Git 워크플로에서 푸시할 때마다 이제 2차 인증을 요청할 것이라고 말합니다.
+question: 어떤 설명이 정확한가요?
+options:
+- id: a
+  text: 2FA가 SSH 키를 패스키로 대체합니다
+- id: b
+  text: 2FA는 SSH 인증을 변경하지 않으며, SSH는 구성된 키를 계속 사용합니다
+- id: c
+  text: 브라우저 패스키가 SSH 클라이언트로 복사됩니다
+- id: d
+  text: 계정 2FA가 활성화되면 SSH가 비활성화됩니다
+explanation:
+  correct: 2FA를 활성화해도 SSH URL을 사용하는 명령줄 인증은 변경되지 않습니다.
+  wrong:
+    a: 패스키는 SSH 키를 대체하지 않습니다.
+    c: 브라우저 패스키는 SSH 구성에 자동으로 복사되지 않습니다.
+    d: SSH는 구성된 키를 사용하여 계속 사용할 수 있습니다.

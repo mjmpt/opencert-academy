@@ -1,0 +1,20 @@
+id: gcpnet-q-0037
+exam: google-cloud-network-engineer
+lang: ja
+scenario: チームが Shared VPC ワークロード用のプライベートゾーンを作成します。
+question: 文書化されたホストプロジェクトモデルを使用して Shared VPC ネットワークにゾーンを関連付けるには、どこに作成すべきですか？
+options:
+- id: a
+  text: Shared VPC ホストプロジェクト
+- id: b
+  text: ワークロード VM プロジェクト
+- id: c
+  text: 別の請求先アカウントのプロジェクト
+- id: d
+  text: DNS レジストラのプロジェクト
+explanation:
+  correct: Shared VPC で使用する Cloud DNS プライベートゾーンは、ホストプロジェクトで作成し、ネットワークを認可します。
+  wrong:
+    b: ホストプロジェクトモデルでは、Shared VPC の所有者のプロジェクトにゾーンを配置します。
+    c: VM プロジェクトが必ずしも Shared VPC ホストとは限りません。
+    d: 請求先の所有権によって Shared VPC のゾーンスコープが決まるわけではありません。

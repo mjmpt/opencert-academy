@@ -1,0 +1,51 @@
+id: cba-q-0023
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company installs a frontend plugin package, but users do not see its page. The plugin exports a page
+  extension and the package installation completed successfully.
+question: What should the app team verify next?
+options:
+- id: a
+  text: That the plugin runs as a separate backend container by default.
+- id: b
+  text: That the database has copied the plugin page into every user account.
+- id: c
+  text: That the plugin has been added to the app composition and its extension conditions are satisfied.
+- id: d
+  text: That the browser has disabled all route bindings for the application.
+answer:
+- c
+explanation:
+  correct: The app wires plugin extensions into its extension tree. Installation alone does not ensure the contribution
+    is composed or that its conditions allow it.
+  wrong:
+    a: A frontend plugin does not automatically require a separate backend container.
+    b: Frontend page composition is not achieved by copying page definitions into user records.
+    d: The scenario gives no evidence that route bindings are globally disabled; first confirm app composition and
+      conditions.
+sources:
+- url: https://backstage.io/docs/frontend-system/architecture/plugins/
+  title: Frontend Plugins (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - extensions for your plugin
+  - Installing a Plugin in an App
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - app extension tree
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

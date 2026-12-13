@@ -1,0 +1,46 @@
+id: cnpa-q-0084
+exam: cnpa
+objective_ids:
+- cnpa-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Developers can find service documentation in the portal, but the platform team still receives requests
+  for routine project creation. The process is stable and has a known set of permitted inputs.
+question: Which improvement most directly turns this documented path into controlled self-service?
+options:
+- id: a
+  text: Add a portal workflow with validated inputs and bounded automation steps
+- id: b
+  text: Give all developers cluster administrator rights and retain the documentation
+- id: c
+  text: Replace the catalog with a ticket queue that asks the same questions
+- id: d
+  text: Let each team create a different script without a shared support owner
+answer:
+- a
+explanation:
+  correct: A guided workflow can automate a stable common request while enforcing the approved input and action
+    boundaries.
+  wrong:
+    b: Broad cluster privileges exceed the requirement and bypass platform controls.
+    c: A ticket queue preserves manual handoffs rather than providing direct execution of the standardized task.
+    d: Independent scripts fragment the user experience and leave reliability and support unclear.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/
+  title: Backstage Software Catalog
+  checked: '2026-12-13'
+  expect:
+  - All the software in your company
+  - and who owns it
+  - discoverable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

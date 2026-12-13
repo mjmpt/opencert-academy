@@ -1,0 +1,44 @@
+id: lpidev-q-0050
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release operator can list Pods in `payments` but receives a forbidden response when requesting Deployments.
+question: What does the forbidden response indicate?
+options:
+- id: a
+  text: The kubeconfig has no cluster endpoint configured.
+- id: b
+  text: The current identity is not authorized for the requested resource operation.
+- id: c
+  text: The API server is unreachable, so the client guessed the denial.
+- id: d
+  text: The namespace does not exist, which always produces a forbidden response.
+answer:
+- b
+explanation:
+  correct: A forbidden response is an authorization result from the API server. The operator should request the
+    narrow permission required for this resource and verb. A successful Pod list does not imply Deployment access.
+  wrong:
+    a: A missing endpoint or invalid connection would prevent an API response rather than produce an authorization
+      decision.
+    c: An unreachable server typically causes a connection or timeout error, not an API forbidden response.
+    d: A nonexistent namespace is not established by this message, and the denial does not prove that condition.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - contexts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

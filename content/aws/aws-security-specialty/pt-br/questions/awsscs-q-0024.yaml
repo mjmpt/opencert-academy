@@ -1,0 +1,25 @@
+id: awsscs-q-0024
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um comandante de incidente isolou uma carga de trabalho comprometida e restaurou o serviço a partir de
+  uma imagem confiável. Durante a validação, investigadores descobrem uma segunda conta com atividade relacionada.
+question: O que o comandante deve fazer em seguida?
+options:
+- id: a
+  text: Encerre o incidente porque a carga de trabalho original passou na verificação de integridade.
+- id: b
+  text: Continue a recuperação sem alterar o escopo do incidente existente.
+- id: c
+  text: Retorne à análise, amplie o escopo e aplique a contenção quando as evidências justificarem.
+- id: d
+  text: Exclua os recursos da segunda conta antes de registrar seu estado.
+explanation:
+  correct: As fases da resposta a incidentes podem se repetir. Atividade relacionada em outra conta altera o escopo
+    e exige análise, com contenção baseada na ameaça e no impacto.
+  wrong:
+    a: A integridade da aplicação não comprova que os recursos e as identidades relacionados estejam seguros nem
+      que o incidente esteja contido.
+    b: Continuar a recuperação sabendo que o escopo está incompleto cria o risco de devolver sistemas afetados antes
+      de compreender o evento mais amplo.
+    d: Excluir recursos antes de preservar evidências relevantes pode prejudicar a investigação e causar impacto
+      evitável no serviço.

@@ -1,0 +1,45 @@
+id: awsdeng-q-0077
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company must detect when a backup resource is configured to copy regulated data into a disallowed Region.
+  The compliance team also needs a record of configuration changes.
+question: Which service is most directly suited to evaluate resource configuration against this requirement?
+options:
+- id: a
+  text: Amazon Macie
+- id: b
+  text: AWS CloudTrail Lake
+- id: c
+  text: Amazon Athena
+- id: d
+  text: AWS Config
+answer:
+- d
+explanation:
+  correct: AWS Config records resource configuration history and can evaluate resources with rules for compliance.
+  wrong:
+    a: Macie focuses on S3 security posture and sensitive data discovery rather than general configuration evaluation
+      of backup resources.
+    b: CloudTrail Lake queries recorded account activity, but it does not itself evaluate resource configuration
+      against a compliance rule.
+    c: Athena queries data in supported sources and does not provide AWS resource configuration evaluation.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/WhatIsConfig.html
+  title: What is AWS Config?
+  checked: '2026-12-13'
+  expect:
+  - AWS Config rules to evaluate the configuration settings of your AWS resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

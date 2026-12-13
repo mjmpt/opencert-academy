@@ -1,0 +1,24 @@
+id: ghactions-q-0032
+exam: github-actions
+lang: pt-br
+scenario: Um job de build Linux cria `dist/app.tar.gz`. Um job de implantação Windows é executado em um runner separado
+  e precisa publicar exatamente o arquivo que passou nos testes.
+question: O que o workflow deve fazer para transferir esse pacote?
+options:
+- id: a
+  text: Envie o arquivo como um artefato com nome e, em seguida, baixe esse artefato no job de implantação.
+- id: b
+  text: Grave os bytes do arquivo em GITHUB_ENV para que o job de implantação herde o conteúdo do arquivo.
+- id: c
+  text: Armazene o caminho do arquivo em uma saída do job e espere que o GitHub copie o arquivo automaticamente.
+- id: d
+  text: Adicione uma dependência do job de build e use o mesmo caminho relativo do workspace.
+explanation:
+  correct: Artefatos transferem arquivos entre jobs. O job de implantação deve baixar o artefato nomeado e implantar
+    o pacote testado.
+  wrong:
+    b: GITHUB_ENV define variáveis para etapas posteriores em um único job. Não é um mecanismo de transferência
+      binária nem de armazenamento entre jobs.
+    c: Uma saída do job contém um valor de string, como um caminho ou uma versão, e não os bytes do arquivo nesse
+      caminho.
+    d: needs estabelece a ordem e o acesso às saídas, mas jobs separados não compartilham o workspace de seus runners.

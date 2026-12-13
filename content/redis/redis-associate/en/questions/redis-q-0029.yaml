@@ -1,0 +1,45 @@
+id: redis-q-0029
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A parts catalog API receives repeated reads for product 4821. The authoritative database remains available,
+  and the team wants Redis to avoid repeated primary reads.
+question: Which request flow implements cache-aside for this product?
+options:
+- id: a
+  text: Write an empty Redis value before checking whether the database has the record
+- id: b
+  text: Query the database on every request and write the result only to Redis
+- id: c
+  text: Read Redis first, query the database on a miss, then cache the returned record
+- id: d
+  text: Copy every database row into Redis during each API request
+answer:
+- c
+explanation:
+  correct: Cache-aside checks Redis first, falls back to the primary on a miss, and stores a valid loaded value
+    for later reads.
+  wrong:
+    a: An empty placeholder does not establish that the database record exists and can hide a valid value.
+    b: This still queries the primary for every request, so Redis does not serve the repeated read path.
+    d: Cache-aside loads requested records on demand rather than copying the whole database for each request.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside
+  checked: '2026-12-13'
+  expect:
+  - the application reads from Redis on every request
+  - falls back to the primary on a miss
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: itil-q-0059
+exam: itil5f
+lang: es
+scenario: Un equipo implementa una corrección y declara que la mejora ha concluido. Nadie registró las medidas iniciales, el objetivo, el responsable ni la fecha de revisión, por lo que nadie puede determinar si hubo alguna mejora.
+question: ¿Qué secuencia del modelo se omitió?
+options:
+- id: a
+  text: Visión y estado actual, estado objetivo, plan, ejecución y comprobación con medidas reales
+- id: b
+  text: Planificar, mejorar, involucrar, diseñar y dar soporte
+- id: c
+  text: Descubrir, diseñar, adquirir y construir, únicamente
+- id: d
+  text: Event, incident, problem y known error
+explanation:
+  correct: El modelo de mejora continua parte de la visión y el estado actual, define un objetivo, planifica y ejecuta acciones, y después comprueba los resultados reales frente a la línea base.
+  wrong:
+    b: Esas son actividades de la cadena de valor, no los pasos de mejora.
+    c: Son actividades del ciclo de vida. La disciplina que falta es la secuencia del modelo de mejora.
+    d: Esos términos describen registros de fallos, no la mejora.

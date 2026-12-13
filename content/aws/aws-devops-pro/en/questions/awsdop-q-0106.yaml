@@ -1,0 +1,45 @@
+id: awsdop-q-0106
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team routes GuardDuty findings to an EventBridge rule. After a team creates a suppression rule
+  for a noisy finding type, those findings stop opening cases.
+question: What explains this behavior?
+options:
+- id: a
+  text: EventBridge only receives findings when AWS Config marks the resource noncompliant
+- id: b
+  text: GuardDuty suppression automatically archives matches and does not send them to EventBridge
+- id: c
+  text: CloudTrail management events must be enabled for each finding type
+- id: d
+  text: The EventBridge rule must use an organization trail as its event source
+answer:
+- b
+explanation:
+  correct: A suppression rule archives matching findings, so they are not sent to EventBridge.
+  wrong:
+    a: AWS Config compliance status does not control whether GuardDuty findings reach EventBridge.
+    c: GuardDuty findings do not require CloudTrail management events to be enabled per finding type for EventBridge
+      delivery.
+    d: An organization trail is not required as the event source for GuardDuty findings.
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/findings_suppression-rule.html
+  title: Suppression rules in GuardDuty
+  checked: '2026-12-13'
+  expect:
+  - Suppressed findings are not sent to AWS Security Hub CSPM, Amazon Simple Storage Service, Amazon Detective,
+    or Amazon EventBridge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

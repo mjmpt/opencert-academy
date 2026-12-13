@@ -1,0 +1,24 @@
+id: az700-q-0033
+exam: az-700
+lang: fr
+scenario: Une API régionale utilise des services TCP et UDP sur des instances de machine virtuelle dans une région
+  Azure. L’équipe a besoin d’une adresse IP virtuelle privée pour les appelants connectés au réseau virtuel.
+question: Quel service et quelle interface frontale l’ingénieur doit-il choisir ?
+options:
+- id: a
+  text: Traffic Manager avec un point de terminaison DNS privé
+- id: b
+  text: Gateway Load Balancer comme interface frontale de l’application
+- id: c
+  text: Application Gateway avec un écouteur public
+- id: d
+  text: Azure Load Balancer interne régional
+explanation:
+  correct: Un Load Balancer interne régional fournit une interface frontale privée de couche 4 pour les backends
+    TCP ou UDP de la région.
+  wrong:
+    a: Traffic Manager renvoie des réponses de point de terminaison DNS et ne fournit pas l’adresse IP virtuelle
+      privée de couche 4 demandée.
+    b: Gateway Load Balancer insère les appliances réseau prises en charge dans un chemin. Il ne sert pas d’interface
+      frontale privée à l’application cliente.
+    c: Application Gateway gère le trafic applicatif HTTP et HTTPS, pas un besoin générique de service TCP ou UDP.

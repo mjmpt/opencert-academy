@@ -1,0 +1,45 @@
+id: pcet-q-0055
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python service logs through a module-level logger created with logging.getLogger(__name__). Its INFO
+  events do not appear in a default run.
+question: Which explanation best accounts for the missing events?
+options:
+- id: a
+  text: >-
+    The root logger defaults to WARNING, so INFO records are below its threshold.
+- id: b
+  text: A named logger cannot emit records until a file handler is attached directly.
+- id: c
+  text: Python discards records created by loggers whose names contain periods.
+- id: d
+  text: The logging module accepts only WARNING and more severe levels.
+answer:
+- a
+explanation:
+  correct: The root logger starts at WARNING, so INFO is filtered unless configuration lowers the effective threshold.
+  wrong:
+    b: A logger can propagate to ancestor handlers and does not need its own file handler.
+    c: Period-separated logger names are supported as a hierarchy and do not discard records.
+    d: Logging defines DEBUG and INFO as well as more severe levels.
+sources:
+- url: https://docs.python.org/3/library/logging.html
+  title: logging, Logging facility for Python
+  checked: '2026-12-13'
+  expect:
+  - The root logger is created with level WARNING
+  - effective level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

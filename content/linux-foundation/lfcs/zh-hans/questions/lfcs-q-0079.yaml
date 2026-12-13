@@ -1,0 +1,20 @@
+id: lfcs-q-0079
+exam: lfcs
+lang: zh-hans
+scenario: systemd 服务报告无法打开更多文件。管理员的交互式 shell 限制更高，因此团队需要获取正在运行的守护进程的相关证据。
+question: 哪项检查会直接报告守护进程当前的资源限制？
+options:
+- id: a
+  text: 在管理员的交互式 shell 中运行 `ulimit -n`。
+- id: b
+  text: 读取 `/etc/security/limits.conf`，但不检查进程。
+- id: c
+  text: 针对守护进程当前的 PID 运行 `prlimit --pid 2480`。
+- id: d
+  text: 运行 `df -h /var/log` 以显示守护进程的打开文件上限。
+explanation:
+  correct: '`prlimit` 可以获取指定 PID 的限制，因此它测量的是事件中所涉及的进程，而不是另一个 shell。'
+  wrong:
+    a: shell 的限制适用于该 shell 及其子进程。它不能证明已经运行的系统服务继承了什么限制。
+    b: 该文件可能描述 PAM 会话策略，但它不能证明是什么启动器启动了这个守护进程，也不能证明其实时进程当前具有哪些值。
+    d: '`df` 报告文件系统容量。它不会显示进程资源限制或打开的文件描述符数量。'

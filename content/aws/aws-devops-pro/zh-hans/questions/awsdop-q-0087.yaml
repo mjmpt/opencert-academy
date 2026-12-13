@@ -1,0 +1,20 @@
+id: awsdop-q-0087
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 服务事件应向操作人员发送告警，但不得自动更改基础设施。
+question: 哪种目标符合要求？
+options:
+- id: a
+  text: 一种会重启每个实例的直接告警操作。
+- id: b
+  text: 一个执行角色权限宽泛的 Automation 运行手册。
+- id: c
+  text: 一种将事件路由给值班团队的通知目标。
+- id: d
+  text: 一个会删除受影响资源的 Lambda 函数。
+explanation:
+  correct: 通知会将事件发送给人员进行分类处理，且本身不会修改基础设施。
+  wrong:
+    a: 重启会更改基础设施，不符合仅通知的要求。
+    b: Automation 会执行操作步骤，仅通知场景无需使用它。
+    d: 删除与发送告警无关，还会引入破坏性副作用。

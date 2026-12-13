@@ -1,0 +1,44 @@
+id: ica-q-0061
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer wants to inspect a complete set of Istio YAML manifests before any cluster change. The files
+  are in `./networking`.
+question: Which command analyzes those files without consulting the live cluster?
+options:
+- id: a
+  text: Run `istioctl proxy-status ./networking/`.
+- id: b
+  text: Run `istioctl analyze --use-kube=false ./networking/`.
+- id: c
+  text: Run `kubectl apply -f ./networking/` and inspect the apply response.
+- id: d
+  text: Run `istioctl proxy-config routes ./networking/`.
+answer:
+- b
+explanation:
+  correct: The analyze command accepts local files, and `--use-kube=false` disables cluster access for that analysis.
+  wrong:
+    a: proxy-status reports connected proxy synchronization, not local manifest validity.
+    c: Applying files changes cluster state and is not a pre-change offline analysis.
+    d: proxy-config inspects a particular proxy’s loaded Envoy configuration, not a local manifest directory.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze is a diagnostic tool that can detect potential issues
+  - The tool also supports performing analysis of a set of local Kubernetes yaml configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

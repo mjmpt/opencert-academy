@@ -1,0 +1,44 @@
+id: lpidev-q-0033
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A thumbnail worker has exited after a deployment. The on-call administrator wants to determine its configured
+  image, environment, mounts, and exit state before deciding whether to recreate it.
+question: Which command provides structured details about that existing container?
+options:
+- id: a
+  text: docker image ls thumbnail-worker
+- id: b
+  text: docker volume create thumbnail-worker
+- id: c
+  text: docker network ls thumbnail-worker
+- id: d
+  text: docker inspect thumbnail-worker
+answer:
+- d
+explanation:
+  correct: Inspect returns structured configuration and runtime details for the named container, which supports
+    an evidence-based diagnosis.
+  wrong:
+    a: Image listing displays local images and does not inspect a container's stored runtime settings.
+    b: Creating a volume changes storage configuration and does not gather incident evidence.
+    c: Network listing inventories networks and does not show the container's complete configuration or exit state.
+sources:
+- url: https://docs.docker.com/reference/cli/docker/inspect/
+  title: docker inspect reference
+  checked: '2026-12-13'
+  expect:
+  - Return low-level information on Docker objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

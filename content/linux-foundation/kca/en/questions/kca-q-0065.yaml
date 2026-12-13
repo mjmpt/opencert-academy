@@ -1,0 +1,46 @@
+id: kca-q-0065
+exam: kca
+objective_ids:
+- kca-5.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Kyverno rule matches Pods and uses `patchesJson6902` to set a security field. The team creates Deployments
+  and expects the same policy behavior on their Pod templates.
+question: What should the administrator plan to do to cover those controller-created Pods?
+options:
+- id: a
+  text: Create explicit rules for the relevant controllers because JSON Patch Pod rules are not auto-generated.
+- id: b
+  text: Change the policy kind to Policy so the rule is copied into every namespace.
+- id: c
+  text: Rely on Kyverno auto-generation because every Pod mutation is converted to controller rules.
+- id: d
+  text: Add the controller names to the policy status autogen list manually.
+answer:
+- a
+explanation:
+  correct: Kyverno does not convert JSON Patch mutations on Pods to higher-level controller rules, so explicit rules
+    may be needed.
+  wrong:
+    b: Policy scope changes namespace reach, not whether Pod JSON Patch mutations generate controller rules.
+    c: The documented auto-generation feature has this JSON Patch mutation exception.
+    d: Kyverno derives generated status rules; an administrator should not edit status as a substitute for policy
+      rules.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/mutate/
+  title: Mutate Rules
+  checked: '2026-12-13'
+  expect:
+  - patchesJson6902 does not support
+  - auto-gen feature
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

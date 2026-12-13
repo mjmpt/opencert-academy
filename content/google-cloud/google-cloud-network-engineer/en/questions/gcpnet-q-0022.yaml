@@ -1,0 +1,45 @@
+id: gcpnet-q-0022
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An inspection path should apply only to packets from a tagged VM group and match both source and destination
+  ranges.
+question: Which route and next hop support this traffic selection?
+options:
+- id: a
+  text: A broad default static route with lower numeric priority.
+- id: b
+  text: VPC Network Peering that exports the policy to the peer.
+- id: c
+  text: A Cloud Router advertisement that encodes VM network tags.
+- id: d
+  text: A policy-based route targeting an internal passthrough Network Load Balancer.
+answer:
+- d
+explanation:
+  correct: Policy-based routes support VM applicability by network tag and direct matching traffic to an internal
+    passthrough Network Load Balancer.
+  wrong:
+    a: A broad static route selects by destination prefix and affects more traffic than intended.
+    b: Policy-based routes are not exchanged through VPC Network Peering.
+    c: BGP advertisements exchange prefixes, not VM tag-based packet selection.
+sources:
+- url: https://cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes
+  checked: '2026-12-13'
+  expect:
+  - network tags
+  - internal passthrough Network Load Balancer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

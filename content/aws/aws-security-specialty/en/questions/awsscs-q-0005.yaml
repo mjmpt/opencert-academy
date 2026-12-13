@@ -1,0 +1,48 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company uses a GuardDuty suppression rule for a known test resource. The team assumes suppressed findings
+  will still create EventBridge tickets for monthly trend review, but tests show no tickets arrive.
+question: Which explanation should guide the team's next design decision?
+options:
+- id: a
+  text: EventBridge receives GuardDuty findings only after a CloudWatch alarm changes state.
+- id: b
+  text: GuardDuty sends findings to EventBridge only when an SNS email subscription is confirmed.
+- id: c
+  text: Automatically archived findings from suppression rules are not sent to EventBridge.
+- id: d
+  text: Security Hub aggregation disables EventBridge delivery for all linked Regions.
+answer:
+- c
+explanation:
+  correct: GuardDuty documents that findings automatically archived by suppression rules are not sent to EventBridge,
+    including subsequent occurrences after suppression.
+  wrong:
+    a: GuardDuty publishes finding events directly to EventBridge. A CloudWatch alarm is not a prerequisite for
+      event generation.
+    b: SNS subscription confirmation matters when SNS is the selected target, but it does not control whether GuardDuty
+      publishes an event to EventBridge.
+    d: Security Hub cross-Region aggregation does not generally disable the separate GuardDuty EventBridge event
+      path.
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/guardduty_findings_eventbridge.html
+  title: Processing GuardDuty findings with Amazon EventBridge
+  checked: '2026-12-13'
+  expect:
+  - findings that are automatically archived with Suppression rules
+  - are not sent to EventBridge
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

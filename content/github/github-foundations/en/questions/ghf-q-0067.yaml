@@ -1,0 +1,43 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0067
+objective_ids:
+- ghf-5.2
+difficulty_target: easy
+scenario: A team wants an issue to enter the project with Status set to Todo when it is added.
+question: Which configuration should the project administrator use?
+options:
+- id: a
+  text: A repository milestone with a due date
+- id: b
+  text: A label named Todo with no workflow
+- id: c
+  text: A saved reply asking the reporter to set status
+- id: d
+  text: A built-in workflow that sets status when an item is added
+answer:
+- d
+explanation:
+  correct: A built-in project workflow can set Status to Todo when an item is added.
+  wrong:
+    a: A milestone groups repository issues and pull requests but does not set project Status on addition.
+    b: A label classifies repository work and does not itself configure a project status transition.
+    c: A saved reply is reusable comment text and does not alter project fields.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations
+  checked: '2026-12-13'
+  expect:
+  - set the status to Todo
+  - built-in workflows

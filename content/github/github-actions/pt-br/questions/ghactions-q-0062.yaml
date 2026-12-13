@@ -1,0 +1,26 @@
+id: ghactions-q-0062
+exam: github-actions
+lang: pt-br
+scenario: Uma execução com falha do Actions tem logs comuns, mas eles não mostram se o processo worker do runner
+  falhou durante a preparação do job. O responsável pela manutenção pode executar novamente o workflow e tem permissão
+  para definir variáveis do repositório.
+question: Qual configuração de diagnóstico adiciona os logs do processo do runner e do processo worker ao arquivo
+  baixado?
+options:
+- id: a
+  text: Defina ACTIONS_STEP_DEBUG como true, o que adiciona os logs do processo do runner e do processo worker.
+- id: b
+  text: Defina GITHUB_ACTION_PATH como true, o que registra detalhes de coordenação do job.
+- id: c
+  text: Defina ACTIONS_RUNNER_DEBUG como true, o que adiciona os logs do processo do runner e do processo worker.
+- id: d
+  text: Defina RUNNER_TEMP como true, o que expande o payload do evento do workflow.
+explanation:
+  correct: ACTIONS_RUNNER_DEBUG ativa o registro de diagnóstico do runner. O GitHub documenta que o arquivo passa
+    a incluir os logs do processo do runner e do processo worker.
+  wrong:
+    a: ACTIONS_STEP_DEBUG aumenta o nível de detalhe nos logs das etapas. Essa não é a configuração documentada
+      para os dois arquivos de log de diagnóstico do runner.
+    b: GITHUB_ACTION_PATH identifica o diretório da action para o código da action. Não ativa o registro de diagnóstico.
+    d: RUNNER_TEMP é um caminho do ambiente do runner, não uma opção documentada para logs de diagnóstico do runner
+      nem para a saída do payload do evento.

@@ -1,0 +1,23 @@
+id: ghactions-q-0009
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe quer que uma etapa de relatório seja executada após falhas nos testes, mas a implantação em
+  produção deve continuar bloqueada, a menos que os testes e o empacotamento sejam bem-sucedidos.
+question: Qual abordagem é mais segura?
+options:
+- id: a
+  text: Use uma condição tolerante a falhas para o relatório e mantenha a implantação dependente dos jobs obrigatórios
+    bem-sucedidos.
+- id: b
+  text: Use `always()` no relatório e na implantação para que os operadores possam inspecionar a execução.
+- id: c
+  text: 'Defina `continue-on-error: true` nos testes e não use nenhuma condição na implantação.'
+- id: d
+  text: Remova `needs` e use a ordem dos jobs no arquivo.
+explanation:
+  correct: O relatório pode ser executado explicitamente após uma falha. A implantação deve manter as barreiras
+    de dependência bem-sucedida e não deve herdar a exceção do relatório.
+  wrong:
+    b: Fazer a implantação sempre ser executada pode contornar as barreiras de qualidade obrigatórias.
+    c: Uma falha de teste tolerada deixa de bloquear a implantação de forma confiável.
+    d: A ordem em que os jobs são listados não impõe uma sequência.

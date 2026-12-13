@@ -1,0 +1,21 @@
+id: kcn-q-0045
+exam: kcna
+lang: ja
+scenario: Deployment には別々のノード上に 3 つのレプリカがあります。各レプリカは異なるデータベースシャードに書き込みます。ストレージチームは
+  ReadWriteOnce をサポートするブロッククラスを提供しています。
+question: 意図しない共有書き込みを最も効果的に防ぐストレージ設計はどれですか？
+options:
+- id: a
+  text: ReadWriteOnce はグローバルに Pod を 1 つだけ許可するという前提で、共有クレームを 1 つ使用する
+- id: b
+  text: StatefulSet のクレームテンプレートを使ってレプリカごとにクレームを使用する
+- id: c
+  text: 各 Pod で emptyDir を使用し、コンテナーのシャットダウン時にデータをコピーする
+- id: d
+  text: 各ノード上の同じパスに同じ hostPath をマウントする
+explanation:
+  correct: StatefulSet のクレームテンプレートはレプリカごとに個別のクレームを作成し、永続データを個別に所有する設計に適合します。
+  wrong:
+    a: ReadWriteOnce はノード単位のマウントモードであり、必ずしも Pod が 1 つだけという意味ではありません。レプリカごとの分離設計ではありません。
+    c: emptyDir は Pod とともに削除され、シャットダウン時のコピーは信頼できる永続化の仕組みではありません。
+    d: hostPath はノード固有であり、安全な分散ストレージやレプリカの所有権を保証しません。

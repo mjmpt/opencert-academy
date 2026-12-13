@@ -1,0 +1,43 @@
+id: lpidev-q-0010
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses a managed queue today but may move its report processor to another platform. The application
+  currently calls the provider SDK from twelve modules.
+question: Which change most directly reduces the cost of replacing the queue implementation?
+options:
+- id: a
+  text: Copy production credentials into the container image for easier migration.
+- id: b
+  text: Rename the provider SDK package so it appears platform neutral.
+- id: c
+  text: Put queue operations behind a narrow application interface and test its delivery semantics.
+- id: d
+  text: Replace the queue with a database table without testing retry behavior.
+answer:
+- c
+explanation:
+  correct: A narrow boundary localizes provider-specific behavior, while contract tests expose semantic differences.
+  wrong:
+    a: Embedded credentials increase exposure and do not provide portability.
+    b: Renaming does not remove SDK dependencies or change application behavior.
+    d: A database table may have different delivery, concurrency, and retry behavior that must be designed and tested.
+sources:
+- url: https://www.lpi.org/our-certifications/exam-701-objectives/
+  title: DevOps Tools Engineer Exam 701 Objectives (LPI)
+  checked: '2026-12-13'
+  expect:
+  - Standard Components and Platforms
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: jsec-q-0065
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a controlled transition, a help desk reports that one established application flow reset while
+  new connections succeed. Cluster roles changed as expected, and the team has timestamped endpoint logs.
+question: What is the best next diagnostic comparison?
+options:
+- id: a
+  text: Increase the primary node priority before collecting further evidence
+- id: b
+  text: Compare existing-flow synchronization evidence with the failover timeline and endpoint logs
+- id: c
+  text: Replace the security policy because every reset indicates a deny action
+- id: d
+  text: Compare only the configuration files because runtime state is irrelevant after failover
+answer:
+- b
+explanation:
+  correct: Comparing a pre-existing flow with runtime evidence and aligned timestamps helps isolate continuity problems
+    from policy or path failures.
+  wrong:
+    a: Priority changes can alter ownership behavior but do not explain why this established flow reset.
+    c: The success of new connections argues against treating every reset as a policy denial; verify logs before
+      changing policy.
+    d: Static configuration does not show whether live session state was available at transition time.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-verification.html
+  title: Configure Chassis Cluster and Verification (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Verify information about the number of RTOs sent and received for services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

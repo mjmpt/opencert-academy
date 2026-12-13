@@ -1,0 +1,54 @@
+id: cnpe-q-0026
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A database request has `metadata.generation: 8`, while its Ready condition reflects the prior configuration.
+  The operator updates the condition to Ready immediately after receiving the event, before reconciling generation
+  8.'
+question: What change best prevents users from mistaking the old result for completion of the new request?
+options:
+- id: a
+  text: Copy the new requested values into status as soon as the event arrives.
+- id: b
+  text: Remove the status subresource so users and the operator share one write path.
+- id: c
+  text: Delete and recreate the custom resource after every configuration update.
+- id: d
+  text: Report the generation evaluated and set Ready only after reconciling that generation.
+answer:
+- d
+explanation:
+  correct: Status should report observations about the request. Recording the evaluated generation and delaying
+    Ready until reconciliation completes ties the condition to the current desired state.
+  wrong:
+    a: Copying spec into status does not establish that the database reached that state. It can make an unevaluated
+      request appear complete.
+    b: The status subresource separates status writes from ordinary custom-resource writes. Removing it does not
+      solve stale condition semantics and weakens ownership boundaries.
+    c: Recreating the object is disruptive, can lose useful history, and does not ensure the controller evaluates
+      the new request before reporting Ready.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Controllers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Each controller tries to move the current cluster state closer to the desired state
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: CustomResourceDefinitions (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - PUT requests to the /status subresource take a custom resource object and ignore changes to anything except
+    the status stanza
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

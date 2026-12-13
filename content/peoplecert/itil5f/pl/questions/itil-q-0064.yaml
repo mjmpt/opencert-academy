@@ -1,0 +1,16 @@
+id: itil-q-0064
+exam: itil5f
+lang: pl
+scenario: "Szablon mapowania wymaga terminu określającego strumień wspierający strumienie główne przez dostarczanie danych, dostępu lub zdolności."
+question: "Wpisz typ strumienia: ____"
+options:
+  - { id: a, text: "Core value stream" }
+  - { id: b, text: "Enabling value stream" }
+  - { id: c, text: "Service offering" }
+  - { id: d, text: "Operating model" }
+explanation:
+  correct: "Strumień wspierający obsługuje główne strumienie wartości, na przykład przez dostarczanie danych, infrastruktury lub umiejętności."
+  wrong:
+    a: "Główny strumień bezpośrednio zapewnia konsumentowi oczekiwany rezultat."
+    c: "Oferta usługowa to to, co otrzymują konsumenci. Strumień wspierający ma charakter wspomagający."
+    d: "Model operacyjny opisuje strukturę organizacji i sposób jej działania."

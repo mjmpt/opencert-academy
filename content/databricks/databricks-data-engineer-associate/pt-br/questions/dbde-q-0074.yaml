@@ -1,0 +1,22 @@
+id: dbde-q-0074
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: O relatório de um job com várias tarefas mostra zero em um campo legado de duração de execução no nível
+  do job, embora a execução tenha levado 18 minutos. A equipe quer consultar as durações históricas das tarefas.
+question: Qual fonte de dados a equipe deve usar para a análise de várias tarefas?
+options:
+- id: a
+  text: Somente o campo de duração legacy job_run_timeline
+- id: b
+  text: O tempo limite configurado na definição do job
+- id: c
+  text: A contagem de tarefas do Spark como estimativa de duração
+- id: d
+  text: A tabela job_task_run_timeline
+explanation:
+  correct: A Databricks direciona a análise de duração de jobs não legados ou com várias tarefas para a tabela de
+    linha do tempo das tarefas.
+  wrong:
+    a: Algumas colunas de duração no nível do job se aplicam somente a jobs legados de tarefa única.
+    b: Um tempo limite é um limite, não um registro do tempo real de execução.
+    c: A contagem de tarefas não informa a duração decorrida.

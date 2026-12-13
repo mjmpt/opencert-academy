@@ -1,0 +1,44 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a kernel Oops, a monitoring host continues running but later produces inconsistent service results.
+  The incident lead asks whether an Oops always means the kernel has stopped.
+question: Which response accurately describes the kernel condition?
+options:
+- id: a
+  text: An Oops proves that a filesystem has been cleanly unmounted.
+- id: b
+  text: An Oops is a userspace process exit and cannot affect kernel operation.
+- id: c
+  text: An Oops means the kernel has already rebooted and restored every service.
+- id: d
+  text: An Oops is recoverable in the sense that the kernel can continue, though the host may be unreliable.
+answer:
+- d
+explanation:
+  correct: Kernel documentation distinguishes a recoverable Oops from a panic that halts operation. Continued operation
+    does not guarantee system health, so preserve logs and assess impact.
+  wrong:
+    a: An Oops says nothing about whether a filesystem was cleanly unmounted.
+    b: An Oops is a kernel error condition, not simply a userspace process exit.
+    c: A reboot is not inherent to an Oops; automatic reboot behavior depends on configured panic handling.
+sources:
+- url: https://docs.kernel.org/admin-guide/reporting-issues.html
+  title: Reporting issues (Linux kernel documentation)
+  checked: '2026-12-13'
+  expect:
+  - recoverable error
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0014

@@ -1,0 +1,44 @@
+id: cks-q-0035
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A node team attaches an nftables base chain to the output hook with a drop policy. They want to restrict
+  connections created by host processes, while a separate CNI policy controls application Pod traffic.
+question: Which statement best describes the scope of this output chain?
+options:
+- id: a
+  text: It handles every packet entering or leaving the node, including all forwarded Pod traffic.
+- id: b
+  text: It applies only to packets translated by a NAT chain.
+- id: c
+  text: It filters only incoming connections addressed to local processes.
+- id: d
+  text: It sees packets generated locally, while routed traffic can traverse the forward hook.
+answer:
+- d
+explanation:
+  correct: The nftables output hook processes locally generated packets. Forward is the hook for traffic routed
+    through the machine, although the exact Pod path depends on the network implementation.
+  wrong:
+    a: The output hook is not a universal hook for all node traffic.
+    b: Output filtering is separate from the NAT chain type and does not require NAT.
+    c: Input handles traffic routed to local processes; output handles packets created locally.
+sources:
+- url: https://www.netfilter.org/projects/nftables/manpage.html
+  title: nftables output hook
+  checked: '2026-12-13'
+  expect:
+  - hook output
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: cks-q-0008
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A government team configures `payments.example.gov` in `spec.tls.hosts` and points it at Secret `payments-edge`.
+  Its routing rule instead names `pay.example.gov`. Users report a certificate hostname warning when they visit
+  the routing hostname.
+question: Which configuration correction should the administrator make first?
+options:
+- id: a
+  text: Set the Ingress path type to Exact and keep both hostnames unchanged.
+- id: b
+  text: Change the Service target port to 443 so the controller selects the TLS hostname.
+- id: c
+  text: Align the TLS host, routing host, and certificate names with the intended public hostname.
+- id: d
+  text: Replace the certificate Secret with the cluster root CA Secret.
+answer:
+- c
+explanation:
+  correct: The TLS name and rule hostname should explicitly correspond, and the presented certificate must cover
+    the hostname clients use.
+  wrong:
+    a: Path matching does not resolve a hostname and certificate identity mismatch.
+    b: A backend Service port does not control which client-facing hostname or certificate is selected.
+    d: The cluster root CA is not an application serving certificate and does not correct a hostname mismatch.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress TLS host matching
+  checked: '2026-12-13'
+  expect:
+  - hosts in the tls section need to explicitly match the host in the rules section
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

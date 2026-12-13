@@ -1,0 +1,44 @@
+id: cnpa-q-0024
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A media company runs a formatting check and a unit test suite after each pull request update. Neither
+  check consumes output produced by the other, but the queue has become slow.
+question: What pipeline adjustment can reduce waiting without removing either check?
+options:
+- id: a
+  text: Make the test suite optional so it does not affect the queue.
+- id: b
+  text: Schedule both independent jobs in parallel and report each result.
+- id: c
+  text: Run formatting only after a production deployment succeeds.
+- id: d
+  text: Merge changes first and execute both checks on the default branch later.
+answer:
+- b
+explanation:
+  correct: Since the jobs are independent, running them concurrently can shorten feedback while preserving both
+    checks.
+  wrong:
+    a: Making the test optional removes a useful signal instead of improving how work is scheduled.
+    c: Formatting is a source validation check and should provide feedback before deployment.
+    d: Delaying checks until after merge reduces their value to authors and reviewers.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - the jobs in a stage run in parallel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

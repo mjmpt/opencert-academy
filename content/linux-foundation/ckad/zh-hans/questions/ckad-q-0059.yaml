@@ -1,0 +1,20 @@
+id: ckad-q-0059
+exam: ckad
+lang: zh-hans
+scenario: 某批处理镜像从不调用 Kubernetes API。哪个 Pod 字段可阻止自动挂载 ServiceAccount 令牌？
+question: 要为这个不依赖 API 的批处理工作负载禁用自动挂载 ServiceAccount 令牌，应设置哪个 Pod 字段？
+options:
+- id: a
+  text: 'serviceAccountName: default'
+- id: b
+  text: 'automountServiceAccountToken: false'
+- id: c
+  text: 'runAsNonRoot: true'
+- id: d
+  text: 'restartPolicy: Never'
+explanation:
+  correct: automount 设置控制凭据投射。选择 default 仍会使用一个身份；进程 UID 和重启行为不会影响令牌投射。
+  wrong:
+    a: 选择 default ServiceAccount 只是指定身份，并不会禁用令牌自动挂载。
+    c: runAsNonRoot 控制容器进程的 UID，不控制 ServiceAccount 令牌投射。
+    d: restartPolicy 控制容器退出后的处理方式，不影响令牌挂载。

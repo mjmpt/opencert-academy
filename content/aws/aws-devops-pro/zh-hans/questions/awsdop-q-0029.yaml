@@ -1,0 +1,20 @@
+id: awsdop-q-0029
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 开发人员重构嵌套的 CloudFormation 模板，并在资源属性保持不变的情况下更改逻辑 ID。更改集显示了移除和创建操作。
+question: 最安全的解读是什么？
+options:
+- id: a
+  text: CloudFormation 在更新期间会忽略新的逻辑 ID
+- id: b
+  text: 由于属性没有更改，因此更改集无效
+- id: c
+  text: 现有资源将始终自动导入
+- id: d
+  text: 逻辑 ID 的更改可能会导致 CloudFormation 将其视为不同的资源
+explanation:
+  correct: 逻辑 ID 用于标识模板中的资源。更改逻辑 ID 可能导致旧逻辑资源被移除并创建新资源，因此需要审查其生命周期影响。
+  wrong:
+    a: CloudFormation 使用逻辑 ID 标识模板资源，不会忽略已更改的标识符。
+    b: 即使属性相似，更改逻辑 ID 也可能改变资源标识。
+    c: 资源导入是有意执行的操作，不会因逻辑 ID 更改而自动发生。

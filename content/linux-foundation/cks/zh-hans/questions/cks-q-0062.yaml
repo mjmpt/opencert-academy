@@ -1,0 +1,20 @@
+id: cks-q-0062
+exam: cks
+lang: zh-hans
+scenario: 一次 chart 扫描未发现问题，但发布流水线在扫描后替换了生产环境的 values，并渲染出不同的 Pod 规范。
+question: 安全工程师在批准发布前应怎么做？
+options:
+- id: a
+  text: 由于 chart 源代码未更改，因此接受扫描结果。
+- id: b
+  text: 对模板文件禁用错误配置扫描器。
+- id: c
+  text: 扫描一个仓库名称相同但任意指定的镜像标签。
+- id: d
+  text: 扫描使用确切生产环境 values 渲染出的清单。
+explanation:
+  correct: 扫描最终渲染的配置，可以检查发布 values 生成的资源字段。
+  wrong:
+    a: 即使 chart 源代码未更改，未扫描的 values 仍可能改变实际生效的清单。
+    b: 禁用检查会降低可见性，而不是分析部署构件。
+    c: 镜像名称不能代表渲染出的 Pod 配置，也不一定能标识已发布的镜像。

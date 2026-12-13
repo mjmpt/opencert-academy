@@ -1,0 +1,45 @@
+id: az700-q-0007
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Azure VMs must resolve records in a corporate namespace hosted on-premises. The VNet is configured to
+  use the organization's custom DNS servers, which are reachable over ExpressRoute.
+question: What must the DNS team ensure for these clients to resolve the corporate names?
+options:
+- id: a
+  text: Create a public Azure DNS zone with the corporate suffix
+- id: b
+  text: Configure the custom DNS servers to host or forward the corporate namespace
+- id: c
+  text: Link a private DNS zone to a VNet and rely on the link to override custom DNS
+- id: d
+  text: Add a route table entry for each individual DNS record
+answer:
+- b
+explanation:
+  correct: VMs using custom DNS send queries to those configured servers. Those servers need an authoritative or
+    forwarding path to the corporate namespace.
+  wrong:
+    a: A public zone is visible in public DNS and does not automatically provide the organization's internal records
+      to custom-DNS clients.
+    c: A private zone VNet link does not automatically redirect clients that use arbitrary custom DNS servers.
+    d: Routes provide IP reachability and do not implement DNS name resolution.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances
+  title: Azure Virtual Network name resolution (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure virtual networks support multiple name resolution methods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: tfadv-q-0081
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Sentinel policy rejects a plan when a module contains a disallowed instance type. The failure message
+  names no resource, so application teams cannot locate the change.
+question: What improvement would make the policy result more actionable?
+options:
+- id: a
+  text: Replace the policy set with an organization variable that contains the expected resource address.
+- id: b
+  text: Convert the Sentinel policy into an OPA policy without changing its inputs or output message.
+- id: c
+  text: Hide the run output and ask each team to inspect the cloud console after apply.
+- id: d
+  text: Iterate through planned module resources and include each violating resource address in the policy message.
+answer:
+- d
+explanation:
+  correct: HashiCorp's Sentinel guidance describes collecting module resources and reporting their addresses so
+    users can identify the configuration to correct.
+  wrong:
+    a: An organization variable does not inspect the plan or identify which planned resource violates the rule.
+    b: Changing languages alone does not improve the diagnostic. The policy must report actionable resource context.
+    c: Applying before identifying the violation defeats pre-apply governance and can create noncompliant infrastructure.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement/define-policies/custom-sentinel
+  title: Define Sentinel policies in HCP Terraform
+  checked: '2026-12-13'
+  expect:
+  - print the full address of each resource instance
+  - tells users who see violation messages exactly which resources they need to modify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

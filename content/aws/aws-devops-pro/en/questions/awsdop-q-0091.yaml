@@ -1,0 +1,43 @@
+id: awsdop-q-0091
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A guest becomes unreachable during boot after an image update.
+question: Which evidence source is useful before a reboot when network access is unavailable?
+options:
+- id: a
+  text: Review the instance console output and correlate it with the image change.
+- id: b
+  text: Assume a healthy EC2 lifecycle state means boot completed successfully.
+- id: c
+  text: Only inspect the load balancer access log, which contains the guest boot sequence.
+- id: d
+  text: Change security groups until the instance responds.
+answer:
+- a
+explanation:
+  correct: Console output can expose boot messages when the guest is unreachable. Correlate it with the recent image
+    change before intervening.
+  wrong:
+    b: Lifecycle state alone does not prove that the operating system completed boot.
+    c: Load balancer logs do not provide the guest boot sequence.
+    d: Changing network rules without evidence can create new exposure and may not fix a boot fault.
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-console.html
+  title: EC2 instance console
+  checked: '2026-12-13'
+  expect:
+  - serial console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

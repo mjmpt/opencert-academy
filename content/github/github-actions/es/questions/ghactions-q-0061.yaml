@@ -1,0 +1,25 @@
+id: ghactions-q-0061
+exam: github-actions
+lang: es
+scenario: Una acción local de JavaScript falla inmediatamente con un error de resolución de módulos. El flujo de trabajo extrajo
+  correctamente el repositorio y el paso nunca imprime el primer mensaje del punto de entrada de la acción.
+question: ¿Qué debería inspeccionar primero la persona responsable del mantenimiento?
+options:
+- id: a
+  text: Si la referencia de la acción contiene el archivo de entrada y las dependencias empaquetadas que indica sus metadatos.
+- id: b
+  text: Si un paso posterior del flujo de trabajo tiene permiso para leer el valor de salida de la acción.
+- id: c
+  text: Si el activador del flujo de trabajo incluye un evento de programación para la rama predeterminada.
+- id: d
+  text: Si el repositorio tiene habilitada una variable de depuración del ejecutor para todos los trabajos.
+explanation:
+  correct: Un error de resolución de módulos antes del primer mensaje del punto de entrada apunta al código empaquetado o
+    a sus dependencias. Compare la referencia seleccionada, la ruta de los metadatos y los archivos de distribución incluidos.
+  wrong:
+    b: Un permiso para una salida de un paso posterior no explica por qué la acción no puede cargar un módulo antes de ejecutar
+      su código.
+    c: El flujo de trabajo ya se ejecutó y llegó a este paso de la acción, por lo que la configuración del activador no es
+      el primer aspecto que debe investigarse.
+    d: El registro de depuración del ejecutor puede añadir detalles del ejecutor, pero el error de módulo faltante requiere
+      comprobar primero el contenido del paquete.

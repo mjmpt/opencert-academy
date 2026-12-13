@@ -1,0 +1,16 @@
+id: pmp-q-0061
+exam: pmp
+lang: pl
+scenario: "Projekt kończy się dokumentem z wnioskami, którego nikt nie czyta. Sześć miesięcy później podobny projekt powtarza ten sam błąd w szacowaniu."
+question: "Która zasada przekazywania wiedzy ma zastosowanie?"
+options:
+  - { id: a, text: "Samo zebranie wiedzy nie wystarcza, jeśli środowisko i rytuały nie przenoszą jej do przyszłych decyzji" }
+  - { id: b, text: "Błędy w szacowaniu są nieuniknione" }
+  - { id: c, text: "Zamknięcie projektu to niewłaściwy moment na pracę z wiedzą" }
+  - { id: d, text: "Dokumenty oznaczają przekazanie wiedzy, więc przyczyna błędu leży gdzie indziej" }
+explanation:
+  correct: "Przekazanie wiedzy jest zakończone dopiero wtedy, gdy wiedza zmienia przyszłe praktyki. Bez rytuałów, które wprowadzają wnioski do planowania, dokumenty są archiwum, a nie przekazaniem wiedzy."
+  wrong:
+    b: "Powtarzaniu błędów o znanych przyczynach można zapobiec."
+    c: "Zamknięcie projektu to ważny moment przekazywania wiedzy, ale trzeba ją przekazywać także podczas realizacji."
+    d: "Gdyby dokumenty oznaczały przekazanie wiedzy, błąd nie zostałby powtórzony."

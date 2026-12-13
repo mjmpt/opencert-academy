@@ -1,0 +1,20 @@
+id: cks-q-0056
+exam: cks
+lang: zh-hans
+scenario: 构建流水线生成了 SBOM，但事件响应团队无法判断它描述的是已部署的镜像，还是更早的源代码快照。
+question: 哪项附加记录最能直接将清单与已部署的制品关联起来？
+options:
+- id: a
+  text: 源代码团队季度访问权限审查的副本。
+- id: b
+  text: 附加到 SBOM 的制品摘要和流水线运行标识符。
+- id: c
+  text: 没有构建引用的易读版本发布标签。
+- id: d
+  text: 用于选择应用程序 Pod 的 Kubernetes Service 名称。
+explanation:
+  correct: 将 SBOM 与确切的制品摘要及生成该制品的流水线运行关联起来，可使其适用范围可追溯。
+  wrong:
+    a: 访问审查证据无法标识此 SBOM 所描述的制品。
+    c: 标签可以重新分配，无法确定内容由哪个流水线生成。
+    d: Service 用于选择端点，无法将清单绑定到镜像内容。

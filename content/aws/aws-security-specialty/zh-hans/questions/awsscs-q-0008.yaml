@@ -1,0 +1,20 @@
+id: awsscs-q-0008
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 响应人员在 VPC Flow Logs 中发现了与意外数据库地址之间的已接受连接。响应人员需要知道客户端向应用程序请求了哪个 HTTP 路径。
+question: 哪种附加数据源最有助于识别请求路径？
+options:
+- id: a
+  text: 该 VPC 的 Route 53 Resolver 查询日志。
+- id: b
+  text: 配置为记录请求元数据的应用程序访问日志或负载均衡器访问日志。
+- id: c
+  text: 用于 IAM 和网络配置更改的 CloudTrail 管理事件。
+- id: d
+  text: 使用更短的交付间隔创建第二个 VPC Flow Logs 订阅。
+explanation:
+  correct: 配置后，请求级访问记录可以包含路径和响应元数据。它们可以补充网络流量元数据。
+  wrong:
+    a: Resolver 查询日志会显示配置的解析器处理的 DNS 查询，而不是域名解析后发送的 HTTP 路径。
+    c: 管理事件会记录控制平面 API 活动。它们不包含普通的应用程序请求路径。
+    d: 更改交付间隔会改变流量记录的到达时间，而不会改变其数据字段。流日志不是数据包日志或 HTTP 日志。

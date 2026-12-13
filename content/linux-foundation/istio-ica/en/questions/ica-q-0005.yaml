@@ -1,0 +1,44 @@
+id: ica-q-0005
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release manager asks the operator to confirm that the Istio control-plane Helm release completed before
+  application teams begin testing.
+question: Which Helm command reports the named control-plane release state in its namespace?
+options:
+- id: a
+  text: helm repo update istio-system
+- id: b
+  text: helm show values istio/istiod
+- id: c
+  text: helm get values istiod -n istio-system
+- id: d
+  text: helm status istiod -n istio-system
+answer:
+- d
+explanation:
+  correct: The status command reports the named Helm release status and related release information in the specified
+    namespace.
+  wrong:
+    a: Repository update refreshes chart metadata and does not report an installed release state.
+    b: Show values displays chart defaults and is useful before installation, not for checking the deployed release.
+    c: Get values reports values associated with a release; it is not the direct release status check requested.
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/helm/
+  title: Install with Helm
+  checked: '2026-12-13'
+  expect:
+  - helm status istiod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

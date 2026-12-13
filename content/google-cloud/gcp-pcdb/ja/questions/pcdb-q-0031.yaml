@@ -1,0 +1,22 @@
+id: pcdb-q-0031
+exam: gcp-pcdb
+lang: ja
+scenario: 本番アプリケーションは Compute Engine VM 上で動作し、Auth Proxy を使用しています。そのサービス アカウントには Cloud SQL Client ロールが付与されていますが、プロキシは
+  Cloud SQL Admin API を呼び出せません。開発者のノートパソコンからのテストは成功します。
+question: 管理者は IAM バインディングと合わせて、ワークロード固有のどの設定を確認すべきですか？
+options:
+- id: a
+  text: VM の Cloud SQL Admin API に対するアクセス スコープ
+- id: b
+  text: Cloud SQL データベースにおける、アプリケーションのサービス アカウントへのテーブル権限
+- id: c
+  text: 開発者のローカル gcloud アクティブ アカウント
+- id: d
+  text: 同じプロジェクト内の Spanner データベースの IAM ポリシー
+explanation:
+  correct: Google のドキュメントによると、Compute Engine VM には、Cloud SQL Client を持つサービス アカウントに加えて、適切なアクセス スコープが必要です。IAM バインディングが正しくても、VM
+    のスコープによって API の使用が阻止されることがあります。
+  wrong:
+    b: テーブル権限は、プロキシが接続を確立し、ユーザーがログインした後にデータベースによって評価されます。
+    c: 開発者アカウントは VM の実行時 ID やアクセス スコープを制御しないため、ノートパソコンでの成功は VM の設定が正しいことを証明しません。
+    d: Spanner のポリシーは、このプロキシによる Cloud SQL Admin API 呼び出しを許可しません。

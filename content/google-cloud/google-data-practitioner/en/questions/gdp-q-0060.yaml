@@ -1,0 +1,43 @@
+id: gdp-q-0060
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A policy has one rule with `age: 90` and `matchesPrefix: ["archive/"]`. An object is 100 days old but
+  is under `current/`.'
+question: What should happen from that rule?
+options:
+- id: a
+  text: The action runs because age alone is sufficient.
+- id: b
+  text: The object is deleted because unmatched objects default to Delete.
+- id: c
+  text: The rule matches because prefixes are advisory labels.
+- id: d
+  text: No action from this rule, because the object fails one of its conditions.
+answer:
+- d
+explanation:
+  correct: Every condition in a lifecycle rule must match.
+  wrong:
+    a: The age condition is not the only required condition.
+    b: No default delete action applies to unmatched objects.
+    c: Prefix conditions are evaluated as rule criteria.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/lifecycle
+  title: Object Lifecycle Management
+  checked: '2026-12-13'
+  expect:
+  - configuration contains a set of rules which apply to current and future objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

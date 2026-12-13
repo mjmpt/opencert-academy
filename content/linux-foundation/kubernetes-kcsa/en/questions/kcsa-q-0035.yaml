@@ -1,0 +1,47 @@
+id: kcsa-q-0035
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Linux cluster changes kube-proxy from iptables mode to nftables mode.
+  Its administrators had relied on proxy-created rules to accommodate a restrictive
+  local firewall for NodePort traffic.
+question: What should the team do before relying on the new mode?
+options:
+- id: a
+  text: Assume kube-proxy adds the same NodePort firewall accommodation in both modes.
+- id: b
+  text: Configure the required Kubernetes traffic in the host firewall and test reachability.
+- id: c
+  text: Remove the host firewall because nftables mode replaces all firewall policy.
+- id: d
+  text: Move every Service to hostNetwork so the firewall sees no forwarded traffic.
+answer:
+- b
+explanation:
+  correct: nftables mode does not add the same firewall accommodation, so the node
+    firewall must permit required traffic.
+  wrong:
+    c: nftables proxy mode is a forwarding backend, not a replacement for host firewall
+      policy.
+    a: The modes differ in how kube-proxy interacts with restrictive firewall behavior.
+    d: hostNetwork changes workload networking and does not solve the firewall policy
+      requirement.
+sources:
+- url: https://kubernetes.io/docs/reference/networking/virtual-ips/
+  title: Virtual IPs and Service Proxies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - ensure that it is properly configured to allow Kubernetes traffic through
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

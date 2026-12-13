@@ -1,0 +1,26 @@
+id: awsscs-q-0027
+exam: aws-security-specialty
+lang: pt-br
+scenario: Espera-se que um novo grupo de regras do AWS WAF detecte solicitações abusivas, mas a equipe de operações não pode
+  correr o risco de bloquear o tráfego de finalização de compra no primeiro dia. A equipe dispõe de tráfego de preparação
+  e pode observar as correspondências em produção.
+question: Qual sequência de implantação limita melhor o impacto de falsos positivos?
+options:
+- id: a
+  text: Ative o bloqueio em produção e, depois, verifique o impacto pelos chamados de suporte
+- id: b
+  text: Desative o registro em log, ative o bloqueio na preparação e, depois, copie a regra para produção
+- id: c
+  text: Teste e ajuste na preparação e, depois, use o modo de contagem com tráfego de produção antes de bloquear
+- id: d
+  text: Associe o grupo de regras ao balanceador de carga de origem e deixe o CloudFront desprotegido
+explanation:
+  correct: A AWS recomenda primeiro a preparação ou os testes, seguidos pela avaliação em modo de contagem em produção antes
+    de ativar o bloqueio.
+  wrong:
+    a: Os chamados de suporte são evidências tardias e incompletas para uma implantação segura; o bloqueio deve ocorrer após
+      os testes e a medição do impacto.
+    b: O bloqueio na preparação pode ajudar a validar o comportamento, mas não mede as correspondências em produção, e desativar
+      os logs remove evidências úteis.
+    d: O caminho de borda especificado é o CloudFront, portanto proteger apenas um recurso diferente deixa o limite pretendido
+      sem validação.

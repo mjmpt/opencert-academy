@@ -1,0 +1,16 @@
+id: itil-q-0010
+exam: itil5f
+lang: pl
+scenario: "Dostawca oprogramowania rozdziela funkcje na moduły, które można wybierać osobno. Nabywca dodaje moduł wsparcia, ale nie moduł hostingu, po czym obwinia dostawcę za awarię hostingu."
+question: "Które stwierdzenie wyjaśnia problem z odpowiedzialnością?"
+options:
+  - { id: a, text: "Oferty usługowe z definicji wymagają jednego dostawcy" }
+  - { id: b, text: "Gdy moduły można wybierać osobno, za rezultaty odpowiada wyłącznie nabywca" }
+  - { id: c, text: "Gdy części oferty pochodzą od różnych dostawców, relacja usługowa staje się złożona, a odpowiedzialność dostawców za rezultaty trzeba wyraźnie uregulować" }
+  - { id: d, text: "Rozdzielenie modułów znosi wszelką odpowiedzialność dostawców" }
+explanation:
+  correct: "Wybierane osobno komponenty rozdzielają świadczenie usługi między różne strony. Odpowiedzialność za rezultaty wymaga wtedy wyraźnych zasad obejmujących zaangażowanych dostawców."
+  wrong:
+    a: "Oferty mogą łączyć zasoby kilku dostawców. Zasady zarządzania pozwalają sprawnie nimi kierować."
+    b: "Nabywca odpowiada za swoją część relacji, ale dostawcy nadal odpowiadają za przypisane im części."
+    d: "Wybierane osobno moduły zwiększają potrzebę jasnego podziału odpowiedzialności. Nie znoszą jej."

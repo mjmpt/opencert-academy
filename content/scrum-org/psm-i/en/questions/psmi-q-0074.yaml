@@ -1,0 +1,45 @@
+id: psmi-q-0074
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: At Sprint Planning, a manager insists that a forecasted item must be included because it is on a release
+  roadmap.
+question: What is the Scrum-consistent response?
+options:
+- id: a
+  text: The Developers select work with the Product Owner through Sprint Planning and create a plan toward the Sprint
+    Goal.
+- id: b
+  text: The manager may assign it because the roadmap is approved.
+- id: c
+  text: The Scrum Master decides whether the item is feasible.
+- id: d
+  text: The Product Owner assigns the implementation tasks.
+answer:
+- a
+explanation:
+  correct: During Sprint Planning, Developers select the work they believe they can complete and plan toward the
+    Sprint Goal with the Product Owner.
+  wrong:
+    b: A roadmap forecast does not give a manager authority to assign Sprint work.
+    c: The Scrum Master facilitates Scrum and does not decide the feasibility of selected work.
+    d: The Product Owner orders the Product Backlog but does not assign implementation tasks.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

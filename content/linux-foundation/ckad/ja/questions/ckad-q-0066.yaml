@@ -1,0 +1,24 @@
+id: ckad-q-0066
+exam: ckad
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: hard
+lang: ja
+scenario: ポリシーの Peer は、ラベル `role=client` の Pod のうち、ラベル `team=store` の Namespace 内にあるものだけに一致させる必要があります。
+question: Selector はどのように記述しますか？
+options:
+- id: a
+  text: 2 つの Peer リスト項目を使い、それぞれに一方の Selector を指定して両方の条件を確認する。
+- id: b
+  text: namespaceSelector だけを使い、client の識別はポリシーの podSelector に委ねる。
+- id: c
+  text: 1 つの Peer 項目内に namespaceSelector と podSelector の両方を記述する。
+- id: d
+  text: 現在のすべてのクライアント Pod のアドレスに IPBlock を使う。
+explanation:
+  correct: 1 つの Peer 項目内の Selector は AND 条件です。Namespace と Pod の両方が一致する必要があります。別々の Peer 項目は OR 条件になります。
+  wrong:
+    a: Peer 項目を分けると条件は OR になります。一方の Selector だけでも一致し、両方の条件を必須にできません。
+    b: ポリシーの podSelector は対象 Pod を選びます。クライアント peer を選ぶものではなく、namespaceSelector だけでは Pod ラベル条件も抜けます。
+    d: Pod IP は変わる可能性があり、IPBlock では要求された Namespace と Pod のラベル条件を表せません。

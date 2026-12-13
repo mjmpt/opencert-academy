@@ -1,0 +1,44 @@
+id: kca-q-0054
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compliance report shows no result for a namespace resource that an engineer expects to be checked. The
+  policy was recently installed and has a selector.
+question: What should the engineer verify first?
+options:
+- id: a
+  text: That every PolicyReport is retained after its resource is deleted
+- id: b
+  text: That the policy has a Deny action so reports are forced to appear
+- id: c
+  text: That the resource was recreated after policy installation
+- id: d
+  text: That the policy matches the resource, background evaluation is enabled, and a scan has run
+answer:
+- d
+explanation:
+  correct: A missing report is not itself a pass. Confirm scope, background enablement, and scan timing before interpreting
+    absence.
+  wrong:
+    a: A resource does not need to be recreated for background evaluation to report it.
+    b: Background scans can assess preexisting resources.
+    c: Reports describe current state and are removed when the resource is deleted.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - background scans
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

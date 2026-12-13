@@ -1,0 +1,46 @@
+id: vault-q-0049
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A one-time deployment reads one Vault path and ends after 15 minutes.
+question: Which token configuration best limits access and lifetime?
+options:
+- id: a
+  text: A root token with a periodic renewal.
+- id: b
+  text: An orphan token with no expiry.
+- id: c
+  text: A broad inherited policy and no TTL.
+- id: d
+  text: A narrow policy and a 15-minute TTL.
+answer:
+- d
+explanation:
+  correct: A narrow policy and bounded TTL match both least privilege and the one-time window.
+  wrong:
+    a: Root access grants excessive authority for a narrow deployment task, and periodic renewal conflicts
+      with the short bounded window.
+    b: An orphan token would outlive the issuing relationship, and no expiry removes the requested cleanup
+      boundary.
+    c: A broad policy exceeds the required path access, while omitting a TTL leaves the credential unbounded.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create | Vault CLI
+  checked: '2026-12-12'
+  expect:
+  - creates a new token
+  - -orphan
+  - -period
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

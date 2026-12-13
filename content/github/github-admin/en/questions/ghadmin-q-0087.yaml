@@ -1,0 +1,44 @@
+id: ghadmin-q-0087
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository accepts pull requests from external contributors. A privileged self-hosted runner
+  has access to a deployment network.
+question: Which administrative choice best reduces exposure?
+options:
+- id: a
+  text: Deny the public repository access and use hosted runners for its untrusted pull request jobs.
+- id: b
+  text: Share the runner group with every repository, then require environment approval.
+- id: c
+  text: Add the deployment network's address to the runner label and keep the pool shared.
+- id: d
+  text: Keep the runner available to the public repository but remove its labels after each job.
+answer:
+- a
+explanation:
+  correct: Self-hosted runners can be persistently compromised by untrusted workflow code. Restrict the privileged
+    group and use isolated hosted execution for public pull request work.
+  wrong:
+    b: Environment approval does not isolate a self-hosted machine from workflow code.
+    c: A label is not an access boundary and does not reduce the risk of untrusted code on the shared host.
+    d: Removing labels does not reliably clean a persistent host or prevent compromise during a job.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference
+  checked: '2026-12-13'
+  expect:
+  - self-hosted runners should almost never be used for public repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

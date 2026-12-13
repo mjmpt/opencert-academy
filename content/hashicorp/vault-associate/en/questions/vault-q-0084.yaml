@@ -1,0 +1,44 @@
+id: vault-q-0084
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5h
+lang: en
+difficulty_target: hard
+type: single
+scenario: An application token is denied on a raw KV v2 read, while an administrator can read the existing
+  secret with the CLI. The policy reviewer is checking the API path.
+question: Which path pattern should the reviewer inspect for read capability?
+options:
+- id: a
+  text: The mount path followed by `data/` and the secret path.
+- id: b
+  text: Only the top-level `sys/mounts/` path.
+- id: c
+  text: The Transit encrypt endpoint.
+- id: d
+  text: The KV v1 path with the `data/` segment removed.
+answer:
+- a
+explanation:
+  correct: KV v2 data reads use the mount path plus `data/` and the secret path, so policy must match
+    that API path.
+  wrong:
+    b: '`sys/mounts` manages engine mounts; it does not read KV data.'
+    c: Transit is a separate engine and is unrelated to a KV data read.
+    d: Removing `data/` changes the path pattern and does not authorize a KV v2 data endpoint.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/secret/kv/kv-v2
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - /data/:path?version=
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

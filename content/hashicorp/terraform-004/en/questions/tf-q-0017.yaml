@@ -1,0 +1,51 @@
+id: tf-q-0017
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reusable child module must create a resource through the caller’s secondary provider configuration.
+question: What should the root module do?
+options:
+- id: a
+  text: Place credentials in the child module source address.
+- id: b
+  text: Rename the alias to match the child module directory.
+- id: c
+  text: Pass the aliased provider through the module call mapping.
+- id: d
+  text: Let the child module create its own provider block with a secondary alias.
+answer:
+- c
+explanation:
+  correct: A child module receives the caller’s aliased provider through the providers mapping on the module call.
+  wrong:
+    a: A module source identifies code, not credentials. Credentials belong in the provider configuration or its
+      external identity mechanism.
+    b: Renaming an alias does not pass a provider configuration to a child module. The module call needs an explicit
+      `providers` mapping.
+    d: A child module should declare which aliased provider configuration it accepts, while the root passes the
+      caller’s configured alias through the module call.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+  - alias
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

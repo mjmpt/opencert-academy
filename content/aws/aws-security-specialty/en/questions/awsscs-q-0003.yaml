@@ -1,0 +1,49 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A GuardDuty finding should open a ticket only when it matches the team's approved severity threshold.
+  The detector is producing findings, but no ticket is created.
+question: Which component should the engineer inspect first to determine whether matching events are routed to the
+  ticketing target?
+options:
+- id: a
+  text: The EventBridge rule pattern and its configured target permissions.
+- id: b
+  text: The GuardDuty finding aggregation interval for all findings.
+- id: c
+  text: The CloudTrail Event history retention period in the member account.
+- id: d
+  text: The CloudWatch composite alarm state for the member account.
+answer:
+- a
+explanation:
+  correct: EventBridge evaluates each incoming event against rules and sends matches to configured targets. The
+    pattern and target authorization determine this route.
+  wrong:
+    b: GuardDuty aggregates subsequent occurrences, but the routing step still depends on an EventBridge rule and
+      target.
+    c: CloudTrail Event history may help investigate API activity, but it does not decide whether a GuardDuty event
+      matches an EventBridge rule.
+    d: A composite alarm combines CloudWatch alarm states and is independent of the GuardDuty EventBridge ticket
+      route.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-event-bus.html
+  title: Amazon EventBridge event bus (AWS)
+  checked: '2026-12-13'
+  expect:
+  - EventBridge then evaluates the event against each rule defined for that event bus
+  - EventBridge then sends the event to the targets specified for that rule.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

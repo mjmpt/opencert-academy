@@ -1,0 +1,44 @@
+id: prom-q-0016
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-slo-sla-sli
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An online claims service reports that 99.7% of eligible requests returned a complete response in the last
+  rolling week. A service owner asks what this percentage represents.
+question: Which reliability term describes that measured percentage?
+options:
+- id: a
+  text: A service level indicator, because it quantifies observed service behavior.
+- id: b
+  text: A service level objective, because every measured result is a chosen target.
+- id: c
+  text: A service level agreement, because it is a value shown on a monitoring dashboard.
+- id: d
+  text: An error budget, because it describes all requests received by the service.
+answer:
+- a
+explanation:
+  correct: The percentage is an observed quantitative measure of service behavior, so it is an SLI.
+  wrong:
+    b: An SLO is a target applied to an indicator, not the measured result itself.
+    c: An SLA is an external commitment and its terms are not defined merely by displaying a measurement.
+    d: An error budget is the allowed unreliability implied by a target, not the full measured success percentage.
+sources:
+- url: https://sre.google/sre-book/service-level-objectives/
+  title: Service Level Objectives (Google SRE book)
+  checked: '2026-12-13'
+  expect:
+  - carefully defined quantitative measure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

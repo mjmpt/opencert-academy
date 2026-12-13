@@ -1,0 +1,44 @@
+id: pcpp1-q-0056
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator connects to an approved IPv4 service using Python's `AF_INET` socket. The hostname resolves
+  successfully, but the code passes a single string as the address.
+question: What address representation should the client pass for this socket family?
+options:
+- id: a
+  text: A string containing the port followed by the hostname
+- id: b
+  text: A three-item tuple containing host, protocol name, and port
+- id: c
+  text: A pair containing the host string and integer port
+- id: d
+  text: A byte string containing the resolved address and subnet mask
+answer:
+- c
+explanation:
+  correct: An IPv4 socket address is represented as a host and port pair. The host can be a hostname or IPv4 address,
+    and the port is an integer.
+  wrong:
+    a: Reversing the fields and combining them into a string does not match the `AF_INET` address shape.
+    b: The documented IPv4 address is not a three-item tuple with a protocol name.
+    d: A subnet mask is not part of the socket endpoint tuple passed for an IPv4 connection.
+sources:
+- url: https://docs.python.org/3/library/socket.html
+  title: socket documentation
+  checked: '2026-12-13'
+  expect:
+  - A pair (host, port) is used for the AF_INET address family
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

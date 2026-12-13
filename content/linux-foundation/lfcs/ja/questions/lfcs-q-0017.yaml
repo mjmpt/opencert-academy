@@ -1,0 +1,20 @@
+id: lfcs-q-0017
+exam: lfcs
+lang: ja
+scenario: 管理者がゲストの XML ファイルを確認し、停止中も libvirt のドメイン一覧に保持されるよう登録したいと考えています。メンテナンス時間帯になるまでゲストを起動してはなりません。
+question: ゲストを起動せずに永続定義を登録するコマンドはどれですか？
+options:
+- id: a
+  text: virsh start guest-name
+- id: b
+  text: virsh create guest.xml
+- id: c
+  text: virsh destroy guest-name
+- id: d
+  text: virsh define guest.xml
+explanation:
+  correct: define はドメイン XML を永続定義として登録します。起動は別のライフサイクル操作として行います。
+  wrong:
+    a: start は、libvirt にすでに認識されているドメインを必要とし、その実行時の状態をアクティブに変更します。
+    b: create は XML からドメインを即座に起動し、一時的な実行時ゲストを作成する場合があります。
+    c: destroy はアクティブなゲストを即座に停止します。XML は登録しません。

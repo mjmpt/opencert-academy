@@ -1,0 +1,46 @@
+id: ica-q-0009
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer is preparing a new ambient installation and wants to use Helm. The cluster does not
+  yet have Istio's base CRDs or cluster roles.
+question: Which action belongs first in the documented Helm component sequence?
+options:
+- id: a
+  text: Install an ingress gateway because it creates Istio cluster roles
+- id: b
+  text: Install the base chart before the other Istio components
+- id: c
+  text: Install ztunnel before base so the node proxy can create CRDs
+- id: d
+  text: Enroll all namespaces before creating the Istio system namespace
+answer:
+- b
+explanation:
+  correct: The base chart installs the foundational CRDs and cluster roles and is installed before other Istio components.
+  wrong:
+    a: An ingress gateway is optional for ingress use cases. The base chart, not the gateway chart, installs the
+      basic CRDs and cluster roles.
+    c: Ztunnel is a data plane component and depends on the installation foundation. It does not create the base
+      CRDs.
+    d: Enrollment is a workload selection step after ambient components are available. It does not create the foundational
+      Istio APIs.
+sources:
+- url: https://istio.io/latest/docs/ambient/install/helm/
+  title: Install ambient mode with Helm
+  checked: '2026-12-13'
+  expect:
+  - base chart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

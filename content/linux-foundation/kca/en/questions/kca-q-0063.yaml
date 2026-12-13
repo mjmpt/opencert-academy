@@ -1,0 +1,46 @@
+id: kca-q-0063
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy uses request.userInfo.username in its validation rule and administrators also expect the same
+  rule to rescan existing stored objects in the background.
+question: What is the key design issue to resolve before enabling background scanning?
+options:
+- id: a
+  text: API calls automatically grant Kyverno cluster-admin permissions
+- id: b
+  text: JMESPath cannot select strings from JSON
+- id: c
+  text: A ConfigMap is mandatory for every rule
+- id: d
+  text: Request identity may not be available for background evaluation
+answer:
+- d
+explanation:
+  correct: Admission request identity is not available for existing-resource background scans, so the policy behavior
+    must be designed accordingly.
+  wrong:
+    a: API calls depend on configured RBAC and do not grant permissions automatically.
+    b: JMESPath can select JSON string fields.
+    c: Rules can use request data without a ConfigMap when the field is available.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/variables/
+  title: ClusterPolicy Variables
+  checked: '2026-12-13'
+  expect:
+  - Variables make policies smarter and reusable
+  - Variables are stored as JSON
+  - JMESPath
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,63 @@
+# Redis Associate Developer. Verified against the current Redis certification page and exam guide on 2026-12-13.
+# Objectives are short paraphrases of the official Redis Associate Developer Exam Guide.
+exams:
+  - id: redis-associate
+    vendor: Redis
+    name: "Redis Associate Developer"
+    code: "to confirm (no exam code stated on the official page or guide)"
+    version: "Current Redis Associate Developer Exam Guide, checked 2026-12-13"
+    target_for_content: true
+    version_notes: "The current Redis certification landing page links this active exam guide. Redis does not publish an exam version or code in the checked materials. The former Redis Developer Certification was a separate deprecated certification."
+    exam_languages: [en]
+    language_notes: "The current exam guide says English and separately lists four programming client tracks: JavaScript with node-redis, Java with Jedis, Python with redis-py, and .NET/C# with StackExchange.Redis. Redis says each track is a separate exam. Polish is not listed as an exam language or track."
+    question_count: 65
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 90
+    passing_score: "70% of scored questions"
+    aliases: ["Redis Associate Developer", "Redis Certified Associate Developer"]
+    practice: { questions: 65, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice estimates. Counts, duration, and passing threshold mirror the current official exam guide and do not imply vendor endorsement." }
+    price_usd: 175
+    retirement: "not stated on the current certification page, exam guide, or program terms checked 2026-12-13"
+    level: associate
+    checked: 2026-12-13
+    notes: "Active current exam listed on Redis's certification page, with registration and a downloadable current guide. Online proctored. Valid for two years. No prerequisite is required. The guide recommends at least six months of application development experience with Redis. Client track is selected at registration and cannot be changed after the exam starts."
+    sources:
+      - https://redis.io/certifications/developer/
+      - https://cdn.sanity.io/files/sy1jschh/production/e25ae875d23a045f65d28d24c15ac2d89f734b29.pdf
+      - https://redis.io/legal/redis-certification-program-terms-and-conditions/
+    domains:
+      - id: redis-associate-1
+        name: "Data modeling with Redis data structures"
+        weight: "46%"
+        objectives:
+          - { id: redis-associate-1.1, name: "Select data structures for application access patterns" }
+          - { id: redis-associate-1.2, name: "Model and update records with Hashes" }
+          - { id: redis-associate-1.3, name: "Work with JSON documents and nested paths" }
+          - { id: redis-associate-1.4, name: "Use Lists, Sets, and Sorted Sets for collections" }
+          - { id: redis-associate-1.5, name: "Design readable, useful key namespaces" }
+      - id: redis-associate-2
+        name: "Caching strategies and expiration"
+        weight: "20%"
+        objectives:
+          - { id: redis-associate-2.1, name: "Implement cache-aside flows and invalidation" }
+          - { id: redis-associate-2.2, name: "Cache query results and prevent cache stampedes" }
+          - { id: redis-associate-2.3, name: "Manage TTL, expiration, and freshness" }
+      - id: redis-associate-3
+        name: "Persistence, key lifecycle, and operational commands"
+        weight: "15%"
+        objectives:
+          - { id: redis-associate-3.1, name: "Choose RDB or AOF persistence for application needs" }
+          - { id: redis-associate-3.2, name: "Audit keys safely in production" }
+          - { id: redis-associate-3.3, name: "Delete or move data efficiently" }
+      - id: redis-associate-4
+        name: "Client library usage and connection management"
+        weight: "11%"
+        objectives:
+          - { id: redis-associate-4.1, name: "Apply Redis execution and RESP fundamentals to client behavior" }
+          - { id: redis-associate-4.2, name: "Connect, recover, and shut down with the selected client library" }
+      - id: redis-associate-5
+        name: "Concurrency, transactions, and atomicity"
+        weight: "8%"
+        objectives:
+          - { id: redis-associate-5.1, name: "Identify races and use atomic operations" }
+          - { id: redis-associate-5.2, name: "Choose pipelines or transactions and use WATCH safely" }

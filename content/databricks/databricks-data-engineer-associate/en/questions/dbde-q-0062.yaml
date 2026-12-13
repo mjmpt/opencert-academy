@@ -1,0 +1,44 @@
+id: dbde-q-0062
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer committed and pushed a change from a Databricks Git folder. The repository requires two reviewers
+  and automated checks before merging.
+question: Where should the engineer request that review and merge?
+options:
+- id: a
+  text: In the job run page by retrying the latest run
+- id: b
+  text: In the Git provider by opening a pull request for the pushed branch
+- id: c
+  text: In the Git folder by creating a second commit on the default branch
+- id: d
+  text: In the workspace permissions dialog by granting edit access to everyone
+answer:
+- b
+explanation:
+  correct: The Git provider hosts the pull request workflow and its required checks when direct default-branch commits
+    are restricted.
+  wrong:
+    a: A job run retry operates workload execution and does not request source review.
+    c: A second commit on the protected branch bypasses the intended review controls.
+    d: Workspace sharing does not replace repository branch protection or PR checks.
+sources:
+- url: https://docs.databricks.com/aws/en/repos/git-operations-with-repos
+  title: Create and manage Git folders (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - use your Git provider's interface to create a pull request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

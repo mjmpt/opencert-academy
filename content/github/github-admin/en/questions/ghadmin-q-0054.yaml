@@ -1,0 +1,45 @@
+id: ghadmin-q-0054
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise policy disallows repository administrators from enabling an Advanced Security product in
+  new repositories. The product is already enabled in several repositories.
+question: What should the administrator expect from this policy change?
+options:
+- id: a
+  text: Existing enabled repositories will automatically lose the feature.
+- id: b
+  text: All repositories will receive the product automatically.
+- id: c
+  text: All organization owners lose the ability to enable features.
+- id: d
+  text: Repository administrators cannot enable it in additional repositories.
+answer:
+- d
+explanation:
+  correct: Disallowing repository administrators from enabling the product prevents additional enablement by those
+    admins but does not disable features already enabled.
+  wrong:
+    a: The documented policy does not disable features already enabled in repositories.
+    b: Policy availability is not the same as enabling the feature in every repository.
+    c: The policy specifically targets repository administrators; organization owners and security managers retain
+      authority under the documented control.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/enforcing-policies/enforcing-policies-for-your-enterprise/enforcing-policies-for-code-security-and-analysis-for-your-enterprise
+  title: Enforcing policies for code security and analysis for your enterprise
+  checked: '2026-12-13'
+  expect:
+  - does not disable the features for repositories where the features are already enabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

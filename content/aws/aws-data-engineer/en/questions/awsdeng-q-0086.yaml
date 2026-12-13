@@ -1,0 +1,43 @@
+id: awsdeng-q-0086
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A colleague created a temporary table in one editor tab, but another tab cannot read it. Both tabs use
+  the default session setting.
+question: What best explains the behavior?
+options:
+- id: a
+  text: Query Editor v2 automatically copies temporary tables between databases
+- id: b
+  text: The query history removes temporary tables after every statement
+- id: c
+  text: Tabs default to isolated sessions, so temporary results are not visible across them
+- id: d
+  text: Redshift supports temporary tables only in notebooks
+answer:
+- c
+explanation:
+  correct: Editor tabs default to isolated sessions, and session results are not visible in another isolated tab.
+  wrong:
+    a: The editor does not copy session objects between databases.
+    b: Query history is not the mechanism governing session scope.
+    d: Temporary table visibility is not restricted to notebooks.
+sources:
+- url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-query-run.html
+  title: Opening query editor v2
+  checked: '2026-12-13'
+  expect:
+  - For each editor tab, you choose whether to run the SQL in an Isolated session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

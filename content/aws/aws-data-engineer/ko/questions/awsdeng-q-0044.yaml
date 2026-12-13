@@ -1,0 +1,20 @@
+id: awsdeng-q-0044
+exam: aws-data-engineer
+lang: ko
+scenario: 팀이 소규모 파일의 집중적인 유입을 받으며 워크플로 시작 횟수를 줄이기 위해 잠시 기다릴 수 있습니다.
+question: 이 목표를 지원하는 트리거 구성은 무엇입니까?
+options:
+- id: a
+  text: 이벤트 배치 크기와 선택적 배치 윈도우를 설정합니다
+- id: b
+  text: 이벤트 입력이 없는 Step Functions 맵 상태를 사용합니다
+- id: c
+  text: 워크플로 동시성을 0으로 설정합니다
+- id: d
+  text: 크롤러 재크롤링 정책을 연속으로 설정합니다
+explanation:
+  correct: Glue 이벤트 트리거는 BatchSize 및 선택적 BatchWindow 설정을 사용하여 EventBridge 이벤트를 일괄 처리할 수 있습니다.
+  wrong:
+    b: 맵 상태는 Glue 이벤트 일괄 처리를 구성하지 않습니다.
+    c: 동시성을 0으로 설정하면 이벤트를 일괄 처리하는 대신 유용한 처리가 차단됩니다.
+    d: 재크롤링 정책은 카탈로그화에 관한 설정이며 워크플로 이벤트 그룹화와는 관련이 없습니다.

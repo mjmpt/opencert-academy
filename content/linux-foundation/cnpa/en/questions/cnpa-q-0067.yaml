@@ -1,0 +1,44 @@
+id: cnpa-q-0067
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A controller receives a watch event to reconcile a custom workload, but its process restarts before completing
+  the work. After restart it observes the current API objects and continues.
+question: Which design property makes recovery possible without relying on the original event?
+options:
+- id: a
+  text: Events are replayed exactly once by every API client after a restart.
+- id: b
+  text: The API server stores a completed action log that commands each controller step.
+- id: c
+  text: Each Kubernetes object has a local replica on every controller host.
+- id: d
+  text: The controller evaluates current resource state and can reconcile the gap again.
+answer:
+- d
+explanation:
+  correct: Controllers work from observed current state and desired state, so they can resume reconciliation after
+    transient interruption.
+  wrong:
+    a: Watch notifications are not a guarantee of exactly-once event replay for every controller action.
+    b: The API server stores objects; it does not record and command each business action for controllers.
+    c: Kubernetes API objects are not replicated as local object copies on every controller host.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Kubernetes Controllers
+  checked: '2026-12-13'
+  expect:
+  - control loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

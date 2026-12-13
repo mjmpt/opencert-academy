@@ -1,0 +1,20 @@
+id: awsscs-q-0001
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 公司新增了第二个 AWS 账户，并希望其组织跟踪覆盖已启用区域中的活动。审核发现，一个成员账户的 S3 交付验证失败。
+question: 哪项操作最能确认新账户的事件是否到达了中央跟踪目标？
+options:
+- id: a
+  text: 确认该跟踪显示在成员账户的跟踪列表中。
+- id: b
+  text: 检查跟踪交付状态，并修正目标位置策略故障。
+- id: c
+  text: 在组织管理账户中打开 Event history。
+- id: d
+  text: 创建一个包含跟踪名称的 CloudWatch 控制面板。
+explanation:
+  correct: 跟踪创建可能成功，但资源验证可能失败。交付状态和 S3 存储桶策略可以表明事件是否能够到达目标位置。
+  wrong:
+    a: 组织跟踪可见，说明配置已传播，但这并不能证明 S3 已接受日志交付。
+    c: 管理账户中的组织 Event history 显示该账户自身最近的管理事件，而非成员账户的事件历史记录。
+    d: 控制面板可以显示选定的遥测数据，但仅列出跟踪名称并不能验证 CloudTrail 交付。

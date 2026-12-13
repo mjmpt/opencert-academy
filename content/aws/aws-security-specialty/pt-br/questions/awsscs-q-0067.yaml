@@ -1,0 +1,22 @@
+id: awsscs-q-0067
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa que gerencia seu ambiente com várias contas usando o AWS Control Tower precisa de uma nova conta de
+  produção com os controles e a inscrição configurados na landing zone.
+question: Qual é a maneira recomendada de criar a conta?
+options:
+- id: a
+  text: Usar o Account Factory no Control Tower ou as APIs compatíveis.
+- id: b
+  text: Criá-la diretamente com o Organizations e presumir que ela será inscrita automaticamente.
+- id: c
+  text: Criá-la como um usuário do IAM dentro da conta de gerenciamento.
+- id: d
+  text: Adicionar uma nova OU e tratá-la como uma conta da AWS.
+explanation:
+  correct: A AWS recomenda o Account Factory ou as APIs do Control Tower para contas membro em uma organização gerenciada
+    pelo Control Tower, para que o provisionamento siga esse fluxo de governança.
+  wrong:
+    b: Uma conta criada diretamente pelo Organizations não é inscrita automaticamente no Control Tower.
+    c: Um usuário do IAM é uma identidade dentro de uma conta, não uma conta da AWS separada para isolamento de workloads.
+    d: Uma OU agrupa contas para organizar políticas; ela não contém recursos da AWS como uma conta.

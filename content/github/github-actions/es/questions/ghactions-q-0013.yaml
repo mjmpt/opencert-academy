@@ -1,0 +1,25 @@
+id: ghactions-q-0013
+exam: github-actions
+lang: es
+scenario: Un trabajo de integración basado en un ejecutor inicia su servicio PostgreSQL, y el proceso de prueba se ejecuta
+  directamente en la máquina del ejecutor. El servicio escucha en el puerto 5432 del contenedor, que el flujo de trabajo publica
+  en el puerto 5432 del host.
+question: ¿Qué host y puerto debería usar el proceso de prueba para acceder al servicio?
+options:
+- id: a
+  text: localhost en el puerto 5432
+- id: b
+  text: postgres en el puerto 5432
+- id: c
+  text: localhost en el puerto 80
+- id: d
+  text: github en el puerto 5432
+explanation:
+  correct: El proceso se ejecuta en el host del ejecutor, por lo que accede a un puerto publicado del servicio mediante localhost.
+    La asignación expone el puerto de escucha 5432 del contenedor en el puerto 5432 del host.
+  wrong:
+    b: La etiqueta del servicio es el nombre de host DNS para un proceso de trabajo que se ejecuta dentro de un contenedor
+      en la red compartida; este proceso se ejecuta en el host.
+    c: El puerto 80 no forma parte de la asignación indicada, por lo que accedería a otro puerto del host.
+    d: GitHub no es el nombre de host declarado del servicio y no identifica el punto de conexión de la base de datos de este
+      trabajo.

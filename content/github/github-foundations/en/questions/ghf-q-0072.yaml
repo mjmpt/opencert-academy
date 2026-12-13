@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0072
+objective_ids:
+- ghf-5.3
+difficulty_target: hard
+scenario: A maintainer wants an issue to show who is responsible for investigating it. A stakeholder assumes that
+  assigning an engineer also records formal approval of the eventual change.
+question: Which statement should the maintainer use to clarify the feature’s role?
+options:
+- id: a
+  text: Assignment identifies who is working, while approval remains a separate review decision
+- id: b
+  text: Assignment automatically approves the next pull request from that user
+- id: c
+  text: Assignment replaces the need to track the issue in the project
+- id: d
+  text: Assignment guarantees the issue will be completed by its milestone due date
+answer:
+- a
+explanation:
+  correct: Assignees clarify responsibility for work, but assignment does not itself represent approval.
+  wrong:
+    b: Assigning an issue does not approve future pull requests or changes.
+    c: An issue can still be tracked in a project; assignment and project tracking serve different purposes.
+    d: Assignment does not guarantee completion or make a due date certain.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/assigning-issues-and-pull-requests-to-other-github-users
+  title: Assigning issues and pull requests to other GitHub users
+  checked: '2026-12-13'
+  expect:
+  - Assignees clarify who is working
+  - up to 10 assignees

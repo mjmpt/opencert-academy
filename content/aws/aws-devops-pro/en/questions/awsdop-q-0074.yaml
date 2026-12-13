@@ -1,0 +1,45 @@
+id: awsdop-q-0074
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central operations account receives events from a production account, but its rule never invokes the
+  queue. The pattern matches a test event, and the queue policy allows the EventBridge service principal.
+question: Which additional check should the operator make first?
+options:
+- id: a
+  text: Add an SQS consumer before changing any permissions.
+- id: b
+  text: Change the event pattern to match every event source.
+- id: c
+  text: Check the event bus resource policy and sender rule target configuration.
+- id: d
+  text: Increase the queue visibility timeout to one hour.
+answer:
+- c
+explanation:
+  correct: Cross-account delivery also requires the receiving bus to allow the sender and the sender rule to target
+    that bus.
+  wrong:
+    d: Visibility timeout affects processing after queue delivery, not cross-account publication.
+    a: A consumer is not required for an event to be delivered to the queue.
+    b: A broad pattern changes filtering but does not grant cross-account permissions.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - event buses are routers
+  - events
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0106
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 安全团队将 GuardDuty 调查结果路由到 EventBridge 规则。团队为某种嘈杂的调查结果类型创建抑制规则后，这些调查结果便不再创建案例。
+question: 以下哪项可以解释这一行为？
+options:
+- id: a
+  text: 只有在 AWS Config 将资源标记为不合规时，EventBridge 才会收到调查结果
+- id: b
+  text: GuardDuty 抑制规则会自动归档匹配项，并且不会将其发送到 EventBridge
+- id: c
+  text: 必须为每种调查结果类型启用 CloudTrail 管理事件
+- id: d
+  text: EventBridge 规则必须使用组织跟踪作为其事件源
+explanation:
+  correct: 抑制规则会归档匹配的调查结果，因此不会将其发送到 EventBridge。
+  wrong:
+    a: AWS Config 合规状态不会控制 GuardDuty 调查结果是否发送到 EventBridge。
+    c: GuardDuty 调查结果发送到 EventBridge 时，无需按调查结果类型启用 CloudTrail 管理事件。
+    d: GuardDuty 调查结果的事件源不需要是组织跟踪。

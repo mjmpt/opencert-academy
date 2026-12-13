@@ -1,0 +1,20 @@
+id: dbde-q-0064
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: claimsジョブでは、ステージングと本番で別々のカタログ名を使う必要があります。CIランナーには古いBUNDLE_VAR_claims_catalogの値が設定されており、databricks.ymlでは両方のターゲットの値が定義されています。
+question: CLIはどの値を最初に解決しますか？
+options:
+- id: a
+  text: variablesのトップレベルのデフォルト値
+- id: b
+  text: 選択されたターゲットのマッピング内の値
+- id: c
+  text: BUNDLE_VAR_claims_catalogの値
+- id: d
+  text: ターゲットオーバーライドJSONファイル内の値
+explanation:
+  correct: 既存のBUNDLE_VAR_claims_catalog環境変数はターゲットマッピングとトップレベルのデフォルト値より優先順位が高いため、最初に解決されます。
+  wrong:
+    a: トップレベルのデフォルト値は、この変数に対して優先順位の高い値が指定されていない場合にのみ使われます。
+    b: 選択されたターゲットのマッピングは、ランナーに設定されているBUNDLE_VAR_環境変数より優先順位が低くなります。
+    d: 変数オーバーライドファイルは、BUNDLE_VAR_環境変数より優先されません。

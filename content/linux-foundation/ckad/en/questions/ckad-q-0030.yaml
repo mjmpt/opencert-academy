@@ -1,0 +1,44 @@
+id: ckad-q-0030
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Go service accepts TCP connections while its request handler is deadlocked. The task requires Kubernetes
+  to restart the container after persistent handler failure.
+question: Which probe is the best fit?
+options:
+- id: a
+  text: A TCP liveness probe on the listening port.
+- id: b
+  text: An HTTP liveness probe against a bounded endpoint that detects handler progress.
+- id: c
+  text: A readiness probe that checks only whether the Pod IP exists.
+- id: d
+  text: A startup probe with a high failure threshold.
+answer:
+- b
+explanation:
+  correct: The health endpoint must test the relevant application progress, and liveness triggers restart after
+    its configured threshold.
+  wrong:
+    a: A listener can remain open during a handler deadlock, so TCP does not detect the stated failure.
+    d: Startup probes protect initialization and do not replace ongoing liveness checks.
+    c: Pod IP presence is not an application health test and readiness would only affect traffic eligibility.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - define probes to continuously monitor the health
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

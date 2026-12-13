@@ -1,0 +1,22 @@
+id: awsscs-q-0076
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa precisa implantar o mesmo conjunto de regras e parâmetros do AWS Config em várias contas e
+  regiões como uma linha de base.
+question: Qual recurso do AWS Config melhor empacota regras relacionadas para uma implantação consistente?
+options:
+- id: a
+  text: Um grupo de recursos que atribui status de conformidade a todos os recursos marcados.
+- id: b
+  text: Um agregador de configuração que cria regras em cada conta de origem.
+- id: c
+  text: Uma trilha organizacional que registra chamadas de API para cada recurso.
+- id: d
+  text: Um pacote de conformidade contendo as regras e os parâmetros selecionados.
+explanation:
+  correct: Um pacote de conformidade empacota regras do Config e pode ser implantado como um conjunto consistente
+    no escopo pretendido.
+  wrong:
+    a: Um grupo de recursos organiza recursos, mas não define nem avalia regras do Config.
+    b: Um agregador coleta dados do Config centralmente; ele não cria regras nas contas de origem.
+    c: Uma trilha oferece suporte ao registro de atividades de API e não empacota avaliações do Config.

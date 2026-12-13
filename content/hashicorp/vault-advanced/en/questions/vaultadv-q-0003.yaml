@@ -1,0 +1,45 @@
+id: vaultadv-q-0003
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A deployment job reads version 8 of a KV v2 key. Before it submits its update, another approved writer
+  creates version 9. The job must avoid silently replacing the newer value.
+question: Which write control should the job use to detect that its observed version is stale?
+options:
+- id: a
+  text: Increase the version retention count, because retention prevents concurrent updates.
+- id: b
+  text: Use a soft delete on version 9 before writing, because deletion serializes all writers.
+- id: c
+  text: Submit a check-and-set condition for version 8 so Vault rejects the write if the current version changed.
+- id: d
+  text: Use KV v1, because a single stored value prevents one writer from replacing another.
+answer:
+- c
+explanation:
+  correct: KV v2 check-and-set lets a writer condition a write on the expected version. If the current version has
+    advanced, the stale write can be rejected for review.
+  wrong:
+    a: Retention controls how many versions are kept. It does not prevent or serialize updates.
+    b: Soft deletion changes version visibility and does not provide a concurrency precondition for the job's write.
+    d: KV v1 overwrites its latest value and has no retained version history or equivalent version precondition
+      for this use.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/kv
+  title: KV secrets engine (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - check-and-set operations to prevent overwriting data unintentionally
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

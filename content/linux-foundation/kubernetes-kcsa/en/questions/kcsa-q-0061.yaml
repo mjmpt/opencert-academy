@@ -1,0 +1,44 @@
+id: kcsa-q-0061
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support engineer has a billing namespace read grant and an unexpected cluster-wide RoleBinding grant.
+  The ticket requires Pod troubleshooting only.
+question: Which change best preserves the task while removing the broad grant?
+options:
+- id: a
+  text: Add a deny rule for RoleBindings
+- id: b
+  text: Bind cluster-admin only during support shifts
+- id: c
+  text: Keep the cluster-wide binding and remove Pod reads
+- id: d
+  text: Create a billing-scoped Role and RoleBinding, validate it, then remove the cluster-wide grant
+answer:
+- d
+explanation:
+  correct: A namespaced binding can grant the required access. Remove the separate broad grant after checking dependencies
+    because RBAC grants are additive.
+  wrong:
+    a: RBAC does not provide deny rules that override another binding.
+    b: cluster-admin is far broader than troubleshooting requires.
+    c: This leaves the dangerous RoleBinding grant in place.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - resourceNames
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

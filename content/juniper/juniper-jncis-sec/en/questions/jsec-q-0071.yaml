@@ -1,0 +1,43 @@
+id: jsec-q-0071
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: the SRX has the correct authentication-table user entry, but traffic does not match the identity rule
+  and arrives from an unexpected zone.
+question: What should the administrator check?
+options:
+- id: a
+  text: Make JIMS the default route.
+- id: b
+  text: Verify the flow reaches the zone pair and policy context containing the rule.
+- id: c
+  text: Replace the role with a source NAT pool.
+- id: d
+  text: Use the group name as a destination address.
+answer:
+- b
+explanation:
+  correct: Identity is one match condition; zone direction and policy context still apply.
+  wrong:
+    a: JIMS is not a traffic next hop.
+    c: NAT does not resolve identity-policy matching.
+    d: A role is not a destination network address.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - enforce user/device-based security policy control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: jsec-q-0008
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer adds an exempt rule for a false positive produced by one management host. The host
+  communicates with several internal services, and the engineer wants the exception to apply only to HTTPS.
+question: Which design concern must the reviewer raise about the exempt rule?
+options:
+- id: a
+  text: The exempt rule has no application match, so its traffic scope can include other protocols between the endpoints.
+- id: b
+  text: The exempt rule can only be evaluated after the IPS action has already closed the session.
+- id: c
+  text: Exempt rules require a separate active IDP policy for each individual application.
+- id: d
+  text: The exempt rule changes the source and destination zones to permit the traffic.
+answer:
+- a
+explanation:
+  correct: Juniper documents that exempt-rule match conditions do not include an application, so the reviewer must
+    evaluate the broader host-pair scope.
+  wrong:
+    b: The exempt rulebase is checked before the IPS action is performed for matching traffic.
+    c: The stated limitation concerns application matching, not a requirement for separate policies per application.
+    d: An exempt rule affects IDP matching. Security-policy zone and permit behavior are configured separately.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-policy-rules-and-rulebases.html
+  title: IDP Policy Rules and IDP Rule Bases (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - in the exempt rulebase, you cannot configure an application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

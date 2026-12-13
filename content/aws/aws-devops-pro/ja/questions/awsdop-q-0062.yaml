@@ -1,0 +1,20 @@
+id: awsdop-q-0062
+exam: aws-devops-pro
+lang: ja
+scenario: ある企業は、選択したCloudWatchメトリクスを分析用のS3データレイクに継続的に配信したいと考えています。
+question: この要件に適したサービス機能はどれですか？
+options:
+- id: a
+  text: 有効期限を長く設定したロググループの保持ポリシー
+- id: b
+  text: Lambdaを送信先とするCloudWatch Logsサブスクリプションフィルター
+- id: c
+  text: S3またはFirehoseへの配信を設定したCloudWatchメトリクスストリーム
+- id: d
+  text: 毎時スケジュールで実行するCloudTrailイベント履歴の検索
+explanation:
+  correct: メトリクスストリームはCloudWatchメトリクスを継続的にエクスポートし、S3またはFirehoseを送信先に指定できます。Logsサブスクリプションはログイベントを転送し、保持設定は保存されたログの有効期間を制御します。CloudTrailイベント履歴はAPI監査の証跡であり、メトリクスフィードではありません。
+  wrong:
+    a: 保持設定は、ログイベントを利用可能な状態で保管する期間を制御します。分析用のライブメトリクスフィードを配信するものではありません。
+    b: Logsサブスクリプションはログイベントを送信先に送ります。CloudWatchメトリクスデータを継続的にエクスポートするものではありません。
+    d: CloudTrailイベント履歴はAPIの調査に利用するもので、継続的なメトリクスのエクスポートには利用できません。

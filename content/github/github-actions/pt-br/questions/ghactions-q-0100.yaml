@@ -1,0 +1,24 @@
+id: ghactions-q-0100
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe encontra uma ação útil no Marketplace, mas o workflow atualmente faz referência à branch padrão
+  dela. O revisor de segurança aprovou um commit específico do próprio repositório da ação.
+question: Qual referência no workflow preserva melhor a revisão de código aprovada?
+options:
+- id: a
+  text: Use o nome da branch padrão do repositório na referência uses.
+- id: b
+  text: Copie os metadados da ação para o workflow e remova a referência uses.
+- id: c
+  text: Use a tag da versão mais recente para receber atualizações automaticamente.
+- id: d
+  text: Use o SHA completo do commit da ação depois de verificar a origem do repositório.
+explanation:
+  correct: Um SHA completo de commit verificado aponta para a revisão exata aprovada e não muda quando uma branch
+    ou tag é movida.
+  wrong:
+    a: A branch padrão avança à medida que commits são adicionados, então execuções futuras podem usar código que
+      o revisor não inspecionou.
+    b: Os metadados descrevem as entradas e a execução da ação, mas não copiam nem substituem a implementação da
+      ação.
+    c: Uma tag de versão pode ser movida ou excluída, portanto não garante uma revisão imutável.

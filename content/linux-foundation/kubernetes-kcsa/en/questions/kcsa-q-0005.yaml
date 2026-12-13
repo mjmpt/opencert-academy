@@ -1,0 +1,50 @@
+id: kcsa-q-0005
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team gives every worker node a cloud role that can manage load
+  balancers, storage, and unrelated account resources. A workload on one node does
+  not need those permissions.
+question: What is the most appropriate first improvement to the identity design?
+options:
+- id: a
+  text: Add the same permissions to each Pod's Kubernetes service account.
+- id: b
+  text: Scope the node or component identity to required actions and use workload
+    identity where supported.
+- id: c
+  text: Remove Kubernetes authentication because the cloud role already identifies
+    the node.
+- id: d
+  text: Put the cloud role credentials in a ConfigMap so the team can rotate them.
+answer:
+- b
+explanation:
+  correct: Limiting permissions to the component's needs reduces the impact of credential
+    exposure. A supported workload identity can separate application access from node
+    authority.
+  wrong:
+    a: Copying broad permissions to Pod service accounts repeats the overprivilege
+      instead of reducing it.
+    d: ConfigMaps are not a safe place for cloud credentials, and this does not reduce
+      their authority.
+    c: Cloud identity does not replace Kubernetes authentication and authorization.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/cloud-controller/
+  title: Cloud Controller Manager (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - separates out the components that interact with that cloud platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

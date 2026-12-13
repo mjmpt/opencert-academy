@@ -1,0 +1,20 @@
+id: ckad-q-0013
+exam: ckad
+lang: ja
+scenario: リリース マネジャーは green の Pod を非公開で検証してから、本番 Service のトラフィックをすべて blue から切り替えたいと考えています。
+question: blue-green デプロイに合致する方法はどれですか？
+options:
+- id: a
+  text: Delete blue Pods after changing the green image in place.
+- id: b
+  text: Put both colors behind one selector and assume the Service assigns equal traffic.
+- id: c
+  text: Run both Deployments and patch the production Service selector after validation.
+- id: d
+  text: Scale the blue Deployment to zero, then create green with the same labels.
+explanation:
+  correct: blue-green ではバージョンを並行して稼働させ、候補を検証した後にアクティブな Service の selector を切り替えます。
+  wrong:
+    a: 1 つの Deployment のイメージをその場で変更するのはローリング アップデートであり、並行する blue-green の組み合わせではありません。
+    b: 基本的な Service の selector では、正確な割合や均等な割合のトラフィック分割は設定されません。
+    d: blue をゼロにスケールすると、green の動作が確認される前に、正常なロールバック用の Pod 群がなくなります。

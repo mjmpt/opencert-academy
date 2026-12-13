@@ -1,0 +1,20 @@
+id: awsscs-q-0023
+exam: aws-security-specialty
+lang: zh-hans
+scenario: GuardDuty 报告称，在未经授权的 API 会话中使用了一个以 ASIA 开头的 IAM 访问密钥。CloudTrail 标识出该会话的颁发者是一个 IAM 角色。
+question: 哪项响应最适合处理当前已颁发的角色凭证？
+options:
+- id: a
+  text: 删除 IAM 角色，因为无法调查临时凭证。
+- id: b
+  text: 撤销受影响角色的活动会话，并调查其会话颁发者及活动。
+- id: c
+  text: 将 ASIA 值添加到 IAM 用户的访问密钥列表，并在那里停用该密钥。
+- id: d
+  text: 更改角色的显示名称，使旧凭证不再与其匹配。
+explanation:
+  correct: 以 ASIA 为前缀的凭证是临时 STS 凭证。应通过角色及会话颁发者开展调查，撤销活动角色会话则可以拒绝较早建立的会话。
+  wrong:
+    a: 删除角色具有不必要的破坏性，也会移除有用的身份记录。团队可以调查该会话并直接进行遏制。
+    c: 临时角色凭证并非作为 IAM 用户的长期访问密钥进行管理，因此该控制台操作不会撤销会话。
+    d: 更改角色名称不会使已颁发的凭证失效，也无法处理未经授权的 API 活动。

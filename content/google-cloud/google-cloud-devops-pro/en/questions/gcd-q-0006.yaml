@@ -1,0 +1,45 @@
+id: gcd-q-0006
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release engineer uses Infrastructure Manager for a production network update. A reviewer approved a
+  preview generated from a mutable branch, but the branch changed before execution.
+question: What should the release engineer do before applying the update?
+options:
+- id: a
+  text: Generate a new preview from the fixed source revision and intended inputs, then obtain review for that result.
+- id: b
+  text: Apply immediately because a managed deployment always uses the exact contents that were reviewed.
+- id: c
+  text: Skip preview and rely on the revision logs to reverse any unintended changes.
+- id: d
+  text: Copy the old state file into the branch so the branch contents match the earlier preview.
+answer:
+- a
+explanation:
+  correct: The preview must correspond to the source and inputs that will be applied. Pinning the revision and reviewing
+    a fresh preview makes that relationship explicit.
+  wrong:
+    b: A mutable branch can point to different configuration after approval, so the prior preview may no longer
+      represent the deployment.
+    c: Logs aid investigation but do not prevent an unsafe change or guarantee a simple reversal.
+    d: State is deployment data, not a way to make changed source match a prior plan.
+sources:
+- url: https://docs.cloud.google.com/infrastructure-manager/docs/overview
+  title: Infrastructure Manager overview
+  checked: '2026-12-13'
+  expect:
+  - preview planned changes before applying them
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

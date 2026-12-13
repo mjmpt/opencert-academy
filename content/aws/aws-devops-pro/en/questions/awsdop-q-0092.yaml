@@ -1,0 +1,44 @@
+id: awsdop-q-0092
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A request ID appears in application logs for a failed transaction. The team needs to determine which dependency
+  timed out.
+question: What should it do?
+options:
+- id: a
+  text: Use one error line without its timestamp or service identity.
+- id: b
+  text: Search only aggregate CPU metrics for the request ID.
+- id: c
+  text: Restart all dependencies before collecting more evidence.
+- id: d
+  text: Query the structured records for that request ID in timestamp order across the service logs.
+answer:
+- d
+explanation:
+  correct: Correlating structured records by request identifier and time can show the sequence of dependency calls
+    and failures.
+  wrong:
+    a: An isolated line without context is difficult to correlate across services.
+    b: Aggregate CPU metrics generally do not contain per-request identifiers.
+    c: Restarting dependencies is disruptive and destroys evidence before identifying the failing component.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/AnalyzingLogData.html
+  title: CloudWatch Logs Insights
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch Logs Insights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

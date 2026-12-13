@@ -1,0 +1,20 @@
+id: ghactions-q-0020
+exam: github-actions
+lang: ja
+scenario: リポジトリでは、本番ワークフローに固定されたアクションのリビジョンが必要です。レビュー担当者は、アップストリームのリリースを確認したうえで actions/checkout を更新しています。
+question: ワークフローでレビュー済みのアクションリビジョンを指定するには、どの参照が最適ですか？
+options:
+- id: a
+  text: actions/checkout@アクションのリポジトリで検証済みの完全なコミット SHA
+- id: b
+  text: actions/checkout@v4
+- id: c
+  text: actions/checkout@main
+- id: d
+  text: actions/checkout@latest
+explanation:
+  correct: 完全なコミット SHA を指定すると、要求するアクションのリビジョンが固定されます。その SHA が意図したアクションのリポジトリに属していることを確認してください。
+  wrong:
+    b: バージョンタグは読みやすいものの、移動または削除される可能性があります。
+    c: ブランチは先に進むことがあり、後から異なるコードを指す可能性があります。
+    d: latest というラベルは不変のソースリビジョンではなく、時間とともに変わる可能性があります。

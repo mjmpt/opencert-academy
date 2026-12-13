@@ -1,0 +1,25 @@
+id: dbde-q-0065
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um engenheiro precisa de uma data de processamento diferente em cada execução de um job já implantado. Ele propõe
+  alterar uma variável do bundle e executar o job sem reimplantá-lo.
+question: O que o engenheiro deve configurar?
+options:
+- id: a
+  text: Um parâmetro do job que possa ser fornecido em cada execução
+- id: b
+  text: Uma variável de destino que seja alterada após a implantação
+- id: c
+  text: Uma substituição do workspace baseada no nome de usuário
+- id: d
+  text: Um arquivo JSON de substituição de variável reescrito antes de cada execução
+explanation:
+  correct: Os parâmetros do job são resolvidos no momento da execução, então a data de processamento pode variar em cada execução
+    sem reimplantar o bundle.
+  wrong:
+    d: Um arquivo de substituição altera uma variável do bundle usada durante a implantação; ele não fornece um valor por
+      execução para um job já implantado.
+    b: As variáveis do bundle são resolvidas no momento da implantação, então alterar uma variável de destino exige uma implantação
+      para afetar o job.
+    c: Uma substituição pelo nome de usuário não é uma entrada de data de processamento por execução e não oferece o controle
+      solicitado.

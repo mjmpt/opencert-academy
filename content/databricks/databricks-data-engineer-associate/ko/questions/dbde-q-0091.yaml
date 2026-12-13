@@ -1,0 +1,20 @@
+id: dbde-q-0091
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 재무 분석가가 analytics 카탈로그에 대한 SELECT와 USE 권한을 받은 뒤, 테이블별 권한을 부여하지 않았는데도 새로 생성된 스키마를 쿼리할 수 있는 이유를 묻습니다.
+question: 이 결과를 가장 잘 설명하는 Unity Catalog 동작은 무엇인가요?
+options:
+- id: a
+  text: 카탈로그 권한은 현재와 미래의 하위 스키마 및 데이터 객체에 상속될 수 있습니다.
+- id: b
+  text: 메타스토어 소유권이 있으면 계정의 모든 사용자가 자동으로 모든 테이블의 소유자가 됩니다.
+- id: c
+  text: USE CATALOG만으로 모든 하위 테이블에 대한 SELECT 권한이 부여됩니다.
+- id: d
+  text: BROWSE를 사용하면 메타데이터를 볼 수 있는 권한이 테이블 행을 읽을 권한으로 바뀝니다.
+explanation:
+  correct: 카탈로그 수준의 SELECT 권한은 미래에 추가되는 하위 항목을 포함해 하위 스키마와 지원되는 데이터 객체에 상속됩니다. 필수 사용 권한은 계속 적용됩니다.
+  wrong:
+    b: 메타스토어 소유권이 있다고 해서 계정의 모든 사용자가 각 하위 객체의 소유자가 되는 것은 아닙니다.
+    c: USE CATALOG는 객체 탐색을 위한 권한이며, 그 자체로 하위 테이블에 대한 SELECT 권한을 부여하지 않습니다.
+    d: BROWSE는 메타데이터 검색을 지원하지만 테이블 행 읽기는 지원하지 않습니다.

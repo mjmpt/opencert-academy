@@ -1,0 +1,48 @@
+id: cgoa-q-0037
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software group stores Kubernetes manifests in Git and a controller on the cluster observes that repository
+  and compares the live objects. Separately, an infrastructure team runs Terraform plans when it proposes cloud
+  network changes.
+question: Which statement best explains how these practices relate?
+options:
+- id: a
+  text: Both practices require Terraform state to be the only desired-state source.
+- id: b
+  text: GitOps is limited to applications and cannot manage infrastructure resources.
+- id: c
+  text: IaC describes managed resources, while GitOps adds an agent-based pull and reconciliation model.
+- id: d
+  text: A Terraform plan continuously watches and corrects resources after apply.
+answer:
+- c
+explanation:
+  correct: IaC captures infrastructure intent in configuration. GitOps adds practices such as agents pulling versioned
+    declarations and continuously reconciling the system.
+  wrong:
+    a: Terraform state is specific to Terraform's management model. A GitOps controller can use a repository source
+      and its own view of live resources.
+    b: GitOps can manage infrastructure when a suitable reconciler and clear ownership model exist. It is not limited
+      by definition to application workloads.
+    d: A Terraform plan previews proposed changes. It is not a persistent watcher or reconciler.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents automatically pull the desired state declarations from the source.
+  - Software agents continuously observe actual system state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

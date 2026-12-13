@@ -1,0 +1,46 @@
+id: prom-q-0010
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-push-pull
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web service runs continuously and exposes a metrics endpoint. Prometheus can reach its private network
+  address.
+question: Which collection approach follows the normal Prometheus model?
+options:
+- id: a
+  text: Require the service to push every sample into a Pushgateway
+- id: b
+  text: Configure Prometheus to scrape the service endpoint over HTTP
+- id: c
+  text: Store metrics in logs and disable the scrape target
+- id: d
+  text: Have Prometheus write metrics into the service endpoint
+answer:
+- b
+explanation:
+  correct: Prometheus normally pulls metrics by scraping an HTTP endpoint exposed by the service.
+  wrong:
+    a: Pushgateway is generally for suitable short-lived jobs, not the normal collection path for a continuously
+      running reachable service.
+    c: Logs are not a substitute for exposing metrics at a scrape target.
+    d: Prometheus scrapes metrics; it does not write them into the service endpoint.
+sources:
+- url: https://prometheus.io/docs/instrumenting/pushing/
+  title: Pushing metrics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - short-lived service-level batch jobs
+  - Prometheus can scrape
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

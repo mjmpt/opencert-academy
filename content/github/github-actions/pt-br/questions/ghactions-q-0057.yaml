@@ -1,0 +1,25 @@
+id: ghactions-q-0057
+exam: github-actions
+lang: pt-br
+scenario: Um proprietário de repositório desativou um fluxo de trabalho após uma implantação com falha. A correção
+  foi mesclada, e o proprietário quer executar novamente um trabalho com falha da execução anterior para comparar
+  o comportamento.
+question: O que deve acontecer antes de o GitHub permitir essa nova execução?
+options:
+- id: a
+  text: Reativar o fluxo de trabalho antes de executar novamente a execução ou o trabalho
+- id: b
+  text: Renomear o arquivo do fluxo de trabalho para que ele receba um novo identificador de fluxo de trabalho
+- id: c
+  text: Excluir a execução anterior do histórico do Actions
+- id: d
+  text: Adicionar um segundo acionador de agendamento ao arquivo do fluxo de trabalho
+explanation:
+  correct: O GitHub não permite executar novamente uma execução ou seus trabalhos enquanto o fluxo de trabalho estiver
+    desativado. Portanto, ative-o primeiro.
+  wrong:
+    b: Renomear não é o pré-requisito documentado e introduz uma alteração desnecessária no repositório.
+    c: Não é necessário remover o histórico. O estado de ativação do fluxo de trabalho determina a disponibilidade
+      de novas execuções.
+    d: Um agendamento afeta acionamentos futuros e não atende ao requisito de executar novamente um fluxo de trabalho
+      desativado.

@@ -1,0 +1,20 @@
+id: gdp-q-0068
+exam: google-data-practitioner
+lang: ja
+scenario: データエンジニアリング サービスがファイルを自ら暗号化し、各ファイルに使用する鍵の保護に Cloud KMS を使いたいと考えています。
+question: エンベロープ暗号化に合致する設計はどれですか？
+options:
+- id: a
+  text: KEK をファイル暗号鍵として直接使い、ワーカーにエクスポートする
+- id: b
+  text: DEK でファイルデータを暗号化し、Cloud KMS の KEK で DEK をラップする
+- id: c
+  text: 暗号文とともに暗号化されていない DEK を保存し、KEK を毎週ローテーションする
+- id: d
+  text: ラップされた DEK を暗号化アルゴリズムへの平文入力として使う
+explanation:
+  correct: DEK はデータを暗号化し、KEK は DEK をラップします。Cloud KMS は KEK を保持します。
+  wrong:
+    a: この文書化されたパターンでは、KEK を Cloud KMS の外に出してはいけません。
+    c: 暗号文とともに平文の DEK を保存すると、データ鍵が露出します。
+    d: ラップされた DEK をデータ鍵として使うには、先にラップ解除する必要があります。

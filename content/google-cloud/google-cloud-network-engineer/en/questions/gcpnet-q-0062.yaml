@@ -1,0 +1,48 @@
+id: gcpnet-q-0062
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online booking service sees bursts from clients that exceed normal request rates. Many legitimate customers
+  reach the service through shared carrier NAT addresses. The team wants to constrain excessive requests while allowing
+  some requests from busy clients to continue.
+question: Which Cloud Armor control best fits this requirement?
+options:
+- id: a
+  text: Apply a broad deny rule to every client IP seen during the burst.
+- id: b
+  text: Use a rate-based ban keyed by IP and block each address for a long fixed period.
+- id: c
+  text: Use a throttle rule with a client key that separates users reliably, then preview and tune the threshold.
+- id: d
+  text: Move the policy to Cloud NAT so translated connections share one quota.
+answer:
+- c
+explanation:
+  correct: A throttle constrains requests while allowing traffic under a configured rate. A trustworthy per-client
+    key avoids grouping unrelated users behind a shared public address. Preview and logs help tune the threshold.
+  wrong:
+    a: A broad deny can block many legitimate customers sharing an address and does not implement a measured rate
+      threshold.
+    b: The requirement is to constrain traffic while continuing some requests, which fits throttling better than
+      a temporary ban. An IP key is especially risky behind shared NAT.
+    d: Cloud NAT is an address translation service and does not host Cloud Armor rate rules.
+sources:
+- url: https://cloud.google.com/armor/docs/rate-limiting-overview
+  title: Rate limiting overview (Google Cloud Armor)
+  checked: '2026-12-13'
+  expect:
+  - Throttle
+  - Rate-based ban
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: vault-q-0004
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build runner receives a signed JWT from its workload issuer. Vault can validate the issuer and claims,
+  and no operator is present during builds.
+question: Which auth method best uses that available identity evidence?
+options:
+- id: a
+  text: Issue one shared root token to every runner instance.
+- id: b
+  text: Use an OIDC browser flow that requires an operator at every build.
+- id: c
+  text: Store an employee LDAP password in the runner configuration.
+- id: d
+  text: Configure JWT auth with role constraints for the expected claims.
+answer:
+- d
+explanation:
+  correct: JWT auth can validate a signed assertion and configured role constraints.
+  wrong:
+    a: A shared root token is excessive and difficult to attribute or rotate.
+    b: Interactive OIDC is not suitable for unattended jobs in this scenario.
+    c: A human password is a poor substitute for workload identity.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/jwt
+  title: JWT/OIDC authentication (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Once a JWT has been validated as being properly signed and not expired
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

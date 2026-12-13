@@ -1,0 +1,44 @@
+id: cba-q-0019
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses a multi-stage Backstage image build. The package stage works, but the build stage reports
+  that a source plugin directory is missing.
+question: Which investigation is most directly relevant to this missing source during the build stage?
+options:
+- id: a
+  text: Replace the final deployment manifest with a host build command.
+- id: b
+  text: Set the container's runtime database password in the Dockerfile.
+- id: c
+  text: Check whether the multi-stage .dockerignore excludes the plugin source directory.
+- id: d
+  text: Change the registry image tag after the image has been pushed.
+answer:
+- c
+explanation:
+  correct: Multi-stage compilation needs application source in its build context, and the documented ignore rules
+    exclude generated output rather than source.
+  wrong:
+    a: The symptom is a missing source file in the Docker build, not a deployment manifest issue.
+    b: Database credentials do not affect whether Docker can copy source into a build stage.
+    d: Renaming an image after push does not restore source omitted from the build context.
+sources:
+- url: https://backstage.io/docs/deployment/docker/
+  title: Building a Docker image (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - we want to have access to the source code of all packages for the build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

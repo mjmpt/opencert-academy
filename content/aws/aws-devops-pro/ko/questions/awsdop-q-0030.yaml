@@ -1,0 +1,20 @@
+id: awsdop-q-0030
+exam: aws-devops-pro
+lang: ko
+scenario: 한 회사가 내부 팀에서 프로비저닝할 수 있는 승인된 인프라 제품의 관리형 카탈로그를 원하며 포트폴리오에 대한 접근을 제어하려고 합니다.
+question: 사용자 대상 거버넌스 요구 사항에 가장 적합한 AWS 서비스는 무엇입니까?
+options:
+- id: a
+  text: AWS Service Catalog
+- id: b
+  text: Amazon CloudWatch Logs
+- id: c
+  text: Systems Manager Run Command
+- id: d
+  text: AWS CloudTrail Lake
+explanation:
+  correct: Service Catalog는 포트폴리오 접근 제어와 승인된 제품 버전을 포함해 내부 사용자를 위한 관리형 제품을 제공합니다.
+  wrong:
+    b: CloudWatch Logs는 로그를 수집하고 저장하며 승인된 제품의 프로비저닝을 관리하지는 않습니다.
+    c: Run Command는 관리형 노드에서 명령을 실행하며 인프라 제품 카탈로그는 아닙니다.
+    d: CloudTrail Lake는 감사 이벤트 분석을 지원하며 제어된 인프라 프로비저닝을 지원하지는 않습니다.

@@ -1,0 +1,46 @@
+id: vault-q-0048
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an incident, an operator revokes a parent token. Audit records show that a still-running job has
+  a child token.
+question: What should the operator expect?
+options:
+- id: a
+  text: Only the parent expires; children are independent.
+- id: b
+  text: Children lose inherited policies but remain valid.
+- id: c
+  text: Only orphan descendants are revoked.
+- id: d
+  text: The parent and its descendant tokens are revoked.
+answer:
+- d
+explanation:
+  correct: Revoking a parent cascades through its descendants. The operator should account for availability impact
+    unless immediate containment takes priority.
+  wrong:
+    a: Revoking the parent also revokes its child tokens and their descendants.
+    b: Parent revocation removes descendants rather than merely changing their inherited policies.
+    c: Orphan tokens have no parent link, so they are not descendants for the parent revoke cascade.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens | Vault
+  checked: '2026-12-12'
+  expect:
+  - orphan tokens
+  - parent token
+  - token accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

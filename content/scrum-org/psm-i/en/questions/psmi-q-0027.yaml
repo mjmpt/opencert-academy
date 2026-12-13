@@ -1,0 +1,44 @@
+id: psmi-q-0027
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Stakeholders and the Scrum Team inspect what changed in a market and discuss what to do next.
+question: Which event is appropriate?
+options:
+- id: a
+  text: Sprint Review
+- id: b
+  text: Sprint Retrospective
+- id: c
+  text: Daily Scrum
+- id: d
+  text: Sprint Planning
+answer:
+- a
+explanation:
+  correct: The Sprint Review brings the Scrum Team and stakeholders together to inspect outcomes and discuss changes
+    in the environment and what to do next.
+  wrong:
+    b: The Sprint Retrospective focuses on improving the team’s effectiveness, not inspecting market changes with
+      stakeholders.
+    c: The Daily Scrum is for Developers to inspect progress toward the Sprint Goal and plan their work.
+    d: Sprint Planning defines why the Sprint is valuable, what can be done, and how the work will be accomplished.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - collaborate on what to do next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

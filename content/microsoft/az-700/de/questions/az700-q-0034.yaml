@@ -1,0 +1,49 @@
+id: az700-q-0034
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: de
+scenario: Ein Unternehmen möchte seinen Webendpunkt im Rechenzentrum schrittweise zu einem funktionsfähigen Azure-Endpunkt
+  migrieren. Während jeder Rollout-Phase beobachtet es die DNS-Antworten.
+question: Welche Traffic-Manager-Routingmethode eignet sich am besten, um jedem verfügbaren Endpunkt einen relativen
+  Anteil zuzuweisen?
+options:
+- id: a
+  text: Priorität, wobei dem Azure-Endpunkt der niedrigste Prioritätswert zugewiesen wird
+- id: b
+  text: Leistung, wobei der Azure-Endpunkt in der nächstgelegenen Region liegt
+- id: c
+  text: Gewichtet, wobei die Endpunktgewichte zwischen den Rollout-Phasen angepasst werden
+- id: d
+  text: Geografisch, wobei die Endpunkte verschiedenen Ländern zugewiesen werden
+answer:
+- c
+explanation:
+  correct: Beim gewichteten Routing werden verfügbare Endpunkte anhand konfigurierter Gewichte ausgewählt. Dadurch
+    lassen sich Datenverkehrsverschiebungen in DNS-Antworten schrittweise umsetzen.
+  wrong:
+    a: Beim Prioritätsrouting wird der bevorzugte fehlerfreie Endpunkt zurückgegeben. Weitere Endpunkte dienen dem
+      Failover, nicht der Aufteilung auf beide.
+    b: Beim Leistungsrouting erfolgt die Auswahl anhand des Abfrageorts und der Endpunktregion, nicht anhand eines
+      Migrationsanteils.
+    d: Beim geografischen Routing werden DNS-Abfrageorte für standortbezogene Richtlinien Endpunkten zugeordnet,
+      nicht für einen gewichteten Rollout.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Weighted traffic-routing method allows you to distribute traffic evenly
+  - probability of choosing an endpoint is based on the weights
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

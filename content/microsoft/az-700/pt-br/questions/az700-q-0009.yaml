@@ -1,0 +1,29 @@
+id: az700-q-0009
+exam: az-700
+lang: pt-br
+scenario: Uma empresa faz peering de uma VNet de carga de trabalho com uma VNet hub e faz peering de uma segunda
+  VNet de carga de trabalho com o mesmo hub. Uma VM na primeira carga de trabalho não consegue alcançar uma VM na
+  segunda.
+question: O que o engenheiro de rede deve alterar para fornecer um caminho de trânsito intencional?
+options:
+- id: a
+  text: Implantar ou selecionar um design de roteamento de hub compatível e, em seguida, configurar as rotas e o
+    encaminhamento necessários por meio do roteador ou NVA.
+- id: b
+  text: Habilitar o trânsito de gateway em ambos os peerings de carga de trabalho, o que fará o hub encaminhar automaticamente
+    todo o fluxo das spokes.
+- id: c
+  text: Criar um terceiro recurso de peering entre as duas VNets de carga de trabalho sem verificar os intervalos
+    de endereços.
+- id: d
+  text: Adicionar uma regra de permissão de NSG a cada sub-rede de VM, pois as rotas de peering são transitivas,
+    mas as regras de segurança as bloqueiam.
+explanation:
+  correct: O peering de VNet não fornece automaticamente roteamento transitivo entre spokes. Um roteador hub ou
+    NVA com configuração explícita de rota e encaminhamento pode fornecer o caminho pretendido.
+  wrong:
+    b: O trânsito de gateway compartilha uma conexão de gateway para cenários de gateway compatíveis. Ele não transforma
+      o hub em um roteador de trânsito de uso geral.
+    c: O peering direto pode ser uma opção se os prefixos não se sobrepuserem e a política permitir, mas não configura
+      o caminho de trânsito de hub solicitado.
+    d: Uma regra de NSG pode permitir um fluxo, mas não pode criar uma rota ausente nem tornar o peering transitivo.

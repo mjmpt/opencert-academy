@@ -1,0 +1,45 @@
+id: gcd-q-0030
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team receives a scheduled Secret Manager rotation notification. The external database still
+  accepts only the old password, and no subscriber has updated the database.
+question: What must the team add to make the rotation operational?
+options:
+- id: a
+  text: A policy that automatically makes the database accept every Secret Manager version.
+- id: b
+  text: A subscriber workflow that changes the external credential, adds a secret version, and coordinates deployment.
+- id: c
+  text: A new rotation schedule with a shorter interval and no application change.
+- id: d
+  text: A log sink that copies the existing secret payload into the deployment record.
+answer:
+- b
+explanation:
+  correct: A subscriber must carry out the external credential change, publish the new secret version, and coordinate
+    consumers or deployment.
+  wrong:
+    a: Secret Manager does not automatically change an external database password when it creates a secret version.
+    c: A shorter schedule repeats notifications but does not update the database or its consumers.
+    d: Copying the old payload into a deployment record does not rotate the database credential and may expose the
+      secret.
+sources:
+- url: https://docs.cloud.google.com/secret-manager/docs/secret-rotation
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - subscriber to receive and act on the SECRET_ROTATE messages
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

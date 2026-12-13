@@ -1,0 +1,44 @@
+id: otca-q-0035
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A serverless worker may be suspended after completing an invocation. Its team needs pending spans to be
+  sent before that lifecycle boundary.
+question: Which SDK lifecycle operation is appropriate for asking processors to complete pending export work?
+options:
+- id: a
+  text: Call the operation for every HTTP request.
+- id: b
+  text: Use ForceFlush at the necessary runtime boundary.
+- id: c
+  text: Disable the exporter during invocation completion.
+- id: d
+  text: Replace the tracer provider with a resource detector.
+answer:
+- b
+explanation:
+  correct: ForceFlush is intended for cases where pending processor work needs to complete before a runtime may
+    suspend execution. It should be used sparingly and with timeout handling.
+  wrong:
+    a: Flushing per request adds avoidable synchronous work and is not the intended routine batch path.
+    c: Disabling the exporter prevents the desired delivery.
+    d: A resource detector does not flush processor or exporter work.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+  title: OpenTelemetry Tracing SDK specification
+  checked: '2026-12-13'
+  expect:
+  - ForceFlush SHOULD only be called in cases where it is absolutely necessary
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: az700-q-0056
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Un equipo asocia una directiva de Azure Firewall a un centro de Virtual WAN protegido, pero el tráfico
+  de Internet de las sucursales sigue saliendo localmente.
+question: ¿Qué debería verificar primero el ingeniero?
+options:
+- id: a
+  text: The firewall policy has a network rule for every public destination
+- id: b
+  text: The hub security and routing configuration sends internet traffic through Azure Firewall
+- id: c
+  text: The workload subnet is renamed AzureFirewallSubnet
+- id: d
+  text: The WAF policy is set to prevention
+explanation:
+  correct: La asociación de una directiva no demuestra por sí sola que el tráfico previsto se enrute a través del
+    firewall. Verifique la configuración de enrutamiento del centro protegido.
+  wrong:
+    a: La ausencia de este comportamiento se debe al encaminamiento del tráfico, no a la falta de una regla general
+      para todos los destinos públicos.
+    c: AzureFirewallSubnet es una subred de implementación de firewall de VNet, no una solución para el enrutamiento
+      de sucursales de Virtual WAN.
+    d: WAF controla el tráfico de aplicaciones HTTP y no encamina el tráfico de Internet de sucursales de Virtual
+      WAN.

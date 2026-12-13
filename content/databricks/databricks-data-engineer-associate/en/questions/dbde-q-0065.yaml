@@ -1,0 +1,47 @@
+id: dbde-q-0065
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer needs a different processing date for each run of an already deployed job. They
+  propose changing a bundle variable and running the job without redeploying.
+question: What should the engineer configure?
+options:
+- id: a
+  text: A job parameter that can be supplied for each run
+- id: b
+  text: A target variable that changes after deployment
+- id: c
+  text: A workspace substitution based on the user name
+- id: d
+  text: A variable override JSON file rewritten before each run
+answer:
+- a
+explanation:
+  correct: Job parameters are resolved at run time, so the processing date can vary for each run without
+    redeploying the bundle.
+  wrong:
+    d: An override file changes a bundle variable used during deployment; it does not provide a per-run
+      value to an already deployed job.
+    b: Bundle variables are resolved at deployment time, so changing a target variable requires deployment
+      to affect the job.
+    c: A user-name substitution is not a per-run processing-date input and does not provide the requested
+      control.
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/bundles/job-parameters
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - Bundle variables are resolved at deploy time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

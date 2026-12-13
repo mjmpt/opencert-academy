@@ -1,0 +1,44 @@
+id: jsec-q-0038
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer configures an infected-host rule with block close. A validation run sends both TCP and ICMP
+  traffic from a test host that is in the infected-host list.
+question: What behavior should the engineer expect for the ICMP traffic?
+options:
+- id: a
+  text: The firewall block-drops the ICMP traffic because block close is TCP-only.
+- id: b
+  text: The firewall sends an orderly close response for the ICMP session.
+- id: c
+  text: The firewall permits ICMP because the host is already on the feed.
+- id: d
+  text: The firewall queues ICMP until the ATP Cloud threat score expires.
+answer:
+- a
+explanation:
+  correct: Juniper documents block close as valid only for TCP. Non-TCP traffic, including ICMP, uses block drop
+    even when block close is configured.
+  wrong:
+    b: ICMP is not TCP, so it does not receive TCP session-close behavior.
+    c: Feed membership does not automatically permit traffic; the policy action still applies.
+    d: Juniper does not describe queuing traffic until a threat score expires as block-close behavior.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-infected-host-overview.html
+  title: 'Compromised Hosts: More Information (Juniper Networks)'
+  checked: '2026-12-13'
+  expect:
+  - Block close is valid only for TCP traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

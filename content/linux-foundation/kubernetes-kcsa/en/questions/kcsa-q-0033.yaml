@@ -1,0 +1,44 @@
+id: kcsa-q-0033
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment service fails under RuntimeDefault seccomp. A developer proposes privileged mode, while staging
+  evidence identifies one additional syscall used by a required library.
+question: Which change best preserves a narrow workload boundary?
+options:
+- id: a
+  text: Run the container as root and retain every Linux capability.
+- id: b
+  text: Create and distribute a tested node-local seccomp profile that allows the required call.
+- id: c
+  text: Set privileged to true and rely on the namespace to block kernel access.
+- id: d
+  text: Enable host PID sharing so the library can reach its helper process.
+answer:
+- b
+explanation:
+  correct: A reviewed Localhost profile can allow the identified syscall while preserving restrictions on other
+    calls.
+  wrong:
+    a: Root identity and broad capabilities grant unrelated authority and do not provide a narrow syscall exception.
+    c: Privileged mode grants broad access and seccomp does not constrain a privileged container.
+    d: Host PID sharing exposes process visibility and does not address the seccomp denial.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/linux-kernel-security-constraints/
+  title: Linux kernel security constraints for Pods and containers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - allowPrivilegeEscalation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

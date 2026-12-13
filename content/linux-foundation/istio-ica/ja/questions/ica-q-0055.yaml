@@ -1,0 +1,20 @@
+id: ica-q-0055
+exam: istio-ica
+lang: ja
+scenario: ゲートウェイで、会社の ID プロバイダーが発行した JWT を検証する必要があります。トークンのないリクエストは公開ドキュメントに到達してもかまいませんが、`/admin` には到達させてはなりません。
+question: 正しい設計はどれですか？
+options:
+- id: a
+  text: PeerAuthentication を STRICT に設定し、ベアラートークンも検証されると想定する
+- id: b
+  text: トークンのないすべてのリクエストを拒否するため、RequestAuthentication のみを設定する
+- id: c
+  text: JWT issuer に一致するよう DestinationRule を設定し、/admin を拒否する
+- id: d
+  text: issuer 用に RequestAuthentication を設定し、/admin では検証済みプリンシパルを必須とする AuthorizationPolicy を設定する
+explanation:
+  correct: RequestAuthentication は提示された JWT を検証し、AuthorizationPolicy は保護対象パスで検証済みのリクエスト ID を必須にできます。これにより公開パスは維持されます。
+  wrong:
+    a: PeerAuthentication が強制するのはワークロードの mTLS であり、ベアラートークンの検証ではありません。
+    b: RequestAuthentication だけでは、トークンのないリクエストが必ず拒否されるとは限りません。
+    c: DestinationRule は、パスを認可するために JWT issuer クレームを検査しません。

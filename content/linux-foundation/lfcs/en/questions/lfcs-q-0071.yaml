@@ -1,0 +1,46 @@
+id: lfcs-q-0071
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A tracked script has a desired version staged in the index, then receives an accidental unstaged edit.
+  Another tracked file has its own unrelated unstaged change that must remain.
+question: How can the administrator discard only the script's later edit and retain its staged version?
+options:
+- id: a
+  text: Run git restore --staged on the script and then git clean.
+- id: b
+  text: Run git restore --source=HEAD --staged --worktree on every modified path.
+- id: c
+  text: Run git restore on the script path, then inspect its diff and repository status.
+- id: d
+  text: Run git reset --hard HEAD, then recreate the staged script change from memory.
+answer:
+- c
+explanation:
+  correct: With no --staged option, restore uses the index as its source for the working-tree path, replacing the
+    later edit with the staged version.
+  wrong:
+    a: Unstaging leaves working-tree content in place, while clean targets untracked paths and is unnecessary here.
+    b: This restores both index and working tree from HEAD and would remove the desired staged version and affect
+      unrelated paths.
+    d: A hard reset discards index and tracked working-tree changes broadly, including the unrelated edit.
+sources:
+- url: https://git-scm.com/docs/git-restore
+  title: git-restore documentation
+  checked: '2026-12-13'
+  expect:
+  - Restore specified paths in the working tree with some contents from a restore source.
+  - If a path is tracked but does not exist in the restore source, it will be removed to match the source.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

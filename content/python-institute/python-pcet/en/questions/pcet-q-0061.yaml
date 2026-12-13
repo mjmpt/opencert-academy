@@ -1,0 +1,44 @@
+id: pcet-q-0061
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payroll API pays regular hours through eight hours and overtime only for hours above eight. The approved
+  contract allows hundredths of an hour.
+question: Which input set best checks the transition around the overtime threshold?
+options:
+- id: a
+  text: 2, 4, and 6 hours at the same rate.
+- id: b
+  text: 7.99, 8.00, and 8.01 hours at the same rate.
+- id: c
+  text: 1, 8, and 15 hours with different rates.
+- id: d
+  text: Three randomly selected values above 10 hours.
+answer:
+- b
+explanation:
+  correct: These values are immediately below, at, and immediately above the rule boundary, so they expose a comparison
+    error at eight hours.
+  wrong:
+    a: These values exercise ordinary inputs but do not reach the stated boundary.
+    c: Changing rates at the same time adds a factor that can obscure whether the hour threshold is correct.
+    d: Values only above the threshold cannot distinguish correct behavior at the transition.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

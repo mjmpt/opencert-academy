@@ -1,0 +1,47 @@
+id: otca-q-0018
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a dashboard review, an engineer finds that every request identifier was added as a metric attribute.
+  The number of distinct time series grows with incoming traffic, making fleet-level latency queries expensive.
+question: Which change best preserves useful aggregation while reducing this cardinality problem?
+options:
+- id: a
+  text: Move every request identifier into the resource so it is recorded once per service.
+- id: b
+  text: Replace the metric with a log body containing the full request identifier.
+- id: c
+  text: Put the request identifier in the instrumentation scope name.
+- id: d
+  text: Use bounded dimensions such as route template and outcome for the metric.
+answer:
+- d
+explanation:
+  correct: Bounded dimensions support useful grouping without creating a distinct metric series for each request
+    identifier.
+  wrong:
+    a: Resource attributes describe the telemetry source. A per-request identifier does not identify a stable source
+      and still creates many resource identities.
+    b: A log can preserve event detail, but moving the identifier there does not fix the metric's excessive dimensions
+      unless the metric is also changed.
+    c: Scope identifies the emitting instrumentation unit, not an individual request, and would misstate the data
+      model.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/resource/data-model/
+  title: Resource Data Model (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - identify the source of the telemetry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

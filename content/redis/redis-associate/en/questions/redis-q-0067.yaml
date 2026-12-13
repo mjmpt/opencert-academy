@@ -1,0 +1,44 @@
+id: redis-q-0067
+exam: redis-associate
+objective_ids:
+- redis-associate-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python job service creates a new Redis client for every ticket and the server reports rising connection
+  counts.
+question: Which design change best addresses the repeated connection setup?
+options:
+- id: a
+  text: Create a client once per job and retain it after the job ends
+- id: b
+  text: Run `ping()` before constructing every client
+- id: c
+  text: Add a new Redis database number for each ticket
+- id: d
+  text: Reuse a process-level client and its managed connection pool
+answer:
+- d
+explanation:
+  correct: A process-level client can reuse its managed connection pool instead of setting up connections for every
+    ticket.
+  wrong:
+    a: A per-job client is still repeatedly created and retained clients can outlive their useful scope.
+    b: Pinging before construction adds a Redis round trip but does not prevent repeated connection setup.
+    c: Separate database numbers do not reduce the repeated client and connection setup.
+sources:
+- url: https://redis.readthedocs.io/en/stable/connections.html
+  title: Connecting to Redis, redis-py documentation
+  checked: '2026-12-13'
+  expect:
+  - connection_pool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

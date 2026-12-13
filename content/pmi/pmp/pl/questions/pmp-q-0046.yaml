@@ -1,0 +1,20 @@
+id: pmp-q-0046
+exam: pmp
+lang: pl
+scenario: Grupa sterująca chce uzyskać dowody na uzgodnienie oczekiwań przed zatwierdzeniem finansowania drugiej fazy.
+question: Który dowód jest najbardziej przekonujący?
+options:
+- id: a
+  text: Plan projektu wysłano pocztą elektroniczną wszystkim interesariuszom
+- id: b
+  text: W tym kwartale nie wpłynęły żadne skargi
+- id: c
+  text: Dokument zakresu został podpisany, ale nikt go nie omówił
+- id: d
+  text: Przedstawiciele interesariuszy zgodnie opisują na spotkaniu oczekiwane rezultaty, ograniczenia i decyzje dotyczące drugiej fazy
+explanation:
+  correct: Dowodem uzgodnienia jest to, że interesariusze wyrażają zgodne oczekiwania i zobowiązują się do nich podczas spotkania, a nie samo wysłanie dokumentu, na które nikt nie zareagował.
+  wrong:
+    a: Rozesłanie potwierdza wysłanie, a nie porozumienie.
+    b: Brak reakcji może oznaczać wycofanie się, a nie uzgodnienie.
+    c: Podpisy bez rozmowy ukrywają rozbieżności.

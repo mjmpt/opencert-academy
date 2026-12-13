@@ -1,0 +1,45 @@
+id: pcpp1-q-0040
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python 3 service imports `os`, `json`, and `maintenance.reader`. A reviewer asks for a layout that makes
+  standard library, third-party, and application dependencies easy to distinguish.
+question: Which import arrangement follows PEP 8's usual grouping?
+options:
+- id: a
+  text: Put all imports in one statement separated by commas.
+- id: b
+  text: Use wildcard imports and sort the imported names alphabetically.
+- id: c
+  text: Put each import inside the first function that uses it.
+- id: d
+  text: List standard library imports, then third-party imports, then local imports, with blank lines between groups.
+answer:
+- d
+explanation:
+  correct: PEP 8 groups standard library, related third-party, and local application imports, separating the groups
+    with blank lines.
+  wrong:
+    a: Combining different dependencies obscures their categories and does not provide the conventional grouping.
+    b: Wildcard imports obscure name provenance and can overwrite existing names.
+    c: Function-local imports can have specific uses, but they are not the usual way to organize module dependencies.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Imports should usually be on separate lines
+  - Imports should be grouped in the following order
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

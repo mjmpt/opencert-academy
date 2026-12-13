@@ -1,0 +1,45 @@
+id: pcdb-q-0041
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Spanner dashboard shows high p99 request latency but stable median latency. CPU by operation type indicates
+  that reads from one database account for most of the increased activity.
+question: Which next investigation best narrows the source of the tail-latency change?
+options:
+- id: a
+  text: Raise the instance node limit before inspecting the workload
+- id: b
+  text: Break down latency by database and API method for the incident interval
+- id: c
+  text: Compare monthly billing totals with the prior quarter
+- id: d
+  text: Disable percentile charts and use only the mean
+answer:
+- b
+explanation:
+  correct: Spanner System Insights supports latency views grouped by database and API method, which can narrow the
+    affected workload.
+  wrong:
+    a: A node-limit change is premature because the evidence points to a concentrated read workload that should
+      be characterized first.
+    c: Billing totals do not localize a time-bounded request-latency change to a database or method.
+    d: Removing percentile views discards the tail signal that distinguishes the incident from typical requests.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/monitoring-console
+  title: Monitor instances with system insights
+  checked: '2026-12-13'
+  expect:
+  - Latency by API method
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

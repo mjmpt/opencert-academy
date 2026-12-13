@@ -1,0 +1,47 @@
+id: awsdeng-q-0052
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Glue Spark job’s duration doubled after a transformation change. The run is still active, and the team
+  has enabled job and observability metrics.
+question: Which next step best narrows the cause?
+options:
+- id: a
+  text: Increase the schedule frequency so another run can compare results
+- id: b
+  text: Delete the current run history and rerun with a larger worker count
+- id: c
+  text: Disable metrics because they can change the job output
+- id: d
+  text: Inspect abnormal driver or executor metrics, then correlate them with that run’s log stream
+answer:
+- d
+explanation:
+  correct: Run-specific metrics can identify abnormal driver or executor behavior. Correlating the signal with that
+    run’s logs narrows the cause before capacity changes.
+  wrong:
+    a: This choice focuses on Increase the schedule frequency so another run can compare results, which does not
+      resolve the operational evidence or requirement in the scenario.
+    b: This choice focuses on Delete the current run history and rerun with a larger worker count, which does not
+      resolve the operational evidence or requirement in the scenario.
+    c: This choice focuses on Disable metrics because they can change the job output, which does not resolve the
+      operational evidence or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-glue-job-cloudwatch-metrics.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - identify abnormal metrics for the driver or an executor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

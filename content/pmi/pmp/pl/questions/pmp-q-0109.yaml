@@ -1,0 +1,16 @@
+id: pmp-q-0109
+exam: pmp
+lang: pl
+scenario: "Dostawca w ramach umowy o stałej cenie realizuje dokładnie nieadekwatną specyfikację. Usługa jest bezużyteczna. Zamawiający twierdzi, że dostawca nie wywiązał się z umowy."
+question: "Która nauka dotycząca zamówień ma zastosowanie?"
+options:
+  - { id: a, text: "Przed udzieleniem zamówienia sprawdzić, czy cele umowy są osiągalne, i zdefiniować je w mierzalny sposób. Rodzaj umowy nie naprawi nieokreślonych rezultatów" }
+  - { id: b, text: "Samo przypisanie winy jest wystarczającym środkiem zaradczym" }
+  - { id: c, text: "Stała cena gwarantuje przydatność produktu" }
+  - { id: d, text: "Dostawcy muszą odgadywać niewyrażone potrzeby" }
+explanation:
+  correct: "Weryfikacja celów umowy wymaga ich mierzalnego zdefiniowania na etapie wyboru. Literalna zgodność z wadliwą specyfikacją oznacza błąd specyfikacji."
+  wrong:
+    b: "Obwinianie bez określonych celów nie ma podstawy umownej."
+    c: "Forma wynagrodzenia nie gwarantuje przydatności do zamierzonego celu."
+    d: "Zgadywanie nie jest strategią zamówień."

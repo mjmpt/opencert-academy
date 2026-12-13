@@ -1,0 +1,20 @@
+id: psmi-q-0031
+exam: psm-i
+lang: zh-hans
+scenario: 新信息表明，冲刺目标已不再有价值。
+question: 谁有权取消冲刺？
+options:
+- id: a
+  text: Scrum Master
+- id: b
+  text: 参加评审的任何利益相关者
+- id: c
+  text: 开发人员以多数票决定
+- id: d
+  text: Product Owner
+explanation:
+  correct: 只有当冲刺目标变得过时时，Product Owner 才有权取消冲刺。
+  wrong:
+    a: Scrum Master 不能取消冲刺。
+    b: 利益相关者可以提供意见，但无权取消冲刺。
+    c: 开发人员不能通过投票取消冲刺。

@@ -1,0 +1,21 @@
+id: kcn-q-0041
+exam: kcna
+lang: ja
+scenario: クライアント Pod は `ledger.reporting.svc.cluster.local` を Service アドレスに解決しますが、ポート 8443 への接続がタイムアウトします。Service
+  には Ready 状態のエンドポイントがあります。オペレーターは次に何を確認すべきですか？
+question: DNS と Ready 状態のエンドポイントを確認した後、次にどの Service 経路の項目を確認すべきですか？
+options:
+- id: a
+  text: EndpointSlice を削除し、コントローラーに新しい経路を作成させる
+- id: b
+  text: DNS を迂回するため、Service をヘッドレス Service に置き換える
+- id: c
+  text: パケット転送を改善するため、API server の CPU リクエストを増やす
+- id: d
+  text: Service の port と targetPort をアプリケーションのリスナーと照合し、その後ポリシーとクライアントの経路を調べる
+explanation:
+  correct: DNS とエンドポイントは存在するため、ポートのマッピングとリスナーの動作を照合し、その後ネットワーク経路と適用されるポリシーを評価します。
+  wrong:
+    a: EndpointSlice はコントローラーが管理する情報です。削除すると混乱を招き、確認された層の問題にも対処できません。
+    b: ヘッドレス Service はサービス検出の動作を変更しますが、現在の接続がタイムアウトする理由は明らかになりません。
+    c: API server は、各 Service 接続における通常のデータ経路ではありません。

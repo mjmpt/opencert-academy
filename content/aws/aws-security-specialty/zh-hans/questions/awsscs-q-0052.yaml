@@ -1,0 +1,20 @@
+id: awsscs-q-0052
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 应用团队通过基础设施模板统一配置 ALB HTTPS 侦听器。安全团队要求明确指定协议和密码套件配置，并希望在推出之前评估对旧客户端的兼容性。
+question: 哪项操作可以直接选择侦听器的 TLS 协议和密码套件行为？
+options:
+- id: a
+  text: 在 ALB 子网中添加 VPC Flow Log，并将其用作侦听器策略。
+- id: b
+  text: 添加一条 S3 存储桶策略，拒绝不带 aws:SecureTransport 的请求。
+- id: c
+  text: 在 HTTPS 侦听器上选择受支持的 ALB 安全策略。
+- id: d
+  text: 在不更改侦听器的情况下，为每个目标实例启用访问日志记录。
+explanation:
+  correct: ALB 安全策略定义客户端与负载均衡器协商期间可用的协议和密码套件。明确设置策略可避免依赖创建方式的默认值。
+  wrong:
+    a: Flow Logs 会记录 IP 流量元数据，但不会配置 ALB 侦听器上的 TLS 协商。
+    b: S3 资源策略控制对该存储桶的请求，而不是门户侦听器所接受的协议。
+    d: 目标实例日志有助于诊断应用问题，但不会选择前端 TLS 策略。

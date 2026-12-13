@@ -1,0 +1,43 @@
+id: cnpa-q-0046
+exam: cnpa
+objective_ids:
+- cnpa-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A package job passes tests and creates a release archive. The deployment job rebuilds from the branch
+  instead of using that archive.
+question: What is the main risk?
+options:
+- id: a
+  text: The deployment job cannot read the source repository.
+- id: b
+  text: The test suite will run twice by definition.
+- id: c
+  text: The deployed bytes may differ from the artifact that passed validation.
+- id: d
+  text: The archive will be automatically signed by the runner.
+answer:
+- c
+explanation:
+  correct: Promoting the tested artifact preserves the link between validation and deployment.
+  wrong:
+    a: Source access may still be available and is not the central risk.
+    b: A rebuild does not guarantee another test run, and the concern is artifact identity.
+    d: Runner behavior does not automatically sign an artifact.
+sources:
+- url: https://docs.gitlab.com/ci/pipelines/
+  title: CI/CD pipelines (GitLab Docs)
+  checked: '2026-12-13'
+  expect:
+  - stages run in sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

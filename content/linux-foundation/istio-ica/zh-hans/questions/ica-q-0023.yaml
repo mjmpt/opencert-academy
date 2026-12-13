@@ -1,0 +1,20 @@
+id: ica-q-0023
+exam: istio-ica
+lang: zh-hans
+scenario: 一个 payments 工作负载通过 HTTPS 调用 api.partner.example。安全团队希望在 Istio 中表示该外部主机名，以便网格识别并管理该目标，同时仍由现有网络控制措施决定哪些目标可访问。
+question: 团队应为此添加哪种资源？
+options:
+- id: a
+  text: 添加一个 Gateway，将 payments 工作负载作为入站服务暴露。
+- id: b
+  text: 添加一个 ServiceEntry，描述外部主机、端口、协议和解析方式。
+- id: c
+  text: 添加一个 VirtualService，在合作伙伴的区域中创建 DNS 记录。
+- id: d
+  text: 添加一个 WorkloadEntry，将合作伙伴的 API 作为 Kubernetes Pod 导入。
+explanation:
+  correct: ServiceEntry 将外部服务添加到网格服务注册表，使网格能够识别并处理发往其主机和端口的流量。
+  wrong:
+    a: 入站 Gateway 配置进入网格的流量。此处的请求是从网格发往外部 API。
+    c: VirtualService 为网格已识别的流量配置路由。它不会在外部 DNS 区域中创建记录。
+    d: WorkloadEntry 表示用于网格连接的外部工作负载端点。按主机名注册公共 HTTPS 服务通常不使用它。

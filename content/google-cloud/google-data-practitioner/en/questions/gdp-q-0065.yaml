@@ -1,0 +1,43 @@
+id: gdp-q-0065
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a regional outage, a team needs a Cloud Storage bucket to remain available without changing object
+  paths.
+question: Which location type best fits a cross-region requirement?
+options:
+- id: a
+  text: A regional bucket, because its zone redundancy is identical to cross-region redundancy.
+- id: b
+  text: A zonal bucket, because local copies fail over across regions.
+- id: c
+  text: A dual-region or multi-region bucket, with the asynchronous replication window included in the RPO decision.
+- id: d
+  text: A second bucket with cross-bucket replication, which guarantees a fixed RPO.
+answer:
+- c
+explanation:
+  correct: Dual-region and multi-region locations offer cross-region redundancy, while replication remains asynchronous.
+  wrong:
+    a: Regional redundancy addresses availability zones within one region.
+    b: Zonal buckets do not provide cross-region redundancy.
+    d: Cross-bucket replication does not offer a fixed RPO.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/locations
+  title: Bucket locations
+  checked: '2026-12-13'
+  expect:
+  - The location type determines how your data is replicated and priced
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

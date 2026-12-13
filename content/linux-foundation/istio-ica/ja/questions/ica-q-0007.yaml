@@ -1,0 +1,20 @@
+id: ica-q-0007
+exam: istio-ica
+lang: ja
+scenario: クラスターチームがHelmでambientモードをインストールしました。`istio-base`、`istiod`、CNI、ztunnelの各リリースは確認できましたが、テストnamespaceはambientモードに選択されていません。
+question: テストワークロードをambientデータプレーンに配置するには、オペレーターは何をすべきですか？
+options:
+- id: a
+  text: '`istio-base`リリース名をnamespace名に変更する'
+- id: b
+  text: Gateway API CRDを追加し、すべてのnamespaceを自動的に登録する
+- id: c
+  text: 各アプリケーションnamespaceに個別のztunnelリリースをインストールする
+- id: d
+  text: ドキュメントに記載されたambientデータプレーンのラベルをnamespaceに追加する
+explanation:
+  correct: ambientへの登録は、ワークロードを明示的に選択する手順です。対象namespaceにドキュメント記載のラベルを適用すると、そのワークロードがambientモードの対象として指定されます。
+  wrong:
+    a: base chartは共有CRDとクラスターロールをインストールします。Helmリリースの名前を変更しても、ワークロードがambientモードの対象として選択されることはありません。
+    b: Gateway API CRDが必要なのは、そのAPIを使用する場合だけです。インストールしても、namespaceがambientデータプレーンに登録されることはありません。
+    c: ztunnelはノードプロキシコンポーネントとしてデプロイされます。アプリケーションnamespaceごとに1つずつリリースをインストールするものではありません。

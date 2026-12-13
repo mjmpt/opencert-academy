@@ -1,0 +1,42 @@
+id: psmi-q-0008
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team marks an unfinished item Done so a release forecast appears on track.
+question: The item has not met the agreed Definition of Done  What is the main framework problem?
+options:
+- id: a
+  text: The Increment and work state are no longer transparent.
+- id: b
+  text: The Product Owner has lost authority to order the Product Backlog.
+- id: c
+  text: The Daily Scrum timebox has been exceeded.
+- id: d
+  text: The Sprint Goal automatically becomes obsolete.
+answer:
+- a
+explanation:
+  correct: Calling unfinished work Done misrepresents the Increment and undermines transparency.
+  wrong:
+    b: This does not change Product Owner accountability.
+    c: Nothing in the scenario concerns Daily Scrum duration.
+    d: The label alone does not make the goal obsolete.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

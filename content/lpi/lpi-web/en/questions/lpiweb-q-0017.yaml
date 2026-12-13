@@ -1,0 +1,45 @@
+id: lpiweb-q-0017
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A city service page has one group of links for its main public sections and another link inside an individual
+  outage report. The accessibility reviewer asks the editor to identify the page region that groups the main section
+  links.
+question: Which HTML element best represents that group of important navigation links?
+options:
+- id: a
+  text: section
+- id: b
+  text: article
+- id: c
+  text: nav
+- id: d
+  text: aside
+answer:
+- c
+explanation:
+  correct: The nav element represents a section of a page that links to other pages or parts within the page, so
+    it fits the main section navigation.
+  wrong:
+    a: A section groups a thematic part of content. It does not identify a navigation region by itself.
+    b: An article represents a self-contained composition, such as an individual outage report.
+    d: An aside contains content related to the surrounding content but separate from its main flow.
+sources:
+- url: https://html.spec.whatwg.org/multipage/sections.html
+  title: HTML Standard, Sections
+  checked: '2026-12-13'
+  expect:
+  - The nav element represents a section of a page that links to other pages or to parts within the page
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

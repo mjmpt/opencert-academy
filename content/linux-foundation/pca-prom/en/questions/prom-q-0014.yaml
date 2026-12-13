@@ -1,0 +1,46 @@
+id: prom-q-0014
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-discovery
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Kubernetes discovery job returns endpoints from production and test namespaces. The monitoring change
+  must retain only production endpoints before any scrape occurs.
+question: At which stage should the operator apply a namespace-based keep rule?
+options:
+- id: a
+  text: In metric relabeling after Prometheus has scraped every discovered endpoint.
+- id: b
+  text: In target relabeling after discovery and before the scrape request.
+- id: c
+  text: In the exporter response by removing test samples at exposition time.
+- id: d
+  text: In an alert rule after the resulting metrics have been queried.
+answer:
+- b
+explanation:
+  correct: Target relabeling can filter discovered candidates before scraping, so test endpoints are excluded from
+    scrape requests.
+  wrong:
+    a: Metric relabeling is applied to samples after a scrape and does not prevent requests to test endpoints.
+    c: Changing exporter output is not the target selection stage and may not remove the endpoint from the target
+      list.
+    d: An alert rule filters or evaluates stored series, after discovery and scraping have already happened.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  title: Prometheus configuration
+  checked: '2026-12-13'
+  expect:
+  - target relabeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

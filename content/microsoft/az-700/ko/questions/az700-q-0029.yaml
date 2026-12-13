@@ -1,0 +1,20 @@
+id: az700-q-0029
+exam: az-700
+lang: ko
+scenario: 소매업체는 Azure 지역 간에 지점 VPN 연결, VNet 전송 및 고급 허브 라우팅 정책을 필요로 합니다.
+question: 아키텍트는 어떤 Virtual WAN SKU를 선택해야 합니까?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard는 VNet 연결 및 고급 허브 라우팅을 비롯해 프로덕션 전송 설계에 사용되는 광범위한 Virtual WAN 기능을 지원합니다.
+  wrong:
+    b: Basic은 제한된 사이트 간 VPN 아키텍처를 위한 것입니다.
+    c: Local은 ExpressRoute 계층이며 Virtual WAN SKU가 아닙니다.
+    d: Premium은 ExpressRoute 계층이며 Virtual WAN SKU가 아닙니다.

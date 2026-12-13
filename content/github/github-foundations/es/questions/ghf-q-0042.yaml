@@ -1,0 +1,25 @@
+id: ghf-q-0042
+exam: github-foundations
+lang: es
+scenario: Durante la clasificación, una persona responsable del mantenimiento necesita una vista repetible de las
+  incidencias abiertas que tienen la etiqueta `bug`. El equipo usa un proyecto para los campos de prioridad, pero
+  la búsqueda inmediata debe usar el estado y la etiqueta de la incidencia.
+question: ¿Qué enfoque permite encontrar mejor los elementos solicitados del repositorio?
+options:
+- id: a
+  text: Use los calificadores de búsqueda de incidencias para el estado abierto y la etiqueta `bug`.
+- id: b
+  text: Asigne todos los elementos abiertos a la persona responsable del mantenimiento y luego ordénelos por título.
+- id: c
+  text: Siga el repositorio y espere un resumen por correo electrónico.
+- id: d
+  text: Cree una plantilla de solicitud de incorporación de cambios con una etiqueta de error en el texto.
+explanation:
+  correct: La búsqueda de incidencias puede combinar calificadores, como el estado abierto y una etiqueta, para
+    filtrar la lista sin cambiar los registros subyacentes.
+  wrong:
+    b: La asignación cambia la responsabilidad y la ordenación cambia el orden de visualización, pero ninguna de
+      las dos filtra con precisión por el estado y la etiqueta solicitados.
+    c: Seguir un repositorio afecta a las suscripciones a notificaciones y no crea resultados de búsqueda específicos.
+    d: Una plantilla de solicitud de incorporación de cambios orienta la redacción de las descripciones de las solicitudes
+      de incorporación de cambios y no filtra las incidencias existentes.

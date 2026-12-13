@@ -1,0 +1,43 @@
+id: ghadmin-q-0041
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A bank needs a GitHub deployment on infrastructure it operates because a verified integration must reach
+  a private internal service. The bank has a team for platform maintenance.
+question: Which option most directly provides a customer-run GitHub instance?
+options:
+- id: a
+  text: GitHub Enterprise Cloud on GitHub.com
+- id: b
+  text: GitHub Enterprise Cloud with Enterprise Managed Users
+- id: c
+  text: GitHub Enterprise Cloud on a GHE.com subdomain
+- id: d
+  text: GitHub Enterprise Server on premises or supported public cloud
+answer:
+- d
+explanation:
+  correct: Enterprise Server is run by the customer on premises or on a public cloud service.
+  wrong:
+    a: GitHub hosts the Cloud service.
+    b: Managed users change account provisioning, not who operates the Cloud service.
+    c: GHE.com is a Cloud residency pattern operated as Cloud.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/overview/about-github-for-enterprises
+  title: About GitHub for enterprises
+  checked: '2026-12-13'
+  expect:
+  - You run your own GitHub instance, either on-premises or on a public cloud service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kcsa-q-0066
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application reads its database credential from an environment variable at container start. The referenced
+  Secret is rotated.
+question: What should the change plan include?
+options:
+- id: a
+  text: Delete every Pod before creating the replacement Secret
+- id: b
+  text: Grant namespace users Secret list access to verify the value
+- id: c
+  text: Assume the process environment changes immediately
+- id: d
+  text: Roll out the workload in a controlled way, verify connections, then revoke the old credential
+answer:
+- d
+explanation:
+  correct: A running process does not replace its environment when the Secret changes. Roll out the workload and
+    verify before revocation.
+  wrong:
+    a: Uncoordinated deletion can interrupt service.
+    b: Broad Secret listing exposes values and is not appropriate verification.
+    c: A running process keeps its startup environment.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - Secret data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

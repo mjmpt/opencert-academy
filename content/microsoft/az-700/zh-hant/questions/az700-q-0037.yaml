@@ -1,0 +1,20 @@
+id: az700-q-0037
+exam: az-700
+lang: zh-hant
+scenario: 零售網站使用一個主機名稱提供店面服務，並為 `/orders/` 下的要求使用個別後端集區。兩項服務共用相同的 Application Gateway 前端。
+question: 哪種路由設定符合需求？
+options:
+- id: a
+  text: 使用路徑型規則，搭配相符的路徑對應和後端集區
+- id: b
+  text: 使用基本規則，依查詢字串選取集區
+- id: c
+  text: 使用 Traffic Manager 加權設定檔處理兩個 URL 路徑
+- id: d
+  text: 為 orders 後端設定輸入 NAT 規則
+explanation:
+  correct: 路徑型 Application Gateway 規則可透過接聽程式，將不同 URL 路徑導向不同的後端集區。
+  wrong:
+    b: 基本規則會將接聽程式要求轉送至單一後端行為，而 Application Gateway 路徑對應會比對路徑，不會比對查詢字串。
+    c: Traffic Manager 會傳回 DNS 端點回應，無法根據 HTTP URL 路徑選擇後端。
+    d: 輸入 NAT 會將前端連接埠對應至特定執行個體，不會在不同集區間路由 HTTP 路徑。

@@ -1,0 +1,22 @@
+id: ghactions-q-0022
+exam: github-actions
+lang: es
+scenario: Un equipo quiere omitir la implementación en producción, salvo que un push se dirija a la rama main. Quiere que
+  Actions lo decida antes de asignar un ejecutor.
+question: ¿Dónde debe colocar el equipo la comprobación del evento y de la referencia?
+options:
+- id: a
+  text: En una condición if a nivel de trabajo que use github.event_name y github.ref
+- id: b
+  text: En una instrucción if de shell dentro del script de ejecución de la implementación
+- id: c
+  text: En un script de Python que se ejecute después de checkout
+- id: d
+  text: En una salida de paso evaluada después de que se inicie el trabajo de implementación
+explanation:
+  correct: Una condición a nivel de trabajo puede usar los contextos permitidos para decidir si se inicia el trabajo antes
+    de asignarle un ejecutor.
+  wrong:
+    b: Una condición de shell se ejecuta solo después de que el ejecutor haya iniciado el trabajo.
+    c: Python no puede tomar la decisión antes del inicio porque debe ejecutarse en un ejecutor.
+    d: Una salida de paso solo existe después de que se haya iniciado el trabajo y se haya ejecutado el paso que la produce.

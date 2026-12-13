@@ -1,0 +1,53 @@
+id: ghadmin-q-0071
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A GitHub App uses a user access token to call the API on behalf of an employee. The employee also uses
+  a PAT for another job.
+question: How should the administrator reason about their primary rate limits?
+options:
+- id: a
+  text: Treat each token as an isolated budget because the credentials differ.
+- id: b
+  text: Treat the app user token and PAT activity as sharing the authenticated user budget.
+- id: c
+  text: Apply the GitHub App installation budget to both credentials.
+- id: d
+  text: Count both requests against the unauthenticated source IP budget.
+answer:
+- b
+explanation:
+  correct: GitHub App user access tokens follow authenticated user limits, combined with other app and PAT requests
+    on that user behalf.
+  wrong:
+    a: Different credentials do not necessarily mean separate user budgets.
+    c: An app user token is not an installation access token.
+    d: Both requests are authenticated.
+sources:
+- url: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+  title: Rate limits for the REST API
+  checked: '2026-12-13'
+  expect:
+  - All of these requests count towards your personal rate limit of 5,000 requests per hour
+  - Primary rate limits for GitHub App user access tokens
+  - The x-ratelimit-remaining header
+- url: https://docs.github.com/en/apps/creating-github-apps/registering-a-github-app/rate-limits-for-github-apps
+  title: Rate limits for GitHub Apps
+  checked: '2026-12-13'
+  expect:
+  - The rate limit for GitHub Apps depends on whether the app authenticates with a user access token or an installation
+    access token
+  - GitHub may also apply secondary rate limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

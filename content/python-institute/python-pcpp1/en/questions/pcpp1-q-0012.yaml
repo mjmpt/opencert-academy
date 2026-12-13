@@ -1,0 +1,47 @@
+id: pcpp1-q-0012
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A task framework needs each task class to expose a registration label. The class's constructor and inheritance
+  behavior should remain as defined, and class creation requires no custom metaclass behavior.
+question: Which mechanism directly receives the completed class object and can attach the label before returning
+  it?
+options:
+- id: a
+  text: A closure factory that captures a label but never receives the class.
+- id: b
+  text: A function wrapper that accepts arbitrary positional arguments at task invocation.
+- id: c
+  text: A class decorator that sets an attribute and returns the same class.
+- id: d
+  text: A mutable default argument holding the label for every class definition.
+answer:
+- c
+explanation:
+  correct: A class decorator receives the class object after its body has created it. Returning that same class
+    after setting an attribute preserves its ordinary constructor and inheritance behavior.
+  wrong:
+    a: A factory can retain a label, but a decorator returned by that factory must still receive the class to modify
+      or register it.
+    b: A function wrapper decorates a callable, but it does not by itself attach metadata to the task class object.
+    d: A default argument stores a value for a function call and does not transform or annotate a class definition.
+sources:
+- url: https://docs.python.org/3/reference/compound_stmts.html
+  title: Compound statements, class definitions (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - Function and class definitions are also syntactically compound statements
+  - The result is then bound to the class name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

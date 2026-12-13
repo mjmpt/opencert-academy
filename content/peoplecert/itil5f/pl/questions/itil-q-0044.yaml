@@ -1,0 +1,28 @@
+id: itil-q-0044
+exam: itil5f
+lang: pl
+scenario: Program automatyzacji uznaje za sukces liczbę godzin zaoszczędzonych na
+  zadaniach zaplecza. Dwa zautomatyzowane przepływy zaczynają generować błędy, które
+  personel wsparcia wykrywa dopiero po skargach klientów.
+question: Która para zasad najlepiej diagnozuje problem programu?
+options:
+- id: a
+  text: Skup się wyłącznie na wartości, ponieważ zaoszczędzone godziny z definicji
+    stanowią wartość
+- id: b
+  text: Zacznij od tego, co już jest, oraz myśl holistycznie, ponieważ zakres automatyzacji
+    określono bez sprawdzenia obecnych zdolności i skutków w całym procesie
+- id: c
+  text: Współpracuj i promuj widoczność, bo te zasady zakazałyby automatyzacji
+- id: d
+  text: Wystarczy zasada optymalizuj i automatyzuj
+explanation:
+  correct: Holistyczne myślenie pozwala wykryć błędy w dalszych etapach i braki zdolności.
+    Automatyzację rozszerzono, zanim zrozumiano obecny stan i konsekwencje.
+  wrong:
+    a: Zaoszczędzone godziny nie są wartością, jeśli błędy docierają do klientów.
+      Wartość należy oceniać na podstawie wyników.
+    c: Widoczność pomaga, ale źródłem problemu jest ustalenie zakresu bez analizy
+      holistycznej i oceny obecnego stanu.
+    d: Optymalizacja i automatyzacja powinny następować po zrozumieniu sytuacji. Automatyzacja
+      bez rozeznania jedynie zwielokrotnia błędy.

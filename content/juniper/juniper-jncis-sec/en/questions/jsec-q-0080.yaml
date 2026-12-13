@@ -1,0 +1,45 @@
+id: jsec-q-0080
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator adds an unauthenticated-user redirect rule after a broad rule matching any identity for
+  the same zone pair and web traffic.
+question: What is the most likely effect of this policy order?
+options:
+- id: a
+  text: The redirect rule is evaluated first because unauthenticated identities have implicit priority.
+- id: b
+  text: Both rules are evaluated and their actions are combined for the same session.
+- id: c
+  text: The SRX moves the redirect rule ahead of the broad rule during commit validation.
+- id: d
+  text: The broad earlier match can terminate lookup before the redirect policy is reached.
+answer:
+- d
+explanation:
+  correct: Policy matching is ordered and terminal. If the earlier broad rule matches the traffic, the later unauthenticated-user
+    rule is not evaluated.
+  wrong:
+    a: The source identity value does not reorder configured policy sequence or create an implicit priority.
+    b: A matching security policy produces the decision; later policies are not combined with the first match.
+    c: Commit does not automatically reorder policies to fix a shadowed rule. The operator must correct and verify
+      the sequence.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/security-policies/topics/topic-map/security-user-role-firewall-policy.html
+  title: User Role Firewall Security Policies (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - unauthenticated-user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

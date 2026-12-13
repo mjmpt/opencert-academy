@@ -1,0 +1,44 @@
+id: prom-q-0039
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-rates-derivatives
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payments engineer sees sharp bursts in a fast-moving transaction counter and wants an exploratory graph
+  that responds to the newest scrape pair.
+question: Which function most directly matches that graphing requirement?
+options:
+- id: a
+  text: increase(transactions_total[5m])
+- id: b
+  text: delta(transactions_total[5m])
+- id: c
+  text: irate(transactions_total[5m])
+- id: d
+  text: deriv(transactions_total[5m])
+answer:
+- c
+explanation:
+  correct: irate uses the last two samples in the selected range and is intended for graphing volatile counters.
+  wrong:
+    a: increase estimates total counter growth over the entire selected interval.
+    b: delta is a difference function for gauges and does not provide counter reset handling.
+    d: deriv fits a regression slope and is intended for gauges, not counters.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - based on the last two data points
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: dbde-q-0049
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma leitura da API em um job às vezes falha devido a breves interrupções do serviço. A tarefa grava o
+  resultado usando uma chave estável, portanto, executá-la novamente não duplicará os registros.
+question: Qual configuração do job trata esses erros temporários da tarefa?
+options:
+- id: a
+  text: Remover a dependência da tarefa para que ela comece mais cedo
+- id: b
+  text: Adicionar uma tarefa For each com um único valor repetido
+- id: c
+  text: Encaminhar cada execução bem-sucedida pelo ramo false
+- id: d
+  text: Adicionar uma política de novas tentativas com limite à tarefa de leitura da API
+explanation:
+  correct: Uma política de novas tentativas executa novamente uma tarefa com falha e é adequada quando o erro pode
+    ser transitório e a execução repetida é segura.
+  wrong:
+    a: Alterar a ordem não resolve a falha temporária da API e pode comprometer as dependências dos dados.
+    b: Um loop repete o trabalho para várias entradas e não recupera especificamente uma chamada de API com falha.
+    c: O encaminhamento entre ramos não tenta novamente uma tarefa que falhou.

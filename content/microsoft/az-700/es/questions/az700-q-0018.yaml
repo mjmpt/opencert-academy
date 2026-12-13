@@ -1,0 +1,29 @@
+id: az700-q-0018
+exam: az-700
+lang: es
+scenario: Un socio usa un dispositivo VPN heredado que requiere selectores de tráfico
+  locales y remotos fijos. No puede usar la configuración basada en rutas que exige
+  el diseño BGP propuesto. El equipo de Azure debe elegir un tipo de VPN interoperable.
+question: ¿Qué debería evaluar primero el equipo?
+options:
+- id: a
+  text: Usar una puerta de enlace P2S porque acepta cualquier selector de tráfico
+- id: b
+  text: Usar el emparejamiento privado de ExpressRoute para transportar los selectores
+    IPsec
+- id: c
+  text: Mantener el modo basado en rutas porque todas las puertas de enlace VPN de
+    Azure lo requieren
+- id: d
+  text: Comprobar si una configuración compatible de puerta de enlace basada en directivas
+    satisface el requisito del socio y sus límites de características
+explanation:
+  correct: La VPN basada en directivas usa selectores de tráfico y puede resolver
+    casos de interoperabilidad con restricciones, pero admite menos SKU y características,
+    que se deben comprobar.
+  wrong:
+    a: P2S conecta clientes individuales y no hace válidos selectores S2S arbitrarios.
+    b: ExpressRoute es otro servicio de conectividad y no transporta la negociación
+      IPsec del socio tal como se describe.
+    c: Azure admite configuraciones basadas en directivas en escenarios restringidos.
+      El modo basado en rutas es el diseño habitual, pero no el único.

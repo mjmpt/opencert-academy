@@ -1,0 +1,20 @@
+id: ica-q-0054
+exam: istio-ica
+lang: zh-hans
+scenario: 迁移期间，若干旧版客户端仍发送明文流量，而升级后的客户端使用 mTLS。团队需要暂时同时接受这两种连接类型，之后计划强制实施严格模式。
+question: 哪种模式支持这一过渡？
+options:
+- id: a
+  text: 先使用 STRICT，再改为 DISABLE
+- id: b
+  text: 先使用 DISABLE，再改为 AUDIT
+- id: c
+  text: 先使用 PERMISSIVE，再按计划改为 STRICT
+- id: d
+  text: 先使用 AUDIT，再改为 PERMISSIVE
+explanation:
+  correct: PERMISSIVE 同时接受明文和 mTLS，适合在强制实施严格模式前进行有步骤的过渡。
+  wrong:
+    a: STRICT 会拒绝明文流量，因此不适用于题述旧版客户端仍在使用的时期。
+    b: DISABLE 会关闭 Istio 双向 TLS，而 AUDIT 是一种授权操作，不是对等身份验证模式。
+    d: AUDIT 不是 PeerAuthentication 的 mTLS 模式。PERMISSIVE 才是过渡模式。

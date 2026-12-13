@@ -1,0 +1,43 @@
+id: awsdop-q-0085
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A runbook starter has permission to begin an execution, but its first API step fails with access denied.
+question: Which permissions should the operator inspect first?
+options:
+- id: a
+  text: Only the EventBridge rule pattern, because a match supplies the role permissions.
+- id: b
+  text: Only the instance profile attached to the target, regardless of the runbook actions.
+- id: c
+  text: The CloudWatch alarm threshold, because it controls API authorization.
+- id: d
+  text: The starter permission and the Automation execution role trust and API permissions.
+answer:
+- d
+explanation:
+  correct: Starting an execution and performing its steps are separate permission decisions. Inspect the caller
+    access and the role assumed by Automation, including required actions and resource scope.
+  wrong:
+    a: Event matching chooses an event; it does not grant API permissions to the target.
+    b: The instance profile may be unrelated when Automation performs the API call through its execution role.
+    c: Alarm thresholds determine when state changes, not what an IAM principal may call.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-working.html
+  title: Automation
+  checked: '2026-12-13'
+  expect:
+  - Automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

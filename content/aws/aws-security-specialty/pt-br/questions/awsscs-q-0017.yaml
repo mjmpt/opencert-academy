@@ -1,0 +1,25 @@
+id: awsscs-q-0017
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um alarme do CloudWatch informa atividade incomum de API e cria um item de trabalho no OpsCenter. Um analista
+  ainda não avaliou o evento.
+question: Qual próxima etapa melhor preserva um processo sólido de tomada de decisões sobre incidentes?
+options:
+- id: a
+  text: Executar imediatamente a automação de encerramento da instância porque um OpsItem foi criado.
+- id: b
+  text: Tratar o OpsItem como evidência confirmada de comprometimento e notificar os clientes.
+- id: c
+  text: Desativar o EventBridge para impedir a ocorrência de OpsItems duplicados.
+- id: d
+  text: Fazer a triagem da origem do OpsItem e das evidências relacionadas e, em seguida, decidir se o evento atende
+    aos critérios de incidente antes de iniciar a remediação.
+explanation:
+  correct: O OpsCenter pode receber OpsItems criados por alarmes e fornecer contexto para a investigação. A triagem
+    diferencia o encaminhamento operacional da confirmação de um incidente de segurança.
+  wrong:
+    a: Um item de trabalho não comprova que o encerramento seja justificado ou seguro.
+    b: Um OpsItem é um item de trabalho operacional, não uma constatação de segurança validada por si só nem uma
+      justificativa para notificar clientes.
+    c: Desativar a entrega de eventos remove um encaminhamento útil e não resolve a deduplicação nem a qualidade
+      dos sinais.

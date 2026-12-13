@@ -1,0 +1,47 @@
+id: gcpnet-q-0007
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team plans to change a subnet range to accommodate growth. The VPC connects to two other VPCs, an on-premises
+  network, and a partner through separate routing arrangements.
+question: What review best reduces the chance of a reachability outage?
+options:
+- id: a
+  text: Check only whether the new range fits the local subnet's current workload.
+- id: b
+  text: Validate the range against connected prefixes and review route advertisements, firewall rules, and IP-based
+    dependencies before the change.
+- id: c
+  text: Change the subnet first, then wait for remote routing to converge.
+- id: d
+  text: Add a default route so remote networks can find the expanded subnet.
+answer:
+- b
+explanation:
+  correct: Expansion affects the address inventory and may require updates to route exchange, policy, and dependent
+    systems.
+  wrong:
+    a: Local capacity is only one part of a connected network change.
+    c: Waiting after an unreviewed change can leave remote systems without the required route or policy.
+    d: A default route does not advertise the new subnet or resolve prefix conflicts.
+sources:
+- url: https://cloud.google.com/vpc/docs/routes
+  title: VPC routes
+  checked: '2026-12-13'
+  expect:
+  - routes
+  - subnet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

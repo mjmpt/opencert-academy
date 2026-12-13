@@ -1,0 +1,20 @@
+id: lfcs-q-0095
+exam: lfcs
+lang: ja
+scenario: ビルドユーザーのグループには、新しいPAMログイン時のソフトオープンファイル制限4096と、管理上の上限8192が必要です。該当するログインサービスでは、すでにpam_limitsが読み込まれています。
+question: limits.confでこのポリシーを表すルールの組み合わせはどれですか？
+options:
+- id: a
+  text: '@build hard nproc 4096 と @build soft nproc 8192'
+- id: b
+  text: '@build soft nofile 4096 と @build hard nofile 8192'
+- id: c
+  text: build soft MemoryMax 4096 と build hard MemoryHigh 8192
+- id: d
+  text: '* soft nofile 8192 と @build hard nofile 4096'
+explanation:
+  correct: グループ指定には@buildを使い、nofileでファイル記述子の制限を指定します。ソフト値とハード値を別々の行に設定することで、要求された値を指定できます。
+  wrong:
+    a: nprocはプロセス数のリソースであり、オープンファイルの数ではありません。また、ソフト値をハード上限より大きくしてはいけません。
+    c: MemoryHighとMemoryMaxはsystemdユニットのリソース制御設定であり、pam_limitsのリソース項目名ではありません。
+    d: これでは全ユーザーに広い範囲のソフト制限を適用し、グループのハード上限を要求されたソフト値より低く設定してしまいます。

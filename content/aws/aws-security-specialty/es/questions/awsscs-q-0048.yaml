@@ -1,0 +1,24 @@
+id: awsscs-q-0048
+exam: aws-security-specialty
+lang: es
+scenario: Una cuenta miembro de una organización adjunta AdministratorAccess a un rol de operador. El rol sigue recibiendo
+  AccessDenied para una acción de servicio, y la organización tiene una lista de permisos permitidos en una SCP que excluye
+  ese servicio.
+question: ¿Qué cambio abordaría la restricción a nivel de organización y mantendría el requisito de conceder un permiso de
+  identidad?
+options:
+- id: a
+  text: Adjuntar una segunda política de administrador al rol de operador
+- id: b
+  text: Agregar la acción requerida a la lista de permisos permitidos de la SCP aplicable tras revisar el impacto
+- id: c
+  text: Agregar la acción a la política de confianza del rol
+- id: d
+  text: Crear una política de recursos en un recurso no relacionado de la cuenta
+explanation:
+  correct: Una SCP establece el máximo de permisos disponibles en las cuentas miembro. La acción debe estar permitida por
+    ella y seguir estando concedida por la política de IAM del rol.
+  wrong:
+    a: Las concesiones de identidad adicionales no pueden superar el máximo de la organización establecido por la SCP.
+    c: Una política de confianza controla quién asume el rol, no qué acciones de servicio puede invocar su sesión.
+    d: Una política en un recurso no relacionado no puede cambiar la política de la organización aplicada a esta acción.

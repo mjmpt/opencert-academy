@@ -1,0 +1,43 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0053
+objective_ids:
+- cnpa-3.3
+difficulty_target: easy
+scenario: A pipeline compiles code and runs tests after each merge, but an operator promotes a verified image to
+  staging and production.
+question: Which description best fits?
+options:
+- id: a
+  text: No CI because deployment is not automatic
+- id: b
+  text: Continuous deployment because image building is automatic
+- id: c
+  text: Monitoring only because production requires approval
+- id: d
+  text: CI validation with a separate controlled delivery process
+answer:
+- d
+explanation:
+  correct: Automated validation after integration is CI; artifact promotion is delivery.
+  wrong:
+    a: CI does not require automatic production deployment.
+    b: Continuous deployment means qualifying changes reach production automatically.
+    c: Approval does not make build and test stages monitoring.
+sources:
+- url: https://docs.gitlab.com/ee/ci/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - automatically

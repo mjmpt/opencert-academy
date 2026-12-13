@@ -1,0 +1,45 @@
+id: kcn-q-0032
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A valid ServiceAccount token receives Forbidden when attempting to list ConfigMaps in its namespace. What
+  does this response indicate?
+question: Which stage of request processing explains this response?
+options:
+- id: a
+  text: Pod Security Admission rejected the API list request
+- id: b
+  text: The API server could not parse the token at all
+- id: c
+  text: The namespace has no ConfigMap objects
+- id: d
+  text: The identity was authenticated, but authorization denied the request
+answer:
+- d
+explanation:
+  correct: A Forbidden response indicates the request reached authorization and the identity lacks an applicable
+    permission.
+  wrong:
+    a: Pod Security Admission evaluates Pod admission, not ordinary ConfigMap list authorization.
+    b: An invalid or unrecognized credential would fail authentication rather than produce this authorization result.
+    c: An empty collection would normally be returned if the caller were authorized and no objects matched.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/overview/
+  title: Kubernetes Security Overview
+  expect:
+  - Authentication
+  - Authorization
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

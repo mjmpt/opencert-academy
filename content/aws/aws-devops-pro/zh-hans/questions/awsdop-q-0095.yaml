@@ -1,0 +1,20 @@
+id: awsdop-q-0095
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 中央身份团队将部署权限集分配给一个新的生产账户。由于该权限集引用了该账户中不存在的客户托管策略，预置失败。
+question: 重试分配之前，账户创建工作流应该怎么做？
+options:
+- id: a
+  text: 在目标账户中创建匹配的客户托管策略，然后预置该分配。
+- id: b
+  text: 只在 IAM Identity Center 管理员账户中创建托管策略。
+- id: c
+  text: 移除客户托管策略引用，并依靠 SCP 授予部署操作权限。
+- id: d
+  text: 用 AdministratorAccess 替代缺失的策略，以便预置账户。
+explanation:
+  correct: 在目标账户中创建匹配的客户托管策略，可在预置之前满足权限集的引用要求。
+  wrong:
+    b: 被引用的客户托管策略必须存在于预置权限集的目标账户中。
+    c: SCP 会限制权限，不会授予部署操作权限，也不能替代被引用的策略。
+    d: AdministratorAccess 权限过宽，也无法解决客户托管策略引用缺失的问题。

@@ -1,0 +1,46 @@
+id: prom-q-0042
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-time-aggregation
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reliability report needs the highest observed queue depth for each region over a rolling 30-minute period,
+  combining gateways only after each series has been summarized over time.
+question: Which expression performs the requested sequence and keeps the region label?
+options:
+- id: a
+  text: max_over_time(max by (region) (queue_depth)[30m])
+- id: b
+  text: max_over_time(queue_depth[30m])
+- id: c
+  text: max by (region) (max_over_time(queue_depth[30m]))
+- id: d
+  text: max by (region) (rate(queue_depth[30m]))
+answer:
+- c
+explanation:
+  correct: The inner function finds each series' window maximum, then the outer max aggregates those results by
+    region.
+  wrong:
+    a: This attempts to form a range from an aggregation expression and does not follow the requested per-series-then-region
+      sequence.
+    b: This leaves a separate output per source series rather than combining gateways by region.
+    d: rate is designed for counters and does not return the highest sampled gauge value.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - max_over_time(range-vector)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

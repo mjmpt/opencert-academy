@@ -1,0 +1,26 @@
+id: ghactions-q-0058
+exam: github-actions
+lang: es
+scenario: Un equipo de repositorio quiere una única llamada a una acción reutilizable para ejecutar tres pasos de
+  shell existentes. Los comandos ya funcionan en cada ejecutor seleccionado y no necesitan paquetes adicionales
+  del sistema operativo.
+question: ¿Qué tipo de acción personalizada es el más adecuado para empaquetar estos pasos?
+options:
+- id: a
+  text: Una acción de contenedor Docker con una imagen de Linux independiente
+- id: b
+  text: Una acción compuesta que contiene los tres pasos del flujo de trabajo
+- id: c
+  text: Un flujo de trabajo reutilizable invocado desde el nivel del trabajo
+- id: d
+  text: Una acción JavaScript con un punto de entrada de Node
+explanation:
+  correct: Una acción compuesta agrupa varios pasos del flujo de trabajo para que este pueda invocarlos como un
+    único paso de acción.
+  wrong:
+    a: Docker empaqueta un entorno de contenedor y está limitado a los ejecutores de Linux, algo que la situación
+      no requiere.
+    c: Un flujo de trabajo reutilizable invoca un flujo de trabajo completo, en lugar de exponer esta secuencia
+      como un paso de acción compuesta.
+    d: JavaScript es adecuado para código empaquetado que se ejecuta directamente en el ejecutor, no simplemente
+      para agrupar pasos existentes del flujo de trabajo.

@@ -1,0 +1,44 @@
+id: otca-q-0036
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service reports successful span creation, but the backend has gaps. SDK diagnostics show that some spans
+  were never recording, while exporter health is normal.
+question: Which stage should the team investigate first to explain why those spans never entered normal span processing?
+options:
+- id: a
+  text: The backend's query indexing delay
+- id: b
+  text: The Collector's storage retention policy
+- id: c
+  text: The sampling and recording decision
+- id: d
+  text: The processor's scheduled export timer
+answer:
+- c
+explanation:
+  correct: Span processors are invoked only when the span is recording. The sampling and SDK recording decision
+    therefore precedes processor and exporter investigation for these spans.
+  wrong:
+    a: Query indexing happens downstream and cannot explain spans that were not recording.
+    b: Collector retention is downstream of SDK processing and export.
+    d: The export timer affects batching of eligible finished spans, not whether a span was recording.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+  title: OpenTelemetry Tracing SDK specification
+  checked: '2026-12-13'
+  expect:
+  - Span Processor MUST receive only those spans which have this field set to true
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

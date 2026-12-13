@@ -1,0 +1,27 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa utiliza una regla de supresión de GuardDuty para un recurso de prueba conocido. El equipo
+  supone que los hallazgos suprimidos seguirán creando tickets de EventBridge para la revisión mensual de tendencias,
+  pero las pruebas muestran que no llega ningún ticket.
+question: ¿Qué explicación debe orientar la siguiente decisión de diseño del equipo?
+options:
+- id: a
+  text: EventBridge recibe hallazgos de GuardDuty solo después de que cambie el estado de una alarma de CloudWatch.
+- id: b
+  text: GuardDuty envía hallazgos a EventBridge solo cuando se confirma una suscripción de correo electrónico de
+    SNS.
+- id: c
+  text: Los hallazgos archivados automáticamente por las reglas de supresión no se envían a EventBridge.
+- id: d
+  text: La agregación de Security Hub deshabilita la entrega de EventBridge para todas las Regiones vinculadas.
+explanation:
+  correct: GuardDuty documenta que los hallazgos archivados automáticamente por las reglas de supresión no se envían
+    a EventBridge, incluidas las ocurrencias posteriores a la supresión.
+  wrong:
+    a: GuardDuty publica eventos de hallazgos directamente en EventBridge. Una alarma de CloudWatch no es un requisito
+      previo para generar eventos.
+    b: La confirmación de una suscripción de SNS es pertinente cuando SNS es el destino seleccionado, pero no controla
+      si GuardDuty publica un evento en EventBridge.
+    d: La agregación de Security Hub entre Regiones no deshabilita, en general, la ruta de eventos independiente
+      de GuardDuty hacia EventBridge.

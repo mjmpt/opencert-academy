@@ -1,0 +1,44 @@
+id: lpiweb-q-0023
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A staff directory places a small decorative leaf graphic between the page title and the first paragraph.
+  The leaf adds no information and is not interactive.
+question: Which alt value should the editor use for this decorative image?
+options:
+- id: a
+  text: Empty text, written as alt="".
+- id: b
+  text: The full sentence of the following paragraph.
+- id: c
+  text: The words “decorative leaf image”.
+- id: d
+  text: The file path used to load the image.
+answer:
+- a
+explanation:
+  correct: An empty text alternative lets assistive technology skip an image whose only purpose is decoration.
+  wrong:
+    b: Repeating the paragraph adds noise and does not describe the decorative image's role.
+    c: Announcing that a decorative image exists adds no useful information to the page.
+    d: A resource path is not a meaningful text alternative for users.
+sources:
+- url: https://www.w3.org/WAI/tutorials/images/
+  title: WAI Tutorials, Images
+  checked: '2026-12-13'
+  expect:
+  - Decorative images
+  - null text alternative
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

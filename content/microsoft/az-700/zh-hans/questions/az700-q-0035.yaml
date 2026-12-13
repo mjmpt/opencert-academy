@@ -1,0 +1,19 @@
+id: az700-q-0035
+exam: az-700
+lang: zh-hans
+scenario: 某公共应用程序必须让入站和出站流量都经过有状态的第三方防火墙规模集。防火墙团队指出，每个流的两个方向都必须经过同一个设备实例。
+question: 以下哪两项陈述描述了适当的 Gateway Load Balancer 设计？请选择两项。
+options:
+- id: a
+  text: 将受支持的使用方前端链接到 Gateway Load Balancer。
+- id: b
+  text: 使用 DNS 优先级路由让应用程序数据包经过设备。
+- id: c
+  text: 使用 Gateway Load Balancer 设备路径并验证流量对称性。
+- id: d
+  text: 将 Gateway Load Balancer 前端设为 UDR 下一跃点。
+explanation:
+  correct: Gateway Load Balancer 使用链接方式插入 NVA，并通过保持流粘性来确保流量对称地经过设备。
+  wrong:
+    b: Traffic Manager 通过 DNS 应答选择终结点，并不提供内联数据包路径。
+    d: Gateway Load Balancer 前端 IP 不能直接配置为 UDR 下一跃点；受支持的使用方应使用链接方式。

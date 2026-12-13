@@ -1,0 +1,44 @@
+id: gcpnet-q-0020
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team wants to restrict access to supported managed services and reduce data movement across
+  project boundaries. IAM remains required.
+question: Which security control best fits this requirement?
+options:
+- id: a
+  text: VPC Service Controls service perimeters with reviewed ingress and egress rules.
+- id: b
+  text: VPC Network Peering with firewall rules copied to all projects.
+- id: c
+  text: Private Google Access enabled on every subnet.
+- id: d
+  text: A custom static route for every managed service endpoint.
+answer:
+- a
+explanation:
+  correct: VPC Service Controls provide service perimeters for supported services and complement IAM.
+  wrong:
+    b: Peering and route exchange do not create a service perimeter or copy firewall rules.
+    c: Private Google Access is a connectivity feature, not an authorization perimeter.
+    d: Static routes do not implement a managed-service data boundary.
+sources:
+- url: https://cloud.google.com/vpc-service-controls/docs/overview
+  title: Overview of VPC Service Controls
+  checked: '2026-12-13'
+  expect:
+  - service perimeter
+  - independent of Identity and Access Management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

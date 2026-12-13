@@ -1,0 +1,45 @@
+id: jsec-q-0096
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cloud onboarding batch contains four SRX firewalls. Three show Up and In Sync after discovery; the fourth
+  has a failed discovery job. The change ticket permits a partial rollout but requires device-level evidence.
+question: How should the operator report readiness?
+options:
+- id: a
+  text: Mark the full batch ready because the majority reached the expected status
+- id: b
+  text: Record the three verified devices as ready and investigate the fourth job before retrying it
+- id: c
+  text: Retry all four immediately so their discovery timestamps match
+- id: d
+  text: Assign policies to the failed device to force discovery to complete
+answer:
+- b
+explanation:
+  correct: The cloud workflow uses Up and In Sync as successful post-discovery statuses. A failed device should
+    be investigated through job details, with partial results recorded per device.
+  wrong:
+    a: Batch majority does not establish readiness for the failed firewall; evidence must reflect each device.
+    c: Blindly retrying can obscure the original failure or repeat a partial change. Review the failed job first.
+    d: Policy assignment is downstream of onboarding and does not repair discovery.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/sd-cloud/sd-cloud-user-guide/user-guide/topics/topic-map/devices-onboarding.html
+  title: Add Devices, Security Director Cloud
+  checked: '2026-12-13'
+  expect:
+  - Up and In Sync statuses
+  - check the details on the Jobs page
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

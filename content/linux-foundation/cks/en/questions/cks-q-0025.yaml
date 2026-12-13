@@ -1,0 +1,38 @@
+id: cks-q-0025
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+status: draft
+lang: en
+scenario: A security team confirms that a supported Kubernetes patch release contains the fix for a vulnerability
+  affecting its cluster's current minor release. The cluster runs an outdated patch, and a compatible maintenance
+  window is available.
+question: Which action best addresses the finding while keeping the upgrade scope bounded?
+options:
+- id: a
+  text: Wait for the next minor release and leave the affected patch in production.
+- id: b
+  text: Upgrade promptly to the fixed supported patch after checking the release procedure.
+- id: c
+  text: Disable API audit logging until the component packages are replaced.
+- id: d
+  text: Upgrade only kubectl and treat client version as the server remediation.
+answer:
+- b
+explanation:
+  correct: Kubernetes recommends prompt patch upgrades and supported minor releases. The team should verify the
+    fixed target and follow its upgrade procedure.
+  wrong:
+    a: A later minor release may add scope and delay an available supported security fix.
+    c: Disabling audit logging does not replace vulnerable component software and reduces visibility.
+    d: Updating a client alone does not upgrade the vulnerable server components.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/cluster-upgrade/
+  title: Upgrade A Cluster (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - recommends upgrading to the latest patch releases promptly

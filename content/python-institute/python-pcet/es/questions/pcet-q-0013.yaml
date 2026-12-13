@@ -1,0 +1,23 @@
+id: pcet-q-0013
+exam: python-pcet
+lang: es
+scenario: Un equipo de finanzas debe volver a ejecutar los mismos casos de cálculo de impuestos después de cada
+  cambio de código, y los totales esperados están especificados en una regla aprobada.
+question: ¿Qué enfoque de pruebas permite verificar esos totales de forma repetible y coherente?
+options:
+- id: a
+  text: Una prueba de rendimiento única con una carga de trabajo sintética grande
+- id: b
+  text: Una revisión manual de usabilidad del panel de finanzas
+- id: c
+  text: Una prueba funcional automatizada con valores esperados explícitos
+- id: d
+  text: Una revisión de código que comprueba únicamente los nombres y el formato
+explanation:
+  correct: La tarea tiene entradas repetibles y resultados funcionales definidos, por lo que las aserciones automatizadas
+    proporcionan evidencia coherente de regresión.
+  wrong:
+    a: Una prueba de carga de trabajo evalúa la capacidad o el tiempo, no la corrección de cada total esperado.
+    b: Una revisión de usabilidad evalúa la interfaz y no verifica repetidamente los totales de los cálculos.
+    d: La revisión puede detectar problemas en el código, pero no ejecuta los casos especificados ni compara sus
+      resultados.

@@ -1,0 +1,20 @@
+id: ghf-q-0055
+exam: github-foundations
+lang: ja
+scenario: 従業員25人のエンジニアリング組織が、管理者によるCopilotシートの割り当てと組織ポリシーの適用を必要としています。
+question: この要件に最も合致するプランはどれですか？
+options:
+- id: a
+  text: エンタープライズアカウントを持たない状態でのCopilot Enterprise
+- id: b
+  text: 各開発者向けのCopilot Pro
+- id: c
+  text: すべての開発者向けのCopilot Free
+- id: d
+  text: 組織メンバー向けのCopilot Business
+explanation:
+  correct: Copilot Businessは組織向けに設計されており、一元管理とポリシー制御を提供します。
+  wrong:
+    a: EnterpriseはGitHub Enterprise Cloudを利用する企業向けに設計されており、このシナリオからはその利用環境が確認できません。
+    b: Proは個人向けプランであり、ここで示された組織単位のシート管理要件を満たしません。
+    c: Freeは個人向けのアクセスオプションであり、ここで示された一元管理のニーズを満たしません。

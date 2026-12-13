@@ -1,0 +1,43 @@
+id: psmi-q-0028
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants to inspect interactions, tools, and its Definition of Done to improve effectiveness.
+question: Which event fits?
+options:
+- id: a
+  text: Sprint Review
+- id: b
+  text: Daily Scrum
+- id: c
+  text: Sprint Retrospective
+- id: d
+  text: Sprint Planning
+answer:
+- c
+explanation:
+  correct: The Sprint Retrospective inspects how the last Sprint went, including people, interactions, tools, and
+    the Definition of Done, to plan improvements.
+  wrong:
+    a: The Sprint Review inspects the product outcome and considers future adaptations with stakeholders.
+    b: The Daily Scrum is for Developers to inspect progress toward the Sprint Goal and adapt their plan.
+    d: Sprint Planning sets the Sprint Goal and plans the work for the Sprint.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - increase quality and effectiveness
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

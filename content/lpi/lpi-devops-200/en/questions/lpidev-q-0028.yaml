@@ -1,0 +1,44 @@
+id: lpidev-q-0028
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A desktop product includes a modified MPL-2.0 library. The patch changes one source file, and the rest
+  of the product is maintained in separate files.
+question: Which fact should the compliance owner focus on first?
+options:
+- id: a
+  text: Whether the product uses any open source components at all.
+- id: b
+  text: Whether all separate product files must use MPL-2.0.
+- id: c
+  text: Whether the modified covered file and its distribution meet MPL conditions.
+- id: d
+  text: Whether the patch can be hidden from the component inventory.
+answer:
+- c
+explanation:
+  correct: MPL-2.0 centers review on covered software and modifications, so the changed file and distribution are
+    key evidence.
+  wrong:
+    a: The component is already known; the relevant task is to review its terms and modifications.
+    b: Separate files in a larger work do not automatically all become MPL-covered.
+    d: Hiding a patch defeats provenance and does not change the license conditions.
+sources:
+- url: https://spdx.org/licenses/MPL-2.0.html
+  title: Mozilla Public License 2.0, SPDX
+  checked: '2026-12-13'
+  expect:
+  - Modifications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

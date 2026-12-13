@@ -1,0 +1,44 @@
+id: cca-q-0018
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application in the checkout namespace must reach a database selected by a CiliumNetworkPolicy in payments.
+  The database policy should accept only traffic from that application.
+question: Where should the policy author specify the checkout namespace when matching the ingress peer?
+options:
+- id: a
+  text: In the namespaced policy metadata, replacing payments
+- id: b
+  text: In fromEndpoints as the Kubernetes pod namespace label
+- id: c
+  text: In endpointSelector alongside the database pod label
+- id: d
+  text: In the toPorts protocol field
+answer:
+- b
+explanation:
+  correct: The ingress peer selector can match a remote namespace with k8s:io.kubernetes.pod.namespace. The endpointSelector
+    remains scoped to the policy namespace.
+  wrong:
+    a: Changing metadata would move the policy and its local endpoint scope rather than identify a remote peer.
+    c: The endpointSelector of a namespaced CiliumNetworkPolicy applies within its own namespace.
+    d: toPorts constrains transport ports and protocols, not peer namespace identity.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/kubernetes/
+  title: Using Kubernetes Constructs In Policy (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - k8s:io.kubernetes.pod.namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

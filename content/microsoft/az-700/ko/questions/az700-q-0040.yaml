@@ -1,0 +1,20 @@
+id: az700-q-0040
+exam: az-700
+lang: ko
+scenario: 기존 클라이언트가 `/old/catalog?region=eu`를 요청합니다. 백 엔드는 `/catalog?region=eu`를 기대하지만 브라우저에는 원래 주소가 계속 표시되어야 합니다.
+question: 이 요구 사항에 적합한 Application Gateway 작업은 무엇입니까?
+options:
+- id: a
+  text: 클라이언트를 새 URL로 리디렉션하고 현재 요청을 종료한다
+- id: b
+  text: 쿼리 문자열을 유지하면서 경로를 변경하는 URL 다시 쓰기를 적용한다
+- id: c
+  text: 리스너 인증서를 백 엔드 인증서로 변경한다
+- id: d
+  text: 백 엔드의 새 경로를 DNS 별칭으로 추가한다
+explanation:
+  correct: URL 다시 쓰기는 클라이언트에 표시되는 URL을 유지하면서 게이트웨이를 통해 전달되는 요청을 변경합니다. 쿼리 문자열도 보존할 수 있습니다.
+  wrong:
+    a: 리디렉션은 클라이언트에 새 요청을 보내도록 하며 클라이언트에 표시되는 탐색 대상도 변경합니다.
+    c: 인증서 선택은 TLS를 보호하며 요청 URL 내용은 변경하지 않습니다.
+    d: DNS 별칭은 이름을 엔드포인트로 확인할 뿐 HTTP URL 경로를 변환하지 않습니다.

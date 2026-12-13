@@ -1,0 +1,48 @@
+id: awsdeng-q-0056
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to evaluate cataloged tables on a schedule and receive candidate rules derived from existing
+  data.
+question: Which AWS Glue Data Quality entry point fits these requirements?
+options:
+- id: a
+  text: Glue ETL job evaluation only
+- id: b
+  text: S3 Inventory configured on the table prefix
+- id: c
+  text: CloudWatch anomaly detection without a ruleset
+- id: d
+  text: Data Catalog evaluation
+answer:
+- d
+explanation:
+  correct: Data Catalog evaluation supports rule recommendations and scheduled evaluation of cataloged data. ETL
+    evaluation is useful for proactive checks inside processing but does not provide rule recommendations as a job
+    feature.
+  wrong:
+    a: This choice focuses on Glue ETL job evaluation only, which does not resolve the operational evidence or requirement
+      in the scenario.
+    b: This choice focuses on S3 Inventory configured on the table prefix, which does not resolve the operational
+      evidence or requirement in the scenario.
+    c: This choice focuses on CloudWatch anomaly detection without a ruleset, which does not resolve the operational
+      evidence or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/glue-data-quality.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Data quality rule recommendations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

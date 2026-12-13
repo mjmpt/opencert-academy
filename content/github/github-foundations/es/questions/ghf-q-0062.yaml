@@ -1,0 +1,22 @@
+id: ghf-q-0062
+exam: github-foundations
+lang: es
+scenario: Un desarrollador edita un archivo de código fuente en github.dev y debe compilarlo y ejecutar el conjunto
+  de pruebas antes de abrir una solicitud de incorporación de cambios.
+question: ¿Qué entorno ofrece la capacidad necesaria?
+options:
+- id: a
+  text: github.dev, porque siempre incluye una terminal de proyecto
+- id: b
+  text: Una Wiki de GitHub, porque puede ejecutar el código del repositorio
+- id: c
+  text: GitHub Codespaces, porque proporciona una máquina virtual y una terminal
+- id: d
+  text: Un Gist, porque clona el repositorio completo
+explanation:
+  correct: Codespaces proporciona capacidad de cómputo remota y una terminal donde los desarrolladores pueden compilar
+    y ejecutar código.
+  wrong:
+    a: El editor web no tiene capacidad de cómputo asociada ni una terminal integrada para ejecutar el proyecto.
+    b: Una Wiki es documentación y no ejecuta el conjunto de pruebas de un repositorio.
+    d: Un Gist no es un entorno de desarrollo completo de Codespaces.

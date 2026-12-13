@@ -1,0 +1,44 @@
+id: cnpe-q-0031
+exam: cnpe
+objective_ids:
+- cnpe-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout dashboard shows a five-minute rise in latency, but the team cannot tell whether the delay is
+  in checkout or inventory.
+question: Which signal best shows the sequence and duration of operations for one affected request?
+options:
+- id: a
+  text: A counter of all HTTP requests since process start.
+- id: b
+  text: A node CPU gauge averaged across the cluster.
+- id: c
+  text: A Pod event list covering the current deployment.
+- id: d
+  text: A distributed trace with spans for checkout and its downstream calls.
+answer:
+- d
+explanation:
+  correct: Trace spans represent operations and their timing across a request path, so the responder can see where
+    this request spent time.
+  wrong:
+    a: A cumulative request counter helps quantify traffic, not locate latency within an individual request.
+    b: A CPU gauge can reveal resource pressure but does not show the sequence of calls for one request.
+    c: Pod events help diagnose Kubernetes object changes, but they do not contain application call timing.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - traces give us the big picture
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

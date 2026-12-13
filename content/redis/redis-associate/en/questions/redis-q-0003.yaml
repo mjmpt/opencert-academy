@@ -1,0 +1,43 @@
+id: redis-q-0003
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintenance queue must return the oldest pending job. Producers insert new job identifiers at the left
+  end of a Redis list.
+question: Which consumer operation preserves FIFO order?
+options:
+- id: a
+  text: Remove from the right with RPOP.
+- id: b
+  text: Read the full list and sort identifiers alphabetically.
+- id: c
+  text: Remove from the left with LPOP.
+- id: d
+  text: Use SPOP on a set of job identifiers.
+answer:
+- a
+explanation:
+  correct: With LPUSH at the left, RPOP removes the oldest item from the opposite end.
+  wrong:
+    b: Alphabetical ordering is unrelated to arrival order and returns unnecessary data.
+    c: LPOP removes the newest item inserted at the left, changing the intended FIFO behavior.
+    d: SPOP operates on a set and does not preserve queue order.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Choose the best Redis data type for your task
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: lfcs-q-0056
+exam: lfcs
+lang: zh-hans
+scenario: 服务器无法在 /var/cache 下创建新的小文件。df -h 显示有大量可用空间，且文件系统以读写方式挂载。
+question: 哪项检查最适合用于确认文件系统的文件元数据条目是否已耗尽？
+options:
+- id: a
+  text: 运行 lsblk -f 比较块设备的大小。
+- id: b
+  text: 运行 du -sh /var/cache 测量目录占用的空间。
+- id: c
+  text: 对包含 /var/cache 的文件系统运行 df -i。
+- id: d
+  text: 运行 mount -a 重新挂载所有已配置的文件系统。
+explanation:
+  correct: df -i 会报告 inode 使用情况，即使数据块仍有空闲，也能据此发现 inode 耗尽。
+  wrong:
+    a: lsblk 会报告块设备布局和文件系统标识符，不会报告可用 inode 数量。
+    b: du 会估算目录内容占用的存储空间，不会报告文件系统的 inode 池情况。
+    d: mount -a 会尝试挂载已配置的文件系统，不会诊断已挂载文件系统的 inode 可用情况。

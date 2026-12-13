@@ -1,0 +1,20 @@
+id: awsdop-q-0047
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 服务所有者希望 Route 53 将流量从运行状况不佳的 Web 资源转移到功能相同且运行状况良好的资源。
+question: 必须配置什么？
+options:
+- id: a
+  text: 每 30 分钟扫描一次 Web 服务器的 Inventory 关联
+- id: b
+  text: 带有读取器实例的 RDS Multi-AZ DB 集群
+- id: c
+  text: Route 53 运行状况检查以及资源的 DNS 故障转移记录
+- id: d
+  text: 不含目标组的 ALB 侦听器规则
+explanation:
+  correct: Route 53 运行状况检查可支持在执行相同功能的资源之间进行 DNS 故障转移。
+  wrong:
+    a: Inventory 收集元数据，不配置 DNS 故障转移。
+    b: RDS 集群拓扑与在资源之间路由 Web 流量无关。
+    d: ALB 侦听器规则需要路由目标，不属于 Route 53 DNS 故障转移。

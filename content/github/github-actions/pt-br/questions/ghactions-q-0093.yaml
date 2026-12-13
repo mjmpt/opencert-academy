@@ -1,0 +1,29 @@
+id: ghactions-q-0093
+exam: github-actions
+lang: pt-br
+scenario: Uma empresa adiciona um token de produção como segredo de ambiente e configura revisores obrigatórios
+  para seu ambiente de produção. Um fluxo de trabalho implanta uma prévia a partir de solicitações de pull e publica
+  lançamentos de produção a partir do branch padrão. O job de prévia não declara um ambiente.
+question: Qual alteração preserva melhor o limite pretendido para as credenciais?
+options:
+- id: a
+  text: Mova o token para um segredo da organização visível a todos os repositórios para que ambos os jobs usem
+    o mesmo nome.
+- id: b
+  text: Declare o ambiente de produção em ambos os jobs e depois confie nos revisores para distinguir a implantação
+    da prévia.
+- id: c
+  text: Copie o token para uma variável do repositório porque o fluxo de trabalho da prévia não usa um ambiente
+    de produção.
+- id: d
+  text: Mantenha o segredo no ambiente de produção e declare esse ambiente somente no job de produção.
+explanation:
+  correct: Os segredos de ambiente estão associados ao ambiente nomeado. Somente o job de produção deve ter como
+    destino esse ambiente protegido e receber o segredo de implantação.
+  wrong:
+    a: O escopo da organização aumenta o alcance potencial da credencial e elimina o limite claro de ambiente descrito
+      no projeto de implantação.
+    b: Adicionar o job de prévia ao ambiente de produção o sujeitaria a esse ambiente e poderia expor o segredo
+      de produção ao código da prévia.
+    c: Variáveis não são um local seguro para credenciais, e mover o token para o escopo do repositório amplia os
+      fluxos de trabalho que podem acessá-lo.

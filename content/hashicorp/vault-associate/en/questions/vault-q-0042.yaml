@@ -1,0 +1,45 @@
+id: vault-q-0042
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A deployment parent token is revoked by accessor during incident containment. Its child workload token
+  then stops authenticating.
+question: What explains the child token behavior?
+options:
+- id: a
+  text: Revoking a parent can also revoke its child tokens.
+- id: b
+  text: Lookup by accessor renews all related tokens.
+- id: c
+  text: Accessors always revoke every token in the same namespace.
+- id: d
+  text: The accessor was converted into a policy during revocation.
+answer:
+- a
+explanation:
+  correct: A non-orphan child retains its parent relationship, so revoking the parent also revokes descendant tokens.
+  wrong:
+    b: Lookup does not renew tokens; the observed loss follows the parent revocation relationship.
+    c: Accessor revocation targets the associated token and descendants, not every token in a namespace.
+    d: An accessor is a token reference and is not converted into a policy during revocation.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/revoke
+  title: token revoke command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token revoke
+  - accessor
+  - orphan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

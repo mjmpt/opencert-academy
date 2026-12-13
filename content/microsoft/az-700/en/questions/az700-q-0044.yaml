@@ -1,0 +1,45 @@
+id: az700-q-0044
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company is changing `/old-login` to `/signin`. The browser address must update so bookmarks and copied
+  links use the replacement path.
+question: Which Front Door behavior meets the requirement?
+options:
+- id: a
+  text: A URL rewrite from `/old-login` to `/signin`
+- id: b
+  text: A cache rule that stores the `/signin` response under the old path
+- id: c
+  text: An origin path that maps all requests to `/signin`
+- id: d
+  text: A redirect from `/old-login` to the HTTPS `/signin` URL
+answer:
+- d
+explanation:
+  correct: Front Door route settings and rules distinguish client redirects from origin path rewrites.
+  wrong:
+    a: A rewrite changes the request sent to the origin while leaving the client-facing URL unchanged.
+    b: Caching changes response reuse and does not migrate the client-visible URL.
+    c: An origin path changes backend forwarding behavior and does not tell the browser to update its address.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

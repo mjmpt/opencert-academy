@@ -1,0 +1,45 @@
+id: ghadmin-q-0079
+objective_ids:
+- gha-4.1
+type: single
+difficulty_target: easy
+scenario: Three repositories need to call one centrally maintained build-and-test workflow. The workflow should
+  be referenced directly as a job.
+question: What must the shared workflow declare, and where does the caller invoke it?
+options:
+- id: a
+  text: Declare `pull_request` only and call it from a step with `run`.
+- id: b
+  text: Declare `workflow_dispatch` and copy the file into every caller repository.
+- id: c
+  text: Declare `repository_dispatch` and invoke it as a composite action.
+- id: d
+  text: Declare `workflow_call`, then invoke it with `uses` inside a job.
+answer:
+- d
+explanation:
+  correct: A reusable workflow declares `workflow_call` and the caller uses it directly at the job level.
+  wrong:
+    a: A step-level `run` invokes shell commands and does not call a reusable workflow.
+    b: Copying a workflow creates separate files rather than calling a reusable workflow.
+    c: A reusable workflow is not a composite action, and `repository_dispatch` is not the required call interface.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows
+  checked: '2026-12-13'
+  expect:
+  - For a workflow to be reusable, the values for on must include workflow_call
+  - You call a reusable workflow by using the uses keyword
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

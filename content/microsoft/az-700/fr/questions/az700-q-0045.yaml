@@ -1,0 +1,26 @@
+id: az700-q-0045
+exam: az-700
+lang: fr
+scenario: Un fournisseur de logiciels exécute son service derrière un équilibreur de charge Azure et souhaite que
+  des clients situés dans des réseaux virtuels distincts s’y connectent de manière privée, sans appairage de réseaux
+  virtuels.
+question: Que doit publier le fournisseur ?
+options:
+- id: a
+  text: Une stratégie de point de terminaison de service sur chaque sous-réseau client
+- id: b
+  text: Un préfixe d’adresse IP publique partagé avec les administrateurs des clients
+- id: c
+  text: Un service Private Link associé à l’équilibreur de charge Standard du fournisseur
+- id: d
+  text: Une connexion de passerelle VPN entre le réseau virtuel du fournisseur et chaque réseau virtuel client
+explanation:
+  correct: Un service Private Link expose un service du fournisseur derrière un Standard Load Balancer aux points
+    de terminaison privés des consommateurs.
+  wrong:
+    a: Les stratégies de point de terminaison de service contrôlent l’accès aux services pris en charge et ne publient
+      pas l’application du fournisseur de manière privée.
+    b: Un préfixe d’adresse IP publique alloue des adresses publiques et ne crée pas de connectivité privée pour
+      les consommateurs.
+    d: Des VPN par client créent des connexions réseau étendues et ne correspondent pas au modèle de service Private
+      Link.

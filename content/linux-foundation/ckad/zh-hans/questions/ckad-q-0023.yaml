@@ -1,0 +1,20 @@
+id: ckad-q-0023
+exam: ckad
+lang: zh-hans
+scenario: 测试和生产共用相同的 Deployment 与 Service 定义。生产需要四个副本，测试仍保持一个副本。
+question: 通常应在哪里表达这一差异？
+options:
+- id: a
+  text: 将共享 base 改为四个副本，再添加测试补丁改回一个
+- id: b
+  text: 添加生产 overlay 补丁来设置副本数，同时让两个环境复用 base
+- id: c
+  text: 将每个 base 清单复制到单独的生产目录，并停止引用 base
+- id: d
+  text: 为生产副本数创建一条 Helm 发布历史记录
+explanation:
+  correct: 有针对性的 overlay 可保持公共资源可复用，并记录仅适用于生产环境的副本设置。
+  wrong:
+    a: 修改 base 会同时影响两个环境，除非另行覆盖。
+    c: 复制所有清单会分叉共享配置，并容易导致配置漂移。
+    d: Kustomize overlay 不会创建 Helm 发布。

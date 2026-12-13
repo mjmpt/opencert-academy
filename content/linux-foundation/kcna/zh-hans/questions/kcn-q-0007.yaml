@@ -1,0 +1,20 @@
+id: kcn-q-0007
+exam: kcna
+lang: zh-hans
+scenario: 操作员应用 Pod 清单后，看到一个 nodeName 为空的 Pending Pod。接下来哪项检查最有用？
+question: 操作员应使用哪些证据来解释为何尚未分配节点？
+options:
+- id: a
+  text: 查看容器的应用日志，查找启动错误。
+- id: b
+  text: 检查 Service 是否具有 ClusterIP。
+- id: c
+  text: 检查 ConfigMap 是否具有较新的 resourceVersion。
+- id: d
+  text: 查看 Pod 事件，并检查符合条件的节点容量和约束。
+explanation:
+  correct: 尚未分配节点的 Pending Pod 还未进入节点执行阶段。Pod 事件和调度约束是接下来应查看的相关证据。
+  wrong:
+    a: 没有正在运行的容器可以生成应用启动日志。
+    b: Service 地址不会决定 scheduler 是否能够分配此 Pod。
+    c: 如果 Pod 启动并使用 ConfigMap，其版本可能很重要，但这无法解释为何尚未选中节点。

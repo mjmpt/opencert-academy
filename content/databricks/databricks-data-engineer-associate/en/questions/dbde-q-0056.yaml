@@ -1,0 +1,44 @@
+id: dbde-q-0056
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A gold refresh consumes two Unity Catalog tables that are both rewritten for each monthly close. The job
+  must wait until both close tables have changed.
+question: Which table update condition should the engineer configure?
+options:
+- id: a
+  text: Start when any monitored table has an update
+- id: b
+  text: Start on a fixed hourly schedule
+- id: c
+  text: Start on file arrival at the gold output path
+- id: d
+  text: Start when all monitored tables have updated
+answer:
+- d
+explanation:
+  correct: The all-tables condition aligns with a contract that requires both monitored inputs to update before
+    the downstream run.
+  wrong:
+    a: Any permits the first input to trigger work before the other close table changes.
+    b: A clock does not establish that both monthly source tables are ready.
+    c: The specified dependency is on table updates, not files at the output path.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - All tables are updated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

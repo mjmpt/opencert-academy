@@ -1,0 +1,48 @@
+id: ghactions-q-0038
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer expects a pull_request run after a documentation edit. The workflow has a paths filter for
+  src/**, the change targets main, and no run appears.
+question: What is the most direct explanation to check first?
+options:
+- id: a
+  text: The job's needs dependency prevented GitHub from creating a run.
+- id: b
+  text: A runner failure removed the run before it entered history.
+- id: c
+  text: GitHub requires every pull request to use workflow_dispatch.
+- id: d
+  text: The changed files do not match the configured path filter.
+answer:
+- d
+explanation:
+  correct: The workflow requires a changed path under src/. Documentation-only changes do not satisfy that filter,
+    so first compare the changed paths to the event configuration.
+  wrong:
+    a: Job dependencies are evaluated inside a workflow run. They do not explain why no run was created for a nonmatching
+      path.
+    b: A runner failure occurs after GitHub has created a run and scheduled a job. It is not the first explanation
+      for absent history.
+    c: pull_request is a valid trigger on its own. workflow_dispatch is a separate manual event and is not required
+      here.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/troubleshoot-workflows
+  title: Troubleshooting workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'review your workflow''s on: field'
+  - merge conflict
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

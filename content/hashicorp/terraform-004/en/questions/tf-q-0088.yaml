@@ -1,0 +1,44 @@
+---
+id: tf-q-0088
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A console edit is approved as the new permanent firewall policy. A refresh-only apply records the observed value, but configuration still declares the old rule.
+question: What should happen next?
+options:
+- id: a
+  text: Run refresh-only again until configuration changes.
+- id: b
+  text: Update configuration to the approved rule, then review a normal plan.
+- id: c
+  text: Use `terraform state rm` to make the policy permanent.
+- id: d
+  text: Apply the old configuration immediately to ensure state consistency.
+answer:
+- b
+explanation:
+  correct: Refresh-only updates state, not the configuration declaration.
+  wrong:
+    a: Repeated refresh-only does not edit configuration.
+    c: Removing state binding does not adopt the remote setting.
+    d: Applying the old declaration may undo the approved policy.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/refresh
+  title: terraform refresh command reference
+  checked: '2026-12-12'
+  expect:
+  - Deprecated. Instead, add the -refresh-only flag to terraform apply and terraform plan commands.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

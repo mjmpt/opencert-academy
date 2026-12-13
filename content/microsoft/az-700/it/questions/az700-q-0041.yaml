@@ -1,0 +1,23 @@
+id: az700-q-0041
+exam: az-700
+lang: it
+scenario: Un rivenditore deve inoltrare le richieste `/catalog/*` a un’origine di archiviazione, mentre `/api/*`
+  continua a essere instradato all’origine dell’applicazione. Il nome host pubblico deve rimanere invariato.
+question: Quale configurazione di Front Door deve usare il tecnico?
+options:
+- id: a
+  text: Creare un secondo endpoint Front Door e chiedere agli utenti di usarlo per i file catalog
+- id: b
+  text: Modificare il record DNS affinché le richieste catalog vengano risolte nell’account di archiviazione
+- id: c
+  text: Creare una route per il modello di percorso catalog e associarla al gruppo di origini di archiviazione
+- id: d
+  text: Impostare l’intestazione host dell’origine dell’applicazione sul nome host dell’account di archiviazione
+explanation:
+  correct: La configurazione delle route di Front Door accetta modelli di percorso URL e associa i domini ai gruppi
+    di origini.
+  wrong:
+    a: Un secondo endpoint richiederebbe un punto di accesso diverso e non offre la selezione del percorso sul nome
+      host esistente.
+    b: Il DNS risolve i nomi host, non i percorsi URL, quindi non può indirizzare separatamente questi due percorsi.
+    d: L’intestazione host identifica l’host della richiesta al backend e non implementa la selezione della route.

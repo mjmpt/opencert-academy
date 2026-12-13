@@ -1,0 +1,45 @@
+id: prom-q-0030
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-data-model
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team has a latency metric that mixes seconds and milliseconds across two instrumentation libraries.
+  Its dashboards sometimes show values that differ by a factor of one thousand.
+question: Which correction best follows Prometheus metric naming guidance?
+options:
+- id: a
+  text: Normalize the values to one base unit and name the metric for that unit
+- id: b
+  text: Store the unit in a changing timestamp label for each sample
+- id: c
+  text: Add a library label and leave both units in the same metric
+- id: d
+  text: Rename the metric to a generic word and let dashboards infer the unit
+answer:
+- a
+explanation:
+  correct: Naming guidance calls for one unit per metric and recommends base units, so normalize samples and communicate
+    the unit in the name.
+  wrong:
+    b: Unit is a property of the measurement schema, not a per-sample timestamp dimension.
+    c: A library label separates sources but still leaves one metric combining incompatible units.
+    d: A generic name hides meaning and leaves consumers to guess the scale.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming
+  checked: '2026-12-13'
+  expect:
+  - MUST refer to a single unit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: kca-q-0035
+exam: kca
+objective_ids:
+- kca-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A policy change should continue allowing a known-good platform Deployment and rejecting one without a
+  required label. The team wants to guard against future regressions.
+question: Which testing approach best preserves these expected outcomes as the policy changes?
+options:
+- id: a
+  text: Run only a version command after each policy edit
+- id: b
+  text: Apply the policy to a live production cluster for every pull request
+- id: c
+  text: Define test cases with policy and resource fixtures and expected results
+- id: d
+  text: Remove the failing case whenever the rule output changes
+answer:
+- c
+explanation:
+  correct: A declared suite with fixtures and expected outcomes acts as a regression check when either policies
+    or resources change.
+  wrong:
+    a: Version output confirms the binary version, not whether policy behavior matches the intended cases.
+    b: A live production evaluation is unnecessary and introduces operational risk when local regression tests can
+      check the declared behavior.
+    d: Removing a failing case erases the signal instead of establishing whether the policy change was intentional.
+sources:
+- url: https://kyverno.io/docs/guides/testing-policies/
+  title: Testing Policies
+  checked: '2026-12-13'
+  expect:
+  - policies and resources always produce a predefined set of outcomes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

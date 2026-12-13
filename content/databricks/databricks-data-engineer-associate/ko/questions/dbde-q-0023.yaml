@@ -1,0 +1,21 @@
+id: dbde-q-0023
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 애플리케이션이 점점 늘어나는 파일을 내보내며, 그 수가 수백만 개에 이를 것으로 예상됩니다. 새로운 선택적 JSON 필드가 분기에 여러 차례 추가됩니다.
+question: 데이터 엔지니어는 어떤 접근 방식을 먼저 평가해야 합니까?
+options:
+- id: a
+  text: 명시적으로 설계한 스키마 위치와 대상 스키마 진화 동작을 사용하는 Auto Loader를 사용합니다.
+- id: b
+  text: 매 로드 전에 모든 객체를 나열하는 수동 관리 노트북 반복문을 사용합니다.
+- id: c
+  text: 객체 스토리지 버킷에 대해 연속 JDBC 쿼리를 실행합니다.
+- id: d
+  text: Auto Loader보다 항상 수백만 개의 파일을 더 효율적으로 검색하므로 COPY INTO를 사용합니다.
+explanation:
+  correct: Databricks는 수백만 개의 파일을 처리하는 확장 가능한 선택지로 Auto Loader를 제시하며, 스키마 추론 및 진화 기능도 안내합니다. 대상 Delta 스키마도 함께 처리해야
+    합니다.
+  wrong:
+    b: 수동 나열을 반복하면 사용자 지정 운영 책임이 늘어나며, 제시된 상황에서 확장 가능한 첫 번째 선택지는 아닙니다.
+    c: JDBC는 데이터베이스 연결 방법이지 객체 스토리지 파일 수집 인터페이스가 아닙니다.
+    d: 문서에서는 수백만 개의 파일에 Auto Loader가 더 적합하다고 구분하며, 선택한 파일을 다시 로드할 때는 COPY INTO도 여전히 유용할 수 있습니다.

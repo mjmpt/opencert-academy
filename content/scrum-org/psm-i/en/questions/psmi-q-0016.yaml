@@ -1,0 +1,43 @@
+id: psmi-q-0016
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to report an unresolved data retention risk but the test dataset contains personal information.
+question: How can it act openly while showing respect?
+options:
+- id: a
+  text: Publish the full test records so stakeholders can verify them.
+- id: b
+  text: Say nothing until the defect is fixed.
+- id: c
+  text: Describe the risk only as “minor” to avoid concern.
+- id: d
+  text: Share the risk, evidence, and impact while masking personal identifiers.
+answer:
+- d
+explanation:
+  correct: Openness concerns the work and challenge; protecting personal information is compatible with transparent
+    risk reporting.
+  wrong:
+    a: Unnecessary exposure of personal information is not respectful or needed.
+    b: Silence hides a material challenge.
+    c: Minimizing without evidence misrepresents the risk.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ghadmin-q-0032
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A standalone GHES instance needs a routine initial investigation. Support has not requested older rotated
+  logs.
+question: Which bundle is the sensible starting point?
+options:
+- id: a
+  text: A cluster bundle, because all Enterprise Server instances are internally clustered.
+- id: b
+  text: An extended bundle, because every support case requires all available logs.
+- id: c
+  text: A standard bundle, after checking release requirements and temporary disk capacity.
+- id: d
+  text: No diagnostics, because support bundles are backups and can replace snapshots.
+answer:
+- c
+explanation:
+  correct: A standard bundle is a reasonable initial diagnostic set for a standalone instance; release guidance
+    and temporary disk capacity should be checked before collection.
+  wrong:
+    a: A standalone instance is not a cluster, so a cluster bundle is not the fitting collection method.
+    b: Extended bundles include more historical logs and are unnecessary when Support has not requested them.
+    d: Support bundles contain diagnostics, not backups, and do not replace snapshots.
+sources:
+- url: https://docs.github.com/en/enterprise-server@3.19/admin/monitoring-and-managing-your-instance/monitoring-your-instance/about-support-bundles
+  title: About support bundles for GitHub Enterprise Server
+  checked: '2026-12-13'
+  expect:
+  - A standard bundle is smaller and faster to generate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

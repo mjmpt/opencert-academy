@@ -1,0 +1,23 @@
+id: ghf-q-0033
+exam: github-foundations
+lang: es
+scenario: Una organización quiere encontrar brechas en la cobertura de revisión de solicitudes de incorporación
+  de cambios e inspeccionar los resultados de las revisiones de código de Copilot.
+question: ¿Qué fuente se ajusta mejor a esa necesidad?
+options:
+- id: a
+  text: El número de estrellas, porque el interés mide la calidad de las solicitudes de incorporación de cambios.
+- id: b
+  text: El gráfico Traffic, porque el número de clonaciones indica la cobertura de revisión.
+- id: c
+  text: El gráfico de red, porque las bifurcaciones muestran los resultados de las revisiones de Copilot.
+- id: d
+  text: La experiencia Repository Insights de la organización, tras comprobar sus requisitos de acceso específicos.
+explanation:
+  correct: Repository Insights para repositorios propiedad de una organización presenta la actividad de las solicitudes
+    de incorporación de cambios y los resultados de las revisiones de código de Copilot, con requisitos de acceso
+    específicos.
+  wrong:
+    a: Las estrellas expresan interés y no miden la calidad de las solicitudes de incorporación de cambios.
+    b: Traffic y la actividad de clonación no informan sobre la cobertura de revisión.
+    c: Las redes de bifurcaciones no muestran los resultados de las revisiones de Copilot.

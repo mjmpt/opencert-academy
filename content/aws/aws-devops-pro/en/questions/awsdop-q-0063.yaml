@@ -1,0 +1,46 @@
+id: awsdop-q-0063
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application team creates a metric filter today to count matching errors. It then asks why yesterday’s
+  matching events did not appear in the new metric.
+question: What is the correct explanation?
+options:
+- id: a
+  text: Metric filters only work on CloudTrail event history
+- id: b
+  text: The filter only emits metrics for matching events ingested after it was created
+- id: c
+  text: A log group must use indefinite retention for filters to process old data
+- id: d
+  text: The metric must first be added to a metric stream to backfill events
+answer:
+- b
+explanation:
+  correct: Metric filters publish data points for events that happen after filter creation and do not retroactively
+    filter prior events. They are not limited to CloudTrail. Metric streams export metric data but do not backfill
+    log events, and retention does not change filter start time.
+  wrong:
+    a: Metric filters can evaluate matching log events; they are not restricted to CloudTrail history.
+    c: Log retention does not change when a filter begins publishing. A new filter processes matching events that
+      arrive after creation.
+    d: A metric stream exports metrics and cannot backfill events that predate a metric filter.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Filters do not retroactively filter data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

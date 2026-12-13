@@ -1,0 +1,23 @@
+id: ghf-q-0075
+exam: github-foundations
+lang: pt-br
+scenario: Um diretor observa que a tendência de itens abertos aumentou após o início de uma nova política de revisão
+  e afirma que a política causou o aumento.
+question: Qual é a melhor resposta?
+options:
+- id: a
+  text: Substituir o gráfico por uma visualização atual por responsável e inferir a tendência anterior
+- id: b
+  text: Concluir que houve causalidade porque os gráficos históricos preservam os estados dos itens
+- id: c
+  text: Remover os itens arquivados para provar que a política não teve efeito no gráfico
+- id: d
+  text: Tratar o gráfico como um indício e, em seguida, comparar atrasos nas revisões, volume de entrada e capacidade
+    durante o mesmo período
+explanation:
+  correct: Uma tendência pode orientar a investigação, mas não estabelece a causa. Compare evidências adicionais
+    ao longo do período.
+  wrong:
+    a: Uma visualização atual não pode recuperar uma tendência anterior.
+    b: Isso infere a causa com base apenas em uma tendência.
+    c: Os itens arquivados não são acompanhados pelo Insights; remover dados não prova nada.

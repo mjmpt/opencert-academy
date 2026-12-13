@@ -1,0 +1,46 @@
+id: vault-q-0040
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An audit record contains a service-token accessor. The incident responder has permission to inspect token
+  metadata.
+question: How can the responder look up the token safely?
+options:
+- id: a
+  text: Send the accessor as the client Authorization token.
+- id: b
+  text: Run token lookup using the accessor form.
+- id: c
+  text: Use the accessor as a policy name.
+- id: d
+  text: Decode the accessor to recover the original token.
+answer:
+- b
+explanation:
+  correct: Use token lookup with the accessor. The accessor supports permitted metadata lookup without revealing
+    or presenting the token ID.
+  wrong:
+    a: An accessor is not a bearer token and must not be sent as the Authorization credential.
+    c: A policy name controls authorization rules; an accessor identifies a token for management operations.
+    d: An accessor is a reference, not an encoded form from which the token ID can be recovered.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/revoke
+  title: token revoke command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token revoke
+  - accessor
+  - orphan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

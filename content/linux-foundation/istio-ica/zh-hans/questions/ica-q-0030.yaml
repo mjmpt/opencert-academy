@@ -1,0 +1,21 @@
+id: ica-q-0030
+exam: istio-ica
+lang: zh-hans
+scenario: 团队将 DestinationRule 存储在 namespace 为 storefront、host 为 catalog 的位置。预期的 Kubernetes 服务是 namespace 为 inventory
+  的 catalog，但该规则没有流量效果。
+question: 哪项修正最能解决主机解析问题？
+options:
+- id: a
+  text: 使用 catalog.storefront.svc.cluster.local，因为该规则存储在 storefront 中
+- id: b
+  text: 将 host 替换为 DestinationRule 对象的名称
+- id: c
+  text: 使用 catalog.inventory.svc.cluster.local 来标识预期的服务
+- id: d
+  text: 仅将 host 设置为命名空间名称 inventory
+explanation:
+  correct: DestinationRule 中的 Kubernetes 短名称会根据规则所在的命名空间进行解析。完全限定名称可明确标识 inventory 中的服务。
+  wrong:
+    a: 这会使用 storefront 扩展短名称，而 storefront 并非预期服务所在的命名空间。
+    b: 元数据名称用于标识配置对象。它不会标识服务注册表主机。
+    d: 命名空间本身不是服务主机名，无法标识 catalog 服务。

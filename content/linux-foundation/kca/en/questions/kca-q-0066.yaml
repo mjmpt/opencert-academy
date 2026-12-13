@@ -1,0 +1,44 @@
+id: kca-q-0066
+exam: kca
+objective_ids:
+- kca-5.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster policy should derive rules for Deployments from a rule written for Pods. It currently matches
+  both Pod and ConfigMap resources.
+question: Which policy change aligns with the documented auto-generation condition?
+options:
+- id: a
+  text: Set the rule operation to CREATE so the ConfigMap is ignored.
+- id: b
+  text: Add ConfigMap to the autogen-controllers annotation.
+- id: c
+  text: Replace the Pod kind with ClusterPolicy in the match block.
+- id: d
+  text: Separate the Pod match into a rule that matches Pods only.
+answer:
+- d
+explanation:
+  correct: Kyverno auto-generation is not activated for a rule that matches Pods together with other kinds.
+  wrong:
+    a: The documented condition concerns the rule's matched kinds, not this proposed operation filter.
+    b: The annotation selects Pod controller targets, not unrelated resource kinds.
+    c: ClusterPolicy is a policy resource kind, not a workload kind to match in this rule.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/autogen/
+  title: Auto-Gen Rules
+  checked: '2026-12-13'
+  expect:
+  - For rules which match on Pods in addition to other kinds
+  - auto-generation is not activated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

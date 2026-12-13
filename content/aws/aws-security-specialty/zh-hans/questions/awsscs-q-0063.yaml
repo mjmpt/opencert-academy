@@ -1,0 +1,20 @@
+id: awsscs-q-0063
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全团队为某个密钥选择客户管理型 KMS 密钥，以便控制密钥策略。团队计划将数据库密码写入密钥描述，方便在事件中查找。
+question: 哪项调整最能保护此设计中的机密信息？
+options:
+- id: a
+  text: 保留描述，因为所选 KMS 密钥会加密所有密钥元数据。
+- id: b
+  text: 将密码放入标签中，因为标签与密钥值分别加密。
+- id: c
+  text: 从元数据中删除密码，因为密钥值会加密，但描述不会加密。
+- id: d
+  text: 将客户管理型密钥替换为非对称密钥，以加密描述。
+explanation:
+  correct: Secrets Manager 会加密密钥值，而名称、描述、标签和轮换设置不会像密钥值那样加密。
+  wrong:
+    a: KMS 密钥通过信封加密保护密钥值，但不会加密描述。
+    b: 标签也属于元数据，不会像密钥值那样加密。
+    d: Secrets Manager 密钥加密支持对称 KMS 密钥，变更密钥类型也无法使元数据保密。

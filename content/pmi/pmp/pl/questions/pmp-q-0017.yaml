@@ -1,0 +1,16 @@
+id: pmp-q-0017
+exam: pmp
+lang: pl
+scenario: "Dostawca i zespół wewnętrzny spierają się o to, kto odpowiada za nieudany test integracyjny. Obie umowy przypisują testowanie drugiej stronie."
+question: "Jakie działanie zarządcze pozwoli usunąć źródło problemu?"
+options:
+  - { id: a, text: "Pozwolić, by integracja się nie powiodła, aż jedna ze stron ustąpi" }
+  - { id: b, text: "Dodać bufor czasowy i nic nie mówić" }
+  - { id: c, text: "Skierować sprawę do działu prawnego przed jakąkolwiek rozmową" }
+  - { id: d, text: "Przeanalizować kontekst umów, uzgodnić strategię rozwiązania i zapisać zmieniony podział odpowiedzialności wspólnie z obiema stronami" }
+explanation:
+  correct: "Analiza źródła problemu ujawnia lukę w przypisaniu odpowiedzialności umownej. Uzgodniona i zapisana strategia rozwiązania jasno określa odpowiedzialność na przyszłość."
+  wrong:
+    a: "Wykorzystywanie niepowodzeń jako środka nacisku marnuje czas przeznaczony na realizację."
+    b: "Bufor ukrywa lukę aż do niepowodzenia kolejnego testu."
+    c: "Skierowanie sprawy do prawników przed próbą rozwiązania jej na drodze handlowej przedwcześnie usztywnia stanowiska."

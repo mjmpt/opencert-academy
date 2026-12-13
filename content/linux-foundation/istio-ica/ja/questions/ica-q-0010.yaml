@@ -1,0 +1,20 @@
+id: ica-q-0010
+exam: istio-ica
+lang: ja
+scenario: あるチームが、一連のサービス間のワークロード通信を暗号化し、Layer 4認可を行いたいと考えています。HTTPルーティングもLayer 7認可も必要ありません。
+question: この要件に合致するambientデータプレーンの構成はどれですか？
+options:
+- id: a
+  text: ambientモードではLayer 4認可を適用できないため、サイドカーのみ
+- id: b
+  text: このLayer 4要件には、waypointを使わないztunnelセキュアオーバーレイ
+- id: c
+  text: ambientモードではLayer 7 HTTPルーティングを提供できないため、サイドカーのみ
+- id: d
+  text: 各アプリケーションPodにデプロイするingress gateway
+explanation:
+  correct: ambientの基本構成では、ztunnelがワークロードの相互TLS、Layer 4認可、テレメトリーを提供します。ここで示されているLayer 4の範囲では、waypointは必要ありません。
+  wrong:
+    a: ztunnelはambientモードでLayer 4認可を提供するため、この制限を理由にサイドカーを使う必要はありません。
+    c: ambientモードでは、waypointをデプロイするとLayer 7ルーティングを利用できます。このシナリオでは、その機能は必要ありません。
+    d: ingress gatewayは外部からのトラフィックを処理するもので、アプリケーションPodのサイドカーとしてデプロイされるものではなく、内部向けのLayer 4基本機能を提供するために使うものでもありません。

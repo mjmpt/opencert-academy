@@ -1,0 +1,44 @@
+id: ghadmin-q-0085
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A private release repository must use a dedicated signing runner group. The workflow already
+  specifies the group, but the repository cannot schedule jobs on it.
+question: What must the administrator configure?
+options:
+- id: a
+  text: Add the group name to the repository topics.
+- id: b
+  text: Apply a matching runner label to the default branch.
+- id: c
+  text: Grant the repository access in the runner group's repository access policy.
+- id: d
+  text: Give the repository's workflow file organization owner permissions.
+answer:
+- c
+explanation:
+  correct: Runner groups have repository access policies. The release repository must be included in the
+    group policy before its workflow can use the pool.
+  wrong:
+    a: Repository topics do not control runner group authorization.
+    b: A label helps select an eligible runner but does not grant repository access to the group.
+    d: Workflow permissions do not replace the administrator's runner group access configuration.
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/runner-groups
+  title: Runner groups
+  checked: '2026-12-13'
+  expect:
+  - assign additional granular repository access policies to the runner group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

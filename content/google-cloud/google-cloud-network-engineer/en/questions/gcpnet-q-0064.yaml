@@ -1,0 +1,47 @@
+id: gcpnet-q-0064
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company places production projects in separate folders. It must block a prohibited management flow across
+  all projects, while allowing project teams to maintain lower-level workload rules for other traffic.
+question: Which hierarchical policy behavior supports this design?
+options:
+- id: a
+  text: A lower-level VPC allow can override any matching organization-level deny.
+- id: b
+  text: A policy object automatically applies to every folder as soon as it is created.
+- id: c
+  text: A hierarchical rule must target each VM by network tag.
+- id: d
+  text: A hierarchical rule can use `goto_next` to delegate evaluation, while a matched higher-level deny remains
+    authoritative.
+answer:
+- d
+explanation:
+  correct: Hierarchical policy rules can delegate evaluation with `goto_next`. A higher-level matched decision cannot
+    be overridden by lower-level rules, preserving the central guardrail.
+  wrong:
+    a: A lower-level allow does not override a matched higher-level deny.
+    b: The policy must be associated with an organization or folder; creation alone does not apply it.
+    c: Hierarchical firewall policies do not target VMs by network tags; network or service account targets are
+      used.
+sources:
+- url: https://cloud.google.com/firewall/docs/firewall-policies
+  title: Hierarchical firewall policies (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Lower-level rules cannot override
+  - goto_next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

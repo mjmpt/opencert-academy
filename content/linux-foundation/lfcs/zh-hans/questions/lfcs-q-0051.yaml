@@ -1,0 +1,20 @@
+id: lfcs-q-0051
+exam: lfcs
+lang: zh-hans
+scenario: 存储工程师已成功扩展一个 LV，但 `df -hT /srv/archive` 仍报告旧的文件系统大小。该卷挂载为 XFS，变更计划包含在线扩容。
+question: 要让已挂载的文件系统使用新增的 LV 容量，接下来适合采取什么步骤？
+options:
+- id: a
+  text: 在 LV 上运行 pvcreate，让 XFS 发现新的物理区段。
+- id: b
+  text: 运行 XFS 支持的文件系统扩容操作，并指定已挂载的路径。
+- id: c
+  text: 卸载该卷并运行 mkfs.xfs，以新大小重新创建文件系统。
+- id: d
+  text: 使用 vgextend 将 LV 路径添加到卷组的 PV 列表中。
+explanation:
+  correct: 扩展 LV 会增大块设备层。随后必须按照 XFS 支持的流程扩展 XFS，该流程可以指定已挂载的文件系统。
+  wrong:
+    a: pvcreate 用于初始化物理卷，而不是文件系统。在 LV 上执行它会覆盖数据结构，而不是扩展 XFS。
+    c: mkfs.xfs 会创建新文件系统并破坏现有内容。重新格式化并不是扩容流程。
+    d: vgextend 用于向卷组添加物理卷。LV 已经扩展，XFS 仍需要执行自己的扩容步骤。

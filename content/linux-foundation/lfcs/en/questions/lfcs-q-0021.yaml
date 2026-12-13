@@ -1,0 +1,40 @@
+id: lfcs-q-0021
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator finds a container process running as root inside a rootless Podman container and assumes
+  it has unrestricted host root access. The host account has a configured user namespace.
+question: Which statement best describes the privilege boundary?
+options:
+- id: a
+  text: Container root always has the same authority as host root because both use UID 0.
+- id: b
+  text: Rootless execution guarantees that every mounted host file is read-only.
+- id: c
+  text: Rootless execution disables SELinux checks for all container processes.
+- id: d
+  text: Rootless execution uses a user namespace, so container root is mapped within that namespace and is not automatically
+    host root.
+answer:
+- d
+explanation:
+  correct: In rootless operation, the user namespace maps container identities to host identities; UID 0 in the
+    container does not by itself grant unrestricted host-root authority.
+  wrong:
+    a: The namespace mapping is the key distinction, so matching the displayed numeric UID does not establish identical
+      host authority.
+    b: Mount access depends on mount options, host permissions, and labels. Rootless mode does not make every mount
+      read-only.
+    c: User namespaces and SELinux are separate controls. Rootless operation does not turn off SELinux policy.
+sources:
+- url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  title: podman-run manual
+  checked: '2026-12-13'
+  expect:
+  - When running rootless
+exam_version: No version identifier published on the current official pages checked
+status: draft

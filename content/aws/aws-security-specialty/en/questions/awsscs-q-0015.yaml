@@ -1,0 +1,45 @@
+id: awsscs-q-0015
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A newly invoked Lambda function has no log group after the expected visibility interval. Its execution
+  role allows `logs:CreateLogGroup` and `logs:CreateLogStream` but not `logs:PutLogEvents`.
+question: What is the narrowest likely correction?
+options:
+- id: a
+  text: Grant `cloudtrail:PutEventSelectors` to the function execution role.
+- id: b
+  text: Change the CloudWatch alarm missing-data setting to treat data as breaching.
+- id: c
+  text: Add `sns:Publish` so Lambda can create log streams.
+- id: d
+  text: Allow `logs:PutLogEvents` for the function’s configured log resources.
+answer:
+- d
+explanation:
+  correct: Lambda requires `logs:PutLogEvents` to upload log events. The other create actions are already present,
+    so add the missing write action in a suitable scope.
+  wrong:
+    a: CloudTrail event selectors do not authorize Lambda log delivery.
+    b: Alarm treatment changes evaluation behavior and cannot create missing producer log events.
+    c: SNS publishing is not the permission Lambda uses to write to CloudWatch Logs.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - logs:PutLogEvents
+  - execution role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

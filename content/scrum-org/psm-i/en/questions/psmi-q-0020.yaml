@@ -1,0 +1,43 @@
+id: psmi-q-0020
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Three department heads want to replace the Product Owner with a vote for each backlog order.
+question: What fits Scrum?
+options:
+- id: a
+  text: The Scrum Master casts a deciding vote
+- id: b
+  text: One Product Owner remains accountable and considers stakeholder input
+- id: c
+  text: Developers order the entire Product Backlog by capacity
+- id: d
+  text: The heads vote, and Developers implement the result
+answer:
+- b
+explanation:
+  correct: One Product Owner remains accountable for Product Backlog management and can consider stakeholder input
+    when ordering it.
+  wrong:
+    a: The Scrum Master does not take over Product Backlog ordering or resolve stakeholder votes.
+    c: Developers select Sprint work, but do not take over ordering the entire Product Backlog.
+    d: A vote among department heads does not replace the Product Owner's accountability for ordering the backlog.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Owner is one person, not a committee
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,42 @@
+id: cnpa-q-0042
+exam: cnpa
+objective_ids:
+- cnpa-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workflow needs to read repository files for tests, but it has a write-all token by default.
+question: What is the most appropriate adjustment?
+options:
+- id: a
+  text: Set a read-only default and grant extra permissions only to jobs that require them.
+- id: b
+  text: Keep write access and rely on branch protection to prevent misuse.
+- id: c
+  text: Replace the token with a long-lived personal access token.
+- id: d
+  text: Give every job administrator access so failures can be repaired automatically.
+answer:
+- a
+explanation:
+  correct: Least privilege limits the damage if a job or action is compromised.
+  wrong:
+    b: Branch protection governs changes to branches, not every API action available to a token.
+    c: A long-lived token increases credential lifetime and should not replace a scoped workflow token without need.
+    d: Administrator access gives far more authority than routine validation requires.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - minimum required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

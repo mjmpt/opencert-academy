@@ -1,0 +1,44 @@
+id: ghf-q-0004
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer records a local commit, but a reviewer cannot find the proposed change on the team's hosted
+  project.
+question: Which statement best explains the roles involved?
+options:
+- id: a
+  text: GitHub records every local commit automatically, while Git only displays hosted files.
+- id: b
+  text: GitHub is the version control system, while Git is its pull request interface.
+- id: c
+  text: Git creates local history, and a push shares commits with a remote hosted on GitHub.
+- id: d
+  text: A commit creates a pull request, and GitHub merges it without a remote branch.
+answer:
+- c
+explanation:
+  correct: Git records the commit locally. A push transfers commits to a remote repository, which GitHub can host.
+  wrong:
+    a: A local commit is not automatically sent to GitHub. Git manages local history and exchange operations.
+    b: Git is the version control system. GitHub is a platform that hosts Git repositories and adds collaboration
+      tools.
+    d: A commit does not create a pull request. A pull request is a GitHub proposal to review and merge branch changes.
+sources:
+- url: https://docs.github.com/en/get-started/using-github
+  title: GitHub FAQ
+  checked: '2026-12-13'
+  expect:
+  - You can discuss specific projects and changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

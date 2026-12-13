@@ -1,0 +1,20 @@
+id: awsdeng-q-0059
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 分析师可以提交 Athena 查询，但访问 Lake Formation 管理的表时收到拒绝访问错误。该角色具有所需的查询操作权限。该表已在 Data Catalog 中注册，且分析师应使用受管访问。
+question: 管理员应首先在 Lake Formation 中检查什么？
+options:
+- id: a
+  text: 将分析师角色替换为数据湖管理员角色。
+- id: b
+  text: 向分析师角色添加 s3:PutObject 权限。
+- id: c
+  text: 确认分析师拥有该表的 SELECT 权限。
+- id: d
+  text: 暂时禁用 S3 存储桶上的加密。
+explanation:
+  correct: SELECT 是读取受管表数据所需的 Lake Formation 表权限。如果已授予该权限，管理员还应追查其他层。
+  wrong:
+    a: 对分析师而言，管理员角色权限过大，也无法诊断缺失的授权。
+    b: PutObject 是写入操作，不能授权读取该表。
+    d: 禁用加密不是合适的授权修复方法，而且可能造成数据暴露。

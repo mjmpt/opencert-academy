@@ -1,0 +1,20 @@
+id: awsdop-q-0020
+exam: aws-devops-pro
+lang: ko
+scenario: 서비스 팀이 새 ECS 태스크 세트를 소량의 트래픽에 노출하고, 지표를 관찰한 다음 점진적으로 노출을 늘리려고 합니다.
+question: 이 목표에 맞는 배포 구성 제품군은 무엇입니까?
+options:
+- id: a
+  text: OneAtATime을 사용하는 EC2 최소 정상 호스트 구성.
+- id: b
+  text: ECS 카나리 또는 선형 트래픽 전환.
+- id: c
+  text: 비현재 버전 만료를 적용한 S3 객체 버전 관리.
+- id: d
+  text: '`$LATEST`으로의 Lambda 별칭 라우팅.'
+explanation:
+  correct: ECS 카나리 또는 선형 배포 구성은 트래픽을 점진적으로 전환하므로 노출을 늘리기 전에 관찰할 수 있습니다.
+  wrong:
+    a: 이는 EC2 호스트 업데이트를 제어하며 ECS 태스크 세트 간 트래픽 전환을 제어하지 않습니다.
+    c: S3 수명 주기 버전 관리는 ECS 요청 트래픽을 제어하지 않습니다.
+    d: Lambda 별칭 라우팅은 Lambda 버전에 적용되며 ECS 태스크 세트에는 적용되지 않습니다.

@@ -1,0 +1,43 @@
+id: cnpa-q-0085
+exam: cnpa
+objective_ids:
+- cnpa-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations dashboard needs component ownership and lifecycle data from the organization’s Backstage
+  catalog. The dashboard should consume structured records rather than portal page markup.
+question: Which interface is intended for an external system to retrieve catalog entities?
+options:
+- id: a
+  text: A JSON-based REST API exposed by the catalog backend
+- id: b
+  text: A CSS selector that extracts values from the catalog browser page
+- id: c
+  text: A copied screenshot of the component details page
+- id: d
+  text: A local cache of YAML files that the dashboard never refreshes
+answer:
+- a
+explanation:
+  correct: The Backstage catalog backend exposes a JSON-based REST API for external systems to use.
+  wrong:
+    b: Scraping presentation markup is fragile and is not the documented catalog integration interface.
+    c: A screenshot is not structured or refreshable entity data.
+    d: A disconnected cache can become stale and does not use the catalog’s processed API view.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/software-catalog-api/
+  title: Backstage Software Catalog API
+  checked: '2026-12-13'
+  expect:
+  - JSON based REST API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

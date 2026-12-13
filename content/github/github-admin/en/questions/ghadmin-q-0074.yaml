@@ -1,0 +1,46 @@
+id: ghadmin-q-0074
+objective_ids:
+- gha-3.9
+type: single
+difficulty_target: medium
+scenario: A personal dashboard must read each signed-in employee’s own notifications and repositories. It does not
+  need unattended organization automation.
+question: Which model most directly matches the requested user-directed behavior?
+options:
+- id: a
+  text: A workflow template copied into each repository.
+- id: b
+  text: A GitHub App installation with access to every enterprise repository.
+- id: c
+  text: A repository deploy key installed in each user account.
+- id: d
+  text: An OAuth App that the user authorizes for the required scopes.
+answer:
+- d
+explanation:
+  correct: An OAuth App acts on behalf of the user who authorizes it, which matches a dashboard for that user’s
+    resources.
+  wrong:
+    a: A workflow template creates workflow files and does not authenticate a user-facing dashboard.
+    b: An installation with broad repository access is designed for app installation access and exceeds the user-specific
+      requirement.
+    c: A deploy key is not a user authorization flow for reading notifications and repositories.
+sources:
+- url: https://docs.github.com/en/apps/using-github-apps/about-using-github-apps
+  title: About using GitHub Apps
+  checked: '2026-12-13'
+  expect:
+  - OAuth apps can only act on behalf of a user
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

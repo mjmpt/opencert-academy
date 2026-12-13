@@ -1,0 +1,20 @@
+id: lfcs-q-0091
+exam: lfcs
+lang: zh-hans
+scenario: Linux 支持团队为一名操作员添加了导出的 PATH 条目，但它会出现在新的终端窗口中，却不会出现在新打开的 SSH 登录 shell 中。该账户使用 Bash。
+question: 哪项检查最能确定可能的启动文件不匹配问题？
+options:
+- id: a
+  text: 将该值添加到 /etc/security/limits.conf，因为该文件会向登录进程提供导出的变量。
+- id: b
+  text: 检查 SSH 登录 shell 是否读取了选定的 Bash 登录配置文件，以及该文件是否加载了 .bashrc。
+- id: c
+  text: 更改用户的主组，因为 Bash 会将组成员身份作为其环境配置文件读取。
+- id: d
+  text: 将该值添加到 /etc/fstab，因为每当终端模拟器启动时都会读取该文件。
+explanation:
+  correct: Bash 登录 shell 会读取 /etc/profile，然后读取第一个可读的用户登录文件；该文件可能会加载 .bashrc。确认这一读取路径可以解释两种 shell 类型为何表现不同。
+  wrong:
+    a: limits.conf 由 pam_limits 用于设置资源限制，而不是 Bash 环境变量。
+    c: 组成员身份不会决定 Bash 读取哪些启动文件，也不会导出 PATH。
+    d: fstab 描述文件系统挂载，不是 shell 启动配置文件。

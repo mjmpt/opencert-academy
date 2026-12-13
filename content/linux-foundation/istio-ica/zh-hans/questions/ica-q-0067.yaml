@@ -1,0 +1,20 @@
+id: ica-q-0067
+exam: istio-ica
+lang: zh-hans
+scenario: 工程师希望在应用路由配置包之前，发现无效的网关引用。该配置包包含所有被引用的 Istio 资源，并且应该在不访问集群的情况下进行检查。
+question: 哪种命令模式适合此部署前检查？
+options:
+- id: a
+  text: istioctl proxy-status --use-kube=false ./manifests
+- id: b
+  text: 先运行 kubectl apply --dry-run=server，再重启整个网格
+- id: c
+  text: istioctl proxy-config routes --all-namespaces ./manifests
+- id: d
+  text: istioctl analyze --use-kube=false ./manifests/*.yaml
+explanation:
+  correct: analyze 可以检查本地配置文件，而 --use-kube=false 可防止它在检查这个自包含配置包时使用实时 Kubernetes 集群。
+  wrong:
+    a: proxy-status 报告已连接代理的同步情况，它不是本地清单分析器。
+    b: 服务端 dry run 会验证 Kubernetes 准入，但重启网格与此无关，而且会造成中断。
+    c: proxy-config 从特定代理读取生成的配置，不会分析本地资源配置包。

@@ -1,0 +1,26 @@
+id: awsscs-q-0064
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa debe permitir que una carga de trabajo de una cuenta de AWS independiente recupere una credencial
+  de base de datos. Actualmente, el secreto utiliza la clave administrada por AWS para Secrets Manager.
+question: ¿Qué cambio de diseño permite controlar por medio del cliente la autorización de claves entre cuentas?
+options:
+- id: a
+  text: Usar una clave KMS administrada por el cliente con políticas de recursos coordinadas para el secreto y la
+    clave.
+- id: b
+  text: Copiar el valor del secreto en un parámetro sin cifrar de la cuenta de la carga de trabajo.
+- id: c
+  text: Agregar la cuenta externa a un perfil de shell local en el host de la base de datos.
+- id: d
+  text: Conservar la clave administrada por AWS y conceder al rol externo el permiso kms:ScheduleKeyDeletion.
+explanation:
+  correct: Una clave administrada por el cliente proporciona una política de clave que se puede configurar para
+    el acceso entre cuentas previsto, junto con la política de recursos del secreto y los permisos de identidad
+    del destinatario.
+  wrong:
+    b: Un parámetro sin cifrar expone la credencial y omite los controles previstos para los secretos administrados.
+    c: Un perfil de shell no establece la autorización del servicio de AWS y conlleva el riesgo de colocar credenciales
+      en el host.
+    d: La clave administrada por AWS no permite que el cliente configure una política de clave para este diseño
+      de uso compartido, y programar su eliminación no concede permiso para recuperar el secreto.

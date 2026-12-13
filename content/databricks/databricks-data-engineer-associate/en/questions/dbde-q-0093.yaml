@@ -1,0 +1,44 @@
+id: dbde-q-0093
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an access review, an administrator revokes SELECT from a table for a user, but the user can still
+  query it.
+question: Which next step is most useful?
+options:
+- id: a
+  text: Revoke USE CATALOG from every workspace user.
+- id: b
+  text: Inspect group membership, inherited ancestor grants, and other applicable access paths.
+- id: c
+  text: Delete the table and recreate it with the same name.
+- id: d
+  text: Grant ALL PRIVILEGES to the user so the result becomes consistent.
+answer:
+- b
+explanation:
+  correct: A revoke at one securable does not remove other grants received through groups, ancestors, ownership,
+    or applicable policy paths. Trace the effective access routes.
+  wrong:
+    a: Revoking a broad usage privilege would affect valid access and would not identify the remaining SELECT path.
+    c: Recreating the table is disruptive and does not remove grants inherited from groups or parent objects.
+    d: Adding ALL PRIVILEGES expands access and does not diagnose why the existing grant remains effective.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/manage-privileges/
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - A REVOKE statement succeeds even if the specified privileges were not granted in the first place
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

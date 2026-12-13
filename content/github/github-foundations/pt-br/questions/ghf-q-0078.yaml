@@ -1,0 +1,21 @@
+id: ghf-q-0078
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor diz que habilitar a 2FA fará com que o fluxo de trabalho Git por SSH existente solicite
+  um segundo fator a cada envio.
+question: Qual explicação está correta?
+options:
+- id: a
+  text: A 2FA substitui a chave SSH por uma chave de acesso
+- id: b
+  text: A 2FA não altera a autenticação SSH; o SSH continua usando a chave configurada
+- id: c
+  text: A chave de acesso do navegador é copiada para o cliente SSH
+- id: d
+  text: O SSH é desabilitado sempre que a 2FA da conta está habilitada
+explanation:
+  correct: Habilitar a 2FA não altera a autenticação de linha de comando que usa URLs SSH.
+  wrong:
+    a: Uma chave de acesso não substitui a chave SSH.
+    c: As chaves de acesso do navegador não são copiadas automaticamente para a configuração SSH.
+    d: O SSH continua disponível com a chave configurada.

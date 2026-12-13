@@ -1,0 +1,22 @@
+id: ckad-q-0027
+exam: ckad
+lang: ja
+scenario: チームがインストールしたオペレーターは `Widget` 種別を管理しています。マニフェストが拒否されたため、対応者は API の検出に失敗しているのか、認可の問題なのかを切り分ける必要があります。
+question: '`kubectl api-resources ____` を完成させてください。API グループ `apps.example.io` に検出対象を絞り込むオプションを入力します。'
+options:
+- id: a
+  text: --api-group=apps.example.io
+- id: b
+  text: --namespaced=apps.example.io
+- id: c
+  text: --verbs=apps.example.io
+- id: d
+  text: --api-version=apps.example.io
+answer:
+- a
+explanation:
+  correct: '`--api-group` は、指定した API グループに API 検出対象を絞り込みます。'
+  wrong:
+    b: '`--namespaced` が受け取るのはスコープを表す真偽値であり、API グループ名ではありません。'
+    c: '`--verbs` はサポートされる動詞で絞り込みます。API グループによる絞り込みではありません。'
+    d: '`--api-version` は api-resources のグループ絞り込みオプションではありません。'

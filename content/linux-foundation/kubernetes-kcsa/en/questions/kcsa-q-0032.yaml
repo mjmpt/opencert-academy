@@ -1,0 +1,43 @@
+id: kcsa-q-0032
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload works with a runtime's default seccomp profile, and the platform team wants a baseline that
+  does not require maintaining a custom syscall list.
+question: Which Pod setting applies the runtime-provided seccomp profile?
+options:
+- id: a
+  text: Set privileged to true on the container.
+- id: b
+  text: Set allowPrivilegeEscalation to true.
+- id: c
+  text: Set seccompProfile.type to RuntimeDefault.
+- id: d
+  text: Set seccompProfile.type to Localhost and leave the profile name empty.
+answer:
+- c
+explanation:
+  correct: RuntimeDefault selects the profile defined by the container runtime for that workload.
+  wrong:
+    a: Privileged mode weakens isolation and does not provide the requested seccomp baseline.
+    b: This setting controls privilege gain and does not select a seccomp profile.
+    d: Localhost refers to a profile installed on the node and needs a profile reference.
+sources:
+- url: https://kubernetes.io/docs/reference/node/seccomp/
+  title: Seccomp and Kubernetes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - RuntimeDefault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

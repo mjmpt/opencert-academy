@@ -1,0 +1,22 @@
+id: az700-q-0058
+exam: az-700
+lang: it
+scenario: Si sta valutando un nuovo criterio WAF di Application Gateway mentre il
+  team verifica la presenza di falsi positivi.
+question: Quale modalità registra le richieste corrispondenti senza bloccarle?
+options:
+- id: a
+  text: Prevenzione (Prevention)
+- id: b
+  text: Disabilitata (Disabled)
+- id: c
+  text: Rilevamento (Detection)
+- id: d
+  text: Reindirizzamento (Redirect)
+explanation:
+  correct: La modalità Detection monitora e registra le richieste corrispondenti,
+    consentendo loro di proseguire.
+  wrong:
+    a: Prevention applica le azioni configurate alle richieste corrispondenti.
+    b: Disabled sospende l’ispezione e ignora la valutazione WAF.
+    d: Redirect è un’impostazione di azione, non la modalità operativa WAF descritta.

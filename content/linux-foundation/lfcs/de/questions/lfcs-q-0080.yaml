@@ -1,0 +1,24 @@
+id: lfcs-q-0080
+exam: lfcs
+lang: de
+scenario: Eine neue SSH-Anmeldung für das Konto `reports` erhält ein niedrigeres Limit für geöffnete Dateien als vom Anwendungsteam
+  erwartet. Der Host verwendet PAM für die SSH-Authentifizierung.
+question: Welcher Konfigurationsmechanismus ist dafür vorgesehen, Ressourcenlimits für entsprechende Anmeldesitzungen festzulegen?
+options:
+- id: a
+  text: Eine `pam_limits`-Regel in `/etc/security/limits.conf` oder eine Limits-Drop-in-Datei.
+- id: b
+  text: Ein `df`-Befehl im Shell-Profil des Benutzers.
+- id: c
+  text: Eine `du`-Übersicht des Datenverzeichnisses der Anwendung.
+- id: d
+  text: Ein `prlimit`-Befehl, der einmal in einem separaten Administratorterminal ausgeführt wird.
+explanation:
+  correct: Das PAM-Limits-Modul wendet konfigurierte Ressourcenlimits auf Sitzungen an, wenn der Authentifizierungsstack es
+    aufruft. Die Regeln können sich in der Hauptdatei oder in einer Drop-in-Datei befinden.
+  wrong:
+    b: '`df` misst den Speicherplatz des Dateisystems und kann keine Obergrenze für Prozessdeskriptoren festlegen, unabhängig
+      davon, wo es aufgerufen wird.'
+    c: '`du` schätzt den Speicherplatzverbrauch von Dateien. Es konfiguriert weder die Anmelderichtlinie noch vererbte Limits.'
+    d: Ein einmaliger Befehl in einem anderen Terminal wirkt sich nur auf diesen Befehl oder einen ausgewählten Prozess aus.
+      Er legt keine Richtlinie für zukünftige SSH-Sitzungen fest.

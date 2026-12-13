@@ -1,0 +1,25 @@
+id: ghactions-q-0110
+exam: github-actions
+lang: pt-br
+scenario: 'Um fluxo de trabalho tem `id-token: write` no escopo do trabalho, mas uma tentativa de login na nuvem
+  é rejeitada. Atualmente, a política da nuvem corresponde a qualquer repositório da organização.'
+question: Qual é a melhor correção de segurança a fazer antes de tentar a implantação novamente?
+options:
+- id: a
+  text: Restrinja a condição de confiança do provedor ao repositório e ao contexto de implantação pretendidos e,
+    em seguida, verifique o formato das declarações.
+- id: b
+  text: Salve o token OIDC rejeitado como segredo do repositório e reutilize-o.
+- id: c
+  text: Remova as condições da política da nuvem para que o provedor aceite todos os tokens do GitHub.
+- id: d
+  text: 'Adicione `contents: write` para que o provedor OIDC possa emitir um token de identidade.'
+explanation:
+  correct: A política de confiança deve restringir quais identidades de token podem receber acesso à nuvem, e suas
+    condições devem corresponder às declarações atuais do repositório.
+  wrong:
+    b: Os tokens OIDC são solicitados para troca de identidade, não armazenados como credenciais reutilizáveis de
+      longa duração.
+    c: Remover as condições ampliaria o acesso e permitiria identidades fora do limite de implantação pretendido.
+    d: '`id-token: write` é a permissão necessária para solicitar o token; a permissão de gravação no repositório
+      não tem relação com isso e ampliaria o acesso ao GitHub.'

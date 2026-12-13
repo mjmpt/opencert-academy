@@ -1,0 +1,43 @@
+id: ghadmin-q-0024
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A former engineer was removed from a release team but remains listed as a direct repository administrator.
+question: What is the best next administrative action?
+options:
+- id: a
+  text: Remove the direct assignment through the approved process, then verify current access and the recorded change.
+- id: b
+  text: Close the finding because team removal ends all repository access paths.
+- id: c
+  text: Delete the repository’s audit events so the old grant no longer appears.
+- id: d
+  text: Change the team to secret and rely on that setting to remove direct access.
+answer:
+- a
+explanation:
+  correct: Team membership and direct repository assignment are separate access paths. Remove the direct grant and
+    verify the resulting state, using audit evidence for the change.
+  wrong:
+    b: Removing team membership does not revoke a separate direct repository assignment.
+    c: Audit evidence must be preserved; deleting events would undermine the review and would not remediate access.
+    d: Team visibility has no effect on a separate direct repository grant.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories
+  title: Managing user access to your organization’s repositories
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can manage individual and team access to the organization's repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

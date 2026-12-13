@@ -1,0 +1,23 @@
+id: pcet-q-0059
+exam: python-pcet
+lang: es
+scenario: Una función tiene una decisión if/else. Las pruebas existentes ejecutan el resultado verdadero y el informe
+  muestra sus sentencias, pero los revisores necesitan pruebas de que se ejecutaron ambos resultados.
+question: ¿Qué opción de medición ayuda de forma más directa a revelar si se ejercitaron ambas alternativas del
+  flujo de control?
+options:
+- id: a
+  text: Excluir la función de la lista de código fuente medido.
+- id: b
+  text: Aumentar la cantidad de aserciones sin cambiar las entradas de las pruebas.
+- id: c
+  text: Generar un informe HTML y mantener la medición solo de sentencias.
+- id: d
+  text: Habilitar la cobertura de ramas al ejecutar la suite.
+explanation:
+  correct: La medición de ramas registra alternativas del flujo de control y puede revelar un resultado faltante
+    que quizá no muestre la cobertura de sentencias por sí sola.
+  wrong:
+    a: Excluir la función elimina pruebas en vez de medir sus rutas de decisión.
+    b: Más aserciones en la misma ruta no ejecutan la alternativa que no se ha probado.
+    c: HTML cambia la presentación del informe, no el modo de medición.

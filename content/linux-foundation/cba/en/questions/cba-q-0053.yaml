@@ -1,0 +1,37 @@
+id: cba-q-0053
+exam: cba
+objective_ids:
+- cba-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage entity page shows a processing error after a team adds a new descriptor field.
+question: Which evidence should the catalog administrator inspect first to identify the failed stage?
+options:
+- id: a
+  text: The frontend plugin package lockfile only.
+- id: b
+  text: The browser cache and the user's saved catalog filters.
+- id: c
+  text: The entity status and backend error details for the affected entity.
+- id: d
+  text: The database server CPU graph without checking the entity reference.
+answer:
+- c
+explanation:
+  correct: Entity status and correlated backend errors help distinguish processing failure from a source that was
+    never fetched.
+  wrong:
+    a: A frontend lockfile does not diagnose backend catalog processing.
+    b: A browser filter can hide a row but does not explain an entity processing error.
+    d: General CPU data lacks the entity and stage context needed to diagnose this report.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Errors during the ingestion and processing of entities can happen in a variety of ways
+  - entity itself will contain a status field that describes the problem
+status: draft
+exam_version: Current public CBA curriculum, unversioned

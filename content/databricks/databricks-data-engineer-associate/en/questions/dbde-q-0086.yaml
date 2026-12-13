@@ -1,0 +1,43 @@
+id: dbde-q-0086
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A package installs on a developer laptop but fails during job-cluster startup in a workspace with restricted
+  outbound access.
+question: What is the best first investigation?
+options:
+- id: a
+  text: Increase executor memory so package installation has more resources.
+- id: b
+  text: Increase worker count so the cluster can retry the package download in parallel.
+- id: c
+  text: Replace the package before collecting the installer details.
+- id: d
+  text: Inspect library installation output and verify repository reachability from the compute network.
+answer:
+- d
+explanation:
+  correct: Installer output and compute-network access test common causes of library installation failure.
+  wrong:
+    a: Executor memory does not address repository reachability or package setup.
+    b: Worker count does not establish network reachability.
+    c: Changing dependencies before understanding the failure can hide the cause.
+sources:
+- url: https://docs.databricks.com/aws/en/compute/troubleshooting
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - library installation errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

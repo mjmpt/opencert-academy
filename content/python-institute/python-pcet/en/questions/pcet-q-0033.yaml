@@ -1,0 +1,44 @@
+id: pcet-q-0033
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewer sees that a linter reports an unfamiliar naming warning on a helper in a financial reconciliation
+  module. The project has a documented exception for names that match an external file format.
+question: What is the most responsible next step in the review?
+options:
+- id: a
+  text: Reject the change because every automated warning proves the implementation is defective.
+- id: b
+  text: Delete the linter configuration so the warning cannot affect future changes.
+- id: c
+  text: Ignore all warnings because style checks cannot find any useful problem.
+- id: d
+  text: Check the naming requirement and local context, then fix or narrowly document the justified exception.
+answer:
+- d
+explanation:
+  correct: Static findings require context. A reviewer should assess the project rule and document a narrow, justified
+    exception or correction.
+  wrong:
+    a: A warning is evidence to inspect, not automatic proof of a behavioral defect.
+    b: Removing project-wide configuration hides future findings and does not resolve this case.
+    c: Static checks can identify configured concerns even though they cannot establish complete correctness.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8 style guide
+  checked: '2026-12-13'
+  expect:
+  - A Foolish Consistency is the Hobgoblin of Little Minds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

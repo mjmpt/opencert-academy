@@ -1,0 +1,46 @@
+id: otca-q-0012
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment service adds an authorization-attempt metric so operators can see rising failures. Account identifiers
+  are currently available in the request object, and the dashboard needs a breakdown by outcome.
+question: Which instrumentation choice best supports the dashboard while limiting unbounded metric dimensions?
+options:
+- id: a
+  text: Add one time series for each account identifier and attach the full request body to each point.
+- id: b
+  text: Record the trace identifier as a metric attribute so each request has its own series.
+- id: c
+  text: Put each account identifier into the metric name and omit the measurement value.
+- id: d
+  text: Record a bounded approved result category as an attribute and exclude account identifiers.
+answer:
+- d
+explanation:
+  correct: A small, defined result set can support an aggregate outcome view while avoiding identifiers that create
+    an unbounded set of dimensions.
+  wrong:
+    a: Per-account series can create very high cardinality, and request bodies may contain sensitive data.
+    b: Trace identifiers are unique per request and would create an unbounded number of metric series.
+    c: Embedding identifiers in metric names also creates unbounded metric identity and does not record a useful
+      measurement.
+sources:
+- url: https://opentelemetry.io/docs/concepts/instrumentation/
+  title: Instrumentation (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Code-based solutions
+  - Zero-code solutions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

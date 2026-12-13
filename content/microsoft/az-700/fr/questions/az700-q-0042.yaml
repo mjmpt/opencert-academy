@@ -1,0 +1,25 @@
+id: az700-q-0042
+exam: az-700
+lang: fr
+scenario: Un groupe d’origines Front Door comporte deux origines d’application saines qui doivent toutes deux recevoir
+  le trafic normal. L’une des origines doit recevoir une part deux fois plus importante que l’autre.
+question: Quel paramètre exprime la répartition souhaitée ?
+options:
+- id: a
+  text: Attribuer à la première origine une priorité numérique plus basse et conserver des pondérations égales
+- id: b
+  text: Attribuer des pondérations relatives de deux à un avec la même priorité
+- id: c
+  text: Désactiver les sondes d’intégrité afin que les deux origines restent éligibles
+- id: d
+  text: Définir l’en-tête d’hôte de l’origine sur le nom d’hôte de l’origine privilégiée
+explanation:
+  correct: Les origines Front Door prennent en charge la priorité pour le comportement principal et de secours,
+    ainsi que la pondération pour la répartition.
+  wrong:
+    a: La priorité exprime une préférence et l’ordre de basculement, pas la part relative entre des serveurs principaux
+      du même niveau.
+    c: La désactivation des sondes retire l’éligibilité fondée sur l’intégrité et n’exprime pas une répartition
+      de deux pour un.
+    d: L’en-tête d’hôte prend en charge le routage de l’application et le comportement des certificats, pas les
+      proportions de trafic entre origines.

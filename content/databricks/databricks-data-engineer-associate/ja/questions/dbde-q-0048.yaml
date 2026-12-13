@@ -1,0 +1,20 @@
+id: dbde-q-0048
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 運用エンジニアが、無効なセンサー測定値を対象とする破棄Expectationを定義しました。日次ダッシュボードでは、パイプラインの更新をまたいで、拒否されたレコード数が増加しているかを示す必要があります。
+question: Expectationの結果を時系列で確認するには、どこを調べるべきですか？
+options:
+- id: a
+  text: パイプラインの記録を調べずにソースノートブックを再実行する
+- id: b
+  text: タスクグラフの依存関係を示す矢印だけを確認する
+- id: c
+  text: パイプラインのイベントログでExpectationメトリクスをクエリする
+- id: d
+  text: 最終テーブルの行数だけから拒否された件数を推測する
+explanation:
+  correct: LakeflowパイプラインのExpectationメトリクスはイベントログに出力され、結果の監視に利用できます。
+  wrong:
+    a: コードを再実行しても傾向を記録できず、出力されたメトリクスの確認に代わるものではありません。
+    b: 依存関係を示す矢印はオーケストレーションの順序を表すものであり、行単位のExpectation結果を示すものではありません。
+    d: 最終件数だけでは、特定のExpectationに失敗した行数やその理由を特定できません。

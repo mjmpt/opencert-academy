@@ -1,0 +1,44 @@
+id: pcpp1-q-0047
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support console needs a button that operators can activate with either a mouse or normal keyboard navigation.
+  The same action should run in both cases.
+question: Which Tkinter mechanism best expresses this shared button action?
+options:
+- id: a
+  text: Bind separate mouse and key events and duplicate the action logic in both handlers.
+- id: b
+  text: Set the button's command option to one callable that implements the action.
+- id: c
+  text: Use a label's textvariable option to invoke the action when text changes.
+- id: d
+  text: Add a timer that checks the button state and invokes the action when it changes.
+answer:
+- b
+explanation:
+  correct: The button command represents its semantic activation and can serve the action without duplicating low-level
+    event handling.
+  wrong:
+    a: Separate bindings duplicate behavior and can interfere with the widget's expected mouse or keyboard activation.
+    c: A textvariable synchronizes displayed text with a variable and is not an action callback.
+    d: Polling state is not the normal event-driven way to handle button activation and can waste event-loop time.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter, Python interface to Tcl/Tk
+  checked: '2026-12-13'
+  expect:
+  - command option
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

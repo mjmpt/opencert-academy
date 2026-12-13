@@ -1,0 +1,50 @@
+id: tf-q-0004
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Three sandbox environments need the same network structure with different approved address ranges.
+question: Which design best supports consistency?
+options:
+- id: a
+  text: Copy the full resource files into three folders and edit each independently.
+- id: b
+  text: Use one hard-coded range and rely on console edits after each apply.
+- id: c
+  text: Use a shared module with validated inputs for the environment-specific ranges.
+- id: d
+  text: Create separate provider plugins for each environment address range.
+answer:
+- c
+explanation:
+  correct: A shared module keeps structure consistent while inputs express intended variation. Copies drift, console
+    edits are overwritten, and address ranges do not require distinct provider plugins.
+  wrong:
+    a: Independent copies require repeated edits and can drift as teams update them.
+    b: A console-only change is outside the declared module configuration and can be reverted by a later plan or
+      apply.
+    d: Provider plugins implement service APIs. Different address ranges are input values, not separate provider
+      implementations.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

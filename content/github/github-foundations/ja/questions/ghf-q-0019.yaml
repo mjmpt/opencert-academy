@@ -1,0 +1,21 @@
+id: ghf-q-0019
+exam: github-foundations
+lang: ja
+scenario: ワークステーションから離れているレビュアーが、承認済みのスマートフォンからメンションを確認し、pull request を読み、レビューコメントを残す必要があります。
+question: この作業に最適なクライアントはどれですか？
+options:
+- id: a
+  text: 唯一サポートされているモバイルクライアントである GitHub Desktop
+- id: b
+  text: 通知と pull request での共同作業に対応する GitHub Mobile
+- id: c
+  text: レビューコメントをスマートフォンに同期するテンプレートリポジトリ
+- id: d
+  text: プッシュ通知を配信するローカル Git ブランチ
+explanation:
+  correct: GitHub Mobile は Android と iOS でのトリアージと共同作業向けに設計されており、pull request の閲覧とレビューにも対応しています。Desktop は Windows
+    と macOS でのローカルリポジトリ作業向けです。テンプレートは開始用コンテンツを定義し、ブランチは通知クライアントではなく Git の作業系列です。
+  wrong:
+    a: GitHub Desktop は Windows と macOS で利用でき、ローカルリポジトリ作業を目的としています。モバイルクライアントではありません。
+    c: テンプレートは新しいリポジトリ用の開始ファイルを提供するもので、レビューコメントや通知を届けるものではありません。
+    d: ブランチはリポジトリ内の並行した作業系列であり、プッシュ通知を配信しません。

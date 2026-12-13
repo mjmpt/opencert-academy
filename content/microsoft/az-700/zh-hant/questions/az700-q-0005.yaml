@@ -1,0 +1,20 @@
+id: az700-q-0005
+exam: az-700
+lang: zh-hant
+scenario: 應用程式 VM 使用 Azure 提供的 DNS。其私人資料庫名稱存在於 Azure Private DNS 區域中，但查詢沒有傳回私人位址。
+question: 工程師應先確認哪項設定？
+options:
+- id: a
+  text: 資料庫子網路具有公用 IP 前綴
+- id: b
+  text: Private DNS 區域具有正確記錄，且已連結至 VM 所在的 VNet
+- id: c
+  text: 私人區域已在公用網域註冊商處委派
+- id: d
+  text: VM 有一條通往網際網路的預設路由
+explanation:
+  correct: 當 Private DNS 區域已連結至 VNet 且記錄存在時，Azure 提供的 DNS 會解析該 VNet 的私人區域記錄。
+  wrong:
+    a: 公用 IP 前綴與私人 DNS 區域的可見性無關。
+    c: Private DNS 區域不會透過公用網域註冊商進行委派。
+    d: 查詢私人記錄不需依賴通往網際網路的預設路由。

@@ -1,0 +1,44 @@
+id: lpidev-q-0035
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database container is being replaced with a corrected image. Its data must remain available, and the
+  team wants the storage object to be managed separately from the container instance.
+question: Which storage choice best meets the stated lifecycle requirement?
+options:
+- id: a
+  text: Store all records in the container writable layer
+- id: b
+  text: Copy the database files into a new image during replacement
+- id: c
+  text: Use a named volume mounted at the database data path
+- id: d
+  text: Write records to the container's temporary process directory
+answer:
+- c
+explanation:
+  correct: A named volume has a lifecycle separate from the container and can be mounted into a replacement. The
+    team must still provide backup and recovery controls.
+  wrong:
+    a: Removing the container removes its writable layer, so this does not meet the persistence requirement.
+    b: Database records are mutable runtime data and should not be baked into an application image for routine replacement.
+    d: A temporary process directory is not a suitable store for records that must survive replacement.
+sources:
+- url: https://docs.docker.com/engine/storage/
+  title: Docker storage overview
+  checked: '2026-12-13'
+  expect:
+  - Volumes are persistent storage mechanisms managed by the Docker daemon
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

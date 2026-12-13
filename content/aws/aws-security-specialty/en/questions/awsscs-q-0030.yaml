@@ -1,0 +1,46 @@
+id: awsscs-q-0030
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A ticketing API receives a burst of repeated searches. A rate-based AWS WAF rule would count clients using
+  a forwarded address header, but the application accepts that header directly from the internet without overwriting
+  it.
+question: What should the security engineer do before relying on that header for rate aggregation?
+options:
+- id: a
+  text: Configure the application to trust the header only when the request uses HTTPS
+- id: b
+  text: Increase the threshold until forged values no longer appear in logs
+- id: c
+  text: Disable the rule and rely on CloudFront caching for every API response
+- id: d
+  text: Establish a trusted proxy path that sets or validates the client identity value
+answer:
+- d
+explanation:
+  correct: A client-supplied header is forgeable; rate aggregation should use identity established by a trusted
+    proxy path.
+  wrong:
+    a: HTTPS protects transport to the endpoint but does not prove that the header was inserted by a trusted proxy.
+    b: A higher threshold does not make an attacker-controlled identity trustworthy and can reduce useful protection.
+    c: Dynamic or personalized API responses may not be suitable for caching, and caching does not replace request
+      controls.
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - exceed a specified number of requests in a single minute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: gdp-q-0048
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pub/Sub consumer writes a message to BigQuery, then its acknowledgement is lost. The message is delivered
+  again.
+question: How should the consumer be designed?
+options:
+- id: a
+  text: Assume Pub/Sub never redelivers acknowledged messages.
+- id: b
+  text: Create a new topic for every message.
+- id: c
+  text: Acknowledge every message before writing it.
+- id: d
+  text: Make processing idempotent using a stable message identifier.
+answer:
+- d
+explanation:
+  correct: Pub/Sub can redeliver; idempotent handling prevents duplicate effects when the same message is processed
+    again.
+  wrong:
+    a: The documentation describes possible redelivery, including after an acknowledgement response.
+    b: One topic per message is not a practical delivery guarantee or deduplication strategy.
+    c: Acknowledging before the write can lose work if the write fails.
+sources:
+- url: https://docs.cloud.google.com/pubsub/docs/subscription-overview
+  title: Accommodating more-than-once delivery requires your subscriber to be idempotent
+  checked: '2026-12-13'
+  expect:
+  - Subscription overview | Pub/Sub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

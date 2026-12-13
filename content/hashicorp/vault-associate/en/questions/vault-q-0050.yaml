@@ -1,0 +1,46 @@
+id: vault-q-0050
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A continuously running service uses renewable tokens. Administrators want repeatable constraints
+  for each issuance.
+question: Which issuance approach fits?
+options:
+- id: a
+  text: Configure a token role with allowed policies and lifetime constraints.
+- id: b
+  text: Issue a fresh root token for every restart.
+- id: c
+  text: Use a lease ID as the authentication token.
+- id: d
+  text: Disable renewal and ignore expiry.
+answer:
+- a
+explanation:
+  correct: A token role centralizes constraints for repeated token creation, and a renewal-capable service
+    can handle its lifecycle.
+  wrong:
+    b: Root tokens carry broad authority and are not a reusable least privilege issuance profile.
+    c: A lease ID identifies a leased secret instance. It cannot authenticate as a Vault token.
+    d: Disabling renewal prevents a continuous service from extending a still-needed token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create | Vault CLI
+  checked: '2026-12-12'
+  expect:
+  - creates a new token
+  - -orphan
+  - -period
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

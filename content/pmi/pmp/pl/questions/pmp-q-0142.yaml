@@ -1,0 +1,24 @@
+id: pmp-q-0142
+exam: pmp
+lang: pl
+scenario: Dla pracy zwinnej zbierane są punkty historyjek, ale zintegrowany harmonogram
+  wymaga dat kalendarzowych dla wspólnego cyklu wydań.
+question: Który element umożliwiający opracowanie harmonogramu łączy te potrzeby?
+options:
+- id: a
+  text: Planować pracę zwinną wyłącznie za pomocą słupków faz
+- id: b
+  text: Pominąć szacunki zwinne podczas integracji
+- id: c
+  text: Przełożyć szacunki zespołu (kamienie milowe, zależności, punkty historyjek)
+    na skonsolidowany harmonogram z kamieniami milowymi wydań
+- id: d
+  text: Z góry przeliczać punkty na dni w stosunku 1:1
+explanation:
+  correct: Wskazanym elementem umożliwiającym działanie jest szacowanie zadań, w tym
+    punktów historyjek, a następnie ich konsolidacja w zintegrowanym harmonogramie.
+    Przeliczanie punktów na dni bez podstaw jest zmyślaniem danych.
+  wrong:
+    a: Słupki faz błędnie przedstawiają iteracyjny sposób dostarczania.
+    b: Pominięcie szacunków odłącza harmonogram wydań od pracy zespołu.
+    d: Przelicznik 1:1 zmyśla dane o wydajności zespołu.

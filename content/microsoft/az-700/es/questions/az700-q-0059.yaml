@@ -1,0 +1,32 @@
+id: az700-q-0059
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: es
+scenario: Una aplicación pública usa Front Door globalmente y un origen regional de
+  Application Gateway. El origen también tiene un agente de escucha público directo.
+question: ¿Qué cambio reduce mejor el riesgo de eludir WAF?
+options:
+- id: a
+  text: Use only the Front Door WAF and leave the origin public
+- id: b
+  text: Apply the required gateway WAF policy and restrict unintended direct origin
+    access
+- id: c
+  text: Turn both WAF policies to detection permanently
+- id: d
+  text: Add a NAT rule to the WAF policy
+explanation:
+  correct: Proteja el punto de cumplimiento de Application Gateway cuando sea necesario
+    y evite que los clientes eludan la ruta prevista accediendo directamente al origen.
+  wrong:
+    a: Un origen expuesto permite una ruta que quizá no pase por el punto de cumplimiento
+      WAF previsto.
+    c: Una directiva de gateway protege su propia ruta de tráfico; restringir las
+      rutas de elusión forma parte de la arquitectura.
+    d: El modo Detection no bloquea el tráfico coincidente y no constituye una mitigación
+      duradera de la elusión.

@@ -1,0 +1,20 @@
+id: lfcs-q-0102
+exam: lfcs
+lang: zh-hans
+scenario: 远程目录用户在一台 Linux 主机上可以解析，但在另一台主机上显示不同的数字 UID。
+question: 大规模部署之前，团队应调查什么？
+options:
+- id: a
+  text: 两台主机是否使用相同的 shell 提示符主题
+- id: b
+  text: 两台客户端使用的身份架构和 UID/GID 映射策略
+- id: c
+  text: 该用户是否安装了 SSH 密钥
+- id: d
+  text: 仅本地文件所有权的显示格式
+explanation:
+  correct: Linux 文件所有权使用数字 ID，因此身份映射不一致可能导致同一用户名在不同主机上拥有不同文件。
+  wrong:
+    a: 提示符外观不会影响账户身份或数字所有权。
+    c: SSH 密钥影响一种身份验证方法，无法纠正 UID 映射。
+    d: 这是身份映射问题，而不仅仅是显示格式问题。

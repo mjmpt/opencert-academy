@@ -1,0 +1,23 @@
+id: az700-q-0038
+exam: az-700
+lang: fr
+scenario: Application Gateway marque comme étant en mauvais état tous les serveurs d’un pool d’API. L’API écoute
+  sur HTTPS 8443, sélectionne son site par nom d’hôte et expose son état de préparation à `/ready`.
+question: Que doit vérifier en premier l’ingénieur dans la sonde personnalisée et la configuration backend ?
+options:
+- id: a
+  text: Sonder HTTPS 8443 sur `/ready` avec l’hôte attendu et le trafic autorisé depuis le sous-réseau de la passerelle
+- id: b
+  text: Sonder HTTP 80 sur `/` et supprimer le nom d’hôte de l’API
+- id: c
+  text: Sonder l’écouteur public sur le port 443 depuis le sous-réseau client
+- id: d
+  text: Désactiver les sondes et augmenter le délai d’expiration des requêtes de l’écouteur
+explanation:
+  correct: La sonde doit atteindre le port HTTPS et le chemin d’état de préparation réellement utilisés par le backend,
+    avec le comportement d’hôte requis par l’application.
+  wrong:
+    b: L’API n’écoute pas sur HTTP 80 et la sélection de son site dépend de l’hôte attendu.
+    c: La sonde évalue l’état du backend. Vérifier l’écouteur public ne teste pas le point de terminaison backend.
+    d: La désactivation des vérifications d’intégrité peut envoyer des requêtes à des instances indisponibles, et
+      le délai d’expiration de l’écouteur ne corrige pas une sonde mal configurée.

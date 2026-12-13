@@ -1,0 +1,44 @@
+id: gcd-q-0026
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release owner must explain whether production evidence is comparable across two services. One dashboard
+  shows deployment counts for a pipeline, and a second shows request latency for a route.
+question: Which statement correctly describes the Cloud Deploy deployment metrics?
+options:
+- id: a
+  text: They are measured per individual request and cover every target.
+- id: b
+  text: They establish whether each deployment met every application SLO.
+- id: c
+  text: They are measured per delivery pipeline and use a rolling 30-day period.
+- id: d
+  text: They measure only canary phases and exclude production targets.
+answer:
+- c
+explanation:
+  correct: Cloud Deploy deployment metrics are reported per delivery pipeline over a rolling 30-day period.
+  wrong:
+    a: Cloud Deploy deployment metrics are aggregated per delivery pipeline, not measured per request or across
+      every target.
+    b: Deployment metrics do not establish that each deployment met application SLOs.
+    d: The metrics are not limited to canary phases or excluded from production targets.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/metrics
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - All metrics are measured per delivery pipeline.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

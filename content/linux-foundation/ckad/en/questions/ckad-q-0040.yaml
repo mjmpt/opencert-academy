@@ -1,0 +1,46 @@
+id: ckad-q-0040
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.1
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A manifest references custom kind `InvoicePlan`, but the API server rejects it before schema
+  validation.
+question: 'Complete `kubectl ____` with the command that prints resource types exposed through API
+  discovery.'
+options:
+- id: a
+  text: api-resources
+- id: b
+  text: api-versions
+- id: c
+  text: api-objects
+- id: d
+  text: resources
+answer:
+- a
+explanation:
+  correct: '`api-resources` lists resource types available through the API server.'
+  wrong:
+    b: '`api-versions` lists served API group/version strings, not resource types.'
+    c: '`api-objects` is not a kubectl subcommand.'
+    d: '`resources` alone is not the API discovery subcommand.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources/
+  title: kubectl api-resources (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Print the supported API resources on the server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- api-resources

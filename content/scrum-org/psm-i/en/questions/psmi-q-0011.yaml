@@ -1,0 +1,42 @@
+id: psmi-q-0011
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A senior engineer dismisses a tester’s concern without examining the evidence.
+question: Which response best combines Respect and Courage?
+options:
+- id: a
+  text: Raise the concern and invite the team to inspect the evidence without attacking the engineer.
+- id: b
+  text: Escalate immediately and demand that the engineer be removed.
+- id: c
+  text: Let the decision stand to avoid conflict.
+- id: d
+  text: Change the implementation privately without telling the team.
+answer:
+- a
+explanation:
+  correct: Respectful challenge treats people as capable while courage supports addressing a difficult risk.
+  wrong:
+    b: The scenario calls for evidence-based discussion, not personal retaliation.
+    c: Avoiding discussion can conceal a product risk.
+    d: A hidden change reduces openness and shared understanding.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: awsscs-q-0053
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma carga de trabalho acessa um serviço gerenciado da AWS por meio de um endpoint de interface na VPC.
+  Um auditor pergunta se isso prova que o conteúdo da aplicação está criptografado entre a carga de trabalho e o
+  serviço.
+question: Qual é a resposta mais precisa?
+options:
+- id: a
+  text: Sim, as interfaces de rede do endpoint criptografam automaticamente todos os protocolos de aplicação.
+- id: b
+  text: Não, a conectividade privada controla o caminho; verifique separadamente a criptografia do protocolo do
+    serviço.
+- id: c
+  text: Sim, porque o roteamento privado torna desnecessária a autorização do serviço.
+- id: d
+  text: Não, porque os endpoints de interface sempre roteiam o tráfego pela internet pública.
+explanation:
+  correct: Os endpoints privados fornecem um caminho de acesso privado, mas o protocolo do cliente e a configuração
+    do serviço determinam a proteção criptográfica da conexão.
+  wrong:
+    a: A localização do endpoint não transforma automaticamente um protocolo de aplicação sem criptografia em TLS.
+    c: A acessibilidade pela rede e a autorização são controles distintos; as políticas de identidade e de recursos
+      continuam sendo aplicáveis.
+    d: Os endpoints de interface são um mecanismo de conectividade privada, portanto afirmar que eles sempre usam
+      roteamento pela internet pública inverte sua finalidade.

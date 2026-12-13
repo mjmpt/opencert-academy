@@ -1,0 +1,44 @@
+id: cnpa-q-0069
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team installs a CRD named DatabaseRequest. An application owner creates an instance, but no
+  controller or service watches that resource type.
+question: What should the team expect from the CRD alone?
+options:
+- id: a
+  text: The API server will provision the external database using the fields in spec.
+- id: b
+  text: The custom object can be stored and retrieved, but no database workflow runs without automation.
+- id: c
+  text: Kubernetes will create a Deployment automatically for every custom resource.
+- id: d
+  text: The CRD grants its creator cluster-admin access to the external provider.
+answer:
+- b
+explanation:
+  correct: A CRD defines and serves a custom resource type. A controller or other process must consume its instances
+    to perform work.
+  wrong:
+    a: The API server stores the object but does not infer a provider-specific provisioning workflow.
+    c: A CRD does not create Deployments or controller implementations automatically.
+    d: A CRD does not grant Kubernetes or external provider permissions to its creator.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources
+  checked: '2026-12-13'
+  expect:
+  - On their own, custom resources let you store and retrieve structured data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

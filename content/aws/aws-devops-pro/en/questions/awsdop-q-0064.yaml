@@ -1,0 +1,45 @@
+id: awsdop-q-0064
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A central operations account needs to process selected log events from application groups in several workload
+  accounts with a downstream Lambda function.
+question: Which mechanism should be configured?
+options:
+- id: a
+  text: A metric alarm with an SNS action
+- id: b
+  text: A CloudWatch dashboard with cross-account widgets
+- id: c
+  text: A CloudWatch Logs subscription filter with destination permissions
+- id: d
+  text: A metric stream using an OpenTelemetry output format
+answer:
+- c
+explanation:
+  correct: A Logs subscription filter forwards matching log events to supported destinations including Lambda, subject
+    to destination permissions. An alarm sends notifications or actions based on a metric, a dashboard visualizes
+    data, and a metric stream exports metrics rather than log events.
+  wrong:
+    a: A metric alarm can invoke an action based on a metric state, but it does not forward matching log records.
+    b: A dashboard visualizes telemetry. It does not route log events to Lambda.
+    d: A metric stream exports metric data, not the original selected log events.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/WhatIsCloudWatchLogs.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - log groups and their log streams
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

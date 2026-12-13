@@ -1,0 +1,43 @@
+id: awsdop-q-0059
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization has successful AWS Backup jobs but has never tested whether restored resources can start.
+question: Which procedure gives recurring evidence that restores are viable and how long they take?
+options:
+- id: a
+  text: Increase backup frequency and infer restore duration from job completion
+- id: b
+  text: Run a Route 53 health check against the backup vault
+- id: c
+  text: Copy the backup plan to the recovery Region without restoring resources
+- id: d
+  text: Create an AWS Backup restore testing plan for selected resources and recovery points
+answer:
+- d
+explanation:
+  correct: An AWS Backup restore testing plan periodically restores selected resources from recovery points and
+    records test results, including restore duration.
+  wrong:
+    a: More frequent backups do not establish that restored resources can start or reveal restore duration.
+    b: A Route 53 health check cannot restore resources or verify recovery point viability.
+    c: Copying a plan to another Region does not test whether any resource can be restored and started.
+sources:
+- url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-testing.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - automated and periodic evaluation of restore viability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

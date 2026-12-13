@@ -1,0 +1,22 @@
+id: ckad-q-0030
+exam: ckad
+lang: ja
+scenario: Go サービスは TCP 接続を受け付けていますが、リクエストハンドラーはデッドロックしています。ハンドラーの障害が継続した場合に Kubernetes がコンテナを再起動することが要件です。
+question: 最も適した probe はどれですか？
+options:
+- id: a
+  text: 待ち受けポートに対する TCP liveness probe。
+- id: b
+  text: ハンドラーの進行状況を検出する、応答時間に上限を設けたエンドポイントへの HTTP liveness probe。
+- id: c
+  text: Pod IP の存在だけを確認する readiness probe。
+- id: d
+  text: 失敗しきい値を高く設定した startup probe。
+answer:
+- b
+explanation:
+  correct: ヘルスエンドポイントでは、対象となるアプリケーションの処理進行を確認する必要があります。liveness は設定されたしきい値を超えて失敗した場合に再起動を開始します。
+  wrong:
+    a: ハンドラーがデッドロックしていても待ち受けは開いたままの場合があるため、TCP では示された障害を検出できません。
+    d: startup probe は初期化を保護するもので、継続的な liveness チェックの代わりにはなりません。
+    c: Pod IP の存在はアプリケーションの健全性を確認するものではありません。また readiness はトラフィックを受け付ける対象かどうかだけに影響します。

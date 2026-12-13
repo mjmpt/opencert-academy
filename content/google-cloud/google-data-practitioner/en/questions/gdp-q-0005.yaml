@@ -1,0 +1,45 @@
+id: gdp-q-0005
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cleaning query converts a missing measurement to zero. The report then treats the record as a measured
+  zero.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: Preserve missingness or use an explicitly agreed representation
+- id: b
+  text: Keep zero because numeric columns cannot represent missing values
+- id: c
+  text: Delete all rows with any missing field before loading
+- id: d
+  text: Replace every missing value with the column average
+answer:
+- a
+explanation:
+  correct: Missing and zero have different meanings. Preserve that distinction unless the data owner defines a justified
+    replacement.
+  wrong:
+    b: Zero is a real measurement and would misstate the observation.
+    c: Removing every row with any missing field may discard valid records and hide the issue.
+    d: An average is an imputed value that invents a measurement without an agreed policy.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/data-prep-introduction
+  title: BigQuery data preparation overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Cleans and transforms data using a SQL expression
+  - Removes duplicate rows from the data based on selected keys and ordering
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

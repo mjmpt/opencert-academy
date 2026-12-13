@@ -1,0 +1,44 @@
+id: lfcs-q-0029
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production database host is several minutes behind its approved time source. The team is investigating
+  before deciding whether a clock jump is safe.
+question: Which chrony action immediately jumps the clock to apply the remaining correction?
+options:
+- id: a
+  text: Run chronyc makestep after confirming the operational impact is acceptable.
+- id: b
+  text: Run timedatectl timesync-status to inspect synchronization state.
+- id: c
+  text: Run chronyc tracking to print the current offset.
+- id: d
+  text: Change the timezone to the source server's timezone.
+answer:
+- a
+explanation:
+  correct: chronyc makestep cancels the remaining slew and makes the equivalent correction immediately, so impact
+    review is necessary.
+  wrong:
+    b: The command reports systemd-timesyncd status and does not step a chrony-managed clock.
+    c: Tracking reports local clock status but does not itself apply a correction.
+    d: A timezone affects displayed local time, not the underlying offset from the reference.
+sources:
+- url: https://chrony-project.org/doc/4.6/chronyc.html
+  title: chronyc command reference
+  checked: 2026-12-13
+  expect:
+  - The makestep command can be used in this situation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

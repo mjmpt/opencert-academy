@@ -1,0 +1,46 @@
+id: dbde-q-0028
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail team finds that malformed quantity strings become null during casting. The Silver contract requires
+  a positive integer quantity and traceable rejected records.
+question: What should the transformation do before publishing?
+options:
+- id: a
+  text: Replace every null quantity with zero so downstream sums remain numeric.
+- id: b
+  text: Filter malformed rows silently and publish only the remaining records.
+- id: c
+  text: Keep quantity as an unvalidated string and rely on dashboard coercion.
+- id: d
+  text: Measure invalid casts, separate rejected rows, and publish valid rows under the documented rule.
+answer:
+- d
+explanation:
+  correct: Measure invalid casts and route rejected rows separately so the valid Silver output follows the positive-integer
+    contract while preserving traceability.
+  wrong:
+    a: Replacing malformed or missing quantities with zero fabricates valid-looking business data and hides the
+      cast failure.
+    b: Silent filtering loses the rejected records and their audit trail, contrary to the traceability requirement.
+    c: Keeping the field as text postpones validation and leaves downstream consumers without the required integer
+      contract.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

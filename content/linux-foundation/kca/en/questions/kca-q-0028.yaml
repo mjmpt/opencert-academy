@@ -1,0 +1,44 @@
+id: kca-q-0028
+exam: kca
+objective_ids:
+- kca-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team plans to upgrade Kyverno through Helm. The target release notes describe changed CRDs
+  and a policy API migration. The team proposes changing only the admission controller image tag.
+question: What should the administrator do before proceeding?
+options:
+- id: a
+  text: Remove the webhook configuration and upgrade the image without reviewing policy APIs.
+- id: b
+  text: Change the image tag and rely on the API server to update the CRDs automatically.
+- id: c
+  text: Review the release-specific upgrade instructions and supporting resource changes.
+- id: d
+  text: Upgrade the CLI first because its version controls the cluster controllers.
+answer:
+- c
+explanation:
+  correct: Kyverno upgrades can involve supporting resources such as CRDs, so image replacement alone is insufficient.
+    Review version-specific migration guidance.
+  wrong:
+    a: Removing webhooks can interrupt admission and does not resolve API migration requirements.
+    b: Changing an image tag does not update every supporting resource required by a Kyverno release.
+    d: The CLI is distinct from the Kyverno components running in the cluster.
+sources:
+- url: https://kyverno.io/docs/installation/upgrading/
+  title: Upgrading Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - an upgrade cannot be done by bumping the tag of any image
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

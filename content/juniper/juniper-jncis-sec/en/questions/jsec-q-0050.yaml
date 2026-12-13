@@ -1,0 +1,44 @@
+id: jsec-q-0050
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An SRX has received a profiling feed, but the operator cannot see its entries with the dynamic-address
+  display command. The feed has not yet been referenced in a security policy.
+question: Which action should the operator take to make the entries visible in that display?
+options:
+- id: a
+  text: Reference the feed as a source or destination address in a security policy
+- id: b
+  text: Reboot the SRX so it reconstructs the feed locally
+- id: c
+  text: Change every feed entry from IP to USER_ID
+- id: d
+  text: Delete the feed and create a second feed with the same name
+answer:
+- a
+explanation:
+  correct: Juniper notes that dynamic-address entries are displayed when the referenced feed is used as a source
+    or destination address in policy.
+  wrong:
+    b: Rebooting is not the documented requirement for entries to appear in the dynamic-address display.
+    c: Changing type does not establish the needed security policy reference.
+    d: Recreating the feed does not address the missing policy use.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/task/atp-cloud-adaptive-threat-profiling-configure.html
+  title: Configure and Deploy Adaptive Threat Profiling
+  checked: '2026-12-13'
+  expect:
+  - Dynamic-address entries will only be displayed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

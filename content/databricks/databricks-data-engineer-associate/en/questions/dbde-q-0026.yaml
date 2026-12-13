@@ -1,0 +1,45 @@
+id: dbde-q-0026
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An Auto Loader pipeline detects a new JSON field and updates its persisted schema. The next write fails
+  because the target Delta table rejects the added column.
+question: What should the engineer do?
+options:
+- id: a
+  text: Disable schema tracking so the pipeline cannot see the new field.
+- id: b
+  text: Assume Auto Loader automatically changes every downstream table schema.
+- id: c
+  text: Configure schema evolution for the target table or update that target schema explicitly.
+- id: d
+  text: Convert the target table to an ungoverned file directory.
+answer:
+- c
+explanation:
+  correct: Auto Loader’s schema and the Delta target schema are separate. The target must also evolve, or be updated
+    through DDL, before the write can accept the added column.
+  wrong:
+    a: Disabling tracking hides the change rather than resolving the mismatch at the target.
+    b: The schema evolution components operate independently, so Auto Loader does not automatically guarantee target-table
+      evolution.
+    d: Changing the storage destination does not address the schema contract and weakens the governed table design.
+sources:
+- url: https://docs.databricks.com/aws/en/data-engineering/schema-evolution
+  title: Model semi-structured data (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - the Delta table must also evolve its schema
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

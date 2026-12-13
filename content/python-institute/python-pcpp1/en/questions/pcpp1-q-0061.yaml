@@ -1,0 +1,46 @@
+id: pcpp1-q-0061
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A monitoring agent receives the text `{"node":"edge-7","ready":true}` from an inventory endpoint. The
+  next step needs a Python dictionary so it can check the `ready` value.
+
+  '
+question: Which operation converts the JSON text into Python values?
+options:
+- id: a
+  text: Call `json.dumps` with the response text.
+- id: b
+  text: Call `json.loads` with the response text.
+- id: c
+  text: Call `ET.fromstring` with the response text.
+- id: d
+  text: Call `json.dump` with the response text.
+answer:
+- b
+explanation:
+  correct: '`json.loads` decodes a JSON string and returns the corresponding Python values, here a dictionary containing
+    a string and a Boolean.'
+  wrong:
+    a: '`json.dumps` serializes a Python value to JSON text. It does not parse the received JSON text.'
+    c: '`ET.fromstring` parses XML text into an Element, and this payload is JSON.'
+    d: '`json.dump` writes a Python value as JSON to a file-like object. For a string already in memory, use `loads`.'
+sources:
+- url: https://docs.python.org/3/library/json.html
+  title: json, JSON encoder and decoder
+  checked: '2026-12-13'
+  expect:
+  - Decoding JSON
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

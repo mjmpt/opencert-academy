@@ -1,0 +1,23 @@
+id: az700-q-0044
+exam: az-700
+lang: es
+scenario: Una empresa está cambiando `/old-login` por `/signin`. La dirección del navegador debe actualizarse para
+  que los marcadores y los enlaces copiados usen la ruta de reemplazo.
+question: ¿Qué comportamiento de Front Door cumple el requisito?
+options:
+- id: a
+  text: Una reescritura de URL de `/old-login` a `/signin`
+- id: b
+  text: Una regla de caché que almacena la respuesta de `/signin` bajo la ruta anterior
+- id: c
+  text: Una ruta de origen que asigna todas las solicitudes a `/signin`
+- id: d
+  text: Una redirección de `/old-login` a la URL HTTPS `/signin`
+explanation:
+  correct: Front Door usa una redirección para indicar al cliente que solicite la nueva URL HTTPS `/signin`. Una
+    reescritura solo cambia la solicitud que se envía al origen y mantiene la URL visible para el cliente.
+  wrong:
+    a: Una reescritura cambia la solicitud que se envía al origen y mantiene sin cambios la URL que ve el cliente.
+    b: El almacenamiento en caché cambia la reutilización de las respuestas y no migra la URL visible para el cliente.
+    c: Una ruta de origen cambia el comportamiento del reenvío al backend y no indica al navegador que actualice
+      la dirección.

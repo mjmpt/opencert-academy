@@ -1,0 +1,20 @@
+id: ica-q-0005
+exam: istio-ica
+lang: ja
+scenario: リリースマネージャーは、アプリケーションチームがテストを始める前に、Istio コントロールプレーンの Helm リリースが完了したことをオペレーターに確認するよう求めています。
+question: 指定した名前空間にある、名前で指定したコントロールプレーンリリースの状態を報告する Helm コマンドはどれですか？
+options:
+- id: a
+  text: helm repo update istio-system
+- id: b
+  text: helm show values istio/istiod
+- id: c
+  text: helm get values istiod -n istio-system
+- id: d
+  text: helm status istiod -n istio-system
+explanation:
+  correct: status コマンドは、指定した名前空間にある名前付き Helm リリースの状態と関連情報を報告します。
+  wrong:
+    a: リポジトリの更新はチャートのメタデータを更新するものであり、インストール済みリリースの状態は報告しません。
+    b: show values はチャートのデフォルト値を表示するもので、インストール前に役立ちます。デプロイ済みリリースの確認には使いません。
+    c: get values はリリースに関連付けられた値を報告するものであり、求められているリリース状態の直接的な確認ではありません。

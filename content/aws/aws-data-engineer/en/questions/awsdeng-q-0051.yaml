@@ -1,0 +1,47 @@
+id: awsdeng-q-0051
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduled AWS Glue job reports SUCCEEDED, but the expected daily output partition is missing. Its input
+  byte count is far below normal.
+question: What should the on-call engineer inspect first?
+options:
+- id: a
+  text: The target bucket lifecycle policy for old partitions
+- id: b
+  text: The upstream arrival and source-prefix selection for this run
+- id: c
+  text: The Glue worker type used by the previous successful run
+- id: d
+  text: The downstream dashboard refresh schedule
+answer:
+- b
+explanation:
+  correct: A successful run can process an empty or incomplete input. Compare source arrivals and the prefix selected
+    for the specific run before changing compute or downstream refresh.
+  wrong:
+    a: This choice focuses on The target bucket lifecycle policy for old partitions, which does not resolve the
+      operational evidence or requirement in the scenario.
+    c: This choice focuses on The Glue worker type used by the previous successful run, which does not resolve the
+      operational evidence or requirement in the scenario.
+    d: This choice focuses on The downstream dashboard refresh schedule, which does not resolve the operational
+      evidence or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-profile-glue-job-cloudwatch-metrics.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - collect metrics about AWS Glue jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

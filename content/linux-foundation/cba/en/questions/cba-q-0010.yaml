@@ -1,0 +1,43 @@
+id: cba-q-0010
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared Backstage library changes an exported TypeScript type. CI must detect errors in consumers across
+  the workspace, including errors beyond cached local results.
+question: Which documented validation choice best fits this requirement?
+options:
+- id: a
+  text: Run an incremental type check only in the changed library.
+- id: b
+  text: Run the full TypeScript check configured with incremental mode disabled.
+- id: c
+  text: Run the frontend bundle and treat it as a complete type check.
+- id: d
+  text: Run lint in the changed package and omit TypeScript validation.
+answer:
+- b
+explanation:
+  correct: Backstage's CI guidance uses yarn tsc:full with --incremental false for a complete project type check.
+  wrong:
+    a: A package-local incremental run may not cover downstream consumers and cached results.
+    c: A bundle is a separate build step and is not documented as a substitute for the full TypeScript check.
+    d: Lint analyzes source quality but does not establish that TypeScript types are valid across the project.
+sources:
+- url: https://backstage.io/docs/getting-started/ci/
+  title: Setting up CI for Backstage
+  checked: '2026-12-13'
+  expect:
+  - Runs the TypeScript compiler with --skipLibCheck false and --incremental false
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

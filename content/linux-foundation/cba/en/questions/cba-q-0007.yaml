@@ -1,0 +1,45 @@
+id: cba-q-0007
+exam: cba
+objective_ids:
+- cba-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team plans a Backstage framework update after one plugin begins failing in CI. The app, backend, and
+  custom plugins have related package dependencies.
+question: Which update approach best reduces package mismatch risk?
+options:
+- id: a
+  text: Upgrade only the failing plugin and ignore the versions used by the rest of the app.
+- id: b
+  text: Copy a fresh app template over the existing project and commit the result.
+- id: c
+  text: Remove the lockfile so each workspace resolves whatever version is newest.
+- id: d
+  text: Upgrade the related Backstage packages together using the project's documented update workflow.
+answer:
+- d
+explanation:
+  correct: Backstage documents bumping its packages together to maintain dependencies between them. The team should
+    use its existing update policy and validate the resulting tree.
+  wrong:
+    a: A single-package upgrade can leave incompatible versions among related packages.
+    b: Fresh template output does not automatically preserve customizations and is not the package upgrade process.
+    c: Removing the lockfile discards the project's recorded dependency resolution and makes results less controlled.
+sources:
+- url: https://backstage.io/docs/getting-started/keeping-backstage-updated/
+  title: Keeping Backstage Updated (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The reason for bumping all @backstage packages at once is to maintain the dependencies that they have between
+    each other
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

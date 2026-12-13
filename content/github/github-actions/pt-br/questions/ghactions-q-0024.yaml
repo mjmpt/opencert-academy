@@ -1,0 +1,27 @@
+id: ghactions-q-0024
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho processa pull requests externos e também tem um token de implantação para uma versão
+  protegida. A equipe de segurança quer cobertura de testes sem expor esse token a entradas controladas por contribuidores.
+question: Qual projeto separa melhor o caminho de testes não confiável da implantação privilegiada?
+options:
+- id: a
+  text: Conceda o token ao job de teste, mas confie na ocultação dos logs para protegê-lo
+- id: b
+  text: Execute o código do pull request com pull_request_target e conceda permissões de gravação para simplificar
+    a implantação
+- id: c
+  text: Armazene o token em uma saída do job para que apenas etapas posteriores possam acessá-lo
+- id: d
+  text: Execute a validação do pull request com privilégio mínimo e sem segredo de implantação; depois, condicione
+    uma implantação privilegiada separada a condições protegidas
+explanation:
+  correct: A validação de código não confiável não deve receber credenciais de implantação. Um job privilegiado
+    separado pode usar condições protegidas e acesso estritamente limitado após a aprovação das verificações.
+  wrong:
+    a: A ocultação afeta a exibição dos logs e não impede que código malicioso do fluxo de trabalho use ou transmita
+      o token.
+    b: pull_request_target é executado em um contexto base privilegiado e requer isolamento cuidadoso em relação
+      ao código não confiável; permissões amplas de gravação aumentam o impacto.
+    c: Saídas de jobs não são um local para armazenar segredos e podem propagar valores sensíveis além da etapa
+      pretendida.

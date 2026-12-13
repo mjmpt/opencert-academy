@@ -1,0 +1,45 @@
+id: ckad-q-0017
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: New Pods fail readiness after a Deployment image update. The previous ReplicaSet is scaled down but still
+  recorded.
+question: What is the appropriate recovery action if the prior template is known good?
+options:
+- id: a
+  text: Delete the Deployment and recreate it with the same failing image.
+- id: b
+  text: Delete the failed Pods so the new ReplicaSet starts fresh copies.
+- id: c
+  text: Inspect rollout history, undo to the prior revision, then verify status and image.
+- id: d
+  text: Patch the Service selector to point at the old ReplicaSet name.
+answer:
+- c
+explanation:
+  correct: Rollout undo returns the Deployment toward a prior template revision. Verify the resulting rollout and
+    image.
+  wrong:
+    a: Recreating with the same image repeats the failure and discards controller continuity.
+    b: The ReplicaSet recreates Pods from the same failing template.
+    d: Services select Pod labels, not ReplicaSet names as a revision rollback mechanism.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghactions-q-0089
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe precisa de uma versão exata do Node.js para um job de teste, enquanto a imagem padrão do Ubuntu
+  hospedado já contém várias versões do Node.
+question: Qual abordagem torna mais diretamente explícito no workflow o runtime necessário?
+options:
+- id: a
+  text: Presuma que a versão mais recente do Node pré-instalado continuará selecionada em cada atualização da imagem.
+- id: b
+  text: Altere a permissão do token do workflow para solicitar a versão de runtime desejada.
+- id: c
+  text: Copie todo o inventário de software da imagem do executor para uma variável do repositório.
+- id: d
+  text: Use uma ação de configuração definida com a versão necessária do Node e exiba-a no log do job.
+explanation:
+  correct: Uma ação de configuração pode selecionar uma versão da ferramenta e deixar essa escolha visível na configuração
+    do workflow e nos logs.
+  wrong:
+    a: O software pré-instalado é atualizado, e depender de um padrão implícito deixa pouco clara a seleção do runtime.
+    b: As permissões do token controlam o acesso à API do GitHub. Elas não instalam nem selecionam o Node.js.
+    c: Uma variável que contém um inventário não configura a VM nem seleciona o runtime usado pelo job.

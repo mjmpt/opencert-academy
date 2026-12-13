@@ -1,0 +1,20 @@
+id: awsdop-q-0058
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某 RDS 团队需要验证数据库恢复点，同时不覆盖生产 DB 实例。
+question: 团队执行时间点恢复以验证所选数据点时，会发生什么？
+options:
+- id: a
+  text: RDS 将所选时间点直接恢复到原始实例上
+- id: b
+  text: RDS 更改自动备份保留期
+- id: c
+  text: RDS 仅将事务日志导出到 S3 存储桶
+- id: d
+  text: RDS 创建新的 DB 实例，并保留原始实例不变
+explanation:
+  correct: RDS 会根据所选恢复点创建新的 DB 实例，并保留原始实例不变以供验证。
+  wrong:
+    a: 时间点恢复会恢复到新的 DB 实例，而不是覆盖源实例。
+    b: 更改备份保留期会影响未来备份的保留时间，不会恢复到所选时间点。
+    c: 时间点恢复会恢复数据库实例，不会仅将事务日志导出到 S3。

@@ -1,0 +1,26 @@
+id: ghactions-q-0087
+exam: github-actions
+lang: es
+scenario: Una organización registra un ejecutor sin especificar un grupo. Un flujo de trabajo de un repositorio
+  recién agregado espera a un ejecutor, y el ejecutor está visible en el grupo predeterminado de la organización.
+question: ¿Qué investigación permite comprobar mejor si la política del grupo explica la cola?
+options:
+- id: a
+  text: Agregue una entrada `workflow_dispatch` que contenga el sistema operativo del ejecutor.
+- id: b
+  text: Elimine el grupo de ejecutores y registre el mismo ejecutor con un nombre nuevo.
+- id: c
+  text: Compare las etiquetas solicitadas por el trabajo y la política de acceso al repositorio con las etiquetas
+    y el grupo del ejecutor.
+- id: d
+  text: 'Cambie el permiso del token del flujo de trabajo a `contents: write`.'
+explanation:
+  correct: El grupo restringe el acceso a los repositorios y las etiquetas determinan la coincidencia con el ejecutor.
+    Comprobar ambos permite distinguir una denegación por política de una discrepancia en la selección del destino.
+  wrong:
+    a: Una entrada manual cambia los parámetros del flujo de trabajo. No modifica el registro, las etiquetas ni
+      el acceso al grupo del ejecutor.
+    b: Para eliminar un grupo que tiene ejecutores registrados, primero es necesario trasladarlos o quitarlos, y
+      un nombre nuevo por sí solo no permite diagnosticar la discrepancia en el acceso al repositorio o en las etiquetas.
+    d: Los permisos del token rigen el acceso a la API para las operaciones del flujo de trabajo, no la elegibilidad
+      para programar un trabajo en un ejecutor.

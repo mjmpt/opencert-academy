@@ -1,0 +1,21 @@
+id: ica-q-0022
+exam: istio-ica
+lang: ja
+scenario: クライアントは会社の ingress ロードバランサーに到達しますが、api.example.test 宛てのリクエストに一致するルートがありません。Gateway は shop.example.test
+  を受け付けますが、VirtualService と証明書は api.example.test 用に設定されています。
+question: ホスト名の不一致に直接対処する修正はどれですか？
+options:
+- id: a
+  text: Gateway のホストを api.example.test に合わせ、ルートのホストと証明書名にも同じ名前を設定する。
+- id: b
+  text: 同じポートで HTTPS リスナーを TCP リスナーに置き換える。
+- id: c
+  text: アプリケーションの Namespace に api.example.test 用の ServiceEntry を追加する。
+- id: d
+  text: VirtualService の宛先を Service 名から Pod IP に変更する。
+explanation:
+  correct: リスナーがリクエストのホストを受け付け、そのホストがルートと一致する必要があります。TLS 検証が成功するよう、証明書も同じクライアントホスト名を対象としている必要があります。
+  wrong:
+    b: TCP リスナーにすると、意図した HTTP ホストルーティングの動作が失われ、エッジに設定されたホスト名の不一致も修正されません。
+    c: ServiceEntry は外部の宛先を登録するものです。この API は内部の Kubernetes Service であり、報告された問題はエッジのホスト不一致です。
+    d: Pod IP にするとバックエンドの選択方法が変わり、安定した Service ディスカバリーを迂回します。リスナーがリクエストされたホストを受け付けるようにはなりません。

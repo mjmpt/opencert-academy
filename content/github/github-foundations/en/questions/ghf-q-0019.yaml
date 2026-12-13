@@ -1,0 +1,46 @@
+id: ghf-q-0019
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer is away from a workstation and needs to clear a mention, read a pull request, and leave a review
+  comment from an approved phone.
+question: Which client best fits this task?
+options:
+- id: a
+  text: GitHub Desktop, which is the only supported mobile client
+- id: b
+  text: GitHub Mobile, which supports notifications and pull request collaboration
+- id: c
+  text: A template repository, which synchronizes review comments to the phone
+- id: d
+  text: A local Git branch, which delivers push notifications
+answer:
+- b
+explanation:
+  correct: GitHub Mobile is designed for triage and collaboration on Android and iOS, including reading and reviewing
+    pull requests. Desktop is for Windows and macOS local repository work. A template defines starter content, and
+    a branch is a Git line of work rather than a notification client.
+  wrong:
+    a: GitHub Desktop is available for Windows and macOS and is intended for local repository work, not as a mobile
+      client.
+    c: A template supplies starter files for a new repository; it does not carry review comments or notifications.
+    d: A branch is a parallel line of repository work and does not deliver push notifications.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-mobile
+  title: Github Mobile
+  checked: '2026-12-13'
+  expect:
+  - Triage, collaborate, and manage your work on GitHub from your mobile device
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

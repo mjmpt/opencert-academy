@@ -1,0 +1,44 @@
+id: otca-q-0022
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service dashboard needs to distinguish telemetry emitted by the scheduling service from telemetry emitted
+  by its database instrumentation package.
+question: Where should the team place these two identities?
+options:
+- id: a
+  text: Put both identities in the instrumentation scope so each record has a single label.
+- id: b
+  text: Put both identities in the trace span name and omit provider metadata.
+- id: c
+  text: Put the package identity on the resource and the service identity in the exporter name.
+- id: d
+  text: Put the service identity on the resource and the package identity in the instrumentation scope.
+answer:
+- d
+explanation:
+  correct: Resource metadata describes the producing entity, while instrumentation scope identifies the code that
+    emitted telemetry.
+  wrong:
+    a: The scope identifies instrumentation code, not the service or process identity.
+    b: Span names describe operations and cannot replace resource and scope metadata.
+    c: The exporter destination is not the appropriate place to identify the service.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/api/
+  title: Tracing API (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - instrumentation scope
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

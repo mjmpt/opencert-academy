@@ -1,0 +1,30 @@
+id: az700-q-0048
+exam: az-700
+lang: fr
+scenario: Un hôte de compilation local est connecté à Azure via ExpressRoute. Son nom d’hôte de stockage est toujours
+  résolu publiquement, tandis qu’une machine virtuelle dans le réseau virtuel du point de terminaison obtient une
+  adresse privée.
+question: Que doit configurer l’équipe DNS pour les clients hybrides ?
+options:
+- id: a
+  text: Un deuxième point de terminaison privé dans le réseau local
+- id: b
+  text: Un redirecteur conditionnel pour le suffixe DNS Private Link du service vers un résolveur Azure capable
+    d’interroger la zone privée liée
+- id: c
+  text: Un enregistrement A DNS public associant le nom d’hôte du stockage à l’adresse IP privée du point de terminaison
+- id: d
+  text: Un redirecteur conditionnel pour la zone DNS publique du service de stockage `blob.core.windows.net`, vers
+    un point de terminaison entrant Azure Private Resolver capable de résoudre la zone DNS privée liée
+explanation:
+  correct: Pour les points de terminaison blob d’Azure Storage, Microsoft recommande de transférer conditionnellement
+    la zone DNS publique du service `blob.core.windows.net` vers Azure Private Resolver. Le résolveur peut interroger
+    Azure DNS et la zone DNS privée liée, afin que les clients hybrides résolvent le nom d’hôte de stockage en adresse
+    du point de terminaison privé. ExpressRoute fournit le transport réseau.
+  wrong:
+    a: Les points de terminaison privés sont déployés dans des réseaux virtuels Azure, et non directement dans un
+      réseau local.
+    b: Une route ne modifie pas la résolution DNS. En outre, une stratégie peut bloquer le point de terminaison
+      public.
+    c: Publier une adresse IP de point de terminaison privé dans le DNS public expose l’adressage privé et ne correspond
+      pas à la conception de zone privée prise en charge.

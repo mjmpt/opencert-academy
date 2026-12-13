@@ -1,0 +1,20 @@
+id: lpiweb-q-0025
+exam: lpi-web
+lang: ja
+scenario: 診療所の予約フォームでは連絡先メールアドレスを1つ入力します。キーボードを使うユーザーが入力前にフィールドを識別できる必要があります。
+question: メール入力コントロールに、継続して利用できるアクセシブルな名前を付ける最適なマークアップはどれですか？
+options:
+- id: a
+  text: for と id を一致させて、表示される label 要素を input に関連付ける。
+- id: b
+  text: Email という語を含む placeholder 属性を追加する。
+- id: c
+  text: フォームの title 属性に Email という語を入れる。
+- id: d
+  text: 送信ボタンに aria-label を追加する。
+explanation:
+  correct: label の for と input の id を一致させると、表示テキストがコントロールに関連付けられ、入力後もその目的を確認できます。
+  wrong:
+    b: placeholder テキストは入力中に消えることがあるヒントであり、継続して表示されるラベルの代わりにはなりません。
+    c: フォームの title は、この入力に特定の名前を関連付けません。
+    d: ボタンのアクセシブルな名前は、メールフィールドのラベルにはなりません。

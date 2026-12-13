@@ -1,0 +1,45 @@
+id: cca-q-0030
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team applies an HTTPRoute successfully, but clients still receive no response. The route status shows
+  Accepted as true and ResolvedRefs as false with a message that its backend Service was not found.
+question: Which next action addresses the reported condition?
+options:
+- id: a
+  text: Change the Gateway listener port to a different value.
+- id: b
+  text: Replace the HTTPRoute with a CiliumNetworkPolicy.
+- id: c
+  text: Confirm the backend Service name and namespace reference used by the route.
+- id: d
+  text: Remove the GatewayClass so the route can choose a controller automatically.
+answer:
+- c
+explanation:
+  correct: ResolvedRefs concerns referenced objects. A missing backend Service should be corrected by validating
+    the name, namespace, and permitted reference.
+  wrong:
+    a: A listener port does not resolve a missing backend reference.
+    b: Network policy controls traffic permissions and does not define HTTP routing to a Service.
+    d: The route needs a valid parent Gateway controlled by an implementation; removing its class does not resolve
+      the backend reference.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  title: Gateway API Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Gateway API Support
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

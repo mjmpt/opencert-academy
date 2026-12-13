@@ -1,0 +1,43 @@
+id: kcn-q-0010
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer is about to inspect a production Service, but the current kubectl context is unfamiliar. What
+  is the safest first command?
+question: Which read-only command confirms the active kubectl context before inspection?
+options:
+- id: a
+  text: kubectl config current-context
+- id: b
+  text: kubectl delete namespace production
+- id: c
+  text: kubectl apply -f service.yaml
+- id: d
+  text: kubectl rollout restart deployment/api -n production
+answer:
+- a
+explanation:
+  correct: The current-context command is read-only and reveals the selected context before cluster operations.
+  wrong:
+    b: Deleting a namespace is destructive and unsuitable as a targeting check.
+    c: Applying a manifest mutates cluster state before confirming the target.
+    d: Restarting a Deployment changes workload state and should not be used to test context.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - current-context
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

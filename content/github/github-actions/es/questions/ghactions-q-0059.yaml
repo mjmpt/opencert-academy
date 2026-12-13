@@ -1,0 +1,24 @@
+id: ghactions-q-0059
+exam: github-actions
+lang: es
+scenario: Una acción personalizada llama a las API de GitHub y debe ejecutarse en ejecutores hospedados de Ubuntu, Windows
+  y macOS. El código se puede empaquetar como JavaScript y no necesita un binario externo del sistema.
+question: ¿Qué implementación cumple el requisito de portabilidad?
+options:
+- id: a
+  text: Una acción Docker basada en una imagen de contenedor de Linux
+- id: b
+  text: Una acción compuesta que instala una imagen del sistema operativo
+- id: c
+  text: Una acción JavaScript empaquetada para ejecutarse directamente en cada ejecutor
+- id: d
+  text: Una acción de script de shell que presupone que Bash está disponible en todos los ejecutores
+explanation:
+  correct: GitHub documenta que las acciones JavaScript se ejecutan directamente en el ejecutor y que JavaScript puro es compatible
+    con los ejecutores hospedados de Ubuntu, Windows y macOS.
+  wrong:
+    a: Las acciones de contenedor Docker se ejecutan solo en ejecutores de Linux, por lo que no pueden cumplir el requisito
+      de las tres plataformas.
+    b: Las acciones compuestas combinan pasos, pero no instalan ni empaquetan una imagen independiente del sistema operativo.
+    d: El requisito especifica el empaquetado con JavaScript y una amplia compatibilidad con los ejecutores; presuponer Bash
+      puede causar fallos en configuraciones de Windows.

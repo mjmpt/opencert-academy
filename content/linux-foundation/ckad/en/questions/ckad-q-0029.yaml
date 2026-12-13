@@ -1,0 +1,44 @@
+id: ckad-q-0029
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A report worker can continue running during a temporary object-store outage, but it must not receive new
+  jobs until connectivity returns.
+question: Which probe should reflect that condition?
+options:
+- id: a
+  text: A TCP probe against the Kubernetes API server.
+- id: b
+  text: A liveness probe that restarts the worker whenever storage is unreachable.
+- id: c
+  text: A startup probe that fails whenever an object-store request times out.
+- id: d
+  text: A readiness probe that marks the worker unavailable for new work.
+answer:
+- d
+explanation:
+  correct: Readiness controls whether the instance should receive traffic or work, and a later success can restore
+    eligibility.
+  wrong:
+    a: The API server connection says nothing about this worker's ability to handle jobs.
+    b: Restarting a healthy process for a shared dependency outage may amplify the incident.
+    c: Startup probes cover initialization, not a later dependency interruption.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-liveness-readiness-startup-probes/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - configure liveness, readiness and startup probes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+type: single
+origin: ai-draft
+lang: en
+status: draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+id: awsdeng-q-0040
+objective_ids:
+- awsdeng-store-4
+difficulty_target: easy
+scenario: A Glue streaming ETL job reads from a Data Catalog table linked to AWS Glue Schema Registry. The registry
+  schema changes, but the running job continues using its loaded configuration.
+question: Which operational step does AWS documentation specify for the streaming job to reflect the schema change?
+options:
+- id: a
+  text: Restart the AWS Glue streaming job after the schema change.
+- id: b
+  text: Rename the Kinesis stream so the job discovers a new schema automatically.
+- id: c
+  text: Run a table scan in DynamoDB to refresh the Glue schema cache.
+- id: d
+  text: Delete the Data Catalog database and recreate it before the next batch.
+answer:
+- a
+explanation:
+  correct: AWS documentation states that a Glue streaming job needs a restart to reflect a registry schema change.
+  wrong:
+    b: Renaming the source stream is unnecessary and risks breaking the source configuration.
+    c: DynamoDB is unrelated to refreshing the schema used by this Glue streaming job.
+    d: Deleting the catalog database is destructive and is not the documented refresh action.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/schema-registry-integrations.html
+  title: Integrating with AWS Glue Schema Registry
+  checked: '2026-12-13'
+  expect:
+  - you need to restart the AWS Glue streaming job

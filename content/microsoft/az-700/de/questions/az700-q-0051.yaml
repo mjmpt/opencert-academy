@@ -1,0 +1,23 @@
+id: az700-q-0051
+exam: az-700
+lang: de
+scenario: Bei einer Designprüfung werden Dienstendpunkte und Private Link für eine Anwendung verglichen, die auf
+  Azure Storage zugreift.
+question: Welche Aussage trifft zu?
+options:
+- id: a
+  text: Ein Dienstendpunkt weist dem Storage-Konto eine private IP-Adresse aus dem Subnetz zu.
+- id: b
+  text: Ein Dienstendpunkt ist nur nutzbar, wenn eine Dienstendpunktrichtlinie angefügt ist.
+- id: c
+  text: Ein Storage-Dienstendpunkt ersetzt die datenbasierte Autorisierung über Identitäten.
+- id: d
+  text: Ein Dienstendpunkt verwendet weiterhin den Hostnamen des öffentlichen Dienstendpunkts des Diensts.
+explanation:
+  correct: Ein Dienstendpunkt stellt die Subnetzidentität bereit, während die Anwendung weiterhin den Hostnamen
+    des Dienstendpunkts verwendet. Endpunktrichtlinien fügen einen Filter für Storage-Ressourcen hinzu.
+  wrong:
+    a: Ein Dienstendpunkt erstellt keine private IP-Adresse für den Dienst im Subnetz.
+    b: Endpunktrichtlinien können Storage-Ressourcen festlegen, aber diese Aussage beschreibt nicht das angegebene
+      Verhalten des Dienstendpunkts.
+    c: Netzwerkerreichbarkeit und Datenautorisierung bleiben getrennte Kontrollen.

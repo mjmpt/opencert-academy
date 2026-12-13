@@ -1,0 +1,43 @@
+id: redis-q-0004
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A supervisor needs the five highest-priority unique jobs. Each job has a numeric priority score, and the
+  application can request reverse score order.
+question: Which structure should hold the ranking?
+options:
+- id: a
+  text: A string containing a serialized Python list.
+- id: b
+  text: A sorted set because each unique member has a score.
+- id: c
+  text: A set because job identifiers must be unique.
+- id: d
+  text: A Redis list because it is ordered by insertion.
+answer:
+- b
+explanation:
+  correct: A sorted set associates each unique member with a score and supports ordered retrieval.
+  wrong:
+    a: A serialized string hides the ranking operation inside application parsing.
+    c: A set enforces uniqueness but does not provide score ordering.
+    d: A list preserves sequence position rather than score-based ranking.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - tradeoffs in terms of performance, memory usage, and functionality
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

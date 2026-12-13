@@ -1,0 +1,44 @@
+id: ghf-q-0017
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support report needs to present an ordered reproduction sequence and a multiline sanitized response
+  excerpt.
+question: Which pair of Markdown structures best fits the reproduction steps and response evidence?
+options:
+- id: a
+  text: A heading for every line of the response
+- id: b
+  text: A single table cell containing the entire report
+- id: c
+  text: Inline code around the full issue
+- id: d
+  text: A numbered list for actions and a fenced code block for the response
+answer:
+- d
+explanation:
+  correct: Ordered steps are clear in a numbered list; a fenced block separates multi-line literal output from explanation.
+  wrong:
+    a: Headings should organize sections, not replace code formatting line by line.
+    b: A very large cell is difficult to read, especially on narrow displays.
+    c: Inline code is for short literal snippets, not a full report.
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - You can use simple features to format your comments and interact with others in issues, pull requests, and wikis
+    on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

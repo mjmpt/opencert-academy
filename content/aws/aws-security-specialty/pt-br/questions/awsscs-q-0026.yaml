@@ -1,0 +1,24 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um varejista oferece tráfego HTTPS por meio de uma distribuição do CloudFront e quer inspecionar caminhos
+  de solicitação e conteúdo de consulta antes que as solicitações cheguem à aplicação. A equipe precisa de um controle
+  gerenciado da AWS associado a esse recurso de borda.
+question: Qual controle o engenheiro de segurança deve configurar para fazer a correspondência de solicitações?
+options:
+- id: a
+  text: Uma política de cache do CloudFront que define a expiração dos objetos
+- id: b
+  text: Uma ACL da web do AWS WAF associada à distribuição do CloudFront
+- id: c
+  text: Uma política de bucket do Amazon S3 associada ao bucket de logs da aplicação
+- id: d
+  text: Um plano de resposta do AWS Shield sem associação a uma ACL da web
+explanation:
+  correct: As ACLs da web do AWS WAF inspecionam atributos de solicitações HTTP(S) e podem ser associadas a recursos
+    do CloudFront.
+  wrong:
+    a: Uma política de cache controla o comportamento do cache e não oferece correspondência de regras do WAF.
+    c: Uma política de bucket controla o acesso ao S3, não a avaliação de solicitações de visualizadores no CloudFront.
+    d: O Shield oferece proteção contra DDoS e não substitui uma ACL da web para regras baseadas em condições de
+      solicitação.

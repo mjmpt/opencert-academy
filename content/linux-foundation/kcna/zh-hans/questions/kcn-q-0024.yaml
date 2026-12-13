@@ -1,0 +1,20 @@
+id: kcn-q-0024
+exam: kcna
+lang: zh-hans
+scenario: '一个新节点没有缓存的镜像副本，而其 Pod 指定了 `imagePullPolicy: Never`。'
+question: 运维人员应预期会发生什么？
+options:
+- id: a
+  text: 镜像在本地可用之前，容器无法启动
+- id: b
+  text: 调度器会从另一个节点复制镜像
+- id: c
+  text: Kubernetes 会将 Never 替换为 Always
+- id: d
+  text: 运行时仍会拉取镜像
+explanation:
+  correct: Never 要求镜像已在本地可用，它不会请求拉取镜像。
+  wrong:
+    b: Kubernetes 不会自动在节点之间复制本地镜像。
+    c: Kubernetes 不会将声明的拉取策略改写为 Always。
+    d: Never 不会要求运行时拉取缺失的镜像。

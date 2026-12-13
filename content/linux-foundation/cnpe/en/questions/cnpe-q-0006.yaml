@@ -1,0 +1,43 @@
+id: cnpe-q-0006
+exam: cnpe
+objective_ids:
+- cnpe-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An event service scales replicas during a traffic surge. Several new Pods remain pending because no node
+  satisfies their requests and placement constraints.
+question: Which response addresses the immediate capacity gap at the correct layer?
+options:
+- id: a
+  text: Reduce the service billing allocation percentage.
+- id: b
+  text: Increase the HPA target so fewer replicas are requested.
+- id: c
+  text: Raise memory limits on the existing running Pods.
+- id: d
+  text: Configure node autoscaling with capacity that can satisfy those Pods.
+answer:
+- d
+explanation:
+  correct: Node autoscaling can provision nodes for unschedulable Pods when eligible capacity is configured.
+  wrong:
+    a: Accounting changes do not alter scheduler capacity.
+    b: Raising the target may reduce replica demand but does not add infrastructure capacity for required Pods.
+    c: Limits on running Pods do not resolve placement of pending Pods.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/node-autoscaling/
+  title: Node Autoscaling
+  checked: '2026-12-13'
+  expect:
+  - Node Autoscaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

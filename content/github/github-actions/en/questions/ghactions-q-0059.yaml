@@ -1,0 +1,45 @@
+id: ghactions-q-0059
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A custom action calls GitHub APIs and must run on hosted Ubuntu, Windows, and macOS runners. The code
+  can be packaged as JavaScript and does not need an external system binary.
+question: Which implementation fits the portability requirement?
+options:
+- id: a
+  text: A Docker action based on a Linux container image
+- id: b
+  text: A composite action that installs an operating system image
+- id: c
+  text: A JavaScript action packaged to run directly on each runner
+- id: d
+  text: A shell script action that assumes Bash on every runner
+answer:
+- c
+explanation:
+  correct: GitHub documents JavaScript actions as running directly on the runner, with pure JavaScript supporting
+    hosted Ubuntu, Windows, and macOS.
+  wrong:
+    a: Docker container actions execute only on Linux runners, so they cannot meet the three-platform requirement.
+    b: Composite actions combine steps but do not install or package a separate operating system image.
+    d: The requirement specifies JavaScript packaging and broad runner support; a Bash assumption can fail on Windows
+      configurations.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/custom-actions
+  title: About custom actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - pure JavaScript
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

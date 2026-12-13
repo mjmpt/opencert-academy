@@ -1,0 +1,44 @@
+id: ghactions-q-0015
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'An integration job declares `container: node:22` and a service named `postgres` with PostgreSQL listening
+  on its default container port. The test process runs inside the Node job container.'
+question: Which connection endpoint uses the job's container network correctly?
+options:
+- id: a
+  text: localhost:5432, because localhost always names the service container.
+- id: b
+  text: github-hosted:5432, because hosted runners forward all service ports there.
+- id: c
+  text: postgres:5432, using the service label and its container port.
+- id: d
+  text: postgres:80, because service ports are translated to HTTP.
+answer:
+- c
+explanation:
+  correct: A container job and its service share a network where the service label resolves to the service container.
+    The database listens on its internal port 5432.
+  wrong:
+    a: Inside the Node container, localhost refers to that container, not the separate PostgreSQL service.
+    b: The hosted runner's name is not the service DNS name available on the job network.
+    d: The scenario specifies PostgreSQL's listener on 5432; there is no HTTP translation to port 80.
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - "Steps in a job can communicate with all service containers that are part of the same job"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

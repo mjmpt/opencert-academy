@@ -1,0 +1,46 @@
+id: cnpe-q-0018
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a canary release, the aggregate error rate is normal, but one region has too few candidate requests
+  for the analysis window to be meaningful. The query returns no usable result, and the next rollout step would
+  increase candidate exposure.
+question: What should the platform engineer do before allowing the rollout to advance?
+options:
+- id: a
+  text: Treat the absent result as success because the aggregate rate is within limits.
+- id: b
+  text: Hold progression, inspect the measurement gap, and resume only with sufficient evidence.
+- id: c
+  text: Disable analysis so the controller can complete the rollout on schedule.
+- id: d
+  text: Increase the candidate replica count and assume it receives the configured traffic share.
+answer:
+- b
+explanation:
+  correct: An inconclusive signal cannot establish that the candidate is safe. Holding the rollout allows the team
+    to check sample size and telemetry before increasing exposure.
+  wrong:
+    a: An aggregate can conceal a regional problem, and an absent regional result is not evidence that the candidate
+      passed.
+    c: Removing the gate discards the evidence required for a controlled promotion decision.
+    d: More replicas do not guarantee a precise request share, and they do not repair missing measurement data.
+sources:
+- url: https://argo-rollouts.readthedocs.io/en/stable/features/canary/
+  title: Argo Rollouts canary strategy
+  checked: '2026-12-13'
+  expect:
+  - Each step will be evaluated before the new ReplicaSet is promoted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

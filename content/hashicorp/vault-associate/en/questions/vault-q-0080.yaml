@@ -1,0 +1,43 @@
+id: vault-q-0080
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5g
+lang: en
+difficulty_target: medium
+type: single
+scenario: A configuration pipeline must create a Transit mount named `crypto/` through Vault's HTTP API. The pipeline
+  is calling the system mount-management API.
+question: Which endpoint path should it use to create the mount?
+options:
+- id: a
+  text: '`/v1/sys/secrets/crypto`'
+- id: b
+  text: '`/v1/crypto/transit`'
+- id: c
+  text: '`/v1/sys/mounts/crypto`'
+- id: d
+  text: '`/v1/transit/keys/crypto`'
+answer:
+- c
+explanation:
+  correct: The system mounts API creates a mount at the path included in the endpoint URL.
+  wrong:
+    a: The mount-management endpoint is under `sys/mounts`, not `sys/secrets`.
+    b: This resembles an engine request path, not the system endpoint for creating a mount.
+    d: This resembles a Transit key endpoint and does not create the engine mount.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/mounts
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - /sys/mounts
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

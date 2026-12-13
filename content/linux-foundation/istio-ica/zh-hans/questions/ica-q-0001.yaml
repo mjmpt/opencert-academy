@@ -1,0 +1,20 @@
+id: ica-q-0001
+exam: istio-ica
+lang: zh-hans
+scenario: 平台工程师已确认预发布 API 端点，并需要为新集群配置 Istio 标准初始设置。
+question: 使用当前 Kubernetes 上下文安装默认配置的命令是什么？
+options:
+- id: a
+  text: istioctl install --set profile=demo
+- id: b
+  text: istioctl install
+- id: c
+  text: istioctl manifest generate
+- id: d
+  text: helm install istiod istio/istiod -n istio-system
+explanation:
+  correct: 直接安装命令会在当前 Kubernetes 配置所指向的集群中安装默认配置。
+  wrong:
+    a: 此命令显式选择 demo 配置，该配置用于评估，而非标准初始配置。
+    c: 清单生成会离线渲染资源，不会直接在集群中执行安装。
+    d: 此命令安装 Helm 控制平面 chart，但省略了前置的 base chart 步骤，也不是使用 istioctl 安装默认配置的命令。

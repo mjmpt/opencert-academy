@@ -1,0 +1,16 @@
+id: pmp-q-0095
+exam: pmp
+lang: pl
+scenario: 'Interesariusze nie zgadzają się co do znaczenia wartości: dział finansowy liczy oszczędności, lekarze liczą uniknięte incydenty związane z bezpieczeństwem, a pacjenci biorą pod uwagę czas oczekiwania.'
+question: 'Który mechanizm należy zastosować jako pierwszy?'
+options:
+  - { id: a, text: 'Defer definition until closure benefits review' }
+  - { id: b, text: 'Identify value components with key stakeholders, making each dimension explicit before prioritising' }
+  - { id: c, text: 'Prioritise by finance view because money measures all' }
+  - { id: d, text: 'Average the three views into one score silently' }
+explanation:
+  correct: 'Najpierw należy określić składniki wartości wspólnie z interesariuszami. Priorytetyzacja bez uzgodnionych składników to polityka ubrana w liczby.'
+  wrong:
+    a: 'Określenie korzyści dopiero przy przeglądzie na zamknięcie projektu jest zbyt późne, by wiedzieć, czemu służyła realizacja.'
+    c: 'Wartość rozumiana wyłącznie finansowo pomija bezpieczeństwo i jakość doświadczeń.'
+    d: 'Ciche uśrednienie trzech perspektyw ukrywa konflikty, które trzeba uzgodnić.'

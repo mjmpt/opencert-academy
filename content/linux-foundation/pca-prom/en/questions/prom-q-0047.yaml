@@ -1,0 +1,46 @@
+id: prom-q-0047
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-binary-operators
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has one request total per route and several error-code series per route. An engineer wants a
+  ratio for every error code.
+question: Which matching declaration fits the stated left-to-right cardinality?
+options:
+- id: a
+  text: '`group_right` because the left side has many codes.'
+- id: b
+  text: No grouping modifier because all labels match by default.
+- id: c
+  text: '`on(code) group_left` because route is shared by both vectors.'
+- id: d
+  text: '`on(route) group_left` because the left vector has multiple codes per route.'
+answer:
+- d
+explanation:
+  correct: The left side is the many-side and each route on the right must identify one series, so `group_left`
+    permits that relationship.
+  wrong:
+    a: '`group_right` describes a higher-cardinality right vector.'
+    b: The vectors have different cardinality per route, so the one-to-one default is insufficient.
+    c: Matching on code cannot pair a route total that has no code label.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - group_left or group_right
+  - Every time series of the result vector must be uniquely identifiable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

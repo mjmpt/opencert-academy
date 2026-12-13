@@ -1,0 +1,45 @@
+id: cks-q-0007
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The clinic publishes `records.example.org` through an Ingress in namespace `records`. The certificate
+  Secret is in namespace `default`, and the browser receives the controller fallback certificate. The
+  team needs the Ingress to present its hostname certificate.
+question: Which change directly addresses the Secret reference problem?
+options:
+- id: a
+  text: Add a second Service port named https while leaving the Secret in default.
+- id: b
+  text: Create or synchronize the TLS Secret into records and reference it from the Ingress.
+- id: c
+  text: Change the backend Pod readiness probe to use HTTPS on port 443.
+- id: d
+  text: Add a default route without a hostname so it captures the TLS connection.
+answer:
+- b
+explanation:
+  correct: The Secret referenced by the Ingress must be available in that Ingress namespace. A controller
+    can then load the configured certificate for the matching host.
+  wrong:
+    a: A Service port does not move a Secret or resolve the Ingress certificate reference.
+    c: A readiness probe affects Pod readiness and does not choose the client-facing certificate.
+    d: A hostless default route does not provide a certificate valid for every hostname.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress TLS Secret requirements
+  checked: '2026-12-13'
+  expect:
+  - must contain keys named tls.crt and tls.key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

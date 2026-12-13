@@ -1,0 +1,20 @@
+id: ghactions-q-0020
+exam: github-actions
+lang: ko
+scenario: 저장소에서는 프로덕션 워크플로에 고정된 액션 리비전이 필요합니다. 검토자는 업스트림 릴리스를 검토한 후 actions/checkout을 업데이트하고 있습니다.
+question: 검토한 액션 리비전을 워크플로가 요청하도록 보장하는 데 가장 적합한 참조는 무엇인가요?
+options:
+- id: a
+  text: 액션 저장소에서 확인한 전체 커밋 SHA를 지정한 actions/checkout@
+- id: b
+  text: actions/checkout@v4
+- id: c
+  text: actions/checkout@main
+- id: d
+  text: actions/checkout@latest
+explanation:
+  correct: 전체 커밋 SHA는 요청된 액션 리비전을 고정합니다. 검토자는 해당 SHA가 의도한 액션 저장소에 속하는지 확인해야 합니다.
+  wrong:
+    b: 버전 태그는 읽기 쉽지만 이동되거나 삭제될 수 있습니다.
+    c: 브랜치는 앞으로 이동하여 나중에 다른 코드로 해석될 수 있습니다.
+    d: latest 레이블은 변경 불가능한 소스 리비전이 아니며 시간이 지나면서 바뀔 수 있습니다.

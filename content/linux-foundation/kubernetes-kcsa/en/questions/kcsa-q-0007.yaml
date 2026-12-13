@@ -1,0 +1,46 @@
+id: kcsa-q-0007
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An audit asks the platform team to show that new Pods meet an approved baseline while teams remediate
+  existing workloads. The cluster supports Pod Security Admission.
+question: Which namespace configuration lets the team report violations while still allowing nonconforming Pods
+  during remediation?
+options:
+- id: a
+  text: Set the enforce level to baseline and the audit level to restricted.
+- id: b
+  text: Bind a ClusterRole that grants Pod creation only to the platform team.
+- id: c
+  text: Create a NetworkPolicy that selects every Pod in the namespace.
+- id: d
+  text: Set the warn level to baseline and the audit level to baseline.
+answer:
+- d
+explanation:
+  correct: Warn informs the requesting client, and audit records policy violations without rejecting the Pod. Both
+    can use the baseline profile during remediation.
+  wrong:
+    a: Enforce rejects nonconforming requests, which would block the stated remediation period.
+    b: RBAC controls who may submit API requests, not whether a Pod meets a security profile.
+    c: NetworkPolicy governs selected Pod traffic and does not evaluate Pod Security Standards.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Policy violations will trigger a user-facing warning
+  - event recorded in the audit log
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

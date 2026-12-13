@@ -1,0 +1,45 @@
+id: cks-q-0072
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A shell alert occurs at 13:06, and an API audit record shows an authorized ephemeral-container request
+  at 13:12. The two systems have verified clocks.
+question: What is the soundest initial conclusion from these timestamps?
+options:
+- id: a
+  text: The diagnostic request followed the alert, so it cannot explain the earlier shell; other evidence is still
+    needed for attribution.
+- id: b
+  text: The later diagnostic request alone proves who started the earlier shell.
+- id: c
+  text: The audit record should be discarded because runtime alerts are more authoritative.
+- id: d
+  text: The timestamps prove the scheduled workload was benign.
+answer:
+- a
+explanation:
+  correct: Verified ordering rules out that later request as the cause of the earlier observed shell, but does not
+    identify the earlier actor.
+  wrong:
+    b: A later action cannot by itself establish the cause or actor of an earlier event.
+    c: Audit and runtime records answer different questions and should be correlated rather than ranked universally.
+    d: Timing does not establish that the scheduled workload or its behavior was authorized.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - chronological set of records
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

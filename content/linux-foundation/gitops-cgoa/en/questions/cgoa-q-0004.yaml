@@ -1,0 +1,46 @@
+id: cgoa-q-0004
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Flux Kustomization applies successfully, but its Ready condition remains false because the deployed
+  service fails its configured health assessment. Repository revision and manifest build both match the approved
+  change.
+question: What should the on-call engineer conclude first?
+options:
+- id: a
+  text: The source revision must be rolled back because Ready false proves it was not fetched.
+- id: b
+  text: Garbage collection should be enabled to make the application pass health checks.
+- id: c
+  text: The controller has no reconciliation loop because the resources were applied once.
+- id: d
+  text: Reconciliation reached the health-assessment stage, so investigate workload health and its dependencies.
+answer:
+- d
+explanation:
+  correct: Flux readiness depends on successful reconciliation and observed health checks where configured. With
+    source and build confirmed, investigate the workload and dependencies.
+  wrong:
+    a: The facts say the revision and build match; Ready false alone does not mean source retrieval failed.
+    b: Garbage collection removes tracked resources when configured; it does not make an unhealthy service healthy.
+    c: A failed readiness result is compatible with an ongoing reconciliation loop.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Kustomize Controller, Flux
+  checked: '2026-12-13'
+  expect:
+  - successfully reconciled
+  - ReconciliationSucceeded
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

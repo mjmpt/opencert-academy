@@ -1,0 +1,22 @@
+id: az700-q-0057
+exam: az-700
+lang: it
+scenario: Durante una revisione del progetto, si chiedono le due descrizioni corrette
+  di Azure Firewall Manager e Azure Firewall.
+question: Seleziona due affermazioni.
+options:
+- id: a
+  text: Firewall Manager offre la gestione centralizzata dei criteri di sicurezza
+    e delle route
+- id: b
+  text: Azure Firewall valuta il traffico in base alle regole configurate
+- id: c
+  text: Firewall Manager è il motore di ispezione stateful dei pacchetti
+- id: d
+  text: Un criterio del firewall modifica automaticamente tutte le route di una VNet
+explanation:
+  correct: Firewall Manager offre la gestione centralizzata dei criteri di sicurezza
+    e delle route. Azure Firewall è il servizio di ispezione che valuta i flussi.
+  wrong:
+    c: Questo è il ruolo di gestione documentato per Firewall Manager.
+    d: Azure Firewall esegue l’ispezione del traffico e la valutazione delle regole.

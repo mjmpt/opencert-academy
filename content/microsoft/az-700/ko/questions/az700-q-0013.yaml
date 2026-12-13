@@ -1,0 +1,22 @@
+id: az700-q-0013
+exam: az-700
+lang: ko
+scenario: VM이 대상에 연결할 수 없습니다. 운영자는 NSG가 지정된 흐름을 차단하는지와 Azure가 해당 대상에 대해 어떤 다음 홉을 선택하는지
+  모두 확인해야 합니다.
+question: 이 질문에 직접 답하는 Network Watcher 검사는 무엇입니까? 두 개를 선택하세요.
+options:
+- id: a
+  text: Connection Monitor, which reports sustained endpoint connectivity over time.
+- id: b
+  text: IP flow verify for the specified interface and flow tuple.
+- id: c
+  text: Packet capture, which identifies the route selected by Azure without traffic
+    analysis.
+- id: d
+  text: Next hop for the VM interface and destination address.
+explanation:
+  correct: IP flow verify는 지정된 흐름에 대한 NSG 결정을 평가합니다. Next hop은 VM 인터페이스와 대상에 대해 선택된
+    경로의 다음 홉을 보고합니다.
+  wrong:
+    a: Connection Monitor는 지속적인 연결 상태를 관찰하는 기능이며, NSG 결정과 선택된 다음 홉을 직접 확인하는 조합은 아닙니다.
+    c: Packet capture는 패킷 수준의 증거를 제공하지만 Azure의 경로 선택을 직접 보고하지 않습니다.

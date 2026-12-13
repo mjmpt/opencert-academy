@@ -1,0 +1,20 @@
+id: pcdb-q-0030
+exam: gcp-pcdb
+lang: ja
+scenario: あるチームはサービスアカウントにCloud SQL Clientを付与し、プライベートIPエンドポイントを構成します。コネクタはインスタンスに到達できますが、IAMデータベース認証でログインが拒否されます。
+question: サービスアカウントによるデータベースログインについて、チームは追加でどのIAMロールを確認すべきですか？
+options:
+- id: a
+  text: Cloud SQL Admin。すべてのIAMデータベースユーザーはインスタンスを管理する必要があるため
+- id: b
+  text: Cloud SQL Viewer。インスタンスのメタデータを読み取る権限でデータベースへのログインも許可されるため
+- id: c
+  text: Cloud SQL Instance User。IAMデータベースログインの権限が含まれる
+- id: d
+  text: Compute Network Viewer。VPCのIDをデータベースユーザーに変換する
+explanation:
+  correct: Cloud SQL Instance Userには、IAMデータベース認証に関係する権限cloudsql.instances.loginが含まれます。Cloud SQL Clientは、別途必要となる接続の認可を担います。
+  wrong:
+    a: インスタンスの管理権限は、データベースへのログイン権限より広範です。Cloud SQL Adminは、このログイン権限に対して特定された最小権限のロールではありません。
+    b: Viewerではリソースを確認できますが、IAMデータベースログインの権限は付与されません。
+    d: Network Viewerではネットワークリソースを確認できます。Cloud SQLへのログイン権限を付与することも、データベースのIDを作成することもできません。

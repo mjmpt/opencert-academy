@@ -1,0 +1,42 @@
+id: ghf-q-0061
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer needs to fix a typo in a Markdown file from a browser. The change needs no build or test.
+question: Which tool is the best fit?
+options:
+- id: a
+  text: A Codespace with a large virtual machine
+- id: b
+  text: A GitHub Actions runner started manually
+- id: c
+  text: A production deployment environment
+- id: d
+  text: VS Code for the Web opened through github.dev
+answer:
+- d
+explanation:
+  correct: VS Code for the Web is a lightweight browser editing experience suited to simple repository changes.
+  wrong:
+    a: A Codespace is useful when remote compute or a terminal is needed, which this task does not require.
+    b: A runner is for automation and is unnecessary for a simple edit.
+    c: A production environment is not an editing workspace.
+sources:
+- url: https://docs.github.com/en/codespaces/the-githubdev-web-based-editor
+  title: Using VS Code for the Web from GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - lightweight editing experience that runs entirely in your browser
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

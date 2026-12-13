@@ -1,0 +1,44 @@
+id: cgoa-q-0020
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an outage, an engineer temporarily changes a live Service selector. A GitOps controller keeps restoring
+  the selector defined in the repository.
+question: What durable follow-up should the incident team make after verifying the temporary route?
+options:
+- id: a
+  text: Increase the controller interval so the edit lasts until the next release.
+- id: b
+  text: Delete the controller object and rely on manual Service edits.
+- id: c
+  text: Keep the live patch and close the incident without a source change.
+- id: d
+  text: Commit a reviewed correction to the desired state, then verify reconciliation.
+answer:
+- d
+explanation:
+  correct: Updating the versioned declaration resolves the conflict, and checking reconciliation confirms the controller
+    has applied the durable intent.
+  wrong:
+    a: Slowing reconciliation only delays the conflict and leaves source inconsistent with the intended route.
+    b: Removing management discards the normal control loop and does not create an auditable desired state.
+    c: The controller can overwrite the patch again because the repository still declares the old selector.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - Automatic Self-Healing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

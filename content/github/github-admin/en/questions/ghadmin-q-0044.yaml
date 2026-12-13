@@ -1,0 +1,45 @@
+id: ghadmin-q-0044
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing manager sees an increased GitHub Enterprise Cloud invoice after a team doubled its Actions workload.
+  The enterprise member count is unchanged.
+question: Which data should the manager inspect first?
+options:
+- id: a
+  text: Metered Actions usage for the same billing period
+- id: b
+  text: Repository count in the organization settings
+- id: c
+  text: The number of teams nested under the enterprise
+- id: d
+  text: The count of branch protection rules
+answer:
+- a
+explanation:
+  correct: Cloud billing can include product usage beyond included allowances, so the manager should inspect metered
+    Actions consumption for the period.
+  wrong:
+    b: Repository count does not explain usage-based Actions consumption.
+    c: Team count is not the stated billing measure for Actions usage.
+    d: Branch protection rule count does not show metered product usage.
+sources:
+- url: https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises
+  title: Billing for GitHub Enterprise
+  checked: '2026-12-13'
+  expect:
+  - Any usage of features like GitHub Actions or GitHub Codespaces, beyond the allowances included in your GitHub
+    Enterprise plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

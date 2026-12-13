@@ -1,0 +1,59 @@
+id: vault-q-0119
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-9b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application reads its database password from an environment variable when its pod starts. VSO successfully
+  synchronizes a new password into the Kubernetes Secret, but existing pods continue using the old database connection
+  credential.
+question: What should the platform team do to complete rotation?
+options:
+- id: a
+  text: Configure a supported rollout restart target for the workload, then verify the new pods become ready and
+    use the credential.
+- id: b
+  text: Wait for Vault token renewal, which changes environment variables in already-running containers.
+- id: c
+  text: Disable reconciliation and manually patch each pod environment.
+- id: d
+  text: Change the Kubernetes Secret name because Secret updates are not visible to any workload.
+answer:
+- a
+explanation:
+  correct: An environment is established when the process starts. VSO can trigger documented rollout restarts for
+    supported workload types when applications cannot dynamically reload a rotated secret; readiness and application
+    behavior still need verification.
+  wrong:
+    b: Vault token renewal concerns the operator’s Vault access token and does not rewrite an existing process environment.
+    c: Manual pod patching is not a durable rotation design and disabling reconciliation removes the managed source-to-destination
+      relationship.
+    d: A changed Secret does not require renaming it. The issue is that the process must restart or reload its configuration.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso/api-reference
+  title: Vault Secrets Operator API Reference | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - By default, the Operator resyncs the secret on a schedule based on the lease duration or RefreshAfter.
+  - RolloutRestartTarget provides the configuration required to perform a rollout-restart of the supported resources
+    upon Vault Secret rotation.
+- url: https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso
+  title: Vault Secrets Operator | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - The Vault Secrets Operator operates by watching for changes to its supported set of Custom Resource Definitions
+    (CRD).
+  - The operator writes the source secret data directly to the destination Kubernetes Secret
+  - Automatic secret drift and remediation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

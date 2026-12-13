@@ -1,0 +1,45 @@
+id: cgoa-q-0068
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team enables Argo CD automated sync for an application. It wants to avoid deleting a live resource merely
+  because a manifest was removed from Git, while still allowing automated synchronization of other differences.
+question: Which policy choice matches this requirement?
+options:
+- id: a
+  text: Enable self-healing and assume it also disables resource deletion.
+- id: b
+  text: Enable automatic pruning and turn automated sync off.
+- id: c
+  text: Enable automated sync and leave automatic pruning disabled.
+- id: d
+  text: Disable the application controller and use repository refreshes instead.
+answer:
+- c
+explanation:
+  correct: Automated sync and automatic pruning are separate policy choices. Leaving prune disabled avoids automatic
+    deletion when a resource disappears from Git.
+  wrong:
+    a: Self-healing concerns correcting live changes. It does not substitute for the distinct prune setting.
+    b: With automated sync disabled, differences are not automatically synchronized; enabling pruning does not meet
+      the stated goal.
+    d: Repository refresh does not replace the application controller's comparison and sync responsibilities.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - automated sync will not delete resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: vaultadv-q-0007
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Vault cluster uses an AWS KMS seal. A newly provisioned standby remains sealed after restart, while
+  the active node still serves requests. The cloud team confirms the key is enabled.
+question: Which check should the operator make first to determine why the standby cannot auto-unseal?
+options:
+- id: a
+  text: Confirm the standby identity can reach and use the configured KMS key in the configured region.
+- id: b
+  text: Increase the recovery-key threshold so the standby receives more key shares.
+- id: c
+  text: Copy the active node's in-memory root key into the standby configuration.
+- id: d
+  text: Run a Shamir unseal command using recovery shares on the standby.
+answer:
+- a
+explanation:
+  correct: Auto-unseal requires the node to contact the configured seal service and decrypt the stored root key.
+    Validate its identity, permissions, region, and connectivity.
+  wrong:
+    b: Recovery shares authorize quorum operations. They do not configure KMS access or decrypt the root key.
+    c: Vault does not distribute its in-memory root key between nodes as a manual recovery method.
+    d: Recovery keys are not Shamir unseal keys and cannot replace an unavailable auto-unseal mechanism.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal and unseal concepts (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - At startup, Vault connects to the trusted device or service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

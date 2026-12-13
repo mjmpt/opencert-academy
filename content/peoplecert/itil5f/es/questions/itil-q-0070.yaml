@@ -1,0 +1,26 @@
+id: itil-q-0070
+exam: itil5f
+lang: es
+scenario: Un proveedor adquiere un modelo más potente y declara que su madurez en
+  IA es alta. Sin embargo, el personal aún carece de normas sobre los datos, hábitos
+  de revisión y medidas de calidad para los resultados de la IA.
+question: ¿Por qué es incorrecta la afirmación sobre la madurez?
+options:
+- id: a
+  text: El uso habitual reduce la madurez
+- id: b
+  text: La madurez se mide según el precio del modelo
+- id: c
+  text: La madurez en IA se refiere al uso organizativo sujeto a gobernanza, medido
+    y habitual. Las herramientas por sí solas no la demuestran
+- id: d
+  text: La madurez solo se aplica a los proveedores
+explanation:
+  correct: 'La madurez describe la capacidad de la organización: normas, competencias,
+    mediciones y responsabilidades en torno al uso de la IA. La compra de un modelo
+    no cambia nada de eso por sí sola.'
+  wrong:
+    a: El uso habitual sujeto a gobernanza constituye la base de una mayor madurez.
+    b: El gasto mide las adquisiciones, no la madurez de las capacidades.
+    d: Tanto los proveedores como los consumidores muestran su madurez en la forma
+      de utilizar la IA.

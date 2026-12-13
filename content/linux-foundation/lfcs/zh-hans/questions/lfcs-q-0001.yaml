@@ -1,0 +1,20 @@
+id: lfcs-q-0001
+exam: lfcs
+lang: zh-hans
+scenario: 网关管理员需要启用 IPv4 转发，并确保重启后仍然生效。当前值通过运行时命令更改过，但维护后又恢复了。
+question: 哪种配置方法可以让 systemd 主机上的此受支持 sysctl 设置持久生效？
+options:
+- id: a
+  text: 将赋值写入 root 帐户的 shell 配置文件。
+- id: b
+  text: 将赋值写入 /etc/sysctl.d 下的本地 .conf 文件，并应用或重新加载该文件。
+- id: c
+  text: 再次运行 sysctl -w，并保持终端会话打开。
+- id: d
+  text: 将该键作为参数添加到下一条服务重启命令中。
+explanation:
+  correct: systemd-sysctl 会在启动期间读取 sysctl.d 配置；重启前可以应用已更改的文件以进行验证。
+  wrong:
+    a: shell 配置文件只会在选定的登录 shell 中运行，不能为内核控制项提供系统范围的启动配置。
+    c: 运行时写入会更改活动内核值，但不会存储可在下次启动时生效的持久设置。
+    d: 重启无关服务不会配置内核参数，也不能确保该参数在重启后保留。

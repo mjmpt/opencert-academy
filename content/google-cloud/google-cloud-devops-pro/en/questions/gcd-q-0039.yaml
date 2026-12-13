@@ -1,0 +1,46 @@
+id: gcd-q-0039
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team’s internal 30-day rolling SLO is tighter than its monthly customer contract. The SLO dashboard
+  is below target, but the contract’s own measurement period has not ended.
+question: What is the best interpretation for release planning and customer reporting?
+options:
+- id: a
+  text: Change the SLO denominator so its result matches the contract without documenting the change.
+- id: b
+  text: Report an SLA breach immediately because any internal SLO miss is contractually binding.
+- id: c
+  text: Ignore the SLO until the monthly SLA period closes because only customer commitments matter.
+- id: d
+  text: Use the internal SLO as an early warning for operational decisions and calculate contractual compliance
+    using the SLA’s defined rules.
+answer:
+- d
+explanation:
+  correct: An internal SLO guides operations and can warn before an external commitment is missed; contractual reporting
+    follows the agreement’s definitions.
+  wrong:
+    a: Undocumented denominator changes undermine the meaning of the indicator and its review.
+    b: An internal objective and a contractual commitment are distinct measures.
+    c: Ignoring an operational warning removes an opportunity to correct reliability before a contractual miss.
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+  title: Concepts in service monitoring
+  checked: '2026-12-13'
+  expect:
+  - 'Service-level indicator (SLI): a measurement of performance.'
+  - An SLO is a target value for an SLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

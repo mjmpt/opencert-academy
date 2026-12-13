@@ -1,0 +1,48 @@
+id: prom-q-0018
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-slo-sla-sli
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A media service's low-level cache latency alert pages staff several times each night. During each event,
+  end-user request latency and error rates remain within their published objective, and no operator action is needed.
+question: What alerting change best aligns notifications with service reliability?
+options:
+- id: a
+  text: Page on every cache latency increase and remove the user-facing indicators from dashboards.
+- id: b
+  text: Set the latency objective to 100% so any deviation becomes a contract breach.
+- id: c
+  text: Alert on sustained user-visible symptoms or meaningful objective risk, and retain diagnostic views for cache
+    causes.
+- id: d
+  text: Suppress all alerts for the service because the current objective is being met.
+answer:
+- c
+explanation:
+  correct: Alerts should emphasize actionable user symptoms, while diagnostic consoles help responders find a lower-level
+    cause when needed.
+  wrong:
+    a: Paging on a lower-level change with no user impact creates noise and removes the measurements needed to verify
+      service health.
+    b: An objective is a chosen target, not a way to make every internal metric deviation a contractual failure.
+    d: Meeting the objective now does not remove the need for actionable alerts when symptoms or objective risk
+      arise.
+sources:
+- url: https://prometheus.io/docs/practices/alerting/
+  title: Alerting practices (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - alert on symptoms
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

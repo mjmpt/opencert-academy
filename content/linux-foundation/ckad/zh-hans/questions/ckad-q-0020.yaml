@@ -1,0 +1,20 @@
+id: ckad-q-0020
+exam: ckad
+lang: zh-hans
+scenario: 名为 `invoices` 的 release 已存在于 `finance` 命名空间。经过审核的 values 文件修改了副本数。
+question: 应执行什么操作，将该配置应用到现有 release？
+options:
+- id: a
+  text: helm install invoices platform/invoices -n finance -f prod.yaml
+- id: b
+  text: helm repo update invoices -n finance -f prod.yaml
+- id: c
+  text: kubectl rollout restart deployment/invoices -n finance -f prod.yaml
+- id: d
+  text: helm upgrade invoices platform/invoices -n finance -f prod.yaml
+explanation:
+  correct: upgrade 会使用提供的 chart 和 values 文件更改现有 release。
+  wrong:
+    a: 对于现有 release，通常不应再次执行 install 作为更新操作。
+    b: 刷新仓库会更新索引元数据，不会更改 release。
+    c: rollout restart 不会应用 chart values，而且 kubectl 不接受 Helm values 文件。

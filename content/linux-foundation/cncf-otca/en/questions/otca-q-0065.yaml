@@ -1,0 +1,44 @@
+id: otca-q-0065
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A restricted test Collector receives a synthetic Zipkin trace. The on-call engineer wants evidence that
+  the Collector is processing and exporting it before investigating the remote backend.
+question: Which diagnostic setup provides that evidence locally?
+options:
+- id: a
+  text: Configure a debug exporter in the test traces pipeline and inspect its output.
+- id: b
+  text: Query the production backend for a trace with a guessed identifier.
+- id: c
+  text: Raise the memory limit and infer success from a stable process.
+- id: d
+  text: Enable a metrics receiver and compare host CPU utilization.
+answer:
+- a
+explanation:
+  correct: The debug exporter can confirm that the Collector receives, processes, and exports the test signal, with
+    output available for inspection.
+  wrong:
+    b: A backend query does not isolate whether the test Collector handled the signal.
+    c: Process stability does not show that the trace reached each pipeline stage.
+    d: Host CPU is not evidence that the trace signal was processed or exported.
+sources:
+- url: https://opentelemetry.io/docs/collector/troubleshooting/
+  title: OpenTelemetry Collector troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - debug exporter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

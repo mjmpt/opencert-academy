@@ -1,0 +1,26 @@
+id: ghactions-q-0114
+exam: github-actions
+lang: es
+scenario: Un equipo fija cada acción externa a un SHA completo revisado. Un aviso de seguridad informa de una vulnerabilidad
+  corregida en una versión más reciente, y el flujo de trabajo no tiene un responsable de actualizar las dependencias.
+question: ¿Qué cambio conserva mejor la ejecución estable y, a la vez, aborda el aviso?
+options:
+- id: a
+  text: Cambiar las acciones afectadas a sus ramas predeterminadas para que las correcciones lleguen automáticamente
+- id: b
+  text: Mantener el SHA antiguo de forma permanente porque las referencias inmutables no pueden volverse vulnerables
+- id: c
+  text: Asignar a una persona responsable de revisar la corrección upstream, verificar su repositorio y commit,
+    probarla y actualizar la referencia fija
+- id: d
+  text: Reemplazar la acción afectada por un resultado de Marketplace con nombre similar sin revisar su código fuente
+explanation:
+  correct: Las revisiones fijadas no se actualizan automáticamente con las correcciones upstream, por lo que los
+    responsables necesitan un proceso deliberado de revisión, verificación, prueba y actualización.
+  wrong:
+    a: Una rama sigue el código cambiante y elimina la selección estable, a la vez que aumenta la incertidumbre
+      de la cadena de suministro.
+    b: Un commit inmutable aún puede contener una vulnerabilidad; la inmutabilidad no implica que sea correcto o
+      seguro.
+    d: Los nombres similares y la presencia en Marketplace no demuestran que el código de reemplazo sea confiable
+      ni adecuado.

@@ -1,0 +1,46 @@
+id: cgoa-q-0003
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team uses Argo CD. Its application reports a live-only change to a managed ConfigMap. Automated sync
+  is enabled, but self-healing is not configured. The team wants direct cluster edits to be corrected without a
+  new Git commit.
+question: Which setting should the team evaluate for that behavior?
+options:
+- id: a
+  text: Automatic pruning, because it removes any resource with a live-only change.
+- id: b
+  text: A source revision selector, because it makes every cluster edit a Git change.
+- id: c
+  text: A health check, because readiness checks write the desired ConfigMap values.
+- id: d
+  text: Self-heal, because it controls correction for live changes without a Git change.
+answer:
+- d
+explanation:
+  correct: Argo CD documents self-heal as the option for attempting correction when resources change only in the
+    target cluster and Git has not changed.
+  wrong:
+    a: Pruning handles resources no longer defined in Git, not arbitrary field drift.
+    b: A revision selector chooses source revisions; it does not convert live edits into commits.
+    c: Health assessment observes status. It does not define the intended ConfigMap fields.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy, Argo CD
+  checked: '2026-12-13'
+  expect:
+  - selfHeal flag is set to true
+  - differences between the desired manifests in Git
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

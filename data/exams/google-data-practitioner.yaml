@@ -1,0 +1,53 @@
+exams:
+  - id: google-data-practitioner
+    vendor: Google Cloud
+    name: "Associate Data Practitioner"
+    code: "Associate Data Practitioner"
+    version: "Associate Data Practitioner Certification Exam Guide v1.0"
+    target_for_content: true
+    version_notes: "The active Google Cloud certification page links the v1.0 guide. Checked 2026-12-12."
+    exam_languages: [en, ja]
+    language_notes: "Google lists English and Japanese on the current exam page. Polish is not listed."
+    question_count: "50-60"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "to confirm (Google does not publish a numeric threshold on the checked certification page or exam guide)"
+    aliases: ["Associate Data Practitioner"]
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "Google states 50-60 exam questions and 120 minutes, but does not state a single item count or numeric pass threshold. The 60-question practice set and 70% practice threshold are OCA estimates, not Google's scoring policy." }
+    price_usd: "125 (plus applicable tax; checked 2026-12-12)"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-12
+    notes: "No prerequisites. Google recommends 6+ months of hands-on Google Cloud data experience. Certification validity is 3 years."
+    sources:
+      - https://cloud.google.com/learn/certification/data-practitioner
+      - https://services.google.com/fh/files/misc/v1.0_associate_data_practitioner_exam_guide_english.pdf
+      - https://services.google.com/fh/files/misc/associate_data_practitioner_exam_guide_japanese.pdf
+    domains:
+      - id: gdp-1
+        name: "Data Preparation and Ingestion"
+        weight: "~30%"
+        objectives:
+          - { id: gdp-1.1, name: "Prepare and process data: distinguish ETL and ELT approaches, choose transfer tools, assess quality, and clean data." }
+          - { id: gdp-1.2, name: "Extract and load data: identify formats, select extraction and storage services and locations, classify data structure, and load with suitable tools." }
+      - id: gdp-2
+        name: "Data Analysis and Presentation"
+        weight: "~27%"
+        objectives:
+          - { id: gdp-2.1, name: "Use BigQuery and Jupyter notebooks to find trends, generate reports, visualize data, and answer business questions." }
+          - { id: gdp-2.2, name: "Use Looker to create and share dashboards, compare Looker with Looker Studio, and adjust simple LookML." }
+          - { id: gdp-2.3, name: "Select ML use cases, plan model workflows, use BigQuery ML and pretrained LLMs, evaluate and run inference, and organize models." }
+      - id: gdp-3
+        name: "Data Pipeline Orchestration"
+        weight: "~18%"
+        objectives:
+          - { id: gdp-3.1, name: "Design simple pipelines by selecting transformation products and evaluating ETL or ELT approaches." }
+          - { id: gdp-3.2, name: "Schedule, automate, and monitor processing with queries, orchestration services, logs, Pub/Sub ingestion, and Eventarc triggers." }
+      - id: gdp-4
+        name: "Data Management"
+        weight: "~25%"
+        objectives:
+          - { id: gdp-4.1, name: "Configure least-privilege access and governance using IAM, Cloud Storage controls, and Analytics Hub." }
+          - { id: gdp-4.2, name: "Configure lifecycle policies, choose storage classes, and select archival services for retention needs." }
+          - { id: gdp-4.3, name: "Choose backup, recovery, replication, and data-location strategies for availability and disaster recovery." }
+          - { id: gdp-4.4, name: "Apply encryption and privacy controls, including key-management choices and protection in transit and at rest." }

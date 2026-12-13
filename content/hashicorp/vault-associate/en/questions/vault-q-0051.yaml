@@ -1,0 +1,45 @@
+id: vault-q-0051
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A deployment token response shows inherited write policies, although the job requires read access only.
+question: What should happen before the token is delivered?
+options:
+- id: a
+  text: Stop delivery and issue with an explicitly narrow policy set.
+- id: b
+  text: Deliver the token because its TTL is short.
+- id: c
+  text: Rename the token to indicate read-only use.
+- id: d
+  text: Add metadata explaining the limitation.
+answer:
+- a
+explanation:
+  correct: A short TTL does not make excess permissions acceptable. Correct the policy set before sharing the bearer
+    credential.
+  wrong:
+    b: A short lifetime reduces exposure time but does not make excess permissions acceptable.
+    c: A token name has no effect on the policies that authorize requests.
+    d: Metadata can add audit context, but it does not narrow the token capability set.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/create
+  title: token create | Vault CLI
+  checked: '2026-12-12'
+  expect:
+  - creates a new token
+  - -orphan
+  - -period
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

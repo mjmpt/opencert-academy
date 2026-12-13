@@ -1,0 +1,25 @@
+id: pcet-q-0056
+exam: python-pcet
+lang: es
+scenario: Una prueba captura dos veces en la consola un registro de error. El registrador secundario con nombre
+  y el registrador raíz tienen cada uno un controlador, y la propagación sigue habilitada.
+question: ¿Cuál es el cambio de configuración más directo para evitar el procesamiento duplicado y conservar la
+  salida centralizada del registrador raíz?
+options:
+- id: a
+  text: Eliminar el controlador del registrador secundario y permitir que los registros se propaguen al controlador
+    raíz.
+- id: b
+  text: Elevar el nivel del registrador secundario para que el controlador raíz reciba menos registros.
+- id: c
+  text: Configurar todos los registradores antecesores en DEBUG para que los registros se formateen una sola vez.
+- id: d
+  text: Reemplazar el registrador secundario por una llamada directa a print().
+explanation:
+  correct: Un controlador secundario y un controlador antecesor pueden procesar ambos el registro propagado. Eliminar
+    el controlador secundario redundante conserva el procesamiento del registrador raíz.
+  wrong:
+    b: Un umbral más alto puede ocultar eventos necesarios y no resuelve la ubicación duplicada de los controladores.
+    c: Los niveles de los antecesores no garantizan un único proceso de formato, y configurarlos en DEBUG puede
+      aumentar la salida.
+    d: print omite la jerarquía de registro y elimina el comportamiento estructurado de niveles y enrutamiento.

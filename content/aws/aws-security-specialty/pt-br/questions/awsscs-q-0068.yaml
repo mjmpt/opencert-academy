@@ -1,0 +1,26 @@
+id: awsscs-q-0068
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma função de workload tem uma política do IAM que permite uma ação de API, mas as chamadas feitas pela
+  conta membro são negadas depois que a conta ingressa em uma OU de produção. A OU pai tem uma SCP que não permite
+  essa ação.
+question: Qual alteração aborda o limite real da política?
+options:
+- id: a
+  text: Anexar outra política IAM de permissão à função, mantendo inalterada a política da organização.
+- id: b
+  text: Mover a função para a conta de gerenciamento sem alterar o projeto do workload.
+- id: c
+  text: Adicionar uma tag à conta com o nome da ação para que o AWS Organizations a permita.
+- id: d
+  text: Revisar e alterar o caminho da SCP aplicável e, em seguida, manter a concessão necessária do IAM.
+explanation:
+  correct: As permissões efetivas são limitadas pelas políticas aplicáveis da organização e pelas concessões do
+    IAM. O caminho da SCP precisa permitir a ação, enquanto a função ainda precisa de uma concessão do IAM.
+  wrong:
+    a: Uma permissão de identidade não pode restaurar uma ação excluída por uma SCP aplicável em um nível superior
+      da hierarquia.
+    b: Mover as identidades de workload para a conta de gerenciamento altera o limite de segurança e não resolve
+      com segurança o projeto de políticas das contas membro.
+    c: Tags não substituem o limite de permissões, a menos que uma política as use explicitamente como condições,
+      algo que este cenário não estabelece.

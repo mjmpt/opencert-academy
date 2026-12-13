@@ -1,0 +1,20 @@
+id: psmi-q-0093
+exam: psm-i
+lang: zh-hans
+scenario: Sprint 进行到一半时，一次用户访谈发现当前变更可能会损害 Sprint 目标。
+question: 团队首先应做什么？
+options:
+- id: a
+  text: 忽略这些证据，直到 Sprint 评审。
+- id: b
+  text: 检查新信息，并与产品负责人讨论范围，同时保护 Sprint 目标。
+- id: c
+  text: 允许利益相关者立即替换 Sprint 目标。
+- id: d
+  text: 请 Scrum Master 取消 Sprint。
+explanation:
+  correct: Scrum 团队可以在学习过程中与产品负责人一起调整范围，同时将 Sprint 目标作为承诺予以维护。
+  wrong:
+    a: 新信息可能意味着需要在 Sprint 期间进行调整；等待可能会错失响应的机会。
+    c: 利益相关者不能单方面替换 Sprint 目标；Sprint 目标指导团队在该 Sprint 中的工作。
+    d: Scrum Master 不会取消 Sprint；只有当 Sprint 目标变得过时时，产品负责人才能取消 Sprint。

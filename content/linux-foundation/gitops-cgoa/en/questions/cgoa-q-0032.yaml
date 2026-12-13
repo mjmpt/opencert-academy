@@ -1,0 +1,45 @@
+id: cgoa-q-0032
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team sets a Flux Kustomization interval and notices that a source revision is applied before
+  the next scheduled interval. An operator asks whether the schedule is being ignored.
+question: Which explanation best fits the documented controller behavior?
+options:
+- id: a
+  text: The interval is a retry delay that prevents processing source revisions until it expires.
+- id: b
+  text: The interval controls how often Kubernetes deletes objects absent from the source.
+- id: c
+  text: The controller applies each revision only after an operator runs kubectl apply.
+- id: d
+  text: A source revision change can trigger reconciliation outside the regular interval.
+answer:
+- d
+explanation:
+  correct: Flux documents that source revision changes can generate events handled outside the interval window.
+    The interval still defines reinspection cadence after reconciliation.
+  wrong:
+    a: The interval is the regular reconciliation cadence, not a gate that blocks event-triggered work.
+    b: Pruning concerns objects removed from the source and is configured separately from the inspection interval.
+    c: Deletion behavior depends on pruning configuration, not the interval by itself.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Flux Kustomization
+  checked: '2026-12-13'
+  expect:
+  - correcting any existing drift
+  - The minimum value should be 60 seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

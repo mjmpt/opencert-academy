@@ -1,0 +1,28 @@
+id: az700-q-0017
+exam: az-700
+lang: pt-br
+scenario: Um engenheiro de rede está criando uma VPN S2S do Azure para uma filial.
+  O ponto de extremidade público da filial é 203.0.113.40, e a LAN acessível é 10.44.0.0/16.
+  A VNet do Azure usa 10.70.0.0/16.
+question: Qual recurso do Azure deve descrever o ponto de extremidade da filial e
+  os prefixos da LAN?
+options:
+- id: a
+  text: Uma tabela de rotas associada à sub-rede da filial
+- id: b
+  text: Um perfil de cliente VPN do Azure para cada roteador da filial
+- id: c
+  text: Um gateway de rede local contendo o ponto de extremidade público e os prefixos
+    remotos
+- id: d
+  text: Um grupo de segurança de rede com a rede remota como uma etiqueta de serviço
+explanation:
+  correct: O gateway de rede local representa o dispositivo VPN remoto na configuração
+    do Azure e registra seu endereço público e os prefixos acessíveis.
+  wrong:
+    a: Uma tabela de rotas controla o roteamento de sub-rede do Azure e não representa
+      o par VPN remoto.
+    b: Os perfis de cliente P2S são para clientes individuais e não definem um site
+      remoto S2S.
+    d: Uma NSG filtra o tráfego e não pode definir o ponto de extremidade VPN remoto
+      nem os prefixos de rota.

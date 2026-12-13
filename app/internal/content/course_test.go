@@ -4,7 +4,7 @@ import "testing"
 
 // The AZ-900 course follows the skills outline order, and every lesson is in it once.
 func TestCourseOrder(t *testing.T) {
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -100,7 +100,7 @@ func TestCheckpoints(t *testing.T) {
 		}
 	}
 	// Real course: every lesson belongs to exactly one checkpoint.
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -125,7 +125,7 @@ func TestCheckpoints(t *testing.T) {
 }
 
 func TestQuestionsForObjective(t *testing.T) {
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}

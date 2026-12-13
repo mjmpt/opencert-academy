@@ -1,0 +1,23 @@
+id: az700-q-0054
+exam: az-700
+lang: fr
+scenario: Une règle d’administration de sécurité de VNet Manager refuse un flux de gestion. Un administrateur ajoute
+  une règle d’autorisation NSG, mais le flux reste refusé.
+question: Qu’est-ce qui explique ce résultat ?
+options:
+- id: a
+  text: Les règles NSG sont évaluées avant les règles VNet Manager, donc l’autorisation a une priorité supérieure.
+- id: b
+  text: Les ASG remplacent toujours les règles d’administration de sécurité et les règles NSG.
+- id: c
+  text: Bastion refuse automatiquement tout le trafic de gestion lorsqu’un NSG est associé.
+- id: d
+  text: Les règles d’administration de sécurité sont évaluées avant les règles NSG.
+explanation:
+  correct: Les règles d’administration de sécurité de VNet Manager sont évaluées avant les règles NSG. Un refus
+    central ne peut donc pas être annulé par une autorisation NSG locale.
+  wrong:
+    a: L’ordre d’évaluation est l’inverse de celui indiqué dans cette explication.
+    b: Les ASG sont des références utilisées dans les règles NSG et ne remplacent pas les stratégies centrales ou
+      NSG.
+    c: Bastion ne refuse pas automatiquement les flux parce qu’un NSG est associé.

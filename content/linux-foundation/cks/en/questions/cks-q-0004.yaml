@@ -1,0 +1,45 @@
+id: cks-q-0004
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team assesses a managed Kubernetes production cluster and a kubeadm test cluster. The production
+  provider manages control-plane hosts, while the platform team administers the test nodes.
+question: How should the team establish a useful CIS review scope?
+options:
+- id: a
+  text: Run the generic node benchmark on both clusters and treat unreadable checks as passed.
+- id: b
+  text: Select platform-appropriate benchmarks and document ownership and scanner visibility for each cluster.
+- id: c
+  text: Use the test-cluster report as evidence for production because both run Kubernetes.
+- id: d
+  text: Change every failed production control immediately, including provider-owned settings.
+answer:
+- b
+explanation:
+  correct: CIS provides separate Kubernetes and managed-service benchmark versions. Recording ownership and what
+    the scanner can observe makes findings interpretable and actionable.
+  wrong:
+    a: An unreadable check is inconclusive, and a generic node benchmark may not match the managed platform.
+    c: Different clusters have different configurations and control boundaries, so one report cannot establish the
+      other's state.
+    d: Provider-managed controls require supported provider procedures. A report should be reviewed before remediation.
+sources:
+- url: https://www.cisecurity.org/benchmark/kubernetes
+  title: CIS Kubernetes Benchmarks (CIS)
+  checked: '2026-12-13'
+  expect:
+  - secure configuration guidelines developed for Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

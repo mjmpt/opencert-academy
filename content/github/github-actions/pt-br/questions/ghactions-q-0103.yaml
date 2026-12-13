@@ -1,0 +1,27 @@
+id: ghactions-q-0103
+exam: github-actions
+lang: pt-br
+scenario: O título de uma solicitação de pull é verificado por uma etapa Bash. Atualmente, o fluxo de trabalho insere
+  `github.event.pull_request.title` diretamente no script `run`, e os responsáveis querem que o valor seja tratado
+  como dado de entrada.
+question: Qual mudança evita melhor que o título faça parte do código-fonte do shell gerado?
+options:
+- id: a
+  text: Definir uma variável de ambiente a partir da expressão e, em seguida, ler a variável entre aspas em um texto
+    fixo de script.
+- id: b
+  text: Colocar a expressão no script entre aspas simples e deixar o restante do comando inalterado.
+- id: c
+  text: Codificar a expressão em Base64 dentro do mesmo comando run e decodificá-la antes da validação.
+- id: d
+  text: Adicionar um comentário alertando os contribuidores para não incluírem pontuação de shell nos títulos.
+explanation:
+  correct: Passar o valor por `env` mantém-no fora do texto do script construído antes da análise do shell. Em seguida,
+    o script pode validá-lo como dado.
+  wrong:
+    b: A expansão da expressão ocorre antes de o shell receber o script, portanto colocá-la entre aspas nesse script
+      não impede de forma confiável a injeção de código-fonte.
+    c: Codificar o valor dentro do script já interpolado não elimina o ponto de expansão inseguro. É necessário
+      um canal de dados separado.
+    d: Os contribuidores controlam os títulos das solicitações de pull, e um comentário não impõe um tratamento
+      seguro nem restringe entradas criadas para explorar o sistema.

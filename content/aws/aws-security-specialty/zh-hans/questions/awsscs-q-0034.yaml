@@ -1,0 +1,20 @@
+id: awsscs-q-0034
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某运维团队正在停用一台允许入站 SSH 的堡垒机。其 EC2 实例由 Systems Manager 管理，安全团队要求使用集中式交互会话，并且不开放入站管理端口。
+question: 哪种方法最直接地满足要求？
+options:
+- id: a
+  text: 保持 SSH 端口开放，并每月分发新的共享私钥。
+- id: b
+  text: 使用 EC2 实例配置文件作为所有管理员的交互式终端。
+- id: c
+  text: 用每个实例上的公有 IP 替换堡垒机，并禁用密钥轮换。
+- id: d
+  text: 使用 Session Manager，并配置范围受限的操作员权限和会话日志记录。
+explanation:
+  correct: Session Manager 支持在不开放入站端口的情况下交互式访问受管节点。IAM 目标范围控制和会话日志记录可满足授权和证据需求。
+  wrong:
+    a: 密钥轮换无法移除入站 SSH 通道，也无法解决共享密钥的问责问题，因此不符合所述访问要求。
+    c: 公有地址会使每台主机都直接暴露，而禁用轮换会加剧凭证风险，并不能集中管理。
+    b: 实例配置文件向实例上的软件提供凭证。它不是管理员交互式访问的机制。

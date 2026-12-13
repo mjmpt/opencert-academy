@@ -1,0 +1,42 @@
+id: ghf-q-0105
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Several teams use an internal Action, but none knows who handles breakage after a change.
+question: What should the owning group add first?
+options:
+- id: a
+  text: A separate copy of the Action for every consumer.
+- id: b
+  text: Organization-wide write access for faster fixes.
+- id: c
+  text: A support model and a clearly defined maintainer team.
+- id: d
+  text: A public visibility setting to increase the user count.
+answer:
+- c
+explanation:
+  correct: A defined maintainer team and support model clarify responsibility for breakage and user requests.
+  wrong:
+    a: Separate copies fragment usage and leave each consumer responsible for its own version.
+    b: Organization-wide write access increases risk and does not identify who owns support.
+    d: Public visibility exposes the Action more broadly but does not establish who supports it.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - clearly defined team of maintainers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,50 @@
+id: awsscs-q-0061
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment service uses a database password that must change on a schedule. The team currently stores it
+  as a Parameter Store SecureString and has no process to update the database credential.
+question: Which change best meets the credential lifecycle requirement?
+options:
+- id: a
+  text: Keep the SecureString and schedule an instance restart every month.
+- id: b
+  text: Encrypt the password in the deployment repository with a customer KMS key.
+- id: c
+  text: Store the password as a String parameter and restrict console access.
+- id: d
+  text: Move the credential to Secrets Manager and configure a tested rotation workflow.
+answer:
+- d
+explanation:
+  correct: Secrets Manager is designed for credentials and supports rotation workflows that coordinate the stored
+    value with the target service.
+  wrong:
+    a: Restarting the instance does not change the database password or update the stored value.
+    b: Repository encryption still leaves the team responsible for distribution and target-side rotation, and expands
+      exposure to deployment identities.
+    c: String parameters are not encrypted, and console restrictions do not provide credential rotation.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/what-is-a-parameter.html
+  title: Parameter Store reference
+  checked: '2026-12-13'
+  expect:
+  - For secrets such as database credentials, API keys, or tokens, we recommend AWS Secrets Manager
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/best-practices.html
+  title: AWS Secrets Manager best practices
+  checked: '2026-12-13'
+  expect:
+  - Rotate your secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: otca-q-0002
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online booking team needs to learn which operation consumed most of one delayed confirmation request.
+  Its dashboard already shows an increase in average duration.
+question: Which telemetry record best supports the next step?
+options:
+- id: a
+  text: A resource attribute identifying the worker deployment environment.
+- id: b
+  text: A histogram metric aggregated across all confirmations.
+- id: c
+  text: A trace with timed spans for the delayed confirmation path.
+- id: d
+  text: A structured log containing the retry event name.
+answer:
+- c
+explanation:
+  correct: A trace presents spans for the operation path and their timings, allowing the team to inspect where that
+    request spent time. A metric identifies trends but usually aggregates many operations. A log may explain an
+    event, but does not necessarily lay out the nested timed path. A resource identifies the producer rather than
+    the request sequence.
+  wrong:
+    a: The resource identifies the source context, not the sequence and duration of operations for this request.
+    b: The histogram describes a distribution across a population, not the complete path of one confirmation.
+    d: The log may provide a useful event detail, but a trace is designed to show timed work and relationships along
+      an operation.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/
+  title: Signals | OpenTelemetry
+  checked: '2026-12-13'
+  expect:
+  - The path of a request through your application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

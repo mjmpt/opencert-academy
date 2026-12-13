@@ -1,0 +1,46 @@
+id: awsscs-q-0077
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A regulated company has AWS Config rules in workload accounts. Its security account has an aggregator,
+  but one newly created production account is absent from the central view.
+question: What should the security engineer verify first to establish whether the account is in scope?
+options:
+- id: a
+  text: Whether the account's resources are all tagged with the security account ID.
+- id: b
+  text: Whether the new account has an S3 bucket named after the aggregator.
+- id: c
+  text: Whether the aggregator's dashboard has been refreshed manually by an administrator.
+- id: d
+  text: Whether the aggregator's source configuration includes the account and its required Regions.
+answer:
+- d
+explanation:
+  correct: The aggregator only presents data from configured sources. Confirming account and Region inclusion tests
+    the central collection scope directly.
+  wrong:
+    a: Resource tags do not establish aggregator source membership.
+    b: Bucket naming does not enroll an AWS account as an aggregator source.
+    c: The missing account should be investigated in source configuration and authorization, not assumed to require
+      a manual dashboard refresh.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
+  title: Aggregating AWS Config data
+  checked: '2026-12-13'
+  expect:
+  - An aggregator is an AWS Config resource type
+  - An aggregator is an AWS Config resource type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

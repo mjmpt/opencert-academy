@@ -1,0 +1,24 @@
+id: ghf-q-0038
+exam: github-foundations
+lang: es
+scenario: Los usuarios de un proyecto público quieren comparar opciones para cambiar el nombre de una marca de configuración.
+  Los mantenedores todavía no han acordado un cambio y quieren una conversación abierta que pueda incluir preguntas
+  y aportes de la comunidad.
+question: ¿Dónde deben los mantenedores iniciar esta exploración preliminar?
+options:
+- id: a
+  text: Una conversación de Discussions habilitada para el repositorio.
+- id: b
+  text: Un pull request que cambia la marca antes de que se haya definido la propuesta.
+- id: c
+  text: Un issue asignado a todos los colaboradores del repositorio.
+- id: d
+  text: Una regla de protección de rama en la rama predeterminada.
+explanation:
+  correct: Discussions permite plantear preguntas abiertas y mantener conversaciones sobre el proyecto. Un administrador
+    debe habilitar esta funcionalidad para el repositorio.
+  wrong:
+    b: Un pull request sirve para proponer un cambio concreto en una rama, pero el grupo todavía no ha elegido ninguno.
+    c: Un issue puede hacer seguimiento de una tarea concreta, pero asignarlo a todos los colaboradores no crea
+      una conversación abierta y centrada.
+    d: La protección de ramas rige los cambios en una rama y no ofrece un foro para recabar opiniones de los usuarios.

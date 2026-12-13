@@ -1,0 +1,15 @@
+id: pmp-q-0103
+exam: pmp
+lang: pl
+scenario: "Kierownik zasobów musi wyrównać obciążenie zespołu, który przez miesiąc jest przydzielony w wymiarze 120 procent."
+question: "Które dwa działania najlepiej optymalizują zasoby? (Wybierz dwa.)"
+options:
+  - { id: a, text: "Ukryć nadmierne obciążenie w średnich wskaźnikach wykorzystania" }
+  - { id: b, text: "Przesunąć prace niekrytyczne poza miesiąc szczytowego obciążenia" }
+  - { id: c, text: "Wynegocjować czasowe, częściowe oddelegowanie specjalisty z innego projektu na okres szczytowego obciążenia" }
+  - { id: d, text: "Zatwierdzić stałe nadgodziny na cały miesiąc" }
+explanation:
+  correct: "Zmiana kolejności prac i czasowe pozyskanie dodatkowej przepustowości pozwalają strukturalnie wyrównać szczytowe obciążenie. Stałe nadgodziny prowadzą do wyczerpania zespołu, a uśrednione dane całkowicie ukrywają szczyt."
+  wrong:
+    a: "Uśrednianie ukrywa problem przed osobami sprawującymi nadzór."
+    d: "Nadgodziny jako domyślne rozwiązanie wyczerpują zespół i obniżają jakość."

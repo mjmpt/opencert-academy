@@ -1,0 +1,50 @@
+id: tf-q-0029
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Validation reports an unsupported provider argument.
+question: Which cause should be investigated first?
+options:
+- id: a
+  text: The selected Terraform workspace is missing from the backend.
+- id: b
+  text: The application health check is failing.
+- id: c
+  text: A remote object was deleted out of band.
+- id: d
+  text: The configuration may not match the installed provider schema or version.
+answer:
+- d
+explanation:
+  correct: An unsupported argument usually indicates a mismatch between configuration and the selected provider
+    schema or version.
+  wrong:
+    a: Workspace selection does not change which arguments a provider schema supports.
+    b: An application health check is unrelated to whether a provider schema accepts an HCL argument.
+    c: Out-of-band deletion may cause drift in a later plan, but it does not make an argument unsupported by the
+      provider schema.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/validate
+  title: terraform validate command reference
+  checked: '2026-12-12'
+  expect:
+  - syntactically valid and internally consistent
+  - terraform validate command
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

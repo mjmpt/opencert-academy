@@ -1,0 +1,45 @@
+id: gcd-q-0037
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payments team wants to track the proportion of checkout requests that return successfully. Its dashboard
+  currently reports healthy VM count.
+question: Which measure is the best SLI for the stated user outcome?
+options:
+- id: a
+  text: The ratio of successful eligible checkout responses to all eligible checkout requests.
+- id: b
+  text: The percentage of VM instances reporting a healthy status.
+- id: c
+  text: The number of application deployments completed during the week.
+- id: d
+  text: The percentage of engineers who acknowledge the on-call notification.
+answer:
+- a
+explanation:
+  correct: The ratio measures successful service responses against the requests users made, matching the stated
+    outcome.
+  wrong:
+    b: VM health is an infrastructure signal and can look healthy while requests fail.
+    c: Deployment count measures delivery activity, not service performance.
+    d: Acknowledgment measures response workflow, not checkout success.
+sources:
+- url: https://docs.cloud.google.com/stackdriver/docs/solutions/slo-monitoring
+  title: Concepts in service monitoring
+  checked: '2026-12-13'
+  expect:
+  - 'Service-level indicator (SLI): a measurement of performance.'
+  - An SLO is a target value for an SLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: redis-q-0047
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A subscription service wants Redis to recover recent writes while keeping request latency within a measured
+  budget. The team is comparing AOF synchronization policies.
+question: Which policy is documented as a compromise between durability and performance?
+options:
+- id: a
+  text: Disable both AOF and RDB regardless of whether records can be rebuilt.
+- id: b
+  text: Configure AOF to fsync every query and ignore disk latency measurements.
+- id: c
+  text: Use only an old RDB snapshot and treat it as a write log.
+- id: d
+  text: Configure AOF to fsync every second and validate the resulting recovery gap.
+answer:
+- d
+explanation:
+  correct: Redis describes AOF with fsync every second as a good compromise, while the actual service should validate
+    its recovery and latency behavior.
+  wrong:
+    a: Disabling persistence is suitable only when loss and rebuild behavior are acceptable.
+    b: Every-query synchronization can increase disk and latency costs, so it does not match the documented compromise.
+    c: RDB is a point-in-time snapshot and does not function as an operation log.
+sources:
+- url: https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/
+  title: Diagnosing latency issues
+  checked: '2026-12-13'
+  expect:
+  - 'AOF + fsync every second: this is a good compromise'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

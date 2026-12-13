@@ -1,0 +1,38 @@
+id: prom-q-0072
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-rules
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Prometheus alert is firing, but the team wants notification grouping, silencing, and routing to the
+  on-call team.
+question: Which component should own those notification behaviors?
+options:
+- id: a
+  text: The Prometheus expression browser
+- id: b
+  text: Alertmanager
+- id: c
+  text: A recording rule group
+- id: d
+  text: The `for` field on the alerting rule
+answer:
+- b
+explanation:
+  correct: Alertmanager provides notification routing, grouping, silencing, and related delivery behavior.
+  wrong:
+    a: The expression browser is for ad hoc PromQL queries and debugging.
+    c: Recording rules precompute expressions as time series; they do not route notifications.
+    d: The `for` field controls how long a condition remains active before firing, not delivery routing or silencing.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+  title: Alerting rules (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - not a fully-fledged notification solution
+  - Alertmanager
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+status: draft

@@ -1,0 +1,43 @@
+id: cgoa-q-0028
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A private cluster blocks inbound connections from build runners. The platform team has allowed outbound
+  access from its in-cluster delivery agent to the configuration repository.
+question: Which delivery design matches the stated network boundary?
+options:
+- id: a
+  text: A build runner opens a cluster connection and applies each manifest
+- id: b
+  text: A developer copies rendered manifests into a production pod
+- id: c
+  text: An in-cluster agent retrieves approved desired state from its source
+- id: d
+  text: A monitoring server sends resource definitions to the API server
+answer:
+- c
+explanation:
+  correct: In pull-based delivery the agent in the managed environment initiates retrieval of desired declarations.
+  wrong:
+    a: This requires the external runner to reach the cluster and perform deployment.
+    b: Copying files into a pod bypasses the intended declarative resource-management path.
+    d: Monitoring observes or reports system signals and is not the desired-state retrieval agent in this scenario.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents automatically pull the desired state declarations from the source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

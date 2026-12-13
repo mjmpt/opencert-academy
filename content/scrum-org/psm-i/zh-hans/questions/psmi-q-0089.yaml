@@ -1,0 +1,20 @@
+id: psmi-q-0089
+exam: psm-i
+lang: zh-hans
+scenario: 在 Sprint 计划期间，产品待办列表最靠前的事项仍有一个尚未解决的集成问题。
+question: 最合适的下一步是什么？
+options:
+- id: a
+  text: 产品负责人估算该事项的规模，并告诉开发人员如何构建。
+- id: b
+  text: 利益相关者委员会决定实施方式和 Sprint 范围。
+- id: c
+  text: Scrum Master 指派一名集成专家并锁定该事项。
+- id: d
+  text: 开发人员和产品负责人讨论该事项、梳理并加深理解，然后选择他们能够预测完成的工作。
+explanation:
+  correct: 开发人员和产品负责人可以通过讨论和待办事项梳理澄清该事项，然后选择开发人员能够预测在 Sprint 内完成的工作。
+  wrong:
+    a: 产品负责人不会估算该事项的规模，也不会指导开发人员如何构建。
+    b: 利益相关者可以提供建议，但不会决定实施方式或 Sprint 范围。
+    c: Scrum Master 不会指派专家，也不会把事项锁定在范围内。

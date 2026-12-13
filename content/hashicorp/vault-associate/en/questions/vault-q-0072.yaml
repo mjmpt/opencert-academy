@@ -1,0 +1,46 @@
+id: vault-q-0072
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A token is authorized to request a database credential, but Vault reports a connection failure when it
+  contacts the configured database.
+question: What should the operator investigate first?
+options:
+- id: a
+  text: Check database engine configuration and connectivity to the target database.
+- id: b
+  text: Replace the token policy with root capabilities.
+- id: c
+  text: Move the database role under a KV mount.
+- id: d
+  text: Assume authorization guarantees credential generation and retry without inspection.
+answer:
+- a
+explanation:
+  correct: The failure occurs after authorization, so inspect the engine's connection configuration and network
+    path.
+  wrong:
+    b: Root capabilities broaden access and do not resolve a connection failure.
+    c: KV stores values; database roles belong to the database secrets engine.
+    d: Authorization allows the request but does not guarantee that the external database is reachable or correctly
+      configured.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - Secrets engines
+  - KV secrets engine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

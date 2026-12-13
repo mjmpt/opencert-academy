@@ -1,0 +1,16 @@
+id: itil-q-0055
+exam: itil5f
+lang: pl
+scenario: "Uczestnik warsztatu pyta, do jakiej grupy w ITIL (Version 5) należą ciągłe doskonalenie, umożliwianie zmian i zarządzanie incydentami."
+question: "Która klasyfikacja jest prawidłowa?"
+options:
+  - { id: a, text: "They are management practices, grouped as general management practices and product and service management practices" }
+  - { id: b, text: "They are value chain activities and cannot be practices" }
+  - { id: c, text: "They belong only to suppliers" }
+  - { id: d, text: "They are tools, not practices" }
+explanation:
+  correct: "Praktyki zarządzania to zdolności organizacyjne służące wykonywaniu pracy związanej z zarządzaniem usługami. ITIL (Version 5) dzieli je na ogólne praktyki zarządzania oraz praktyki zarządzania produktami i usługami."
+  wrong:
+    b: "Działania łańcucha wartości korzystają z praktyk. Kategorie te są odrębnymi elementami systemu wartości."
+    c: "Praktyki to zdolności dostawcy, stosowane z partnerami tam, gdzie ma to zastosowanie."
+    d: "Narzędzia wspierają praktyki. Wymienione elementy same są praktykami."

@@ -1,0 +1,21 @@
+id: kcn-q-0008
+exam: kcna
+lang: ja
+scenario: namespace のチームは Deployment を作成できますが、承認された CPU request の合計を超えてはなりません。この namespace 全体の合計制約を表す Kubernetes
+  object はどれですか？
+question: namespace 全体の CPU request budget を適用する object はどれですか？
+options:
+- id: a
+  text: LimitRange。
+- id: b
+  text: Deployment selector。
+- id: c
+  text: ResourceQuota。
+- id: d
+  text: ServiceAccount。
+explanation:
+  correct: ResourceQuota は、設定に応じて CPU request を含む、namespace 全体の resource 使用量を制限できます。
+  wrong:
+    a: LimitRange は個々の object や container に対する既定値と範囲を設定します。namespace 全体の合計使用量を制限するものではありません。
+    b: selector は label に基づいて object を一致させるもので、resource の合計量は制限しません。
+    d: ServiceAccount は workload の identity を提供するもので、resource budget は設定しません。

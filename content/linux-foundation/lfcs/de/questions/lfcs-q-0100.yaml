@@ -1,0 +1,21 @@
+id: lfcs-q-0100
+exam: lfcs
+lang: de
+scenario: Ein neuer RHEL-Host muss LDAP-Benutzer und -Gruppen über SSSD auflösen.
+question: Welche Datei enthält die SSSD-Domänen- und Anbieter-Konfiguration?
+options:
+- id: a
+  text: /etc/sssd/sssd.conf
+- id: b
+  text: /etc/passwd
+- id: c
+  text: /etc/hosts.allow
+- id: d
+  text: /etc/security/limits.conf
+explanation:
+  correct: SSSD-Domänen und ihre Identitätsanbieter-Einstellungen werden in `/etc/sssd/sssd.conf` konfiguriert.
+  wrong:
+    b: '`/etc/passwd` speichert lokale Kontodatensätze. Werden entfernte Identitäten dort manuell kopiert, entstehen
+      doppelte Zuständigkeiten.'
+    c: Dies ist nicht die SSSD-Domänenkonfigurationsdatei und definiert keine LDAP-Sucheinstellungen.
+    d: Diese Datei betrifft Ressourcenlimits und kann keinen LDAP-Identitätsanbieter konfigurieren.

@@ -1,0 +1,44 @@
+id: ghf-q-0083
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise owner sets a Copilot feature policy to disabled for every organization. An organization
+  owner later opens Copilot settings and wants to enable that feature for a small pilot.
+question: What should the organization owner expect when attempting this change?
+options:
+- id: a
+  text: The organization cannot override the specific enterprise policy
+- id: b
+  text: The pilot can use it after each member accepts an invitation
+- id: c
+  text: The organization policy takes precedence because it is more specific
+- id: d
+  text: The feature becomes available if the repository is public
+answer:
+- a
+explanation:
+  correct: A specific enterprise Copilot policy constrains organizations and cannot be overridden by an organization-level
+    choice.
+  wrong:
+    b: Invitations do not change the hierarchy of Copilot policy settings.
+    c: Greater specificity at the organization level does not reverse a specific enterprise policy.
+    d: Repository visibility does not override an enterprise policy for the feature.
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/manage-policies
+  title: Managing policies and features for GitHub Copilot in your organization
+  checked: '2026-12-13'
+  expect:
+  - cannot override
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

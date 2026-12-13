@@ -1,0 +1,65 @@
+# AWS DEA-C01 facts checked against AWS Certification and AWS Documentation on 2026-12-12.
+# Objective names are short paraphrases of the published task statements.
+exams:
+  - id: aws-data-engineer
+    vendor: AWS
+    name: "AWS Certified Data Engineer Associate"
+    code: DEA-C01
+    version: "DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)"
+    target_for_content: true
+    version_notes: "The active AWS guide is for DEA-C01. Revision 1.2 changes the out-of-scope services list; it does not replace the published task outline."
+    exam_languages: [en, ja, ko, zh-hans]
+    language_notes: "AWS lists English, Japanese, Korean, and Simplified Chinese. Polish is not listed. Codes are limited to the supported content-language codes."
+    question_count: "65 total: 50 scored and 15 unscored"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 130
+    passing_score: "720 scaled score on a 100 to 1,000 scale"
+    aliases: [DEA-C01, "AWS Certified Data Engineer Associate"]
+    practice: { questions: 65, minutes: 130, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "OCA practice configuration only. AWS reports a 720 scaled score, not a percent threshold. Practice items and minutes are estimates and are not represented as an AWS scoring simulation." }
+    price_usd: "150"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-12
+    notes: "AWS describes 2 to 3 years of data engineering experience and 1 to 2 years of AWS hands-on experience as the target candidate profile, not as prerequisites. The exam is compensatory and pass/fail overall."
+    sources:
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain1.html
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain2.html
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain3.html
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01-domain4.html
+      - https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/dea-01-revisions.html
+      - https://aws.amazon.com/certification/certified-data-engineer-associate/
+    domains:
+      - id: awsdeng-ingest
+        name: "Data Ingestion and Transformation"
+        weight: "34%"
+        objectives:
+          - { id: awsdeng-ingest-1, name: "Perform data ingestion from batch and streaming sources" }
+          - { id: awsdeng-ingest-2, name: "Transform and process data using suitable services and techniques" }
+          - { id: awsdeng-ingest-3, name: "Orchestrate data pipelines and workflows" }
+          - { id: awsdeng-ingest-4, name: "Apply programming concepts to data engineering" }
+      - id: awsdeng-store
+        name: "Data Store Management"
+        weight: "26%"
+        objectives:
+          - { id: awsdeng-store-1, name: "Select data stores for workload requirements" }
+          - { id: awsdeng-store-2, name: "Understand data cataloging systems" }
+          - { id: awsdeng-store-3, name: "Design data models and schemas" }
+          - { id: awsdeng-store-4, name: "Design data models and schema evolution" }
+      - id: awsdeng-ops
+        name: "Data Operations and Support"
+        weight: "22%"
+        objectives:
+          - { id: awsdeng-ops-1, name: "Automate data processing with AWS services" }
+          - { id: awsdeng-ops-2, name: "Analyze data with AWS services" }
+          - { id: awsdeng-ops-3, name: "Maintain and monitor data pipelines" }
+          - { id: awsdeng-ops-4, name: "Ensure data quality" }
+      - id: awsdeng-security
+        name: "Data Security and Governance"
+        weight: "18%"
+        objectives:
+          - { id: awsdeng-security-1, name: "Implement authentication and authorization for data resources" }
+          - { id: awsdeng-security-2, name: "Protect data with encryption and privacy controls" }
+          - { id: awsdeng-security-3, name: "Ensure data encryption and masking" }
+          - { id: awsdeng-security-4, name: "Prepare logs for audit" }
+          - { id: awsdeng-security-5, name: "Understand data privacy and governance" }

@@ -1,0 +1,45 @@
+id: pcet-q-0024
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A library's candidate build passes all planned checks except an integration test blocked because the controlled
+  notice receiver is unavailable. The release manager must document the evidence and decide whether to proceed.
+question: Which report gives the clearest basis for a later review of that decision?
+options:
+- id: a
+  text: A note saying the build looked acceptable and the team was busy.
+- id: b
+  text: The candidate revision, test scope and command, results, blocked behavior, and accepted or unresolved risk.
+- id: c
+  text: A statement that the test suite passed because the blocked test was not run.
+- id: d
+  text: A copy of the test names without the revision, outcomes, or environment.
+answer:
+- b
+explanation:
+  correct: A useful completion report identifies what revision and scope were checked, what ran, what did not run,
+    and how the remaining risk was handled.
+  wrong:
+    a: This note gives no reproducible evidence and does not identify the behavior that remains unverified.
+    c: A blocked test is not a passing result. The report must preserve that limitation rather than convert it into
+      success.
+    d: Test names alone do not show which candidate was tested or what outcomes were observed.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test runner is a component which orchestrates the execution of tests and provides the outcome to the user
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghf-q-0023
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer wants pull requests touching `/deploy/` to request review from the platform team.
+question: Which repository file supports that routing?
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: CONTRIBUTING.md
+- id: c
+  text: LICENSE
+- id: d
+  text: README.md
+answer:
+- a
+explanation:
+  correct: CODEOWNERS maps paths to owners so GitHub can request their review on matching pull requests. CONTRIBUTING
+    explains how to contribute, LICENSE gives reuse terms, and README provides project introduction.
+  wrong:
+    b: CONTRIBUTING explains the contribution process; it does not map file paths to review owners.
+    c: LICENSE gives reuse terms and cannot request a platform review.
+    d: README introduces the project but does not route path-specific review requests.
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+  title: About Code Owners
+  checked: '2026-12-13'
+  expect:
+  - Code owners are automatically requested for review when someone opens a pull request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

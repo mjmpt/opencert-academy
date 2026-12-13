@@ -1,0 +1,44 @@
+id: lfcs-q-0095
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A group of build users need a soft open-file limit of 4096 for new PAM logins, with an administrative
+  ceiling of 8192. The relevant login service already loads pam_limits.
+question: Which limits.conf rule pair expresses that policy?
+options:
+- id: a
+  text: '@build hard nproc 4096 and @build soft nproc 8192'
+- id: b
+  text: '@build soft nofile 4096 and @build hard nofile 8192'
+- id: c
+  text: build soft MemoryMax 4096 and build hard MemoryHigh 8192
+- id: d
+  text: '* soft nofile 8192 and @build hard nofile 4096'
+answer:
+- b
+explanation:
+  correct: The group selector uses @build, nofile names the descriptor limit, and separate soft and hard rows set
+    the requested values.
+  wrong:
+    a: nproc is a process-count resource, not open files, and the soft value should not exceed the hard ceiling.
+    c: MemoryHigh and MemoryMax are systemd unit resource-control settings, not pam_limits resource item names.
+    d: This applies a broad soft limit to all users and sets the group's hard ceiling below the requested soft value.
+sources:
+- url: https://man7.org/linux/man-pages/man5/limits.conf.5.html
+  title: limits.conf(5)
+  checked: '2026-12-13'
+  expect:
+  - all limit settings are set per login
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

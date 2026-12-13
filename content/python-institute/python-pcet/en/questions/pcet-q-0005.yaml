@@ -1,0 +1,59 @@
+id: pcet-q-0005
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A Python function processes customer records. A report shows a `NameError` during one run, while other
+  records complete normally. The engineer is writing an incident note and must distinguish the exception from its
+  cause.
+
+  '
+question: 'What does the exception itself establish?
+
+  '
+options:
+- id: a
+  text: That a person intentionally introduced a defect into the program.
+- id: b
+  text: That the source has a syntax error and could not be parsed.
+- id: c
+  text: That Python could not resolve a name during execution, while further investigation is needed to identify
+    why.
+- id: d
+  text: That every customer record will produce the same failure.
+answer:
+- c
+explanation:
+  correct: 'Python raises `NameError` when a name cannot be found. The exception is evidence of runtime behavior,
+    not a complete explanation of its origin.
+
+    '
+  wrong:
+    a: 'An exception does not establish intent or identify which person made a mistake.
+
+      '
+    b: 'A `NameError` occurs during name resolution; syntax errors are a distinct category.
+
+      '
+    d: 'One execution does not establish that all records follow the same path or fail.
+
+      '
+sources:
+- url: https://docs.python.org/3/reference/executionmodel.html
+  title: Execution model
+  checked: '2026-12-13'
+  expect:
+  - When a name is not found at all, a NameError exception is raised
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,20 @@
+id: ckad-q-0008
+exam: ckad
+lang: ja
+scenario: API のアプリケーションコンテナが起動する前に、生成された構成ファイルを検証する必要があります。
+question: 必要な実行順序を実現する Pod の機能はどれですか？
+options:
+- id: a
+  text: アプリケーションの readiness probe
+- id: b
+  text: readiness を考慮する selector を持つ Service
+- id: c
+  text: 先に記述した 2 つ目の通常のアプリケーションコンテナ
+- id: d
+  text: 正常終了する従来型の init コンテナ
+explanation:
+  correct: init コンテナは通常のアプリケーションコンテナの起動前に完了します。
+  wrong:
+    a: readiness は起動後のトラフィックを制御します。
+    c: 通常のコンテナの起動順序は保証されません。
+    b: Service はコンテナの起動順序を制御しません。

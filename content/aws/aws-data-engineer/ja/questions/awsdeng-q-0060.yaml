@@ -1,0 +1,20 @@
+id: awsdeng-q-0060
+exam: aws-data-engineer
+lang: ja
+scenario: Athena クエリロールには Lake Formation でテーブルの SELECT 権限があり、クエリを開始できます。S3 の場所は登録済みですが、クエリ監査ログには、統合サービスが管理対象データアクセスを要求した際の認可エラーが記録されています。
+question: クエリ経路で使用されるプリンシパルについて、チームはどの IAM 権限を確認すべきですか？
+options:
+- id: a
+  text: lakeformation:GrantPermissions
+- id: b
+  text: iam:CreateAccessKey
+- id: c
+  text: lakeformation:GetDataAccess
+- id: d
+  text: s3:PutBucketPolicy
+explanation:
+  correct: 統合アクセス経路では、該当するプリンシパルまたは実行ロールに lakeformation:GetDataAccess が必要です。
+  wrong:
+    a: GrantPermissions は許可を変更するための管理アクションであり、ここで説明されている通常のデータアクセス権限ではありません。
+    b: 長期間有効な認証情報を作成しても、管理対象データへのアクセスは許可されず、クエリの認可にも関係ありません。
+    d: バケットポリシーの変更は必要な Lake Formation データアクセスアクションではなく、リスクを広げます。

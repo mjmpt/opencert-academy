@@ -1,0 +1,44 @@
+id: cnpa-q-0003
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Deployment requests five replicas. The API accepts the object, but only two Pods become available. Three
+  Pods remain Pending because the cluster has insufficient schedulable capacity.
+question: What is the most accurate explanation of the controller's current role?
+options:
+- id: a
+  text: It has completed the request because the API accepted the object, so status no longer matters.
+- id: b
+  text: It must create Pods directly on nodes even when the scheduler reports insufficient capacity.
+- id: c
+  text: It should lower the Deployment spec to two replicas because status always overrides desired configuration.
+- id: d
+  text: It continues trying to move the cluster toward the requested state, while capacity blocks full convergence.
+answer:
+- d
+explanation:
+  correct: Controllers work toward desired state, but their actions can be limited by cluster conditions such as
+    insufficient capacity.
+  wrong:
+    a: API acceptance is not evidence that the workload reached its target. The reported status remains important.
+    b: A Deployment controller does not bypass scheduling or place containers directly on nodes.
+    c: Status reports observed conditions. It does not automatically rewrite the approved desired replica count.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Controllers
+  checked: '2026-12-13'
+  expect:
+  - Each controller tries to move the current cluster state closer to the desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

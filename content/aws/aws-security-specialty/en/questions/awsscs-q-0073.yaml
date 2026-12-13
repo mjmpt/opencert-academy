@@ -1,0 +1,49 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pull request adds a CloudFormation template with a storage resource that lacks the organization's required
+  encryption property. The team wants authors to see the failure before deployment, and its CI pipeline can run
+  policy checks.
+question: Which control should the team add for early feedback?
+options:
+- id: a
+  text: An AWS Config rule that evaluates the resource after it is created
+- id: b
+  text: A CloudFormation Guard validation step in the automated build
+- id: c
+  text: A CloudFormation Hook configured only after stack operations complete
+- id: d
+  text: A service control policy that inserts encryption into the template
+answer:
+- b
+explanation:
+  correct: Guard evaluates JSON or YAML configuration against policy rules and can run in an automated build before
+    deployment.
+  wrong:
+    a: AWS Config evaluates recorded resource configuration after deployment, so it does not provide the requested
+      predeployment author feedback.
+    c: Hooks evaluate configured CloudFormation operations before allowing them, but the stated need is a template
+      check in the team's build pipeline.
+    d: An SCP controls whether principals may call APIs. It does not edit or insert properties into a submitted
+      template.
+sources:
+- url: https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-guard.html
+  title: Validate templates with Guard
+  checked: '2026-12-13'
+  expect:
+  - policy-as-code tool
+  - policy-as-code tool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: awsscs-q-0073

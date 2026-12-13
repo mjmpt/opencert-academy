@@ -1,0 +1,45 @@
+id: otca-q-0027
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An observability team plans to use one declarative SDK file for Java and Python services. It relies on
+  an experimental detector and an OTLP HTTP exporter.
+question: What should the team verify before using the file across both production workloads?
+options:
+- id: a
+  text: That the YAML parser accepts the file, since this guarantees all SDK components work
+- id: b
+  text: That each implementation version supports declarative configuration and the selected components
+- id: c
+  text: That the schema is stable, which means implementation support is stable too
+- id: d
+  text: That environment variables are automatically merged over every file setting
+answer:
+- b
+explanation:
+  correct: Declarative configuration support varies by language and implementation. The team must confirm component
+    support for each deployed SDK version.
+  wrong:
+    a: Syntax acceptance does not prove that the implementation supports each component or behavior.
+    c: The schema is stable, but support across implementations remains experimental and varies.
+    d: Unreferenced environment variables are ignored when the file is active.
+sources:
+- url: https://opentelemetry.io/docs/languages/sdk-configuration/declarative-configuration/
+  title: Declarative configuration
+  checked: '2026-12-13'
+  expect:
+  - Support for declarative configuration in various implementations is still experimental
+  - Support for declarative configuration varies by language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

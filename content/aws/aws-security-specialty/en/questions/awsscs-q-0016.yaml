@@ -1,0 +1,47 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.1
+type: single
+origin: ai-draft
+lang: en
+id: awsscs-q-0016
+difficulty_target: medium
+scenario: A company invited an existing AWS account into its organization. During a response drill, the central
+  security team finds that its expected member-account role is absent.
+question: What should the account team do before declaring the responder workflow ready?
+options:
+- id: a
+  text: Ask AWS Support to recreate the organization from the management account.
+- id: b
+  text: Wait for the organization to create the default role during its next policy refresh.
+- id: c
+  text: Create and test an approved cross-account responder role in the invited account, then record its trust and
+    permission boundaries.
+- id: d
+  text: Create permanent access keys for the security team and store them in its shared runbook.
+answer:
+- c
+explanation:
+  correct: AWS states invited accounts do not automatically receive OrganizationAccountAccessRole. The team needs
+    an intentional and tested access path.
+  wrong:
+    a: Recreating the organization is unrelated and would be a disruptive response to a missing account role.
+    b: The default role creation behavior is not a delayed organization policy refresh. It does not apply to invited
+      accounts.
+    d: Long-lived shared access keys undermine controlled identity and are not an appropriate substitute for tested
+      role assumption.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_accounts_access.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - accounts that you invite to join your organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

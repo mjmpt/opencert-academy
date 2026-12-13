@@ -1,0 +1,48 @@
+id: cnpe-q-0041
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Istio team has enabled strict mTLS for a billing workload and wants only the reports service account
+  to read its summary endpoint. Another meshed workload can reach billing over the network.
+question: Which policy design restricts the HTTP request by both authenticated caller and operation?
+options:
+- id: a
+  text: A NetworkPolicy allowing the reports pod label to connect to the billing pod port.
+- id: b
+  text: A PeerAuthentication policy with PERMISSIVE mode on the billing workload.
+- id: c
+  text: A Service selecting billing pods and publishing the summary port internally.
+- id: d
+  text: An AuthorizationPolicy matching the reports principal, GET method, and summary path.
+answer:
+- d
+explanation:
+  correct: AuthorizationPolicy can evaluate the mTLS-authenticated principal and HTTP operation, limiting access
+    to the intended identity and route.
+  wrong:
+    a: NetworkPolicy restricts pod traffic at the network layer but does not check the authenticated service identity
+      or HTTP path.
+    b: PeerAuthentication sets the accepted transport security mode; permissive mode would also accept plaintext
+      and does not authorize an endpoint.
+    c: A Service provides stable discovery and port routing for selected pods, but it does not enforce caller identity
+      or method permissions.
+sources:
+- url: https://istio.io/latest/docs/tasks/security/authorization/authz-http/
+  title: Authorization
+  checked: '2026-12-13'
+  expect:
+  - Authorization
+  - Authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

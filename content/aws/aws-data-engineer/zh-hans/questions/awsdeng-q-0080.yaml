@@ -1,0 +1,20 @@
+id: awsdeng-q-0080
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 应用程序调用 StartQueryExecution，但查询费用和配置被归到错误的团队边界下。
+question: 应用程序应如何指定预期的工作组？
+options:
+- id: a
+  text: 在 QueryExecutionContext 中设置 Glue 爬网程序名称
+- id: b
+  text: 在 API 请求中设置 WorkGroup
+- id: c
+  text: 在 SQL WHERE 子句中添加工作组
+- id: d
+  text: 将 S3 对象 ACL 设置为工作组名称
+explanation:
+  correct: 启动查询执行时，API 请求可以指定工作组名称。
+  wrong:
+    a: 爬网程序名称不是工作组选择器。
+    c: SQL 谓词用于筛选数据，不能选择查询设置。
+    d: S3 ACL 不会选择 Athena 工作组。

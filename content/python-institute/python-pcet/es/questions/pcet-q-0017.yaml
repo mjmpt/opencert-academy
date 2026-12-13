@@ -1,0 +1,24 @@
+id: pcet-q-0017
+exam: python-pcet
+lang: es
+scenario: Un servicio de Python transforma filas de citas de una base de datos en una solicitud para un proveedor de mensajes.
+  Ambos componentes superan sus comprobaciones aisladas, pero a veces se pierde un campo de zona horaria en el límite.
+question: ¿Qué nivel de pruebas examina de forma más directa si este intercambio de datos funciona correctamente?
+options:
+- id: a
+  text: Pruebas de integración de la transformación de datos de la base de datos y del adaptador del proveedor
+- id: b
+  text: Pruebas de aceptación de la redacción de los recordatorios de la clínica
+- id: c
+  text: Pruebas unitarias únicamente del formateador de fechas
+- id: d
+  text: Pruebas del sistema de la versión completa con respecto a todos los requisitos de los usuarios
+explanation:
+  correct: El defecto notificado ocurre donde los componentes intercambian datos, que es el foco de las pruebas de integración.
+  wrong:
+    b: La aceptación de la redacción se refiere a su idoneidad para los usuarios y no comprobaría específicamente el límite
+      de datos.
+    c: Una prueba unitaria únicamente del formateador no ejercita la interacción entre la base de datos y el adaptador, donde
+      se pierde el campo.
+    d: Las pruebas del sistema pueden detectar el problema de forma general, pero las pruebas de integración se dirigen directamente
+      al límite entre componentes descrito.

@@ -1,0 +1,45 @@
+id: cks-q-0036
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team applies namespace egress isolation to a payment worker. Service requests work by IP address, but
+  lookups fail. The team confirms the CNI enforces NetworkPolicy and identifies the cluster DNS Pods.
+question: Which change most directly restores name resolution without granting general outbound access?
+options:
+- id: a
+  text: Add a narrowly selected DNS destination rule for UDP and TCP port 53.
+- id: b
+  text: Remove the egress policy and rely on the namespace ingress policy to restrict clients.
+- id: c
+  text: Add an egress rule permitting all protocols to every address in the cluster CIDR.
+- id: d
+  text: Add an ingress rule allowing DNS requests into the payment worker Pods.
+answer:
+- a
+explanation:
+  correct: Default-deny egress blocks DNS. A separate rule selecting the actual DNS endpoints and allowing the needed
+    DNS transports restores lookups while keeping other egress restricted.
+  wrong:
+    b: Ingress rules govern inbound connections and do not restore outbound DNS queries.
+    c: A broad cluster-wide destination allowance may expose unrelated services and protocols.
+    d: DNS queries originate from the worker, so permitting inbound traffic to the worker does not address the blocked
+      egress path.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies
+  checked: '2026-12-13'
+  expect:
+  - A default deny-all egress policy also blocks DNS traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

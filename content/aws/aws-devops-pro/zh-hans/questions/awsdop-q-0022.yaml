@@ -1,0 +1,20 @@
+id: awsdop-q-0022
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某团队需要使用少量请求测试新的 Lambda 函数版本，同时保留快速恢复流量的途径。
+question: 应该配置什么？
+options:
+- id: a
+  text: 将生产别名直接指向 `$LATEST`，然后检查源分支。
+- id: b
+  text: 发布两个函数版本，并通过添加一个加权版本的别名在两者之间路由流量。
+- id: c
+  text: 将函数包复制到现有版本上，而不发布新版本。
+- id: d
+  text: 使用 EC2 最低运行状况主机数设置来划分 Lambda 请求。
+explanation:
+  correct: 加权别名可以在已发布的版本之间拆分流量；如果指标恶化，也可以快速将流量切回。
+  wrong:
+    a: 别名不能指向 $LATEST，检查分支也无法安全地拆分生产流量。
+    c: 已发布的版本是不可变快照；不发布新版本而覆盖软件包，无法提供按版本加权路由。
+    d: 最低运行状况主机数设置适用于 EC2 部署，不适用于 Lambda 请求路由。

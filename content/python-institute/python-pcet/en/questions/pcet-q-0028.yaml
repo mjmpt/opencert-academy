@@ -1,0 +1,44 @@
+id: pcet-q-0028
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic is testing a reminder formatter that calls an external messaging service. The test should confirm
+  that the formatter requests delivery to the selected synthetic address without sending a real message.
+question: Which test double is best suited to record and check the requested call?
+options:
+- id: a
+  text: A real messaging account connected to the clinic's production gateway.
+- id: b
+  text: A mock configured to record the sender call and its arguments.
+- id: c
+  text: A stub that returns a fixed response but records no interaction.
+- id: d
+  text: A static type checker that examines the sender's annotations.
+answer:
+- b
+explanation:
+  correct: A mock can record how the dependency was used so the test can assert its arguments without contacting
+    the gateway.
+  wrong:
+    a: A production account risks an unintended real message and introduces an external dependency.
+    c: A basic stub controls a response but does not by itself verify the requested call.
+    d: Static type checking does not exercise or record runtime interaction.
+sources:
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library (Python)
+  checked: '2026-12-13'
+  expect:
+  - make assertions about how they have been used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

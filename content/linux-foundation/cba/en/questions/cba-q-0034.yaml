@@ -1,0 +1,46 @@
+id: cba-q-0034
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage frontend plugin provides a catalog page and links to the scaffolder. After a route refactor,
+  the catalog page renders, but its scaffolder link points to a path that does not exist in this deployment.
+question: Which frontend configuration should the team review to correct the destination?
+options:
+- id: a
+  text: The plugin route declarations and the app's route bindings.
+- id: b
+  text: The catalog database connection configured for the backend.
+- id: c
+  text: The catalog entity provider's scheduled ingestion settings.
+- id: d
+  text: The backend service implementation for reading configuration.
+answer:
+- a
+explanation:
+  correct: Plugins can declare provided and external routes, while the app binds destinations to concrete URLs.
+    Review those declarations and bindings together after a route refactor.
+  wrong:
+    b: Database connectivity may affect catalog data, but it does not determine the frontend destination for a plugin
+      link.
+    c: Entity ingestion controls catalog contents, not cross-plugin frontend navigation.
+    d: A backend configuration service supplies server-side utility behavior. It is not the documented owner of
+      frontend route binding in this scenario.
+sources:
+- url: https://backstage.io/docs/frontend-system/architecture/plugins/
+  title: Frontend Plugins (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - routes and externalRoutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

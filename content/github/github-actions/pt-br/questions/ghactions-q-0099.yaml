@@ -1,0 +1,23 @@
+id: ghactions-q-0099
+exam: github-actions
+lang: pt-br
+scenario: Um repositório público permite tags de versão de branches aprovadas, exige um revisor e aplica um temporizador de
+  20 minutos à produção. Um operador propõe remover o revisor porque o temporizador já está configurado.
+question: Qual afirmação explica melhor o efeito de manter os dois controles?
+options:
+- id: a
+  text: O temporizador verifica independentemente o conteúdo da versão antes de permitir a implantação.
+- id: b
+  text: O revisor restringe o padrão das tags enquanto o temporizador verifica a branch de origem.
+- id: c
+  text: O temporizador acrescenta um atraso, enquanto o revisor fornece uma decisão de aprovação humana.
+- id: d
+  text: O temporizador disponibiliza os segredos do ambiente enquanto o revisor verifica os logs posteriormente.
+explanation:
+  correct: O temporizador de espera atrasa o job pelo intervalo configurado. O revisor obrigatório decide separadamente se
+    a implantação em espera deve prosseguir.
+  wrong:
+    a: Um temporizador de espera não inspeciona uma versão nem avalia seu conteúdo.
+    b: A elegibilidade de tags ou branches é tratada pelas políticas de branches de implantação; o revisor aprova o job.
+    d: Os segredos do ambiente ficam disponíveis depois que as regras de proteção são aprovadas, não durante o temporizador
+      nem somente após a revisão pós-implantação.

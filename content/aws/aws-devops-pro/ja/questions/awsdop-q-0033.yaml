@@ -1,0 +1,21 @@
+id: awsdop-q-0033
+exam: aws-devops-pro
+lang: ja
+scenario: ある企業は AWS Organizations にメンバーアカウントを追加しており、後から追加されたアカウントにもベースラインを自動的にデプロイするため、CloudFormation StackSets
+  を使用したいと考えています。また、必要な StackSets ロールは AWS に作成させたいと考えています。
+question: どの設定が要件を満たしますか？
+options:
+- id: a
+  text: ターゲットアカウントのロールを使用しないセルフマネージドのアクセス許可
+- id: b
+  text: 自動デプロイを有効にしたサービスマネージド StackSet のアクセス許可
+- id: c
+  text: 管理アカウントからのみデプロイする CDK コンストラクト
+- id: d
+  text: CloudFormation アクションを許可する SCP
+explanation:
+  correct: サービスマネージドのアクセス許可は Organizations と統合され、必要なロールを作成し、新しく組織に追加されたアカウントへの自動デプロイをサポートします。
+  wrong:
+    a: セルフマネージドのアクセス許可では、オペレーターが必要なロールを作成し、維持する必要があります。
+    c: CDK コンストラクトは作成時の抽象化であり、それ自体が StackSet の自動デプロイを設定するものではありません。
+    d: SCP は最大権限を制御しますが、スタックをデプロイしたり、サービスロールを作成したりするものではありません。

@@ -1,0 +1,52 @@
+id: cnpe-q-0027
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A managed cache custom resource is stuck terminating. Its finalizer belongs to the operator, and the operator
+  cannot reach the cache provider. The provider may still hold customer data.
+question: What is the safest next action for the on-call platform engineer?
+options:
+- id: a
+  text: Remove the finalizer immediately so Kubernetes can finish deleting the object.
+- id: b
+  text: Restore the operator's provider access, inspect the external cache, and complete documented cleanup.
+- id: c
+  text: Delete the operator Deployment because it is blocking finalizer processing.
+- id: d
+  text: Patch the custom resource status to Ready and retry deletion later.
+answer:
+- b
+explanation:
+  correct: The finalizer represents asynchronous cleanup. Restoring the responsible controller's access allows it
+    to inspect and complete cleanup before removing the finalizer.
+  wrong:
+    a: Removing the finalizer can delete the Kubernetes record while leaving the external cache and customer data
+      behind.
+    c: Removing the controller does not perform cleanup. It can leave the finalizer pending and remove the component
+      responsible for handling it.
+    d: Ready status does not satisfy the cleanup obligation and would misrepresent the resource's state.
+sources:
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: CustomResourceDefinitions (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Finalizers allow controllers to implement asynchronous pre-delete hooks
+  - Once the list of finalizers is empty
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  title: Operator pattern
+  checked: '2026-12-13'
+  expect:
+  - Operator pattern
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0045
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某服务有两个已注册的 ALB 目标，且它们在每个已启用可用区中都未通过运行状况检查。
+question: 操作员应预期出现什么路由行为？
+options:
+- id: a
+  text: ALB 会阻止所有请求，直到操作员替换这两个目标
+- id: b
+  text: ALB 会故障开放，并将流量路由到所有已注册目标
+- id: c
+  text: ALB 会提升数据库备用实例并重试运行状况检查
+- id: d
+  text: Route 53 会自动切换到另一个区域，即使未配置记录
+explanation:
+  correct: 当目标组中的所有目标都运行状况不佳时，ALB 会故障开放并将流量路由到所有目标。
+  wrong:
+    a: 文档所述的行为是故障开放，而不是自动阻止请求。
+    c: ALB 运行状况检查不会提升 RDS 数据库实例。
+    d: Route 53 故障转移需要配置运行状况检查和 DNS 故障转移记录。

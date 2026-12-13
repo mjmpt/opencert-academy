@@ -1,0 +1,44 @@
+id: pcet-q-0018
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A clinic's configured reminder service passes its end-to-end technical checks. Reception staff now need
+  to decide whether timing, message wording, and exception handling fit the agreed daily workflow.
+question: Which activity provides the most relevant release evidence for that decision?
+options:
+- id: a
+  text: A unit test of the message formatting helper alone
+- id: b
+  text: A doctest run over examples in the developer documentation
+- id: c
+  text: An integration test of the database schema and adapter
+- id: d
+  text: Acceptance testing against criteria agreed with reception staff
+answer:
+- d
+explanation:
+  correct: The question asks whether the service is suitable for the intended business workflow, which is the purpose
+    of acceptance testing by authorized users or representatives.
+  wrong:
+    a: The helper test checks a narrow implementation rule, not the complete business workflow.
+    b: doctest checks executable documentation examples and does not establish stakeholder acceptance of the service.
+    c: Integration testing checks component interaction but does not decide whether the workflow meets user needs.
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - To perform regression testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

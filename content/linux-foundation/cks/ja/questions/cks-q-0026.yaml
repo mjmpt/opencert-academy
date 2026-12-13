@@ -1,0 +1,20 @@
+id: cks-q-0026
+exam: cks
+lang: ja
+scenario: 3ノードのkubeadmコントロールプレーンで、パッチアップグレードが予定されています。最初のコントロールプレーンノードには対象のkubeadmパッケージがインストール済みで、変更責任者は変更を適用する前に、アップグレード可能かどうかと利用可能なバージョンを確認したいと考えています。
+question: この確認のために、責任者はどのコマンドを実行すべきですか？
+options:
+- id: a
+  text: 最初のコントロールプレーンノードでkubeadm upgrade planを実行する。
+- id: b
+  text: 最初のコントロールプレーンノードでkubectl uncordonを実行する。
+- id: c
+  text: 最初のコントロールプレーンノードでkubeadm upgrade nodeを実行する。
+- id: d
+  text: 最初のコントロールプレーンノードでkubeadm resetを実行する。
+explanation:
+  correct: kubeadmの手順では、`kubeadm upgrade plan`を使用してクラスターをアップグレードできるか確認し、利用可能なバージョンとコンポーネント構成の状態を表示します。
+  wrong:
+    b: Uncordonはメンテナンス後にノードをスケジューリング可能にします。アップグレード計画を調べるコマンドではありません。
+    c: '`kubeadm upgrade node`は、最初のコントロールプレーンのアップグレード手順の後に、追加のコントロールプレーンノードとノード構成に使用します。'
+    d: Resetはkubeadmが管理するローカルのクラスター状態を削除するもので、アップグレード計画用のコマンドではありません。

@@ -2,7 +2,7 @@
 #
 # certs: every certification that appears on the public path graph. Names and
 #   levels were read on each vendor's own certification page on the date in
-#   `checked` (rule 3). `level` maps the vendor's own tiers to four columns:
+#   `checked` for the original map. Later courses use their registry dates. `level` maps the vendor's own tiers to four columns:
 #   1 foundational or entry, 2 associate, 3 professional or specialty, 4 expert.
 #   `exam` links to our course when we have one (registry id).
 # short: label for the map when the name is too long (full name in the tooltip).
@@ -13,6 +13,9 @@
 #   2026-08-31), AI-102 (retired), AZ-400 (retires 2027-02-01).
 checked: 2026-11-23
 sources:
+  Linux Professional Institute: https://www.lpi.org/our-certifications/devops-overview/
+  Redis: https://redis.io/certifications/developer/
+  Scrum.org: https://www.scrum.org/assessments/professional-scrum-master-i-certification
   Microsoft: https://learn.microsoft.com/en-us/credentials/browse/
   AWS: https://aws.amazon.com/certification/
   Google Cloud: https://cloud.google.com/learn/certification
@@ -33,9 +36,11 @@ sources:
   Red Hat: https://www.redhat.com/en/services/certification/rhcsa
   Linux Foundation: https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/
   ServiceNow: https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554
+  GitHub: https://learn.microsoft.com/en-us/credentials/certifications/github-administration/
+  HashiCorp: https://developer.hashicorp.com/certifications
   Salesforce: https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1
 
-# Domains: cloud, networking, security, ai, development.
+# Domains: cloud, networking, security, ai, development, business.
 roles:
   - { id: cloud, domains: [cloud], adjacent: [security, networking, business] }
   - { id: network, domains: [networking], adjacent: [security, cloud] }
@@ -66,6 +71,7 @@ adjacent:
 certs:
   # Microsoft (role-based: fundamentals, associate, expert)
   - { id: ms-az900, vendor: Microsoft, code: AZ-900, name: "Azure Fundamentals", level: 1, domains: [cloud], exam: az-900, next: [ms-az104, ms-sc900], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" }
+  - { id: ms-az700, vendor: Microsoft, code: AZ-700, name: "Azure Network Engineer Associate", level: 2, domains: [networking, cloud], exam: az-700, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/" }
   - { id: ms-az104, vendor: Microsoft, code: AZ-104, name: "Azure Administrator Associate", level: 2, domains: [cloud], exam: az-104, next: [ms-az305, ms-sc300], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" }
   - { id: ms-az305, vendor: Microsoft, code: AZ-305, name: "Azure Solutions Architect Expert", level: 4, domains: [cloud], exam: az-305, prereq: "Microsoft lists one prerequisite certification.", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/" }
   - { id: ms-sc900, vendor: Microsoft, code: SC-900, name: "Security, Compliance, and Identity Fundamentals", level: 1, domains: [security], exam: sc-900, next: [ms-sc200, ms-sc300], url: "https://learn.microsoft.com/en-us/credentials/certifications/security-compliance-and-identity-fundamentals/" }
@@ -83,26 +89,27 @@ certs:
   - { id: aws-saa, vendor: AWS, code: SAA-C03, name: "Solutions Architect Associate", level: 2, domains: [cloud], exam: saa-c03, next: [aws-sap, aws-scs, aws-ans], url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
   - { id: aws-cloudops, short: "CloudOps Engineer", vendor: AWS, code: SOA-C03, name: "CloudOps Engineer Associate", level: 2, domains: [cloud], exam: soa-c03, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" }
   - { id: aws-dev, short: "Developer", vendor: AWS, code: DVA-C02, name: "Developer Associate", level: 2, domains: [cloud], exam: dva-c02, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-developer-associate/" }
-  - { id: aws-dea, short: "Data Engineer", vendor: AWS, name: "Data Engineer Associate", level: 2, domains: [ai], url: "https://aws.amazon.com/certification/certified-data-engineer-associate/" }
+  - { id: aws-dea, short: "Data Engineer", vendor: AWS, code: DEA-C01, name: "Data Engineer Associate", level: 2, domains: [ai, cloud], exam: aws-data-engineer, url: "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" }
   - { id: aws-mla, short: "ML Engineer", vendor: AWS, name: "Machine Learning Engineer Associate", level: 2, domains: [ai], next: [aws-genai], url: "https://aws.amazon.com/certification/certified-machine-learning-engineer-associate/" }
   - { id: aws-sap, short: "Solutions Architect Pro", vendor: AWS, name: "Solutions Architect Professional", level: 3, domains: [cloud], exam: sap-c03, url: "https://aws.amazon.com/certification/certified-solutions-architect-professional/" }
-  - { id: aws-dop, short: "DevOps Engineer Pro", vendor: AWS, name: "DevOps Engineer Professional", level: 3, domains: [cloud], url: "https://aws.amazon.com/certification/certified-devops-engineer-professional/" }
+  - { id: aws-dop, short: "DevOps Engineer Pro", vendor: AWS, code: DOP-C02, name: "DevOps Engineer Professional", level: 3, domains: [cloud, development], exam: aws-devops-pro, url: "https://aws.amazon.com/certification/certified-devops-engineer-professional/" }
   - { id: aws-genai, short: "GenAI Developer Pro", vendor: AWS, code: AIP-C01, name: "Generative AI Developer Professional", level: 3, domains: [ai], exam: aip-c01, url: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/" }
-  - { id: aws-scs, short: "Security Specialty", vendor: AWS, name: "Security Specialty", level: 3, domains: [security, cloud], url: "https://aws.amazon.com/certification/certified-security-specialty/" }
+  - { id: aws-scs, short: "Security Specialty", vendor: AWS, code: SCS-C03, name: "Security Specialty", level: 3, domains: [security, cloud], exam: aws-security-specialty, url: "https://aws.amazon.com/certification/certified-security-specialty/" }
   - { id: aws-ans, short: "Advanced Networking", vendor: AWS, name: "Advanced Networking Specialty", level: 3, domains: [networking, cloud], url: "https://aws.amazon.com/certification/certified-advanced-networking-specialty/" }
 
   # Google Cloud (foundational, associate, professional)
   - { id: g-cdl, vendor: Google Cloud, name: "Cloud Digital Leader", level: 1, domains: [cloud], exam: gcp-cdl, next: [g-ace], url: "https://cloud.google.com/learn/certification" }
   - { id: g-genai, short: "Generative AI Leader", vendor: Google Cloud, name: "Generative AI Leader", level: 1, domains: [ai], exam: gcp-gail, next: [g-data], url: "https://cloud.google.com/learn/certification" }
   - { id: g-ace, short: "Associate Cloud Engineer", vendor: Google Cloud, name: "Associate Cloud Engineer", level: 2, domains: [cloud], exam: gcp-ace, next: [g-arch, g-devops, g-sec, g-net], url: "https://cloud.google.com/learn/certification" }
-  - { id: g-data, short: "Data Practitioner", vendor: Google Cloud, name: "Associate Data Practitioner", level: 2, domains: [ai], next: [g-de, g-mle], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-data, short: "Data Practitioner", vendor: Google Cloud, name: "Associate Data Practitioner", level: 2, domains: [ai, cloud], exam: google-data-practitioner, next: [g-de, g-mle, g-pcdb], url: "https://cloud.google.com/learn/certification/data-practitioner" }
   - { id: g-arch, short: "Cloud Architect", vendor: Google Cloud, name: "Professional Cloud Architect", level: 3, domains: [cloud], exam: gcp-pca, url: "https://cloud.google.com/learn/certification" }
-  - { id: g-devops, short: "Cloud DevOps Engineer", vendor: Google Cloud, name: "Professional Cloud DevOps Engineer", level: 3, domains: [cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-devops, short: "Cloud DevOps Engineer", vendor: Google Cloud, name: "Professional Cloud DevOps Engineer", level: 3, domains: [cloud, development], exam: google-cloud-devops-pro, url: "https://cloud.google.com/learn/certification/cloud-devops-engineer" }
   - { id: g-sec, short: "Cloud Security Engineer", vendor: Google Cloud, name: "Professional Cloud Security Engineer", level: 3, domains: [security, cloud], exam: gcp-pcse, url: "https://cloud.google.com/learn/certification" }
   - { id: g-secops, short: "Security Operations Eng.", vendor: Google Cloud, name: "Professional Security Operations Engineer", level: 3, domains: [security], url: "https://cloud.google.com/learn/certification" }
-  - { id: g-net, short: "Cloud Network Engineer", vendor: Google Cloud, name: "Professional Cloud Network Engineer", level: 3, domains: [networking, cloud], url: "https://cloud.google.com/learn/certification" }
+  - { id: g-net, short: "Cloud Network Engineer", vendor: Google Cloud, name: "Professional Cloud Network Engineer", level: 3, domains: [networking, cloud], exam: google-cloud-network-engineer, url: "https://cloud.google.com/learn/certification/cloud-network-engineer" }
   - { id: g-de, short: "Data Engineer", vendor: Google Cloud, name: "Professional Data Engineer", level: 3, domains: [ai], exam: gcp-pde, url: "https://cloud.google.com/learn/certification" }
   - { id: g-mle, short: "ML Engineer", vendor: Google Cloud, name: "Professional Machine Learning Engineer", level: 3, domains: [ai], exam: gcp-pmle, url: "https://cloud.google.com/learn/certification" }
+  - { id: g-pcdb, vendor: "Google Cloud", name: "Professional Cloud Database Engineer", level: 3, domains: [cloud, ai], exam: gcp-pcdb, url: "https://cloud.google.com/learn/certification/cloud-database-engineer" }
 
   # Cisco (support technician, associate, professional, expert)
   - { id: c-ccst-net, vendor: Cisco, code: CCST, name: "CCST Networking", level: 1, domains: [networking], exam: ccst-net, next: [c-ccna], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
@@ -141,6 +148,7 @@ certs:
   - { id: j-jncis, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIS-ENT, name: "Enterprise Routing and Switching, Specialist", level: 2, domains: [networking], exam: jncis-ent, next: [j-jncip], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
   - { id: j-jncip, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIP-ENT, name: "Enterprise Routing and Switching, Professional", level: 3, domains: [networking], next: [j-jncie], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
   - { id: j-jncie, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIE-ENT, name: "Enterprise Routing and Switching, Expert", level: 4, domains: [networking], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
+  - { id: j-jncis-sec, vendor: "Juniper Networks (HPE Juniper Networking)", code: "JN0-336", name: "Security, Specialist (JNCIS-SEC)", level: 2, domains: [security, networking], exam: juniper-jncis-sec, url: "https://www.juniper.net/us/en/training/certification/tracks/security/jncis-sec.html/" }
 
   # HPE Aruba Networking (associate, professional, expert)
   - { id: h-nettech, vendor: HPE Aruba Networking, code: HPE3-U01, name: "Certified Network Technician", level: 1, domains: [networking], exam: hpe3-u01, next: [h-aca], url: "https://certification-learning.hpe.com/tr/datacard/Exam/HPE3-U01" }
@@ -154,7 +162,9 @@ certs:
 
   # Programming languages (OpenEDG institutes and Oracle: entry, associate, professional)
   - { id: py-pcep, vendor: "Python Institute (OpenEDG)", code: PCEP-30-03, name: "PCEP: Certified Entry-Level Python Programmer", level: 1, domains: [development], exam: pcep, next: [py-pcap], url: "https://pythoninstitute.org/pcep" }
-  - { id: py-pcap, vendor: "Python Institute (OpenEDG)", code: PCAP-31-04, name: "PCAP: Certified Associate Python Programmer", level: 2, domains: [development], exam: pcap, url: "https://pythoninstitute.org/pcap" }
+  - { id: py-pcap, vendor: "Python Institute (OpenEDG)", code: PCAP-31-04, name: "PCAP: Certified Associate Python Programmer", level: 2, domains: [development], exam: pcap, next: [py-pcpp1], url: "https://pythoninstitute.org/pcap" }
+  - { id: py-pcet, vendor: "Python Institute (OpenEDG)", code: "PCET-30-01", name: "Certified Entry-Level Tester with Python", level: 1, domains: [development], exam: python-pcet, next: [py-pcep], url: "https://pythoninstitute.org/pcet" }
+  - { id: py-pcpp1, vendor: "Python Institute (OpenEDG)", code: "PCPP-32-101", name: "Certified Professional Python Programmer Level 1", level: 3, domains: [development], exam: python-pcpp1, url: "https://pythoninstitute.org/pcpp1-32-101" }
   - { id: js-jse, vendor: "JS Institute (OpenEDG)", code: JSE-40-01, name: "JSE: Certified Entry-Level JavaScript Programmer", level: 1, domains: [development], exam: jse, next: [js-jsa], url: "https://jsinstitute.org/jse-certification" }
   - { id: js-jsa, vendor: "JS Institute (OpenEDG)", code: JSA-41-01, name: "JSA: Certified Associate JavaScript Programmer", level: 2, domains: [development], exam: jsa, url: "https://jsinstitute.org/jsa-certification" }
   - { id: ora-java, vendor: Oracle, code: 1Z0-811, name: "Java Foundations", level: 1, domains: [development], exam: oracle-1z0-811, next: [ora-j25], url: "https://mylearn.oracle.com/ou/exam/java-foundations-1z0-811/117252/110680/170389" }
@@ -168,6 +178,7 @@ certs:
 
   # Databricks (associate)
   - { id: dbx-genai, short: "GenAI Engineer, Associate", vendor: Databricks, name: "Databricks Certified Generative AI Engineer Associate", level: 2, domains: [ai, development], exam: dbx-genai, url: "https://www.databricks.com/learn/certification/genai-engineer-associate" }
+  - { id: dbx-dea, vendor: "Databricks", name: "Databricks Certified Data Engineer Associate", level: 2, domains: [ai, cloud], exam: databricks-data-engineer-associate, url: "https://www.databricks.com/learn/certification/data-engineer-associate" }
 
   # PeopleCert ITIL (foundation entry point)
   - { id: itil-fnd5, short: "ITIL Foundation (V5)", vendor: PeopleCert, name: "ITIL Foundation (Version 5)", level: 1, domains: [business], exam: itil5f, url: "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-5-foundation-version-50-4154" }
@@ -183,11 +194,45 @@ certs:
   - { id: rh-rhcsa, vendor: Red Hat, code: EX200, name: "Red Hat Certified System Administrator", level: 2, domains: [networking, cloud], exam: rhcsa, prereq: "Red Hat lists RH124 and RH134, or comparable experience, as preparation; RHCSA is required before the RHCE tracks.", url: "https://www.redhat.com/en/services/certification/rhcsa" }
   - { id: rh-rhce, vendor: Red Hat, code: EX294, name: "Red Hat Certified Engineer in Ansible", level: 3, domains: [networking, cloud], prereq: "You must be an RHCSA to become a Red Hat Certified Engineer in Ansible (Red Hat EX200 page, read 2026-12-11).", url: "https://www.redhat.com/en/services/training/ex294-red-hat-certified-engineer-rhce-exam-red-hat-enterprise-linux" }
 
-  # Linux Foundation and CNCF (Kubernetes)
-  - { id: lf-cka, vendor: Linux Foundation, code: CKA, name: "Certified Kubernetes Administrator", level: 2, domains: [cloud, development], exam: cka, url: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" }
+  - { id: gh-admin, vendor: GitHub, code: GH-100, name: "GitHub Administration", level: 2, domains: [development, security], exam: github-admin, url: "https://learn.microsoft.com/en-us/credentials/certifications/github-administration/" }
+  - { id: gh-actions, vendor: "GitHub", code: "GH-200", name: "GitHub Actions Certification", level: 2, domains: [development], exam: github-actions, url: "https://learn.microsoft.com/en-us/credentials/certifications/github-actions/" }
+  - { id: gh-foundations, vendor: "GitHub", code: "GH-900", name: "GitHub Foundations", level: 1, domains: [development], exam: github-foundations, next: [gh-actions, gh-admin], url: "https://learn.microsoft.com/en-us/credentials/certifications/github-foundations/" }
+
+  # GitHub and HashiCorp
+  - { id: hc-tf, vendor: HashiCorp, code: "Terraform 004", name: "Terraform Associate", level: 2, domains: [cloud, development], exam: terraform-004, next: [hc-tfadv], url: "https://developer.hashicorp.com/certifications/terraform-associate" }
+  - { id: hc-vault, vendor: HashiCorp, code: "Vault 003", name: "Vault Associate", level: 2, domains: [security, cloud], exam: vault-associate, next: [hc-vaultadv], url: "https://developer.hashicorp.com/certifications/vault-associate" }
+  - { id: hc-tfadv, vendor: "HashiCorp", name: "HashiCorp Certified: Terraform Authoring & Operations Advanced", level: 3, domains: [cloud, development], exam: terraform-advanced, url: "https://developer.hashicorp.com/certifications/terraform-advanced" }
+  - { id: hc-vaultadv, vendor: "HashiCorp", name: "HashiCorp Certified: Vault Operations Advanced", level: 3, domains: [security, cloud], exam: vault-advanced, url: "https://developer.hashicorp.com/certifications/vault-advanced" }
+
+  # Linux Foundation and CNCF
+  - { id: lf-kcna, vendor: Linux Foundation, code: KCNA, name: "Kubernetes and Cloud Native Associate", level: 2, domains: [cloud, development], exam: kcna, next: [lf-cka, lf-ckad, lf-kcsa], url: "https://training.linuxfoundation.org/certification/kubernetes-cloud-native-associate/" }
+  - { id: lf-pca, vendor: Linux Foundation, code: PCA, name: "Prometheus Certified Associate", level: 2, domains: [cloud, development], exam: pca-prom, next: [lf-otca], url: "https://training.linuxfoundation.org/certification/prometheus-certified-associate/" }
+  - { id: lf-ckad, vendor: Linux Foundation, code: CKAD, name: "Certified Kubernetes Application Developer", level: 2, domains: [cloud, development], exam: ckad, next: [lf-cgoa, lf-ica], url: "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/" }
+  - { id: lf-cka, vendor: Linux Foundation, code: CKA, name: "Certified Kubernetes Administrator", level: 2, domains: [cloud, development], exam: cka, next: [lf-cks], url: "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/" }
+  - { id: lf-cba, vendor: "Linux Foundation", code: "CBA", name: "Certified Backstage Associate", level: 2, domains: [development], exam: cba, next: [lf-cnpa], url: "https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/" }
+  - { id: lf-cca, vendor: "Linux Foundation", code: "CCA", name: "Cilium Certified Associate", level: 2, domains: [networking, cloud], exam: cilium-cca, next: [lf-ica], url: "https://training.linuxfoundation.org/certification/cilium-certified-associate-cca/" }
+  - { id: lf-cgoa, vendor: "Linux Foundation", code: "CGOA", name: "Certified GitOps Associate", level: 2, domains: [development, cloud], exam: gitops-cgoa, url: "https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/" }
+  - { id: lf-cks, vendor: "Linux Foundation", code: "CKS", name: "Certified Kubernetes Security Specialist (CKS)", level: 3, domains: [security, cloud], exam: cks, prereq: "CKA", url: "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/" }
+  - { id: lf-cnpa, vendor: "Linux Foundation", code: "CNPA", name: "Certified Cloud Native Platform Engineering Associate", level: 2, domains: [development, cloud], exam: cnpa, next: [lf-cnpe], url: "https://www.cncf.io/training/certification/cnpa/" }
+  - { id: lf-cnpe, vendor: "Linux Foundation", code: "CNPE", name: "Certified Cloud Native Platform Engineer", level: 3, domains: [development, cloud], exam: cnpe, url: "https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineer-cnpe/" }
+  - { id: lf-ica, vendor: "Linux Foundation", code: "ICA", name: "Istio Certified Associate", level: 2, domains: [networking, cloud], exam: istio-ica, url: "https://training.linuxfoundation.org/certification/istio-certified-associate-ica/" }
+  - { id: lf-kca, vendor: "Linux Foundation", code: "KCA", name: "Kyverno Certified Associate", level: 2, domains: [security, cloud], exam: kca, url: "https://training.linuxfoundation.org/certification/kyverno-certified-associate-kca/" }
+  - { id: lf-kcsa, vendor: "Linux Foundation", code: "KCSA", name: "Kubernetes and Cloud Native Security Associate", level: 2, domains: [cloud, security], exam: kubernetes-kcsa, next: [lf-cks, lf-kca], url: "https://training.linuxfoundation.org/certification/kubernetes-and-cloud-native-security-associate-kcsa/" }
+  - { id: lf-lfcs, vendor: "Linux Foundation", code: "LFCS", name: "Linux Foundation Certified System Administrator", level: 2, domains: [cloud], exam: lfcs, next: [lf-cka], url: "https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/" }
+  - { id: lf-otca, vendor: "Linux Foundation", code: "OTCA", name: "OpenTelemetry Certified Associate", level: 2, domains: [development, cloud], exam: cncf-otca, url: "https://training.linuxfoundation.org/certification/opentelemetry-certified-associate-otca/" }
 
   # ServiceNow (associate)
   - { id: sn-csa, vendor: ServiceNow, code: CSA, name: "Certified System Administrator", level: 2, domains: [business, cloud], exam: snow-csa, url: "https://learning.servicenow.com/lxp/en/certified-system-administrator-mainline-exam-blueprint?id=kb_article_view&sysparm_article=KB0011554" }
 
   # Salesforce (associate)
   - { id: sf-admin, vendor: Salesforce, name: "Salesforce Certified Platform Administrator", level: 2, domains: [business, cloud], exam: sf-admin, url: "https://help.salesforce.com/s/articleView?id=005298966&language=en_US&type=1" }
+
+  # Linux Professional Institute
+  - { id: lpi-devops, vendor: "Linux Professional Institute", code: "701-200", name: "DevOps Tools Engineer", level: 3, domains: [development, cloud], exam: lpi-devops-200, url: "https://www.lpi.org/our-certifications/devops-overview/" }
+  - { id: lpi-web, vendor: "Linux Professional Institute", code: "030-100", name: "Web Development Essentials", level: 1, domains: [development], exam: lpi-web, url: "https://www.lpi.org/our-certifications/web-development-essentials-overview/" }
+
+  # Redis
+  - { id: redis-associate, vendor: "Redis", name: "Redis Associate Developer", level: 2, domains: [development], exam: redis-associate, url: "https://redis.io/certifications/developer/" }
+
+  # Scrum.org
+  - { id: scrum-psmi, vendor: "Scrum.org", code: "PSM I", name: "Professional Scrum Master I (PSM I)", level: 1, domains: [business, development], exam: psm-i, url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification" }

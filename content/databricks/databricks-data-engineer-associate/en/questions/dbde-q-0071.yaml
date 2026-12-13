@@ -1,0 +1,46 @@
+id: dbde-q-0071
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pipeline validates with the dev target but then runs deploy without a target. The configured default
+  is dev, while the release ticket requires prod.
+question: What is the safest correction?
+options:
+- id: a
+  text: Change the default target to prod and omit target flags everywhere
+- id: b
+  text: Use -t prod for validation and deployment, then verify the reported workspace
+- id: c
+  text: Run bundle deploy from the production workspace UI
+- id: d
+  text: Use bundle run without a target to infer production from the job name
+answer:
+- b
+explanation:
+  correct: Passing -t prod to both validation and deployment makes the intended target explicit; verifying the reported
+    workspace confirms the destination.
+  wrong:
+    a: Changing a default can affect other workflows, and omitting the target flag leaves the release dependent
+      on implicit configuration.
+    c: Starting the command from a workspace UI does not itself correct the CLI target selection in this release
+      workflow.
+    d: A job name does not select a bundle target; the command may still use the configured dev default.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - You must specify "-t prod"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

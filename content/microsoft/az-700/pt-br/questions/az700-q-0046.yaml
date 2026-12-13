@@ -1,0 +1,22 @@
+id: az700-q-0046
+exam: az-700
+lang: pt-br
+scenario: Um engenheiro consumidor cria um ponto de extremidade privado usando um alias de serviço de parceiro.
+  O ponto de extremidade permanece pendente e a conexão do aplicativo expira.
+question: Que ação precisa ocorrer antes que a conexão possa transportar tráfego?
+options:
+- id: a
+  text: O consumidor deve alterar a NIC do ponto de extremidade para um IP público estático
+- id: b
+  text: O provedor deve aprovar a solicitação de conexão do ponto de extremidade privado
+- id: c
+  text: O consumidor deve criar uma conexão de emparelhamento de VNet com o provedor
+- id: d
+  text: O provedor deve adicionar a sub-rede do consumidor a um registro DNS público
+explanation:
+  correct: O provedor deve aprovar a solicitação de conexão do ponto de extremidade privado. Uma conexão pendente
+    ainda não pode transportar tráfego.
+  wrong:
+    a: Um ponto de extremidade privado usa um endereço privado na VNet do consumidor, e não um IP público.
+    c: O serviço Private Link dispensa a exigência de emparelhamento direto de VNet entre provedor e consumidor.
+    d: Um registro DNS público não aprova a conexão do lado do provedor nem cria o caminho de dados privado.

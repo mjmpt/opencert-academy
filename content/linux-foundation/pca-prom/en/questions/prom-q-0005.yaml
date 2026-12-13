@@ -1,0 +1,44 @@
+id: prom-q-0005
+exam: pca-prom
+objective_ids:
+- pca-prom-observability-logs-events
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A fulfillment service reports a failed shipment request. The service team needs the specific error class,
+  request identifier, and nearby component message while investigating the report.
+question: Which evidence should the responder query first for those occurrence-specific details?
+options:
+- id: a
+  text: A time series containing only the total number of failed requests.
+- id: b
+  text: A structured log record selected by service, time, and request context.
+- id: c
+  text: A dashboard panel showing the average request rate by region.
+- id: d
+  text: A metric label containing the full request identifier for every user.
+answer:
+- b
+explanation:
+  correct: A structured log record preserves detailed attributes and message context for an individual occurrence.
+  wrong:
+    a: The total gives an aggregate count and does not preserve the requested per-request context.
+    c: A rate panel summarizes behavior by region and cannot supply an individual error record.
+    d: Unique identifiers create unbounded metric dimensions and are better kept in protected records or traces.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/logs/data-model/
+  title: OpenTelemetry logs data model
+  checked: '2026-12-13'
+  expect:
+  - represent logs from various sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

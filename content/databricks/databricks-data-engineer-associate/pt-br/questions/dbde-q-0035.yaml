@@ -1,0 +1,23 @@
+id: dbde-q-0035
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma tabela de auditoria deve preservar eventos cujo array de leituras esteja vazio, com um marcador de
+  leitura nula.
+question: Qual comportamento de transformação o engenheiro deve selecionar?
+options:
+- id: a
+  text: Explosão comum, seguida do preenchimento das leituras ausentes com um valor fabricado.
+- id: b
+  text: Usar uma expansão externa de array e definir o significado do elemento nulo.
+- id: c
+  text: Unir a tabela de origem a ela mesma.
+- id: d
+  text: Filtrar arrays vazios antes de expandi-los.
+explanation:
+  correct: Uma expansão externa pode preservar linhas pai com elementos nulos para arrays vazios ou nulos. A explosão
+    comum os omite. Fabricar uma leitura altera o significado, e filtrar descarta os eventos auditados.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. Explosão comum, seguida do preenchimento das
+      leituras ausentes com um valor fabricado.
+    c: Esta opção não atende ao requisito de transformação informado. Unir a tabela de origem a ela mesma.
+    d: Esta opção não atende ao requisito de transformação informado. Filtrar arrays vazios antes de expandi-los.

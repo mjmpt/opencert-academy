@@ -1,0 +1,21 @@
+id: ghf-q-0074
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe quer um gráfico que mostre apenas o trabalho aberto com o rótulo de segurança para a próxima
+  iteração.
+question: Qual configuração corresponde melhor à solicitação?
+options:
+- id: a
+  text: Gráfico histórico, eixo X Tempo, sem filtro
+- id: b
+  text: Gráfico atual, eixo X Iteração, filtro pelo rótulo de segurança e pelo status aberto
+- id: c
+  text: Gráfico atual, eixo X Responsável, filtro por status fechado
+- id: d
+  text: Gráfico histórico, agrupado por repositório e com itens concluídos arquivados
+explanation:
+  correct: Um gráfico atual com filtros de iteração, rótulo e status corresponde a essa consulta da fila.
+  wrong:
+    a: Uma série temporal histórica não se destina à fila da iteração atual.
+    c: Responsável e status fechado não correspondem à solicitação.
+    d: Essa configuração corresponde à visualização atual e aos filtros.

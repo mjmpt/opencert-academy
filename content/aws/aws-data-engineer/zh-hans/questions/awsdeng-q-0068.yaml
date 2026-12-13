@@ -1,0 +1,20 @@
+id: awsdeng-q-0068
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据所有者希望分析人员只能看到订单标识符和履约状态，而源表还包含客户电话号码。查询使用与 Lake Formation 集成的引擎。
+question: 哪项控制最直接地限制返回给这些分析人员的列？
+options:
+- id: a
+  text: 与表授权关联的列级数据筛选器。
+- id: b
+  text: 用于过期删除电话号码对象的存储桶生命周期策略。
+- id: c
+  text: 允许所有 Glue 操作的 IAM 策略。
+- id: d
+  text: 记录查询提交情况的 CloudTrail 跟踪。
+explanation:
+  correct: 列级筛选可限制通过受支持的集成查询访问方式能够查看的表列。
+  wrong:
+    b: S3 生命周期规则管理对象保留期限，不控制查询返回的单个表列。
+    c: 广泛的 Glue API 访问权限无法针对敏感结果列实现最小权限原则。
+    d: 审计日志记录活动，但不会限制返回的列。

@@ -1,0 +1,48 @@
+id: tf-q-0037
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team is retiring a temporary workspace and wants to inspect the proposed removal without performing
+  it.
+question: What should it run?
+options:
+- id: a
+  text: terraform apply -auto-approve
+- id: b
+  text: terraform plan -destroy
+- id: c
+  text: terraform fmt -recursive
+- id: d
+  text: terraform state rm
+answer:
+- b
+explanation:
+  correct: Plan destroy mode previews the effect without executing the teardown.
+  wrong:
+    a: Auto-approved apply executes.
+    c: '`terraform fmt -recursive` formats source files; it does not calculate or preview resource destruction.'
+    d: Removing state entries does not destroy remote objects.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/destroy
+  title: Terraform destroy command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform destroy command deprovisions all objects managed by a Terraform configuration
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - without the -out=FILE option then it will create a speculative plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

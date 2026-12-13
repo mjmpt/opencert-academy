@@ -1,0 +1,24 @@
+id: dbde-q-0067
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe de plataforma de dados concluiu as verificações de aceitação em staging e precisa liberar a
+  mesma revisão do bundle para produção.
+question: Qual abordagem preserva melhor o artefato testado e os limites entre ambientes?
+options:
+- id: a
+  text: Fazer checkout do commit testado e implantá-lo usando o target prod e a identidade de produção
+- id: b
+  text: Copiar manualmente as configurações de recursos para o workspace de produção
+- id: c
+  text: Exportar dados de staging e importá-los como parte da implantação do bundle
+- id: d
+  text: Reconstruir a configuração a partir do workspace de produção atual
+explanation:
+  correct: Fazer checkout do commit aceito e implantá-lo com o target prod e a identidade de produção leva a configuração
+    revisada para o ambiente de produção.
+  wrong:
+    b: A cópia manual cria configurações fora da revisão testada e pode introduzir desvios.
+    c: A implantação do bundle configura recursos do workspace; exportar e importar dados de staging é uma operação
+      de dados separada.
+    d: Reconstruir a configuração a partir do workspace de produção não preserva a revisão de origem aprovada em
+      staging.

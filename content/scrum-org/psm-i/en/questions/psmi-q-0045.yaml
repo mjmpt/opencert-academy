@@ -1,0 +1,47 @@
+id: psmi-q-0045
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: At the Sprint Review, a team wants to present an item that has not met the Definition of Done as if it
+  were part of the Increment.
+question: What should happen?
+options:
+- id: a
+  text: Present it as complete because the Sprint Review is for stakeholder feedback.
+- id: b
+  text: Ask the stakeholders to vote whether it is done.
+- id: c
+  text: Do not present it as part of the Increment; return it to the Product Backlog for future consideration.
+- id: d
+  text: Move it into the next Increment without recording its unfinished status.
+answer:
+- c
+explanation:
+  correct: An item that does not meet the Definition of Done cannot be presented as part of the Increment and returns
+    to the Product Backlog.
+  wrong:
+    a: The event purpose does not change the Definition of Done.
+    b: Stakeholders do not vote away the quality commitment.
+    d: The status must remain transparent; it cannot be silently reclassified.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

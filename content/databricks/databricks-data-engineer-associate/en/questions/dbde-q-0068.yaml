@@ -1,0 +1,44 @@
+id: dbde-q-0068
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production bundle deployment succeeds, but a verification run detects incorrect rows already written
+  to the production table.
+question: What is the correct operational interpretation?
+options:
+- id: a
+  text: Workspace resource rollback and data recovery are separate actions
+- id: b
+  text: Bundle deployment includes data rollback when the resource definition changes
+- id: c
+  text: Redeploying the previous bundle automatically reverses all written rows
+- id: d
+  text: Changing the target name restores the previous table contents
+answer:
+- a
+explanation:
+  correct: Bundle deployment manages configured workspace resources; recovery of rows already written to a table
+    requires a separate data recovery procedure.
+  wrong:
+    b: A successful resource deployment does not include automatic rollback of table data.
+    c: Redeploying an earlier resource definition does not automatically undo writes already made to a table.
+    d: Changing a target selects a deployment environment; it cannot restore prior table contents.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/settings
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: az700-q-0021
+exam: az-700
+lang: ko
+scenario: 새 지역 허브에는 영역 중복 VPN gateway가 필요합니다. 용량 계획에서는 연결 전체의 VPN 처리량을 약 4 Gbps로 예상합니다.
+  팀은 새 배포에 사용할 현재 Azure VPN Gateway SKU를 비교하고 있습니다.
+question: 워크로드와 해당 지역의 가용성을 고려할 때 어떤 SKU를 우선 평가하는 것이 가장 적절합니까?
+options:
+- id: a
+  text: VpnGw1AZ. 영역 중복을 사용하면 처리량 제한이 없어지기 때문입니다.
+- id: b
+  text: VpnGw2AZ. 기준 처리량 1.25 Gbps가 목표인 4 Gbps에 충분히 가깝기 때문입니다.
+- id: c
+  text: Basic. 터널을 추가하면 처리량이 자동으로 확장되기 때문입니다.
+- id: d
+  text: VpnGw4AZ. 게시된 집계 처리량 기준값이 5 Gbps이기 때문입니다.
+explanation:
+  correct: VpnGw4AZ는 집계 처리량 기준값이 5 Gbps로 제시된 영역 중복 옵션이므로, 4 Gbps 요구 사항에 맞는 후보입니다.
+    기준값이 성능을 보장하지는 않으므로 팀은 실제 트래픽 프로필로 테스트해야 합니다.
+  wrong:
+    a: VpnGw1AZ의 집계 기준 처리량은 650 Mbps입니다. 영역 중복을 사용해도 SKU 용량 제한은 없어지지 않습니다.
+    b: VpnGw2AZ의 집계 기준 처리량은 1.25 Gbps로, 명시된 목표보다 낮습니다.
+    c: Basic은 자동 확장 SKU가 아니며 명시된 용량 요구 사항을 충족하지 않습니다.

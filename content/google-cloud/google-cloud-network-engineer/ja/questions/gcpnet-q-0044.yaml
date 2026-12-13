@@ -1,0 +1,20 @@
+id: gcpnet-q-0044
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるサイトにはClassic VPNトンネルがあります。移行前に、動的にルートを交換できるかどうかをチームが文書化する必要があります。
+question: エンジニアは既存のゲートウェイのルーティングモデルとして何を記録すべきですか。
+options:
+- id: a
+  text: すべてのClassic VPNトンネルで動的BGPが必須です。
+- id: b
+  text: Cloud RouterがすべてのClassicルートを自動的にBGPに変換します。
+- id: c
+  text: BGPはトンネルでIPv6を使用する場合にのみサポートされます。
+- id: d
+  text: 静的なポリシーベースまたはルートベースのルーティングがサポートされています。
+explanation:
+  correct: Classic VPNは静的なポリシーベースとルートベースのルーティングをサポートします。記載されている比較では、動的BGPはHA VPNのモデルです。
+  wrong:
+    a: すべてのClassic VPNトンネルで動的BGPが必須です。
+    b: Cloud RouterがすべてのClassicルートを自動的にBGPに変換します。
+    c: BGPはトンネルでIPv6を使用する場合にのみサポートされます。

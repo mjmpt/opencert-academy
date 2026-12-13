@@ -1,0 +1,46 @@
+id: gcd-q-0008
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reliability engineer proposes an automated job that increases a model reservation after one unusually
+  busy hour. The agent also calls a retrieval service whose latency was not included in the report.
+question: What is the best next step?
+options:
+- id: a
+  text: Collect a representative demand window, include dependency health, and route the recommendation through
+    review and post-change checks.
+- id: b
+  text: Disable retrieval so model throughput becomes the only remaining reliability measure.
+- id: c
+  text: Replace capacity monitoring with a fixed request-per-minute limit and do not review it later.
+- id: d
+  text: Let the job change capacity immediately because one observed peak is enough to prove a sustained shortage.
+answer:
+- a
+explanation:
+  correct: A recommendation should use representative evidence, account for dependencies, and validate the effect
+    after a controlled change.
+  wrong:
+    b: Removing a required dependency changes application behavior and does not establish a safe capacity plan.
+    c: A fixed request count ignores request size and dependency performance, and requires ongoing validation.
+    d: A single hour may be atypical, and blindly changing production capacity can create avoidable cost without
+      fixing the actual bottleneck.
+sources:
+- url: https://docs.cloud.google.com/architecture/framework/operational-excellence/automate-and-manage-change
+  title: Automate and manage change
+  checked: '2026-12-13'
+  expect:
+  - Testing and validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

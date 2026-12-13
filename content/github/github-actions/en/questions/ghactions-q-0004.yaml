@@ -1,0 +1,44 @@
+id: ghactions-q-0004
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reusable deployment workflow needs to receive a release label from each calling repository. The called
+  workflow declares the label as a required string input.
+question: How should each caller provide that value?
+options:
+- id: a
+  text: Add the label under permissions so the called job can read it.
+- id: b
+  text: Set it as an environment variable in the caller's checkout step.
+- id: c
+  text: Declare it as a secret in the called workflow and omit a caller value.
+- id: d
+  text: Pass it with the with keyword on the reusable workflow job.
+answer:
+- d
+explanation:
+  correct: The caller supplies declared reusable workflow inputs through with on the job that calls the workflow.
+  wrong:
+    a: permissions controls token access scopes, not values in a reusable workflow input contract.
+    b: A checkout step environment variable is local to that step and is not the documented input-passing interface.
+    c: A non-sensitive release label is ordinary configuration, and a required input still needs a caller-provided
+      value.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To pass named inputs to a called workflow, use the with keyword in a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

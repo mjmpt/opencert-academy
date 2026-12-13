@@ -1,0 +1,45 @@
+id: kcn-q-0037
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Deployment has two replicas. One Pod is Pending, while the other is Running but not Ready. Which next
+  step best distinguishes scheduling from application health?
+question: What should the operator inspect next?
+options:
+- id: a
+  text: Disable readiness checks until the rollout reaches its replica count
+- id: b
+  text: Delete both Pods so the Deployment recreates them together
+- id: c
+  text: Increase the memory limit on the Deployment before inspecting either Pod
+- id: d
+  text: Read the Pending Pod events and the Running Pod conditions separately
+answer:
+- d
+explanation:
+  correct: A Pending Pod and a Running but unready Pod represent different stages. Pod events help explain scheduling,
+    while conditions show readiness.
+  wrong:
+    a: Disabling readiness can route traffic to an unhealthy process and hides the distinction being investigated.
+    b: Deleting both Pods discards useful evidence and does not address either cause.
+    c: Memory limits are not indicated by the symptoms and cannot fix every scheduling or readiness issue.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-pods/
+  title: Kubernetes documentation
+  expect:
+  - Pending
+  - Readiness
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

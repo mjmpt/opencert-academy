@@ -1,0 +1,44 @@
+id: kcsa-q-0092
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a storage review, an operator confirms that Secret values are present in an etcd backup. API permissions
+  are already narrow.
+question: Which additional measure addresses disclosure from the stored backup data?
+options:
+- id: a
+  text: Configure encryption at rest and protect backup access and keys.
+- id: b
+  text: Replace Secret volumes with environment variables.
+- id: c
+  text: Add a NetworkPolicy that isolates the etcd namespace.
+- id: d
+  text: Disable the service account token on every Pod.
+answer:
+- a
+explanation:
+  correct: Encryption at rest helps protect persisted Secret data. Backup access and encryption keys also need protection
+    because backups are separate copies.
+  wrong:
+    b: Delivery method does not protect data persisted in etcd or its backups.
+    c: A NetworkPolicy can affect network paths but does not encrypt data already stored in a backup.
+    d: Token mounting affects Pod API identity, not encrypted storage or existing backups.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Secrets
+  checked: '2026-12-13'
+  expect:
+  - Secret data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,37 @@
+id: jsec-q-0063
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A planned test moves a redundant Ethernet interface's redundancy group from node 0 to node 1. The ingress
+  interface for a related flow belongs to a different group that remains primary on node 0.
+question: What cluster behavior can support this path when the group objects are active on different nodes?
+options:
+- id: a
+  text: The node 0 group automatically transfers its primary role to node 1.
+- id: b
+  text: Traffic can cross the fabric link to the node that must process or forward it.
+- id: c
+  text: The cluster disables forwarding until both groups share one primary node.
+- id: d
+  text: The secondary Routing Engine tunnels all traffic through the control link.
+answer:
+- b
+explanation:
+  correct: Juniper documents the fabric link as supporting cross-node processing when ingress and egress group objects
+    are active on different nodes.
+  wrong:
+    a: Redundancy groups fail over independently; the other group's role does not automatically transfer.
+    c: Different groups can be primary on different nodes, and traffic can use the fabric link between them.
+    d: The fabric serves the cross-node data path. The control link handles cluster coordination and synchronization.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - traffic is forwarded across the fabric link to the appropriate node
+status: draft

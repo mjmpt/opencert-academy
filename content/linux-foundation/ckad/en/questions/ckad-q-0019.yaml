@@ -1,0 +1,43 @@
+id: ckad-q-0019
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team approved chart `platform/reporting` version `3.6.1`. No release exists in namespace `qa`.
+question: Which command installs it as release `reporting-qa` and creates `qa` if needed?
+options:
+- id: a
+  text: helm upgrade reporting-qa platform/reporting --version 3.6.1 -n qa
+- id: b
+  text: helm repo add reporting-qa platform/reporting -n qa
+- id: c
+  text: kubectl apply -f platform/reporting:3.6.1 -n qa
+- id: d
+  text: helm install reporting-qa platform/reporting --version 3.6.1 -n qa --create-namespace
+answer:
+- d
+explanation:
+  correct: The requested operation is a first install, and the command names the release, chart, pinned version,
+    namespace, and namespace creation option.
+  wrong:
+    a: Upgrade presumes an existing release.
+    b: Repository aliases configure chart sources and do not install a release.
+    c: kubectl apply expects Kubernetes manifests, not a chart reference.
+sources:
+- url: https://helm.sh/docs/intro/using_helm/
+  title: Using Helm
+  checked: '2026-12-12'
+  expect:
+  - This guide assumes you are familiar with charts, repositories, and releases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: dbde-q-0059
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um painel de suporte deve ser atualizado logo após a alteração de uma única tabela de status. Sua tarefa
+  pode atualizar com segurança as partições afetadas mais de uma vez.
+question: Qual condição de atualização de tabela melhor se ajusta a esse comportamento de entrada independente?
+options:
+- id: a
+  text: Aguardar a atualização de todas as tabelas monitoradas
+- id: b
+  text: Usar um gatilho contínuo independentemente de alterações
+- id: c
+  text: Programar uma execução no fim de cada trimestre
+- id: d
+  text: Iniciar quando qualquer tabela monitorada for atualizada
+explanation:
+  correct: O comportamento para qualquer tabela permite que uma alteração na tabela de status atualizada independentemente
+    inicie a atualização.
+  wrong:
+    a: A opção Todas pode aguardar tabelas não relacionadas que não mudam a cada atualização de status.
+    b: O modo contínuo executa repetidamente sem usar a alteração da tabela como sinal de prontidão.
+    c: Uma programação trimestral não atende à resposta imediata declarada a uma alteração.

@@ -1,0 +1,24 @@
+id: pcet-q-0064
+exam: python-pcet
+lang: es
+scenario: Un probador tiene 25 minutos para investigar si una pantalla de registro maneja correctamente los espacios en blanco
+  pegados. El comportamiento esperado está documentado y el entorno de pruebas usa cuentas sintéticas.
+question: ¿Qué preparación de la sesión ofrece al probador el enfoque más claro y, a la vez, margen para investigar?
+options:
+- id: a
+  text: Hacer clic en todas las pantallas hasta que se acabe el tiempo, sin registrar las acciones.
+- id: b
+  text: Repetir todo el conjunto de pruebas de aceptación con guion desde el primer paso.
+- id: c
+  text: Explorar funciones no relacionadas para aumentar la cantidad de pantallas visitadas.
+- id: d
+  text: Redactar un breve propósito que indique el riesgo relacionado con los espacios en blanco, los límites del entorno
+    de pruebas y el tiempo asignado.
+explanation:
+  correct: Un propósito delimita la investigación en torno al riesgo indicado y permite al probador seguir observaciones útiles
+    dentro del tiempo establecido.
+  wrong:
+    a: Hacer clic sin un plan y sin tomar notas dificulta reproducir o evaluar la sesión.
+    b: Repetir un conjunto fijo puede ser útil para las pruebas de regresión, pero no aborda el comportamiento específico
+      que aún no está claro.
+    c: Visitar funciones no relacionadas consume el tiempo limitado sin abordar el riesgo indicado.

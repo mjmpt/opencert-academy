@@ -1,0 +1,44 @@
+id: jsec-q-0091
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch network team wants to install Junos Space Security Director in its existing virtualization environment.
+  The team is comparing host platforms before reserving capacity.
+question: Which hosting choices are listed for the Junos Space virtual appliance?
+options:
+- id: a
+  text: A Windows workstation running the Security Director browser client.
+- id: b
+  text: A public cloud account only, with no virtual appliance.
+- id: c
+  text: A physical SRX firewall acting as the management server.
+- id: d
+  text: VMware ESX, VMware ESXi, or a KVM server.
+answer:
+- d
+explanation:
+  correct: Juniper's installation overview lists VMware ESX, VMware ESXi, and KVM as the virtual appliance host
+    platforms.
+  wrong:
+    a: A browser is a client access method, not the server platform on which the appliance runs.
+    b: That describes neither the documented Junos Space virtual appliance deployment nor its listed hypervisors.
+    c: SRX devices are managed security devices, not the stated host for the Junos Space virtual appliance.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/nm-apps26.1/junos-space-sd-installing-upgrading/topics/concept/junos-space-sd-overview-installing.html
+  title: Security Director Installation Overview
+  checked: '2026-12-13'
+  expect:
+  - VMware ESX server, VMware ESXi server, or a KVM server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

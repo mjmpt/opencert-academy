@@ -1,0 +1,20 @@
+id: lfcs-q-0073
+exam: lfcs
+lang: zh-hans
+scenario: 管理员添加 `/etc/systemd/system/inventory.service` 并运行 `systemctl start inventory.service`，但 systemd 报告找不到请求的单元。文件有效且名称正确。
+question: 再次请求启动之前，管理员应运行哪条命令？
+options:
+- id: a
+  text: systemctl daemon-reload
+- id: b
+  text: systemctl reset-failed inventory.service
+- id: c
+  text: systemctl enable inventory.service
+- id: d
+  text: journalctl --flush
+explanation:
+  correct: '`daemon-reload` 会让管理器重新读取磁盘上新增或已更改的单元文件，使新单元能够被加载。'
+  wrong:
+    b: '`reset-failed` 会清除已知单元的故障状态和启动速率计数器，但不会发现新写入的定义。'
+    c: 启用会配置单元在启动时激活，前提是 systemd 已经能够加载该单元。它不会将新文件重新加载到管理器中。
+    d: 刷新涉及日志存储处理，不会更改 systemd 已加载的单元定义。

@@ -1,0 +1,44 @@
+id: cnpa-q-0037
+exam: cnpa
+objective_ids:
+- cnpa-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team is moving ordinary application Pods into a namespace and wants a Kubernetes-defined profile that
+  prevents known privilege escalations while allowing minimally specified workloads.
+question: Which profile should it evaluate?
+options:
+- id: a
+  text: Baseline
+- id: b
+  text: Privileged
+- id: c
+  text: Restricted
+- id: d
+  text: ClusterRole
+answer:
+- a
+explanation:
+  correct: The Baseline Pod Security Standard is intended to prevent known privilege escalations while allowing
+    a minimally specified Pod configuration.
+  wrong:
+    b: The Privileged profile is intentionally unrestricted and does not provide the stated protection against known privilege escalations.
+    c: Restricted applies stronger hardening expectations than the described minimum need.
+    d: ClusterRole is an RBAC object, not a Pod Security Standard profile.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - The Pod Security Standards define three different policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

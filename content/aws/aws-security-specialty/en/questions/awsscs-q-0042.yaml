@@ -1,0 +1,50 @@
+id: awsscs-q-0042
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A corporation's SAML IdP authenticates an engineer, but the engineer receives an access denied response
+  when opening the AWS console. The intended access path uses a federated IAM role in the target account.
+question: Which configuration should the administrator verify first to confirm the IdP is trusted to establish that
+  role session?
+options:
+- id: a
+  text: The role's permissions policy includes the console sign-in action for every AWS service.
+- id: b
+  text: The target account has an IAM SAML provider and a role trust policy that permits the expected provider and
+    federation action.
+- id: c
+  text: The employee has an IAM access key registered as a second factor in the corporate directory.
+- id: d
+  text: The AWS account's root user has the same password as the engineer's IdP account.
+answer:
+- b
+explanation:
+  correct: SAML role access depends on an IAM provider configuration and a role trust relationship for the expected
+    IdP. Once the role is assumed, its permissions determine allowed actions.
+  wrong:
+    a: A role permissions policy governs actions after assumption. It does not establish trust in the SAML identity
+      provider.
+    c: IAM access keys are not a second factor for a corporate SAML sign-in and should not be coupled to an employee
+      identity this way.
+    d: The root identity is separate and should not share credentials with workforce users; it is not part of this
+      federation flow.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_saml.html
+  title: SAML 2.0 federation
+  checked: '2026-12-13'
+  expect:
+  - Configure your organization's IdP and AWS to trust each other
+  - temporary security credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

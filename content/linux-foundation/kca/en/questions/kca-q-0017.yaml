@@ -1,0 +1,46 @@
+id: kca-q-0017
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer says a Kyverno policy object is itself the definition that teaches the Kubernetes
+  API server its schema. The team is reviewing a failed deployment and needs to correct that explanation.
+question: Which statement accurately distinguishes the two Kubernetes resources?
+options:
+- id: a
+  text: A CRD is created for each policy instance, while the policy is a controller log entry.
+- id: b
+  text: A custom resource defines an API group, while its CRD stores evaluated policy results.
+- id: c
+  text: A CRD is a namespace-scoped Role, while a custom resource is a cluster-wide binding.
+- id: d
+  text: A CRD registers a kind and schema, while a custom resource is an object of that kind.
+answer:
+- d
+explanation:
+  correct: The CRD registers the custom API and its schema. A custom resource is an instance submitted through that
+    API.
+  wrong:
+    a: A policy object is not a log entry, and CRDs define kinds rather than being created per instance.
+    b: These responsibilities are reversed. The CRD defines the API shape; a custom resource is an object, not a
+      report store definition.
+    c: CRDs and custom resources are API resources, not RBAC Role and binding objects.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - CustomResourceDefinitions
+  - define the custom resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

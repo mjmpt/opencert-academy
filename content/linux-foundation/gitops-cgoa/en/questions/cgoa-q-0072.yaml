@@ -1,0 +1,47 @@
+id: cgoa-q-0072
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CI pipeline passes tests and publishes an image, but the regional service remains on its previous version.
+  The GitOps controller reports an apply failure, while application monitoring still shows healthy behavior for
+  the old version.
+question: Which conclusion best separates the evidence from the three systems?
+options:
+- id: a
+  text: CI passed its checks, reconciliation failed to apply, and runtime health describes the old workload.
+- id: b
+  text: Green CI proves the cluster accepted and started the new workload.
+- id: c
+  text: Healthy application metrics prove the new image was applied successfully.
+- id: d
+  text: The notification route is the source of desired state because it reports the failure.
+answer:
+- a
+explanation:
+  correct: CI, reconciler status, and runtime monitoring answer different questions. The evidence says build checks
+    passed, apply failed, and the currently running old version remains healthy.
+  wrong:
+    b: A CI result covers its pipeline checks; the explicit reconciler apply failure shows the cluster did not accept
+      the desired change.
+    c: Healthy metrics describe runtime behavior but do not establish that the intended new image reached the cluster.
+    d: A notification can communicate a selected event, but it does not define desired state or replace the configuration
+      source.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - only be performed if the application is OutOfSync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

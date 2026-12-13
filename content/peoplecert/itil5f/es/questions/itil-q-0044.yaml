@@ -1,0 +1,30 @@
+id: itil-q-0044
+exam: itil5f
+lang: es
+scenario: Un programa de automatización mide sus éxitos por las horas ahorradas en
+  tareas administrativas. Dos flujos automatizados ya generan errores que el personal
+  de soporte detecta solo después de que se quejan los clientes.
+question: ¿Qué combinación de principios diagnostica mejor el problema del programa?
+options:
+- id: a
+  text: Centrarse únicamente en el valor, ya que las horas ahorradas son valor por
+    definición
+- id: b
+  text: Empezar desde donde se está y pensar y trabajar de forma holística, porque
+    el alcance de la automatización se definió sin comprobar las capacidades actuales
+    ni las consecuencias de extremo a extremo
+- id: c
+  text: Colaborar y promover la visibilidad habría prohibido la automatización
+- id: d
+  text: Optimizar y automatizar es el único principio necesario
+explanation:
+  correct: El pensamiento holístico permite detectar errores posteriores y la falta
+    de comprobaciones de capacidad. La automatización se amplió antes de comprender
+    el estado actual y sus consecuencias.
+  wrong:
+    a: Las horas ahorradas no representan valor si los errores llegan a los clientes.
+      El valor debe evaluarse según los resultados.
+    c: La visibilidad ayuda, pero los defectos principales proceden de definir el
+      alcance sin analizar el estado actual ni el conjunto de forma holística.
+    d: Optimizar y automatizar requiere comprender la situación primero. Automatizar
+      a ciegas solo multiplica los defectos.

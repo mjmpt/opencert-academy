@@ -1,0 +1,20 @@
+id: awsdop-q-0030
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某公司希望建立一个受治理的获批基础设施产品目录，供内部团队预置产品，并对产品组合实施访问控制。
+question: 哪项 AWS 服务最符合面向使用者的治理需求？
+options:
+- id: a
+  text: AWS Service Catalog
+- id: b
+  text: Amazon CloudWatch Logs
+- id: c
+  text: Systems Manager Run Command
+- id: d
+  text: AWS CloudTrail Lake
+explanation:
+  correct: Service Catalog 为内部使用者提供受治理的产品，包括产品组合访问控制和获批的产品版本。
+  wrong:
+    b: CloudWatch Logs 收集并存储日志，不负责治理获批产品的预置。
+    c: Run Command 在受管节点上执行命令，不是基础设施产品目录。
+    d: CloudTrail Lake 支持审计事件分析，不用于受控的基础设施预置。

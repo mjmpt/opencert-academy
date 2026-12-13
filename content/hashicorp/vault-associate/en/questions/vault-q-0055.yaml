@@ -1,0 +1,44 @@
+id: vault-q-0055
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reporting process still needs its dynamic database credential, and Vault marks the lease renewable.
+question: Which operation extends the lease?
+options:
+- id: a
+  text: Renew the lease.
+- id: b
+  text: Revoke the lease.
+- id: c
+  text: Change the token display name.
+- id: d
+  text: Read the same role again and discard the lease ID.
+answer:
+- a
+explanation:
+  correct: Renewal extends the lease duration. It does not change the secret contents.
+  wrong:
+    b: Revocation ends the lease instead of extending a credential that is still needed.
+    c: Changing a token display name has no effect on a secret lease duration.
+    d: Reading the role again requests another credential; it does not extend the already issued lease.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease ID
+  - renew the lease
+  - revoked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

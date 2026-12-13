@@ -1,0 +1,20 @@
+id: cks-q-0070
+exam: cks
+lang: zh-hans
+scenario: 一个服务容器发生错误后重新启动，值班工程师需要获取紧邻的上一个实例的输出。
+question: 哪个 kubectl 命令可以请求该容器先前实例的日志？
+options:
+- id: a
+  text: kubectl logs service-abc -n app --previous
+- id: b
+  text: kubectl describe pod service-abc -n app
+- id: c
+  text: kubectl get events -n app --watch
+- id: d
+  text: kubectl get pod service-abc -n app -o wide
+explanation:
+  correct: 如果有先前已终止的容器实例，previous 标志会让 kubectl logs 请求该实例的日志。
+  wrong:
+    b: Describe 会报告状态和事件，但不会检索容器先前的输出流。
+    c: Events 会显示对象活动，并非先前容器的日志流。
+    d: Wide 输出会增加调度位置详情，但不会返回应用程序日志。

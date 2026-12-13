@@ -1,0 +1,45 @@
+id: jsec-q-0099
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A firewall belongs to a mandatory shared policy assigned before device-specific policies and to a device-specific
+  policy for a payment service. The shared policy denies a destination that the exception attempts to allow.
+question: What should the engineer conclude from the documented policy ordering?
+options:
+- id: a
+  text: The rule order is irrelevant once both policies are assigned to the same device
+- id: b
+  text: The device-specific policy always wins because it is unique to the firewall
+- id: c
+  text: The destination is automatically allowed because the firewall is assigned to multiple policies
+- id: d
+  text: The device-specific allow cannot override the higher-priority rule applied before device-specific policies
+answer:
+- d
+explanation:
+  correct: Juniper documents that policies applied before device-specific policies take priority and cannot be overridden
+    by them.
+  wrong:
+    a: The documented ordering explicitly makes policy position relevant.
+    b: Uniqueness does not reverse the documented precedence of a policy applied before the device-specific policy.
+    c: Multiple policy assignment does not imply an allow result; rule precedence still governs the outcome.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/nm-apps23.1/junos-space-security-director/topics/concept/junos-space-firewall-policy-overview.html
+  title: Firewall Policies Overview, Junos Space Security Director
+  checked: '2026-12-13'
+  expect:
+  - Rules within Policies Applied Before
+  - take priority and cannot be overridden
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsscs-q-0047
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 平台策略授予开发人员角色 ec2:RunInstances 权限。账户的权限边界允许 S3 和 CloudWatch 操作，但不允许 EC2 操作。没有显式拒绝。
+question: 当该角色尝试启动实例时，实际结果是什么？
+options:
+- id: a
+  text: 身份策略授予的权限超出边界，因此请求被拒绝
+- id: b
+  text: 身份策略授予了该权限，因此请求获准
+- id: c
+  text: 边界定义了最大权限，因此会授予启动权限
+- id: d
+  text: 除非 SCP 也拒绝该请求，否则请求获准
+explanation:
+  correct: 身份权限与边界取交集。边界不包含 EC2 操作，因此该角色无法执行此操作。
+  wrong:
+    b: 如果权限边界不允许同一操作，仅有身份策略中的允许权限并不足够。
+    c: 边界设定权限上限，本身不会授予操作权限。
+    d: 边界已经限制了此请求。无需 SCP 也会拒绝该请求。

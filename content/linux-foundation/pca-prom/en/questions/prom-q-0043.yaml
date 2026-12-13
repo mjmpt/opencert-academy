@@ -1,0 +1,45 @@
+id: prom-q-0043
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-dimension-aggregation
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticket asks for one request-rate series per service across all replicas. The counter is labeled by service,
+  pod, and instance.
+question: Which expression preserves service as the output dimension while combining replica rates?
+options:
+- id: a
+  text: avg by (pod) (rate(http_requests_total[5m]))
+- id: b
+  text: sum by (service) (rate(http_requests_total[5m]))
+- id: c
+  text: count by (service) (http_requests_total)
+- id: d
+  text: topk(1, http_requests_total)
+answer:
+- b
+explanation:
+  correct: The rate is calculated per counter series, then summed into one result for each service.
+  wrong:
+    a: '`avg by (pod)` groups by pod and produces an average, not a service total.'
+    c: '`count` counts series, not requests per second.'
+    d: '`topk` selects a sample subset and does not calculate the requested per-service rate.'
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - calculate sum over dimensions
+  - by and without are only used to bucket the input vector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

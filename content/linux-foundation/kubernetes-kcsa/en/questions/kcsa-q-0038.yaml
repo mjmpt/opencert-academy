@@ -1,0 +1,47 @@
+id: kcsa-q-0038
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reporting container writes cache files beneath its image root. After the team enables a read-only root
+  filesystem, the process exits because it cannot create the cache directory.
+question: Which remediation keeps the write area narrow?
+options:
+- id: a
+  text: Disable the namespace's Pod security policy for every workload.
+- id: b
+  text: Store the cache in the container image and rebuild it after every request.
+- id: c
+  text: Mount a dedicated writable volume at the required cache path and test ownership.
+- id: d
+  text: Run the container as privileged so every image path becomes writable.
+answer:
+- c
+explanation:
+  correct: A narrow writable mount supports the documented application need while the image root remains read-only.
+    Ownership and lifecycle behavior must be tested.
+  wrong:
+    a: Disabling namespace policy removes controls for unrelated workloads and does not address the application's
+      specific path requirement.
+    b: An image layer is not a runtime writable cache and rebuilding an image per request is not an operational
+      fix.
+    d: Privileged mode grants broad authority and does not provide a suitably scoped filesystem design.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/application-security-checklist/
+  title: Application Security Checklist (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Configure the root filesystem to be read-only
+  - Drop all capabilities from the containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

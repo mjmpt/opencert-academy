@@ -1,0 +1,43 @@
+id: tf-q-0073
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A child network module owns subnet resources. The root needs subnet IDs for an application module.
+question: Which reference exposes the values across the module boundary?
+options:
+- id: a
+  text: aws_subnet.private.ids
+- id: b
+  text: var.network.private_subnet_ids
+- id: c
+  text: output.network.aws_subnet.private
+- id: d
+  text: module.network.private_subnet_ids
+answer:
+- d
+explanation:
+  correct: The parent references a child output through module.<label>.<output-name>.
+  wrong:
+    a: This attempts to reference a resource inside the child from the root scope.
+    b: A variable reference does not address outputs from a module call.
+    c: This is not Terraform output reference syntax.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/outputs
+  title: Use outputs to expose module data
+  checked: '2026-12-12'
+  expect:
+  - output values
+  - child module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

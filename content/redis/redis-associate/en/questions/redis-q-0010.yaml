@@ -1,0 +1,44 @@
+id: redis-q-0010
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two billing workers increment the same integer field in a customer's usage hash. Both currently read the
+  value into Python, add one, and write the result. A busy hour occasionally loses updates.
+question: Which change most directly removes the read-modify-write race for this counter?
+options:
+- id: a
+  text: Add a short sleep between the Python read and write calls.
+- id: b
+  text: Use HINCRBY on the hash field for each accepted usage event.
+- id: c
+  text: Let each worker cache the value locally and reconcile it at shutdown.
+- id: d
+  text: Replace the counter with an HGETALL call followed by HSET.
+answer:
+- b
+explanation:
+  correct: HINCRBY atomically increments the hash field on the server, avoiding the client-side read-modify-write
+    race.
+  wrong:
+    a: A delay does not make the separate read and write atomic, so concurrent increments can still be lost.
+    c: Local cached values can overwrite each other, and reconciliation at shutdown can lose increments.
+    d: HGETALL and HSET still perform a separate read and write, preserving the race.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/hashes/
+  title: Redis hashes
+  checked: '2026-12-13'
+  expect:
+  - Increment hash field values for counters using HINCRBY
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: cks-q-0049
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team uses Cilium and needs encrypted traffic between Pods on different nodes.
+question: Which change directly addresses the transport confidentiality requirement?
+options:
+- id: a
+  text: Add a NetworkPolicy that allows only the application namespace.
+- id: b
+  text: Enable Cilium WireGuard encryption for managed endpoint traffic.
+- id: c
+  text: Put the service behind an internal ClusterIP Service.
+- id: d
+  text: Add a readiness probe to each application container.
+answer:
+- b
+explanation:
+  correct: Cilium WireGuard provides transparent encryption for traffic between Cilium-managed endpoints on different
+    nodes, matching the stated transport requirement.
+  wrong:
+    a: A NetworkPolicy can restrict reachability, but an allowed flow is not thereby encrypted.
+    c: A ClusterIP provides an in-cluster service address. It does not itself encrypt Pod traffic.
+    d: A readiness probe reports whether a Pod should receive service traffic. It does not protect packets.
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - transparent encryption of traffic between Cilium-managed endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

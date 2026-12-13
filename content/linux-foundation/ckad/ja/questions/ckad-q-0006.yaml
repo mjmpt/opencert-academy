@@ -1,0 +1,20 @@
+id: ckad-q-0006
+exam: ckad
+lang: ja
+scenario: あるノードエージェントが 1 つのプールで稼働していません。DaemonSet の Ready な Pod 数は、期待数を下回っています。
+question: 最初に確認すべき証拠はどれですか？
+options:
+- id: a
+  text: 同じ namespace にある CronJob のスケジュール
+- id: b
+  text: ノードラベル、taint、toleration、および Pod のスケジューリングイベント
+- id: c
+  text: API Deployment のレプリカ数
+- id: d
+  text: アプリケーションで使用している Service の type
+explanation:
+  correct: DaemonSet の配置は対象ノードの適格性とスケジューリング制約に依存するため、ノードとイベントを調べます。
+  wrong:
+    a: CronJob のスケジュールは関係ありません。
+    c: Deployment の数は DaemonSet の Pod を制御しません。
+    d: Service の type はアクセス方法に影響しますが、ノード配置には影響しません。

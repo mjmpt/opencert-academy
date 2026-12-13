@@ -1,0 +1,48 @@
+id: kcn-q-0047
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator is cleaning up an application namespace. A PVC is no longer referenced by a
+  Pod, and its PV shows a Retain reclaim policy. The data may be needed for audit recovery.
+question: What is the safest next action?
+options:
+- id: a
+  text: Delete the PV immediately because the claim is unused
+- id: b
+  text: Patch the PV to Delete so Kubernetes can remove the storage
+- id: c
+  text: Confirm the recovery owner and preserve the retained volume until disposition is approved
+- id: d
+  text: Create a new PVC with the same name to attach the old data automatically
+answer:
+- c
+explanation:
+  correct: Retain leaves backing storage for deliberate recovery or reuse, so ownership and retention
+    need confirmation before cleanup.
+  wrong:
+    a: Removing the PV object can discard management evidence and does not satisfy the audit recovery
+      need.
+    b: Changing to Delete can cause provisioner deletion and data loss.
+    d: A new claim with the same name does not guarantee it will bind to the retained PV or safely
+      expose its data.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/persistent-volumes/
+  title: Persistent Volumes
+  expect:
+  - Retain
+  - reclaim policy
+  - released
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

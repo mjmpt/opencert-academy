@@ -1,0 +1,46 @@
+id: ghactions-q-0120
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The attestation job currently has read-only contents access. The team wants to enable provenance generation
+  without granting broad repository write access.
+question: Which permission adjustment matches the attestation workflow's needs?
+options:
+- id: a
+  text: 'Set `contents: write` for every job in the repository.'
+- id: b
+  text: 'Grant `actions: write` and remove all other job permissions.'
+- id: c
+  text: 'Grant `id-token: write` and `attestations: write` to the job that creates the attestation.'
+- id: d
+  text: Store a personal access token with repository administrator access as a secret.
+answer:
+- c
+explanation:
+  correct: Attestation generation needs an identity token and permission to write attestations. Scope those permissions
+    to the responsible job where feasible.
+  wrong:
+    a: Contents write grants broader repository modification capability and does not express the specific attestation
+      permissions.
+    b: Actions write controls workflow-related operations and does not replace the identity and attestation permissions.
+    d: A long-lived administrator token creates unnecessary credential risk and is not the least-privilege approach
+      for supported attestation generation.
+sources:
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds#generating-artifact-attestations-for-binaries
+  title: Generating artifact attestations for binaries (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - 'id-token: write'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

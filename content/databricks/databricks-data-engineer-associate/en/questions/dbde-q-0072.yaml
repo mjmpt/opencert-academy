@@ -1,0 +1,44 @@
+id: dbde-q-0072
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Bundle validation exits successfully but warns that a resource property is not found in the object schema.
+question: What should the release engineer do?
+options:
+- id: a
+  text: Check the configuration reference and correct or explain the unsupported property before deployment
+- id: b
+  text: Ignore the warning because an exit status of zero proves the property is applied
+- id: c
+  text: Deploy first and inspect the property only if the job fails
+- id: d
+  text: Replace validation with bundle run so the job resolves the property
+answer:
+- a
+explanation:
+  correct: A schema warning means the property may not be recognized by the resource schema; check the configuration
+    reference and resolve it before deployment.
+  wrong:
+    b: A successful validation exit does not prove that an unsupported property was accepted or applied.
+    c: Deploying before investigating may publish a configuration whose property is ignored or invalid.
+    d: Running the job does not replace schema validation or establish that the resource property is supported.
+sources:
+- url: https://docs.databricks.com/gcp/en/dev-tools/cli/bundle-commands
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - databricks bundle validate
+  - Deploy a bundle to the remote workspace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: az700-q-0027
+exam: az-700
+lang: zh-hans
+scenario: 网络架构师正在比较 ExpressRoute Direct 和 Premium。要求是在受支持的对等互连站点使用专用端口交接。
+question: 哪种选项符合该要求？
+options:
+- id: a
+  text: Premium 线路层级
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct 是专用端口交接模式。Premium 是可扩展地理覆盖范围的线路层级。
+  wrong:
+    a: Premium 会改变覆盖范围及相关功能，但不代表专用物理交接。
+    c: FastPath 是适用于符合条件的网关流量路径的功能。
+    d: Global Reach 通过 ExpressRoute 线路连接客户站点。

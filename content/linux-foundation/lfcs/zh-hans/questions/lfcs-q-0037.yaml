@@ -1,0 +1,20 @@
+id: lfcs-q-0037
+exam: lfcs
+lang: zh-hans
+scenario: 网关将来自 `10.24.8.0/24` 的数据包路由到使用动态分配地址的上行链路。工作站需要访问外部网络，返回流量必须能够到达网关。
+question: 哪种 nftables 操作及链位置符合此源地址转换要求？
+options:
+- id: a
+  text: 在 `prerouting` 中使用 `dnat`，将工作站源地址替换为公网地址。
+- id: b
+  text: 在 `output` 中使用 `redirect`，将转发的工作站数据包发送到网关进程。
+- id: c
+  text: 对离开上行链路的数据包，在 NAT `postrouting` 链中使用 `masquerade`。
+- id: d
+  text: 在 `forward` 中使用 filter `accept` 判决来改写源地址。
+explanation:
+  correct: Masquerade 是使用输出接口地址的源 NAT；对于这个动态上行链路，它应放在 postrouting 中。
+  wrong:
+    a: DNAT 会更改目标地址，并在路由之前使用，因此它不会转换离开时的工作站源地址。
+    b: Redirect 将流量定向到本地服务，不能为路由客户端提供通用的出站源地址转换。
+    d: filter accept 允许数据包继续传递，但不会改写其 IP 标头。

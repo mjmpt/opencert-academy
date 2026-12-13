@@ -1,0 +1,22 @@
+id: dbde-q-0060
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Dois jobs separados do Lakeflow preparam uma extração regulatória, e o segundo só deve iniciar após a
+  conclusão bem-sucedida do primeiro job.
+question: Qual sinal de orquestração modela mais diretamente essa dependência?
+options:
+- id: a
+  text: Uma programação fixa para o segundo job, baseada na duração média
+- id: b
+  text: Um gatilho de chegada de arquivo em um local compartilhado amplo
+- id: c
+  text: Um gatilho contínuo no segundo job
+- id: d
+  text: Um gatilho de conclusão do job upstream que corresponda a uma conclusão bem-sucedida
+explanation:
+  correct: Um gatilho de conclusão de job pode usar o resultado de conclusão correspondente do job upstream como
+    sinal de início.
+  wrong:
+    a: A duração média não determina se a execução upstream foi concluída com êxito.
+    b: A chegada em um caminho compartilhado é um sinal indireto e potencialmente não relacionado.
+    c: O modo contínuo repete o segundo job em vez de representar sua dependência upstream.

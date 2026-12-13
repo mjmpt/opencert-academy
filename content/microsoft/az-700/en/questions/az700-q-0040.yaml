@@ -1,0 +1,45 @@
+id: az700-q-0040
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A legacy client requests `/old/catalog?region=eu`. The backend expects `/catalog?region=eu`, while the
+  browser should keep the original address visible.
+question: Which Application Gateway action fits this requirement?
+options:
+- id: a
+  text: Redirect the client to the new URL and end the current request
+- id: b
+  text: Apply a URL rewrite that changes the path and preserves the query string
+- id: c
+  text: Change the listener certificate to the backend certificate
+- id: d
+  text: Add the new path as a DNS alias for the backend
+answer:
+- b
+explanation:
+  correct: A URL rewrite changes the request forwarded through the gateway while preserving the client-visible URL;
+    the query string can be retained.
+  wrong:
+    a: A redirect asks the client to make a new request and changes the client-visible navigation target.
+    c: Certificate selection protects TLS and does not change request URL content.
+    d: DNS aliases resolve names to endpoints and do not transform HTTP URL paths.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/application-gateway/rewrite-http-headers-url
+  title: Rewrite HTTP headers and URL on your application gateway (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - rewrite the host name, path, and query string of the request URL
+  - routing rule can have only one rewrite associated with it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

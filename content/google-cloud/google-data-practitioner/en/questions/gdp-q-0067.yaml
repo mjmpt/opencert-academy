@@ -1,0 +1,44 @@
+id: gdp-q-0067
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A public-sector analytics team must retain Cloud Storage data encrypted at rest. Its policy does not require
+  customer-controlled key rotation or key permissions. The team wants the simplest supported design.
+question: What should it choose?
+options:
+- id: a
+  text: Google-managed encryption at rest
+- id: b
+  text: CMEK for every object by default
+- id: c
+  text: Application-layer encryption with a locally stored plaintext key
+- id: d
+  text: CSEK supplied manually with each read
+answer:
+- a
+explanation:
+  correct: Cloud Storage encrypts server-side by default, so the stated requirement does not by itself require a
+    customer-managed key.
+  wrong:
+    b: CMEK adds customer key control, which the scenario does not require.
+    c: A plaintext key stored beside data defeats safe key separation.
+    d: CSEK introduces customer key handling and is not the simplest fit.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/encryption/default-keys?hl=en
+  title: Encryption and key control
+  checked: '2026-12-13'
+  expect:
+  - Cloud Storage always encrypts your data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

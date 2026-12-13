@@ -1,0 +1,43 @@
+id: lpiweb-q-0021
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A field technician opens a maintenance page on a phone. A short link near the top should take the technician
+  directly to the section titled “Restart procedure” in the same document.
+question: Which markup correctly links to that section if its heading has id="restart"?
+options:
+- id: a
+  text: <img src="#restart" alt="Restart procedure">
+- id: b
+  text: <a href="#restart">Restart procedure</a>
+- id: c
+  text: <a src="#restart">Restart procedure</a>
+- id: d
+  text: <section href="restart">Restart procedure</section>
+answer:
+- b
+explanation:
+  correct: An anchor uses href for navigation, and the fragment value matches the destination element's id.
+  wrong:
+    a: An img embeds an image resource. Its src is not a document navigation link.
+    c: The a element uses href to create a hyperlink; src is not its navigation attribute.
+    d: A section is a content grouping, not a hyperlink element, and the fragment marker is missing.
+sources:
+- url: https://html.spec.whatwg.org/multipage/links.html
+  title: HTML Standard, Links
+  checked: '2026-12-13'
+  expect:
+  - These are links to other resources that are generally exposed to the user by the user agent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

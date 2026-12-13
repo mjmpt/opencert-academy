@@ -1,0 +1,48 @@
+id: awsdeng-q-0072
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data platform team must retain selected account activity in a security account and run SQL-like investigations
+  across several member accounts.
+question: Which design best meets the team's centralized retention and query requirement?
+options:
+- id: a
+  text: Configure CloudTrail Lake event data stores for the required accounts and events
+- id: b
+  text: Search each account's Event history when an incident occurs
+- id: c
+  text: Send application logs to a single CloudWatch Logs group
+- id: d
+  text: Schedule AWS Config snapshots in each member account
+answer:
+- a
+explanation:
+  correct: CloudTrail Lake event data stores can collect selected activity across accounts and support centralized
+    queries.
+  wrong:
+    b: Event history is a recent per-Region view and does not provide the requested centralized retention design.
+    c: Application logs do not substitute for CloudTrail account activity, and one log group alone does not capture
+      those events.
+    d: Config snapshots describe resource configuration, not a centralized query store for account API events.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - managed data lake for capturing
+  - storing
+  - accessing
+  - and analyzing user and API activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

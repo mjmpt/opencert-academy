@@ -1,0 +1,31 @@
+id: ghactions-q-0121
+exam: github-actions
+lang: es
+scenario: Un flujo de solicitud de incorporación de cambios descarga las mismas dependencias de npm en cada ejecutor
+  hospedado limpio. Se confirma un archivo de bloqueo de paquetes, y la compilación debe seguir siendo confiable
+  si no hay datos de caché almacenados.
+question: ¿Qué enfoque reduce las descargas repetidas y, a la vez, mantiene una ruta correcta cuando no hay una
+  entrada en la caché?
+options:
+- id: a
+  text: Almacene en caché el token de implementación del repositorio junto con los datos de paquetes de npm para
+    reutilizarlo.
+- id: b
+  text: Cargue node_modules como artefacto de lanzamiento autorizado y omita npm ci cuando haya una coincidencia.
+- id: c
+  text: Almacene en caché los datos de paquetes de npm con una clave derivada del archivo de bloqueo y ejecute siempre
+    npm ci.
+- id: d
+  text: Use una clave de caché fija para todas las ramas y versiones de dependencias, y luego confíe en los archivos
+    restaurados.
+explanation:
+  correct: Una clave basada en el archivo de bloqueo cambia cuando cambian las entradas de dependencias, mientras
+    que npm ci sigue resolviendo y validando las dependencias después de un fallo de caché.
+  wrong:
+    a: Quienes leen la caché pueden obtener su contenido. No se debe almacenar un token de implementación junto
+      con los datos de dependencias.
+    b: Una caché de dependencias acelera la configuración, pero un artefacto conserva la salida generada por una
+      ejecución. Omitir la instalación convierte el contenido de la caché en una entrada obligatoria y potencialmente
+      obsoleta.
+    d: Una clave fija puede restaurar datos de un grafo de dependencias distinto. El contenido restaurado de la
+      caché no debe reemplazar la validación del administrador de paquetes.

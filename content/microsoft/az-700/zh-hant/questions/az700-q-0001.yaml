@@ -1,0 +1,20 @@
+id: az700-q-0001
+exam: az-700
+lang: zh-hant
+scenario: 某公司將透過 VPN 將新的 Azure VNet 連線至現有資料中心。IPAM 顯示資料中心使用 10.0.0.0/8，而提議的 VNet 範圍是 10.42.0.0/16。
+question: 部署 VNet 前，網路工程師應該怎麼做？
+options:
+- id: a
+  text: 保留此範圍，因為 VPN 流量會使用加密
+- id: b
+  text: 在相同範圍內為每個工作負載建立不同子網路
+- id: c
+  text: 檢查已連線的網路後，選擇不重疊的範圍
+- id: d
+  text: 使用公用 IP 前綴作為 VNet 位址空間
+explanation:
+  correct: 已連線的 VNet 與資料中心需要不重疊的位址空間，才能明確進行路由。加密無法解決 IP 位址重疊。
+  wrong:
+    a: VPN 加密可保護流量，但無法讓重疊的私人前綴明確路由。
+    b: VNet 內的子網路界線無法消除與資料中心的位址重疊。
+    d: 公用 IP 前綴會保留公用位址，不會定義 VNet 的私人位址空間。

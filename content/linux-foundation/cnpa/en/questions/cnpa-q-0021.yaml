@@ -1,0 +1,44 @@
+id: cnpa-q-0021
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A route-planning team keeps feature branches open for several weeks. When developers finally combine them,
+  failures involve changes from many contributors and take hours to isolate.
+question: Which practice most directly reduces the time between introducing and finding integration problems?
+options:
+- id: a
+  text: Run the full test suite only before a quarterly release.
+- id: b
+  text: Keep each feature branch isolated until all planned work is complete.
+- id: c
+  text: Integrate small changes into the shared repository frequently and run checks.
+- id: d
+  text: Ask each developer to report that local tests passed without shared runs.
+answer:
+- c
+explanation:
+  correct: Frequent integration with automated checks helps expose problems while changes are smaller and easier
+    to investigate.
+  wrong:
+    a: A quarterly check delays feedback and combines many changes into a difficult failure search.
+    b: Longer isolation increases the difference between branches and the shared codebase.
+    d: Local results may use different environments and do not test the integrated shared change.
+sources:
+- url: https://docs.github.com/en/actions/get-started/continuous-integration
+  title: Continuous integration (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - frequently committing code to a shared repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

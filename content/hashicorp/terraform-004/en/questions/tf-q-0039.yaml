@@ -1,0 +1,47 @@
+id: tf-q-0039
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator runs terraform destroy in the wrong workspace.
+question: Which principle explains the risk?
+options:
+- id: a
+  text: Destroy always deletes every object in the cloud account.
+- id: b
+  text: Destroy scope follows the active Terraform configuration and state context.
+- id: c
+  text: Destroy only removes local state and leaves all managed objects untouched.
+- id: d
+  text: Destroy formats all HCL before removing resources.
+answer:
+- b
+explanation:
+  correct: The active context determines the managed objects Terraform targets.
+  wrong:
+    a: Unmanaged account objects are not automatically in Terraform scope.
+    c: Destroy deprovisions managed objects, not just local state.
+    d: '`terraform destroy` is an infrastructure operation, not a formatter, so it does not change HCL layout.'
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/destroy
+  title: Terraform destroy command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform destroy command deprovisions all objects managed by a Terraform configuration
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - without the -out=FILE option then it will create a speculative plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

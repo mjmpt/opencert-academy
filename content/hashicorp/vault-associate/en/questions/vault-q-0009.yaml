@@ -1,0 +1,45 @@
+id: vault-q-0009
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1c
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit requires staff activity and a deployment service to be attributable and independently
+  offboarded.
+question: Which two controls support that requirement?
+options:
+- id: a
+  text: Keep the workload token active when its service is retired.
+- id: b
+  text: Use separate human and workload identities with separate revocation paths.
+- id: c
+  text: Map both clients to one shared username so logs look consistent.
+- id: d
+  text: Review the issued token policies separately after each login flow.
+answer:
+- b
+- d
+explanation:
+  correct: Separate principals support attribution and independent revocation.
+  wrong:
+    c: A shared identity obscures which actor made a request.
+    a: Retired workloads should not retain active access.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth
+  title: Auth Methods (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Auth methods can be enabled/disabled using the CLI or the API.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

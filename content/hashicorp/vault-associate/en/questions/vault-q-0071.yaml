@@ -1,0 +1,44 @@
+id: vault-q-0071
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client receives permission denied from a valid KV endpoint. The engine is mounted, and the request reaches
+  the expected mount path.
+question: How do mount routing and policy authorization relate?
+options:
+- id: a
+  text: The mount grants access, so denial proves the engine is absent.
+- id: b
+  text: The policy selects KV versioning, while the mount authenticates the client.
+- id: c
+  text: Mount and policy are two names for the same Vault object.
+- id: d
+  text: The mount routes the endpoint; policy determines whether the token may perform the operation.
+answer:
+- d
+explanation:
+  correct: Routing and authorization are separate steps, so inspect the policy for the requested path and capability.
+  wrong:
+    a: A mounted engine can still deny a token that lacks required capabilities.
+    b: KV versioning is an engine setting. Policies authorize token actions, and authentication establishes identity.
+    c: A mount configures an engine path. A policy defines authorization rules; they are distinct objects.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - Secrets engines
+  - KV secrets engine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

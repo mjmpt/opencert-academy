@@ -1,0 +1,43 @@
+id: ckad-q-0057
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A credential is mounted as a file through a Secret volume without subPath. The application reopens the
+  file for new connections.
+question: Which rotation statement is best?
+options:
+- id: a
+  text: The application must use envFrom to enable projection
+- id: b
+  text: Projected data can update eventually; verify the file and application reload behavior
+- id: c
+  text: The Secret must be renamed to Opaque before updates work
+- id: d
+  text: Secret volume files are writable and the app should overwrite them
+answer:
+- b
+explanation:
+  correct: Secret volumes project data and can update eventually. Application behavior still needs verification.
+  wrong:
+    a: Environment imports are not required for mounted files.
+    c: Opaque is already the common generic type and type does not control projection refresh.
+    d: Secret volume mounts are read-only to the container.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/secret/
+  title: Secrets (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - projected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: pcpp1-q-0054
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A technician's form has a grid column configured to expand, but the combobox remains narrow when the window
+  grows.
+question: Which layout adjustment addresses the missing expansion path?
+options:
+- id: a
+  text: Add a second mainloop call after creating the combobox
+- id: b
+  text: Convert the StringVar to an IntVar to allocate more width
+- id: c
+  text: Configure parent row or column weights and make the widget sticky in its cell
+- id: d
+  text: Bind a mouse event to the root window and return break
+answer:
+- c
+explanation:
+  correct: Parent weights distribute extra cell space, and sticky controls how the widget uses that space.
+  wrong:
+    a: The event loop handles events and does not determine grid allocation.
+    b: Control variable type represents data and does not configure geometry.
+    d: Event propagation does not make a grid cell or widget expand.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter reference
+  checked: '2026-12-13'
+  expect:
+  - grid
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

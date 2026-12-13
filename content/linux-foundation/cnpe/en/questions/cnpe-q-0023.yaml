@@ -1,0 +1,45 @@
+id: cnpe-q-0023
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer portal asks a team to enter a target Kubernetes namespace and a cloud account ID. The platform
+  architecture says both values must be assigned from the authenticated team identity and policy.
+question: What is the best change to the self-service workflow?
+options:
+- id: a
+  text: Keep both fields and hide them with browser-side validation for most users.
+- id: b
+  text: Keep the fields but copy them into catalog annotations before provisioning.
+- id: c
+  text: Remove the fields and derive the target values in the provisioning service after authorization.
+- id: d
+  text: Replace the fields with a free-form YAML manifest submitted by the requester.
+answer:
+- c
+explanation:
+  correct: Values controlled by platform policy should be derived after authenticating and authorizing the requester.
+    The portal should collect bounded user intent, while the provisioning boundary enforces policy.
+  wrong:
+    a: Hiding or validating fields in the browser is not a security boundary. A caller can bypass the interface.
+    b: Catalog annotations are metadata and do not establish that a requester is authorized to choose an infrastructure
+      boundary.
+    d: A free-form manifest expands requester control and does not implement the stated policy.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

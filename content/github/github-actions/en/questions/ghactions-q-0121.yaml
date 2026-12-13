@@ -1,0 +1,46 @@
+id: ghactions-q-0121
+exam: github-actions
+objective_ids:
+- gha-secure-9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A pull request workflow downloads the same npm dependencies on every clean hosted runner. A package lock
+  file is committed, and the build must remain reliable if stored cache data is absent.
+question: Which approach reduces repeated downloads while preserving a correct cache-miss path?
+options:
+- id: a
+  text: Cache the repository's deployment token beside npm package data for reuse.
+- id: b
+  text: Upload node_modules as the authoritative release artifact and skip npm ci on a hit.
+- id: c
+  text: Cache the npm package data using a key derived from the lock file, and always run npm ci.
+- id: d
+  text: Use a fixed cache key for all branches and dependency versions, then trust restored files.
+answer:
+- c
+explanation:
+  correct: A lock-file-based key changes when dependency inputs change, while npm ci continues to resolve and validate
+    dependencies after a cache miss.
+  wrong:
+    a: Cache readers may obtain cached contents. A deployment token must not be stored with dependency data.
+    b: A dependency cache speeds setup, but an artifact preserves run-produced output. Skipping installation makes
+      cache contents a required and potentially stale input.
+    d: A fixed key can restore data from a different dependency graph. Restored cache contents should not replace
+      package-manager validation.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - a job should always be able to re-download or regenerate these files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

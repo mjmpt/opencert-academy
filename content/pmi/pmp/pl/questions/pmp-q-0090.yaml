@@ -1,0 +1,16 @@
+id: pmp-q-0090
+exam: pmp
+lang: pl
+scenario: 'Zespół dostarcza wszystkie zaplanowane funkcje w terminie. Użytkownicy zgłaszają, że produkt rozwiązuje problem, który przestał ich dotyczyć rok temu.'
+question: 'Który mechanizm dostarczania wartości został pominięty?'
+options:
+  - { id: a, text: 'Verify a measurement system for benefits' }
+  - { id: b, text: 'Evaluate delivery options' }
+  - { id: c, text: 'Identify value components with key stakeholders and examine business value throughout the project' }
+  - { id: d, text: 'Prioritise work based on value' }
+explanation:
+  correct: 'Dostarczanie oparte na wartości zaczyna się od ustalenia, co rzeczywiście cenią interesariusze, i obejmuje analizę wartości biznesowej podczas realizacji, a nie tylko na etapie planowania.'
+  wrong:
+    a: 'Systemy pomiarowe śledzą wartość po zidentyfikowaniu jej składników.'
+    b: 'Opcje realizacji mają znaczenie, gdy wartość jest już zrozumiana.'
+    d: 'Priorytetyzacja wymaga wcześniejszego określenia składników wartości.'

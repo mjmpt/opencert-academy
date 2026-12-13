@@ -1,0 +1,20 @@
+id: lfcs-q-0015
+exam: lfcs
+lang: zh-hans
+scenario: 某远程管理设备必须在内核 panic 后重启，以便监控检测到中断并重新启动设备。团队希望延迟 30 秒，以便捕获控制台信息。
+question: 哪项内核 panic 设置可以用秒表示此延迟？
+options:
+- id: a
+  text: 将 kernel.panic_on_oops 设置为 30。
+- id: b
+  text: 将 kernel.panic_print 设置为 30。
+- id: c
+  text: 将 kernel.panic_on_io_nmi 设置为 30。
+- id: d
+  text: 将 kernel.panic 设置为 30。
+explanation:
+  correct: 内核 panic 控制项使用正值表示重启前等待的秒数。
+  wrong:
+    a: panic_on_oops 用于控制 Oops 或 BUG 是否触发 panic，而不是设置重启延迟。
+    b: panic_print 是用于控制 panic 期间打印信息的位掩码，不是时间值。
+    c: panic_on_io_nmi 控制对 I/O 相关 NMI 的响应，并非 panic 重启计时器。

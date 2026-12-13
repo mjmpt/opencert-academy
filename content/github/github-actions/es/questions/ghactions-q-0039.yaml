@@ -1,0 +1,25 @@
+id: ghactions-q-0039
+exam: github-actions
+lang: es
+scenario: Un operador selecciona la rama hotfix/2.1 mediante el control Run workflow. El archivo del flujo de trabajo
+  ya está en la rama predeterminada y la ejecución resultante informa de la referencia seleccionada.
+question: ¿Qué revisión debería esperar que evalúe el operador en la ejecución manual?
+options:
+- id: a
+  text: La confirmación más reciente de la rama predeterminada del repositorio en todos los casos.
+- id: b
+  text: La confirmación de combinación de la solicitud de incorporación de cambios abierta más recientemente.
+- id: c
+  text: La confirmación que modificó por última vez el archivo del flujo de trabajo, independientemente de la referencia.
+- id: d
+  text: La última confirmación de la rama seleccionada hotfix/2.1.
+explanation:
+  correct: Para workflow_dispatch, GitHub asocia la ejecución con la última confirmación de la rama o etiqueta GITHUB_REF
+    seleccionada. En este caso, la referencia seleccionada es hotfix/2.1.
+  wrong:
+    a: La rama predeterminada debe contener el archivo del flujo de trabajo para que el desencadenador manual esté
+      disponible, pero la ejecución manual puede dirigirse a una rama o etiqueta seleccionada.
+    b: Una confirmación de combinación de una solicitud de incorporación de cambios corresponde a un contexto distinto
+      y no se deduce de seleccionar manualmente una rama.
+    c: La definición del flujo de trabajo puede provenir del requisito de que esté en la rama predeterminada, pero
+      en este caso la referencia seleccionada de la ejecución determina la revisión que se evalúa.

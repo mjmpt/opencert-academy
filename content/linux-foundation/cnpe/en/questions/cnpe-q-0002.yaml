@@ -1,0 +1,47 @@
+id: cnpe-q-0002
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data team provisions temporary test disks through a StorageClass. During cleanup, deleting a claim also
+  deletes its backing volume. The platform owner wants future released volumes to remain available for an administrator
+  to inspect and recover.
+question: Which StorageClass setting best matches this retention requirement?
+options:
+- id: a
+  text: Set volumeBindingMode to WaitForFirstConsumer.
+- id: b
+  text: Set reclaimPolicy to Retain.
+- id: c
+  text: Set allowVolumeExpansion to true.
+- id: d
+  text: Set the PVC accessModes to ReadWriteMany.
+answer:
+- b
+explanation:
+  correct: The reclaim policy determines what happens to dynamically provisioned volumes after a claim is released.
+    Retain leaves the backing storage for manual handling.
+  wrong:
+    a: Delayed binding coordinates provisioning with Pod placement. It does not control what happens after claim
+      release.
+    c: Expansion controls whether a supported volume can grow. It does not change deletion behavior.
+    d: Access modes describe mounting capability. They do not determine the reclaim action.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/storage-classes/
+  title: Storage Classes, Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - PersistentVolumes that are dynamically created by a StorageClass will have the reclaim policy specified in the
+    reclaimPolicy field of the class
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

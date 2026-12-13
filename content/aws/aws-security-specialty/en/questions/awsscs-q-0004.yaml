@@ -1,0 +1,49 @@
+id: awsscs-q-0004
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CloudWatch alarm for an EBS volume shows INSUFFICIENT_DATA after the volume is detached during a planned
+  migration. The alarm owner expects the volume to publish metrics only while attached and wants to distinguish
+  normal inactivity from a failed telemetry path.
+question: What is the most appropriate monitoring design change?
+options:
+- id: a
+  text: Set missing-data behavior to reflect expected inactivity and monitor telemetry health separately.
+- id: b
+  text: Disable the alarm because an unattached volume cannot produce security evidence.
+- id: c
+  text: Create a composite alarm that directly performs an EC2 recovery action.
+- id: d
+  text: Treat every missing datapoint as an alarm and page the security team.
+answer:
+- a
+explanation:
+  correct: Missing-data handling should reflect the signal's expected publication pattern. An independent heartbeat
+    or telemetry health alarm can identify collection failure without treating expected inactivity as a breach.
+  wrong:
+    b: Removing the alarm discards useful coverage when the volume is attached again and does not address telemetry-path
+      failures.
+    c: Composite alarms combine states and cannot perform EC2 actions. They also do not replace appropriate missing-data
+      semantics.
+    d: Paging on every missing point creates false alarms for the documented case where an available unattached
+      EBS volume may emit no metric data.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - Some AWS resources don't send metric data to CloudWatch under certain conditions
+  - You can specify how each alarm treats missing data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

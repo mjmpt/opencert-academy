@@ -1,0 +1,20 @@
+id: ckad-q-0038
+exam: ckad
+lang: zh-hans
+scenario: 测试 Pod 可以通过 ClusterIP 访问 Service `web`，但服务负责人怀疑当前没有发布任何就绪后端地址。
+question: 请补全 `kubectl get endpointslices -n shop ____`，填入用于筛选与 Service `web` 关联的 EndpointSlice 的标签选择器。
+options:
+- id: a
+  text: -l kubernetes.io/service-name=web
+- id: b
+  text: -l app=web
+- id: c
+  text: --field-selector=metadata.name=web
+- id: d
+  text: --show-labels
+explanation:
+  correct: '`kubernetes.io/service-name` 标签会将 EndpointSlice 与其 Service 关联起来。'
+  wrong:
+    b: 这会选择标记为应用 `web` 的对象，但该标签不是用于关联 Service 的标签。
+    c: 此字段选择器检查对象自身的名称，而不是它关联的 Service。
+    d: 此选项会显示标签，但不会筛选出该 Service 的 EndpointSlice。

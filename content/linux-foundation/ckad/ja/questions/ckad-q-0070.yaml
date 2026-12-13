@@ -1,0 +1,25 @@
+id: ckad-q-0070
+exam: ckad
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: easy
+lang: ja
+scenario: チームは有効なホストとパスのルールを持つ Ingress を適用しましたが、Service に要求が届きません。クラスターには Ingress Controller がインストールされていません。Ingress
+  ルールでトラフィックを処理するために、チームが追加すべきものは何ですか？
+question: Ingress ルールでトラフィックを処理するために、チームが追加すべきものは何ですか？
+options:
+- id: a
+  text: 要求された URL パスを記述した ConfigMap
+- id: b
+  text: Ingress クラスを処理するよう構成された Ingress Controller
+- id: c
+  text: 選択された各アプリケーション Pod の NodePort
+- id: d
+  text: 同じホストを持つ 2 つ目の Ingress オブジェクト
+explanation:
+  correct: Ingress オブジェクトはルーティングの意図を記録します。実行中の Controller がこれを監視し、ルートを実装します。
+  wrong:
+    a: URL パスは Ingress ルールに記述します。任意の ConfigMap に記述するものではありません。
+    c: Ingress バックエンドは Service を対象とします。Pod ごとの NodePort は Controller の要件ではありません。
+    d: 重複したルート宣言ではデータプレーンは提供されません。

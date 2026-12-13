@@ -1,0 +1,26 @@
+id: lfcs-q-0082
+exam: lfcs
+lang: de
+scenario: Ein Schreibvorgang nach `/srv/archive` schlägt fehl, weil kein Speicherplatz mehr verfügbar ist. Der Host
+  hat mehrere Dateisysteme, und für `/` scheint noch Kapazität frei zu sein.
+question: Welcher Befehl prüft am besten den verfügbaren Speicherplatz auf dem Dateisystem, das den fehlgeschlagenen
+  Pfad enthält?
+options:
+- id: a
+  text: '`du -sh /srv/archive`, um freie Dateisystemblöcke anzuzeigen.'
+- id: b
+  text: '`lsblk`, um die freie Kapazität im eingehängten Verzeichnis anzugeben.'
+- id: c
+  text: '`find /srv/archive -type f | wc -l`, um verfügbare Bytes anzugeben.'
+- id: d
+  text: '`df -h /srv/archive`, um das eingehängte Dateisystem anzugeben, das den Pfad enthält.'
+explanation:
+  correct: '`df` gibt den Speicherplatz für das Dateisystem an, das den angegebenen Pfad enthält. So lässt sich
+    `/srv/archive` von der Root-Einhängung unterscheiden.'
+  wrong:
+    a: '`du` schätzt den Speicherplatz, den die sichtbaren Inhalte des Verzeichnisses belegen. Der Befehl gibt nicht
+      die freie Dateisystemkapazität an.'
+    b: '`lsblk` listet Blockgeräte und deren Anordnung auf. Der Befehl gibt nicht den verfügbaren Speicherplatz
+      für das Dateisystem an, in dem ein Verzeichnis eingehängt ist.'
+    c: Das Zählen von Dateien sagt nichts über freie Datenblöcke aus und kann bei einem großen Verzeichnisbaum langsam
+      sein.

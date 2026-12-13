@@ -1,0 +1,44 @@
+id: cnpa-q-0076
+exam: cnpa
+objective_ids:
+- cnpa-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A managed bucket request was accepted by the API server. Minutes later, its status reports that it is
+  not ready and the provider recorded an authentication error.
+question: What should the administrator inspect first to find why provisioning is blocked?
+options:
+- id: a
+  text: The node scheduler's placement score for the API server
+- id: b
+  text: The client's local kubeconfig file timestamp only
+- id: c
+  text: The managed resource condition details and the provider's credential configuration
+- id: d
+  text: The application's Service selector and endpoint list
+answer:
+- c
+explanation:
+  correct: Conditions expose reconciliation progress, while provider authentication configuration determines whether
+    external API calls can succeed.
+  wrong:
+    a: Scheduling the API server does not explain an external provider authentication failure.
+    b: The client timestamp does not diagnose the controller's configured external identity.
+    d: Service selectors affect in-cluster traffic and do not resolve provider credentials.
+sources:
+- url: https://docs.crossplane.io/latest/managed-resources/managed-resources/
+  title: Managed Resources
+  checked: '2026-12-13'
+  expect:
+  - 'Reason: ReconcileError'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

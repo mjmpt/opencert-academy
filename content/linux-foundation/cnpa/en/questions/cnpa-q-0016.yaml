@@ -1,0 +1,44 @@
+id: cnpa-q-0016
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team requests that its workload receive a cloud load balancer through the platform. The Kubernetes deployment
+  is healthy, but no external endpoint appears.
+question: Which architectural conclusion should the platform team consider first?
+options:
+- id: a
+  text: A healthy Deployment automatically creates an external load balancer in every cluster.
+- id: b
+  text: The application image must contain the Kubernetes API server binary.
+- id: c
+  text: The kubelet must be replaced because it selects cloud load balancer addresses.
+- id: d
+  text: The cluster may need a configured cloud integration or supported service implementation.
+answer:
+- d
+explanation:
+  correct: Cloud integrations and service implementations depend on cluster configuration and provider support;
+    a healthy workload alone does not provision every external component.
+  wrong:
+    a: A Deployment manages workload replicas, not a universal external load-balancer integration.
+    b: The API server is part of the cluster control plane and does not belong inside the application image.
+    c: The kubelet manages node workloads and is not the component that provides cloud load-balancer integration.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/
+  title: Cluster Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Cloud providers often abstract away the control plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

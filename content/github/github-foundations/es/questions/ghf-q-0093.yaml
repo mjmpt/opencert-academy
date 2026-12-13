@@ -1,0 +1,22 @@
+id: ghf-q-0093
+exam: github-foundations
+lang: es
+scenario: Una empresa depende de un proyecto cuyo trabajo más útil consiste en documentar y clasificar problemas.
+question: ¿Qué conclusión se ajusta mejor a las pautas de elegibilidad de GitHub Sponsors?
+options:
+- id: a
+  text: La empresa debe bifurcar primero el proyecto y publicar una versión competidora.
+- id: b
+  text: El patrocinio convierte automáticamente a la persona colaboradora en responsable del mantenimiento del proyecto.
+- id: c
+  text: Solo se puede patrocinar a colaboradores cuyo código se haya fusionado.
+- id: d
+  text: Las contribuciones que no son de código pueden cumplir los requisitos, por lo que la empresa puede considerar
+    patrocinar a esa persona colaboradora.
+explanation:
+  correct: La elegibilidad puede incluir contribuciones valiosas que no son de código, como la documentación y la
+    clasificación de problemas, por lo que la empresa puede considerar patrocinar a esa persona colaboradora.
+  wrong:
+    a: Bifurcar el proyecto y publicar una versión competidora no tiene relación con la elegibilidad de los colaboradores.
+    b: El patrocinio no otorga automáticamente la condición de responsable del mantenimiento.
+    c: El código fusionado no es el único tipo de contribución que puede cumplir los requisitos para recibir patrocinio.

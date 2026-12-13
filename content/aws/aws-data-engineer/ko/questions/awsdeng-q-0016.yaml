@@ -1,0 +1,20 @@
+id: awsdeng-q-0016
+exam: aws-data-engineer
+lang: ko
+scenario: 여러 레코드가 포함된 S3 알림으로 Lambda 함수가 호출됩니다.
+question: Python 핸들러는 무엇을 해야 합니까?
+options:
+- id: a
+  text: 전체 이벤트를 문자열로 변환해 S3 키로 사용합니다.
+- id: b
+  text: context 객체에 객체 키가 들어 있다고 가정합니다.
+- id: c
+  text: S3 이벤트에는 객체 필드가 하나만 있으므로 event["key"]만 읽습니다.
+- id: d
+  text: 문서화된 Records 목록을 순회하면서 각 레코드의 bucket 및 object 필드를 검증합니다.
+explanation:
+  correct: S3 알림은 여러 항목을 포함할 수 있는 Records 목록을 제공하므로, 핸들러는 각 레코드의 bucket 및 object 필드를 처리하고 검증해야 합니다.
+  wrong:
+    a: 직렬화된 이벤트는 객체 키가 아니므로 대상 S3 객체를 식별할 수 없습니다.
+    b: context 객체는 Lambda 호출 메타데이터를 제공하며, S3 객체 키를 제공하지 않습니다.
+    c: 이벤트는 최상위 key가 아니라 Records 목록을 사용하며, 여러 객체를 포함할 수 있습니다.

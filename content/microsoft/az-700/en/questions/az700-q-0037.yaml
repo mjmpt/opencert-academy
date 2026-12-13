@@ -1,0 +1,31 @@
+id: az700-q-0037
+exam: az-700
+exam_version: "Skills measured as of July 27, 2026"
+objective_ids: [az700-delivery-2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail site uses one hostname for its storefront and a separate backend pool for requests under `/orders/`. Both services use the same Application Gateway frontend."
+question: "Which routing configuration meets the requirement?"
+options:
+  - { id: a, text: "A path-based rule with a matching path map and backend pools" }
+  - { id: b, text: "A basic rule that selects a pool by query string" }
+  - { id: c, text: "A Traffic Manager weighted profile for the two URL paths" }
+  - { id: d, text: "An inbound NAT rule for the orders backend" }
+answer: [a]
+explanation:
+  correct: "A path-based Application Gateway rule can direct URL paths to different backend pools through the listener."
+  wrong:
+    b: "A basic rule forwards listener requests to one backend behavior, and Application Gateway path maps match paths rather than query strings."
+    c: "Traffic Manager returns DNS endpoint answers and cannot choose a backend based on an HTTP URL path."
+    d: "Inbound NAT maps a frontend port to a specific instance; it does not route HTTP paths across pools."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+    title: "How an application gateway works (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["route requests to different backend pools based on the URL path", "request routing rule that's associated with the listener"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

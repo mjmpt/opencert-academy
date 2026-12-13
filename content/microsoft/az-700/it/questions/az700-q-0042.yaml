@@ -1,0 +1,23 @@
+id: az700-q-0042
+exam: az-700
+lang: it
+scenario: Un gruppo di origini di Front Door ha due origini applicative integre, che dovrebbero ricevere entrambe
+  il traffico normale. Si vuole che un’origine riceva una quota doppia rispetto all’altra.
+question: Quale impostazione esprime la distribuzione desiderata?
+options:
+- id: a
+  text: Assegnare alla prima origine una priorità numerica inferiore e lasciare uguali i pesi
+- id: b
+  text: Assegnare pesi relativi di due a uno con la stessa priorità
+- id: c
+  text: Disabilitare i probe di integrità affinché entrambe le origini restino idonee
+- id: d
+  text: Impostare l’intestazione host dell’origine sul nome host dell’origine preferita
+explanation:
+  correct: Le origini di Front Door supportano la priorità per il comportamento primario e di backup e il peso per
+    la distribuzione.
+  wrong:
+    a: La priorità esprime preferenza e ordine di failover, non la quota relativa tra backend dello stesso livello.
+    c: Disabilitare i probe rimuove l’idoneità basata sull’integrità e non esprime una distribuzione due a uno.
+    d: L’intestazione host supporta l’instradamento dell’applicazione e il comportamento dei certificati, non le
+      proporzioni del traffico tra origini.

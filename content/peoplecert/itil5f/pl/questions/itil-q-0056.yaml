@@ -1,0 +1,16 @@
+id: itil-q-0056
+exam: itil5f
+lang: pl
+scenario: "Bank przyjmuje przewodnik po praktyce. Lokalne zespoły chcą mieć jedno spójne źródło opisujące cel, dane wejściowe i wyjściowe, mierniki oraz działania, zgodnie z oficjalną strukturą przewodnika."
+question: "Co zapewnia struktura przewodnika po praktyce?"
+options:
+  - { id: a, text: "A replacement for governance" }
+  - { id: b, text: "A consistent practice definition: purpose, key concepts, inputs and outputs, roles, metrics, and activities that local adoption can tailor" }
+  - { id: c, text: "A certification exam" }
+  - { id: d, text: "A supplier contract" }
+explanation:
+  correct: "Przewodniki ITIL po praktykach mają wspólną strukturę, dzięki czemu organizacje mogą wdrażać praktyki w spójny sposób i dostosowywać je do kontekstu bez utraty podstawowych definicji."
+  wrong:
+    a: "Ład organizacyjny ukierunkowuje praktyki. Przewodniki je opisują."
+    c: "Przewodniki wspierają naukę i wdrażanie. Nie są egzaminami, ponieważ certyfikacja jest odrębnym procesem."
+    d: "Umowy podlegają zarządzaniu dostawcami. Przewodniki definiują samą praktykę."

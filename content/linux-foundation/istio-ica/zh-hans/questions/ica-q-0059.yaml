@@ -1,0 +1,20 @@
+id: ica-q-0059
+exam: istio-ica
+lang: zh-hans
+scenario: '操作员在应用命名空间中创建了 `api-edge` TLS Secret。`istio-system` 中的 ingress Gateway 引用了 `credentialName: api-edge`，但网关日志显示凭据未送达。'
+question: 操作员应首先检查什么？
+options:
+- id: a
+  text: 为每个 URL 路径添加 VirtualService 路由，因为路由会将证书密钥传送到 Envoy。
+- id: b
+  text: 确认凭据位于该 ingress gateway 预期的命名空间中，且采用其支持的 Secret 格式，然后检查网关日志中的 SDS 传送情况。
+- id: c
+  text: 将 TLS Secret 替换为 DestinationRule，因为 DestinationRule 包含入口私钥。
+- id: d
+  text: 重启所有应用 Pod，因为应用 sidecar 会分发网关 Secret。
+explanation:
+  correct: Secret 的位置、密钥格式、引用和 SDS 传送路径决定 ingress gateway 能否加载凭据。
+  wrong:
+    a: VirtualService 定义请求路由，不会传送 TLS 私钥材料。
+    c: DestinationRule 配置目标的流量策略，不负责存储入口证书。
+    d: 应用 sidecar 不是提供 ingress gateway 证书的机制。

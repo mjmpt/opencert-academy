@@ -1,0 +1,46 @@
+id: prom-q-0026
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-limitations
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A healthcare analytics team wants five years of metrics history that remains queryable after its monitoring
+  host is lost. Its current installation uses one Prometheus server with local storage.
+question: What should the design review conclude about the current installation?
+options:
+- id: a
+  text: Local storage already distributes samples across independent servers
+- id: b
+  text: A larger label vocabulary will provide site-level storage redundancy
+- id: c
+  text: Service discovery will make the local samples durable for five years
+- id: d
+  text: The requirement needs an explicit remote or archival storage design
+answer:
+- d
+explanation:
+  correct: A standalone Prometheus server has finite local resources. Long retention and resilience to host loss
+    require an explicit storage architecture beyond that single local store.
+  wrong:
+    a: The overview describes autonomous servers and no reliance on distributed storage, not automatic distribution
+      of local samples.
+    b: Labels identify dimensions and do not replicate or protect stored samples.
+    c: Service discovery identifies scrape targets; it does not provide sample archival or disk durability.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - no reliance on distributed storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: dbde-q-0048
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um engenheiro de operações definiu uma expectativa de descarte para leituras inválidas de sensores. Um
+  painel diário deve mostrar se a população rejeitada está aumentando entre as atualizações do pipeline.
+question: Onde o engenheiro deve consultar os resultados das expectativas ao longo do tempo?
+options:
+- id: a
+  text: Executar novamente o notebook de origem sem examinar os registros do pipeline
+- id: b
+  text: Ler apenas as setas de dependência do grafo de tarefas
+- id: c
+  text: Consultar o registro de eventos do pipeline para obter métricas de expectativa
+- id: d
+  text: Deduzir a quantidade rejeitada apenas pela contagem de linhas da tabela final
+explanation:
+  correct: As métricas de expectativa do pipeline Lakeflow são emitidas no registro de eventos e podem ser consultadas
+    para monitorar os resultados.
+  wrong:
+    a: Executar o código novamente não fornece um registro de tendências nem substitui a consulta às métricas emitidas.
+    b: As setas de dependência descrevem a ordem da orquestração, não os resultados das expectativas em nível de
+      linha.
+    d: Uma contagem final, por si só, não identifica quantas linhas falharam em uma expectativa específica nem o
+      motivo.

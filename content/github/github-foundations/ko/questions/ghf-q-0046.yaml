@@ -1,0 +1,20 @@
+id: ghf-q-0046
+exam: github-foundations
+lang: ko
+scenario: 지원 엔지니어가 짧은 셸 예제를 공개적으로 공유해야 하며, 예제에는 민감한 데이터가 없습니다.
+question: 이 목적에 맞는 짧은 코드 조각을 공유하기에 가장 적합한 GitHub 기능은 무엇인가요?
+options:
+- id: a
+  text: 공개 Gist
+- id: b
+  text: GitHub Pages 사이트
+- id: c
+  text: 리포지토리 Wiki 페이지
+- id: d
+  text: 보호된 배포 환경
+explanation:
+  correct: Gist는 특정 파일과 코드 조각을 공유하기 위한 기능입니다.
+  wrong:
+    b: Pages는 웹사이트를 게시하므로, 이 코드 조각에 필요한 것보다 구조가 더 많습니다.
+    c: Wiki는 더 긴 프로젝트 문서를 작성하는 데 적합합니다.
+    d: 배포 환경은 릴리스를 제어하며 콘텐츠 공유 기능이 아닙니다.

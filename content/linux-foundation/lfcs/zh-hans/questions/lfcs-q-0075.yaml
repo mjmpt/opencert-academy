@@ -1,0 +1,20 @@
+id: lfcs-q-0075
+exam: lfcs
+lang: zh-hans
+scenario: 某项服务从终端启动成功，但在 systemd 下失败，因为其 `ExecStart` 包含 `receiver --watch /data > /var/log/receiver.log`。管理员需要让应用程序持续受监控，并将其输出发送到日志。
+question: 对单元命令的最佳修正是什么？
+options:
+- id: a
+  text: 直接运行接收程序，不使用 shell 运算符，并依赖 systemd 捕获日志。
+- id: b
+  text: 添加 `After=network.target`，让 systemd 解析重定向。
+- id: c
+  text: 保持命令不变，并设置 Type=forking。
+- id: d
+  text: 添加 `RemainAfterExit=yes`，以便 shell 解析该命令。
+explanation:
+  correct: 默认情况下，systemd 不通过 shell 执行 `ExecStart`。直接调用可执行文件是合适的，而且标准输出和标准错误可以由服务日志捕获。
+  wrong:
+    b: '`After=` 表示单元之间的排序关系，不影响命令行解释或输出重定向。'
+    c: '`Type=forking` 会改变 systemd 检测启动完成的方式，但不会为 `>` 添加 shell 解析。'
+    d: '`RemainAfterExit` 会影响已退出进程的活动状态报告，但既不会创建 shell，也不会重定向输出。'

@@ -1,0 +1,45 @@
+id: gdp-q-0025
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A communications coordinator needs a no-cost drag-and-drop report over a prepared campaign dataset for
+  a one-time presentation.
+question: Which product is the closer fit?
+options:
+- id: a
+  text: Looker Studio, for flexible self-service reporting
+- id: b
+  text: LookML, because it is a dashboard sharing format
+- id: c
+  text: BigQuery, because it is the dashboard authoring interface
+- id: d
+  text: Looker, because every report requires a centralized model
+answer:
+- a
+explanation:
+  correct: Google describes Data Studio, now presented under the Looker documentation, as a no-cost customizable
+    reporting tool with a drag-and-drop editor. Looker can serve reports but is not required for every report. LookML
+    is a modeling language, and BigQuery is not the report editor.
+  wrong:
+    b: LookML is the modeling language for Looker projects, not a dashboard sharing format.
+    c: BigQuery is a data warehouse and query service, not the drag-and-drop report authoring interface.
+    d: A centralized model can help govern shared metrics, but it is not required for this prepared, one-off presentation.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/studio-comparison
+  title: drag-and-drop editor (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - no-cost tool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

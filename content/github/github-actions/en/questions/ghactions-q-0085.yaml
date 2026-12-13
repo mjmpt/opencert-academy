@@ -1,0 +1,44 @@
+id: ghactions-q-0085
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment repository needs access to a self-hosted runner group used for an isolated integration network.
+  The group currently allows only two other repositories.
+question: What should an organization owner change to grant this repository access while keeping the group scoped?
+options:
+- id: a
+  text: Add a custom runner label to the repository workflow.
+- id: b
+  text: Add the repository to the group's selected repository access policy.
+- id: c
+  text: Add the runner group name as a repository secret.
+- id: d
+  text: Move the repository into the runner's default group by changing `runs-on`.
+answer:
+- b
+explanation:
+  correct: Runner group settings control which repositories can access the group. Adding this repository to the
+    selected list grants the requested scoped access.
+  wrong:
+    a: Labels help match jobs to compatible runners, but do not change the group's repository access policy.
+    c: A secret stores a value for workflow use. It does not grant permission to use a runner group.
+    d: '`runs-on` selects runner requirements. It cannot move a repository or bypass group policy.'
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/manage-access
+  title: Managing access to self-hosted runners using groups
+  checked: '2026-12-13'
+  expect:
+  - Under "Repository access," use the dropdown menu to click Selected repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

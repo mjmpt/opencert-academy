@@ -1,0 +1,47 @@
+---
+id: tf-q-0085
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6c
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The operator is intentionally moving the current state to a newly configured backend.
+question: Which `terraform init -____` option copies existing state to the newly configured backend?
+options:
+- id: a
+  text: -reconfigure
+- id: b
+  text: -upgrade
+- id: c
+  text: -backend-config=backend.hcl
+- id: d
+  text: -migrate-state
+answer:
+- d
+explanation:
+  correct: The migration option copies existing state after the new backend is configured.
+  wrong:
+    a: Reconfigure reloads backend configuration without copying state.
+    b: Upgrade selects newer dependency versions and is unrelated to state copying.
+    c: Backend configuration supplies settings; this option does not itself request migration.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/backend
+  title: Backend Configuration
+  checked: '2026-12-12'
+  expect:
+  - backend defines where Terraform stores its state data files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- migrate-state
+fold_case: true
+---

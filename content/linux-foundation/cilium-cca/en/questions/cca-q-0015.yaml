@@ -1,0 +1,46 @@
+id: cca-q-0015
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-policy-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team runs Cilium in `default` mode. One policy selects the reporting database and contains an ingress
+  section, but no policy selecting that database contains an egress section.
+question: Which direction enters default-deny because of the described policy?
+options:
+- id: a
+  text: Both ingress and egress, because any selected endpoint is fully isolated.
+- id: b
+  text: Ingress only, because a selecting ingress section changes that direction.
+- id: c
+  text: Egress only, because the database is the destination of application traffic.
+- id: d
+  text: Neither direction, because default mode never enforces policy.
+answer:
+- b
+explanation:
+  correct: In default mode, a selecting rule with an ingress section moves ingress into default-deny for that endpoint.
+    The behavior is per direction.
+  wrong:
+    a: A selected endpoint is not automatically restricted in both directions. Each direction depends on the applicable
+      policy sections.
+    c: Traffic direction is interpreted relative to the selected endpoint. The described policy has ingress, not
+      egress.
+    d: Default mode does enforce policy for endpoints selected by policy. It begins unrestricted before selection.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - This state is per-direction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

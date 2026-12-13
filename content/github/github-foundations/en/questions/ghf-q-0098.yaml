@@ -1,0 +1,44 @@
+id: ghf-q-0098
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer wants to notice public repositories and discussions from an upstream organization.
+question: What should the engineer do, if the account has access to the feature?
+options:
+- id: a
+  text: Star the organization account to receive all its private release events.
+- id: b
+  text: Follow the organization and review activity on the personal dashboard.
+- id: c
+  text: Create a team issue that changes the organization’s notification settings.
+- id: d
+  text: Fork the organization profile to mirror its announcements.
+answer:
+- b
+explanation:
+  correct: Following an organization lets you see its public activity on your personal dashboard, subject to feature
+    availability.
+  wrong:
+    a: Starring does not subscribe you to all organization events, and it cannot reveal private activity without
+      access.
+    c: A team issue does not configure organization activity notifications.
+    d: An organization profile cannot be forked to mirror announcements.
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-organizations
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - public activity on your personal dashboard
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

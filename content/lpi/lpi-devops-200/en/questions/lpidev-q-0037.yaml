@@ -1,0 +1,45 @@
+id: lpidev-q-0037
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repair portal and its PostgreSQL service run in one Compose project. After a database container replacement,
+  the portal still tries the old container IP and cannot reconnect. The team wants an address that remains useful
+  after replacement.
+question: Which database endpoint should the portal use?
+options:
+- id: a
+  text: The host IP address and the published database port.
+- id: b
+  text: The IP address recorded before the replacement.
+- id: c
+  text: The container ID and the port from `docker ps`.
+- id: d
+  text: The database service name and its container port.
+answer:
+- d
+explanation:
+  correct: Compose network DNS resolves the service name to the current container address, so the portal can reconnect
+    using the database's listening container port.
+  wrong:
+    a: A host address and published port require a host port mapping and add an unnecessary route for peer traffic.
+    b: Container addresses are dynamic and the old address stops working after replacement.
+    c: A container ID changes when Compose replaces the container and is not the stable service endpoint.
+sources:
+- url: https://docs.docker.com/compose/how-tos/networking/
+  title: Networking in Compose (Docker)
+  checked: '2026-12-13'
+  expect:
+  - Each container can now look up the service name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

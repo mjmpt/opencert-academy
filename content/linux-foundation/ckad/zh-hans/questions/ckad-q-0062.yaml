@@ -1,0 +1,20 @@
+id: ckad-q-0062
+exam: ckad
+lang: zh-hans
+scenario: 某 Pod 在实施 Restricted Pod Security Standard 的命名空间中被准入控制拒绝，因为它请求了特权模式。应如何恰当地修正？
+question: 对 Pod 作何更改可以解决 Restricted 强制策略拒绝特权模式的问题？
+options:
+- id: a
+  text: 将命名空间的强制级别改为 Privileged
+- id: b
+  text: 为该 Pod 授予更广泛的 ClusterRoleBinding
+- id: c
+  text: 设置 allowPrivilegeEscalation true
+- id: d
+  text: 移除特权模式，并处理后续发现的其他准入问题
+explanation:
+  correct: Restricted 不允许特权容器。移除该设置，并解决报告的其他控制项。放宽命名空间策略会削弱策略；允许权限提升会增加风险；RBAC 不会影响 Pod 安全准入。
+  wrong:
+    a: "将强制级别改为 Privileged 会削弱或绕过命名空间控制，并没有让 Pod 符合 Restricted 要求。"
+    c: "Restricted 要求禁用权限提升；将其设为 true 会增加违规项。"
+    b: "RBAC 控制 API 权限，不会改变 Pod Security Admission 对 Pod 规范的验证。"

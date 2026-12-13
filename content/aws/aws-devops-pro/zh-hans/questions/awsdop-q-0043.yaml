@@ -1,0 +1,20 @@
+id: awsdop-q-0043
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一个 API 运行在两个已启用可用区中的 EC2 目标上，并置于 Application Load Balancer 后面。
+question: 负载均衡器如何处理通过目标组运行状况检查的目标？
+options:
+- id: a
+  text: 将应用程序数据库复制到另一个区域
+- id: b
+  text: 自动将 RDS 备用实例提升为只读实例
+- id: c
+  text: 保证每个可用区都有足够的容量应对峰值需求
+- id: d
+  text: 将请求路由到运行状况良好的已注册目标
+explanation:
+  correct: ALB 会将请求路由到已启用可用区中运行状况良好的已注册目标。
+  wrong:
+    a: ALB 不会复制数据库数据。
+    b: RDS 部署行为与目标组路由相互独立。
+    c: 容量规划仍由操作员负责。

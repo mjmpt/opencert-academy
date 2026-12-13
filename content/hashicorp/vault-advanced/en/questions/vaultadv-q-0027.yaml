@@ -1,0 +1,45 @@
+id: vaultadv-q-0027
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dashboard shows a large cumulative value for a Vault failure counter. The value grew over several months,
+  but the on-call engineer needs to know whether failures are occurring rapidly during the current incident window.
+question: Which metric treatment best answers the engineer's question?
+options:
+- id: a
+  text: Replace the counter with the configured Prometheus retention period.
+- id: b
+  text: Add the counter values from every Vault node together.
+- id: c
+  text: Compare the counter total with the gauge reporting current token counts.
+- id: d
+  text: Calculate the counter's rate over a recent time window.
+answer:
+- d
+explanation:
+  correct: A rate over a defined window expresses how quickly a counter is changing and helps distinguish current
+    activity from accumulated history.
+  wrong:
+    a: Retention controls how long metrics are kept in memory, not the frequency of failure events.
+    b: Summing totals across nodes does not establish recent event frequency and can obscure node-specific behavior.
+    c: A gauge measures a current value and does not provide a meaningful comparison for the counter's event rate.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/internals/telemetry/metrics
+  title: Metrics reference overview (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Counter metrics increment when an event occurs
+  - Gauge metrics provide measurements of current values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,28 @@
+id: ghactions-q-0006
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo reutilizable declara un secreto obligatorio. Quien lo invoca proporciona ese nombre,
+  pero el secreto de la organización no está configurado en el repositorio ni en la organización desde donde se
+  invoca.
+question: ¿Qué debería esperar y verificar la persona responsable del flujo de trabajo?
+options:
+- id: a
+  text: El secreto puede resolverse como una cadena vacía, así que verifique la configuración y valide que esté
+    presente.
+- id: b
+  text: Se rechaza la llamada al flujo de trabajo reutilizable porque se comprueba que los secretos obligatorios
+    tengan valores almacenados.
+- id: c
+  text: GitHub sustituye el secreto por el GITHUB_TOKEN de quien lo invoca, ya que el secreto es obligatorio.
+- id: d
+  text: El secreto se copia automáticamente del entorno seleccionado por el trabajo de quien lo invoca.
+explanation:
+  correct: La declaración de obligatoriedad comprueba que quien invoca pase el nombre del secreto, no que exista
+    un valor almacenado. Un valor omitido o no disponible puede estar vacío, por lo que la configuración y el manejo
+    durante la ejecución son importantes.
+  wrong:
+    b: El contrato de obligatoriedad no comprueba si el almacén de secretos contiene un valor establecido.
+    c: GITHUB_TOKEN es un token independiente que se proporciona automáticamente y no reemplaza un secreto personalizado
+      que falte.
+    d: Un trabajo de quien invoca no puede asociar un entorno a la llamada del flujo de trabajo reutilizable, y
+      los secretos del entorno quedan disponibles al seleccionar un entorno en un trabajo del flujo de trabajo invocado.

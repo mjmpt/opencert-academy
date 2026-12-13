@@ -1,0 +1,46 @@
+id: dbde-q-0036
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pipeline uses `distinct` to enforce one row per device_id and event_time. Conflicting rows differ in
+  sensor value.
+question: What change makes the result deterministic?
+options:
+- id: a
+  text: Keep `distinct`, because Spark compares only the listed key columns.
+- id: b
+  text: Drop the sensor value before distinct and restore it from an arbitrary source row.
+- id: c
+  text: Sort the DataFrame and call distinct.
+- id: d
+  text: Define the business key and a deterministic rule for selecting among conflicting rows.
+answer:
+- d
+explanation:
+  correct: Distinct compares complete rows, not an arbitrary subset key. The pipeline needs an explicit key and
+    tie-breaking rule, such as source precedence or event version. Sorting alone does not define duplicate resolution.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. Keep `distinct`, because Spark compares
+      only the listed key columns.
+    b: This choice does not meet the stated transformation requirement. Drop the sensor value before distinct and
+      restore it from an arbitrary source row.
+    c: This choice does not meet the stated transformation requirement. Sort the DataFrame and call distinct.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

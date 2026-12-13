@@ -1,0 +1,47 @@
+id: awsscs-q-0059
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance team wants to enable scheduled rotation for a customer managed KMS key that protects archived
+  S3 objects. The team must preserve access to older ciphertext.
+question: What does rotation of the existing key material change?
+options:
+- id: a
+  text: It moves every S3 object to a newly created KMS key and deletes the previous key.
+- id: b
+  text: It creates new cryptographic material while preserving the KMS key for supported decrypt operations on older
+    ciphertext.
+- id: c
+  text: It removes old key users from the key policy after the rotation completes.
+- id: d
+  text: It converts all SSE-S3 objects in the bucket to SSE-KMS.
+answer:
+- b
+explanation:
+  correct: Rotation adds new key material to the existing KMS key. Prior material remains necessary to decrypt ciphertext
+    created before rotation.
+  wrong:
+    a: A new KMS key and a data migration are separate operations. Rotation does not delete the prior key or rewrite
+      objects.
+    c: Rotation does not alter authorization policy, so stale principals must be removed through a policy change.
+    d: Rotation applies to key material for that KMS key and does not change object encryption configuration or
+      convert SSE-S3 data.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/rotate-keys.html
+  title: Rotate AWS KMS keys
+  checked: '2026-12-13'
+  expect:
+  - enabling automatic key rotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

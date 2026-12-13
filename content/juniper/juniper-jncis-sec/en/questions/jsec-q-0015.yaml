@@ -1,0 +1,45 @@
+id: jsec-q-0015
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two SRX gateways have an active IKE SA and an IPsec SA for the main office subnet. A newly added engineering
+  subnet has a route through st0 and a permitting policy, but its traffic does not cross the tunnel.
+question: Which Phase 2 setting should the engineer compare on both peers for the engineering subnet?
+options:
+- id: a
+  text: The local and remote traffic selectors or proxy IDs.
+- id: b
+  text: The IKE gateway's external interface description.
+- id: c
+  text: The local system's DNS resolver search list.
+- id: d
+  text: The IP address assigned to the administrator's workstation.
+answer:
+- a
+explanation:
+  correct: Phase 2 peers exchange proxy IDs or traffic selectors that define the address ranges allowed through
+    an IPsec SA. A newly added subnet must be covered by compatible settings on both peers.
+  wrong:
+    b: The established IKE SA shows the peer exchange is active. The scenario already has a route and policy for
+      the new subnet.
+    c: A resolver search list does not define the network ranges negotiated for an IPsec data SA.
+    d: The administrator workstation address does not determine the protected subnet selectors between gateways.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-ike-basics.html
+  title: Internet Key Exchange (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - In Phase 2, the peers exchange proxy IDs.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

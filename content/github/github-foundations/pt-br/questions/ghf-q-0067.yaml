@@ -1,0 +1,21 @@
+id: ghf-q-0067
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe quer que uma issue entre no projeto com o Status definido como Todo quando for adicionada.
+question: Qual configuração o administrador do projeto deve usar?
+options:
+- id: a
+  text: Um marco do repositório com uma data de vencimento
+- id: b
+  text: Um rótulo chamado Todo sem fluxo de trabalho
+- id: c
+  text: Uma resposta salva que solicita ao autor do relato que defina o status
+- id: d
+  text: Um fluxo de trabalho integrado que define o status quando um item é adicionado
+explanation:
+  correct: Um fluxo de trabalho integrado do projeto pode definir o Status como Todo quando um item é adicionado.
+  wrong:
+    a: Um marco agrupa issues e pull requests do repositório, mas não define o Status do projeto quando um item
+      é adicionado.
+    b: Um rótulo classifica o trabalho do repositório e não configura, por si só, uma transição de status do projeto.
+    c: Uma resposta salva é um texto reutilizável para comentários e não altera os campos do projeto.

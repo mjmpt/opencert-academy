@@ -1,0 +1,43 @@
+id: cba-q-0067
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Backstage service page already receives its catalog entity from the owning plugin. A ticket asks for
+  one extra ownership note, and the engineer wants to keep the catalog query and route behavior unchanged.
+question: Where should the engineer begin the React change?
+options:
+- id: a
+  text: Find the component or extension that owns the visible service page and compose a focused change there.
+- id: b
+  text: Replace the app root so the note becomes the only rendered route.
+- id: c
+  text: Add a second browser request directly inside every rendered text element.
+- id: d
+  text: Change the catalog backend processor to render the note as page markup.
+answer:
+- a
+explanation:
+  correct: Tracing the visible route to its owning React layer keeps a small UI request in the appropriate boundary.
+  wrong:
+    b: Replacing the app root is far broader than an additional note and risks breaking unrelated routes.
+    c: A display element should not duplicate data fetching when its parent already supplies the catalog entity.
+    d: A catalog processor handles entity processing, not rendering React page content.
+sources:
+- url: https://backstage.io/docs/frontend-system/building-apps/index/
+  title: Building Frontend Apps (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The starting point of a frontend app is the createApp function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

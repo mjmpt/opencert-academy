@@ -1,0 +1,44 @@
+id: cgoa-q-0067
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants to know which Argo CD component renders manifests from a selected repository revision
+  and application path before the controller compares them with live resources.
+question: Which component performs that manifest generation?
+options:
+- id: a
+  text: The API server that exposes the web interface and CLI operations.
+- id: b
+  text: The repository server that renders manifests from source inputs.
+- id: c
+  text: The application controller that compares live and target state.
+- id: d
+  text: The notification controller that forwards resource events.
+answer:
+- b
+explanation:
+  correct: Argo CD's repository server generates manifests for the supplied repository, revision, path, and template
+    settings.
+  wrong:
+    a: The API server provides the API and user-facing operations; source rendering belongs to the repository server.
+    c: The application controller monitors and compares application state and can initiate synchronization.
+    d: A notification controller routes selected events and does not render Argo CD application manifests.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  title: Argo CD architectural overview
+  checked: '2026-12-13'
+  expect:
+  - responsible for generating and returning the Kubernetes manifests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

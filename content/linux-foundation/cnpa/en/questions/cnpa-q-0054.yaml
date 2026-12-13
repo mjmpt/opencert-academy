@@ -1,0 +1,42 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0054
+objective_ids:
+- cnpa-3.3
+difficulty_target: medium
+scenario: Staging tested image digest sha256:abc123. Production promotion currently rebuilds the same source commit.
+question: What should the release process do to preserve the staging evidence relationship?
+options:
+- id: a
+  text: Rebuild and compare tag text
+- id: b
+  text: Deploy the latest tag
+- id: c
+  text: Promote the tested digest with its source and test evidence
+- id: d
+  text: Copy staging cluster state into production without review
+answer:
+- c
+explanation:
+  correct: Promoting the same immutable artifact keeps tested content identical.
+  wrong:
+    a: Rebuilding creates a different artifact.
+    b: A moving tag does not identify tested content reliably.
+    d: Cluster state is not an approved release artifact.
+sources:
+- url: https://opengitops.dev/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - declarative

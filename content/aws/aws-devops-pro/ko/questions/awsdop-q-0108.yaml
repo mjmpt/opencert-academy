@@ -1,0 +1,20 @@
+id: awsdop-q-0108
+exam: aws-devops-pro
+lang: ko
+scenario: GuardDuty 조사 결과는 의심스러운 API 활동이 있는 EC2 인스턴스를 식별합니다.
+question: 대응 담당자가 관련 AWS API 요청을 누가 했는지와 어떤 구성 상태가 변경되었는지를 모두 확인하는 데 가장 도움이 되는 증거 조합은 무엇인가요?
+options:
+- id: a
+  text: CloudTrail 이벤트에서 해당 ID와 시간 범위를 확인하고 AWS Config 리소스 기록과 상호 연관시킵니다
+- id: b
+  text: GuardDuty 심각도와 조사 결과 수만 사용합니다
+- id: c
+  text: AWS Config 집계자를 요청 ID 로그로 사용합니다
+- id: d
+  text: CloudWatch CPU 지표와 EventBridge 규칙 기록을 사용합니다
+explanation:
+  correct: CloudTrail 이벤트는 요청 ID와 API 활동을 식별하고, AWS Config 리소스 기록은 시간 경과에 따른 구성 변경 사항을 보여줍니다.
+  wrong:
+    b: 심각도와 조사 결과 수로는 API 호출자를 식별하거나 리소스 구성 변경 사항을 확인할 수 없습니다.
+    c: Config 집계자는 구성 및 규정 준수 데이터를 요약합니다. API 요청 ID 로그가 아닙니다.
+    d: CPU 지표는 워크로드 동작을 보여주며, EventBridge 규칙 기록은 필요한 ID 및 구성 변경 증거를 제공하지 않습니다.

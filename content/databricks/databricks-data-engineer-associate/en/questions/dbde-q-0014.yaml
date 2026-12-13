@@ -1,0 +1,43 @@
+id: dbde-q-0014
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data owner wants ingestion to continue while engineers inspect new fields before promoting them into
+  typed columns.
+question: Which mode is most appropriate?
+options:
+- id: a
+  text: addNewColumns with no restart monitoring
+- id: b
+  text: failOnNewColumns
+- id: c
+  text: none without a rescued column
+- id: d
+  text: rescue
+answer:
+- d
+explanation:
+  correct: Rescue mode retains unexpected fields in the rescued data column and does not evolve the declared schema.
+  wrong:
+    a: This mode updates schema and stops the stream, requiring a managed restart.
+    b: This mode stops and requires a schema update or removal of the offending input.
+    c: Without a rescued column, new fields can be ignored.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - rescued data column
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

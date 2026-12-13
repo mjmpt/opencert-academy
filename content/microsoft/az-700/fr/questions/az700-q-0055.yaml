@@ -1,0 +1,26 @@
+id: az700-q-0055
+exam: az-700
+lang: fr
+scenario: Un spoke de réclamations doit accéder à une API HTTPS d’un fournisseur par
+  son nom. Sa route pointe déjà vers Azure Firewall.
+question: Quel type de règle exprime le mieux l’exigence relative à la destination
+  ?
+options:
+- id: a
+  text: Une règle réseau pour tous les ports TCP sortants
+- id: b
+  text: Une règle d’application pour le FQDN approuvé et HTTPS
+- id: c
+  text: Une règle NAT qui traduit l’adresse source du spoke
+- id: d
+  text: Une règle DNS personnalisée dans Firewall Manager
+explanation:
+  correct: Une règle d’application exprime un protocole d’application pris en charge
+    et une destination nommée.
+  wrong:
+    a: Une règle réseau générale est moins précise et n’exprime pas une destination
+      d’application FQDN.
+    c: Les règles NAT traduisent des adresses ou des ports et ne définissent pas cette
+      autorisation d’application sortante.
+    d: Firewall Manager gère les stratégies et le routage, mais ne fournit pas de
+      type de règle DNS.

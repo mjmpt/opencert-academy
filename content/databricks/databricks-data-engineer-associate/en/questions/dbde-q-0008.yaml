@@ -1,0 +1,43 @@
+id: dbde-q-0008
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A partner delivers a daily folder of JSON files. The scheduled SQL task should load newly arrived files
+  to a Delta table and use table-associated load tracking.
+question: Which mechanism matches this loading pattern?
+options:
+- id: a
+  text: Start a permanent streaming query without a checkpoint.
+- id: b
+  text: Read the folder manually and append it on every schedule.
+- id: c
+  text: Use COPY INTO against the stable source path and target Delta table.
+- id: d
+  text: Move the files into a notebook workspace directory before loading.
+answer:
+- c
+explanation:
+  correct: COPY INTO is a SQL-oriented incremental file load into Delta tables.
+  wrong:
+    a: A streaming query without durable progress state is not a reliable restartable pipeline.
+    b: Appending a full directory on every schedule risks duplicating prior files.
+    d: Workspace files are not required as an intermediate step for cloud object storage ingestion.
+sources:
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/copy-into/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - COPY INTO
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

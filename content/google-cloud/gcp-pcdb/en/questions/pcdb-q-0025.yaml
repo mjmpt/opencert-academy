@@ -1,0 +1,45 @@
+id: pcdb-q-0025
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Analysts need to run broad, multi-year engagement aggregations, while the customer-facing application
+  must continue serving current catalog reads. A pipeline delay of several minutes is acceptable for reporting.
+question: Which design best separates these workloads?
+options:
+- id: a
+  text: Run every historical aggregation against the application's live database
+- id: b
+  text: Replace the application store with scheduled BigQuery exports
+- id: c
+  text: Load governed data into BigQuery and define an explicit freshness target
+- id: d
+  text: Send analytical results back as the application's authoritative writes
+answer:
+- c
+explanation:
+  correct: BigQuery fits broad analytical work, and an explicit pipeline freshness target preserves the distinction
+    between reporting data and live application state.
+  wrong:
+    a: Large scans can compete with operational requests and disregard the stated separation need.
+    b: A scheduled export does not by itself provide the application's current operational read and write behavior.
+    d: Analytical results should not become authoritative application writes without a separate business design
+      and correctness model.
+sources:
+- url: https://cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview
+  checked: '2026-12-13'
+  expect:
+  - fully managed, AI-ready data platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

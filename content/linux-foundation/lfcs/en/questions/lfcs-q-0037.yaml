@@ -1,0 +1,45 @@
+id: lfcs-q-0037
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A gateway routes packets from `10.24.8.0/24` to an uplink with a dynamically assigned address. Workstations
+  need outbound access, and return traffic must reach the gateway.
+question: Which nftables action and chain placement fits this source translation requirement?
+options:
+- id: a
+  text: Use `dnat` in `prerouting` to replace the workstation source address with the public address.
+- id: b
+  text: Use `redirect` in `output` to send forwarded workstation packets to the gateway process.
+- id: c
+  text: Use `masquerade` in a NAT `postrouting` chain for packets leaving the uplink.
+- id: d
+  text: Use a filter `accept` verdict in `forward` to rewrite the source address.
+answer:
+- c
+explanation:
+  correct: Masquerade is source NAT that uses the outgoing interface address, and it belongs in postrouting for
+    this dynamic uplink.
+  wrong:
+    a: DNAT changes a destination address and is used before routing, so it does not translate the workstation source
+      as it exits.
+    b: Redirect targets a local service and does not provide general outbound source translation for routed clients.
+    d: A filter accept permits a packet to continue but does not rewrite its IP header.
+sources:
+- url: https://www.netfilter.org/projects/nftables/manpage.html
+  title: nftables manual page (Netfilter Project)
+  checked: '2026-12-13'
+  expect:
+  - masquerade makes sense only in postrouting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

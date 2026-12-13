@@ -1,0 +1,20 @@
+id: ica-q-0025
+exam: istio-ica
+lang: zh-hans
+scenario: 支持团队希望发往网格内 `portal` 服务上的 `/help` 的请求到达同一服务，同时让所有其他 portal 路径保持不变。
+question: 哪种 VirtualService 设计会应用特定路径的路由，并为其他路径保留默认路由？
+options:
+- id: a
+  text: 匹配 portal 主机，添加针对 `/help` 的 HTTP URI 前缀条件，然后添加后续默认 HTTP 路由。
+- id: b
+  text: 匹配 portal 主机，并将每个请求路由到 `portal` 目标，不添加 URI 条件。
+- id: c
+  text: 创建名为 `help` 的 DestinationRule 子集，并期望它检查请求路径。
+- id: d
+  text: 为 `/help` 配置入口 Gateway 监听器，并省略网格中的 VirtualService。
+explanation:
+  correct: HTTP 匹配可以选择 URI 前缀，后续的默认路由可以处理不匹配该专用规则的请求。
+  wrong:
+    b: 仅匹配主机的路由没有路径条件，因此无法让 `/help` 的处理方式区别于其他 portal 路径。
+    c: DestinationRule 定义目标策略和子集。请求 URI 匹配应在 VirtualService 路由中配置。
+    d: 入口 Gateway 配置外部流量的进入行为。它无法替代此内部调用方所需的网格路由。

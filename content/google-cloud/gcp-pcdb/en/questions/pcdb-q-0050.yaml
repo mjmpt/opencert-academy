@@ -1,0 +1,45 @@
+id: pcdb-q-0050
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL team proposes serving every customer read from a PostgreSQL read replica. Some requests display
+  reports, while others immediately confirm a customer's latest write.
+question: How should the team route reads to preserve the freshness requirement?
+options:
+- id: a
+  text: Route every read to the replica because replication makes all reads current
+- id: b
+  text: Route freshness-sensitive reads to the primary and evaluate eligible reports for replica use
+- id: c
+  text: Disable replication and use the replica only as a backup copy
+- id: d
+  text: Route writes to the replica and let them propagate to the primary
+answer:
+- b
+explanation:
+  correct: Reads that must reflect a recent write should use the primary path, while reports can be considered for
+    offload if their freshness needs allow it.
+  wrong:
+    a: A read replica can lag behind its source, so it cannot be assumed to return every latest commit.
+    c: A read replica is intended to serve reads as well as provide another copy; disabling replication defeats
+      that role.
+    d: This read-replica pattern does not make the replica a write primary for changes that should propagate backward.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/replication
+  title: About replication in Cloud SQL for PostgreSQL (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - You use a read replica to offload work from a Cloud SQL instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

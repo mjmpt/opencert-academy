@@ -1,0 +1,20 @@
+id: psmi-q-0013
+exam: psm-i
+lang: zh-hans
+scenario: 一位经理给每位开发人员分配任务，并坚持不允许任何人调整分工，即使一位专家无法继续参与也是如此。
+question: 这最直接地违背了哪项 Scrum 原则？
+options:
+- id: a
+  text: Sprint 评审中的利益相关者参与
+- id: b
+  text: 产品目标这一承诺
+- id: c
+  text: 产品负责人取消 Sprint 的权力
+- id: d
+  text: 开发人员对谁做什么、何时做以及如何做进行自我管理
+explanation:
+  correct: Scrum 团队内部决定谁做什么、何时做以及如何做。
+  wrong:
+    a: 此情境涉及团队组织，而不是评审会的出席情况。
+    b: 产品目标是产品待办列表中的一个未来状态。
+    c: 只有产品负责人可以取消已过时的 Sprint，这与任务分配控制无关。

@@ -1,0 +1,22 @@
+id: az700-q-0002
+exam: az-700
+lang: pt-br
+scenario: Uma equipe está dimensionando uma sub-rede IPv4 para um conjunto fixo de recursos do Azure. O prefixo
+  da sub-rede é /27, e não se aplica nenhum tamanho mínimo específico de serviço.
+question: Quantos endereços ficam disponíveis para atribuição após as reservas de sub-rede do Azure?
+options:
+- id: a
+  text: 32 endereços
+- id: b
+  text: 27 endereços
+- id: c
+  text: 29 endereços
+- id: d
+  text: 27 endereços mais o primeiro e o último endereço
+explanation:
+  correct: Uma /27 contém 32 endereços IPv4. O Azure reserva cinco endereços em cada sub-rede, restando 27 endereços
+    atribuíveis.
+  wrong:
+    a: Esse é o tamanho total da /27 antes de excluir os cinco endereços reservados pelo Azure.
+    c: Subtrair apenas três endereços reservados resulta em uma capacidade utilizável incorreta.
+    d: O primeiro e o último endereço estão entre os cinco reservados pelo Azure e não podem ser atribuídos a recursos.

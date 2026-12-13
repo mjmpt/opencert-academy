@@ -1,0 +1,53 @@
+id: tf-q-0027
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A backend configuration changed and Terraform offers migration or reconfiguration choices.
+question: What is the correct approach?
+options:
+- id: a
+  text: Use reconfigure because it copies state safely.
+- id: b
+  text: Confirm whether state must move; treat migration as deliberate and understand reconfigure does not copy
+    state.
+- id: c
+  text: Skip initialization and plan against the old backend.
+- id: d
+  text: Use `-migrate-state` even when no existing state should be moved.
+answer:
+- b
+explanation:
+  correct: Choose migration only when state should move. Reconfiguration changes backend settings without copying
+    existing state.
+  wrong:
+    a: '`-reconfigure` discards the prior backend association and does not copy state. Use migration only when state
+      should move.'
+    c: Planning without initializing the changed backend risks using the wrong state context or failing to load
+      configuration.
+    d: Migration should not be requested when state should remain where it is. Confirm the desired backend and state
+      movement before initialization.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

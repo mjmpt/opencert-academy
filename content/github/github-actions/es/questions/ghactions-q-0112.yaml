@@ -1,0 +1,23 @@
+id: ghactions-q-0112
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo hace referencia a `acme/build@main`. Los responsables del repositorio de la acción
+  pueden enviar cambios a esa rama en cualquier momento.
+question: ¿Qué modificación proporciona al flujo de trabajo una referencia estable a la revisión de la acción que
+  se aprobó?
+options:
+- id: a
+  text: Reemplazar la rama por el SHA completo del commit verificado del repositorio upstream de la acción
+- id: b
+  text: Cambiar `main` por la etiqueta `v2`
+- id: c
+  text: Cambiar `main` por el nombre de rama `stable`
+- id: d
+  text: Mantener `main` y añadir un comentario que indique la versión de lanzamiento
+explanation:
+  correct: Un SHA completo identifica el commit seleccionado y no sigue los cambios posteriores de una rama o etiqueta.
+  wrong:
+    b: Una etiqueta es una referencia legible para una versión, pero el propietario del repositorio puede cambiarla.
+    c: El nombre de una rama sigue resolviéndose en su referencia más reciente y puede cambiar.
+    d: Un comentario registra la intención para los responsables de mantenimiento, pero no cambia la referencia
+      que resuelve GitHub.

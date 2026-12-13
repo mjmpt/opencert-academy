@@ -1,0 +1,48 @@
+id: ghf-q-0027
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator imports a local Git repository with existing history. The destination creation page offers
+  to add a README and license automatically.
+question: What should the administrator do to avoid an avoidable history conflict?
+options:
+- id: a
+  text: Select both options so the destination has complete metadata
+- id: b
+  text: Change the source repository hash algorithm after the import
+- id: c
+  text: Create a template first and import into the generated repository
+- id: d
+  text: Avoid pre-populating duplicate files during import, then add needed files after import
+answer:
+- d
+explanation:
+  correct: GitHub warns that optional initialization during import can introduce a merge conflict, so avoid adding
+    files that already exist in the source history. The other choices do not avoid duplicate-history conflicts,
+    templates are unrelated-history starters, and the hash algorithm cannot be changed in place.
+  wrong:
+    a: Adding duplicate starter files during import can create a merge conflict with files already present in the
+      imported history.
+    b: Git repository hash algorithms cannot be changed in place after creation; changing it is not a conflict-avoidance
+      step.
+    c: A template generates unrelated-history repositories and does not resolve importing the original repository
+      history.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository
+  title: Creating A New Repository
+  checked: '2026-12-13'
+  expect:
+  - may introduce a merge conflict
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

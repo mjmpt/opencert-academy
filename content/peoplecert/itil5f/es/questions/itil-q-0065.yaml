@@ -1,0 +1,27 @@
+id: itil-q-0065
+exam: itil5f
+lang: es
+scenario: Un equipo de soporte interviene en una compleja red de incidentes. Cada
+  solución desplaza los fallos a otras áreas, y los efectos aparecen semanas después
+  en servicios que parecen no estar relacionados.
+question: ¿Qué enfoque debe orientar la gestión en este caso?
+options:
+- id: a
+  text: Optimizar cada equipo de forma independiente y confiar en que los resultados
+    globales mejoren
+- id: b
+  text: Predecir detalladamente todos los efectos a largo plazo
+- id: c
+  text: Ignorar la retroalimentación porque los sistemas son impredecibles
+- id: d
+  text: 'Pensamiento de la complejidad: ciclos de retroalimentación breves, cambios
+    pequeños, colas visibles y adaptación a medida que surgen efectos'
+explanation:
+  correct: En condiciones de complejidad, los sistemas responden de forma desigual
+    y con retraso. Los ciclos breves y la adaptación sustituyen a una falsa certeza
+    predictiva.
+  wrong:
+    a: La optimización independiente es precisamente el modo de fallo del que advierte
+      el pensamiento de la complejidad.
+    b: El detalle a largo plazo promete una precisión que el sistema no puede ofrecer.
+    c: La imprevisibilidad exige una retroalimentación más rápida, no eliminarla.

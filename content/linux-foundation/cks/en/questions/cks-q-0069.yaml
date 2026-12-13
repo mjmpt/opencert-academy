@@ -1,0 +1,43 @@
+id: cks-q-0069
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit analyst is designing policy for Pod changes. The team needs to identify who made a
+  change and when, but must not retain request or response bodies.
+question: Which audit level matches that requirement?
+options:
+- id: a
+  text: Metadata
+- id: b
+  text: Request
+- id: c
+  text: RequestResponse
+- id: d
+  text: None
+answer:
+- a
+explanation:
+  correct: Metadata records requester and request context without request or response bodies.
+  wrong:
+    b: Request includes the request body, which exceeds the stated requirement.
+    c: RequestResponse includes request and response bodies, adding unnecessary content.
+    d: None suppresses matching events rather than retaining metadata.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - log events with metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

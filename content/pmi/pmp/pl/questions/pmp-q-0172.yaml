@@ -1,0 +1,20 @@
+id: pmp-q-0172
+exam: pmp
+lang: pl
+scenario: Podczas dekompozycji jeden pakiet prac łączy analizę, budowę i szkolenie w jeden blok trwający trzy miesiące. Zespoły znacznie różnią się w szacunkach.
+question: Jakie działanie w ramach zarządzania zakresem poprawi jego kontrolowalność?
+options:
+- id: a
+  text: Podzielić całość na osobne pakiety z określonymi wynikami, osobami odpowiedzialnymi i punktami odbioru
+- id: b
+  text: Wydłużyć czas realizacji pakietu, aby uśrednić odchylenia
+- id: c
+  text: Przydzielić cały pakiet najmocniejszemu zespołowi
+- id: d
+  text: Usunąć szacunki dla pakietów obejmujących całość
+explanation:
+  correct: Elementem wspomagającym jest podział zakresu na łatwe do zarządzania składniki. Osobne pakiety z wynikami i osobami odpowiedzialnymi umożliwiają szacowanie i kontrolę.
+  wrong:
+    b: Dłuższe bloki ukrywają odchylenia, zamiast nimi zarządzać.
+    c: Nawet mocny zespół nie oszacuje wiarygodnie pakietu, którego nie da się rozłożyć na części.
+    d: Praca bez szacunków pozostaje poza kontrolą.

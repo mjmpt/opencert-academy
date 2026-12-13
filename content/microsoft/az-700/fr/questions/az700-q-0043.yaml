@@ -1,0 +1,26 @@
+id: az700-q-0043
+exam: az-700
+lang: fr
+scenario: Un portail client utilise le même profil Front Door pour les fichiers JavaScript versionnés et les réponses
+  de l’API de compte authentifiées. Le réviseur de sécurité craint que la réponse d’un utilisateur soit servie à
+  un autre utilisateur.
+question: Quelle conception des routes est la plus sûre ?
+options:
+- id: a
+  text: Activer la mise en cache pour les deux routes et ajouter l’identifiant utilisateur à la chaîne de requête
+- id: b
+  text: Désactiver la mise en cache pour les deux routes et s’appuyer sur les en-têtes de cache du navigateur
+- id: c
+  text: Mettre en cache les réponses de l’API uniquement lorsque le groupe d’origines dispose d’un seul serveur
+    principal sain
+- id: d
+  text: Utiliser une route avec mise en cache pour les ressources statiques versionnées et désactiver la mise en
+    cache pour le trafic d’API authentifié
+explanation:
+  correct: Microsoft recommande des routes distinctes pour les ressources statiques et dynamiques et déconseille
+    la mise en cache des points de terminaison d’API authentifiés.
+  wrong:
+    a: Une chaîne de requête seule ne remplace pas une clé de cache vérifiée et une stratégie de réponse personnalisée.
+    b: Désactiver toute mise en cache évite le risque, mais ne couvre pas le cas d’utilisation sûr des ressources
+      statiques prévu par l’exigence.
+    c: Le nombre d’origines saines ne rend pas sûres à mettre en cache les réponses propres à un utilisateur.

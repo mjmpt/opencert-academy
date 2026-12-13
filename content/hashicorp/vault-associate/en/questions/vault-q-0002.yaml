@@ -1,0 +1,44 @@
+id: vault-q-0002
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment client logs in at `auth/approle/login` and receives a token. Its next request to a KV v2
+  secret is denied.
+question: Which authorization detail should the operator inspect first?
+options:
+- id: a
+  text: Whether the token policies authorize the requested path and operation.
+- id: b
+  text: Whether the KV engine has been remounted for this client only.
+- id: c
+  text: Whether the token auth method was disabled globally.
+- id: d
+  text: Whether the RoleID was renamed after the login completed.
+answer:
+- a
+explanation:
+  correct: Login succeeded, so inspect token policy and path authorization for the later request.
+  wrong:
+    b: A mount is shared server configuration, not client-specific.
+    c: The token response is evidence that a token was issued.
+    d: The completed login is not undone by a later role rename.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth
+  title: Auth Methods (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Auth methods can be enabled/disabled using the CLI or the API.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

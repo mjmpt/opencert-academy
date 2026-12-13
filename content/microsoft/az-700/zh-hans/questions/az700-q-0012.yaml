@@ -1,0 +1,20 @@
+id: az700-q-0012
+exam: az-700
+lang: zh-hans
+scenario: 供应商要求应用程序子网发起的所有出站连接都使用一个已知的公共 IP 地址作为源地址。供应商不会主动向 Azure 发起连接。
+question: 哪项服务最符合此要求？
+options:
+- id: a
+  text: Azure Route Server，因为 BGP 会为每台 VM 分配稳定的公共源地址。
+- id: b
+  text: 站点到站点 VPN 网关，因为它会将每个 Internet 流量转换为固定地址。
+- id: c
+  text: 将 Azure NAT Gateway 关联到应用程序子网，并配置已批准的公共 IP 资源。
+- id: d
+  text: 链接到 VNet 的专用 DNS 区域，因为它能控制供应商看到的源地址。
+explanation:
+  correct: NAT Gateway 为关联的子网提供托管出站源地址转换。其关联的公共 IP 资源提供出口源地址，便于与供应商协调。
+  wrong:
+    a: Route Server 与 NVA 交换路由，不执行源地址转换。
+    b: VPN 网关为站点提供专用连接，不是此处所需的子网出站 SNAT 服务。
+    d: 专用 DNS 控制名称解析，不会更改数据包的源地址。

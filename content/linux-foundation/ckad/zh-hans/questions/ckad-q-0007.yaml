@@ -1,0 +1,20 @@
+id: ckad-q-0007
+exam: ckad
+lang: zh-hans
+scenario: 某旧版应用将记录写入文件，辅助容器必须持续转发这些记录。该辅助容器应随每个应用副本运行。
+question: 哪种设计最合适？
+options:
+- id: a
+  text: 每天轮询一次该文件的独立 CronJob
+- id: b
+  text: 无限期跟踪该文件的 init 容器
+- id: c
+  text: 带有显式共享卷的 sidecar 容器
+- id: d
+  text: 挂载到每个节点且无需修改 Pod 的 DaemonSet
+explanation:
+  correct: sidecar 会与应用在同一个 Pod 中运行，并且可以读取已声明的共享卷。
+  wrong:
+    b: 传统 init 容器必须在应用启动前完成。
+    d: 节点上的 DaemonSet 不会自动访问 Pod 中的文件。
+    a: 每天运行一次的 CronJob 无法持续处理。

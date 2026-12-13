@@ -1,0 +1,20 @@
+id: dbde-q-0017
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: あるチームは、サポート対象の運用データベースから永続化された宛先テーブルを作成し、管理された増分データ移動を行いたいと考えています。
+question: どのパターンが適していますか？
+options:
+- id: a
+  text: ガバナンス対象の接続とパイプラインを使用した Lakeflow Connect の管理された取り込み。
+- id: b
+  text: 認証情報を埋め込んだノートブックからソースにクエリを実行する。
+- id: c
+  text: ソースデータベースに直接書き込むよう構成したファイルコネクタ。
+- id: d
+  text: Lakehouse Federation のみ。常にソーステーブルを実体化するため。
+explanation:
+  correct: 管理されたコネクタは、接続と取り込みパイプラインを使用して、ソースデータを Unity Catalog の宛先テーブルに移動します。
+  wrong:
+    b: 認証情報の埋め込みはガバナンス対象の接続モデルに反し、再試行も管理されません。
+    c: 提案された方向性とコネクタの種類は、Lakeflow Connect の取り込みを示していません。
+    d: Federation では、すべてのデータを宛先テーブルに移動せずに外部データをクエリできます。

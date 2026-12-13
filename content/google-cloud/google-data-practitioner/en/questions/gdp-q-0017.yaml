@@ -1,0 +1,44 @@
+id: gdp-q-0017
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance analyst needs to compare monthly invoice totals from a large partitioned BigQuery table. A draft
+  query selects every column and has no date restriction, although the report only needs invoice date and amount
+  for the latest quarter.
+question: What is the best first query refinement?
+options:
+- id: a
+  text: Group by invoice date before determining whether duplicate invoices exist.
+- id: b
+  text: Copy the entire table into a notebook, then filter after loading it.
+- id: c
+  text: Add more output columns so the query engine can infer the report grain.
+- id: d
+  text: Select only the needed columns and filter the relevant date range.
+answer:
+- d
+explanation:
+  correct: Narrow the scan to the needed fields and period before analyzing the result.
+  wrong:
+    a: Aggregation should follow a check of invoice identity and duplicate handling.
+    b: Loading all raw rows into a notebook increases transfer and exposure without helping the stated task.
+    c: Extra fields do not establish grain and can make aggregation less reliable.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - storage layer that ingests, stores, and optimizes data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

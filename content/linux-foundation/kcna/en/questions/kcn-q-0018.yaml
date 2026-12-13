@@ -1,0 +1,49 @@
+id: kcn-q-0018
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A required node affinity rule has two nodeSelectorTerms, each naming a different
+  acceptable zone.
+question: How does the scheduler interpret those terms?
+options:
+- id: a
+  text: Both terms must match the same node
+- id: b
+  text: Either term may match, with expressions inside each term combined
+- id: c
+  text: Only the first term is evaluated
+- id: d
+  text: The terms are preferences and cannot filter nodes
+answer:
+- b
+explanation:
+  correct: Separate terms provide alternative matches; expressions within an individual
+    term are combined.
+  wrong:
+    a: Separate terms are alternatives, so both need not match.
+    c: Required node affinity evaluates its terms; it does not stop at the first one.
+    d: Required node affinity terms are hard filters, not preferences.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - kube-scheduler
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - node affinity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

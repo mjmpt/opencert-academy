@@ -1,0 +1,21 @@
+id: ghactions-q-0079
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe de documentação precisa de testes unitários em Linux, não tem dependência de rede privada e quer que
+  o GitHub mantenha o sistema operacional do executor.
+question: Qual opção atende a esses requisitos?
+options:
+- id: a
+  text: Um servidor Linux autohospedado mantido manualmente
+- id: b
+  text: Um executor Linux padrão hospedado pelo GitHub, selecionado por rótulo
+- id: c
+  text: Um executor autohospedado com escopo empresarial
+- id: d
+  text: Um executor com imagem personalizada conectado a uma rede privada
+explanation:
+  correct: Correto. Os executores hospedados são gerenciados pelo GitHub e selecionados por meio de rótulos no fluxo de trabalho.
+  wrong:
+    a: A hospedagem manual acrescenta trabalho de aplicação de patches sem que haja uma necessidade declarada.
+    c: O escopo empresarial altera o acesso, não quem mantém o host.
+    d: Imagens personalizadas e rede privada atendem a requisitos que não se aplicam aqui.

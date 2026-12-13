@@ -1,0 +1,28 @@
+id: ghactions-q-0078
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho compartilhado privado está habilitado para repositórios de toda uma organização.
+  Um repositório de quem o chama inclui colaboradores externos, e a revisão de segurança pergunta qual exposição
+  indireta o GitHub documenta.
+question: Qual risco a equipe da plataforma deve levar em conta ao permitir o compartilhamento do fluxo de trabalho?
+options:
+- id: a
+  text: Colaboradores externos recebem automaticamente permissões de proprietário da organização.
+- id: b
+  text: O token de gravação do repositório compartilhado permanece ativo no executor indefinidamente.
+- id: c
+  text: Colaboradores externos podem conseguir visualizar os registros de execução quando o componente privado é
+    usado.
+- id: d
+  text: Fluxos de trabalho reutilizáveis privados são copiados permanentemente para cada repositório de quem os
+    chama.
+explanation:
+  correct: O GitHub alerta que colaboradores externos em repositórios de quem chama o fluxo podem acessar indiretamente
+    o repositório privado ao visualizar registros de execuções que usam seus componentes.
+  wrong:
+    a: O compartilhamento não concede propriedade da organização nem permissões administrativas gerais a colaboradores
+      externos.
+    b: O GitHub descreve um token de instalação com escopo limitado e acesso de leitura que expira após uma hora,
+      não um token de gravação persistente.
+    d: O executor baixa o componente para executá-lo. O compartilhamento não copia permanentemente o fluxo de trabalho
+      privado para cada repositório de quem o chama.

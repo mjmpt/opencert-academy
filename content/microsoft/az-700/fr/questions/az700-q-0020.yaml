@@ -1,0 +1,27 @@
+id: az700-q-0020
+exam: az-700
+lang: fr
+scenario: Une entreprise configure l’authentification RADIUS P2S pour une nouvelle
+  passerelle. La revue de conception exige deux vérifications avant les tests utilisateur.
+question: Quelles sont les deux conditions que l’équipe doit valider pour que la passerelle
+  s’authentifie auprès de RADIUS ?
+options:
+- id: a
+  text: The RADIUS server has a public IP address even when a private routed path
+    is available
+- id: b
+  text: The gateway can reach the configured RADIUS server over the intended network
+    path
+- id: c
+  text: The gateway and RADIUS server use matching shared-secret configuration
+- id: d
+  text: An NSG contains the user name as a service tag
+explanation:
+  correct: La passerelle doit pouvoir atteindre le point de terminaison RADIUS, et
+    sa configuration ainsi que celle du serveur doivent utiliser le secret correct.
+    Ces deux éléments font partie de la configuration de la connexion RADIUS.
+  wrong:
+    a: Une adresse publique n’est pas nécessaire si la passerelle dispose d’un chemin
+      de routage privé pris en charge vers le serveur.
+    d: Les étiquettes de service NSG représentent des plages réseau de services, et
+      non des identités utilisateur.

@@ -1,0 +1,23 @@
+id: az700-q-0054
+exam: az-700
+lang: de
+scenario: Eine Sicherheitsadministratorregel in VNet Manager verweigert einen Verwaltungsdatenfluss. Ein Administrator
+  fügt eine zulassende NSG-Regel hinzu, doch der Datenfluss bleibt verweigert.
+question: Was erklärt dieses Ergebnis?
+options:
+- id: a
+  text: NSG-Regeln werden vor VNet-Manager-Regeln ausgewertet, daher hat die Zulassungsregel eine höhere Priorität.
+- id: b
+  text: ASGs setzen sich immer über Sicherheitsadministratorregeln und NSG-Regeln hinweg.
+- id: c
+  text: Bastion verweigert automatisch den gesamten Verwaltungsdatenverkehr, wenn eine NSG angefügt ist.
+- id: d
+  text: Sicherheitsadministratorregeln werden vor NSG-Regeln ausgewertet.
+explanation:
+  correct: Sicherheitsadministratorregeln in VNet Manager werden vor NSG-Regeln ausgewertet. Daher kann eine zentrale
+    Verweigerung nicht durch eine lokale NSG-Zulassung aufgehoben werden.
+  wrong:
+    a: Die Auswertungsreihenfolge ist umgekehrt zu der hier behaupteten Erklärung.
+    b: ASGs sind Referenzen, die in NSG-Regeln verwendet werden, und setzen zentrale Richtlinien oder NSG-Richtlinien
+      nicht außer Kraft.
+    c: Bastion verweigert Datenflüsse nicht automatisch, nur weil eine NSG zugeordnet ist.

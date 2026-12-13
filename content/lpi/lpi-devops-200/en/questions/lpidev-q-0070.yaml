@@ -1,0 +1,45 @@
+id: lpidev-q-0070
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants to identify Pods that violate its Restricted Pod Security Standard before rejecting
+  new workloads. Application owners need time to update their manifests.
+question: Which Pod Security Admission mode reports violations while allowing the request?
+options:
+- id: a
+  text: enforce
+- id: b
+  text: privileged
+- id: c
+  text: audit or warn
+- id: d
+  text: restricted
+answer:
+- c
+explanation:
+  correct: Audit records a policy violation in the audit log, and warn returns a user-facing warning; both allow
+    the request.
+  wrong:
+    a: Enforce rejects a Pod that violates the selected policy level.
+    b: Privileged is a Pod Security Standard level, not an admission mode for reporting violations.
+    d: Restricted is a policy level that specifies restrictions, not a mode that allows and reports a violation.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - audit log
+  - user-facing warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

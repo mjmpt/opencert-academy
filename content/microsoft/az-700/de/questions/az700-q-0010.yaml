@@ -1,0 +1,33 @@
+id: az700-q-0010
+exam: az-700
+lang: de
+scenario: Ein Workload-Subnetz muss IPv4-Datenverkehr für 0.0.0.0/0 an eine NVA zur
+  Überprüfung senden. Die Routingtabelle enthält die Route, aber die VM verwendet
+  weiterhin einen anderen Pfad.
+question: Welche Prüfung ist der beste erste Schritt?
+options:
+- id: a
+  text: Der VM eine öffentliche IP-Adresse hinzufügen, damit die Routingtabelle auf
+    den Internetdatenverkehr angewendet werden kann.
+- id: b
+  text: Die Routenweitergabe für jedes Subnetz aktivieren und die NVA-Route aus der
+    Tabelle entfernen.
+- id: c
+  text: Den Next-Hop-Typ der Route in Internet ändern und dabei die private Adresse
+    der NVA als Next Hop beibehalten.
+- id: d
+  text: Bestätigen, dass die Routingtabelle dem VM-Subnetz zugeordnet ist, und anschließend
+    die effektiven Routen der NIC sowie den Weiterleitungspfad der NVA prüfen.
+explanation:
+  correct: Eine benutzerdefinierte Route wirkt sich nur dann auf den Datenverkehr
+    eines Subnetzes aus, wenn die Tabelle diesem Subnetz zugeordnet ist. Die effektiven
+    Routen zeigen das Ergebnis an der VM-Schnittstelle. Die Weiterleitung durch die
+    NVA muss separat geprüft werden.
+  wrong:
+    a: Eine öffentliche IP-Adresse ist nicht erforderlich, damit eine benutzerdefinierte
+      Route eine NVA als Next Hop auswählt. Sie behebt auch keine fehlende Zuordnung
+      zum Subnetz.
+    b: Die Routenweitergabe ist eine separate Einstellung. Sie für alle Subnetze zu
+      aktivieren, korrigiert keine nicht zugeordnete Routingtabelle.
+    c: Der Next-Hop-Typ Virtual Appliance ist die passende Form einer benutzerdefinierten
+      Route, wenn eine private IP-Adresse der NVA als Ziel verwendet wird.

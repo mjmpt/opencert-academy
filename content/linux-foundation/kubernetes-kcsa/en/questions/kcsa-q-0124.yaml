@@ -1,0 +1,49 @@
+id: kcsa-q-0124
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An audit asks a team to identify the libraries and packages included in
+  a deployed application image. The team also needs separate evidence about who built
+  the image and from which source revision.
+question: Which artifact directly supports the component inventory request?
+options:
+- id: a
+  text: A vulnerability scan summary without component names.
+- id: b
+  text: A build provenance statement without a component list.
+- id: c
+  text: A software bill of materials for the image.
+- id: d
+  text: A deployment approval tied only to a mutable image tag.
+answer:
+- c
+explanation:
+  correct: An SBOM describes software components in an artifact and supports inventory
+    and software composition review.
+  wrong:
+    a: A scan may report findings, but a summary without component names does not
+      provide the requested inventory.
+    d: An approval records a decision. A mutable tag alone may not identify stable
+      artifact contents.
+    b: Provenance describes how an artifact was produced. It is distinct from a component
+      inventory.
+sources:
+- url: https://spdx.dev/use/specifications/
+  title: SPDX specifications
+  checked: '2026-12-13'
+  expect:
+  - SPDX Document Version
+  - international open standard
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

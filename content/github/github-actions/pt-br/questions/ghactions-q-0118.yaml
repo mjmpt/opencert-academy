@@ -1,0 +1,25 @@
+id: ghactions-q-0118
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho de lançamento compila `dist/agent`, gera uma atestação de artefato para esse caminho
+  e carrega o arquivo. Uma etapa posterior de empacotamento recompila o binário antes de anexá-lo ao lançamento.
+question: O que a equipe de lançamento deve alterar para que a verificação de procedência se aplique ao binário
+  distribuído?
+options:
+- id: a
+  text: Manter a atestação atual e verificar apenas o nome do pacote.
+- id: b
+  text: Atestar o artefato final distribuível ou verificar uma transformação documentada a partir do objeto atestado.
+- id: c
+  text: Gerar um segundo checksum para o binário recompilado e tratá-lo como procedência.
+- id: d
+  text: Adicionar a tag de lançamento ao resumo do fluxo de trabalho sem alterar a sequência de compilação.
+explanation:
+  correct: O objeto implantado deve ser o artefato coberto pelas evidências de procedência. Atestar o arquivo final
+    ou verificar cada transformação mantém essa relação.
+  wrong:
+    a: A correspondência do nome do arquivo não estabelece que os bytes lançados sejam o objeto indicado pela atestação
+      existente.
+    c: Um checksum pode detectar uma incompatibilidade em relação a um resumo confiável, mas não informa como nem
+      por quem o binário foi compilado.
+    d: Uma tag em um resumo é metadado descritivo e não vincula os bytes recompilados à atestação.

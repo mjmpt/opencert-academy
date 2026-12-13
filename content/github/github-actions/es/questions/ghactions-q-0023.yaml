@@ -1,0 +1,25 @@
+id: ghactions-q-0023
+exam: github-actions
+lang: es
+scenario: Se usa el título de un pull request como etiqueta en un informe de pruebas. Los colaboradores pueden elegir
+  el título, y el flujo de trabajo actual lo inserta directamente en un comando de ejecución.
+question: ¿Qué cambio reduce mejor el riesgo de que el título se interprete como sintaxis de shell?
+options:
+- id: a
+  text: Codifique en Base64 todo el contexto github e imprímalo para revisarlo después
+- id: b
+  text: Ponga el título en el nombre del trabajo para que el ejecutor pueda sanearlo
+- id: c
+  text: Mueva el título a una variable de entorno del paso, entrecomille su uso en el shell y valide que tenga el
+    formato permitido
+- id: d
+  text: Agregue comillas alrededor de la expresión dentro del script de ejecución y mantenga la interpolación directa
+explanation:
+  correct: Pasar el título como dato de entorno lo separa del código fuente del script generado; entrecomillarlo
+    y validarlo limita la forma en que el consumidor lo procesa.
+  wrong:
+    a: Codificar e imprimir todo el contexto no permite usar el título de forma segura y podría exponer datos confidenciales
+      del contexto.
+    b: El nombre de un trabajo no sanea una interpolación de shell independiente del mismo título no confiable.
+    d: La interpolación directa de la expresión ocurre antes de que el shell analice el script generado, por lo
+      que esas comillas no proporcionan el límite previsto.

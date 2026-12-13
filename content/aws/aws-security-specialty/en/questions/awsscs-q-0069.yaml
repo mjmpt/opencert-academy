@@ -1,0 +1,46 @@
+id: awsscs-q-0069
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team plans an SCP that blocks an API action across the organization root. The action may be
+  used by production deployment and recovery processes, and the change has not been tested.
+question: What should the administrator do before broad attachment?
+options:
+- id: a
+  text: Attach it now, then remove the policy if teams report failures.
+- id: b
+  text: Add the SCP to the management account first because SCPs apply there too.
+- id: c
+  text: Test its impact in a pilot OU or limited set of accounts and inspect service usage.
+- id: d
+  text: Replace the organization with consolidated billing to test the action restriction.
+answer:
+- c
+explanation:
+  correct: AWS recommends thoroughly testing SCP impact before root attachment, using a test OU or smaller groups
+    and reviewing service usage to avoid disrupting required operations.
+  wrong:
+    a: Broad attachment can disrupt multiple accounts at once; waiting for outages is not a controlled validation
+      method.
+    b: SCPs do not affect identities in the management account, so that placement would not validate the member-account
+      impact.
+    d: Consolidated billing alone lacks the organization policy capabilities needed for this SCP control.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies (SCPs) (AWS)
+  checked: '2026-12-13'
+  expect:
+  - thoroughly testing the impact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

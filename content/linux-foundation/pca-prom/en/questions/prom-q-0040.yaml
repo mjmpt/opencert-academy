@@ -1,0 +1,44 @@
+id: prom-q-0040
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-time-aggregation
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a storage incident, an operator needs one rolling value per gateway showing its average queue depth
+  across the previous 20 minutes.
+question: Which expression returns that per-series sample average?
+options:
+- id: a
+  text: avg_over_time(gateway_queue_depth[20m])
+- id: b
+  text: avg by (instance) (gateway_queue_depth)
+- id: c
+  text: rate(gateway_queue_depth[20m])
+- id: d
+  text: sum_over_time(gateway_queue_depth[20m])
+answer:
+- a
+explanation:
+  correct: avg_over_time summarizes samples in each series over the specified range.
+  wrong:
+    b: avg aggregates across series at one evaluation time and does not select a 20-minute range.
+    c: rate is for counters, while queue depth is a gauge.
+    d: sum_over_time adds samples rather than calculating their average.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - avg_over_time(range-vector)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

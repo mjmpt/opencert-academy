@@ -1,0 +1,20 @@
+id: ica-q-0012
+exam: istio-ica
+lang: ja
+scenario: クラスターのチームがIstioOperatorのオーバーレイをレビューしたところ、Pilotコンポーネントを無効にする要求がありました。レビュアーは、インストールAPIが公開する直接的なコンポーネント制御を使った設定にしたいと考えています。
+question: IstioOperator APIを通じてPilotを無効にするには、どのフィールドを使うべきですか？
+options:
+- id: a
+  text: '`spec.meshConfig.pilot.enabled: false`'
+- id: b
+  text: '`spec.profile: disabled`'
+- id: c
+  text: '`spec.components.pilot.enabled: false`'
+- id: d
+  text: '`spec.values.pilot.namespace: disabled`'
+explanation:
+  correct: コンポーネントの有効化は`components.<component name>`の下で表されるため、Pilotに対応する直接的なフィールドは`components.pilot.enabled`です。
+  wrong:
+    a: '`meshConfig`は、コントロールプレーンコンポーネントが使用するメッシュ設定を制御します。コンポーネントを有効にするための設定箇所ではありません。'
+    b: '`profile`はインストールプロファイルを選択します。`disabled`は、個々のコンポーネントを無効にするための文書化された方法ではありません。'
+    d: '`values`はチャートへのパススルーであり、`namespace`はPilotが有効かどうかを表しません。インストールAPIには、この目的に使う直接的なコンポーネントフィールドがあります。'

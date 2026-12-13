@@ -1,0 +1,25 @@
+id: ghactions-q-0002
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo del repositorio tiene workflow_dispatch, pero el botón Run workflow no aparece para
+  el responsable de versiones. El archivo del flujo de trabajo solo existe en una rama de funcionalidades.
+question: ¿Qué debería comprobar primero el administrador?
+options:
+- id: a
+  text: Si el flujo de trabajo usa una expresión cron con una hora futura.
+- id: b
+  text: Si el flujo de trabajo incluye un filtro de ramas para pull_request.
+- id: c
+  text: Si el archivo del flujo de trabajo está presente en la rama predeterminada del repositorio.
+- id: d
+  text: Si se declara una salida de trabajo para el evento dispatch.
+explanation:
+  correct: El archivo del flujo de trabajo debe estar en la rama predeterminada para que el despacho manual esté
+    disponible, por lo que el hecho de que el archivo solo esté en una rama de funcionalidades explica que no aparezca
+    el control.
+  wrong:
+    a: Una programación cron no está relacionada con el control manual Run workflow.
+    b: El filtrado de solicitudes de cambios afecta a los eventos de solicitudes de cambios coincidentes y no habilita
+      el despacho manual.
+    d: Las salidas de trabajo transfieren valores después de que se ejecutan los trabajos y no son necesarias para
+      el botón de inicio manual.

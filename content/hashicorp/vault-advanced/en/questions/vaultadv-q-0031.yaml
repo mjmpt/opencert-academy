@@ -1,0 +1,47 @@
+id: vaultadv-q-0031
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator is investigating why one Vault node restarted after a storage maintenance window. The application
+  team needs to know what the server process reported around the restart.
+question: Which evidence source should the operator inspect first for internal server activity and process errors?
+options:
+- id: a
+  text: Vault operational logs collected from the affected node and its peers.
+- id: b
+  text: Audit device entries filtered to the application's API path.
+- id: c
+  text: Telemetry counters aggregated across the whole cluster.
+- id: d
+  text: The application's local cache of previously issued credentials.
+answer:
+- a
+explanation:
+  correct: Operational logs describe what the Vault server process is doing, including internal activity and errors.
+    Comparing nodes around the same interval helps establish whether the event was local or shared.
+  wrong:
+    b: Audit records focus on API requests and responses. They can help explain client activity but are not the
+      primary record of process behavior.
+    c: Telemetry helps show trends and aggregate behavior. It generally does not provide the event narrative for
+      a particular restart.
+    d: An application cache can help diagnose client behavior, but it does not report the Vault server's internal
+      activity.
+sources:
+- url: https://developer.hashicorp.com/vault/tutorials/monitoring/troubleshooting-vault
+  title: Troubleshoot Vault (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - server logs are operational logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

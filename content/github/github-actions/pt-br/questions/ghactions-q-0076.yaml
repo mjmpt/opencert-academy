@@ -1,0 +1,26 @@
+id: ghactions-q-0076
+exam: github-actions
+lang: pt-br
+scenario: Uma organização permite somente suas próprias ações. Um repositório privado da plataforma contém o fluxo
+  de trabalho reutilizável aprovado, mas quem o chama em outro repositório privado recebe um erro de acesso.
+question: Qual configuração o proprietário do repositório da plataforma deve verificar para conceder acesso a quem
+  deve chamar o fluxo?
+options:
+- id: a
+  text: A regra de proteção do branch padrão de quem chama o fluxo.
+- id: b
+  text: A visibilidade da listagem da ação no Marketplace.
+- id: c
+  text: O valor de tempo limite do job no fluxo de trabalho de quem chama o fluxo.
+- id: d
+  text: A configuração de acesso geral do GitHub Actions do repositório privado.
+explanation:
+  correct: O repositório privado chamado tem um controle de acesso que pode permitir que outros repositórios privados
+    da organização usem suas ações e fluxos de trabalho reutilizáveis.
+  wrong:
+    a: A proteção de branches rege as alterações nos branches. Ela não concede a outro repositório permissão para
+      recuperar um fluxo de trabalho reutilizável privado.
+    b: A publicação no Marketplace não é necessária para o compartilhamento privado na organização e alteraria o
+      modelo de distribuição.
+    c: Um tempo limite controla a duração do job depois que a execução começa, não se quem chama o fluxo pode acessar
+      o código-fonte do fluxo de trabalho.

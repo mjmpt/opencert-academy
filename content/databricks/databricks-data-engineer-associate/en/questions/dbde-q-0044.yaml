@@ -1,0 +1,44 @@
+id: dbde-q-0044
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Several dashboards repeatedly query an expensive join and aggregation. Results can refresh every few minutes,
+  and downstream jobs outside the defining pipeline need access.
+question: Which dataset type best meets these requirements?
+options:
+- id: a
+  text: Pipeline-local view
+- id: b
+  text: Append-only streaming table
+- id: c
+  text: Materialized view
+- id: d
+  text: Temporary DataFrame cache
+answer:
+- c
+explanation:
+  correct: A materialized view stores query results and can be consumed outside its defining pipeline.
+  wrong:
+    a: A pipeline view is not materialized for use by external consumers.
+    b: A streaming table fits incremental append processing, not a repeatedly refreshed aggregate over changing
+      inputs.
+    d: A DataFrame cache is not a durable catalog dataset for separate jobs.
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/concepts/materialized-views
+  title: Materialized views
+  checked: '2026-12-13'
+  expect:
+  - materialized views cache the results and refresh them on a specified interval
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

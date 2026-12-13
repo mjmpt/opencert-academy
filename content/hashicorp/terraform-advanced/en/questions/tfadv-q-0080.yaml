@@ -1,0 +1,47 @@
+id: tfadv-q-0080
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform group introduces a region policy, but teams currently have many noncompliant plans. The group
+  wants to measure violations before stopping production changes.
+question: Which initial enforcement approach best supports that rollout?
+options:
+- id: a
+  text: Immediately use mandatory enforcement and let teams change the policy source during failed runs.
+- id: b
+  text: Start with advisory enforcement, review results, correct the rule, then raise its enforcement level after
+    testing.
+- id: c
+  text: Disable policy evaluation until every workspace has migrated to the approved regions.
+- id: d
+  text: Use a soft override as the normal pass condition and omit review of override reasons.
+answer:
+- b
+explanation:
+  correct: Advisory evaluation lets the team see policy results without blocking runs while it validates coverage
+    and remediates existing violations.
+  wrong:
+    a: Blocking immediately can stop legitimate work before the policy has been validated. Policy source changes
+      should follow controlled review.
+    c: Disabling evaluation provides no evidence about violations or rule behavior during migration.
+    d: An override is an exception path, not a substitute for assessing violations and correcting the rollout.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement
+  title: Policy enforcement overview
+  checked: '2026-12-13'
+  expect:
+  - validate that Terraform plans comply with security rules and best practices
+  - checks the Terraform plan against the policy set during each run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

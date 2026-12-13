@@ -1,0 +1,46 @@
+id: vault-q-0111
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8d
+type: single
+difficulty_target: hard
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance
+  title: Performance replication | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Requests that write to replicated storage need the primary
+  - Changes reach secondaries asynchronously
+  - clients must authenticate again on the new primary
+origin: ai-draft
+lang: en
+scenario: A performance secondary loses its connection to the primary but remains reachable by local applications.
+  A team wants to keep serving local reads and accept a write to a replicated policy path.
+question: What should the application team expect?
+options:
+- id: a
+  text: Both the read and replicated write succeed because the secondary is reachable.
+- id: b
+  text: The secondary automatically becomes a DR primary and keeps existing client tokens.
+- id: c
+  text: The local read may succeed from available data, but the replicated write needs the primary connection.
+- id: d
+  text: All reads fail until an operator submits the primary cluster’s unseal shares.
+answer:
+- c
+explanation:
+  correct: A disconnected performance secondary can serve requests it can complete locally, but writes to replicated
+    storage need the primary.
+  wrong:
+    a: Reachability of the secondary does not make replicated writes independent of the primary.
+    b: Performance and DR behavior differ; promotion does not happen automatically.
+    d: The described limitation is replication connectivity, not necessarily seal state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

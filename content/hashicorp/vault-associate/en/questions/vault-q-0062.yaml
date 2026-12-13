@@ -1,0 +1,44 @@
+id: vault-q-0062
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A claims application must encrypt selected fields before writing records to its existing database. Vault
+  should perform cryptographic operations while the database remains the record store.
+question: Which Vault secrets engine should the design use?
+options:
+- id: a
+  text: KV, because the application can store each field before the database write.
+- id: b
+  text: Database, because it manages the existing database connection.
+- id: c
+  text: Transit, because the application can submit data for encryption and retain returned ciphertext.
+- id: d
+  text: Token, because tokens provide encryption for application fields.
+answer:
+- c
+explanation:
+  correct: Transit provides cryptographic operations on data supplied by the caller.
+  wrong:
+    a: KV stores supplied values. It does not provide the requested encrypt operation.
+    b: The database engine manages database credentials. It does not encrypt arbitrary application fields.
+    d: Vault tokens authenticate requests. They are not an application data encryption service.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - KV secrets engine
+  - Secrets engines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

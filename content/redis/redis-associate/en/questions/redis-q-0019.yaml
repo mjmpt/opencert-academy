@@ -1,0 +1,43 @@
+id: redis-q-0019
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dispatch service must preserve ticket arrival order and let a worker consume the oldest ticket first.
+question: Which Redis List command pairing implements this behavior?
+options:
+- id: a
+  text: SADD new tickets and SMEMBERS to consume the oldest ticket
+- id: b
+  text: LPUSH new tickets and LPOP to consume the oldest ticket
+- id: c
+  text: RPUSH new tickets and LPOP to consume the oldest ticket
+- id: d
+  text: ZADD new tickets and ZRANGE to consume the oldest ticket
+answer:
+- c
+explanation:
+  correct: RPUSH appends new tickets at the right, and LPOP removes from the left, so the oldest ticket is consumed
+    first.
+  wrong:
+    a: Sets do not preserve arrival order, and SMEMBERS does not consume the oldest item.
+    b: LPUSH adds each new ticket at the left, so LPOP removes the newest ticket first.
+    d: Sorted sets order by score rather than insertion arrival, and ZRANGE does not remove a ticket.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/lists/
+  title: Redis Lists
+  checked: '2026-12-13'
+  expect:
+  - 'Queue pattern: Use LPUSH to add items and RPOP to remove them in FIFO order'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,27 @@
+id: itil-q-0069
+exam: itil5f
+lang: es
+scenario: Una herramienta redacta resúmenes de tickets para los agentes. Otro sistema
+  planifica reparaciones de varios pasos y llama a herramientas por su cuenta. Un
+  responsable denomina a ambos IA agéntica.
+question: ¿Qué corrección es acertada?
+options:
+- id: a
+  text: Agéntico significa que funciona siempre sin supervisión
+- id: b
+  text: Redactar resúmenes es IA generativa que ayuda a las personas. Planificar y
+    ejecutar acciones de varios pasos con herramientas es IA agéntica
+- id: c
+  text: Resumir es una tarea humana, nunca de la IA
+- id: d
+  text: Ambos sistemas son agénticos porque utilizan IA
+explanation:
+  correct: La IA generativa produce contenido. La IA agéntica persigue objetivos mediante
+    acciones encadenadas y el uso de herramientas, con niveles de supervisión que
+    siguen variando según el diseño.
+  wrong:
+    a: Los agentes pueden funcionar bajo un control humano estricto. La autonomía
+      es un continuo, no la definición.
+    c: La asistencia para resumir es un uso habitual de la IA generativa.
+    d: El término general IA abarca ambos casos. Sus capacidades concretas y su gobernanza
+      son diferentes.

@@ -1,0 +1,21 @@
+id: ckad-q-0034
+exam: ckad
+lang: ja
+scenario: サポートチケットで、正常な API Pod の現在のログストリームが異常に長いと報告されました。オペレーターは、最初の確認に使う範囲を限定したサンプルを取得したいと考えています。
+question: Pod `api-7d8f6c6d9c-v2r4p` の現在のコンテナには長いログストリームがあります。出力を最後の 100 行に制限するオプションを使って、`kubectl
+  logs api-7d8f6c6d9c-v2r4p -n web ____` を完成させてください。
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --since=5m
+- id: d
+  text: --timestamps
+explanation:
+  correct: '`--tail=100` は、現在のコンテナの出力を最後の 100 行に制限します。'
+  wrong:
+    a: '`--previous` は直前に終了したコンテナインスタンスを選択します。現在の出力を行数で制限するものではありません。'
+    c: '`--since=5m` は行数ではなく時間で出力を選択します。'
+    d: '`--timestamps` はタイムスタンプを追加しますが、出力を 100 行に制限しません。'

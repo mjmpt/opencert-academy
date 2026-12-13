@@ -1,0 +1,43 @@
+id: psmi-q-0001
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The team has merged code for a claims feature, but the agreed verification is incomplete.
+question: A director asks for a progress report  What is the most transparent response?
+options:
+- id: a
+  text: Show the remaining verification and explain that the item does not yet meet the Definition of Done.
+- id: b
+  text: Report the feature as Done because implementation has finished.
+- id: c
+  text: Remove the item from the Sprint Backlog until all checks pass.
+- id: d
+  text: Estimate a completion percentage without changing the board.
+answer:
+- a
+explanation:
+  correct: The remaining quality evidence and actual state should be visible. Work that does not meet the Definition
+    of Done is not part of the Increment.
+  wrong:
+    b: Implementation alone does not establish Done.
+    c: This hides work instead of making its state inspectable.
+    d: A percentage without a shared definition can mislead.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

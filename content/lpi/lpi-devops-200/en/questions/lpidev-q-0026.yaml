@@ -1,0 +1,44 @@
+id: lpidev-q-0026
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team patches an Apache-2.0 library and distributes it in an appliance. The upstream release includes
+  a NOTICE file.
+question: Which release review action best addresses these facts?
+options:
+- id: a
+  text: Treat the license as equivalent to MIT and omit upstream attribution.
+- id: b
+  text: Avoid documenting the patch because only binaries are distributed.
+- id: c
+  text: Replace every upstream notice with the appliance vendor name.
+- id: d
+  text: Preserve relevant NOTICE material and mark modified files as required.
+answer:
+- d
+explanation:
+  correct: Apache-2.0 includes requirements for applicable NOTICE attributions and prominent notices on changed
+    files.
+  wrong:
+    a: Apache-2.0 and MIT have different notice workflows.
+    b: Binary distribution does not make the modification facts irrelevant.
+    c: Replacing upstream notices would discard required attribution.
+sources:
+- url: https://spdx.org/licenses/Apache-2.0.html
+  title: Apache License 2.0, SPDX
+  checked: '2026-12-13'
+  expect:
+  - Apache License 2.0
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: lfcs-q-0093
+exam: lfcs
+lang: de
+scenario: Ein von systemd verwalteter Berichts-Worker benötigt nach einem Neustart eine Umgebungsvariable. Die .bashrc
+  des Administrators enthält den Wert, aber der Dienst wird ohne ihn gestartet.
+question: Wo sollte der Administrator den Wert für diesen Dienst konfigurieren?
+options:
+- id: a
+  text: In /etc/security/limits.conf mit einer Soft-Umgebungsregel für das Worker-Konto.
+- id: b
+  text: In der interaktiven .bashrc des Workers, gefolgt von daemon-reload.
+- id: c
+  text: In /etc/profile, da jeder Prozess auf dem Host diese Datei beim Start liest.
+- id: d
+  text: In der Service-Unit oder ihrer unterstützten Umgebungsdatei und anschließend die Unit neu laden und neu
+    starten.
+explanation:
+  correct: Der Dienstmanager startet den Worker. Daher ist die Umgebungskonfiguration der Unit die Ebene, die bei
+    Dienststarts zuverlässig dessen Umgebung bereitstellt.
+  wrong:
+    a: limits.conf legt Ressourcenbeschränkungen für PAM-Sitzungen fest und definiert keine systemd-Dienstumgebung.
+    b: Ein Systemdienst wird nicht aus der interaktiven Shell des Operators gestartet, und daemon-reload allein
+      importiert keine Shell-Dateien.
+    c: /etc/profile wird von den zutreffenden Anmelde-Shells gelesen, nicht von jedem Prozess oder Systemdienst.

@@ -1,0 +1,45 @@
+id: kca-q-0014
+exam: kca
+objective_ids:
+- kca-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator intends to install Kyverno application version v1.20.0. The chart repository reports
+  chart version 3.10.0 with that appVersion. A draft command mistakenly sets the chart version to 1.20.0.
+question: What should the administrator do before installing the release?
+options:
+- id: a
+  text: Pin chart version 3.10.0 after confirming its appVersion matches the intended Kyverno release.
+- id: b
+  text: Use chart version 1.20.0 because chart and application versions must match.
+- id: c
+  text: Omit the chart version so Helm always selects the intended application version.
+- id: d
+  text: Set the namespace name to v1.20.0 so Helm selects that application release.
+answer:
+- a
+explanation:
+  correct: Chart and Kyverno application versions are different. The chart version should be pinned after checking
+    the matching appVersion.
+  wrong:
+    b: The version strings do not have to match, and the scenario identifies 3.10.0 as the chart carrying the desired
+      application version.
+    c: Omitting a version does not document or guarantee the intended chart selection.
+    d: A namespace name controls resource placement, not chart or application version selection.
+sources:
+- url: https://kyverno.io/docs/installation/installation/
+  title: Installation (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Chart and Kyverno application versions are different
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

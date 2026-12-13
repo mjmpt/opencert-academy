@@ -1,0 +1,31 @@
+id: az700-q-0021
+exam: az-700
+lang: pt-br
+scenario: Um novo hub regional precisa de um gateway VPN com redundância de zona.
+  O planejamento de capacidade prevê cerca de 4 Gbps de throughput VPN agregado em
+  todas as conexões. A equipe está comparando os SKUs atuais do Azure VPN Gateway
+  para uma nova implantação.
+question: Qual SKU é a melhor opção para avaliar primeiro, considerando a carga de
+  trabalho e a disponibilidade regional?
+options:
+- id: a
+  text: VpnGw1AZ, porque a redundância de zona elimina o limite de throughput
+- id: b
+  text: VpnGw2AZ, porque seu benchmark de 1.25 Gbps é suficientemente próximo da meta
+    de 4 Gbps
+- id: c
+  text: Basic, porque aumenta o throughput automaticamente à medida que túneis são
+    adicionados
+- id: d
+  text: VpnGw4AZ, porque seu benchmark publicado de throughput agregado é 5 Gbps
+explanation:
+  correct: VpnGw4AZ é a opção listada com redundância de zona e benchmark de throughput
+    agregado de 5 Gbps, por isso é a candidata adequada para validar diante de um
+    requisito de 4 Gbps. Os benchmarks não são garantias, e a equipe deve testar o
+    perfil real do tráfego.
+  wrong:
+    a: VpnGw1AZ tem benchmark agregado de 650 Mbps. A redundância de zona não elimina
+      os limites de capacidade do SKU.
+    b: VpnGw2AZ tem benchmark agregado de 1.25 Gbps, abaixo da meta indicada.
+    c: Basic não é um SKU que escala automaticamente e não atende ao requisito de
+      capacidade indicado.

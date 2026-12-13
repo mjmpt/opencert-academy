@@ -1,0 +1,25 @@
+id: ghactions-q-0061
+exam: github-actions
+lang: pt-br
+scenario: Uma action local em JavaScript falha imediatamente com um erro de resolução de módulo. O workflow fez checkout do
+  repositório com sucesso, e a etapa não imprime a primeira mensagem do ponto de entrada da action.
+question: O que o responsável pela manutenção deve inspecionar primeiro?
+options:
+- id: a
+  text: Se a referência da action contém o arquivo de entrada e as dependências empacotadas indicadas pelos metadados.
+- id: b
+  text: Se uma etapa posterior do workflow tem permissão para ler o valor de saída da action.
+- id: c
+  text: Se o gatilho do workflow inclui um evento de agendamento para a branch padrão.
+- id: d
+  text: Se o repositório tem uma variável de depuração do runner ativada para todos os jobs.
+explanation:
+  correct: Uma falha de resolução de módulo antes da primeira mensagem do ponto de entrada aponta para o código empacotado
+    ou suas dependências. Compare a referência selecionada, o caminho dos metadados e os arquivos de distribuição incluídos.
+  wrong:
+    b: A permissão de saída de uma etapa subsequente não explica por que a action não consegue carregar um módulo antes de
+      executar seu código.
+    c: O workflow já foi executado e chegou a esta etapa da action, portanto a configuração do gatilho não é o primeiro ponto
+      a investigar.
+    d: O registro de depuração do runner pode acrescentar detalhes do runner, mas o erro de módulo ausente exige verificar
+      primeiro o conteúdo do pacote.

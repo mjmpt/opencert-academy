@@ -1,0 +1,47 @@
+id: az700-q-0055
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claims spoke must reach one vendor HTTPS API by name. Its route already
+  points to Azure Firewall.
+question: Which rule type best expresses the destination requirement?
+options:
+- id: a
+  text: A network rule for all outbound TCP ports
+- id: b
+  text: An application rule for the approved FQDN and HTTPS
+- id: c
+  text: A NAT rule translating the spoke source address
+- id: d
+  text: A custom DNS rule in Firewall Manager
+answer:
+- b
+explanation:
+  correct: An application rule expresses a supported application protocol and named
+    destination.
+  wrong:
+    a: A broad network rule is less specific and does not express an FQDN application
+      destination.
+    c: NAT rules translate addresses or ports and do not define this outbound application
+      allow.
+    d: Firewall Manager manages policy and routing but does not provide a DNS rule
+      type.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall/overview
+  title: Azure Firewall overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Firewall is a cloud-native, intelligent network firewall security service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: ghactions-q-0014
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A test job uses a PostgreSQL service. The container process is running, but several runs fail because
+  tests connect before initialization finishes. The team wants an explicit bounded readiness check.
+question: Which configuration best addresses the startup race?
+options:
+- id: a
+  text: Set a container health command using pg_isready with an interval, timeout, and retry count.
+- id: b
+  text: Add a fixed 15-minute sleep before every test run.
+- id: c
+  text: Increase the job's max-parallel value.
+- id: d
+  text: Remove the service and install PostgreSQL in a later workflow job.
+answer:
+- a
+explanation:
+  correct: A health check tests database readiness and bounds retries, so the dependent work can wait for a meaningful
+    condition rather than a guessed delay.
+  wrong:
+    b: A fixed sleep always consumes the full delay and still cannot guarantee readiness if initialization takes
+      longer.
+    c: Matrix concurrency affects how many jobs run at once; it does not establish that one database accepts connections.
+    d: A later job has its own execution context and does not solve readiness for the original test job.
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/creating-postgresql-service-containers
+  title: Creating PostgreSQL service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - health-cmd
+  - pg_isready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: az700-q-0054
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hant
+scenario: VNet Manager 安全性管理員規則拒絕了一項管理流量。管理員新增 NSG 允許規則，但流量仍遭拒絕。
+question: 哪一項可以說明這個結果？
+options:
+- id: a
+  text: NSG rules are evaluated before VNet Manager rules, so the allow has a higher priority.
+- id: b
+  text: ASGs always override both security admin rules and NSG rules.
+- id: c
+  text: Bastion automatically denies all management traffic when an NSG is attached.
+- id: d
+  text: Security admin rules are evaluated before NSG rules.
+answer:
+- d
+explanation:
+  correct: VNet Manager 安全性管理員規則會先於 NSG 規則評估，因此中央拒絕規則無法被本機 NSG 允許規則推翻。
+  wrong:
+    a: 實際評估順序與此處所述相反。
+    b: ASG 是 NSG 規則中使用的參照，不會凌駕中央原則或 NSG 原則。
+    c: 與 NSG 建立關聯不會使 Bastion 自動拒絕所有流量。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network-manager/concept-security-admins
+  title: Security admin rules in Azure Virtual Network Manager (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - security admin rules have a higher priority than NSGs
+  - traffic evaluation terminates after the security admin rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

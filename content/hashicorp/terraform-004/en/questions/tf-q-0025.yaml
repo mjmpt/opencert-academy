@@ -1,0 +1,48 @@
+id: tf-q-0025
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new CI runner checks out a Terraform configuration with providers and modules.
+question: Which command prepares the working directory?
+options:
+- id: a
+  text: terraform apply
+- id: b
+  text: terraform init
+- id: c
+  text: terraform destroy
+- id: d
+  text: terraform state list
+answer:
+- b
+explanation:
+  correct: terraform init prepares the working directory and installs required providers and modules.
+  wrong:
+    a: '`terraform apply` executes a plan and is not the dependency initialization step.'
+    c: '`terraform destroy` plans or performs removal of managed objects. It does not prepare a working directory.'
+    d: '`terraform state list` inspects existing bindings; it does not install required providers and modules.'
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/init
+  title: Initialize the Terraform working directory
+  checked: '2026-12-12'
+  expect:
+  - downloading and installing provider plugins
+  - downloading modules
+- url: https://developer.hashicorp.com/terraform/language/providers/configuration
+  title: Provider block reference for the Terraform configuration language
+  checked: '2026-12-12'
+  expect:
+  - provider blocks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

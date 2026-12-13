@@ -1,0 +1,43 @@
+id: psmi-q-0076
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product dashboard shows more weekly logins, but the Product Goal is to reduce missed appointments.
+question: What is the best interpretation?
+options:
+- id: a
+  text: Remove the Product Goal because one metric changed.
+- id: b
+  text: Logins prove the product has achieved its goal.
+- id: c
+  text: Logins are an output or usage signal; inspect attendance outcomes and context too.
+- id: d
+  text: Ask Developers to add a login feature to increase the trend.
+answer:
+- c
+explanation:
+  correct: More logins indicate usage, but assessing the goal requires examining whether missed appointments decreased
+    and considering relevant context.
+  wrong:
+    a: One changing metric is not a reason to discard the Product Goal without evidence that it should change.
+    b: A usage increase alone does not demonstrate fewer missed appointments.
+    d: Adding a login feature targets the usage trend rather than the stated outcome.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

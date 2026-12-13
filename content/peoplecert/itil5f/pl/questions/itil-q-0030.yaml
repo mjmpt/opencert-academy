@@ -1,0 +1,16 @@
+id: itil-q-0030
+exam: itil5f
+lang: pl
+scenario: "Odkrywanie przynosi szczegółowy raport z wnioskami, ale projektowanie rozpoczyna się od demonstracji dostawcy zamiast od tych ustaleń. Sześć miesięcy później usługa rozwiązuje problem, którego użytkownicy nigdy nie zgłaszali."
+question: "Jaka zasada postępowania w cyklu życia została naruszona?"
+options:
+  - { id: a, text: "Wyniki odkrywania muszą stanowić podstawę projektowania. Pominięcie tego powiązania prowadzi do rozwiązywania problemów założonych zamiast faktycznie rozpoznanych potrzeb" }
+  - { id: b, text: "Jakość projektu nie zależy od ustaleń z etapu odkrywania" }
+  - { id: c, text: "Zgłoszenia użytkowników nie mają znaczenia dla działań w cyklu życia" }
+  - { id: d, text: "Budowanie zawsze powinno poprzedzać odkrywanie" }
+explanation:
+  correct: "Odkrywanie dostarcza informacji do projektowania. Zerwanie tego powiązania kieruje wysiłek na wymyślone problemy i prowadzi do rozczarowujących rezultatów."
+  wrong:
+    b: "Projektowanie opiera się na dowodach z odkrywania, choć działania są iteracyjne."
+    c: "Informacje od użytkowników są kluczowym źródłem danych dla odkrywania i projektowania."
+    d: "Budowanie przed poznaniem popytu odwraca logikę cyklu życia."

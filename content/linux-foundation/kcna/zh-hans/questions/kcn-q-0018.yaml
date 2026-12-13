@@ -1,0 +1,20 @@
+id: kcn-q-0018
+exam: kcna
+lang: zh-hans
+scenario: 一条必需节点亲和性规则包含两个 nodeSelectorTerms，每个都指定一个不同的可接受可用区。
+question: 调度器如何解释这些 term？
+options:
+- id: a
+  text: 两个 term 必须在同一个节点上都匹配
+- id: b
+  text: 任一 term 匹配即可，且每个 term 内的表达式需要组合匹配
+- id: c
+  text: 只评估第一个 term
+- id: d
+  text: 这些 term 是偏好条件，不能用于筛选节点
+explanation:
+  correct: 不同 term 提供可选的匹配条件；单个 term 内的表达式则需要组合匹配。
+  wrong:
+    a: 不同 term 是可选条件，因此不要求两个都匹配。
+    c: 必需节点亲和性会评估其各个 term，不会在第一个 term 处停止。
+    d: 必需节点亲和性 term 是硬性筛选条件，不是偏好。

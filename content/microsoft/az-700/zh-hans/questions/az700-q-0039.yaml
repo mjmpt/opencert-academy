@@ -1,0 +1,20 @@
+id: az700-q-0039
+exam: az-700
+lang: zh-hans
+scenario: 某公司在一个 Application Gateway 前端上托管多个 HTTPS 站点。每个站点都有不同的主机名和证书，其中一个站点的 `/api/*`
+  必须转发到单独的池。
+question: 以下哪两项配置决策有助于实现此设计？请选择两项。
+options:
+- id: a
+  text: 使用单个基本侦听器，并假设它会选择与主机名对应的证书。
+- id: b
+  text: 使用基于主机名的侦听器，并配置覆盖相应主机名的证书。
+- id: c
+  text: 在相关侦听器上为 `/api/*` 配置基于路径的规则。
+- id: d
+  text: 使用 Load Balancer 规则检查 HTTPS URL 路径。
+explanation:
+  correct: 基于主机名的侦听器可区分站点名称并绑定合适的证书；路径映射可将 `/api/*` 路由到独立后端。
+  wrong:
+    a: 基本侦听器无法提供所需的按主机名选择站点和映射证书的功能。
+    d: Azure Load Balancer 在第 4 层运行，不会检查 HTTPS URL 路径。

@@ -1,0 +1,48 @@
+id: psmi-q-0060
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A facilitator hears a proposal that conflicts with a documented accessibility requirement.
+question: How should the facilitator respond?
+options:
+- id: a
+  text: State the relevant constraint and invite the group to examine options against it.
+- id: b
+  text: Stay silent because a facilitator must never mention constraints.
+- id: c
+  text: Reject the proposal and select a replacement personally.
+- id: d
+  text: Ask the group to vote on whether the requirement applies.
+answer:
+- a
+explanation:
+  correct: The facilitator should make the documented constraint visible and help the group consider options that
+    meet it.
+  wrong:
+    b: Silence leaves the group unaware of a requirement that should guide its decision.
+    c: Choosing a replacement removes the group's opportunity to evaluate solutions.
+    d: A vote cannot make an accessibility requirement optional.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

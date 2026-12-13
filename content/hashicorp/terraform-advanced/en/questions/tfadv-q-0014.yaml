@@ -1,0 +1,44 @@
+id: tfadv-q-0014
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A storage bucket created outside Terraform must be adopted without interruption. The provider documents
+  an import ID, and the team has confirmed that no other workspace manages the bucket.
+question: What should the administrator do before treating the adoption as complete?
+options:
+- id: a
+  text: Delete the bucket, then let a normal apply recreate it from HCL.
+- id: b
+  text: Write the resource block, import the ID, then inspect a normal plan.
+- id: c
+  text: Add a data source and expect it to create a state binding.
+- id: d
+  text: Copy the bucket attributes into the state JSON by hand.
+answer:
+- b
+explanation:
+  correct: Import associates the existing object with a configured resource address. A subsequent plan checks whether
+    the written configuration matches the imported object and exposes any proposed changes.
+  wrong:
+    a: Destroying first risks interruption and defeats the requirement to adopt the existing bucket.
+    c: A data source reads information but does not establish managed-resource ownership in state.
+    d: Direct state-file edits bypass supported commands and risk corrupting state.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/import
+  title: Import existing infrastructure resources (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - manually write a resource configuration block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

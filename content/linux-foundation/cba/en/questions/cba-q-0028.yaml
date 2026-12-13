@@ -1,0 +1,45 @@
+id: cba-q-0028
+exam: cba
+objective_ids:
+- cba-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage app passes its schema check after a team adds a source control token. The key is marked frontend-visible,
+  and the integration has not yet been tested.
+question: What is the safest next action before production rollout?
+options:
+- id: a
+  text: Move the credential to backend-only configuration, then review exposure and test a restricted integration.
+- id: b
+  text: Rename the token key and rely on the browser to omit unknown fields.
+- id: c
+  text: Deploy because schema validation proves the token can only be read by the backend.
+- id: d
+  text: Put the token in APP_CONFIG_ so the application can inject it at startup.
+answer:
+- a
+explanation:
+  correct: Frontend-visible configuration is delivered to the browser and must be treated as public. Keep credentials
+    backend-side, inspect the exposed configuration, and test with limited permissions.
+  wrong:
+    b: Renaming a key does not establish visibility or prevent a value from reaching frontend clients.
+    c: A schema check validates structure and declared constraints; it does not prove that a value is hidden from
+      the browser.
+    d: Environment overrides do not make a frontend-visible value private.
+sources:
+- url: https://backstage.io/docs/next/conf/writing/
+  title: Writing Backstage Configuration Files
+  checked: '2026-12-13'
+  expect:
+  - frontend-visible config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

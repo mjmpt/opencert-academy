@@ -1,0 +1,45 @@
+id: awsdop-q-0098
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build service running on Amazon EC2 needs to read one artifact bucket. A developer proposes putting
+  their own access key in the instance configuration.
+question: Which identity pattern should the platform team use?
+options:
+- id: a
+  text: Add an SCP allowing S3 access to all identities in the account.
+- id: b
+  text: Create a shared IAM user and rotate its access key from a scheduled shell script.
+- id: c
+  text: Use a workforce permission set for the EC2 process and store its login password locally.
+- id: d
+  text: Attach a dedicated IAM role through an instance profile and scope its policy to the artifact bucket.
+answer:
+- d
+explanation:
+  correct: An EC2 instance profile supplies temporary role credentials, and a scoped policy can limit reads to the
+    artifact bucket.
+  wrong:
+    a: An SCP does not grant S3 access and would apply broadly across account identities.
+    b: A shared IAM user key is long-lived and exposes a reusable credential on the instance.
+    c: Permission sets are for workforce access through IAM Identity Center, not credentials for an EC2 workload.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+  title: DOP-C02 Domain 6 task statements
+  checked: '2026-12-13'
+  expect:
+  - Appropriate usage of different IAM entities for human and machine access
+  - IAM profiles
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

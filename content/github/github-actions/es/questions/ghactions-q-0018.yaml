@@ -1,0 +1,26 @@
+id: ghactions-q-0018
+exam: github-actions
+lang: es
+scenario: Una matriz de publicación amplía el conjunto a 12 compilaciones compatibles. El grupo de ejecutores puede
+  ejecutar tres compilaciones a la vez de forma segura. El equipo también quiere obtener el resultado de cada plataforma,
+  aunque falle una compilación.
+question: ¿Qué valores de estrategia satisfacen ambos requisitos?
+options:
+- id: a
+  text: '`fail-fast: true` y `max-parallel: 3`'
+- id: b
+  text: '`fail-fast: false` y `max-parallel: 3`'
+- id: c
+  text: '`fail-fast: false` y `max-parallel: 12`, porque esto limita la matriz a tres trabajos en total.'
+- id: d
+  text: '`exclude` nueve compilaciones y mantener el comportamiento de fallo predeterminado.'
+explanation:
+  correct: 'Desactivar fail-fast permite que las demás ejecuciones de la matriz terminen tras un fallo, mientras
+    que max-parallel: 3 limita los trabajos simultáneos. Se siguen programando las 12 combinaciones.'
+  wrong:
+    a: Con fail-fast activado, un fallo puede cancelar otros trabajos de la matriz, por lo que el equipo quizá no
+      reciba todos los resultados.
+    c: Un valor de max-parallel de 12 permite hasta 12 ejecuciones simultáneas; no significa que haya tres trabajos
+      en total.
+    d: Excluir nueve combinaciones reduce la cobertura y no controla la cancelación por fallos ni el límite de concurrencia
+      de los ejecutores.

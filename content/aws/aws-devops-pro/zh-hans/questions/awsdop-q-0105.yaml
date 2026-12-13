@@ -1,0 +1,20 @@
+id: awsdop-q-0105
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 审计团队在跟踪上启用了 CloudTrail 日志文件完整性验证。
+question: 还需执行什么步骤，才能验证已传送的日志文件是否被修改或删除？
+options:
+- id: a
+  text: 对已传送的文件和摘要文件运行 CloudTrail 日志文件验证流程
+- id: b
+  text: 通过 EventBridge 路由跟踪事件并检查目标状态
+- id: c
+  text: 为每个 S3 对象启用 AWS Config 规则
+- id: d
+  text: 为存档存储桶启用 GuardDuty 恶意软件防护
+explanation:
+  correct: CloudTrail 验证会根据摘要文件检查已传送的日志文件，以识别文件是否发生更改或缺失。
+  wrong:
+    b: EventBridge 目标状态涉及事件传送，无法检测已传送日志文件是否被修改或删除。
+    c: Config 会评估资源配置，不会验证 CloudTrail 日志文件完整性。
+    d: GuardDuty 恶意软件防护会扫描恶意软件，不会验证 CloudTrail 摘要文件。

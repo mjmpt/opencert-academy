@@ -1,0 +1,20 @@
+id: awsdeng-q-0037
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某遥测系统先部署生产者更改，再更新消费者。在这段重叠期内，旧消费者必须继续处理使用下一版本架构写入的记录。
+question: 数据工程师应评估哪个兼容方向？
+options:
+- id: a
+  text: BACKWARD，用于检查新消费者是否会以旧格式写入记录。
+- id: b
+  text: FULL_ALL，只沿一个方向比较最新版本。
+- id: c
+  text: DISABLED，用于比较所有版本，同时不允许更改架构。
+- id: d
+  text: FORWARD，用于检查使用先前版本的消费者能否读取来自下一版本的数据。
+explanation:
+  correct: FORWARD 兼容性关注的是旧消费者读取使用后续架构生成的数据。
+  wrong:
+    a: BACKWARD 关注的是较新的消费者读取先前架构的数据，并不适用于这种生产者先行的重叠期。
+    b: FULL_ALL 会跨先前版本双向比较兼容性，而不是只比较一个方向。
+    c: DISABLED 会阻止架构版本控制，而不是验证生产者先行的发布。

@@ -1,0 +1,44 @@
+id: cca-q-0071
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator creates a BGP peer but the cluster configuration reports that the referenced peer settings
+  resource is missing.
+question: Which resource should the operator verify and create or correct?
+options:
+- id: a
+  text: CiliumNetworkPolicy referenced by endpointSelector
+- id: b
+  text: CiliumEgressGatewayPolicy referenced by destinationCIDRs
+- id: c
+  text: CiliumBGPPeerConfig referenced by peerConfigRef
+- id: d
+  text: CiliumEndpointSlice referenced by serviceSelector
+answer:
+- c
+explanation:
+  correct: The peer's peerConfigRef points to a CiliumBGPPeerConfig, which must exist and contain the referenced
+    settings.
+  wrong:
+    a: CiliumNetworkPolicy controls network policy, not BGP peer settings.
+    b: Egress gateway policies govern selected workload egress and are unrelated to BGP peer configuration.
+    d: CiliumEndpointSlice is not the resource referenced by peerConfigRef for BGP peer settings.
+sources:
+- url: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-configuration/
+  title: BGP Control Plane Resources (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - CiliumBGPPeerConfig
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

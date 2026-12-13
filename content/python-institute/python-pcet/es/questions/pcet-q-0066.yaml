@@ -1,0 +1,26 @@
+id: pcet-q-0066
+exam: python-pcet
+lang: es
+scenario: Durante la exploración, un evaluador ve que el nombre de una cuenta aparece con acentos diferentes después
+  de guardarlo. El requisito indica que se deben conservar los nombres, pero no define la normalización Unicode.
+  La cuenta de prueba es sintética.
+question: ¿Cuál es el siguiente paso más responsable?
+options:
+- id: a
+  text: Registrar un defecto confirmado que exija una forma de normalización elegida.
+- id: b
+  text: Cambiar manualmente el registro de producción para ver qué versión persiste.
+- id: c
+  text: Ignorar el resultado porque las pruebas exploratorias solo deben incluir nombres ASCII.
+- id: d
+  text: Registrar la entrada exacta y la visualización observada, y luego pedir al responsable del requisito que
+    aclare el comportamiento esperado.
+explanation:
+  correct: La observación es evidencia reproducible, pero el comportamiento Unicode esperado aún no está especificado,
+    por lo que se necesita una aclaración antes de considerarlo un defecto confirmado.
+  wrong:
+    a: Seleccionar una regla de normalización sin un requisito aprobado supone inventar el comportamiento esperado.
+    b: Modificar datos de producción queda fuera de una investigación segura en el entorno de pruebas y puede afectar
+      una cuenta real.
+    c: El comportamiento informado es pertinente para el manejo de nombres, y excluir entradas no ASCII sin una
+      regla dejaría sin explorar una incertidumbre conocida.

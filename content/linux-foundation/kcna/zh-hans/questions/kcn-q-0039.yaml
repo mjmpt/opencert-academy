@@ -1,0 +1,20 @@
+id: kcn-q-0039
+exam: kcna
+lang: zh-hans
+scenario: 某个 Pod 仍处于 Running 状态，但 readiness 探测失败后，Service 不再向其发送请求。应用进程仍在运行。操作员应预期会发生什么？
+question: 对探测结果的哪种解读是正确的？
+options:
+- id: a
+  text: 每次检查失败后，readiness 失败都会重启容器
+- id: b
+  text: readiness 失败会将 Pod 从就绪流量端点中移除，但本身不要求重启
+- id: c
+  text: readiness 失败会将 Pod 阶段标记为 Succeeded
+- id: d
+  text: readiness 失败会为所有 Pod 禁用 Service selector
+explanation:
+  correct: Readiness 用于指示 Pod 是否应接收 Service 流量。readiness 探测失败本身不会重启容器。
+  wrong:
+    a: 重启行为与 liveness 探测或 startup 探测失败有关，单独的 readiness 失败不会导致重启。
+    c: 健康检查失败不会将仍在运行的工作负载转为成功的终止阶段。
+    d: Pod 的就绪结果不会改写 Service selector，也不会影响所有被选中的 Pod。

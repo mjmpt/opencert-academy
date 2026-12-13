@@ -1,0 +1,21 @@
+id: awsdeng-q-0063
+exam: aws-data-engineer
+lang: ko
+scenario: 한 데이터 팀이 민감한 파일을 Amazon S3에 저장하고 HTTPS를 통해 AWS 서비스에 요청을 보냅니다. 검토자가 전송 중 보호만으로 저장 데이터 암호화 요구 사항도 충족되는지
+  묻습니다.
+question: 저장된 객체에 대한 요구 사항을 충족하는 제어는 무엇인가요?
+options:
+- id: a
+  text: 저장된 객체에 S3 서버 측 암호화 옵션을 구성합니다.
+- id: b
+  text: Glue Data Catalog 테이블에 행 필터를 추가합니다.
+- id: c
+  text: 저장 설정을 변경하지 않고 CloudTrail 데이터 이벤트를 활성화합니다.
+- id: d
+  text: 분석가가 비공개 브라우저 창을 사용하도록 요구합니다.
+explanation:
+  correct: 서버 측 암호화는 저장된 S3 객체 데이터를 보호합니다. TLS는 네트워크를 통해 이동하는 데이터를 다루며, 이는 별도의 제어입니다.
+  wrong:
+    b: Glue Catalog 행 필터는 데이터 표시를 제어하며 S3 저장 데이터 암호화와는 관련이 없습니다.
+    c: CloudTrail은 활동을 기록하며 객체 암호화를 구성하지 않습니다.
+    d: 비공개 브라우징 창은 저장된 객체를 암호화하지 않습니다.

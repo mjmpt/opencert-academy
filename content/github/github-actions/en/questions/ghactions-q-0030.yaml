@@ -1,0 +1,45 @@
+id: ghactions-q-0030
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository requests 30 days for a workflow artifact, while an organization policy caps artifacts
+  at 10 days.
+question: How long should the team expect the artifact to remain available?
+options:
+- id: a
+  text: Until cache eviction removes it, because caches and artifacts share retention.
+- id: b
+  text: Exactly 30 days, because an artifact setting always overrides organization policy.
+- id: c
+  text: Indefinitely, if the artifact has a unique name.
+- id: d
+  text: At most 10 days, because organization policy constrains the upload request.
+answer:
+- d
+explanation:
+  correct: Artifact-specific retention remains subject to organization and repository limits.
+  wrong:
+    a: Dependency caches and workflow artifacts have separate retention rules. Cache eviction does not set the lifetime
+      of an artifact.
+    b: An upload request cannot override a stricter governing policy.
+    c: A unique artifact name does not disable expiration or policy.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/workflow-artifacts
+  title: Workflow artifacts
+  expect:
+  - persist data after a job has completed
+  - upload-artifact and download-artifact
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

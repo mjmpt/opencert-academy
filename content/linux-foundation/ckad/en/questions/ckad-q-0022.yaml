@@ -1,0 +1,47 @@
+id: ckad-q-0022
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.4
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer wants to inspect the rendered production manifests during change approval. The cluster
+  must remain untouched.
+question: 'Complete `kubectl ____ overlays/production` with the subcommand that renders the Kustomize
+  directory locally without submitting resources.'
+options:
+- id: a
+  text: kustomize
+- id: b
+  text: apply
+- id: c
+  text: replace
+- id: d
+  text: create
+answer:
+- a
+explanation:
+  correct: '`kustomize` renders the directory locally and prints the result.'
+  wrong:
+    b: '`apply` submits resources to the cluster and needs the `-k` option for a Kustomize directory.'
+    c: '`replace` submits a resource definition and does not render a Kustomize directory.'
+    d: '`create` submits resources and does not render a Kustomize directory.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_kustomize/
+  title: kubectl kustomize (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Build a kustomization target from a directory or URL
+  - kubectl kustomize DIR
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- kustomize

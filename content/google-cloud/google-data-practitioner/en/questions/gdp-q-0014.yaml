@@ -1,0 +1,44 @@
+id: gdp-q-0014
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data owner needs analytics in one approved geography and a recovery copy in a second region. The source
+  is in Cloud Storage, and the team is considering an external table.
+question: What should the engineer confirm before implementation?
+options:
+- id: a
+  text: Confirm the approved geographies, then choose compatible bucket and dataset locations and test the external
+    query path.
+- id: b
+  text: Create the dataset in the current project default and rely on the project to place the bucket.
+- id: c
+  text: Select a multi-region by default because it always meets residency and recovery policies.
+- id: d
+  text: Use a dual-region and assume application recovery has been proven by replication alone.
+answer:
+- a
+explanation:
+  correct: Owner-approved geography, the colocation requirement, and a query test address the stated constraints.
+  wrong:
+    b: Project defaults do not place a bucket and dataset together; each location must be checked.
+    c: A multi-region does not automatically satisfy a specific residency policy or recovery design.
+    d: Replication may support resilience, but it does not prove that the application can recover.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/locations
+  title: Bucket locations (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - A bucket's location defines the physical place where your object data resides
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0100
+exam: github-foundations
+lang: es
+scenario: Un equipo de ingeniería de lanzamientos quiere una extensión del catálogo para comentar en solicitudes
+  de incorporación de cambios.
+question: La organización exige revisar el acceso solicitado antes del despliegue. ¿Qué debería inspeccionar el
+  administrador durante la configuración?
+options:
+- id: a
+  text: La sintaxis del archivo de flujo de trabajo en cada repositorio que lo utilice.
+- id: b
+  text: Los permisos de la aplicación y los repositorios seleccionados para su instalación.
+- id: c
+  text: La lista de temas del repositorio y el nombre de la rama predeterminada.
+- id: d
+  text: La cantidad de estrellas y el número de seguidores del editor.
+explanation:
+  correct: Revisar los permisos solicitados y los repositorios seleccionados muestra a qué puede acceder la aplicación
+    y dónde se instalará.
+  wrong:
+    a: La sintaxis del flujo de trabajo es pertinente al utilizar un flujo de trabajo, no al revisar el acceso solicitado
+      por una aplicación durante la instalación.
+    c: Los temas y la rama predeterminada no determinan el alcance de acceso de la aplicación.
+    d: Los indicadores de popularidad no muestran los permisos solicitados ni los repositorios incluidos en el alcance.

@@ -1,0 +1,20 @@
+id: awsscs-q-0075
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全团队部署了一条 AWS Config 规则，用于检查生产存储桶是否符合其公有访问控制要求。完成接入后，多个资源显示 INSUFFICIENT_DATA。
+question: 团队在调查缺少评估证据的原因时，应如何报告这些资源？
+options:
+- id: a
+  text: 将其计为合规，因为未检测到违规。
+- id: b
+  text: 在下次审计前将其从账户清单中删除。
+- id: c
+  text: 将其视为尚未评估，并调查记录或规则覆盖范围。
+- id: d
+  text: 将规则触发方式改为定期触发，并立即标记为合规。
+explanation:
+  correct: INSUFFICIENT_DATA 表示 Config 无法根据可用的评估证据确定合规状态。团队必须解决证据缺口，而不是声称评估通过。
+  wrong:
+    a: 未检测到违规并不能证明资源已通过评估。
+    b: 删除资源会掩盖评估范围，也无法补回缺失的配置历史记录。
+    d: 定期触发可能有助于评估资源，但本身不会立即得出合规结果。

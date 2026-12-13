@@ -1,0 +1,44 @@
+id: awsdop-q-0013
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build team must let CodeBuild publish packages while production hosts can only retrieve approved releases.
+question: Which access design best separates those responsibilities?
+options:
+- id: a
+  text: Give production hosts write access so they can repair missing packages during deployment.
+- id: b
+  text: Give every role bucket administrator access and rely on a release naming convention.
+- id: c
+  text: Give the build role write access to the release prefix and the deployment role read access to approved objects.
+- id: d
+  text: Store packages in a public bucket and use unique object names to prevent collisions.
+answer:
+- c
+explanation:
+  correct: The build role can publish releases, while the deployment role can retrieve approved objects, keeping
+    write and read responsibilities separate.
+  wrong:
+    a: Production hosts only need to retrieve releases, so write access lets them alter release artifacts unnecessarily.
+    b: Bucket administrator access gives every role unnecessary write and administrative privileges; naming conventions
+      do not enforce access control.
+    d: A public bucket exposes packages to anyone, and unique object names do not restrict access.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Build and manage artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

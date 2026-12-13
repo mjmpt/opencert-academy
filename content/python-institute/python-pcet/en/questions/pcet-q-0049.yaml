@@ -1,0 +1,43 @@
+id: pcet-q-0049
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A billing analyst reproduces a rounding defect in a local Python script and wants to inspect the values
+  line by line without editing the source to add a breakpoint.
+question: Which command starts the script under the standard interactive debugger?
+options:
+- id: a
+  text: python -m unittest billing.py
+- id: b
+  text: python -m pdb billing.py
+- id: c
+  text: python -m traceback billing.py
+- id: d
+  text: python -O billing.py
+answer:
+- b
+explanation:
+  correct: Running the script with the pdb module starts it under debugger control.
+  wrong:
+    a: The unittest command runs tests and does not launch a script inside pdb.
+    c: traceback formats or retrieves traceback information; it is not the interactive debugger command.
+    d: The -O option requests optimized execution and does not provide interactive debugging.
+sources:
+- url: https://docs.python.org/3/library/pdb.html
+  title: pdb, The Python Debugger (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - single stepping at the source line level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

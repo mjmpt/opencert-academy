@@ -1,0 +1,27 @@
+id: awsscs-q-0058
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de plataforma asocia una política de IAM que permite a un rol descifrar con una clave administrada
+  por el cliente, pero el rol recibe AccessDenied. La política de claves solo nombra al administrador de seguridad
+  y no habilita la delegación de IAM.
+question: ¿Qué cambio resuelve la ruta de autorización que falta?
+options:
+- id: a
+  text: Añadir una regla de cifrado predeterminado del bucket para conceder al rol acceso a la clave.
+- id: b
+  text: Actualizar la política de claves para habilitar la delegación de IAM de la cuenta o autorizar explícitamente
+    al rol y, luego, conservar el permiso de identidad necesario.
+- id: c
+  text: Añadir el rol a un grupo de IAM porque los grupos son entidades principales válidas en una política de claves.
+- id: d
+  text: Rotar el material de la clave para que la política de IAM se evalúe de nuevo.
+explanation:
+  correct: Los permisos Allow de IAM pueden autorizar el uso de la clave solo cuando la política de claves habilita
+    esa delegación; también es posible que la política de claves conceda acceso directamente al rol. Ambas capas
+    de políticas deben permitir la llamada.
+  wrong:
+    a: El cifrado del bucket determina cómo se cifran los objetos y no concede autorización de KMS a quien realiza
+      la llamada.
+    c: Los grupos de IAM no son entidades principales válidas en una política de claves de KMS. Un grupo puede recibir
+      una política de IAM cuando la delegación está habilitada.
+    d: La rotación cambia el material de la clave, no la ruta de evaluación de políticas que causó AccessDenied.

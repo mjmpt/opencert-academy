@@ -1,0 +1,45 @@
+id: pcdb-q-0008
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service runs a Cloud SQL standalone instance. Its recovery review accepts a short reconnect
+  period after one zone fails, but the team cannot wait for an operator to restore the database manually.
+question: Which availability configuration best addresses this requirement?
+options:
+- id: a
+  text: Regional high availability with a primary and standby in separate zones.
+- id: b
+  text: A larger machine type in the same zone with no standby.
+- id: c
+  text: A nightly export stored in the same project.
+- id: d
+  text: A read replica in the primary zone used as the HA standby.
+answer:
+- a
+explanation:
+  correct: Regional HA places primary and standby resources in separate zones and provides managed failover for
+    a qualifying zone or instance failure.
+  wrong:
+    b: More compute capacity does not provide a second-zone recovery target.
+    c: An export can support recovery, but restoring it requires an operator and does not provide automatic zone
+      failover.
+    d: A read replica is not the HA standby. Replicas have a distinct role and promotion process.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/high-availability
+  title: About high availability in Cloud SQL
+  checked: '2026-12-13'
+  expect:
+  - primary and secondary zone within the configured region
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

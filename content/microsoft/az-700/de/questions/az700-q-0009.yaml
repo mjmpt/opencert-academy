@@ -1,0 +1,29 @@
+id: az700-q-0009
+exam: az-700
+lang: de
+scenario: Ein Unternehmen peert ein Workload-VNet mit einem Hub-VNet und ein zweites Workload-VNet ebenfalls mit
+  demselben Hub. Eine VM im ersten Workload kann eine VM im zweiten nicht erreichen.
+question: Was sollte der Netzwerkingenieur ändern, um einen gezielten Transitpfad bereitzustellen?
+options:
+- id: a
+  text: Ein unterstütztes Hub-Routing-Design bereitstellen oder auswählen und anschließend die erforderlichen Routen
+    und die Weiterleitung über dessen Router oder NVA konfigurieren.
+- id: b
+  text: Gateway Transit für beide Workload-Peerings aktivieren, wodurch der Hub automatisch jeden Datenverkehr zwischen
+    den Spokes weiterleitet.
+- id: c
+  text: Eine dritte Peeringressource zwischen den beiden Workload-VNets erstellen, ohne deren Adressbereiche zu
+    prüfen.
+- id: d
+  text: Eine NSG-Zulassungsregel für jedes VM-Subnetz hinzufügen, da Peering-Routen transitiv sind, aber Sicherheitsregeln
+    sie blockieren.
+explanation:
+  correct: VNet-Peering ermöglicht nicht automatisch transitives Routing zwischen Spokes. Ein Hub-Router oder eine
+    NVA kann mit expliziter Routen- und Weiterleitungskonfiguration den vorgesehenen Pfad bereitstellen.
+  wrong:
+    b: Gateway Transit gibt eine Gatewayverbindung für unterstützte Gateway-Szenarien frei. Dadurch wird der Hub
+      nicht zu einem allgemeinen Transitrouter.
+    c: Ein direktes Peering kann eine Option sein, wenn sich die Präfixe nicht überschneiden und die Richtlinien
+      es erlauben. Es konfiguriert jedoch nicht den angeforderten Transitpfad über den Hub.
+    d: Eine NSG-Regel kann einen Datenfluss zulassen, aber keine fehlende Route erstellen und Peering nicht transitiv
+      machen.

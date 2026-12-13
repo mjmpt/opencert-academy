@@ -1,0 +1,44 @@
+id: lpiweb-q-0031
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic portal uses the same class on appointment links in several sections. The administrator wants
+  the resting link color to remain consistent while pointer and keyboard states can be styled separately.
+question: Which selector is the most suitable target for every element carrying the shared class?
+options:
+- id: a
+  text: '#appointment'
+- id: b
+  text: .appointment
+- id: c
+  text: a:first-child
+- id: d
+  text: nav > a
+answer:
+- b
+explanation:
+  correct: A class selector matches each element whose class list contains appointment, so the treatment can be
+    reused across sections and element types.
+  wrong:
+    a: An ID selector targets the element with one particular ID, not every element that shares a class.
+    c: This matches anchors that are first children, regardless of whether they carry the shared class.
+    d: This matches direct anchor children of navigation elements and misses links elsewhere or nested deeper.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Selectors/Selectors_and_combinators
+  title: Selectors and combinators (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - class selector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

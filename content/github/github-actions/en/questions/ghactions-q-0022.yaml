@@ -1,0 +1,44 @@
+id: ghactions-q-0022
+exam: github-actions
+objective_ids:
+- gha-author-8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants to skip production deployment unless a push targets the main branch. It wants Actions to
+  decide before a runner is allocated.
+question: Where should the team put the event and ref check?
+options:
+- id: a
+  text: In a job-level if condition using github.event_name and github.ref
+- id: b
+  text: In a shell if statement inside the deployment run script
+- id: c
+  text: In a Python script that runs after checkout
+- id: d
+  text: In a step output evaluated after the deployment job starts
+answer:
+- a
+explanation:
+  correct: A job-level condition can use permitted contexts to decide whether to dispatch the job before a runner
+    is assigned.
+  wrong:
+    b: A shell condition runs only after the runner has started the job.
+    c: Python cannot make the pre-dispatch decision because it must execute on a runner.
+    d: A step output exists only after the job has started and the producing step has run.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/expressions
+  title: Expressions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Expressions are commonly used with the conditional if keyword
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

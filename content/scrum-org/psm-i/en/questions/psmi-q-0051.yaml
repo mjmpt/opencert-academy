@@ -1,0 +1,49 @@
+id: psmi-q-0051
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A vendor outage threatens one selected Product Backlog item, but the Sprint Goal can still be met through
+  another approach.
+question: What should the Developers do first?
+options:
+- id: a
+  text: Cancel the Sprint because one selected item is blocked.
+- id: b
+  text: Ask the Scrum Master to choose a replacement item and assign owners.
+- id: c
+  text: Continue the original task sequence and wait for the vendor to recover.
+- id: d
+  text: Collaborate with the Product Owner about scope and adapt the Sprint Backlog without abandoning the goal.
+answer:
+- d
+explanation:
+  correct: Developers and the Product Owner can clarify scope and adapt the Sprint Backlog while maintaining the
+    Sprint Goal.
+  wrong:
+    a: A blocked item alone is not a reason to cancel when the Sprint Goal remains achievable.
+    b: The Scrum Master facilitates and coaches but does not choose replacement work or assign its owners.
+    c: Waiting on the vendor ignores the available alternative and delays adaptation.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

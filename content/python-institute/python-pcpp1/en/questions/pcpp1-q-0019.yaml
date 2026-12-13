@@ -1,0 +1,44 @@
+id: pcpp1-q-0019
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data ingestion service receives device sample intervals as Python values. The model requires positive
+  whole-number seconds and must reject booleans as invalid input.
+question: Which property setter check enforces that contract?
+options:
+- id: a
+  text: Accept every value for which isinstance(value, int) is true, then store it.
+- id: b
+  text: Convert every value to str, then reject strings with whitespace.
+- id: c
+  text: Reject bool or non-int values, reject values at or below zero, then store the value.
+- id: d
+  text: Return the current backing field and ignore every assignment.
+answer:
+- c
+explanation:
+  correct: Python booleans are integer subclasses, so the setter must explicitly reject bool before accepting integers.
+    It should then enforce positivity before updating storage.
+  wrong:
+    a: isinstance(True, int) is true, so this permits a boolean despite the stated contract.
+    b: String conversion changes the required data type and whitespace is unrelated to positive integer validation.
+    d: A getter can return stored state, but ignoring assignment does not implement the required setter behavior.
+sources:
+- url: https://docs.python.org/3/library/functions.html#property
+  title: Built-in functions, property (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - Return a property attribute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

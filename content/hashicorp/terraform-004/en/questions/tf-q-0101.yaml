@@ -1,0 +1,66 @@
+---
+{
+  "id": "tf-q-0101",
+  "exam": "terraform-004",
+  "exam_version": "Terraform 1.12",
+  "objective_ids": [
+    "tf-8a"
+  ],
+  "type": "single",
+  "difficulty_target": "medium",
+  "origin": "ai-draft",
+  "lang": "en",
+  "scenario": "A developer runs terraform plan from a directory configured for HCP Terraform remote execution.",
+  "question": "Where does the remote run execute?",
+  "options": [
+    {
+      "id": "a",
+      "text": "Only on the developer workstation, while state is copied to HCP Terraform"
+    },
+    {
+      "id": "b",
+      "text": "In the HCP Terraform execution environment for the selected workspace"
+    },
+    {
+      "id": "c",
+      "text": "On every cloud provider region simultaneously"
+    },
+    {
+      "id": "d",
+      "text": "Inside the provider registry"
+    }
+  ],
+  "answer": [
+    "b"
+  ],
+  "explanation": {
+    "correct": "The CLI-driven remote workflow triggers a run in HCP Terraform using the selected workspace context.",
+    "wrong": {
+      "a": "That describes local execution with remote state, not remote execution.",
+      "c": "Provider regions do not define where Terraform CLI itself executes.",
+      "d": "The registry distributes providers and modules; it does not execute runs."
+    }
+  },
+  "sources": [
+    {
+      "url": "https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli",
+      "title": "The CLI-driven remote run workflow for HCP Terraform",
+      "checked": "2026-12-12",
+      "expect": [
+        "The CLI-driven remote run workflow for HCP Terraform"
+      ]
+    }
+  ],
+  "review": {
+    "expert": {
+      "by": "",
+      "date": ""
+    },
+    "second": {
+      "by": "",
+      "date": ""
+    }
+  },
+  "status": "draft"
+}
+---

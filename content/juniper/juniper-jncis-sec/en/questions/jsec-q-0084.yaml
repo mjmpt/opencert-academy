@@ -1,0 +1,45 @@
+id: jsec-q-0084
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A site with an expired server certificate is dropped during outbound inspection. An engineer proposes
+  enabling `ignore-server-auth-failure` permanently so staff can continue work.
+question: What is the sound operational response?
+options:
+- id: a
+  text: Replace the endpoint trust store with the server's expired certificate.
+- id: b
+  text: Add the expired leaf certificate to the proxy root CA configuration.
+- id: c
+  text: Renew or correct the site's certificate and retain normal server authentication.
+- id: d
+  text: Enable the ignore option globally because the client-facing issuer is trusted.
+answer:
+- c
+explanation:
+  correct: Correcting the destination certificate preserves authentication of the actual server on the SRX's server-facing
+    TLS connection.
+  wrong:
+    a: Client trust in an expired destination certificate does not repair the SRX's validation of the remote server.
+    b: A destination leaf certificate is not the organizational root CA used to sign generated client-facing certificates.
+    d: Trust in the proxy issuer addresses the client-facing leg; ignoring server authentication weakens validation
+      of the separate server-facing leg.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/managing-keys-certificates-ssl-proxy.html
+  title: SSL Certificates Support on SRX Series Firewalls
+  checked: '2026-12-13'
+  expect:
+  - We do not recommend this option for authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

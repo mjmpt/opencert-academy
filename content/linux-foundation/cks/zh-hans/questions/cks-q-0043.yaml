@@ -1,0 +1,20 @@
+id: cks-q-0043
+exam: cks
+lang: zh-hans
+scenario: 审计发现复制的 etcd 快照中含有凭据值后，集群管理员检查 API server 配置。
+question: 哪项检查能直接确认新的 Secret 写入操作使用了加密提供程序？
+options:
+- id: a
+  text: 确认 Secret 对象具有所有者引用。
+- id: b
+  text: 确认 Secret 数据字段包含 base64 文本。
+- id: c
+  text: 确认每个 Pod 都将 Secret 挂载为卷。
+- id: d
+  text: 确认 secrets 的首个已配置提供程序不是 identity。
+explanation:
+  correct: Kubernetes 对新写入使用适用的有序列表中的首个提供程序，而 identity 不会加密数据。
+  wrong:
+    a: 所有者引用会影响对象关系和垃圾回收，不影响加密。
+    b: Base64 是可逆编码，不能提供机密性。
+    c: 挂载控制工作负载如何获取数据，不控制 etcd 存储加密。

@@ -1,0 +1,22 @@
+id: ghactions-q-0008
+exam: github-actions
+lang: pt-br
+scenario: 'Um job de compilação cria um binário no runner. Um job de implantação tem `needs: build`, mas começa
+  em outro runner hospedado e não consegue encontrar o arquivo.'
+question: O que o administrador deve adicionar?
+options:
+- id: a
+  text: Uma saída do job contendo todos os bytes do binário.
+- id: b
+  text: 'Uma condição `if: always()` em deploy.'
+- id: c
+  text: Uma entrada `needs` para o nome do workflow.
+- id: d
+  text: Upload de artefato em build e download de artefato em deploy.
+explanation:
+  correct: Uma dependência entre jobs controla a ordem e expõe metadados, não o sistema de arquivos do runner. Transfira
+    o binário como um artefato.
+  wrong:
+    a: As saídas destinam-se a valores pequenos, não à transferência de um arquivo de compilação.
+    b: Isso altera as condições de execução e não transfere nenhum arquivo.
+    c: '`needs` indica IDs de jobs, e uma dependência por si só ainda não compartilharia arquivos.'

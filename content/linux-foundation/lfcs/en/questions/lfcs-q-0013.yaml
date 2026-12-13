@@ -1,0 +1,44 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database host shows repeated block I/O errors, and its root filesystem is mounted read-write. A technician
+  proposes running a filesystem repair immediately.
+question: What should the administrator do first?
+options:
+- id: a
+  text: Stabilize or image the failing storage path, then plan an offline check.
+- id: b
+  text: Run the filesystem repair against the mounted root volume.
+- id: c
+  text: Reboot repeatedly until the kernel completes filesystem replay.
+- id: d
+  text: Increase the kernel panic timeout to bypass the device errors.
+answer:
+- a
+explanation:
+  correct: Repeated I/O errors point to a storage fault that can underlie filesystem damage. Protect the data and
+    inspect the filesystem offline after the path is stable.
+  wrong:
+    b: A generic repair against a mounted root filesystem is unsafe, and it does not address the failing device.
+    c: Repeated reboot attempts add writes and can obscure evidence without correcting a failing storage path.
+    d: Panic timing controls reboot behavior after a panic; it cannot repair storage or filesystem errors.
+sources:
+- url: https://docs.kernel.org/admin-guide/reporting-issues.html
+  title: Reporting issues (Linux kernel documentation)
+  checked: '2026-12-13'
+  expect:
+  - filesystem issue
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0013

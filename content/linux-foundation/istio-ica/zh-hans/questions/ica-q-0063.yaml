@@ -1,0 +1,20 @@
+id: ica-q-0063
+exam: istio-ica
+lang: zh-hans
+scenario: 代理状态为 SYNCED，且请求匹配预期主机，但流量没有返回任何上游端点。
+question: 哪个诊断视图最直接地检查 Envoy 已加载的端点集？
+options:
+- id: a
+  text: 使用 `istioctl proxy-status`，并将 SYNCED 视为端点存在的证明。
+- id: b
+  text: 对受影响的工作负载代理使用 `istioctl proxy-config endpoints`。
+- id: c
+  text: 在空目录上使用 `istioctl analyze --use-kube=false`。
+- id: d
+  text: 读取 Gateway 证书 Secret，以确定选择了哪些服务端点。
+explanation:
+  correct: proxy-config 的 endpoints 视图会显示 Envoy 的集群可用的端点。
+  wrong:
+    a: SYNCED 确认配置已获确认，并不能证明集群拥有健康端点。
+    c: 对空文件集进行离线分析无法显示实时代理的端点分配。
+    d: 入口证书 Secret 控制 TLS 凭据，而非后端端点成员关系。

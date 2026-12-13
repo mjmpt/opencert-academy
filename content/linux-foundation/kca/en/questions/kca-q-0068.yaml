@@ -1,0 +1,45 @@
+id: kca-q-0068
+exam: kca
+objective_ids:
+- kca-5.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster operator installs a cleanup policy for selected Pods, but Kyverno reports that the cleanup controller
+  lacks permission to delete Pods.
+question: What is the appropriate next administrative action?
+options:
+- id: a
+  text: Grant the cleanup controller cluster-admin so it can process all future policies.
+- id: b
+  text: Remove the schedule so Kubernetes grants delete access automatically.
+- id: c
+  text: Add only the required Pod permissions to the cleanup controller's RBAC configuration.
+- id: d
+  text: Change the policy to a validating rule with Enforce failure action.
+answer:
+- c
+explanation:
+  correct: The cleanup controller needs appropriate permissions for the resources being deleted; grant the narrow
+    required verbs and kinds.
+  wrong:
+    a: Cluster-admin exceeds least privilege and grants unrelated authority.
+    b: A schedule controls when cleanup runs and does not grant Kubernetes RBAC permissions.
+    d: Validation controls admission decisions and does not authorize scheduled deletion.
+sources:
+- url: https://kyverno.io/docs/policy-types/cleanup-policy/
+  title: Cleanup Policy
+  checked: '2026-12-13'
+  expect:
+  - least privilege
+  - additional permissions are required
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

@@ -1,0 +1,24 @@
+id: awsscs-q-0001
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa adiciona uma segunda conta da AWS e quer que a trilha da organização abranja atividades nas regiões
+  habilitadas. Uma revisão constata que a validação de entrega do S3 falhou em uma conta membro.
+question: Qual ação confirma melhor que os eventos da nova conta estão chegando ao destino central da trilha?
+options:
+- id: a
+  text: Confirme se a trilha aparece na lista de trilhas da conta membro.
+- id: b
+  text: Verifique o status de entrega da trilha e corrija a falha na política do destino.
+- id: c
+  text: Abra o Histórico de eventos na conta de gerenciamento da organização.
+- id: d
+  text: Crie um painel do CloudWatch que contenha o nome da trilha.
+explanation:
+  correct: A criação da trilha pode ser bem-sucedida mesmo quando a validação do recurso falha. O status de entrega e a política
+    do bucket do S3 revelam se os eventos podem chegar ao destino.
+  wrong:
+    a: Uma trilha da organização visível confirma a propagação da configuração, mas não prova que o S3 aceitou a entrega dos
+      logs.
+    c: O Histórico de eventos da organização na conta de gerenciamento mostra os eventos de gerenciamento recentes da própria
+      conta, não o histórico de eventos das contas membro.
+    d: Um painel pode exibir a telemetria selecionada, mas apenas listar o nome de uma trilha não valida a entrega do CloudTrail.

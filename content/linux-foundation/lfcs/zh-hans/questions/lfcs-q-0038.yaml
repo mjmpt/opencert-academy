@@ -1,0 +1,20 @@
+id: lfcs-q-0038
+exam: lfcs
+lang: zh-hans
+scenario: 一个公共连接通过 `wan0` 到达 TCP 8443 端口。应用程序在 `10.24.8.40:8443` 上的另一台服务器上监听，Linux 网关在上行链路和 LAN 之间路由。
+question: 在路由决策之前，应使用哪种 NAT 操作将数据包目标地址改为 LAN 服务器？
+options:
+- id: a
+  text: 在 postrouting 中应用 `masquerade`，以便网关将服务器选为目标。
+- id: b
+  text: 在 prerouting 中应用 `redirect`，使数据包到达网关的本地应用程序。
+- id: c
+  text: 在 input 链中为 TCP 目标端口 8443 添加 filter `accept` 规则。
+- id: d
+  text: 在 NAT prerouting 链中应用 `dnat`，以 `10.24.8.40:8443`。
+explanation:
+  correct: DNAT 会在路由选择之前更改目标地址，将连接定向到单独托管的 LAN 服务。
+  wrong:
+    a: Masquerade 会在出站时更改源地址，而不是更改入站数据包的目标地址。
+    b: Redirect 会将数据包发送到网关上的本地服务，而此应用程序运行在另一台主机上。
+    c: input 链处理交付给网关本身的流量，而 accept 判决不会转换目标地址。

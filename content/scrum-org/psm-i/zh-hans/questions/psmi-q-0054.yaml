@@ -1,0 +1,20 @@
+id: psmi-q-0054
+exam: psm-i
+lang: zh-hans
+scenario: 某团队的 Sprint 待办事项列表显示了 Sprint 计划会议上分配的工作，但一项新的测试表明，两个任务应当配对完成。
+question: 由谁决定如何重新组织这些工作？
+options:
+- id: a
+  text: 由产品负责人决定，因为产品负责人负责排列产品待办事项列表。
+- id: b
+  text: 由 Scrum Master 决定，因为 Scrum Master 负责促进 Scrum 活动。
+- id: c
+  text: 由开发人员决定，他们会调整计划以实现 Sprint 目标。
+- id: d
+  text: 由部门经理决定，因为经理负责人员分配。
+explanation:
+  correct: 开发人员负责 Sprint 待办事项列表，并会随着了解如何更好地实现 Sprint 目标而调整计划。
+  wrong:
+    a: 产品负责人负责排列产品待办事项列表，而不是制定开发人员的 Sprint 工作计划。
+    b: 促进 Scrum 活动并不意味着 Scrum Master 有权分配或重新组织开发人员的工作。
+    d: 开发人员是自我管理的；部门经理不决定他们如何组织 Sprint 工作。

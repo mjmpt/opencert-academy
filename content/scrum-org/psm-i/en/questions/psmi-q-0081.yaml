@@ -1,0 +1,45 @@
+id: psmi-q-0081
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Usage data shows that older patients rarely open text reminders, while interviews identify accessibility
+  barriers.
+question: What should guide the next backlog decision?
+options:
+- id: a
+  text: Prioritize the feature with the most stakeholder votes.
+- id: b
+  text: Ignore interviews because they are not numerical.
+- id: c
+  text: Treat the usage rate as proof that older patients do not want reminders.
+- id: d
+  text: Combine the usage signal and user context, then consider an accessible intervention tied to the Product
+    Goal.
+answer:
+- d
+explanation:
+  correct: Usage data shows a pattern, while interviews help explain it; together they can inform an accessible
+    change aligned with the Product Goal.
+  wrong:
+    a: Votes alone do not show user value or alignment with the Product Goal.
+    b: Interviews provide context about barriers that numerical usage alone cannot reveal.
+    c: Low opens do not establish lack of interest when accessibility barriers may prevent use.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

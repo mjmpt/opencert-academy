@@ -1,0 +1,20 @@
+id: pmp-q-0047
+exam: pmp
+lang: pl
+scenario: Klienci wewnętrzni oczekują przygotowania raportu tego samego dnia. Zewnętrzni regulatorzy oczekują udokumentowanej dokładności, nawet kosztem szybkości. Zespół traktuje oba oczekiwania jednakowo.
+question: Jakie działanie najlepiej pozwoli zarządzać oczekiwaniami interesariuszy?
+options:
+- id: a
+  text: Poprosić sponsora o wskazanie jednego oczekiwania, które należy zignorować
+- id: b
+  text: Osobno rozpoznać oczekiwania klientów wewnętrznych i zewnętrznych oraz uzgodnić rezultaty i sposób monitorowania dla każdej grupy
+- id: c
+  text: Zastosować jeden standard czasu realizacji wobec wszystkich
+- id: d
+  text: Pozwolić każdemu klientowi poznać priorytety dopiero wtedy, gdy termin zostanie przekroczony
+explanation:
+  correct: Zarządzanie oczekiwaniami rozpoczyna się od odrębnego rozpoznania oczekiwań klientów wewnętrznych i zewnętrznych, a następnie uzgodnienia i monitorowania działań wobec każdej grupy.
+  wrong:
+    a: Ignorowanie uzasadnionego oczekiwania klienta nie jest zarządzaniem.
+    c: Jeden standard z założenia nie spełnia oczekiwań co najmniej jednej grupy.
+    d: Poznanie priorytetów dopiero po przekroczeniu terminu niszczy zaufanie.

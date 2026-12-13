@@ -1,0 +1,23 @@
+id: az700-q-0031
+exam: az-700
+lang: fr
+scenario: Une équipe propose de placer un hub dans la même plage d’adresses qu’un réseau de succursale connecté,
+  au motif que le hub est géré par Microsoft.
+question: Quelle est la réponse de conception appropriée ?
+options:
+- id: a
+  text: Réserver un préfixe unique pour le hub et le vérifier par rapport aux plages des réseaux connectés
+- id: b
+  text: Autoriser le chevauchement, car le routeur du hub traduit les adresses de la succursale
+- id: c
+  text: Utiliser le SKU Basic, car il accepte les adresses qui se chevauchent
+- id: d
+  text: Activer ExpressRoute Direct pour supprimer la contrainte d’adressage
+explanation:
+  correct: Réservez un préfixe absent des allocations IPAM afin que les routes du hub et de la succursale restent
+    sans ambiguïté.
+  wrong:
+    b: Virtual WAN ne rend pas automatiquement des espaces d’adressage qui se chevauchent acheminables de manière
+      unique par traduction.
+    c: Le SKU Basic ne résout pas le chevauchement d’adresses.
+    d: ExpressRoute Direct n’a aucun lien avec la planification de l’adressage du hub.

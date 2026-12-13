@@ -1,0 +1,20 @@
+id: lfcs-q-0007
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Debian Web 节点报告某个安全库有更新的候选版本，但管理员目前只刷新了仓库元数据。
+question: 软件包索引更新后，哪项操作可以安装符合条件的升级？
+options:
+- id: a
+  text: 对该库软件包的名称运行 dpkg -i。
+- id: b
+  text: 对该库软件包运行 apt-mark hold。
+- id: c
+  text: 运行 apt upgrade 并检查拟议的软件包事务。
+- id: d
+  text: 再次运行 apt update，因为 update 会安装候选软件包。
+explanation:
+  correct: apt upgrade 使用已刷新的软件包索引应用符合条件的升级，并提供事务供检查。Ubuntu 文档将更新索引与升级已安装软件分开说明。
+  wrong:
+    a: dpkg -i 需要本地 Debian 归档文件，且不会解析仓库依赖关系，也不会按软件包名称选择升级。
+    b: 保持状态会阻止软件包的正常处理。这样会延迟所请求的更新，而不是安装它。
+    d: apt update 会刷新仓库元数据。重复运行不会安装候选版本。

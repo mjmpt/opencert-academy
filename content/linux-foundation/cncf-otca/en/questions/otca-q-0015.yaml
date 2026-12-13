@@ -1,0 +1,46 @@
+id: otca-q-0015
+exam: cncf-otca
+objective_ids:
+- cncf-otca-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team sees a lower order error rate after a deployment. At the same time, request volume and the number
+  of records arriving at its telemetry backend both fall sharply.
+question: What should the analyst verify before concluding that reliability improved?
+options:
+- id: a
+  text: Whether the service has fewer hosts than it had before the deployment
+- id: b
+  text: Whether the current error graph uses a brighter display color
+- id: c
+  text: Whether telemetry collection and eligible request volume stayed comparable across both periods
+- id: d
+  text: Whether trace spans have longer names after the deployment
+answer:
+- c
+explanation:
+  correct: A falling denominator or a collection gap can make an error rate appear better without an actual improvement
+    in user outcomes.
+  wrong:
+    a: Host count can be relevant context but does not establish whether the measurement population or ingestion
+      changed.
+    b: Presentation color has no bearing on the underlying evidence.
+    d: Span naming can affect readability but does not explain the simultaneous fall in requests and telemetry volume.
+sources:
+- url: https://opentelemetry.io/docs/concepts/observability-primer/
+  title: Observability primer (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Metrics are aggregations over a period of time
+  - Telemetry refers to data emitted from a system and its behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13

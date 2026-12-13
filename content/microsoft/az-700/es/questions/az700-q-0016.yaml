@@ -1,0 +1,27 @@
+id: az700-q-0016
+exam: az-700
+lang: es
+scenario: Defender for Cloud identifica una ruta modelada desde un punto de conexión de administración ampliamente
+  expuesto hasta una carga de trabajo confidencial. El equipo de seguridad necesita explicar el significado del
+  hallazgo.
+question: ¿Cómo debería interpretar y utilizar el equipo este resultado?
+options:
+- id: a
+  text: Como prueba de que un atacante utilizó la ruta, lo que exige declarar un incidente sin validar la telemetría.
+- id: b
+  text: Como un informe de mitigación de DDoS en tiempo real que confirma qué IP pública está bajo ataque.
+- id: c
+  text: Como una relación de riesgo modelada que se debe validar y corregir abordando las condiciones que crean
+    la ruta.
+- id: d
+  text: Como una captura de paquetes que muestra los comandos exactos ejecutados contra la carga de trabajo.
+explanation:
+  correct: El análisis de rutas de ataque modela relaciones y condiciones que pueden exponer un recurso de alto
+    valor. Los equipos deben validar los recursos y corregir las condiciones que contribuyen al riesgo. La ruta
+    por sí sola no demuestra que haya habido una vulneración.
+  wrong:
+    a: Una ruta modelada indica un riesgo potencial, no demuestra que un atacante la haya recorrido. Correlacione
+      con la telemetría de incidentes antes de declarar una vulneración.
+    b: La telemetría de DDoS informa sobre la actividad de mitigación. Es independiente del análisis de rutas de
+      ataque de Defender.
+    d: El análisis de rutas de ataque no es una captura de paquetes y no proporciona los comandos ejecutados.

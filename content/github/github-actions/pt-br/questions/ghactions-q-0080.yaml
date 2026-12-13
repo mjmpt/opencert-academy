@@ -1,0 +1,21 @@
+id: ghactions-q-0080
+exam: github-actions
+lang: pt-br
+scenario: Um repositório público aceita solicitações de pull de forks. Seu executor autohospedado acessa um banco
+  de dados de produção e mantém arquivos entre os jobs.
+question: Qual é a alteração imediata de projeto mais segura?
+options:
+- id: a
+  text: Adicionar um rótulo de produção e continuar executando solicitações de pull nele
+- id: b
+  text: Parar de direcionar código não confiável a esse executor e isolar a capacidade de implantação
+- id: c
+  text: Aumentar a concorrência do executor
+- id: d
+  text: Armazenar a senha do banco de dados no ambiente do serviço do executor
+explanation:
+  correct: Correto. Separe a validação de código não confiável das máquinas e credenciais privilegiadas.
+  wrong:
+    a: Os rótulos direcionam os jobs, mas não tornam confiável o código de um fork.
+    c: A concorrência altera o agendamento, não o acesso ao banco de dados.
+    d: Uma variável de ambiente persistente aumenta a exposição das credenciais.

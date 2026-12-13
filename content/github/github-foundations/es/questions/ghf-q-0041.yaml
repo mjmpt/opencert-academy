@@ -1,0 +1,26 @@
+id: ghf-q-0041
+exam: github-foundations
+lang: es
+scenario: Un repositorio recibe informes de errores sin números de versión ni pasos para reproducirlos. Las personas
+  responsables del mantenimiento quieren que quienes informen de errores por primera vez vean indicaciones uniformes
+  antes de enviar una incidencia, incluido un recordatorio para quitar las credenciales de los registros.
+question: ¿Qué función del repositorio estandariza mejor este proceso de recepción?
+options:
+- id: a
+  text: Una búsqueda guardada que edita automáticamente las descripciones de las incidencias nuevas.
+- id: b
+  text: Una plantilla de incidencia con indicaciones específicas y un recordatorio de seguridad.
+- id: c
+  text: Una regla de asignación que concede permisos de escritura a quienes informan de errores.
+- id: d
+  text: Una revisión de solicitud de incorporación de cambios que se ejecuta antes de que se cree una incidencia.
+explanation:
+  correct: Las plantillas de incidencias personalizan las indicaciones que ven las personas colaboradoras al abrir
+    incidencias nuevas, lo que permite al repositorio solicitar detalles útiles para el informe.
+  wrong:
+    a: Una búsqueda ayuda a las personas usuarias a encontrar registros y no rellena las descripciones de las incidencias
+      nuevas.
+    c: Las asignaciones indican quién es responsable. No conceden permisos del repositorio a quienes informan de
+      errores.
+    d: Las revisiones de solicitudes de incorporación de cambios evalúan los cambios de código propuestos y no se
+      ejecutan antes del envío de una incidencia.

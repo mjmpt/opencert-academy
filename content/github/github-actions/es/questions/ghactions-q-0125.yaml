@@ -1,0 +1,26 @@
+id: ghactions-q-0125
+exam: github-actions
+lang: es
+scenario: Una ejecución de calificación de lanzamiento debe informar los fallos de cada combinación de sistema operativo
+  y entorno de ejecución, incluso si falla un trabajo inicial de la matriz. El equipo acepta un mayor uso de los
+  ejecutores para completar este diagnóstico.
+question: ¿Qué comportamiento de la matriz debe configurar el equipo para esta ejecución?
+options:
+- id: a
+  text: Deshabilite fail-fast para que los demás trabajos de la matriz puedan finalizar e informar sus resultados.
+- id: b
+  text: Establezca max-parallel en 1 para que se omitan las combinaciones posteriores después de un fallo.
+- id: c
+  text: Mantenga fail-fast habilitado para que el primer fallo cancele los demás trabajos de la matriz.
+- id: d
+  text: Establezca un grupo de simultaneidad que cancele todos los trabajos después del primer fallo.
+explanation:
+  correct: Deshabilitar fail-fast permite que los demás trabajos de la matriz continúen después de un fallo, lo
+    que produce un informe de compatibilidad más completo a cambio de más ejecución.
+  wrong:
+    b: Un límite de simultaneidad de uno serializa el trabajo; no garantiza que los trabajos posteriores finalicen
+      después de un fallo ni controla el comportamiento de fail-fast.
+    c: Con fail-fast habilitado, GitHub cancela los trabajos de la matriz en cola y en curso después de un fallo,
+      lo que oculta resultados que el equipo de lanzamiento solicitó.
+    d: Los grupos de simultaneidad administran ejecuciones de flujos de trabajo superpuestas. No son la política
+      de fallos de la matriz, y esta cancelación eliminaría los diagnósticos deseados.

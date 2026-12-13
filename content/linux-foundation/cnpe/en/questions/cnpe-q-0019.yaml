@@ -1,0 +1,44 @@
+id: cnpe-q-0019
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team wants application owners to request one of two approved cache tiers through Git. They
+  need the Kubernetes API server to reject unsupported tier names before a controller processes the request.
+question: Which CRD design directly provides that validation at API admission?
+options:
+- id: a
+  text: Store the tier in an annotation and rely on RBAC to validate its value.
+- id: b
+  text: Add both tier names to a README and let the controller compare them later.
+- id: c
+  text: Define the tier as a string with an enum containing the two approved values.
+- id: d
+  text: Create a namespaced Service for each tier and infer the request from its name.
+answer:
+- c
+explanation:
+  correct: An OpenAPI schema enum constrains the accepted field values, so the API server validates requests against
+    the CRD schema.
+  wrong:
+    a: RBAC controls who may perform an operation. It does not validate annotation content.
+    b: Documentation helps users but does not make the API server reject unsupported values.
+    d: A Service represents network access to endpoints, not a typed platform request with schema validation.
+sources:
+- url: https://kubernetes.io/docs/tasks/extend-kubernetes/custom-resources/custom-resource-definitions/
+  title: Extend the Kubernetes API with CustomResourceDefinitions
+  checked: '2026-12-13'
+  expect:
+  - With apiextensions.k8s.io/v1 the definition of a structural schema is mandatory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

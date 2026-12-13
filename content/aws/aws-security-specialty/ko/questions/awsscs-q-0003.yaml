@@ -1,0 +1,20 @@
+id: awsscs-q-0003
+exam: aws-security-specialty
+lang: ko
+scenario: 팀에서 승인한 심각도 임계값에 일치하는 경우에만 GuardDuty 조사 결과로 티켓을 열어야 합니다. 탐지기에서 조사 결과가 생성되지만 티켓은 만들어지지 않습니다.
+question: 일치하는 이벤트가 티켓 발행 대상으로 라우팅되는지 확인하기 위해 엔지니어가 가장 먼저 점검해야 할 구성 요소는 무엇입니까?
+options:
+- id: a
+  text: EventBridge 규칙 패턴과 구성된 대상의 권한
+- id: b
+  text: 모든 조사 결과에 적용되는 GuardDuty 집계 간격
+- id: c
+  text: 멤버 계정에서 CloudTrail Event history의 보존 기간
+- id: d
+  text: 멤버 계정의 CloudWatch 복합 경보 상태
+explanation:
+  correct: EventBridge는 각 수신 이벤트를 규칙과 비교하고 일치하는 이벤트를 구성된 대상으로 전송합니다. 패턴과 대상 권한이 이 라우팅을 결정합니다.
+  wrong:
+    b: GuardDuty는 이후 발생을 집계하지만 라우팅 단계는 여전히 EventBridge 규칙과 대상에 따라 달라집니다.
+    c: CloudTrail Event history는 API 활동을 조사하는 데 도움이 될 수 있지만, GuardDuty 이벤트가 EventBridge 규칙과 일치하는지는 결정하지 않습니다.
+    d: 복합 경보는 CloudWatch 경보 상태를 결합하며 GuardDuty의 EventBridge 티켓 경로와는 관련이 없습니다.

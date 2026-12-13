@@ -1,0 +1,20 @@
+id: kcn-q-0014
+exam: kcna
+lang: ja
+scenario: バッチ Pod は割引対象の Node に設定された taint を許容していますが、汎用 Node にスケジュールされました。
+question: 割引対象のプールを必須にするには、運用担当者は何を追加すべきですか？
+options:
+- id: a
+  text: プール名を指定する readiness probe
+- id: b
+  text: プールのラベルを指定する node selector または required affinity
+- id: c
+  text: 優先度を高くした 2 つ目の toleration
+- id: d
+  text: バッチ ワークロード用の PodDisruptionBudget
+explanation:
+  correct: selector または required affinity を使うと、指定したラベルを持つ Node が対象になります。
+  wrong:
+    a: readiness はトラフィックを受け付けるかどうかを制御するもので、Node の配置先は制御しません。
+    c: toleration に Node を選択するための優先度はありません。
+    d: PodDisruptionBudget は自発的な中断を制御するもので、配置先は制御しません。

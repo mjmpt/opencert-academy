@@ -1,0 +1,26 @@
+id: itil-q-0009
+exam: itil5f
+lang: es
+scenario: Un proveedor de instalaciones permite a un cliente acceder a sistemas de
+  reservas, entrega pases impresos en recepción y organiza sesiones de formación para
+  el personal del centro. Un revisor debe clasificar cada elemento.
+question: ¿Qué clasificación es correcta?
+options:
+- id: a
+  text: Por definición, la formación queda fuera de cualquier oferta de servicio
+- id: b
+  text: Los pases impresos son el servicio en sí
+- id: c
+  text: Los tres elementos son herramientas internas sin significado de servicio
+- id: d
+  text: El acceso a recursos, la transferencia de bienes y las acciones de servicio
+    son los tres tipos de interacción que puede combinar una oferta de servicio
+explanation:
+  correct: Las interacciones de servicio combinan acciones de servicio, transferencia
+    de bienes y acceso a recursos. El escenario contiene un ejemplo de cada tipo.
+  wrong:
+    a: La formación es una acción de servicio cuando forma parte de lo que el proveedor
+      hace para el consumidor.
+    b: Un pase es un bien transferido durante la interacción. El servicio es el valor
+      que se facilita, no la tarjeta.
+    c: Cada elemento participa en la relación de servicio. Ninguno carece de significado.

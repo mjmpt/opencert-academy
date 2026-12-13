@@ -1,0 +1,44 @@
+id: vault-q-0044
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations team issues a periodic token to a monitoring service and documents its renewal interval.
+question: What must the service still do?
+options:
+- id: a
+  text: The token remains valid forever even if the client stops renewing.
+- id: b
+  text: The client must renew successfully, and an explicit maximum TTL may still constrain it.
+- id: c
+  text: The period is the same as a lease ID.
+- id: d
+  text: The token can never be revoked by an operator.
+answer:
+- b
+explanation:
+  correct: The client must successfully renew the periodic token on schedule; an explicit maximum TTL can still
+    limit its lifetime.
+  wrong:
+    a: A periodic token depends on renewal and is not valid forever if its client stops renewing.
+    c: A renewal period is a time interval, while a lease ID identifies a particular leased secret.
+    d: An operator can revoke a token; periodic renewal does not make it irrevocable.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/lookup
+  title: token lookup command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token lookup
+  - accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: vault-q-0059
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team must revoke all dynamic credentials beneath one database role path and has confirmed the scope.
+question: Which flag makes Vault treat the supplied ID as a prefix?
+options:
+- id: a
+  text: -force
+- id: b
+  text: -sync
+- id: c
+  text: -prefix
+- id: d
+  text: -increment
+answer:
+- c
+explanation:
+  correct: The prefix flag treats the supplied ID as a prefix and can revoke multiple matching leases.
+  wrong:
+    a: Force is a recovery control for failed engine revocation and requires prefix mode; it does not define the
+      matching scope.
+    b: Sync controls whether the command waits for revocation work, not which leases match.
+    d: Increment is a renewal duration request and has no role in selecting leases for revocation.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - When a lease is revoked
+  - automatically revokes
+  - sys/leases endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

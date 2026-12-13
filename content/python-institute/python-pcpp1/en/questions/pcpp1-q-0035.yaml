@@ -1,0 +1,44 @@
+id: pcpp1-q-0035
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.12
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An inventory auditor is reviewing a subclass and must report only attributes declared in that subclass
+  body. A required attribute is available through a base class, but the subclass did not define it.
+question: Which inspection distinguishes the subclass's own namespace from inherited attributes?
+options:
+- id: a
+  text: Call getattr on the subclass, because normal lookup excludes base classes.
+- id: b
+  text: Call hasattr on the subclass, because it reports only local definitions.
+- id: c
+  text: Inspect Subclass.__dict__ for the attribute name.
+- id: d
+  text: Call type on the subclass, because it returns its declared attributes.
+answer:
+- c
+explanation:
+  correct: The class mapping proxy exposes names in that class's own namespace, so it can distinguish a local definition
+    from an inherited one.
+  wrong:
+    a: getattr uses normal attribute lookup, which can find an inherited value.
+    b: hasattr also uses normal lookup and returns true for inherited attributes.
+    d: type(Subclass) identifies the class's metaclass rather than listing names declared by the class.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html
+  title: Python data model, class attribute lookup
+  checked: '2026-12-13'
+  expect:
+  - class attribute references are translated to lookups in this dictionary
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0069
+objective_ids:
+- ghf-5.2
+difficulty_target: hard
+scenario: A project uses Status only for internal planning. The team does not want dragging an item between project
+  columns to update the linked issue status.
+question: What should the administrator do?
+options:
+- id: a
+  text: Enable issue status sync and disable all built-in workflows
+- id: b
+  text: Create a milestone for each project status
+- id: c
+  text: Keep issue status synchronization off
+- id: d
+  text: Replace Status with a repository label and enable sync
+answer:
+- c
+explanation:
+  correct: Keeping synchronization off preserves project Status as a planning field without syncing it to issue
+    status.
+  wrong:
+    a: Enabling synchronization creates the coupling the team wants to avoid, and built-in workflows are a separate
+      configuration.
+    b: Milestones group work toward repository goals and do not control project-to-issue status synchronization.
+    d: A label does not provide the requested independent project Status behavior, and enabling sync would conflict
+      with it.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/automating-your-project/using-the-built-in-automations
+  title: Using the built-in automations
+  checked: '2026-12-13'
+  expect:
+  - Issue status sync is off by default
+  - turn the sync off

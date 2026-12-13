@@ -1,0 +1,47 @@
+id: dbde-q-0025
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A partner sends valid JSON records whose optional fields change frequently.
+  Analysts need to retain new fields before the modeling team decides whether to add
+  them to curated tables. The runtime supports VARIANT.
+question: Which bronze representation is most appropriate?
+options:
+- id: a
+  text: A VARIANT payload column with source metadata in a Delta table.
+- id: b
+  text: A fixed STRUCT schema that rejects every unrecognized optional field.
+- id: c
+  text: A single binary column containing a PDF conversion of each JSON record.
+- id: d
+  text: A table containing only the fields currently used by one dashboard.
+answer:
+- a
+explanation:
+  correct: VARIANT is suited to semi-structured JSON whose schema changes or remains
+    partly unknown. A bronze Delta table can preserve the payload while later transformations
+    publish selected typed fields.
+  wrong:
+    b: A fixed struct is useful for a known, validated schema, but it does not meet
+      the need to accept evolving optional fields without immediate modeling.
+    c: JSON records are structured text, not opaque PDF files.
+    d: Discarding fields removes the source evidence the scenario needs to retain.
+sources:
+- url: https://docs.databricks.com/aws/en/semi-structured
+  title: Model semi-structured data (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - semi-structured data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

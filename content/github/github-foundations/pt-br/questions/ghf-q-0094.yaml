@@ -1,0 +1,22 @@
+id: ghf-q-0094
+exam: github-foundations
+lang: pt-br
+scenario: Uma pessoa desenvolvedora quer encontrar repositórios relacionados a um framework de programação específico.
+question: Qual recurso do GitHub foi desenvolvido para refinar a descoberta com base em um assunto conhecido?
+options:
+- id: a
+  text: Pesquisa do GitHub
+- id: b
+  text: Lista de seguidores do perfil pessoal
+- id: c
+  text: Regras de proteção de branches do repositório
+- id: d
+  text: Painel do GitHub Sponsors
+explanation:
+  correct: A pesquisa do GitHub pode encontrar repositórios por tópico e por outros critérios de consulta, ajudando
+    a refinar a busca por um framework.
+  wrong:
+    b: Uma lista de seguidores mostra pessoas que seguem um perfil, não repositórios sobre um assunto específico.
+    c: A proteção de branches controla as alterações no repositório e não refina a descoberta de projetos.
+    d: O painel do Sponsors serve para atividades de patrocínio, não para encontrar repositórios relacionados a
+      frameworks.

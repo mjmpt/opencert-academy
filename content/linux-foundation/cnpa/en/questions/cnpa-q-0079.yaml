@@ -1,0 +1,44 @@
+id: cnpa-q-0079
+exam: cnpa
+objective_ids:
+- cnpa-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform review compares an admission webhook, a finite migration Job, and a database Operator that
+  manages backups and upgrades over the service lifecycle.
+question: Which description best identifies the Operator's role in this design?
+options:
+- id: a
+  text: It validates each API request once and then exits
+- id: b
+  text: It assigns database Pods to nodes using scheduler scoring plugins
+- id: c
+  text: It repeatedly observes custom resources and coordinates service-specific actions
+- id: d
+  text: It routes client packets to database Pods without watching Kubernetes objects
+answer:
+- c
+explanation:
+  correct: An Operator links a controller to custom resources and automates application-specific lifecycle behavior
+    through a control loop.
+  wrong:
+    a: One-time request validation is an admission function, not ongoing Operator reconciliation.
+    b: Pod placement is scheduler behavior and does not express database backup or upgrade logic.
+    d: Packet routing is a networking function and does not describe an Operator control loop.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  title: Operator pattern
+  checked: '2026-12-13'
+  expect:
+  - Operators follow Kubernetes principles, notably the control loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

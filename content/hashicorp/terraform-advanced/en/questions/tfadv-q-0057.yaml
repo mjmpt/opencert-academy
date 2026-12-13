@@ -1,0 +1,45 @@
+id: tfadv-q-0057
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A module maintainer renames an internal resource label in a release. Existing callers may still have the
+  prior resource address in state when they upgrade.
+question: What should the maintainer include to support a non-destructive address transition?
+options:
+- id: a
+  text: A `moved` declaration from the old resource address to the new one
+- id: b
+  text: A default value for every child module variable
+- id: c
+  text: A `terraform init -upgrade` command in the module README
+- id: d
+  text: A broader provider version constraint in every consumer root
+answer:
+- a
+explanation:
+  correct: A `moved` declaration records the old and new addresses so Terraform can transfer the state association
+    during planning.
+  wrong:
+    b: Variable defaults affect module inputs, not the relationship between state addresses.
+    c: Initialization installs dependencies but does not define how Terraform should map an old resource address
+      to a new one.
+    d: Provider constraints select provider plugin versions and do not migrate resource addresses.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+  title: Refactor modules
+  checked: '2026-12-13'
+  expect:
+  - removing a moved block is a breaking change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

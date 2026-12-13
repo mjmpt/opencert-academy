@@ -1,0 +1,25 @@
+id: lfcs-q-0034
+exam: lfcs
+lang: de
+scenario: Ein Administrator verbindet sich über einen SSH-Agenten mit mehreren Hosts, der viele Schlüssel enthält. Ein Bastion-Host
+  soll das Konto `ops`, Port 2222 und ausschließlich den angegebenen Workstation-Schlüssel verwenden.
+question: Welche Clientkonfiguration ordnet diese Verbindungseinstellungen am besten dem Alias des Bastion-Hosts zu?
+options:
+- id: a
+  text: Port 2222 global in der sshd_config des Servers festlegen.
+- id: b
+  text: Einen Host-Block mit HostName, User, Port, IdentityFile und IdentitiesOnly yes hinzufügen.
+- id: c
+  text: Den privaten Workstation-Schlüssel in die Datei authorized_keys des Servers einfügen.
+- id: d
+  text: AllowGroups ops zur Datei ssh_config der Workstation hinzufügen.
+explanation:
+  correct: Ein passender Client-`Host`-Block beschränkt Ziel, Konto, Port und Identitätsauswahl auf diesen Alias. `IdentitiesOnly
+    yes` verhindert, dass nicht zugehörige Agentenschlüssel angeboten werden.
+  wrong:
+    a: Die Daemon-Konfiguration legt die Serverrichtlinien fest und wirkt sich auf den Listener aus. Sie definiert kein Clientprofil
+      für ein bestimmtes Ziel.
+    c: Auf dem Server muss der öffentliche Schlüssel des Benutzers freigeschaltet werden. Das Kopieren eines privaten Schlüssels
+      auf den Server legt das Zugangsmittel offen und gehört nicht zur Clientkonfiguration.
+    d: '`AllowGroups` ist eine serverseitige Autorisierungsdirektive. Die SSH-Clientkonfiguration kann keine Anmelderechte
+      auf dem Server gewähren.'

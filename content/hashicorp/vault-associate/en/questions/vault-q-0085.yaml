@@ -1,0 +1,44 @@
+id: vault-q-0085
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6a
+lang: en
+difficulty_target: easy
+type: single
+scenario: A client posts the literal string `claim-8472` as the `plaintext` field to Transit encrypt. The API rejects
+  the request before encryption.
+question: What input change should the client make?
+options:
+- id: a
+  text: Hash the string and submit the digest as the key name.
+- id: b
+  text: Write the string to `transit/data/` before encrypting it.
+- id: c
+  text: Base64-encode the plaintext bytes before sending the request.
+- id: d
+  text: Call key rotation to normalize the plaintext.
+answer:
+- c
+explanation:
+  correct: Transit API plaintext input is base64-encoded for transport; encoding is not the encryption operation
+    itself.
+  wrong:
+    a: Hashing changes the data and a digest is not a Transit key name for this request.
+    b: Transit does not require the caller to store plaintext under a `data/` path.
+    d: Key rotation changes key version state and does not correct request encoding.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - All plaintext data must be base64-encoded .
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

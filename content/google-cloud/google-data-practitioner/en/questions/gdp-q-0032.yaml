@@ -1,0 +1,43 @@
+id: gdp-q-0032
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support center needs short plain-language summaries of free-form ticket descriptions stored in BigQuery.
+question: Which approach is the best fit for a prototype?
+options:
+- id: a
+  text: Create a dashboard because dashboards generate narrative text.
+- id: b
+  text: Train logistic regression using the raw text as the only target.
+- id: c
+  text: Use ML.PREDICT with a clustering model to write summaries.
+- id: d
+  text: Use a supported BigQuery ML remote generative model and a text-generation function, then review outputs.
+answer:
+- d
+explanation:
+  correct: BigQuery ML supports remote models and text-generation functions for generative tasks. Logistic regression
+    predicts labels, clustering groups examples, and dashboards visualize data rather than generate grounded summaries.
+  wrong:
+    a: A dashboard presents data but does not generate ticket summaries.
+    b: Logistic regression predicts a label and does not write a natural-language summary.
+    c: Clustering groups similar records; it does not generate a grounded summary.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/generate-text
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - AI.GENERATE_TEXT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

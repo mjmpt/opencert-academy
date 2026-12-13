@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.2
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0077
+difficulty_target: hard
+scenario: A stock update reads a key, computes a new value in Python, and writes it only if the key remained unchanged.
+question: Which redis-py sequence matches this requirement?
+options:
+- id: a
+  text: Create pipeline(transaction=False), GET, calculate, then SET.
+- id: b
+  text: WATCH the key, read and calculate, call MULTI, queue the write, then EXEC and retry on WatchError.
+- id: c
+  text: Call MULTI, read the key from the queue, calculate in Python, then WATCH.
+- id: d
+  text: Queue WATCH and SET inside MULTI, then execute once without checking results.
+answer:
+- b
+explanation:
+  correct: WATCH must precede the read used for the decision. The write is queued after MULTI, and a conflict requires
+    restarting with current data.
+  wrong:
+    a: A non-transactional pipeline does not detect a concurrent change between the read and write.
+    c: A queued GET does not return a value for Python to inspect before EXEC, and WATCH must come before the guarded
+      read.
+    d: The client must inspect for conflict and rebuild the decision; queue order here does not implement that flow.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Watch keys for changes
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized

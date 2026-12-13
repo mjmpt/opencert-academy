@@ -1,0 +1,29 @@
+id: lfcs-q-0051
+exam: lfcs
+lang: de
+scenario: Ein Speichertechniker hat ein LV erfolgreich erweitert, aber `df -hT /srv/archive` meldet weiterhin die
+  alte Dateisystemgröße. Das Volume ist als XFS eingebunden, und der Änderungsplan sieht eine Online-Erweiterung
+  vor.
+question: Was ist der nächste geeignete Schritt, damit das eingebundene Dateisystem die zusätzliche LV-Kapazität
+  nutzen kann?
+options:
+- id: a
+  text: Führen Sie pvcreate auf dem LV aus, damit XFS die neuen physischen Extents erkennt.
+- id: b
+  text: Führen Sie den unterstützten Vergrößerungsvorgang des Dateisystems für XFS aus und geben Sie dabei den Einbindungspfad
+    an.
+- id: c
+  text: Hängen Sie das Volume aus und führen Sie mkfs.xfs aus, um das Dateisystem mit seiner neuen Größe neu zu
+    erstellen.
+- id: d
+  text: Fügen Sie den LV-Pfad mit vgextend zur PV-Liste der Volume-Gruppe hinzu.
+explanation:
+  correct: Durch die Vergrößerung des LV wird die Blockgeräteebene erweitert. Anschließend muss XFS mit dem unterstützten
+    Verfahren vergrößert werden, das auf das eingebundene Dateisystem angewendet werden kann.
+  wrong:
+    a: pvcreate initialisiert ein physisches Volume, kein Dateisystem. Die Anwendung auf das LV würde Datenstrukturen
+      überschreiben, statt XFS zu vergrößern.
+    c: mkfs.xfs erstellt ein neues Dateisystem und würde die vorhandenen Inhalte zerstören. Eine Neuformatierung
+      ist nicht das Verfahren zur Vergrößerung.
+    d: vgextend fügt einer Volume-Gruppe physische Volumes hinzu. Das LV wurde bereits erweitert, und XFS benötigt
+      weiterhin einen eigenen Vergrößerungsschritt.

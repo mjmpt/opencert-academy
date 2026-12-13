@@ -1,0 +1,23 @@
+id: itil-q-0053
+exam: itil5f
+lang: es
+scenario: Una plantilla de registro de change solicita el término que designa el registro de la causa subyacente con una solución provisional, distinto de cada fallo que afecta a los usuarios.
+question: 'Escriba ese término: ____'
+options:
+- id: a
+  text: Incident
+- id: b
+  text: Known error
+- id: c
+  text: Release
+- id: d
+  text: Event
+accept:
+- Known error
+fold_case: true
+explanation:
+  correct: Un known error registra la causa raíz de los problems y la solución provisional pendiente de una resolución permanente.
+  wrong:
+    a: Un incident es una interrupción no planificada o una reducción de la calidad.
+    c: Un release es una versión que se pone a disposición para su uso.
+    d: Un event es un cambio de estado significativo detectado mediante monitorización o herramientas.

@@ -1,0 +1,28 @@
+id: az700-q-0048
+exam: az-700
+lang: de
+scenario: Ein lokaler Buildhost ist über ExpressRoute mit Azure verbunden. Sein Speicherhostname wird weiterhin
+  öffentlich aufgelöst, während eine VM im VNet des Endpunkts eine private Adresse erhält.
+question: Was sollte das DNS-Team für hybride Clients konfigurieren?
+options:
+- id: a
+  text: Einen zweiten privaten Endpunkt im lokalen Netzwerk
+- id: b
+  text: Einen bedingten Weiterleiter für das Private Link-DNS-Suffix des Diensts zu einem Azure-Resolver, der die
+    verknüpfte private Zone abfragen kann
+- id: c
+  text: Einen öffentlichen DNS-A-Eintrag, der den Speichernamen der privaten IP-Adresse des Endpunkts zuordnet
+- id: d
+  text: Einen bedingten Weiterleiter für die öffentliche Dienst-DNS-Zone `blob.core.windows.net` zu einem Azure
+    Private Resolver-Inbound-Endpunkt, der die verknüpfte private DNS-Zone auflösen kann
+explanation:
+  correct: Für Azure Storage-Blob-Endpunkte empfiehlt Microsoft die bedingte Weiterleitung der öffentlichen Dienst-DNS-Zone
+    `blob.core.windows.net` an Azure Private Resolver. Der Resolver kann Azure DNS und die verknüpfte private DNS-Zone
+    abfragen, sodass hybride Clients den Speichernamen zur privaten Endpunktadresse auflösen. ExpressRoute stellt
+    den Netzwerktransport bereit.
+  wrong:
+    a: Private Endpunkte werden in Azure-VNets bereitgestellt, nicht direkt in einem lokalen Netzwerk.
+    b: Eine Route ändert die DNS-Auflösung nicht. Außerdem kann der öffentliche Endpunkt durch eine Richtlinie blockiert
+      sein.
+    c: Das Veröffentlichen einer IP-Adresse eines privaten Endpunkts im öffentlichen DNS legt private Adressierung
+      offen und entspricht nicht dem unterstützten Design mit privaten Zonen.

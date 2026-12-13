@@ -4,7 +4,7 @@ import "testing"
 
 // The real data/paths.yaml loads, validates and links our courses.
 func TestPathsData(t *testing.T) {
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}

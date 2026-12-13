@@ -1,0 +1,16 @@
+id: pmp-q-0177
+exam: pmp
+lang: pl
+scenario: "Obowiązek związany ze zrównoważonym rozwojem wymaga kwartalnego raportowania emisji przez dostawców. Dwóch dostawców nie potrafi przedstawić danych w wymaganym formacie."
+question: "Która sekwencja działań zapewnia zgodność?"
+options:
+- { id: a, text: "Nieformalnie odstąpić od obowiązku" }
+- { id: b, text: "Przedstawić szacunki jako zmierzone dane" }
+- { id: c, text: "Usunąć dostawców bez analizy sytuacji" }
+- { id: d, text: "Ustalić sposób zaspokojenia potrzeby: wesprzeć dostawców za pomocą szablonów i harmonogramów, w razie braku możliwości eskalować sprawę oraz mierzyć postępy" }
+explanation:
+  correct: "Ustalenie podejścia do zapewnienia zgodności obejmuje metody wsparcia i eskalację w przypadku braku odpowiednich możliwości, a także pomiar postępów."
+  wrong:
+    a: "Nieformalne odstąpienie nie znosi obowiązków."
+    b: "Zmyślone dane są gorsze niż jawnie wskazana luka."
+    c: "Usunięcie dostawców bez analizy może zakłócić dostawy, choć problem z formatem da się naprawić."

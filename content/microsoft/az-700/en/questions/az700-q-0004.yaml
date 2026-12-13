@@ -1,0 +1,30 @@
+id: az700-q-0004
+exam: az-700
+exam_version: "Skills measured as of July 27, 2026"
+objective_ids: [az700-core-1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform service must be deployed into a subnet. The service documentation requires subnet delegation, and the networking team is planning capacity for future scale-out."
+question: "Which two actions should the team take? Select two."
+options:
+  - { id: a, text: "Confirm the service's delegation namespace and subnet constraints" }
+  - { id: b, text: "Assume delegation is equivalent to a service endpoint" }
+  - { id: c, text: "Reserve enough nonoverlapping subnet capacity for expected service growth" }
+  - { id: d, text: "Place unrelated network appliances in the subnet without checking service rules" }
+answer: [a, c]
+explanation:
+  correct: "Delegation and sizing requirements are service-specific, and subnet capacity should account for expected growth."
+  wrong:
+    b: "Delegation and service endpoints are different networking mechanisms with different purposes."
+    d: "Delegated subnets can have service-specific placement limits; sharing must be confirmed from the service documentation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/subnet-delegation-overview
+    title: "Subnet delegation overview (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["enables you to designate a specific subnet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

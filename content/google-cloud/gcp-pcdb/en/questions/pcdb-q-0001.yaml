@@ -1,0 +1,43 @@
+id: pcdb-q-0001
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A transit app has many evenly sized event records. Clients retrieve one entity by a known key, and the
+  team expects high request volume.
+question: Which workload characteristic should drive the initial technology fit assessment?
+options:
+- id: a
+  text: The need for relational joins across mutable records.
+- id: b
+  text: The single-key access pattern and expected throughput.
+- id: c
+  text: The monthly count of database administrators.
+- id: d
+  text: The number of application source repositories.
+answer:
+- b
+explanation:
+  correct: Access by known key and throughput are central workload properties for evaluating a key-value style service.
+  wrong:
+    a: The scenario describes direct key retrieval and does not establish a relational join requirement.
+    c: Staffing may affect operations, but does not characterize the query pattern.
+    d: Repository count does not determine database access behavior.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/overview
+  title: Bigtable overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - large amounts of single-keyed data with low latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

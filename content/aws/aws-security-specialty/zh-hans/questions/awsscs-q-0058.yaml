@@ -1,0 +1,20 @@
+id: awsscs-q-0058
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某平台团队附加了一条 IAM 策略，允许某个角色使用客户管理密钥解密，但该角色收到 AccessDenied。密钥策略只列出了安全管理员，且未启用 IAM 委派。
+question: 应进行什么更改来补上缺失的授权路径？
+options:
+- id: a
+  text: 添加存储桶默认加密规则，向该角色授予密钥访问权限。
+- id: b
+  text: 更新密钥策略以启用账户 IAM 委派或明确授权该角色，然后保留所需的身份权限。
+- id: c
+  text: 将该角色添加到 IAM 组，因为组是有效的密钥策略主体。
+- id: d
+  text: 轮换密钥材料，以便重新评估 IAM 策略。
+explanation:
+  correct: 只有在密钥策略启用委派时，IAM 允许策略才能授权使用密钥；或者密钥策略可以直接授予该角色访问权限。两个策略层都必须允许此调用。
+  wrong:
+    a: 存储桶加密设置用于选择对象的加密方式，不会向调用者授予 KMS 授权。
+    c: IAM 组不是 KMS 密钥策略中的有效主体。启用委派后，可以向组授予 IAM 策略。
+    d: 轮换会更改密钥材料，而不会改变导致 AccessDenied 的策略评估路径。

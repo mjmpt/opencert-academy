@@ -1,0 +1,45 @@
+id: ghactions-q-0035
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public repository README should show whether the release workflow is passing on the protected `main`
+  branch, even when feature branches run the same workflow.
+question: How should the team configure its status badge URL?
+options:
+- id: a
+  text: Use a deployment environment URL because badges report environment approval state.
+- id: b
+  text: Use the workflow badge URL without filters because badges always show main.
+- id: c
+  text: Use the latest run URL with a `status=success` query parameter to force a green badge.
+- id: d
+  text: Use the workflow badge URL with the branch query parameter set to main.
+answer:
+- d
+explanation:
+  correct: The branch parameter selects main for the badge. Without a filter, the badge uses the default branch,
+    which may not be main.
+  wrong:
+    a: A workflow badge reports workflow status. It is not an environment approval indicator or deployment URL.
+    b: The default branch controls the unfiltered badge. The team should verify that it is main rather than assume
+      it.
+    c: A status query parameter cannot force success. The badge reports workflow status based on its runs.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/add-a-status-badge
+  title: Adding a workflow status badge (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - branch and event query parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

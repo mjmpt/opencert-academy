@@ -1,0 +1,46 @@
+id: cks-q-0074
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production worker writes generated files to /var/lib/worker. The files are required after a Pod replacement,
+  and the image binaries in /usr/local/bin must remain unchanged at runtime.
+question: Which storage design best meets both requirements?
+options:
+- id: a
+  text: Keep the root writable and rely on a non-root UID to protect the binaries.
+- id: b
+  text: Mount an emptyDir over /var so every worker path is writable.
+- id: c
+  text: Use a read-only root and mount an appropriately controlled persistent volume at /var/lib/worker.
+- id: d
+  text: Store the generated files in the container writable layer and increase replicas.
+answer:
+- c
+explanation:
+  correct: A read-only root protects image paths, while a persistent volume provides a separately managed location
+    for data that must outlast the Pod.
+  wrong:
+    a: Non-root execution does not make the root filesystem immutable or guarantee that owned binaries cannot be
+      changed.
+    b: An emptyDir is ephemeral and mounting it over all of /var is broader than necessary.
+    d: The container writable layer is not the appropriate durable store, and adding replicas does not preserve
+      its contents.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Mounts the container's root filesystem as read-only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

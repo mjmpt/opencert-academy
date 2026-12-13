@@ -1,0 +1,20 @@
+id: gdp-q-0036
+exam: google-data-practitioner
+lang: ja
+scenario: 小売業者はBigQueryで売上テーブルと在庫テーブルをクリーンアップしました。アナリストは、出力テーブル間の依存関係が文書化された、再現可能なSQLの結合と集計を必要としています。
+question: これらのSQL変換ワークフローの管理に最適なプロダクトはどれですか？
+options:
+- id: a
+  text: Cloud Scheduler。スケジュールによってSQL変換とその依存関係を定義するためです。
+- id: b
+  text: Pub/Sub。メッセージトピックがデータウェアハウスの集計を計算するためです。
+- id: c
+  text: Cloud Storage。オブジェクトストレージがリレーショナルレコードを自動的に結合するためです。
+- id: d
+  text: Dataform。BigQueryでSQLベースの変換ワークフローを管理するためです。
+explanation:
+  correct: Dataformは、SQLアクションや依存関係を含むBigQueryのデータ変換ワークフローを管理するために設計されています。
+  wrong:
+    a: スケジュールで処理を開始できますが、それ自体がSQLモデルとその依存関係を定義するわけではありません。
+    b: Pub/Subはメッセージを転送するもので、データウェアハウスの集計を計算しません。
+    c: Cloud Storageはオブジェクトを保存します。求められているSQLワークフロー管理機能は提供しません。

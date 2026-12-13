@@ -1,0 +1,16 @@
+id: pmp-q-0082
+exam: pmp
+lang: pl
+scenario: 'Kierownik projektu raz tworzy zintegrowany plan, dopracowuje go, a potem nie sprawdza ponownie dopasowania podejścia, mimo że komponent zwinny okazuje się wymagać predykcyjnych cykli wydań ze względu na zgodność z przepisami.'
+question: 'Który mechanizm przestał działać z upływem czasu?'
+options:
+  - { id: a, text: 'Assess needs at initiation' }
+  - { id: b, text: 'Estimate effort once' }
+  - { id: c, text: 'Maintain the integrated plan, including approach recommendations, as evidence changes' }
+  - { id: d, text: 'Create an integrated project management plan' }
+explanation:
+  correct: 'Utrzymywanie planu obejmuje ponowne rozpatrywanie zaleceń dotyczących podejścia, gdy zmieniają się dostępne informacje. Niezmieniany plan z czasem traci aktualność.'
+  wrong:
+    a: 'Ocena na etapie inicjowania była prawdopodobnie wtedy prawidłowa.'
+    b: 'Aktualizowanie szacunków jest częścią utrzymania planu, ale w scenariuszu problemem jest dopasowanie podejścia.'
+    d: 'Plan został utworzony. Nie był utrzymywany.'

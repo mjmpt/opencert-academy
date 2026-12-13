@@ -1,0 +1,44 @@
+id: lpidev-q-0006
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A product team merges unrelated changes in large batches every few months. Defects reach production before
+  developers receive operational feedback.
+question: What should the team adopt?
+options:
+- id: a
+  text: Short increments with automated integration checks and shared review of production outcomes.
+- id: b
+  text: A longer release freeze followed by one large manual deployment.
+- id: c
+  text: A strict handoff where developers stop after compilation.
+- id: d
+  text: A policy that delays all tests until the end of the quarter.
+answer:
+- a
+explanation:
+  correct: Small increments and regular integration checks expose defects earlier, while shared operational feedback
+    helps the team improve the service.
+  wrong:
+    b: A large delayed batch increases feedback delay and makes diagnosis harder.
+    c: A handoff without operational feedback preserves the gap causing the problem.
+    d: Late testing increases feedback delay rather than reducing it.
+sources:
+- url: https://agilemanifesto.org/principles.html
+  title: Principles behind the Agile Manifesto
+  checked: '2026-12-13'
+  expect:
+  - working software
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

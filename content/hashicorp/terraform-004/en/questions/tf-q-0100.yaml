@@ -1,0 +1,43 @@
+id: tf-q-0100
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A repository should send Terraform CLI runs to the HCP Terraform organization platform-team and workspace
+  payments-prod.
+question: Which configuration model maps the directory to that remote context?
+options:
+- id: a
+  text: A data source that reads the HCP Terraform run
+- id: b
+  text: A provider alias named after the workspace
+- id: c
+  text: A local backend with the workspace name as its filename
+- id: d
+  text: A cloud block with the organization and named workspace
+answer:
+- d
+explanation:
+  correct: The Terraform cloud configuration associates a CLI directory with an HCP Terraform organization and workspace.
+  wrong:
+    b: Provider aliases configure providers, not the CLI remote run context.
+    c: A local backend does not map to the HCP Terraform workspace.
+    a: A data source is not the CLI-driven remote workflow configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/cli
+  title: The CLI-driven remote run workflow for HCP Terraform
+  checked: '2026-12-12'
+  expect:
+  - The CLI-driven remote run workflow for HCP Terraform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

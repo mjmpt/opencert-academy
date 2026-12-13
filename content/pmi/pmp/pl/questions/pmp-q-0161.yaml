@@ -1,0 +1,20 @@
+id: pmp-q-0161
+exam: pmp
+lang: pl
+scenario: Projekt nie ma uzgodnionych uprawnień decyzyjnych. Każdy spór trafia do sponsora, który staje się wąskim gardłem przy rutynowych decyzjach.
+question: Który element wspomagający zarządzanie bramkowe nie został zapewniony?
+options:
+- id: a
+  text: Zaplanować komunikację
+- id: b
+  text: Wypracować wspólną wizję
+- id: c
+  text: Zarządzać ryzykiem
+- id: d
+  text: "Określić i ustanowić zarządzanie projektem: strukturę, zasady, procedury, raportowanie, etykę i polityki za pomocą zasobów procesów organizacyjnych"
+explanation:
+  correct: Ustanowienie struktur zarządzania, zasad i ścieżek eskalacji to pierwsze zadanie w obszarze środowiska biznesowego. Eskalowanie nawet spraw, które można rozstrzygnąć niżej, wskazuje na brak takich ustaleń.
+  wrong:
+    a: Plany komunikacji nie określają uprawnień decyzyjnych.
+    b: Wizja jednoczy wokół celu, ale nie określa uprawnień.
+    c: Ryzyko wymaga ram zarządzania, w których można podejmować decyzje.

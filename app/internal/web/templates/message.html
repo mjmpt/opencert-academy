@@ -2,6 +2,6 @@
 <div class="narrow">
 <h1>{{.Title}}</h1>
 <p>{{.D.msg}}</p>
-<p>{{if .User}}<a href="{{.L "/"}}">{{.T "nav.exams"}}</a>{{else}}<a href="{{.L "/login/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a>{{end}}</p>
+<p>{{if or .Static .User}}<a href="{{.L "/"}}">{{.T "nav.exams"}}</a>{{else}}<a href="{{.L "/login/"}}">{{if .Local}}{{.T "nav.profile_choose"}}{{else}}{{.T "nav.login"}}{{end}}</a>{{end}}</p>
 </div>
 {{end}}

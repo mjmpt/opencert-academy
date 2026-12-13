@@ -1,0 +1,20 @@
+id: psmi-q-0085
+exam: psm-i
+lang: zh-hans
+scenario: 在为期一个 Sprint 的数据导出工作进行细化时，一位经理坚持要为每项工作指定规模，以便让预测与预算相符。
+question: 谁负责估算规模？
+options:
+- id: a
+  text: 负责执行这些工作的开发人员。
+- id: b
+  text: 经理，因为经理负责预算。
+- id: c
+  text: 产品负责人，因为产品负责人负责安排待办事项的顺序。
+- id: d
+  text: Scrum Master，因为 Scrum Master 负责引导细化活动。
+explanation:
+  correct: 负责执行这些工作的开发人员负责估算其规模；经理可以提供预算限制作为参考。
+  wrong:
+    b: 负责预算并不意味着经理要负责估算工作。
+    c: 产品负责人负责安排待办事项的顺序，但不负责估算其规模。
+    d: Scrum Master 可以引导讨论，但不会指定估算值。

@@ -1,0 +1,42 @@
+id: redis-q-0001
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A dispatch service must add equipment tags without duplicates and answer whether a given tag is present.
+question: Which Redis structure best matches that requirement?
+options:
+- id: a
+  text: A list because it preserves insertion order and supports duplicate members.
+- id: b
+  text: A sorted set because every tag must have an application score.
+- id: c
+  text: A set because each member is unique and membership can be tested directly.
+- id: d
+  text: A hash because tags must be stored as field-value pairs.
+answer:
+- c
+explanation:
+  correct: A set is designed for unique membership and supports a direct membership check.
+  wrong:
+    a: A list permits repeated entries and is chosen for sequence operations.
+    b: A sorted set adds score-based ordering that the requirement does not need.
+    d: A hash can represent fields, but it does not express a collection of unique tags as directly.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/compare-data-types/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Choose the best Redis data type for your task
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

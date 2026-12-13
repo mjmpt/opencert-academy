@@ -1,0 +1,48 @@
+id: cks-q-0028
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A university is building a worker image for a dedicated batch pool. The draft removes the kubelet and
+  container runtime to make the image smaller, while retaining a general-purpose web server used only by the old
+  image build.
+question: Which change best reduces unnecessary host exposure while preserving the node's core Kubernetes role?
+options:
+- id: a
+  text: Keep every package and rely only on namespace network policies to protect host services.
+- id: b
+  text: Remove the kubelet and runtime, then install a web-based management agent for pod startup.
+- id: c
+  text: Keep the kubelet and runtime, remove the unused web server after dependency testing, and validate the image
+    in staging.
+- id: d
+  text: Disable the node's health reporting so the control plane cannot observe host changes.
+answer:
+- c
+explanation:
+  correct: The kubelet and container runtime are core node components. Removing a service with no approved role
+    can reduce the host footprint, but dependency and workload checks should confirm the image still works.
+  wrong:
+    a: Network policies govern pod traffic and do not remove unnecessary host packages or services.
+    b: A node needs its kubelet and a container runtime to run Kubernetes workloads. A web management agent does
+      not replace them.
+    d: Suppressing node health reporting removes an operational signal and does not reduce the host attack surface
+      safely.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/nodes/
+  title: Kubernetes node components
+  checked: '2026-12-13'
+  expect:
+  - Each node is managed by the control plane and contains the services necessary to run Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

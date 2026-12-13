@@ -1,0 +1,44 @@
+id: cba-q-0052
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production catalog uses app-config.yaml to register a GitHub YAML URL. The URL opens for an administrator,
+  but catalog logs show that the backend cannot read the target.
+question: Which check best addresses the likely cause?
+options:
+- id: a
+  text: Verify the backend has a configured integration that can read the URL host.
+- id: b
+  text: Add the URL as the entity's spec.owner value.
+- id: c
+  text: Set catalog.readonly to false because static locations require writable mode.
+- id: d
+  text: Add backstage.io/orphan to make the source active.
+answer:
+- a
+explanation:
+  correct: URL locations rely on a reader processor and a configured integration to retrieve the target host.
+  wrong:
+    b: The owner field identifies the entity's owning group or user, not its source URL.
+    c: Static configuration locations are not removed by readonly mode; readonly concerns API registration and deletion.
+    d: The orphan marker indicates an entity without an active source and does not grant read access.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - UrlReaderProcessor
+  - integration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

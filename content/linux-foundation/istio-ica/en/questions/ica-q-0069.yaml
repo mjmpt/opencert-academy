@@ -1,0 +1,44 @@
+id: ica-q-0069
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A client request to a service fails. The team needs to see whether the client proxy has an outbound route
+  for that destination host.
+question: Which command inspects the generated route configuration on that client proxy?
+options:
+- id: a
+  text: istioctl analyze --all-namespaces
+- id: b
+  text: istioctl proxy-config routes CLIENT_POD -n CLIENT_NAMESPACE
+- id: c
+  text: kubectl get nodes -o wide
+- id: d
+  text: istioctl proxy-status --refresh
+answer:
+- b
+explanation:
+  correct: proxy-config routes inspects the routes installed in the selected Envoy proxy, which addresses whether
+    that client has a matching route.
+  wrong:
+    a: analyze detects known configuration issues, but it does not display the selected proxy's generated routes.
+    c: Node inventory provides no view of Envoy's host and route configuration.
+    d: proxy-status summarizes synchronization and has no refresh option for printing route configuration.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/proxy-cmd/
+  title: Debugging Envoy and Istiod (Istio)
+  checked: '2026-12-13'
+  expect:
+  - proxy-config
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

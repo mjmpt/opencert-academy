@@ -1,0 +1,20 @@
+id: lfcs-q-0083
+exam: lfcs
+lang: zh-hans
+scenario: 邮件假脱机目录报告无法创建邮件文件。`df -h /var/spool/mail` 显示有大量可用空间，但假脱机目录中有许多小文件。
+question: 管理员接下来应检查受影响文件系统的哪项指标？
+options:
+- id: a
+  text: '`df -h /` 用于仅检查根文件系统的块可用情况。'
+- id: b
+  text: '`du --apparent-size -s /var/spool/mail` 用于检查空闲 inode 数量。'
+- id: c
+  text: '`df -i /var/spool/mail` 用于检查 inode 可用情况。'
+- id: d
+  text: '`ls -l /var/spool/mail` 用于计算文件系统的 inode 上限。'
+explanation:
+  correct: '`df -i` 会报告 inode 使用情况。文件系统可能有空闲数据块，但没有可用于创建更多文件的空闲 inode。'
+  wrong:
+    a: 假脱机目录可能不在根文件系统中。检查必须针对发生故障的路径。
+    b: 表观大小 `du` 会估算可见文件中的逻辑字节数。它不会报告空闲 inode 容量。
+    d: 目录列表会显示条目，但不会计算挂载点的 inode 总数或可用 inode 数。

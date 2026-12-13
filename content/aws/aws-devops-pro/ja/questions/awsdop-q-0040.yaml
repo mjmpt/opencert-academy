@@ -1,0 +1,20 @@
+id: awsdop-q-0040
+exam: aws-devops-pro
+lang: ja
+scenario: 監査担当者から、Systems Manager インベントリがデータを収集できる最短の仕様上の間隔を尋ねられました。
+question: 管理者は何と回答すべきですか？
+options:
+- id: a
+  text: 15分ごと
+- id: b
+  text: 24時間ごと
+- id: c
+  text: 30分ごと
+- id: d
+  text: 5分ごと
+explanation:
+  correct: Systems Manager インベントリは、最短30分間隔でデータを収集できます。データがレポートに表示されるまで、さらに時間がかかる場合があります。
+  wrong:
+    a: 15分間隔は、インベントリの最短収集間隔より短い間隔です。
+    b: 毎日の収集も可能ですが、さらに短い間隔でのスケジュール設定もできます。
+    d: インベントリでは、5分ごとのスケジュール収集は実行できません。

@@ -1,0 +1,48 @@
+id: kcn-q-0019
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release pipeline must deploy exactly the image bytes that passed staging, even if a human-readable tag
+  later moves.
+question: Which image reference best pins the tested artifact?
+options:
+- id: a
+  text: The mutable latest tag
+- id: b
+  text: A digest reference
+- id: c
+  text: A registry hostname without an image name
+- id: d
+  text: A container port number
+answer:
+- b
+explanation:
+  correct: A digest identifies image content and supports an exact artifact reference.
+  wrong:
+    a: A mutable tag can point to different content later.
+    c: A registry hostname alone does not identify a usable image.
+    d: A container port does not identify image content.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

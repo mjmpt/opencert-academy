@@ -1,0 +1,16 @@
+id: itil-q-0032
+exam: itil5f
+lang: pl
+scenario: "Zespół budujący konfiguruje narzędzie do obsługi przepływu pracy, ale nie otrzymuje źródła danych wymaganego w projekcie. Testy ekranów narzędzia przechodzą pomyślnie, lecz testy rzeczywistych przypadków zawodzą."
+question: "Która granica między działaniami wyjaśnia tę porażkę?"
+options:
+  - { id: a, text: "Budowanie zostało zakończone, więc źródła danych dotyczą wyłącznie eksploatacji" }
+  - { id: b, text: "Pozyskiwanie było niekompletne. Budowanie może złożyć tylko to, co pozyskiwanie zapewniło zgodnie ze specyfikacją projektu" }
+  - { id: c, text: "Testowanie powinno było wymyślić brakujące źródło danych" }
+  - { id: d, text: "Za zakupy odpowiada projektowanie, więc budowanie nie ponosi winy" }
+explanation:
+  correct: "Pozyskiwanie zapewnia komponenty zgodnie z projektem. Budowanie składa to, co dostarczono w ramach pozyskiwania. Brak źródła danych to luka w pozyskiwaniu, która ujawniła się podczas budowania."
+  wrong:
+    a: "Źródła danych są komponentami określonymi w projekcie. Trzeba je uwzględnić w planowaniu pozyskiwania przed budowaniem."
+    c: "Testy sprawdzają zgodność ze specyfikacją. Nie mogą stworzyć brakujących komponentów."
+    d: "Projektowanie określa wymagania, pozyskiwanie zapewnia komponenty, a budowanie je składa. Trzeba naprawić wadliwe przekazanie, a nie obwiniać jeden etap."

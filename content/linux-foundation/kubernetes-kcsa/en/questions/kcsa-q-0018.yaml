@@ -1,0 +1,43 @@
+id: kcsa-q-0018
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A namespace team needs a baseline that rejects workloads requesting host-level privilege while allowing
+  common workload patterns.
+question: Which Pod Security Standards profile best matches that requirement?
+options:
+- id: a
+  text: Privileged.
+- id: b
+  text: Restricted.
+- id: c
+  text: Unenforced audit-only policy.
+- id: d
+  text: Baseline.
+answer:
+- d
+explanation:
+  correct: Baseline blocks known privilege escalations while permitting common workload configurations.
+  wrong:
+    a: Privileged permits workloads with broad host-level privileges, contrary to the requirement.
+    b: Restricted enforces additional hardening requirements that can block common workload patterns.
+    c: Audit-only reports violations but does not reject workloads requesting host-level privilege.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Baseline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

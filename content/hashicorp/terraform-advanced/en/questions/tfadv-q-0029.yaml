@@ -1,0 +1,47 @@
+id: tfadv-q-0029
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A child module has a variable with a safe default for a non-production tier. A caller explicitly passes
+  null, and the module must reject that value rather than allowing it to replace the default.
+question: Which variable setting directly enforces the module's non-null requirement?
+options:
+- id: a
+  text: Set sensitive to true so null values are hidden from the plan display.
+- id: b
+  text: Add a validation condition that checks whether the variable has a default.
+- id: c
+  text: Change the variable type to any so Terraform can resolve null during conversion.
+- id: d
+  text: Set nullable to false so the variable must have a non-null value.
+answer:
+- d
+explanation:
+  correct: The nullable argument controls whether callers may assign null. With nullable set to false, the variable
+    must have a non-null value, even when it also declares a default.
+  wrong:
+    a: Sensitive marking controls display of sensitive values. It does not define whether null is allowed.
+    b: A default declaration is configuration metadata, not a test of the caller's supplied value. The needed behavior
+      is built into nullable.
+    c: The any type relaxes type checking and does not express a non-null contract.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/variable
+  title: Variable block reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - If nullable is false in a variable block, then that variable must have a value that is not null.
+  - If nullable is true and the variable has a default argument, you can explicitly set the variable value to null,
+    overwriting the default argument.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

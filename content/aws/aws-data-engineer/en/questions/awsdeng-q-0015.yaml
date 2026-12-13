@@ -1,0 +1,44 @@
+id: awsdeng-q-0015
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An S3 event may be delivered twice for the same batch. A workflow writes a ready marker after validation.
+question: What is the safest design?
+options:
+- id: a
+  text: Assume S3 sends each event exactly once and allow duplicate markers.
+- id: b
+  text: Use the object key as workflow input and make the ready-marker write conditional or idempotent for the batch
+    identity.
+- id: c
+  text: Add a longer delay before the ready-marker task.
+- id: d
+  text: Retry the entire workflow on every duplicate event.
+answer:
+- b
+explanation:
+  correct: Using the object key as input identifies the batch, and a conditional or idempotent marker write safely
+    handles repeated events.
+  wrong:
+    a: Duplicate event delivery is possible, so assuming exactly-once delivery can create duplicate markers or effects.
+    c: A delay does not prevent duplicate delivery or make marker writes safe to repeat.
+    d: Rerunning on duplicates can repeat side effects instead of deduplicating the batch.
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/welcome.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - automate processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

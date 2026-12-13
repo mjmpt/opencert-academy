@@ -1,0 +1,28 @@
+id: az700-q-0024
+exam: az-700
+objective_ids:
+- az700-connectivity-2
+type: single
+difficulty_target: medium
+lang: de
+scenario: Nachdem eine Änderung ein privates Anwendungs-Subnetz zu den genehmigten P2S-Routen hinzugefügt hat, kann
+  sich ein Mitarbeiter weiterhin mit dem VPN verbinden, das Subnetz aber nicht erreichen. Das importierte Clientpaket
+  stammt aus der Zeit vor der Änderung. Ein neu generiertes Paket enthält die aktualisierte Konfiguration.
+question: Was ist der beste nächste Schritt für das Endpoint-Team?
+options:
+- id: a
+  text: Den P2S-Adresspool vergrößern und das importierte Profil unverändert lassen
+- id: b
+  text: Das VPN-Gateway durch eine NSG ersetzen, damit der Client die neue Route lernt
+- id: c
+  text: Die Authentifizierung des Benutzers von Zertifikat auf RADIUS umstellen, um die Routen zu aktualisieren
+- id: d
+  text: Das aktuelle VPN-Clientprofil verteilen und importieren und anschließend die Route auf dem Gerät überprüfen
+explanation:
+  correct: Das aktuelle Profil enthält die aktualisierte Clientkonfiguration. Durch Importieren und Prüfen der resultierenden
+    Route auf dem Gerät lässt sich feststellen, ob das veraltete Paket die Ursache des Erreichbarkeitsproblems war.
+  wrong:
+    a: Ein größerer Adresspool stellt weitere Clientadressen bereit, ändert aber nicht die Routen im alten Paket.
+    b: Eine NSG filtert den Datenverkehr. Sie ersetzt kein VPN-Gateway und verteilt keine Client-Routenkonfiguration.
+    c: Eine Änderung der Authentifizierung aktualisiert kein veraltetes Clientprofil und installiert die fehlende
+      Route nicht.

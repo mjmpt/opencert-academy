@@ -1,0 +1,20 @@
+id: pmp-q-0158
+exam: pmp
+lang: pl
+scenario: Trwa zbieranie zatwierdzeń ukończenia od zainteresowanych stron. Połowa osób zatwierdzających nie widziała wyników odbioru.
+question: Który krok zamknięcia powinien poprzedzić prośbę o podpis?
+options:
+- id: a
+  text: Pozwolić kierownikowi projektu samodzielnie poświadczyć ukończenie
+- id: b
+  text: Najpierw zamknąć zamówienia
+- id: c
+  text: Przedstawić dowody ukończenia w odniesieniu do kryteriów, aby umożliwić świadome zatwierdzenie, a następnie uzyskać zatwierdzenie zainteresowanych stron
+- id: d
+  text: Zebrać podpisy najpierw, aby zaoszczędzić czas
+explanation:
+  correct: Zatwierdzenie oznacza, że osoby zatwierdzające oceniają dowody względem kryteriów. Zbieranie podpisów bez dowodów jest pozorem działania.
+  wrong:
+    a: Samodzielne poświadczenie przez kierownika projektu pozbawia zainteresowane strony nadzoru.
+    b: Zamknięcie zamówień nie dostarcza informacji o odbiorze usługi.
+    d: Podpisy zebrane przed przedstawieniem dowodów utrwalają nieświadomą akceptację.

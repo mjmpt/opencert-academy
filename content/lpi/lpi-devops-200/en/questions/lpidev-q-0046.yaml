@@ -1,0 +1,43 @@
+id: lpidev-q-0046
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A build must download a private package. A review finds that the package token was passed with `--build-arg`
+  and appears in image history.
+question: Which change best avoids passing this credential as a persistent build value?
+options:
+- id: a
+  text: Pass it as a BuildKit secret and consume it through a secret mount.
+- id: b
+  text: Rename the build argument so the value looks unrelated to credentials.
+- id: c
+  text: Store the token in a Dockerfile comment and remove it after the build.
+- id: d
+  text: Declare the token with ENV and unset it in the final stage.
+answer:
+- a
+explanation:
+  correct: Docker documents secret mounts for temporarily exposing credentials to a build instruction.
+  wrong:
+    b: Renaming does not change the persistence or visibility of a build argument.
+    c: A comment remains in the source and still exposes the credential to anyone who can read it.
+    d: ENV values can persist in the image configuration and are not an appropriate secret channel.
+sources:
+- url: https://docs.docker.com/build/building/secrets/
+  title: Build secrets (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - secret mounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: lpidev-q-0040
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A worker must not start until its Redis dependency can answer a readiness check. The Compose project currently
+  uses only the short `depends_on` form, and logs show the worker racing Redis initialization.
+question: Which Compose change directly gates initial worker startup on the dependency's health status?
+options:
+- id: a
+  text: 'Add a Redis health check and use `condition: service_healthy` for the dependency.'
+- id: b
+  text: 'Add `restart: unless-stopped` to the Redis service.'
+- id: c
+  text: Increase the worker's published host port number.
+- id: d
+  text: Add a longer `stop_grace_period` to the worker service.
+answer:
+- a
+explanation:
+  correct: The dependency condition can wait for a health check to report healthy before Compose starts the worker.
+  wrong:
+    b: A restart policy concerns behavior after container exit and does not report dependency readiness.
+    c: Host port selection has no bearing on whether Redis is ready inside the Compose project.
+    d: A longer shutdown grace period controls termination time, not startup readiness.
+sources:
+- url: https://docs.docker.com/compose/how-tos/startup-order/
+  title: Control startup and shutdown order in Compose (Docker)
+  checked: '2026-12-13'
+  expect:
+  - service_healthy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

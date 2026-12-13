@@ -1,0 +1,20 @@
+id: ica-q-0070
+exam: istio-ica
+lang: zh-hans
+scenario: 客户端代理上的路由指向预期的 catalog 子集集群。该集群存在，但 Envoy 报告其中没有端点地址。
+question: 操作员接下来应检查哪些证据？
+options:
+- id: a
+  text: DestinationRule 中的子集标签以及 catalog 工作负载上的标签。
+- id: b
+  text: 客户端命名空间默认服务账户令牌的过期时间。
+- id: c
+  text: catalog 公司网站的公共 DNS 记录。
+- id: d
+  text: 每个节点上 Istiod 容器镜像的拉取策略。
+explanation:
+  correct: 子集成员身份取决于工作负载标签是否匹配。标签不匹配可能导致所选集群没有符合条件的端点。
+  wrong:
+    b: 服务账户令牌问题无法解释已正确选择的子集为何端点集为空。
+    c: 公共网站 DNS 与网格内服务的 Kubernetes 发现和子集选择无关。
+    d: 镜像拉取策略影响 Pod 获取镜像，不影响此已存在集群所关联的端点。

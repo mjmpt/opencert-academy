@@ -1,0 +1,47 @@
+id: lfcs-q-0057
+exam: lfcs
+objective_ids:
+- lfcs-storage-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An ext4 volume is mounted read-write and the application reports intermittent I/O errors. The incident
+  lead has approved an offline maintenance window for a consistency check.
+question: What should the administrator do before running a conventional e2fsck repair on the volume?
+options:
+- id: a
+  text: Remount it read-write so e2fsck can inspect current application writes.
+- id: b
+  text: Run e2fsck while mounted, then remount only if errors appear.
+- id: c
+  text: Replace e2fsck with fsck.nfs because the errors are intermittent.
+- id: d
+  text: Unmount it and verify the target device before the check.
+answer:
+- d
+explanation:
+  correct: The ext4 checker should operate on the verified offline filesystem because checking a mounted filesystem
+    is generally unsafe and yields invalid results.
+  wrong:
+    a: Read-write activity changes metadata during inspection and increases risk instead of creating a safe check
+      condition.
+    b: e2fsck documentation warns that mounted filesystem results are not valid and generally says not to run it
+      mounted.
+    c: NFS checking concerns a network filesystem and does not apply to a local ext4 block device.
+sources:
+- url: https://man7.org/linux/man-pages/man8/e2fsck.8.html
+  title: e2fsck(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - check a Linux ext2/ext3/ext4 file system
+  - not safe to run e2fsck on mounted file systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

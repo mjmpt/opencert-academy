@@ -1,0 +1,51 @@
+id: vault-q-0116
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security platform requires a specific supported storage backend and controls exactly when server versions change. The operations team has staff to patch and restore the cluster.
+question: Which model is the stronger fit, assuming the chosen backend and controls are supported?
+options:
+- id: a
+  text: HCP Vault Dedicated, because its storage backend is selected independently by each customer.
+- id: b
+  text: Self-managed Vault, because the operator selects and manages storage and the upgrade process.
+- id: c
+  text: HCP Vault Dedicated, because all service tiers provide every Enterprise feature and manual upgrades.
+- id: d
+  text: Either model, because storage and upgrades are always customer-controlled in both.
+answer:
+- b
+explanation:
+  correct: Self-managed Vault gives the operator responsibility for selecting a supported storage backend and managing upgrades, which aligns with these stated requirements.
+  wrong:
+    a: The HCP overview identifies Integrated Storage for the hosted service, rather than customer selection of arbitrary backends.
+    c: HCP feature availability depends on the offering and its service controls; it does not provide universal manual-upgrade control.
+    d: Storage and upgrade responsibilities differ between managed and self-managed models.
+sources:
+- url: https://developer.hashicorp.com/vault/cloud
+  title: HCP Vault Dedicated overview | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Minor and major versions are upgraded for you automatically
+  - same CLI, API, and UI to communicate with HCP Vault Dedicated
+  - Self-manage the upgrade process
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage
+  title: Storage | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+    - The storage stanza configures the storage backend, which represents the location for the durable storage of Vault's information.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

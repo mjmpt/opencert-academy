@@ -1,0 +1,45 @@
+id: lfcs-q-0044
+exam: lfcs
+objective_ids:
+- lfcs-networking-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Linux server has two NICs connected to switch ports that the network team configured as one compatible
+  802.3ad aggregation group. The requirement is to use the links as one logical interface for traffic distribution.
+question: Which Linux feature matches this requirement?
+options:
+- id: a
+  text: A bridge with spanning tree enabled and both NICs as ports.
+- id: b
+  text: Two independent static routes with equal metrics.
+- id: c
+  text: A bond using an aggregation mode coordinated with the switch.
+- id: d
+  text: A VLAN subinterface on each NIC with identical addresses.
+answer:
+- c
+explanation:
+  correct: Bonding combines physical interfaces into a logical device. An aggregation mode such as 802.3ad must
+    match the switch-side configuration.
+  wrong:
+    a: A bridge forwards Layer 2 frames between ports. Spanning tree manages loops, but it does not negotiate the
+      intended link aggregation.
+    b: Equal-cost routes choose among Layer 3 paths and do not create a single aggregated Ethernet interface.
+    d: Duplicate Layer 3 addresses on separate VLAN interfaces risk conflicts and do not form a coordinated aggregate.
+sources:
+- url: https://docs.kernel.org/networking/bonding.html
+  title: Linux Ethernet Bonding Driver HOWTO (Linux Kernel)
+  checked: '2026-12-13'
+  expect:
+  - aggregating multiple network interfaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

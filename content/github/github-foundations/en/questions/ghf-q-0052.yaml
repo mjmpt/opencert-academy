@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0052
+objective_ids:
+- ghf-4.1
+type: single
+difficulty_target: hard
+scenario: An organization deploys only reviewed changes and wants production deployment to wait until the test job
+  succeeds.
+question: Which workflow design best enforces the required sequence?
+answer:
+- b
+options:
+- id: a
+  text: Run deployment for every pull request and rely on the author to cancel it.
+- id: b
+  text: Make the deployment job depend on the test job and restrict its trusted trigger.
+- id: c
+  text: Use a separate workflow that deploys on any issue comment.
+- id: d
+  text: Place tests and deployment in one job without ordering steps.
+explanation:
+  correct: A job dependency can require tests to finish successfully before deployment, while a trusted trigger
+    limits exposure.
+  wrong:
+    a: Pull requests are not an appropriate unrestricted production deployment trigger.
+    c: An issue comment does not establish that reviewed code passed tests.
+    d: Steps in one job are ordered, but the stated design should express job dependency and trust boundary explicitly.
+sources:
+- url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows
+  title: Events that trigger workflows
+  checked: '2026-12-13'
+  expect:
+  - specific activity on GitHub happens

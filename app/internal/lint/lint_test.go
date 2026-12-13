@@ -91,3 +91,45 @@ func TestAllowed(t *testing.T) {
 		}
 	}
 }
+
+func TestMissingExplicitPath(t *testing.T) {
+	l := newLinter(t)
+	if _, _, err := l.Run([]string{"content/does-not-exist"}); !os.IsNotExist(err) {
+		t.Fatalf("missing explicit path: %v", err)
+	}
+}
+
+func TestMultiplePhrases(t *testing.T) {
+	l := newLinter(t)
+	found := l.Text("docs/a.md", "A SEAMLESS journey.")
+	if len(found) != 2 || !strings.Contains(found[0].Rule, "SEAMLESS") || !strings.Contains(found[1].Rule, "journey") {
+		t.Fatalf("got %v", found)
+	}
+}
+
+func TestCandidateFilter(t *testing.T) {
+	l := newLinter(t)
+	for _, line := range []string{"seamleſs", "unlocKed", "UNLOCKED", "deep-dive", "game changer", "it is worth noting"} {
+		if len(l.Text("docs/a.md", line)) == 0 {
+			t.Errorf("missed %q", line)
+		}
+	}
+	for _, pattern := range []string{"foo|bar", "[ab]c", "(one)?two", "雪"} {
+		if requiredPrefix(pattern) != "" {
+			t.Errorf("unsafe filter for %q", pattern)
+		}
+	}
+}
+
+func TestSplitSentenceBullets(t *testing.T) {
+	l := newLinter(t)
+	const broken = "- A\n- W\n- S\n-  \n- の\n- 設\n- 定\n- を\n- 見\n- る"
+	if got := l.Text("content/example.md", broken); len(got) != 1 || !strings.Contains(got[0].Rule, "bullet characters") {
+		t.Errorf("expected one broken list finding, got %v", got)
+	}
+	for _, text := range []string{"- A\n- B\n- C\n- D", "\x60\x60\x60text\n" + broken + "\n\x60\x60\x60"} {
+		if got := l.Text("content/example.md", text); len(got) != 0 {
+			t.Errorf("unexpected findings %v", got)
+		}
+	}
+}

@@ -1,0 +1,44 @@
+id: awsdop-q-0083
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new AWS account is designing its incident process in December 2026. A proposed runbook assumes it can
+  enroll in Systems Manager Incident Manager for response plans and engagements.
+question: What should the architect do before adopting that dependency?
+options:
+- id: a
+  text: Assume the service accepts all new accounts because it appears in the exam guide.
+- id: b
+  text: Replace the incident process with CloudTrail alone.
+- id: c
+  text: Verify current account eligibility and choose an available workflow if new enrollment is unavailable.
+- id: d
+  text: Disable AWS Health event routing because Incident Manager is unavailable.
+answer:
+- c
+explanation:
+  correct: AWS documentation states Incident Manager stopped accepting new customers starting November 7, 2025,
+    so a new account should verify eligibility and choose an available approach.
+  wrong:
+    a: An exam guide example does not override current service enrollment availability.
+    b: CloudTrail is an audit source, not a complete incident coordination workflow.
+    d: Health events can still be routed and processed through other available services.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/incident-manager.html
+  title: AWS Systems Manager Incident Manager (AWS)
+  checked: '2026-12-13'
+  expect:
+  - will no longer be open to new customers starting November 7, 2025
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

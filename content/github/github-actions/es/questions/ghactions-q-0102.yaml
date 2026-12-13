@@ -1,0 +1,25 @@
+id: ghactions-q-0102
+exam: github-actions
+lang: es
+scenario: Una organización fija las acciones de terceros mediante SHA de confirmación completos. Seis meses después, una de
+  las acciones fijadas tiene una corrección de seguridad en una versión más reciente, pero los flujos de trabajo siguen usando
+  la confirmación antigua que ya se revisó.
+question: ¿Qué cambio de gobernanza aborda mejor la brecha de mantenimiento sin descartar la revisión?
+options:
+- id: a
+  text: Asignar a una persona responsable de seguir los avisos y actualizar la referencia fijada mediante revisión.
+- id: b
+  text: Reemplazar todos los SHA por main para que todos los flujos de trabajo usen el código actual.
+- id: c
+  text: Conservar el SHA antiguo de forma permanente porque las referencias inmutables reciben correcciones.
+- id: d
+  text: Conceder acceso de administrador al repositorio de la acción para que actualice por sí mismo la referencia fijada
+    del flujo de trabajo.
+explanation:
+  correct: Fijar un SHA conserva la revisión seleccionada, pero no incorpora automáticamente las correcciones. Una persona
+    responsable debería supervisar los avisos y avanzar la referencia mediante el proceso de revisión establecido.
+  wrong:
+    b: Una rama que cambia elimina la garantía de que el flujo de trabajo ejecute el código que se revisó.
+    c: Un SHA inmutable sigue identificando el código antiguo; no recibe las correcciones de seguridad posteriores.
+    d: Dar a un repositorio de acciones externo autoridad para modificar los flujos de trabajo ampliaría la confianza y el
+      acceso de escritura en vez de establecer un mantenimiento controlado.

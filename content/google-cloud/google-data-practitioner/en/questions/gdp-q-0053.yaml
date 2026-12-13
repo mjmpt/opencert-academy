@@ -1,0 +1,43 @@
+id: gdp-q-0053
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An existing bucket is about to enable uniform bucket-level access.
+question: What is the safest pre-change step?
+options:
+- id: a
+  text: Remove all IAM bindings first.
+- id: b
+  text: Make the bucket public for the migration window.
+- id: c
+  text: Inventory ACL usage and map legitimate access to appropriate IAM grants.
+- id: d
+  text: Delete every object ACL without checking consumers.
+answer:
+- c
+explanation:
+  correct: The migration guidance recommends checking ACL use and assigning IAM equivalents before enabling the
+    setting so required access is not lost.
+  wrong:
+    a: Removing IAM bindings would break access rather than prepare a migration.
+    b: Public access creates unnecessary exposure.
+    d: Deleting ACLs without assessing use can disrupt legitimate consumers.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/using-uniform-bucket-level-access
+  title: ensure your bucket is not using ACLs for any workflows
+  checked: '2026-12-13'
+  expect:
+  - Use uniform bucket-level access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

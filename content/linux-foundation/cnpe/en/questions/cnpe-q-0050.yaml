@@ -1,0 +1,49 @@
+id: cnpe-q-0050
+exam: cnpe
+objective_ids:
+- cnpe-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'An admission webhook validates production Deployments. During a network outage, the API server cannot
+  connect to it. The team has configured `failurePolicy: Ignore` to keep deployments available.'
+question: What should operators expect for a matching request when the webhook call itself times out?
+options:
+- id: a
+  text: The API server converts the timeout into an explicit denial from the webhook.
+- id: b
+  text: The API server retries indefinitely until the webhook returns an allowed response.
+- id: c
+  text: The API request can continue because the call error is ignored, although a successful explicit denial would
+    still reject it.
+- id: d
+  text: The API request is rejected because Ignore applies only to invalid CEL expressions.
+answer:
+- c
+explanation:
+  correct: Ignore allows a request to continue when calling the webhook errors. It does not erase a rejection returned
+    by a reachable webhook, which is an explicit policy decision.
+  wrong:
+    a: A timeout is a communication failure, not a response authored by the webhook. Kubernetes handles the error
+      according to the configured failure policy.
+    b: The failure policy defines handling of call errors. It does not promise indefinite retries or wait for a
+      later response.
+    d: Webhook failure policy covers network errors, timeouts, and malformed or unsuccessful responses. It is not
+      limited to CEL evaluation.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/extensible-admission-controllers/
+  title: Dynamic Admission Control
+  checked: '2026-12-13'
+  expect:
+  - Dynamic Admission Control
+  - Dynamic Admission Control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

@@ -1,0 +1,21 @@
+id: az700-q-0057
+exam: az-700
+lang: de
+scenario: Bei einer Designprüfung sollen zwei zutreffende Beschreibungen von Azure
+  Firewall Manager und Azure Firewall ausgewählt werden.
+question: Wählen Sie zwei Aussagen aus.
+options:
+- id: a
+  text: Firewall Manager bietet zentrale Sicherheitsrichtlinien- und Routenverwaltung.
+- id: b
+  text: Azure Firewall wertet Datenverkehr anhand konfigurierter Regeln aus.
+- id: c
+  text: Firewall Manager ist die zustandsbehaftete Paketprüfungs-Engine.
+- id: d
+  text: Eine Firewallrichtlinie ändert automatisch jede Route in einem VNet.
+explanation:
+  correct: Firewall Manager bietet zentrale Sicherheitsrichtlinien- und Routenverwaltung.
+    Azure Firewall ist der Prüfungsdienst, der Datenflüsse auswertet.
+  wrong:
+    c: Dies ist die dokumentierte Verwaltungsrolle von Firewall Manager.
+    d: Azure Firewall führt die Datenverkehrsprüfung und Regelauswertung durch.

@@ -1,0 +1,20 @@
+id: awsscs-q-0007
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 事件审查人员必须确定已交付到 S3 的 CloudTrail 文件是否被修改或删除。该跟踪已配置为创建摘要文件，但尚未运行任何验证流程。
+question: 审查人员应如何测试已交付的文件？
+options:
+- id: a
+  text: 使用 CloudWatch Logs Insights 查询摘要文件，并将查询成功视为验证通过。
+- id: b
+  text: 再次启用日志文件完整性验证，以自动验证每个存储的对象。
+- id: c
+  text: 启用 S3 服务器访问日志记录，以便追溯验证现有 CloudTrail 对象。
+- id: d
+  text: 针对 CloudTrail 交付文件的位置，使用 AWS CLI 完整性验证操作。
+explanation:
+  correct: 必须使用 AWS CLI 或适当的实现来执行 CloudTrail 完整性验证。CLI 会验证文件在其交付位置的完整性。
+  wrong:
+    a: CloudWatch Logs Insights 会搜索已摄取的日志事件。它不会验证 CloudTrail 摘要签名或文件哈希值。
+    b: 启用此功能会触发摘要文件交付，但 AWS 明确区分了启用该功能和验证文件。
+    c: S3 服务器访问日志记录会记录对存储桶的请求。它不会追溯验证 CloudTrail 对象的完整性。

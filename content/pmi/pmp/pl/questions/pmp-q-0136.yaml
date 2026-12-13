@@ -1,0 +1,21 @@
+id: pmp-q-0136
+exam: pmp
+lang: pl
+scenario: Zadania A(3d), B(2d po A), C(5d po A) i D(2d po B oraz C) tworzą sieć.
+question: Jaka jest długość ścieżki krytycznej?
+options:
+- id: a
+  text: 7 dni przez A-B-D
+- id: b
+  text: 10 dni przez A-C-D
+- id: c
+  text: 12 dni przez A-B-C-D
+- id: d
+  text: 5 dni, czyli czas najdłuższego pojedynczego zadania
+explanation:
+  correct: Ścieżka A-C-D trwa 3+5+2 = 10 dni. Ścieżka A-B-D trwa 3+2+2 = 7 dni. Dłuższa
+    ścieżka A-C-D, bez zapasu czasu, jest krytyczna.
+  wrong:
+    a: Ścieżka A-B-D trwa 7 dni i ma zapas czasu.
+    c: Zadania B i C są równoległe po A, więc ich czasy nie sumują się na jednej ścieżce.
+    d: Ścieżka krytyczna to najdłuższy łańcuch zależności, a nie najdłuższe zadanie.

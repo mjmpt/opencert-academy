@@ -1,0 +1,43 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An internal service uses corporate DNS as authority for `corp.example.`. Google Cloud clients should resolve
+  that namespace through the corporate servers.
+question: Which design fits?
+options:
+- id: a
+  text: Create a public zone with the corporate server addresses
+- id: b
+  text: Add a static route for every DNS record
+- id: c
+  text: Create a DNS peering zone without network reachability
+- id: d
+  text: Create a forwarding zone targeting the corporate resolvers
+answer:
+- d
+explanation:
+  correct: A forwarding zone sends matching queries to the selected external name servers.
+  wrong:
+    a: A public zone would publish records rather than forward private client queries.
+    b: Routes provide packet paths and do not implement name resolution.
+    c: Peering uses another VPC resolution order, not the corporate resolver directly.
+sources:
+- url: https://cloud.google.com/dns/docs/zones
+  title: Create, modify, and delete zones (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Each managed zone that you create is associated with a Google Cloud project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0038

@@ -1,0 +1,45 @@
+id: az700-q-0014
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service owner reports intermittent packet loss between an Azure VM and a partner endpoint. A one-time
+  test succeeds, and the operations team needs ongoing measurements.
+question: Which capability best supports continuous observation of the connection?
+options:
+- id: a
+  text: Secure Score monitoring because it records network packet loss.
+- id: b
+  text: IP flow verify run once with the current source and destination tuple.
+- id: c
+  text: A route table export reviewed after each reported failure.
+- id: d
+  text: Connection Monitor configured between the VM and the partner endpoint.
+answer:
+- d
+explanation:
+  correct: Connection Monitor provides ongoing endpoint monitoring and measures such as packet loss and latency,
+    which suit an intermittent issue.
+  wrong:
+    a: Secure Score describes security posture rather than runtime connection performance.
+    b: IP flow verify evaluates a specific NSG decision at a point in time and does not provide continuous performance
+      monitoring.
+    c: A route export can help investigate routing but does not continuously measure reachability or packet loss.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-overview
+  title: Connection Monitor overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Connection monitor provides unified and continuous network connectivity monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

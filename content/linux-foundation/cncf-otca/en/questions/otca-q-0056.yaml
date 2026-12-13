@@ -1,0 +1,43 @@
+id: otca-q-0056
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two OTLP receiver instances listen on separate internal interfaces. A pipeline references otlp/edge, while
+  the component configuration defines only otlp and otlp/backup.
+question: What should the operator correct first?
+options:
+- id: a
+  text: Change the pipeline reference to an identifier that is actually configured.
+- id: b
+  text: Add the receiver as a Collector extension so the pipeline can discover it.
+- id: c
+  text: Rename the receiver type to match the pipeline signal name.
+- id: d
+  text: Move the receiver configuration under the exporter section.
+answer:
+- a
+explanation:
+  correct: Pipeline references must match configured component identifiers, including any instance name.
+  wrong:
+    b: Receivers are pipeline components, not extensions.
+    c: Signal names and component identifiers serve different purposes.
+    d: A receiver accepts incoming telemetry and belongs in the receivers section.
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - following the type[/name] format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

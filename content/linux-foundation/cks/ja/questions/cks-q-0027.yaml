@@ -1,0 +1,20 @@
+id: cks-q-0027
+exam: cks
+lang: ja
+scenario: kubeadmによるワーカーのアップグレード中、ノードはドレインされ、kubeletとkubectlは更新済みで、ノードは対象バージョンでReadyと報告されています。アプリケーションのヘルスチェックは成功していますが、メンテナンス後もノードはスケジューリング不可のままです。
+question: 検証済みのノードを通常のスケジューリングに戻すには、オペレーターは何をすべきですか？
+options:
+- id: a
+  text: ワーカーでkubeadm upgrade applyを再度実行する。
+- id: b
+  text: ノードオブジェクトを削除し、ワークロードが再作成されるのを待つ。
+- id: c
+  text: ノードのPodDisruptionBudgetsを無効にする。
+- id: d
+  text: アップグレードしたノードに対してkubectl uncordonを実行する。
+explanation:
+  correct: 検証後、`kubectl uncordon`によってノードを再びスケジューリング可能にします。
+  wrong:
+    a: '`kubeadm upgrade apply`は最初のコントロールプレーンのアップグレードコマンドであり、ワーカーをサービスに戻す操作ではありません。'
+    b: ノードオブジェクトを削除しても、アップグレードしたノードでスケジューリングを再開するための文書化された手順は実行されません。
+    c: PodDisruptionBudgetsは自発的な中断を制御するものであり、ノードをスケジューリング可能にする仕組みではありません。

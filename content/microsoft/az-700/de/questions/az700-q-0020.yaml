@@ -1,0 +1,28 @@
+id: az700-q-0020
+exam: az-700
+lang: de
+scenario: Ein Unternehmen konfiguriert die P2S-RADIUS-Authentifizierung für ein neues
+  Gateway. Bei der Entwurfsprüfung müssen vor dem Benutzertest zwei Punkte überprüft
+  werden.
+question: Welche beiden Bedingungen muss das Team für die RADIUS-Authentifizierung
+  des Gateways validieren? Wählen Sie zwei aus.
+options:
+- id: a
+  text: Der RADIUS-Server hat eine öffentliche IP-Adresse, auch wenn ein privater
+    gerouteter Pfad verfügbar ist
+- id: b
+  text: Das Gateway kann den konfigurierten RADIUS-Server über den vorgesehenen Netzwerkpfad
+    erreichen
+- id: c
+  text: Gateway und RADIUS-Server verwenden eine übereinstimmende Konfiguration des
+    gemeinsamen Geheimnisses
+- id: d
+  text: Eine NSG enthält den Benutzernamen als Diensttag
+explanation:
+  correct: Das Gateway muss den RADIUS-Endpunkt erreichen können, und die Konfiguration
+    auf Gateway und Server muss dasselbe korrekte Geheimnis enthalten. Beides gehört
+    zur Einrichtung der RADIUS-Verbindung.
+  wrong:
+    a: Eine öffentliche Adresse ist nicht erforderlich, wenn das Gateway über einen
+      unterstützten privaten gerouteten Pfad auf den Server zugreifen kann.
+    d: NSG-Diensttags stehen für Netzwerkbereiche eines Dienstes, nicht für Benutzeridentitäten.

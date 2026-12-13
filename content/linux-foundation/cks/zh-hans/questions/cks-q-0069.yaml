@@ -1,0 +1,20 @@
+id: cks-q-0069
+exam: cks
+lang: zh-hans
+scenario: 一名审计分析师正在为 Pod 更改设计策略。团队需要识别谁在何时进行了更改，但不得保留请求或响应正文。
+question: 哪种审计级别符合此要求？
+options:
+- id: a
+  text: Metadata
+- id: b
+  text: Request
+- id: c
+  text: RequestResponse
+- id: d
+  text: None
+explanation:
+  correct: Metadata 会记录请求者和请求上下文，但不包含请求或响应正文。
+  wrong:
+    b: Request 包含请求正文，超出了所述要求。
+    c: RequestResponse 包含请求和响应正文，会增加不必要的内容。
+    d: None 会抑制匹配的事件，而不是保留元数据。

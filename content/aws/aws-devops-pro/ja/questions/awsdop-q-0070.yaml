@@ -1,0 +1,20 @@
+id: awsdop-q-0070
+exam: aws-devops-pro
+lang: ja
+scenario: セキュリティチームは、API 呼び出しが行われたかどうかと、その結果のリソース設定が必須ルールに違反しているかどうかを判断する必要があります。
+question: 両方の疑問に答える最適な組み合わせはどれですか？
+options:
+- id: a
+  text: API の ID と設定のコンプライアンスの両方に CloudWatch メトリクスアラームを使う
+- id: b
+  text: API アクティビティに CloudTrail、設定のコンプライアンスに AWS Config を使う
+- id: c
+  text: API の ID にアプリケーションログ、Config ルールへの準拠に X-Ray を使う
+- id: d
+  text: API の ID にメトリクスフィルター、アプリケーションのリクエスト結果に CloudTrail を使う
+explanation:
+  correct: CloudTrail は API アクティビティの証拠を提供し、AWS Config ルールはリソース設定を評価します。メトリクスアラームは API の実行者を特定したり、Config のコンプライアンスを評価したりしません。アプリケーションログ、トレース、メトリクスフィルターも対象範囲が異なります。
+  wrong:
+    a: メトリクスアラームは指標の状態を評価しますが、API の呼び出し元を特定したり、AWS Config のコンプライアンスを評価したりはしません。
+    c: アプリケーションログにはリクエストが記録される場合がありますが、X-Ray トレースはリソースのコンプライアンスに関する Config ルールを評価しません。
+    d: メトリクスフィルターは API の実行者を特定せず、CloudTrail は通常、アプリケーションのリクエスト結果を記録しません。

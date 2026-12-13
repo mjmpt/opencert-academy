@@ -1,0 +1,20 @@
+id: ckad-q-0065
+exam: ckad
+lang: zh-hans
+scenario: 某 API ingress 规则允许 web Pod 访问，但请求仍然失败。web Pod 被一个没有匹配放行规则的 egress 策略选中。
+question: 如何解释这一故障？
+options:
+- id: a
+  text: 两个被隔离的方向都必须允许该流量：API ingress 和 web egress。
+- id: b
+  text: NetworkPolicy 在 ingress 获准后会自动允许所有 egress。
+- id: c
+  text: 必须修改 API ingress 规则，使其将 web Pod 选为目标。
+- id: d
+  text: Service 选择器必须包含命名空间标签才能启用 egress。
+explanation:
+  correct: 如果源和目标两个方向都处于隔离状态，Pod 到 Pod 的连接必须同时通过源 Pod 的 egress 策略和目标 Pod 的 ingress 策略。
+  wrong:
+    b: Ingress 和 egress 是独立方向；允许 ingress 不会自动允许 egress。
+    c: API ingress 放行不会解除 web Pod 的 egress 隔离；源 Pod 的 egress 策略也必须允许该流量。
+    d: Service 选择器用于识别后端 Pod，不会启用 NetworkPolicy 的 egress。

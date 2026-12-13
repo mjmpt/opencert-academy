@@ -1,0 +1,44 @@
+id: pcet-q-0034
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticket-routing rule sends scores below 80 to the normal queue and scores of 80 or above to the urgent
+  queue. The developer needs a repeatable check at the boundary.
+question: Which test directly verifies the stated boundary behavior at 80?
+options:
+- id: a
+  text: Assert that calling the function with 80 returns `urgent`.
+- id: b
+  text: Assert that calling the function with 80 returns any non-empty string.
+- id: c
+  text: Parse the source and confirm that it contains an `if` statement.
+- id: d
+  text: Run the function once with 20 and infer the result for every score.
+answer:
+- a
+explanation:
+  correct: The requirement names the exact expected outcome at 80, so an equality assertion checks the contract
+    directly.
+  wrong:
+    b: A non-empty value could still be the wrong queue, so this assertion is too weak.
+    c: Syntax structure does not establish the result produced for a particular input.
+    d: One below-threshold example does not exercise the boundary or prove behavior for all other values.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - The crux of each test is a call to assertEqual()
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

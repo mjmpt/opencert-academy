@@ -1,0 +1,44 @@
+id: pcet-q-0014
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support portal meets its response-time target in a small test, but support agents report that the new
+  ticket form makes the priority field hard to find.
+question: What evidence should the analyst gather to assess the reported usability concern?
+options:
+- id: a
+  text: Re-run the same unit test with more input values
+- id: b
+  text: Run a type checker over the form handler annotations
+- id: c
+  text: Increase the number of concurrent requests against the portal
+- id: d
+  text: Ask representative agents to complete the workflow and record observations
+answer:
+- d
+explanation:
+  correct: The issue concerns discoverability during a human workflow, so observed task completion by representative
+    users provides relevant usability evidence.
+  wrong:
+    a: More unit inputs may check local logic but cannot show whether agents can find the field.
+    b: Type annotations can support static tools but do not evaluate whether a control is easy to find.
+    c: Concurrent load evaluates capacity and response behavior, not the form's usability.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

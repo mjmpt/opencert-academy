@@ -1,0 +1,50 @@
+id: ghadmin-q-0066
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The incident lead needs a reliable chronology of a security alert that changed status several times.
+question: Which evidence should the administrator preserve for the case?
+options:
+- id: a
+  text: A statement that the dashboard metric will remain historically fixed.
+- id: b
+  text: The alert timeline and relevant audit events with timestamps and actor details.
+- id: c
+  text: The suspected secret copied into a ticket for all responders.
+- id: d
+  text: A screenshot of the current open-alert count without repository identifiers.
+answer:
+- b
+explanation:
+  correct: Alert timelines record status history, and many events create audit log entries. Preserve them in the
+    restricted case.
+  wrong:
+    a: Dashboard metrics can change as underlying repository or alert data changes.
+    c: Secrets should not be copied into ordinary tickets.
+    d: A current count lacks chronology and identifiers.
+sources:
+- url: https://docs.github.com/en/code-security/reference/security-incident-response/investigation-tools
+  title: Investigation tools for security incidents
+  checked: '2026-12-13'
+  expect:
+  - Triage what GitHub has already detected
+  - identify which repositories are affected
+- url: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+  title: Security overview
+  checked: '2026-12-13'
+  expect:
+  - All views show information and metrics for the default branches
+  - If there are no alerts shown in security overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

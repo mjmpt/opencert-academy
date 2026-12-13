@@ -4,7 +4,7 @@ Free training for real IT certifications, in the languages people actually take 
 
 **Start here: https://opencertacademy.org/**
 
-OpenCert Academy teaches industry certifications from Microsoft, AWS, Google, Google Cloud, Cisco, CompTIA, ISC2, Juniper, HPE Aruba Networking, Oracle, Python Institute, JS Institute, C++ Institute, NVIDIA, Databricks, PeopleCert, PMI, SAP, Red Hat, Linux Foundation, ServiceNow and Salesforce. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
+The catalog covers cloud, networking, security, AI, software development and business certifications. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
 ![Landing page](docs/screenshots/home.png)
 
@@ -48,7 +48,7 @@ Your browser opens the site at `http://127.0.0.1:8642/`. Create a profile (just 
 
 ### Run it from the source code
 
-No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.5 or newer](https://go.dev/dl/) and about 300 MB of disk space. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
+No package needed: with the full code and Go you get the same offline app. You need [Go 1.27.5 or newer](https://go.dev/dl/) and space for the checkout, Go modules and build cache. Get the code with `git clone https://github.com/mjmpt/opencert-academy.git`, or use **Code > Download ZIP** on this page and unpack it.
 
 **Windows.** Install Go with the `.msi` from go.dev. Open PowerShell in the project folder and run:
 
@@ -79,15 +79,43 @@ To build a program you can keep and start without Go: `go build -o oca ./cmd/oca
 
 ## What is in the repository today
 
-| | |
+| Catalog | Coverage |
 |---|---|
-| Courses | 63 certifications from 22 vendor catalogs (and growing) |
-| Lessons | 8,205 (2,038 in English, the rest translations) |
-| Practice questions | 25,927 |
-| Course languages | 13: English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Portuguese (Brazil), Russian, Spanish |
-| Interface languages | 16, including right-to-left Arabic and Urdu |
+| Courses | 100 certifications across 27 vendor catalogs |
+| Lessons | 11,188 including 3,276 English originals |
+| Practice questions | 33,725 across all course languages |
+| Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
+| Interface languages | 17, including right-to-left Arabic and Urdu |
 
-Courses: AZ-900, AZ-104, AZ-305, AI-901, AI-103, SC-900, SC-200, SC-500, PL-300 (Microsoft); CLF-C02, AIF-C01, SAA-C03, DVA-C02, SOA-C03, AIP-C01, SAP-C03 (AWS); Cloud Digital Leader, Generative AI Leader, Associate Cloud Engineer, Professional Cloud Architect, Professional Cloud Security Engineer, Professional Data Engineer, Professional Machine Learning Engineer (Google Cloud); CCST Networking, CCNA, CyberOps Associate, ENCOR 350-401 (Cisco); A+, Network+, Security+, CySA+, Linux+, PenTest+, SecAI+ (CompTIA); CC, SSCP, CISSP, CCSP, CGRC (ISC2); JNCIA-Junos, JNCIA-MistAI, JNCIS-ENT (Juniper); HPE3-U01 Network Technician, HPE6-A85, HPE6-A86 (HPE Aruba Networking); 1Z0-811 Java Foundations, 1Z0-831 Java SE 25 Developer Professional (Oracle); PCEP, PCAP (Python Institute); JSE, JSA (JS Institute); CPE, CPA (C++ Institute); NCA-GENL, NCA-AIIO (NVIDIA); Certified Generative AI Engineer Associate (Databricks); ITIL Foundation (Version 5) (PeopleCert); Project Management Professional, PMP (PMI); SAP S/4HANA Financial Accounting, C_TS4FI (SAP); RHCSA EX200 (Red Hat); CKA (Linux Foundation); CSA (ServiceNow); Salesforce Certified Platform Administrator (Salesforce).
+| Vendor | Courses |
+|---|---|
+| AWS | [AIF-C01](content/aws/aif-c01/en/intro.md), [AIP-C01](content/aws/aip-c01/en/intro.md), [DEA-C01](content/aws/aws-data-engineer/en/intro.md), [DOP-C02](content/aws/aws-devops-pro/en/intro.md), [SCS-C03](content/aws/aws-security-specialty/en/intro.md), [CLF-C02](content/aws/clf-c02/en/intro.md), [DVA-C02](content/aws/dva-c02/en/intro.md), [SAA-C03](content/aws/saa-c03/en/intro.md), [SAP-C03](content/aws/sap-c03/en/intro.md), [SOA-C03](content/aws/soa-c03/en/intro.md) |
+| C++ Institute | [CPA-21-02](content/cpp-institute/cpa/en/intro.md), [CPE-20-01](content/cpp-institute/cpe/en/intro.md) |
+| Cisco | [200-201](content/cisco/cbrops/en/intro.md), [200-301](content/cisco/ccna-v2/en/intro.md), [100-150](content/cisco/ccst-net/en/intro.md), [350-401](content/cisco/encor/en/intro.md) |
+| CompTIA | [CompTIA A+](content/comptia/aplus/en/intro.md), [CompTIA Cybersecurity Analyst (CySA+) V4](content/comptia/cysa/en/intro.md), [CompTIA Linux+ (V8)](content/comptia/linuxplus/en/intro.md), [CompTIA Network+](content/comptia/netplus/en/intro.md), [CompTIA PenTest+ (V3)](content/comptia/pentestplus/en/intro.md), [CompTIA SecAI+ (V1)](content/comptia/secaiplus/en/intro.md), [CompTIA Security+ (V8)](content/comptia/secplus-v8/en/intro.md) |
+| Databricks | [Databricks Certified Data Engineer Associate](content/databricks/databricks-data-engineer-associate/en/intro.md), [Databricks Certified Generative AI Engineer Associate](content/databricks/dbx-genai/en/intro.md) |
+| GitHub | [GH-200](content/github/github-actions/en/intro.md), [GH-100](content/github/github-admin/en/intro.md), [GH-900](content/github/github-foundations/en/intro.md) |
+| Google | [Generative AI Leader](content/google/gcp-gail/en/intro.md) |
+| Google Cloud | [Associate Cloud Engineer](content/google-cloud/gcp-ace/en/intro.md), [Cloud Digital Leader](content/google-cloud/gcp-cdl/en/intro.md), [Professional Cloud Architect](content/google-cloud/gcp-pca/en/intro.md), [Professional Cloud Database Engineer](content/google-cloud/gcp-pcdb/en/intro.md), [Professional Cloud Security Engineer](content/google-cloud/gcp-pcse/en/intro.md), [Professional Data Engineer](content/google-cloud/gcp-pde/en/intro.md), [Professional Machine Learning Engineer](content/google-cloud/gcp-pmle/en/intro.md), [Professional Cloud DevOps Engineer](content/google-cloud/google-cloud-devops-pro/en/intro.md), [Professional Cloud Network Engineer](content/google-cloud/google-cloud-network-engineer/en/intro.md), [Associate Data Practitioner](content/google-cloud/google-data-practitioner/en/intro.md) |
+| HPE Aruba Networking | [HPE3-U01](content/hpe/hpe3-u01/en/intro.md), [HPE6-A85](content/hpe/hpe6-a85/en/intro.md), [HPE6-A86](content/hpe/hpe6-a86/en/intro.md) |
+| HashiCorp | [HashiCorp Certified: Terraform Associate (004)](content/hashicorp/terraform-004/en/intro.md), [HashiCorp Certified: Terraform Authoring & Operations Advanced](content/hashicorp/terraform-advanced/en/intro.md), [HashiCorp Certified: Vault Operations Advanced](content/hashicorp/vault-advanced/en/intro.md), [HashiCorp Certified: Vault Associate](content/hashicorp/vault-associate/en/intro.md) |
+| ISC2 | [CC](content/isc2/isc2-cc/en/intro.md), [CCSP](content/isc2/isc2-ccsp/en/intro.md), [CGRC](content/isc2/isc2-cgrc/en/intro.md), [CISSP](content/isc2/isc2-cissp/en/intro.md), [SSCP](content/isc2/isc2-sscp/en/intro.md) |
+| JS Institute | [JSA-41-01](content/js-institute/jsa/en/intro.md), [JSE-40-01](content/js-institute/jse/en/intro.md) |
+| Juniper | [Junos, Associate (JNCIA-Junos)](content/juniper/jncia-junos/en/intro.md), [Mist AI, Associate (JNCIA-MistAI)](content/juniper/jncia-mistai/en/intro.md), [Enterprise Routing and Switching, Specialist (JNCIS-ENT)](content/juniper/jncis-ent/en/intro.md), [Security, Specialist (JNCIS-SEC)](content/juniper/juniper-jncis-sec/en/intro.md) |
+| Linux Foundation | [CBA](content/linux-foundation/cba/en/intro.md), [CCA](content/linux-foundation/cilium-cca/en/intro.md), [CKA](content/linux-foundation/cka/en/intro.md), [CKAD](content/linux-foundation/ckad/en/intro.md), [CKS](content/linux-foundation/cks/en/intro.md), [OTCA](content/linux-foundation/cncf-otca/en/intro.md), [CNPA](content/linux-foundation/cnpa/en/intro.md), [CNPE](content/linux-foundation/cnpe/en/intro.md), [CGOA](content/linux-foundation/gitops-cgoa/en/intro.md), [ICA](content/linux-foundation/istio-ica/en/intro.md), [KCA](content/linux-foundation/kca/en/intro.md), [KCNA](content/linux-foundation/kcna/en/intro.md), [KCSA](content/linux-foundation/kubernetes-kcsa/en/intro.md), [LFCS](content/linux-foundation/lfcs/en/intro.md), [PCA](content/linux-foundation/pca-prom/en/intro.md) |
+| Linux Professional Institute | [DevOps Tools Engineer](content/lpi/lpi-devops-200/en/intro.md), [Web Development Essentials](content/lpi/lpi-web/en/intro.md) |
+| Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md) |
+| NVIDIA | [NCA-AIIO](content/nvidia/nca-aiio/en/intro.md), [NCA-GENL](content/nvidia/nca-genl/en/intro.md) |
+| Oracle | [Java Foundations](content/oracle/oracle-1z0-811/en/intro.md), [Java SE 25 Developer Professional](content/oracle/oracle-1z0-831/en/intro.md) |
+| PMI | [PMP](content/pmi/pmp/en/intro.md) |
+| PeopleCert | [ITIL Foundation (Version 5)](content/peoplecert/itil5f/en/intro.md) |
+| Python Institute | [PCAP: Certified Associate Python Programmer](content/python-institute/pcap/en/intro.md), [PCEP: Certified Entry-Level Python Programmer](content/python-institute/pcep/en/intro.md), [Certified Entry-Level Tester with Python](content/python-institute/python-pcet/en/intro.md), [Certified Professional Python Programmer Level 1](content/python-institute/python-pcpp1/en/intro.md) |
+| Red Hat | [EX200](content/redhat/rhcsa/en/intro.md) |
+| Redis | [Redis Associate Developer](content/redis/redis-associate/en/intro.md) |
+| SAP | [SAP Certified Associate: SAP S/4HANA Cloud Private Edition, Financial Accounting](content/sap/cts4fi/en/intro.md) |
+| Salesforce | [Salesforce Certified Platform Administrator](content/salesforce/sf-admin/en/intro.md) |
+| Scrum.org | [PSM I](content/scrum-org/psm-i/en/intro.md) |
+| ServiceNow | [Certified System Administrator (CSA)](content/servicenow/snow-csa/en/intro.md) |
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 
@@ -102,9 +130,9 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 ![Lesson page](docs/screenshots/lesson.png)
 ![Course page](docs/screenshots/course.png)
 
-## Built with Claude, reviewed by people
+## How course review works
 
-OpenCert Academy is built by one person with [Claude Code](https://claude.com/claude-code). Claude acts as the lead engineer and editor: it wrote the Go application, the security hardening and the English courses, and it checks every batch of work against the project rules. Teams of Claude agents translated the courses into the vendor languages, and a separate review pass checked each translation against the English.
+OpenCert Academy is built and maintained by one person with AI assistance. The assistant supports application development, security reviews, course authoring and translation, with project rules and quality checks guiding each stage. The project maintainer reviews changes before they ship.
 
 AI drafts are a starting point, not the finished product. Every lesson and question records where it came from and how far it has been reviewed (`origin`, `status` and `reviewers` in its front matter; the flow is in `docs/content-accuracy.md`):
 
@@ -123,7 +151,7 @@ Reviewers and native speakers are very welcome: see [CONTRIBUTING.md](CONTRIBUTI
 - Content lives as Markdown and YAML under `content/<vendor>/<exam>/<lang>/`, exam facts under `data/`. Exam facts (languages, question counts, time limits, passing scores) are recorded only after they are checked on the vendor's own page, with the URL and the date.
 - The same binary can also run as a hosted site (`oca serve`) with accounts, two-step sign-in, a consent ledger and retention jobs. Deploy files and runbooks are in `app/deploy/` and `docs/`. A hosted version is not the current focus.
 
-Run it from source (Linux, macOS or WSL, Go 1.27):
+Run it from source (Linux, macOS or WSL, Go 1.27.5 or newer):
 
 ```
 cd app

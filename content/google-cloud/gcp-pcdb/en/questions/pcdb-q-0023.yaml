@@ -1,0 +1,48 @@
+id: pcdb-q-0023
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A ticketing company needs relational transactions across locations because a seat must not be sold twice
+  during concurrent regional requests. Its current single-region architecture cannot meet the documented placement
+  and availability requirements.
+question: Which database is the strongest candidate for a proof of concept?
+options:
+- id: a
+  text: Cloud SQL with a larger regional instance
+- id: b
+  text: Firestore with a document per booking
+- id: c
+  text: Spanner with a distributed relational design
+- id: d
+  text: BigQuery with scheduled reservation updates
+answer:
+- c
+explanation:
+  correct: Spanner is the distributed relational candidate when the application requires relational transactions
+    across a distributed design; the team must test its schema and transaction behavior.
+  wrong:
+    a: Increasing a regional instance does not address the stated distributed placement and availability requirements
+      by itself.
+    b: A document model may suit some booking records, but it does not directly match the required relational transaction
+      design described here.
+    d: Scheduled analytical processing cannot safely serve concurrent seat reservation transactions.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/overview
+  title: Spanner overview
+  checked: '2026-12-13'
+  expect:
+  - Spanner simplifies your data architecture by bringing together relational, key-value, graph, and vector search
+    workloads
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

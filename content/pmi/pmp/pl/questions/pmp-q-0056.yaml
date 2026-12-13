@@ -1,0 +1,16 @@
+id: pmp-q-0056
+exam: pmp
+lang: pl
+scenario: "Zespół polega na jednym administratorze, który jako jedyny zna potok wydań. Zgłoszono ryzyko jego nieobecności, ale nic się nie zmieniło."
+question: "Jakie działanie najlepiej zapewni przekazanie wiedzy?"
+options:
+  - { id: a, text: "Przydzielić drugiego inżyniera do wspólnych wydań, rotować obowiązki i udokumentować procedurę potoku, ćwicząc ją w praktyce" }
+  - { id: b, text: "Poprosić administratora, aby kiedyś napisał stronę w wiki" }
+  - { id: c, text: "Zakazać administratorowi brania urlopu" }
+  - { id: d, text: "Nagrać jeden film instruktażowy" }
+explanation:
+  correct: "Przekazanie wymaga ustalenia krytycznej wiedzy, zdobywania jej przez wspólną praktykę i stworzenia środowiska, w którym dzielenie się nią jest rutyną. Pojedynczy materiał bez ćwiczeń rzadko przekazuje umiejętności."
+  wrong:
+    b: "Dokumentacja odkładana na później nie powstaje pod presją realizacji."
+    c: "Zakaz urlopu powoduje kruchość operacyjną i niechęć."
+    d: "Sam film nie rozwija kompetencji operacyjnych."

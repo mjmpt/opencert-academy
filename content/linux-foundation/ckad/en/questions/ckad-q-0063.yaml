@@ -1,0 +1,46 @@
+id: ckad-q-0063
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service fails with Operation not permitted after capabilities were dropped. It only needs to bind a
+  low-numbered port. Which fix is narrowest?
+question: Which capability change permits only the required low-numbered port binding?
+options:
+- id: a
+  text: Enable privilege escalation and restore all capabilities
+- id: b
+  text: Add only the capability required for binding the port, then verify
+- id: c
+  text: Enable privileged mode
+- id: d
+  text: Run as UID 0 and remove seccomp
+answer:
+- b
+explanation:
+  correct: Grant only the specific capability needed for the confirmed operation. The other choices grant unrelated
+    privilege or weaken separate controls.
+  wrong:
+    a: Enabling escalation and restoring every capability grants substantially more access than the single port-binding
+      operation needs.
+    c: Privileged mode grants broad container privileges rather than only the capability needed to bind the port.
+    d: Running as UID 0 and removing seccomp weakens separate controls and is broader than granting the specific
+      capability.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

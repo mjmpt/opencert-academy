@@ -1,0 +1,25 @@
+id: lfcs-q-0073
+exam: lfcs
+lang: de
+scenario: Eine Administration fügt `/etc/systemd/system/inventory.service` hinzu und führt `systemctl start inventory.service`
+  aus, doch systemd meldet, dass die angeforderte Unit nicht gefunden werden kann. Die Datei ist gültig und hat den richtigen
+  Namen.
+question: Welchen Befehl sollte die Administration ausführen, bevor sie den Start erneut anfordert?
+options:
+- id: a
+  text: systemctl daemon-reload
+- id: b
+  text: systemctl reset-failed inventory.service
+- id: c
+  text: systemctl enable inventory.service
+- id: d
+  text: journalctl --flush
+explanation:
+  correct: '`daemon-reload` veranlasst den Manager, Unit-Dateien, die auf dem Datenträger hinzugefügt oder geändert wurden,
+    erneut einzulesen, damit die neue Unit geladen werden kann.'
+  wrong:
+    b: '`reset-failed` löscht den Fehlerstatus und die Startzähler einer bekannten Unit. Eine neu geschriebene Definition
+      wird dadurch nicht erkannt.'
+    c: Durch Aktivieren wird der Start beim Systemstart für eine Unit konfiguriert, die systemd bereits laden kann. Neue Dateien
+      werden dadurch nicht in den Manager geladen.
+    d: Das Leeren betrifft die Handhabung des Journal-Speichers und ändert nicht die geladenen Unit-Definitionen von systemd.

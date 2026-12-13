@@ -1,0 +1,51 @@
+id: tf-q-0021
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator changed a managed object in the cloud console.
+question: What should they expect from a subsequent plan?
+options:
+- id: a
+  text: Terraform adopts the console value as the new configuration automatically.
+- id: b
+  text: It will delete the state file automatically.
+- id: c
+  text: It will treat the console change as a new configuration block.
+- id: d
+  text: It may propose reconciling the object toward configuration after refresh.
+answer:
+- d
+explanation:
+  correct: Terraform normally refreshes managed objects during planning and can propose changes to restore configured
+    values.
+  wrong:
+    a: A console edit is not automatically adopted as desired configuration; the plan may propose restoring the
+      declared value.
+    b: A console edit does not delete the state file. The next plan refreshes observations and compares the object
+      with the declared configuration.
+    c: Terraform does not turn remote edits into new HCL resource blocks. Configuration must be changed explicitly.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: State
+  checked: '2026-12-12'
+  expect:
+  - mapping between configured resource instances and remote objects
+  - state
+- url: https://developer.hashicorp.com/terraform/intro/core-workflow
+  title: Overview of the core Terraform workflow
+  checked: '2026-12-12'
+  expect:
+  - core Terraform workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

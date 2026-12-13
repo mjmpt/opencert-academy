@@ -1,0 +1,44 @@
+id: gcd-q-0067
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cost recommendation proposes reducing a database tier. Its average CPU is low, but checkout has a strict
+  latency objective and monthly peaks are high.
+question: What is the safest next action?
+options:
+- id: a
+  text: Apply the change and watch monthly billing
+- id: b
+  text: Review peak utilization and dependent service objectives, then stage a measured change with rollback
+- id: c
+  text: Dismiss all cost recommendations permanently
+- id: d
+  text: Replace the database with an untested smaller service
+answer:
+- b
+explanation:
+  correct: The owner should test peak capacity and service impact, then make a controlled change with a rollback
+    path.
+  wrong:
+    a: Billing observation alone does not establish that peak latency and capacity remain acceptable.
+    c: Dismissing all recommendations discards useful candidates without assessing them.
+    d: An untested replacement creates additional risk and does not validate the proposed resize.
+sources:
+- url: https://docs.cloud.google.com/recommender/docs/quickstart-active-assist
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - impacts are assessed by a reviewer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

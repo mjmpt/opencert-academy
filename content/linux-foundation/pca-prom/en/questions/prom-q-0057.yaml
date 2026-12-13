@@ -1,0 +1,45 @@
+id: prom-q-0057
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-client-libraries
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team writes a minimal metrics endpoint because its application language has no suitable client library.
+  A scrape parses the first samples but intermittently rejects responses when a label contains a quote.
+question: What should the team correct first?
+options:
+- id: a
+  text: Convert every metric into an untyped sample without metadata.
+- id: b
+  text: Add one timestamp to the response and remove all label values.
+- id: c
+  text: Send each sample as a separate TCP connection without an HTTP response.
+- id: d
+  text: Escape quotes, backslashes, and line feeds in label values according to the exposition format.
+answer:
+- d
+explanation:
+  correct: The exposition format requires escaping special characters in label values, so malformed escaping can
+    invalidate samples.
+  wrong:
+    a: Omitting metadata does not make invalid label escaping valid.
+    b: Timestamps are not a substitute for correctly encoded labels, and labels need not all be removed.
+    c: Prometheus exposition is served over HTTP, not as an unframed TCP sample stream.
+sources:
+- url: https://prometheus.io/docs/instrumenting/exposition_formats/
+  title: Exposition formats (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - backslash, double-quote, and line feed must be escaped
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

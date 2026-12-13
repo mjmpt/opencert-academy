@@ -1,0 +1,45 @@
+id: cnpe-q-0014
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: CI updates a configuration repository with a new image digest. Argo CD reports the application synchronized,
+  but the new Deployment Pods are not ready and the service synthetic check fails. The release manager must decide
+  whether to promote the dependent service.
+question: What is the appropriate pipeline decision?
+options:
+- id: a
+  text: Continue promotion because synchronization confirms successful user requests.
+- id: b
+  text: Stop promotion, inspect rollout and health evidence, and resolve or recover the release.
+- id: c
+  text: Change the image pull policy and continue without checking Pod conditions.
+- id: d
+  text: Remove the Deployment from Git so the controller stops reporting status.
+answer:
+- b
+explanation:
+  correct: Synchronization reports reconciliation of desired resources, while readiness and service checks show
+    the rollout is not yet healthy.
+  wrong:
+    a: Sync status does not establish that Pods are ready or that user operations succeed.
+    c: Pull policy does not address the known readiness and service failures.
+    d: Removing the managed resource is not a safe response and can cause the controller to delete it.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - automated sync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

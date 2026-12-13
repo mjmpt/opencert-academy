@@ -1,0 +1,44 @@
+id: awsdop-q-0014
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pipeline test passes on a package, but production rebuilds from the same commit and receives a different
+  binary.
+question: Which change most directly improves release traceability?
+options:
+- id: a
+  text: Rebuild the package in each account and compare the filenames.
+- id: b
+  text: Apply a `latest` tag after production deployment and treat it as the audit record.
+- id: c
+  text: Promote the tested artifact and record its immutable version or digest with the source revision.
+- id: d
+  text: Keep only the source archive because it can reproduce any build exactly.
+answer:
+- c
+explanation:
+  correct: Promoting the tested artifact avoids rebuilding, and recording its digest or immutable version with the
+    source revision links the release to what was tested.
+  wrong:
+    a: Filenames do not prove that rebuilt binaries are identical or connect them reliably to the tested artifact.
+    b: A movable `latest` tag can point to different artifacts over time, so it is not a reliable audit record.
+    d: Source alone does not ensure an identical rebuild because build inputs and environments can vary.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/tutorials-simple-s3.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - versioned S3 source bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

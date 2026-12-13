@@ -1,0 +1,45 @@
+id: cca-q-0039
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-observability-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A rollout team opens Hubble UI and sees no dependency edge for a new worker. The UI is connected to the
+  expected namespace, but the worker has not yet sent a request during the observation window.
+question: What is the most useful next step to determine whether the path is observable?
+options:
+- id: a
+  text: Increase the browser zoom until hidden graph edges become visible.
+- id: b
+  text: Generate an authorized test request, then inspect the resulting flow events.
+- id: c
+  text: Replace the workload readiness probe with a TCP socket check.
+- id: d
+  text: Assume the service has no network dependencies and close the incident.
+answer:
+- b
+explanation:
+  correct: The map represents observed communication. A controlled request can create traffic to inspect, after
+    which the operator can review the associated events.
+  wrong:
+    a: Zoom does not create flow data or add an unobserved dependency.
+    c: A readiness probe change does not establish whether the intended service path generated observable traffic.
+    d: An absent edge without traffic is not evidence that no dependency exists.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-ui/
+  title: Service Map & Hubble UI
+  checked: '2026-12-13'
+  expect:
+  - These requests will then be displayed in the UI as service dependencies
+  - inspect each recent Hubble flow event
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

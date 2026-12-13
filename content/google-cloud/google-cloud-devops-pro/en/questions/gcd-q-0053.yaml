@@ -1,0 +1,43 @@
+id: gcd-q-0053
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new organization-level log sink routes selected entries to a central bucket. The audit team also needs
+  entries from before the sink was created.
+question: How should the team obtain the earlier entries?
+options:
+- id: a
+  text: Extend the retention period of the central bucket to cause historical routing
+- id: b
+  text: Wait for the sink to backfill old entries after its first successful write
+- id: c
+  text: Create an exclusion filter on the source sink to replay older entries
+- id: d
+  text: Use a supported copy or export workflow for existing bucket data, because sinks route incoming entries
+answer:
+- d
+explanation:
+  correct: Log sinks do not retroactively route entries. Existing data needs a supported copy or export workflow.
+  wrong:
+    a: Changing destination retention does not transfer historical entries into that destination.
+    b: Sinks do not automatically backfill entries that arrived before the route existed.
+    c: Exclusions affect routing decisions for incoming entries and do not replay history.
+sources:
+- url: https://docs.cloud.google.com/logging/docs/routing/overview
+  title: Route log entries (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Route log entries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

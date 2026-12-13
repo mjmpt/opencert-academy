@@ -1,0 +1,42 @@
+id: gdp-q-0049
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Analysts need to query one curated dataset but should not browse unrelated project data.
+question: What access approach is most appropriate?
+options:
+- id: a
+  text: Make every analyst a service account administrator.
+- id: b
+  text: Grant a suitable dataset-level read role and the required query-job permission.
+- id: c
+  text: Grant project Editor to the analyst group.
+- id: d
+  text: Enable public access to the dataset.
+answer:
+- b
+explanation:
+  correct: Scope data access to the curated dataset and provide only the job permission required for queries.
+  wrong:
+    a: Service account administration is unrelated to analyst query needs.
+    c: Project Editor is broader than the dataset read and query-job permissions required here.
+    d: Public access exposes data beyond the approved group.
+sources:
+- url: https://docs.cloud.google.com/iam/docs/choose-predefined-roles
+  title: select the role or roles that contain the fewest permissions
+  checked: '2026-12-13'
+  expect:
+  - fewest permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

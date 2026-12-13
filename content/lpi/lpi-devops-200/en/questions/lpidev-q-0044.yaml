@@ -1,0 +1,43 @@
+id: lpidev-q-0044
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CI job builds a web service from a repository directory that also contains `.env`, test output, and
+  a local cache. A remote builder receives the full directory.
+question: What change most directly prevents those unrelated files from entering the build context?
+options:
+- id: a
+  text: Add matching exclusions to a .dockerignore file in the context root.
+- id: b
+  text: Add EXPOSE instructions for the application ports.
+- id: c
+  text: Set the runtime user to a non-root account.
+- id: d
+  text: Add a CMD instruction that removes the files when the container starts.
+answer:
+- a
+explanation:
+  correct: Docker uses .dockerignore to exclude matching files from the build context sent to the builder.
+  wrong:
+    b: EXPOSE documents a container port and does not filter build inputs.
+    c: A runtime user reduces privilege but has no effect on files sent in the build context.
+    d: CMD executes when a container starts, after the image has already been built with its contents.
+sources:
+- url: https://docs.docker.com/build/building/best-practices/
+  title: Building best practices (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - To exclude files not relevant to the build, without restructuring your source repository, use a .dockerignore file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

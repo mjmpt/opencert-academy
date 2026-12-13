@@ -1,0 +1,25 @@
+id: ghactions-q-0109
+exam: github-actions
+lang: pt-br
+scenario: Um trabalho de lançamento no repositório `payments-api` precisa carregar um pacote para uma conta de armazenamento
+  em nuvem. A equipe de segurança quer parar de armazenar uma chave permanente da nuvem nos segredos do repositório.
+question: Qual projeto de autenticação atende à solicitação e mantém a autorização da nuvem sob o controle do provedor de
+  nuvem?
+options:
+- id: a
+  text: Armazene um token de acesso pessoal como segredo da organização e use-o para o carregamento.
+- id: b
+  text: Solicite um token OIDC do GitHub e troque-o sob uma política de confiança da nuvem restrita ao repositório.
+- id: c
+  text: 'Conceda `contents: write` ao trabalho e use o `GITHUB_TOKEN` fornecido automaticamente como chave da nuvem.'
+- id: d
+  text: Coloque a senha da conta na nuvem em uma variável do fluxo de trabalho e altere-a todo mês.
+explanation:
+  correct: O OIDC permite que o fluxo de trabalho apresente um token de identidade do GitHub ao provedor de nuvem, que pode
+    emitir acesso de curta duração após validar as declarações configuradas.
+  wrong:
+    a: Um token de acesso pessoal é uma credencial do GitHub e não substitui a troca de credenciais do provedor de nuvem.
+    c: '`GITHUB_TOKEN` serve para acesso à API do GitHub; a permissão de conteúdo do repositório não estabelece federação
+      com a nuvem.'
+    d: Uma variável não é um armazenamento protegido de segredos, e uma senha recorrente continua sendo uma credencial de
+      nuvem de longa duração.

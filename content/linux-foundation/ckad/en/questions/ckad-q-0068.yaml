@@ -1,0 +1,45 @@
+id: ckad-q-0068
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Clients connect to Service port 80. The application listens on Pod port 8080.
+question: Which port mapping should the Service use?
+options:
+- id: a
+  text: Set port to 8080 and targetPort to 80.
+- id: b
+  text: Set targetPort to the Service ClusterIP and omit port.
+- id: c
+  text: Set both port and targetPort to 80; containerPort changes the listener.
+- id: d
+  text: Set port to 80 and targetPort to 8080.
+answer:
+- d
+explanation:
+  correct: The Service port is the client-facing port, while targetPort is where traffic is sent on the backend
+    pod.
+  wrong:
+    a: This reverses the mapping. Clients connect to Service port 80, while the backend application listens on targetPort
+      8080.
+    b: targetPort names or numbers the backend port, not the Service ClusterIP; the Service port must also be specified.
+    c: The backend listens on 8080, so targetPort must point there; containerPort is descriptive and does not change
+      the process listener.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - a method for exposing a network application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

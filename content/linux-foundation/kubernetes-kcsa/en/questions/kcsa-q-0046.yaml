@@ -1,0 +1,49 @@
+id: kcsa-q-0046
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.10
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator receives a kubeconfig file as an attachment from an unknown
+  sender. It includes a cluster entry and an exec authentication command.
+question: What is the safest next step before using the file?
+options:
+- id: a
+  text: Replace the current context with the attachment's context name
+- id: b
+  text: Run a harmless kubectl get command to validate the attachment
+- id: c
+  text: Add the file to the normal kubeconfig merge and inspect it later
+- id: d
+  text: Inspect the configuration through a trusted process and verify its source
+answer:
+- d
+explanation:
+  correct: Kubernetes warns that specially crafted kubeconfig files can execute code
+    or expose files. Inspect untrusted content and verify its source before any client
+    uses it.
+  wrong:
+    b: Even a seemingly harmless client command can process authentication configuration
+      and invoke the configured exec plugin.
+    c: Merging first still places untrusted cluster and authentication settings into
+      the operator's active client configuration.
+    a: Changing the current context does not validate the endpoint or exec command
+      and can make risky configuration active.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/organize-cluster-access-kubeconfig/
+  title: Organizing Cluster Access Using kubeconfig Files (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Using a specially-crafted kubeconfig file could result in malicious code execution
+    or file exposure.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

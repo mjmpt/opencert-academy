@@ -1,0 +1,16 @@
+id: pmp-q-0083
+exam: pmp
+lang: pl
+scenario: 'Zgłoszenie aktualizacji oprogramowania mówi jedynie o usprawnieniu raportowania. Zależnie od interpretacji zespoły rozumieją to jako tworzenie wykresów, alertów albo przebudowę hurtowni danych.'
+question: 'Którego mechanizmu definiowania zakresu brakuje?'
+options:
+  - { id: a, text: 'Baseline the schedule' }
+  - { id: b, text: 'Define scope with stakeholders' }
+  - { id: c, text: 'Break down scope' }
+  - { id: d, text: 'Obtain stakeholder agreement on scope' }
+explanation:
+  correct: 'Precyzyjne zdefiniowanie zakresu wspólnie z interesariuszami zapobiega dowolnym interpretacjom. Usprawnienie raportowania to życzenie, a nie definicja zakresu.'
+  wrong:
+    a: 'Nie da się ustalić harmonogramu na podstawie niejasnego zakresu.'
+    c: 'Podział zakresu wymaga wcześniejszego jego zdefiniowania.'
+    d: 'Nie można uzgodnić niezdefiniowanego zakresu.'

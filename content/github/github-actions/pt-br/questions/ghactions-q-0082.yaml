@@ -1,0 +1,20 @@
+id: ghactions-q-0082
+exam: github-actions
+lang: pt-br
+scenario: Um firewall de fabricante deve aceitar solicitações de implantação provenientes de um único intervalo público estável.
+question: Qual projeto é adequado quando há executores maiores compatíveis com Linux disponíveis?
+options:
+- id: a
+  text: Permitir todos os intervalos retornados na chave Actions dos metadados REST
+- id: b
+  text: Usar a injeção de VNET do Azure e tratar endereços dinâmicos como fixos
+- id: c
+  text: Atribuir um intervalo de IP estático ao pool de executores maiores e permiti-lo no fabricante
+- id: d
+  text: Usar ubuntu-latest e consultar o endereço no log do job
+explanation:
+  correct: Correto. Pools compatíveis de executores maiores podem receber um intervalo estático para regras de firewall.
+  wrong:
+    a: Os intervalos dos metadados são compartilhados e amplos.
+    b: Os endereços dos executores Azure VNET são dinâmicos neste modo.
+    d: Jobs hospedados padrão não fornecem um endereço público estável por repositório.

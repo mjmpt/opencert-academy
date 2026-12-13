@@ -1,0 +1,44 @@
+id: kcn-q-0005
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod remains Pending with no node assigned. Its events report that no node meets the requested CPU and
+  affinity constraints. Where should the operator investigate first?
+question: Which layer and evidence match this unscheduled Pod?
+options:
+- id: a
+  text: The readiness probe response from the container.
+- id: b
+  text: Container logs from the application process.
+- id: c
+  text: The Service port and targetPort mapping.
+- id: d
+  text: Scheduler placement requirements and eligible node capacity.
+answer:
+- d
+explanation:
+  correct: No node assignment and a scheduling event point to requests and placement constraints. Compare requests
+    and affinity with eligible node capacity.
+  wrong:
+    a: The container readiness check cannot report application health before the container runs.
+    b: The application has not started on a node, so its process logs cannot explain this placement failure.
+    c: Service ports affect traffic after a workload is running and selected.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - scheduler
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

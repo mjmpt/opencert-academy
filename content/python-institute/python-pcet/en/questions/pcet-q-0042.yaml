@@ -1,0 +1,44 @@
+id: pcet-q-0042
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python 3 team fixes a static warning in a file importer. The report is clean, but the path also handles
+  empty files and malformed rows.
+question: Which evidence best supports closing the change?
+options:
+- id: a
+  text: Record only that the analyzer returned no findings.
+- id: b
+  text: Test valid, empty, and malformed inputs, rerun the normal analyzer configuration, and review rule changes.
+- id: c
+  text: Suppress the warning and report the code correct.
+- id: d
+  text: Run one typical input and skip diff review.
+answer:
+- b
+explanation:
+  correct: These input cases exercise the importer’s key paths, and rerunning the normal analyzer plus reviewing
+    rule changes verifies the fix without weakening checks.
+  wrong:
+    a: A clean analyzer report does not demonstrate correct handling of empty files or malformed rows.
+    c: A suppression hides the finding and does not establish correct behavior.
+    d: One typical input misses the stated edge cases, and skipping diff review can leave unintended changes unnoticed.
+sources:
+- url: https://docs.python.org/3/library/warnings.html
+  title: warnings, Warning control
+  checked: '2026-12-13'
+  expect:
+  - The warnings filter controls whether warnings are ignored, displayed, or turned into errors
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

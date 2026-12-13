@@ -1,0 +1,28 @@
+id: itil-q-0033
+exam: itil5f
+lang: pl
+scenario: Menedżer proponuje pominięcie pozyskiwania i pozwolenie zespołom budującym
+  na kupowanie narzędzi za pomocą kart zespołowych, gdy tylko ich potrzebują. Koszty
+  rozpraszają się, a przeglądy bezpieczeństwa w ogóle się nie odbywają.
+question: Jaki element nadzoru nad cyklem życia zostaje utracony?
+options:
+- id: a
+  text: Nic. Pozyskiwanie to biurokracja
+- id: b
+  text: Przegląd bezpieczeństwa należy wyłącznie do eksploatacji
+- id: c
+  text: Pozyskiwanie zapewnia zdolności zgodne ze specyfikacją, w tym nadzór nad dostawcami,
+    bezpieczeństwem i kosztami. Pominięcie go oznacza niewielki zysk czasu kosztem
+    niekontrolowanego ryzyka
+- id: d
+  text: Każdy zespół budujący dysponuje wiedzą prawną w zakresie zamówień
+explanation:
+  correct: Pozyskiwanie służy temu, by zdobywać odpowiednie zdolności pod kontrolą.
+    Jego usunięcie rozprasza wydatki i omija nadzór nad dostawcami oraz bezpieczeństwem.
+  wrong:
+    a: Zakupy dokonywane kartami zespołów ukrywają całkowity koszt i pomijają analizę
+      dostawców.
+    b: Wymagania bezpieczeństwa określa się podczas projektowania, a egzekwuje przy
+      pozyskiwaniu i budowaniu.
+    d: Zamówienia i nadzór nad dostawcami należą do pozyskiwania, a nie do dodatkowych
+      zadań zespołów budujących.

@@ -1,0 +1,23 @@
+id: ghactions-q-0100
+exam: github-actions
+lang: es
+scenario: Un equipo encuentra una acción útil de Marketplace, pero el flujo de trabajo hace referencia actualmente
+  a su rama predeterminada. El revisor de seguridad aprobó un commit específico del propio repositorio de la acción.
+question: ¿Qué referencia en el flujo de trabajo conserva mejor la revisión del código aprobada?
+options:
+- id: a
+  text: Use el nombre de la rama predeterminada del repositorio en la referencia uses.
+- id: b
+  text: Copie los metadatos de la acción en el flujo de trabajo y elimine la referencia uses.
+- id: c
+  text: Use la etiqueta de la versión más reciente para recibir actualizaciones automáticamente.
+- id: d
+  text: Use el SHA completo del commit de la acción después de verificar el origen de su repositorio.
+explanation:
+  correct: Un SHA completo de commit verificado señala la revisión exacta aprobada y no cambia cuando se modifica
+    una rama o etiqueta.
+  wrong:
+    a: La rama predeterminada avanza a medida que se añaden commits, por lo que las ejecuciones futuras podrían
+      usar código que el revisor no inspeccionó.
+    b: Los metadatos describen las entradas y la ejecución de la acción, pero no copian ni reemplazan su implementación.
+    c: Una etiqueta de versión puede cambiarse de ubicación o eliminarse, por lo que no garantiza una revisión inmutable.

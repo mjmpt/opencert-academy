@@ -1,0 +1,24 @@
+id: lfcs-q-0092
+exam: lfcs
+lang: de
+scenario: Ein Administrator setzt TOOL_HOME in einem Bash-Profil. Die interaktive Shell zeigt den Wert an, aber
+  ein aus dieser Shell gestarteter Befehl kann ihn nicht sehen.
+question: Was sollte der Administrator zuerst prüfen?
+options:
+- id: a
+  text: Ob TOOL_HOME in die von Kindprozessen übernommene Umgebung exportiert wurde.
+- id: b
+  text: Ob das Profil ausführbar gemacht wurde, damit der Kindprozess es verarbeiten kann.
+- id: c
+  text: Ob der harte nofile-Grenzwert höher ist als der Wert von TOOL_HOME.
+- id: d
+  text: Ob /etc/profile in das Arbeitsverzeichnis des Befehls kopiert wurde.
+explanation:
+  correct: Eine Shell-Variable ist in der Shell sichtbar, aber ein Kindprozess erhält sie nur, wenn sie exportiert
+    oder anderweitig in seine Umgebung aufgenommen wurde.
+  wrong:
+    b: Startdateien werden von der Shell gelesen, nicht vom Kindprozess als ausführbare Programme ausgeführt. Das
+      fehlende Exportieren ist hier entscheidend.
+    c: nofile steuert Dateideskriptoren und hat keinen Bezug dazu, ob eine Umgebungsvariable übernommen wird.
+    d: Bash liest je nach Aufrufmodus die zutreffenden Startdateien. /etc/profile muss sich nicht im aktuellen Verzeichnis
+      befinden.

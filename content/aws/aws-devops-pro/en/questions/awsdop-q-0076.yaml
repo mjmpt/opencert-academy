@@ -1,0 +1,45 @@
+id: awsdop-q-0076
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A worker backlog grows during partner imports. CPU rises briefly, but queue age is the metric that correlates
+  with delayed customer results. The service can safely process more jobs in parallel within a reviewed capacity
+  limit.
+question: Which response is the best first scaling signal?
+options:
+- id: a
+  text: Scale on every single CPU datapoint without a maximum.
+- id: b
+  text: Use sustained queue age or backlog demand with bounded worker capacity.
+- id: c
+  text: Page on the event count and manually add workers for each message.
+- id: d
+  text: Treat a target health check as a direct measure of backlog.
+answer:
+- b
+explanation:
+  correct: The measured queue delay matches the customer-impact problem, and bounded capacity limits the scaling
+    effect.
+  wrong:
+    a: A single datapoint can be noisy, and unbounded scaling creates operational and cost risk.
+    c: Per-message paging is noisy and does not automate the capacity response.
+    d: Health checks report target eligibility, not queue age.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Capabilities of auto scaling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: awsdeng-q-0082
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team shares one workgroup, but a user cannot select it in the Athena console.
+question: What is the most direct explanation?
+options:
+- id: a
+  text: The user lacks permission to use that workgroup
+- id: b
+  text: The S3 table has not been vacuumed
+- id: c
+  text: The workgroup must be created by Redshift
+- id: d
+  text: The SQL statement has too many columns
+answer:
+- a
+explanation:
+  correct: Users need permissions to run queries in the workgroup they intend to use.
+  wrong:
+    b: Vacuum is a Redshift operation and does not authorize Athena.
+    c: Athena workgroups are not created by Redshift.
+    d: SQL column count does not explain inability to select a workgroup.
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - Make sure your permissions allow you to run queries in a workgroup that you intend to use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

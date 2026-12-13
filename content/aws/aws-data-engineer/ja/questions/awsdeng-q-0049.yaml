@@ -1,0 +1,20 @@
+id: awsdeng-q-0049
+exam: aws-data-engineer
+lang: ja
+scenario: オペレーターは、Glue ジョブと実行 ID を安定して特定できる方法を実行結果に含めたいと考えています。
+question: 最適化された統合ではどのような動作が提供されますか？
+options:
+- id: a
+  text: リクエストから JobName を抽出し、レスポンスに挿入する
+- id: b
+  text: 出力パーティションごとにクローラーを作成する
+- id: c
+  text: 完全な S3 データセットを Step Functions の履歴に保存する
+- id: d
+  text: ETL ジョブが書き込んだすべての行を返す
+explanation:
+  correct: 最適化された統合は JobName を抽出してレスポンスに挿入します。それ以外の場合、レスポンスには通常 JobRunID が含まれます。
+  wrong:
+    b: クローラーは自動的に作成されません。
+    c: 大容量データは実行履歴ではなく、S3 に保存するのが適切です。
+    d: この統合が返すのはタスクのメタデータであり、データセット全体ではありません。

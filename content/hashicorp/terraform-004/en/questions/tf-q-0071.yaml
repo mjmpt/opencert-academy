@@ -1,0 +1,46 @@
+id: tf-q-0071
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer is testing a child module beside the root configuration in a
+  monorepo. The CI runner checks out the same repository layout.
+question: Which source is most suitable for this local iteration?
+options:
+- id: a
+  text: A relative filesystem path to the sibling module
+- id: b
+  text: An absolute path under the developer home directory
+- id: c
+  text: A public registry address for an unpublished directory
+- id: d
+  text: A provider alias matching the directory name
+answer:
+- a
+explanation:
+  correct: A relative local path supports development against code in the same repository
+    layout.
+  wrong:
+    b: The absolute path is machine-specific and will not exist on other runners.
+    c: An unpublished local directory is not addressed through a public registry release.
+    d: Provider aliases route provider configurations and do not identify module source
+      code.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/block/module
+  title: module block reference
+  checked: '2026-12-12'
+  expect:
+  - source argument
+  - version argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

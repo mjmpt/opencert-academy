@@ -1,0 +1,20 @@
+id: psmi-q-0004
+exam: psm-i
+lang: zh-hans
+scenario: 开发人员发现一项依赖关系，这改变了他们为实现 Sprint 目标而制定的计划。
+question: 他们何时可以调整 Sprint 待办事项列表？
+options:
+- id: a
+  text: 只能在 Sprint 计划会议期间。
+- id: b
+  text: 只要他们获得了足够的信息来调整计划，就可以调整，包括在一天之中。
+- id: c
+  text: 只能在 Sprint 评审中获得利益相关者批准后。
+- id: d
+  text: 只能在产品负责人取消 Sprint 之后。
+explanation:
+  correct: 开发人员会随着学习不断调整计划；每日 Scrum 并不是重新规划的唯一时机。
+  wrong:
+    a: Sprint 待办事项列表会在整个 Sprint 期间不断演进。
+    c: Sprint 评审与利益相关者一起检查结果；它不是唯一的规划时机。
+    d: 只有 Sprint 目标已过时才能取消 Sprint，且取消权属于产品负责人。

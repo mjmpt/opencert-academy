@@ -1,0 +1,43 @@
+id: lfcs-q-0061
+exam: lfcs
+objective_ids:
+- lfcs-storage-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A host has a newly prepared swap file at /var/swap-work. The administrator wants to use it immediately
+  without changing the boot configuration.
+question: Which command activates the file now?
+options:
+- id: a
+  text: swapon /var/swap-work
+- id: b
+  text: mkswap /var/swap-work
+- id: c
+  text: systemctl daemon-reload
+- id: d
+  text: swapoff /var/swap-work
+answer:
+- a
+explanation:
+  correct: swapon activates the prepared file for paging and swapping.
+  wrong:
+    b: mkswap initializes the swap-area metadata but does not enable it for current use.
+    c: daemon-reload refreshes systemd unit configuration and does not activate a swap file by path.
+    d: swapoff disables an active swap area, the reverse of the requested action.
+sources:
+- url: https://man7.org/linux/man-pages/man8/swapon.8.html
+  title: swapon(8) (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - swapon is used to specify devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

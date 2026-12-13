@@ -15,9 +15,9 @@ import (
 var files embed.FS
 
 // Supported is the order shown in the language switcher: English, Spanish,
-// Portuguese, French, German, Italian first, then the remaining languages
+// Portuguese, French, German, Italian, Polish, then the remaining languages
 // roughly by number of speakers.
-var Supported = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+var Supported = []string{"en", "es", "pt-br", "fr", "de", "it", "pl", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 var rtl = map[string]bool{"ar": true, "ur": true}
 
@@ -27,14 +27,14 @@ var names = map[string]string{
 	"en": "English", "zh-hans": "中文 (简体)", "zh-hant": "中文 (繁體)", "hi": "हिन्दी",
 	"es": "Español", "ar": "العربية", "fr": "Français", "bn": "বাংলা",
 	"pt-br": "Português (Brasil)", "ru": "Русский", "ur": "اردو",
-	"ja": "日本語", "ko": "한국어", "de": "Deutsch", "id": "Bahasa Indonesia", "it": "Italiano",
+	"ja": "日本語", "ko": "한국어", "de": "Deutsch", "id": "Bahasa Indonesia", "it": "Italiano", "pl": "Polski",
 }
 
 // shorts are the labels shown next to the flag in the header.
 var shorts = map[string]string{
 	"en": "EN", "zh-hans": "简", "zh-hant": "繁", "hi": "हि", "es": "ES", "ar": "ع",
 	"fr": "FR", "bn": "বা", "pt-br": "PT", "ru": "RU", "ur": "ار",
-	"ja": "JA", "ko": "KO", "de": "DE", "id": "ID", "it": "IT",
+	"ja": "JA", "ko": "KO", "de": "DE", "id": "ID", "it": "IT", "pl": "PL",
 }
 
 // Name returns a language's own name, or the code if unknown.
@@ -81,7 +81,7 @@ func init() {
 }
 
 // Launch is the full launch language set (catalogs may still be missing).
-var Launch = []string{"en", "es", "pt-br", "fr", "de", "it", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
+var Launch = []string{"en", "es", "pt-br", "fr", "de", "it", "pl", "zh-hans", "hi", "ar", "bn", "ru", "ur", "id", "ja", "ko", "zh-hant"}
 
 func IsSupported(l string) bool {
 	_, ok := catalogs[l]
@@ -216,7 +216,7 @@ func match(tag string) string {
 			}
 		}
 		return "zh-hans"
-	case "en", "es", "hi", "ar", "fr", "bn", "ru", "ur", "ja", "ko", "de", "id", "it":
+	case "en", "es", "hi", "ar", "fr", "bn", "ru", "ur", "ja", "ko", "de", "id", "it", "pl":
 		return base
 	}
 	return ""
@@ -239,6 +239,7 @@ var countryLang = map[string]string{
 	"SA": "ar", "EG": "ar", "AE": "ar", "MA": "ar", "DZ": "ar", "TN": "ar", "LY": "ar", "SD": "ar", "IQ": "ar", "SY": "ar",
 	"JO": "ar", "LB": "ar", "PS": "ar", "KW": "ar", "QA": "ar", "BH": "ar", "OM": "ar", "YE": "ar", "MR": "ar",
 	"JP": "ja", "KR": "ko", "DE": "de", "AT": "de", "ID": "id", "IT": "it",
+	"PL": "pl",
 }
 
 func fromCountry(cc string) string { return countryLang[strings.ToUpper(strings.TrimSpace(cc))] }

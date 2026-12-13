@@ -1,0 +1,23 @@
+id: ghactions-q-0027
+exam: github-actions
+lang: es
+scenario: Un editor que reconoce el esquema marca como válida una nueva entrada de acción, pero el paso falla porque
+  la acción no la reconoce.
+question: ¿Cuál es la mejor comprobación siguiente?
+options:
+- id: a
+  text: Convierta el nombre de la entrada a mayúsculas porque GitHub normaliza todas las entradas de acción.
+- id: b
+  text: Revise los metadatos de la revisión de la acción o su documentación para consultar las entradas declaradas.
+- id: c
+  text: Aumente los permisos del token en el nivel del flujo de trabajo para que la entrada esté disponible.
+- id: d
+  text: Mueva la entrada al desencadenador del flujo de trabajo para que la acción pueda leerla globalmente.
+explanation:
+  correct: Los metadatos de la acción definen las entradas admitidas; las sugerencias del editor no pueden anular
+    ese contrato.
+  wrong:
+    a: Cambiar las mayúsculas y minúsculas no declara una entrada. Una acción solo puede aceptar las entradas que
+      admite su interfaz.
+    c: Los permisos del token controlan la autorización de la API, no la interfaz de entrada de la acción.
+    d: Las entradas del desencadenador del flujo de trabajo son una interfaz aparte y no crean entradas de acción.

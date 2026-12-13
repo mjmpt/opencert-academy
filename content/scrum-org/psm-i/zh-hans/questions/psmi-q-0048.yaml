@@ -1,0 +1,20 @@
+id: psmi-q-0048
+exam: psm-i
+lang: zh-hans
+scenario: 一个数据平台团队在 Sprint 期间发现集成测试失败。部门主管要求 Scrum Master 将修复工作分配给经验最丰富的 Developer。
+question: 最佳应对方式是什么？
+options:
+- id: a
+  text: 帮助 Developers 检查 Sprint 目标，并决定如何调整计划。
+- id: b
+  text: 将修复工作分配给专家，并要求每小时更新一次状态。
+- id: c
+  text: 请 Product Owner 接手技术工作，直到测试通过。
+- id: d
+  text: 冻结 Sprint 待办事项列表，以便原始预测仍可进行比较。
+explanation:
+  correct: Developers 在关注 Sprint 目标的同时，决定如何调整工作；Scrum Master 可以协助开展讨论。
+  wrong:
+    b: Scrum Master 不会分配 Developers 的工作，也不会强制要求每小时汇报。
+    c: Product Owner 负责排列 Product Backlog 的优先顺序，不会接手技术工作。
+    d: Developers 在学习并调整计划的过程中更新 Sprint 待办事项列表。

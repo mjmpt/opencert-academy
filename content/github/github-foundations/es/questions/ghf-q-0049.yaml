@@ -1,0 +1,23 @@
+id: ghf-q-0049
+exam: github-foundations
+lang: es
+scenario: Un desarrollador quiere cambiar el modelo de IA que se utiliza en la interacción actual de Copilot Chat
+  sin cambiar el modo de la tarea.
+question: ¿Qué control está diseñado para seleccionar entre los modelos de chat disponibles?
+options:
+- id: a
+  text: El selector de rama del repositorio
+- id: b
+  text: El menú de activadores del flujo de trabajo
+- id: c
+  text: El selector de modelo de chat
+- id: d
+  text: La configuración de revisión de solicitudes de incorporación de cambios
+explanation:
+  correct: Copilot Chat ofrece un control de selección de modelos para elegir entre los modelos disponibles en el
+    contexto de la cuenta y el cliente compatibles.
+  wrong:
+    a: Un selector de rama cambia el contexto del repositorio, no el modelo que se usa en el chat.
+    b: Un activador de flujo de trabajo controla la automatización de GitHub Actions.
+    d: Una configuración de revisión afecta a las políticas de las solicitudes de incorporación de cambios, no a
+      la elección del modelo de Copilot.

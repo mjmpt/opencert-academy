@@ -1,0 +1,47 @@
+id: lfcs-q-0053
+exam: lfcs
+objective_ids:
+- lfcs-storage-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A host administrator edited `/etc/fstab` to add a data volume. A service owner asks whether the filesystem
+  is mounted now, before the next reboot.
+question: Which check directly inspects the active mount covering the service path?
+options:
+- id: a
+  text: Use `findmnt --target /srv/data` and inspect the reported active source.
+- id: b
+  text: Read only the fstab line and treat it as proof of the current mount state.
+- id: c
+  text: Run `pvdisplay` and infer the mount from the physical volume status.
+- id: d
+  text: Run `mkfs` on the configured source to force the mount table to refresh.
+answer:
+- a
+explanation:
+  correct: findmnt without fstab-only selection inspects the current mount information and can resolve the filesystem
+    covering a target path.
+  wrong:
+    b: fstab describes configured mounts, but an entry can fail or remain unmounted. It is not the active kernel
+      mount table.
+    c: pvdisplay reports LVM physical-volume metadata. A PV can exist without any filesystem mounted at the requested
+      path.
+    d: mkfs creates a filesystem and risks destroying data. It neither refreshes mount state nor confirms the active
+      source.
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/findmnt.8.html
+  title: findmnt(8)
+  checked: '2026-12-13'
+  expect:
+  - /proc/self/mountinfo
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

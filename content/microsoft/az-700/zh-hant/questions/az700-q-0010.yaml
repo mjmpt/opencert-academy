@@ -1,0 +1,20 @@
+id: az700-q-0010
+exam: az-700
+lang: zh-hant
+scenario: 工作負載子網路必須將目的地為 0.0.0.0/0 的 IPv4 流量傳送至檢查用 NVA。路由表中已有該路由，但 VM 仍使用不同路徑。
+question: 第一步最適合檢查什麼？
+options:
+- id: a
+  text: 為 VM 新增公用 IP 位址，讓路由表能套用至網際網路流量。
+- id: b
+  text: 在每個子網路啟用路由傳播，並從路由表移除 NVA 路由。
+- id: c
+  text: 將路由下一個躍點類型改為 Internet，同時保留 NVA 私人位址作為下一個躍點。
+- id: d
+  text: 確認路由表已與 VM 子網路建立關聯，接著檢查 NIC 的有效路由與 NVA 轉送路徑。
+explanation:
+  correct: 只有在路由表與子網路建立關聯時，UDR 才會影響該子網路的流量。有效路由會顯示套用至 VM 介面的結果；NVA 轉送則需另外檢查。
+  wrong:
+    a: UDR 選取 NVA 作為下一個躍點不需要公用 IP，且新增公用 IP 無法修正路由表未與子網路建立關聯的問題。
+    b: 路由傳播是另一項設定。在所有地方啟用它也無法修正未關聯的路由表。
+    c: 若目標是 NVA 私人 IP，適當的 UDR 形式是 Virtual appliance 下一個躍點類型。

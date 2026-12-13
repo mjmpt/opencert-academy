@@ -1,0 +1,43 @@
+id: kcsa-q-0063
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A user has a narrow RoleBinding in one namespace and belongs to a group with a ClusterRoleBinding granting
+  Secret reads.
+question: How should the reviewer assess access in another namespace?
+options:
+- id: a
+  text: Add an empty RoleBinding to override the group grant
+- id: b
+  text: Evaluate all grants for the user and groups, including the ClusterRoleBinding
+- id: c
+  text: Assume the narrow RoleBinding takes precedence
+- id: d
+  text: Inspect direct user bindings only
+answer:
+- b
+explanation:
+  correct: RBAC permissions are additive. Group membership and cluster-wide bindings contribute to effective access.
+  wrong:
+    a: An empty binding cannot subtract another permission.
+    c: A narrow binding does not cancel a broader grant.
+    d: Group subjects receive grants through their bindings.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - resourceNames
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

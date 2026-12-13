@@ -1,0 +1,21 @@
+id: pcdb-q-0034
+exam: gcp-pcdb
+lang: ja
+scenario: Spanner のアナリストがデータベースに対して SQL SELECT 文を実行します。管理者は、Spanner 読み取り API で使用される spanner.databases.read を含むロールを付与しましたが、SQL
+  クエリは拒否されます。
+question: 管理者はどの権限の違いを調べるべきですか？
+options:
+- id: a
+  text: Cloud SQL Client がアナリストのグループにバインドされているかどうか
+- id: b
+  text: SQL SELECT 操作に spanner.databases.select が必要かどうか
+- id: c
+  text: データベースにパブリック IP アドレスが割り当てられているかどうか
+- id: d
+  text: アナリストに Spanner インスタンス構成を作成する権限があるかどうか
+explanation:
+  correct: Spanner では、読み取り API へのアクセスと SQL SELECT へのアクセスが区別されます。`spanner.databases.select` 権限は SQL SELECT 操作に固有のものです。
+  wrong:
+    a: Cloud SQL Client は Cloud SQL 接続の認可に適用され、Spanner SQL 権限の付与には関係しません。
+    c: パブリック IP の要件では、すでに到達できている Spanner データベースからの認可拒否を説明できません。
+    d: インスタンス構成の作成は管理操作であり、データベースの SELECT クエリとは関係ありません。

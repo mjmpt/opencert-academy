@@ -1,0 +1,43 @@
+id: ghadmin-q-0060
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A repository reports that CodeQL default setup is enabled, but the security lead needs evidence that intended
+  source files are actually covered.
+question: Which evidence is most useful?
+options:
+- id: a
+  text: The tool status page shows successful scan timestamps and the percentage of files scanned
+- id: b
+  text: The repository has a README describing its languages
+- id: c
+  text: The repository has Dependabot alerts enabled
+- id: d
+  text: The settings page shows the CodeQL row as enabled
+answer:
+- a
+explanation:
+  correct: The tool status page provides analysis details including scan timestamps and file coverage.
+  wrong:
+    b: A README is not execution evidence.
+    c: Dependabot alerts address dependency vulnerabilities, not CodeQL file coverage.
+    d: Enabled status alone does not demonstrate successful or complete analysis.
+sources:
+- url: https://docs.github.com/en/code-security/how-tos/find-and-fix-code-vulnerabilities/configure-code-scanning/configure-code-scanning
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - the percentage of files scanned
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

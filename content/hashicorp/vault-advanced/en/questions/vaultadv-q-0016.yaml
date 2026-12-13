@@ -1,0 +1,45 @@
+id: vaultadv-q-0016
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1f
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A three-node Vault cluster uses one integrated storage backend shared by its HA nodes. The approved ceremony
+  is about to begin, and status confirms that the target backend is uninitialized.
+question: Which initialization approach follows the shared-storage lifecycle?
+options:
+- id: a
+  text: Run initialization independently on all three nodes before starting the cluster.
+- id: b
+  text: Initialize each node with a different threshold so the cluster can elect a leader.
+- id: c
+  text: Initialize one node once, then configure the other nodes to join the existing cluster.
+- id: d
+  text: Skip initialization and submit unseal shares to each node.
+answer:
+- c
+explanation:
+  correct: Shared Vault storage is initialized once. The additional HA nodes join the already initialized cluster
+    using the storage-specific workflow.
+  wrong:
+    a: Repeating initialization for each peer mistakes cluster membership for backend initialization and risks an
+      unsafe operation.
+    b: Threshold settings govern Shamir unseal shares, not leader election or per-node initialization.
+    d: Unseal shares apply after initialization, and cannot prepare an uninitialized backend.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/init
+  title: operator init command
+  checked: '2026-12-13'
+  expect:
+  - Since Vault servers share the same storage backend in HA mode, you only need to initialize one Vault
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

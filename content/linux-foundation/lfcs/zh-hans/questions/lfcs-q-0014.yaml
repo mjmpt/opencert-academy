@@ -1,0 +1,20 @@
+id: lfcs-q-0014
+exam: lfcs
+lang: zh-hans
+scenario: 发生内核 Oops 后，某监控主机仍在运行，但之后产生了不一致的服务结果。事件负责人询问 Oops 是否总意味着内核已经停止运行。
+question: 哪项回应准确描述了内核状态？
+options:
+- id: a
+  text: Oops 证明文件系统已被干净卸载。
+- id: b
+  text: Oops 是用户空间进程退出，不会影响内核运行。
+- id: c
+  text: Oops 意味着内核已经重启并恢复了所有服务。
+- id: d
+  text: Oops 在一定意义上是可恢复的，内核可以继续运行，但主机可能不可靠。
+explanation:
+  correct: 内核文档区分了可恢复的 Oops 和会停止运行的 panic。继续运行并不能保证系统健康，因此应保留日志并评估影响。
+  wrong:
+    a: Oops 无法说明文件系统是否已被干净卸载。
+    b: Oops 是内核错误状态，并非简单的用户空间进程退出。
+    c: Oops 并不必然导致重启；自动重启行为取决于配置的 panic 处理方式。

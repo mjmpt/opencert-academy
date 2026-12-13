@@ -1,0 +1,62 @@
+exams:
+  - id: cba
+    vendor: Linux Foundation
+    name: "Certified Backstage Associate"
+    code: CBA
+    version: "Current public CBA curriculum, unversioned"
+    target_for_content: true
+    version_notes: "The Linux Foundation certification page is active and the CNCF curriculum repository identifies CBA as a current curriculum. Neither source assigns a numbered exam version."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation language table explicitly lists CBA with English only. It has no entries for German, Japanese, Simplified Chinese, or Polish. Polish is not listed as an available CBA exam language. Checked 2026-12-13."
+    question_count: "to confirm (not stated on official pages checked)"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "75% (Linux Foundation general multiple-choice exam FAQ)"
+    aliases: [CBA, "Certified Backstage Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "The official question count is not stated. 60 practice items is an OCA estimate. The 75% practice threshold follows the Linux Foundation general multiple-choice FAQ and is presented as an estimate for this course. The 90-minute duration matches the exam page." }
+    price_usd: 250
+    retirement: "not stated on the official pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Online, remotely proctored multiple-choice exam. The certification page includes two exam attempts, 12 months to schedule and take the exam, a digital badge, and two-year certification validity. The exam-only list price is USD 250; regional taxes or checkout variation were not specified."
+    sources:
+      - https://training.linuxfoundation.org/certification/certified-backstage-associate-cba/
+      - https://github.com/cncf/curriculum/blob/main/capa/cba/README.md
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+    domains:
+      - id: cba-domain-1
+        name: "Backstage Development Workflow"
+        weight: "24%"
+        objectives:
+          - { id: cba-1.1, name: "Build and run Backstage projects locally" }
+          - { id: cba-1.2, name: "Use local development workflows" }
+          - { id: cba-1.3, name: "Compile Backstage projects with TypeScript" }
+          - { id: cba-1.4, name: "Install project dependencies with NPM or Yarn" }
+          - { id: cba-1.5, name: "Build a Backstage project container image with Docker" }
+      - id: cba-domain-2
+        name: "Backstage Infrastructure"
+        weight: "22%"
+        objectives:
+          - { id: cba-2.1, name: "Explain the Backstage framework" }
+          - { id: cba-2.2, name: "Configure Backstage" }
+          - { id: cba-2.3, name: "Deploy Backstage to production" }
+          - { id: cba-2.4, name: "Explain Backstage client and server architecture" }
+      - id: cba-domain-3
+        name: "Backstage Catalog"
+        weight: "22%"
+        objectives:
+          - { id: cba-3.1, name: "Explain the purpose and use of the Backstage Catalog" }
+          - { id: cba-3.2, name: "Populate the Backstage Catalog" }
+          - { id: cba-3.3, name: "Use catalog annotations" }
+          - { id: cba-3.4, name: "Work with manually registered entity locations" }
+          - { id: cba-3.5, name: "Troubleshoot entity ingestion" }
+          - { id: cba-3.6, name: "Work with automated catalog ingestion" }
+      - id: cba-domain-4
+        name: "Customizing Backstage"
+        weight: "32%"
+        objectives:
+          - { id: cba-4.1, name: "Distinguish frontend plugins from backend plugins" }
+          - { id: cba-4.2, name: "Customize Backstage plugins" }
+          - { id: cba-4.3, name: "Modify React code in a Backstage app" }
+          - { id: cba-4.4, name: "Use Material UI components" }

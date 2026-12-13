@@ -1,0 +1,49 @@
+id: kcsa-q-0082
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A noisy controller floods kube-apiserver with requests. Operators need built-in
+  controller and leader-election requests to retain concurrency while the noisy flow
+  is investigated.
+question: Which Kubernetes mechanism is designed to classify and isolate API request
+  flows?
+options:
+- id: a
+  text: A PersistentVolume reclaim policy attached to the controller namespace.
+- id: b
+  text: A NetworkPolicy that limits memory requests from the controller.
+- id: c
+  text: A Deployment rollout setting that increases the API server replica count.
+- id: d
+  text: API Priority and Fairness using FlowSchemas and PriorityLevelConfigurations.
+answer:
+- d
+explanation:
+  correct: API Priority and Fairness classifies requests into priority levels with
+    separate concurrency limits and queues.
+  wrong:
+    a: Reclaim policy controls persistent storage lifecycle, not API request scheduling.
+    b: NetworkPolicy governs network communication and does not set memory requests
+      or classify API requests.
+    c: Deployment rollout settings govern workload updates and do not scale kube-apiserver
+      concurrency.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/flow-control/
+  title: API Priority and Fairness
+  checked: '2026-12-13'
+  expect:
+  - FlowSchemas
+  - separate concurrency limits
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

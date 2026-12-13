@@ -1,0 +1,43 @@
+id: ghactions-q-0080
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public repository accepts fork pull requests. Its self-hosted runner reaches a production database and
+  retains files between jobs.
+question: What is the safest immediate design change?
+options:
+- id: a
+  text: Add a production label and keep running pull requests there
+- id: b
+  text: Stop routing untrusted code to that runner and isolate deployment capacity
+- id: c
+  text: Increase runner concurrency
+- id: d
+  text: Store the database password in the runner service environment
+answer:
+- b
+explanation:
+  correct: Correct. Separate untrusted validation from privileged machines and credentials.
+  wrong:
+    a: Labels route jobs but do not make fork code trusted.
+    c: Concurrency changes scheduling, not access to the database.
+    d: A persistent environment variable increases credential exposure.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners
+  title: Adding self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - You can add a self-hosted runner to a repository, an organization, or an enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

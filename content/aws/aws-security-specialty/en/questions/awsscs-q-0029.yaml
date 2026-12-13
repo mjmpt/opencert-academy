@@ -1,0 +1,50 @@
+id: awsscs-q-0029
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CloudFront distribution has an AWS WAF web ACL, but a controlled test
+  shows that the public Application Load Balancer origin accepts direct requests.
+  Attackers can use the origin DNS name and avoid the distribution.
+question: What change closes the identified bypass while preserving the edge inspection
+  design?
+options:
+- id: a
+  text: Increase the CloudFront object TTL so the origin receives fewer cache misses
+- id: b
+  text: Add another WAF rule to the distribution that matches the origin DNS name
+- id: c
+  text: Remove the origin DNS record from public DNS but leave its listener reachable
+- id: d
+  text: Restrict origin reachability to the intended CloudFront path and required
+    health checks
+answer:
+- d
+explanation:
+  correct: Restricting direct origin access prevents clients from bypassing the distribution
+    and its associated web ACL.
+  wrong:
+    a: A longer TTL may reduce some origin requests but does not stop direct connections
+      to the load balancer.
+    b: A distribution rule evaluates requests traversing CloudFront; it cannot filter
+      requests that bypass the distribution.
+    c: Removing a DNS record does not prevent clients from reaching a known or discovered
+      public listener address.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/Introduction.html
+  title: What is Amazon CloudFront?
+  checked: '2026-12-13'
+  expect:
+  - origin server is either an Amazon S3 bucket or an HTTP server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

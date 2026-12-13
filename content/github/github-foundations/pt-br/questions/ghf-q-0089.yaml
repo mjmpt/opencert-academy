@@ -1,0 +1,22 @@
+id: ghf-q-0089
+exam: github-foundations
+lang: pt-br
+scenario: Um proprietário da organização altera a permissão base do repositório de gravação para leitura. Um integrante
+  tinha acesso de gravação apenas por causa dessa configuração padrão e não pertence a nenhuma equipe com uma concessão
+  de permissão superior.
+question: Que efeito o proprietário deve esperar para esse integrante?
+options:
+- id: a
+  text: O integrante mantém o acesso de gravação até receber o próximo convite
+- id: b
+  text: O integrante se torna automaticamente um colaborador externo
+- id: c
+  text: O integrante se torna proprietário da organização
+- id: d
+  text: A nova permissão base afeta esse integrante atual
+explanation:
+  correct: Alterações nas permissões base da organização afetam tanto integrantes novos quanto os existentes.
+  wrong:
+    a: A permissão base atualizada não se limita às pessoas convidadas após a alteração.
+    b: Uma alteração na permissão base não converte um integrante da organização em colaborador externo.
+    c: As permissões base do repositório não alteram a função do integrante no nível da organização.

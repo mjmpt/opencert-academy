@@ -1,0 +1,24 @@
+id: az700-q-0007
+exam: az-700
+lang: pt-br
+scenario: As VMs do Azure precisam resolver registros em um namespace corporativo hospedado no local. A VNet está
+  configurada para usar os servidores DNS personalizados da organização, que são acessíveis pelo ExpressRoute.
+question: O que a equipe de DNS deve garantir para que esses clientes resolvam os nomes corporativos?
+options:
+- id: a
+  text: Criar uma zona DNS pública do Azure com o sufixo corporativo
+- id: b
+  text: Configurar os servidores DNS personalizados para hospedar ou encaminhar o namespace corporativo
+- id: c
+  text: Vincular uma zona DNS privada a uma VNet e confiar que o vínculo substituirá o DNS personalizado
+- id: d
+  text: Adicionar uma entrada de tabela de rotas para cada registro DNS individual
+explanation:
+  correct: As VMs que usam DNS personalizado enviam consultas aos servidores configurados. Esses servidores precisam
+    de um caminho autoritativo ou de encaminhamento para o namespace corporativo.
+  wrong:
+    a: Uma zona pública fica visível no DNS público e não fornece automaticamente os registros internos da organização
+      aos clientes que usam DNS personalizado.
+    c: Um vínculo de zona privada à VNet não redireciona automaticamente os clientes que usam servidores DNS personalizados
+      arbitrários.
+    d: As rotas fornecem acessibilidade IP e não implementam a resolução de nomes DNS.

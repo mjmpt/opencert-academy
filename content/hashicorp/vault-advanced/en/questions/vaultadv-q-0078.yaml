@@ -1,0 +1,44 @@
+id: vaultadv-q-0078
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy grants only read on a path, while a factor lists list as its controlled capability. The deployment
+  review flags the mismatch.
+question: What policy correction addresses the documented capability constraint?
+options:
+- id: a
+  text: Add list to the ACL capabilities if list access is intended
+- id: b
+  text: Move the factor into a Sentinel policy
+- id: c
+  text: Increase the factor approval count to two
+- id: d
+  text: Increase the wrapping token lifetime
+answer:
+- a
+explanation:
+  correct: Controlled capabilities must be a subset of the capabilities granted in the policy stanza, so list must
+    be granted if it is intended to be controlled.
+  wrong:
+    b: Moving policy logic does not make an ungranted capability valid in this ACL stanza.
+    c: Approval threshold does not fix a capability set mismatch.
+    d: Wrapping lifetime affects request duration, not the permitted capability set.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/control-groups
+  title: Use control groups for authorization
+  checked: '2026-12-13'
+  expect:
+  - subset of the capabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

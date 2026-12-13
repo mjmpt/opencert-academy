@@ -1,0 +1,44 @@
+id: vaultadv-q-0068
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An access review finds two LDAP users with the same short username on separate LDAP auth mounts. An operator
+  proposes attaching both aliases to one entity because the names match.
+question: Which detail is essential when deciding whether those aliases can identify one entity?
+options:
+- id: a
+  text: Whether both users authenticate from the same source IP address.
+- id: b
+  text: Whether both LDAP mounts have the same display name in the Vault UI.
+- id: c
+  text: Whether the entity already has a token policy with the username as its name.
+- id: d
+  text: Whether the aliases belong to different auth mounts, identified by their mount accessors.
+answer:
+- d
+explanation:
+  correct: Alias identity is scoped by alias name and authentication mount accessor; the same backend mount cannot
+    contribute more than one alias to an entity.
+  wrong:
+    a: Network origin is not the alias identifier and does not establish identity ownership.
+    b: A UI display name does not establish backend identity; the mount accessor distinguishes mounts.
+    c: Policy names do not prove that the two external accounts belong to the same person.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/identity
+  title: Identity concepts (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - An entity cannot have more than one alias for a particular authentication backend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

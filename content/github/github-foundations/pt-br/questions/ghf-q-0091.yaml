@@ -1,0 +1,22 @@
+id: ghf-q-0091
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe de software usa um analisador de código aberto em um serviço e quer ajudar seus mantenedores a dar continuidade
+  ao trabalho.
+question: Qual recurso do GitHub oferece suporte direto ao patrocínio financeiro de colaboradores elegíveis de projetos?
+options:
+- id: a
+  text: GitHub Sponsors
+- id: b
+  text: Uma estrela em um repositório, salva pela pessoa que lidera a equipe
+- id: c
+  text: Uma solicitação de pull que atribui a propriedade do projeto
+- id: d
+  text: Um fork que transfere a administração do repositório upstream
+explanation:
+  correct: O GitHub Sponsors permite que pessoas e organizações ofereçam apoio financeiro a colaboradores elegíveis de projetos
+    de código aberto.
+  wrong:
+    b: Uma estrela adiciona um repositório aos favoritos ou sinaliza interesse nele; ela não envia dinheiro aos mantenedores.
+    c: Atribuir uma solicitação de pull acompanha o trabalho e a responsabilidade, não oferece apoio financeiro.
+    d: Um fork cria uma cópia separada e não transfere a administração do repositório upstream nem financia colaboradores.

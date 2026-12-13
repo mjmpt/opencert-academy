@@ -1,0 +1,20 @@
+id: kcn-q-0008
+exam: kcna
+lang: zh-hans
+scenario: 某个命名空间团队可以创建 Deployments，但不得超过获批的 CPU requests 总量。哪个 Kubernetes 对象用于表达此命名空间级总量约束？
+question: 哪个对象可以强制执行命名空间范围的 CPU requests 预算？
+options:
+- id: a
+  text: LimitRange。
+- id: b
+  text: Deployment selector。
+- id: c
+  text: ResourceQuota。
+- id: d
+  text: ServiceAccount。
+explanation:
+  correct: 配置后，ResourceQuota 可以限制命名空间的总资源消耗，包括 CPU requests。
+  wrong:
+    a: LimitRange 为单个对象或容器设置默认值和范围，而不是限制命名空间的总用量。
+    b: selector 根据标签匹配对象，不会限制资源总量。
+    d: ServiceAccount 为工作负载提供身份，不会施加资源预算。

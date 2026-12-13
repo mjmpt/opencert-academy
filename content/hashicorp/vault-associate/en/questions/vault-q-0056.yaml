@@ -1,0 +1,44 @@
+id: vault-q-0056
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A client requests a 45-minute lease renewal increment, but Vault returns a 12-minute duration.
+question: Which duration should the client use for its next renewal schedule?
+options:
+- id: a
+  text: The requested increment, because Vault must honor it.
+- id: b
+  text: The duration returned by the renewal response.
+- id: c
+  text: The original role’s configured TTL only.
+- id: d
+  text: The lease ID suffix.
+answer:
+- b
+explanation:
+  correct: The increment is a request. The returned lease duration is the current authoritative scheduling value.
+  wrong:
+    a: The requested increment is advisory, so Vault may return a different lease duration.
+    c: A role’s configured defaults do not replace the actual duration returned for this renewal.
+    d: The lease ID is an opaque reference and does not encode the next expiration time.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease ID
+  - renew the lease
+  - revoked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

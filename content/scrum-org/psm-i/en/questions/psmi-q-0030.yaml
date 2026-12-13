@@ -1,0 +1,42 @@
+id: psmi-q-0030
+exam: psm-i
+objective_ids:
+- psmi-framework-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A usable Increment meets the Definition of Done on day eight of a two-week Sprint.
+question: Must the team wait for the Sprint Review before delivering it?
+options:
+- id: a
+  text: No, an Increment may be delivered before the Sprint ends
+- id: b
+  text: Yes, the Review is the release approval gate
+- id: c
+  text: Yes, all Increments are released only at Sprint end
+- id: d
+  text: No, but only the Scrum Master can release it
+answer:
+- a
+explanation:
+  correct: The Scrum Guide allows an Increment to be delivered before the Sprint ends; the Review is not a prerequisite.
+  wrong:
+    b: The Sprint Review is an opportunity to inspect the outcome, not a release approval gate.
+    c: An Increment can be delivered at any time during the Sprint, not only at its end.
+    d: The Scrum Guide does not reserve release authority for the Scrum Master.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - may be delivered to stakeholders prior to the end of the Sprint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,20 @@
+id: psmi-q-0023
+exam: psm-i
+lang: zh-hans
+scenario: 产品负责人正在积极处理一个 Sprint 待办事项。
+question: 此人如何参与每日 Scrum？
+options:
+- id: a
+  text: 作为观察开发人员的利益相关者
+- id: b
+  text: 作为主持人，因为所有产品负责人都会领导该活动
+- id: c
+  text: 在积极处理该事项期间，作为开发人员
+- id: d
+  text: 完全不参与，因为产品负责人不得参加
+explanation:
+  correct: 任何积极处理 Sprint 待办事项的人都属于开发人员，并以开发人员的身份参加每日 Scrum。
+  wrong:
+    a: 产品负责人作为利益相关者观察，并不能体现其积极处理 Sprint 待办事项时的角色。
+    b: 产品负责人不会自动主持每日 Scrum；这是开发人员的活动。
+    d: 产品负责人并非一概被排除；积极处理 Sprint 待办事项时，他们以开发人员的身份参与。

@@ -1,0 +1,26 @@
+id: ghactions-q-0098
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo tiene trabajos separados de compilación e implementación. El trabajo de implementación
+  hace referencia al entorno de producción, que requiere un revisor y tiene una credencial limitada al entorno.
+  El revisor aún no ha actuado.
+question: ¿Cuál es el estado previsto del trabajo de implementación y su acceso a esa credencial?
+options:
+- id: a
+  text: Se ejecuta de inmediato, pero la credencial se oculta en sus registros.
+- id: b
+  text: Falla porque no se pueden asociar secretos a trabajos de entorno.
+- id: c
+  text: Espera a que se cumplan las reglas de protección y la credencial no está disponible hasta entonces.
+- id: d
+  text: Se ejecuta en un segundo ejecutor que no comparte el artefacto de compilación.
+explanation:
+  correct: Un trabajo que hace referencia a un entorno protegido espera a que se cumplan sus reglas. Los secretos
+    del entorno solo están disponibles después de que se cumplan las reglas y se envíe el trabajo a un ejecutor.
+  wrong:
+    a: El enmascaramiento no es el mecanismo de control. El trabajo espera antes de que se asigne un ejecutor y
+      antes de poder acceder a los secretos del entorno.
+    b: Se admiten secretos de entorno y su alcance se limita específicamente a los trabajos que hacen referencia
+      a ese entorno.
+    d: Una aprobación pendiente no implica que se use un segundo ejecutor ni que se elimine la relación del flujo
+      de trabajo con el artefacto.

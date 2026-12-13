@@ -1,0 +1,44 @@
+id: pcdb-q-0026
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A mobile application stores nested user preferences and retrieves each user's profile as a document. The
+  application team is assessing a managed document database.
+question: Which service should the team evaluate for this data access pattern?
+options:
+- id: a
+  text: Bigtable using one row for all users
+- id: b
+  text: BigQuery with one dataset per mobile user
+- id: c
+  text: Spanner using relational tables solely to store nested preferences
+- id: d
+  text: Firestore using documents and collections
+answer:
+- d
+explanation:
+  correct: Firestore is a managed document database and aligns with the stated document retrieval pattern, subject
+    to query and access validation.
+  wrong:
+    a: A single Bigtable row for all users is a poor boundary for independent profile reads and updates.
+    b: BigQuery's analytical platform model does not match routine per-user application document access.
+    c: Spanner is relational and may be appropriate for relational needs, but the stated access pattern is document-oriented.
+sources:
+- url: https://cloud.google.com/firestore/docs/overview
+  title: Firestore overview
+  checked: '2026-12-13'
+  expect:
+  - fully managed, serverless document database
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

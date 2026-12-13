@@ -1,0 +1,20 @@
+id: awsdeng-q-0043
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 尽管 EventBridge 规则模式看起来正确，S3 PutObject 事件却始终无法启动 Glue 工作流。
+question: 管理员应验证 S3 数据事件的哪项前提条件？
+options:
+- id: a
+  text: 存储桶是否使用 S3 网站端点
+- id: b
+  text: 每个 Glue 作业是否都有 cron 计划
+- id: c
+  text: 该存储桶的 CloudTrail 数据事件是否已记录并传送到 EventBridge
+- id: d
+  text: 爬网程序是否已创建表
+explanation:
+  correct: 文档规定，必须将 S3 数据事件记录到 CloudTrail 并传送到 EventBridge。
+  wrong:
+    a: 网站托管与事件传送无关。
+    b: 事件触发器不需要作业计划。
+    d: 创建目录不是事件到达工作流的前提条件。

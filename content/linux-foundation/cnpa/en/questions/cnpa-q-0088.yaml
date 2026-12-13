@@ -1,0 +1,46 @@
+id: cnpa-q-0088
+exam: cnpa
+objective_ids:
+- cnpa-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A dashboard compares the entity YAML stored in a repository with the entity returned by the catalog API.
+  The API result includes resolved relations and processing metadata.
+question: Which interpretation should the dashboard developer use?
+options:
+- id: a
+  text: The API response is the processed catalog entity and can include stitched information
+- id: b
+  text: The API response must be byte-for-byte identical to the original YAML file
+- id: c
+  text: Any difference proves that an unauthorized user changed the repository
+- id: d
+  text: The dashboard should discard API values and parse the portal HTML instead
+answer:
+- a
+explanation:
+  correct: Catalog entity endpoints expose final entities after processing and stitching, rather than only the original
+    ingested data.
+  wrong:
+    b: The descriptor and API entity share structure and semantics, but the returned entity can contain processing
+      results.
+    c: Differences can arise from catalog processing and do not alone establish an unauthorized source change.
+    d: Parsing portal HTML loses the supported structured representation and is not required to interpret the API
+      entity.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/software-catalog-api/
+  title: Backstage Software Catalog API
+  checked: '2026-12-13'
+  expect:
+  - output of all processing and the stitching process
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,22 @@
+id: pcet-q-0049
+exam: python-pcet
+lang: es
+scenario: Un analista de facturación reproduce un defecto de redondeo en un script local de Python y quiere inspeccionar
+  los valores línea por línea sin editar el código fuente para añadir un punto de interrupción.
+question: ¿Qué comando inicia el script con el depurador interactivo estándar?
+options:
+- id: a
+  text: python -m unittest billing.py
+- id: b
+  text: python -m pdb billing.py
+- id: c
+  text: python -m traceback billing.py
+- id: d
+  text: python -O billing.py
+explanation:
+  correct: Ejecutar el script con el módulo pdb lo inicia bajo el control del depurador.
+  wrong:
+    a: El comando unittest ejecuta pruebas y no inicia un script dentro de pdb.
+    c: traceback da formato a la información de seguimiento de excepciones o la recupera; no es el comando del depurador
+      interactivo.
+    d: La opción -O solicita la ejecución optimizada y no proporciona depuración interactiva.

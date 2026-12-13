@@ -1,0 +1,24 @@
+id: az700-q-0007
+exam: az-700
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: medium
+lang: zh-hans
+scenario: Azure VM 必须解析托管在本地的企业命名空间中的记录。VNet 配置为使用组织自定义的 DNS 服务器，并且这些服务器可通过 ExpressRoute 访问。
+question: DNS 团队必须确保什么，才能让这些客户端解析企业名称？
+options:
+- id: a
+  text: 在 Azure DNS 中创建带有企业后缀的公共区域
+- id: b
+  text: 配置自定义 DNS 服务器，使其托管或转发企业命名空间
+- id: c
+  text: 将专用 DNS 区域链接到 VNet，并依靠该链接覆盖自定义 DNS
+- id: d
+  text: 为每条 DNS 记录添加一条路由表项
+explanation:
+  correct: 使用自定义 DNS 的 VM 会将查询发送到已配置的服务器。这些服务器需要具有指向企业命名空间的权威解析路径或转发路径。
+  wrong:
+    a: 公共区域可在公共 DNS 中查看，并不会自动向使用自定义 DNS 的客户端提供组织的内部记录。
+    c: 专用区域的 VNet 链接不会自动重定向使用任意自定义 DNS 服务器的客户端。
+    d: 路由提供 IP 可达性，不会执行 DNS 名称解析。

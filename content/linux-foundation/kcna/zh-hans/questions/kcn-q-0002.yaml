@@ -1,0 +1,20 @@
+id: kcn-q-0002
+exam: kcna
+lang: zh-hans
+scenario: 团队重命名了 Pod 模板标签后，某个 Service 没有任何端点。Deployment 滚动更新已显示 Ready。操作员应首先检查什么？
+question: 操作员应比较哪些内容，以恢复 Service 的端点选择？
+options:
+- id: a
+  text: Deployment 副本数和 API server 进程列表。
+- id: b
+  text: 应用所挂载的 ConfigMap 数据键。
+- id: c
+  text: 集群中每个节点上的 kubelet 版本。
+- id: d
+  text: Service selector 与 Ready Pod 上的标签。
+explanation:
+  correct: Service 是否选中 Pod，取决于 Pod 标签是否匹配其 selector。即使 Deployment 已 Ready，仍可能没有 Pod 被此 Service 选中。
+  wrong:
+    a: 副本数无法解释 selector 不匹配，API server 进程列表也不是首先相关的证据。
+    b: ConfigMap 数据键可能影响应用行为，但不会决定 Pod 是否属于 Service 的端点。
+    c: 除非其他证据指向节点不兼容，否则审计整个集群的 kubelet 版本与标签关系无关。

@@ -1,0 +1,43 @@
+id: ghadmin-q-0036
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An emergency fix bypassed the normal review window to restore a production service.
+question: What should the process standard require next?
+options:
+- id: a
+  text: Rewrite the release history so the bypass is not visible to auditors.
+- id: b
+  text: A documented incident record, post-change review, and restoration of the normal controls.
+- id: c
+  text: Apply the same expedited bypass to all later changes to reduce delays.
+- id: d
+  text: No follow-up, because an emergency change is exempt from all controls permanently.
+answer:
+- b
+explanation:
+  correct: Recording the incident, reviewing the change afterward, and restoring normal controls provide accountability
+    and return the process to its standard safeguards.
+  wrong:
+    a: Concealing the bypass undermines the audit trail and incident review.
+    c: An emergency exception does not justify bypassing controls for routine later changes.
+    d: An emergency bypass calls for follow-up and does not permanently exempt future changes from controls.
+sources:
+- url: https://docs.github.com/en/pull-requests/concepts/writing-code-for-a-project
+  title: Writing code for a project
+  checked: '2026-12-13'
+  expect:
+  - experiment, check in work incrementally, and propose finished changes for review
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

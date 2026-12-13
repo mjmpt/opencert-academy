@@ -1,0 +1,46 @@
+id: cnpe-q-0033
+exam: cnpe
+objective_ids:
+- cnpe-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An alert expression detects a high error ratio, but it fires only when matching metric series are present.
+  A scrape target can disappear during a node incident.
+question: Which additional alert condition addresses the blind spot in this design?
+options:
+- id: a
+  text: Alert when an expected scrape target is unavailable or absent.
+- id: b
+  text: Add a longer pending duration to the existing ratio rule.
+- id: c
+  text: Increase the error ratio threshold so brief incidents are ignored.
+- id: d
+  text: Add the Pod name as a label to every request metric.
+answer:
+- a
+explanation:
+  correct: A separate target availability condition can detect missing telemetry even when the error ratio query
+    has no series to evaluate.
+  wrong:
+    b: A longer pending duration delays evaluation of present series and still cannot make a missing error-ratio
+      series appear.
+    c: Raising the threshold makes the symptom harder to detect and does not address absent metric series.
+    d: Pod labels may aid diagnosis, but they do not create an availability signal when scraping stops and can increase
+      series cardinality.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+  title: Alerting rules (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - alerting rules allow you to define alert conditions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

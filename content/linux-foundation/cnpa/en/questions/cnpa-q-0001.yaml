@@ -1,0 +1,44 @@
+id: cnpa-q-0001
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team commits a Deployment manifest requesting four replicas. After applying it, an operator
+  sees only three Pods reporting Ready while the Deployment status is still updating.
+question: Which interpretation best distinguishes the manifest from the status?
+options:
+- id: a
+  text: The manifest records observed Pod health, while status records the approved target.
+- id: b
+  text: The manifest is a controller log, while status is the API request body.
+- id: c
+  text: The manifest expresses desired configuration, while status reports observed information.
+- id: d
+  text: The manifest and status are interchangeable views of the same field values.
+answer:
+- c
+explanation:
+  correct: A Kubernetes object spec describes desired state, and status is supplied and updated by Kubernetes to
+    describe current observations.
+  wrong:
+    a: The roles are reversed. The spec in the manifest expresses the requested configuration.
+    b: Neither field is a controller log. The manifest is configuration submitted to the API.
+    d: Spec and status have different purposes and can differ while reconciliation proceeds.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Objects In Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - The status describes the current state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

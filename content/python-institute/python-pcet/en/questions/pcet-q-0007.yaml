@@ -1,0 +1,45 @@
+id: pcet-q-0007
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payroll team is clarifying a new overtime rule before a developer begins implementation. The rule has
+  a disputed boundary condition.
+question: Which testing activity gives the team useful feedback earliest?
+options:
+- id: a
+  text: Review concrete examples with the rule owner and agree expected outcomes.
+- id: b
+  text: Run the completed service against production payroll records.
+- id: c
+  text: Wait until the release candidate is deployed to test the rule.
+- id: d
+  text: Measure response time before defining the overtime behavior.
+answer:
+- a
+explanation:
+  correct: Reviewing examples while the requirement is being clarified can expose ambiguity before implementation
+    depends on it.
+  wrong:
+    b: Production payroll records are sensitive and the behavior is still undefined, so this is not an appropriate
+      early check.
+    c: A release-stage check delays feedback until the disputed interpretation may be embedded in the service.
+    d: Performance measurement does not resolve which boundary behavior the requirement expects.
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - Shift-Left Testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

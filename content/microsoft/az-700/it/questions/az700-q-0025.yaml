@@ -1,0 +1,26 @@
+id: az700-q-0025
+exam: az-700
+lang: it
+scenario: Un ospedale richiede l’accesso ad Azure oltre i confini geopolitici e collega
+  due datacenter locali tramite la rete Microsoft.
+question: Quale livello del circuito e quale funzionalità dovrebbe valutare l’architetto?
+options:
+- id: a
+  text: Livello Standard con FastPath
+- id: b
+  text: Livello Local con peering privato
+- id: c
+  text: Livello Premium con Global Reach
+- id: d
+  text: ExpressRoute Direct con peering Microsoft
+explanation:
+  correct: Premium estende la portata del circuito oltre i confini geopolitici. Global
+    Reach è la funzionalità che consente di scambiare traffico tra siti locali tramite
+    circuiti ExpressRoute.
+  wrong:
+    a: Standard non estende la portata oltre i confini geopolitici e FastPath non
+      connette i due siti del cliente.
+    b: Local è progettato per la connettività con aree vicine e non offre portata
+      tra aree geografiche distinte.
+    d: ExpressRoute Direct è un modello di connessione fisica e il peering Microsoft
+      serve i servizi pubblici supportati, non questa progettazione.

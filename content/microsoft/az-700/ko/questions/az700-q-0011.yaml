@@ -1,0 +1,20 @@
+id: az700-q-0011
+exam: az-700
+lang: ko
+scenario: 조직에서 지원되는 NVA를 운영하며, 지사 네트워크가 추가될 때 경로 광고가 변경됩니다. 현재 엔지니어는 각 어플라이언스의 정적 경로 목록을 업데이트합니다.
+question: 어떤 Azure 서비스가 어플라이언스와 동적으로 경로를 교환하도록 설계되었습니까?
+options:
+- id: a
+  text: Network Watcher Connection troubleshoot running on a schedule.
+- id: b
+  text: Azure NAT Gateway with an attached public IP prefix.
+- id: c
+  text: Azure Route Server using BGP route exchange with the supported NVA.
+- id: d
+  text: A public DNS zone with records for each branch prefix.
+explanation:
+  correct: Azure Route Server는 BGP를 사용해 Azure와 지원되는 NVA 간에 경로를 교환하므로 변경되는 프리픽스에 대한 수동 경로 관리를 줄여 줍니다.
+  wrong:
+    a: Connection troubleshoot는 연결 문제를 진단합니다. 동적 라우팅 서비스는 아닙니다.
+    b: NAT Gateway는 아웃바운드 소스 주소 변환을 제공합니다. 네트워크 경로를 교환하지는 않습니다.
+    d: DNS 레코드는 이름을 주소에 매핑하며 네트워크 경로를 설치하지 않습니다.

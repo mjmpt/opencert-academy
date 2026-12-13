@@ -1,0 +1,47 @@
+id: kcsa-q-0099
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster admits images only after a verifier confirms an accepted CI signer
+  and required build claims. A valid signature appears from an unfamiliar key.
+question: What should the deployment policy do?
+options:
+- id: a
+  text: Reject the image until the signer and required claims satisfy the configured
+    trust policy
+- id: b
+  text: Admit the image because any valid signature proves the publisher is trusted
+- id: c
+  text: Admit the image if the tag matches the deployment ticket
+- id: d
+  text: Replace the digest with a mutable tag and retry verification
+answer:
+- a
+explanation:
+  correct: Cryptographic validity is not sufficient; the verifier must trust the signer
+    and validate required statement claims.
+  wrong:
+    b: A signature only verifies against its key; an unfamiliar signer is not automatically
+      trusted.
+    c: A matching tag is not evidence that the publisher or artifact meets policy.
+    d: Replacing the digest loses exact content identification and does not establish
+      signer trust.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts
+  checked: '2026-12-13'
+  expect:
+  - Verify the SHA256 sum
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

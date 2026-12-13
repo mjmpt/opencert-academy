@@ -1,0 +1,16 @@
+id: itil-q-0071
+exam: itil5f
+lang: pl
+scenario: "Asystent AI dla zespołu operacyjnego przewiduje awarie i automatycznie uruchamia ponownie usługi. Prognozy często są błędne, a ponowne uruchomienia czasem zapętlają się. Inżynierowie proponują zachowanie pełnej automatyzacji, bo działa szybciej."
+question: "Który zestaw zabezpieczeń w cyklu życia rozwiązania jest właściwy?"
+options:
+  - { id: a, text: "Mierzyć wyłącznie szybkość ponownego uruchomienia" }
+  - { id: b, text: "Stosować progi zależne od pewności prognozy i wpływu, kolejki do weryfikacji niepewnych przypadków, ścieżki audytu, wyrywkowe pomiary trafności oraz wyłącznik awaryjny przypisany konkretnej osobie" }
+  - { id: c, text: "Pozwolić asystentowi samodzielnie oceniać własne prognozy" }
+  - { id: d, text: "Całkowicie wyeliminować udział ludzi w decyzjach o ponownym uruchomieniu" }
+explanation:
+  correct: "Asystenci AI wbudowani w eksploatację i wsparcie wymagają zabezpieczeń proporcjonalnych do wpływu: progów, weryfikacji, audytu, wyrywkowej kontroli jakości i jasno przypisanej odpowiedzialności za możliwość interwencji."
+  wrong:
+    a: "Szybkość bez pomiarów trafności i wpływu premiuje szkodliwe działania."
+    c: "Samodzielna ocena nie wykryje systematycznych błędów modelu. Konieczne są niezależne kontrole wyrywkowe."
+    d: "Pełna automatyzacja zapętlonych, błędnych działań przenosi pomyłki modelu do działającej usługi z szybkością maszyny."

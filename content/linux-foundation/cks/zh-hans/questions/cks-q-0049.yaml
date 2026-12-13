@@ -1,0 +1,20 @@
+id: cks-q-0049
+exam: cks
+lang: zh-hans
+scenario: 某平台团队使用 Cilium，并需要加密不同节点上 Pod 之间的流量。
+question: 哪项更改可以直接满足传输机密性要求？
+options:
+- id: a
+  text: 添加 NetworkPolicy，仅允许应用程序命名空间中的流量。
+- id: b
+  text: 为受管理端点流量启用 Cilium WireGuard 加密。
+- id: c
+  text: 将服务置于内部 ClusterIP Service 后面。
+- id: d
+  text: 为每个应用程序容器添加就绪探针。
+explanation:
+  correct: Cilium WireGuard 可对不同节点上由 Cilium 管理的端点之间的流量进行透明加密，符合所述传输要求。
+  wrong:
+    a: NetworkPolicy 可以限制可达性，但获准通过的流量并不会因此得到加密。
+    c: ClusterIP 提供集群内部的服务地址，但它本身不会加密 Pod 流量。
+    d: 就绪探针报告 Pod 是否应接收服务流量，但不会保护数据包。

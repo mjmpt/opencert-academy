@@ -1,0 +1,23 @@
+id: ghf-q-0052
+exam: github-foundations
+lang: pt-br
+scenario: Um fabricante implanta somente alterações revisadas e quer que a implantação em produção aguarde até que
+  o job de testes seja concluído com sucesso.
+question: Qual design de fluxo de trabalho impõe melhor a sequência necessária?
+options:
+- id: a
+  text: Executar a implantação em cada pull request e confiar que o autor a cancele.
+- id: b
+  text: Fazer o job de implantação depender do job de testes e restringir seu gatilho a fontes confiáveis.
+- id: c
+  text: Usar um fluxo de trabalho separado que implanta quando há qualquer comentário em uma issue.
+- id: d
+  text: Colocar testes e implantação em um único job, sem ordenar as etapas.
+explanation:
+  correct: Uma dependência entre jobs pode exigir que os testes sejam concluídos com sucesso antes da implantação,
+    enquanto um gatilho confiável limita a exposição.
+  wrong:
+    a: Pull requests não são um gatilho irrestrito apropriado para implantação em produção.
+    c: Um comentário em uma issue não comprova que o código revisado passou nos testes.
+    d: As etapas de um job são ordenadas, mas o design descrito deve expressar explicitamente a dependência entre
+      jobs e o limite de confiança.

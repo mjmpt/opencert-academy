@@ -1,0 +1,20 @@
+id: az700-q-0045
+exam: az-700
+lang: zh-hant
+scenario: 軟體供應商在 Azure 負載平衡器後方執行服務，並希望不同 VNet 中的客戶不透過 VNet 對等互連即可私下連線。
+question: 供應商應發佈什麼？
+options:
+- id: a
+  text: 在每個客戶子網路上設定服務端點原則
+- id: b
+  text: 與客戶管理員共用公用 IP 前綴
+- id: c
+  text: 與供應商標準負載平衡器建立關聯的 Private Link 服務
+- id: d
+  text: 從供應商 VNet 到每個客戶 VNet 建立 VPN 閘道連線
+explanation:
+  correct: Private Link 服務會將 Standard Load Balancer 後方的提供者服務公開給消費者私人端點。
+  wrong:
+    a: 服務端點原則會控制對受支援服務的存取，不會以私人方式發佈供應商應用程式。
+    b: 公用 IP 前綴會配置公用位址，不會建立消費者私人連線。
+    d: 逐一建立 VPN 會形成範圍較廣的網路連線，並非 Private Link 服務模式。

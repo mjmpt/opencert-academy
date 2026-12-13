@@ -1,0 +1,20 @@
+id: lfcs-q-0022
+exam: lfcs
+lang: zh-hans
+scenario: 某 Web 服务的文档目录被移到了新路径。Unix 模式位允许该服务读取文件，但移动后出现了 SELinux 拒绝。该路径需要持久的策略映射。
+question: 管理员应使用哪种流程处理新路径？
+options:
+- id: a
+  text: 使用 semanage fcontext 添加持久的文件上下文规则，然后使用 restorecon 应用该规则。
+- id: b
+  text: 运行一次 chcon，并依靠当前标签在未来重新标记时保持不变。
+- id: c
+  text: 禁用 SELinux，使服务能够读取该目录。
+- id: d
+  text: 递归运行 chmod，并保持所有 SELinux 标签不变。
+explanation:
+  correct: 文件上下文规则会记录该路径的预期映射，而 restorecon 会将策略定义的标签应用于现有文件。
+  wrong:
+    b: chcon 会更改当前标签，但不会添加持久的路径规则，因此之后重新标记时，该标签可能会被替换。
+    c: 禁用强制执行是移除控制机制，而不是修正该路径预期的标签，并且可能影响无关服务。
+    d: 模式位控制自主访问。它们不能修正 SELinux 类型不匹配。

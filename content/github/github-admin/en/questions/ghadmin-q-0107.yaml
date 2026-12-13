@@ -1,0 +1,49 @@
+id: ghadmin-q-0107
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A GitHub Enterprise Server administrator is asked by Support for diagnostics about intermittent authentication
+  failures.
+question: What should the administrator provide?
+options:
+- id: a
+  text: A copy of every repository and the instance private keys.
+- id: b
+  text: A summary stating only that authentication is broken, without timestamps or instance version.
+- id: c
+  text: An unfiltered database backup uploaded to a public file share.
+- id: d
+  text: A support bundle generated according to the installed release documentation and associated with the support
+    ticket.
+answer:
+- d
+explanation:
+  correct: The documented support bundle can provide relevant operational diagnostics and should be tied to the
+    support case.
+  wrong:
+    a: A support bundle is designed to contain operational diagnostics; repository contents and private keys are
+      neither needed nor appropriate to attach separately.
+    b: A useful ticket should include timestamps, instance version, and exact errors, not stop at an uncorroborated
+      summary.
+    c: An unfiltered database backup and a public share expose far more data than Support needs and bypass the ticket’s
+      controlled transfer process.
+sources:
+- url: https://docs.github.com/en/enterprise-server@3.22/admin/monitoring-and-managing-your-instance/monitoring-your-instance/about-support-bundles
+  title: About support bundles for GitHub Enterprise Server
+  checked: '2026-12-13'
+  expect:
+  - GitHub Support may request a support bundle when investigating performance problems, service failures, authentication
+    issues, or other operational problems.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

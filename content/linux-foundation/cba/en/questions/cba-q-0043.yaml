@@ -1,0 +1,43 @@
+id: cba-q-0043
+exam: cba
+objective_ids:
+- cba-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team adds `catalog.rules` to permit Group entities from an organizational data file. Existing
+  Component, API, and Location entities then stop appearing from another source.
+question: What is the most likely configuration issue?
+options:
+- id: a
+  text: The rules key only applies to entities created by templates.
+- id: b
+  text: Adding `catalog.rules` replaced the defaults, so the needed default kinds were omitted.
+- id: c
+  text: The catalog requires every rule to list one entity kind only.
+- id: d
+  text: Group entities cannot be permitted through catalog rules.
+answer:
+- b
+explanation:
+  correct: When present, `catalog.rules` replaces the default set, so required kinds must be listed again.
+  wrong:
+    a: Catalog rules govern allowed entity kinds rather than applying only to templates.
+    c: The documented configuration permits a list of kinds in an allow rule.
+    d: The configuration documentation shows how to allow Group for a specific location.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration
+  checked: '2026-12-13'
+  expect:
+  - it will replace the default value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

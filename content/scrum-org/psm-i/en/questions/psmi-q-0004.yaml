@@ -1,0 +1,42 @@
+id: psmi-q-0004
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Developers discover a dependency that changes their plan toward the Sprint Goal.
+question: When may they adapt the Sprint Backlog?
+options:
+- id: a
+  text: Only during Sprint Planning.
+- id: b
+  text: Whenever they learn enough to adjust their plan, including during the day.
+- id: c
+  text: Only at the Sprint Review with stakeholder approval.
+- id: d
+  text: Only after the Product Owner cancels the Sprint.
+answer:
+- b
+explanation:
+  correct: Developers adapt their plan as they learn; the Daily Scrum is not the only time for replanning.
+  wrong:
+    a: The Sprint Backlog evolves throughout the Sprint.
+    c: Sprint Review inspects outcome with stakeholders; it is not the only planning moment.
+    d: Cancellation is limited to an obsolete Sprint Goal and belongs to the Product Owner.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

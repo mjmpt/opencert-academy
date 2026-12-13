@@ -1,0 +1,46 @@
+id: tfadv-q-0037
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is configuring S3 state for a production Terraform root. The team requires cooperating
+  runs to coordinate access to the state object.
+question: Which backend setting enables S3 state locking?
+options:
+- id: a
+  text: workspace_key_prefix = "locked"
+- id: b
+  text: versioning = true
+- id: c
+  text: encrypt = true
+- id: d
+  text: use_lockfile = true
+answer:
+- d
+explanation:
+  correct: The S3 backend enables its lockfile mechanism with `use_lockfile = true`. This coordinates Terraform
+    operations that use that state.
+  wrong:
+    a: A workspace key prefix changes where non-default workspace state objects are placed. It does not enable locking.
+    b: Bucket versioning supports recovery of earlier object versions. It does not acquire a Terraform state lock.
+    c: Encryption protects stored data according to the selected storage configuration. It does not coordinate concurrent
+      Terraform writers.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/backend/s3
+  title: S3 backend reference
+  checked: '2026-12-13'
+  expect:
+  - State locking is an opt-in feature of the S3 backend
+  - use_lockfile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,28 @@
+id: itil-q-0016
+exam: itil5f
+lang: es
+scenario: Un servicio de oficina pasa de gestionar incidencias de forma transaccional
+  a celebrar talleres de planificación conjunta y acordar objetivos de resultados
+  compartidos con el cliente. La revisión pregunta cómo ha cambiado la relación.
+question: ¿Qué descripción encaja?
+options:
+- id: a
+  text: El tipo de relación nunca afecta al valor
+- id: b
+  text: La relación se ha vuelto más colaborativa, con planificación conjunta y responsabilidad
+    compartida por resultados que van más allá de la simple prestación del servicio
+- id: c
+  text: Sigue siendo una relación básica porque aún se gestionan incidencias
+- id: d
+  text: La colaboración significa que ahora el cliente opera el servicio por su cuenta
+explanation:
+  correct: Las relaciones van desde las básicas hasta las cooperativas y las colaborativas.
+    La planificación conjunta y los objetivos de resultados compartidos indican el
+    nivel colaborativo.
+  wrong:
+    a: La profundidad de la relación afecta directamente a la confianza, la mejora
+      y la cocreación de valor.
+    c: La gestión de incidencias puede existir en cualquier tipo de relación. La clasificación
+      depende del patrón de planificación y responsabilidad.
+    d: La colaboración implica responsabilidad compartida. No transfiere automáticamente
+      la operación al cliente.

@@ -1,0 +1,28 @@
+id: awsscs-q-0006
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa agrega una cuenta de AWS a su organización y requiere que la actividad de su API llegue al
+  archivo central en cada Región habilitada. El equipo de seguridad ya opera desde una cuenta de administrador delegado.
+question: ¿Qué diseño de registro cumple mejor el requisito?
+options:
+- id: a
+  text: Habilite filtros de métricas de CloudWatch en la nueva cuenta sin configurar un destino de CloudTrail.
+- id: b
+  text: Confíe en el Historial de eventos de la cuenta de administración porque muestra todos los eventos de las
+    cuentas miembro.
+- id: c
+  text: Cree un registro independiente de una sola Región en cada cuenta miembro y pida a cada propietario que conserve
+    sus propios archivos.
+- id: d
+  text: Cree un registro de CloudTrail organizativo y multirregional, y verifique las copias de las cuentas miembro
+    y la entrega al destino.
+explanation:
+  correct: Un registro organizativo puede abarcar las cuentas de administración y miembro, y la configuración multirregional
+    cubre las Regiones habilitadas. Aun así, es necesario validar la entrega.
+  wrong:
+    a: Los filtros de métricas analizan los datos de registro después de que llegan a CloudWatch Logs. No crean
+      la ruta de recopilación y archivo de CloudTrail requerida.
+    b: El Historial de eventos de la cuenta de administración no muestra el historial de las cuentas miembro como
+      una vista organizativa consolidada.
+    c: Los registros independientes multiplican la configuración y por sí solos no proporcionan el archivo central
+      solicitado. Además, un registro de una sola Región no captura la actividad de otras Regiones.

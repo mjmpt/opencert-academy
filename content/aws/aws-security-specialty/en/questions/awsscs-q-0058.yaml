@@ -1,0 +1,46 @@
+id: awsscs-q-0058
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team attaches an IAM policy allowing a role to decrypt with a customer managed key, but the
+  role receives AccessDenied. The key policy names only the security administrator and does not enable IAM delegation.
+question: What change addresses the missing authorization path?
+options:
+- id: a
+  text: Add a bucket default encryption rule to grant the role access to the key.
+- id: b
+  text: Update the key policy to enable account IAM delegation or explicitly authorize the role, then retain the
+    required identity permission.
+- id: c
+  text: Add the role to an IAM group because groups are valid key policy principals.
+- id: d
+  text: Rotate the key material so the IAM policy is evaluated again.
+answer:
+- b
+explanation:
+  correct: IAM allows can authorize key use only when the key policy enables that delegation, or the key policy
+    can directly grant the role access. Both policy layers must permit the call.
+  wrong:
+    a: Bucket encryption selects how objects are encrypted and does not grant KMS authorization to a caller.
+    c: IAM groups are not valid principals in a KMS key policy. A group can receive an IAM policy when delegation
+      is enabled.
+    d: Rotation changes key material, not the policy evaluation path that caused AccessDenied.
+sources:
+- url: https://docs.aws.amazon.com/kms/latest/developerguide/iam-policies.html
+  title: Using IAM policies with AWS KMS
+  checked: '2026-12-13'
+  expect:
+  - the key policy for the KMS key must give the account permission to use IAM policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsscs-q-0076
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一家公司需要在多个账户和区域中部署相同的一组 AWS Config 规则和参数，作为基线。
+question: 哪项 AWS Config 功能最适合将相关规则打包，以便一致地部署？
+options:
+- id: a
+  text: 为所有已标记资源分配合规状态的资源组。
+- id: b
+  text: 在每个源账户中创建规则的配置聚合器。
+- id: c
+  text: 记录每项资源 API 调用的组织跟踪。
+- id: d
+  text: 包含所选规则和参数的合规包。
+explanation:
+  correct: 合规包可打包 Config 规则，并作为一致的规则集部署到其预定范围。
+  wrong:
+    a: 资源组用于组织资源，但不会定义或评估 Config 规则。
+    b: 聚合器会在中央收集 Config 数据，但不会创建源规则。
+    c: 跟踪支持记录 API 活动，但不会打包 Config 评估。

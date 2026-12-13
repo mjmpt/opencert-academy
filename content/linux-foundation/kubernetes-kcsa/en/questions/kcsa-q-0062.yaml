@@ -1,0 +1,42 @@
+id: kcsa-q-0062
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer can read Pod objects in payments, but a log request is forbidden.
+question: Which narrowly scoped permission should the administrator consider?
+options:
+- id: a
+  text: get on nodes through a ClusterRoleBinding
+- id: b
+  text: get on pods/log in a Role
+- id: c
+  text: create on all core resources
+- id: d
+  text: list on Secrets
+answer:
+- b
+explanation:
+  correct: Pod logs use the pods/log subresource. A reviewed get permission on that subresource matches the request.
+  wrong:
+    a: Node access is cluster-scoped and unrelated to Pod logs.
+    c: This is excessive and does not state the needed read operation.
+    d: Secret listing exposes credentials and does not authorize log reads.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Kubernetes official documentation
+  checked: '2026-12-13'
+  expect:
+  - resourceNames
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

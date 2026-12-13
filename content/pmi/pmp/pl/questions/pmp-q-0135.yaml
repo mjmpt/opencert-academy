@@ -1,0 +1,24 @@
+id: pmp-q-0135
+exam: pmp
+lang: pl
+scenario: Harmonogram ma postać wykresu słupkowego z czasami trwania, ale nie zawiera
+  zależności, kamieni milowych ani podstawy szacunków. Każdy może dowolnie przesuwać
+  dowolny słupek.
+question: Którego elementu umożliwiającego opracowanie harmonogramu brakuje?
+options:
+- id: a
+  text: Analizować odchylenia harmonogramu
+- id: b
+  text: Utworzyć harmonogram projektu z zależnościami, kamieniami milowymi i szacunkami
+    opartymi na wybranym podejściu
+- id: c
+  text: Ustalić bazę harmonogramu
+- id: d
+  text: Realizować plan zarządzania harmonogramem
+explanation:
+  correct: Utworzenie harmonogramu oznacza określenie logiki sieciowej i kamieni milowych
+    zgodnie z podejściem do wytwarzania. Słupki bez logiki są jedynie ozdobą.
+  wrong:
+    a: Analiza odchyleń wymaga logicznej bazy odniesienia.
+    c: Formalne zatwierdzenie dekoracyjnego wykresu tylko oficjalnie utrwala nonsens.
+    d: Najpierw potrzebny jest rzeczywisty harmonogram.

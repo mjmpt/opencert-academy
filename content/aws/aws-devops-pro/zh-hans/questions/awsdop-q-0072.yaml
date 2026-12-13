@@ -1,0 +1,20 @@
+id: awsdop-q-0072
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 中央监控账户必须查看关联工作负载账户中的指标和日志，以排查跨账户应用程序问题。
+question: 哪项 CloudWatch 功能可以满足此需求？
+options:
+- id: a
+  text: CloudWatch 指标筛选器
+- id: b
+  text: CloudWatch Logs 保留策略
+- id: c
+  text: CloudWatch 跨账户可观测性
+- id: d
+  text: CloudTrail 事件历史记录
+explanation:
+  correct: 跨账户可观测性使中央监控账户能够查看关联源账户中的指标、日志和跟踪记录。指标筛选器根据日志生成指标，保留策略控制数据的保留时长，而事件历史记录是一种 API 审计视图。
+  wrong:
+    a: 指标筛选器根据匹配的日志事件生成指标，但本身不会建立跨账户可见性。
+    b: 保留策略设置日志保留时长，不会将工作负载账户关联到监控账户。
+    d: CloudTrail 事件历史记录是 API 审计来源，不是整合的跨账户 CloudWatch 视图。

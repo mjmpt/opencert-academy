@@ -1,0 +1,26 @@
+id: ghactions-q-0042
+exam: github-actions
+lang: es
+scenario: Un cambio actualiza un ancla `&build_defaults` compartida. Cuatro asignaciones de trabajos reutilizan
+  esa asignación anclada mediante alias de YAML.
+question: ¿Qué debe hacer el revisor para evaluar el alcance probable del cambio?
+options:
+- id: a
+  text: Inspeccionar solo el primer trabajo porque las anclas de YAML se aplican una vez.
+- id: b
+  text: Comprobar únicamente si el YAML editado se analiza correctamente y, luego, aprobar automáticamente.
+- id: c
+  text: Tratar el ancla como un flujo de trabajo reutilizable independiente con su propio historial de ejecuciones.
+- id: d
+  text: Buscar todas las referencias y expandir la asignación efectiva de cada trabajo afectado.
+explanation:
+  correct: Cada alias que hace referencia al ancla modificada reutiliza la asignación actualizada. Inspeccione todos
+    los trabajos afectados para confirmar que los valores compartidos sean adecuados en todos los lugares donde
+    se reutilizan.
+  wrong:
+    a: Se puede hacer referencia a un ancla desde varios lugares del documento YAML, por lo que una definición puede
+      influir en varios trabajos.
+    b: El análisis puede detectar errores de sintaxis, pero no muestra el alcance operativo del cambio ni si la
+      configuración efectiva de los trabajos es adecuada.
+    c: Un ancla es una estructura YAML dentro del documento del flujo de trabajo. Un flujo de trabajo reutilizable
+      es un archivo de flujo de trabajo independiente al que invoca otro flujo de trabajo.

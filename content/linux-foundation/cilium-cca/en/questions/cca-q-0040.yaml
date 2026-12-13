@@ -1,0 +1,45 @@
+id: cca-q-0040
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-observability-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator has confirmed the Hubble UI is deployed and needs temporary browser access from an authorized
+  workstation. The access should use the documented local administrative path.
+question: Which action opens that access path?
+options:
+- id: a
+  text: Run `hubble observe --reply` to start the browser interface.
+- id: b
+  text: Expose the Hubble UI service publicly with an unrestricted load balancer.
+- id: c
+  text: Run `cilium hubble ui` and keep its port-forward process active.
+- id: d
+  text: Edit the namespace selector to create a port-forward automatically.
+answer:
+- c
+explanation:
+  correct: The Cilium CLI command opens a local port-forward to the UI service and stays active while that forward
+    is in use.
+  wrong:
+    a: '`hubble observe` prints flow data in the CLI and does not start the UI.'
+    b: Public exposure is not the documented local access workflow and unnecessarily broadens access.
+    d: The namespace selector filters the UI view after access is available; it does not create the connection.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-ui/
+  title: Service Map & Hubble UI
+  checked: '2026-12-13'
+  expect:
+  - Service Map & Hubble UI
+  - The above command will block and continue running while the port forward is active
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

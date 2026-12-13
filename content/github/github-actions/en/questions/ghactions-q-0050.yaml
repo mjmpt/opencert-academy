@@ -1,0 +1,44 @@
+id: ghactions-q-0050
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineering group changes the source organization template to add a test step. A team reports that
+  its existing workflow still lacks the step after the template change.
+question: What explains the existing repository's behavior?
+options:
+- id: a
+  text: Template updates only take effect after a repository selects the template again
+- id: b
+  text: The copied workflow belongs to the destination repository and needs a deliberate update
+- id: c
+  text: GitHub queues template updates until the next default-branch change
+- id: d
+  text: The Actions runner caches template contents for each repository
+answer:
+- b
+explanation:
+  correct: Selecting a workflow template creates a workflow file in the destination repository. That committed copy
+    is then maintained there.
+  wrong:
+    a: Reselecting a template is not an automatic synchronization mechanism and may create another workflow file.
+    c: A default-branch change does not cause GitHub to merge a template into an existing workflow.
+    d: The difference is ownership of a copied file, not a runner cache behavior.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/use-workflow-templates
+  title: Using workflow templates (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow templates
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

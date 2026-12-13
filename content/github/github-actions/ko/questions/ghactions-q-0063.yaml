@@ -1,0 +1,21 @@
+id: ghactions-q-0063
+exam: github-actions
+lang: ko
+scenario: 워크플로가 복합 액션에 도달합니다. 입력은 `artifact-name`로 선언되어 있지만 셸 단계에서 `INPUT_ARTIFACT_NAME`을 읽으면 빈 값이 반환됩니다. 액션은 입력을
+  단계 환경으로 매핑하지 않았습니다.
+question: 문서화된 복합 액션 입력 메커니즘에 부합하는 변경은 무엇인가요?
+options:
+- id: a
+  text: 메타데이터 파일의 이름을 workflow.yml로 바꾸면 GitHub가 각 입력을 자동으로 내보냅니다.
+- id: b
+  text: 복합 액션에서 `inputs.artifact-name`을 참조하고 단계 환경으로 매핑합니다.
+- id: c
+  text: '`artifact-name`을 작업 출력으로 선언하고 needs 컨텍스트에서 읽습니다.'
+- id: d
+  text: 셸에서 원래 입력 변수를 읽을 수 있도록 워크플로 트리거에 기본값을 추가합니다.
+explanation:
+  correct: 복합 액션은 INPUT 변수를 자동으로 받지 않습니다. 해당 단계에서는 inputs 컨텍스트를 사용할 수 있으며, 그 값을 env에 매핑하면 선택한 셸 변수 이름으로 사용할 수 있습니다.
+  wrong:
+    a: 액션 메타데이터 파일은 action.yml 또는 action.yaml입니다. 이름을 워크플로 파일로 바꾸면 파일의 용도가 달라질 뿐, 복합 액션 입력 변수가 자동으로 생성되지는 않습니다.
+    c: 작업 출력은 워크플로 작업 인터페이스에 속합니다. 이 복합 액션 단계에 전달된 입력을 읽는 방식을 대체하지 않습니다.
+    d: 트리거 기본값은 복합 액션의 입력 매핑과 관계가 없으며 셸 변수가 나타나게 하지 않습니다.

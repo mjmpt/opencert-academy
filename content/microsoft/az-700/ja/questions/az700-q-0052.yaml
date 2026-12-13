@@ -1,0 +1,20 @@
+id: az700-q-0052
+exam: az-700
+lang: ja
+scenario: 開発者から、Web VM から API VM への TCP 8443 の通信が拒否されると報告がありました。
+question: この特定のフローに一致する NSG 規則を特定する Network Watcher の機能はどれですか。
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+explanation:
+  correct: IP flow verify は指定されたフローを評価し、許可または拒否の結果と、一致したセキュリティ規則を報告します。
+  wrong:
+    a: Packet capture はパケットを記録します。主な結果として一致する NSG 規則を直接特定する機能ではありません。
+    b: Connection Monitor は一定期間にわたる接続性を評価しますが、求められているのは指定したフローに一致するセキュリティ規則です。
+    d: Topology はネットワーク リソースとその関係を可視化します。このフローのタプルを評価する機能ではありません。

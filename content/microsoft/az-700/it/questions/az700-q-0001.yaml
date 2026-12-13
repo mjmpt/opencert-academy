@@ -1,0 +1,22 @@
+id: az700-q-0001
+exam: az-700
+lang: it
+scenario: Un’azienda collegherà una nuova rete virtuale Azure (VNet) a un datacenter esistente tramite VPN. L’IPAM
+  indica che il datacenter usa 10.0.0.0/8 e che l’intervallo proposto per la VNet è 10.42.0.0/16.
+question: Che cosa deve fare l’ingegnere di rete prima di distribuire la VNet?
+options:
+- id: a
+  text: Mantenere l’intervallo perché il traffico VPN usa la crittografia
+- id: b
+  text: Creare subnet separate per ogni carico di lavoro nello stesso intervallo
+- id: c
+  text: Selezionare un intervallo non sovrapposto dopo aver controllato le reti connesse
+- id: d
+  text: Usare un prefisso IP pubblico per lo spazio di indirizzi della VNet
+explanation:
+  correct: Una VNet connessa e un datacenter devono avere spazi di indirizzi non sovrapposti, così il routing non
+    è ambiguo. La crittografia non risolve la sovrapposizione degli IP.
+  wrong:
+    a: La crittografia VPN protegge il traffico, ma non rende instradabili in modo univoco prefissi privati sovrapposti.
+    b: I confini delle subnet all’interno della VNet non eliminano la sovrapposizione con il datacenter.
+    d: Un prefisso IP pubblico riserva indirizzi pubblici; non definisce lo spazio di indirizzi privati di una VNet.

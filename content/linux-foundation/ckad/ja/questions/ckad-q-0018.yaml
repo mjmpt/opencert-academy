@@ -1,0 +1,20 @@
+id: ckad-q-0018
+exam: ckad
+lang: ja
+scenario: サージ中に新しい Pod をスケジュールできず、Deployment の更新が停止しています。チームは maxUnavailable の引き上げを検討しています。
+question: このトレードオフを最も適切に説明しているのはどれですか？
+options:
+- id: a
+  text: More unavailable replicas may permit progress but reduce serving capacity during the update.
+- id: b
+  text: Raising maxUnavailable increases the number of surge Pods allowed above desired replicas.
+- id: c
+  text: Changing maxUnavailable changes the application image without a new revision.
+- id: d
+  text: The value controls how many old ReplicaSets the Deployment deletes from history.
+explanation:
+  correct: maxUnavailable は利用不可にできるレプリカ数の上限です。これを引き上げると、可用性の低下を受け入れる代わりに、更新を進める余地を確保できます。
+  wrong:
+    b: maxUnavailable と maxSurge はローリング アップデートの異なる要素を制御します。
+    c: ストラテジーの設定は、Pod テンプレートのイメージ フィールドの代わりにはなりません。
+    d: リビジョン履歴のクリーンアップは、可用性の上限とは別の設定です。

@@ -1,0 +1,44 @@
+id: kca-q-0041
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company wants a rule enforced for matching resources in several namespaces. The policy object is managed
+  centrally, and cluster operators can grant the required cluster-level permissions.
+question: Which policy scope best fits this requirement?
+options:
+- id: a
+  text: A namespaced Policy in each application namespace.
+- id: b
+  text: A PolicyException created in each application namespace.
+- id: c
+  text: A ClusterPolicy that selects the intended resources.
+- id: d
+  text: A Kyverno CLI policy file stored only in the build pipeline.
+answer:
+- c
+explanation:
+  correct: A ClusterPolicy is a cluster-scoped policy resource and can evaluate matching resources across namespaces.
+    The rule still needs deliberate selectors.
+  wrong:
+    a: A namespaced Policy is limited to resources in its own namespace, so separate objects would be needed.
+    b: A PolicyException handles exceptions to policy evaluation; it does not define the general enforcement policy.
+    d: A CLI policy file supports pipeline evaluation but does not install a cluster admission policy.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+  title: ClusterPolicy overview
+  checked: '2026-12-13'
+  expect:
+  - cluster-wide resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

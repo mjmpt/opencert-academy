@@ -1,0 +1,23 @@
+id: lfcs-q-0035
+exam: lfcs
+lang: de
+scenario: Eine Konfigurationsänderung deaktiviert die Kennwortauthentifizierung auf einem Linux-Server. Der Administrator
+  möchte die Syntax vor dem Neuladen des SSH-Daemons prüfen und dabei die aktuelle Sitzung geöffnet lassen.
+question: Welcher Befehl prüft die Daemon-Konfiguration auf Syntaxfehler, ohne ein Neuladen anzuwenden?
+options:
+- id: a
+  text: ssh -G server-alias
+- id: b
+  text: sudo sshd -t
+- id: c
+  text: ssh-keygen -R server.example.net
+- id: d
+  text: sudo systemctl restart sshd
+explanation:
+  correct: '`sshd -t` prüft die Gültigkeit der Daemon-Konfiguration und Hostschlüssel, ohne eine neue Dienstinstanz
+    zu starten oder den laufenden Daemon neu zu laden.'
+  wrong:
+    a: '`ssh -G` gibt die ausgewertete Clientkonfiguration für ein Ziel aus. Der Befehl analysiert nicht die Server-Daemon-Konfiguration.'
+    c: Dies entfernt einen Hosteintrag aus den Known-Hosts-Daten des Clients. Dadurch wird der Identitätsverlauf
+      geschwächt, und die Daemon-Syntax wird nicht geprüft.
+    d: Ein Neustart wendet Dienständerungen an und kann den Zugriff beenden. Er ist kein Schritt zur reinen Syntaxprüfung.

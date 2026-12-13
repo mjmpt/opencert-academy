@@ -1,0 +1,44 @@
+id: kcsa-q-0090
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team adds a namespace-wide ingress default-deny policy after suspicious traffic reaches an API Pod.
+  Telemetry then shows that the same Pod still initiates outbound connections to unknown destinations.
+question: Which adjustment addresses the outbound path while retaining ingress isolation?
+options:
+- id: a
+  text: Replace the Pod selector with an empty Service selector.
+- id: b
+  text: Add a readiness probe that rejects external destinations.
+- id: c
+  text: Add a second ingress default-deny policy to block outbound packets.
+- id: d
+  text: Add an egress isolation policy and allow only verified required destinations.
+answer:
+- d
+explanation:
+  correct: Ingress and egress isolation are separate. An egress policy can isolate selected Pods for outbound traffic,
+    with narrow rules for required flows.
+  wrong:
+    a: A Service selector is not a network policy and does not control outbound connections.
+    b: A readiness probe reports application readiness; it does not enforce a network boundary.
+    c: Additional ingress policies do not change egress isolation behavior.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

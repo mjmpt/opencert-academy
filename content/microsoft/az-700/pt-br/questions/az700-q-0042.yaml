@@ -1,0 +1,24 @@
+id: az700-q-0042
+exam: az-700
+lang: pt-br
+scenario: Um grupo de origens do Front Door tem duas origens de aplicativo íntegras que devem receber tráfego normal.
+  Uma origem deve receber o dobro da participação da outra.
+question: Qual configuração expressa a distribuição pretendida?
+options:
+- id: a
+  text: Definir uma prioridade numérica menor para a primeira origem e manter os pesos iguais
+- id: b
+  text: Atribuir pesos relativos de dois para um com a mesma prioridade
+- id: c
+  text: Desabilitar as sondagens de integridade para que ambas as origens continuem elegíveis
+- id: d
+  text: Definir o cabeçalho de host da origem como o nome de host da origem preferencial
+explanation:
+  correct: As origens do Front Door aceitam prioridade para comportamento primário e de backup, e peso para distribuição.
+  wrong:
+    a: A prioridade expressa preferência e ordem de failover, não a participação relativa entre back-ends do mesmo
+      nível.
+    c: Desabilitar as sondagens remove a elegibilidade baseada em integridade e não expressa uma distribuição de
+      dois para um.
+    d: O cabeçalho de host dá suporte ao roteamento do aplicativo e ao comportamento do certificado, não às proporções
+      do tráfego entre origens.

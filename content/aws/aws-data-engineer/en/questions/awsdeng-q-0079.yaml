@@ -1,0 +1,43 @@
+id: awsdeng-q-0079
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst has permission to query a table but receives an access error when starting a query in the operations
+  workgroup.
+question: What should the administrator check first?
+options:
+- id: a
+  text: The analyst’s permission to use that workgroup
+- id: b
+  text: Whether the table has a Redshift sort key
+- id: c
+  text: Whether the S3 bucket has website hosting enabled
+- id: d
+  text: Whether the Athena console is using a saved query
+answer:
+- a
+explanation:
+  correct: Athena requires permission to the selected workgroup in addition to the relevant data access.
+  wrong:
+    b: Redshift table design does not govern Athena workgroup authorization.
+    c: Website hosting does not grant query access.
+    d: Saved-query status does not establish workgroup permission.
+sources:
+- url: https://docs.aws.amazon.com/athena/latest/ug/specify-wkgroup-to-athena-in-which-to-run-queries.html
+  title: Specify a workgroup for queries
+  checked: '2026-12-13'
+  expect:
+  - you must have permissions to the workgroup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

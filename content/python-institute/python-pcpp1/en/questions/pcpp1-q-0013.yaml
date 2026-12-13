@@ -1,0 +1,44 @@
+id: pcpp1-q-0013
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data ingestion service validates meter identifiers before it creates reading objects. The rule only
+  checks an explicit string and does not consult object configuration.
+question: Which method form best groups this check on the reading class without receiving an implicit argument?
+options:
+- id: a
+  text: An instance method whose first parameter is named self
+- id: b
+  text: An initializer that stores the identifier before checking it
+- id: c
+  text: A class method whose first parameter is named cls
+- id: d
+  text: A static method that accepts the identifier explicitly
+answer:
+- d
+explanation:
+  correct: A static method has no automatically supplied receiver, so the identifier is its explicit input and the
+    check can run before an instance exists.
+  wrong:
+    a: An instance method receives an instance and is intended for behavior that uses that object's state.
+    b: An initializer runs during construction and is not the appropriate reusable pre-construction validation interface.
+    c: A class method receives the class object, which this syntax-only rule does not need.
+sources:
+- url: https://docs.python.org/3/library/functions.html#staticmethod
+  title: Built-in Functions, staticmethod (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - A static method does not receive an implicit first argument
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

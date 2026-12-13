@@ -1,0 +1,32 @@
+id: ghactions-q-0092
+exam: github-actions
+lang: pt-br
+scenario: 'Um repositório tem uma variável da organização `DEPLOY_REGION=eu-west` e uma variável de ambiente de
+  produção com o mesmo nome definida como `eu-central`. O job de implantação declara `environment: production`.
+  Qual valor o job deve usar do contexto `vars` quando for executado?
+
+  '
+question: Qual valor de região tem precedência para esse job?
+options:
+- id: a
+  text: 'Uma string vazia, porque definir um nome em dois escopos torna a configuração ambígua.
+
+    '
+- id: b
+  text: '`eu-west`, porque as variáveis da organização sempre substituem as configurações de ambiente.
+
+    '
+- id: c
+  text: Os dois valores são concatenados em ordem alfabética de escopo.
+- id: d
+  text: '`eu-central`, porque a variável no nível do ambiente é o escopo aplicável mais específico.
+
+    '
+explanation:
+  correct: A precedência das variáveis de configuração do GitHub prioriza o escopo inferior e mais específico. Portanto,
+    o valor do ambiente de produção tem precedência quando está disponível para o job.
+  wrong:
+    a: Nomes duplicados são resolvidos por precedência, em vez de serem tratados como um erro de ambiguidade.
+    b: Os valores da organização fornecem um padrão amplo, mas um valor mais específico no nível do ambiente tem
+      precedência para o job de implantação.
+    c: A precedência de escopo seleciona um valor; o GitHub não concatena variáveis com o mesmo nome de níveis diferentes.

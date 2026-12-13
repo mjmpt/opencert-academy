@@ -1,0 +1,20 @@
+id: pcdb-q-0021
+exam: gcp-pcdb
+lang: ja
+scenario: データベースのプロデューサーがサポート対象のサービスアタッチメントを提供しており、コンシューマーチームは、プロデューサーネットワークと自分たちのVPCを直接ピアリングせずに、内部エンドポイントを利用したいと考えています。
+question: この要件に最も合致するGoogle Cloudの接続パターンはどれですか？
+options:
+- id: a
+  text: 両方のVPCで共有するCloud SQL接続プール。
+- id: b
+  text: サポート対象サービス用に構成されたPrivate Service Connectエンドポイント。
+- id: c
+  text: すべての設計でコンシューマーエンドポイントを不要にするPrivate services access。
+- id: d
+  text: ソース範囲を制限しないパブリックデータベースアドレス。
+explanation:
+  correct: Private Service Connectは、コンシューマーからプロデューサーへのVPCピアリングを必要とせずに、サポート対象の公開サービスへ接続するためのコンシューマーエンドポイントを使用します。
+  wrong:
+    a: 接続プールはアプリケーションのセッションを管理するものであり、VPCネットワークドメインを接続するものではありません。
+    c: Private services accessはピアリングベースのモデルを使用し、PSCエンドポイントの設計と同じものではありません。
+    d: 制限のないパブリックソース範囲は公開範囲を広げるため、内部エンドポイントの要件を満たしません。

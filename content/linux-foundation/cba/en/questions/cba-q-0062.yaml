@@ -1,0 +1,44 @@
+id: cba-q-0062
+objective_ids:
+- cba-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team deploys a catalog backend plugin and a custom enrichment plugin in the same Backstage
+  backend. A developer proposes importing the catalog plugin’s internal class and calling it directly.
+question: How should the two backend plugins exchange information in the new backend system?
+options:
+- id: a
+  text: Through a documented API or other over-the-wire contract.
+- id: b
+  text: By importing each other’s private implementation classes.
+- id: c
+  text: Through browser local storage shared by backend processes.
+- id: d
+  text: By registering the second plugin as a frontend extension.
+answer:
+- a
+explanation:
+  correct: Backend plugins operate independently and communicate over the wire rather than through direct code calls.
+  wrong:
+    b: Direct code communication between backend plugins is not the architecture described for the new system.
+    c: Browser local storage is client-side state and does not provide backend plugin communication.
+    d: A frontend extension contributes browser functionality and does not connect backend plugin implementations.
+sources:
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Plugins provide the actual features
+  - There can be no direct communication between plugins through code
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

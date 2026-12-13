@@ -1,0 +1,44 @@
+id: lpidev-q-0074
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Prometheus target appears as DOWN after a service deployment. The operator has not established whether
+  the exporter listens on the configured address.
+question: Which first check most directly distinguishes a target connectivity failure from a PromQL selection problem?
+options:
+- id: a
+  text: Add a broad regular expression to the dashboard selector.
+- id: b
+  text: Aggregate every metric by the job label.
+- id: c
+  text: Increase the retention period for stored samples.
+- id: d
+  text: Inspect the target status and its last scrape error in Prometheus.
+answer:
+- d
+explanation:
+  correct: Target health shows whether scraping succeeded and exposes the latest scrape error, making it the direct
+    collection-path check.
+  wrong:
+    a: A broader selector cannot repair a failed scrape and can obscure the actual target identity.
+    b: Aggregation changes query output and does not diagnose a target's connection or response failure.
+    c: Retention changes how long samples are stored, not whether the current endpoint can be scraped.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/getting_started/
+  title: Getting started (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Target health
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbde-q-0080
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: 結合ステージでは、多数のタスクにわたって大量の shuffle 読み取りと書き込みが報告されています。一方、タスク実行時間は比較的均一で、spill は発生していません。
+question: 観測されたパターンに最も適した次の手順はどれですか？
+options:
+- id: a
+  text: 結合プランを調べ、同等の入力で shuffle のパーティション分割を評価する
+- id: b
+  text: すべてのキーにただちにランダムなソルト値を追加する
+- id: c
+  text: spill が確認されたため、メモリを増やす
+- id: d
+  text: Spark のすべての shuffle 操作を無効にする
+explanation:
+  correct: 均等に分布した大量の shuffle は、データ交換とパーティション戦略の調査を促します。
+  wrong:
+    b: ソルトの追加は偏りを対象とする手法ですが、これらの測定値は偏りを示していません。
+    c: spill は明示的に発生していないため、メモリ不足は確認されていません。
+    d: 結合には shuffle が必要な場合があり、一般的にすべてを一括で無効にはできません。

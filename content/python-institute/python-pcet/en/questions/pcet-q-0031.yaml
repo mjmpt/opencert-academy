@@ -1,0 +1,44 @@
+id: pcet-q-0031
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reviewer wants to check that a changed module contains a function named `parse_row` without executing
+  the module or calling its external services.
+question: Which Python standard-library approach inspects the source structure for that function?
+options:
+- id: a
+  text: Parse the source with `ast.parse` and inspect function definition nodes.
+- id: b
+  text: Run `unittest` with an assertion against a live service response.
+- id: c
+  text: Use `compileall` and treat successful compilation as proof of the function name.
+- id: d
+  text: Run `doctest` and assume it discovers every function in the module.
+answer:
+- a
+explanation:
+  correct: The AST represents parsed syntax, so code can inspect function-definition nodes without running the module.
+  wrong:
+    b: A live service assertion executes behavior and adds an external dependency. It does not statically inspect
+      definitions.
+    c: Compilation can detect syntax errors, but it does not assert that a particular function name exists.
+    d: Doctest executes documented interactive examples. It is not a general function inventory tool.
+sources:
+- url: https://docs.python.org/3/library/ast.html
+  title: ast module documentation
+  checked: '2026-12-13'
+  expect:
+  - An abstract syntax tree can be generated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

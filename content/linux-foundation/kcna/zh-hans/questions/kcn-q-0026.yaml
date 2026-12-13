@@ -1,0 +1,21 @@
+id: kcn-q-0026
+exam: kcna
+lang: zh-hans
+scenario: '`reports` 命名空间中的客户端必须连接到 `finance` 命名空间中的 Service `ledger`。这两个命名空间都使用集群
+  DNS。'
+question: 哪个主机名可跨命名空间指向该 Service？
+options:
+- id: a
+  text: ledger.finance
+- id: b
+  text: finance.ledger.pod
+- id: c
+  text: ledger.finance.svc.cluster.local
+- id: d
+  text: ledger.cluster.local.finance
+explanation:
+  correct: Service 的完全限定名称依次包含 Service、命名空间、svc 和集群域。
+  wrong:
+    a: 由两部分组成的简短形式可能通过搜索路径解析，但它不是题目要求的完全限定名称。
+    b: DNS 名称的顺序和后缀不正确。
+    d: 命名空间和集群域的顺序不正确。

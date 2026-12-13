@@ -1,0 +1,42 @@
+id: tf-q-0089
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A refresh-only operation must record observations without changing remote objects.
+question: Which mode should the operator select?
+options:
+- id: a
+  text: Refresh-only mode
+- id: b
+  text: replace
+- id: c
+  text: target
+- id: d
+  text: destroy
+answer:
+- a
+explanation:
+  correct: Refresh-only mode plans state and output updates without modifying remote objects.
+  wrong:
+    b: Replace is not the refresh-only mode flag.
+    c: '`-target` narrows which resources a plan includes; it does not switch the plan to state-only refresh mode.'
+    d: Destroy mode proposes destruction.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - Refresh-only mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,38 @@
+id: lfcs-q-0019
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer removes a test container after a release, and the database files that were written only inside
+  the container disappear. The next deployment must keep the database across container replacement.
+question: Which change directly provides storage that is managed separately from the container's writable layer?
+options:
+- id: a
+  text: Pull the same image tag again before each container start.
+- id: b
+  text: Start the container in detached mode and keep its process running.
+- id: c
+  text: Rename the container before removing it during deployment.
+- id: d
+  text: Create a named volume and mount it at the database data path.
+answer:
+- d
+explanation:
+  correct: A named volume has a lifecycle separate from the container and can be mounted at the application's data
+    path.
+  wrong:
+    a: Pulling an image obtains image content. It does not retain data written by a container process.
+    b: Detached mode changes how the process runs in the terminal. It does not preserve the container's writable
+      layer after removal.
+    c: A different name does not change where database writes are stored or make the writable layer persistent.
+sources:
+- url: https://docs.podman.io/en/latest/markdown/podman-volume.1.html
+  title: podman-volume manual
+  checked: '2026-12-13'
+  expect:
+  - podman volume is a set of subcommands that manage volumes
+exam_version: No version identifier published on the current official pages checked
+status: draft

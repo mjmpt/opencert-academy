@@ -1,0 +1,44 @@
+id: pcdb-q-0005
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance lead compares two Cloud SQL configurations and counts only provisioned storage in the estimate.
+question: Which additional factors should be included in the configuration cost review?
+options:
+- id: a
+  text: Number of developers and their preferred editor.
+- id: b
+  text: Table naming convention and repository branching model.
+- id: c
+  text: Number of dashboards and alert email recipients.
+- id: d
+  text: CPU, memory, location, network traffic, and IP address usage.
+answer:
+- d
+explanation:
+  correct: Cloud SQL documentation identifies compute, memory, location, outgoing traffic, and IP addresses among
+    configuration-related pricing factors.
+  wrong:
+    a: Team preferences do not represent the listed infrastructure cost dimensions.
+    b: Naming and branch practices are useful governance choices but not the configuration factors requested.
+    c: Dashboard and recipient counts do not substitute for database configuration and usage inputs.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/introduction
+  title: Cloud SQL overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - How many CPUs you select
+  - How much memory you select
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

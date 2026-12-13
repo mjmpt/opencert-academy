@@ -1,0 +1,49 @@
+id: ica-q-0028
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A media service team wants approximately 15 percent of matching in-mesh HTTP requests to use its `canary`
+  subset and the remainder to use `stable` while it watches telemetry.
+question: Which route configuration best expresses this gradual distribution?
+options:
+- id: a
+  text: Define the `canary` subset in a Gateway and attach it to the service host.
+- id: b
+  text: Create a header match that sends every request to `canary` and rely on callers to balance the rest.
+- id: c
+  text: Add two HTTP routes with identical catch-all matches, one to each subset, and let route order produce the
+    ratio.
+- id: d
+  text: Use one route with stable and canary destinations whose weights express the intended 85 to 15 split.
+answer:
+- d
+explanation:
+  correct: Weighted destinations in a route express the relative distribution across stable and canary for requests
+    that match that route.
+  wrong:
+    a: A Gateway attaches traffic handling to gateway contexts. It does not define a workload subset or assign an
+      internal traffic percentage.
+    b: A header condition is a targeted selection mechanism. Sending every matching caller to canary does not provide
+      the requested proportional split.
+    c: Ordered routes are evaluated by match, not combined as parallel percentage buckets. Identical catch-all routes
+      do not implement weighted distribution.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/traffic-shifting/
+  title: Traffic Shifting (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Apply weight-based routing
+  - approximately 50% of the time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

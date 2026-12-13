@@ -1,0 +1,20 @@
+id: ckad-q-0011
+exam: ckad
+lang: zh-hans
+scenario: Pod 需要与辅助容器共享临时文件。Pod 被移除后文件丢失可以接受。
+question: 应使用哪种卷源？
+options:
+- id: a
+  text: 使用独立的 PVC，并在每次发布后保留它。
+- id: b
+  text: 使用 hostPath，以便辅助容器可以访问节点文件系统。
+- id: c
+  text: 使用 emptyDir，并将其挂载到两个容器中。
+- id: d
+  text: 使用 Secret 卷存放可变的工作文件。
+explanation:
+  correct: Pod 级别的 emptyDir 可以同时挂载到两个容器中，其生命周期正适合临时文件。
+  wrong:
+    a: PVC 会引入独立的存储生命周期，而这里并不需要持久化临时文件。
+    d: Secret 卷用于提供敏感配置，并非通用的可变工作区。
+    b: hostPath 会使工作负载依赖节点本地路径，而共享 Pod 文件并不需要它。

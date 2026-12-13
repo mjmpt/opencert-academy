@@ -1,0 +1,48 @@
+id: vaultadv-q-0033
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team has JSON log collection and disk monitoring in place. During a reproduced issue, messages
+  at the normal level do not show enough context. The team can collect a short diagnostic window, and its plugin
+  behavior is understood.
+question: Which change best increases useful diagnostic detail while keeping the logging change controlled?
+options:
+- id: a
+  text: Set every node to trace permanently and disable file rotation.
+- id: b
+  text: Replace operational logs with audit device output during the investigation.
+- id: c
+  text: Change JSON to standard text and stop collecting server output centrally.
+- id: d
+  text: Raise the operational log level for a bounded window, then restore the baseline and verify collection.
+answer:
+- d
+explanation:
+  correct: A bounded increase in log detail targets the diagnostic need. The operator should record the window,
+    confirm the evidence is collected, then restore and verify the baseline.
+  wrong:
+    a: Permanent trace logging increases volume and disabling rotation risks unbounded disk growth. Neither is needed
+      for a controlled reproduction.
+    b: Audit output answers request and response questions. It does not replace operational messages about internal
+      server activity.
+    c: Changing format and stopping central collection reduces visibility and does not provide more server detail.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/server
+  title: server command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Log verbosity level
+  - log-rotate-max-files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

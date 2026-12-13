@@ -1,0 +1,46 @@
+id: psmi-q-0033
+exam: psm-i
+objective_ids:
+- psmi-framework-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The product team has a backlog describing improvements to a permit portal. The Product Owner wants one
+  future state to guide ordering.
+question: Which commitment belongs to the Product Backlog?
+options:
+- id: a
+  text: Definition of Done
+- id: b
+  text: Sprint Goal
+- id: c
+  text: Product Goal
+- id: d
+  text: Sprint Review
+answer:
+- c
+explanation:
+  correct: The Product Goal describes a future state and resides in the Product Backlog.
+  wrong:
+    a: The Definition of Done is the Increment commitment and describes required quality.
+    b: The Sprint Goal is the Sprint Backlog commitment and guides one Sprint.
+    d: Sprint Review is an event, not an artifact commitment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

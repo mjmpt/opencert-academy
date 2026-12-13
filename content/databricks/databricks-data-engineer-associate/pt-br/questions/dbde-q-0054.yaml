@@ -1,0 +1,23 @@
+id: dbde-q-0054
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma tarefa de relatório de interrupções deve sempre ser executada após o pipeline de origem, mas somente
+  quando o pipeline for concluído com sucesso. Um engenheiro propõe uma dependência configurada para executar após
+  qualquer resultado.
+question: Qual configuração de dependência preserva o requisito de segurança do relatório?
+options:
+- id: a
+  text: Mantenha a condição de dependência definida como todas as tarefas upstream concluídas com sucesso
+- id: b
+  text: Remova a dependência e inicie as duas tarefas em paralelo
+- id: c
+  text: Defina a condição como todas as tarefas upstream concluídas
+- id: d
+  text: Adicione um wrapper For each sem alterar a dependência
+explanation:
+  correct: Uma dependência de sucesso garante que o relatório aguarde o produtor e não prossiga se o produtor falhar.
+  wrong:
+    b: A execução em paralelo pode ler uma saída de pipeline incompleta ou inexistente.
+    c: Uma condição de conclusão permite a execução downstream após a conclusão, independentemente do sucesso, o
+      que viola o requisito.
+    d: Uma tarefa For each altera a estrutura de execução repetida, não a condição de sucesso upstream.

@@ -1,0 +1,44 @@
+id: ghf-q-0079
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A documentation contractor needs to label, assign, and organize issues in one organization repository
+  but must not push code.
+question: Which role fits?
+options:
+- id: a
+  text: Triage
+- id: b
+  text: Read
+- id: c
+  text: Write
+- id: d
+  text: Owner
+answer:
+- a
+explanation:
+  correct: Triage manages issues, discussions, and pull requests without write access.
+  wrong:
+    b: Read supports viewing or discussion but not the requested triage operations.
+    c: Write includes push access the contractor does not need.
+    d: Owner grants broad organization administration.
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'Triage: Recommended for contributors who need to proactively manage issues, discussions, and pull requests
+    without write access'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

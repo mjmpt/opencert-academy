@@ -1,0 +1,51 @@
+id: az700-q-0035
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: de
+scenario: Eine öffentliche Anwendung muss eingehenden und ausgehenden Datenverkehr
+  durch eine zustandsbehaftete Firewall-Skalierungsgruppe eines Drittanbieters leiten.
+  Das Firewallteam meldet, dass beide Richtungen jedes Datenstroms dieselbe Geräteinstanz
+  erreichen müssen.
+question: Welche zwei Aussagen beschreiben den geeigneten Gateway Load Balancer-Entwurf?
+  Wählen Sie zwei aus.
+options:
+- id: a
+  text: Ein unterstütztes Consumer-Frontend mit dem Gateway Load Balancer verketten.
+- id: b
+  text: DNS-Prioritätsrouting verwenden, um Anwendungspakete durch das Gerät zu leiten.
+- id: c
+  text: Den Gerätepfad des Gateway Load Balancer verwenden und die Symmetrie der Datenströme
+    überprüfen.
+- id: d
+  text: Die Frontend-IP-Adresse des Gateway Load Balancer als UDR-Nächsten Hop festlegen.
+answer:
+- a
+- c
+explanation:
+  correct: Gateway Load Balancer verwendet Verkettung, um NVAs einzufügen, und hält
+    Datenströme für eine symmetrische Verarbeitung durch dasselbe Gerät an einer Instanz
+    fest.
+  wrong:
+    b: Traffic Manager wählt Endpunkte über DNS-Antworten aus und ist kein Inline-Paketpfad.
+    d: Frontend-IP-Adressen des Gateway Load Balancer lassen sich nicht direkt als
+      UDR-Nächste Hops konfigurieren. Unterstützte Consumer verwenden Verkettung.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+  title: Gateway Load Balancer (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - provides the bump-in-the-wire technology you need to
+  - maintains flow stickiness to a specific instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

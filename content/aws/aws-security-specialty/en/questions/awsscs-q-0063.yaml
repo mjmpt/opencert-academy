@@ -1,0 +1,49 @@
+id: awsscs-q-0063
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-data-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security team selects a customer managed KMS key for a secret so it can
+  control the key policy. The team plans to include the database password in the secret
+  description for easier incident lookup.
+question: Which adjustment best protects confidential information in this design?
+options:
+- id: a
+  text: Keep the description because the selected KMS key encrypts all secret metadata.
+- id: b
+  text: Put the password in a tag, which is encrypted separately from the value.
+- id: c
+  text: Remove the password from metadata because the secret value is encrypted but
+    the description is not.
+- id: d
+  text: Replace the customer managed key with an asymmetric key to encrypt the description.
+answer:
+- c
+explanation:
+  correct: Secrets Manager encrypts the secret value, while the name, description,
+    tags, and rotation settings are not encrypted as the value.
+  wrong:
+    a: The KMS key protects the secret value through envelope encryption; it does
+      not encrypt the description.
+    b: Tags are also metadata and are not encrypted as secret values.
+    d: Secrets Manager secret encryption supports symmetric KMS keys, and changing
+      key type would not make metadata confidential.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager re-encrypts
+  - Secrets Manager re-encrypts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

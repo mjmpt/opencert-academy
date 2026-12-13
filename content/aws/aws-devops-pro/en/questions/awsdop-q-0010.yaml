@@ -1,0 +1,45 @@
+id: awsdop-q-0010
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CodePipeline CodeBuild action receives two input artifacts, and the buildspec must come from the application
+  source.
+question: Which action setting identifies that source?
+options:
+- id: a
+  text: Set the artifact name as a plaintext environment variable only.
+- id: b
+  text: Configure both artifacts as output artifacts and let CodeBuild choose.
+- id: c
+  text: Remove the buildspec from both inputs and rely on the project role.
+- id: d
+  text: Set PrimarySource to the input artifact that contains the intended buildspec.
+answer:
+- d
+explanation:
+  correct: When multiple input artifacts are specified, PrimarySource is required and identifies the artifact whose
+    directory contains the buildspec.
+  wrong:
+    a: An environment variable does not replace the PrimarySource action setting.
+    b: Output artifacts are produced by an action and do not select its source directory.
+    c: The service role supplies permissions, not build commands.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/action-reference-CodeBuild.html
+  title: AWS CodeBuild build and test action reference
+  checked: '2026-12-13'
+  expect:
+  - This parameter is required if multiple input artifacts are specified
+  - buildspec file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

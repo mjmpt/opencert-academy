@@ -1,0 +1,20 @@
+id: psmi-q-0002
+exam: psm-i
+lang: zh-hans
+scenario: 某次发布后，团队发现支持工单减少了，但同一周内支持表单也发生了变化。
+question: 在得出产品变更导致工单减少的结论之前，团队应做什么？
+options:
+- id: a
+  text: 将数量减少视为发布成功的证据。
+- id: b
+  text: 等到下一个年度规划周期再比较结果。
+- id: c
+  text: 请 Scrum Master 选择哪种解释是正确的。
+- id: d
+  text: 明确说明观察结果和测量方式的变化，然后检查更多证据。
+explanation:
+  correct: 在断言原因之前，团队应说明证据的局限，并进一步检查。
+  wrong:
+    a: 同期发生的表单变更是一个混杂因素。
+    b: 及时检查有助于通过经验进行学习。
+    c: Scrum Master 不负责产品结论或技术分析。

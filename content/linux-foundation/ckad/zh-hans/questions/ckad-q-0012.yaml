@@ -1,0 +1,20 @@
+id: ckad-q-0012
+exam: ckad
+lang: zh-hans
+scenario: 应用发布后 PVC 仍处于 Pending 状态。Pod 显示引用了一个卷声明，但尚未启动。
+question: 管理员首先应检查什么？
+options:
+- id: a
+  text: 声明事件、请求的 StorageClass、容量和可用 PV。
+- id: b
+  text: 容器就绪探针路径和 Service 端点选择器。
+- id: c
+  text: 尚未启动的应用进程所在节点的日志。
+- id: d
+  text: Deployment 发布历史和先前的镜像摘要。
+explanation:
+  correct: 处于 Pending 状态的声明表示存储请求尚未绑定。应检查存储类、容量、访问要求、匹配的 PV 以及相关事件。
+  wrong:
+    b: 只有在 Pod 能够启动并挂载存储后，就绪状态和 Service 路由才相关。
+    c: 应用进程尚未启动，因此应用日志不是首要诊断信息来源。
+    d: 镜像版本无法解释 PVC 绑定请求为何未得到满足。

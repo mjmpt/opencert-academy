@@ -1,0 +1,29 @@
+id: awsscs-q-0043
+exam: aws-security-specialty
+lang: es
+scenario: Un servicio de procesamiento de datos se ejecuta en Amazon EC2 y debe leer objetos de un prefijo de S3.
+  Un ingeniero propone incluir una clave de acceso de IAM de larga duración en el archivo de configuración de la
+  aplicación.
+question: ¿Qué método de autenticación debe recomendar el ingeniero de seguridad?
+options:
+- id: a
+  text: Agregue la clave de acceso del usuario raíz de la cuenta a los datos de usuario de la instancia para que
+    cada proceso pueda recuperarla al iniciarse.
+- id: b
+  text: Asocie un rol de IAM mediante un perfil de instancia y haga que la aplicación utilice un proveedor de credenciales
+    que actualice las credenciales temporales.
+- id: c
+  text: Cree un usuario de IAM para la instancia EC2 y copie su clave de acceso en la imagen de máquina.
+- id: d
+  text: Coloque la clave de acceso en un objeto de S3 y conceda a la instancia acceso de lectura público a ese objeto.
+explanation:
+  correct: Un perfil de instancia pone el rol asociado a disposición de las aplicaciones en la instancia, que pueden
+    utilizar credenciales temporales que se actualizan automáticamente. El alcance del rol puede limitarse al prefijo
+    de S3 requerido.
+  wrong:
+    a: Las credenciales raíz proporcionan una autoridad excesiva para toda la cuenta, y los datos de usuario no
+      son un mecanismo adecuado para distribuir secretos.
+    c: Incluir la clave de larga duración de un usuario de IAM en una imagen propaga un secreto reutilizable a cada
+      copia y requiere una rotación manual.
+    d: El acceso público a un objeto con credenciales expone el secreto fuera de la carga de trabajo y crea una
+      vía para el uso no autorizado de AWS.

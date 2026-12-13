@@ -1,0 +1,47 @@
+id: awsdeng-q-0029
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A crawler infers a numeric column from existing JSON files. A later source file contains the word `unknown`
+  in that field, and analysts ask whether the table contract is still valid.
+question: What should the data engineer do?
+options:
+- id: a
+  text: Validate the source against its producer contract and quality rules, then review the inferred schema change
+    before publishing it.
+- id: b
+  text: Treat earlier numeric inference as proof that all later records are valid.
+- id: c
+  text: Grant broader Lake Formation permissions so the field is normalized.
+- id: d
+  text: Move the prefix to another S3 class, which enforces the field type.
+answer:
+- a
+explanation:
+  correct: A crawler discovers metadata and can infer structure, but it does not establish semantic correctness
+    or validate all future values. The producer contract and quality checks govern handling.
+  wrong:
+    b: An earlier inference does not validate later source records.
+    c: Permissions govern access, not type coercion or data quality.
+    d: Storage classes do not enforce schemas on object contents.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/components-overview.html
+  title: AWS Glue components
+  checked: '2026-12-13'
+  expect:
+  - extract schema information
+  - store the metadata automatically
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

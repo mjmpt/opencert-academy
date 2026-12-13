@@ -1,0 +1,44 @@
+id: cca-q-0035
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-observability-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A backend team observes an HTTP request marked FORWARDED in Hubble and an HTTP 503 response. The network
+  policy allows the request.
+question: Which conclusion is best supported by this evidence?
+options:
+- id: a
+  text: Hubble proves that every application operation completed successfully.
+- id: b
+  text: The datapath forwarded the observed request, and the backend returned an application error response.
+- id: c
+  text: The policy dropped the request before it reached the backend.
+- id: d
+  text: The flow record proves the backend pod has no active service endpoints.
+answer:
+- b
+explanation:
+  correct: FORWARDED indicates the observed request proceeded through the datapath, while the 503 response is evidence
+    of an application-level error response.
+  wrong:
+    a: Forwarding and an HTTP response do not prove that the user's complete operation succeeded.
+    c: A forwarded request is not evidence that the policy dropped it.
+    d: An HTTP response does not establish that the service has no endpoints.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+  title: Inspecting Network Flows with the CLI (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - http-response FORWARDED
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

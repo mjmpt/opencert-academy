@@ -1,0 +1,20 @@
+id: awsdop-q-0082
+exam: aws-devops-pro
+lang: ko
+scenario: 대응 담당자가 애플리케이션 오류 증가를 확인하고, 배포 역할이 그 직전에 네트워크 규칙을 변경했는지 파악하려고 합니다.
+question: 지원되는 API 활동과 호출자 컨텍스트를 파악하는 데 가장 유용한 소스는 무엇입니까?
+options:
+- id: a
+  text: IAM 보안 주체를 식별하므로 Route 53 상태 확인
+- id: b
+  text: 관련 API 활동에 대한 CloudTrail 이벤트 기록 또는 구성된 추적
+- id: c
+  text: 모든 서비스 변경 사항을 포함하므로 SNS 전송 상태 로그
+- id: d
+  text: 모든 계정 API 요청을 기록하므로 AWS Health만 사용
+explanation:
+  correct: CloudTrail은 지원되는 AWS API 활동을 기록하며 감사 조사에 유용한 호출자 및 이벤트 컨텍스트를 포함합니다.
+  wrong:
+    a: Route 53 상태 확인은 엔드포인트 상태를 검사하며 API 호출자를 식별하지 않습니다.
+    c: SNS 전송 상태는 메시지 전송에 관한 정보이며, 일반적인 계정 변경 사항에 관한 정보가 아닙니다.
+    d: AWS Health는 서비스 이벤트와 계정 알림을 보고하지만, API 활동의 전체 기록은 제공하지 않습니다.

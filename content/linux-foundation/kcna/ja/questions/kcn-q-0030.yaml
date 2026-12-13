@@ -1,0 +1,20 @@
+id: kcn-q-0030
+exam: kcna
+lang: ja
+scenario: ある Pod は `metrics.apps.svc.cluster.local` を名前解決できますが、Service への TCP 接続はタイムアウトします。Service には Ready 状態のエンドポイントがあります。
+question: ポリシーによる拒否とリスナーの問題を切り分けるうえで、最も適切なトラブルシューティング手順はどれですか？
+options:
+- id: a
+  text: クラスタ DNS ドメインを変更する
+- id: b
+  text: Service を ExternalName レコードに置き換える
+- id: c
+  text: 適用される ingress または egress ポリシーを確認し、代表的な送信元 Pod から宛先ポートをテストする
+- id: d
+  text: DNS が成功したので、接続も機能するはずだと判断する
+explanation:
+  correct: DNS の解決と Ready 状態のエンドポイントが確認できているため、ポリシーの方向とポートを調べてから、接続経路をテストします。
+  wrong:
+    a: 名前解決はすでに成功しているため、DNS サフィックスの変更は次の手順ではありません。
+    b: ExternalName では、ポリシーやリスナーの動作を診断できません。
+    d: DNS の名前解決が成功しても、ネットワークトラフィックやプロセスのリスナーが機能するとは限りません。

@@ -1,0 +1,44 @@
+id: otca-q-0014
+exam: cncf-otca
+objective_ids:
+- cncf-otca-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A library's web instances are running normally, but patrons report that some book renewals do not finish.
+  The team must choose a primary reliability measure for the service owner.
+question: Which measure best reflects whether the service delivered the result patrons expected?
+options:
+- id: a
+  text: The percentage of web instances passing their process health check
+- id: b
+  text: The share of eligible renewal attempts that complete with a confirmed due-date update
+- id: c
+  text: The number of catalog database connections opened each minute
+- id: d
+  text: The average CPU utilization of the application hosts
+answer:
+- b
+explanation:
+  correct: The measure evaluates the user-centered outcome, including confirmation that the renewal took effect.
+  wrong:
+    a: Process health shows that instances respond to a check, not that a renewal succeeds.
+    c: Connection activity is diagnostic and does not establish a completed patron action.
+    d: CPU can help diagnose resource pressure but cannot measure renewal success.
+sources:
+- url: https://opentelemetry.io/docs/concepts/observability-primer/
+  title: Observability primer (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Reliability answers the question
+  - A good SLI measures your service from the perspective of your users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13

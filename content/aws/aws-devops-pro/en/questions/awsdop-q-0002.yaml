@@ -1,0 +1,44 @@
+id: awsdop-q-0002
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release pipeline rebuilds the service independently in test and production accounts. A production incident
+  reveals that the two packages differ. The release owner is updating the promotion process to prevent this discrepancy.
+question: Which pipeline change best addresses the discrepancy?
+options:
+- id: a
+  text: Use separate buildspec files that install the newest dependencies in each account
+- id: b
+  text: Let each environment compile the source after deployment begins
+- id: c
+  text: Copy the source directory manually to each account before deployment
+- id: d
+  text: Build one identified artifact and promote that artifact through the environments
+answer:
+- d
+explanation:
+  correct: Building once and promoting the identified output keeps the tested package consistent through environment
+    progression.
+  wrong:
+    a: Different build instructions and newest dependencies can produce different outputs.
+    b: Compiling independently in each target repeats the source of variation.
+    c: Manual copying is not a controlled, traceable artifact promotion path.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - pipeline deployment patterns for single- and multi-account environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

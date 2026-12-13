@@ -1,0 +1,20 @@
+id: lfcs-q-0050
+exam: lfcs
+lang: zh-hans
+scenario: 某服务器的卷组有 120 GiB 可用空间。其数据 LV 为 300 GiB，文件系统已使用 94%。一项变更批准为该 LV 增加 25 GiB。
+question: 哪项操作可以将批准的额外容量分配给逻辑卷？
+options:
+- id: a
+  text: 对数据 LV 运行 lvextend，并明确增加 25 GiB。
+- id: b
+  text: 在现有逻辑卷上运行 mkfs，以刷新其文件系统分配。
+- id: c
+  text: 对卷组运行 vgextend，并使用已存在的物理卷。
+- id: d
+  text: 在现有 PV 上再次运行 pvcreate，以释放未使用的物理扩展块。
+explanation:
+  correct: lvextend 会将卷组中的空闲扩展块分配给现有逻辑卷。随后必须按照该文件系统支持的流程单独扩展文件系统。
+  wrong:
+    b: 使用 mkfs 重新格式化可能会破坏现有数据，无法安全地扩大当前文件系统。
+    c: vgextend 会向卷组添加物理卷。该卷组已有空闲容量，而此操作不会将其分配给 LV。
+    d: pvcreate 会初始化 LVM 设备，并可能覆盖标识元数据。它不会释放扩展块，也不会扩大所需的 LV。

@@ -1,0 +1,44 @@
+id: vaultadv-q-0060
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A load balancer should target only Vault performance standbys, and Consul service registration is already
+  enabled.
+question: Which documented discovery signal can identify the performance standby pool?
+options:
+- id: a
+  text: A local token accessor prefix assigned to standby nodes
+- id: b
+  text: The node's `X-Vault-No-Request-Forwarding` response header
+- id: c
+  text: A shared KV path named `sys/standby`
+- id: d
+  text: The Consul service tag `performance-standby`
+answer:
+- d
+explanation:
+  correct: Vault tags a performance standby with `performance-standby` in Consul when service registration is enabled.
+  wrong:
+    a: Token accessors do not identify node roles for service discovery.
+    b: This header is not the documented Consul service discovery signal, and performance standbys do not respect
+      it to disable forwarding.
+    c: No such KV path is used to identify a standby pool.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/performance-standby
+  title: Use performance standby nodes
+  checked: '2026-12-13'
+  expect:
+  - A Performance Standby will tag itself as such in consul if service registration is enabled.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,64 @@
+id: vault-q-0120
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-9b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster security review finds that developers in several namespaces can
+  read the Kubernetes Secret synchronized from Vault. The Vault policy is already
+  restricted to the application path.
+question: Which change addresses the exposed access boundary?
+options:
+- id: a
+  text: Narrow Kubernetes RBAC and namespace access to the destination Secret, and
+    review cluster Secret storage controls.
+- id: b
+  text: Remove the Vault policy because Kubernetes RBAC now controls reads from Vault.
+- id: c
+  text: Increase the Vault refresh interval so developers have fewer opportunities
+    to read the Secret.
+- id: d
+  text: Rename the Vault mount because the Kubernetes Secret inherits Vault path permissions
+    automatically.
+answer:
+- a
+explanation:
+  correct: Once synchronized, Kubernetes users access the destination object under
+    Kubernetes authorization. Restrict its readers and review how the cluster protects
+    Secret data at rest.
+  wrong:
+    b: Kubernetes RBAC does not replace Vault policy for the operator’s source read,
+      so both authorization layers remain necessary.
+    c: Refresh frequency does not revoke a user’s Kubernetes permission to read the
+      current Secret.
+    d: Vault path policy is not automatically enforced when a Kubernetes user reads
+      a copied Secret object.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/deploy/kubernetes/vso
+  title: Vault Secrets Operator | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - The Vault Secrets Operator operates by watching for changes to its supported set
+    of Custom Resource Definitions (CRD).
+  - The operator writes the source secret data directly to the destination Kubernetes
+    Secret
+  - Automatic secret drift and remediation
+- url: https://developer.hashicorp.com/vault/docs/deploy/kubernetes/comparisons
+  title: Kubernetes integrations comparison | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault Secrets Operator synchronizes secrets from Vault to native Kubernetes Secrets
+  - Vault Agent Injector
+  - Vault Secrets Store CSI provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,43 @@
+id: jsec-q-0025
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch SRX reports an IKE association in the UP state, but no IPsec association appears for the remote
+  gateway. The operator is choosing the next read-only diagnostic step.
+question: Which command checks whether an IPsec security association exists?
+options:
+- id: a
+  text: '`show security ike security-associations`'
+- id: b
+  text: '`show route forwarding-table`'
+- id: c
+  text: '`show security policies`'
+- id: d
+  text: '`show security ipsec security-associations`'
+answer:
+- d
+explanation:
+  correct: The IPsec security-associations command displays the IPsec SA state and directional entries.
+  wrong:
+    a: This reports IKE associations, which the scenario already confirms are established.
+    b: Forwarding information can help diagnose traffic paths but does not establish whether the IPsec SA exists.
+    c: Policy output helps evaluate traffic authorization but does not display IPsec SA state.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs
+  checked: '2026-12-13'
+  expect:
+  - Verify the IPsec Status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

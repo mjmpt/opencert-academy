@@ -1,0 +1,44 @@
+id: cba-q-0048
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A generated descriptor has canonical YAML in a metadata repository, while source code lives in a separate
+  monorepo. The catalog page's view and edit actions point to the wrong files.
+question: Which annotation pair is intended to customize the metadata view and edit destinations?
+options:
+- id: a
+  text: backstage.io/view-url and backstage.io/edit-url.
+- id: b
+  text: backstage.io/managed-by-location and backstage.io/orphan.
+- id: c
+  text: backstage.io/techdocs-ref and backstage.io/source-location.
+- id: d
+  text: backstage.io/managed-by-origin-location and backstage.io/techdocs-entity.
+answer:
+- a
+explanation:
+  correct: These annotations customize links to the canonical metadata YAML and its editable source.
+  wrong:
+    b: These are catalog-managed provenance and orphan state annotations.
+    c: These refer to documentation input and source code location, not the metadata view and edit actions.
+    d: These identify provenance and a TechDocs owning entity, not metadata edit destinations.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+  title: Well-known Annotations on Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backstage.io/view-url
+  - backstage.io/edit-url
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

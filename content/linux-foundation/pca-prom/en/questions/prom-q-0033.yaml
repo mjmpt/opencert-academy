@@ -1,0 +1,45 @@
+id: prom-q-0033
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-exposition
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A custom exporter emits histogram `queue_wait_seconds` with ordered finite buckets, `_sum` 42, `_count`
+  19, and a `le="+Inf"` bucket valued at 18.
+question: What should the exporter owner change first to make the histogram representation consistent?
+options:
+- id: a
+  text: Set the `+Inf` bucket equal to `_count` and verify both represent the same observations.
+- id: b
+  text: Rename `_sum` to `_total` because histograms cannot expose sums.
+- id: c
+  text: Remove `_count` because the `+Inf` bucket already counts observations.
+- id: d
+  text: Move the `+Inf` bucket before every finite bucket.
+answer:
+- a
+explanation:
+  correct: A classic histogram requires the positive infinity bucket value to equal its count; the discrepancy indicates
+    inconsistent exposition.
+  wrong:
+    b: Histogram exposition uses a separate `_sum` sample.
+    c: The exposition includes both the histogram count and the +Inf bucket, which must agree.
+    d: Bucket bounds and their values are presented in increasing numerical order.
+sources:
+- url: https://prometheus.io/docs/instrumenting/exposition_formats/
+  title: Exposition formats (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - identical to the value of x_count
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

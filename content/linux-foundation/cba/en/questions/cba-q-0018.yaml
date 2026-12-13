@@ -1,0 +1,44 @@
+id: cba-q-0018
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage backend includes native modules and CI compiles the app before Docker packages it. The resulting
+  container fails while loading a native module.
+question: Which build correction best addresses the documented compatibility concern?
+options:
+- id: a
+  text: Run the host build with the same Node version used by the Docker base image.
+- id: b
+  text: Move the Docker build context into packages/backend/dist.
+- id: c
+  text: Disable TypeScript generation so Docker can select its own runtime.
+- id: d
+  text: Build all images without cache so native modules use source code.
+answer:
+- a
+explanation:
+  correct: Backstage advises using the same Node version for host build and Docker base image because native modules
+    can otherwise fail at runtime.
+  wrong:
+    b: Changing context does not align the runtime used to compile native dependencies.
+    c: Type generation is part of the documented host build and does not choose the Node runtime.
+    d: Cache behavior does not correct a runtime version mismatch.
+sources:
+- url: https://backstage.io/docs/deployment/docker/
+  title: Building a Docker image (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Run these commands with the same Node version as the Docker base image
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

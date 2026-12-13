@@ -1,0 +1,24 @@
+id: ckad-q-0065
+exam: ckad
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: medium
+lang: ja
+scenario: API の Ingress ルールでは Web Pod を許可していますが、要求は依然として失敗します。Web Pod は一致する許可ルールのない Egress ポリシーでも選択されています。
+question: 失敗の理由は何ですか？
+options:
+- id: a
+  text: 分離されている両方向で通信を許可する必要がある。つまり、API の Ingress と Web の Egress の両方である。
+- id: b
+  text: Ingress が許可されると、NetworkPolicy はすべての Egress を自動的に許可する。
+- id: c
+  text: API の Ingress ルールを変更し、宛先として Web Pod を選択する必要がある。
+- id: d
+  text: Egress を有効にするには、Service の Selector に Namespace ラベルを含める必要がある。
+explanation:
+  correct: Pod 間の接続では、送信元の Egress と宛先の Ingress の両方が分離されている場合、その両方のポリシーを通過する必要があります。
+  wrong:
+    b: Ingress と Egress の分離は別方向です。Ingress を許可しても Egress が自動的に許可されるわけではありません。
+    c: API の Ingress 許可で Web Pod の Egress 分離は解除されません。送信元の Egress ポリシーでも通信を許可する必要があります。
+    d: Service Selector はバックエンド Pod を識別するもので、NetworkPolicy の Egress を有効にしません。

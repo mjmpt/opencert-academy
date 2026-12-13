@@ -1,0 +1,20 @@
+id: dbde-q-0040
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 야간 조인 작업은 Spark 기본 설정을 사용합니다. 엔지니어는 실제 입력을 읽은 후 적응형 쿼리 실행이 셔플 파티션을 통합했다는 증거를 원합니다.
+question: 최종 계획에서 어떤 신호를 찾아야 합니까?
+options:
+- id: a
+  text: 카탈로그에 캐시된 테이블
+- id: b
+  text: 더 큰 초기 논리 계획
+- id: c
+  text: 원본 테이블 스키마의 변경
+- id: d
+  text: Coalesced로 표시된 CustomShuffleReader
+explanation:
+  correct: Databricks는 Coalesced 속성이 있는 CustomShuffleReader를 파티션 통합 신호로 식별합니다.
+  wrong:
+    a: 카탈로그 캐싱은 문서화된 물리 계획 지표가 아닙니다.
+    b: 초기 논리 계획만으로는 런타임에 AQE가 파티션을 통합했는지 확인할 수 없습니다.
+    c: 스키마 변경은 이 AQE 최적화와 관련이 없습니다.

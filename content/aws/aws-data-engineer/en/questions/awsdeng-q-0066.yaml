@@ -1,0 +1,44 @@
+id: awsdeng-q-0066
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company encrypts S3 objects with a customer managed key and uses Lake Formation for table access. A
+  privacy review notes that authorized analysts still see personal identifiers in query results.
+question: Which additional control best addresses the exposure in query results?
+options:
+- id: a
+  text: Use data minimization or a governed filter to restrict unnecessary identifiers.
+- id: b
+  text: Disable the KMS key after each Glue job completes.
+- id: c
+  text: Increase the S3 object retention period.
+- id: d
+  text: Replace the analyst identity provider with a different one.
+answer:
+- a
+explanation:
+  correct: Encryption protects stored bytes, but authorized query users can still see permitted plaintext. Minimize
+    data or restrict result visibility according to need.
+  wrong:
+    b: Disabling the key would disrupt legitimate access rather than selectively protect query results.
+    c: Retention controls how long data remains, not which fields an analyst can see.
+    d: Changing the identity provider does not change the authorized columns or values returned.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-protection.html
+  title: Data Protection in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - never put confidential or sensitive information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

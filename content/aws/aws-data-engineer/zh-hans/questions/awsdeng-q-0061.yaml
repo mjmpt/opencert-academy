@@ -1,0 +1,20 @@
+id: awsdeng-q-0061
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 在多个数据目录数据库已经存在之后，某位管理员被指定为数据湖管理员。该管理员可以查看资源并授予权限，但无法查询一张较早创建的表。
+question: 最恰当的解释和下一步是什么？
+options:
+- id: a
+  text: 管理员必须等待新数据库中的权限传播。
+- id: b
+  text: 管理员应重新创建该表，以便新角色成为其所有者。
+- id: c
+  text: 管理员应为每位分析师附加 AdministratorAccess。
+- id: d
+  text: 管理员应在现有数据库或表上明确授予所需的数据访问权限。
+explanation:
+  correct: 成为数据湖管理员并不会自动获得对现有资源的数据访问权限，例如 SELECT。应明确授予所需权限。
+  wrong:
+    a: 等待不会自动创建缺失的授权。
+    b: 重新创建元数据没有必要，还可能干扰数据目录。
+    c: 为分析师授予广泛的 IAM 管理权限既不符合最小权限原则，也不能实现 Lake Formation 的特定数据授权。

@@ -1,0 +1,25 @@
+id: dbde-q-0037
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma plataforma de gerenciamento de chamados reproduz linhas de evento idênticas após uma nova tentativa
+  de rede. O contrato da fonte garante que transaction_id é exclusivo somente dentro de tenant_id.
+question: Que chave o engenheiro deve usar para remover novas tentativas exatas sem mesclar tenants distintos?
+options:
+- id: a
+  text: transaction_id sozinho
+- id: b
+  text: event_time e amount
+- id: c
+  text: tenant_id e transaction_id
+- id: d
+  text: Todas as colunas do payload, incluindo o horário de ingestão
+explanation:
+  correct: A fonte garante exclusividade somente dentro de um tenant, portanto o par tenant_id e transaction_id
+    identifica uma nova tentativa sem mesclar o evento de outro tenant.
+  wrong:
+    a: transaction_id sozinho não é globalmente exclusivo segundo o contrato informado, portanto eventos de tenants
+      diferentes poderiam ser mesclados.
+    b: event_time e amount não são os campos de identidade garantidos e podem diferir entre novas tentativas ou
+      coincidir com eventos não relacionados.
+    d: O horário de ingestão pode mudar na reprodução, portanto incluí-lo impede que eventos de origem idênticos
+      correspondam.

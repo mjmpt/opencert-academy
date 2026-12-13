@@ -1,0 +1,46 @@
+id: pcpp1-q-0003
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service stores one Device object in current and selected variables. An operator updates selected.status,
+  and the audit view reads current.status.
+question: What should the audit view observe if both variables refer to the same object?
+options:
+- id: a
+  text: A new class-level status, because attribute changes affect all instances
+- id: b
+  text: The original status, because assignment copies the object's fields
+- id: c
+  text: The updated status, because both names reference one mutable instance
+- id: d
+  text: No status, because Python deletes attributes after method calls
+answer:
+- c
+explanation:
+  correct: Assignment binds another name to the existing object rather than copying it. Mutating the instance through
+    selected is visible through current as well.
+  wrong:
+    a: Changing an instance attribute affects that object. It does not update a class attribute or other instances.
+    b: Ordinary assignment does not copy an instance or its attributes.
+    d: An attribute remains attached to an object until it is changed or deleted; method return does not remove
+      it.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html
+  title: Python Data Model, Objects, Values and Types
+  checked: '2026-12-13'
+  expect:
+  - Every object has an identity, a type and a value
+  - The value of some objects can change
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

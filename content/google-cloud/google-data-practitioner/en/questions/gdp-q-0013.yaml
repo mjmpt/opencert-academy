@@ -1,0 +1,44 @@
+id: gdp-q-0013
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A BigQuery external table references objects in a Cloud Storage bucket. The bucket is in the US multi-region,
+  while the dataset is in the EU multi-region.
+question: Which action addresses the documented location constraint?
+options:
+- id: a
+  text: Create a compatible bucket or dataset placement so the bucket and dataset are colocated for this external-table
+    path.
+- id: b
+  text: Grant the analyst BigQuery Data Viewer on the dataset and leave the locations unchanged.
+- id: c
+  text: Change the object names to include the EU region.
+- id: d
+  text: Enable Datastream on the bucket to bridge the two locations.
+answer:
+- a
+explanation:
+  correct: The bucket and dataset must be colocated for the described external-table path.
+  wrong:
+    b: Permissions are necessary for access but do not resolve the documented location constraint.
+    c: Object names do not change the bucket geographic location.
+    d: Datastream does not bridge an external-table location mismatch.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/external-tables
+  title: Introduction to external tables (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - colocated with your BigQuery dataset
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

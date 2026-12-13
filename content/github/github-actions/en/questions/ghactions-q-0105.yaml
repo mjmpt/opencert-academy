@@ -1,0 +1,48 @@
+id: ghactions-q-0105
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A forked pull request triggers a title validator and a deployment workflow. The title validator only checks
+  a required prefix, while deployment requires a cloud credential and write access.
+question: Which design best limits the risk from contributor-controlled pull request data?
+options:
+- id: a
+  text: Let the validator write repository contents so it can repair titles automatically.
+- id: b
+  text: Put the cloud credential in the validator job, but mask it after the title check completes.
+- id: c
+  text: Run both tasks on `pull_request_target` and check out the fork's head branch in each job.
+- id: d
+  text: Keep validation in a low-permission job, and run privileged deployment only in a separately trusted context.
+answer:
+- d
+explanation:
+  correct: The title validator processes untrusted contributor data and needs no deployment credential. Separating
+    it from privileged deployment reduces the authority available to that input-processing job.
+  wrong:
+    a: A title check does not need repository content writes. Granting them broadens the effect of an injection
+      without addressing the deployment boundary.
+    b: Masking log output does not prevent a compromised or injected step from using a credential available to the
+      job.
+    c: A privileged trigger combined with checking out untrusted pull request code creates a dangerous trust boundary,
+      even if the workflow includes a title check.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Avoid using the pull_request_target workflow trigger
+  - workflow triggers with untrusted pull requests or code content
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

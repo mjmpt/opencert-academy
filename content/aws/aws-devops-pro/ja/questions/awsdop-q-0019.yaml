@@ -1,0 +1,20 @@
+id: awsdop-q-0019
+exam: aws-devops-pro
+lang: ja
+scenario: EC2デプロイグループでデプロイ設定が指定されていません。
+question: デプロイ設定を指定しない場合、CodeDeployがデフォルトで使用する定義済み設定はどれですか？
+options:
+- id: a
+  text: CodeDeployDefault.OneAtATime
+- id: b
+  text: CodeDeployDefault.HalfAtATime
+- id: c
+  text: CodeDeployDefault.AllAtOnce
+- id: d
+  text: 1つのアベイラビリティーゾーンずつ更新するカスタム設定。
+explanation:
+  correct: EC2/オンプレミスでは、デプロイ設定が指定されていない場合、CodeDeployはOneAtATimeを使用します。
+  wrong:
+    b: HalfAtATimeは別の定義済み選択肢です。
+    c: AllAtOnceは文書化されたデフォルトではなく、選択する必要があります。
+    d: ゾーン単位で正常なホストの動作が必要な場合は、カスタムのゾーン別設定を作成する必要があります。

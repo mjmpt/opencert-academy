@@ -1,0 +1,27 @@
+id: lfcs-q-0042
+exam: lfcs
+lang: de
+scenario: Ein Server verfügt über eine Route in der Haupttabelle zu `10.80.4.0/24` über `eth0`, aber Verkehr mit
+  der Quelladresse `192.0.2.50` verlässt den Server über eine unerwartete Schnittstelle. Der Server hat mehrere
+  Uplinks.
+question: Welche Überprüfung stellt am besten fest, ob Policy-Routing den Pfad für diese Quelle ändert?
+options:
+- id: a
+  text: '`ip rule show`, Routen in allen Tabellen und `ip route get 10.80.4.10 from 192.0.2.50` überprüfen.'
+- id: b
+  text: '`nft list ruleset` ausführen und davon ausgehen, dass die erste passende Regel des Filters die Routingtabelle
+    auswählt.'
+- id: c
+  text: Nur `ip route show default` lesen und die Gateway-Namen vergleichen.
+- id: d
+  text: '`/etc/hosts` lesen und bestätigen, dass für die Remote-Adresse ein Hostnameintrag vorhanden ist.'
+explanation:
+  correct: Policy-Regeln können anhand der Quelle andere Tabellen als die Haupttabelle auswählen. Überprüfen Sie
+    daher die Regeln und Tabellen und fragen Sie mit der entsprechenden Quelladresse ab.
+  wrong:
+    b: nftables kann Pakete filtern oder markieren, aber die Auswahl der Routingtabelle lässt sich nicht allein
+      durch Lesen der ersten Filterregel ableiten.
+    c: Eine Auflistung der Standardrouten lässt spezifische Präfixe und Policy-Tabellen aus, die den ausgewählten
+      Pfad bestimmen können.
+    d: Das Ziel ist bereits eine IP-Adresse, und die Namensauflösung über die Hosts-Datei verrät nicht die Policy-Routing-Entscheidung
+      des Kernels.

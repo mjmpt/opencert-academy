@@ -1,0 +1,22 @@
+id: ghf-q-0089
+exam: github-foundations
+lang: es
+scenario: El propietario de una organización cambia el permiso base de la organización de escritura a lectura. Un
+  miembro tenía acceso de escritura únicamente por ese valor predeterminado y no pertenece a ningún equipo con un
+  permiso superior.
+question: ¿Qué efecto debe esperar el propietario para ese miembro?
+options:
+- id: a
+  text: El miembro conserva el acceso de escritura hasta la siguiente invitación
+- id: b
+  text: El miembro pasa automáticamente a ser colaborador externo
+- id: c
+  text: El miembro pasa a ser propietario de la organización
+- id: d
+  text: El nuevo permiso base afecta a este miembro actual
+explanation:
+  correct: Los cambios en los permisos base de la organización afectan tanto a los miembros nuevos como a los actuales.
+  wrong:
+    a: El nuevo valor base no se limita a las personas invitadas después del cambio.
+    b: Un cambio en el permiso base no convierte a un miembro de la organización en colaborador externo.
+    c: Los permisos base del repositorio no cambian el rol del miembro en la organización.

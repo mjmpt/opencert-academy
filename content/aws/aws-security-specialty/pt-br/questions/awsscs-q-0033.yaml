@@ -1,0 +1,26 @@
+id: awsscs-q-0033
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa usa uma linha de base de patches personalizada que aprova atualizações de segurança após um período
+  de análise. O painel de conformidade mais recente mostra todos os nós gerenciados como compatíveis, mas a verificação bem-sucedida
+  mais recente ocorreu há várias semanas.
+question: O que o engenheiro de segurança deve concluir antes de informar o status atual da frota?
+options:
+- id: a
+  text: A frota está segura porque a conformidade com a linha de base abrange todos os controles de segurança.
+- id: b
+  text: O retrato pode estar desatualizado, então execute uma operação atual e verifique a cobertura dos nós gerenciados.
+- id: c
+  text: O Patch Manager atualiza automaticamente as versões principais do sistema operacional durante as verificações.
+- id: d
+  text: A linha de base deve ser substituída por todos os patches disponíveis, independentemente de testes.
+explanation:
+  correct: A conformidade de patches reflete a operação bem-sucedida mais recente e o horário em que seus dados foram coletados.
+    Atualize as evidências e confirme que todos os nós pretendidos são gerenciados antes de afirmar o status atual.
+  wrong:
+    a: Uma linha de base define apenas a conformidade de patches. Ela não avalia identidade, configuração de aplicativos,
+      exposição da rede nem todos os outros controles de segurança.
+    c: O Patch Manager não executa atualizações de versão principal do sistema operacional, e uma verificação informa o status
+      em vez de atualizar versões.
+    d: As regras da linha de base definem os patches aprovados pela organização. Remover a análise e a validação pode causar
+      falhas operacionais e não resolve as evidências desatualizadas dos relatórios.

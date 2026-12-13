@@ -1,0 +1,44 @@
+id: lpiweb-q-0028
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A library redesign team wants the same typography and spacing rules to apply to its catalog, help, and
+  status pages.
+question: Which CSS application method best fits these shared rules?
+options:
+- id: a
+  text: Add a separate style attribute to each visible element.
+- id: b
+  text: Put a style element inside each page body.
+- id: c
+  text: Place the rules in a shared external stylesheet linked from each page.
+- id: d
+  text: Put the declarations in HTML comments on the catalog page.
+answer:
+- c
+explanation:
+  correct: A shared external stylesheet centralizes reusable rules and lets each page link to the same presentation
+    file.
+  wrong:
+    a: Per-element inline styles duplicate declarations and mix presentation into every element.
+    b: Repeating embedded styles across pages creates multiple copies that can drift apart.
+    d: HTML comments are not stylesheet rules and do not apply visual presentation.
+sources:
+- url: https://www.w3.org/Style/CSS/
+  title: W3C Cascading Style Sheets
+  checked: '2026-12-13'
+  expect:
+  - used for adding style
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

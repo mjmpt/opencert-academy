@@ -1,0 +1,27 @@
+id: az700-q-0008
+exam: az-700
+lang: it
+scenario: Una zona DNS privata contiene il record corretto del database ed è collegata alla VNet applicativa. Una
+  VM applicativa usa un server DNS personalizzato configurato direttamente nella VNet e non riesce a risolvere il
+  nome.
+question: Qual è la verifica progettuale successiva più appropriata?
+options:
+- id: a
+  text: Configurare il resolver personalizzato per inoltrare il suffisso privato tramite un endpoint in ingresso
+    di Azure DNS Private Resolver
+- id: b
+  text: Sostituire la zona privata con una zona DNS pubblica
+- id: c
+  text: Verificare che la VM abbia un indirizzo IP pubblico esposto a Internet
+- id: d
+  text: Eseguire il peering della VNet con sé stessa affinché venga applicato il collegamento alla zona privata
+explanation:
+  correct: La VM invia le query al proprio resolver personalizzato. Tale resolver ha bisogno di un percorso di inoltro
+    verso Azure DNS, ad esempio un inoltro condizionale diretto all’endpoint in ingresso del resolver.
+  wrong:
+    b: Rendere pubblica la zona esporrebbe uno spazio dei nomi e non correggerebbe comunque il percorso delle query
+      DNS personalizzate.
+    c: Un indirizzo esposto a Internet non è pertinente alla risoluzione della zona privata e non correggerebbe
+      il percorso DNS del resolver personalizzato.
+    d: Il collegamento di una zona DNS privata e il peering di VNet hanno finalità diverse; eseguire il peering
+      di una VNet con sé stessa non è una soluzione DNS.

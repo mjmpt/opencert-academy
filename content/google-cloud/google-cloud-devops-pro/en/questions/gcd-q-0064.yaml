@@ -1,0 +1,43 @@
+id: gcd-q-0064
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard widget is blank, but the same metric shows data in Metrics Explorer for the monitored project.
+  The dashboard is stored in a separate observability project.
+question: What should the operator inspect next?
+options:
+- id: a
+  text: Restart the monitored service to force a new time series
+- id: b
+  text: Create a second custom metric with identical labels
+- id: c
+  text: Check the widget filters, time range, and metrics-scope project selection
+- id: d
+  text: Disable the alert policy associated with the metric
+answer:
+- c
+explanation:
+  correct: The discrepancy points toward dashboard query configuration or scope rather than metric collection.
+  wrong:
+    a: Explorer already shows data, so restarting the service does not address the dashboard-specific discrepancy.
+    b: Duplicate instrumentation adds complexity without resolving a widget configuration issue.
+    d: The chart display problem does not establish that the alert condition is wrong.
+sources:
+- url: https://docs.cloud.google.com/monitoring/support/troubleshooting
+  title: Troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - role that lets you view monitoring data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

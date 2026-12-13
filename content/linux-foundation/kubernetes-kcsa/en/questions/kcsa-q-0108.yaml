@@ -1,0 +1,44 @@
+id: kcsa-q-0108
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A claims workload must call an eligibility service, while a reporting workload in the same mesh must be
+  denied. Pod addresses change during rescheduling.
+question: Which policy basis best expresses this intent?
+options:
+- id: a
+  text: Permit every workload in the mesh because mTLS encrypts all connections
+- id: b
+  text: Match the claims workload identity in an authorization policy on eligibility
+- id: c
+  text: Permit the current source Pod IP and update the rule after every reschedule
+- id: d
+  text: Increase trace sampling for requests arriving from the claims namespace
+answer:
+- b
+explanation:
+  correct: A stable workload identity can express which caller may reach the destination, while the destination
+    authorization policy enforces that decision.
+  wrong:
+    a: Encryption and peer authentication do not grant least-privilege permission.
+    c: Pod IPs are transient and make a fragile identity boundary.
+    d: Trace sampling is observational and does not authorize requests.
+sources:
+- url: https://istio.io/latest/docs/concepts/security/
+  title: Security (Istio)
+  checked: '2026-12-13'
+  expect:
+  - workload-to-workload
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: lfcs-q-0090
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A user was moved to a new primary group. The administrator sees files in the home directory with changed
+  group ownership, but a project file under `/srv/reports` still has its former group.
+question: Which explanation matches the documented `usermod -g` behavior?
+options:
+- id: a
+  text: Home-directory group ownership may be updated, while files outside the home need separate ownership correction.
+- id: b
+  text: The project file is controlled by the account's supplementary-group list, not by its on-disk group owner.
+- id: c
+  text: The change is incomplete because `usermod -g` must recursively change all files on every filesystem.
+- id: d
+  text: The passwd record cannot hold a primary group, so the home directory determines the effective primary group.
+answer:
+- a
+explanation:
+  correct: Changing the primary group can adjust eligible home-directory files, but ownership outside that directory
+    must be handled separately.
+  wrong:
+    b: Supplementary membership and a file's stored group owner are separate parts of access evaluation.
+    c: The tool does not promise a recursive ownership sweep across all mounted filesystems.
+    d: The passwd account record includes the numerical primary GID; a home directory does not define it.
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/usermod.8.html
+  title: usermod(8), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - Any file from the user's home directory
+  - The group ownership of files outside of the user's home directory must be fixed manually
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

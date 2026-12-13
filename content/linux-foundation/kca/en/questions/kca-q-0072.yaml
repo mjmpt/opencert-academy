@@ -1,0 +1,44 @@
+id: kca-q-0072
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy author requires a label on Deployments. A test passes when the label exists, but an object without
+  a labels map causes evaluation trouble.
+question: What should the author change before rollout?
+options:
+- id: a
+  text: Check presence of the labels map and key, then test absent-field cases
+- id: b
+  text: Remove resource matching so every object is evaluated
+- id: c
+  text: Change the policy to a PolicyReport resource
+- id: d
+  text: Treat missing labels as compliant because one fixture passed
+answer:
+- a
+explanation:
+  correct: Guarding access to the labels map and required key handles objects where either field is absent; test
+    those cases before rollout.
+  wrong:
+    b: Removing resource matching broadens evaluation and does not prevent missing-field errors.
+    c: A PolicyReport records results; it does not change policy evaluation.
+    d: A passing fixture with the label says nothing about objects where the labels map is absent.
+sources:
+- url: https://kyverno.io/docs/policy-types/overview/
+  title: Policy Types Overview
+  checked: '2026-12-13'
+  expect:
+  - Common Expression Language (CEL)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: pcet-q-0029
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: In `reminders.py`, the function `deliver` calls a name imported there as `send_message`. A developer patches
+  `gateway.send_message`, but a test unexpectedly sends a message through the configured test gateway.
+question: What change best addresses the patch target problem?
+options:
+- id: a
+  text: Patch `reminders.send_message`, the name looked up by the module under test.
+- id: b
+  text: Patch every function in the gateway package for the whole test run.
+- id: c
+  text: Increase the mock's return value so it replaces the imported name.
+- id: d
+  text: Move the patch call after `deliver` has already run.
+answer:
+- a
+explanation:
+  correct: Patching the lookup site replaces the symbol that `reminders` actually references during the call.
+  wrong:
+    b: Broad patching is unnecessarily invasive and may not replace the imported reference already held by the module.
+    c: A configured return value does not install a mock in another namespace.
+    d: A patch applied after execution cannot intercept the completed call.
+sources:
+- url: https://docs.python.org/3/library/unittest.mock.html
+  title: unittest.mock, mock object library (Python)
+  checked: '2026-12-13'
+  expect:
+  - patching module and class level attributes within the scope of a test
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

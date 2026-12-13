@@ -1,0 +1,48 @@
+id: ghactions-q-0036
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production deploy job uses a credential that should become available only after an authorized reviewer
+  approves the deployment. The repository has a configured production environment with required reviewers.
+question: Which workflow change places the approval gate on the credential-using job?
+options:
+- id: a
+  text: 'Add an `environment: production` reference to the job that performs deployment and uses the environment
+    secret.'
+- id: b
+  text: Rename the job `production` and keep the credential in repository secrets.
+- id: c
+  text: Add a Markdown summary stating that a reviewer should approve before deployment.
+- id: d
+  text: Add a `needs` dependency on the test job and store the credential in a step output.
+answer:
+- a
+explanation:
+  correct: A job that references the configured environment must satisfy its protection rules before it runs or
+    accesses that environment's secrets.
+  wrong:
+    b: A job name is descriptive only. It does not associate the job with environment protection or scope repository
+      secrets.
+    c: A summary informs readers but does not block execution or control access to deployment credentials.
+    d: needs orders jobs, but it does not create an approval gate. Secrets should not be passed through step or
+      job outputs.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules for the environment before running or
+    accessing the environment's secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

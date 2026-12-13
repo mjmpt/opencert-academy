@@ -1,0 +1,43 @@
+id: cks-q-0059
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The release controller verifies a signed image, but the Pod template still refers to a movable `release`
+  tag.
+question: What change best ensures the deployed content is the content that passed verification?
+options:
+- id: a
+  text: Pin the verified image digest in the Pod template.
+- id: b
+  text: Add a second mutable tag for the production environment.
+- id: c
+  text: Store the signer certificate in a namespace annotation.
+- id: d
+  text: Set imagePullPolicy to Always and keep the tag.
+answer:
+- a
+explanation:
+  correct: Deploying the verified digest fixes the reference to the exact image content that was checked.
+  wrong:
+    b: Another tag can also be reassigned and does not guarantee content identity.
+    c: An annotation does not bind a workload to the signed image digest.
+    d: Pulling the tag again can retrieve different content if the tag moved.
+sources:
+- url: https://docs.sigstore.dev/cosign/verifying/verify/
+  title: Verifying Signatures (Sigstore)
+  checked: '2026-12-13'
+  expect:
+  - cosign verify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

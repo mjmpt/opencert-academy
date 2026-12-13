@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A network team needs to exchange VPC prefixes dynamically over an Interconnect attachment.
+question: Which component should it configure?
+options:
+- id: a
+  text: Cloud Router with BGP
+- id: b
+  text: Cloud DNS private zone
+- id: c
+  text: Cloud NAT
+- id: d
+  text: Network Connectivity Center spoke only
+answer:
+- a
+explanation:
+  correct: Cloud Router uses BGP to exchange routes over VLAN attachments.
+  wrong:
+    b: Cloud DNS manages name resolution.
+    c: Cloud NAT translates addresses for outbound connectivity.
+    d: An NCC spoke alone does not establish BGP route exchange.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Traffic between your networks doesn't traverse the public internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0077

@@ -1,0 +1,20 @@
+id: awsdeng-q-0081
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 查询将输出写入了意外的 S3 前缀，尽管其源表指向正确的存储桶。
+question: 分析师应检查哪个配置区域？
+options:
+- id: a
+  text: 仅列的排序顺序
+- id: b
+  text: 源的 Glue 作业书签
+- id: c
+  text: 所选工作组及其查询结果设置
+- id: d
+  text: Redshift 查询编辑器连接
+explanation:
+  correct: 工作组可以应用查询结果位置设置，所选工作组会影响查询执行配置。
+  wrong:
+    a: 列顺序不会决定结果前缀。
+    b: 作业书签适用于 Glue 作业，不适用于 Athena 结果。
+    d: Redshift 连接与 Athena 结果输出无关。

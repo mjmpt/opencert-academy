@@ -1,0 +1,45 @@
+id: lfcs-q-0093
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A systemd managed report worker needs an environment variable after reboot. The administrator's .bashrc
+  contains the value, but the service starts without it.
+question: Where should the administrator configure the value for this service?
+options:
+- id: a
+  text: In /etc/security/limits.conf, using a soft environment rule for the worker account.
+- id: b
+  text: In the worker's interactive .bashrc, followed by a daemon-reload.
+- id: c
+  text: In /etc/profile, because every process on the host reads it during startup.
+- id: d
+  text: In the service unit or its supported environment file, then reload and restart the unit.
+answer:
+- d
+explanation:
+  correct: The service manager launches the worker, so unit environment configuration is the layer that supplies
+    its environment consistently across service starts.
+  wrong:
+    a: limits.conf sets PAM session resource limits and does not define a systemd service environment.
+    b: A system service does not start from the operator's interactive shell, and daemon-reload alone does not import
+      shell files.
+    c: /etc/profile is read by applicable login shells, not by every process or system service.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html
+  title: systemd.exec
+  checked: '2026-12-13'
+  expect:
+  - Environment=
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

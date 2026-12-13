@@ -1,0 +1,20 @@
+id: lfcs-q-0099
+exam: lfcs
+lang: zh-hans
+scenario: 根据报告的 ACL，某用户具有读取权限，但打开`/srv/team/report`时返回权限被拒绝。报告 ACL 正确。
+question: 接下来适合检查什么？
+options:
+- id: a
+  text: 检查路径中每个父目录的执行权限
+- id: b
+  text: 为报告 ACL 添加写入权限
+- id: c
+  text: 移除报告的 ACL 掩码
+- id: d
+  text: 将报告组更改为该用户名
+explanation:
+  correct: 搜索或遍历路径名中的每个组成部分都需要目录执行权限；检查完整路径，并以该用户身份进行测试。
+  wrong:
+    b: 写入权限无法解决缺少遍历权限的问题，而且超出了只读请求的范围。
+    c: 如果有效读取权限已经正确，则不涉及掩码；移除掩码可能会更改其他条目的权限。
+    d: 已知文件 ACL 已授予读取权限时，无需更改组所有权。

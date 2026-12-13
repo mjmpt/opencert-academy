@@ -1,0 +1,43 @@
+id: dbde-q-0005
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production job requires a supported custom library and a network route that the team has not verified
+  for serverless compute.
+question: What should the platform engineer verify before selecting compute?
+options:
+- id: a
+  text: Move the job immediately to serverless because it removes all workload constraints.
+- id: b
+  text: Increase SQL warehouse concurrency to provide the required network route.
+- id: c
+  text: Use an analyst’s interactive cluster and install the library manually before each run.
+- id: d
+  text: Check feature and networking compatibility, then test the candidate with representative configuration.
+answer:
+- d
+explanation:
+  correct: Serverless availability and configuration support vary by workload; validate required features and connectivity.
+  wrong:
+    a: Serverless does not remove all feature, policy, or network constraints.
+    b: Warehouse concurrency does not create a network route for a job.
+    c: Manual changes to an interactive cluster make the production run less reproducible.
+sources:
+- url: https://docs.databricks.com/en/compute/serverless/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - Connect notebooks, jobs, and Lakeflow pipelines to serverless compute
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

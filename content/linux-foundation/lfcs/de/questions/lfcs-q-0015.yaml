@@ -1,0 +1,23 @@
+id: lfcs-q-0015
+exam: lfcs
+lang: de
+scenario: Ein fernverwaltetes Gerät muss nach einer Kernel-Panic neu starten, damit die Überwachung einen Ausfall
+  erkennt und das Gerät neu startet. Das Team möchte eine Verzögerung von 30 Sekunden, um Konsolenausgaben aufzuzeichnen.
+question: Welche Kernel-Panic-Einstellung gibt diese Verzögerung in Sekunden an?
+options:
+- id: a
+  text: Setzen Sie kernel.panic_on_oops auf 30.
+- id: b
+  text: Setzen Sie kernel.panic_print auf 30.
+- id: c
+  text: Setzen Sie kernel.panic_on_io_nmi auf 30.
+- id: d
+  text: Setzen Sie kernel.panic auf 30.
+explanation:
+  correct: Bei der Kernel-Panic-Steuerung gibt ein positiver Wert die Anzahl der Sekunden bis zum Neustart an.
+  wrong:
+    a: panic_on_oops steuert, ob ein Oops oder BUG eine Panic auslöst, nicht die Verzögerung bis zum Neustart.
+    b: panic_print ist eine Bitmaske, die steuert, welche Informationen während einer Panic ausgegeben werden, und
+      kein Zeitwert.
+    c: panic_on_io_nmi steuert die Reaktion auf einen E/A-bezogenen NMI und ist nicht der Timer für den Neustart
+      nach einer Panic.

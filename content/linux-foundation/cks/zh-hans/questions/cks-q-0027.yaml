@@ -1,0 +1,20 @@
+id: cks-q-0027
+exam: cks
+lang: zh-hans
+scenario: 在 kubeadm 工作节点升级期间，节点已被排空，kubelet 和 kubectl 已更新，并且节点报告的状态为目标版本的 Ready。应用健康检查通过，但维护后节点仍不可调度。
+question: 操作员应执行什么操作，才能让已验证的节点恢复正常调度？
+options:
+- id: a
+  text: 在工作节点上再次运行 kubeadm upgrade apply。
+- id: b
+  text: 删除节点对象并等待工作负载重新创建它。
+- id: c
+  text: 禁用该节点的 PodDisruptionBudgets。
+- id: d
+  text: 对已升级的节点运行 kubectl uncordon。
+explanation:
+  correct: 验证完成后，`kubectl uncordon` 会再次将节点设为可调度状态。
+  wrong:
+    a: '`kubeadm upgrade apply` 是第一个控制平面节点的升级命令，不是让工作节点恢复服务的操作。'
+    b: 删除节点对象并不能执行文档所述的步骤，无法让已升级节点恢复调度。
+    c: PodDisruptionBudgets 用于管理自愿中断，它们不是用于使节点恢复可调度状态的机制。

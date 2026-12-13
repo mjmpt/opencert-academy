@@ -1,0 +1,20 @@
+id: awsdop-q-0048
+exam: aws-devops-pro
+lang: ja
+scenario: ある小売業者は、データベースのフェイルオーバー対応と、スタンバイインスタンスによる追加のデータベース読み取り容量を求めています。
+question: 評価すべき RDS デプロイはどれですか？
+options:
+- id: a
+  text: Multi-AZ DB インスタンスデプロイのみ
+- id: b
+  text: Multi-AZ DB クラスターデプロイ
+- id: c
+  text: CloudWatch アラームを備えた Route 53 ヘルスチェック
+- id: d
+  text: ALB ターゲットグループを備えた単一 AZ DB インスタンス
+explanation:
+  correct: Multi-AZ DB クラスターには、フェイルオーバーをサポートし、読み取りトラフィックも処理できるスタンバイインスタンスがあります。
+  wrong:
+    a: Multi-AZ DB インスタンスのスタンバイはフェイルオーバーをサポートしますが、読み取りトラフィックは処理しません。
+    c: Route 53 ヘルスチェックとアラームでは、データベースの読み取り容量は増えません。
+    d: ALB ターゲットグループはアプリケーショントラフィックをルーティングするもので、データベースの読み取り容量は増やしません。

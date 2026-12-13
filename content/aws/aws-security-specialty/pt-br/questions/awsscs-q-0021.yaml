@@ -1,0 +1,25 @@
+id: awsscs-q-0021
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma descoberta do GuardDuty identifica um host de aplicação EC2 potencialmente comprometido. A equipe
+  de resposta precisa bloquear novos acessos de rede e preservar a instância em execução para investigação.
+question: Qual ação imediata melhor contém a instância e preserva seu estado atual?
+options:
+- id: a
+  text: Arquive a descoberta e aguarde outro alerta antes de agir.
+- id: b
+  text: Encerre a instância e inicie uma substituta antes de coletar seus dados.
+- id: c
+  text: Adicione uma regra ampla de permissão de saída para que os investigadores possam acessar qualquer destino.
+- id: d
+  text: Associe um grupo de segurança restritivo de isolamento e remova os outros grupos de segurança da instância.
+explanation:
+  correct: Um grupo de segurança restritivo dedicado bloqueia novos caminhos de tráfego e mantém a instância disponível
+    para investigação. A equipe de resposta deve verificar todos os grupos associados e levar em conta as conexões
+    existentes rastreadas.
+  wrong:
+    a: Arquivar não isola um recurso potencialmente comprometido nem avalia se a atividade está autorizada.
+    b: O encerramento imediato pode destruir evidências úteis em tempo real e impede a avaliação do escopo. Substitua
+      o host quando a investigação e a contenção justificarem essa decisão.
+    c: Uma permissão ampla de saída enfraquece a contenção e pode permitir a continuidade de comandos ou da transferência
+      de dados.

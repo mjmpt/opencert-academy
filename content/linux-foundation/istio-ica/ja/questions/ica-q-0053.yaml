@@ -1,0 +1,20 @@
+id: ica-q-0053
+exam: istio-ica
+lang: ja
+scenario: あるサービスチームは、選択した Pod へのインバウンド接続に Istio の相互 TLS を必須にする必要があります。この変更ではユーザートークンのチェックは必要ありません。
+question: どのリソースを使うべきですか？
+options:
+- id: a
+  text: issuer を指定し、トークンを必須にしない RequestAuthentication
+- id: b
+  text: 空の ALLOW ルールを設定した AuthorizationPolicy
+- id: c
+  text: 選択したワークロードに STRICT モードを設定した PeerAuthentication
+- id: d
+  text: サーバーにアウトバウンド TLS 設定を指定した DestinationRule
+explanation:
+  correct: PeerAuthentication はインバウンドワークロードの mTLS モードを制御します。STRICT は選択したスコープで相互 TLS を必須にします。
+  wrong:
+    a: RequestAuthentication は JWT を検証しますが、ワークロードのインバウンド mTLS 要件は設定しません。
+    b: AuthorizationPolicy は属性に基づいてアクセスを決定します。mTLS トランスポートを確立するものではありません。
+    d: DestinationRule はクライアント側のトラフィックポリシーに影響し、サーバーのインバウンド通信を強制する制御機能ではありません。

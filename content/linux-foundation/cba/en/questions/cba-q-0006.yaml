@@ -1,0 +1,46 @@
+id: cba-q-0006
+exam: cba
+objective_ids:
+- cba-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A component appears in the catalog API response with the expected owner reference, but the entity page
+  shows no owner. The backend reports no request error.
+question: Which investigation step best narrows the defect to the affected layer?
+options:
+- id: a
+  text: Reinstall every workspace dependency before collecting more evidence.
+- id: b
+  text: Disable backend authorization so the page can read all entities.
+- id: c
+  text: Delete the catalog entity and wait for an integration to recreate it.
+- id: d
+  text: Check the frontend rendering path and the fields requested for the page.
+answer:
+- d
+explanation:
+  correct: The response already contains the owner reference, so inspecting the frontend's data selection and rendering
+    is the targeted next step.
+  wrong:
+    a: Reinstallation is broad and unsupported by the evidence. It may change dependencies without addressing a
+      display defect.
+    b: The successful response and present field do not indicate an authorization failure. Broadly disabling authorization
+      is unsafe.
+    c: Deleting an entity risks losing data and does not test why an existing response is rendered incorrectly.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The yarn start command will run both the frontend and backend as separate processes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

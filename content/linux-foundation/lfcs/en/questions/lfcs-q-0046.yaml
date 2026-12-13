@@ -1,0 +1,44 @@
+id: lfcs-q-0046
+exam: lfcs
+objective_ids:
+- lfcs-networking-8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web service listens on two private application servers. The team wants clients to connect to one hostname
+  while the Linux gateway forwards each request to an upstream server.
+question: Which configuration element makes nginx pass requests from a location to the named upstream group?
+options:
+- id: a
+  text: A default route that names the upstream group as its gateway.
+- id: b
+  text: A proxy_pass directive whose URL names the upstream group.
+- id: c
+  text: A DNS record that lists the private server addresses in rotation.
+- id: d
+  text: A bridge port assignment for the public interface and both servers.
+answer:
+- b
+explanation:
+  correct: The nginx proxy module uses proxy_pass to pass requests to another server, including a configured upstream
+    group.
+  wrong:
+    a: A route selects a network next hop and does not configure HTTP request forwarding or upstream selection.
+    c: DNS rotation returns addresses to clients but does not make the gateway proxy requests or hide backend connections.
+    d: A bridge forwards Layer 2 frames and does not apply the requested HTTP reverse proxy behavior.
+sources:
+- url: https://nginx.org/en/docs/http/ngx_http_proxy_module.html
+  title: Module ngx_http_proxy_module (nginx)
+  checked: '2026-12-13'
+  expect:
+  - allows passing requests to another server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

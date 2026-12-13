@@ -1,0 +1,16 @@
+id: pmp-q-0025
+exam: pmp
+lang: pl
+scenario: "Jedna część zespołu potrzebuje dyrektywnego przywództwa, ponieważ początkujące osoby przygotowują regulowane uruchomienie produkcyjne, podczas gdy druga potrzebuje autonomii, bo tworzą ją doświadczeni naukowcy. Kierownik stosuje ten sam styl wobec obu grup i praca obu staje w miejscu."
+question: "Jakie dostosowanie jest właściwe?"
+options:
+  - { id: a, text: "Dobrać odpowiedni styl przywództwa do każdej części zespołu i kontekstu, a następnie dostosowywać go wraz ze wzrostem kompetencji" }
+  - { id: b, text: "Pozwolić obu grupom samodzielnie wybrać styl, bez żadnych wskazówek" }
+  - { id: c, text: "Przekazać sponsorowi decyzję o wyborze stylu" }
+  - { id: d, text: "Wybrać jeden styl i stosować go konsekwentnie, aby zachować sprawiedliwość" }
+explanation:
+  correct: "Dobór odpowiedniego stylu przywództwa zależy od sytuacji. Początkujący pracujący w warunkach regulacyjnych potrzebują wskazówek. Doświadczeni eksperci potrzebują autonomii. Sprawiedliwość nie oznacza identycznego traktowania."
+  wrong:
+    b: "Brak wskazówek pozostawia bez wsparcia osoby początkujące, które potrzebują struktury."
+    c: "Styl przywództwa należy do zakresu odpowiedzialności kierownika projektu, a nie sponsora."
+    d: "Jednolity styl jest administracyjnie prosty, ale operacyjnie niewłaściwy dla obu grup."

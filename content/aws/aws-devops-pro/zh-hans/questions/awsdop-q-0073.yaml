@@ -1,0 +1,20 @@
+id: awsdop-q-0073
+exam: aws-devops-pro
+lang: zh-hans
+scenario: SaaS 运维人员从八个工作负载账户接收部署事件。每个符合条件的故障都必须同时发送到值班主题和持久化工单队列。生产者不应直接调用任一使用者。
+question: 哪种设计最能将生产者与两个使用者分离？
+options:
+- id: a
+  text: 配置一个包含规则和两个目标的中央 EventBridge 事件总线。
+- id: b
+  text: 通过计划函数轮询 CloudTrail，并将每条记录发送到两个目标。
+- id: c
+  text: 为每个生产者分别配置一个 EventBridge Pipe，并为两个使用者各配置一条管道。
+- id: d
+  text: 让每个生产者同步调用值班 Lambda。
+explanation:
+  correct: 事件总线规则可以将匹配的事件路由到多个目标，从而将生产者与使用者解耦。
+  wrong:
+    b: 轮询所有 CloudTrail 记录不适合筛选部署事件，还会增加延迟和筛选工作。
+    c: 管道是点对点的源到目标集成，会导致路由配置重复。
+    d: 同步调用会使每个生产者与某个使用者耦合，也无法提供所需的中央路由。

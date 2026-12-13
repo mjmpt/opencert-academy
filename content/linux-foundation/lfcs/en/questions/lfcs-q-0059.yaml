@@ -1,0 +1,45 @@
+id: lfcs-q-0059
+exam: lfcs
+objective_ids:
+- lfcs-storage-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Linux client needs a remote export to appear as a block device so a single test host can create and
+  mount its assigned filesystem.
+question: Which technology provides that block-device abstraction?
+options:
+- id: a
+  text: NFS, mounted as a shared directory tree
+- id: b
+  text: fstab, which creates network block connections
+- id: c
+  text: NBD, connected as a remote block device
+- id: d
+  text: df, which maps remote capacity to a device node
+answer:
+- c
+explanation:
+  correct: NBD lets the Linux client use a remote server export as a block device, after which the client can manage
+    storage layers as designed.
+  wrong:
+    a: NFS exposes files and directories through a mounted filesystem rather than a raw block device.
+    b: fstab records filesystem mount configuration; it does not establish an NBD client connection.
+    d: df reports filesystem space usage and does not create or connect storage devices.
+sources:
+- url: https://docs.kernel.org/admin-guide/blockdev/nbd.html
+  title: Network Block Device, Linux kernel documentation
+  checked: '2026-12-13'
+  expect:
+  - remote server as one of its block devices
+  - Unlike NFS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

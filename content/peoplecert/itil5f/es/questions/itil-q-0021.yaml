@@ -1,0 +1,28 @@
+id: itil-q-0021
+exam: itil5f
+lang: es
+scenario: Una consultora define las cuatro dimensiones como personas, procesos, tecnología
+  y socios, y asigna cada dimensión a un departamento distinto, sin revisiones conjuntas.
+question: ¿Qué problema presenta esta implementación?
+options:
+- id: a
+  text: Solo los proveedores deberían gestionar las dimensiones
+- id: b
+  text: Los nombres de las dimensiones son aproximadamente correctos, pero el enfoque
+    holístico exige optimizarlas conjuntamente, algo que impide asignarlas por separado
+    sin revisiones conjuntas
+- id: c
+  text: Las cuatro dimensiones son personas, planeta, beneficios y políticas
+- id: d
+  text: Ninguno. La separación garantiza la concentración
+explanation:
+  correct: Las dimensiones deben considerarse conjuntamente y optimizarse como un
+    todo. La responsabilidad aislada por áreas reproduce los problemas que el modelo
+    pretende evitar.
+  wrong:
+    a: Las dimensiones abarcan proveedores, consumidores y socios. Ninguna parte puede
+      ser la única responsable de todo el panorama.
+    c: Personas, planeta y beneficios es un enfoque de sostenibilidad. No es la lista
+      de las cuatro dimensiones de ITIL.
+    d: Centrarse por separado sin tomar decisiones conjuntas sobre compensaciones
+      permite que cada dimensión gane localmente mientras el servicio pierde en conjunto.

@@ -1,0 +1,43 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Partner Interconnect attachment has been created.
+question: What provisioning information does the Google administrator provide to the provider?
+options:
+- id: a
+  text: The VPC service account private key
+- id: b
+  text: The attachment pairing key
+- id: c
+  text: The DNS zone export
+- id: d
+  text: The Cloud Router encryption key
+answer:
+- b
+explanation:
+  correct: The attachment generates a unique pairing key used to request the provider connection.
+  wrong:
+    a: A service account private key is not the attachment pairing mechanism.
+    c: A DNS export does not provision Interconnect.
+    d: Cloud Router does not provide such an encryption key.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/partner-overview
+  title: Partner Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Partner Interconnect provides connectivity between your on-premises network and your Virtual Private Cloud (VPC)
+    network through a supported service provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0074

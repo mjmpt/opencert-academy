@@ -1,0 +1,44 @@
+id: cks-q-0066
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An updated Falco rule deploys successfully, but responders report that one condition uses a field unavailable
+  from the configured event source.
+question: What should the security engineer verify to restore dependable detection?
+options:
+- id: a
+  text: That the namespace has a Pod Security label with the same rule name.
+- id: b
+  text: That the image vulnerability database was refreshed after deployment.
+- id: c
+  text: That the source and running version support the condition fields and events.
+- id: d
+  text: That alert severity is the highest available priority.
+answer:
+- c
+explanation:
+  correct: Falco fields depend on event source and event context, so support must be checked for the deployed configuration.
+  wrong:
+    a: Pod Security labels govern admission policy and do not make runtime event fields available.
+    b: Vulnerability data freshness is separate from runtime rule field support.
+    d: Priority affects alert classification, not whether a condition can evaluate correctly.
+sources:
+- url: https://falco.org/docs/concepts/rules/conditions/
+  title: Condition Syntax (Falco)
+  checked: '2026-12-13'
+  expect:
+  - Not all field classes are available for all events
+  - source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

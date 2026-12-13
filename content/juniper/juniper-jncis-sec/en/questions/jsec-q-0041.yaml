@@ -1,0 +1,45 @@
+id: jsec-q-0041
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance user downloads a previously unseen installer. The SRX permits the initial transfer, then ATP
+  Cloud finishes deeper analysis and classifies the sample as malicious.
+question: Which conclusion should the incident analyst record about the initial transfer?
+options:
+- id: a
+  text: The cloud result proves the SRX synchronously held the entire file.
+- id: b
+  text: The SRX cannot take action because the sample was not cached.
+- id: c
+  text: A malicious verdict means the endpoint deleted the file automatically.
+- id: d
+  text: A later verdict can follow delivery while analysis continues.
+answer:
+- d
+explanation:
+  correct: For a sample without a stored analysis, the file can be delivered while exhaustive analysis continues,
+    so event timing matters.
+  wrong:
+    a: A later cloud result does not prove that the firewall held the complete file pending analysis.
+    b: New analysis can still produce a verdict and subsequent policy or host response.
+    c: The cloud verdict does not establish that endpoint software removed the file; that depends on separate controls.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/atp-cloud-admin-guide/topics/concept/atp-cloud-about.html
+  title: About Juniper ATP Cloud
+  checked: '2026-12-13'
+  expect:
+  - potentially malicious objects and files
+  - malware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: kcn-q-0051
+exam: kcna
+lang: zh-hans
+scenario: 数据库支持的服务使用 Deployment。新版本还会执行一项删除列的架构迁移，随后应用开始返回错误。为什么单独运行 `kubectl rollout undo` 不能构成完整的恢复方案？
+question: 对于此故障，为什么回滚 Deployment 并不完整？
+options:
+- id: a
+  text: 撤销操作会恢复先前的 Pod 模板，但不会还原数据库迁移
+- id: b
+  text: 撤销操作仅适用于 StatefulSet
+- id: c
+  text: 撤销操作会先删除命名空间，再恢复镜像
+- id: d
+  text: 撤销操作会自动将镜像仓库摘要改为先前的标签
+explanation:
+  correct: Deployment 回滚会更改工作负载模板。数据库状态和其他外部副作用需要各自兼容的恢复流程。
+  wrong:
+    b: rollout undo 支持 Deployment。
+    c: 正常回滚不会删除命名空间。
+    d: Kubernetes 不会重写镜像仓库标签或更改其内容。

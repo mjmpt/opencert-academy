@@ -1,0 +1,44 @@
+id: pcdb-q-0015
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Compute Engine application uses a Cloud SQL Auth Proxy. A network review discovers that the VM has no
+  route to the private instance address.
+question: What should the administrator correct first?
+options:
+- id: a
+  text: Enable Data Access audit logs for the database project.
+- id: b
+  text: Grant the VM service account the database SUPERUSER role.
+- id: c
+  text: Increase the proxy's local listener timeout.
+- id: d
+  text: Establish a supported network path from the VM to the instance.
+answer:
+- d
+explanation:
+  correct: The proxy assists with authenticated connection setup, but it does not create missing network reachability
+    to a private address.
+  wrong:
+    a: Audit logging can provide evidence but has no effect on packet routing.
+    b: A database role cannot supply a missing route and would grant excessive privilege.
+    c: A local timeout adjustment does not repair the VM's path to the instance.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/sql-proxy
+  title: About the Cloud SQL Auth Proxy (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - does not provide a new connectivity path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

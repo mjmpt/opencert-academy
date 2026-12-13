@@ -1,0 +1,43 @@
+id: vaultadv-q-0083
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-8a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service host runs Agent under a dedicated account. The token sink is placed in a directory readable
+  by every local user, and the service only needs read access.
+question: Which change best reduces local token exposure?
+options:
+- id: a
+  text: Keep the shared directory and rotate the token more frequently.
+- id: b
+  text: Put the token value in the service command line during startup.
+- id: c
+  text: Add another sink under `/tmp` so the service can fall back to it.
+- id: d
+  text: Write the sink into a service-specific directory with restrictive ownership and permissions.
+answer:
+- d
+explanation:
+  correct: A workload-specific protected path narrows which local principals can read the credential.
+  wrong:
+    a: Rotation does not prevent unauthorized users from reading a currently valid token.
+    b: Command-line arguments can expose credentials through process inspection and logs.
+    c: A shared temporary location expands exposure and does not establish a safe access boundary.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth/sinks/file
+  title: 'Auto-auth sink: File'
+  checked: '2026-12-13'
+  expect:
+  - The path to use to write the token file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

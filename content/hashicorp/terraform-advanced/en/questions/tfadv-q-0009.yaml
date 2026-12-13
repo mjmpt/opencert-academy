@@ -1,0 +1,45 @@
+id: tfadv-q-0009
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A provider cannot update one instance attribute in place, and the change ticket authorizes recreation
+  of that instance. The engineer wants the proposed plan to make the recreation request explicit for peer review.
+question: Which option should the engineer use when creating the plan?
+options:
+- id: a
+  text: Use -replace with the exact resource instance address.
+- id: b
+  text: Use -lock-timeout so Terraform replaces the instance after waiting.
+- id: c
+  text: Use -refresh-only so state records the requested replacement.
+- id: d
+  text: Use -parallelism to identify the instance that must be recreated.
+answer:
+- a
+explanation:
+  correct: The replace planning option asks Terraform to plan replacement for a specified resource instance, making
+    the requested lifecycle action visible for review.
+  wrong:
+    b: Lock timeout controls how long Terraform retries state lock acquisition. It does not request replacement.
+    c: Refresh-only updates state and root output values from observed remote values. It does not request recreation.
+    d: Parallelism limits concurrent graph operations. It does not select resources or change an instance lifecycle
+      action.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - -replace=address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

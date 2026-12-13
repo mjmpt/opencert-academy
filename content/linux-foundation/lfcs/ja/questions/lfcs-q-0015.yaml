@@ -1,0 +1,20 @@
+id: lfcs-q-0015
+exam: lfcs
+lang: ja
+scenario: リモート管理されているアプライアンスでは、監視システムが障害を検出して再起動できるよう、カーネルパニック後に再起動する必要があります。チームはコンソール記録の取得用に30秒の遅延を設けたいと考えています。
+question: この遅延を秒単位で指定するカーネルパニック設定はどれですか？
+options:
+- id: a
+  text: kernel.panic_on_oopsを30に設定する。
+- id: b
+  text: kernel.panic_printを30に設定する。
+- id: c
+  text: kernel.panic_on_io_nmiを30に設定する。
+- id: d
+  text: kernel.panicを30に設定する。
+explanation:
+  correct: カーネルのpanic制御では、正の値を再起動までの秒数として使用します。
+  wrong:
+    a: panic_on_oopsはOopsまたはBUGによってパニックを発生させるかどうかを制御する設定であり、再起動までの遅延ではありません。
+    b: panic_printはパニック時に出力する情報を制御するビットマスクであり、時間を指定する値ではありません。
+    c: panic_on_io_nmiはI/O関連のNMIへの対応を制御するものであり、パニック後の再起動タイマーではありません。

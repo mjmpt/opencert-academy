@@ -1,0 +1,20 @@
+id: ckad-q-0064
+exam: ckad
+lang: zh-hans
+scenario: 团队使用 ingress NetworkPolicy 选择 API Pod。
+question: 如果没有任何 ingress 规则允许某个来源，该来源的流量会怎样？
+options:
+- id: a
+  text: 由于选择器指定了目标 Pod，该策略只隔离 egress。
+- id: b
+  text: 只要 Service 有匹配的端点，就会自动允许该来源。
+- id: c
+  text: 如果网络插件执行策略，则所选 Pod 会被设置为 ingress 隔离，该来源的流量会被拒绝。
+- id: d
+  text: 除非选择了命名空间中的所有 Pod，否则策略对象会被拒绝。
+explanation:
+  correct: 为 ingress 选择 Pod 会使这些 Pod 处于 ingress 隔离状态；允许的 ingress 规则定义例外。Service 端点不会绕过策略。
+  wrong:
+    a: Ingress 策略选择受入站流量保护的 Pod，并使所选 Pod 处于 ingress 隔离状态。
+    b: Service 会将流量路由到端点，但不会绕过适用于所选 Pod 的 NetworkPolicy。
+    d: NetworkPolicy 可以只选择其管理的 Pod，不必选择命名空间中的所有 Pod。

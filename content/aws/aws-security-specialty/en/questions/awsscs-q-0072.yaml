@@ -1,0 +1,47 @@
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team delegates StackSets administration to a member account. The security director assumes
+  the delegated team can only deploy to the Security OU, while application OUs remain outside its reach.
+question: Which statement should guide the director's access review?
+options:
+- id: a
+  text: Delegated administrators can deploy throughout the organization, so the delegated account needs strong controls
+- id: b
+  text: Delegated administrators can deploy only to OUs named in their registration
+- id: c
+  text: Delegated administrators can deploy only to accounts that already contain a StackSet instance
+- id: d
+  text: Delegated administrators cannot use service-managed permissions without management-account credentials
+answer:
+- a
+explanation:
+  correct: AWS documents broad organization deployment permissions for delegated administrators, and the management
+    account cannot restrict that authority to selected OUs.
+  wrong:
+    b: The delegation model does not impose an OU allowlist; targeting settings do not narrow the delegated administrator's
+      overall authority.
+    c: Existing stack instances are not a prerequisite that limits where a delegated administrator may deploy.
+    d: Delegated administrators are explicitly able to create and manage service-managed StackSets after registration
+      and trusted access.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-cloudformation.html
+  title: AWS CloudFormation StackSets and AWS Organizations
+  checked: '2026-12-13'
+  expect:
+  - Delegated administrators have full permissions
+  - Delegated administrators have full permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: awsscs-q-0072

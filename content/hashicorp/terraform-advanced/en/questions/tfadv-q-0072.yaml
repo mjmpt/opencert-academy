@@ -1,0 +1,45 @@
+id: tfadv-q-0072
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production run fails a soft-mandatory policy check. The organization has approved a documented exception,
+  and a policy administrator is available.
+question: Which action can continue this run while preserving the policy decision point?
+options:
+- id: a
+  text: Override & Continue, by an actor with policy override permission.
+- id: b
+  text: Confirm & Apply, because every pending run permits confirmation.
+- id: c
+  text: Cancel Run, then retry with a local apply.
+- id: d
+  text: Force Cancel Run, which records an approved exception.
+answer:
+- a
+explanation:
+  correct: HCP Terraform provides Override & Continue for a soft-mandatory policy failure, and the actor needs permission
+    to manage policy overrides.
+  wrong:
+    b: Confirm & Apply is available when a plan needs confirmation, not as the action for a policy failure.
+    c: Canceling ends the run and a local apply bypasses the intended HCP Terraform decision and audit path.
+    d: Force Cancel ends a run that could not be canceled normally. It does not authorize a policy exception.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/manage
+  title: Manage and view runs (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Override & Continue
+  - Requires permission to manage policy overrides
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

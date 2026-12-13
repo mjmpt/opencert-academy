@@ -1,0 +1,20 @@
+id: gcpnet-q-0018
+exam: google-cloud-network-engineer
+lang: ja
+scenario: 外部 IP のないプライベート VM から、サポート対象の Google API を呼び出す必要があります。現在、そのサブネットではプライベート API アクセスが設定されていません。
+question: エンジニアが最初に行うべきネットワーク変更はどれですか？
+options:
+- id: a
+  text: VM のサブネットで Private Google Access を有効にし、API、DNS、ルート、ファイアウォール、IAM の要件を確認します。
+- id: b
+  text: すべてのサブネットに対して、インターネットゲートウェイへのデフォルトルートを追加します。
+- id: c
+  text: パブリック Google API アドレス範囲への VPC ネットワークピアリングを作成します。
+- id: d
+  text: VM のサービスアカウントを VPC ファイアウォールポリシーに追加します。
+explanation:
+  correct: Private Google Access により、外部 IP アドレスのない条件を満たすインターフェースから Google API アドレスにアクセスできます。他のアクセスレイヤーについても引き続き検証が必要です。
+  wrong:
+    b: この機能に広範なデフォルトルートは不要で、外向き通信の範囲を広げます。
+    c: ピアリングは VPC ネットワーク用の機能であり、パブリック API アドレスへのアクセスに関する推奨された仕組みではありません。
+    d: サービスアカウントは ID であり、ネットワーク到達性を実現するファイアウォールのターゲットではありません。

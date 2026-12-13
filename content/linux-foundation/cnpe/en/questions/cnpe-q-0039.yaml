@@ -1,0 +1,42 @@
+id: cnpe-q-0039
+exam: cnpe
+objective_ids:
+- cnpe-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+status: draft
+lang: en
+scenario: A catalog API process starts successfully but fails its readiness check while a downstream inventory service
+  is unavailable. The Deployment reports fewer available replicas, yet the container has not restarted. The platform
+  engineer must explain the immediate traffic effect while investigating the dependency.
+question: What is the most accurate interpretation of the failing readiness check?
+options:
+- id: a
+  text: The Pod is removed from the Deployment template until an operator recreates it.
+- id: b
+  text: Kubernetes restarts the container immediately because any failed probe has liveness behavior.
+- id: c
+  text: The Pod is not considered ready to serve traffic, but the readiness failure alone does not request a container
+    restart.
+- id: d
+  text: The node is marked NotReady because one application container failed its check.
+answer:
+- c
+explanation:
+  correct: Readiness indicates whether a Pod should receive traffic. A failing readiness check can reduce available
+    backends while leaving the container running, so the dependency and health endpoint still need diagnosis.
+  wrong:
+    a: Readiness state does not rewrite the Deployment's desired Pod template. The controller continues to manage
+      replicas from that template.
+    b: Restart behavior is associated with liveness handling, not every failed readiness check. Probe types have
+      different operational effects.
+    d: A Pod readiness failure does not by itself change the node's Ready condition. Node health requires separate
+      node-level evidence.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/probes/
+  title: Liveness, Readiness, and Startup Probes
+  checked: '2026-12-13'
+  expect:
+  - Liveness, Readiness, and Startup Probes
+exam_version: Current CNCF CNPE curriculum, unversioned

@@ -1,0 +1,44 @@
+id: ghf-q-0030
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintainer has a 32 MiB diagnostic bundle that must be committed to a repository. Browser upload rejects
+  it. The team confirms repository policy allows the artifact.
+question: Which documented route fits the file size?
+options:
+- id: a
+  text: Split the file into several browser uploads and join them after commit.
+- id: b
+  text: Rename it with a .txt extension and retry browser upload.
+- id: c
+  text: Use Git command line for a file under 100 MiB, or Git LFS if it exceeds that limit.
+- id: d
+  text: Create a new repository for each part of the bundle.
+answer:
+- c
+explanation:
+  correct: The browser limit is 25 MiB per file. Git command line supports up to 100 MiB each, with Git LFS for
+    larger files.
+  wrong:
+    a: Splitting an artifact creates avoidable integrity and handling risk.
+    b: Changing a filename extension does not reduce bytes or make the upload suitable.
+    d: Multiple repositories make one artifact harder to track and do not address the size limit.
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Files that you add to a repository via a browser are limited to 25 MiB per file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

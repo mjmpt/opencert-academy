@@ -1,0 +1,21 @@
+id: ica-q-0022
+exam: istio-ica
+lang: zh-hans
+scenario: 客户端可以访问公司的入口负载均衡器，但发往 api.example.test 的请求没有匹配的路由。Gateway 接受 shop.example.test，而 VirtualService 和证书配置的主机名是
+  api.example.test。
+question: 哪项修正可以直接解决主机名不匹配问题？
+options:
+- id: a
+  text: 将 Gateway 的主机名与 api.example.test 对齐，并确保路由主机名和证书名称一致。
+- id: b
+  text: 将 HTTPS 监听器替换为同一端口上的 TCP 监听器。
+- id: c
+  text: 在应用命名空间中为 api.example.test 添加 ServiceEntry。
+- id: d
+  text: 将 VirtualService 的目标从服务名称改为 Pod IP。
+explanation:
+  correct: 请求主机名必须被监听器接受，并与路由匹配。证书应涵盖相同的客户端主机名，以便 TLS 验证成功。
+  wrong:
+    b: TCP 监听器会取消预期的 HTTP 主机路由行为，也无法修正边缘处配置的主机名。
+    c: ServiceEntry 用于注册外部目标。此 API 是内部 Kubernetes 服务，而报告的问题是边缘处的主机名不匹配。
+    d: Pod IP 会改变后端选择，并绕过稳定的服务发现，但无法让监听器接受所请求的主机名。

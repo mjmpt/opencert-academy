@@ -1,0 +1,45 @@
+id: dbde-q-0021
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses a Unity Catalog JDBC connection from Spark. A notebook needs to pass a query option for a
+  controlled extraction. The connection owner wants users to supply only reviewed options.
+question: Where should the owner define the permitted query-time options?
+options:
+- id: a
+  text: In the connection’s external options allowlist.
+- id: b
+  text: In the database user’s default schema.
+- id: c
+  text: In a notebook comment describing approved values.
+- id: d
+  text: In a workspace-wide cluster policy that permits every JDBC option.
+answer:
+- a
+explanation:
+  correct: The governed JDBC connection supports an external options allowlist. Querying users can supply only options
+    that the connection owner permits.
+  wrong:
+    b: The source database schema does not define Databricks connection option permissions.
+    c: A comment does not enforce what the Spark API accepts.
+    d: A broad cluster policy is not the connection-level allowlist and would grant more configuration freedom than
+      requested.
+sources:
+- url: https://docs.databricks.com/aws/en/connect/jdbc-connection
+  title: JDBC connection (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - A JDBC connection is a securable object in Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

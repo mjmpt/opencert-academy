@@ -1,0 +1,16 @@
+id: itil-q-0068
+exam: itil5f
+lang: pl
+scenario: "Dwie proponowane zmiany mają przynieść oszczędności. Jedną uzasadniają zmierzone czasy oczekiwania w kolejce na etapie ograniczającym przepływ. Drugą popiera głosowanie podczas warsztatu przy najbardziej obciążonym stanowisku."
+question: "Jakie dowody powinny wyznaczać priorytety mapowania strumienia wartości?"
+options:
+  - { id: a, text: "Głosy oddane podczas warsztatu są ważniejsze niż pomiary" }
+  - { id: b, text: "Wrażenia z najbardziej obciążonego stanowiska, ponieważ nakład pracy oznacza opóźnienie" }
+  - { id: c, text: "Żadne. Mapowanie jest wyłącznie ozdobą" }
+  - { id: d, text: "Zmierzony stan obecny, ponieważ celem mapowania jest oparte na dowodach usuwanie ograniczeń" }
+explanation:
+  correct: "Mapowanie ma zastąpić opinie zmierzonymi danymi o przepływie, zwłaszcza o czasie oczekiwania i czasie pracy na etapie ograniczającym przepływ."
+  wrong:
+    a: "Głosy zbierają opinie. Pomiary kolejek na rzeczywistych przypadkach pokazują, gdzie upływa czas przepływu."
+    b: "Przeciążeni pracownicy mogą działać za właściwym ograniczeniem przepływu. Duży nakład pracy nie wskazuje miejsca opóźnienia."
+    c: "Prawidłowo zmierzone mapowanie pomaga kierować inwestycje. Nie jest ozdobą."

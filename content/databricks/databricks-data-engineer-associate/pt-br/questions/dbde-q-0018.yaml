@@ -1,0 +1,23 @@
+id: dbde-q-0018
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um pipeline de CDC de produção tem um snapshot inicial bem-sucedido, mas a atualização dos dados downstream
+  começa a ficar atrasada.
+question: Qual é a resposta operacional mais útil?
+options:
+- id: a
+  text: Recriar o pipeline repetidamente até o atraso desaparecer.
+- id: b
+  text: Presumir que o snapshot comprova que a captura contínua de alterações está funcionando corretamente.
+- id: c
+  text: Verificar o acesso à origem e os requisitos do conector e, em seguida, comparar os registros de data e hora
+    da origem com a atualização dos dados de destino.
+- id: d
+  text: Conceder a todos os analistas permissão para usar a conexão de origem.
+explanation:
+  correct: Um snapshot inicial não comprova que a captura contínua está funcionando corretamente. Monitore a atualização
+    dos dados de origem e de destino e investigue as restrições da origem ou do pipeline.
+  wrong:
+    a: Recriar repetidamente oculta a propriedade e a linhagem sem identificar a causa.
+    b: Um snapshot verifica apenas uma carga inicial, não o processamento incremental contínuo.
+    d: A necessidade de leitura dos analistas não justifica o uso das credenciais de origem.

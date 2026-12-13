@@ -1,0 +1,43 @@
+id: pcdb-q-0067
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticketing service uses Cloud SQL for MySQL. The owner asks for protection when the primary zone fails,
+  and accepts that open connections must reconnect.
+question: Which topology should the engineer configure?
+options:
+- id: a
+  text: A single-zone instance with more frequent backups.
+- id: b
+  text: A read replica for reporting traffic.
+- id: c
+  text: Regional high availability with a standby in another zone of the same region.
+- id: d
+  text: A second database in another region with manual export.
+answer:
+- c
+explanation:
+  correct: Cloud SQL regional HA uses a standby in another zone and supports failover for the primary.
+  wrong:
+    a: Backups help restore data but do not provide a second live zone for failover.
+    b: A read replica serves a different role and does not by itself configure the HA standby.
+    d: A manually exported database is a separate recovery design and does not provide same-region managed failover.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/high-availability
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - high availability configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: tfadv-q-0001
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clean build runner checks out a root configuration that declares a provider and a child module. The
+  runner must prepare its working directory before it can create a plan.
+question: Which command performs the required initialization?
+options:
+- id: a
+  text: terraform apply -input=false
+- id: b
+  text: terraform destroy -auto-approve
+- id: c
+  text: terraform init -input=false
+- id: d
+  text: terraform state list
+answer:
+- c
+explanation:
+  correct: terraform init prepares the working directory, including required providers and referenced modules, before
+    planning.
+  wrong:
+    a: Apply executes planned infrastructure changes and is not the setup command for dependencies.
+    b: Destroy proposes or performs resource removal, which is unrelated to preparing dependencies.
+    d: State list inspects state and does not install dependencies or initialize the backend.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - initializes a working directory containing Terraform configuration files
+  - searches the configuration for both direct and indirect references to providers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

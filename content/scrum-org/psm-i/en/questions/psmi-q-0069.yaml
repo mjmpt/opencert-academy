@@ -1,0 +1,43 @@
+id: psmi-q-0069
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A stakeholder requests a fixed launch date for a feature with an untested external dependency.
+question: What should the Scrum Master support?
+options:
+- id: a
+  text: Present the date as certain so teams can coordinate confidently.
+- id: b
+  text: Make uncertainty and assumptions visible and help stakeholders discuss outcome and options.
+- id: c
+  text: Ask Developers to commit to all requested scope before testing.
+- id: d
+  text: Move the feature into the Sprint Review to make the date official.
+answer:
+- b
+explanation:
+  correct: Making assumptions and uncertainty visible supports an informed discussion of outcomes and available
+    options.
+  wrong:
+    a: An untested dependency makes certainty unjustified, so presenting the date as certain misleads stakeholders.
+    c: Committing to all scope before testing hides the dependency risk and overstates what is known.
+    d: The Sprint Review inspects the Increment and does not make a launch date official.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

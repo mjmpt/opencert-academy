@@ -1,0 +1,43 @@
+id: cnpa-q-0033
+exam: cnpa
+objective_ids:
+- cnpa-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has a straightforward rule that rejects Pods using a forbidden field. It needs API requests
+  checked without operating a separate policy webhook.
+question: Which mechanism best fits?
+options:
+- id: a
+  text: Use a ValidatingAdmissionPolicy with a CEL expression.
+- id: b
+  text: Deploy an external webhook that queries a policy database.
+- id: c
+  text: Create a Role that denies the field value.
+- id: d
+  text: Add a NetworkPolicy that selects the Pod.
+answer:
+- a
+explanation:
+  correct: A native ValidatingAdmissionPolicy evaluates configurable validation checks at admission using CEL.
+  wrong:
+    b: An external webhook can validate requests, but it requires a separately operated service and does not meet the requirement to avoid one.
+    c: RBAC authorizes identities and API actions, not field-level object content.
+    d: NetworkPolicy controls network traffic, not API object validation.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Validating admission policies allow configurable validation checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

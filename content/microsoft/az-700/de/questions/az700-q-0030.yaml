@@ -1,0 +1,34 @@
+id: az700-q-0030
+exam: az-700
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: medium
+lang: de
+scenario: Ein Unternehmen plant 85 Filialen und ein Gateway für Remote-User-VPN in
+  seinem Hub. Das Team hat den durchschnittlichen Datenverkehr geschätzt, aber nicht
+  die Spitzenlast während eines regionalen Failovers.
+question: Was sollte das Team tun, bevor es Gateway-Skalierungseinheiten auswählt?
+options:
+- id: a
+  text: Die kleinste Skalierung auswählen und den Betrieb überwachen, nachdem alle
+    Filialen migriert wurden
+- id: b
+  text: Nur die Anzahl der Filialen verwenden, da Skalierungseinheiten Filialanzahlen
+    darstellen
+- id: c
+  text: Jedes Gateway anhand des dienstspezifischen Durchsatzes sowie des Tunnel-
+    und Failoverbedarfs dimensionieren
+- id: d
+  text: Für jeden Gatewaytyp dieselbe Anzahl von Skalierungseinheiten auswählen
+explanation:
+  correct: Bei der Gateway-Skalierung sind Durchsatz, gleichzeitige Verbindungen,
+    Tunnelanzahl und Failoverlast zu berücksichtigen. Die Dimensionierungshinweise
+    sind vom Gatewaytyp abhängig.
+  wrong:
+    a: Alle Filialen vor der Validierung der Spitzenkapazität zu migrieren, erzeugt
+      ein vermeidbares Produktionsrisiko.
+    b: Die Anzahl der Filialen allein berücksichtigt weder Durchsatz noch gleichzeitige
+      Benutzerverbindungen oder den Bedarf im Fehlerfall.
+    d: Skalierungseinheiten sind kein einheitliches Maß, das für verschiedene Gatewaytypen
+      gleichermaßen gilt.

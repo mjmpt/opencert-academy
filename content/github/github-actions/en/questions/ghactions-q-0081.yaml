@@ -1,0 +1,43 @@
+id: ghactions-q-0081
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A job requests self-hosted, linux, arm64, and release labels. An idle runner has self-hosted, linux, x64,
+  and release labels.
+question: What should the administrator investigate first?
+options:
+- id: a
+  text: The architecture label mismatch
+- id: b
+  text: Whether the runner group has more concurrent jobs enabled
+- id: c
+  text: Whether the workflow token has repository write permission
+- id: d
+  text: Whether a static IP range was configured
+answer:
+- a
+explanation:
+  correct: Correct. The x64 runner cannot satisfy the arm64 label requested.
+  wrong:
+    b: Concurrency may matter when capacity is exhausted, but this runner is ineligible.
+    c: Token permissions affect API access after scheduling.
+    d: Static IP configuration affects egress, not scheduling.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners
+  title: Adding self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - "You can add a self-hosted runner to a repository, an organization, or an enterprise"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

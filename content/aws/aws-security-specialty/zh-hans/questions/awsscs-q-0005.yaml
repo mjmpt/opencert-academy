@@ -1,0 +1,20 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 公司针对已知测试资源使用 GuardDuty 抑制规则。团队认为，被抑制的调查发现仍会创建 EventBridge 工单，以便进行月度趋势审查，但测试显示没有工单到达。
+question: 哪项解释应指导团队下一步的设计决策？
+options:
+- id: a
+  text: 只有在 CloudWatch 警报状态发生变化后，EventBridge 才会收到 GuardDuty 调查发现。
+- id: b
+  text: 只有在确认 SNS 电子邮件订阅后，GuardDuty 才会向 EventBridge 发送调查发现。
+- id: c
+  text: 由抑制规则自动存档的调查发现不会发送到 EventBridge。
+- id: d
+  text: Security Hub 聚合会为所有关联区域禁用 EventBridge 交付。
+explanation:
+  correct: GuardDuty 文档说明，由抑制规则自动存档的调查发现不会发送到 EventBridge，包括抑制后发生的后续情况。
+  wrong:
+    a: GuardDuty 会直接向 EventBridge 发布调查发现事件。生成事件不需要 CloudWatch 警报作为前提条件。
+    b: 当选择 SNS 作为目标时，SNS 订阅确认很重要，但它不会控制 GuardDuty 是否向 EventBridge 发布事件。
+    d: Security Hub 跨区域聚合通常不会禁用独立的 GuardDuty EventBridge 事件路径。

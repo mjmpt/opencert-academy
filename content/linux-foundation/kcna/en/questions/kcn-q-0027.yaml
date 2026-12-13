@@ -1,0 +1,44 @@
+id: kcn-q-0027
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A Service object exists, but requests reach no application replicas. The
+  Service has selector `app: billing`; the Pods are Ready and labelled `app: biller`.'
+question: What should the operator correct first?
+options:
+- id: a
+  text: Change the Pods to ClusterIP addresses
+- id: b
+  text: 'Add a matching `app: billing` label to the intended Pods or align the selector'
+- id: c
+  text: Set `externalTrafficPolicy` to Local
+- id: d
+  text: Replace the Service with an ExternalName
+answer:
+- b
+explanation:
+  correct: The Service selector must match the labels on the intended backend Pods.
+  wrong:
+    a: ClusterIP is a Service type, not a way to repair a label mismatch.
+    c: This setting does not make the selector match.
+    d: ExternalName maps a DNS alias and does not select Pods.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Kubernetes networking documentation
+  checked: '2026-12-12'
+  expect:
+  - selector
+  - EndpointSlice
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

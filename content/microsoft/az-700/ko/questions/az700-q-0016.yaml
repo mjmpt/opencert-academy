@@ -1,0 +1,20 @@
+id: az700-q-0016
+exam: az-700
+lang: ko
+scenario: Defender for Cloud가 광범위하게 노출된 관리 엔드포인트에서 민감한 워크로드로 이어지는 모델링된 경로를 식별합니다. 보안 팀은 이 결과의 의미를 설명해야 합니다.
+question: 팀은 이 결과를 어떻게 해석하고 활용해야 합니까?
+options:
+- id: a
+  text: As proof that an attacker used the path, requiring incident declaration without validating telemetry.
+- id: b
+  text: As a live DDoS mitigation report that confirms which public IP is under attack.
+- id: c
+  text: As a modeled risk relationship to validate and remediate by addressing the conditions that create the path.
+- id: d
+  text: As a packet capture showing the exact commands executed against the workload.
+explanation:
+  correct: 공격 경로 분석은 중요 리소스가 노출될 수 있는 관계와 조건을 모델링합니다. 팀은 리소스를 검증하고 경로에 기여하는 조건을 해결해야 합니다. 경로 자체는 침해의 증거가 아닙니다.
+  wrong:
+    a: 모델링된 경로는 잠재적 위험을 나타내며 공격자가 실제로 이를 통과했다는 증거가 아닙니다. 침해를 선언하기 전에 인시던트 원격 분석과 대조해야 합니다.
+    b: DDoS 원격 분석은 완화 활동을 보고합니다. 이는 Defender 공격 경로 분석과 별개입니다.
+    d: 공격 경로 분석은 패킷 캡처가 아니며 실행된 명령을 제공하지 않습니다.

@@ -1,0 +1,44 @@
+id: ghf-q-0003
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a production issue, an auditor asks the service owner to explain which source change introduced
+  the behavior and whether the edit was actually deployed.
+question: Which evidence pairing best separates source history from runtime deployment evidence?
+options:
+- id: a
+  text: Compare repository commits, then consult deployment records for the running release.
+- id: b
+  text: Read the newest commit message and assume it is running in production.
+- id: c
+  text: Check the repository's issue count and treat it as a deployment timeline.
+- id: d
+  text: Inspect a local uncommitted file and treat it as the released version.
+answer:
+- a
+explanation:
+  correct: Repository history helps identify source changes, while deployment records establish what release was
+    sent to production. Neither evidence source alone proves both facts.
+  wrong:
+    b: A commit message describes recorded source history, but does not establish that the commit was deployed.
+    c: Issue counts do not identify the release currently running in production.
+    d: Uncommitted local work is not recorded in repository history and may not have been deployed.
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - any earlier version of the project can be recovered at any time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

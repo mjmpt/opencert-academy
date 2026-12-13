@@ -1,0 +1,45 @@
+id: lfcs-q-0076
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-essential-commands-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database host shows a load average higher than its CPU count, but `top` shows substantial idle CPU.
+  The incident began during a storage-heavy reporting job.
+question: Which next measurement is most useful to check whether device I/O is contributing to the load?
+options:
+- id: a
+  text: '`free -h` once, without recording a baseline'
+- id: b
+  text: '`systemctl enable database.service`'
+- id: c
+  text: '`iostat -xz 2 5`'
+- id: d
+  text: '`ps -ef` sorted by process start time'
+answer:
+- c
+explanation:
+  correct: Repeated extended device statistics can show whether a storage device remains busy during the reported
+    interval, supporting or weakening an I/O-wait hypothesis.
+  wrong:
+    a: A one-time memory summary does not reveal device activity, and low free memory alone is not evidence of storage
+      saturation.
+    b: Enabling controls boot activation and does not measure storage or diagnose the current load.
+    d: A process listing sorted by start time lacks device statistics and does not test the proposed I/O cause.
+sources:
+- url: https://man7.org/linux/man-pages/man1/iostat.1.html
+  title: iostat(1), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - input/output statistics for devices and partitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

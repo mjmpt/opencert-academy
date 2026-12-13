@@ -1,0 +1,20 @@
+id: kcn-q-0015
+exam: kcna
+lang: zh-hans
+scenario: 某服务优先使用 zone-a，但容量紧张时也可以使用其他可用区。
+question: 哪种节点亲和性模式可以表达这种回退行为？
+options:
+- id: a
+  text: 必需节点亲和性
+- id: b
+  text: 针对 zone-a 的 nodeSelector
+- id: c
+  text: 首选节点亲和性
+- id: d
+  text: 必需 Pod 反亲和性
+explanation:
+  correct: 首选节点亲和性会提高匹配节点的优先级，同时允许使用其他符合条件的节点。
+  wrong:
+    a: 必需亲和性会阻止回退到其他可用区。
+    b: nodeSelector 是硬性匹配条件，不是偏好。
+    d: Pod 反亲和性描述 Pod 与其他 Pod 之间的关系。

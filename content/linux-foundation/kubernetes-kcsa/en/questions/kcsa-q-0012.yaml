@@ -1,0 +1,45 @@
+id: kcsa-q-0012
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two business units with separate administrators operate highly sensitive workloads. A threat review identifies
+  risk from shared control-plane configuration and shared cluster operations, beyond ordinary Pod network reachability.
+question: Which architecture change addresses the broader shared-cluster boundary concern most directly?
+options:
+- id: a
+  text: Place the units on separate node pools while retaining one cluster API.
+- id: b
+  text: Add a NetworkPolicy that denies ingress between the units' Pods.
+- id: c
+  text: Evaluate separate clusters with distinct control planes, identities, and operational ownership.
+- id: d
+  text: Add namespace labels and keep both units on the same control plane.
+answer:
+- c
+explanation:
+  correct: Separate clusters reduce shared control-plane and configuration risk. The design still requires distinct
+    identity, network, patching, and monitoring controls.
+  wrong:
+    a: Dedicated node pools change workload placement but retain a shared cluster API and control plane.
+    b: NetworkPolicy restricts selected network flows but does not address shared API or operational risks.
+    d: Namespace labels do not separate the control plane or cluster-wide administration.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/multi-tenancy/
+  title: Multi-tenancy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Multiple clusters
+  - stronger isolation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

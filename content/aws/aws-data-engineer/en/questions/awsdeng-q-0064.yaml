@@ -1,0 +1,44 @@
+id: awsdeng-q-0064
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production Glue job writes objects with a customer managed KMS key. A Lake Formation integrated query
+  service cannot read the registered S3 location. The S3 role can list the prefix, and the objects are present.
+question: Which part of the access path should the team verify next?
+options:
+- id: a
+  text: Whether the analyst has permission to schedule key deletion.
+- id: b
+  text: Whether the Glue table has a row filter for every partition.
+- id: c
+  text: Whether the registered-location role is authorized to use the KMS key.
+- id: d
+  text: Whether the bucket is configured to allow public access.
+answer:
+- c
+explanation:
+  correct: The registered-location role must have access to the location, including the required KMS key access
+    for encrypted data.
+  wrong:
+    a: Key deletion administration is not needed to read the data and should not be given to the analyst.
+    b: A row filter governs returned records and does not resolve KMS authorization.
+    d: Public access is not an appropriate fix for a private governed data lake.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/storage-permissions.html
+  title: Storage access management
+  checked: '2026-12-13'
+  expect:
+  - including AWS KMS keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

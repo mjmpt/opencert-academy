@@ -1,0 +1,44 @@
+id: otca-q-0062
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment API forwards trace context and baggage to a third-party fraud service. A review finds that baggage
+  contains an internal customer identifier that the service does not need.
+question: What is the safest corrective action for the propagation configuration?
+options:
+- id: a
+  text: Keep the baggage and mask the identifier only in the backend dashboard.
+- id: b
+  text: Remove the unnecessary identifier from baggage before the outbound boundary.
+- id: c
+  text: Replace the baggage value with the same identifier hashed in the application.
+- id: d
+  text: Disable trace context propagation for every internal service.
+answer:
+- b
+explanation:
+  correct: Baggage can be forwarded to downstream services. The service does not need this identifier, so it should
+    not cross the boundary.
+  wrong:
+    a: Dashboard masking does not prevent the third-party service from receiving the value.
+    c: Hashing still sends an unnecessary identifier and may allow correlation across requests.
+    d: Disabling all internal propagation is broader than needed and removes useful causal relationships.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/context/
+  title: OpenTelemetry Context specification
+  checked: '2026-12-13'
+  expect:
+  - carries execution-scoped values across API boundaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

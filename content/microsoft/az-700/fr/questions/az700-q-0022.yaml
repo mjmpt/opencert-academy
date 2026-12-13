@@ -1,0 +1,37 @@
+id: az700-q-0022
+exam: az-700
+objective_ids:
+- az700-connectivity-1
+type: single
+lang: fr
+scenario: Une migration de centre de données concerne un petit groupe de machines virtuelles dont les licences d’application
+  sont liées à leurs adresses IP privées existantes. L’équipe réseau peut acheminer le sous-réseau de destination
+  via une connexion S2S, mais le responsable de l’application ne peut pas approuver de changement d’adresse pendant
+  cette migration.
+question: Quelle conception l’équipe doit-elle évaluer pour ce scénario de migration soumis à cette contrainte ?
+options:
+- id: a
+  text: Remplacer la connexion S2S par une passerelle point à site pour le sous-réseau des serveurs
+- id: b
+  text: Évaluer Azure Extended Network pour le sous-réseau, notamment ses limites et prérequis documentés
+- id: c
+  text: Annoncer le même sous-réseau depuis Azure et le site local au moyen de BGP, sans changer la topologie
+- id: d
+  text: Créer une deuxième passerelle de réseau local avec les mêmes préfixes pour conserver les adresses
+explanation:
+  correct: Azure Extended Network est conçu pour les cas où les machines ne peuvent pas changer d’adresse IP pendant
+    la migration. Avant de le choisir, l’équipe doit confirmer les exigences relatives au sous-réseau, à l’appliance,
+    au routage et à la capacité.
+  wrong:
+    a: Le VPN point à site connecte des ordinateurs clients individuels. Il n’étend pas le sous-réseau des serveurs
+      pour les charges de travail migrées.
+    c: Annoncer le même préfixe depuis les deux emplacements crée un routage ambigu et ne préserve pas à lui seul
+      la connectivité des machines.
+    d: Des définitions en double de passerelle de réseau local n’étendent pas un sous-réseau et ne rendent pas sûres
+      les routes qui se chevauchent.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/azure/azure-extended-network
+  title: Étendre vos sous-réseaux locaux à Azure avec Azure Extended Network (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - only be used for machines that can't have their IP address changed

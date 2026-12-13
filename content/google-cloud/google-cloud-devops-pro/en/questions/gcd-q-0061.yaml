@@ -1,0 +1,43 @@
+id: gcd-q-0061
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Run API shows a sharp p99 latency increase after a revision change. The team needs to determine
+  whether requests wait for an instance or spend time executing application code.
+question: Which signals should the team compare first?
+options:
+- id: a
+  text: Pending latency and user execution latency
+- id: b
+  text: Database storage size and project quota
+- id: c
+  text: Dashboard widget count and notification channel count
+- id: d
+  text: Cloud Run service name and project display name
+answer:
+- a
+explanation:
+  correct: These measurements help distinguish waiting before container handling from time spent in user code.
+  wrong:
+    b: These may matter in other investigations but do not separate the two latency stages.
+    c: These describe observability configuration rather than request latency stages.
+    d: Names identify resources but do not indicate where request time accumulates.
+sources:
+- url: https://docs.cloud.google.com/run/docs/troubleshooting
+  title: Troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - pending latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

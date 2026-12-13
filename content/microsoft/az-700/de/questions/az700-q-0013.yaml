@@ -1,0 +1,28 @@
+id: az700-q-0013
+exam: az-700
+lang: de
+scenario: Eine VM kann keine Verbindung zu einem Ziel herstellen. Der Betreiber muss
+  feststellen, ob eine NSG den angegebenen Datenfluss blockiert und welchen nächsten
+  Hop Azure für das Ziel auswählt.
+question: Welche beiden Network-Watcher-Prüfungen beantworten diese Fragen direkt?
+  Wählen Sie zwei aus.
+options:
+- id: a
+  text: Connection Monitor, der die dauerhafte Konnektivität zwischen Endpunkten über
+    einen Zeitraum meldet.
+- id: b
+  text: IP flow verify für die angegebene Schnittstelle und das angegebene Flow-Tupel.
+- id: c
+  text: Paketerfassung, die ohne Datenverkehrsanalyse die von Azure ausgewählte Route
+    ermittelt.
+- id: d
+  text: Next hop für die VM-Schnittstelle und die Zieladresse.
+explanation:
+  correct: IP flow verify wertet die NSG-Entscheidung für den angegebenen Datenfluss
+    aus. Next hop meldet den ausgewählten nächsten Routen-Hop für eine VM-Schnittstelle
+    und ein Ziel.
+  wrong:
+    a: Connection Monitor dient der laufenden Beobachtung der Konnektivität, nicht
+      direkt der Kombination aus NSG-Entscheidung und ausgewähltem nächsten Hop.
+    c: Eine Paketerfassung liefert Daten auf Paketebene, meldet aber nicht direkt
+      die Routenauswahl durch Azure.

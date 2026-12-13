@@ -1,0 +1,45 @@
+id: vault-q-0015
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A user signs in successfully through the Vault UI, then receives permission denied when opening
+  a secret.
+question: Which diagnosis best separates the successful login from the denied read?
+options:
+- id: a
+  text: The auth method should be disabled to allow a direct secret read.
+- id: b
+  text: Authentication succeeded; inspect token policies, identity mapping, and the requested path.
+- id: c
+  text: The UI login must have failed because every denied read means bad credentials.
+- id: d
+  text: The browser should retry the same password until the path opens.
+answer:
+- b
+explanation:
+  correct: A denied post-login request is an authorization issue to investigate independently.
+  wrong:
+    c: Successful login evidence contradicts the claim that credentials were rejected.
+    d: Repeated login does not change policy authorization.
+    a: Disabling auth does not create valid permission and weakens controls.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/auth/token
+  title: Token API (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Creates a new token. Certain options are only available when called by a root token.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

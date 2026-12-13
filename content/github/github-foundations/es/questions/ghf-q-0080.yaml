@@ -1,0 +1,22 @@
+id: ghf-q-0080
+exam: github-foundations
+lang: es
+scenario: Un gerente de producto debe actualizar las descripciones y etiquetas del repositorio y administrar el
+  trabajo rutinario del proyecto, pero no debe cambiar la configuración de seguridad ni eliminar el repositorio.
+question: ¿Qué rol de repositorio es el más adecuado?
+options:
+- id: a
+  text: Lectura
+- id: b
+  text: Mantenimiento
+- id: c
+  text: Escritura
+- id: d
+  text: Administración
+explanation:
+  correct: El rol Mantenimiento está pensado para gerentes de proyecto que administran un repositorio sin acceso
+    a acciones confidenciales o destructivas.
+  wrong:
+    a: Lectura no proporciona capacidades de administración del repositorio.
+    c: Escritura permite enviar cambios, pero no se ajusta tan directamente a las tareas de administración solicitadas.
+    d: Administración incluye controles confidenciales y destructivos que el gerente no debería recibir.

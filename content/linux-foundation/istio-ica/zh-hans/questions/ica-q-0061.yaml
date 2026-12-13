@@ -1,0 +1,20 @@
+id: ica-q-0061
+exam: istio-ica
+lang: zh-hans
+scenario: 审核人员希望在进行任何集群更改之前检查一整套 Istio YAML 清单。文件位于 `./networking`。
+question: 哪个命令可以分析这些文件而不查询实时集群？
+options:
+- id: a
+  text: 运行 `istioctl proxy-status ./networking/`。
+- id: b
+  text: 运行 `istioctl analyze --use-kube=false ./networking/`。
+- id: c
+  text: 运行 `kubectl apply -f ./networking/` 并检查应用响应。
+- id: d
+  text: 运行 `istioctl proxy-config routes ./networking/`。
+explanation:
+  correct: analyze 命令接受本地文件，`--use-kube=false` 会在分析期间禁用集群访问。
+  wrong:
+    a: proxy-status 报告已连接代理的同步状态，而非本地清单的有效性。
+    c: 应用文件会更改集群状态，并不属于更改前的离线分析。
+    d: proxy-config 用于检查特定代理已加载的 Envoy 配置，而非本地清单目录。

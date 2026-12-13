@@ -1,0 +1,44 @@
+id: awsscs-q-0026
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer serves HTTPS traffic through a CloudFront distribution and wants to inspect request paths and
+  query content before requests reach its application. The team needs a managed AWS control attached to that edge
+  resource.
+question: Which control should the security engineer configure for request matching?
+options:
+- id: a
+  text: A CloudFront cache policy that defines object expiration
+- id: b
+  text: An AWS WAF web ACL associated with the CloudFront distribution
+- id: c
+  text: An Amazon S3 bucket policy attached to the application logs bucket
+- id: d
+  text: An AWS Shield response plan with no web ACL association
+answer:
+- b
+explanation:
+  correct: AWS WAF web ACLs inspect HTTP(S) request attributes and can be associated with CloudFront resources.
+  wrong:
+    a: A cache policy controls caching behavior and does not provide WAF rule matching.
+    c: A bucket policy controls S3 access, not viewer request evaluation at CloudFront.
+    d: Shield addresses DDoS protection and does not replace a web ACL for request-condition rules.
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/web-acl.html
+  title: Configuring protection in AWS WAF
+  checked: '2026-12-13'
+  expect:
+  - fine-grained control over all of the HTTP(S) web requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

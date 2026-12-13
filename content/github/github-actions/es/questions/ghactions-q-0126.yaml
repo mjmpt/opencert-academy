@@ -1,0 +1,27 @@
+id: ghactions-q-0126
+exam: github-actions
+lang: es
+scenario: Los desarrolladores envían varios commits a la misma rama de una solicitud de incorporación de cambios
+  en unos minutos. Cada nuevo commit deja obsoleta la ejecución de pruebas anterior, pero las implementaciones en
+  producción no deben cancelarse de esta manera.
+question: ¿Qué optimización reduce mejor el trabajo de validación desperdiciado y respeta el límite indicado?
+options:
+- id: a
+  text: Haga que cada validación nueva espere a que terminen todas las validaciones anteriores.
+- id: b
+  text: Desactive todas las pruebas del flujo de trabajo después del primer commit de la solicitud de incorporación
+    de cambios.
+- id: c
+  text: Guarde todos los informes generados en una caché y elimine los trabajos de prueba.
+- id: d
+  text: Use un grupo de concurrencia para la validación de solicitudes de incorporación de cambios que cancele las
+    ejecuciones sustituidas, y manténgalo fuera del alcance de los flujos de trabajo de implementación.
+explanation:
+  correct: Un grupo de concurrencia de alcance limitado puede cancelar la validación obsoleta de la misma rama y
+    dejar los flujos de trabajo de implementación fuera de esa política de cancelación.
+  wrong:
+    a: Completar en serie las ejecuciones obsoletas consume el tiempo de ejecución que el equipo intenta ahorrar.
+    b: Eliminar la validación suprime la retroalimentación en vez de evitar las ejecuciones redundantes, y dejaría
+      sin comprobar los cambios posteriores.
+    c: Una caché no puede sustituir la ejecución de pruebas ni servir como archivo de informes específico de cada
+      ejecución.

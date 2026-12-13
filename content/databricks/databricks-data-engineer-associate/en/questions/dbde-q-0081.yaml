@@ -1,0 +1,43 @@
+id: dbde-q-0081
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A stage shows nonzero spill, high peak execution memory, and large intermediate shuffle data. Input rows
+  also include several unused wide columns.
+question: What is the most evidence-aligned initial optimization?
+options:
+- id: a
+  text: Increase the job timeout and leave the query unchanged
+- id: b
+  text: Assume adding more workers will remove all spill
+- id: c
+  text: Project only needed columns and remeasure spill and stage metrics
+- id: d
+  text: Change the join type without checking query semantics
+answer:
+- c
+explanation:
+  correct: Reducing unnecessary data lowers intermediate memory and shuffle work while retaining semantics.
+  wrong:
+    a: A timeout changes only a limit, not the resource pressure.
+    b: More workers may not address per-task intermediate data or skew.
+    d: Join changes require semantic evidence and can alter results.
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-page
+  title: Long Spark Stage Page
+  checked: '2026-12-13'
+  expect:
+  - Peak Execution Memory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

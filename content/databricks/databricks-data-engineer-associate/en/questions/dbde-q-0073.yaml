@@ -1,0 +1,45 @@
+id: dbde-q-0073
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A weekday incremental job takes 52 minutes today. Its prior 30-minute comparison
+  run processed half as many files and used a different code revision. The operator
+  needs a defensible performance comparison.
+question: What should the operator do first?
+options:
+- id: a
+  text: Compare against several runs with similar input and configuration
+- id: b
+  text: Declare a regression because elapsed time increased
+- id: c
+  text: Use the fastest historical run as the target
+- id: d
+  text: Add all task durations to estimate wall-clock time
+answer:
+- a
+explanation:
+  correct: A baseline should contain comparable runs and disclose workload conditions.
+  wrong:
+    b: Elapsed time alone does not establish a regression.
+    c: The fastest run may be an outlier and is not a robust baseline.
+    d: Parallel tasks overlap, so their durations do not equal job wall-clock time.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/monitor
+  title: Monitor
+  checked: '2026-12-13'
+  expect:
+  - browse a history of runs for each job, and inspect the details of individual job
+    runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

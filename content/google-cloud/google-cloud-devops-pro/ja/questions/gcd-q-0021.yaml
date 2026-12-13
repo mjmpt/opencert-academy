@@ -1,0 +1,20 @@
+id: gcd-q-0021
+exam: google-cloud-devops-pro
+lang: ja
+scenario: チームは、チェックイン済みの Cloud Build 構成を使って、アプリケーションのブランチへのプッシュごとに単体テストを実行したいと考えています。
+question: リポジトリのイベントをその構成に接続するには、どの Cloud Build コンポーネントを使用すべきですか？
+options:
+- id: a
+  text: ワークステーション構成
+- id: b
+  text: Artifact Registry リポジトリ
+- id: c
+  text: 永続ホームディレクトリ
+- id: d
+  text: ビルドトリガー
+explanation:
+  correct: ビルドトリガーは、リポジトリへのプッシュなど、構成されたイベントを監視してビルドを開始します。
+  wrong:
+    a: ワークステーション構成は開発環境を定義します。
+    b: Artifact Registry はアーティファクトを保存します。ソースイベントは選択しません。
+    c: 永続ホームストレージは選択したワークステーションデータを保持するもので、リポジトリイベントの処理とは関係ありません。

@@ -1,0 +1,20 @@
+id: awsdop-q-0077
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某团队希望 AWS Config 检测违反已批准加密规则的存储资源，然后自动纠正符合条件的资源。部分资源可能有记录在案的例外情况。
+question: 团队应如何构建响应流程？
+options:
+- id: a
+  text: 使用 Config 规则进行评估，然后通过限定范围的修复措施进行处理，并检查例外情况，同时设置可观测的失败路径。
+- id: b
+  text: 将 Config 合规结果本身视为修复已完成的证明。
+- id: c
+  text: 对 CPU 设置 CloudWatch 告警，并替换所有进入告警状态的资源。
+- id: d
+  text: 设置 EventBridge 规则，立即删除所有不合规资源。
+explanation:
+  correct: Config 负责评估合规性；修复是单独的操作，应检查范围、例外情况、权限和结果。
+  wrong:
+    b: 检测状态无法证明纠正操作已运行或已成功。
+    c: CPU 与加密配置条件无关。
+    d: 删除的范围过大，无法安全处理存在例外情况的调查结果。

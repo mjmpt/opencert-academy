@@ -1,0 +1,20 @@
+id: ghf-q-0054
+exam: github-foundations
+lang: ko
+scenario: 개발자가 범위가 정해진 여러 파일 작업을 검토한 뒤 IDE에서 Copilot이 파일을 편집하고 관련 명령을 실행하기를 원합니다.
+question: 도구를 사용해 이 작업을 수행하도록 만들어진 Copilot 기능은 무엇인가요?
+options:
+- id: a
+  text: 인라인 완성만 사용
+- id: b
+  text: Agent 모드
+- id: c
+  text: Plan 모드만 사용
+- id: d
+  text: 채팅 모델 변경
+explanation:
+  correct: Agent 모드는 도구를 사용하고 파일을 편집하며 명령을 실행해 작업을 자율적으로 처리할 수 있습니다.
+  wrong:
+    a: 인라인 완성은 코드 제안을 제공하지만 여러 단계로 이루어진 작업을 실행하지는 않습니다.
+    c: Plan 모드는 구현 계획을 작성할 뿐 실제로 작업을 수행하지는 않습니다.
+    d: 모델을 변경하는 것만으로는 작업이 실행되지 않습니다.

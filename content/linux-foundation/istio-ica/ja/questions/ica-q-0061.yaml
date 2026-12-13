@@ -1,0 +1,20 @@
+id: ica-q-0061
+exam: istio-ica
+lang: ja
+scenario: レビュー担当者は、クラスターに変更を加える前に、Istio の YAML マニフェスト一式をすべて確認したいと考えています。ファイルは `./networking` にあります。
+question: 稼働中のクラスターを参照せずに、これらのファイルを解析するコマンドはどれですか？
+options:
+- id: a
+  text: '`istioctl proxy-status ./networking/` を実行します。'
+- id: b
+  text: '`istioctl analyze --use-kube=false ./networking/` を実行します。'
+- id: c
+  text: '`kubectl apply -f ./networking/` を実行し、適用時の応答を確認します。'
+- id: d
+  text: '`istioctl proxy-config routes ./networking/` を実行します。'
+explanation:
+  correct: analyze コマンドはローカルファイルを受け付け、`--use-kube=false` を指定すると、その解析でのクラスターへのアクセスが無効になります。
+  wrong:
+    a: proxy-status が報告するのは、接続されたプロキシの同期状態であり、ローカルマニフェストの妥当性ではありません。
+    c: ファイルを適用するとクラスターの状態が変わるため、変更前のオフライン解析にはなりません。
+    d: proxy-config が調べるのは、特定のプロキシに読み込まれた Envoy 設定であり、ローカルのマニフェストディレクトリではありません。

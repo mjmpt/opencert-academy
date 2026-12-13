@@ -1,0 +1,27 @@
+id: itil-q-0041
+exam: itil5f
+lang: es
+scenario: Un patrocinador pregunta qué componente decide si un caso de uso de IA arriesgado
+  puede seguir adelante en un servicio regulado.
+question: ¿Qué respuesta se ajusta al sistema de valor?
+options:
+- id: a
+  text: Las prácticas de gestión establecen la tolerancia al riesgo de la organización
+- id: b
+  text: Los principios guía deciden por sí solos; la gobernanza es solo un comentario
+- id: c
+  text: La cadena de valor decide la política por mayoría de votos
+- id: d
+  text: La gobernanza establece políticas, umbrales y vías de escalado para estas
+    decisiones, con orientación de los principios y pruebas procedentes de las prácticas
+    y la mejora
+explanation:
+  correct: La gobernanza dirige y controla mediante políticas y umbrales. Los principios
+    orientan el criterio, las prácticas aportan pruebas y la mejora permite aprender
+    de los resultados.
+  wrong:
+    a: La tolerancia al riesgo es una decisión de gobernanza. Las prácticas operan
+      dentro de esos límites.
+    b: Los principios orientan, pero no autorizan. La autorización y los umbrales
+      corresponden a la gobernanza.
+    c: Las actividades de la cadena prestan y respaldan servicios. No establecen políticas.

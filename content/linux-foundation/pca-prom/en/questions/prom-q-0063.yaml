@@ -1,0 +1,46 @@
+id: prom-q-0063
+exam: pca-prom
+objective_ids:
+- pca-prom-instrumentation-exporters
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After an exporter upgrade, Prometheus still scrapes the endpoint successfully, but a database latency
+  dashboard has gaps and one alert no longer returns series. The exporter release notes mention renamed labels and
+  new optional collectors.
+question: What is the safest next action before upgrading the remaining targets?
+options:
+- id: a
+  text: Increase the Prometheus retention period to restore the missing series.
+- id: b
+  text: Remove the dashboard and alert because successful scrapes confirm the metrics contract.
+- id: c
+  text: Enable every new collector so the renamed metrics are emitted automatically.
+- id: d
+  text: Compare the old and new exposition, then test affected queries and rules on one target.
+answer:
+- d
+explanation:
+  correct: A scrape can succeed while the metric schema changes. Comparing exposition and validating consumers on
+    a limited rollout identifies contract changes before broad deployment.
+  wrong:
+    a: Retention does not repair renamed labels or missing metrics in new scrapes.
+    b: Scrape success confirms endpoint reachability, not that dashboards and rules still match the metric contract.
+    c: Additional collectors may not restore the expected metric and can add cost or high-cardinality series.
+sources:
+- url: https://prometheus.io/docs/instrumenting/exporters/
+  title: Exporters and integrations (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - others are externally contributed and maintained
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

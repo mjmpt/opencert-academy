@@ -1,0 +1,43 @@
+id: ghadmin-q-0056
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder searches the enterprise audit log for a repository push but finds no matching result.
+question: Which interpretation is correct?
+options:
+- id: a
+  text: Widen the audit search to all event types
+- id: b
+  text: Use the separate Git events export for Git activity
+- id: c
+  text: Stream the audit log before any Git event can be retrieved
+- id: d
+  text: The push did not occur because every repository event is searchable
+answer:
+- b
+explanation:
+  correct: Git events are not included in enterprise audit log search results; use the separate Git event export
+    when available.
+  wrong:
+    a: Widening the same search does not include excluded Git events.
+    c: Streaming is not the prerequisite described for exporting Git events.
+    d: The audit search does not include Git events, so absence there does not establish that no push occurred.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise/exporting-audit-log-activity-for-your-enterprise
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - Unlike audit log data, you cannot query for specific Git events to filter and export in the audit log user interface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,21 @@
+id: ghf-q-0097
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro quer que atividades públicas de um mantenedor específico apareçam em seu painel pessoal.
+question: Qual ação atende a esse objetivo?
+options:
+- id: a
+  text: Faça um fork do repositório do mantenedor.
+- id: b
+  text: Inscreva toda a empresa no perfil do usuário.
+- id: c
+  text: Marque com uma estrela o repositório da organização do mantenedor.
+- id: d
+  text: Siga a conta de usuário do mantenedor.
+explanation:
+  correct: Seguir um usuário faz com que as atividades públicas dele apareçam no seu painel pessoal.
+  wrong:
+    a: Fazer um fork cria uma cópia do repositório; isso não adiciona as atividades do mantenedor ao seu painel.
+    b: Não é possível inscrever perfis do GitHub em nome de toda uma empresa dessa maneira.
+    c: Marcar um repositório com uma estrela salva esse repositório, mas não permite acompanhar as atividades do
+      mantenedor.

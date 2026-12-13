@@ -1,0 +1,20 @@
+id: psmi-q-0023
+exam: psm-i
+lang: ja
+scenario: Product Owner が Sprint Backlog のアイテムに積極的に取り組んでいます。
+question: その人は Daily Scrum にどのように参加しますか？
+options:
+- id: a
+  text: Developer を観察するステークホルダーとして
+- id: b
+  text: すべての Product Owner がイベントを主導するため、ファシリテーターとして
+- id: c
+  text: そのアイテムに積極的に取り組む Developer として
+- id: d
+  text: Product Owner は参加できないため、まったく参加しない
+explanation:
+  correct: Sprint Backlog のアイテムに積極的に取り組んでいる人は誰でも Developer であり、Developer として Daily Scrum に参加します。
+  wrong:
+    a: Sprint Backlog の作業に積極的に取り組んでいる間、ステークホルダーとして観察するというのは、その人の役割を反映していません。
+    b: Product Owner が自動的に Daily Scrum のファシリテーターになるわけではありません。これは Developers のイベントです。
+    d: Product Owner が一律に参加を除外されるわけではありません。Sprint Backlog のアイテムに積極的に取り組んでいる場合は、Developer として参加します。

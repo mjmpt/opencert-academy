@@ -1,0 +1,44 @@
+id: lpidev-q-0087
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public-facing API accepts trace headers from arbitrary clients. Internal services use baggage to carry
+  request metadata, and outbound calls may reach partner systems.
+question: Which policy best limits tracing-related security exposure?
+options:
+- id: a
+  text: Trust every incoming trace header and copy all baggage to every partner
+- id: b
+  text: Replace trace IDs with customer email addresses for easier searching
+- id: c
+  text: Validate or ignore untrusted context and restrict sensitive outgoing baggage
+- id: d
+  text: Disable span status so attackers cannot infer application outcomes
+answer:
+- c
+explanation:
+  correct: OpenTelemetry guidance recommends caution with external context and warns that propagated baggage can
+    expose sensitive information.
+  wrong:
+    a: External headers may be forged, and unrestricted baggage can disclose internal data to an untrusted destination.
+    b: Personal data should not be used as a trace identifier or copied into telemetry for convenience.
+    d: Span status is diagnostic data. Disabling it does not address untrusted context or baggage exposure.
+sources:
+- url: https://opentelemetry.io/docs/concepts/context-propagation/
+  title: Context propagation (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Be cautious when accepting context from external sources.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

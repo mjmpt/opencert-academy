@@ -1,0 +1,46 @@
+id: ghactions-q-0024
+exam: github-actions
+objective_ids:
+- gha-author-8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A workflow processes external pull requests and also has a deployment token for a protected release. The
+  security team wants test coverage without exposing that token to contributor-controlled input.
+question: Which design best separates the untrusted test path from privileged deployment?
+options:
+- id: a
+  text: Give the test job the token but rely on log masking to protect it
+- id: b
+  text: Run pull request code with pull_request_target and grant write permissions to simplify deployment
+- id: c
+  text: Store the token in a job output so only later steps can access it
+- id: d
+  text: Run pull request validation with least privilege and no deployment secret, then gate a separate privileged
+    deployment on protected conditions
+answer:
+- d
+explanation:
+  correct: Untrusted validation should not receive deployment credentials. A distinct privileged job can use protected
+    conditions and narrowly scoped access after checks pass.
+  wrong:
+    a: Masking affects log display and does not prevent malicious workflow code from using or transmitting the token.
+    b: pull_request_target runs in a privileged base context and requires careful isolation from untrusted code;
+      broad write permission increases impact.
+    c: Job outputs are not a secret store and can propagate sensitive values beyond the intended step.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - untrusted input
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

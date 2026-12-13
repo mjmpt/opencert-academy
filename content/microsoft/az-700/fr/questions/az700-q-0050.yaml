@@ -1,0 +1,23 @@
+id: az700-q-0050
+exam: az-700
+lang: fr
+scenario: Une équipe active un point de terminaison de service Storage sur un sous-réseau. Les requêtes vers un
+  compte approuvé échouent toujours, car le pare-feu du compte ne répertorie pas le sous-réseau.
+question: Que doit modifier l’administrateur ?
+options:
+- id: a
+  text: Ajouter le réseau virtuel ou le sous-réseau aux règles d’accès réseau du compte Storage.
+- id: b
+  text: Créer une règle sortante NSG qui autorise l’adresse IP publique de Storage.
+- id: c
+  text: Convertir le point de terminaison de service en groupe de sécurité d’application.
+- id: d
+  text: Accorder le rôle Storage Blob Data Contributor à la charge de travail et laisser le pare-feu inchangé.
+explanation:
+  correct: Le pare-feu Storage de destination doit autoriser le sous-réseau pour l’accès prévu via le point de terminaison
+    de service. Les autorisations d’identité ne suppriment pas cette restriction réseau.
+  wrong:
+    b: Une règle NSG seule n’ajoute pas le sous-réseau à la configuration d’accès réseau du compte Storage.
+    c: Un groupe de sécurité d’application regroupe des interfaces de machines virtuelles pour les règles NSG et
+      n’a aucun lien avec la configuration du point de terminaison de service.
+    d: L’autorisation du plan de données ne remplace pas le pare-feu réseau du compte.

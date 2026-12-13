@@ -1,0 +1,26 @@
+id: az700-q-0047
+exam: az-700
+lang: pt-br
+scenario: Uma empresa tem pontos de extremidade privados para duas contas de armazenamento do mesmo tipo
+  de serviço. O administrador quer usar DNS privado para ambas sem perder nenhum registro de ponto de
+  extremidade. Selecione duas ações.
+question: Quais duas ações o administrador deve realizar?
+options:
+- id: a
+  text: Vincular a zona DNS privada apropriada às redes virtuais que precisam de resolução de nomes
+- id: b
+  text: Associar a mesma zona DNS privada de serviço único aos grupos de zonas dos dois pontos de extremidade
+    sem verificar o comportamento dos registros
+- id: c
+  text: Usar a zona DNS privada específica do serviço documentada e manter os registros dos pontos de
+    extremidade associados corretamente
+- id: d
+  text: Substituir os nomes de host do aplicativo pelos endereços IP das NICs dos pontos de extremidade
+explanation:
+  correct: O DNS de ponto de extremidade privado depende de zonas privadas vinculadas e do tratamento
+    cuidadoso de vários pontos de extremidade para serviços semelhantes.
+  wrong:
+    b: A Microsoft alerta que associar uma zona a vários pontos de extremidade de serviços semelhantes
+      pode remover o registro A inicial.
+    d: Endereços IP codificados ignoram o DNS e podem interromper a validação do nome de host TLS e o
+      comportamento do serviço.

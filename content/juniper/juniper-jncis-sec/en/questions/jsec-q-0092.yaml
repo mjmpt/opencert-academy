@@ -1,0 +1,46 @@
+id: jsec-q-0092
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator has deployed the Junos Space virtual appliance but has not configured the appliance as
+  a node. The change plan schedules the Security Director application installation next.
+question: What should the administrator do before installing Security Director?
+options:
+- id: a
+  text: Add every managed SRX to an SSL proxy allowlist.
+- id: b
+  text: Install a separate Security Director Cloud virtual appliance on the same host.
+- id: c
+  text: Configure the Junos Space appliance as a Junos Space node and verify a supported platform version.
+- id: d
+  text: Publish firewall policies from the SRX before the management platform is ready.
+answer:
+- c
+explanation:
+  correct: The installation overview says the Junos Space appliance must be configured as a node before Security
+    Director installation, and the install workflow requires a supported platform version.
+  wrong:
+    a: An SSL proxy allowlist affects traffic inspection and is unrelated to preparing the management platform.
+    b: Security Director Cloud is a cloud-based portal, not a local prerequisite appliance for Junos Space Security
+      Director.
+    d: Policy publication is a management operation that follows platform and application installation, not a setup
+      prerequisite.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/nm-apps26.1/junos-space-sd-installing-upgrading/topics/concept/junos-space-sd-overview-installing.html
+  title: Security Director Installation Overview
+  checked: '2026-12-13'
+  expect:
+  - Before you install Security Director, you must configure the Junos Space Appliance as a Junos Space node.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

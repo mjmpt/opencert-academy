@@ -1,0 +1,45 @@
+id: cba-q-0008
+exam: cba
+objective_ids:
+- cba-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two reviewed branches change the same dependency lockfile. A maintainer resolves the conflict and merges
+  the resulting files, but no checks have run since the resolution.
+question: What should the maintainer do before treating the merged change as validated?
+options:
+- id: a
+  text: Rely on each branch's earlier green status because both changes were reviewed.
+- id: b
+  text: Restore the old lockfile and deploy without rerunning checks.
+- id: c
+  text: Run the relevant checks against the final merged revision and inspect any failures.
+- id: d
+  text: Ask each author to approve the conflict markers and then release.
+answer:
+- c
+explanation:
+  correct: The earlier checks covered different trees. The resolved files form a new revision, so validation must
+    cover that exact result.
+  wrong:
+    a: Green checks on the individual branches do not validate the combination created by conflict resolution.
+    b: Reverting the lockfile without understanding the combined dependency changes can invalidate the app and bypass
+      normal review.
+    d: Conflict markers must be resolved, and author approval alone is not a build or test result.
+sources:
+- url: https://backstage.io/docs/getting-started/keeping-backstage-updated/
+  title: Keeping Backstage Updated (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The app and backend packages, as well as any custom plugins you've added, are separate packages
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

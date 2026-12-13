@@ -1,0 +1,48 @@
+id: cks-q-0010
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team has an EKS node role that is broader than any application needs. One application needs
+  read access to a single bucket, while node agents still require instance metadata.
+question: Which change best limits ordinary Pod access to the node role while giving the application its required
+  cloud access?
+options:
+- id: a
+  text: Keep the current node role and add a namespace RoleBinding granting the application service account read
+    access.
+- id: b
+  text: Require IMDSv2, set the response hop limit to one, and assign the application a scoped workload identity.
+- id: c
+  text: Disable the metadata endpoint on every worker and store a shared cloud key in the application image.
+- id: d
+  text: Require IMDSv2 but increase the response hop limit so all application Pods can obtain tokens reliably.
+answer:
+- b
+explanation:
+  correct: AWS EKS guidance describes requiring IMDSv2 and a hop limit of one to block ordinary Pod access. A separate
+    workload identity supplies only the bucket permission needed.
+  wrong:
+    a: Kubernetes RBAC controls Kubernetes API permissions, not the EC2 node role or cloud bucket authorization.
+    c: Disabling metadata may break node components, and embedding a shared key creates a separate credential exposure.
+    d: A larger hop limit can make the node metadata response reachable to more Pods. IMDSv2 alone does not isolate
+      Pod identities.
+sources:
+- url: https://docs.aws.amazon.com/eks/latest/best-practices/identity-and-access-management.html
+  title: Identity and Access Management for Amazon EKS
+  checked: '2026-12-13'
+  expect:
+  - Blocking access to instance metadata
+  - http-put-response-hop-limit 1
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

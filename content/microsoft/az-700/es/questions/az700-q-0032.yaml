@@ -1,0 +1,22 @@
+id: az700-q-0032
+exam: az-700
+lang: es
+scenario: Un ingeniero de seguridad necesita inspeccionar únicamente el tráfico seleccionado de Virtual WAN mediante
+  una NVA de firewall integrada.
+question: ¿Qué enfoque limita mejor los cambios de ruta no deseados?
+options:
+- id: a
+  text: Propagar todas las rutas a una única tabla predeterminada e inspeccionar todos los flujos
+- id: b
+  text: Definir una directiva de rutas para los prefijos seleccionados y validar las rutas de ida y vuelta
+- id: c
+  text: Quitar las conexiones de VNet para impedir que las sucursales lleguen a las redes spoke
+- id: d
+  text: Implementar cualquier máquina virtual de Marketplace en el hub y convertirla en el siguiente salto
+explanation:
+  correct: Una directiva de rutas selectiva dirige el tráfico previsto a través de la inspección. Deben comprobarse
+    ambas direcciones para que la inspección con estado vea flujos simétricos.
+  wrong:
+    a: Propagar todas las rutas de forma amplia puede modificar tráfico no relacionado y no es una selección específica.
+    c: Quitar conexiones no implementa una inspección selectiva e interrumpe la conectividad necesaria.
+    d: Solo se pueden implementar en el hub como NVA integradas las integraciones aprobadas.

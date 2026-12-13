@@ -1,0 +1,20 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+lang: ja
+scenario: セキュリティレビューで、古いテストインスタンスがインターネットゲートウェイから到達可能な可能性があると判明しました。所有者はパブリック経路を削除したと考えていますが、どのルートまたは制御が依然としてアクセスを許可しているのか特定できません。
+question: 定義したアクセス範囲に基づいてネットワーク経路を分析するよう設計されたサービスはどれですか？
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+explanation:
+  correct: Network Access Analyzer は、指定したアクセス範囲に基づいてネットワーク経路を評価するため、境界が意図しない経路を許可しているかどうかの調査に適しています。
+  wrong:
+    a: Flow Logs は、観測されたトラフィックのメタデータを提供します。調査の証拠として役立ちますが、指定された経路分析は行いません。
+    b: Site-to-Site VPN はネットワークを接続するサービスです。インスタンスに意図しないインターネット経路があるかどうかは分析しません。
+    c: Verified Access は、対応するユーザー利用シナリオでアプリケーションへのアクセスを制御するサービスであり、ここで求められている経路分析ツールではありません。

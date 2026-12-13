@@ -1,0 +1,43 @@
+id: lpiweb-q-0052
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator has a file named report.js in a project directory and needs to execute it using the installed
+  Node.js runtime.
+question: Which command runs that file from the project directory?
+options:
+- id: a
+  text: npm install report.js
+- id: b
+  text: node report.js
+- id: c
+  text: npm init report.js
+- id: d
+  text: node install report.js
+answer:
+- b
+explanation:
+  correct: The node executable runs a JavaScript file when its path is supplied as an argument.
+  wrong:
+    a: npm install installs packages and does not execute a JavaScript file as the application entry point.
+    c: npm init initializes package metadata or invokes a named initializer.
+    d: install is not the command needed to launch this JavaScript file with Node.js.
+sources:
+- url: https://nodejs.org/learn/getting-started/introduction-to-nodejs
+  title: Introduction to Node.js (Node.js Learn)
+  checked: '2026-12-13'
+  expect:
+  - Node.js is an open-source and cross-platform JavaScript runtime environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

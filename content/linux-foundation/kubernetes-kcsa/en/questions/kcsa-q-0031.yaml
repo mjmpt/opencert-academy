@@ -1,0 +1,46 @@
+id: kcsa-q-0031
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A node's kubelet is configured to contact containerd through the Container
+  Runtime Interface when it needs to launch a Pod.
+question: Which responsibility belongs to the CRI in this arrangement?
+options:
+- id: a
+  text: It defines the API server's authentication policy for the Pod.
+- id: b
+  text: It schedules the Pod onto a node based on resource requests.
+- id: c
+  text: It replaces the node kernel with a separate kernel for each container.
+- id: d
+  text: It provides the interface through which kubelet communicates with the runtime.
+answer:
+- d
+explanation:
+  correct: CRI is the plugin interface used for communication between kubelet and
+    a container runtime.
+  wrong:
+    a: Authentication policy is handled through Kubernetes API access controls, not
+      the node runtime interface.
+    b: The scheduler selects a node; kubelet and the runtime then carry out node work.
+    c: Containers normally share the node kernel. CRI does not create a separate kernel
+      per container.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/cri/
+  title: Container Runtime Interface (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The CRI is a plugin interface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

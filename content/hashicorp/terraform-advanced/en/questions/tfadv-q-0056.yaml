@@ -1,0 +1,46 @@
+id: tfadv-q-0056
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production refactor adds a module call and moves two existing resource blocks. The plan shows a new
+  database instance and destruction of the old one, although the team intends no infrastructure change.
+question: What is the safest next action?
+options:
+- id: a
+  text: Apply because Terraform will reconcile matching database names automatically
+- id: b
+  text: Stop and verify the old and new addresses and their state move mappings
+- id: c
+  text: Remove the old address from state and rerun apply
+- id: d
+  text: Add `depends_on` to the database module and accept the replacement
+answer:
+- b
+explanation:
+  correct: An unexplained create and destroy indicates Terraform may not associate the old state object with the
+    new address. Verify the address mapping before applying.
+  wrong:
+    a: Terraform tracks configured addresses and state associations. It does not infer a safe move from matching
+      remote names.
+    c: Removing the old address abandons tracking and can leave the live database unmanaged while Terraform creates
+      another.
+    d: '`depends_on` changes operation ordering, not resource identity or state address migration.'
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - Transfer resource state into modules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

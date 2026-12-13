@@ -1,0 +1,50 @@
+id: vault-q-0117
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-8e
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company selects HCP Vault Dedicated because the provider operates the hosted cluster. The application team then removes its policy review, audit review, and restore exercise from the project plan.
+question: What is the best architecture review response?
+options:
+- id: a
+  text: Accept the plan because managed hosting transfers all security and recovery responsibilities to HashiCorp.
+- id: b
+  text: Keep policy and audit reviews, but remove application network testing because the service is hosted.
+- id: c
+  text: Keep customer-owned identity, policy, network, audit, and application duties, and verify the service’s documented recovery features and tier.
+- id: d
+  text: Replace Vault policies with cloud IAM because hosted Vault no longer evaluates Vault tokens.
+answer:
+- c
+explanation:
+  correct: Managed hosting shifts some infrastructure operations but does not remove customer responsibility for Vault access design, application integration, or verifying the service recovery capabilities.
+  wrong:
+    a: The hosted service has provider-operated components, but customers still configure access and application behavior and must understand recovery responsibilities.
+    b: Hosted applications still need network reachability, and policies do not replace network testing.
+    d: Vault still uses its own tokens and policies. Cloud IAM may govern service access but does not replace Vault authorization.
+sources:
+- url: https://developer.hashicorp.com/vault/cloud
+  title: HCP Vault Dedicated overview | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - hosted version of Vault Enterprise operated by HashiCorp
+  - same CLI, API, and UI to communicate with HCP Vault Dedicated
+- url: https://developer.hashicorp.com/vault/cloud/get-started/deployment-considerations/tiers-and-features
+  title: HCP Vault Dedicated tiers and features | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - HCP Vault Dedicated tiers and features
+  - backup and restore capabilities and version management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

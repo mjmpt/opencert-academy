@@ -1,0 +1,44 @@
+id: prom-q-0023
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-config-scraping
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A scrape job uses a 20-second interval and a 25-second timeout. The endpoint occasionally takes 22 seconds
+  to respond.
+question: What configuration change resolves the interval-timeout conflict while preserving the chosen cadence?
+options:
+- id: a
+  text: Reduce the scrape timeout so it does not exceed the 20-second interval.
+- id: b
+  text: Set the timeout to 30 seconds and keep the interval.
+- id: c
+  text: Add an Alertmanager route for slow responses.
+- id: d
+  text: Change the job name to match the endpoint hostname.
+answer:
+- a
+explanation:
+  correct: The scrape timeout must not be greater than the interval; reduce it or deliberately choose a longer interval.
+  wrong:
+    b: A timeout longer than the interval violates the documented configuration constraint.
+    c: Alert routing does not change scrape timeout behavior.
+    d: Job naming does not resolve the timing conflict.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/configuration/
+  title: Prometheus configuration
+  checked: '2026-12-13'
+  expect:
+  - How frequently to scrape targets from this job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

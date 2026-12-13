@@ -1,0 +1,44 @@
+id: awsdeng-q-0001
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer needs the same live purchase events for an alerting consumer and a separate archival consumer.
+  Each team must process records independently.
+question: Which ingestion service best fits this shared event-stream requirement?
+options:
+- id: a
+  text: Amazon Kinesis Data Streams, with separate consumer applications reading the stream.
+- id: b
+  text: Amazon Data Firehose, with one destination configured for both teams.
+- id: c
+  text: AWS Glue Data Catalog, with a crawler scheduled every minute.
+- id: d
+  text: Amazon S3, with each consumer polling one shared object.
+answer:
+- a
+explanation:
+  correct: Kinesis Data Streams supports multiple applications consuming records independently from the same stream.
+  wrong:
+    b: A Firehose delivery stream is configured for a destination and is managed delivery, not a general shared
+      stream for independent consumers.
+    c: The Data Catalog stores metadata; a crawler does not provide a live record stream.
+    d: Shared object polling does not provide the independent continuous stream consumption described.
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/introduction.html
+  title: What is Amazon Kinesis Data Streams? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - collect and process large streams of data records in real time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

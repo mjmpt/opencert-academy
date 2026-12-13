@@ -1,0 +1,43 @@
+id: ghadmin-q-0034
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants contributors to propose changes without modifying the default branch during development.
+question: Which workflow element directly supports this?
+options:
+- id: a
+  text: Ask reviewers to send feedback in private chat after deployment.
+- id: b
+  text: Require contributors to edit the default branch from the web editor.
+- id: c
+  text: Store unreviewed changes in a release tag.
+- id: d
+  text: Create an isolated branch for work, then propose it through a pull request.
+answer:
+- d
+explanation:
+  correct: An isolated branch lets contributors develop changes without modifying the default branch, and a pull
+    request enables review before merging.
+  wrong:
+    a: Private chat after deployment provides neither a pre-merge proposal nor a reviewable change workflow.
+    b: Editing the default branch directly bypasses the isolation the team wants.
+    c: A release tag marks a point in history; it is not a suitable workspace for proposed changes.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - GitHub flow is a lightweight, branch-based workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

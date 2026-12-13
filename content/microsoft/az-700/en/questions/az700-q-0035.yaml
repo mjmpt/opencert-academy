@@ -1,0 +1,30 @@
+id: az700-q-0035
+exam: az-700
+exam_version: "Skills measured as of July 27, 2026"
+objective_ids: [az700-delivery-1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A public application must pass inbound and outbound traffic through a stateful third-party firewall scale set. The firewall team reports that both directions of each flow must reach the same appliance instance."
+question: "Which two statements describe the appropriate Gateway Load Balancer design? Select two."
+options:
+  - { id: a, text: "Chain a supported consumer frontend to the Gateway Load Balancer." }
+  - { id: b, text: "Use DNS priority routing to carry application packets through the appliance." }
+  - { id: c, text: "Use the Gateway Load Balancer appliance path and validate flow symmetry." }
+  - { id: d, text: "Set the Gateway Load Balancer frontend as a UDR next hop." }
+answer: [a, c]
+explanation:
+  correct: "Gateway Load Balancer uses chaining to insert NVAs and maintains flow stickiness for symmetric appliance handling."
+  wrong:
+    b: "Traffic Manager selects endpoints through DNS answers and is not an inline packet path."
+    d: "Gateway Load Balancer frontend IPs cannot be configured directly as UDR next hops; supported consumers use chaining."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview
+    title: "Gateway Load Balancer (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["provides the bump-in-the-wire technology you need to", "maintains flow stickiness to a specific instance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

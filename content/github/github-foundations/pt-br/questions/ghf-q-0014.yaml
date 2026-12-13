@@ -1,0 +1,20 @@
+id: ghf-q-0014
+exam: github-foundations
+lang: pt-br
+scenario: Um revisor solicitou mais uma alteração de teste em um pull request aberto.
+question: Qual ação mantém a revisão na conversa de revisão existente?
+options:
+- id: a
+  text: Fazer commit do ajuste no mesmo branch e enviá-lo por push
+- id: b
+  text: Abrir um segundo pull request sem relação com o primeiro
+- id: c
+  text: Editar diretamente o branch padrão
+- id: d
+  text: Fechar o pull request e excluir o branch
+explanation:
+  correct: Enviar commits adicionais por push para o branch do pull request atualiza a proposta existente.
+  wrong:
+    b: Um segundo pull request fragmenta a discussão sobre uma única alteração.
+    c: Editar diretamente o branch padrão ignora o fluxo de revisão.
+    d: O branch ainda está ativo e é necessário para a revisão solicitada.

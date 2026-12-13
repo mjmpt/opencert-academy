@@ -1,0 +1,51 @@
+id: tf-q-0008
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cloud provider creates an object successfully, then a second provider call fails during the same apply.
+question: What is the safest next action?
+options:
+- id: a
+  text: Inspect the error and state, then generate a fresh plan to reconcile remaining work.
+- id: b
+  text: Delete all state so the next apply starts with no assumptions.
+- id: c
+  text: Repeat apply immediately without reviewing what already succeeded.
+- id: d
+  text: Assume Terraform rolled back the first provider operation completely.
+answer:
+- a
+explanation:
+  correct: An apply spanning APIs can partially succeed. Inspect state and plan again. Terraform does not guarantee
+    cross-provider rollback, and deleting state or blind retries can worsen the situation.
+  wrong:
+    b: Deleting state discards Terraform’s object bindings. It may make Terraform propose duplicate objects rather
+      than reconcile the partial apply.
+    c: A retry can repeat completed work or hit the same error. Inspect state and remote results before creating
+      a new plan.
+    d: Terraform does not provide a cross-provider rollback transaction. The first call may have succeeded even
+      though the later operation failed.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

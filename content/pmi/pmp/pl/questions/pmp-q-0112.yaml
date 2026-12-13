@@ -1,0 +1,16 @@
+id: pmp-q-0112
+exam: pmp
+lang: pl
+scenario: "Negocjacje umowy w całości powierzono zespołowi prawnemu dostawcy, który przygotowuje jej warunki. Zamawiający podpisuje limit odpowiedzialności niższy niż ekspozycja projektu na ryzyko."
+question: "Który czynnik wspierający zawiódł?"
+options:
+  - { id: a, text: "Uczestniczyć w negocjacjach umowy i określić strategię negocjacyjną, która chroni cele" }
+  - { id: b, text: "Realizować przygotowany plan zarządzania zamówieniami" }
+  - { id: c, text: "Zarządzać dostawcami po podpisaniu umowy" }
+  - { id: d, text: "Zaplanować strategię zamówień później" }
+explanation:
+  correct: "Udział w negocjacjach i strategia negocjacyjna to wyraźnie wskazane czynniki wspierające. Pozostawienie przygotowania umowy drugiej stronie oznacza rezygnację z wpływu na podział ryzyka."
+  wrong:
+    b: "Sprawna realizacja niekorzystnej umowy nadal prowadzi do strat."
+    c: "Zarządzanie dostawcą nie pozwala łatwo zmienić podpisanego limitu odpowiedzialności."
+    d: "Planowanie strategii po podpisaniu umowy jest spóźnione."

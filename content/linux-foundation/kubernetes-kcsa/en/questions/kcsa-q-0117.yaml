@@ -1,0 +1,44 @@
+id: kcsa-q-0117
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team is testing a policy binding and wants failed validations reported to clients while engineers inventory
+  violations, without rejecting requests yet.
+question: Which binding actions match this rollout goal?
+options:
+- id: a
+  text: Allow and Deny
+- id: b
+  text: Warn and Audit
+- id: c
+  text: Deny only
+- id: d
+  text: Ignore and Fail
+answer:
+- b
+explanation:
+  correct: Warn reports validation failures to the client and Audit includes them in the API audit event without
+    using Deny to reject them.
+  wrong:
+    a: Allow is not a supported validation action, and Deny would reject requests.
+    c: Deny rejects failing requests, which the staged rollout explicitly does not want.
+    d: Ignore and Fail are policy failurePolicy values for evaluation errors, not binding validationActions.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/validating-admission-policy/
+  title: Validating Admission Policy (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Validation failure is reported to the request client as a warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

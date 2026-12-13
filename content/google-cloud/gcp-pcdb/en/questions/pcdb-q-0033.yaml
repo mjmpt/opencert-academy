@@ -1,0 +1,46 @@
+id: pcdb-q-0033
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud Identity group provides IAM database authentication for a Cloud SQL reporting team. An analyst
+  is removed from the group during offboarding, but the security lead wants to know whether the analyst can still
+  have access through another route.
+question: What should the administrator verify before concluding that all access has been revoked?
+options:
+- id: a
+  text: Whether the analyst has individual IAM database access or membership in another granting group
+- id: b
+  text: Whether the Cloud SQL instance has changed its machine tier since the analyst joined
+- id: c
+  text: Whether the group name remains in the project display name
+- id: d
+  text: Whether the Cloud SQL Auth Proxy binary is still installed on the analyst's laptop
+answer:
+- a
+explanation:
+  correct: Removing one membership revokes privileges inherited through that group, but another group or individual
+    IAM database configuration can still grant access. Review alternate policy paths.
+  wrong:
+    b: Instance sizing does not determine the analyst's identity bindings or inherited database privileges.
+    c: A display name does not grant access. The relevant evidence is IAM policy and group membership.
+    d: Installing the proxy alone does not grant identity permissions or database privileges. Removing software
+      is not an access revocation control.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/iam-authentication
+  title: IAM authentication for Cloud SQL for MySQL
+  checked: '2026-12-13'
+  expect:
+  - might still be able login if they receive IAM login permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

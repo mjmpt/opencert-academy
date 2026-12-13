@@ -1,0 +1,20 @@
+id: awsscs-q-0010
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全运营团队需要交互式搜索近期服务日志，并需要耐久归档以供日后调查。团队希望避免授予对原始记录的广泛访问权限。
+question: 哪种设计最能区分这些需求？
+options:
+- id: a
+  text: 仅将所有记录保存在 CloudWatch 指标值中，并在发出警报后删除源日志事件。
+- id: b
+  text: 使用 CloudWatch Logs 执行已配置的运营搜索，并将选定的原始日志保留在访问权限受控的 S3 归档中。
+- id: c
+  text: 仅将所有记录存储在 EC2 实例文件中，并与调查人员共享其 SSH 密钥。
+- id: d
+  text: 将所有日志记录发送到 SNS 主题，并将通知历史记录用作长期可搜索的归档。
+explanation:
+  correct: CloudWatch Logs 支持集中式搜索和分析，而 S3 可以保存耐久归档，并通过单独的权限治理访问。
+  wrong:
+    a: 指标会汇总选定的模式，无法保留日后调查所需的原始事件上下文。
+    c: 单个实例会造成不必要的可用性和访问控制依赖，也无法提供上述托管式日志搜索功能。
+    d: SNS 用于分发通知。它不是原始事件记录的日志归档或查询引擎。

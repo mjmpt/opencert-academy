@@ -1,0 +1,20 @@
+id: cks-q-0044
+exam: cks
+lang: zh-hans
+scenario: 某部署团队已在维护窗口期间为 Secret 写入启用加密。现有 Secret 对象是在更改之前创建的。
+question: 采取什么操作才能让现有对象经过已配置的存储加密路径？
+options:
+- id: a
+  text: 重启所有读取 Secret 的应用 Pod。
+- id: b
+  text: 为每个 Secret 清单添加所有者引用。
+- id: c
+  text: 将每个 Secret 值从 data 改为 stringData。
+- id: d
+  text: 通过 Kubernetes API 重写每个现有 Secret。
+explanation:
+  correct: 启用加密时，现有对象不会自动重写；通过 API 更新这些对象会应用已配置的写入路径。
+  wrong:
+    a: 重启 Pod 不会重写已存储的 API 对象。
+    b: 所有者引用不会促使 API server 重新加密对象。
+    c: stringData 是一种方便的清单输入方式，本身不会迁移已存储的对象。

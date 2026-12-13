@@ -1,0 +1,26 @@
+id: az700-q-0034
+exam: az-700
+lang: es
+scenario: Una empresa quiere migrar gradualmente el endpoint web de su centro de datos a un endpoint de Azure en
+  buen estado. Observará las respuestas DNS en cada etapa del despliegue.
+question: ¿Qué método de enrutamiento de Traffic Manager permite asignar una proporción relativa a cada endpoint
+  disponible?
+options:
+- id: a
+  text: Prioridad, con el endpoint de Azure asignado al valor de prioridad más bajo
+- id: b
+  text: Rendimiento, con el endpoint de Azure en la región más cercana
+- id: c
+  text: Peso, con los pesos de los endpoints ajustados entre las etapas del despliegue
+- id: d
+  text: Geográfico, con los endpoints asignados a países distintos
+explanation:
+  correct: El enrutamiento por peso elige endpoints disponibles según los pesos configurados, lo que permite cambiar
+    el tráfico por etapas en las respuestas DNS.
+  wrong:
+    a: El enrutamiento por prioridad devuelve el endpoint preferido que esté en buen estado y usa los siguientes
+      para la conmutación por error, no reparte el tráfico entre ambos.
+    b: El enrutamiento por rendimiento selecciona según la ubicación de la consulta y la región del endpoint, no
+      según un porcentaje de migración.
+    d: El enrutamiento geográfico asigna ubicaciones de consultas DNS a endpoints para aplicar una política basada
+      en la ubicación, no para realizar un despliegue gradual ponderado.

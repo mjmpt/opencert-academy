@@ -1,0 +1,20 @@
+id: psmi-q-0025
+exam: psm-i
+lang: zh-hans
+scenario: 开发人员需要检查朝 Sprint 目标取得的进展，并商定接下来一天的计划。
+question: 哪项活动用于此目的？
+options:
+- id: a
+  text: Sprint 计划
+- id: b
+  text: 每日 Scrum
+- id: c
+  text: Sprint 评审
+- id: d
+  text: Sprint 回顾
+explanation:
+  correct: 每日 Scrum 让开发人员检查朝 Sprint 目标取得的进展，并调整接下来一天的计划。
+  wrong:
+    a: Sprint 计划确立 Sprint 目标，并为 Sprint 规划工作。
+    c: Sprint 评审检查 Sprint 的成果，并与利益相关者讨论未来的调整。
+    d: Sprint 回顾找出提高质量和效能的方法。

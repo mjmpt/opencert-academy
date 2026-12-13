@@ -1,0 +1,22 @@
+id: ghactions-q-0015
+exam: github-actions
+lang: pt-br
+scenario: 'Uma tarefa de integração declara `container: node:22` e um serviço chamado `postgres` com o PostgreSQL escutando
+  em sua porta padrão do contêiner. O processo de teste é executado dentro do contêiner da tarefa Node.'
+question: Qual endpoint de conexão usa corretamente a rede do contêiner da tarefa?
+options:
+- id: a
+  text: localhost:5432, pois localhost sempre identifica o contêiner do serviço.
+- id: b
+  text: github-hosted:5432, pois os executores hospedados encaminham todas as portas do serviço para lá.
+- id: c
+  text: postgres:5432, usando o rótulo do serviço e sua porta do contêiner.
+- id: d
+  text: postgres:80, pois as portas do serviço são traduzidas para HTTP.
+explanation:
+  correct: Uma tarefa em contêiner e seu serviço compartilham uma rede na qual o rótulo do serviço é resolvido para o contêiner
+    do serviço. O banco de dados escuta em sua porta interna 5432.
+  wrong:
+    a: Dentro do contêiner Node, localhost se refere a esse contêiner, não ao serviço PostgreSQL separado.
+    b: O nome do executor hospedado não é o nome DNS do serviço disponível na rede da tarefa.
+    d: O cenário especifica o listener do PostgreSQL na porta 5432; não há tradução HTTP para a porta 80.

@@ -1,0 +1,43 @@
+id: gcpnet-q-0036
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer portal issues temporary download links for restricted files through Cloud CDN.
+question: What operational treatment best fits signed URLs?
+options:
+- id: a
+  text: Put the signing key in the URL so clients can verify it.
+- id: b
+  text: Treat each signed URL as a bearer credential, limit its validity, and avoid exposing it in logs or public
+    pages.
+- id: c
+  text: Use a long-lived public cache policy because the link is signed.
+- id: d
+  text: Assume HTTPS prevents the URL from appearing in application logs.
+answer:
+- b
+explanation:
+  correct: Anyone who obtains a valid signed URL may be able to use it, so limit exposure and duration.
+  wrong:
+    a: Signing material must remain protected and should not be disclosed to clients.
+    c: A signed URL does not make content public or remove the need for careful cache policy.
+    d: URLs can be recorded by applications and intermediaries; HTTPS does not control logging.
+sources:
+- url: https://cloud.google.com/cdn/docs/using-signed-urls
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - signed URLs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

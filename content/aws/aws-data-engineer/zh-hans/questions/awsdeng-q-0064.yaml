@@ -1,0 +1,20 @@
+id: awsdeng-q-0064
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某生产 Glue 作业使用客户管理的 KMS 密钥写入对象。Lake Formation 集成查询服务无法读取已注册的 S3 位置。S3 角色可以列出该前缀，而且对象确实存在。
+question: 团队接下来应检查访问路径的哪一部分？
+options:
+- id: a
+  text: 分析师是否有权安排密钥删除。
+- id: b
+  text: Glue 表是否为每个分区都设置了行筛选器。
+- id: c
+  text: 已注册位置角色是否获得了使用 KMS 密钥的授权。
+- id: d
+  text: 存储桶是否配置为允许公开访问。
+explanation:
+  correct: 已注册位置角色必须拥有对该位置的访问权限，其中包括访问加密数据所需的 KMS 密钥权限。
+  wrong:
+    a: 读取数据不需要密钥删除管理权限，也不应将其授予分析师。
+    b: 行筛选器控制返回的记录，无法解决 KMS 授权问题。
+    d: 对于受管的私有数据湖，公开访问不是合适的修复措施。

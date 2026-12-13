@@ -1,0 +1,30 @@
+id: az700-q-0028
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: multi
+difficulty_target: medium
+lang: de
+scenario: Eine Organisation möchte, dass der Datenverkehr zwischen ihren beiden lokalen
+  Standorten das Microsoft-Netzwerk nutzt.
+question: Wählen Sie ZWEI Punkte aus, die das Designteam vor der Implementierung ermitteln
+  sollte.
+options:
+- id: a
+  text: Global Reach auf geeigneten ExpressRoute-Circuits aktivieren
+- id: b
+  text: Privates Azure-Peering für den Standort-zu-Standort-Pfad konfigurieren
+- id: c
+  text: Bestätigen, dass jeder Circuit und Standort die vorgesehene Konnektivität
+    unterstützt
+- id: d
+  text: FastPath auf beiden Kunden-Edge-Routern bereitstellen
+explanation:
+  correct: Global Reach verbindet lokale Standorte über ihre ExpressRoute-Circuits.
+    Beim Entwurf muss bestätigt werden, dass der betreffende Circuit und Standort
+    die ausgewählte Konnektivität unterstützen.
+  wrong:
+    b: Privates Peering verbindet Azure-VNets über ein Gateway mit lokalen Routen.
+      Es ist nicht das Feature, das Kundenstandorte miteinander verbindet.
+    d: FastPath wird nicht auf Kunden-Edge-Routern bereitgestellt und verbindet keine
+      Kundenstandorte.

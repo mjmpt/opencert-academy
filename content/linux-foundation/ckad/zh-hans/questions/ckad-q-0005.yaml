@@ -1,0 +1,20 @@
+id: ckad-q-0005
+exam: ckad
+lang: zh-hans
+scenario: 某报告进程应在每晚运行，执行完毕后留下一个 Job 结果供运维人员检查。
+question: 哪种工作负载资源最合适？
+options:
+- id: a
+  text: 带有一个副本和 sleep 循环的 Deployment
+- id: b
+  text: 在每个节点上运行一个报告 Pod 的 DaemonSet
+- id: c
+  text: 其模板会创建有明确完成条件的 Job 的 CronJob
+- id: d
+  text: 选择报告容器的 Service
+explanation:
+  correct: CronJob 负责安排 Job，Job 则表示有限时长的执行及其结果。
+  wrong:
+    a: Deployment 会尝试让其 Pod 持续运行。
+    b: DaemonSet 会在每个节点上重复运行工作。
+    d: Service 会公开端点，但不会安排工作。

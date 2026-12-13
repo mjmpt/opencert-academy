@@ -1,0 +1,46 @@
+id: jsec-q-0089
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An SRX reverse proxy policy is intended to protect an internal customer portal. TLS handshakes terminate
+  before reaching the server, and the proxy profile has a server-certificate identifier.
+question: Which check most directly tests whether the reverse proxy can complete its server-side certificate lookup?
+options:
+- id: a
+  text: Confirm that the referenced server certificate and its private key are loaded in the firewall certificate
+    repository.
+- id: b
+  text: Confirm that the profile instead has a root CA trusted by employee browsers.
+- id: c
+  text: Confirm that the destination is added to an SSL proxy allowlist.
+- id: d
+  text: Confirm that client-protection inspection is disabled on every outbound policy.
+answer:
+- a
+explanation:
+  correct: Reverse proxy needs the local server certificate and private key. The proxy uses the configured identifier
+    to locate the key during handshake.
+  wrong:
+    b: A root CA is used for forward proxy certificate intermediation. It does not provide the reverse proxy's server
+      private key.
+    c: An allowlist exempts sessions from proxy processing, so it would bypass the inspection being diagnosed.
+    d: Unrelated outbound policy configuration does not repair the inbound reverse proxy certificate lookup.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy-forward-reverse-proxy.html
+  title: Configuring SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - During an SSL handshake, the SSL proxy performs a lookup for a matching server private key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

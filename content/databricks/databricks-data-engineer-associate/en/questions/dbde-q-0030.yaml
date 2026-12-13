@@ -1,0 +1,48 @@
+id: dbde-q-0030
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pipeline filters rows with `(col("status") == "ready") & (col("amount") > 0)`. Some rows have a null
+  status. The team must exclude them explicitly and count them as invalid.
+question: What is the best next step?
+options:
+- id: a
+  text: Use Python `and` instead of `&` to make null behavior deterministic.
+- id: b
+  text: Replace null status with ready before evaluating the condition.
+- id: c
+  text: Add a required non-null status check and route rows that fail the complete predicate to an exception DataFrame.
+- id: d
+  text: Drop the status column before filtering so only amount controls acceptance.
+answer:
+- c
+explanation:
+  correct: A required field needs an explicit non-null condition, and failed rows need an observable exception path.
+    Filling null as ready asserts an unsupported value. Python and is not the Spark column operator. Dropping the
+    field removes a required business check.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. Use Python `and` instead of `&` to make
+      null behavior deterministic.
+    b: This choice does not meet the stated transformation requirement. Replace null status with ready before evaluating
+      the condition.
+    d: This choice does not meet the stated transformation requirement. Drop the status column before filtering
+      so only amount controls acceptance.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

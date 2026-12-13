@@ -1,0 +1,44 @@
+id: cba-q-0004
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A local Backstage demo starts successfully, but a manager proposes using it as the company's production
+  portal because the sample catalog is visible.
+question: What is the most accurate response to this proposal?
+options:
+- id: a
+  text: The standalone guide describes an evaluation setup, so production deployment needs a separate design.
+- id: b
+  text: The demo is production-ready once its in-memory database contains company entities.
+- id: c
+  text: The demo is production-ready if the app configuration file is committed to source control.
+- id: d
+  text: The demo is production-ready if both local processes remain running continuously.
+answer:
+- a
+explanation:
+  correct: The standalone installation guide says the local installation is not production-ready and has demo content
+    until organization-specific sources are configured.
+  wrong:
+    b: Adding entities to an in-memory demo database does not make the environment production-ready.
+    c: Version controlling configuration is useful but does not establish production readiness.
+    d: Keeping development processes running does not provide production deployment design or operational controls.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - not a production-ready installation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

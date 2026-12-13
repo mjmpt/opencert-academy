@@ -1,0 +1,55 @@
+id: ckad-q-0058
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The inventory service reads one ConfigMap through the API in namespace inventory. Which design limits
+  its access to that namespace?
+question: Which RBAC binding scope should limit inventory ConfigMap access to namespace inventory?
+options:
+- id: a
+  text: A RoleBinding for a human user while leaving the Pod on its default identity
+- id: b
+  text: A ClusterRoleBinding to cluster-admin, with the application told to stay in inventory
+- id: c
+  text: A dedicated ServiceAccount bound to a Role by a RoleBinding in inventory
+- id: d
+  text: The default account bound to a ClusterRole that reads objects across namespaces
+answer:
+- c
+explanation:
+  correct: Use a dedicated ServiceAccount for the Pod and a RoleBinding in `inventory` that grants a namespace-scoped
+    Role. A ClusterRoleBinding can bind a ServiceAccount, but it grants its referenced permissions cluster-wide;
+    binding `cluster-admin` would be far too broad. Application code staying in one namespace is not an authorization
+    boundary.
+  wrong:
+    a: This RoleBinding grants permissions to the human user, not to the Pod. The Pod continues to authenticate
+      as its configured ServiceAccount, which does not inherit the human user’s grant.
+    b: A ClusterRoleBinding can target the workload ServiceAccount, but binding `cluster-admin` grants cluster-wide
+      administrator permissions. Telling the application to stay in `inventory` does not limit those permissions.
+    d: A ServiceAccount can be bound to a ClusterRole, but a ClusterRoleBinding granting cross-namespace reads allows
+      access beyond `inventory`. Use a namespace-scoped RoleBinding for this requirement.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Each service account is bound to a Kubernetes namespace
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Using RBAC Authorization (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace whereas a ClusterRoleBinding grants that access
+    cluster-wide.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

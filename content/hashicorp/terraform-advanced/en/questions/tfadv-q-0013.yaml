@@ -1,0 +1,44 @@
+id: tfadv-q-0013
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During an approved incident, an engineer changes a managed firewall rule in the cloud console. The team
+  wants Terraform state to record the observed value while leaving the remote rule unchanged for now.
+question: Which planning mode matches this goal?
+options:
+- id: a
+  text: Run terraform state rm to forget the firewall rule.
+- id: b
+  text: Run a normal apply to restore all configured values.
+- id: c
+  text: Run a refresh-only plan and review its state updates.
+- id: d
+  text: Run a destroy plan to rebuild the firewall rule later.
+answer:
+- c
+explanation:
+  correct: Refresh-only planning proposes updates to state and root outputs to match remote changes. Applying that
+    reviewed plan records the observation without changing the remote object.
+  wrong:
+    a: Removing the binding makes Terraform forget the object and does not record its observed values.
+    b: A normal apply reconciles remote infrastructure toward configuration, which may undo the incident change.
+    d: Destroy mode plans removal of managed objects, which is outside the stated goal.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - refresh-only mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

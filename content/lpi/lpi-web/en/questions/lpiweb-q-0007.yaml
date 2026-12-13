@@ -1,0 +1,44 @@
+id: lpiweb-q-0007
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A rental company needs confirmed reservations to appear for authorized staff on different workstations
+  and to remain available after one browser profile is cleared.
+question: Where should the application keep the authoritative reservation records?
+options:
+- id: a
+  text: In a JavaScript variable that remains open in the current page.
+- id: b
+  text: In server-side storage accessed through application permissions.
+- id: c
+  text: In a browser preference entry shared only with that profile.
+- id: d
+  text: In the CSS file loaded by every workstation.
+answer:
+- b
+explanation:
+  correct: Server-side storage supports shared records across users and devices, while application permissions control
+    access.
+  wrong:
+    a: A page variable disappears when the page closes and is local to one running page.
+    c: Browser storage is device and profile scoped, so it is not the shared authoritative reservation source.
+    d: CSS controls presentation and is not a suitable store for business records.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Client-side_APIs/Client-side_storage
+  title: Client-side storage (MDN)
+  checked: '2026-12-13'
+  expect:
+  - most major modern websites are dynamic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

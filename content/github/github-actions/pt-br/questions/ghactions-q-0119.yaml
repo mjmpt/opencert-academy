@@ -1,0 +1,23 @@
+id: ghactions-q-0119
+exam: github-actions
+lang: pt-br
+scenario: Um trabalho de implantação baixa um binário de lançamento e precisa confirmar que ele veio do fluxo de trabalho
+  aprovado do repositório `acme/platform-agent` antes de usar credenciais de produção.
+question: Qual verificação oferece a melhor barreira de procedência?
+options:
+- id: a
+  text: Comparar o tamanho do binário com o do lançamento anterior e prosseguir se forem semelhantes.
+- id: b
+  text: Verificar a atestação do artefato com a identidade esperada do repositório antes da implantação.
+- id: c
+  text: Confirmar que as notas do lançamento contêm o nome esperado da ramificação de origem.
+- id: d
+  text: Comparar o checksum com um resumo armazenado junto ao arquivo baixado.
+explanation:
+  correct: A verificação da atestação pode avaliar a procedência assinada e restringir a identidade esperada do repositório
+    antes de a implantação prosseguir.
+  wrong:
+    a: Tamanhos de arquivo semelhantes não identificam a origem nem o fluxo de trabalho que produziu o candidato.
+    c: As notas de lançamento são texto editável e não conectam criptograficamente o artefato a um fluxo de trabalho do repositório.
+    d: Uma comparação de checksum pode detectar alterações nos bytes somente quando a origem do resumo é confiável; ela não
+      identifica quem compilou o binário.

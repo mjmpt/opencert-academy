@@ -1,0 +1,42 @@
+id: awsdop-q-0019
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An EC2 deployment group does not specify a deployment configuration.
+question: Which predefined configuration does CodeDeploy use by default?
+options:
+- id: a
+  text: CodeDeployDefault.OneAtATime
+- id: b
+  text: CodeDeployDefault.HalfAtATime
+- id: c
+  text: CodeDeployDefault.AllAtOnce
+- id: d
+  text: A custom configuration that updates one Availability Zone at a time.
+answer:
+- a
+explanation:
+  correct: For EC2/on-premises, CodeDeploy uses OneAtATime when no deployment configuration is specified.
+  wrong:
+    b: HalfAtATime is a separate predefined choice.
+    c: AllAtOnce must be selected rather than being the documented default.
+    d: A custom zonal configuration must be created when zonal healthy-host behavior is needed.
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - CodeDeploy uses the CodeDeployDefault.OneAtATime deployment configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

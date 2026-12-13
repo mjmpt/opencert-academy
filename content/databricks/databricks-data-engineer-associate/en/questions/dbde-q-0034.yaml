@@ -1,0 +1,44 @@
+id: dbde-q-0034
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: One telemetry event contains three sensor readings in an array. The target table requires one row per
+  reading.
+question: What should the transformation use?
+options:
+- id: a
+  text: '`distinct` on the event DataFrame.'
+- id: b
+  text: '`explode` on the readings array while carrying the event identifier.'
+- id: c
+  text: A filter on the event timestamp.
+- id: d
+  text: A cast of the array to a string.
+answer:
+- b
+explanation:
+  correct: Exploding the array emits rows for its elements. Keeping the event identifier preserves lineage. Distinct,
+    filtering, and string conversion do not create the required reading-level rows.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. `distinct` on the event DataFrame.
+    c: This choice does not meet the stated transformation requirement. A filter on the event timestamp.
+    d: This choice does not meet the stated transformation requirement. A cast of the array to a string.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

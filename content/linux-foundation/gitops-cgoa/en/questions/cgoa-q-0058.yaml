@@ -1,0 +1,44 @@
+id: cgoa-q-0058
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company lets all engineers review staging configuration, but only a small operations group may read
+  and approve production configuration. The Git host enforces access at repository level.
+question: Which repository boundary most directly supports that access requirement?
+options:
+- id: a
+  text: Place production configuration in a separate repository with restricted membership
+- id: b
+  text: Keep every environment in one repository and rely on directory names
+- id: c
+  text: Put all production settings in a branch of the public application repository
+- id: d
+  text: Store production configuration only in live cluster objects
+answer:
+- a
+explanation:
+  correct: A separate production repository lets the team apply a distinct repository access policy while keeping
+    staging available to a wider group.
+  wrong:
+    b: A directory name does not enforce repository-level access separation by itself.
+    c: A branch does not provide the requested boundary when the repository remains broadly accessible.
+    d: Live objects do not provide the reviewed, versioned source required for GitOps configuration management.
+sources:
+- url: https://fluxcd.io/flux/guides/repository-structure/
+  title: Ways of Structuring Your Repositories
+  checked: '2026-12-13'
+  expect:
+  - separate repository for production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

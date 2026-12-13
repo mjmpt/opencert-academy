@@ -1,0 +1,44 @@
+id: vault-q-0087
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-6a
+lang: en
+difficulty_target: hard
+type: single
+scenario: A service only encrypts new records through Transit. It never decrypts data or administers keys.
+  The security reviewer is narrowing its policy.
+question: Which capability should the reviewer grant?
+options:
+- id: a
+  text: Access to all key configuration and rotation endpoints.
+- id: b
+  text: KV read access on every mount.
+- id: c
+  text: Root access because the records are sensitive.
+- id: d
+  text: Encrypt access on the needed key operation path, without decrypt access.
+answer:
+- d
+explanation:
+  correct: Transit encrypt and decrypt are separate operations, so grant only the needed encrypt capability.
+  wrong:
+    a: Key administration and rotation exceed the service's stated need.
+    b: KV reads do not authorize Transit encryption operations.
+    c: Root access is broader than required and increases impact if the service is compromised.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+    - applications can only encrypt or decrypt using the named keys they need access to.
+
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0029
+exam: psm-i
+lang: zh-hans
+scenario: 在 Sprint 计划会议上，一位经理表示，开发人员必须将每个条目分解为任务，并为任务指定负责人。
+question: 正确的 Scrum 解释是什么？
+options:
+- id: a
+  text: 利益相关者对每项任务的负责人进行投票
+- id: b
+  text: 产品负责人决定如何将条目转化为增量
+- id: c
+  text: Scrum Master 分配任务以确保遵守时间盒
+- id: d
+  text: 开发人员完全自行决定如何完成选定的工作
+explanation:
+  correct: 开发人员决定如何将选定的产品待办事项转化为可用的增量；分解任务可能会有帮助，但并非强制要求。
+  wrong:
+    a: 利益相关者不会指定任务负责人；开发人员自行管理工作。
+    b: 产品负责人排列产品待办事项的顺序并阐明价值，但由开发人员规划如何开展工作。
+    c: Scrum Master 为团队提供支持，但不会分配任务或指定负责人。

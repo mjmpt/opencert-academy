@@ -1,0 +1,43 @@
+id: psmi-q-0009
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An executive asks Developers to promise every selected item will be complete, despite an unresolved external
+  dependency.
+question: Which response best reflects Commitment?
+options:
+- id: a
+  text: Remove the dependency from the Sprint Backlog.
+- id: b
+  text: Promise the fixed scope to show confidence.
+- id: c
+  text: Ask the Scrum Master to guarantee delivery.
+- id: d
+  text: Commit to the Sprint Goal and explain the dependency and uncertainty openly.
+answer:
+- d
+explanation:
+  correct: Commitment concerns achieving goals and supporting each other, with honest communication about uncertainty.
+  wrong:
+    a: Removing visible work would reduce transparency.
+    b: A scope guarantee despite evidence is misleading.
+    c: The Scrum Master does not guarantee delivery.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

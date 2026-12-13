@@ -1,0 +1,25 @@
+id: pmp-q-0138
+exam: pmp
+lang: pl
+scenario: Komponent predykcyjny i komponent zwinny mają wspólny kamień milowy wydania.
+  Plan harmonogramu pomija rytm pracy zespołu zwinnego i pokazuje wyłącznie słupki
+  faz.
+question: Który element umożliwiający działanie ma zastosowanie?
+options:
+- id: a
+  text: Utrzymywać dwa niepowiązane harmonogramy
+- id: b
+  text: Zaplanować wyłącznie część predykcyjną
+- id: c
+  text: Przygotować harmonogram zgodnie z wybranym podejściem do wytwarzania dla każdego
+    komponentu i zintegrować je we wspólnych kamieniach milowych
+- id: d
+  text: Dla jednolitości wymusić przedstawienie pracy zwinnej jako słupków faz
+explanation:
+  correct: Harmonogram przygotowuje się zgodnie z wybranym podejściem dla każdego
+    komponentu. Integracja odbywa się we wspólnych kamieniach milowych i zależnościach,
+    a nie przez ujednolicenie formatu.
+  wrong:
+    a: Niepowiązane harmonogramy ukrywają wspólne kamienie milowe.
+    b: Niepełne harmonogramy nie pozwalają koordynować wydania.
+    d: Jednolite słupki błędnie przedstawiają rytm iteracyjnej pracy.

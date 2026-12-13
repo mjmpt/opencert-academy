@@ -1,0 +1,20 @@
+id: ica-q-0029
+exam: istio-ica
+lang: zh-hans
+scenario: 'shop 命名空间中有一个名为 preview、标签为 version: preview 的 DestinationRule 子集。发布工程师需要让携带测试请求头的请求使用该子集。'
+question: 工程师应更新哪个资源，以便匹配的请求选择 preview 子集？
+options:
+- id: a
+  text: 服务的 DestinationRule 元数据名称
+- id: b
+  text: 整个应用的 Kubernetes Service 选择器
+- id: c
+  text: shop 命名空间的 PeerAuthentication 策略
+- id: d
+  text: 匹配请求的 VirtualService 路由目标
+explanation:
+  correct: VirtualService 路由会选择目标，并可指定 DestinationRule 所定义的子集名称。路由选择该子集时，子集策略会生效。
+  wrong:
+    a: DestinationRule 元数据名称用于标识 Kubernetes 对象。重命名该对象不会使路由选择其子集。
+    b: Kubernetes Service 选择器会在服务层确定后端端点。它不会为匹配请求选择命名的 Istio 子集。
+    c: PeerAuthentication 控制工作负载的 mTLS 行为，而不控制请求路由到哪个版本子集。

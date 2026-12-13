@@ -1,0 +1,44 @@
+id: cks-q-0075
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release candidate now uses a read-only root filesystem. The API container starts, but a logging sidecar
+  still writes its own local buffer into its image layer. The team wants runtime writes limited across the Pod.
+question: What should the administrator review before approving the rollout?
+options:
+- id: a
+  text: Only the Pod-level runAsNonRoot field because it covers all filesystem paths.
+- id: b
+  text: Each container security context and every writable mount in the Pod specification.
+- id: c
+  text: The node image version because it determines whether application mounts are writable.
+- id: d
+  text: The Service selector because it applies filesystem restrictions to matching Pods.
+answer:
+- b
+explanation:
+  correct: Security contexts and mounts must be checked for each container, including sidecars. A Pod may contain
+    distinct containers with different runtime settings.
+  wrong:
+    a: Non-root identity does not make a filesystem read-only and does not replace container-level review.
+    c: Node image version does not configure the application container's security context or mounts.
+    d: Service selectors route traffic to Pods and do not enforce filesystem controls.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Configure a Security Context for a Pod or Container (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - readOnlyRootFilesystem
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0032
+exam: psm-i
+lang: zh-hans
+scenario: 一个 Scrum 团队为其下一个为期一个月的冲刺安排冲刺计划会议。
+question: 冲刺计划会议的最长时间限制是多少？
+options:
+- id: a
+  text: 三小时
+- id: b
+  text: 八小时
+- id: c
+  text: 十五分钟
+- id: d
+  text: 四小时
+explanation:
+  correct: 为期一个月的冲刺，其冲刺计划会议的时间限制最长为八小时。
+  wrong:
+    a: 三小时低于为期一个月的冲刺的最长时间限制。
+    c: 十五分钟是每日 Scrum 会议的时间限制，不是冲刺计划会议的时间限制。
+    d: 四小时低于为期一个月的冲刺的最长时间限制。

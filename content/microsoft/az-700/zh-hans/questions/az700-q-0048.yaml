@@ -1,0 +1,21 @@
+id: az700-q-0048
+exam: az-700
+lang: zh-hans
+scenario: 某本地生成主机通过 ExpressRoute 连接到 Azure。其存储主机名仍解析为公共地址，而终结点虚拟网络中的 VM 则解析为专用地址。
+question: DNS 团队应为混合客户端配置什么？
+options:
+- id: a
+  text: 在本地网络中创建第二个专用终结点
+- id: b
+  text: 为该服务的 Private Link DNS 后缀配置条件转发器，并将其指向能够查询已链接专用区域的 Azure 解析器
+- id: c
+  text: 将存储主机名映射到终结点专用 IP 的公共 DNS A 记录
+- id: d
+  text: 为公共存储服务 DNS 区域 `blob.core.windows.net` 配置条件转发器，并将其指向能够解析已链接专用 DNS 区域的 Azure Private Resolver 入站终结点
+explanation:
+  correct: 对于 Azure Storage Blob 终结点，Microsoft 建议将公共服务 DNS 区域 `blob.core.windows.net` 条件转发到 Azure Private Resolver。该解析器可以查询
+    Azure DNS 和已链接的专用 DNS 区域，使混合客户端将存储主机名解析为专用终结点地址。ExpressRoute 提供网络传输。
+  wrong:
+    a: 专用终结点部署在 Azure 虚拟网络中，不能直接部署在本地网络内。
+    b: 路由不会更改 DNS 解析。此外，公共终结点可能会被策略阻止。
+    c: 在公共 DNS 中发布专用终结点 IP 会暴露专用地址，这不是受支持的专用区域设计。

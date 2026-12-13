@@ -1,0 +1,43 @@
+id: tf-q-0084
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization uses a backend that does not support Terraform state locking. Two CI jobs can start together
+  for the same state.
+question: Which control addresses the missing coordination?
+options:
+- id: a
+  text: Set `-lock=false` on both jobs so Terraform can queue them.
+- id: b
+  text: Rely on provider version constraints to order the applies.
+- id: c
+  text: Use separate local state copies and let both jobs proceed.
+- id: d
+  text: Serialize writes to that state in the deployment system or select a backend with locking support.
+answer:
+- d
+explanation:
+  correct: A backend without locking needs another reliable serialization mechanism or a backend that supports locks.
+  wrong:
+    a: Disabling locking cannot add coordination.
+    b: Provider constraints govern dependency selection, not operation order.
+    c: Independent local copies can diverge rather than coordinate.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/locking
+  title: State Locking
+  checked: '2026-12-12'
+  expect:
+  - State locking happens automatically on all operations that could write state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

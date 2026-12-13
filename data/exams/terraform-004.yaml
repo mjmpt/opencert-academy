@@ -1,0 +1,86 @@
+# Facts checked on 2026-12-12 against the HashiCorp certification page and Associate 004 content list.
+exams:
+  - id: terraform-004
+    vendor: HashiCorp
+    name: "HashiCorp Certified: Terraform Associate (004)"
+    code: "Terraform Associate 004"
+    version: "Terraform 1.12"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The current certification page lists English. Checked 2026-12-12."
+    question_count: "to confirm"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "to confirm"
+    aliases: ["Terraform Associate", "Terraform Associate 004"]
+    practice: { questions: 60, minutes: 60, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "Practice size and threshold are editorial estimates, not HashiCorp exam values." }
+    price_usd: "$70.50 USD, plus locally applicable taxes and fees, checked 2026-12-12"
+    retirement: "not stated on the pages checked"
+    level: associate
+    checked: 2026-12-12
+    notes: "HashiCorp describes an online proctored multiple-choice exam. It lists prerequisites as basic terminal skills and an understanding of on-premises and cloud architecture."
+    sources:
+      - https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+      - https://developer.hashicorp.com/certifications/terraform-associate
+    domains:
+      - id: tf-1
+        name: Infrastructure as Code with Terraform
+        objectives:
+          - { id: tf-1a, name: Explain infrastructure as code }
+          - { id: tf-1b, name: Describe advantages of infrastructure as code patterns }
+          - { id: tf-1c, name: Explain Terraform workflows across cloud and service environments }
+      - id: tf-2
+        name: Terraform Fundamentals
+        objectives:
+          - { id: tf-2a, name: Install providers and manage their versions }
+          - { id: tf-2b, name: Describe how Terraform uses providers }
+          - { id: tf-2c, name: Configure multiple providers }
+          - { id: tf-2d, name: Explain Terraform state use and management }
+      - id: tf-3
+        name: Core Terraform Workflow
+        objectives:
+          - { id: tf-3a, name: Describe the Terraform workflow }
+          - { id: tf-3b, name: Initialize a Terraform working directory }
+          - { id: tf-3c, name: Validate Terraform configuration }
+          - { id: tf-3d, name: Generate and review an execution plan }
+          - { id: tf-3e, name: Apply infrastructure changes }
+          - { id: tf-3f, name: Destroy managed infrastructure }
+          - { id: tf-3g, name: Format Terraform configuration }
+      - id: tf-4
+        name: Terraform Configuration
+        objectives:
+          - { id: tf-4a, name: Differentiate resource and data blocks }
+          - { id: tf-4b, name: Reference resource attributes across resources }
+          - { id: tf-4c, name: Use input variables and outputs }
+          - { id: tf-4d, name: Use complex types }
+          - { id: tf-4e, name: Build dynamic configuration with expressions and functions }
+          - { id: tf-4f, name: Define resource dependencies }
+          - { id: tf-4g, name: Validate configuration with custom conditions }
+          - { id: tf-4h, name: Apply sensitive data practices, including Vault secrets management }
+      - id: tf-5
+        name: Terraform Modules
+        objectives:
+          - { id: tf-5a, name: Explain how Terraform obtains modules }
+          - { id: tf-5b, name: Describe variable scope in modules }
+          - { id: tf-5c, name: Use modules in configuration }
+          - { id: tf-5d, name: Manage module versions }
+      - id: tf-6
+        name: Terraform State Management
+        objectives:
+          - { id: tf-6a, name: Describe the local backend }
+          - { id: tf-6b, name: Describe state locking }
+          - { id: tf-6c, name: Configure a remote backend }
+          - { id: tf-6d, name: Manage state and resource drift }
+      - id: tf-7
+        name: Maintain Infrastructure with Terraform
+        objectives:
+          - { id: tf-7a, name: Import existing infrastructure }
+          - { id: tf-7b, name: Inspect state with the CLI }
+          - { id: tf-7c, name: Explain when and how to use verbose logging }
+      - id: tf-8
+        name: HCP Terraform
+        objectives:
+          - { id: tf-8a, name: Create infrastructure with HCP Terraform }
+          - { id: tf-8b, name: Describe HCP Terraform collaboration and governance }
+          - { id: tf-8c, name: Organize HCP Terraform workspaces and projects }
+          - { id: tf-8d, name: Configure and use HCP Terraform integrations }

@@ -1,0 +1,20 @@
+id: pmp-q-0174
+exam: pmp
+lang: pl
+scenario: Dostawca proponuje wykonanie niebezpiecznego etapu procesu bez pozwoleń, o których konieczności projekt wie. Harmonogram zakłada rozpoczęcie prac przez dostawcę w zaplanowanym terminie.
+question: Jakie działania dotyczące zgodności należy podjąć teraz?
+options:
+- id: a
+  text: Rozpocząć prace i uzyskać pozwolenia z mocą wsteczną
+- id: b
+  text: Przenieść odpowiedzialność za pozwolenia w wiadomości e-mail
+- id: c
+  text: Określić zagrożenia dla zgodności, przeanalizować skutki jej braku i uzgodnić działania naprawcze przed rozpoczęciem prac
+- id: d
+  text: Przyjąć zapewnienie dostawcy i kontynuować
+explanation:
+  correct: Zarządzanie zgodnością obejmuje określenie zagrożeń, analizę skutków i uzgodnienie działań przed realizacją. Rozpoczęcie prac bez pozwoleń oznacza naruszenie wymagań w imię harmonogramu.
+  wrong:
+    a: Uzyskanie pozwoleń z mocą wsteczną nadal oznacza naruszenie wymagań w okresie, w którym prace powinny być wstrzymane.
+    b: Przekazanie odpowiedzialności w e-mailu nie przenosi odpowiedzialności ustawowej.
+    d: Zapewnienie bez pozwoleń nie zmienia sytuacji prawnej.

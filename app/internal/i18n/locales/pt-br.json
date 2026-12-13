@@ -83,7 +83,7 @@
   "home.q4": "Preciso de uma conta?",
   "home.a4": "Com uma conta você salva o progresso, faz simulados cronometrados e guarda seus resultados. Durante a prévia privada, só testadores convidados podem entrar.",
   "home.q5": "Quais idiomas estão disponíveis?",
-  "home.a5": "O site funciona em 16 idiomas. Cada curso é escrito em inglês e também naqueles destes idiomas em que o fabricante oferece a prova, para que você estude no idioma em que vai fazer o exame. Termos técnicos de produtos ficam em inglês, como aparecem no console e na prova.",
+  "home.a5": "O site funciona em 17 idiomas. Cada curso é escrito em inglês e também naqueles destes idiomas em que o fabricante oferece a prova, para que você estude no idioma em que vai fazer o exame. Termos técnicos de produtos ficam em inglês, como aparecem no console e na prova.",
   "home.q6": "A OpenCert Academy faz parte da Microsoft, da AWS ou de outro fabricante?",
   "home.a6": "Não. Ela é independente. Os nomes dos fabricantes aparecem só para dizer qual prova cada curso cobre. Confirme sempre os detalhes da prova na página do fabricante antes de agendar.",
   "home.final_h": "Sua próxima certificação começa com uma lição",
@@ -721,5 +721,7 @@
   "palette.open": "para abrir",
   "palette.anywhere": "para buscar em qualquer lugar",
   "course.week_label": "Esta semana",
-  "course.week_goal": "%d de %d dias de estudo esta semana"
+  "course.week_goal": "%d de %d dias de estudo esta semana",
+  "lang.pl": "Polski",
+  "lang.short.pl": "PL"
 }

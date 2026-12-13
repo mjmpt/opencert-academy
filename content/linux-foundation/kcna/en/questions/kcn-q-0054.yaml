@@ -1,0 +1,45 @@
+id: kcn-q-0054
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API container restarts every few minutes. The current log stream is empty, while the Pod status shows
+  a previous terminated instance.
+question: Which command retrieves the most relevant application output?
+options:
+- id: a
+  text: kubectl get events -n shop
+- id: b
+  text: kubectl logs api-pod -n shop --previous
+- id: c
+  text: kubectl describe service api -n shop
+- id: d
+  text: kubectl rollout history deployment/api -n shop
+answer:
+- b
+explanation:
+  correct: The previous-instance flag retrieves logs from the last terminated container, which may contain the failure
+    that caused the restart.
+  wrong:
+    a: Events can provide component-level clues, but this asks for output from the terminated process.
+    c: Service inspection does not retrieve container output.
+    d: Rollout history lists revisions and does not show process logs.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  title: Kubernetes documentation
+  expect:
+  - kubectl logs
+  - --previous
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: kcsa-q-0070
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During an incident review, an administrator wants an ordered record of actions made through the Kubernetes
+  API by users, automation, and control-plane components.
+question: Which Kubernetes capability provides this control-plane record?
+options:
+- id: a
+  text: A readiness probe configured on each application container.
+- id: b
+  text: A NetworkPolicy object attached to the affected namespace.
+- id: c
+  text: API server auditing configured with a policy and a backend.
+- id: d
+  text: A Kubernetes Event object created by the workload controller.
+answer:
+- c
+explanation:
+  correct: Auditing records API activity in the kube-apiserver and processes events through a policy before writing
+    them to a backend.
+  wrong:
+    a: A readiness probe reports whether a container is ready to serve traffic; it does not record API actors and
+      requests.
+    b: NetworkPolicy controls selected Pod network connections, not an API activity history.
+    d: Kubernetes Event objects and audit events are different records with different purposes.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

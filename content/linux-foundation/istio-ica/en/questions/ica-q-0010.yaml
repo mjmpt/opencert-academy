@@ -1,0 +1,46 @@
+id: ica-q-0010
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants encrypted workload communication and Layer 4 authorization for a group of services. It has
+  no requirement for HTTP routing or Layer 7 authorization.
+question: Which ambient data plane arrangement matches this requirement?
+options:
+- id: a
+  text: Sidecars only, because ambient mode cannot enforce Layer 4 authorization
+- id: b
+  text: A ztunnel secure overlay without waypoints for these Layer 4 needs
+- id: c
+  text: Sidecars only, because ambient mode cannot provide Layer 7 HTTP routing
+- id: d
+  text: An ingress gateway deployed in each application pod
+answer:
+- b
+explanation:
+  correct: The ambient baseline uses ztunnel for workload mutual TLS, Layer 4 authorization, and telemetry. A waypoint
+    is not required for this stated Layer 4 scope.
+  wrong:
+    a: Ztunnel provides Layer 4 authorization in ambient mode, so that limitation does not require sidecars.
+    c: Ambient mode supports Layer 7 routing when a waypoint is deployed. The scenario does not require that capability.
+    d: An ingress gateway handles ingress traffic and is not deployed as an application pod sidecar or used to provide
+      this internal Layer 4 baseline.
+sources:
+- url: https://istio.io/latest/docs/ambient/overview/
+  title: Ambient mode overview
+  checked: '2026-12-13'
+  expect:
+  - L4 authorization
+  - ztunnel secure overlay
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

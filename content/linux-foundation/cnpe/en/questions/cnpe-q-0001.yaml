@@ -1,0 +1,47 @@
+id: cnpe-q-0001
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payments platform has ready pricing Pods, but requests through the internal pricing Service fail after
+  a rollout. The Pods now carry the label app.kubernetes.io/name=pricing, while the Service selector still matches
+  app=pricing-v1. The EndpointSlice has no ready addresses.
+question: Which change should the platform engineer make first to restore the intended internal route?
+options:
+- id: a
+  text: Update the Service selector to match the ready pricing Pod labels.
+- id: b
+  text: Add a NetworkPolicy that allows all traffic to the pricing namespace.
+- id: c
+  text: Change the Service type to LoadBalancer and preserve its current selector.
+- id: d
+  text: Replace the Service with a headless Service and remove its ports.
+answer:
+- a
+explanation:
+  correct: A selector mismatch leaves the Service without matching endpoints. Aligning the selector lets the controller
+    populate EndpointSlices for the ready Pods.
+  wrong:
+    b: A policy cannot create Service endpoints. Also, allowing all namespace traffic is broader than the diagnosis
+      requires.
+    c: A LoadBalancer changes exposure and does not correct a selector that matches no Pods.
+    d: A headless Service changes discovery behavior and still requires endpoints. Removing ports does not repair
+      the selector.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service, Kubernetes
+  checked: '2026-12-13'
+  expect:
+  - The controller for that Service continuously scans for Pods that match its selector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

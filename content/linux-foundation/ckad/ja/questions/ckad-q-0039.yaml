@@ -1,0 +1,21 @@
+id: ckad-q-0039
+exam: ckad
+lang: ja
+scenario: 互いに関係のない 3 つの Deployment の Pod が同じ 1 分間に失敗し、すべて `worker-7` にスケジュールされていました。
+question: そのマシン上の Pod に共通する障害の原因を説明する状態と最近のイベントを持つリソース種別を使って、`kubectl describe ____
+  worker-7` を完成させてください。
+options:
+- id: a
+  text: node
+- id: b
+  text: pod
+- id: c
+  text: deployment
+- id: d
+  text: service
+explanation:
+  correct: Node の詳細には、共通の障害範囲に関係するノードの状態と最近のイベントが表示されます。
+  wrong:
+    b: Pod の詳細が対象とするのは単一のワークロードインスタンスです。3 つの Deployment の Pod に共通するノードの状態ではありません。
+    c: Deployment の詳細が対象とするのはアプリケーションのコントローラーであり、共通のマシンではありません。
+    d: Service の詳細には、ノードの状態やノードのイベントは報告されません。

@@ -1,0 +1,20 @@
+id: lfcs-q-0061
+exam: lfcs
+lang: ja
+scenario: ホストに /var/swap-work という新しく用意されたスワップファイルがあります。管理者は、起動設定を変更せずにすぐに使用したいと考えています。
+question: 今すぐこのファイルを有効にするコマンドはどれですか？
+options:
+- id: a
+  text: swapon /var/swap-work
+- id: b
+  text: mkswap /var/swap-work
+- id: c
+  text: systemctl daemon-reload
+- id: d
+  text: swapoff /var/swap-work
+explanation:
+  correct: swapon は、用意されたファイルをページングとスワップ用に有効にします。
+  wrong:
+    b: mkswap はスワップ領域のメタデータを初期化しますが、現在の使用向けには有効化しません。
+    c: daemon-reload は systemd のユニット設定を更新しますが、パスを指定してスワップファイルを有効にするものではありません。
+    d: swapoff は有効なスワップ領域を無効にします。これは要求された操作とは逆です。

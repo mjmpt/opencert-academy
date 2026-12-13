@@ -1,0 +1,16 @@
+id: pmp-q-0029
+exam: pmp
+lang: pl
+scenario: "Projekt migracji danych zawiera arkusz z 40 interesariuszami bez żadnej analizy. Zaproszenia na każde spotkanie otrzymują wszyscy, a kluczowe osoby zatwierdzające przestają przychodzić."
+question: "Jaki pierwszy krok najlepiej poprawi zaangażowanie interesariuszy?"
+options:
+  - { id: a, text: "Zidentyfikować interesariuszy, przeanalizować ich potrzeby i wpływy oraz dostosować zaangażowanie do każdej grupy" }
+  - { id: b, text: "Ograniczyć listę wyłącznie do sponsora" }
+  - { id: c, text: "Zorganizować jedno duże spotkanie rozpoczynające dla wszystkich 40 osób" }
+  - { id: d, text: "Częściej wysyłać arkusz pocztą elektroniczną do wszystkich 40 osób" }
+explanation:
+  correct: "Zaangażowanie interesariuszy zaczyna się od ich identyfikacji i analizy, a następnie dostosowania komunikacji i sposobu współpracy do każdej grupy. Nieprzeanalizowana lista prowadzi do jednolitego szumu informacyjnego."
+  wrong:
+    b: "Zaangażowanie wyłącznie sponsora pomija osoby zatwierdzające i użytkowników, których dotyczą zmiany."
+    c: "Jedno duże spotkanie nie pozwala dostosować podejścia do 40 różnych potrzeb."
+    d: "Wysyłanie większej liczby wiadomości do nieprzeanalizowanej listy zwiększa przeciążenie."

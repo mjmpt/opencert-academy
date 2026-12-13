@@ -1,0 +1,20 @@
+id: psmi-q-0070
+exam: psm-i
+lang: zh-hans
+scenario: 最近三个 Sprint 完成的工作量相近。第四个 Sprint 需要承担大量值班支持工作。
+question: 应如何使用以往的数据？
+options:
+- id: a
+  text: 将平均值乘以四，并将结果作为固定的发布承诺。
+- id: b
+  text: 将其作为参考背景，然后考虑产能变化并说明不确定性。
+- id: c
+  text: 丢弃所有历史信息，因为预测从来没有用处。
+- id: d
+  text: 请利益相关者选择 Sprint 中的项目数量。
+explanation:
+  correct: 以往的交付情况可作为参考，但值班支持会改变产能，因此预测应体现这种不确定性。
+  wrong:
+    a: 根据简单平均值作出的固定承诺忽略了产能变化和不确定性。
+    c: 历史信息可以为预测提供依据，但无法保证未来的交付情况。
+    d: Developers 根据 Sprint Goal 选择 Sprint Backlog；利益相关者不决定其中项目的数量。

@@ -1,0 +1,45 @@
+id: cca-q-0019
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team needs to allow TCP traffic to port 8443 on selected reporting pods in one namespace. The source
+  is a gateway in another namespace. HTTP path filtering is not required.
+question: Which policy resource best fits this requirement while retaining the standard Kubernetes policy API?
+options:
+- id: a
+  text: Kubernetes NetworkPolicy with pod and namespace peer selectors
+- id: b
+  text: CiliumNetworkPolicy with an HTTP path rule
+- id: c
+  text: CiliumClusterwideNetworkPolicy with a clusterwide endpoint selector
+- id: d
+  text: A Kubernetes Service with a targetPort value
+answer:
+- a
+explanation:
+  correct: A standard NetworkPolicy can select local pods and describe namespace and pod peers plus a TCP port,
+    assuming the network plugin enforces the API.
+  wrong:
+    b: CNP is Cilium-specific and the stated requirement does not need HTTP Layer 7 filtering.
+    c: Clusterwide Cilium scope is unnecessary when protected pods are confined to one namespace, and it is not
+      the standard policy API.
+    d: A Service provides service discovery and forwarding configuration, not workload traffic authorization.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - NetworkPolicies are an application-centric construct
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

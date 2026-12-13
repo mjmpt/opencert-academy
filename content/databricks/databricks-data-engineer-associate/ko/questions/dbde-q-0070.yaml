@@ -1,0 +1,20 @@
+id: dbde-q-0070
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 릴리스 워크플로에서는 번들 구성이 유효한 경우에만 스테이징에 배포해야 합니다.
+question: 배포 전 차단 단계에 어떤 명령을 사용해야 합니까?
+options:
+- id: a
+  text: databricks bundle validate -t staging
+- id: b
+  text: databricks bundle deploy -t staging
+- id: c
+  text: databricks bundle run -t staging
+- id: d
+  text: databricks bundle destroy -t staging
+explanation:
+  correct: bundle validate는 번들 구성을 확인하고 선택된 대상과 워크스페이스 ID를 보고합니다. bundle deploy를 실행하기 전에 이 명령을 통과 조건으로 사용해야 합니다.
+  wrong:
+    b: 이는 리소스를 배포하며 배포 전 검증 통과 조건이 아닙니다.
+    c: 이는 구성을 검증하는 대신 리소스를 시작합니다.
+    d: 이는 요청된 검증이 아니라 리소스 수명 주기를 파괴적으로 변경하는 명령입니다.

@@ -1,0 +1,48 @@
+id: kcn-q-0050
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has six replicas and can tolerate at most one unavailable replica
+  during an update. The team also wants one temporary extra Pod to speed replacement.
+  Which Deployment settings express that plan?
+question: Which Deployment settings express that availability plan?
+options:
+- id: a
+  text: 'Set `maxUnavailable: 2` and `maxSurge: 0`'
+- id: b
+  text: 'Set `maxUnavailable: 0` and `maxSurge: 0`'
+- id: c
+  text: 'Set `maxUnavailable: 1` and `maxSurge: 1`'
+- id: d
+  text: Set strategy to `Recreate` and keep six replicas
+answer:
+- c
+explanation:
+  correct: These values allow one unavailable replica and one additional Pod during
+    a RollingUpdate.
+  wrong:
+    a: This permits two unavailable replicas and no surge capacity.
+    b: This permits no unavailable replicas and no surge, which can constrain progress.
+    d: Recreate removes the old Pods before creating replacements, contrary to the
+      planned gradual update.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - maxUnavailable
+  - maxSurge
+  - RollingUpdate
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: psmi-q-0034
+exam: psm-i
+objective_ids:
+- psmi-framework-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Scrum Team selected several items for the Sprint, then discovers a better sequence for delivering the
+  objective.
+question: Which statement about the Sprint Backlog is accurate?
+options:
+- id: a
+  text: It is a real-time plan by and for Developers that they update as they learn.
+- id: b
+  text: It is a fixed list owned by the Product Owner.
+- id: c
+  text: It is the complete list of all future product work.
+- id: d
+  text: It records only completed items and cannot change during a Sprint.
+answer:
+- a
+explanation:
+  correct: Developers own the Sprint Backlog plan and update it as more is learned.
+  wrong:
+    b: The Product Owner is accountable for Product Backlog management, not ownership of the Developers plan.
+    c: The Product Backlog, not the Sprint Backlog, is the source of product work.
+    d: The Sprint Backlog is a current plan, not a completion-only report.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,27 @@
+id: lfcs-q-0027
+exam: lfcs
+lang: de
+scenario: Ein Anwendungsserver erreicht einen internen DNS-Server über dessen IP-Adresse, und eine IP-Routensuche
+  wählt das erwartete Gateway aus. Der vollqualifizierte Dienstname kann weiterhin nicht aufgelöst werden, andere
+  Namen jedoch schon.
+question: Welche nächste Untersuchung zielt am unmittelbarsten auf einen namensspezifischen Auflösungsfehler ab?
+options:
+- id: a
+  text: Prüfen Sie den relevanten DNS-Zoneneintrag sowie den DNS-Status und den Suchdomänenstatus des Resolvers
+    pro Verbindung.
+- id: b
+  text: Leeren Sie alle IPv4-Adressen und warten Sie, bis DHCP neue Werte zuweist.
+- id: c
+  text: Ersetzen Sie das Standardgateway durch die Adresse des DNS-Servers.
+- id: d
+  text: Deaktivieren Sie IPv6 global, damit die DNS-Abfrage IPv4 verwendet.
+explanation:
+  correct: Eine bestehende Namensauflösung und funktionierendes Routing grenzen das Problem auf den abgefragten
+    Eintrag oder den Resolverpfad ein, einschließlich der DNS-Auswahl pro Verbindung.
+  wrong:
+    b: Die vorliegenden Hinweise stützen keine Erneuerung der Adressierung. Sie könnte einen Server beeinträchtigen,
+      dessen Netzwerkeinstellungen bereits funktionieren.
+    c: Ein DNS-Server ist normalerweise nicht der nächste Hop für andere Ziele. Das Ersetzen des Standardgateways
+      würde das Routing beeinträchtigen.
+    d: Andere Namen werden aufgelöst. Daher ist das globale Deaktivieren von IPv6 eine unnötig weitreichende Änderung
+      und behebt keinen fehlenden DNS-Eintrag.

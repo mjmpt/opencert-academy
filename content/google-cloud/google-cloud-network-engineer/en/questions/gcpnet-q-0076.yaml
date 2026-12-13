@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants direct connectivity between Google Cloud and a workload network in another cloud provider.
+question: Which service fits the endpoints?
+options:
+- id: a
+  text: Dedicated Interconnect
+- id: b
+  text: Cross-Cloud Interconnect
+- id: c
+  text: Cloud DNS forwarding
+- id: d
+  text: HA VPN only
+answer:
+- b
+explanation:
+  correct: Cross-Cloud Interconnect directly connects Google and another cloud provider network.
+  wrong:
+    a: Dedicated connects an on-premises customer network directly to Google.
+    c: DNS forwarding handles name queries, not network connectivity.
+    d: VPN may be an option but does not match the specified direct Interconnect requirement.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Traffic between your networks doesn't traverse the public internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0076

@@ -1,0 +1,48 @@
+id: cca-q-0028
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security architect wants to evaluate workload peer identity for service-to-service connections and is
+  preparing a production approval request.
+question: Which statement should the architect include about Cilium mutual authentication?
+options:
+- id: a
+  text: It uses SPIFFE-based identity and is documented as beta with limitations
+- id: b
+  text: It replaces network policy and makes every authenticated operation permissible
+- id: c
+  text: It is stable and has no documented compatibility constraints
+- id: d
+  text: It is the same control as WireGuard and needs no identity framework
+answer:
+- a
+explanation:
+  correct: Cilium documents SPIFFE-based identity for mutual authentication and marks the feature beta, with limitations
+    that must be assessed before production use.
+  wrong:
+    b: Authentication does not grant authorization for every request, so network and application access controls
+      remain relevant.
+    c: The current documentation explicitly calls the feature beta and lists development and compatibility limitations.
+    d: WireGuard provides transparent traffic encryption; mutual authentication addresses peer identity and uses
+      an identity framework.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/mutual-authentication/mutual-authentication/
+  title: Mutual Authentication (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - SPIFFE
+  - considered beta
+  - limitations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

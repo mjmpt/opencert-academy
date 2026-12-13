@@ -1,0 +1,44 @@
+id: cks-q-0068
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A runtime alert identifies a shell in a container, while the platform team is checking whether a deployment
+  or approved diagnostic session explains it.
+question: Which additional record most directly identifies the authenticated principal that changed the Pod through
+  the Kubernetes API?
+options:
+- id: a
+  text: A container stdout line containing the Pod name.
+- id: b
+  text: A Kubernetes API audit event for the relevant request.
+- id: c
+  text: A node CPU utilization sample for the alert interval.
+- id: d
+  text: A Service object listing the Pod selector.
+answer:
+- b
+explanation:
+  correct: An API audit event records request context, including the authenticated user when captured by policy.
+  wrong:
+    a: Application output may mention a Pod but does not establish who authenticated to the API.
+    c: A CPU sample describes resource use, not the identity behind an API request.
+    d: A Service selector identifies matching workloads, not the principal that changed them.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - who initiated it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

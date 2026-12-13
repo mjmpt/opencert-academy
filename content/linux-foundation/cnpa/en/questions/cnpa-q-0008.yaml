@@ -1,0 +1,47 @@
+id: cnpa-q-0008
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production deployment causes a service outage. The release used the approved pipeline, but the readiness
+  test did not cover a required configuration value. The review meeting is scheduled after service restoration.
+question: What should the joint platform and product review prioritize?
+options:
+- id: a
+  text: Record the timeline and contributing conditions, then assign owners to add and verify the missing configuration
+    check.
+- id: b
+  text: Remove the readiness test so the pipeline cannot block future releases.
+- id: c
+  text: Determine which engineer submitted the change and require that person to approve future deployments.
+- id: d
+  text: Transfer ownership of the application to the platform team because the shared pipeline was involved.
+answer:
+- a
+explanation:
+  correct: A blameless review examines events and system conditions, then tracks concrete changes that reduce recurrence.
+    Both teams should contribute where their components were involved.
+  wrong:
+    b: Removing a useful check would reduce feedback and leave the underlying configuration risk in place.
+    c: Focusing on an individual does not explain why the workflow permitted the gap or prevent the same condition
+      from affecting another change.
+    d: Involvement of a shared delivery capability does not automatically transfer product service ownership to
+      the platform team.
+sources:
+- url: https://sre.google/sre-book/postmortem-culture/
+  title: Google SRE Postmortem Culture
+  checked: '2026-12-13'
+  expect:
+  - without indicting any individual or team for bad or inappropriate behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

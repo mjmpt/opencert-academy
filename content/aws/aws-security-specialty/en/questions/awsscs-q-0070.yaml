@@ -1,0 +1,46 @@
+id: awsscs-q-0070
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A central audit service is integrated with AWS Organizations. During cleanup, an operator plans to disable
+  the integration directly in the Organizations console, but the service may need to remove resources it created.
+question: Which approach best preserves the service's cleanup behavior?
+options:
+- id: a
+  text: Delete every service-linked role manually before changing trusted access.
+- id: b
+  text: Disable the integration through the trusted service's own console, CLI, or API when available.
+- id: c
+  text: Remove the management account from the organization to stop the integration.
+- id: d
+  text: Attach an SCP denying the service principal and leave trusted access enabled.
+answer:
+- b
+explanation:
+  correct: AWS recommends using the integrated service's workflow when available so it can perform required cleanup
+    as trusted access is disabled.
+  wrong:
+    a: Manually deleting generated roles can interrupt service behavior and does not perform the service's documented
+      cleanup workflow.
+    c: The management account owns the organization; removing it is not the supported way to retire a service integration.
+    d: An SCP denial is not equivalent to disabling trusted access and can leave integration state and resources
+      inconsistent.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_integrate_services.html
+  title: Using AWS Organizations with other AWS services (AWS)
+  checked: '2026-12-13'
+  expect:
+  - trusted service's console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

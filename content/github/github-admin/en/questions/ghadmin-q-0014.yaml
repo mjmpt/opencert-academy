@@ -1,0 +1,45 @@
+id: ghadmin-q-0014
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'Internal platform team: A workflow needs to read a file in the same repository that contains the workflow.
+  The organization prefers avoiding stored personal credentials.'
+question: What should the administrator recommend first?
+options:
+- id: a
+  text: Create an organization owner’s classic personal access token and store it as a repository secret.
+- id: b
+  text: Use the repository’s GITHUB_TOKEN and grant only the required contents permission.
+- id: c
+  text: Create an OAuth App and grant it organization-wide administration.
+- id: d
+  text: Use an SSH private key shared by every workflow in the enterprise.
+answer:
+- b
+explanation:
+  correct: GitHub recommends the built-in GITHUB_TOKEN for API access in a GitHub Actions workflow. Its permissions
+    can be set with the workflow permissions key, and its access is limited to the repository containing the workflow.
+  wrong:
+    a: A personal token is unnecessary for same-repository workflow access and creates avoidable long-lived credential
+      risk.
+    c: An OAuth App is not required for this same-repository task; organization-wide administration is excessive.
+    d: A shared private key broadens credential exposure and is not the first choice when the built-in token fits.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/authentication/keeping-your-account-and-data-secure/about-authentication-to-github
+  title: About authentication to GitHub (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - authenticate with the built-in GITHUB_TOKEN instead of creating a token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

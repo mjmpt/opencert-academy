@@ -1,0 +1,45 @@
+id: cgoa-q-0066
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team stores desired manifests in object storage with versioning enabled. It wants a production audit
+  that identifies exactly what was reconciled and how it was approved.
+question: Which control set closes the main gap?
+options:
+- id: a
+  text: Record an immutable object version or checksum, require a validation and approval workflow, and restrict
+    writes.
+- id: b
+  text: Rely on bucket versioning because it automatically creates code review approvals.
+- id: c
+  text: Allow all cluster operators to overwrite the production object so incident fixes are immediate.
+- id: d
+  text: Record only the bucket name because object versions are internal implementation details.
+answer:
+- a
+explanation:
+  correct: Version identity, controlled writes, and an explicit review and promotion workflow make the stored object
+    traceable and governed.
+  wrong:
+    b: Versioning can retain variants but does not itself establish proposal review or approval.
+    c: Broad write access weakens integrity and makes it difficult to establish who changed desired state.
+    d: A bucket name does not distinguish the exact object version applied.
+sources:
+- url: https://fluxcd.io/flux/components/source/buckets/
+  title: Buckets (Flux)
+  checked: '2026-12-13'
+  expect:
+  - Bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

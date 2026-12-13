@@ -1,0 +1,45 @@
+id: cgoa-q-0051
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A retailer's canary reaches its final traffic step, but the database migration has removed a column still
+  read by the stable application. The rollout controller reports that promotion completed.
+question: What should the release engineer conclude before declaring rollback safe?
+options:
+- id: a
+  text: Controller completion guarantees that application data can be reversed with the traffic switch.
+- id: b
+  text: A blue-green deployment would automatically reverse every database write.
+- id: c
+  text: The team must assess data compatibility and side effects separately from rollout status.
+- id: d
+  text: The team should increase canary traffic so the old version can read the removed column.
+answer:
+- c
+explanation:
+  correct: Rollout state describes deployment progression. It does not undo schema changes or business side effects,
+    so compatibility must be assessed separately.
+  wrong:
+    a: Switching traffic does not restore a removed column or reverse writes.
+    b: Blue-green controls environments and traffic selection. It does not automatically reverse database operations.
+    d: Increasing exposure cannot make the stable binary compatible with a removed schema element.
+sources:
+- url: https://fluxcd.io/flagger/usage/deployment-strategies/
+  title: Deployment Strategies (Flagger, Flux)
+  checked: '2026-12-13'
+  expect:
+  - Blue/Green (traffic switching)
+  - Blue/Green Deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

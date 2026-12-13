@@ -1,0 +1,20 @@
+id: cks-q-0048
+exam: cks
+lang: zh-hans
+scenario: 已为沙箱处理程序配置 RuntimeClass，但请求使用它的 Pod 仍无法调度，因为只有部分节点安装了该处理程序。
+question: 哪项配置更改可以解决节点兼容性问题？
+options:
+- id: a
+  text: 为 RuntimeClass 添加调度节点选择器，使其匹配受支持的节点。
+- id: b
+  text: 添加一个包含处理程序名称的 Secret 卷。
+- id: c
+  text: 移除 Pod 的命名空间，使其可以在整个集群中调度。
+- id: d
+  text: 将 Pod 重启策略设置为 Always。
+explanation:
+  correct: RuntimeClass 调度约束可以将 Pod 定向到已配置为支持所选运行时处理程序的节点。
+  wrong:
+    b: Secret 卷无法安装或选择节点运行时配置。
+    c: Pod 必须属于某个命名空间，移除命名空间也不会让节点支持该处理程序。
+    d: 重启策略不会改变节点的运行时能力或调度兼容性。

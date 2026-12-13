@@ -1,0 +1,16 @@
+id: itil-q-0063
+exam: itil5f
+lang: pl
+scenario: "Jeden strumień obsługuje kredyt od pierwszego kontaktu do decyzji. Drugi dostarcza mu dane identyfikacyjne i punktację biura informacji kredytowej. Trzeci szkoli personel obsługujący oba strumienie."
+question: "Która klasyfikacja jest prawidłowa?"
+options:
+  - { id: a, text: "Training is outside any value stream" }
+  - { id: b, text: "Enabling streams never affect core outcomes" }
+  - { id: c, text: "Loan processing is the core stream. Identity data supply is an enabling stream. Staff training is also enabling" }
+  - { id: d, text: "All three are core streams" }
+explanation:
+  correct: "Główne strumienie zapewniają konsumentowi oczekiwany rezultat. Strumienie wspierające dostarczają zdolności, od których zależą główne strumienie, w tym dane i rozwój kompetencji pracowników."
+  wrong:
+    a: "Rozwijanie kompetencji personelu wspiera główne strumienie i należy uwzględnić je w analizie strumieni."
+    b: "Strumienie wspierające często wyznaczają górną granicę wydajności i jakości głównych strumieni."
+    d: "Tylko strumień obsługi kredytu bezpośrednio zapewnia konsumentowi oczekiwany rezultat."

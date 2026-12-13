@@ -1,0 +1,38 @@
+id: lfcs-q-0022
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web service's document directory was moved to a new path. Its Unix mode bits allow the service to read
+  the files, but an SELinux denial appears after the move. The path needs a durable policy mapping.
+question: Which procedure should the administrator use for the new path?
+options:
+- id: a
+  text: Add a persistent file-context rule with semanage fcontext, then apply it using restorecon.
+- id: b
+  text: Use chcon once and rely on the current label to survive future relabeling.
+- id: c
+  text: Disable SELinux so the service can read the directory.
+- id: d
+  text: Run chmod recursively and leave all SELinux labels unchanged.
+answer:
+- a
+explanation:
+  correct: A file-context rule records the intended mapping for the path, and restorecon applies the policy-defined
+    label to existing files.
+  wrong:
+    b: chcon changes the current label but does not add a persistent path rule, so a later relabel can replace it.
+    c: Disabling enforcement removes the control instead of fixing the path's intended label and may affect unrelated
+      services.
+    d: Mode bits address discretionary access. They do not correct an SELinux type mismatch.
+sources:
+- url: https://man7.org/linux/man-pages/man8/restorecon.8.html
+  title: restorecon(8), Linux man-pages
+  checked: '2026-12-13'
+  expect:
+  - This program is primarily used to set the security context
+exam_version: No version identifier published on the current official pages checked
+status: draft

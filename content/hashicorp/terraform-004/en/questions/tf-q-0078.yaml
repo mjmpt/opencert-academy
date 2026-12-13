@@ -1,0 +1,43 @@
+id: tf-q-0078
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team changes a registry module constraint and runs `terraform init -upgrade` in a branch.
+question: What is the next appropriate review step before deployment?
+options:
+- id: a
+  text: Assume a patch release cannot change behavior.
+- id: b
+  text: Run apply immediately because initialization validated the release.
+- id: c
+  text: Delete `.terraform.lock.hcl` so the module is fully upgraded.
+- id: d
+  text: Inspect the selected module release and a plan for replacements or deletions.
+answer:
+- d
+explanation:
+  correct: Initialization selects and retrieves dependencies; review release notes and planned infrastructure effects
+    before deployment.
+  wrong:
+    a: Release numbering does not replace review of actual changes.
+    b: Initialization is not an approval to mutate infrastructure.
+    c: The provider lock file is not a module upgrade switch.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/sources
+  title: Module Sources
+  checked: '2026-12-12'
+  expect:
+  - Add a module block to your configuration and configure the source, version, and required inputs.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

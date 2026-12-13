@@ -1,0 +1,44 @@
+id: jsec-q-0036
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team is checking why one threat category is unavailable on an MX router. The same category
+  is visible on the organization's SRX firewalls, and both platforms have active management connectivity.
+question: Which explanation matches Juniper's documented platform support for SecIntel categories?
+options:
+- id: a
+  text: MX supports all categories, while SRX is limited to infected-host feeds.
+- id: b
+  text: SRX supports all listed categories, while MX supports only C&C and GeoIP feeds.
+- id: c
+  text: Both platforms support every category whenever the devices can reach ATP Cloud.
+- id: d
+  text: Neither platform supports C&C feeds unless a customer feed is also configured.
+answer:
+- b
+explanation:
+  correct: Juniper's SecIntel overview states that SRX supports all SecIntel feed categories, while MX supports
+    only C&C and GeoIP feeds.
+  wrong:
+    a: This reverses the documented platform support. SRX is the platform with support for all listed categories.
+    c: Network reachability does not remove platform support limits. The MX category set remains narrower.
+    d: C&C is a listed Juniper threat feed. A customer feed is not a prerequisite for its existence.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/secintel-feeds-overview-and-benefits.html
+  title: SecIntel Feeds Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - SRX Series Firewalls support all SecIntel feed categories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

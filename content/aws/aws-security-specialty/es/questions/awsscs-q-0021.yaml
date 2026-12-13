@@ -1,0 +1,25 @@
+id: awsscs-q-0021
+exam: aws-security-specialty
+lang: es
+scenario: Un hallazgo de GuardDuty identifica un host de aplicación EC2 potencialmente comprometido. El equipo de
+  respuesta debe bloquear el nuevo acceso de red y, al mismo tiempo, preservar la instancia en ejecución para investigarla.
+question: ¿Qué acción inmediata contiene mejor la instancia y conserva su estado actual?
+options:
+- id: a
+  text: Archive el hallazgo y espere otra alerta antes de actuar.
+- id: b
+  text: Termine la instancia y lance un reemplazo antes de recopilar sus detalles.
+- id: c
+  text: Agregue una regla de salida amplia que permita a los investigadores llegar a todos los destinos.
+- id: d
+  text: Asocie un grupo de seguridad restrictivo de aislamiento y elimine los demás grupos de seguridad de la instancia.
+explanation:
+  correct: Un grupo de seguridad restrictivo dedicado bloquea nuevas rutas de tráfico y, a la vez, mantiene la instancia
+    disponible para investigarla. El equipo de respuesta debe verificar todos los grupos asociados y tener en cuenta
+    las conexiones existentes con seguimiento.
+  wrong:
+    a: Archivar el hallazgo no aísla un recurso potencialmente comprometido ni evalúa si la actividad está autorizada.
+    b: La terminación inmediata puede destruir pruebas útiles en vivo y omite la determinación del alcance. Reemplace
+      el host cuando la investigación y la contención respalden esa decisión.
+    c: Una autorización amplia del tráfico de salida debilita la contención y puede permitir que continúe la transferencia
+      de comandos o datos.

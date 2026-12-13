@@ -1,0 +1,38 @@
+id: cca-q-0011
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two Cilium policies select the same inventory endpoint. One permits ingress from the reporting namespace
+  on TCP 9443. Another permits ingress from a broader set of application pods on the same port.
+question: How should the operator interpret traffic allowed by the two matching policies?
+options:
+- id: a
+  text: The narrower rule takes precedence and removes access granted by the broader rule.
+- id: b
+  text: The policies cancel each other, so the endpoint denies all ingress until one is removed.
+- id: c
+  text: The allowed traffic is the union of permissions granted by both matching rules.
+- id: d
+  text: Only the most recently created policy contributes an ingress permission.
+answer:
+- c
+explanation:
+  correct: Cilium allow rules combine. Traffic permitted by either matching rule remains in the overall allowed
+    set.
+  wrong:
+    a: A narrower allow does not subtract permission from a broader matching allow.
+    b: Allow rules do not cancel each other. Unmatched traffic is subject to enforcement, but matching allows remain
+      effective.
+    d: Rule evaluation is not a last-created-wins replacement model.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - traffic matching the union of those rules will be allowed
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

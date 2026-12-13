@@ -1,0 +1,39 @@
+id: vaultadv-q-0015
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two services in the `finance` namespace need different Vault secrets. The reporting service should read
+  only the reporting path, while the invoicing service should read only the invoicing path.
+question: Which configuration best limits the impact of a compromised reporting pod?
+options:
+- id: a
+  text: Give the reporting pod a Kubernetes administrator token and limit its Vault token lifetime.
+- id: b
+  text: Bind both workloads to the namespace default account and attach both policies to one role.
+- id: c
+  text: Bind the reporting role to every service account in the finance namespace and use the default policy.
+- id: d
+  text: Bind a reporting role to a reporting service account and grant it only the reporting policy.
+answer:
+- d
+explanation:
+  correct: A dedicated service account and narrowly scoped Vault policy limit which workload can obtain which Vault
+    capabilities.
+  wrong:
+    a: A Kubernetes administrator token grants excessive cluster authority and does not implement least privilege
+      in Vault.
+    b: Sharing one account and role combines the services' access, so compromise of either workload exposes both
+      policy scopes.
+    c: Allowing every namespace account to use the role expands the set of workloads that can obtain the credential.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/kubernetes
+  title: Kubernetes auth method (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - using a Kubernetes Service Account Token
+status: draft

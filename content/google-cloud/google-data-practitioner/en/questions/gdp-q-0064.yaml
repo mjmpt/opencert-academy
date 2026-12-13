@@ -1,0 +1,42 @@
+id: gdp-q-0064
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL backup job reports success.
+question: What evidence best demonstrates that the recovery plan works?
+options:
+- id: a
+  text: Confirm that the backup plan still appears in the console.
+- id: b
+  text: Increase the backup frequency and assume restore capability follows.
+- id: c
+  text: Copy the job status into the runbook without a restore.
+- id: d
+  text: Restore a representative point into a suitable environment and validate database and application behavior.
+answer:
+- d
+explanation:
+  correct: Recovery requires a restore test and application validation, not only a successful capture job.
+  wrong:
+    a: Plan visibility does not demonstrate restore integrity.
+    b: Frequency alone does not prove a usable restore.
+    c: A record of backup completion is insufficient evidence.
+sources:
+- url: https://docs.cloud.google.com/backup-disaster-recovery/docs/concepts/backup-dr
+  title: Backup and DR overview
+  checked: '2026-12-13'
+  expect:
+  - Backup vault enforces write once, read many (WORM) immutability and indelibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

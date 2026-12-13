@@ -1,0 +1,48 @@
+id: psmi-q-0050
+exam: psm-i
+objective_ids:
+- psmi-people-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a Daily Scrum, a manager asks each Developer to report yesterday’s hours to the Scrum Master.
+question: What should the Scrum Master encourage instead?
+options:
+- id: a
+  text: Keep the status round, then add a separate planning meeting for Developers.
+- id: b
+  text: Use the event for Developers to inspect progress toward the Sprint Goal and adapt their plan.
+- id: c
+  text: Have the Scrum Master summarize progress so Developers can return to coding.
+- id: d
+  text: Ask the Product Owner to approve each Developer’s next task.
+answer:
+- b
+explanation:
+  correct: The Daily Scrum is for Developers to inspect progress toward the Sprint Goal and adapt their plan.
+  wrong:
+    a: An hours-based status round does not serve the event’s purpose, and adding another planning meeting does
+      not correct it.
+    c: The Developers, rather than the Scrum Master, use the event to decide how to adapt their work.
+    d: Developers self-manage their work; the Product Owner does not approve each task.
+sources:
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - self-managing
+- url: https://www.scrum.org/resources/professional-scrum-competency-developing-people-and-teams
+  title: Developing People and Teams competency
+  checked: '2026-12-13'
+  expect:
+  - Scrum Teams are self-managing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

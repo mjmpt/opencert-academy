@@ -1,0 +1,20 @@
+id: kcn-q-0012
+exam: kcna
+lang: ja
+scenario: チームは 2 つのアプリケーションを分離するために namespace を使用しています。この境界について正しい説明はどれですか？
+question: namespace のスコープとその限界を正しく説明しているのはどれですか？
+options:
+- id: a
+  text: namespace 対象オブジェクトの名前をスコープ化する。アクセス制御とネットワーク分離には、それぞれ該当するポリシーが必要である。
+- id: b
+  text: Pod との間のすべてのネットワークトラフィックを自動的に遮断する。
+- id: c
+  text: クラスター範囲の Node と PersistentVolume をその中に含める。
+- id: d
+  text: クラスター管理者が namespace 内のオブジェクトを読み取れないようにする。
+explanation:
+  correct: namespace は namespace 対象リソースをスコープ化し、ポリシーを整理するためにも使えますが、RBAC と NetworkPolicy は別個の制御を提供します。
+  wrong:
+    b: ネットワーク分離はポリシーとネットワーク実装に依存し、namespace を作成しただけでは実現しません。
+    c: Node と PersistentVolume は namespace に含まれるのではなく、クラスター範囲のリソースです。
+    d: namespace によって、クラスター全体に適用される管理者の認可が無効になることはありません。

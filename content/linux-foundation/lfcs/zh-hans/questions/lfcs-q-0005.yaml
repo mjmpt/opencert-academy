@@ -1,0 +1,20 @@
+id: lfcs-q-0005
+exam: lfcs
+lang: zh-hans
+scenario: 某个 systemd 单元使用 Type=exec，但服务二进制文件路径在部署期间发生了更改。运维人员需要让启动操作报告调用失败，而不是将仅完成 fork 操作视为已就绪。
+question: 他们应当预期此服务类型具有哪种行为？
+options:
+- id: a
+  text: 服务二进制文件成功执行后，管理器会认为启动成功。
+- id: b
+  text: 管理器读取单元文件后立即将服务标记为就绪。
+- id: c
+  text: 管理器会等待所有客户端请求都成功完成。
+- id: d
+  text: 管理器会等待进程执行 fork，且其原始父进程退出。
+explanation:
+  correct: Type=exec 会将启动成功的判定推迟到配置的服务二进制文件成功执行之后，因此会报告可执行文件缺失。
+  wrong:
+    b: 读取单元定义并不是 Type=exec 所描述的启动里程碑。
+    c: systemd 服务启动通常不会等待应用的所有客户端工作完成；那属于单独的运行状况或工作负载检查。
+    d: 这种启动模型对应的是 Type=forking，而不是 Type=exec。

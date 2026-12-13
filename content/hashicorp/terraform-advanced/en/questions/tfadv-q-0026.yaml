@@ -1,0 +1,44 @@
+id: tfadv-q-0026
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A deployment creates a network endpoint and then a service attachment. The attachment consumes the endpoint
+  ID, but it must also wait for a separate compliance policy binding that is not referenced in any attachment argument.
+question: Which configuration expresses the additional ordering requirement?
+options:
+- id: a
+  text: Add ignore_changes for the policy binding attributes on the attachment.
+- id: b
+  text: Add depends_on for the policy binding to the attachment resource.
+- id: c
+  text: Set create_before_destroy on the endpoint so Terraform orders all resources.
+- id: d
+  text: Replace the endpoint ID reference with a literal value in the attachment.
+answer:
+- b
+explanation:
+  correct: An explicit dependency represents an ordering relationship Terraform cannot infer from argument references.
+  wrong:
+    a: ignore_changes suppresses selected attribute diffs and does not add a dependency edge.
+    c: Replacement ordering affects lifecycle actions, not the independent policy prerequisite.
+    d: Removing the reference would remove a useful implicit dependency and would not order the policy binding.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/meta-arguments/depends_on
+  title: depends_on meta-argument reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The depends_on meta-argument instructs Terraform to complete all actions on the dependency object
+  - instructs Terraform to complete all actions on the dependency object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

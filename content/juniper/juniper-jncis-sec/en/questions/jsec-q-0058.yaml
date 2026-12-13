@@ -1,0 +1,38 @@
+id: jsec-q-0058
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network engineer is preparing two supported SRX firewalls for a chassis cluster. The devices
+  currently run different Junos OS versions.
+question: What should the engineer do before beginning cluster formation?
+options:
+- id: a
+  text: Configure separate cluster IDs so each release can join independently.
+- id: b
+  text: Align both devices to the same Junos OS version using a supported procedure.
+- id: c
+  text: Leave the versions different and disable state synchronization.
+- id: d
+  text: Form the cluster first, then upgrade only the active node.
+answer:
+- b
+explanation:
+  correct: Juniper's preparation requirements call for both devices to run the same Junos OS version before
+    they form the cluster.
+  wrong:
+    a: The cluster uses a common cluster identity, and separate IDs do not address the version requirement.
+    c: Disabling synchronization does not make an unsupported version mismatch a valid cluster prerequisite.
+    d: The version requirement applies to forming the pair, so postponing alignment until afterward is
+      not the documented preparation sequence.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/concept/chassis-cluster-formation-understanding.html
+  title: Preparing Your Equipment for Chassis Cluster Formation (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Both the devices must be running the same Junos OS version
+status: draft

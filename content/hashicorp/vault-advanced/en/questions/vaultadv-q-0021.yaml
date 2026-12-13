@@ -1,0 +1,46 @@
+id: vaultadv-q-0021
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1g
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security team generated a root token for a narrowly approved remediation and confirmed that the remediation
+  succeeded.
+question: What is the appropriate next step for the generated token?
+options:
+- id: a
+  text: Store it as the shared credential for routine service administration.
+- id: b
+  text: Add its value to the incident record so the next team can reuse it.
+- id: c
+  text: Revoke it after the authorized task and confirm temporary copies were removed.
+- id: d
+  text: Disable all authentication methods so no other token can be created.
+answer:
+- c
+explanation:
+  correct: The root token has broad authority. After its approved temporary use, revoke it and remove temporary
+    copies as part of closeout.
+  wrong:
+    a: Routine administration should use policy scoped credentials issued through normal authentication methods.
+    b: A ticket is not an appropriate place to retain a root token, and reuse extends its exposure.
+    d: The root token is the authentication method that cannot be disabled, and disabling other methods is unrelated
+      to safe closeout.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - only auth method that cannot be disabled
+  - policies control what the token holder is allowed to do
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

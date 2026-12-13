@@ -1,0 +1,20 @@
+id: pmp-q-0217
+exam: pmp
+lang: pl
+scenario: Monitorowanie przepisów wykrywa trzy nadchodzące zmiany. W tym kwartale możliwości rejestru zadań wystarczą na ponowne zaplanowanie działań związanych tylko z jedną z nich.
+question: Jak kierownik powinien dokonać wyboru?
+options:
+- id: a
+  text: Ustawić zmiany alfabetycznie według nazw przepisów
+- id: b
+  text: Stosować zasadę „kto pierwszy opublikowany, ten pierwszy obsłużony”, bez względu na wpływ
+- id: c
+  text: Odłożyć wszystkie trzy zmiany na następny kwartał
+- id: d
+  text: Ocenić wpływ na zakres i rejestr zadań, ustalić priorytety według konsekwencji i terminów, a następnie zaplanować kolejność reakcji
+explanation:
+  correct: Należy ustalić priorytety wpływu na zakres i rejestr zadań. Kolejność oparta na konsekwencjach i terminach pozwala właściwie wykorzystać ograniczone możliwości ponownego planowania.
+  wrong:
+    a: Kolejność alfabetyczna jest arbitralna.
+    b: Kolejność publikacji pomija konsekwencje.
+    c: Odłożenie wszystkich zmian narusza najbliższy obowiązek.

@@ -1,0 +1,48 @@
+id: tfadv-q-0033
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application can authenticate to Vault using its workload identity after Terraform provisions a policy
+  and identity binding. The database password is only needed by the running application. The team wants to minimize
+  systems that handle the password.
+question: What should the design do?
+options:
+- id: a
+  text: Have Terraform read the password and publish it as a sensitive root output.
+- id: b
+  text: Put the password in a local variable and remove all output blocks.
+- id: c
+  text: Let the application retrieve its runtime credential from Vault under its own identity.
+- id: d
+  text: Store the password as a variable default and mark the variable sensitive.
+answer:
+- c
+explanation:
+  correct: The application already has a suitable identity and is the component that needs the runtime credential.
+    Direct retrieval avoids placing the password in Terraform's evaluation path.
+  wrong:
+    a: A sensitive output changes routine display but still puts the secret through Terraform and can expose it
+      through state or plans.
+    b: A local value is still evaluated by Terraform. Removing output blocks does not prevent data sources or resource
+      arguments from being recorded.
+    d: A default places secret material in configuration and repository history, while sensitive marking does not
+      erase it from artifacts.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/pro-cert/adv-review
+  title: Advanced exam content list (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - using Vault for secrets management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

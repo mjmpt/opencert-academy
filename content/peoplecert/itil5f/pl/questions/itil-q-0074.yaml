@@ -1,0 +1,16 @@
+id: itil-q-0074
+exam: itil5f
+lang: pl
+scenario: "Kontrola AI jest w rękach centralnego komitetu, który zatwierdza każdą zmianę promptu. Zespoły tworzą niezatwierdzone narzędzia, aby nie zatrzymywać pracy, a zarządzający tracą widoczność."
+question: "Jakie rozwiązanie jest zgodne z ITIL (Version 5)?"
+options:
+  - { id: a, text: "Zachować centralne zatwierdzanie i surowiej karać za niezatwierdzone użycie" }
+  - { id: b, text: "Przyspieszyć zatwierdzanie przez usunięcie kontroli" }
+  - { id: c, text: "Rozdzielić zarządzanie w systemie wartości: ustalać centralnie zasady i progi, realizować je w działaniach łańcucha wartości i praktykach, a wnioski wykorzystywać w ciągłym doskonaleniu" }
+  - { id: d, text: "Przekazać wszystkie decyzje dostawcom" }
+explanation:
+  correct: "Zarządzanie AI działa, gdy zasady, realizacja i uczenie się są rozłożone w całym systemie wartości, z jasno określonymi progami, zamiast skupiać się w jednym wąskim gardle omijanym przez zespoły."
+  wrong:
+    a: "Karanie bez zapewnienia praktycznej, zgodnej ścieżki jeszcze bardziej skłania do ukrywania działań."
+    b: "Usunięcie kontroli zamienia widoczność na szybkość i ryzyko."
+    d: "Obsługa przez dostawcę nie zwalnia dostawcy usług z odpowiedzialności za wyniki."

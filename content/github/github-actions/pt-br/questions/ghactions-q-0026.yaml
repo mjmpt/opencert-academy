@@ -1,0 +1,22 @@
+id: ghactions-q-0026
+exam: github-actions
+lang: pt-br
+scenario: Um analisador YAML local aceita um workflow, mas o GitHub o rejeita porque `runs-on` está aninhado sob
+  `steps`.
+question: O que o responsável pela manutenção deve fazer primeiro?
+options:
+- id: a
+  text: Altere o rótulo do runner até que algum corresponda por acaso ao aninhamento atual.
+- id: b
+  text: Renomeie o arquivo para `action.yml` para que as chaves do workflow sejam aceitas como metadados de ação.
+- id: c
+  text: Mova `runs-on` para dentro do job e valide a estrutura do workflow em relação à sintaxe do Actions.
+- id: d
+  text: Remova o job e coloque `runs-on` diretamente sob o nome do workflow.
+explanation:
+  correct: '`runs-on` é uma propriedade de job, então corrija o aninhamento e verifique a sintaxe do workflow.'
+  wrong:
+    a: Os rótulos do runner selecionam um runner, mas não corrigem uma estrutura inválida de workflow.
+    b: Um arquivo de metadados de ação descreve uma ação reutilizável. Renomear um workflow não corrige uma configuração
+      de job no lugar errado.
+    d: Um workflow exige jobs, e um runner é configurado em um job.

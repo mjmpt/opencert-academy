@@ -1,0 +1,46 @@
+id: tfadv-q-0024
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations team stores a startup template in the module directory. The template is checked into version
+  control before each run, and the team wants Terraform to substitute a supplied object of values into its template
+  directives.
+question: Which function matches this requirement?
+options:
+- id: a
+  text: fileset, because it reads a template and substitutes each matching filename.
+- id: b
+  text: templatefile, because it renders an existing template with supplied variables.
+- id: c
+  text: filebase64, because it renders interpolation sequences before encoding.
+- id: d
+  text: jsonencode, because it parses template directives and resolves their variables.
+answer:
+- b
+explanation:
+  correct: templatefile reads an existing template and renders its interpolation and directives with the supplied
+    object of variables.
+  wrong:
+    a: fileset returns matching file names relative to a directory. It does not read or render their contents.
+    c: filebase64 returns file bytes encoded as Base64. It does not evaluate Terraform template expressions.
+    d: jsonencode serializes a Terraform value to JSON text. It does not read a file or process template directives.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/functions/templatefile
+  title: Terraform templatefile function
+  checked: '2026-12-13'
+  expect:
+  - templatefile reads the file at the given path and renders its content as a template
+  - supplied set of template variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

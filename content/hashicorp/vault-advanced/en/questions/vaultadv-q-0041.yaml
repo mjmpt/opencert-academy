@@ -1,0 +1,44 @@
+id: vaultadv-q-0041
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Three Raft voting nodes are placed in three failure zones. One zone loses power, but the other two nodes
+  can still communicate and have healthy persistent storage.
+question: What is the expected quorum outcome?
+options:
+- id: a
+  text: The failed voter is removed automatically and the cluster becomes a two-node cluster.
+- id: b
+  text: The cluster must wait for the failed node because all voters are required.
+- id: c
+  text: The surviving standby can serve independently without Raft leadership.
+- id: d
+  text: The two surviving voters retain a majority and can make progress.
+answer:
+- d
+explanation:
+  correct: Two of three voters form a majority, allowing the Raft cluster to make progress while one voter is unavailable.
+  wrong:
+    a: Failure does not itself perform an automatic membership change; the team should use documented peer procedures.
+    b: Raft needs a majority, not every voter, so one unavailable member does not block a three-voter cluster.
+    c: A standby is still part of the cluster and does not bypass the need for a functioning majority and active
+      node.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/storage/raft
+  title: Integrated storage (Raft) backend
+  checked: '2026-12-13'
+  expect:
+  - Raft Consensus Algorithm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: az700-q-0011
+exam: az-700
+lang: de
+scenario: Ein Unternehmen betreibt unterstützte NVAs, deren Routenankündigungen sich ändern, wenn Zweigstellennetzwerke
+  hinzukommen. Derzeit aktualisieren die Engineers die statischen Routenlisten auf jedem Gerät.
+question: Welcher Azure-Dienst ist dafür ausgelegt, Routen dynamisch mit den Geräten auszutauschen?
+options:
+- id: a
+  text: Network Watcher-Verbindungsproblembehandlung, die nach Zeitplan ausgeführt wird.
+- id: b
+  text: Azure NAT Gateway mit einem angefügten öffentlichen IP-Präfix.
+- id: c
+  text: Azure Route Server, der BGP zum Routenaustausch mit der unterstützten NVA verwendet.
+- id: d
+  text: Eine öffentliche DNS-Zone mit Einträgen für jedes Zweigstellenpräfix.
+explanation:
+  correct: Azure Route Server tauscht mithilfe von BGP Routen zwischen Azure und unterstützten NVAs aus. Dadurch
+    wird der manuelle Pflegeaufwand für Routen bei sich ändernden Präfixen verringert.
+  wrong:
+    a: Die Verbindungsproblembehandlung diagnostiziert die Konnektivität. Sie ist kein Dienst für dynamisches Routing.
+    b: NAT Gateway ermöglicht die ausgehende Quelladressübersetzung. Es tauscht keine Netzwerkrouten aus.
+    d: DNS-Einträge ordnen Namen Adressen zu und installieren keine Netzwerkrouten.

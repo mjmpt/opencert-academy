@@ -1,0 +1,43 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0049
+objective_ids:
+- cnpa-3.2
+difficulty_target: medium
+scenario: A payment API and shared ingress show errors after a rollout. Three teams propose changes in separate
+  threads.
+question: What should the designated incident commander do first?
+options:
+- id: a
+  text: Set a shared response channel, state the immediate service objective, and assign investigation owners
+- id: b
+  text: Ask each team to roll back its latest change
+- id: c
+  text: Take over packet analysis and change ingress personally
+- id: d
+  text: Wait for the next scheduled status report
+answer:
+- a
+explanation:
+  correct: The commander coordinates response priorities and assigns technical work.
+  wrong:
+    b: Uncoordinated rollbacks can create more failures.
+    c: Command should not displace technical ownership.
+    d: Waiting delays containment.
+sources:
+- url: https://sre.google/workbook/incident-response/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - incident commander

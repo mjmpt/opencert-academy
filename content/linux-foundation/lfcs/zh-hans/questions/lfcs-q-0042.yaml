@@ -1,0 +1,20 @@
+id: lfcs-q-0042
+exam: lfcs
+lang: zh-hans
+scenario: 服务器的主路由表中有一条通过 `eth0` 到 `10.80.4.0/24` 的路由，但源自 `192.0.2.50` 的流量却通过意外的接口发出。该服务器有多个上行链路。
+question: 哪种检查最适合用来确定策略路由是否改变了该源地址的路径？
+options:
+- id: a
+  text: 检查 `ip rule show`、所有表中的路由，并查询 `ip route get 10.80.4.10 from 192.0.2.50`。
+- id: b
+  text: 运行 `nft list ruleset`，并假定过滤器中第一个匹配的规则会选择路由表。
+- id: c
+  text: 只读取 `ip route show default` 并比较网关名称。
+- id: d
+  text: 读取 `/etc/hosts`，并确认远程地址有主机名条目。
+explanation:
+  correct: 策略规则可以根据源地址选择非主路由表，因此应检查规则和路由表，并使用相关源地址进行查询。
+  wrong:
+    b: nftables 可以过滤或标记数据包，但仅通过读取第一个过滤规则无法推断路由表选择结果。
+    c: 默认路由列表会省略特定前缀和可能决定所选路径的策略路由表。
+    d: 目标地址已经是 IP 地址，而主机文件中的名称解析无法显示内核的策略路由决策。

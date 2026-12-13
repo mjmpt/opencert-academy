@@ -1,0 +1,26 @@
+id: ghf-q-0102
+exam: github-foundations
+lang: es
+scenario: Una integración piloto solicita acceso a todos los repositorios, aunque solo necesita la función de informes
+  para dos de ellos.
+question: ¿Cuál es el siguiente paso administrativo más sensato?
+options:
+- id: a
+  text: Pedir al propietario que justifique los permisos más amplios y limitar el alcance del piloto cuando sea
+    posible.
+- id: b
+  text: Instalarla en toda la organización para que otros equipos no tengan que volver a evaluarla.
+- id: c
+  text: Rechazarla únicamente porque todas las aplicaciones de Marketplace son inseguras.
+- id: d
+  text: Autorizarla como usuario para eludir la revisión de la organización.
+explanation:
+  correct: El propietario debe explicar el acceso solicitado, y el piloto debe usar el alcance de repositorios más
+    limitado que esté disponible.
+  wrong:
+    b: Instalarla en toda la organización concede un acceso más amplio del que necesita el piloto y evita la revisión
+      necesaria.
+    c: Una solicitud amplia merece un análisis cuidadoso, pero la disponibilidad en Marketplace por sí sola no demuestra
+      que todas las aplicaciones sean inseguras.
+    d: La autorización del usuario no elude la revisión de la organización ni reduce el alcance de los repositorios
+      de la aplicación.

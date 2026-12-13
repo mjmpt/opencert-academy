@@ -1,0 +1,43 @@
+id: ghf-q-0058
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants every new cloud development environment to include its project runtime and agreed tools.
+question: What should the repository maintainers add?
+options:
+- id: a
+  text: A personal dotfiles repository only
+- id: b
+  text: A repository dev container configuration
+- id: c
+  text: A GitHub Pages workflow
+- id: d
+  text: A pull request template
+answer:
+- b
+explanation:
+  correct: A repository dev container configuration tailors the Codespaces environment for project requirements.
+  wrong:
+    a: Dotfiles personalize a user environment and are not the shared project configuration.
+    c: Pages workflows publish sites and do not define the development environment.
+    d: A pull request template structures collaboration text, not the development container.
+sources:
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - tailored development environment
+  - the default dev container configuration is used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

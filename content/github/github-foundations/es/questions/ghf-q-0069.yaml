@@ -1,0 +1,25 @@
+id: ghf-q-0069
+exam: github-foundations
+lang: es
+scenario: Un proyecto usa Status únicamente para la planificación interna. El equipo no quiere que arrastrar un
+  elemento entre columnas del proyecto actualice el estado de la incidencia vinculada.
+question: ¿Qué debe hacer el administrador?
+options:
+- id: a
+  text: Habilitar la sincronización del estado de las incidencias y deshabilitar todos los flujos de trabajo integrados
+- id: b
+  text: Crear un hito para cada estado del proyecto
+- id: c
+  text: Mantener desactivada la sincronización del estado de las incidencias
+- id: d
+  text: Reemplazar Status por una etiqueta del repositorio y habilitar la sincronización
+explanation:
+  correct: Mantener desactivada la sincronización conserva Status del proyecto como campo de planificación sin sincronizarlo
+    con el estado de la incidencia.
+  wrong:
+    a: Habilitar la sincronización crea el acoplamiento que el equipo quiere evitar, y los flujos de trabajo integrados
+      son una configuración independiente.
+    b: Los hitos agrupan el trabajo hacia objetivos del repositorio y no controlan la sincronización del estado
+      entre el proyecto y la incidencia.
+    d: Una etiqueta no proporciona el comportamiento independiente solicitado para Status del proyecto, y habilitar
+      la sincronización entraría en conflicto con ello.

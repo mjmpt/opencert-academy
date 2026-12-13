@@ -1,0 +1,20 @@
+id: awsdeng-q-0022
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某应用团队收到针对小型账户记录的不可预测读取请求。请求路径按账户键获取单个账户，并且必须能够扩展，无需管理数据库服务器。
+question: 哪种存储是最适合作为初始候选的选择？
+options:
+- id: a
+  text: Amazon Redshift，因为数据仓库专为键控应用事务而设计。
+- id: b
+  text: Amazon S3，因为对象键可在账户记录之间提供关系联接。
+- id: c
+  text: Amazon DynamoDB，并根据账户访问模式设计表和索引。
+- id: d
+  text: AWS Glue Data Catalog，因为目录表包含应用记录。
+explanation:
+  correct: DynamoDB 是一款托管式 NoSQL 数据库，适用于性能稳定的运营型访问。其键和索引设计应遵循应用查询模式。
+  wrong:
+    a: Redshift 是分析型数据仓库，并非键控应用事务路径的首选。
+    b: S3 对象键不提供关系联接或数据库记录语义。
+    d: Data Catalog 存储元数据定义，而不存储底层账户记录。

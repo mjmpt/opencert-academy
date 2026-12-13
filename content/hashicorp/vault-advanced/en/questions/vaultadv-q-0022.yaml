@@ -1,0 +1,47 @@
+id: vaultadv-q-0022
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1h
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production cluster uses auto-unseal through a managed KMS. The security team replaces two recovery-key
+  custodians and must generate a new recovery-share set while keeping the seal configuration intact.
+question: Which rekey target should the operator select?
+options:
+- id: a
+  text: Use the default barrier target because KMS replaces Shamir shares.
+- id: b
+  text: Select `-target=recovery` when initializing the rekey.
+- id: c
+  text: Run `vault operator rotate` to replace recovery shares.
+- id: d
+  text: Run `vault operator seal` and initialize a new Vault cluster.
+answer:
+- b
+explanation:
+  correct: Auto-unseal deployments use recovery keys for quorum operations, so rekey initialization should target
+    recovery.
+  wrong:
+    a: Auto-unseal changes the relevant quorum material to recovery keys. The default barrier target is not the
+      intended recovery-share operation.
+    c: '`operator rotate` advances the storage encryption key ring and does not replace recovery shares.'
+    d: Sealing removes the root key from memory. It does not create a replacement recovery-share set or justify
+      rebuilding the cluster.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/rekey
+  title: operator rekey command (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - -target=recovery
+  - Initialize a rekey when Auto Unseal is used for the Vault cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

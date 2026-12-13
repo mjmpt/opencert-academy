@@ -1,0 +1,44 @@
+id: ghadmin-q-0020
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A parent team has write access to a shared repository. An administrator adds a child team for contractors
+  who should only read that repository.
+question: What must be checked before completing the hierarchy change?
+options:
+- id: a
+  text: Assume child membership overrides the parent role and inspect only the child’s direct grants.
+- id: b
+  text: Remove the parent grant after nesting, because children do not inherit repository permissions.
+- id: c
+  text: Convert the child to a secret team so inherited repository access is suppressed.
+- id: d
+  text: Verify that the parent grant is safe for every descendant, then redesign the grant structure if it is not.
+answer:
+- d
+explanation:
+  correct: Nested child teams inherit parent repository permissions. Review all descendants and adjust the structure
+    or grants before nesting if write is too broad.
+  wrong:
+    a: Child grants do not override the parent grant; inherited write remains effective.
+    b: The child continues to inherit parent access; nesting does not remove that permission.
+    c: Secret teams cannot be nested, and secrecy does not suppress permissions inherited by an ordinary child.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/organizing-members-into-teams/about-teams
+  title: About organization teams
+  checked: '2026-12-13'
+  expect:
+  - Child teams inherit the parent's access permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

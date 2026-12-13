@@ -1,0 +1,44 @@
+id: awsdop-q-0053
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public API sends work to SQS and invokes Lambda consumers. A sudden campaign can exceed the account
+  concurrency allocation and overload the database.
+question: Which concurrency control should protect the database while retaining queued work?
+options:
+- id: a
+  text: Set a bounded concurrency level aligned with database capacity and retain retry handling
+- id: b
+  text: Raise Lambda concurrency without changing downstream capacity
+- id: c
+  text: Delete old queued messages whenever the database is busy
+- id: d
+  text: Move all processing into synchronous API requests
+answer:
+- a
+explanation:
+  correct: A concurrency limit bounds simultaneous Lambda processing to a level the database can handle, while retries
+    and the queue preserve work during throttling or failures.
+  wrong:
+    b: More concurrency can increase database load and exceed its capacity.
+    c: Deleting queued messages discards work rather than protecting the database while retaining it.
+    d: Synchronous processing removes the queue buffer and can overload the database during the burst.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/configuration-concurrency.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - reserved concurrency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

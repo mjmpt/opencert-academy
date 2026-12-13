@@ -1,0 +1,43 @@
+id: psmi-q-0082
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A delivered feature meets the stated request but does not meet the team’s Definition of Done.
+question: How should it be treated?
+options:
+- id: a
+  text: As valuable and releasable because the stakeholder approved it.
+- id: b
+  text: As an Increment only after the Definition of Done is met.
+- id: c
+  text: As done if the Product Owner moves it to the top of the backlog.
+- id: d
+  text: As complete if developers agree to document remaining quality work later.
+answer:
+- b
+explanation:
+  correct: In Scrum, work is not part of an Increment until it meets the Definition of Done, which provides the
+    required quality state.
+  wrong:
+    a: Stakeholder approval cannot substitute for the Definition of Done or make unfinished work releasable.
+    c: Changing backlog order does not change whether the work meets the Definition of Done.
+    d: Agreeing to document remaining quality work later leaves the work short of the Definition of Done.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,27 @@
+id: itil-q-0048
+exam: itil5f
+lang: pl
+scenario: Próg ryzyka określa, że listy do klientów wygenerowane przez AI można wysyłać
+  automatycznie tylko wtedy, gdy poziom błędów jest niższy od ustalonego limitu, a
+  próbki podlegają kontroli człowieka. Zespoły skarżą się na spowolnienie przez nadzór,
+  ale liczba błędów spada.
+question: Jak należy scharakteryzować ten nadzór?
+options:
+- id: a
+  text: Jako przeszkodę pozbawioną roli w systemie wartości
+- id: b
+  text: 'Jako nadzór umożliwiający działanie: jasne progi i dane pozwalają pracować
+    szybko i bezpiecznie w granicach uzgodnionego apetytu na ryzyko'
+- id: c
+  text: Jako zasadę przewodnią
+- id: d
+  text: Jako usunięcie nadzoru, ponieważ nikt nie sprawdza każdej listy
+explanation:
+  correct: Nadzór umożliwia działanie, określając warunki jego prowadzenia. Progi
+    i kontrola próbek zastępują zatwierdzanie każdej pozycji kontrolowaną autonomią.
+  wrong:
+    a: Nadzór, który wyznacza praktyczne granice, zapewnia szybkość i bezpieczeństwo.
+      Blokowanie wynika z wadliwego projektu, a nie z samej idei nadzoru.
+    c: Zasady ukierunkowują ocenę sytuacji. Nadzór formalizuje polityki i progi.
+    d: Kontrola próbek i progi są elementami działania nadzoru. Brak ręcznej kontroli
+      każdej pozycji oznacza, że rozwiązanie działa zgodnie z projektem.

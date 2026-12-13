@@ -1,0 +1,16 @@
+id: itil-q-0027
+exam: itil5f
+lang: pl
+scenario: "Kierownik pyta, dlaczego w cyklu życia wymieniono osiem działań, a w łańcuchu wartości pięć. Podczas warsztatu zespół myli oba modele."
+question: "Które stwierdzenie prawidłowo je rozróżnia?"
+options:
+  - { id: a, text: "Łańcuch wartości dotyczy wyłącznie dostawców, a cykl życia wyłącznie odbiorców" }
+  - { id: b, text: "Cykl życia opisuje etapy, przez które przechodzi produkt lub usługa w trakcie istnienia. Łańcuch wartości opisuje działania przekształcające popyt i okazje w wartość" }
+  - { id: c, text: "Żaden z tych modeli nie ma związku z eksploatacją" }
+  - { id: d, text: "To identyczne modele o różnych nazwach" }
+explanation:
+  correct: "Etapy cyklu życia obejmują ofertę przez cały okres jej istnienia. Działania łańcucha wartości przekształcają dane wejściowe w wartość zawsze, gdy pojawia się popyt. Modele częściowo się pokrywają, ale odpowiadają na różne pytania."
+  wrong:
+    a: "Oba modele obejmują perspektywę dostawcy i odbiorcy."
+    c: "Eksploatacja jest jednym z działań cyklu życia, a dostarczanie i wsparcie w łańcuchu wartości służą realizacji wartości."
+    d: "Podobne słownictwo przesłania różne cele: śledzenie oferty w czasie i przekształcanie popytu."

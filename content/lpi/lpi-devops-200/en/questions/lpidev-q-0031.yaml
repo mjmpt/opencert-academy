@@ -1,0 +1,44 @@
+id: lpidev-q-0031
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineer sees two hosts running containers named report, but each host may have pulled the stable
+  tag on a different day. The change ticket requires proof that both instances use the approved image content.
+question: Which image identifier should the engineer compare to confirm the same content was selected?
+options:
+- id: a
+  text: The container names assigned on each host
+- id: b
+  text: The content digest recorded for the selected image
+- id: c
+  text: The image creation timestamps shown by the engine
+- id: d
+  text: The writable layer size reported for each container
+answer:
+- b
+explanation:
+  correct: A digest identifies image content, while a mutable tag can be reassigned. Comparing the approved digest
+    establishes which content the hosts selected.
+  wrong:
+    a: Container names identify runtime instances and do not establish which image content created them.
+    c: Creation timestamps are useful inspection data but do not serve as a content identifier.
+    d: Writable layer size describes container changes and can differ independently of the image content.
+sources:
+- url: https://docs.docker.com/engine/containers/run/
+  title: Running containers (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Images using the v2 or later image format have a content-addressable identifier called a digest
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

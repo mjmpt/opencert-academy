@@ -1,0 +1,44 @@
+id: awsdop-q-0012
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team must measure a queue-backed worker against expected release traffic without affecting customers.
+question: Which test setup is most appropriate?
+options:
+- id: a
+  text: Use a controlled staging workload with defined rate, duration, health thresholds, and a stop condition.
+- id: b
+  text: Send an unbounded load test to the production queue during business hours.
+- id: c
+  text: Run unit tests repeatedly until the test count matches the expected production request count.
+- id: d
+  text: Disable queue monitoring so the load test does not trigger alerts.
+answer:
+- a
+explanation:
+  correct: A bounded and defined workload in staging can measure application behavior without putting customer traffic
+    at risk.
+  wrong:
+    b: Unbounded production load can affect customer workloads and has no controlled stop condition.
+    c: Repeating unit tests does not model queue throughput or deployed system behavior.
+    d: Disabling monitoring removes important evidence and can hide unintended effects.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - running load/stress tests
+  - application testing at scale
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

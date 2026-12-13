@@ -1,0 +1,16 @@
+id: pmp-q-0102
+exam: pmp
+lang: pl
+scenario: "Plany zasobów zakładają, że wykonawcy rozpoczną pracę w pierwszym tygodniu. W rzeczywistości uzyskanie wiz i wdrożenie zajmują sześć tygodni. Harmonogram opiera się na fałszywych założeniach o dostępności."
+question: "Która korekta planowania ma zastosowanie?"
+options:
+  - { id: a, text: "Później dodać wykonawców, aby wyrównać braki" }
+  - { id: b, text: "Pominąć dostępność w planowaniu" }
+  - { id: c, text: "Zaplanować zasoby z uwzględnieniem realistycznych terminów dostępności, a nie życzeniowych dat" }
+  - { id: d, text: "Po cichu skrócić późniejsze etapy, aby nadrobić opóźnienie" }
+explanation:
+  correct: "Planowanie zasobów musi uwzględniać rzeczywistą dostępność. Plany pomijające czas oczekiwania same powodują problemy z harmonogramem."
+  wrong:
+    a: "Większa liczba osób zatrudnionych później nie rozwiąże problemu ich braku na początku."
+    b: "Pominięcie dostępności jest pierwotnym błędem."
+    d: "Ciche skracanie etapów przenosi błąd na dalszą część harmonogramu."

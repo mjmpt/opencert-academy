@@ -1,0 +1,45 @@
+id: cks-q-0037
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service team wants a baseline syscall filter for a container and has not authored a custom profile.
+  The cluster uses a supported container runtime.
+question: Which profile type should the team select as its starting point?
+options:
+- id: a
+  text: Unconfined, because it inherits the host default policy
+- id: b
+  text: Localhost, because Kubernetes generates a profile on each node
+- id: c
+  text: RuntimeDefault, because it requests the runtime's default seccomp profile
+- id: d
+  text: A Pod Security Admission label, because it selects syscall rules
+answer:
+- c
+explanation:
+  correct: RuntimeDefault requests the container runtime's default seccomp profile. The team should still validate
+    behavior on its supported runtime.
+  wrong:
+    a: Unconfined does not request the runtime default filter.
+    b: Localhost references a profile file already installed on the node; Kubernetes does not generate it.
+    d: Pod Security Admission governs Pod security standards and does not select a seccomp profile by itself.
+sources:
+- url: https://kubernetes.io/docs/tutorials/security/seccomp/
+  title: Restrict a Container's Syscalls with seccomp (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - RuntimeDefault
+  - Localhost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

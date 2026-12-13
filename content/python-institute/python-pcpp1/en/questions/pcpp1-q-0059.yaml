@@ -1,0 +1,45 @@
+id: pcpp1-q-0059
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A TCP service returns a 300-byte newline-terminated status message. A Python client calls `recv(4096)`
+  once and parses whatever arrives as a complete record.
+question: Which design change addresses the stream-framing defect?
+options:
+- id: a
+  text: Use UDP so the operating system preserves the message boundary
+- id: b
+  text: Accumulate bytes until the documented newline delimiter is received
+- id: c
+  text: Increase the buffer to 65535 bytes and keep the single read
+- id: d
+  text: Decode each partial result immediately and discard the next read
+answer:
+- b
+explanation:
+  correct: TCP is a byte stream. The client must accumulate input until it has the complete protocol frame, which
+    this service marks with a newline.
+  wrong:
+    a: Switching transport changes the protocol and does not repair a TCP service client. The service contract determines
+      transport.
+    c: A larger buffer does not guarantee that one `recv` returns the complete response.
+    d: A partial multibyte character can fail decoding, and discarding later bytes loses the rest of the response.
+sources:
+- url: https://docs.python.org/3/library/socket.html
+  title: socket documentation
+  checked: '2026-12-13'
+  expect:
+  - function returns a socket object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

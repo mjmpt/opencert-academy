@@ -1,0 +1,28 @@
+id: az700-q-0048
+exam: az-700
+lang: pt-br
+scenario: Um host de compilação local está conectado ao Azure por meio do ExpressRoute. O nome de host do armazenamento
+  ainda é resolvido publicamente, enquanto uma VM na VNet do ponto de extremidade é resolvida para um endereço privado.
+question: O que a equipe de DNS deve configurar para os clientes híbridos?
+options:
+- id: a
+  text: Um segundo ponto de extremidade privado na rede local
+- id: b
+  text: Um encaminhador condicional para o sufixo DNS de Private Link do serviço, direcionado a um resolvedor do
+    Azure que possa consultar a zona privada vinculada
+- id: c
+  text: Um registro A de DNS público que mapeie o nome de host do armazenamento para o IP privado do ponto de extremidade
+- id: d
+  text: Um encaminhador condicional para a zona DNS pública do serviço de armazenamento `blob.core.windows.net`,
+    direcionado a um ponto de extremidade de entrada do Azure Private Resolver capaz de resolver a zona DNS privada
+    vinculada
+explanation:
+  correct: Para pontos de extremidade de blob do Azure Storage, a Microsoft recomenda encaminhar condicionalmente
+    a zona DNS pública do serviço `blob.core.windows.net` para o Azure Private Resolver. O resolvedor pode consultar
+    o Azure DNS e a zona DNS privada vinculada, permitindo que os clientes híbridos resolvam o nome de host do armazenamento
+    para o endereço do ponto de extremidade privado. O ExpressRoute fornece o transporte de rede.
+  wrong:
+    a: Os pontos de extremidade privados são implantados em VNets do Azure, não diretamente em uma rede local.
+    b: Uma rota não altera a resolução DNS. Além disso, uma política pode bloquear o ponto de extremidade público.
+    c: Publicar um IP de ponto de extremidade privado no DNS público expõe endereçamento privado e não corresponde
+      ao design de zona privada compatível.

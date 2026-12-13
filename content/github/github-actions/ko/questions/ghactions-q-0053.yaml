@@ -1,0 +1,20 @@
+id: ghactions-q-0053
+exam: github-actions
+lang: ko
+scenario: 공유 워크플로 파일은 workflow_call을 선언합니다. 호출자에서 팀은 해당 워크플로에 대한 참조를 추가하지만, actions/checkout 옆의 단계 안에 배치합니다.
+question: 재사용 가능한 워크플로 참조를 어디로 옮겨야 합니까?
+options:
+- id: a
+  text: jobs 아래의 작업 수준 uses 키
+- id: b
+  text: on.pull_request 이벤트 목록
+- id: c
+  text: checkout 단계의 env 맵
+- id: d
+  text: 재사용 가능한 워크플로의 secrets 선언
+explanation:
+  correct: 재사용 가능한 워크플로는 jobs.<job_id>.uses를 사용해 작업 안에서 직접 호출되므로 참조는 작업 수준에 있어야 합니다.
+  wrong:
+    b: 이벤트 트리거는 워크플로가 시작되는 시점을 결정하며 다른 워크플로 파일을 호출하지 않습니다.
+    c: 환경 변수는 단계에 값을 제공하며 워크플로 호출 지점으로 사용되지 않습니다.
+    d: secrets 선언은 호출된 워크플로가 받는 데이터를 정의합니다. 호출자에서 해당 워크플로를 호출하지는 않습니다.

@@ -1,0 +1,44 @@
+id: kcsa-q-0114
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster team applies a NetworkPolicy intended to stop a compromised reporting Pod from reaching unrelated
+  workloads. The cluster uses a CNI plugin whose NetworkPolicy support has not been confirmed.
+question: What should the team verify before treating the policy as an effective security boundary?
+options:
+- id: a
+  text: That each selected Pod has a unique ServiceAccount name.
+- id: b
+  text: That the policy object has a valid YAML document separator.
+- id: c
+  text: That the network plugin supports and enforces NetworkPolicy, followed by allowed and blocked flow checks.
+- id: d
+  text: That the policy is stored in a ConfigMap mounted into the reporting Pod.
+answer:
+- c
+explanation:
+  correct: NetworkPolicy enforcement depends on the network implementation. Verify plugin support and test the actual
+    traffic behavior.
+  wrong:
+    a: ServiceAccount identity may matter to other controls, but it does not make a network plugin enforce a NetworkPolicy.
+    b: Valid YAML is necessary to create an object, but successful parsing does not prove that traffic is filtered.
+    d: NetworkPolicy is a Kubernetes API resource, not configuration that must be mounted into the Pod as a ConfigMap.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

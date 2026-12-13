@@ -1,0 +1,47 @@
+id: ica-q-0017
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a canary upgrade, the new control plane is ready but a test namespace's pods still have proxies
+  connected to the old revision. The namespace association was changed minutes ago.
+question: What should the operator do next according to the upgrade procedure?
+options:
+- id: a
+  text: Scale the application service to zero and rely on Kubernetes to change proxy revisions.
+- id: b
+  text: Delete the old control plane so the proxies reconnect to the new one.
+- id: c
+  text: Restart the namespace's workloads as directed, then verify proxy association with the intended revision.
+- id: d
+  text: Replace the namespace association with a VirtualService traffic weight.
+answer:
+- c
+explanation:
+  correct: Existing pods do not change their injected proxy association simply because the namespace label changed.
+    Restarting as documented lets the new pods use the selected revision, after which the operator verifies the
+    connection.
+  wrong:
+    a: Scaling to zero causes an outage and does not specify the intended control-plane revision association.
+    b: Removing the prior control plane before validation discards the recovery path and is not a safe way to migrate
+      selected workloads.
+    d: A VirtualService controls application request routing. It does not update the control plane that configures
+      workload proxies.
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrade, downgrade, and manage Istio across multiple control plane revisions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

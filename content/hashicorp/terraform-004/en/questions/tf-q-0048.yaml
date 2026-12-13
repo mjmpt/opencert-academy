@@ -1,0 +1,47 @@
+id: tf-q-0048
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A child module creates a subnet. A caller must consume its ID without depending on the child implementation name.
+question: What should the module author provide?
+options:
+- id: a
+  text: A child output for the subnet ID, consumed as `module.network.subnet_id`
+- id: b
+  text: A root reference to `aws_subnet.internal.id` inside the child
+- id: c
+  text: A copied ID stored in a local value in the parent
+- id: d
+  text: A `depends_on` edge to the child module with no output
+answer:
+- a
+explanation:
+  correct: A declared output is the module interface, and the parent reads it through the module address.
+  wrong:
+    b: The parent cannot reach into a child module using an unqualified internal resource address.
+    c: A local does not discover or preserve the child resource relationship.
+    d: Ordering alone provides no value to consume and keeps no stable interface.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/values/outputs
+  title: Output Values
+  checked: '2026-12-12'
+  expect:
+  - Output Values
+- url: https://developer.hashicorp.com/terraform/language/expressions/references
+  title: References to Values
+  checked: '2026-12-12'
+  expect:
+  - resource reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

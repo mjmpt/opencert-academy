@@ -1,0 +1,45 @@
+id: cgoa-q-0054
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security review finds that a deployment runner can reach the production API and holds credentials for
+  several clusters. The organization wants to preserve automated delivery but keep change authority close to each
+  managed environment.
+question: Which redesign most directly changes the workflow from external push to agent-initiated pull?
+options:
+- id: a
+  text: Keep CI applying manifests but shorten the token's expiration time.
+- id: b
+  text: Run a scoped reconciler near each environment that fetches approved desired state.
+- id: c
+  text: Send a webhook with rendered manifests and let the API server install them.
+- id: d
+  text: Poll the cluster API from CI and apply whenever it reports drift.
+answer:
+- b
+explanation:
+  correct: An environment-side reconciler fetches approved state and uses scoped local authority, matching the pull
+    model.
+  wrong:
+    a: Short-lived credentials reduce exposure duration but CI still initiates target mutations.
+    c: A webhook carrying manifests for direct application remains sender-initiated push delivery.
+    d: CI is still initiating changes even if it first polls the target for drift.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents automatically pull the desired state declarations from the source
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

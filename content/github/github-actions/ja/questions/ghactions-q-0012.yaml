@@ -1,0 +1,20 @@
+id: ghactions-q-0012
+exam: github-actions
+lang: ja
+scenario: Windows PowerShellランナーのステップで、`env`の下に宣言された変数を`$RELEASE_TAG`で読み取ろうとしていますが、値は空です。
+question: 直接的な修正方法はどれですか？
+options:
+- id: a
+  text: すべてのPowerShell式で`${{ needs.build.outputs.RELEASE_TAG }}`を使う。
+- id: b
+  text: すべての環境変数は隠されるため、値をリポジトリシークレットに変更する。
+- id: c
+  text: 変数を`GITHUB_PATH`に追加する。
+- id: d
+  text: '`$env:RELEASE_TAG`を使ってプロセス環境変数を読み取る。'
+explanation:
+  correct: PowerShellでは`$env:NAME`を通じてプロセス環境変数にアクセスします。
+  wrong:
+    a: ジョブ出力が適切なのは、生成元が明示的にエクスポートする場合に限られます。このローカルなシェル読み取りに式の構文は必要ありません。
+    b: 通常の設定値は、`env`に保存しただけでシークレットになるわけではありません。シークレットは機密性の高い認証情報に使います。
+    c: '`GITHUB_PATH`が変更するのは実行ファイルの検索パスであり、環境変数の値ではありません。'

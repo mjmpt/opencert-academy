@@ -1,0 +1,48 @@
+id: tfadv-q-0007
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform engineer has created a saved plan, and a second engineer has
+  reviewed its actions for the production change ticket. The deployment stage must
+  execute the reviewed artifact without generating a different plan.
+question: Which command best preserves that handoff?
+options:
+- id: a
+  text: Run terraform apply so Terraform creates a fresh plan for approval.
+- id: b
+  text: Run terraform apply reviewed.tfplan to execute the saved plan.
+- id: c
+  text: Run terraform plan -target=reviewed.tfplan and approve its output.
+- id: d
+  text: Run terraform apply -refresh-only to update state before execution.
+answer:
+- b
+explanation:
+  correct: Passing the saved plan file to apply executes the reviewed actions. Terraform
+    does not create a replacement plan for that invocation.
+  wrong:
+    a: A plain apply creates a new plan and presents it, so it does not execute the
+      specific artifact that was reviewed.
+    c: The target option selects a resource address for planning. It does not designate
+      a saved plan file for apply.
+    d: Refresh-only creates a state reconciliation plan. It does not execute the saved
+      production change plan.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: terraform apply command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - executes the operations proposed in a Terraform plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

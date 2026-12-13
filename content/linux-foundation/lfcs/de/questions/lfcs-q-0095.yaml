@@ -1,0 +1,25 @@
+id: lfcs-q-0095
+exam: lfcs
+lang: de
+scenario: Eine Gruppe von Build-Benutzern benötigt für neue PAM-Anmeldungen ein Soft-Limit für geöffnete Dateien
+  von 4096 und eine administrative Obergrenze von 8192. Der betreffende Anmeldedienst lädt pam_limits bereits.
+question: Welches Regelpaar in limits.conf drückt diese Richtlinie aus?
+options:
+- id: a
+  text: '@build hard nproc 4096 und @build soft nproc 8192'
+- id: b
+  text: '@build soft nofile 4096 und @build hard nofile 8192'
+- id: c
+  text: build soft MemoryMax 4096 und build hard MemoryHigh 8192
+- id: d
+  text: '* soft nofile 8192 und @build hard nofile 4096'
+explanation:
+  correct: Der Gruppenselektor verwendet @build, nofile bezeichnet die Dateideskriptorbeschränkung und separate
+    Soft- und Hard-Zeilen setzen die angeforderten Werte.
+  wrong:
+    a: nproc ist eine Ressourcenbeschränkung für die Prozessanzahl, nicht für geöffnete Dateien. Der Soft-Wert sollte
+      die Hard-Obergrenze nicht überschreiten.
+    c: MemoryHigh und MemoryMax sind systemd-Einstellungen zur Ressourcensteuerung von Units, keine Ressourcenelementnamen
+      für pam_limits.
+    d: Damit wird ein allgemeines Soft-Limit für alle Benutzer angewendet und die Hard-Obergrenze der Gruppe unter
+      dem angeforderten Soft-Wert festgelegt.

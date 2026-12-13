@@ -1,0 +1,44 @@
+id: gcpnet-q-0059
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Firewall Insights reports few observed hits for a broad production rule. A service owner says the rule
+  may be needed during quarterly failover testing.
+question: What is the safest next step before narrowing or removing the rule?
+options:
+- id: a
+  text: Check the measurement window and confirm rare workflows and required flows with the owner.
+- id: b
+  text: Disable firewall logging so the recommendation is no longer generated.
+- id: c
+  text: Delete it immediately because low observed use proves that no workload depends on it.
+- id: d
+  text: Replace it with an allow-all rule and compare the resulting hit count.
+answer:
+- a
+explanation:
+  correct: Usage insights are evidence for review. Validate the observation period and business requirement, including
+    infrequent failover traffic, before changing policy.
+  wrong:
+    b: Removing visibility does not validate the rule or resolve the underlying policy question.
+    c: A quiet interval does not establish that a rule has no seasonal or emergency use.
+    d: An allow-all replacement weakens control and cannot establish the intended least-privilege flows.
+sources:
+- url: https://cloud.google.com/network-intelligence-center/docs/firewall-insights/concepts/overview
+  title: Firewall Insights overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - insights, recommendations, and metrics about how your firewall rules are being used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

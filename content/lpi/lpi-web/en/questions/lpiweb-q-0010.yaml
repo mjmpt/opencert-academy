@@ -1,0 +1,45 @@
+id: lpiweb-q-0010
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a clinic schedule page is cached, the browser sends its stored ETag in a conditional request. The
+  server confirms that the representation has not changed and omits the body.
+question: Which response status should the browser receive?
+options:
+- id: a
+  text: 200 OK
+- id: b
+  text: 304 Not Modified
+- id: c
+  text: 401 Unauthorized
+- id: d
+  text: 503 Service Unavailable
+answer:
+- b
+explanation:
+  correct: A 304 response indicates that the validated representation has not changed, so the client can reuse its
+    stored copy.
+  wrong:
+    a: 200 indicates a successful response with a current representation, ordinarily including the requested content.
+    c: 401 concerns authentication and does not describe successful cache validation.
+    d: 503 reports temporary server unavailability rather than an unchanged representation.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status
+  title: HTTP response status codes (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - 304 Not Modified
+  - This is used for caching purposes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

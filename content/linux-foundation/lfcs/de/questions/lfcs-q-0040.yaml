@@ -1,0 +1,26 @@
+id: lfcs-q-0040
+exam: lfcs
+lang: de
+scenario: Ein Überwachungshost hat eine funktionierende Standardroute, aber Antworten an `198.51.100.0/24` verwenden
+  derzeit einen ungeeigneten Upstream. Das Netzwerteam bestätigt, dass `192.0.2.1` auf `ens192` das entfernte Subnetz
+  erreicht.
+question: Welche aktive Route fügt einen spezifischen Pfad über das bestätigte Gateway hinzu, ohne die Standardroute
+  zu ersetzen?
+options:
+- id: a
+  text: '`ip route add 198.51.100.0/24 via 192.0.2.1 dev ens192`'
+- id: b
+  text: '`ip route add 198.51.100.0/24 dev ens192`'
+- id: c
+  text: '`ip route add 192.0.2.1/24 via 198.51.100.0 dev ens192`'
+- id: d
+  text: '`ip route add default via 192.0.2.1 dev ens192`'
+explanation:
+  correct: Damit wird eine Route nur für das entfernte Präfix eingerichtet und der erreichbare nächste Hop sowie
+    die Ausgangsschnittstelle angegeben.
+  wrong:
+    b: Eine Route nur über ein Gerät setzt voraus, dass das Ziel direkt angebunden ist. Der angegebene Entwurf erfordert
+      jedoch einen Router unter 192.0.2.1.
+    c: Damit werden Ziel und Gateway vertauscht und die Routeradresse als Zielpräfix behandelt.
+    d: Eine Standardroute ändert den Pfad für alle Ziele ohne spezifischere Route. Das geht über die Anforderung
+      für dieses einzelne Subnetz hinaus.

@@ -1,0 +1,45 @@
+id: awsdop-q-0003
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build command needs a database password for an integration test. The developer added it as a plaintext
+  CodeBuild project environment variable. Security review requires a safer retrieval pattern.
+question: What should the administrator change?
+options:
+- id: a
+  text: Move the value to Secrets Manager or Parameter Store and grant the build role narrowly scoped retrieval
+    access
+- id: b
+  text: Store the value in the repository buildspec so reviewers can track it
+- id: c
+  text: Print the value once at build start so the masking service detects it
+- id: d
+  text: Grant the CodeBuild role administrator access to avoid future retrieval failures
+answer:
+- a
+explanation:
+  correct: Use a secret store reference and authorize only the required secret retrieval. Plaintext environment
+    variables may be displayed through console or CLI.
+  wrong:
+    b: A buildspec is versioned source and should not contain a password.
+    c: Printing a secret increases exposure and does not establish safe masking.
+    d: Administrator access is excessive and does not address secret handling.
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/build-spec-ref.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - We strongly discourage the storing of sensitive values in environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

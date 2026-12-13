@@ -1,0 +1,46 @@
+id: cca-q-0063
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A design review compares a kube-proxy-based service path using iptables with a Cilium deployment configured
+  for eBPF service load balancing. The reviewers want to describe the architectural distinction precisely.
+question: Which comparison is accurate?
+options:
+- id: a
+  text: iptables uses netfilter rules, while Cilium can implement distributed service load balancing in eBPF
+- id: b
+  text: iptables and eBPF are both overlay tunnel protocols with different encryption modes
+- id: c
+  text: iptables stores Kubernetes labels in application images, while eBPF removes service backends
+- id: d
+  text: eBPF is a user-space firewall, while iptables is a Linux kernel feature
+answer:
+- a
+explanation:
+  correct: iptables configures netfilter rule handling, and Cilium's eBPF datapath can perform distributed service
+    load balancing when configured.
+  wrong:
+    b: iptables and eBPF are not overlay tunnel protocols or encryption modes.
+    c: Neither mechanism stores labels in images, and eBPF service handling uses backend information rather than
+      removing backends.
+    d: iptables configures Linux netfilter, and eBPF programs execute in the kernel rather than in a user-space
+      firewall.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - The load balancing is implemented in eBPF using efficient hash tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

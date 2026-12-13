@@ -1,0 +1,44 @@
+id: jsec-q-0047
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An ATP Cloud portal labels a networked badge reader as a particular IoT device category. No malicious
+  event is reported, but the asset inventory has no matching record.
+question: What should the administrator conclude first?
+options:
+- id: a
+  text: The device is compromised and must be powered off
+- id: b
+  text: The firewall has blocked all traffic from the device
+- id: c
+  text: The device classification is evidence to correlate with inventory and owner records
+- id: d
+  text: The category proves the device is authorized for unrestricted access
+answer:
+- c
+explanation:
+  correct: A category helps identify device type and should be checked against inventory, physical location, and
+    owner information. Classification alone is not a compromise verdict.
+  wrong:
+    a: The scenario gives no threat finding that justifies declaring compromise or powering off equipment.
+    b: A classification does not itself indicate that a policy blocked the device.
+    d: Knowing a likely device type does not establish authorization or justify unrestricted access.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/atp-cloud-admin-guide/topics/concept/atp-cloud-about.html
+  title: About Juniper ATP Cloud
+  checked: '2026-12-13'
+  expect:
+  - identify and categorize the IoT devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

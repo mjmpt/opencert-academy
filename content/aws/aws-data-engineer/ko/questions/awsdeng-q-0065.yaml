@@ -1,0 +1,20 @@
+id: awsdeng-q-0065
+exam: aws-data-engineer
+lang: ko
+scenario: 보안 엔지니어가 데이터 레이크에서 사용하는 고객 관리형 KMS 키를 검토합니다. 팀은 해당 키 사용을 제어하는 기본 리소스 수준 메커니즘이 어떤 정책인지 알고자 합니다.
+question: 엔지니어는 어떤 정책을 먼저 확인해야 하나요?
+options:
+- id: a
+  text: 쿼리 사용자에 연결된 IAM 권한 경계
+- id: b
+  text: 키에 연결된 KMS 키 정책
+- id: c
+  text: 데이터 접두사에 대한 S3 수명 주기 구성
+- id: d
+  text: Lake Formation 행 필터 표현식
+explanation:
+  correct: KMS 키 정책은 KMS 키에 대한 액세스를 제어하는 기본 방법입니다. IAM 정책과 권한 부여도 권한 부여에 영향을 줄 수 있습니다.
+  wrong:
+    a: 권한 경계는 IAM 자격 증명의 권한을 제한할 수 있지만 키의 기본 리소스 정책은 아닙니다.
+    c: S3 수명 주기 규칙은 객체 보존 작업을 관리하며 KMS 키 권한 부여와는 관련이 없습니다.
+    d: 행 필터는 쿼리가 반환하는 행을 제어하며 KMS 키 사용 권한은 제어하지 않습니다.

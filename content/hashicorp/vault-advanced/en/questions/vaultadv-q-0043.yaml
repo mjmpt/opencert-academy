@@ -1,0 +1,44 @@
+id: vaultadv-q-0043
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company has enabled DR replication from its Vault Enterprise primary to a warm secondary. The primary
+  is healthy, and an application team asks to read a secret directly from the secondary during a routine regional
+  test.
+question: What should the operator explain about the secondary before promotion?
+options:
+- id: a
+  text: It serves reads but rejects all token creation requests.
+- id: b
+  text: It forwards client requests to the primary automatically.
+- id: c
+  text: It rejects most client requests until an operator promotes it.
+- id: d
+  text: It accepts only requests for secrets replicated in the last snapshot.
+answer:
+- c
+explanation:
+  correct: A DR secondary does not serve client requests before promotion and does not forward them to the primary.
+  wrong:
+    a: DR secondaries are not ordinary read-only client endpoints.
+    b: DR behavior explicitly differs from forwarding requests to the primary.
+    d: Snapshot age does not change the DR secondary's pre-promotion client behavior.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/disaster-recovery
+  title: Disaster recovery replication
+  checked: '2026-12-13'
+  expect:
+  - No client requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: dbde-q-0015
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A provided schema is configured and the author expects addNewColumns behavior by default.
+question: What should the reviewer correct?
+options:
+- id: a
+  text: A provided schema always widens all existing types automatically.
+- id: b
+  text: Schema evolution is controlled by the checkpoint location only.
+- id: c
+  text: A provided schema defaults to none, and addNewColumns is not allowed with a provided schema.
+- id: d
+  text: Auto Loader cannot process JSON when a schema is supplied.
+answer:
+- c
+explanation:
+  correct: When a schema is supplied, the default evolution mode is none; addNewColumns is not allowed with a provided
+    schema, though schema hints can guide inference.
+  wrong:
+    a: Existing types do not automatically widen under addNewColumns.
+    b: Checkpoint state tracks progress, while schema evolution is configured separately.
+    d: JSON is supported; schema provision does not prohibit the format.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/cloud-object-storage/auto-loader/schema
+  title: Configure schema inference and evolution in Auto Loader
+  checked: '2026-12-13'
+  expect:
+  - none is the default when you provide a schema
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

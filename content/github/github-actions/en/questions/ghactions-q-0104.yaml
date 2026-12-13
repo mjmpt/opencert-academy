@@ -1,0 +1,47 @@
+id: ghactions-q-0104
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release engineering team accepts branch names from a dispatch input and uses one to select a report
+  file. The shell variable is quoted, but the file selector also accepts path syntax.
+question: What should the workflow author do before using the value as a report selector?
+options:
+- id: a
+  text: Convert the branch name to uppercase, since uppercase strings cannot contain path traversal.
+- id: b
+  text: Rely on shell quoting because it prevents every kind of interpretation by later tools.
+- id: c
+  text: Give the job contents write permission so GitHub validates the selected path.
+- id: d
+  text: Validate against the permitted branch and report-name format, then use the selector's safe argument interface.
+answer:
+- d
+explanation:
+  correct: Environment transport and shell quoting address shell parsing and word splitting, but the receiving file
+    selector has its own path semantics. Validate the allowed format and pass it through that tool's intended interface.
+  wrong:
+    a: Uppercasing is a transformation, not a path policy. It does not establish that the value names an allowed
+      report.
+    b: A quoted shell variable is not automatically safe for a program that interprets its argument as a path or
+      pattern.
+    c: Repository write permission does not validate input and increases the impact of a compromised step.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use an intermediate environment variable
+  - "consider using double quote shell variables to avoid word splitting"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

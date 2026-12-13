@@ -1,0 +1,45 @@
+id: az700-q-0016
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Defender for Cloud identifies a modeled path from a broadly exposed management endpoint to a sensitive
+  workload. The security team needs to explain what the finding means.
+question: How should the team interpret and use this result?
+options:
+- id: a
+  text: As proof that an attacker used the path, requiring incident declaration without validating telemetry.
+- id: b
+  text: As a live DDoS mitigation report that confirms which public IP is under attack.
+- id: c
+  text: As a modeled risk relationship to validate and remediate by addressing the conditions that create the path.
+- id: d
+  text: As a packet capture showing the exact commands executed against the workload.
+answer:
+- c
+explanation:
+  correct: Attack path analysis models relationships and conditions that can expose a high-value resource. Teams
+    should validate the resources and remediate the contributing conditions; the path alone is not evidence of compromise.
+  wrong:
+    a: A modeled path indicates potential risk, not proof that an attacker traversed it. Correlate with incident
+      telemetry before declaring compromise.
+    b: DDoS telemetry reports mitigation activity; it is separate from Defender attack path analysis.
+    d: Attack path analysis is not a packet capture and does not provide executed commands.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-attack-path
+  title: Attack path analysis (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - assess the risk behind each security issue
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

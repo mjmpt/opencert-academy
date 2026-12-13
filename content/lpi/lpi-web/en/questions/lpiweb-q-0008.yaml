@@ -1,0 +1,44 @@
+id: lpiweb-q-0008
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A staff portal's HTML route renders correctly. A separate JavaScript request for equipment availability
+  fails with a server error, while static images and stylesheets continue to load.
+question: Which interpretation best fits the observed separation of responsibilities?
+options:
+- id: a
+  text: The database must be unavailable because static files use the same request path.
+- id: b
+  text: The browser cannot render HTML unless the availability API succeeds.
+- id: c
+  text: The dynamic application path has failed while static resource delivery remains available.
+- id: d
+  text: The stylesheet server is rejecting the request because it contains JSON.
+answer:
+- c
+explanation:
+  correct: Static assets can be served independently while a dynamic route handled by application code fails.
+  wrong:
+    a: A database problem is possible but is not proven; static assets do not generally depend on the catalogue
+      database.
+    b: The portal already rendered its HTML, so the API failure need not prevent initial document rendering.
+    d: A stylesheet is a static resource and does not normally process the availability API response.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_web_server
+  title: What is a web server? (MDN)
+  checked: '2026-12-13'
+  expect:
+  - a dynamic web server consists of a static web server plus extra software
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

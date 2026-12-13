@@ -1,0 +1,44 @@
+id: awsdeng-q-0069
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineer configures a Lake Formation table filter with a row expression and access to all columns.
+  The owner asks which exposure the filter addresses.
+question: Which result should the engineer expect from this configuration?
+options:
+- id: a
+  text: It encrypts the matching rows before the query engine reads them.
+- id: b
+  text: It blocks every direct S3 API request for the table's objects.
+- id: c
+  text: It restricts rows returned by supported read operations without rewriting stored data.
+- id: d
+  text: It permanently removes nonmatching rows from the underlying files.
+answer:
+- c
+explanation:
+  correct: Lake Formation filters apply to read operations and shape query results. They do not transform or delete
+    the stored source rows.
+  wrong:
+    a: A row filter is an authorization control, not an encryption operation.
+    b: Direct S3 access is a separate route and is not automatically blocked by a table filter.
+    d: The filter does not rewrite the underlying files.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/data-filtering.html
+  title: Data filtering and cell-level security in Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - Filters apply only to read operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

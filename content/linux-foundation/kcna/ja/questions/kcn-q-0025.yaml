@@ -1,0 +1,20 @@
+id: kcn-q-0025
+exam: kcna
+lang: ja
+scenario: チェックアウト用の Deployment がロールアウト中に Pod を置き換えます。クライアントは、すでに存在しない Pod から控えたアドレスを引き続き使用しています。
+question: クライアントに安定したクラスタ内の接続先を提供するには、どの変更が適切ですか？
+options:
+- id: a
+  text: 置き換え後の Pod を以前の Pod IP に固定する
+- id: b
+  text: クライアントが、チェックアウト Pod のラベルを選択する ClusterIP Service を呼び出すように設定する
+- id: c
+  text: Pod の再起動ポリシーを Always に変更する
+- id: d
+  text: 古いアドレスを対象とする EndpointSlice を手動で作成する
+explanation:
+  correct: Service は安定した仮想接続先を提供し、Pod の変更に合わせて選択されたバックエンドのエンドポイントを追跡します。
+  wrong:
+    a: Pod IP はワークロードの安定した識別子ではありません。
+    c: 再起動ポリシーを変更しても、置き換え時に Pod IP は維持されません。
+    d: EndpointSlice はエンドポイント情報を表すものであり、古いアドレスを維持するために使うべきではありません。

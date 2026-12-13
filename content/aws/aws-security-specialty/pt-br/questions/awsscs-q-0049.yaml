@@ -1,0 +1,24 @@
+id: awsscs-q-0049
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa tem centenas de buckets de projetos e quer que uma função de workload leia objetos somente quando a
+  tag de projeto da função corresponder à tag de projeto do bucket. A equipe de segurança controla a atribuição de tags e
+  monitora as alterações de tags.
+question: Qual abordagem de autorização atende melhor ao requisito sem criar uma função por projeto?
+options:
+- id: a
+  text: Conceder s3:GetObject em todos os buckets a uma função compartilhada
+- id: b
+  text: Criar uma função de administrador separada para cada bucket
+- id: c
+  text: Usar uma condição de política que compare as tags de projeto da entidade principal e do recurso
+- id: d
+  text: Incluir o nome do projeto somente no nome da sessão da função
+explanation:
+  correct: O ABAC pode usar atributos confiáveis da entidade principal e do recurso nas condições, ampliando a escala do acesso
+    e exigindo a governança das tags de autorização.
+  wrong:
+    a: Uma concessão indiscriminada no recurso ignora a propriedade do projeto e dá à função compartilhada acesso mais amplo
+      do que o solicitado.
+    b: Funções de administrador por bucket concedem privilégios excessivos e criam uma proliferação desnecessária de funções.
+    d: Um nome de sessão não é automaticamente um atributo de autorização confiável que corresponda a uma tag de recurso.

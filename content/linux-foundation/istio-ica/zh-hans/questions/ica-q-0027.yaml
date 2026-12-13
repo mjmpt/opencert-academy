@@ -1,0 +1,20 @@
+id: ica-q-0027
+exam: istio-ica
+lang: zh-hans
+scenario: '计费团队计划将 URI 前缀 `/api/v3` 和请求头 `x-ring: test` 同时匹配的 HTTP 请求发送到测试子集。仅匹配其中一个条件的请求必须继续使用稳定版本。'
+question: 路由应如何表达所需的联合条件？
+options:
+- id: a
+  text: 将条件添加到 DestinationRule 子集选择器中，因为选择器会检查 HTTP 请求。
+- id: b
+  text: 将 URI 和请求头分别放在同一路由的不同匹配块中，这样两者都必须匹配。
+- id: c
+  text: 为同一主机添加两个 VirtualService，一个匹配 URI，另一个匹配请求头。
+- id: d
+  text: 将 URI 前缀和请求头匹配条件放在同一个 HTTP 匹配块中，并置于稳定版本默认路由之前。
+explanation:
+  correct: 在一个匹配块中分组的条件描述了必须同时满足组合标准的请求。后续的稳定版本路由提供回退路径。
+  wrong:
+    a: DestinationRule 子集选择器根据标签选择工作负载。它们不会评估请求路径或请求头。
+    b: 不同的匹配块是该路由的备选条件。匹配任一块的请求都可能符合条件，范围比所需的合取条件更宽。
+    c: 将一项路由决策拆分到多个资源中会使顺序不清晰，并可能产生冲突规则。单个有序路由可以直接表达预期的合取条件。

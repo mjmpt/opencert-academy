@@ -1,0 +1,22 @@
+id: pmp-q-0120
+exam: pmp
+lang: pl
+scenario: Dział finansowy prosi o comiesięczne prognozy zawierające dotychczasowe wydatki, koszty zobowiązane
+  i komentarz o odchyleniach. Zespół przesyła wyciągi bankowe.
+question: Którego czynnika wspierającego brakuje?
+options:
+- id: a
+  text: Planowanie sprawozdawczości finansowej zgodnie z potrzebami ładu zarządczego
+- id: b
+  text: Analiza potrzeb finansowych
+- id: c
+  text: Zarządzanie rezerwami
+- id: d
+  text: Monitorowanie odchyleń
+explanation:
+  correct: Wyraźnie wskazano planowanie sprawozdawczości finansowej. Wyciągi są surowymi danymi, a nie
+    sprawozdawczością zgodną z zasadami ładu zarządczego.
+  wrong:
+    b: Potrzeby zostały sfinansowane. Problem dotyczy formatu sprawozdawczości.
+    c: Rezerwy istnieją, ale nie są przedstawiane w formie przydatnej do podejmowania decyzji.
+    d: Na podstawie samych surowych wyciągów nie da się monitorować odchyleń.

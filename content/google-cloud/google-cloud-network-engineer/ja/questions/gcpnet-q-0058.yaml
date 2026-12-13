@@ -1,0 +1,20 @@
+id: gcpnet-q-0058
+exam: google-cloud-network-engineer
+lang: ja
+scenario: ワーカー VM が TCP ポート 443 でプライベート サービスに接続できません。エンジニアは送信元 VM と宛先アドレスを正確に把握しており、想定される転送経路を調べたいと考えています。
+question: このフローで想定される経路をシミュレートするために設計された Network Intelligence Center のツールはどれですか？
+options:
+- id: a
+  text: Performance Dashboard
+- id: b
+  text: Flow Analyzer
+- id: c
+  text: Firewall Insights
+- id: d
+  text: Connectivity Tests
+explanation:
+  correct: Connectivity Tests は、サポート対象の VPC リソースおよびハイブリッド リソースを通る定義済みの経路について、想定されるパケット転送をシミュレートします。
+  wrong:
+    a: Performance Dashboard はレイテンシやパケット損失などのパフォーマンスに関する情報を提供しますが、想定される転送経路のトレースは提供しません。
+    b: Flow Analyzer は、定義済みの経路をシミュレートするのではなく、VPC Flow Logs から得られる観測済みトラフィックの分析に役立ちます。
+    c: Firewall Insights は、ファイアウォール ルールの使用状況に関する情報と関連する推奨事項を提供します。

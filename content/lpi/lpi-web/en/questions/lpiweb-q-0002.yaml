@@ -1,0 +1,37 @@
+id: lpiweb-q-0002
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer changes a branch directory page. The requirement says a location with no approved hours must
+  display a contact instruction. A test fixture includes both a location with hours and one without them.
+question: What should the developer assert to check the requirement most directly?
+options:
+- id: a
+  text: That the source file contains the new component name.
+- id: b
+  text: That the page shows hours for the populated record and the defined instruction for the missing value.
+- id: c
+  text: That both test records can be loaded without a network connection.
+- id: d
+  text: That the browser has no extensions installed.
+answer:
+- b
+explanation:
+  correct: The requirement defines behavior for both populated and missing data, so the test should verify those
+    user-visible outcomes.
+  wrong:
+    a: A name in source does not establish what the page displays.
+    c: Loading fixture records is useful setup, but the stated behavior still needs an assertion.
+    d: Browser extensions are unrelated to the required content behavior.
+sources:
+- url: https://docs.python.org/3/tutorial/
+  title: The Python Tutorial
+  checked: '2026-12-13'
+  expect:
+  - if Statements
+status: draft

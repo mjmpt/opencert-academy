@@ -1,0 +1,45 @@
+id: prom-q-0021
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-architecture
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team finds a firing alert in Prometheus, but no page reached the on-call receiver. The rule
+  expression returns the intended series.
+question: Where should the team investigate next?
+options:
+- id: a
+  text: Alertmanager grouping, routing, silences, and receiver delivery.
+- id: b
+  text: The dashboard API data source.
+- id: c
+  text: The target discovery refresh interval.
+- id: d
+  text: The client library’s histogram bucket boundaries.
+answer:
+- a
+explanation:
+  correct: Prometheus evaluates alerting rules; Alertmanager handles grouping, routing, silences, and notification
+    delivery.
+  wrong:
+    b: A dashboard is a visualization client and is not in the notification path.
+    c: Discovery affects target selection, while the stated rule already produces the alert.
+    d: Histogram layout affects observations and queries, not alert notification delivery.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - an alertmanager to handle alerts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

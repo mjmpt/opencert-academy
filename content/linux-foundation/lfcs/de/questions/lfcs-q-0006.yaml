@@ -1,0 +1,25 @@
+id: lfcs-q-0006
+exam: lfcs
+lang: de
+scenario: Ein Webdienst ist laut systemd aktiv, doch Clients erhalten weiterhin Verbindungsfehler. Der Hauptprozess
+  der Unit ist weiterhin vorhanden, und sein Journal enthält keine neuen Startfehler.
+question: Was ist der sinnvollste nächste Schritt, um festzustellen, ob die Anwendung Anfragen verarbeitet?
+options:
+- id: a
+  text: Die Unit erneut aktivieren, da die Aktivierung beim Systemstart einen funktionierenden Listener garantiert.
+- id: b
+  text: systemctl reset-failed ausführen, damit der Manager die Integritätsprüfung automatisch erneut versucht.
+- id: c
+  text: SIGKILL an die Haupt-PID senden, da eine aktive Unit nicht weiter untersucht werden kann.
+- id: d
+  text: Den erwarteten Listener oder den dokumentierten Integritätsendpunkt prüfen und mit den Anwendungsprotokollen
+    abgleichen.
+explanation:
+  correct: Der Aktivitätsstatus einer Unit bildet das Lebenszyklusmodell des Managers ab. Zur Überprüfung des Clientzugriffs
+    ist daher ein Listener auf Anwendungsebene oder eine Integritätsprüfung erforderlich.
+  wrong:
+    a: Die Aktivierung legt fest, ob eine Unit beim Systemstart eingebunden wird. Sie beweist nicht, dass der Prozess
+      auf Verbindungen wartet oder fehlerfrei ist.
+    b: reset-failed setzt die Fehleraufzeichnung zurück und erstellt oder startet keine Integritätsprüfung der Anwendung.
+    c: Eine erzwungene Beendigung unterbricht den Dienst, ohne zu prüfen, warum Clients keine Verbindung herstellen
+      können, und kann nützliche Belege vernichten.

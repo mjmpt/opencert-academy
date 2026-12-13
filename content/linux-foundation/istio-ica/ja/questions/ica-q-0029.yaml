@@ -1,0 +1,20 @@
+id: ica-q-0029
+exam: istio-ica
+lang: ja
+scenario: 'shop 名前空間には、version: preview というラベルを持つ preview という名前の DestinationRule サブセットがあります。リリースエンジニアは、テストヘッダーを含むリクエストでそのサブセットを使う必要があります。'
+question: 一致するリクエストで preview サブセットが選択されるように、エンジニアはどのリソースを更新すべきですか？
+options:
+- id: a
+  text: サービスに対する DestinationRule のメタデータ名
+- id: b
+  text: アプリケーション全体に対する Kubernetes Service セレクター
+- id: c
+  text: shop 名前空間の PeerAuthentication ポリシー
+- id: d
+  text: 一致するリクエストの VirtualService ルート宛先
+explanation:
+  correct: VirtualService ルートは宛先を選択し、DestinationRule で定義されたサブセット名を指定できます。ルーティングでそのサブセットが選択されると、サブセットポリシーが適用されます。
+  wrong:
+    a: DestinationRule のメタデータ名は Kubernetes オブジェクトを識別します。名前を変更しても、ルートがそのサブセットを選択することにはなりません。
+    b: Kubernetes Service セレクターは、サービス層でバックエンドのエンドポイントを決定します。リクエストの一致条件に対して、名前付き Istio サブセットを選択するものではありません。
+    c: PeerAuthentication はワークロードの mTLS 動作を制御します。リクエストを特定バージョンのサブセットにルーティングするものではありません。

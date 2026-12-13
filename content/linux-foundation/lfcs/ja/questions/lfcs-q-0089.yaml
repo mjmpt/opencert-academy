@@ -1,0 +1,20 @@
+id: lfcs-q-0089
+exam: lfcs
+lang: ja
+scenario: 既存のアカウント`jpatel`は`deploy`と`monitoring`に所属しています。変更チケットでは`backup-read`を追加し、現在の両方の所属を維持することが求められています。
+question: 既存の補助グループのリストを置き換えずに、要求されたグループを追加する`usermod`の実行方法はどれですか？
+options:
+- id: a
+  text: '`usermod -G backup-read jpatel`'
+- id: b
+  text: '`usermod -aG backup-read jpatel`'
+- id: c
+  text: '`usermod -g backup-read jpatel`'
+- id: d
+  text: '`useradd -G backup-read jpatel`'
+explanation:
+  correct: '`-aG`は、既存の補助グループ所属を維持しながら、指定された補助グループにユーザーを追加します。'
+  wrong:
+    a: 追加オプションを付けずに`-G`を実行すると、補助グループのリストは指定したリストに設定され、deployとmonitoringが削除される可能性があります。
+    c: '`-g`はプライマリグループを変更するもので、要求された補助グループの所属変更ではありません。'
+    d: '`useradd`は新しいアカウントを作成するもので、既存のログインを変更するコマンドではありません。'

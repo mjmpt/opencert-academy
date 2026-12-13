@@ -1,0 +1,21 @@
+id: ckad-q-0038
+exam: ckad
+lang: ja
+scenario: テスト用 Pod は ClusterIP 経由で Service `web` に到達できますが、サービスの担当者は、Ready なバックエンドアドレスが公開されていない可能性を疑っています。
+question: Service `web` に関連付けられた EndpointSlice を特定するラベルセレクターを使って、`kubectl get endpointslices
+  -n shop ____` を完成させてください。
+options:
+- id: a
+  text: -l kubernetes.io/service-name=web
+- id: b
+  text: -l app=web
+- id: c
+  text: --field-selector=metadata.name=web
+- id: d
+  text: --show-labels
+explanation:
+  correct: '`kubernetes.io/service-name` ラベルは、EndpointSlice をその Service に関連付けます。'
+  wrong:
+    b: これはアプリケーション名が `web` のオブジェクトに付いたラベルで選択します。Service の関連付けに使うラベルではありません。
+    c: このフィールドセレクターはオブジェクト自体の名前を調べます。関連付けられた Service は調べません。
+    d: ラベルを表示しますが、その Service の EndpointSlice に絞り込みません。

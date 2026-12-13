@@ -1,0 +1,20 @@
+id: awsdop-q-0031
+exam: aws-devops-pro
+lang: ja
+scenario: 中央チームは、ガバナンスの効いたランディングゾーンに新しい AWS アカウントを標準化された方法で作成し、登録する必要があります。
+question: どの Control Tower 機能を使用すべきですか？
+options:
+- id: a
+  text: CloudFormation のドリフト検出
+- id: b
+  text: SCP ステートメント
+- id: c
+  text: Account Factory
+- id: d
+  text: クロスアカウントのリソースポリシー
+explanation:
+  correct: Account Factory は、Control Tower 内で設定可能な標準化されたアカウントプロビジョニングワークフローを提供します。
+  wrong:
+    a: ドリフト検出は、デプロイされたリソースとテンプレートを比較します。アカウントのプロビジョニングや登録は行いません。
+    b: SCP は権限の境界を設定するもので、AWS アカウントを作成することはできません。
+    d: リソースポリシーはリソースへのアクセスを制御するもので、アカウントのプロビジョニングは行いません。

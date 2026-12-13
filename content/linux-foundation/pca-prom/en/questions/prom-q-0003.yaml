@@ -1,0 +1,46 @@
+id: prom-q-0003
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-metrics
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A checkout team wants to evaluate how many requests complete within several latency thresholds and compare
+  the distribution after a release. Their current dashboard shows only an average duration.
+question: Which instrumentation change best supports the stated comparison?
+options:
+- id: a
+  text: Keep only a cumulative request counter and infer each duration
+- id: b
+  text: Replace the duration metric with a gauge of the last request only
+- id: c
+  text: Add each request identifier as a label on a duration counter
+- id: d
+  text: Add a histogram of request durations with useful bucket boundaries
+answer:
+- d
+explanation:
+  correct: A histogram records observations into buckets and exposes a sum and count. Appropriate boundaries help
+    compare how many observations fall under relevant thresholds.
+  wrong:
+    a: A request counter measures activity, not elapsed time, so duration cannot be inferred from its value.
+    b: A last-value gauge loses the distribution and can miss the behavior of other requests.
+    c: Request identifiers create a potentially unbounded number of label values and do not provide bucketed distribution
+      data.
+sources:
+- url: https://prometheus.io/docs/concepts/metric_types/
+  title: Prometheus metric types
+  checked: '2026-12-13'
+  expect:
+  - A histogram records observations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

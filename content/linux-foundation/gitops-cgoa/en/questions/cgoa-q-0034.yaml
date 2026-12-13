@@ -1,0 +1,46 @@
+id: cgoa-q-0034
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics company stores Kubernetes manifests in Git and requires pull request approval. After merge,
+  a release engineer manually runs a deployment command for each cluster. No agent watches the repository or checks
+  for later drift.
+question: Which assessment is most accurate?
+options:
+- id: a
+  text: It is not Configuration as Code because a person performs the final deployment.
+- id: b
+  text: It is fully GitOps because reviewable files are stored in a Git repository.
+- id: c
+  text: It is continuous reconciliation because CI validated the manifest before merge.
+- id: d
+  text: It uses Configuration as Code, but the described workflow lacks automatic pull and continuous reconciliation.
+answer:
+- d
+explanation:
+  correct: Versioned, reviewed configuration is Configuration as Code. The manual deployment step and absence of
+    an agent loop mean the scenario does not describe the defining pull and continuous reconciliation behavior.
+  wrong:
+    a: A human can apply configuration files, so manual delivery does not negate Configuration as Code.
+    b: CI validation does not itself reconcile a live target.
+    c: Configuration remains represented as code even when a human applies it.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Software agents continuously observe actual system state
+  - attempt to apply the desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: redis-q-0033
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public catalog serves mostly repeated reads. Product owners allow brief staleness, but want abandoned
+  cache entries to disappear without requiring a manual cleanup job.
+question: Which cache policy best matches these requirements?
+options:
+- id: a
+  text: Store every database record permanently and rely on Redis memory pressure for correctness
+- id: b
+  text: Populate requested records with a reviewed TTL and invalidate keys after successful updates
+- id: c
+  text: Disable cache reads and write a new Redis value on every request
+- id: d
+  text: Set every cache key to expire immediately after each successful read
+answer:
+- b
+explanation:
+  correct: A deliberate TTL bounds abandoned entries and stale retention, while write invalidation handles known
+    changes sooner.
+  wrong:
+    a: Permanent entries have no bounded staleness policy, and memory eviction is not a substitute for application
+      freshness rules.
+    c: Writing without reading the cache does not reduce repeated primary reads.
+    d: Immediate expiration prevents useful reuse and creates repeated primary lookups.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside
+  checked: '2026-12-13'
+  expect:
+  - TTL that bounds how long stale data can be served
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

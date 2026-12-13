@@ -1,0 +1,45 @@
+id: jsec-q-0019
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch SRX has an established route-based IPsec VPN bound to st0.7. A route for the data center prefix
+  points to st0.7, but the branch application flow is denied by the inter-zone policy.
+question: What change is required for the flow to pass the SRX security control?
+options:
+- id: a
+  text: Add a policy that matches the intended source and destination and permits the flow.
+- id: b
+  text: Replace the route with a host route to the remote peer public address.
+- id: c
+  text: Change tunnel mode to transport mode on the Juniper gateway.
+- id: d
+  text: Recreate the IKE security association with a longer lifetime.
+answer:
+- a
+explanation:
+  correct: Route-based forwarding selects the tunnel interface, while a security policy still regulates traffic.
+    The policy must match and permit the intended flow.
+  wrong:
+    b: A route to the peer's public address supports underlay reachability, not authorization of the protected application
+      flow.
+    c: Juniper devices operate IPsec tunnels in tunnel mode. The reported failure is a policy denial.
+    d: The VPN is already established, and changing its lifetime does not correct a policy match.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs
+  checked: '2026-12-13'
+  expect:
+  - traffic is routed to the tunnel if the policy action is permit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

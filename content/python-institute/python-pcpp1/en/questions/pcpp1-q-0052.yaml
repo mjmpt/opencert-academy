@@ -1,0 +1,42 @@
+id: pcpp1-q-0052
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dispatch window shows the selected queue in a combobox and repeats that selection in a status label.
+question: How can the interface keep both displays synchronized from one current value?
+options:
+- id: a
+  text: Recreate the root window whenever a queue is selected
+- id: b
+  text: Use a geometry manager as the shared queue value
+- id: c
+  text: Read the label text and overwrite the combobox on every redraw
+- id: d
+  text: Connect both widgets to the same StringVar
+answer:
+- d
+explanation:
+  correct: A shared control variable gives both compatible widgets one interface value to display.
+  wrong:
+    a: Recreating the application window is unnecessary and discards current interface state.
+    b: Geometry managers arrange widgets and do not hold application data.
+    c: Making one display widget the data source couples state to presentation and is unnecessary.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter reference
+  checked: '2026-12-13'
+  expect:
+  - StringVar
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

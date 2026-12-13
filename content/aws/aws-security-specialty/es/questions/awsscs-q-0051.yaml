@@ -1,0 +1,27 @@
+id: awsscs-q-0051
+exam: aws-security-specialty
+lang: es
+scenario: Una canalización de datos envía solicitudes de objetos a un bucket de Amazon S3. En una revisión se descubre
+  que un cliente usa HTTP, y el equipo quiere que el propio bucket rechace las solicitudes en texto sin cifrar,
+  incluso si una política de identidad permite el acceso.
+question: ¿Qué condición de política del bucket aplica mejor el uso obligatorio de HTTPS sin especificar una versión
+  mínima de TLS?
+options:
+- id: a
+  text: Exigir cifrado del lado del servidor en cada solicitud PutObject.
+- id: b
+  text: Denegar las solicitudes cuando s3:TlsVersion sea mayor que 1.2.
+- id: c
+  text: Permitir las solicitudes solo cuando la dirección IP de origen esté dentro del CIDR de la VPC.
+- id: d
+  text: Denegar las solicitudes cuando aws:SecureTransport sea false.
+explanation:
+  correct: aws:SecureTransport evalúa si la solicitud usó HTTPS. Una denegación explícita cuando el valor es false
+    bloquea el transporte en texto sin cifrar y deja sin restricciones la versión exacta de TLS.
+  wrong:
+    a: El cifrado del lado del servidor protege los objetos almacenados después de recibirlos. No impide que la
+      carga útil de la solicitud llegue mediante HTTP.
+    b: Una comparación de mayor que para la versión de TLS no expresa un comportamiento de solo HTTPS y restringiría
+      las versiones en la dirección equivocada para un requisito de versión mínima.
+    c: Una condición de dirección IP de origen limita el origen de la red, pero no determina si la solicitud usa
+      transporte cifrado.

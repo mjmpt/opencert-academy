@@ -1,0 +1,44 @@
+id: ghactions-q-0034
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-12
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants readers of a workflow run to see a short Markdown test summary without opening raw logs.
+  A step generates the summary during the job.
+question: Where should the step append the Markdown?
+options:
+- id: a
+  text: The workflow run's log file under the runner temporary directory.
+- id: b
+  text: The workflow's GITHUB_OUTPUT file using a summary key.
+- id: c
+  text: The repository README file in the checked-out workspace.
+- id: d
+  text: The job's GITHUB_STEP_SUMMARY file path.
+answer:
+- d
+explanation:
+  correct: GITHUB_STEP_SUMMARY is the runner-provided file for Markdown displayed as the current job's summary on
+    the workflow run page.
+  wrong:
+    a: Logs capture command output and diagnostics. They are not rendered as the job summary Markdown area.
+    b: GITHUB_OUTPUT defines step outputs for expressions. It does not render Markdown as a run summary.
+    c: Editing README changes repository content and does not populate the run's summary panel.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Adding a job summary
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: vaultadv-q-0062
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer is preparing a clean secondary cluster for performance replication and has documented its
+  current auth methods and test secrets.
+question: What must the engineer do before enabling replication on that secondary?
+options:
+- id: a
+  text: Convert its test secrets into leases so replication can preserve them
+- id: b
+  text: Enable it first, then export its root token from the primary
+- id: c
+  text: Back it up because enabling replication deletes its existing data
+- id: d
+  text: Disable the primary's audit devices so the secondary keeps its configuration
+answer:
+- c
+explanation:
+  correct: Enabling performance replication on the secondary deletes its existing data, so it must be backed up
+    first.
+  wrong:
+    a: Existing secondary secrets are not preserved by converting them to leases.
+    b: The secondary's existing root token and data are deleted; it is not exported from the primary.
+    d: Audit device changes do not preserve secondary data during activation.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance/enable
+  title: Enable performance replication
+  checked: '2026-12-13'
+  expect:
+  - Enabling replication on the secondary deletes all existing data on it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

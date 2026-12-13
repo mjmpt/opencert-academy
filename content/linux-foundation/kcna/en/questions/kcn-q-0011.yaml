@@ -1,0 +1,44 @@
+id: kcn-q-0011
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manifest applies successfully, but the new Deployment has fewer Ready Pods than requested. What does
+  successful apply establish?
+question: What does a successful apply confirm when fewer replicas are Ready than requested?
+options:
+- id: a
+  text: The application is serving traffic through every replica.
+- id: b
+  text: The API accepted the request; controller and application convergence still need checking.
+- id: c
+  text: The scheduler has reserved all requested resources permanently.
+- id: d
+  text: The Service selector and endpoints have been validated by clients.
+answer:
+- b
+explanation:
+  correct: Apply success establishes API request acceptance. Read status, events, rollout, and endpoint evidence
+    to verify subsequent stages.
+  wrong:
+    a: Fewer Ready Pods directly contradict this claim, and traffic must be checked separately.
+    c: Scheduling is not proven by API acceptance, and Kubernetes placement is not a permanent reservation guarantee.
+    d: Service and client behavior are separate from manifest acceptance.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/quick-reference/
+  title: kubectl Quick Reference
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

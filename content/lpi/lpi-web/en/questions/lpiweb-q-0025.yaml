@@ -1,0 +1,44 @@
+id: lpiweb-q-0025
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic's appointment form asks for one contact email and must let keyboard users identify the field
+  before typing.
+question: Which markup best provides a persistent accessible name for the email control?
+options:
+- id: a
+  text: Associate a visible label element with the input by matching for and id.
+- id: b
+  text: Add a placeholder attribute containing the word Email.
+- id: c
+  text: Put the word Email in the form's title attribute.
+- id: d
+  text: Add an aria-label to the submit button.
+answer:
+- a
+explanation:
+  correct: A matching label for and input id associates visible text with the control and keeps its purpose available
+    after entry.
+  wrong:
+    b: Placeholder text is a hint that can disappear during entry and is not a substitute for a persistent label.
+    c: A form title does not associate a specific name with this input.
+    d: The button's accessible name does not label the email field.
+sources:
+- url: https://html.spec.whatwg.org/multipage/forms.html
+  title: HTML Standard, Forms
+  checked: '2026-12-13'
+  expect:
+  - To label a control, the label element is used
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

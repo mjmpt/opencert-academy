@@ -1,0 +1,43 @@
+id: psmi-q-0080
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A small prototype could test whether patients understand a new reminder.
+question: What is its strongest product purpose?
+options:
+- id: a
+  text: Replace the Product Goal with a list of prototype tasks.
+- id: b
+  text: Deliver the complete long-term solution before collecting feedback.
+- id: c
+  text: Reduce an important uncertainty with proportionate evidence that can guide backlog choices.
+- id: d
+  text: Prove the Product Owner’s original hypothesis is correct.
+answer:
+- c
+explanation:
+  correct: A small prototype can test patient understanding at limited cost and provide evidence for subsequent
+    backlog choices.
+  wrong:
+    a: Prototype tasks do not replace the Product Goal, which provides the longer-term objective.
+    b: Building the full solution before feedback spends effort without resolving the uncertainty first.
+    d: A useful prototype tests a hypothesis and may disconfirm it; it is not meant to guarantee the original belief.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

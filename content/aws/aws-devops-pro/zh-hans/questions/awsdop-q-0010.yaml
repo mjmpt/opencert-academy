@@ -1,0 +1,20 @@
+id: awsdop-q-0010
+exam: aws-devops-pro
+lang: zh-hans
+scenario: CodePipeline 的 CodeBuild 操作接收两个输入构件，并且 buildspec 必须来自应用程序源代码。
+question: 哪个操作设置可以指定该源？
+options:
+- id: a
+  text: 仅将构件名称设置为明文环境变量。
+- id: b
+  text: 将两个构件都配置为输出构件，然后让 CodeBuild 自行选择。
+- id: c
+  text: 从两个输入中移除 buildspec，并依赖项目角色。
+- id: d
+  text: 将 PrimarySource 设置为包含预期 buildspec 的输入构件。
+explanation:
+  correct: 指定多个输入构件时，必须设置 PrimarySource，以标识其目录包含 buildspec 的构件。
+  wrong:
+    a: 环境变量不能替代 PrimarySource 操作设置。
+    b: 输出构件由操作生成，不能用于选择其源目录。
+    c: 服务角色提供权限，而不是构建命令。

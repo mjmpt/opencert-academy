@@ -1,0 +1,25 @@
+id: ghactions-q-0026
+exam: github-actions
+lang: es
+scenario: Un analizador YAML local acepta un flujo de trabajo, pero GitHub rechaza `runs-on` porque está anidado
+  bajo `steps`.
+question: ¿Qué debería hacer primero la persona responsable del mantenimiento?
+options:
+- id: a
+  text: Cambie la etiqueta del ejecutor hasta que, por casualidad, una coincida con el anidamiento actual.
+- id: b
+  text: Cambie el nombre del archivo a `action.yml` para que las claves del flujo de trabajo se acepten como metadatos
+    de acción.
+- id: c
+  text: Mueva `runs-on` bajo el trabajo y valide la estructura del flujo de trabajo según la sintaxis de Actions.
+- id: d
+  text: Elimine el trabajo y coloque `runs-on` directamente bajo el nombre del flujo de trabajo.
+explanation:
+  correct: '`runs-on` es una propiedad del trabajo, así que corrija el anidamiento y compruebe la sintaxis del flujo
+    de trabajo.'
+  wrong:
+    a: Las etiquetas del ejecutor seleccionan un ejecutor, pero no pueden corregir una estructura de flujo de trabajo
+      no válida.
+    b: Un archivo de metadatos de acción describe una acción reutilizable. Cambiar el nombre de un flujo de trabajo
+      no corrige una configuración de trabajo mal ubicada.
+    d: Un flujo de trabajo requiere trabajos, y un ejecutor se configura en un trabajo.

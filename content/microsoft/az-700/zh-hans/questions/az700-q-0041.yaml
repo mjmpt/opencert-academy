@@ -1,0 +1,20 @@
+id: az700-q-0041
+exam: az-700
+lang: zh-hans
+scenario: 零售商需要将 `/catalog/*` 请求转发到存储源站，同时让 `/api/*` 继续转发到应用程序源站。公共主机名必须保持不变。
+question: 工程师应使用哪种 Front Door 配置？
+options:
+- id: a
+  text: Create a second Front Door endpoint and ask users to browse to it for catalog files
+- id: b
+  text: Change the DNS record so catalog requests resolve to the storage account
+- id: c
+  text: Create a route for the catalog path pattern and associate it with the storage origin group
+- id: d
+  text: Set the application origin host header to the storage account hostname
+explanation:
+  correct: Front Door 路由配置接受 URL 路径模式，并将域名绑定到源站组。
+  wrong:
+    a: 第二个终结点需要不同的入口，且无法在现有主机名上进行路径选择。
+    b: DNS 解析主机名，而不是 URL 路径，因此无法分别将这两个路径定向到不同位置。
+    d: 主机标头用于标识发往后端请求的主机，不能实现路由选择。

@@ -1,0 +1,47 @@
+id: az700-q-0033
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: de
+scenario: Eine regionale API verwendet TCP- und UDP-Dienste auf VM-Instanzen in einer Azure-Region. Das Team benötigt
+  eine private virtuelle IP-Adresse für Clients, die mit dem VNet verbunden sind.
+question: Welchen Dienst und welches Frontend sollte der Ingenieur auswählen?
+options:
+- id: a
+  text: Traffic Manager mit einem privaten DNS-Endpunkt
+- id: b
+  text: Gateway Load Balancer als Anwendungsfrontend
+- id: c
+  text: Application Gateway mit einem öffentlichen Listener
+- id: d
+  text: Regionaler interner Azure Load Balancer
+answer:
+- d
+explanation:
+  correct: Ein regionaler interner Load Balancer stellt ein privates Layer-4-Frontend für TCP- oder UDP-Backends
+    in der Region bereit.
+  wrong:
+    a: Traffic Manager liefert DNS-Endpunktantworten und stellt nicht die angeforderte private Layer-4-VIP bereit.
+    b: Gateway Load Balancer fügt unterstützte Netzwerkgeräte in einen Datenpfad ein. Er ist nicht das private Frontend
+      der Anwendung.
+    c: Application Gateway verarbeitet HTTP- und HTTPS-Anwendungsdatenverkehr, nicht die Anforderungen eines allgemeinen
+      TCP- oder UDP-Dienstes.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview
+  title: What is Azure Load Balancer? (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - distribute Layer 4 TCP or UDP traffic
+  - single point of contact for clients
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

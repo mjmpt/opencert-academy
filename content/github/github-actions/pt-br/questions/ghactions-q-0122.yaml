@@ -1,0 +1,25 @@
+id: ghactions-q-0122
+exam: github-actions
+lang: pt-br
+scenario: Um trabalho de compilação cria um arquivo compactado assinado e um relatório de testes. Um trabalho posterior
+  de revisão de lançamento precisa baixar exatamente esses arquivos depois que o trabalho de compilação terminar.
+question: Qual recurso do GitHub Actions atende a esse requisito de transferência e preservação?
+options:
+- id: a
+  text: Artefatos do fluxo de trabalho carregados pelo trabalho de compilação e baixados pelo trabalho de revisão.
+- id: b
+  text: Um cache de dependências cuja chave usa apenas o nome da branch.
+- id: c
+  text: Uma variável do repositório contendo o arquivo compactado como uma string.
+- id: d
+  text: O espaço de trabalho do runner, porque trabalhos dependentes compartilham um sistema de arquivos.
+explanation:
+  correct: Artefatos preservam arquivos produzidos por um trabalho e podem transferi-los para outro trabalho no
+    fluxo de trabalho.
+  wrong:
+    b: Caches reutilizam arquivos entre execuções quando apropriado. Eles não são um registro durável da saída específica
+      produzida por esta execução de compilação.
+    c: Variáveis do repositório armazenam valores de configuração, não são um meio de transporte adequado para arquivos
+      compactados e relatórios binários.
+    d: Os trabalhos não compartilham automaticamente o sistema de arquivos de seus runners. Uma dependência ordena
+      os trabalhos, mas não transfere os arquivos gerados.

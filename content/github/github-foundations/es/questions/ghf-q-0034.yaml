@@ -1,0 +1,21 @@
+id: ghf-q-0034
+exam: github-foundations
+lang: es
+scenario: Un proyecto finalizado debe seguir disponible como referencia, pero no se deben aceptar más cambios.
+question: ¿Qué acción del repositorio hace que su contenido sea de solo lectura y lo conserva?
+options:
+- id: a
+  text: Elimine todas las ramas y conserve la configuración del repositorio.
+- id: b
+  text: Archive el repositorio después de actualizar su estado y resolver o derivar el trabajo pendiente.
+- id: c
+  text: Convierta el repositorio en una plantilla y déjelo activo.
+- id: d
+  text: Bifurque el repositorio y elimine el proyecto original.
+explanation:
+  correct: Archivar conserva el repositorio y hace que su contenido sea de solo lectura. GitHub recomienda actualizar
+    el archivo README y la descripción, y cerrar primero las incidencias y las solicitudes de incorporación de cambios.
+  wrong:
+    a: Eliminar ramas no hace que todo el contenido del repositorio sea de solo lectura y puede borrar el historial.
+    c: Una plantilla sirve para crear repositorios nuevos y no es un estado de archivado.
+    d: Una bifurcación no hace que el repositorio original sea de solo lectura.

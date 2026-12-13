@@ -1,0 +1,21 @@
+id: ghf-q-0012
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa regulamentada tem o requisito de operar sua implantação do GitHub em uma infraestrutura sob
+  sua própria administração.
+question: Qual modelo de implantação os administradores devem avaliar para atender a essa restrição de hospedagem?
+options:
+- id: a
+  text: GitHub Free para organizações
+- id: b
+  text: GitHub Enterprise Cloud
+- id: c
+  text: GitHub Enterprise Server
+- id: d
+  text: Enterprise Managed Users
+explanation:
+  correct: O Enterprise Server é a opção de implantação autohospedada; o Enterprise Cloud é hospedado pelo GitHub.
+  wrong:
+    a: Esse plano não significa que o cliente opera a infraestrutura do GitHub.
+    b: Esse serviço é hospedado pelo GitHub, portanto não atende ao requisito de hospedagem declarado.
+    d: Isso descreve o provisionamento de contas, não uma plataforma de implantação.

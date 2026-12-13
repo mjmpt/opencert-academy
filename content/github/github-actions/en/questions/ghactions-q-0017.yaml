@@ -1,0 +1,46 @@
+id: ghactions-q-0017
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A Linux and Windows build matrix has compiler values `clang` and `msvc`. A new include entry specifies
+  `os: macos-latest` and `compiler: clang`, which conflicts with the original OS axis values.'
+question: What should the maintainer expect include to do with this entry?
+options:
+- id: a
+  text: Replace every Linux configuration with macOS and preserve their compiler values.
+- id: b
+  text: Ignore the entry because include cannot add operating systems.
+- id: c
+  text: Add a new macOS and clang configuration because it cannot be merged without overwriting an original axis
+    value.
+- id: d
+  text: Convert the entry into an exclude rule for Linux and Windows.
+answer:
+- c
+explanation:
+  correct: An include object that cannot be added to an original combination without overwriting an existing matrix
+    value becomes an additional configuration.
+  wrong:
+    a: Include does not globally replace the original axis or rewrite every matching job.
+    b: Include supports adding matrix configurations, including values not present in the original axes.
+    d: Exclusions are declared under exclude and remove matching configurations; include does not change its role
+      based on a conflict.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - use jobs.<job_id>.strategy.matrix.include
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: cnpe-q-0048
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Kyverno `Audit` policy records a failing result for a Deployment. Later, the Deployment is deleted,
+  and the quarterly review needs to prove what the policy evaluation showed before deletion.
+question: What should the platform team do to preserve that result for the review?
+options:
+- id: a
+  text: Change the policy to `Deny` and assume the deleted resource's earlier result remains available.
+- id: b
+  text: Export the relevant policy report with its observation time and cluster identity to durable evidence storage.
+- id: c
+  text: Keep only a current `kubectl get policyreport` output after the Deployment has been deleted.
+- id: d
+  text: Regenerate an SBOM for the image and use it as the historical policy evaluation record.
+answer:
+- b
+explanation:
+  correct: Policy reports describe current resource state and may be removed when a resource is deleted, so the
+    team should export the report and its context while it exists.
+  wrong:
+    a: Deny affects future admission decisions and does not restore a report for a resource that has already been
+      deleted.
+    c: A current query after deletion may no longer return the report and cannot establish the earlier result.
+    d: An SBOM inventories software components; it does not record Kyverno policy evaluation history.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Reports represent the current state of resources in the cluster
+  - When a resource is deleted, its report is removed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

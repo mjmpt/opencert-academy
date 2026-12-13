@@ -1,0 +1,27 @@
+id: lfcs-q-0012
+exam: lfcs
+lang: de
+scenario: Ein Cron-Job funktioniert in der interaktiven Shell eines Administrators, schlägt aber bei seiner geplanten
+  Ausführung fehl, weil ein Hilfsprogramm nicht gefunden werden kann. Der Auftrag läuft über die eigene Crontab
+  des Kontos.
+question: Welche Änderung behebt den Unterschied in der Umgebung am direktesten?
+options:
+- id: a
+  text: Verwenden Sie den absoluten Pfad des Hilfsprogramms und legen Sie alle erforderlichen Umgebungswerte in
+    der Crontab fest.
+- id: b
+  text: Setzen Sie in der Benutzer-Crontab den Kontonamen vor die Zeitplanfelder.
+- id: c
+  text: Fügen Sie die interaktiven Aliase des Administrators zur Crontab hinzu.
+- id: d
+  text: Führen Sie den crontab-Befehl mit sudo aus, damit das Shell-Profil geladen wird.
+explanation:
+  correct: Cron übernimmt keine interaktive Anmeldeumgebung. Ein absoluter Pfad zur ausführbaren Datei und explizite
+    erforderliche Einstellungen machen den Auftrag unabhängig von Shell-Startdateien.
+  wrong:
+    b: Das Benutzernamenfeld wird in System-Crontab-Formaten verwendet. Die eigene Crontab eines Benutzers wird
+      bereits unter dessen Konto ausgeführt.
+    c: Aliase sind praktische Ergänzungen für den Shell-Start und keine zuverlässige Befehlsschnittstelle für Cron
+      mit seiner nicht interaktiven Shell.
+    d: sudo ändert die Ausführungsidentität und stellt nicht sicher, dass das Profil des Administrators geladen
+      wird. Außerdem kann es dem Auftrag übermäßige Berechtigungen gewähren.

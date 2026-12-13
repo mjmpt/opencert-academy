@@ -1,0 +1,48 @@
+id: tf-q-0003
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-1a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants future operators to understand why a network range changed.
+question: Which practice provides the clearest durable record?
+options:
+- id: a
+  text: Rely on the provider API audit log as the only description of intended design.
+- id: b
+  text: Keep the chosen CIDR in an operator’s shell profile and reuse it manually.
+- id: c
+  text: Commit the configuration change with review history and inspect its plan before apply.
+- id: d
+  text: Add the CIDR only to state after creation so configuration stays generic.
+answer:
+- c
+explanation:
+  correct: Versioned configuration and review history record intended changes and reasoning. API logs show events,
+    shell profiles are personal, and state is not a substitute for source configuration.
+  wrong:
+    a: An API audit log records actions, but it does not explain the intended design or decision rationale.
+    b: A shell profile is local to one operator and is not reviewed or shared with future maintainers.
+    d: State tracks bindings and values for managed objects. It is not the source of the desired CIDR configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/intro
+  title: Terraform Overview (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform is an infrastructure as code tool
+- url: https://developer.hashicorp.com/terraform/tutorials/certification-004/associate-review-004
+  title: Terraform Associate review (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - terraform associate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

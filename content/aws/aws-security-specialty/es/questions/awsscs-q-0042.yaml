@@ -1,0 +1,28 @@
+id: awsscs-q-0042
+exam: aws-security-specialty
+lang: es
+scenario: El IdP SAML de una corporación autentica a un ingeniero, pero este recibe una respuesta de acceso denegado
+  al abrir la consola de AWS. La vía de acceso prevista utiliza un rol de IAM federado en la cuenta de destino.
+question: ¿Qué configuración debe verificar primero el administrador para confirmar que se confía en el IdP para
+  establecer una sesión de ese rol?
+options:
+- id: a
+  text: La política de permisos del rol incluye la acción de inicio de sesión en la consola para todos los servicios
+    de AWS.
+- id: b
+  text: La cuenta de destino tiene un proveedor SAML de IAM y una política de confianza del rol que permite el proveedor
+    esperado y la acción de federación.
+- id: c
+  text: El empleado tiene una clave de acceso de IAM registrada como segundo factor en el directorio corporativo.
+- id: d
+  text: El usuario raíz de la cuenta de AWS tiene la misma contraseña que la cuenta del ingeniero en el IdP.
+explanation:
+  correct: El acceso a roles mediante SAML depende de una configuración del proveedor de IAM y de una relación de
+    confianza del rol para el IdP esperado. Una vez asumido el rol, sus permisos determinan las acciones permitidas.
+  wrong:
+    a: Una política de permisos del rol rige las acciones posteriores a la asunción. No establece confianza en el
+      proveedor de identidad SAML.
+    c: Las claves de acceso de IAM no son un segundo factor para un inicio de sesión corporativo mediante SAML y
+      no deben vincularse de esta manera a la identidad de un empleado.
+    d: La identidad raíz es independiente y no debe compartir credenciales con los usuarios del personal; no forma
+      parte de este flujo de federación.

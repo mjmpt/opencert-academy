@@ -1,0 +1,52 @@
+id: cnpe-q-0008
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team gives each new container in a namespace default CPU and memory values through LimitRange.
+  It also needs to keep the sum of tenant requests within a reviewed capacity budget.
+question: Which Kubernetes policy should provide the namespace-wide aggregate cap?
+options:
+- id: a
+  text: A ResourceQuota limiting aggregate CPU and memory requests.
+- id: b
+  text: A PodDisruptionBudget limiting voluntary disruptions.
+- id: c
+  text: A NetworkPolicy selecting Pods by their labels.
+- id: d
+  text: A LimitRange with a per-container maximum for CPU and memory.
+answer:
+- a
+explanation:
+  correct: ResourceQuota accounts for aggregate namespace usage and can set hard values for CPU and memory requests.
+    LimitRange remains useful for per-container defaults and bounds.
+  wrong:
+    b: A PodDisruptionBudget addresses availability during voluntary disruptions. It does not budget CPU or memory
+      requests.
+    c: NetworkPolicy governs selected Pod network communication, not compute resource accounting.
+    d: LimitRange controls defaults and constraints at the individual object or container scope. It does not replace
+      aggregate namespace accounting.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/limit-range/
+  title: Limit Ranges (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - limit ranges
+  - defaultRequest
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - resource quotas
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

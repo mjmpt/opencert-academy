@@ -1,0 +1,44 @@
+id: az700-q-0005
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application VM uses Azure-provided DNS. Its private database name exists in an Azure Private DNS zone,
+  but lookup returns no private address.
+question: Which configuration should the engineer verify first?
+options:
+- id: a
+  text: That the database subnet has a public IP prefix
+- id: b
+  text: That the private DNS zone has the correct record and is linked to the VM's VNet
+- id: c
+  text: That the private zone is delegated at the public domain registrar
+- id: d
+  text: That the VM has a default route to the internet
+answer:
+- b
+explanation:
+  correct: Azure-provided DNS resolves private-zone records for a VNet when the zone is linked to that VNet and
+    the record exists.
+  wrong:
+    a: A public IP prefix is unrelated to private DNS zone visibility.
+    c: Private DNS zones are not delegated through the public domain registrar.
+    d: The private record lookup does not depend on an internet default route.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/dns/private-dns-overview
+  title: Azure Private DNS overview (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Azure Private DNS manages and resolves domain names in the virtual network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

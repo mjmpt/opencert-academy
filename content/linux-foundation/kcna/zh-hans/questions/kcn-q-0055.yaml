@@ -1,0 +1,20 @@
+id: kcn-q-0055
+exam: kcna
+lang: zh-hans
+scenario: 某个 Service 没有就绪端点。Pod 均处于 Running 状态，但每个 Pod 都报告就绪探针失败。
+question: 接下来最合适的步骤是什么？
+options:
+- id: a
+  text: 检查探针配置和应用的就绪行为
+- id: b
+  text: 将 Service 更改为 NodePort
+- id: c
+  text: 立即增加 Deployment 副本数
+- id: d
+  text: 删除并重新创建 Service
+explanation:
+  correct: 处于 Running 状态并不代表已经 Ready。应将探测路径、端口和响应与应用的实际行为进行比较，然后修正就绪定义或底层故障。
+  wrong:
+    b: NodePort 会更改暴露方式，不会让未就绪的 Pod 变为就绪。
+    c: 如果探针仍然失败，增加副本也可能无法产生就绪端点。
+    d: 重新创建 Service 无法修复 Pod 的就绪失败。

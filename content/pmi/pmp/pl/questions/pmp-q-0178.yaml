@@ -1,0 +1,16 @@
+id: pmp-q-0178
+exam: pmp
+lang: pl
+scenario: "Konsekwencje niezgodności w przypadku naruszenia danych obejmują kary regulacyjne, rozwiązanie umowy i szkodę wizerunkową. Zespół ocenia to ryzyko jako mniej istotne niż drobną regułę formatowania, ponieważ kary wydają się odległe."
+question: "Który element wspomagający pozwala skorygować ustalanie priorytetów?"
+options:
+- { id: a, text: "Odłożyć kwestie zgodności do zamknięcia projektu i przekazać je działowi prawnemu" }
+- { id: b, text: "Mierzyć wyłącznie prawdopodobieństwo kary" }
+- { id: c, text: "Analizować konsekwencje niezgodności w poszczególnych kategoriach i odpowiednio ustalać priorytety działań na rzecz zgodności" }
+- { id: d, text: "Traktować wszystkie reguły jednakowo" }
+explanation:
+  correct: "Wyraźnym wymaganiem jest analiza konsekwencji w poszczególnych kategoriach. Ustalanie priorytetów według konsekwencji, a nie znajomości danego zagadnienia, ukierunkowuje działania na rzecz zgodności."
+  wrong:
+    a: "Zaangażowanie działu prawnego dopiero przy zamknięciu projektu jest zbyt późne, by zapobiegać niezgodnościom."
+    b: "Samo prawdopodobieństwo pomija dotkliwość skutków i rodzaj obowiązku."
+    d: "Równe traktowanie wszystkich kwestii marnuje wysiłek na błahostki, podczas gdy krytyczne obowiązki pozostają zaniedbane."

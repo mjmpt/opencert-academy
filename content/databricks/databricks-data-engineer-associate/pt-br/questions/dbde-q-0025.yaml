@@ -1,0 +1,24 @@
+id: dbde-q-0025
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um parceiro envia registros JSON válidos cujos campos opcionais mudam com frequência. Os analistas precisam reter
+  novos campos antes que a equipe de modelagem decida se deve adicioná-los às tabelas refinadas. O runtime oferece suporte
+  a VARIANT.
+question: Qual representação bronze é mais apropriada?
+options:
+- id: a
+  text: Uma coluna de payload VARIANT com metadados de origem em uma tabela Delta.
+- id: b
+  text: Um esquema STRUCT fixo que rejeite todos os campos opcionais não reconhecidos.
+- id: c
+  text: Uma única coluna binária contendo uma conversão para PDF de cada registro JSON.
+- id: d
+  text: Uma tabela que contenha apenas os campos usados atualmente por um dashboard.
+explanation:
+  correct: VARIANT é adequado para JSON semiestruturado cujo esquema muda ou permanece parcialmente desconhecido. Uma tabela
+    Delta bronze pode preservar o payload enquanto transformações posteriores publicam campos tipados selecionados.
+  wrong:
+    b: Uma struct fixa é útil para um esquema conhecido e validado, mas não atende à necessidade de aceitar campos opcionais
+      em evolução sem modelagem imediata.
+    c: Registros JSON são texto estruturado, não arquivos PDF opacos.
+    d: Descartar campos remove as evidências de origem que o cenário exige preservar.

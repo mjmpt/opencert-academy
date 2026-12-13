@@ -1,0 +1,26 @@
+id: ghf-q-0096
+exam: github-foundations
+lang: es
+scenario: Un ingeniero tiene un defecto reproducible y el proyecto solicita cambios mediante solicitudes de incorporación
+  de cambios desde bifurcaciones.
+question: ¿Qué secuencia sigue mejor ese proceso?
+options:
+- id: a
+  text: Revise el trabajo existente y las pautas de contribución, bifurque el repositorio, realice y valide un cambio
+    específico, y luego abra una solicitud de incorporación de cambios.
+- id: b
+  text: Marque el repositorio con una estrella, edite un archivo descargado y suponga que el cambio ya está en el
+    repositorio ascendente.
+- id: c
+  text: Cree un nuevo repositorio ascendente, copie el código y cambie la licencia del proyecto.
+- id: d
+  text: Abra una discusión con credenciales de producción y luego pida a los responsables de mantenimiento que apliquen
+    directamente el parche.
+explanation:
+  correct: Revisar el trabajo existente y las pautas, y luego realizar y validar un cambio específico en una bifurcación
+    antes de abrir una solicitud de incorporación de cambios, sigue el proceso de contribución solicitado.
+  wrong:
+    b: Un archivo descargado y una estrella no proporcionan la vía de contribución basada en bifurcaciones ni envían
+      cambios al repositorio ascendente.
+    c: Crear un repositorio ascendente independiente y cambiar su licencia no aporta la corrección al proyecto original.
+    d: Una discusión no es un canal para enviar parches y no se deben compartir allí credenciales de producción.

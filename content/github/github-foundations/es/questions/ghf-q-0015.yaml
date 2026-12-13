@@ -1,0 +1,22 @@
+id: ghf-q-0015
+exam: github-foundations
+lang: es
+scenario: Un repositorio está configurado para exigir dos aprobaciones y comprobaciones de estado satisfactorias
+  antes de la integración. Actualmente, una comprobación está fallando.
+question: ¿Qué debe resolver el equipo antes de que este repositorio permita la integración?
+options:
+- id: a
+  text: Fusionar porque una aprobación es suficiente en todos los repositorios
+- id: b
+  text: Resolver la comprobación fallida y satisfacer el requisito de aprobación configurado
+- id: c
+  text: Eliminar la rama para borrar la comprobación
+- id: d
+  text: Crear una incidencia y fusionar sin volver a ejecutar las comprobaciones
+explanation:
+  correct: Las reglas del repositorio pueden exigir aprobaciones y comprobaciones; deben cumplirse todos los requisitos
+    de fusión configurados.
+  wrong:
+    a: El enunciado indica que se requieren dos aprobaciones y una comprobación satisfactoria.
+    c: Eliminar una rama no satisface una comprobación obligatoria fallida.
+    d: Una incidencia no sustituye la comprobación de estado obligatoria.

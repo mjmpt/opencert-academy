@@ -13,6 +13,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"html"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
@@ -395,7 +396,12 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 
 	// The page for unknown addresses. GitHub Pages serves 404.html.
 	nf := httptest.NewRecorder()
-	h.ServeHTTP(nf, httptest.NewRequest(http.MethodGet, "/en/no-such-page/", nil))
+	// Render the normal error template directly. An unmatched ServeMux route
+	// would export a plain text response without the site layout or CSP.
+	s.notFound(nf, httptest.NewRequest(http.MethodGet, "/en/", nil))
+	if nf.Code != http.StatusNotFound {
+		return res, fmt.Errorf("render 404 page: status %d", nf.Code)
+	}
 	if err := write("404.html", fix(nf.Body.Bytes())); err != nil {
 		return res, err
 	}
@@ -496,7 +502,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		if err != nil || d.IsDir() {
 			return err
 		}
-		b, err := staticFS.ReadFile(p)
+		b, err := s.assetBytes(p)
 		if err != nil {
 			return err
 		}
@@ -578,6 +584,8 @@ func (s *Server) rootPage(base string) []byte {
 	for _, l := range i18n.Supported {
 		fmt.Fprintf(&b, `<li><a href="%s/%s/" lang="%s" dir="%s" data-lang="%s">%s</a></li>`, base, l, i18n.HTMLLang(l), i18n.Dir(l), l, i18n.Name(l))
 	}
-	b.WriteString(`</ul></main></body></html>`)
+	b.WriteString(`</ul></main><footer class="wrap"><p class="disclaimer">`)
+	b.WriteString(html.EscapeString(i18n.T("en", "footer.disclaimer")))
+	b.WriteString(`</p></footer></body></html>`)
 	return []byte(b.String())
 }

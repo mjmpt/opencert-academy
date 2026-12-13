@@ -1,0 +1,47 @@
+id: ica-q-0037
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service in a meshed namespace must call a vendor API at risk.example.net. The vendor rotates
+  its public IP addresses, and the mesh uses REGISTRY_ONLY outbound traffic.
+question: Which Istio configuration best makes the vendor host a known service without pinning its changing addresses?
+options:
+- id: a
+  text: Add a DestinationRule for the host and rely on it to create service discovery.
+- id: b
+  text: Add a WorkloadEntry with the vendor's current IP and mark it as a Kubernetes pod.
+- id: c
+  text: Add a ServiceEntry for risk.example.net with DNS resolution and the required TLS port.
+- id: d
+  text: Change the mesh to ALLOW_ANY and omit any explicit service configuration.
+answer:
+- c
+explanation:
+  correct: A ServiceEntry adds the external host to Istio's registry, and DNS resolution fits a hostname whose addresses
+    can change.
+  wrong:
+    a: A DestinationRule configures policies for a destination already known to the mesh. It does not create the
+      external service registry entry.
+    b: A WorkloadEntry represents a concrete non-Kubernetes workload endpoint. A single pinned vendor IP is stale-prone
+      and does not model a rotating SaaS hostname.
+    d: ALLOW_ANY permits pass-through behavior for unknown destinations in applicable configurations, but it does
+      not provide the explicit known host required by this scenario.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-control/
+  title: Accessing External Services
+  checked: '2026-12-13'
+  expect:
+  - ServiceEntry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

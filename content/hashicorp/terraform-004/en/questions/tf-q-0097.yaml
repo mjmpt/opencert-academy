@@ -1,0 +1,42 @@
+id: tf-q-0097
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A local Terraform command needs diagnostic logging for one reproduction.
+question: Which environment variable enables detailed Terraform logs?
+options:
+- id: a
+  text: TF_LOG
+- id: b
+  text: TF_LOG_PATH
+- id: c
+  text: TF_STATE
+- id: d
+  text: TF_VERBOSE
+answer:
+- a
+explanation:
+  correct: TF_LOG enables detailed Terraform logs and accepts a log verbosity value.
+  wrong:
+    b: TF_LOG_PATH chooses a persistent destination but does not enable logging alone.
+    c: TF_STATE is not the documented logging control.
+    d: TF_VERBOSE is not the documented Terraform logging variable.
+sources:
+- url: https://developer.hashicorp.com/terraform/internals/debugging
+  title: Enable logs to debug Terraform
+  checked: '2026-12-12'
+  expect:
+  - Terraform has detailed logs that you can enable by setting the TF_LOG environment variable to any value.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kcn-q-0009
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A namespace has remaining CPU quota, but a Pod is rejected because the namespace has reached its allowed
+  Pod count. What is the correct diagnosis?
+question: Which namespace policy explains rejection after the Pod count limit is reached?
+options:
+- id: a
+  text: A LimitRange requires a larger container image.
+- id: b
+  text: The scheduler has run out of CPU on every node.
+- id: c
+  text: An object-count ResourceQuota is limiting admission.
+- id: d
+  text: The kubelet rejected an already assigned Pod.
+answer:
+- c
+explanation:
+  correct: ResourceQuota can limit object counts independently of CPU usage. Check the quota entry for Pods and
+    current usage.
+  wrong:
+    a: LimitRange controls resource defaults and bounds, not image size requirements.
+    b: Node CPU capacity is a scheduling concern and would not explain an API rejection naming a namespace Pod count.
+    d: A rejected object did not reach kubelet execution or node assignment.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+  title: Namespaces
+  checked: '2026-12-12'
+  expect:
+  - ResourceQuota
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

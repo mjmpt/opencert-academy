@@ -1,0 +1,28 @@
+id: ghactions-q-0077
+exam: github-actions
+lang: pt-br
+scenario: O proprietário de um repositório concedeu acesso da organização a um fluxo de trabalho reutilizável privado.
+  Quem o chama ainda está bloqueado porque a organização permite somente componentes pertencentes localmente, e
+  o fluxo de trabalho compartilhado está hospedado em outra organização.
+question: Qual administrador deve alterar a política efetiva para que quem chama o fluxo possa usar este fluxo de
+  trabalho?
+options:
+- id: a
+  text: O proprietário da política da organização deve revisar e permitir o fluxo de trabalho reutilizável externo
+    específico.
+- id: b
+  text: O autor da ação deve publicar no Marketplace uma ação composta sem relação com o caso.
+- id: c
+  text: O proprietário do repositório chamado deve tornar o repositório público imediatamente.
+- id: d
+  text: O proprietário do repositório de quem chama o fluxo deve aumentar o tempo limite do job.
+explanation:
+  correct: A política da organização determina quais ações externas e fluxos de trabalho reutilizáveis podem ser
+    executados. Uma atualização de política específica e revisada resolve essa restrição.
+  wrong:
+    b: Publicar outra ação não autoriza o fluxo de trabalho reutilizável existente nem altera a política da organização
+      de quem chama o fluxo.
+    c: Tornar o repositório público ampliaria sua visibilidade e ainda não superaria uma política que permite somente
+      componentes locais.
+    d: A configuração de tempo limite não pode alterar a política de permissão da organização que bloqueia o componente
+      antes que um job possa usá-lo.

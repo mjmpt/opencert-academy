@@ -1,0 +1,20 @@
+id: awsdeng-q-0042
+exam: aws-data-engineer
+lang: ko
+scenario: 데이터 파이프라인이 동일한 객체에 대해 반복 알림을 받으며 행이 중복 집계되는 것을 방지해야 합니다.
+question: 이 동작을 해결하는 설계 결정은 무엇입니까?
+options:
+- id: a
+  text: Glue가 반복 이벤트를 자동으로 억제한다고 가정합니다
+- id: b
+  text: 이벤트 규칙을 예약된 크롤러로 교체합니다
+- id: c
+  text: 이벤트가 하나만 남을 때까지 EventBridge 규칙 재시도 횟수를 늘립니다
+- id: d
+  text: 안정적인 소스 키를 추가하고 출력 쓰기를 멱등성 있게 만듭니다
+explanation:
+  correct: Glue는 EventBridge 메시지를 중복 제거하지 않으므로 처리 설계에서 반복 작업을 식별해야 합니다.
+  wrong:
+    a: Glue 워크플로 설명서에서는 중복 제거를 사용 사례의 책임으로 명시합니다.
+    b: 예약된 크롤러를 사용해도 변환 쓰기가 멱등성을 갖게 되지는 않습니다.
+    c: 재시도는 중복을 제거하지 않으며 반복 시도를 늘릴 수 있습니다.

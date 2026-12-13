@@ -1,0 +1,49 @@
+---
+id: tf-q-0015
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants a second resource to wait until a network exists.
+question: What configuration relationship most clearly communicates that dependency?
+options:
+- id: a
+  text: Add the network resource name to a comment above the second block.
+- id: b
+  text: Pin the provider to an exact version in the lock file.
+- id: c
+  text: Reference an attribute of the network resource in the second resource.
+- id: d
+  text: Set the same region string in both provider blocks.
+answer:
+- c
+explanation:
+  correct: A resource reference creates a graph dependency Terraform can order. Comments, lock selections, and matching provider settings do not establish an object dependency.
+  wrong:
+    a: Comments are ignored by Terraform’s dependency graph. Reference a value from the network resource to create an implicit dependency.
+    b: A provider lock selection controls which provider package is installed, not the order of resource operations.
+    d: Matching region arguments do not create an object dependency. The second resource should reference the network attribute it needs.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - plugins called providers to interact with cloud providers
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+---

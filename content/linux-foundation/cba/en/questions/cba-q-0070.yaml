@@ -1,0 +1,44 @@
+id: cba-q-0070
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer adds a deployment summary card to a Backstage service page. The app already uses Material
+  UI, and the team wants the card to follow the active light or dark theme.
+question: Which component choice best supports a theme-aware layout and text hierarchy?
+options:
+- id: a
+  text: Use supported Material UI layout and Typography components with the app theme.
+- id: b
+  text: Use raw div and span elements with fixed colors and font sizes.
+- id: c
+  text: Render the summary as an SVG image with all labels embedded.
+- id: d
+  text: Use native HTML elements and a separate stylesheet that the team must synchronize with each theme.
+answer:
+- a
+explanation:
+  correct: Supported Material UI components use theme values for layout and typography, helping the card respond
+    to the app's design settings.
+  wrong:
+    b: Hard-coded presentation bypasses shared theme values and may fail in another theme or viewport.
+    c: Embedded text in an image is not flexible or readily accessible as page content.
+    d: A separate stylesheet duplicates the theme settings. Its colors and spacing can drift as themes change.
+sources:
+- url: https://backstage.io/docs/dls/component-design-guidelines/
+  title: Component Design Guidelines (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - it's better to use Material UI layout components to make your layout theme aware
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

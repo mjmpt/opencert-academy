@@ -1,0 +1,45 @@
+id: pcdb-q-0032
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reporting analyst can authenticate to a Cloud SQL for MySQL instance using IAM but receives a permission
+  error when selecting from the approved reports table.
+question: Which control should the database administrator review first?
+options:
+- id: a
+  text: Whether the analyst's browser has the Cloud SQL Admin API enabled
+- id: b
+  text: Whether the IAM database user has the required SQL privileges on the table
+- id: c
+  text: Whether the analyst has the Cloud SQL Client role again at organization scope
+- id: d
+  text: Whether the analyst's workstation has a route to the instance
+answer:
+- b
+explanation:
+  correct: The analyst has authenticated and reached the database. A table permission error points to database authorization,
+    so inspect the SQL privileges assigned to that user.
+  wrong:
+    a: API enablement is part of service setup, but it does not grant a database user permission to select from
+      a table.
+    c: Cloud SQL Client authorizes the connection path. Adding it again does not grant table-level SQL access.
+    d: The reported database permission error shows that a connection and login already succeeded.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/iam-authentication
+  title: IAM authentication for Cloud SQL for MySQL
+  checked: '2026-12-13'
+  expect:
+  - IAM database authentication uses IAM to authenticate a user by using an access token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

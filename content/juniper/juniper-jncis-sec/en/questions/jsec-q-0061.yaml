@@ -1,0 +1,38 @@
+id: jsec-q-0061
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator sees RG0 primary on node 0, RG1 primary on node 0, and RG2 primary on node 1. The
+  monitoring system reports both nodes healthy.
+question: How should the operator interpret the different primary nodes?
+options:
+- id: a
+  text: RG2 is invalid because all groups must follow the RG0 primary node.
+- id: b
+  text: The cluster is split because node 1 cannot own a service group.
+- id: c
+  text: The pattern can be valid because data redundancy groups operate independently.
+- id: d
+  text: RG0 automatically changes primary whenever any other group changes.
+answer:
+- c
+explanation:
+  correct: Juniper describes redundancy groups as independent failover units, so different data groups
+    can be primary on different nodes.
+  wrong:
+    a: RG0 controls the Routing Engines, while other groups manage their own objects.
+    b: A data redundancy group may be primary on node 1 in a healthy two-node cluster.
+    d: RG0 has its own role and failover behavior; another group's transition does not automatically make
+      RG0 move.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/topic-map/security-chassis-cluster-redundancy-groups.html
+  title: Chassis Cluster Redundancy Groups (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - Each redundancy group x functions as an independent unit of failover
+status: draft

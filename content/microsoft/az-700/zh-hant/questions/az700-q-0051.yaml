@@ -1,0 +1,43 @@
+id: az700-q-0051
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hant
+scenario: 設計審查正在比較應用程式存取 Azure Storage 時使用服務端點與 Private Link 的差異。
+question: 下列哪一項敘述正確？
+options:
+- id: a
+  text: A service endpoint assigns a private IP from the subnet to the Storage account.
+- id: b
+  text: A service endpoint is unusable unless a service endpoint policy is attached.
+- id: c
+  text: A Storage service endpoint replaces identity-based data authorization.
+- id: d
+  text: A service endpoint keeps the service public endpoint hostname in use.
+answer:
+- d
+explanation:
+  correct: 服務端點會提供子網路身分識別，而應用程式仍會使用服務端點主機名稱。端點原則可加入 Storage 資源篩選條件。
+  wrong:
+    a: 服務端點不會在子網路中為服務建立私人 IP 位址。
+    b: 端點原則可以指定 Storage 資源，但這項敘述沒有描述所選服務端點的行為。
+    c: 網路可達性與資料授權仍是彼此獨立的控制措施。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview
+  title: Azure virtual network service endpoints overview (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - secure and direct connectivity to Azure services over an optimized route
+  - secure critical Azure service resources exclusively to your virtual networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

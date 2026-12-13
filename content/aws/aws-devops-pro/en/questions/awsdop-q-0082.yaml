@@ -1,0 +1,44 @@
+id: awsdop-q-0082
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder sees a rise in application errors and wants to determine whether a deployment role changed
+  a network rule shortly beforehand.
+question: Which source is most useful for identifying the supported API activity and caller context?
+options:
+- id: a
+  text: A Route 53 health check, because it identifies IAM principals.
+- id: b
+  text: CloudTrail event history or a configured trail for the relevant API activity.
+- id: c
+  text: An SNS delivery status log, because it contains all service changes.
+- id: d
+  text: AWS Health alone, because it records every account API request.
+answer:
+- b
+explanation:
+  correct: CloudTrail records supported AWS API activity and includes caller and event context useful for audit
+    investigation.
+  wrong:
+    a: Route 53 health checks test endpoint health and do not identify API callers.
+    c: SNS delivery status concerns message delivery, not general account changes.
+    d: AWS Health reports service events and account notifications, not a complete record of API activity.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS Health, EventBridge, CloudTrail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

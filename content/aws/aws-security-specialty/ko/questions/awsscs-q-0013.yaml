@@ -1,0 +1,20 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+lang: ko
+scenario: CloudTrail 추적에서 `LatestCloudWatchLogsDeliveryError`의 값이 보고되지만 S3 전송은 최신 상태입니다.
+question: 대응 담당자는 어떤 복구 방법을 조사해야 합니까?
+options:
+- id: a
+  text: 추적에서 사용하는 CloudWatch Logs 역할 정책을 바로잡습니다.
+- id: b
+  text: S3 버킷 정책에 CloudWatch Logs 권한을 추가합니다.
+- id: c
+  text: 추적 리전을 확인하지 않고 모든 멤버 계정에서 옵트인 리전을 활성화합니다.
+- id: d
+  text: S3 버킷 암호화 키 정책만 변경합니다.
+explanation:
+  correct: AWS는 CloudWatch Logs 전송 오류 필드를 식별하고 운영자에게 CloudWatch Logs 역할 정책을 확인하도록 안내합니다.
+  wrong:
+    b: S3 버킷 정책은 S3 액세스를 제어하며 CloudWatch Logs로의 전송 권한을 부여하지 않습니다.
+    c: 리전 등록은 멤버 활동 누락과 관련이 있지만, 보고된 오류는 Logs 대상 경로를 가리킵니다.
+    d: S3 암호화 키 정책은 별도의 CloudWatch Logs 역할 권한 부여 오류를 해결하지 않습니다.

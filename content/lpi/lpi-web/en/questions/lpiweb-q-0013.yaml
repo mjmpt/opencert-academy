@@ -1,0 +1,44 @@
+id: lpiweb-q-0013
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer starts an English-language clinic page and wants a standards-mode HTML document
+  with a declared primary language.
+question: Which opening structure correctly provides the doctype and language on the root element?
+options:
+- id: a
+  text: <!doctype html><html lang="en">
+- id: b
+  text: <html><head lang="en"><!doctype html>
+- id: c
+  text: <!doctype html><head lang="en"><body>
+- id: d
+  text: <html lang="en"><!doctype html><head>
+answer:
+- a
+explanation:
+  correct: The doctype precedes the root html element, where lang identifies the primary language.
+  wrong:
+    b: The doctype belongs before the root element, and lang on head does not declare the document language.
+    c: The root html element is missing, so the language is not assigned to the document root.
+    d: The doctype must precede the root html element rather than appear inside it.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content/Basic_HTML_syntax
+  title: Basic HTML syntax (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - Anatomy of an HTML document
+  - <!doctype html>
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

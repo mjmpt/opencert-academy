@@ -1,0 +1,44 @@
+id: tfadv-q-0055
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer moves `aws_vpc.main` from the root configuration into `modules/network`, called as `module.network`.
+  The production state still records the original root address.
+question: Which change tells Terraform that the existing object now belongs at the child module address?
+options:
+- id: a
+  text: Add a `depends_on` entry from the module to the old root resource
+- id: b
+  text: Add a child output named `main` and leave the state address unchanged
+- id: c
+  text: Add a `moved` block from `aws_vpc.main` to `module.network.aws_vpc.main`
+- id: d
+  text: Rename the state file to match the child module directory
+answer:
+- c
+explanation:
+  correct: A `moved` block maps the previous Terraform address to the new module resource address so Terraform can
+    plan the state address transition.
+  wrong:
+    a: '`depends_on` orders operations. It does not map an existing state object to another address.'
+    b: An output exposes a value to callers but does not migrate the resource address in state.
+    d: The filename does not determine individual resource addresses stored in Terraform state.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/develop/refactoring
+  title: Refactor modules
+  checked: '2026-12-13'
+  expect:
+  - update a resource address without destroying it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

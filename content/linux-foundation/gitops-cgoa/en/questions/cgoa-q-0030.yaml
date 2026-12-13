@@ -1,0 +1,45 @@
+id: cgoa-q-0030
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Flux source controller successfully fetched a new repository artifact, but the application resources
+  remain unchanged and the Kustomization reports an apply error.
+question: Which conclusion best fits these observations?
+options:
+- id: a
+  text: Pull-based delivery has failed because the controller must receive an inbound webhook
+- id: b
+  text: The application is healthy because the source artifact exists
+- id: c
+  text: The source retrieval succeeded, while downstream reconciliation still needs diagnosis
+- id: d
+  text: Git history must be immutable only after the application becomes ready
+answer:
+- c
+explanation:
+  correct: Source acquisition and applying resources are distinct stages, so a successful fetch does not prove reconciliation
+    succeeded.
+  wrong:
+    a: A webhook can prompt checks in some designs, but it is not required to explain this reported apply error.
+    b: Artifact availability says nothing by itself about apply success or workload health.
+    d: Versioned immutable state is a property of the desired-state record, not a condition that begins after readiness.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux Core Concepts
+  checked: '2026-12-13'
+  expect:
+  - Sources produce an artifact that is consumed by other Flux components
+  - Reconciliation refers to ensuring that a given state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

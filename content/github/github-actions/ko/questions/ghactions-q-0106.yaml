@@ -1,0 +1,20 @@
+id: ghactions-q-0106
+exam: github-actions
+lang: ko
+scenario: '워크플로는 하나의 저장소 이슈에 있는 레이블을 업데이트합니다. 현재 작업은 `contents: write`와 `issues: write`을 요청하지만, 저장소 파일을 변경하지는 않습니다.'
+question: 이 작업에 최소 권한 원칙을 적용하려면 어떤 권한 조정이 적절합니까?
+options:
+- id: a
+  text: '다른 단계에서 필요하지 않다면 `issues: write`을 유지하고 `contents: write`를 제거합니다.'
+- id: b
+  text: permissions 맵을 제거하고 러너가 제공하는 모든 액세스를 그대로 허용합니다.
+- id: c
+  text: '향후 GitHub API 호출이 실패하지 않도록 `permissions: write-all`를 설정합니다.'
+- id: d
+  text: 기본 제공 토큰을 저장소 관리 권한이 있는 개인 액세스 토큰으로 바꿉니다.
+explanation:
+  correct: '워크플로는 이슈 레이블을 업데이트해야 하므로 `issues: write`가 관련 있습니다. 사용하지 않는 콘텐츠 쓰기 권한을 제거하면 침해된 단계가 할 수 있는 작업의 범위가 줄어듭니다.'
+  wrong:
+    b: 명시적인 맵을 생략해도 최소 권한 원칙에 따른 결정이 입증되지 않으며, 기본 권한이 필요한 범위보다 넓게 남을 수 있습니다.
+    c: '`write-all`은 이슈 레이블 지정과 무관한 광범위한 액세스 권한을 부여하므로 작업의 권한을 감사하기 어렵게 만듭니다.'
+    d: 사용자 계정에 연결된 관리자 권한 자격 증명은 이 저장소 이슈 작업에 필요한 것보다 훨씬 더 많은 권한을 부여합니다.

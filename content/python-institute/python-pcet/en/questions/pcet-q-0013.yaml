@@ -1,0 +1,44 @@
+id: pcet-q-0013
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance team must rerun the same tax calculation cases after each code change, and expected totals are
+  specified in an approved rule.
+question: Which test approach best supports consistent repeated checks of those totals?
+options:
+- id: a
+  text: A one-time performance test with a large synthetic workload
+- id: b
+  text: A manual usability review of the finance dashboard
+- id: c
+  text: An automated functional test with explicit expected values
+- id: d
+  text: A code review that checks naming and formatting only
+answer:
+- c
+explanation:
+  correct: The task has repeatable inputs and defined functional outcomes, so automated assertions provide consistent
+    regression evidence.
+  wrong:
+    a: A workload test evaluates capacity or timing, not the correctness of each expected total.
+    b: A usability review evaluates the interface and does not repeatedly verify calculation totals.
+    d: Review can identify code concerns, but it does not execute the specified cases or compare their results.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - supports test automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0068
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe do repositório precisa acompanhar issues e pull requests abertos e fechados que pertencem a
+  uma etapa específica da migração, além de uma data de vencimento e uma porcentagem de conclusão.
+question: Qual recurso atende a essa necessidade?
+options:
+- id: a
+  text: Um campo de texto personalizado em uma única visualização do projeto
+- id: b
+  text: Um quadro do projeto agrupado por responsável
+- id: c
+  text: Um marco do repositório associado às issues e aos pull requests relevantes
+- id: d
+  text: Uma resposta salva compartilhada pelos mantenedores
+explanation:
+  correct: Um marco agrupa issues e pull requests do repositório, e sua página mostra a data de vencimento e a porcentagem
+    de conclusão.
+  wrong:
+    a: Um campo de texto em uma única visualização não agrupa o trabalho do repositório nem fornece o progresso
+      do marco.
+    b: Um quadro agrupado por responsável organiza os itens do projeto por responsável, não uma meta do repositório
+      com detalhes de conclusão.
+    d: As respostas salvas facilitam comentários e não têm função de agrupar trabalho ou acompanhar a conclusão.

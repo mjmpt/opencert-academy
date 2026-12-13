@@ -1,0 +1,45 @@
+id: kcn-q-0059
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Prometheus query returns no series after an application release. The service owner asks whether the
+  error rate is zero. What should the operator check first?
+question: Before treating an empty Prometheus query as zero errors, what should the operator verify?
+options:
+- id: a
+  text: Check scrape target health, recent sample freshness, and whether the release changed metric labels or names.
+- id: b
+  text: Delete the old ReplicaSet so the metric series can be recreated.
+- id: c
+  text: Assume zero errors because no samples means no requests failed.
+- id: d
+  text: Increase the Pod memory limit because missing time series indicate an out-of-memory event.
+answer:
+- a
+explanation:
+  correct: An empty query can result from collection failure or a changed metric or label. Verify ingestion and
+    query dimensions before interpreting it.
+  wrong:
+    b: Deleting a ReplicaSet changes workload state and does not establish why the query is empty.
+    c: An empty result means the query found no samples, not that it measured zero failures.
+    d: Missing time series alone provide no evidence of an out-of-memory termination.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

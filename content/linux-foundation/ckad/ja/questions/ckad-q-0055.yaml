@@ -1,0 +1,20 @@
+id: ckad-q-0055
+exam: ckad
+lang: ja
+scenario: Pod は billing-credentials の database-password キーだけを DB_PASSWORD として必要としています。
+question: 要求された値だけに最も限定できる参照はどれですか？
+options:
+- id: a
+  text: すべてのコンテナーにマウントする Secret ボリューム
+- id: b
+  text: billing-credentials と database-password を指定する secretKeyRef を DB_PASSWORD の下に設定する
+- id: c
+  text: billing-credentials を指定した envFrom.secretRef
+- id: d
+  text: エンコードされた Secret データをイメージにコピーする
+explanation:
+  correct: secretKeyRef は 1 つの Secret キーを選択し、指定した環境変数に割り当てます。
+  wrong:
+    a: すべてのコンテナーにマウントすると、必要以上のワークロード コンポーネントに公開されます。
+    c: envFrom は対象となる Secret のすべてのキーを取り込みます。
+    d: 認証情報をイメージに組み込むと、Secret のアクセス境界を越えて広がります。

@@ -1,0 +1,23 @@
+id: ghf-q-0029
+exam: github-foundations
+lang: es
+scenario: Una persona ingeniera carga un archivo de configuración a través del navegador. El repositorio usa .gitattributes
+  para normalizar los finales de línea y el archivo cargado muestra finales inconsistentes.
+question: ¿Qué debería hacer la persona ingeniera para la siguiente revisión?
+options:
+- id: a
+  text: Cambiar el nombre del archivo para que GitHub vuelva a aplicar los atributos.
+- id: b
+  text: Usar un flujo de trabajo local con Git para que se apliquen los atributos del repositorio y luego inspeccionar
+    las diferencias.
+- id: c
+  text: Convertir el repositorio a Git LFS porque el archivo es de texto.
+- id: d
+  text: Desactivar los atributos del repositorio para todas las personas colaboradoras.
+explanation:
+  correct: GitHub documenta que las cargas web omiten el comportamiento de .gitattributes. Use Git cuando necesite
+    ese comportamiento.
+  wrong:
+    a: Cambiar el nombre no hace que la carga desde el navegador aplique los atributos.
+    c: Git LFS sirve para gestionar archivos grandes, no para normalizar finales de línea.
+    d: Un problema con una sola carga no justifica eliminar las reglas compartidas del repositorio.

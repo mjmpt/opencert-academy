@@ -1,0 +1,47 @@
+id: ica-q-0038
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics scheduler calls a dispatch service hosted on two virtual machines outside Kubernetes. The
+  mesh administrator has created WorkloadEntry objects with addresses and labels, but the scheduler proxy has no
+  endpoints for the dispatch hostname.
+question: Which configuration relationship should the administrator verify first?
+options:
+- id: a
+  text: The ServiceEntry workload selector matches the labels on both WorkloadEntry objects.
+- id: b
+  text: Each WorkloadEntry has a VirtualService with a route to the Kubernetes API.
+- id: c
+  text: The destination uses DNS resolution even though explicit static endpoints are intended.
+- id: d
+  text: The Kubernetes Service has a selector matching virtual machine node names.
+answer:
+- a
+explanation:
+  correct: The ServiceEntry can select non-Kubernetes endpoints using labels. A selector mismatch leaves the logical
+    service without the intended workload endpoints.
+  wrong:
+    b: A VirtualService controls request routing. It does not associate WorkloadEntry endpoints with a service,
+      and the Kubernetes API is unrelated to dispatch endpoint selection.
+    c: Explicit workload addresses are commonly modeled with static resolution. Although resolution deserves review,
+      the stated missing-endpoint symptom and existing labels make selector matching the first relationship to inspect.
+    d: A Kubernetes Service selector selects Kubernetes pods by labels. It does not discover standalone VMs as endpoints.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/workload-entry/
+  title: Workload Entry
+  checked: '2026-12-13'
+  expect:
+  - WorkloadEntry enables specifying the properties of a single non-Kubernetes workload
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

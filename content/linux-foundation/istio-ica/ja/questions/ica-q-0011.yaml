@@ -1,0 +1,20 @@
+id: ica-q-0011
+exam: istio-ica
+lang: ja
+scenario: 病院のプラットフォームチームは、メッシュのアクセスログを有効にし、その決定を本番環境のインストール変更に記録する必要があります。チームはistioctlを使用しており、コードレビューで設定を確認できるようにしたいと考えています。
+question: 要求されたメッシュ全体のログ設定を記録するには、どのカスタマイズが最適ですか？
+options:
+- id: a
+  text: IstioOperator YAMLファイルに`meshConfig.accessLogFile`を追加し、`istioctl install -f`を使ってインストールします。
+- id: b
+  text: '`istio-base`のHelmリリース名を編集して、Kubernetesがアクセスログを自動的に有効にするようにします。'
+- id: c
+  text: すべてのリクエストを標準出力に送る`VirtualService`ルートを追加します。
+- id: d
+  text: アクセスログのパスをオペレーターのシェルプロファイルだけに設定し、デフォルトのインストールを実行します。
+explanation:
+  correct: '`meshConfig`はメッシュ設定を表し、IstioOperatorファイルをリポジトリに登録しておけば、`istioctl install -f`に渡したときに設定をレビューできます。'
+  wrong:
+    b: Helmリリース名はチャートのリリースを識別します。名前を変更してもメッシュのアクセスログは設定されません。
+    c: VirtualServiceはリクエストのルーティングを制御します。プロキシのアクセスログの出力先は設定しません。
+    d: シェルプロファイルはIstioのインストール設定にはならず、デフォルトのインストールがこのフィールドの任意のシェル変数を読み込むこともありません。

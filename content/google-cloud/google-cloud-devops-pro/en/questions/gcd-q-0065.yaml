@@ -1,0 +1,45 @@
+id: gcd-q-0065
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout service has normal VM CPU metrics, but customers report slow requests after a release. App
+  Hub traces show time concentrated in the catalog call.
+question: What should the team investigate next?
+options:
+- id: a
+  text: Disable application monitoring and rely on uptime checks
+- id: b
+  text: Increase checkout VM size immediately
+- id: c
+  text: Dismiss the trace because VM CPU is normal
+- id: d
+  text: Inspect catalog telemetry and compare its latency with the release window
+answer:
+- d
+explanation:
+  correct: The trace localizes time to the catalog dependency, so investigate that service and correlate its metrics
+    with the release.
+  wrong:
+    a: Disabling monitoring removes useful evidence and does not address the observed latency.
+    b: Increasing checkout capacity may add cost while leaving the catalog dependency unchanged.
+    c: Normal VM CPU does not invalidate application trace evidence. The catalog call is the next dependency to
+      test.
+sources:
+- url: https://docs.cloud.google.com/monitoring/docs/about-application-monitoring
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - application observability
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

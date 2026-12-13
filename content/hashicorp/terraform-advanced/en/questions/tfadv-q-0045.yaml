@@ -1,0 +1,46 @@
+id: tfadv-q-0045
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-3d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team publishes service endpoint information for Terraform deployments, monitoring agents, and
+  a deployment controller that does not run Terraform.
+question: Which design gives all three consumers a suitable shared interface without granting them access to Terraform
+  state?
+options:
+- id: a
+  text: Put the endpoint in a child module output and let each consumer inspect the module.
+- id: b
+  text: Give every consumer read access to the producer workspace's state snapshot.
+- id: c
+  text: Publish the endpoint in an appropriate external service such as DNS or a parameter store.
+- id: d
+  text: Use a Terraform CLI workspace as a common key-value store for the endpoint.
+answer:
+- c
+explanation:
+  correct: A purpose-built external store can expose the endpoint to Terraform and non-Terraform consumers with
+    access controls scoped to the published data.
+  wrong:
+    a: Child module outputs are not directly visible to another configuration. They also do not provide an interface
+      to non-Terraform systems.
+    b: State access is broader than needed and exposes the full snapshot to each consumer.
+    d: CLI workspaces separate state for one configuration; they are not a general shared data store.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/remote-state-data
+  title: The terraform_remote_state Data Source
+  checked: '2026-12-13'
+  expect:
+  - explicitly publishing data for external consumption to a separate location
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cgoa-q-0006
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail company wants its order API reachable inside a rebuilt Kubernetes cluster. The repository currently
+  describes a Deployment, but the manually created Service disappears when the cluster is replaced.
+question: Which change best makes the intended service endpoint part of the managed desired state?
+options:
+- id: a
+  text: Add a note to the incident ticket naming the former Service IP.
+- id: b
+  text: Add a shell command that prints the Deployment manifest.
+- id: c
+  text: Add a Service declaration with a selector matching the workload labels.
+- id: d
+  text: Increase the Deployment replica count without defining routing.
+answer:
+- c
+explanation:
+  correct: The Service declaration captures a managed routing object, and its selector must match the workload labels
+    for endpoints to be selected.
+  wrong:
+    a: A ticket may explain history, but does not define an object for reconciliation.
+    b: Printing a manifest does not declare or create a Service.
+    d: Replicas describe workload scale, not a stable service endpoint.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux Core Concepts
+  checked: '2026-12-13'
+  expect:
+  - desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

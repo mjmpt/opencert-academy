@@ -1,0 +1,44 @@
+id: tfadv-q-0049
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A root configuration calls a child module labeled edge and needs its declared output named gateway_id
+  for a downstream resource.
+question: Which expression refers to that output?
+options:
+- id: a
+  text: output.edge.gateway_id
+- id: b
+  text: var.edge.gateway_id
+- id: c
+  text: module.gateway_id.edge
+- id: d
+  text: module.edge.gateway_id
+answer:
+- d
+explanation:
+  correct: A child module output is addressed from its caller through the module's local label followed by the output
+    name.
+  wrong:
+    a: The output block is declared inside the child; callers use the module namespace to read it.
+    b: The var namespace refers to input variables in the current module, not a child module output.
+    c: The module label must precede the output name, so these two components are reversed.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - module output values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

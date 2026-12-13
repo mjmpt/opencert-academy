@@ -1,0 +1,29 @@
+id: az700-q-0035
+exam: az-700
+lang: fr
+scenario: Une application publique doit faire transiter le trafic entrant et sortant
+  par un groupe identique de pare-feu tiers avec état. L’équipe pare-feu indique que
+  les deux directions de chaque flux doivent atteindre la même instance d’appliance.
+question: Quelles sont les deux affirmations qui décrivent la conception appropriée
+  de Gateway Load Balancer ? Sélectionnez-en deux.
+options:
+- id: a
+  text: Chaîner une interface frontale cliente prise en charge à Gateway Load Balancer.
+- id: b
+  text: Utiliser le routage DNS par priorité pour faire passer les paquets de l’application
+    par l’appliance.
+- id: c
+  text: Utiliser le chemin d’appliance de Gateway Load Balancer et valider la symétrie
+    des flux.
+- id: d
+  text: Définir l’interface frontale de Gateway Load Balancer comme prochain saut
+    UDR.
+explanation:
+  correct: Gateway Load Balancer utilise le chaînage pour insérer des NVA et maintient
+    l’affinité des flux afin qu’ils soient traités de manière symétrique par l’appliance.
+  wrong:
+    b: Traffic Manager sélectionne des points de terminaison au moyen de réponses
+      DNS et ne constitue pas un chemin de paquets en ligne.
+    d: Les adresses IP frontales de Gateway Load Balancer ne peuvent pas être configurées
+      directement comme prochains sauts UDR. Les consommateurs pris en charge utilisent
+      le chaînage.

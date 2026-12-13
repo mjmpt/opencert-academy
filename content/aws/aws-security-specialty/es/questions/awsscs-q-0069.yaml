@@ -1,0 +1,26 @@
+id: awsscs-q-0069
+exam: aws-security-specialty
+lang: es
+scenario: Un equipo de seguridad planea una SCP que bloquea una acción de API en toda la raíz de la organización.
+  La acción puede ser utilizada por procesos de implementación y recuperación de producción, y el cambio no se ha
+  probado.
+question: ¿Qué debería hacer el administrador antes de asociarla de forma generalizada?
+options:
+- id: a
+  text: Asóciela ahora y elimine la política si los equipos informan de fallos.
+- id: b
+  text: Agregue primero la SCP a la cuenta de administración, porque las SCP también se aplican allí.
+- id: c
+  text: Pruebe su impacto en una OU piloto o en un conjunto limitado de cuentas y revise el uso del servicio.
+- id: d
+  text: Reemplace la organización por facturación unificada para probar la restricción de la acción.
+explanation:
+  correct: AWS recomienda probar exhaustivamente el impacto de las SCP antes de asociarlas a la raíz, mediante una
+    OU de prueba o grupos más pequeños, y revisar el uso del servicio para evitar interrumpir operaciones necesarias.
+  wrong:
+    a: Una asociación generalizada puede interrumpir varias cuentas a la vez; esperar a que se produzcan interrupciones
+      no es un método de validación controlado.
+    b: Las SCP no afectan a las identidades de la cuenta de administración, por lo que esa ubicación no validaría
+      el impacto en las cuentas miembro.
+    d: La facturación unificada por sí sola no ofrece las capacidades de políticas de organización necesarias para
+      este control de SCP.

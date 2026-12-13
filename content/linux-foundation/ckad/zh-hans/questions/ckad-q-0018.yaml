@@ -1,0 +1,20 @@
+id: ckad-q-0018
+exam: ckad
+lang: zh-hans
+scenario: Deployment 更新因 surge 期间新 Pod 无法调度而停滞。团队考虑提高 maxUnavailable。
+question: 哪项陈述最准确地描述了这种取舍？
+options:
+- id: a
+  text: 允许更多副本不可用可能推动更新继续进行，但会降低更新期间的服务容量。
+- id: b
+  text: 提高 maxUnavailable 会增加允许超出期望副本数的 surge Pod 数量。
+- id: c
+  text: 更改 maxUnavailable 会在不创建新修订版本的情况下更改应用镜像。
+- id: d
+  text: 此值控制 Deployment 从历史记录中删除多少旧 ReplicaSet。
+explanation:
+  correct: maxUnavailable 限制不可用副本的数量。提高该值可以释放空间以推动更新，同时需要接受可用性降低。
+  wrong:
+    b: maxUnavailable 和 maxSurge 控制滚动更新的不同方面。
+    c: 策略设置不能代替 Pod 模板中的镜像字段。
+    d: 修订历史清理与可用副本限制是分开的。

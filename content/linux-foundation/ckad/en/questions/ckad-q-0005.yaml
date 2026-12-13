@@ -1,0 +1,42 @@
+id: ckad-q-0005
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A report process should run nightly, finish, and leave a Job result for operators to inspect.
+question: Which workload resource is the best fit?
+options:
+- id: a
+  text: A Deployment with one replica and a sleep loop
+- id: b
+  text: A DaemonSet with one report Pod on every node
+- id: c
+  text: A CronJob whose template creates a bounded Job
+- id: d
+  text: A Service selecting the report container
+answer:
+- c
+explanation:
+  correct: CronJob schedules Jobs, and the Job represents the finite execution and result.
+  wrong:
+    a: A Deployment tries to keep its Pod running
+    b: A DaemonSet multiplies work per node
+    d: A Service exposes endpoints but does not schedule work.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - A Deployment manages a set of Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

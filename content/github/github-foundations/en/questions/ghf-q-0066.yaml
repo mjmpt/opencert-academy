@@ -1,0 +1,45 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0066
+objective_ids:
+- ghf-5.1
+difficulty_target: hard
+scenario: A program manager needs to discuss which planned work overlaps a target release window. The team has already
+  populated project items with target dates.
+question: Which layout most directly supports that planning conversation?
+options:
+- id: a
+  text: A table filtered to unassigned items
+- id: b
+  text: A board grouped by repository
+- id: c
+  text: A table sorted by issue number
+- id: d
+  text: A roadmap displaying work on a timeline
+answer:
+- d
+explanation:
+  correct: The roadmap is a timeline-style view suited to date-oriented planning and seeing work in relation to
+    a release window.
+  wrong:
+    a: An unassigned filter answers an ownership question, not how dated work aligns to a release window.
+    b: Grouping by repository does not show when items are planned.
+    c: Sorting by issue number is an identifier order and does not reveal date overlap.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project
+  checked: '2026-12-13'
+  expect:
+  - timeline-style roadmap
+  - You can use the roadmap layout to view your project's items on a timeline

@@ -1,0 +1,44 @@
+id: pcet-q-0009
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has passing unit tests for a Python fee function. A release candidate then fails when the web endpoint
+  sends a string instead of the expected numeric value.
+question: What is the best next testing decision before release?
+options:
+- id: a
+  text: Remove the unit tests because the endpoint already exposed one defect.
+- id: b
+  text: Treat the unit suite as proof that the deployed workflow is correct.
+- id: c
+  text: Add an integration check for the endpoint and fee calculation using representative inputs.
+- id: d
+  text: Defer all further checks until support receives a customer complaint.
+answer:
+- c
+explanation:
+  correct: The failure occurs at the interaction between the endpoint and calculation, so an integration check can
+    exercise that boundary.
+  wrong:
+    a: The unit tests still provide focused evidence and can detect regressions in the calculation itself.
+    b: Unit tests cover selected function inputs and do not establish that the endpoint passes compatible values.
+    d: Waiting for a complaint leaves a known release behavior without verification.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - specific response to a particular set of inputs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

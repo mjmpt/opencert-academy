@@ -1,0 +1,23 @@
+id: az700-q-0001
+exam: az-700
+lang: es
+scenario: Una empresa conectará una nueva red virtual (VNet) de Azure a un centro de datos existente mediante una
+  VPN. IPAM muestra que el centro de datos usa 10.0.0.0/8, y el rango propuesto para la VNet es 10.42.0.0/16.
+question: ¿Qué debe hacer el ingeniero de redes antes de implementar la VNet?
+options:
+- id: a
+  text: Mantener el rango porque el tráfico de VPN usa cifrado
+- id: b
+  text: Crear subredes independientes para cada carga de trabajo dentro del mismo rango
+- id: c
+  text: Seleccionar un rango que no se superponga después de comprobar las redes conectadas
+- id: d
+  text: Usar un prefijo de IP pública para el espacio de direcciones de la VNet
+explanation:
+  correct: Una VNet conectada y un centro de datos necesitan espacios de direcciones que no se superpongan para
+    que el enrutamiento no sea ambiguo. El cifrado no resuelve la superposición de IP.
+  wrong:
+    a: El cifrado de VPN protege el tráfico, pero no permite enrutar sin ambigüedad prefijos privados superpuestos.
+    b: Los límites de las subredes dentro de la VNet no eliminan la superposición con el centro de datos.
+    d: Un prefijo de IP pública reserva direcciones públicas; no define el espacio de direcciones privadas de una
+      VNet.

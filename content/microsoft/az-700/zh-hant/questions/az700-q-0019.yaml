@@ -1,0 +1,20 @@
+id: az700-q-0019
+exam: az-700
+lang: zh-hant
+scenario: 公司需要讓員工從受管理的 Windows 和 macOS 筆記型電腦連線。設計要求個別使用者透過 Microsoft Entra 登入。網路工程師正在選擇 P2S 通道並準備用戶端套件。
+question: 應驗證哪一種通道和用戶端組合是否符合 Microsoft 的要求？
+options:
+- id: a
+  text: OpenVPN 搭配受支援的 Azure VPN Client 和 Entra 閘道設定
+- id: b
+  text: SSTP 搭配 macOS 內建用戶端和共用預先共用金鑰
+- id: c
+  text: IKEv2 搭配透過 Entra ID 驗證使用者的 NSG 規則
+- id: d
+  text: 任何通道類型皆可，因為 Entra 驗證與閘道設定無關
+explanation:
+  correct: 文件說明的 Entra P2S 流程使用受支援的 OpenVPN 設定，以及相容的 Azure VPN Client 設定。團隊必須確認目前的用戶端和閘道需求。
+  wrong:
+    b: SSTP 用戶端支援的平台有限，而共用金鑰不是 Microsoft Entra 使用者驗證。
+    c: NSG 會篩選網路流量，不會驗證 P2S 使用者。
+    d: 必須確認通道、閘道、租用戶和用戶端設定彼此相容。

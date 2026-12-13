@@ -1,0 +1,27 @@
+id: itil-q-0034
+exam: itil5f
+lang: pl
+scenario: Przetestowana usługa ma zostać uruchomiona, gdy personel jest przeszkolony,
+  kontrole gotowości zakończone, a plan wycofania przygotowany. Tydzień później rozpoczynają
+  się codzienna eksploatacja i pomoc konsumentom.
+question: Które działania i w jakiej kolejności należy wykonać?
+options:
+- id: a
+  text: Tylko dostarczanie, ponieważ eksploatacja jest opcjonalna
+- id: b
+  text: Najpierw eksploatacja, a przejście wtedy, gdy będzie to dogodne
+- id: c
+  text: Wsparcie całkowicie zastępuje przejście
+- id: d
+  text: Przejście do środowiska produkcyjnego, a następnie ciągła eksploatacja, dostarczanie
+    i wsparcie usługi
+explanation:
+  correct: Przejście wprowadza przetestowaną ofertę do środowiska produkcyjnego. Później
+    eksploatacja, dostarczanie i wsparcie podtrzymują wartość.
+  wrong:
+    a: Wprowadzanie, uruchamianie i pomoc konsumentom mają odrębne cele. Potrzebne
+      są wszystkie.
+    b: Rozpoczęcie eksploatacji przed potwierdzeniem gotowości grozi możliwymi do
+      uniknięcia incydentami produkcyjnymi.
+    c: Wsparcie jest ciągłym działaniem po przejściu, a nie zamiennikiem kontrolowanego
+      wprowadzenia.

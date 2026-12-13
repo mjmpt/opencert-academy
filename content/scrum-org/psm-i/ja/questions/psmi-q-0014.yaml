@@ -1,0 +1,20 @@
+id: psmi-q-0014
+exam: psm-i
+lang: ja
+scenario: Sprint Goalは依然として有効ですが、新たに判明したコンプライアンス上の制約により、選択したアイテムの1つを完了するには大きすぎることが分かりました。
+question: 最善の対応はどれですか？
+options:
+- id: a
+  text: コミットメントではスコープの変更が禁じられているため、すべてのアイテムを固定する。
+- id: b
+  text: スコープを少しでも変更すると目標が無効になるため、Sprintをキャンセルする。
+- id: c
+  text: DevelopersがProduct Ownerと協力し、Sprint Goalを危険にさらすことなくスコープを再交渉する。
+- id: d
+  text: Scrum Masterに一方的にアイテムを削除させる。
+explanation:
+  correct: Scrum Guideでは、学びが増えるにつれてSprint Goalを守りながらProduct OwnerとSprint Backlogのスコープを交渉できるとされています。
+  wrong:
+    a: コミットメントの対象は目標であり、アイテムのスコープを変更不可にすることではありません。
+    b: スコープの変更だけで目標が陳腐化するわけではありません。
+    d: Scrum MasterがSprint Backlogを一方的に管理するわけではありません。

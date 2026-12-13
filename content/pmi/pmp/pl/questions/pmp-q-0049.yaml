@@ -1,0 +1,16 @@
+id: pmp-q-0049
+exam: pmp
+lang: pl
+scenario: "Klient oczekuje comiesięcznych propozycji innowacji jako części wartości usługi. Zespół kontraktowy uważa, że należą się wyłącznie poprawki określone w umowie. Prace trwają, a po obu stronach narasta niechęć."
+question: "Jakie działanie w zakresie zarządzania jest właściwe?"
+options:
+  - { id: a, text: "Ujawnić rozbieżne oczekiwania, uzgodnić je w odniesieniu do umowy i celów oraz zapisać uzgodniony wynik" }
+  - { id: b, text: "Napisać klientowi e-mailem, że jego oczekiwanie jest błędne" }
+  - { id: c, text: "Przekazać sprawę działowi prawnemu, aby rozstrzygnął interpretację" }
+  - { id: d, text: "Po cichu dodawać propozycje, aby zadowolić klienta" }
+explanation:
+  correct: "Zarządzanie oczekiwaniami polega na jawnym uzgadnianiu wyników z oczekiwaniami klienta i ich podtrzymywaniu. Wczesne ujawnienie rozbieżności jest lepsze niż ciche rozszerzanie zakresu lub spór na piśmie."
+  wrong:
+    b: "Odpowiedź e-mailem bez rozmowy uzgadniającej zaostrza stanowiska."
+    c: "Rozstrzygnięcie prawne trwa dłużej i daje gorszy efekt niż uzgodnienie wspólnego stanowiska."
+    d: "Ciche dodawanie prac tworzy zobowiązania bez finansowania."

@@ -1,0 +1,21 @@
+id: az700-q-0035
+exam: az-700
+lang: ko
+scenario: 공용 애플리케이션의 인바운드 및 아웃바운드 트래픽은 상태 저장 타사 방화벽 확장 집합을 통과해야 합니다. 방화벽 팀은 각 흐름의
+  양방향 트래픽이 동일한 어플라이언스 인스턴스에 도달해야 한다고 보고했습니다.
+question: 적절한 Gateway Load Balancer 설계를 설명하는 문장 두 개는 무엇입니까? 두 개를 선택하십시오.
+options:
+- id: a
+  text: 지원되는 소비자 프런트 엔드를 Gateway Load Balancer에 체인으로 연결한다.
+- id: b
+  text: DNS 우선순위 라우팅을 사용해 애플리케이션 패킷을 어플라이언스 경로로 전달한다.
+- id: c
+  text: Gateway Load Balancer 어플라이언스 경로를 사용하고 흐름 대칭성을 검증한다.
+- id: d
+  text: Gateway Load Balancer 프런트 엔드를 UDR 다음 홉으로 설정한다.
+explanation:
+  correct: Gateway Load Balancer는 체이닝으로 NVA를 트래픽 경로에 삽입하고 흐름 고정성을 유지해 대칭 트래픽이 같은 어플라이언스에서
+    처리되도록 합니다.
+  wrong:
+    b: Traffic Manager는 DNS 응답으로 엔드포인트를 선택하며 패킷을 인라인 경로로 전달하지 않습니다.
+    d: Gateway Load Balancer 프런트 엔드 IP를 UDR 다음 홉으로 직접 구성할 수 없습니다. 지원되는 소비자는 체이닝을 사용합니다.

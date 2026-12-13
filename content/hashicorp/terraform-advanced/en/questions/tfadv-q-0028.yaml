@@ -1,0 +1,45 @@
+id: tfadv-q-0028
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform module accepts a map of application subnet settings. Each entry must carry a CIDR string and
+  a zone string, while different applications are selected by key.
+question: Which input type best expresses this interface and lets Terraform check each named record?
+options:
+- id: a
+  text: list(string), with each element containing both values separated by a comma
+- id: b
+  text: set(number), with application identifiers converted to numeric indexes
+- id: c
+  text: tuple([string, string]), with one position reserved for each application
+- id: d
+  text: map(object({ cidr = string, zone = string }))
+answer:
+- d
+explanation:
+  correct: A map provides application keys, and each object declares the two named string attributes. This matches
+    the caller's data shape and gives Terraform a structural type to check.
+  wrong:
+    a: A list of strings has no named application keys and does not declare separate CIDR and zone fields.
+    b: A set of numbers cannot represent named records or the required string attributes.
+    c: A tuple has fixed positional elements, not a variable number of application-keyed records.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+  title: Type Constraints (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - a collection of named attributes that each have their own type
+  - a collection of values where each is identified by a string label
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

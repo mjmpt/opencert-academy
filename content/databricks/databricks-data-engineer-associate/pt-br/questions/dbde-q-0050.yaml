@@ -1,0 +1,22 @@
+id: dbde-q-0050
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um notebook de validação define um valor de tarefa chamado `batch_valid` como `true` ou `false`. O job deve publicar
+  somente quando o valor indicar um lote válido e, caso contrário, encaminhá-lo para quarentena.
+question: Qual tarefa de controle de fluxo deve escolher entre esses caminhos?
+options:
+- id: a
+  text: Uma política de novas tentativas com uma tentativa para cada ramo
+- id: b
+  text: Uma tarefa If/else que avalia o valor da tarefa
+- id: c
+  text: Uma tarefa For each que percorre o grafo de tarefas
+- id: d
+  text: Uma condição Run if que compara o valor do lote com o sucesso da tarefa
+explanation:
+  correct: Uma tarefa If/else pode avaliar um valor de tarefa e encaminhar as tarefas downstream pelas dependências true ou
+    false.
+  wrong:
+    a: Novas tentativas tratam erros de tarefas e não selecionam um caminho com base em um valor calculado.
+    c: For each repete uma tarefa aninhada para uma coleção de parâmetros; não é uma ramificação baseada em valores.
+    d: As condições Run if dependem dos resultados das tarefas upstream, enquanto a decisão exigida compara um valor de dados.

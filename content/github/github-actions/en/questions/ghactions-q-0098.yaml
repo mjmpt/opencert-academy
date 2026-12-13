@@ -1,0 +1,44 @@
+id: ghactions-q-0098
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workflow has separate build and deploy jobs. The deploy job references the production environment, which
+  has a required reviewer and an environment-scoped credential. The reviewer has not acted yet.
+question: What is the expected state of the deploy job and its access to that credential?
+options:
+- id: a
+  text: It runs immediately, but the credential is masked in its logs.
+- id: b
+  text: It fails because secrets cannot be attached to environment jobs.
+- id: c
+  text: It waits for protection rules, and the credential is unavailable until they pass.
+- id: d
+  text: It runs on a second runner that does not share the build artifact.
+answer:
+- c
+explanation:
+  correct: A job referencing a protected environment waits for its rules. Environment secrets become available only
+    after the rules pass and the job is sent to a runner.
+  wrong:
+    a: Masking is not the gate. The job waits before runner dispatch and before it can access environment secrets.
+    b: Environment secrets are supported and are specifically scoped to jobs that reference their environment.
+    d: A pending approval does not imply a second runner or erase the artifact workflow relationship.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/deployment-environments
+  title: Deployment environments (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - limit access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

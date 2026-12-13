@@ -1,0 +1,44 @@
+id: redis-q-0048
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Redis instance uses AOF and its append file is growing. The application remains active and must continue
+  accepting writes during log compaction.
+question: Which approach matches Redis's documented AOF rewrite behavior?
+options:
+- id: a
+  text: Manually truncate the active append file while clients continue writing.
+- id: b
+  text: Let Redis create a new minimal representation in the background, then switch to it.
+- id: c
+  text: Delete the most recent commands because Redis can infer their results.
+- id: d
+  text: Stop all writes permanently and replace AOF with an empty file.
+answer:
+- b
+explanation:
+  correct: Redis can rewrite AOF in the background to a minimal operation set for the current dataset while new
+    writes continue to be captured.
+  wrong:
+    a: Manual truncation can destroy recoverability and bypasses Redis's safe rewrite process.
+    c: Removing recent commands arbitrarily changes the recovered dataset and is not the rewrite algorithm.
+    d: Replacing the log with an empty file would not reconstruct the current dataset.
+sources:
+- url: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+  title: Redis persistence
+  checked: '2026-12-13'
+  expect:
+  - automatically rewrite the AOF in background
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

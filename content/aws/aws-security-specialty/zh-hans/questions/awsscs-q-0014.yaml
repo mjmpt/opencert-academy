@@ -1,0 +1,20 @@
+id: awsscs-q-0014
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 在受控测试期间，CloudWatch 日志警报进入 ALARM 状态，但获准的 SNS 终端节点没有收到任何内容。
+question: 下一步最佳诊断是什么？
+options:
+- id: a
+  text: 检查警报操作目标，并验证 SNS 主题和订阅传送路径。
+- id: b
+  text: 更改 Logs Insights 查询，使其返回更大的计数。
+- id: c
+  text: 将警报替换为复合警报，以强制发送通知。
+- id: d
+  text: 将警报状态视为订阅者已接收消息的证明。
+explanation:
+  correct: 警报已进入 ALARM 状态，因此本次测试的输入和评估阶段均已运行。请验证已配置的操作目标和下游传送路径。
+  wrong:
+    b: 在 ALARM 状态转换后更改查询，无法诊断损坏的通知目标。
+    c: 复合警报无法修复无效或无法访问的 SNS 目标。
+    d: CloudWatch 不会验证已配置的操作；仅凭 ALARM 状态无法确认订阅者已收到消息。

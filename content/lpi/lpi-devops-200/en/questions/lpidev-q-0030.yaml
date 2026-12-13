@@ -1,0 +1,45 @@
+id: lpidev-q-0030
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer proposes distributing a BSD-3-Clause library in a paid monitoring appliance. The customer
+  package includes the library's source and binary forms.
+question: Which statement accurately describes a relevant license condition?
+options:
+- id: a
+  text: Commercial distribution is prohibited unless the authors sell a separate license.
+- id: b
+  text: Source and binary redistributions have notice requirements, and endorsement use is restricted.
+- id: c
+  text: The vendor may remove all copyright notices from modified copies.
+- id: d
+  text: Every file in the appliance must be relicensed under BSD-3-Clause.
+answer:
+- b
+explanation:
+  correct: BSD-3-Clause specifies conditions for source and binary redistribution and restricts use of contributor
+    names for endorsement.
+  wrong:
+    a: The license permits redistribution subject to its conditions; it does not categorically prohibit commercial
+      products.
+    c: The source and binary notice conditions require retention or reproduction of specified notices.
+    d: The license on one component does not automatically relicense every separate file in the appliance.
+sources:
+- url: https://spdx.org/licenses/BSD-3-Clause.html
+  title: BSD 3-Clause License, SPDX
+  checked: '2026-12-13'
+  expect:
+  - Redistributions in binary form must reproduce
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

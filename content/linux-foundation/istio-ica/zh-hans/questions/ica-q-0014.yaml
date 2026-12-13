@@ -1,0 +1,20 @@
+id: ica-q-0014
+exam: istio-ica
+lang: zh-hans
+scenario: 变更审查者收到一个 Helm values 文件，以及从与计划维护命令不同的图表版本和命名空间生成的渲染清单。审查者必须判断这些材料是否足以作为拟议更新的证据。
+question: 批准变更前，下一步最好做什么？
+options:
+- id: a
+  text: 批准，因为任何 Istio 图表版本生成的清单都能显示相同的预期资源名称。
+- id: b
+  text: 将 values 文件替换为 `helm status` 输出，因为其中包含所有未来渲染的资源。
+- id: c
+  text: 使用 kubectl 应用当前清单，只有集群报告错误时才使用 Helm 命令。
+- id: d
+  text: 使用计划用于发布更新的准确图表、命名空间和 values 文件运行 `helm template`。
+explanation:
+  correct: 有效的预览必须使用计划变更所用的相同图表和 values 进行渲染。命名空间也会影响渲染出的资源，因此审查输入应与升级所用输入一致。
+  wrong:
+    a: 不同图表版本可能具有不同的默认值和模板。使用不同图表版本进行的渲染无法显示本次更新计划创建的资源。
+    b: '`helm status` 会报告已安装发布的信息。它不能替代 values 文件，也不会渲染拟议的未来资源。'
+    c: 应用单独生成的清单会绕过预期的 Helm 发布工作流，并可能导致发布记录与集群资源之间出现偏差。

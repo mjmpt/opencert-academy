@@ -1,0 +1,25 @@
+id: lfcs-q-0008
+exam: lfcs
+lang: de
+scenario: Ein Debian-Datenbankserver muss sein getestetes Clientpaket unverändert beibehalten, bis ein geplanter Kompatibilitätstest
+  abgeschlossen ist. Der Administrator benötigt eine zeitlich begrenzte, gezielte Kontrolle.
+question: Welcher Befehl setzt diese Paketsperre in APT?
+options:
+- id: a
+  text: apt-mark hold postgresql-client ausführen und eine Überprüfung der Ausnahme einplanen.
+- id: b
+  text: apt purge postgresql-client ausführen und das Paket nach dem Test erneut installieren.
+- id: c
+  text: dpkg -i postgresql-client ausführen, um die aktuelle Version festzusetzen.
+- id: d
+  text: Das Ubuntu-Archiv aus der APT-Quellenkonfiguration entfernen.
+explanation:
+  correct: apt-mark hold setzt die Paketauswahl auf „hold“, sodass APT das Paket nicht normal verarbeitet. Ein Überprüfungsdatum
+    verhindert, dass die Kompatibilitätsausnahme spätere Fehlerbehebungen unbemerkt verzögert.
+  wrong:
+    b: Purge entfernt das Paket und seine Paketkonfiguration. Das schafft vermeidbare Risiken für den Dienst und bewahrt die
+      getestete installierte Version nicht.
+    c: dpkg -i installiert ein bereitgestelltes Archiv. Es ist nicht der dokumentierte APT-Mechanismus, um ein installiertes
+      Paket zu sperren.
+    d: Das Entfernen eines Archivs wirkt sich auf die Verfügbarkeit von Kandidaten für viele Pakete aus und stellt keine paketspezifische
+      Ausnahme dar.

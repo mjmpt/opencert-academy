@@ -1,0 +1,25 @@
+id: az700-q-0007
+exam: az-700
+lang: de
+scenario: Azure-VMs müssen Einträge in einem lokalen Unternehmensnamensraum auflösen. Das VNet ist so konfiguriert,
+  dass es die benutzerdefinierten DNS-Server der Organisation verwendet, die über ExpressRoute erreichbar sind.
+question: Was muss das DNS-Team sicherstellen, damit diese Clients die Unternehmensnamen auflösen können?
+options:
+- id: a
+  text: Eine öffentliche Azure DNS-Zone mit dem Unternehmenssuffix erstellen
+- id: b
+  text: Die benutzerdefinierten DNS-Server so konfigurieren, dass sie den Unternehmensnamensraum hosten oder weiterleiten
+- id: c
+  text: Eine Private DNS-Zone mit einem VNet verknüpfen und davon ausgehen, dass die Verknüpfung benutzerdefiniertes
+    DNS überschreibt
+- id: d
+  text: Für jeden einzelnen DNS-Eintrag einen Eintrag in der Routingtabelle hinzufügen
+explanation:
+  correct: VMs mit benutzerdefiniertem DNS senden Abfragen an die konfigurierten Server. Diese Server benötigen
+    einen autoritativen oder weiterleitenden Pfad zum Unternehmensnamensraum.
+  wrong:
+    a: Eine öffentliche Zone ist im öffentlichen DNS sichtbar und stellt Clients mit benutzerdefiniertem DNS die
+      internen Einträge der Organisation nicht automatisch bereit.
+    c: Eine VNet-Verknüpfung mit einer Private DNS-Zone leitet Clients, die beliebige benutzerdefinierte DNS-Server
+      verwenden, nicht automatisch um.
+    d: Routen ermöglichen die IP-Erreichbarkeit, implementieren aber keine DNS-Namensauflösung.

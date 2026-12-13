@@ -1,0 +1,20 @@
+id: pmp-q-0043
+exam: pmp
+lang: pl
+scenario: Dwa działy oczekują różnych terminów uruchomienia systemu, ponieważ każdy z nich usłyszał inną pogłoskę podczas rozmowy na korytarzu.
+question: Jakie działanie najszybciej uzgodni oczekiwania?
+options:
+- id: a
+  text: Poprosić zespoły o kompromis między pogłoskami
+- id: b
+  text: Opublikować jeden uzgodniony termin wraz z uzasadnieniem i potwierdzić jego otrzymanie przez kierowników obu działów
+- id: c
+  text: Zaczekać na formalne opublikowanie planu
+- id: d
+  text: Pozwolić każdemu działowi planować według własnego terminu
+explanation:
+  correct: Uzgodnienie jednego potwierdzonego oczekiwania usuwa rozbieżność. Uśrednienie pogłosek nadal prowadzi do błędnego terminu.
+  wrong:
+    a: Kompromis między pogłoskami prowadzi do terminu, którego nikt nie obiecał.
+    c: Formalne publikacje następują później niż rozmowy na korytarzu. Bezpośrednie potwierdzenie jest szybsze.
+    d: Równoległe terminy gwarantują kolizję.

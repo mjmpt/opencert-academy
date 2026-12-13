@@ -1,0 +1,22 @@
+id: dbde-q-0063
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma solicitação de pull foi mesclada com sucesso, mas o job de produção ainda executa a versão anterior do notebook.
+  A equipe implanta commits mesclados por meio de um fluxo de automação separado.
+question: Qual evidência o responsável pela versão deve verificar em seguida?
+options:
+- id: a
+  text: Se a mesclagem da solicitação de pull alterou automaticamente os arquivos ativos do workspace do job
+- id: b
+  text: Se o autor da solicitação de pull ainda tem permissão de edição no workspace
+- id: c
+  text: Se o fluxo de implantação foi concluído para o commit mesclado e o destino
+- id: d
+  text: Se a branch de recurso foi renomeada depois que seu commit foi enviado
+explanation:
+  correct: Uma mesclagem estabelece o estado da branch de origem, enquanto um fluxo de implantação separado deve promovê-lo
+    para o destino de produção.
+  wrong:
+    a: Uma mesclagem, por si só, não comprova que um workspace de produção foi atualizado.
+    b: A permissão atual do autor no workspace não comprova a conclusão da implantação.
+    d: Renomear a branch não implanta o commit mesclado.

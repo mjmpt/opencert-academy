@@ -1,0 +1,36 @@
+id: redis-q-0056
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A worker must promote a temporary Redis key to a final name. A retry may already have created the destination,
+  and that existing value must be preserved.
+question: Which command should the worker use for the promotion?
+options:
+- id: a
+  text: RENAME, because it rejects a destination that already exists.
+- id: b
+  text: MOVE, because it renames the key within the current database.
+- id: c
+  text: DEL, because it changes the source name without deleting the value.
+- id: d
+  text: RENAMENX, because it renames only when the destination name is absent.
+answer:
+- d
+explanation:
+  correct: RENAMENX performs the rename only when the target key name does not exist, preserving an existing destination.
+  wrong:
+    a: RENAME overwrites an existing destination, so it does not meet the preservation requirement.
+    b: MOVE changes the logical database for a key. It does not rename the key within that database.
+    c: DEL removes the key. It does not rename it or retain the value under another name.
+sources:
+- url: https://redis.io/docs/latest/commands/renamenx/
+  title: RENAMENX command
+  checked: '2026-12-13'
+  expect:
+  - Renames a key only when the target key name doesn't exist
+status: draft

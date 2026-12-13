@@ -1,0 +1,20 @@
+id: ica-q-0041
+exam: istio-ica
+lang: zh-hans
+scenario: 一个目录 API 没有为等待下游库存调用设置网格级上限。服务所有者希望代理在等待 700 ms 后停止等待。
+question: 管理员应向匹配的 HTTP 路由添加哪项 Istio 设置？
+options:
+- id: a
+  text: 在 DestinationRule 中将 maxEjectionPercent 设置为 700。
+- id: b
+  text: 在 DestinationRule 中将 consecutive5xxErrors 设置为 700。
+- id: c
+  text: 将 TCP 连接池中的 maxConnections 设置为 700。
+- id: d
+  text: 在 VirtualService 中将路由超时设置为 700ms。
+explanation:
+  correct: VirtualService HTTP 路由超时会限制路由请求的等待时长。匹配条件和目标必须能够识别库存流量。
+  wrong:
+    a: maxEjectionPercent 限制端点驱逐的比例。700 也超出了该百分比的有效范围。
+    b: consecutive5xxErrors 是用于主机故障的异常检测阈值，不会设置请求截止时间。
+    c: maxConnections 限制到目标的 TCP 连接数，不会定义请求经过的时间。

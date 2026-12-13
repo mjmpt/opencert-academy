@@ -1,0 +1,49 @@
+id: pcpp1-q-0004
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintenance report sorts calibration readings, but its class defines only __eq__. The team wants to
+  use sorted() and preserve a documented ascending order.
+question: Which change directly supplies the comparison operation that sorted() needs?
+options:
+- id: a
+  text: Define __str__ to return the numeric value as text.
+- id: b
+  text: Define __lt__ to compare readings using the documented unit and scale.
+- id: c
+  text: Define __int__ to return the stored measurement.
+- id: d
+  text: Define __contains__ to test whether one reading occurs in another.
+answer:
+- b
+explanation:
+  correct: __lt__ implements the less-than comparison used for ordering. The comparison must follow the class's
+    documented value rule.
+  wrong:
+    a: __str__ controls readable string conversion and does not provide ordering semantics.
+    c: __int__ enables int(value), not ordering among objects passed to sorted().
+    d: __contains__ implements membership testing and is unrelated to sorting two readings.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html#object.__lt__
+  title: 'Python Data Model: Special Method Names'
+  checked: '2026-12-13'
+  expect:
+  - rich comparison
+- url: https://pythoninstitute.org/pcpp1-32-101-exam-syllabus
+  title: PCPP1-32-101 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - comparison
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

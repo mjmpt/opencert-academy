@@ -1,0 +1,20 @@
+id: ghactions-q-0064
+exam: github-actions
+lang: ja
+scenario: あるチームが、メタデータで`dist/index.js`を指定したJavaScriptアクションを公開しています。新しいリリースタグを指定したユーザーから、アクションのエントリーポイントが見つからないという報告が寄せられています。
+question: チームはどのメタデータとパッケージを確認すべきですか？
+options:
+- id: a
+  text: 選択した参照先に`dist/index.js`が存在し、宣言されたNodeランタイムと一致することを確認する。
+- id: b
+  text: '`action.yml`を`.github/workflows`に移動して、ワークフロージョブとして読み込まれるようにする。'
+- id: c
+  text: '`runs`セクションを`workflow_dispatch`イベント宣言に置き換える。'
+- id: d
+  text: 出力の説明を`package.json`に記述し、アクションのメタデータファイルを削除する。
+explanation:
+  correct: JavaScriptのメタデータでは、Nodeランタイムと`runs.main`エントリーファイルの両方を指定します。選択したアクションの参照先には、指定されたパスにそのファイルが含まれている必要があります。
+  wrong:
+    b: ワークフローファイルは`.github/workflows`に置きます。アクションのメタデータはアクションパッケージとともに配置し、その実装を記述します。
+    c: '`workflow_dispatch`はワークフローのトリガーです。アクションに必要な実行メタデータの代わりにはなりません。'
+    d: パッケージのメタデータは、実行設定を含む必須のアクションメタデータの契約に取って代わるものではありません。

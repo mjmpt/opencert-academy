@@ -1,0 +1,24 @@
+id: ghactions-q-0088
+exam: github-actions
+lang: pt-br
+scenario: Um teste começou a falhar após vários dias sem alterações no código-fonte. O workflow usa `ubuntu-latest`
+  e depende de um compilador pré-instalado.
+question: Onde a equipe pode encontrar o inventário de software do executor exato usado pelo job que está falhando?
+options:
+- id: a
+  text: O link `Included Software` nas seções `Set up job` e `Runner Image` do log da execução.
+- id: b
+  text: O arquivo de bloqueio de dependências do repositório, no diretório raiz.
+- id: c
+  text: A chave do cache do Actions da compilação bem-sucedida mais recente.
+- id: d
+  text: O mapeamento `permissions` do arquivo do workflow.
+explanation:
+  correct: A execução do workflow contém um link para a lista de software pré-instalado da imagem exata do executor,
+    no log de configuração.
+  wrong:
+    b: Um arquivo de bloqueio de dependências registra as dependências do projeto. Ele não inventaria as ferramentas
+      do sistema operacional na VM hospedada.
+    c: Uma chave de cache identifica dados em cache para reutilização. Ela não descreve o software instalado no
+      executor.
+    d: As permissões do workflow regem o acesso do token. Elas não identificam as versões instaladas do compilador.

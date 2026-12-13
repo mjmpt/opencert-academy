@@ -1,0 +1,21 @@
+id: ica-q-0034
+exam: istio-ica
+lang: zh-hans
+scenario: '某个金丝雀 VirtualService 引用了子集 `preview`，但 DestinationRule 只定义了 `stable` 和 `candidate`。新版本的 Pod 带有 `version:
+  candidate`。'
+question: 做出什么更改可以使路由与版本定义一致？
+options:
+- id: a
+  text: 添加一个 `preview` 子集选择器以匹配新 Pod，或者将路由改为使用 `candidate`。
+- id: b
+  text: 将 Kubernetes Service 重命名为 `preview`，同时保持路由和规则不变。
+- id: c
+  text: 提高 `preview` 权重，使 Istiod 自动创建缺失的子集。
+- id: d
+  text: 增加 candidate Deployment 的副本数，但不更改任何一个 Istio 资源。
+explanation:
+  correct: 路由引用的子集必须与 DestinationRule 中某个子集相匹配，且该子集的选择器必须能识别 candidate Pod。可以使用现有名称，也可以正确地定义所引用的名称。
+  wrong:
+    b: 子集是 DestinationRule 中定义的具名端点组。重命名 Kubernetes Service 并不会定义该子集。
+    c: 权重控制多个目标之间的流量占比。它不会创建子集定义，也不会选择工作负载标签。
+    d: 增加副本不会修复未解析的子集引用。路由和端点选择仍需使用一致的名称和标签。

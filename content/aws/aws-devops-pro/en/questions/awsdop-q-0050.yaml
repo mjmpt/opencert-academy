@@ -1,0 +1,45 @@
+id: awsdop-q-0050
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An image service uses a target tracking policy with a custom CloudWatch metric. The metric increases in
+  direct proportion to total traffic and keeps increasing when new instances are added.
+question: Which metric change makes target tracking respond proportionally to added capacity?
+options:
+- id: a
+  text: Increase the maximum capacity and keep the metric unchanged
+- id: b
+  text: Use load balancer latency as the target tracking metric
+- id: c
+  text: Publish a metric representing utilization or throughput per capacity unit
+- id: d
+  text: Reduce the metric publication interval without changing its meaning
+answer:
+- c
+explanation:
+  correct: A per-capacity utilization or throughput metric reflects load relative to available workers, allowing
+    target tracking to adjust capacity toward its target.
+  wrong:
+    a: Increasing the maximum only permits more instances; it does not fix a metric that rises with total traffic
+      after capacity is added.
+    b: Latency may be useful for monitoring, but it does not make the stated traffic-proportional metric capacity-aware.
+    d: Publishing more often changes freshness, not the metric's relationship to capacity.
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-scaling-target-tracking.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - valid utilization metric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

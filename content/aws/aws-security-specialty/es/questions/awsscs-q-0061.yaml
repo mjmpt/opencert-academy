@@ -1,0 +1,24 @@
+id: awsscs-q-0061
+exam: aws-security-specialty
+lang: es
+scenario: Un servicio de pagos utiliza una contraseña de base de datos que debe cambiar según un calendario. Actualmente,
+  el equipo la almacena como un SecureString de Parameter Store y no tiene ningún proceso para actualizar la credencial
+  de la base de datos.
+question: ¿Qué cambio cumple mejor el requisito del ciclo de vida de las credenciales?
+options:
+- id: a
+  text: Conservar el SecureString y programar un reinicio de la instancia cada mes.
+- id: b
+  text: Cifrar la contraseña en el repositorio de implementación con una clave KMS del cliente.
+- id: c
+  text: Almacenar la contraseña como un parámetro String y restringir el acceso a la consola.
+- id: d
+  text: Trasladar la credencial a Secrets Manager y configurar un flujo de trabajo de rotación probado.
+explanation:
+  correct: Secrets Manager está diseñado para las credenciales y admite flujos de trabajo de rotación que coordinan
+    el valor almacenado con el servicio de destino.
+  wrong:
+    a: Reiniciar la instancia no cambia la contraseña de la base de datos ni actualiza el valor almacenado.
+    b: El cifrado del repositorio sigue dejando al equipo la responsabilidad de distribuir la credencial y rotarla
+      en el sistema de destino, y amplía la exposición a las identidades de implementación.
+    c: Los parámetros String no se cifran y las restricciones de la consola no permiten rotar las credenciales.

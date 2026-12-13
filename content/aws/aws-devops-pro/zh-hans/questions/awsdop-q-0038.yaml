@@ -1,0 +1,20 @@
+id: awsdop-q-0038
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 安全团队希望每天都在已添加标签的受管节点上安装并运行防病毒软件。
+question: 哪种方法最适合维持所需状态？
+options:
+- id: a
+  text: 从管理员工作站运行一次未跟踪的 shell 命令
+- id: b
+  text: 使用 ALB 侦听器规则安装防病毒代理
+- id: c
+  text: 为每个实例创建一个 Route 53 运行状况检查
+- id: d
+  text: 创建一个以已批准标签为目标的 State Manager 关联
+explanation:
+  correct: State Manager 关联可以将已添加标签的受管节点设为目标，并定期强制实施防病毒配置。
+  wrong:
+    a: 一次性的工作站命令未被跟踪，也无法确保防病毒软件每天都已安装并运行。
+    b: ALB 侦听器规则用于路由应用程序流量，不能在后端节点上安装软件。
+    c: Route 53 运行状况检查用于监控终端节点可用性，不会在实例上安装或管理软件。

@@ -1,0 +1,45 @@
+id: prom-q-0035
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-selecting-data
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants all `eu-` region values for a metric. The stored labels include `eu-west-1`, `eu-north-1`,
+  and `us-east-1`.
+question: Which matcher selects the two European values using Prometheus regular expression matching?
+options:
+- id: a
+  text: '`region!~"eu-.*"`'
+- id: b
+  text: '`region="eu-.*"`'
+- id: c
+  text: '`region=~"eu-.*"`'
+- id: d
+  text: '`region=~".*eu-.*"`'
+answer:
+- c
+explanation:
+  correct: The regular expression matches the full value, and `eu-.*` covers values beginning with `eu-` through
+    their end.
+  wrong:
+    a: Negative regex matching selects values that do not match the European prefix.
+    b: Equality compares the literal string `eu-.*` rather than interpreting it as a regular expression.
+    d: This pattern also permits arbitrary characters before `eu-`, contrary to the intended prefix filter.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Regex matches are fully anchored
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

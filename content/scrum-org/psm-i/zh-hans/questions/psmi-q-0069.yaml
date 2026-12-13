@@ -1,0 +1,20 @@
+id: psmi-q-0069
+exam: psm-i
+lang: zh-hans
+scenario: 利益相关者要求为一项具有未经测试的外部依赖项的功能确定固定发布日期。
+question: Scrum Master 应支持什么？
+options:
+- id: a
+  text: 将发布日期说成确定日期，以便团队能够放心协调。
+- id: b
+  text: 明确展示不确定性和假设，并帮助利益相关者讨论结果和可选方案。
+- id: c
+  text: 要求 Developers 在测试前承诺交付所有请求的范围。
+- id: d
+  text: 将该功能移到 Sprint Review 中，使发布日期正式确定。
+explanation:
+  correct: 明确展示假设和不确定性，有助于围绕预期结果和可用方案进行知情讨论。
+  wrong:
+    a: 依赖项尚未经过测试，因此无法合理保证确定性；将发布日期说成确定日期会误导利益相关者。
+    c: 在测试前承诺交付所有范围会掩盖依赖项风险，并夸大已知情况。
+    d: Sprint Review 用于检查增量，并不会正式确定发布日期。

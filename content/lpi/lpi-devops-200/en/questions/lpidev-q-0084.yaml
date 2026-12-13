@@ -1,0 +1,43 @@
+id: lpidev-q-0084
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a payment incident, an operator needs to record the exact time a retry began within a long client-call
+  span. The retry's timing matters during review.
+question: Which span data structure best records this point-in-time occurrence?
+options:
+- id: a
+  text: A span event with a timestamp and relevant attributes
+- id: b
+  text: A resource attribute describing the deployment region
+- id: c
+  text: A second root span with no relationship to the client call
+- id: d
+  text: A trace flag changed after the span has ended
+answer:
+- a
+explanation:
+  correct: A span event records a meaningful instant within the span and can carry attributes describing the retry.
+  wrong:
+    b: A resource attribute describes the telemetry source, not a timed occurrence within one operation.
+    c: An unrelated root span loses the causal and temporal relationship to the client call.
+    d: Trace flags are part of span context and are not an event record for an operation.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: Traces (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - A Span Event can be thought of as a structured log message
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

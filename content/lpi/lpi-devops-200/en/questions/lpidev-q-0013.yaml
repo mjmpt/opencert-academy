@@ -1,0 +1,43 @@
+id: lpidev-q-0013
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A feature branch contains two private commits. The target branch advanced, and the engineer wants a linear
+  feature history before opening a review.
+question: Which operation replays the feature commits onto the updated target and creates new commit identities?
+options:
+- id: a
+  text: Create an annotated tag on the feature branch.
+- id: b
+  text: Rebase the feature branch onto the updated target branch.
+- id: c
+  text: Revert the target branch's latest commit.
+- id: d
+  text: Add a second worktree for the feature branch.
+answer:
+- b
+explanation:
+  correct: Rebase reapplies commits onto a new base, producing replacement commits with new identities.
+  wrong:
+    a: A tag names an object and does not change the feature branch ancestry.
+    c: Revert creates a new inverse change and does not replay the feature commits.
+    d: A worktree supplies another checkout directory but does not integrate histories.
+sources:
+- url: https://git-scm.com/docs/git-rebase
+  title: git-rebase reference
+  checked: '2026-12-13'
+  expect:
+  - Reapply commits on top of another base tip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghactions-q-0021
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de pull request é executado novamente após uma falha. O registro do incidente precisa distinguir
+  esta tentativa da tentativa inicial, mantendo a mesma identidade de execução do fluxo de trabalho.
+question: Qual par de propriedades de contexto expressa esses dois fatos?
+options:
+- id: a
+  text: github.run_id para a tentativa e github.sha para a identidade estável da execução
+- id: b
+  text: github.run_id para a execução estável do fluxo de trabalho e github.run_attempt para a tentativa de reexecução
+- id: c
+  text: github.sha para a tentativa e github.run_attempt para a identidade estável da execução
+- id: d
+  text: github.run_number para a tentativa e github.ref para a identidade estável da execução
+explanation:
+  correct: run_id permanece como identificador dessa execução do fluxo de trabalho, enquanto run_attempt é incrementado
+    a cada tentativa de reexecução.
+  wrong:
+    a: github.sha identifica um commit e não contabiliza reexecuções.
+    c: github.sha não é um contador de tentativas, e run_attempt não é o ID estável da execução.
+    d: run_number contabiliza as execuções de um fluxo de trabalho, enquanto ref identifica um branch ou uma tag.

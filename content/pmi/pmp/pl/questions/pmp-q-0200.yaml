@@ -1,0 +1,20 @@
+id: pmp-q-0200
+exam: pmp
+lang: pl
+scenario: Ryzyka dotyczące zrównoważonego rozwoju, takie jak nagłe wzrosty cen energii, wpływają na koszty operacyjne. Plan zarządzania ryzykiem obejmuje wyłącznie ryzyka związane z realizacją projektu.
+question: Jakie podejście jest zgodne z ECO na 2026 rok?
+options:
+- id: a
+  text: Uwzględnić ryzyka dotyczące zrównoważonego rozwoju w planie zarządzania ryzykiem i reakcjach, zgodnie ze zaktualizowanym ECO
+- id: b
+  text: Z definicji ryzyka dotyczą wyłącznie realizacji projektu
+- id: c
+  text: Zrównoważony rozwój to zagadnienie zgodności, nigdy ryzyko
+- id: d
+  text: Dodać zrównoważony rozwój do treści wizji projektu
+explanation:
+  correct: ECO na 2026 rok wyraźnie uwzględnia realizowanie reakcji na ryzyko w celu zarządzania ryzykami dotyczącymi zrównoważonego rozwoju. Narażenie na wzrost cen energii należy uwzględnić w systemie zarządzania ryzykiem.
+  wrong:
+    b: Ograniczanie zakresu ryzyk wyłącznie do realizacji projektu to wcześniejsza praktyka skorygowana w ECO.
+    c: Zagadnienia zgodności mogą się pokrywać z ryzykiem. Zarządzanie ryzykami dotyczącymi zrównoważonego rozwoju nadal jest wyraźnym wymaganiem.
+    d: Sformułowanie wizji bez reakcji na ryzyko niczego nie rozwiązuje.

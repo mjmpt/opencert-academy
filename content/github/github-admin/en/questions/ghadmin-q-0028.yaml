@@ -1,0 +1,45 @@
+id: ghadmin-q-0028
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two teams report pull request page failures in Enterprise Cloud. GitHub Status shows a matching active
+  incident.
+question: What should the enterprise administrator do first?
+options:
+- id: a
+  text: Open a case claiming a repository permission defect because the failures occur in private repositories.
+- id: b
+  text: Preserve the affected URLs and timestamps, track the incident, and avoid speculative policy changes.
+- id: c
+  text: Disable pull request protections across both organizations until the status page clears.
+- id: d
+  text: Route the issue to the Marketplace app publisher even though no app is involved.
+answer:
+- b
+explanation:
+  correct: With a matching active incident, preserve URLs and timestamps for tracking and avoid changes that could
+    obscure the incident’s impact or complicate recovery.
+  wrong:
+    a: A status-confirmed incident is a stronger lead than a presumed repository permission defect; private visibility
+      alone does not establish a permissions cause.
+    c: Disabling protections creates security risk and is not a suitable response to a reported service incident.
+    d: No Marketplace app is involved, so its publisher is not the appropriate escalation path.
+sources:
+- url: https://docs.github.com/en/support/learning-about-github-support/about-github-support
+  title: About GitHub Support
+  checked: '2026-12-13'
+  expect:
+  - Before contacting GitHub Support, check GitHub Status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

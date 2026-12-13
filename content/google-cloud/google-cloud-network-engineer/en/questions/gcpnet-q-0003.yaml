@@ -1,0 +1,47 @@
+id: gcpnet-q-0003
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service has instances in two regions, but its database, private DNS authority, and deployment pipeline
+  are all hosted in one region. The design proposal claims that adding a second regional subnet guarantees recovery
+  from a regional outage.
+question: What should the network engineer challenge first?
+options:
+- id: a
+  text: Whether the VPC should be recreated as a separate regional network.
+- id: b
+  text: Whether subnet names include both region identifiers.
+- id: c
+  text: Whether the second subnet has a larger CIDR than the first.
+- id: d
+  text: Whether application dependencies and traffic management also support regional recovery.
+answer:
+- d
+explanation:
+  correct: A second subnet alone does not provide resilience when critical dependencies and traffic management remain
+    tied to one region.
+  wrong:
+    a: VPCs are global; a separate VPC is not inherently required for regional recovery.
+    b: Clear naming helps operations but does not create recovery capability.
+    c: Capacity may matter, but CIDR size does not address the single-region dependencies.
+sources:
+- url: https://cloud.google.com/vpc/docs/overview
+  title: VPC overview
+  checked: '2026-12-13'
+  expect:
+  - global
+  - regional
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

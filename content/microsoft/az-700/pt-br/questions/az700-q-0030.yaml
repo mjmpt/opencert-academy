@@ -1,0 +1,29 @@
+id: az700-q-0030
+exam: az-700
+lang: pt-br
+scenario: Uma empresa planeja conectar 85 filiais e terá um gateway VPN de usuários
+  remotos no hub. A equipe estimou o tráfego médio, mas ainda não o pico durante um
+  failover regional.
+question: O que deve fazer antes de escolher as unidades de escala do gateway?
+options:
+- id: a
+  text: Selecionar a menor escala e monitorar depois de migrar todas as filiais
+- id: b
+  text: Usar apenas a quantidade de filiais, pois as unidades de escala representam
+    totais de filiais
+- id: c
+  text: Dimensionar cada gateway considerando o throughput, a quantidade de túneis
+    e a demanda durante o failover específicos do serviço
+- id: d
+  text: Escolher a mesma quantidade de unidades de escala para todos os tipos de gateway
+explanation:
+  correct: O dimensionamento do gateway deve levar em conta o throughput, a simultaneidade,
+    a quantidade de túneis e a carga de failover. As orientações de dimensionamento
+    variam conforme o tipo de gateway.
+  wrong:
+    a: Migrar todas as filiais antes de validar a capacidade de pico cria riscos evitáveis
+      em produção.
+    b: A quantidade de filiais, por si só, não considera o throughput, a simultaneidade
+      de usuários nem a demanda durante falhas.
+    d: As unidades de escala não são uma medida universal compartilhada por diferentes
+      tipos de gateway.

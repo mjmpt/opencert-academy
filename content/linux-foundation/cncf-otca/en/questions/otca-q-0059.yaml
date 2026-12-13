@@ -1,0 +1,44 @@
+id: otca-q-0059
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service team wants to keep spans from checkout-api and discard spans from every other service before
+  the legacy exporter.
+question: Which filter condition expresses the desired drop behavior?
+options:
+- id: a
+  text: Drop spans when service.name equals checkout-api.
+- id: b
+  text: Drop spans when service.name is missing without checking other values.
+- id: c
+  text: Drop spans only when the exporter endpoint is unavailable.
+- id: d
+  text: Drop spans when service.name does not equal checkout-api.
+answer:
+- d
+explanation:
+  correct: The filter drops records matching its condition, so inequality excludes other service namess while retaining
+    checkout-api matches.
+  wrong:
+    a: Equality would drop the checkout-api spans the team intends to retain.
+    b: This would not exclude other named services.
+    c: Filter conditions evaluate telemetry rather than backend reachability.
+sources:
+- url: https://opentelemetry.io/docs/collector/transforming-telemetry/
+  title: Transforming telemetry (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Telemetry that matches any condition is dropped
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

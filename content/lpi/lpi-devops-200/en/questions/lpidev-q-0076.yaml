@@ -1,0 +1,46 @@
+id: lpidev-q-0076
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An SRE needs an instant query result containing the latest sample for production checkout series whose
+  status label starts with 5. The team uses three-character status values.
+question: Which selector directly expresses that requirement?
+options:
+- id: a
+  text: checkout_requests_total{status="5..",environment="production"}
+- id: b
+  text: checkout_requests_total{status!~"5..",environment="production"}
+- id: c
+  text: checkout_requests_total{status=~"5..",environment="production"}
+- id: d
+  text: checkout_requests_total[5m]{status=~"5.."}
+answer:
+- c
+explanation:
+  correct: The regex matcher selects status values matching the three-character 5xx pattern while equality limits
+    the environment.
+  wrong:
+    a: Equality looks for the literal value 5.. rather than interpreting the dots as regex characters.
+    b: The negative regex matcher excludes matching 5xx values instead of selecting them.
+    d: A range selector creates a range vector rather than the requested instant selector, and this placement is
+      not valid selector syntax.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/basics/
+  title: Querying basics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - label matchers
+  - Regular expressions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

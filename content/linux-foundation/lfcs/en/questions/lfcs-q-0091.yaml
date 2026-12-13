@@ -1,0 +1,44 @@
+id: lfcs-q-0091
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Linux support team adds an exported PATH entry for an operator, but it appears in a new terminal window
+  and not in a newly opened SSH login shell. The account uses Bash.
+question: Which check best identifies the likely startup-file mismatch?
+options:
+- id: a
+  text: Add the value to /etc/security/limits.conf, which supplies exported variables to login processes.
+- id: b
+  text: Check whether the SSH login shell reads the selected Bash login profile and whether it sources .bashrc.
+- id: c
+  text: Change the user's primary group, because Bash reads group membership as its environment profile.
+- id: d
+  text: Add the value to /etc/fstab, which is read whenever a terminal emulator starts.
+answer:
+- b
+explanation:
+  correct: Bash login shells read /etc/profile and then the first readable user login file; that file may source
+    .bashrc. Confirming this path explains why two shell types differ.
+  wrong:
+    a: limits.conf is consumed by pam_limits for resource limits, not for Bash environment variables.
+    c: Group membership does not determine which Bash startup files are read or export PATH.
+    d: fstab describes filesystem mounts and is not a shell startup configuration file.
+sources:
+- url: https://man7.org/linux/man-pages/man1/bash.1.html
+  title: bash(1), Invocation
+  checked: '2026-12-13'
+  expect:
+  - When Bash is invoked as an interactive login shell
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

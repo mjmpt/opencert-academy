@@ -1,0 +1,45 @@
+id: ghadmin-q-0082
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The organization wants workflows to use GitHub-authored actions and only two vetted external
+  actions. Actions checkout must remain available.
+question: Which Actions policy should it configure?
+options:
+- id: a
+  text: Allow actions only from repositories owned by the organization.
+- id: b
+  text: Allow GitHub-authored actions and specify the approved external actions.
+- id: c
+  text: Disable Actions for every repository, then allow manual runs.
+- id: d
+  text: Leave all sources available and rely on branch protection.
+answer:
+- b
+explanation:
+  correct: This policy permits GitHub-authored actions such as checkout while restricting external actions
+    to the reviewed list.
+  wrong:
+    a: An organization-only source policy blocks GitHub-authored actions too, so checkout would not be
+      available.
+    c: Disabling Actions prevents the required workflows from running.
+    d: Branch protection does not restrict which action publishers workflow files can reference.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - the policy blocks all access to actions authored by GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

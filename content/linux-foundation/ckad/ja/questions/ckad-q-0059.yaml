@@ -1,0 +1,20 @@
+id: ckad-q-0059
+exam: ckad
+lang: ja
+scenario: バッチ イメージは Kubernetes API を呼び出しません。自動的な ServiceAccount トークンのマウントを防ぐ Pod フィールドはどれですか？
+question: この API に依存しないバッチ ワークロードで、自動的な ServiceAccount トークンのマウントを無効にする Pod フィールドはどれですか？
+options:
+- id: a
+  text: 'serviceAccountName: default'
+- id: b
+  text: 'automountServiceAccountToken: false'
+- id: c
+  text: 'runAsNonRoot: true'
+- id: d
+  text: 'restartPolicy: Never'
+explanation:
+  correct: automount の設定は投影される認証情報を制御します。default を選んでも ID は使用されます。プロセスの UID と再起動動作はトークンの投影に影響しません。
+  wrong:
+    a: default ServiceAccount を選ぶと ID は指定されますが、トークンの自動マウントは無効になりません。
+    c: runAsNonRoot はコンテナプロセスの UID を制御し、ServiceAccount トークンの投影は制御しません。
+    d: restartPolicy はコンテナ終了後の動作を制御し、トークンのマウントには影響しません。

@@ -1,0 +1,23 @@
+id: ghf-q-0083
+exam: github-foundations
+lang: es
+scenario: Una persona propietaria de la empresa establece una política de características de Copilot deshabilitada
+  para todas las organizaciones. Más tarde, una persona propietaria de una organización abre la configuración de
+  Copilot y quiere habilitar esa característica para un pequeño grupo piloto.
+question: ¿Qué debería esperar la persona propietaria de la organización al intentar realizar este cambio?
+options:
+- id: a
+  text: La organización no puede anular la política específica de la empresa
+- id: b
+  text: El grupo piloto puede usarla cuando cada miembro acepte una invitación
+- id: c
+  text: La política de la organización prevalece porque es más específica
+- id: d
+  text: La característica estará disponible si el repositorio es público
+explanation:
+  correct: Una política específica de Copilot de la empresa restringe a las organizaciones y no se puede anular
+    mediante una opción de nivel de organización.
+  wrong:
+    b: Las invitaciones no cambian la jerarquía de la configuración de las políticas de Copilot.
+    c: Una mayor especificidad en el nivel de organización no anula una política específica de la empresa.
+    d: La visibilidad del repositorio no anula una política de la empresa para la característica.

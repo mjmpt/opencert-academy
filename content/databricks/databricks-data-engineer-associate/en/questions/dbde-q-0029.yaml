@@ -1,0 +1,53 @@
+id: dbde-q-0029
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nightly export includes negative quantities, and the data owner confirms these represent valid returns.
+question: Which cleaning decision preserves the agreed business meaning?
+options:
+- id: a
+  text: Retain negative quantities and validate them under the documented return rule.
+- id: b
+  text: Reject all rows with quantity less than or equal to zero.
+- id: c
+  text: Convert negative quantities to their absolute values.
+- id: d
+  text: Replace negative quantities with null before aggregation.
+answer:
+- a
+explanation:
+  correct: A confirmed return convention means negative quantities carry meaning and should not be discarded or
+    altered. Rejecting, absolutizing, or nulling them changes the approved semantics.
+  wrong:
+    b: This choice does not meet the stated transformation requirement. Reject all rows with quantity less than
+      or equal to zero.
+    c: This choice does not meet the stated transformation requirement. Convert negative quantities to their absolute
+      values.
+    d: This choice does not meet the stated transformation requirement. Replace negative quantities with null before
+      aggregation.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/data-engineering/batch-vs-streaming
+  title: Batch vs. streaming data processing in Databricks
+  checked: '2026-12-13'
+  expect:
+  - Batch and streaming are two data processing semantics
+  - typically involves both stateless processing
+  - Materialized view flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

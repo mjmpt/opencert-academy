@@ -1,0 +1,22 @@
+id: dbde-q-0047
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma tabela Gold de faturamento não deve publicar um total diário de faturas negativo. Qualquer valor desse
+  tipo indica um cálculo upstream incorreto que exige investigação antes da liberação.
+question: Qual ação de expectativa deve impor esse limite de publicação?
+options:
+- id: a
+  text: Manter a linha e registrar uma métrica de aviso
+- id: b
+  text: Falhar o fluxo quando a condição for violada
+- id: c
+  text: Descartar a linha e continuar publicando o restante da tabela
+- id: d
+  text: Desativar a expectativa após a primeira execução bem-sucedida
+explanation:
+  correct: Uma política de falha interrompe o fluxo afetado quando um invariante crítico é violado, impedindo que
+    o resultado inseguro prossiga como uma publicação bem-sucedida.
+  wrong:
+    a: Manter e medir a linha não impõe a condição de interrupção exigida.
+    c: Descartar a linha oculta um defeito crítico de agregação e permite que a publicação continue.
+    d: Desativar a verificação remove a proteção e não é uma resposta de imposição.

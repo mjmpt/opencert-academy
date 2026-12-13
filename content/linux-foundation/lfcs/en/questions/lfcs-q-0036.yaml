@@ -1,0 +1,46 @@
+id: lfcs-q-0036
+exam: lfcs
+objective_ids:
+- lfcs-networking-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An SSH daemon has global settings and a conditional policy for connections from the operations subnet.
+  A reviewer needs to predict how a matching Match section applies its values.
+question: How does the daemon apply a supported directive inside a matching Match section?
+options:
+- id: a
+  text: It replaces every client-side option for all destinations.
+- id: b
+  text: It applies only when all criteria on that Match line are satisfied.
+- id: c
+  text: It applies to every connection regardless of the criteria.
+- id: d
+  text: It takes effect only after the client restarts its SSH agent.
+answer:
+- b
+explanation:
+  correct: A `Match` block is conditional. Its supported directives apply when all criteria specified on that line
+    match the connection context.
+  wrong:
+    a: A server `Match` block controls daemon policy. It neither edits client settings nor applies across unrelated
+      destinations.
+    c: Criteria define the scope. A connection that does not satisfy them does not receive the conditional values.
+    d: Agent restarts concern client-held identities and do not determine server-side configuration matching.
+sources:
+- url: https://man.openbsd.org/sshd_config
+  title: sshd_config(5), OpenBSD manual pages
+  checked: '2026-12-13'
+  expect:
+  - If all of the criteria on the Match line are satisfied
+  - only the first instance of the keyword is applied
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

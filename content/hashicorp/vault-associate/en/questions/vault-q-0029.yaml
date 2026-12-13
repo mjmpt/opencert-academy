@@ -1,0 +1,47 @@
+id: vault-q-0029
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An ingestion job writes its own subtree, while a reporting job reads a separate subtree. Both currently
+  use the same broad policy.
+question: What policy design makes each job's authority easier to review?
+options:
+- id: a
+  text: One broad policy with all capabilities so both jobs remain simple.
+- id: b
+  text: Separate workload policies scoped to each job’s path and capabilities.
+- id: c
+  text: A reporting policy with write access, since ingestion may need it later.
+- id: d
+  text: A single root token shared by both jobs.
+answer:
+- b
+explanation:
+  correct: Separate policies represent different responsibilities and constrain each token. A broad policy hides
+    excess access, future speculation does not justify permissions, and shared root credentials remove meaningful
+    boundaries.
+  wrong:
+    a: This gives each job authority needed only by the other and makes review less precise.
+    c: Future possibility is not a current requirement; separate the writer from the reader.
+    d: A shared root token removes meaningful workload boundaries and grants administrative authority.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

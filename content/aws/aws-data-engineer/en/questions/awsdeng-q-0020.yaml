@@ -1,0 +1,44 @@
+id: awsdeng-q-0020
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python repair job records its continuation token before finishing every item in the current page. A
+  crash then occurs.
+question: What is the likely risk?
+options:
+- id: a
+  text: Some items can be skipped because the checkpoint advanced before their work completed.
+- id: b
+  text: The paginator will duplicate every earlier page by design.
+- id: c
+  text: The API will automatically roll back completed repairs.
+- id: d
+  text: The token will make the output data immutable.
+answer:
+- a
+explanation:
+  correct: If the checkpoint advances before all page items finish, a restart can resume after those items and skip
+    unfinished work.
+  wrong:
+    b: A paginator does not duplicate earlier pages by design; it advances using continuation state.
+    c: The API does not automatically undo repairs already completed when the job crashes.
+    d: A continuation token tracks pagination position; it does not make output data immutable.
+sources:
+- url: https://docs.aws.amazon.com/boto3/latest/guide/paginators.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Paginators are a feature of boto3 that act as an abstraction
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0079
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某个应用事件应发送到单个增强函数，该函数可以添加目录数据，然后将规范化记录写入一个目标。源是受支持的流。
+question: 哪种集成方式最直接合适？
+options:
+- id: a
+  text: 从该流到函数目标的 EventBridge Pipe。
+- id: b
+  text: 具有一个订阅且不进行筛选的 SNS 主题。
+- id: c
+  text: 按计划调用 EventBridge 来轮询该流。
+- id: d
+  text: 为每条记录单独设置规则的事件总线。
+explanation:
+  correct: Pipes 适用于点对点的源到目标集成，并支持筛选和增强。
+  wrong:
+    b: SNS 本身不提供所需的流源集成和增强路径。
+    c: 轮询会引入不必要的计划任务和自定义流使用者行为。
+    d: 事件总线针对将事件从源路由到零个或多个目标进行了优化，不适合这种直接的一对一模式。

@@ -1,0 +1,46 @@
+id: cgoa-q-0055
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A utility provider blocks inbound management connections to its production cluster but permits the cluster
+  to make outbound connections to an internal Git service. The platform team wants a reconciler to apply approved
+  changes.
+question: Which reconciler placement best fits this network boundary?
+options:
+- id: a
+  text: Run the reconciler in the target cluster and allow its outbound source access
+- id: b
+  text: Run the reconciler on an external host and open inbound API access from it
+- id: c
+  text: Run the reconciler on a developer laptop and keep it online for each update
+- id: d
+  text: Run the reconciler in a second cluster that cannot reach the target API
+answer:
+- a
+explanation:
+  correct: An in-cluster controller can use local API access and initiate the permitted outbound connection to the
+    configuration source.
+  wrong:
+    b: This requires the inbound management connection that the network policy blocks.
+    c: A laptop is not a dependable continuously operating control plane and does not satisfy the stated network
+      design.
+    d: A controller without a route to the target API cannot observe or reconcile its resources.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/operator-manual/architecture/
+  title: Argo CD Architectural Overview
+  checked: '2026-12-13'
+  expect:
+  - application controller is a Kubernetes controller
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

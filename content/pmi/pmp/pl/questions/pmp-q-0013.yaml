@@ -1,0 +1,17 @@
+id: pmp-q-0013
+exam: pmp
+lang: pl
+scenario: "Dwaj testerzy spierają się, czy wada ma poziom ważności jeden czy dwa. Spór opóźnia analizę kandydata do wydania."
+question: "Jaki powinien być najlepszy pierwszy krok?"
+options:
+  - { id: a, text: "Przeanalizować sytuację w odniesieniu do definicji poziomów ważności i uzgodnić rozwiązanie na podstawie tych kryteriów" }
+  - { id: b, text: "Poprosić sponsora o sklasyfikowanie wady" }
+  - { id: c, text: "Przełożyć analizę na następny tydzień" }
+  - { id: d, text: "Pozwolić, aby decyzję podjął tester mówiący głośniej" }
+explanation:
+  correct: "W tym przypadku kontekst stanowią uzgodnione definicje poziomów ważności. Zastosowanie ich zapewnia sposób uzgodnienia rozwiązania i umożliwia wznowienie analizy."
+  wrong:
+    b: "Sponsorzy nie powinni klasyfikować rutynowych wad."
+    c: "Przełożenie sprawy nikogo nie chroni i opóźnia wydanie."
+    d: "Siła głosu nie jest kryterium."
+---

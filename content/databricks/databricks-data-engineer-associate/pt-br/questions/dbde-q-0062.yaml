@@ -1,0 +1,23 @@
+id: dbde-q-0062
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um engenheiro fez commit e enviou uma alteração de uma pasta Git do Databricks. O repositório exige dois revisores
+  e verificações automatizadas antes da mesclagem.
+question: Onde o engenheiro deve solicitar essa revisão e mesclagem?
+options:
+- id: a
+  text: Na página de execução do job, tentando novamente a execução mais recente
+- id: b
+  text: No provedor Git, abrindo uma solicitação de pull para a branch enviada
+- id: c
+  text: Na pasta Git, criando um segundo commit na branch padrão
+- id: d
+  text: Na caixa de diálogo de permissões do workspace, concedendo acesso de edição a todos
+explanation:
+  correct: O provedor Git hospeda o fluxo de trabalho da solicitação de pull e as verificações obrigatórias quando commits
+    diretos na branch padrão são restritos.
+  wrong:
+    a: Tentar novamente uma execução de job opera a execução da carga de trabalho e não solicita a revisão do código-fonte.
+    c: Um segundo commit na branch protegida ignora os controles de revisão previstos.
+    d: O compartilhamento do workspace não substitui a proteção de branches do repositório nem as verificações da solicitação
+      de pull.

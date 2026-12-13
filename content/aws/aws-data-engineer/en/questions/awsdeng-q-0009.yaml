@@ -1,0 +1,44 @@
+id: awsdeng-q-0009
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A script-based Glue job enables bookmarks, but each rerun scans the same inputs because the script lacks
+  the documented state calls.
+question: Which change is required for bookmark state to be initialized and saved?
+options:
+- id: a
+  text: Add a crawler invocation after each output write.
+- id: b
+  text: Call job.init at startup and job.commit after successful processing.
+- id: c
+  text: Call job.commit before reading the source, then omit job.init.
+- id: d
+  text: Put the job name into each output file name only.
+answer:
+- b
+explanation:
+  correct: Glue bookmark scripts need job.init to retrieve state and job.commit to save the state changes.
+  wrong:
+    a: A crawler updates catalog metadata and does not initialize bookmark state.
+    c: The documented sequence initializes at the beginning and commits at the end.
+    d: Output naming does not load or persist bookmark state.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/programming-etl-connect-bookmarks.html
+  title: Using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - Always call job.init in the beginning
+  - job.commit in the end
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

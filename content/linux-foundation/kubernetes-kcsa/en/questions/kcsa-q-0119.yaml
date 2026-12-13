@@ -1,0 +1,44 @@
+id: kcsa-q-0119
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company runs a managed GKE production cluster and is selecting a configuration benchmark for an internal
+  assessment.
+question: Which benchmark selection is the most defensible starting point?
+options:
+- id: a
+  text: Use the CIS GKE benchmark that matches the platform, then review its scope and version.
+- id: b
+  text: Use NIST CSF as a node configuration scanner.
+- id: c
+  text: Use the first generic Kubernetes checklist available, regardless of provider.
+- id: d
+  text: Use a CIS Docker benchmark because Kubernetes Pods run containers.
+answer:
+- a
+explanation:
+  correct: CIS lists managed-service benchmarks including GKE, so the assessor should select the matching product
+    and confirm version and scope.
+  wrong:
+    b: NIST CSF organizes outcomes and is not a technical node scanner.
+    c: A generic checklist may not reflect provider-managed responsibilities or service-specific configuration.
+    d: A Docker benchmark is for a different product scope and does not assess the GKE service as a whole.
+sources:
+- url: https://www.cisecurity.org/benchmark/kubernetes
+  title: CIS Kubernetes Benchmarks (CIS)
+  checked: '2026-12-13'
+  expect:
+  - Google Kubernetes Engine (GKE)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

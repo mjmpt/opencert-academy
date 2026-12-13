@@ -1,0 +1,46 @@
+id: ghadmin-q-0095
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment job needs a production credential only after a release manager approves the run. The credential
+  should not be exposed to ordinary test jobs in the same repository.
+question: Which design best expresses this boundary?
+options:
+- id: a
+  text: Put the credential in a repository secret and add an approval step after the job starts.
+- id: b
+  text: Store it as an environment secret and have the deployment job reference that protected environment.
+- id: c
+  text: Store it as an organization secret shared with every repository and use a naming convention.
+- id: d
+  text: Add the value as a workflow input so the approver can enter it for each run.
+answer:
+- b
+explanation:
+  correct: Environment secrets are limited to jobs referencing that environment and can be gated by its protection
+    rules before access.
+  wrong:
+    a: A step inside the job is not the same as an environment protection rule that gates access to environment
+      secrets.
+    c: Broad organization access does not enforce the production approval boundary.
+    d: Asking an operator to enter a long-lived credential as an input creates an unnecessary exposure path.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/deploy/configure-and-manage-deployments/manage-environments
+  title: Managing environments for deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A job that references an environment must follow any protection rules for the environment before running or
+    accessing the environment's secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

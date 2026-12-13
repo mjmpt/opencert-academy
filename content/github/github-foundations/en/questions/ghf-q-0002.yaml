@@ -1,0 +1,46 @@
+id: ghf-q-0002
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A distributed team wants contributors in several time zones to prepare work independently, then understand
+  how proposed edits relate to the current project.
+question: Which version control benefit best addresses the team's need?
+options:
+- id: a
+  text: It requires every contributor to edit the same central file at the same time.
+- id: b
+  text: It keeps a shared history that contributors can use to coordinate separate work.
+- id: c
+  text: It replaces the need to test changes before deployment.
+- id: d
+  text: It guarantees that separately developed changes will never conflict.
+answer:
+- b
+explanation:
+  correct: A version control history gives contributors a consistent view of recorded changes and supports independent
+    work that can later be compared and combined.
+  wrong:
+    a: Distributed version control supports work on separate copies and does not require simultaneous editing of
+      one central file.
+    c: Version history does not replace testing or deployment controls.
+    d: Separate work can still conflict. Version control helps detect and combine changes, but people may need to
+      resolve conflicts.
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - developers work in every time zone
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

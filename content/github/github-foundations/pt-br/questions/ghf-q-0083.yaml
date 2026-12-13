@@ -1,0 +1,23 @@
+id: ghf-q-0083
+exam: github-foundations
+lang: pt-br
+scenario: Um proprietário da empresa define uma política de recursos do Copilot como desabilitada para todas as
+  organizações. Mais tarde, um proprietário da organização abre as configurações do Copilot e quer habilitar esse
+  recurso para um pequeno projeto piloto.
+question: O que o proprietário da organização deve esperar ao tentar fazer essa alteração?
+options:
+- id: a
+  text: A organização não pode substituir a política específica da empresa
+- id: b
+  text: O projeto piloto pode usar o recurso depois que cada membro aceitar um convite
+- id: c
+  text: A política da organização prevalece porque é mais específica
+- id: d
+  text: O recurso fica disponível se o repositório for público
+explanation:
+  correct: Uma política específica do Copilot da empresa restringe as organizações e não pode ser substituída por
+    uma escolha no nível da organização.
+  wrong:
+    b: Os convites não alteram a hierarquia das configurações de política do Copilot.
+    c: Uma especificidade maior no nível da organização não reverte uma política específica da empresa.
+    d: A visibilidade do repositório não substitui uma política da empresa para o recurso.

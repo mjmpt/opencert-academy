@@ -1,0 +1,20 @@
+id: awsdeng-q-0036
+exam: aws-data-engineer
+lang: ko
+scenario: Kinesis 프로듀서 팀이 Avro 레코드에 선택적 필드를 제안합니다. 컨슈머 팀은 애플리케이션을 업그레이드했으며 변경 전에 생성된 레코드를 계속 읽어야 합니다.
+question: 인접한 버전 간에 이 컨슈머 요구 사항을 충족하는 AWS Glue Schema Registry 호환성 모드는 무엇입니까?
+options:
+- id: a
+  text: NONE. 이전 버전에 대한 호환성 검사를 보장하기 때문입니다.
+- id: b
+  text: FORWARD. 이전 컨슈머는 모든 이전 레코드만 읽으면 되기 때문입니다.
+- id: c
+  text: DISABLED. 버전 관리를 건너뛰면서 등록을 허용하기 때문입니다.
+- id: d
+  text: BACKWARD. 최신 컨슈머는 이전 스키마 버전의 데이터를 읽어야 하기 때문입니다.
+explanation:
+  correct: BACKWARD 모드는 최신 스키마를 사용하는 컨슈머가 현재 및 이전 스키마 버전의 데이터를 읽을 수 있도록 합니다.
+  wrong:
+    a: NONE은 호환성 검사 없이 버전을 수락하며 호환성을 보장하지 않습니다.
+    b: FORWARD는 이전 컨슈머가 후속 스키마로 작성된 데이터를 읽을 수 있는지를 다룹니다.
+    c: DISABLED는 해당 스키마에 새 버전을 추가하지 못하게 합니다.

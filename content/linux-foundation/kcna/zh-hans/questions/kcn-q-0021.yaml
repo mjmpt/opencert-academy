@@ -1,0 +1,20 @@
+id: kcn-q-0021
+exam: kcna
+lang: zh-hans
+scenario: 日志 sidecar 和应用容器需要共享一个已挂载目录，并通过 localhost 通信。
+question: 这两个容器应放在哪个 Kubernetes 单元中？
+options:
+- id: a
+  text: 两个不相关的 Deployment，分别使用不同的 Pod
+- id: b
+  text: 两个独立节点
+- id: c
+  text: 一个 Pod，两个容器都挂载同一个卷
+- id: d
+  text: 一个镜像仓库的镜像标签
+explanation:
+  correct: 同一 Pod 中的容器可以挂载同一个卷，并共享 Pod 的生命周期。
+  wrong:
+    a: 不同 Pod 需要显式配置共享存储，而且拥有不同的网络上下文。
+    b: 不同节点不会自动共享文件系统或 localhost。
+    d: 镜像标签用于标识制品，不能提供共享存储。

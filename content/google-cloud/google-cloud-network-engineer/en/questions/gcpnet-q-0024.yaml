@@ -1,0 +1,43 @@
+id: gcpnet-q-0024
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A static route points to an internal passthrough Network Load Balancer used for appliance insertion. The
+  forwarding rule is healthy, but packets do not pass through the backend VM.
+question: What should the engineer check to restore packet forwarding?
+options:
+- id: a
+  text: Lower the route priority until the VM accepts forwarded packets.
+- id: b
+  text: Enable IP forwarding on the backend VM and check appliance firewall and return routing.
+- id: c
+  text: Replace the load balancer next hop with a Cloud Router BGP peer.
+- id: d
+  text: Enable Private Google Access on the backend subnet.
+answer:
+- b
+explanation:
+  correct: The documented backend VM requirement is IP forwarding; appliance policy and return path also need validation.
+  wrong:
+    a: A route priority cannot enable packet forwarding within the backend operating system or VM configuration.
+    c: BGP is not a substitute for the configured internal passthrough load balancer next hop.
+    d: Private Google Access is unrelated to forwarding packets through an inspection appliance.
+sources:
+- url: https://cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes
+  checked: '2026-12-13'
+  expect:
+  - IP forwarding enabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

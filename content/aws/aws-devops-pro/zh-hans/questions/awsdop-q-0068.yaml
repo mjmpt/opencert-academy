@@ -1,0 +1,20 @@
+id: awsdop-q-0068
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 事件审查必须确定在中断发生前不久更改安全组的是哪个角色。
+question: 哪种证据来源最适合直接查找 AWS API 活动？
+options:
+- id: a
+  text: AWS Config 合规性评估
+- id: b
+  text: 应用程序请求日志
+- id: c
+  text: CloudWatch 指标筛选器
+- id: d
+  text: CloudTrail 事件记录
+explanation:
+  correct: CloudTrail 会记录 AWS API 活动，并可确定调用身份和事件时间。Config 评估资源配置，指标筛选器汇总匹配的日志，而应用程序日志描述应用程序行为，不一定能识别 AWS API 调用方。
+  wrong:
+    a: AWS Config 会评估资源配置和合规性，但不会直接识别 API 调用方。
+    b: 应用程序请求日志描述应用程序行为，可能不会记录发起控制平面 API 调用的主体。
+    c: 指标筛选器会将匹配的日志事件转换为指标；它们不提供 API 操作者和事件记录。

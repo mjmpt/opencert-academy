@@ -1,0 +1,45 @@
+id: jsec-q-0097
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator creates a standard firewall policy and its rules in Security Director. The policy appears
+  in the policy list, but no domain or devices have been selected.
+question: What must happen before the policy can be deployed to the intended firewalls?
+options:
+- id: a
+  text: Assign the policy to the intended domain and devices, then use the update and publish workflow
+- id: b
+  text: Reboot the Security Director server so the saved policy becomes active everywhere
+- id: c
+  text: Create a unique device-specific policy for every firewall, even when rules are identical
+- id: d
+  text: Wait for an automatic update because saving a standard policy pushes it to all devices
+answer:
+- a
+explanation:
+  correct: Security Director's documented flow separates policy creation from domain assignment, device assignment,
+    and publishing an update to selected devices.
+  wrong:
+    b: A server reboot does not assign policy scope or publish device configuration.
+    c: A shared standard policy can serve common rules; unique device policies are for per-device configuration.
+    d: Saving the policy definition is not the explicit publish and update operation.
+sources:
+- url: https://www.juniper.net/documentation/us/en/quick-start/security-director/sd-quick-start/topics/topic-map/id-step-2-up-and-running.html
+  title: 'Step 2: Up and Running, Security Director Quick Start'
+  checked: '2026-12-13'
+  expect:
+  - Assign Devices to a Policy
+  - Publish and Update Policies on Devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

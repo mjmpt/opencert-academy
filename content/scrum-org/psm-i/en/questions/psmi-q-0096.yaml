@@ -1,0 +1,46 @@
+id: psmi-q-0096
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: At review, a support manager reports a sharp rise in complaints after a new workflow change.
+question: What is the most useful response?
+options:
+- id: a
+  text: Dismiss the report unless it came from a formal user survey.
+- id: b
+  text: Inspect the evidence and discuss whether it changes the next product adaptation.
+- id: c
+  text: Ask the manager to directly assign a corrective task to a Developer.
+- id: d
+  text: Wait for the next annual planning cycle to change the Product Backlog.
+answer:
+- b
+explanation:
+  correct: Review the complaint evidence and use it to assess whether the Product Backlog or next adaptation should
+    change.
+  wrong:
+    a: Complaints can be useful evidence even without a formal survey; dismissing them loses feedback about the
+      workflow.
+    c: The Product Owner orders Product Backlog work, while Developers decide how to perform it; a manager should
+      not assign them a task directly.
+    d: Product Backlog adaptation should respond to evidence as it emerges, not wait for an annual planning cycle.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - what has changed in their environment
+  - Based on this information, attendees collaborate on what to do next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

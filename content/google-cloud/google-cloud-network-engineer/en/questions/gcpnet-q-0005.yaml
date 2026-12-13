@@ -1,0 +1,46 @@
+id: gcpnet-q-0005
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data center range overlaps a proposed Google Cloud subnet. The two environments must exchange traffic
+  over a planned hybrid connection.
+question: What is the correct first response to the proposed allocation?
+options:
+- id: a
+  text: Approve it because the subnet is in a different project.
+- id: b
+  text: Add a higher-priority route for the cloud subnet.
+- id: c
+  text: Reject the overlap and select a range checked against all connected networks.
+- id: d
+  text: Hide the data center prefix with a route filter and keep the allocation.
+answer:
+- c
+explanation:
+  correct: Networks that need to communicate should use nonoverlapping address ranges; review the enterprise inventory
+    before allocation.
+  wrong:
+    a: Project separation does not make overlapping routed addresses unambiguous.
+    b: Route priority does not resolve duplicate destination address space.
+    d: Filtering a prefix does not make the colliding addresses uniquely reachable.
+sources:
+- url: https://cloud.google.com/vpc/docs/subnets
+  title: VPC subnet ranges
+  checked: '2026-12-13'
+  expect:
+  - overlapping
+  - subnet ranges
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

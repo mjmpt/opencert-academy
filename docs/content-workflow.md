@@ -1,6 +1,6 @@
 # Content workflow (for any writer, human or AI)
 
-Read `CLAUDE.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
+Read `AGENTS.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.md` first.
 
 ## Where things go
 - Exam facts: `data/exam-registry.yaml` (original 7 exams) or **one file per exam in `data/exams/<exam-id>.yaml`** with the same shape:
@@ -43,10 +43,11 @@ Read `CLAUDE.md` (hard rules), `docs/style-guide.md` and `docs/content-accuracy.
 
 ## Checks (run in WSL; Smart App Control blocks Windows binaries)
 ```
-cd app && go run ./cmd/oca check -links
-cd app && go run ./cmd/oca lint content/<vendor>/<exam>
+cd app
+go run ./cmd/oca check -exam <exam-id> -links
+go run ./cmd/oca lint content/<vendor>/<exam>
 ```
-The lint path is relative to the project root (`content/...`); `../content/...` silently checks 0 files.
+Lint paths are relative to the project root. A missing explicit path fails the command. Confirm the file count. During authoring, use `go run ./cmd/oca check -exam <exam-id> -links` from `app/` to load only the selected courses. Run `sh app/scan.sh` from the root before shipping.
 Pre-check sources before writing: put lines `url | phrase | phrase` in a scratch file, then in WSL copy `tools/content/srccheck.go` to `/root/srccheck/main.go`, `go mod init srccheck`, `go build -o sc .`, `./sc < file`.
 NIST CSRC glossary pages (`csrc.nist.gov/glossary/term/<term_with_underscores>`) and NIST SP landing pages are reliable, fetchable sources for security topics; some glossary slugs 404 (governance, compliance, redundancy, network_segmentation, data_classification, security_awareness).
 Other writers may be working at the same time: problems in folders that are not yours are not yours to fix.

@@ -1,0 +1,21 @@
+id: cks-q-0032
+exam: cks
+lang: ja
+scenario: レポート用 Pod が Kubernetes API を呼び出し、自身の namespace 内にある名前指定の ConfigMap 2つを読み取ります。レビューの結果、その Pod のサービスアカウントが、すべてのリソースに対するワイルドカード動詞を許可する
+  ClusterRole にバインドされていることが分かりました。
+question: このワークロードに対する最適な認可の変更はどれですか？
+options:
+- id: a
+  text: ClusterRole を維持し、API サーバーが動詞を制限するよう namespace ラベルを追加する。
+- id: b
+  text: ClusterRoleBinding を RoleBinding に置き換えるが、ワイルドカードの動詞とリソースはそのままにする。
+- id: c
+  text: 必要な2つの ConfigMap に対する get のみを許可する namespace スコープの Role を、専用のサービスアカウントにバインドする。
+- id: d
+  text: 現在のバインディングを維持し、Pod のコンテナユーザー ID によって API リクエストを制限する。
+explanation:
+  correct: 専用のサービスアカウントと、必要なリソースおよび動詞に範囲を限定した namespace スコープの Role を使うと、API 権限がワークロードの目的に沿ったものになります。
+  wrong:
+    a: namespace ラベルでは、RBAC ルールの動詞やリソースは制限されません。
+    b: RoleBinding によって ClusterRole が付与される範囲は限定されますが、ワイルドカード権限は必要な2つの読み取り操作よりも広いままです。
+    d: コンテナの Linux ユーザー ID は Kubernetes API の認可の代わりにはなりません。API は認証された ID と、その ID に付与された RBAC 権限を評価します。

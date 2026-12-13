@@ -1,0 +1,43 @@
+id: dbde-q-0040
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A nightly join uses Spark defaults. The engineer wants evidence that adaptive query execution coalesced
+  shuffle partitions after reading the actual input.
+question: Which final-plan signal should the engineer look for?
+options:
+- id: a
+  text: A cached table in the catalog
+- id: b
+  text: A larger initial logical plan
+- id: c
+  text: A change in the source table schema
+- id: d
+  text: A CustomShuffleReader marked Coalesced
+answer:
+- d
+explanation:
+  correct: Databricks identifies a CustomShuffleReader with the Coalesced property as a partition coalescing signal.
+  wrong:
+    a: Catalog caching is not the documented physical-plan indicator.
+    b: The initial logical plan does not establish that AQE coalesced partitions at runtime.
+    c: Schema changes are unrelated to this AQE optimization.
+sources:
+- url: https://docs.databricks.com/gcp/en/optimizations/aqe
+  title: Adaptive query execution
+  checked: '2026-12-13'
+  expect:
+  - CustomShuffleReader node with the Coalesced property
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

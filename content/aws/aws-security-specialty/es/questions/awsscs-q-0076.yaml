@@ -1,0 +1,22 @@
+id: awsscs-q-0076
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa necesita implementar el mismo conjunto de reglas y parámetros de AWS Config en varias cuentas
+  y regiones como referencia.
+question: ¿Qué capacidad de AWS Config permite agrupar mejor reglas relacionadas para implementarlas de forma coherente?
+options:
+- id: a
+  text: Un grupo de recursos que asigna un estado de conformidad a todos los recursos etiquetados.
+- id: b
+  text: Un agregador de configuración que crea reglas en cada cuenta de origen.
+- id: c
+  text: Un registro de organización que registra las llamadas a la API de cada recurso.
+- id: d
+  text: Un paquete de conformidad que contiene las reglas y los parámetros seleccionados.
+explanation:
+  correct: Un paquete de conformidad agrupa reglas de Config y puede implementarse como un conjunto coherente en
+    el ámbito previsto.
+  wrong:
+    a: Un grupo de recursos organiza recursos, pero no define ni evalúa reglas de Config.
+    b: Un agregador recopila datos de Config de forma centralizada; no crea reglas en las cuentas de origen.
+    c: Un registro permite registrar la actividad de la API y no agrupa evaluaciones de Config.

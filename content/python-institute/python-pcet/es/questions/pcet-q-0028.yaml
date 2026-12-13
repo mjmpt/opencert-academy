@@ -1,0 +1,23 @@
+id: pcet-q-0028
+exam: python-pcet
+lang: es
+scenario: Una clínica está probando un formateador de recordatorios que llama a un servicio externo de mensajería.
+  La prueba debe confirmar que el formateador solicita el envío a la dirección sintética seleccionada sin enviar
+  un mensaje real.
+question: ¿Qué doble de prueba es más adecuado para registrar y comprobar la llamada solicitada?
+options:
+- id: a
+  text: Una cuenta real de mensajería conectada a la pasarela de producción de la clínica.
+- id: b
+  text: Un mock configurado para registrar la llamada al remitente y sus argumentos.
+- id: c
+  text: Un stub que devuelve una respuesta fija, pero no registra ninguna interacción.
+- id: d
+  text: Un comprobador de tipos estático que examina las anotaciones del remitente.
+explanation:
+  correct: Un mock puede registrar cómo se usó la dependencia para que la prueba pueda verificar sus argumentos
+    sin contactar con la pasarela.
+  wrong:
+    a: Una cuenta de producción puede enviar un mensaje real por accidente y añade una dependencia externa.
+    c: Un stub básico controla una respuesta, pero por sí solo no verifica la llamada solicitada.
+    d: La comprobación estática de tipos no ejecuta ni registra interacciones durante la ejecución.

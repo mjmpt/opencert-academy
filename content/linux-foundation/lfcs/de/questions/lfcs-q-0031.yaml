@@ -1,0 +1,25 @@
+id: lfcs-q-0031
+exam: lfcs
+lang: de
+scenario: Ein Debian-Anwendungshost verliert während eines Wartungsereignisses kurzzeitig seine Standardroute. Der Administrator
+  möchte den Routenwechsel im Kernel mit einem Zeitstempel erfassen, bevor er verschwindet.
+question: Welcher Befehl eignet sich dazu, Routenereignisse mit kompakten Zeitstempeln zu überwachen?
+options:
+- id: a
+  text: ip -ts monitor route
+- id: b
+  text: ip route flush cache
+- id: c
+  text: ip neigh show nud reachable
+- id: d
+  text: ip address replace default via 192.0.2.1
+explanation:
+  correct: '`ip monitor route` überwacht Routenänderungen, und `-ts` fügt den Ereignissen einen kompakten Zeitstempel hinzu.
+    So werden Änderungen bei ihrem Auftreten erfasst, ohne die Routingtabelle zu verändern.'
+  wrong:
+    b: Dies ist kein Abonnement für Routenereignisse. Der Befehl ändert den Zustand des Kernel-Routingcaches, statt einen
+      Wechsel aufzuzeichnen.
+    c: Dies zeigt Nachbareinträge in einem bestimmten Zustand an. Es überwacht keine Routenaktualisierungen und fügt keine
+      Ereigniszeitstempel hinzu.
+    d: '`ip address` verwaltet Schnittstellenadressen. Die vorgeschlagene Syntax für die Standardroute gehört ebenfalls zur
+      Routenverwaltung und würde den Zustand verändern, statt ihn zu beobachten.'

@@ -1,0 +1,42 @@
+id: ghf-q-0014
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reviewer has requested one additional test change on an open pull request.
+question: Which action keeps the revision within the existing review conversation?
+options:
+- id: a
+  text: Commit the adjustment on the same branch and push it
+- id: b
+  text: Open an unrelated second pull request
+- id: c
+  text: Edit the default branch directly
+- id: d
+  text: Close the pull request and delete its branch
+answer:
+- a
+explanation:
+  correct: Pushing additional commits to the pull request branch updates the existing proposal.
+  wrong:
+    b: A second pull request fragments discussion about one change.
+    c: Direct edits to the default branch skip the review workflow.
+    d: The branch is still active and needed for the requested revision.
+sources:
+- url: https://docs.github.com/en/get-started/using-github/github-flow
+  title: GitHub flow
+  checked: '2026-12-13'
+  expect:
+  - Commit and push your changes to your branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

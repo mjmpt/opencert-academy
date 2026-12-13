@@ -1,0 +1,46 @@
+id: lfcs-q-0069
+exam: lfcs
+objective_ids:
+- lfcs-storage-7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A virtual block device reports 100 percent utilization while serving parallel requests. Its throughput
+  is stable, application latency is normal, and the storage platform exposes separate queue and latency metrics.
+question: What is the soundest interpretation before recommending a volume change?
+options:
+- id: a
+  text: Increase the volume immediately because utilization alone proves saturation.
+- id: b
+  text: Conclude that the device has reached its maximum possible throughput.
+- id: c
+  text: Treat utilization as one signal and compare queue, wait time, throughput, workload, and platform metrics.
+- id: d
+  text: Ignore the device report because parallel storage cannot be monitored with Linux counters.
+answer:
+- c
+explanation:
+  correct: Utilization must be interpreted with other measures and the device's concurrency model; the given normal
+    latency and stable throughput do not establish harmful saturation.
+  wrong:
+    a: A single percentage is insufficient evidence for a capacity change, which should follow workload and platform
+      review.
+    b: The kernel documentation cautions that utilization is not a universal maximum-throughput measure, particularly
+      for devices with parallel I/O.
+    d: Linux counters still provide useful trends; they need context rather than dismissal.
+sources:
+- url: https://docs.kernel.org/admin-guide/iostats.html
+  title: I/O statistics fields (Linux kernel)
+  checked: '2026-12-13'
+  expect:
+  - iostat
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

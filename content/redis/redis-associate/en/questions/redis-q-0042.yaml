@@ -1,0 +1,45 @@
+id: redis-q-0042
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A migration should give a 20-minute TTL only to existing keys that currently have no expiry. It must leave
+  an existing timeout unchanged.
+question: Which operation expresses that condition?
+options:
+- id: a
+  text: Use EXPIRE with NX so the timeout is set only when none exists.
+- id: b
+  text: Use SET with KEEPTTL to create a timeout for every key.
+- id: c
+  text: Use EXPIRE with XX because it means the key must have no timeout.
+- id: d
+  text: Use PERSIST, then rely on the migration timer.
+answer:
+- a
+explanation:
+  correct: EXPIRE NX sets an expiry only when the key currently has none. XX requires an existing expiry; PERSIST
+    removes expiry, and KEEPTTL preserves rather than creates a deadline.
+  wrong:
+    b: KEEPTTL retains an existing timeout and does not create the missing one.
+    c: XX requires that an expiry already exists, which is the opposite condition.
+    d: PERSIST removes an expiry and cannot assign the requested 20-minute deadline.
+sources:
+- url: https://redis.io/docs/latest/commands/expire/
+  title: EXPIRE command reference (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Sets the expiration time of a key in seconds.
+  - NX only sets the expiry when there is none
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

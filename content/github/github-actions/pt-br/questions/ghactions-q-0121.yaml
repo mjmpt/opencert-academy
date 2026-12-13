@@ -1,0 +1,28 @@
+id: ghactions-q-0121
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de pull request baixa as mesmas dependências do npm em cada runner hospedado limpo. Um arquivo
+  de bloqueio de pacotes é commitado, e a compilação deve continuar confiável se os dados de cache armazenados estiverem
+  ausentes.
+question: Qual abordagem reduz downloads repetidos e preserva um caminho correto para falhas de cache?
+options:
+- id: a
+  text: Armazene em cache o token de implantação do repositório junto com os dados dos pacotes npm para reutilizá-lo.
+- id: b
+  text: Carregue node_modules como o artefato oficial de lançamento e ignore npm ci quando houver acerto de cache.
+- id: c
+  text: Armazene em cache os dados dos pacotes npm usando uma chave derivada do arquivo de bloqueio e sempre execute
+    npm ci.
+- id: d
+  text: Use uma chave de cache fixa para todas as branches e versões de dependências e, em seguida, confie nos arquivos
+    restaurados.
+explanation:
+  correct: Uma chave baseada no arquivo de bloqueio muda quando as entradas das dependências mudam, enquanto npm
+    ci continua resolvendo e validando as dependências após uma falha de cache.
+  wrong:
+    a: Leitores do cache podem obter seu conteúdo. Um token de implantação não deve ser armazenado junto com os
+      dados de dependências.
+    b: Um cache de dependências acelera a configuração, mas um artefato preserva a saída produzida pela execução.
+      Ignorar a instalação torna o conteúdo do cache uma entrada obrigatória e potencialmente desatualizada.
+    d: Uma chave fixa pode restaurar dados de um grafo de dependências diferente. O conteúdo restaurado do cache
+      não deve substituir a validação do gerenciador de pacotes.

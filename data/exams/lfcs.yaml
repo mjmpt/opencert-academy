@@ -1,0 +1,82 @@
+# Linux Foundation Certified System Administrator (LFCS). Verified from current
+# Linux Foundation public certification page and candidate instructions on 2026-12-13.
+exams:
+  - id: lfcs
+    vendor: Linux Foundation
+    name: "Linux Foundation Certified System Administrator"
+    code: LFCS
+    version: "No version identifier published on the current official pages checked"
+    target_for_content: true
+    version_notes: "Use the current Domains & Competencies outline on the certification page. It describes a distribution-independent performance exam."
+    exam_languages: [en, de, ja, zh-hans]
+    language_notes: "The official language matrix explicitly lists LFCS in English, German, Japanese, and Simplified Chinese. Polish is not listed. The page says German can be selected in the exam, Japanese is a Japanese-only exam registration, and Simplified Chinese requires registration for the Chinese-only version. No other exam languages are confirmed by the matrix."
+    question_count: "17-20 performance-based tasks"
+    question_types: [performance-based command-line tasks]
+    duration_minutes: 120
+    passing_score: "67%"
+    aliases: [LFCS, "Linux Foundation Certified System Administrator"]
+    practice: { questions: 20, minutes: 120, scale_min: 0, scale_max: 100, pass: 67, percent: true, estimated: [questions, minutes, pass], note: "20 practice tasks and 120 minutes are OCA practice estimates. The vendor confirms 17-20 exam tasks and a 2-hour duration. The 67% practice threshold mirrors the published vendor pass threshold; the practice item count and scoring implementation are estimates." }
+    price_usd: "$445 (exam only; regional checkout pricing may vary)"
+    retirement: "not stated on the official pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Online, remotely proctored, performance-based Linux command-line exam. Certification validity is two years. No prerequisites. Current published domains are Operations Deployment, Networking, Storage, Essential Commands, and Users and Groups."
+    sources:
+      - https://training.linuxfoundation.org/certification/linux-foundation-certified-sysadmin-lfcs/
+      - https://docs.linuxfoundation.org/tc-docs/certification/instructions-lfcs-and-lfce
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+    domains:
+      - id: lfcs-operations-deployment
+        name: "Operations Deployment"
+        weight: "25%"
+        objectives:
+          - { id: lfcs-operations-deployment-1, name: "Set persistent and temporary kernel parameters" }
+          - { id: lfcs-operations-deployment-2, name: "Diagnose and manage processes and services" }
+          - { id: lfcs-operations-deployment-3, name: "Schedule command execution" }
+          - { id: lfcs-operations-deployment-4, name: "Maintain software packages and repositories" }
+          - { id: lfcs-operations-deployment-5, name: "Recover from hardware, operating system, and filesystem failures" }
+          - { id: lfcs-operations-deployment-6, name: "Manage libvirt virtual machines" }
+          - { id: lfcs-operations-deployment-7, name: "Configure container engines and manage containers" }
+          - { id: lfcs-operations-deployment-8, name: "Create and enforce SELinux mandatory access controls" }
+      - id: lfcs-networking
+        name: "Networking"
+        weight: "25%"
+        objectives:
+          - { id: lfcs-networking-1, name: "Configure IPv4, IPv6, and hostname resolution" }
+          - { id: lfcs-networking-2, name: "Set and synchronize time with time servers" }
+          - { id: lfcs-networking-3, name: "Monitor and troubleshoot networks" }
+          - { id: lfcs-networking-4, name: "Configure OpenSSH clients and servers" }
+          - { id: lfcs-networking-5, name: "Configure packet filtering, port redirection, and NAT" }
+          - { id: lfcs-networking-6, name: "Configure static routes" }
+          - { id: lfcs-networking-7, name: "Configure network bridges and bonding" }
+          - { id: lfcs-networking-8, name: "Implement reverse proxies and load balancers" }
+      - id: lfcs-storage
+        name: "Storage"
+        weight: "20%"
+        objectives:
+          - { id: lfcs-storage-1, name: "Configure and manage LVM storage" }
+          - { id: lfcs-storage-2, name: "Manage and configure the virtual filesystem" }
+          - { id: lfcs-storage-3, name: "Create, manage, and troubleshoot filesystems" }
+          - { id: lfcs-storage-4, name: "Use remote filesystems and network block devices" }
+          - { id: lfcs-storage-5, name: "Configure and manage swap space" }
+          - { id: lfcs-storage-6, name: "Configure filesystem automounters" }
+          - { id: lfcs-storage-7, name: "Monitor storage performance" }
+      - id: lfcs-essential-commands
+        name: "Essential Commands"
+        weight: "20%"
+        objectives:
+          - { id: lfcs-essential-commands-1, name: "Perform basic Git operations" }
+          - { id: lfcs-essential-commands-2, name: "Create, configure, and troubleshoot services" }
+          - { id: lfcs-essential-commands-3, name: "Monitor and troubleshoot system performance and services" }
+          - { id: lfcs-essential-commands-4, name: "Determine application and service constraints" }
+          - { id: lfcs-essential-commands-5, name: "Troubleshoot disk-space issues" }
+          - { id: lfcs-essential-commands-6, name: "Work with SSL certificates" }
+      - id: lfcs-users-and-groups
+        name: "Users and Groups"
+        weight: "10%"
+        objectives:
+          - { id: lfcs-users-and-groups-1, name: "Create and manage local user and group accounts" }
+          - { id: lfcs-users-and-groups-2, name: "Manage user and system environment profiles" }
+          - { id: lfcs-users-and-groups-3, name: "Configure user resource limits" }
+          - { id: lfcs-users-and-groups-4, name: "Configure and manage access control lists" }
+          - { id: lfcs-users-and-groups-5, name: "Configure LDAP user and group accounts" }

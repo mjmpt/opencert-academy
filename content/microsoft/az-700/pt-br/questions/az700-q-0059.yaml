@@ -1,0 +1,24 @@
+id: az700-q-0059
+exam: az-700
+lang: pt-br
+scenario: Um aplicativo público usa o Front Door globalmente e um Application Gateway regional como origem.
+  A origem também tem um listener público direto.
+question: Qual alteração reduz melhor o risco de contornar o WAF?
+options:
+- id: a
+  text: Usar somente o WAF do Front Door e deixar a origem pública
+- id: b
+  text: Aplicar a política de WAF necessária ao gateway e restringir o acesso direto indesejado à origem
+- id: c
+  text: Manter permanentemente as duas políticas de WAF no modo Detection
+- id: d
+  text: Adicionar uma regra NAT à política de WAF
+explanation:
+  correct: Proteja o ponto de aplicação do gateway quando necessário e impeça que os clientes contornem
+    o caminho pretendido acessando a origem diretamente.
+  wrong:
+    a: A origem exposta permite um caminho que pode não passar pelo ponto de aplicação do WAF pretendido.
+    c: Uma política do gateway protege o próprio caminho de tráfego. Restringir rotas de desvio faz parte
+      da arquitetura.
+    d: O modo Detection não bloqueia o tráfego correspondente e não é uma medida duradoura para mitigar
+      desvios.

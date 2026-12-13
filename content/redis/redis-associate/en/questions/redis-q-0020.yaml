@@ -1,0 +1,46 @@
+id: redis-q-0020
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An access service stores user IDs for each project and must avoid duplicate IDs while frequently checking
+  membership.
+question: Which collection and command best fit the membership check?
+options:
+- id: a
+  text: A List with LRANGE to retrieve every user before comparing
+- id: b
+  text: A Sorted Set with ZRANGE to retrieve every user before comparing
+- id: c
+  text: A Hash with HGETALL to retrieve every field before comparing
+- id: d
+  text: A Set with SISMEMBER for the requested user ID
+answer:
+- d
+explanation:
+  correct: Sets contain unique members, and SISMEMBER checks whether one value is present without retrieving the
+    full collection.
+  wrong:
+    a: A List allows duplicates, and retrieving the entire range is unnecessary for a membership query.
+    b: A Sorted Set adds scores and ordered access that this requirement does not need, while ZRANGE retrieves ranges
+      rather than testing one member directly.
+    c: A Hash stores field-value pairs, but fetching all fields for one membership check is not the appropriate
+      collection operation.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/sets/
+  title: Redis Sets
+  checked: '2026-12-13'
+  expect:
+  - A Redis Set is an unordered collection of unique strings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghactions-q-0046
+exam: github-actions
+objective_ids:
+- gha-consume-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workflow run failed in the `integration` job. The summary shows a failed step, and an engineer needs
+  the command output that explains why.
+question: Where should the engineer go first?
+options:
+- id: a
+  text: Open the run's `integration` job and inspect its failed step logs.
+- id: b
+  text: Open the repository Settings page and inspect Actions billing.
+- id: c
+  text: Open the workflow source file and assume the last step caused the failure.
+- id: d
+  text: Download an artifact from a different successful run.
+answer:
+- a
+explanation:
+  correct: Job details expose the step statuses and output, and GitHub expands failed steps so the diagnostic message
+    is visible.
+  wrong:
+    b: Billing data does not show the command output from a particular failed job.
+    c: Workflow source describes configured steps but cannot reveal the runtime error produced by this attempt.
+    d: A successful run's artifact may help compare outputs, but it does not explain the failing command in this
+      run.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs
+  title: Using workflow run logs
+  checked: '2026-12-13'
+  expect:
+  - Any failed steps are automatically expanded to display the results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

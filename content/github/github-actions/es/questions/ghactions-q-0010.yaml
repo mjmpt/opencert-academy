@@ -1,0 +1,21 @@
+id: ghactions-q-0010
+exam: github-actions
+lang: es
+scenario: Un paso de Bash calcula `RELEASE_CHANNEL=stable`. El siguiente paso del mismo trabajo debe leerlo.
+question: ¿Qué acción debe realizar el primer paso?
+options:
+- id: a
+  text: Asignar el valor solo a una variable del shell en el primer paso.
+- id: b
+  text: Añadir `RELEASE_CHANNEL=stable` al archivo indicado por `GITHUB_ENV`.
+- id: c
+  text: Escribirlo en `GITHUB_OUTPUT` sin asignar un ID al paso y luego usar `$RELEASE_CHANNEL` en cualquier trabajo.
+- id: d
+  text: Añadirlo manualmente al perfil de la máquina ejecutora.
+explanation:
+  correct: Escribir la entrada en `GITHUB_ENV` hace que esté disponible para los pasos posteriores de ese trabajo.
+  wrong:
+    a: Una variable del shell en un paso es local a ese proceso. El siguiente paso inicia un shell nuevo.
+    c: GITHUB_OUTPUT define una salida del paso. No establece una variable del shell para otros trabajos.
+    d: Cambiar manualmente un perfil del ejecutor es innecesario y no es un método de comunicación limitado al flujo
+      de trabajo.

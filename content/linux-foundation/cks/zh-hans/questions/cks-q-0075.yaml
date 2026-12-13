@@ -1,0 +1,20 @@
+id: cks-q-0075
+exam: cks
+lang: zh-hans
+scenario: 某个候选发布版本现在使用只读根文件系统。API 容器可以启动，但日志 sidecar 仍会将自己的本地缓冲区写入镜像层。团队希望限制整个 Pod 的运行时写入。
+question: 批准此次发布前，管理员应检查什么？
+options:
+- id: a
+  text: 仅检查 Pod 级别的 runAsNonRoot 字段，因为它涵盖所有文件系统路径。
+- id: b
+  text: 每个容器的安全上下文以及 Pod 规范中的所有可写挂载。
+- id: c
+  text: 节点镜像版本，因为它决定应用挂载是否可写。
+- id: d
+  text: Service 选择器，因为它会对匹配的 Pod 应用文件系统限制。
+explanation:
+  correct: 必须检查每个容器的安全上下文和挂载，包括 sidecar。一个 Pod 可以包含多个运行时设置不同的容器。
+  wrong:
+    a: 非 root 身份不会使文件系统变为只读，也不能取代对容器级设置的检查。
+    c: 节点镜像版本不会配置应用容器的安全上下文或挂载。
+    d: Service 选择器负责将流量路由到 Pod，不会强制实施文件系统控制。

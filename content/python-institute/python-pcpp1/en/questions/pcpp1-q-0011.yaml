@@ -1,0 +1,46 @@
+id: pcpp1-q-0011
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team adds an audit wrapper and a timing wrapper to a maintenance function. The source places @audit
+  above @timed, with both directly above the function definition. The audit wrapper must receive the object produced
+  by the timing decorator.
+question: Which nested application expresses the resulting decorator order?
+options:
+- id: a
+  text: audit(timed(reconcile))
+- id: b
+  text: audit(reconcile(timed))
+- id: c
+  text: reconcile(audit(timed))
+- id: d
+  text: timed(audit(reconcile))
+answer:
+- a
+explanation:
+  correct: Decorators are applied in nested fashion. The decorator nearest the function is applied first, so timed
+    receives reconcile and audit then receives the timing wrapper.
+  wrong:
+    b: A decorator is called with the defined function object, not passed as an argument to that function.
+    c: The function name is rebound to the decorator result; it is not called with decorator objects as arguments.
+    d: This reverses the outer and inner wrappers, causing audit to run before timed is applied.
+sources:
+- url: https://docs.python.org/3/reference/compound_stmts.html
+  title: Compound statements, function definitions (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - Multiple decorators are applied in nested fashion
+  - Multiple decorators are applied in nested fashion
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

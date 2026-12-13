@@ -1,0 +1,47 @@
+id: tf-q-0045
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A new engineer is distinguishing managed objects from data lookups and formatting tools.
+question: Which statement describes a Terraform resource block?
+options:
+- id: a
+  text: It only queries remote information without lifecycle management.
+- id: b
+  text: It renders a saved plan as readable text.
+- id: c
+  text: It enforces canonical whitespace in HCL.
+- id: d
+  text: It declares an object whose lifecycle Terraform manages through a provider.
+answer:
+- d
+explanation:
+  correct: Resources represent provider-managed objects in configuration and state.
+  wrong:
+    a: That describes a data source.
+    b: terraform show renders plans.
+    c: terraform fmt formats HCL.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources
+  checked: '2026-12-12'
+  expect:
+  - fetch data from a range of data sources, including APIs, external Terraform workspaces, and function outputs
+- url: https://developer.hashicorp.com/terraform/language/resources
+  title: Learn about the workflow for creating and managing resources declared with the `resource` block in Terraform
+  checked: '2026-12-12'
+  expect:
+  - workflow for creating and managing resources in Terraform configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

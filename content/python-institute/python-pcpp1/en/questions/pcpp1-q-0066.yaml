@@ -1,0 +1,46 @@
+id: pcpp1-q-0066
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A client sends a `POST` to create a change record. The connection times out before a response arrives,
+  and the API may already have stored the record.
+
+  '
+question: What is the safest next step before submitting the creation request again?
+options:
+- id: a
+  text: Retry immediately with a new request identifier.
+- id: b
+  text: Assume the server rejected the request because the client timed out.
+- id: c
+  text: Change the method to `GET` and send the same JSON body.
+- id: d
+  text: Use the API's idempotency mechanism or reconcile whether the record was created.
+answer:
+- d
+explanation:
+  correct: A client timeout does not prove that the server did not complete the operation. Idempotency support or
+    a reconciliation read can prevent duplicate creation.
+  wrong:
+    a: A new identifier can make the retry a separate operation and increase the chance of duplicates.
+    b: The request may have reached and been processed by the server before the response was lost.
+    c: '`GET` is not a substitute for creating a resource, and the API may ignore or reject a GET body.'
+sources:
+- url: https://docs.python.org/3/library/urllib.request.html
+  title: urllib.request, Extensible library for opening URLs
+  checked: '2026-12-13'
+  expect:
+  - The optional timeout parameter specifies a timeout in seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghadmin-q-0101
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository accepts pull requests from forks and uses a reusable workflow for deployment. Maintainers
+  want to retrieve a vault secret only for approved releases.
+question: Which change best preserves the secret boundary?
+options:
+- id: a
+  text: Pass all organization secrets to the reusable workflow for every pull request.
+- id: b
+  text: Require a protected deployment environment and pass only the needed secret to a trusted reusable workflow.
+- id: c
+  text: Use a fork-triggered deployment and depend on automatic secret masking.
+- id: d
+  text: Store the secret in a workflow output so later jobs can read it.
+answer:
+- b
+explanation:
+  correct: Protected environments and deliberate secret passing limit which approved workflow can use the credential.
+  wrong:
+    a: Passing all organization secrets would give every called workflow invocation more credentials than needed,
+      including pull request contexts that should not deploy.
+    c: Fork-triggered workflows do not receive ordinary repository secrets, and masking does not turn an untrusted
+      workflow into a safe deployment boundary.
+    d: Workflow outputs are not a secure channel for secret material and can expose values to later jobs or logs.
+sources:
+- url: https://docs.github.com/en/actions/security-guides/using-secrets-in-github-actions
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - Secrets are not passed to the runner when a workflow is triggered from a forked repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

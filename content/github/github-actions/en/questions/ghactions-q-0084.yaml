@@ -1,0 +1,43 @@
+id: ghactions-q-0084
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security engineer adds the complete hosted Actions IP range list to a vendor allow list. The vendor
+  asks whether this identifies jobs from this organization alone.
+question: What is the best response?
+options:
+- id: a
+  text: No, ranges are shared and change, so use dedicated static egress or controlled self-hosted NAT
+- id: b
+  text: Yes, the range is cryptographically tied to the repository
+- id: c
+  text: No, but IP filtering can replace environment permissions
+- id: d
+  text: Yes, each repository receives a separate range
+answer:
+- a
+explanation:
+  correct: Correct. Shared hosted ranges do not provide narrow workload identity.
+  wrong:
+    b: An IP address does not attest to repository identity.
+    c: Network filters do not replace group, environment, or token authorization.
+    d: The published list is not partitioned by repository.
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/github-hosted-runners
+  title: GitHub-hosted runners reference
+  checked: '2026-12-13'
+  expect:
+  - we do not recommend adding these ranges to it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: ghactions-q-0060
+exam: github-actions
+lang: es
+scenario: Una acción de validación de datos requiere una biblioteca específica de Linux y debe comportarse de forma
+  coherente en varios repositorios. Los consumidores aceptan una ruta de ejecución exclusiva para Linux y los responsables
+  de mantenimiento pueden tolerar el tiempo de inicio del contenedor.
+question: ¿Qué tipo de acción es el más adecuado para empaquetar el entorno requerido?
+options:
+- id: a
+  text: Una acción compuesta que proporcione automáticamente una imagen de contenedor
+- id: b
+  text: Una acción JavaScript que presuponga que la biblioteca existe en cada ejecutor
+- id: c
+  text: Una acción de contenedor Docker que incluya la biblioteca y el verificador
+- id: d
+  text: Una plantilla de flujo de trabajo que declare la biblioteca como salida de una acción
+explanation:
+  correct: Una acción de contenedor Docker puede empaquetar las dependencias del sistema operativo y el código en
+    un entorno controlado para su ejecución en Linux.
+  wrong:
+    a: Las acciones compuestas agrupan pasos del flujo de trabajo, pero no proporcionan automáticamente un entorno
+      en contenedor.
+    b: La ejecución directa de JavaScript no proporciona la biblioteca nativa requerida en cada imagen de ejecutor.
+    d: Una plantilla de flujo de trabajo proporciona contenido inicial para un flujo de trabajo; una declaración
+      de salida no empaqueta ni instala una biblioteca.

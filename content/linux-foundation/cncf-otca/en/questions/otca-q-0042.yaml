@@ -1,0 +1,44 @@
+id: otca-q-0042
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A host agent receives traces and sends them to two configured pipelines that use the same receiver. An
+  operator notices that the backend receives two copies.
+question: Which configuration behavior most directly explains the duplicate delivery?
+options:
+- id: a
+  text: A receiver can be referenced by multiple pipelines, each routing data onward
+- id: b
+  text: A Collector always retries every successfully exported span once
+- id: c
+  text: A processor duplicates data whenever it follows an OTLP receiver
+- id: d
+  text: A gateway pattern automatically mirrors every agent pipeline
+answer:
+- a
+explanation:
+  correct: The same receiver can be included in more than one pipeline, so each configured path can export its own
+    copy.
+  wrong:
+    b: The documented pipeline behavior does not imply a duplicate retry for successful exports.
+    c: Duplication is explained by the two pipeline routes, not by the mere presence of a processor.
+    d: The scenario describes agent pipelines and does not require a gateway.
+sources:
+- url: https://opentelemetry.io/docs/collector/architecture/
+  title: OpenTelemetry Collector architecture
+  checked: '2026-12-13'
+  expect:
+  - The same receiver can be included in multiple pipelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

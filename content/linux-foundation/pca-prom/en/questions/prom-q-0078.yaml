@@ -1,0 +1,47 @@
+id: prom-q-0078
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-alerting-basics
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team writes an alert annotation for high request latency. The rule has labels for service, region,
+  and instance, plus an evaluated numeric value.
+question: Which annotation content is best suited to help the on-call engineer begin diagnosis?
+options:
+- id: a
+  text: A new `customer_id` label for every affected request.
+- id: b
+  text: A summary with service and region, the observed value, and a runbook link.
+- id: c
+  text: A claim that the database is failing, even though no database metric is checked.
+- id: d
+  text: A replacement for the PromQL expression so routing can use prose.
+answer:
+- b
+explanation:
+  correct: An annotation can carry descriptive context, including templated label values and the evaluated value,
+    plus a runbook reference for responders.
+  wrong:
+    a: A volatile customer identifier is unsuitable as an alert label and does not provide a concise operational
+      summary.
+    c: The rule measures latency, so it cannot establish an unmeasured database cause.
+    d: Annotations describe an alert and do not replace the expression that detects the condition.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/
+  title: Alerting rules (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - annotation values can be templated
+  - Label and annotation values can be templated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

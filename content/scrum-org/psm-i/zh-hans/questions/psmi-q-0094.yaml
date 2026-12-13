@@ -1,0 +1,20 @@
+id: psmi-q-0094
+exam: psm-i
+lang: zh-hans
+scenario: 某产品团队希望其 Sprint 评审以一份供利益相关者检查的变更清单作为结尾。
+question: 哪项描述最符合该活动？
+options:
+- id: a
+  text: 一次演示，利益相关者在增量生效前接受或拒绝它。
+- id: b
+  text: 一次工作会议，Scrum 团队与利益相关者检查 Sprint 的成果，并协作决定下一步该做什么。
+- id: c
+  text: 一次开发人员承诺发布日期的规划会议。
+- id: d
+  text: 一次由 Scrum Master 分配待办事项顺序的会议。
+explanation:
+  correct: Scrum 团队与利益相关者检查 Sprint 的成果，并协作讨论变更以及下一步该做什么。
+  wrong:
+    a: Sprint 评审不是正式的验收关卡；增量可供使用，而该活动旨在进行检查和调整。
+    c: 该活动不是 Sprint 计划会议，开发人员也不会在会上承诺发布日期。
+    d: Scrum Master 不负责排列产品待办事项列表。

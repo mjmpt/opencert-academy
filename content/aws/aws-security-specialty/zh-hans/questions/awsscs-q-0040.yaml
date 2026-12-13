@@ -1,0 +1,20 @@
+id: awsscs-q-0040
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某企业需要通过专用网络链路，将数据中心连接到 AWS，以承载一组私有应用程序路由。安全设计必须确保专用传输不会被误认为是流量授权。
+question: 哪项设计说明正确满足了传输和安全要求？
+options:
+- id: a
+  text: Direct Connect 会自动根据应用程序身份过滤流量
+- id: b
+  text: Transit Gateway 会加密每一条已连接 VPC 的流量
+- id: c
+  text: 使用 Direct Connect 提供专用传输，并单独实施过滤和所需的加密
+- id: d
+  text: MACsec 可替代所有已连接工作负载的安全组
+explanation:
+  correct: Direct Connect 提供专用连接选项，而工作负载过滤和加密要求必须作为独立控制措施进行设计和验证。
+  wrong:
+    a: 专用传输不会决定哪些应用程序身份可以相互通信，因此设计仍需路由和工作负载授权控制。
+    b: Transit Gateway 是路由中心，不会自动加密附件之间的所有流量。
+    d: MACsec 在有限的层级上保护受支持的以太网链路，不能替代工作负载级权限或安全组。

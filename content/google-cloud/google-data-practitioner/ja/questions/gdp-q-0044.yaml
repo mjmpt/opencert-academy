@@ -1,0 +1,20 @@
+id: gdp-q-0044
+exam: google-data-practitioner
+lang: ja
+scenario: スケジュール済みの売上レポートでは、実行開始が遅れても、その実行が表す論理日を選択する必要があります。
+question: クエリではどのパラメータを使うべきですか？
+options:
+- id: a
+  text: 宛先テーブル内の最後の行のタイムスタンプ。
+- id: b
+  text: クエリ開始時の CURRENT_TIMESTAMP()。
+- id: c
+  text: スケジューラー名から解析した日付。
+- id: d
+  text: スケジュール済みクエリの `@run_date` パラメータ。
+explanation:
+  correct: '`@run_date` の値は、スケジュール済み実行の論理上の暦日を表します。'
+  wrong:
+    a: 宛先テーブルの内容は、空であったり、遅延していたり、意図した実行日と無関係だったりする可能性があります。
+    b: CURRENT_TIMESTAMP() は実行時刻を反映するため、論理上のスケジュール日と異なる場合があります。
+    c: 表示名は実行時パラメータではなく、独立して変更できます。

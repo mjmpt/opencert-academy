@@ -1,0 +1,42 @@
+id: gdp-q-0061
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An archive transition and a Delete rule both match the same object at the same time.
+question: Which behavior should the reviewer account for?
+options:
+- id: a
+  text: The object receives both actions in the order listed.
+- id: b
+  text: Delete takes precedence over a SetStorageClass action.
+- id: c
+  text: SetStorageClass always takes precedence because it is reversible.
+- id: d
+  text: Cloud Storage rejects any bucket with overlapping rules.
+answer:
+- b
+explanation:
+  correct: Google documents Delete precedence when multiple rules match simultaneously.
+  wrong:
+    a: Only one action is selected for simultaneous matching rules.
+    c: The documented precedence does not depend on reversibility.
+    d: Overlapping rules are allowed; behavior is defined.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/lifecycle
+  title: Object Lifecycle Management
+  checked: '2026-12-13'
+  expect:
+  - configuration contains a set of rules which apply to current and future objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

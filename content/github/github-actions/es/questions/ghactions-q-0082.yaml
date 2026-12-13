@@ -1,0 +1,21 @@
+id: ghactions-q-0082
+exam: github-actions
+lang: es
+scenario: El firewall de un proveedor debe aceptar solicitudes de implementación desde un único rango de origen público estable.
+question: ¿Qué diseño es adecuado cuando hay ejecutores Linux de mayor tamaño compatibles disponibles?
+options:
+- id: a
+  text: Permitir todos los rangos devueltos bajo la clave Actions en los metadatos de REST
+- id: b
+  text: Usar la inyección de VNET de Azure y tratar las direcciones dinámicas como fijas
+- id: c
+  text: Asignar un rango de IP estática al grupo de ejecutores de mayor tamaño y permitirlo en el proveedor
+- id: d
+  text: Usar ubuntu-latest y leer su dirección en el registro del trabajo
+explanation:
+  correct: Correcto. Los grupos compatibles de ejecutores de mayor tamaño pueden recibir un rango estático para las reglas
+    del firewall.
+  wrong:
+    a: Los rangos de los metadatos son compartidos y amplios.
+    b: En este modo, las direcciones de los ejecutores de VNET de Azure son dinámicas.
+    d: Los trabajos estándar hospedados no proporcionan una dirección pública estable por repositorio.

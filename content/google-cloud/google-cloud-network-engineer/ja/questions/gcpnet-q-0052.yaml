@@ -1,0 +1,20 @@
+id: gcpnet-q-0052
+exam: google-cloud-network-engineer
+lang: ja
+scenario: コンプライアンスチームは、プロジェクトのログで顧客データのAPI読み取りを見つけられません。該当サービスのData Access監査ログ設定は、一度も変更されていません。
+question: ネットワーク管理者は、まず何を確認すべきですか？
+options:
+- id: a
+  text: プロジェクトでAdmin Activityログが無効にされていたかどうか
+- id: b
+  text: そのサービスでData Access監査ログが有効になっているかどうか
+- id: c
+  text: すべてのAPIメソッドに対してログベースの指標が作成されているかどうか
+- id: d
+  text: VPCフローログのサンプリング率が100%に設定されているかどうか
+explanation:
+  correct: ほとんどのサービスでは、Data Access監査ログはデフォルトで無効になっているため、明示的に有効にする必要があります。
+  wrong:
+    a: Admin Activityログは管理上の変更を記録し、Data Accessログとは別のものです。
+    c: ログベースの指標は条件に一致するエントリをカウントしますが、記録されなかったエントリを作成することはできません。
+    d: VPCフローログはネットワークフローを記述するものであり、APIによるデータ読み取りを記録するものではありません。

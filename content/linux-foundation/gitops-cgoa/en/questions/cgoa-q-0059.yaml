@@ -1,0 +1,45 @@
+id: cgoa-q-0059
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment service release passed staging validation. The change board requires production to use the exact
+  configuration revision that passed validation, while later commits continue to merge into the development branch.
+question: Which source reference best identifies the approved configuration revision?
+options:
+- id: a
+  text: Track the default branch and infer the revision from its current head
+- id: b
+  text: Track a broad version range and accept the newest matching tag
+- id: c
+  text: Read the currently running objects and reconstruct a source revision
+- id: d
+  text: Pin the production source to the tested commit identifier
+answer:
+- d
+explanation:
+  correct: Pinning the tested commit identifies the exact configuration revision selected for production even as
+    the development branch advances.
+  wrong:
+    a: A moving branch head may point to a later revision than the one validated in staging.
+    b: A range selects matching versions according to its policy, not necessarily the exact revision tested for
+      this promotion.
+    c: Live objects show observed state and do not reliably reconstruct the reviewed source history.
+sources:
+- url: https://fluxcd.io/flux/components/source/gitrepositories/
+  title: Flux Git Repositories
+  checked: '2026-12-13'
+  expect:
+  - To Git checkout a specified commit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

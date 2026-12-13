@@ -1,0 +1,45 @@
+id: kca-q-0071
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital team is migrating a legacy ClusterPolicy and an engineer pastes its `{{ }}` variable expression
+  into a new policies.kyverno.io/v1 ValidatingPolicy.
+question: What is the best next step?
+options:
+- id: a
+  text: Assume both APIs interpret it identically
+- id: b
+  text: Change only the policy kind and retain all syntax
+- id: c
+  text: Rewrite the condition in CEL and test representative objects
+- id: d
+  text: Move the expression into Kubernetes object labels
+answer:
+- c
+explanation:
+  correct: ValidatingPolicy uses CEL, and testing representative objects helps catch migration errors, including
+    missing fields.
+  wrong:
+    a: The legacy and current policy APIs use different expression syntax, so identical interpretation cannot be
+      assumed.
+    b: Changing only the kind leaves legacy variable syntax in place, which does not make it valid CEL.
+    d: Labels store object metadata and do not execute policy expressions.
+sources:
+- url: https://kyverno.io/docs/policy-types/overview/
+  title: Policy Types Overview
+  checked: '2026-12-13'
+  expect:
+  - Common Expression Language (CEL)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

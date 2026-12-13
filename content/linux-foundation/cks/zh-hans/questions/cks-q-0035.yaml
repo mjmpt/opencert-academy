@@ -1,0 +1,20 @@
+id: cks-q-0035
+exam: cks
+lang: zh-hans
+scenario: 某节点团队将一个 nftables 基础链附加到 output 钩子，并设置为 drop 策略。他们希望限制由主机进程创建的连接，同时由单独的 CNI 策略控制应用 Pod 流量。
+question: 哪项说法最能描述此 output 链的作用范围？
+options:
+- id: a
+  text: 它处理所有进入或离开节点的数据包，包括所有转发的 Pod 流量。
+- id: b
+  text: 它仅适用于由 NAT 链转换的数据包。
+- id: c
+  text: 它仅筛选发往本地进程的入站连接。
+- id: d
+  text: 它会处理本地生成的数据包，而路由流量可以经过 forward 钩子。
+explanation:
+  correct: nftables 的 output 钩子处理本地生成的数据包。forward 是处理经由本机路由的流量的钩子，不过 Pod 流量的具体路径取决于网络实现。
+  wrong:
+    a: output 钩子并非适用于所有节点流量的通用钩子。
+    b: output 筛选独立于 NAT 链类型，且不需要 NAT。
+    c: input 处理路由到本地进程的流量；output 处理本地创建的数据包。

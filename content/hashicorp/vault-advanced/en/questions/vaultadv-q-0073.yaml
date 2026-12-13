@@ -1,0 +1,45 @@
+id: vaultadv-q-0073
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Vault Enterprise team wants a contextual rule to follow members of a contractor identity group regardless
+  of which secret path they request.
+question: Which Sentinel policy attachment is the best fit?
+options:
+- id: a
+  text: An ACL on each secret path'
+- id: b
+  text: An EGP attached to the login endpoint'
+- id: c
+  text: A policy attached only to the root token'
+- id: d
+  text: An RGP attached to the contractor identity group'
+answer:
+- d
+explanation:
+  correct: RGPs attach to tokens, entities, or identity groups and can apply a principal-wide condition without
+    specifying a target path.
+  wrong:
+    a: ACLs grant or deny path capabilities, but do not follow the identity as a contextual Sentinel rule.
+    b: An EGP is endpoint and path attached, so it is suited to a particular route rather than the identity across
+      paths.
+    c: Root tokens bypass Sentinel policy checks, and attaching a rule there would not meet the group requirement.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sentinel
+  title: Manage Vault policies with Sentinel (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Role Governing Policies (RGPs)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

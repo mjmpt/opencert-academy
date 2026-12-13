@@ -1,0 +1,24 @@
+id: lfcs-q-0099
+exam: lfcs
+lang: de
+scenario: Laut ACL hat ein Benutzer Leseberechtigung für einen Bericht, doch beim Öffnen von `/srv/team/report` wird der Zugriff
+  verweigert. Die ACL des Berichts ist korrekt.
+question: Welche Prüfung ist als Nächstes sinnvoll?
+options:
+- id: a
+  text: Ausführungsberechtigungen für jedes übergeordnete Verzeichnis im Pfad prüfen
+- id: b
+  text: Der ACL des Berichts Schreibberechtigung hinzufügen
+- id: c
+  text: Die ACL-Maske des Berichts entfernen
+- id: d
+  text: Die Berichtsgruppe in den Benutzernamen ändern
+explanation:
+  correct: Für das Suchen oder Durchlaufen eines Pfadnamens ist die Ausführungsberechtigung für jede Pfadkomponente erforderlich.
+    Prüfen Sie den vollständigen Pfad und testen Sie den Zugriff als der Benutzer.
+  wrong:
+    b: Schreibberechtigung behebt keine fehlende Berechtigung zum Durchlaufen des Pfads und geht über eine schreibgeschützte
+      Anforderung hinaus.
+    c: Die Maske ist nicht ursächlich, wenn die effektive Leseberechtigung bereits korrekt ist. Durch ihr Entfernen könnten
+      sich andere Einträge ändern.
+    d: Eine Änderung der Gruppenzugehörigkeit ist unnötig, wenn bekanntermaßen bereits die Datei-ACL Lesezugriff gewährt.

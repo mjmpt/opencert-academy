@@ -1,0 +1,20 @@
+id: cks-q-0022
+exam: cks
+lang: zh-hans
+scenario: 发布作业连接到预期的 API 端点，并在评估任何资源操作之前收到 HTTP 401。
+question: 管理员应首先检查 API 访问路径的哪一部分？
+options:
+- id: a
+  text: 要提交的清单所适用的 Pod 准入策略。
+- id: b
+  text: 用于建立调用方身份的凭据和身份验证器路径。
+- id: c
+  text: 为部署选择的 RoleBinding 命名空间。
+- id: d
+  text: ClusterRole 规则中请求的资源动词。
+explanation:
+  correct: 401 表示请求未能成功通过身份验证，因此应检查其凭据来源和配置的身份验证器。
+  wrong:
+    a: 准入会在身份和授权处理之后，较晚阶段评估对象请求。
+    c: RoleBinding 的范围会在调用方通过身份验证后影响授权。
+    d: 对于已通过身份验证的身份，缺少获准的动词通常会导致禁止访问响应。

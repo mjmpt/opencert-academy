@@ -1,0 +1,21 @@
+id: ghf-q-0076
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro habilita a autenticação de dois fatores (2FA) e quer entrar no navegador em uma única etapa
+  que atenda aos requisitos de senha e segundo fator.
+question: O que o engenheiro deve configurar?
+options:
+- id: a
+  text: Uma chave de implantação de repositório
+- id: b
+  text: Um token de acesso pessoal
+- id: c
+  text: Um agente SSH
+- id: d
+  text: Uma chave de acesso
+explanation:
+  correct: Com a 2FA habilitada, uma chave de acesso pode atender aos requisitos de senha e 2FA para entrar no navegador.
+  wrong:
+    a: Uma chave de implantação concede acesso ao repositório para automação.
+    b: Um token é compatível com fluxos de trabalho de API ou HTTPS, não com o acesso ao navegador.
+    c: Um agente SSH gerencia credenciais SSH, não a 2FA do navegador.

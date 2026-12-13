@@ -1,0 +1,43 @@
+id: awsdop-q-0066
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants one metric for failed requests by service but does not need a separate time series per customer.
+question: Which dimension design best controls metric cardinality?
+options:
+- id: a
+  text: Use a bounded service name as a dimension value
+- id: b
+  text: Use each request ID as a dimension value
+- id: c
+  text: Use each customer identifier as a dimension value
+- id: d
+  text: Use the full log message as a dimension value
+answer:
+- a
+explanation:
+  correct: A stable, bounded service dimension supports useful grouping without creating a unique series for each
+    request or customer. Request IDs, customer IDs, and full messages can produce excessive unique dimension combinations.
+  wrong:
+    b: Request IDs are numerous and can create a distinct metric series for each request.
+    c: Customer identifiers can produce one series per customer, which defeats the bounded grouping requirement.
+    d: Full messages vary widely and are unsuitable as stable, bounded metric dimensions.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/MonitoringLogData.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - Dimensions are the key-value pairs that further define a metric
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

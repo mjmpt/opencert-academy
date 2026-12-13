@@ -1,0 +1,44 @@
+id: kca-q-0038
+exam: kca
+objective_ids:
+- kca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A CI runner can download approved GitHub Actions. The security team requires an explicit CLI release to
+  be visible in the workflow review.
+question: Which installation approach best meets the team's version review requirement?
+options:
+- id: a
+  text: Download a random binary from a developer's personal storage
+- id: b
+  text: Install whichever release is newest each time the workflow runs
+- id: c
+  text: Use the Kyverno CLI installer action with a named release
+- id: d
+  text: Install the Kyverno controller image as the runner's command
+answer:
+- c
+explanation:
+  correct: The official testing guide demonstrates installing the CLI action with a specific release, making the
+    selected version visible in workflow configuration.
+  wrong:
+    a: An unapproved personal binary has no controlled source or reviewable release selection.
+    b: A moving latest version hides dependency changes from normal review and can change behavior between runs.
+    d: The controller image runs Kyverno as a Pod and is distinct from the purpose-built CLI binary.
+sources:
+- url: https://kyverno.io/docs/guides/testing-policies/
+  title: Testing Policies
+  checked: '2026-12-13'
+  expect:
+  - downloaded by naming a specific version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

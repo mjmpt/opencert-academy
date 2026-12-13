@@ -1,0 +1,20 @@
+id: cks-q-0051
+exam: cks
+lang: zh-hans
+scenario: 服务网格迁移已进行到所有预期工作负载都已配置代理的阶段，但运维人员仍在遥测数据中观察到明文连接。
+question: 确认兼容性后，哪项策略转换最能强制对等连接加密？
+options:
+- id: a
+  text: 保持宽容的对等身份验证，并依赖命名空间 NetworkPolicy。
+- id: b
+  text: 对预期的工作负载范围应用严格的对等身份验证，并监控故障。
+- id: c
+  text: 移除代理，并为每个服务配置 ClusterIP。
+- id: d
+  text: 启用针对 JWT 的请求身份验证，但不更改对等传输策略。
+explanation:
+  correct: 严格的对等身份验证要求受该策略管控的工作负载使用 mTLS。遥测数据和分阶段推出有助于识别仍需修正的客户端。
+  wrong:
+    a: 宽容模式同时接受明文和 mTLS，因此不会对每个被接受的连接强制加密。
+    c: ClusterIP 提供服务发现和负载均衡，不提供传输加密。
+    d: JWT 请求身份验证处理请求身份。它不会要求对等传输使用 mTLS。

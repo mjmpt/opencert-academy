@@ -1,0 +1,20 @@
+id: awsscs-q-0074
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一家公司已将 Guard 规则移入 CI，并且构建结果正常。另一个团队仍可以从自己的获批账户启动 CloudFormation 堆栈。安全架构师希望在操作时阻止选定的不合规资源，同时先有一段时间观察发现的问题。
+question: 哪种控制配置最符合要求？
+options:
+- id: a
+  text: 为组织中的每个账户启用 StackSet 自动部署
+- id: b
+  text: 仅将 Guard 作为开发人员的预提交钩子运行，并相信各团队会安装它
+- id: c
+  text: 为资源范围配置 CloudFormation Hooks，并以警告模式开始
+- id: d
+  text: 添加 AWS Config 一致性包，并将其评估视为部署门禁
+explanation:
+  correct: Hooks 会在堆栈操作前评估配置的资源，并且可以先发出警告，以便在切换到阻止模式前审查发现的问题。
+  wrong:
+    a: StackSet 自动部署负责管理向账户的部署；它不会评估资源配置是否符合 Guard 策略。
+    b: 本地钩子依赖每位作者安装并运行，因此无法覆盖另一个团队的操作路径。
+    d: Config 在记录配置后评估资源合规性，因此不会在强制执行点阻止堆栈操作。

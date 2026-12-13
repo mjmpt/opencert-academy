@@ -1,0 +1,33 @@
+id: az700-q-0010
+exam: az-700
+lang: it
+scenario: Una subnet di un carico di lavoro deve inviare il traffico IPv4 per 0.0.0.0/0
+  a un’appliance virtuale di rete (NVA) di ispezione. La tabella di route contiene
+  la route, ma la VM continua a usare un percorso diverso.
+question: Qual è il controllo iniziale più appropriato?
+options:
+- id: a
+  text: Aggiungere un indirizzo IP pubblico alla VM affinché la tabella di route possa
+    applicarsi al traffico Internet.
+- id: b
+  text: Abilitare la propagazione delle route in ogni subnet e rimuovere dalla tabella
+    la route verso la NVA.
+- id: c
+  text: Modificare il tipo di hop successivo della route in Internet mantenendo come
+    hop successivo l’indirizzo privato della NVA.
+- id: d
+  text: Verificare che la tabella di route sia associata alla subnet della VM, quindi
+    esaminare le route effettive della scheda di interfaccia di rete (NIC) e il percorso
+    di inoltro della NVA.
+explanation:
+  correct: Una route definita dall’utente (UDR) influisce sul traffico di una subnet
+    solo quando la tabella è associata a quella subnet. Le route effettive mostrano
+    il risultato applicato all’interfaccia della VM; l’inoltro della NVA va verificato
+    separatamente.
+  wrong:
+    a: Un IP pubblico non è necessario affinché una UDR selezioni un hop successivo
+      NVA e non risolve la mancata associazione della tabella alla subnet.
+    b: La propagazione delle route è un’impostazione distinta. Abilitarla ovunque
+      non corregge una tabella di route non associata.
+    c: Il tipo di hop successivo Virtual appliance è la forma UDR appropriata quando
+      la destinazione è l’IP privato di una NVA.

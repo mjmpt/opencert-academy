@@ -1,0 +1,24 @@
+id: lfcs-q-0094
+exam: lfcs
+lang: de
+scenario: Ein Helpdesk-Benutzer erhält eine neue Richtlinie für geöffnete Dateien, aber ein bestehendes Terminal
+  meldet weiterhin die alten Soft- und Hard-Werte. Der Benutzer hat sich seit der Richtlinienänderung nicht abgemeldet.
+question: Was ist der richtige nächste Prüfschritt?
+options:
+- id: a
+  text: Den Host neu starten, damit der Kernel die Prozessbeschränkungen aller Benutzer von der Festplatte neu lädt.
+- id: b
+  text: Über den betreffenden PAM-Dienst eine neue Sitzung starten und beide Werte mit ulimit prüfen.
+- id: c
+  text: systemctl daemon-reload ausführen, um die Beschränkung für den bestehenden Shell-Prozess neu festzulegen.
+- id: d
+  text: Die Anmelde-Shell des Benutzers zu Bash ändern, damit PAM die Regel rückwirkend anwendet.
+explanation:
+  correct: PAM-Sitzungsbeschränkungen gelten, wenn die Sitzung eingerichtet wird. Eine neu erstellte Sitzung über
+    denselben Anmeldepfad ist der relevante Test.
+  wrong:
+    a: Für eine Änderung an PAM-Beschränkungen ist kein Neustart des Hosts erforderlich, und die Änderung setzt
+      Beschränkungen bereits laufender Prozesse nicht neu.
+    c: daemon-reload aktualisiert systemd-Unit-Definitionen und ändert nicht die aktuellen Shell-Beschränkungen
+      eines Benutzers.
+    d: Die Wahl der Shell bewirkt nicht, dass ein bestehender Prozess neu konfigurierte PAM-Beschränkungen übernimmt.

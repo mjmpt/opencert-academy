@@ -1,0 +1,45 @@
+id: ica-q-0033
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team routes to stable and candidate subsets in one HTTP rule. Their weights are 90 and 10 respectively,
+  and the request matches that rule.
+question: What proportion of matching requests is configured for the candidate subset?
+options:
+- id: a
+  text: About one in ten, because its weight is one tenth of the combined weight.
+- id: b
+  text: Exactly ten requests, because the candidate weight sets a fixed request count.
+- id: c
+  text: Half of requests, because two destinations share the route.
+- id: d
+  text: All requests, because candidate is the second destination listed.
+answer:
+- a
+explanation:
+  correct: Istio calculates a destination's share as its weight divided by the sum of weights. Ten divided by one
+    hundred is ten percent.
+  wrong:
+    b: A weight expresses a relative share, not a fixed number of requests. The observed count can vary with traffic
+      volume.
+    c: The number of destinations does not make their shares equal. Their configured weights define the ratio.
+    d: List position does not override weight. The candidate receives its relative share under this route.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service (Istio)
+  checked: '2026-12-13'
+  expect:
+  - weight/(sum of all weights)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

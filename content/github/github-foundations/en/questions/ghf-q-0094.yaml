@@ -1,0 +1,43 @@
+id: ghf-q-0094
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer wants to find repositories related to a specific programming framework.
+question: Which GitHub feature is designed to narrow discovery to a known subject?
+options:
+- id: a
+  text: GitHub search
+- id: b
+  text: Personal profile followers list
+- id: c
+  text: Repository branch protection rules
+- id: d
+  text: GitHub Sponsors dashboard
+answer:
+- a
+explanation:
+  correct: GitHub search can find repositories by topic and other query criteria, helping narrow discovery to a
+    framework.
+  wrong:
+    b: A followers list shows people following a profile, not repositories about a specific subject.
+    c: Branch protection controls repository changes and does not narrow project discovery.
+    d: The Sponsors dashboard is for sponsorship activity, not finding framework-related repositories.
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/discovering-projects-on-github
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - You can discover repositories, topics, and communities on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

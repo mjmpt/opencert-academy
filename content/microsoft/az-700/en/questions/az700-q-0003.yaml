@@ -1,0 +1,45 @@
+id: az700-q-0003
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A partner accepts inbound connections only from a documented set of company public addresses. The Azure
+  service will use six static Standard public IP resources in one region.
+question: Which design best meets the requirement for a known contiguous range?
+options:
+- id: a
+  text: Create six dynamic Basic public IP addresses in separate regions
+- id: b
+  text: Assign private IPs from a delegated application subnet
+- id: c
+  text: Create one public IP and reuse it across all six endpoints
+- id: d
+  text: Create a Standard Public IP Prefix sized for the required addresses and allocate static IPs from it
+answer:
+- d
+explanation:
+  correct: A Public IP Prefix reserves a contiguous range from which static Standard public IP resources can be
+    created, subject to resource and regional compatibility.
+  wrong:
+    a: Dynamic Basic addresses do not provide the requested current Standard static prefix allocation design.
+    b: Private subnet addresses are not internet-routable public allowlist addresses.
+    c: One address cannot serve as six independent public IP resources unless the service architecture specifically
+      supports a shared frontend, which is not stated.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/public-ip-address-prefix
+  title: Public IP address prefixes (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - is a reserved range of public IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

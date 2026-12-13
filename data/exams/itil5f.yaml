@@ -8,8 +8,8 @@ exams:
     version: "syllabus version 5.0 (February 2026), exam launched 12 February 2026"
     target_for_content: true
     version_notes: "Content is built for ITIL Foundation (Version 5) only. ITIL 4 Foundation remains on sale until the planned sunset on 31 December 2027, and ITIL 4 certificates remain valid prerequisites for higher ITIL (Version 5) modules (PeopleCert FAQ, read 2026-12-11)."
-    exam_languages: [en, fr, de, it, ja, pt-br, zh-hans]
-    language_notes: "PeopleCert lists English, Chinese, French, German, Italian, Japanese and Portuguese (Brazil) for this exam. The page says Chinese without a variant; recorded here as zh-hans pending vendor confirmation. Only English content ships in this round."
+    exam_languages: [en, fr, de, it, pl, ja, pt-br, zh-hans, es]
+    language_notes: "PeopleCert lists Polish and Spanish for the Version 5 exam. Chinese is listed without a variant. Exam selector checked 2026-12-13."
     question_count: "40"
     question_types: [multiple choice]
     duration_minutes: 60

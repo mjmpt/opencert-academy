@@ -1,0 +1,27 @@
+id: lfcs-q-0090
+exam: lfcs
+lang: de
+scenario: Ein Benutzer wurde in eine neue Primärgruppe verschoben. Der Administrator sieht Dateien im Home-Verzeichnis
+  mit geänderter Gruppenzugehörigkeit, aber eine Projektdatei unter `/srv/reports` hat weiterhin ihre vorherige
+  Gruppe.
+question: Welche Erklärung entspricht dem dokumentierten Verhalten von `usermod -g`?
+options:
+- id: a
+  text: Die Gruppenzugehörigkeit von Dateien im Home-Verzeichnis kann aktualisiert werden, während Dateien außerhalb
+    des Home-Verzeichnisses eine separate Korrektur der Eigentümerschaft benötigen.
+- id: b
+  text: Die Projektdatei wird durch die Liste ergänzender Gruppen des Kontos gesteuert und nicht durch ihre auf
+    dem Datenträger gespeicherte Gruppenzugehörigkeit.
+- id: c
+  text: Die Änderung ist unvollständig, weil `usermod -g` alle Dateien auf jedem Dateisystem rekursiv ändern muss.
+- id: d
+  text: Der passwd-Datensatz kann keine Primärgruppe enthalten, daher bestimmt das Home-Verzeichnis die effektive
+    Primärgruppe.
+explanation:
+  correct: Das Ändern der Primärgruppe kann die Gruppenzugehörigkeit geeigneter Dateien im Home-Verzeichnis anpassen.
+    Die Eigentümerschaft außerhalb dieses Verzeichnisses muss jedoch separat behandelt werden.
+  wrong:
+    b: Ergänzende Gruppenmitgliedschaften und die gespeicherte Gruppenzugehörigkeit einer Datei sind getrennte Bestandteile
+      der Zugriffsprüfung.
+    c: Das Werkzeug verspricht keine rekursive Eigentümerschaftsänderung über alle eingehängten Dateisysteme hinweg.
+    d: Der passwd-Kontodatensatz enthält die numerische primäre GID. Sie wird nicht durch ein Home-Verzeichnis festgelegt.

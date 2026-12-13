@@ -1,0 +1,20 @@
+id: ica-q-0037
+exam: istio-ica
+lang: zh-hans
+scenario: 网格命名空间中的支付服务必须调用 risk.example.net 上的供应商 API。供应商会轮换其公共 IP 地址，而网格使用 REGISTRY_ONLY 出站流量策略。
+question: 哪种 Istio 配置最适合在不固定其不断变化的地址的情况下，将供应商主机名登记为已知服务？
+options:
+- id: a
+  text: 为该主机添加 DestinationRule，并依靠它创建服务发现。
+- id: b
+  text: 添加一个 WorkloadEntry，填入供应商当前的 IP，并将其标记为 Kubernetes Pod。
+- id: c
+  text: 为 risk.example.net 添加 ServiceEntry，使用 DNS 解析并配置所需的 TLS 端口。
+- id: d
+  text: 将网格改为 ALLOW_ANY，并省略任何显式服务配置。
+explanation:
+  correct: ServiceEntry 会将外部主机添加到 Istio 的注册表中。对于地址可能变化的主机名，DNS 解析是合适的方式。
+  wrong:
+    a: DestinationRule 为网格已知的目标配置策略。它不会在外部服务注册表中创建条目。
+    b: WorkloadEntry 表示一个具体的非 Kubernetes 工作负载端点。固定单个供应商 IP 容易过时，也无法表示地址会轮换的 SaaS 主机名。
+    d: 在适用的配置中，ALLOW_ANY 允许对未知目标采用直通行为，但它不会提供此场景所需的显式已知主机。

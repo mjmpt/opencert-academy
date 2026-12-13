@@ -1,0 +1,44 @@
+id: dbde-q-0069
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A job cluster has shared settings at the top level and a node type override under the prod target. The
+  target repeats the matching job_cluster_key.
+question: How should the team understand the result?
+options:
+- id: a
+  text: The deployment ignores cluster settings under targets
+- id: b
+  text: The top-level cluster completely replaces all target settings
+- id: c
+  text: The target applies only when its job_cluster_key is unique
+- id: d
+  text: The matching settings can be combined, and the target value wins for a field defined in both places
+answer:
+- d
+explanation:
+  correct: Target resource settings join with shared settings for matching identifiers. When the same setting is
+    defined in both locations, the target setting takes precedence.
+  wrong:
+    a: Target resource settings are supported and participate in resolution.
+    b: Top-level settings do not necessarily erase target settings.
+    c: Matching keys, rather than uniqueness, allow the target override to apply.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/overrides
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - takes precedence over
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

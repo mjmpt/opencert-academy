@@ -1,0 +1,20 @@
+id: ghactions-q-0081
+exam: github-actions
+lang: ko
+scenario: 작업은 self-hosted, linux, arm64, release 레이블을 요청합니다. 유휴 러너에는 self-hosted, linux, x64, release 레이블이 있습니다.
+question: 관리자는 무엇을 먼저 조사해야 합니까?
+options:
+- id: a
+  text: 아키텍처 레이블 불일치
+- id: b
+  text: 러너 그룹에서 동시 작업을 더 많이 실행하도록 설정했는지 여부
+- id: c
+  text: 워크플로 토큰에 저장소 쓰기 권한이 있는지 여부
+- id: d
+  text: 고정 IP 범위가 구성되었는지 여부
+explanation:
+  correct: 정답입니다. x64 러너는 요청된 arm64 레이블을 충족할 수 없습니다.
+  wrong:
+    b: 용량이 부족할 때는 동시 실행 설정이 중요할 수 있지만, 이 러너는 적격하지 않습니다.
+    c: 토큰 권한은 예약 후 API 액세스에 영향을 줍니다.
+    d: 고정 IP 구성은 송신 트래픽에 영향을 주며, 예약에는 영향을 주지 않습니다.

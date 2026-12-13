@@ -1,0 +1,24 @@
+id: az700-q-0042
+exam: az-700
+lang: de
+scenario: Eine Front Door-Ursprungsgruppe enthält zwei fehlerfreie Anwendungsursprünge, die beide regulären Datenverkehr
+  erhalten sollen. Ein Ursprung soll doppelt so viel Datenverkehr wie der andere erhalten.
+question: Welche Einstellung bildet die gewünschte Verteilung ab?
+options:
+- id: a
+  text: Dem ersten Ursprung eine niedrigere numerische Priorität geben und die Gewichtungen gleich lassen
+- id: b
+  text: Relative Gewichtungen von zwei zu eins bei gleicher Priorität zuweisen
+- id: c
+  text: Integritätstests deaktivieren, damit beide Ursprünge weiterhin infrage kommen
+- id: d
+  text: Den Hostheader des Ursprungs auf den Hostnamen des bevorzugten Ursprungs setzen
+explanation:
+  correct: Front Door-Ursprünge unterstützen Prioritäten für primäres und Sicherungsverhalten sowie Gewichtungen
+    für die Verteilung.
+  wrong:
+    a: Die Priorität gibt Präferenz und Failover-Reihenfolge an, nicht den relativen Anteil unter Backends derselben
+      Ebene.
+    c: Durch das Deaktivieren von Integritätstests entfällt die integritätsbasierte Eignungsprüfung. Damit wird
+      keine Verteilung im Verhältnis zwei zu eins festgelegt.
+    d: Der Hostheader dient dem Anwendungsrouting und dem Zertifikatsverhalten, nicht der Verteilung des Ursprungsdatenverkehrs.

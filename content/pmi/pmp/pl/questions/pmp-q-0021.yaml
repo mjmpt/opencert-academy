@@ -1,0 +1,16 @@
+id: pmp-q-0021
+exam: pmp
+lang: pl
+scenario: "Zespół informuje kierownika projektu, że naciski sponsora na skróty doprowadzą do defektów, za które zespół zostanie obwiniony. Kierownik musi przekazać tę informację przełożonym."
+question: "Który czynnik wspierający jest tu realizowany?"
+options:
+  - { id: a, text: "Ciche rozwiązywanie problemów za zespół" }
+  - { id: b, text: "Dobór stylu przywództwa" }
+  - { id: c, text: "Ustalenie jasnych ról" }
+  - { id: d, text: "Reprezentowanie głosu zespołu" }
+explanation:
+  correct: "Reprezentowanie głosu zespołu wobec interesariuszy jest wyraźnie wskazanym czynnikiem wspierającym, w tym wtedy, gdy trzeba przekazać niepożądaną informację o ryzyku."
+  wrong:
+    a: "Ciche naprawianie problemów ukrywa problem związany z nadzorem."
+    b: "Wybór stylu dotyczy działań wewnątrz zespołu. Tutaj chodzi o przekazanie informacji przełożonym."
+    c: "Jasność ról nie przekazuje tej informacji."

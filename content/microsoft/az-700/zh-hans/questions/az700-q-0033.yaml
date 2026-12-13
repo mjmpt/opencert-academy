@@ -1,0 +1,20 @@
+id: az700-q-0033
+exam: az-700
+lang: zh-hans
+scenario: 某区域 API 在一个 Azure 区域中的 VM 实例上提供 TCP 和 UDP 服务。团队需要为连接到该 VNet 的调用方提供专用虚拟 IP。
+question: 工程师应选择哪项服务及其哪种前端？
+options:
+- id: a
+  text: Traffic Manager 配合专用 DNS 终结点
+- id: b
+  text: 将 Gateway Load Balancer 用作应用程序前端
+- id: c
+  text: Application Gateway 配合公共侦听器
+- id: d
+  text: 区域性内部 Azure Load Balancer
+explanation:
+  correct: 区域性内部 Load Balancer 为该区域中的 TCP 或 UDP 后端提供专用的第 4 层前端。
+  wrong:
+    a: Traffic Manager 返回 DNS 终结点应答，不会提供题目所需的专用第 4 层虚拟 IP。
+    b: Gateway Load Balancer 会将受支持的网络设备插入流量路径，并非使用方应用程序的专用前端。
+    c: Application Gateway 处理 HTTP 和 HTTPS 应用程序流量，不适用于通用 TCP 或 UDP 服务需求。

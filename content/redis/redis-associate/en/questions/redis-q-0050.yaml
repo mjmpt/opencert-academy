@@ -1,0 +1,44 @@
+id: redis-q-0050
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A redis-py audit loop receives an empty list of matching keys, but the returned cursor is 184. The scan
+  began at cursor zero.
+question: What should the operator do next?
+options:
+- id: a
+  text: Pass cursor 184 to the next SCAN call.
+- id: b
+  text: Restart immediately with KEYS to fill the gap.
+- id: c
+  text: Stop because an empty batch always completes the iteration.
+- id: d
+  text: Delete cursor 184 as a stale key.
+answer:
+- a
+explanation:
+  correct: The returned cursor indicates that iteration continues. Supply it to the next SCAN call and finish when
+    Redis returns zero.
+  wrong:
+    b: KEYS is not the safe response to an empty incremental batch and can block on a large keyspace.
+    c: A batch can contain no matches while the cursor remains nonzero.
+    d: A scan cursor is an iteration token, not a Redis key.
+sources:
+- url: https://redis.io/docs/latest/commands/scan/
+  title: SCAN command reference
+  checked: '2026-12-13'
+  expect:
+  - O(1) for every call.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

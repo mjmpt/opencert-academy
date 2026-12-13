@@ -1,0 +1,20 @@
+id: lfcs-q-0046
+exam: lfcs
+lang: zh-hans
+scenario: 一项 Web 服务运行在两台专用应用服务器上。团队希望客户端连接到同一个主机名，同时由 Linux 网关将每个请求转发到一台上游服务器。
+question: 哪项配置元素可以让 nginx 将来自某个 location 的请求传递给指定的 upstream 组？
+options:
+- id: a
+  text: 将 upstream 组指定为网关的默认路由。
+- id: b
+  text: 一个 URL 指向 upstream 组的 proxy_pass 指令。
+- id: c
+  text: 一条以轮询方式列出专用服务器地址的 DNS 记录。
+- id: d
+  text: 为公共接口和两台服务器分配网桥端口。
+explanation:
+  correct: nginx 代理模块使用 proxy_pass 将请求传递到另一台服务器，包括已配置的 upstream 组。
+  wrong:
+    a: 路由用于选择网络下一跳，不会配置 HTTP 请求转发或 upstream 选择。
+    c: DNS 轮询会向客户端返回地址，但不会让网关代理请求或隐藏后端连接。
+    d: 网桥转发第 2 层帧，不会实现题目要求的 HTTP 反向代理行为。

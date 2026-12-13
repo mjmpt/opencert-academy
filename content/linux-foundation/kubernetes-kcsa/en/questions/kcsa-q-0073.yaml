@@ -1,0 +1,44 @@
+id: kcsa-q-0073
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic applies a NetworkPolicy that selects its API Pods, but a smoke test still reaches an unlisted
+  destination. The cluster administrator has not confirmed which networking implementation is installed.
+question: What should the administrator verify first?
+options:
+- id: a
+  text: That the namespace has a default service account token mounted.
+- id: b
+  text: That the API Deployment uses a rolling update strategy.
+- id: c
+  text: That the network plugin supports and enforces Kubernetes NetworkPolicy.
+- id: d
+  text: That the API Pods use a ClusterIP Service rather than a NodePort Service.
+answer:
+- c
+explanation:
+  correct: NetworkPolicy objects need an enforcing network plugin. An accepted API object alone does not filter
+    packets.
+  wrong:
+    a: Service account token mounting concerns workload API credentials, not packet policy enforcement.
+    b: Deployment rollout strategy does not cause a network plugin to enforce policy.
+    d: Service type does not establish whether the network plugin implements NetworkPolicy.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

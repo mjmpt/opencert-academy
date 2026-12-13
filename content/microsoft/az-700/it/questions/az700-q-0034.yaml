@@ -1,0 +1,26 @@
+id: az700-q-0034
+exam: az-700
+lang: it
+scenario: Un’azienda vuole migrare gradualmente l’endpoint web del proprio datacenter a un endpoint Azure integro.
+  Durante ogni fase del rilascio, osserverà le risposte DNS.
+question: Quale metodo di routing di Traffic Manager supporta meglio l’assegnazione di una quota relativa a ciascun
+  endpoint disponibile?
+options:
+- id: a
+  text: Priorità, assegnando all’endpoint Azure il valore di priorità più basso
+- id: b
+  text: Prestazioni, collocando l’endpoint Azure nell’area più vicina
+- id: c
+  text: Ponderato, modificando i pesi degli endpoint tra le fasi del rilascio
+- id: d
+  text: Geografico, assegnando gli endpoint a paesi distinti
+explanation:
+  correct: Il routing ponderato seleziona gli endpoint disponibili in base ai pesi configurati e consente di spostare
+    gradualmente il traffico nelle risposte DNS.
+  wrong:
+    a: Il routing per priorità restituisce l’endpoint integro preferito e usa gli endpoint successivi per il failover,
+      non per ripartire il traffico tra entrambi.
+    b: Il routing per prestazioni seleziona in base alla posizione della query e all’area dell’endpoint, non a una
+      percentuale di migrazione.
+    d: Il routing geografico associa le posizioni delle query DNS agli endpoint per applicare criteri basati sulla
+      posizione, non per un rilascio ponderato.

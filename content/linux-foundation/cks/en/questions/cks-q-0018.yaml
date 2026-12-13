@@ -1,0 +1,45 @@
+id: cks-q-0018
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An audit finds that a namespace's billing-reader group has `get` permission on Secrets through an older
+  binding. A new RoleBinding grants the group access only to ConfigMaps. The team plans to rely on the new binding
+  to remove the credential exposure.
+question: What is the correct next step to ensure the group no longer has Secret read access?
+options:
+- id: a
+  text: Add a higher-priority RoleBinding that lists ConfigMaps but omits Secrets.
+- id: b
+  text: Change the new Role's resource list to an empty list so it overrides earlier rules.
+- id: c
+  text: Rename the Secret objects so the existing binding no longer matches them.
+- id: d
+  text: Find and remove or narrow the existing Secret-granting binding, then verify the group's effective access.
+answer:
+- d
+explanation:
+  correct: RBAC grants are additive. A later narrow binding does not cancel an earlier permission, so the existing
+    grant must be changed and the effective permission checked afterward.
+  wrong:
+    a: Kubernetes RBAC has no priority mechanism that makes a narrow binding override another applicable grant.
+    b: An empty or narrow rule does not revoke permissions granted by other roles and bindings.
+    c: Renaming objects does not remove the group's authorization to read Secret resources in the namespace.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: RBAC least privilege
+  checked: '2026-12-13'
+  expect:
+  - Least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ica-q-0039
+exam: istio-ica
+lang: ja
+scenario: コンプライアンスレビューにより、tax.example.org へのアウトバウンドリクエストは専用の Istio egress gateway を経由する必要があります。ServiceEntry にはすでにホストが登録されていますが、ゲートウェイのメトリクスにはリクエストが記録されない一方、アプリケーションからの呼び出しは成功しています。
+question: 管理者は次に何を調べるべきですか？
+options:
+- id: a
+  text: ルート設定が tax ホストに対して egress gateway を選択し、トラフィックをその先へ転送しているかどうか。
+- id: b
+  text: ServiceEntry がすべての宛先 Pod と同じ名前空間にあるかどうか。
+- id: c
+  text: tax ホスト名の背後にあるすべてのパブリック IP に対して WorkloadEntry オブジェクトが存在するかどうか。
+- id: d
+  text: ServiceEntry によって、ゲートウェイの Deployment が Kubernetes Ingress リソースに変わるかどうか。
+explanation:
+  correct: ホストを登録しただけでは、リクエストはゲートウェイ経由でルーティングされません。ルートでゲートウェイを選択し、外部宛先への転送経路を設定する必要があります。
+  wrong:
+    b: 名前空間の可視性が設定の適用範囲に影響することはありますが、呼び出しが機能し、ホストも登録されているなら、ゲートウェイのメトリクスが空のままの場合にまず確認すべきなのは、ゲートウェイへのルートが欠けていることです。
+    c: DNS でホストされるパブリックサービスでは、変動するパブリックアドレスをそれぞれ WorkloadEntry として登録する必要は通常ありません。
+    d: ServiceEntry と Kubernetes Ingress は異なるリソースです。登録によって Ingress リソースに変換されたり、インストールされたりすることはありません。

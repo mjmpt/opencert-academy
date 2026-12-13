@@ -1,0 +1,47 @@
+id: pcdb-q-0061
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer can accept a short write pause, but its initial database copy will take hours. The source must
+  stay available while the destination is prepared.
+question: Which migration pattern best fits this requirement?
+options:
+- id: a
+  text: A continuous migration with an initial load followed by change replication.
+- id: b
+  text: A one-time snapshot migration with writes disabled for the full copy.
+- id: c
+  text: A manual export performed after the application is switched to the target.
+- id: d
+  text: A dual-write deployment that treats both databases as independent primaries.
+answer:
+- a
+explanation:
+  correct: Continuous migration loads a snapshot and then replicates changes, allowing the source to remain active
+    until a short controlled cutover.
+  wrong:
+    b: A one-time snapshot is a point-in-time dump and load; writes cannot continue safely throughout that copy.
+    c: Exporting after switching traffic leaves earlier target data unaccounted for and does not provide a migration
+      sequence.
+    d: Database Migration Service does not support a dual-write scenario with both source and destination writable
+      peers.
+sources:
+- url: https://docs.cloud.google.com/database-migration/docs/overview
+  title: Database Migration Service overview
+  checked: '2026-12-13'
+  expect:
+  - Continuous migration
+  - initial full dump and load
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

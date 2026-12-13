@@ -1,0 +1,44 @@
+id: ghadmin-q-0097
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator needs to add a credential to an organization repository without putting its value in
+  shell history or the workflow file.
+question: Which GitHub CLI action matches this task?
+options:
+- id: a
+  text: Run `gh secret list` and append the value to its output.
+- id: b
+  text: Run `gh variable set NAME` because variables are encrypted automatically.
+- id: c
+  text: Add a `secrets:` block to the repository's README file.
+- id: d
+  text: Set a repository secret with `gh secret set NAME` and enter the value at the prompt.
+answer:
+- d
+explanation:
+  correct: '`gh secret set NAME` defaults to repository scope and prompts for the value when one is not supplied.'
+  wrong:
+    a: Listing reports secret metadata and is not the command for creating or updating a secret.
+    b: Variables are for configuration rather than sensitive values, and the proposed command does not create an
+      Actions secret.
+    c: A README is tracked source content and is not a secret store.
+sources:
+- url: https://cli.github.com/manual/gh_secret_set
+  title: gh secret set (GitHub CLI manual)
+  checked: '2026-12-13'
+  expect:
+  - Paste secret value for the current repository in an interactive prompt
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

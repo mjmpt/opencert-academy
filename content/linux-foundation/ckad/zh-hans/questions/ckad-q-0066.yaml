@@ -1,0 +1,20 @@
+id: ckad-q-0066
+exam: ckad
+lang: zh-hans
+scenario: 某策略 peer 应仅匹配标签为 `role=client` 且位于标签为 `team=store` 的命名空间中的 Pod。
+question: 选择器应如何编写？
+options:
+- id: a
+  text: 使用两个 peer 列表项，每项各放一个选择器，以便检查两个条件。
+- id: b
+  text: 仅使用 namespaceSelector，并依赖策略的 podSelector 来识别客户端。
+- id: c
+  text: 在同一个 peer 项中同时放置 namespaceSelector 和 podSelector。
+- id: d
+  text: 为每个当前客户端 Pod 地址使用一个 IPBlock。
+explanation:
+  correct: 同一个 peer 项中的选择器采用逻辑与关系：命名空间和 Pod 都必须匹配。分开的 peer 项则表示备选条件。
+  wrong:
+    a: 多个 peer 项表示备选条件，因此任意一个选择器匹配即可，不能要求两个条件同时满足。
+    b: 策略的 podSelector 选择受策略管理的 Pod，而不是客户端 peer；单独的 namespaceSelector 也缺少 Pod 标签条件。
+    d: Pod IP 可能变化，IPBlock 也无法表达题目要求的命名空间与 Pod 标签条件。

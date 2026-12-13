@@ -1,0 +1,20 @@
+id: awsdeng-q-0067
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 派遣团队应能查看本地区的订单，但不应看到其他地区对应的记录。该表通过集成的 Lake Formation 服务进行查询。
+question: 数据工程师应配置哪种数据筛选功能？
+options:
+- id: a
+  text: 针对其他地区的 S3 生命周期过期规则。
+- id: b
+  text: 针对该表的 KMS 密钥轮换计划。
+- id: c
+  text: 针对 region 分区的 Glue 爬网程序计划。
+- id: d
+  text: 基于 region 列的行筛选器。
+explanation:
+  correct: 行级安全根据 region 等列的值，限制主体可检索的记录。
+  wrong:
+    a: 过期规则会删除数据，而不是提供特定角色的可见范围。
+    b: 密钥轮换涉及加密密钥生命周期，不负责筛选行。
+    c: 爬网程序用于发现或更新元数据，不是授权筛选器。

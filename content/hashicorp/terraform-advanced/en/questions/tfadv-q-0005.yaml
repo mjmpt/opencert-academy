@@ -1,0 +1,45 @@
+id: tfadv-q-0005
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator changed a route directly in the cloud console during an outage. The team wants Terraform to
+  record the observed value in state before deciding whether configuration should adopt it or restore the previous
+  route.
+question: Which planning approach matches this immediate state-reconciliation goal?
+options:
+- id: a
+  text: Run a targeted normal plan and apply it to force the provider route back to configuration.
+- id: b
+  text: Run a normal plan with refresh disabled so Terraform preserves its existing state view.
+- id: c
+  text: Run a refresh-only plan, review the observed values, and apply it if state should record them.
+- id: d
+  text: Run terraform show on the state file because show writes remote observations into state.
+answer:
+- c
+explanation:
+  correct: Refresh-only planning focuses on reconciling state with remote objects. Applying the reviewed refresh-only
+    plan records observations and does not change remote infrastructure.
+  wrong:
+    a: A normal targeted plan evaluates configuration changes and is not the refresh-only state reconciliation requested.
+    b: Skipping refresh retains stale observations and defeats the stated goal.
+    d: Show displays state or plans; it does not refresh provider observations or write state.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-13'
+  expect:
+  - -refresh-only
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

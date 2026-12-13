@@ -1,0 +1,47 @@
+id: ica-q-0035
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A VirtualService has an HTTP rule matching `x-release-ring: payroll-test`, followed by a general weighted
+  route. An engineer moves the general route above the test rule.'
+question: What is the main risk for requests carrying the test header?
+options:
+- id: a
+  text: The general rule is evaluated after every matching rule, so the test route remains preferred.
+- id: b
+  text: The general rule may match first and handle those requests before the targeted test rule.
+- id: c
+  text: Istio combines both rules' weights into one service-wide ratio.
+- id: d
+  text: Header matching automatically disables weighted routing for the fallback rule.
+answer:
+- b
+explanation:
+  correct: HTTP route rules are ordered. Istio uses the first rule that matches, so a broad earlier rule can capture
+    requests intended for a later specific rule.
+  wrong:
+    a: Route evaluation does not prefer the most specific rule regardless of order. The configured order determines
+      which matching rule is selected first.
+    c: Weights are associated with destinations in a selected forwarding rule. Istio does not merge unrelated rules
+      into a global ratio.
+    d: Header matches do not disable weight-based forwarding in a separate rule. The issue is that the later rule
+      might not be selected.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/virtual-service/
+  title: Virtual Service (Istio)
+  checked: '2026-12-13'
+  expect:
+  - first rule matching an incoming request
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

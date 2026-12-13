@@ -1,0 +1,43 @@
+id: kcsa-q-0094
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A web service does not call the Kubernetes API, but its Pod still has a service account token mounted.
+question: Which change most directly removes this unnecessary API credential from the workload?
+options:
+- id: a
+  text: Disable automatic service account token mounting for the Pod.
+- id: b
+  text: Move the Pod to a namespace with a different name.
+- id: c
+  text: Set the container memory request to zero.
+- id: d
+  text: Add a cluster-wide read-only RoleBinding to the service account.
+answer:
+- a
+explanation:
+  correct: When a workload has no API requirement, disabling automatic token mounting removes an unnecessary credential
+    from its Pod configuration.
+  wrong:
+    b: Changing a namespace name does not disable token mounting.
+    c: Resource requests do not govern API credentials.
+    d: A RoleBinding adds authority and does not remove a mounted token.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/service-accounts/
+  title: Service Accounts
+  checked: '2026-12-13'
+  expect:
+  - automountServiceAccountToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

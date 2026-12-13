@@ -1,0 +1,26 @@
+id: awsscs-q-0070
+exam: aws-security-specialty
+lang: es
+scenario: Un servicio de auditoría central está integrado con AWS Organizations. Durante la limpieza, un operador
+  planea desactivar la integración directamente en la consola de Organizations, pero es posible que el servicio
+  deba eliminar los recursos que creó.
+question: ¿Qué enfoque conserva mejor el comportamiento de limpieza del servicio?
+options:
+- id: a
+  text: Elimine manualmente todos los roles vinculados al servicio antes de cambiar el acceso de confianza.
+- id: b
+  text: Desactive la integración desde la consola, CLI o API del servicio de confianza cuando esté disponible.
+- id: c
+  text: Quite la cuenta de administración de la organización para detener la integración.
+- id: d
+  text: Asocie una SCP que deniegue el principal del servicio y deje habilitado el acceso de confianza.
+explanation:
+  correct: AWS recomienda usar el flujo de trabajo del servicio integrado cuando esté disponible, para que pueda
+    realizar la limpieza necesaria al desactivar el acceso de confianza.
+  wrong:
+    a: La eliminación manual de los roles generados puede interrumpir el comportamiento del servicio y no ejecuta
+      el flujo de limpieza documentado por el servicio.
+    c: La cuenta de administración es propietaria de la organización; quitarla no es la forma admitida de retirar
+      una integración de servicio.
+    d: Una denegación de SCP no equivale a desactivar el acceso de confianza y puede dejar el estado de la integración
+      y los recursos en una situación incoherente.

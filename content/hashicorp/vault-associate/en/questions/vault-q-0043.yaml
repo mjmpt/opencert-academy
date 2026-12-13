@@ -1,0 +1,45 @@
+id: vault-q-0043
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A renewable service token has 30 minutes remaining. Its owner requests renewal and the token
+  has an applicable maximum TTL.
+question: What does successful renewal do?
+options:
+- id: a
+  text: Extends the current validity window when renewal is allowed, subject to applicable limits.
+- id: b
+  text: Removes every maximum lifetime from the token.
+- id: c
+  text: Changes the token into a batch token.
+- id: d
+  text: Replaces its attached policies with the root policy.
+answer:
+- a
+explanation:
+  correct: Renewal extends the token’s current validity when allowed, subject to its applicable maximum
+    TTL and renewal rules.
+  wrong:
+    b: Renewal does not remove a configured maximum lifetime.
+    c: Renewal does not change a service token into a batch token.
+    d: Renewal does not replace attached policies with root policy.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/token/lookup
+  title: token lookup command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault token lookup
+  - accessor
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

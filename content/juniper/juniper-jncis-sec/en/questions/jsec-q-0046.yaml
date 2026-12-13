@@ -1,0 +1,44 @@
+id: jsec-q-0046
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch SRX identifies a domain that matches the organization's malicious DNS intelligence. The incident
+  lead wants to stop the client from reaching that destination while preserving a useful signal for investigation.
+question: Which configured DNS action best fits this goal?
+options:
+- id: a
+  text: Sinkhole the matching DNS request and review the resulting event
+- id: b
+  text: Add the client to a broad permanent deny policy
+- id: c
+  text: Reclassify the endpoint as an IoT device
+- id: d
+  text: Disable DNS inspection for the branch zone
+answer:
+- a
+explanation:
+  correct: DNS sinkholing redirects a malicious request to a controlled destination and can provide evidence of
+    the client attempt. The endpoint still needs investigation.
+  wrong:
+    b: A permanent broad deny may disrupt unrelated traffic and is not the DNS action requested.
+    c: Device classification does not treat the malicious domain decision.
+    d: Disabling inspection removes the control that identified the threat.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-dns-sinkhole-overview.html
+  title: DNS Sinkhole Overview
+  checked: '2026-12-13'
+  expect:
+  - redirect malicious requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

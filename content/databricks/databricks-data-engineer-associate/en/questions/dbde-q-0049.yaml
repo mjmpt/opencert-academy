@@ -1,0 +1,44 @@
+id: dbde-q-0049
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A job's API read sometimes fails because of brief service interruptions. The task writes its result using
+  a stable key, so rerunning it will not duplicate records.
+question: Which job configuration addresses these temporary task errors?
+options:
+- id: a
+  text: Remove the task dependency so it starts earlier
+- id: b
+  text: Add a For each task with a single repeated value
+- id: c
+  text: Route every successful run through the false branch
+- id: d
+  text: Add a bounded retry policy to the API read task
+answer:
+- d
+explanation:
+  correct: A retry policy reruns a failed task and is appropriate when the error may be transient and repeated execution
+    is safe.
+  wrong:
+    a: Changing ordering does not address the temporary API failure and may break data dependencies.
+    b: A loop repeats work over inputs and does not specifically recover a failed API call.
+    c: Branch routing does not retry a task that has failed.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - Retries specify how many times a particular task should be re-run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

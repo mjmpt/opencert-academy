@@ -1,0 +1,24 @@
+id: awsscs-q-0012
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma função do Lambda é executada com sucesso, mas seu grupo de logs padrão do CloudWatch está vazio. A
+  configuração da função mostra um grupo de logs personalizado.
+question: Qual verificação trata melhor essa discrepância?
+options:
+- id: a
+  text: Aumentar o tempo limite da função, pois invocações bem-sucedidas não emitem logs.
+- id: b
+  text: Criar um alarme de métrica com o nome do grupo de logs padrão.
+- id: c
+  text: Conceder ao serviço Lambda permissão para ler o bucket do código-fonte do aplicativo.
+- id: d
+  text: Inspecionar o grupo de logs personalizado e as permissões da função de execução para esse destino.
+explanation:
+  correct: O Lambda pode ser configurado para enviar logs a outro grupo. Verifique esse grupo e as ações necessárias
+    da função de execução para carregar eventos.
+  wrong:
+    a: O tempo limite afeta a duração da execução e não explica por que os logs estão sendo procurados no grupo
+      errado.
+    b: Um alarme com o nome padrão monitorará o destino errado e não poderá corrigir a entrega dos logs.
+    c: A leitura do código-fonte do aplicativo não tem relação com a gravação de logs de invocação no CloudWatch
+      Logs.

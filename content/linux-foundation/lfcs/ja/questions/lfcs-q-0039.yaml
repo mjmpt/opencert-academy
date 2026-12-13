@@ -1,0 +1,21 @@
+id: lfcs-q-0039
+exam: lfcs
+lang: ja
+scenario: Linux ルーターにはアドレスが設定された 2 つのインターフェースがあります。ファイアウォールルールは forward チェーンで新しいパケットを許可しますが、パケットは受信ネットワークから出ていきません。このホストは、これらのインターフェース間で
+  IPv4 をルーティングするよう設定されています。
+question: IPv4 パケット転送が有効かどうかを確認するため、管理者が最初に調べるべきカーネル設定はどれですか？
+options:
+- id: a
+  text: '`net.ipv4.conf.default.rp_filter`'
+- id: b
+  text: '`net.ipv4.conf.all.accept_redirects`'
+- id: c
+  text: '`net.ipv4.tcp_syncookies`'
+- id: d
+  text: '`net.ipv4.ip_forward`'
+explanation:
+  correct: カーネルでは `net.ipv4.ip_forward` がインターフェース間のパケット転送を制御する設定として記載されており、デフォルトでは無効です。
+  wrong:
+    a: リバースパスフィルタリングは送信元ルートの整合性を検査し、パケットの受け入れに影響することがありますが、IPv4 転送を有効にはしません。
+    b: この設定は ICMP リダイレクトメッセージを受け入れるかどうかを制御するものであり、ホストがインターフェース間でパケットをルーティングするかどうかは制御しません。
+    c: TCP syncookie は、特定の SYN バックログ条件下での処理に対応するものであり、IP ルーティングを有効にしません。

@@ -1,0 +1,20 @@
+id: cks-q-0076
+exam: cks
+lang: zh-hans
+scenario: 集群运维人员在一次 RoleBinding 更改未出现在中央记录中后，检查审计策略。API 服务器已配置审计策略文件，相关请求与一条元数据级别规则匹配。
+question: 运维人员应预期该匹配规则记录哪些信息？
+options:
+- id: a
+  text: 请求发生时完整的应用容器文件系统。
+- id: b
+  text: 完整的请求和响应正文，但不包括用户身份。
+- id: c
+  text: 仅由 RoleBinding 控制器创建的 Kubernetes Event 对象。
+- id: d
+  text: 用户和请求上下文，不包括请求或响应正文。
+explanation:
+  correct: 元数据级别会记录请求上下文，例如用户、时间戳、资源和动词，但不记录请求或响应正文。
+  wrong:
+    a: 审计事件记录 API 活动，而不是容器文件系统的快照。
+    b: 捕获正文需要更高级别的审计级别，而且所述选项错误地省略了元数据。
+    c: API 审计记录不同于 Kubernetes Event 对象，它描述的是 API 请求活动。

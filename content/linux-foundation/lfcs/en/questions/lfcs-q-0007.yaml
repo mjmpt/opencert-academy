@@ -1,0 +1,46 @@
+id: lfcs-q-0007
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Debian web node reports that a security library has a newer candidate, but the administrator has only
+  run a repository metadata refresh so far.
+question: Which action installs eligible upgrades after the package index is current?
+options:
+- id: a
+  text: Run dpkg -i against the name of the library package.
+- id: b
+  text: Run apt-mark hold against the library package.
+- id: c
+  text: Run apt upgrade and review the proposed package transaction.
+- id: d
+  text: Run apt update again because update installs candidate packages.
+answer:
+- c
+explanation:
+  correct: apt upgrade applies eligible upgrades using the refreshed package index and presents a transaction to
+    review. Ubuntu documentation separates updating the index from upgrading installed software.
+  wrong:
+    a: dpkg -i expects a local Debian archive file and does not resolve repository dependencies or select upgrades
+      by package name.
+    b: A hold prevents normal processing of a package. It would delay the requested update rather than install it.
+    d: apt update refreshes repository metadata. Repeating it does not install the candidate version.
+sources:
+- url: "https://ubuntu.com/server/docs/how-to/software/package-management/"
+  title: Install and manage packages (Ubuntu Server documentation)
+  checked: '2026-12-13'
+  expect:
+  - "Update the package index"
+  - "sudo apt upgrade"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

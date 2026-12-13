@@ -1,0 +1,20 @@
+id: awsdop-q-0108
+exam: aws-devops-pro
+lang: ja
+scenario: GuardDuty の検出結果は、疑わしい API アクティビティがある EC2 インスタンスを特定しています。
+question: 対応担当者が、関連する AWS API リクエストを行った人物と、変更された設定状態の両方を特定するのに最も役立つ証拠の組み合わせはどれですか？
+options:
+- id: a
+  text: CloudTrail イベントから ID と時間枠を特定し、AWS Config のリソース履歴と関連付ける
+- id: b
+  text: GuardDuty の重大度と検出結果の件数のみを使用する
+- id: c
+  text: AWS Config アグリゲータをリクエスト ID のログとして使用する
+- id: d
+  text: CloudWatch の CPU メトリクスと EventBridge ルールの履歴を使用する
+explanation:
+  correct: CloudTrail イベントはリクエストを行った ID と API アクティビティを特定し、AWS Config のリソース履歴は経時的な設定変更を示します。
+  wrong:
+    b: 重大度と検出結果の件数からは、API の呼び出し元を特定できず、リソースの設定変更も確認できません。
+    c: Config アグリゲータは設定データとコンプライアンスデータを要約するものであり、API リクエスト ID のログではありません。
+    d: CPU メトリクスはワークロードの動作を示します。また、EventBridge ルールの履歴からは、必要な ID と設定変更の証拠を得られません。

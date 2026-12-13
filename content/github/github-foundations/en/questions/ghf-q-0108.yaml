@@ -1,0 +1,44 @@
+id: ghf-q-0108
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer needs a standard scaffold for new projects and expects generated repositories to receive automatic
+  history merges from the scaffold later.
+question: What should the reviewer clarify?
+options:
+- id: a
+  text: A branch creates an independent repository with separate settings.
+- id: b
+  text: Forks cannot contain branches or pull requests.
+- id: c
+  text: Templates generate independent repositories with unrelated histories, so they do not provide that ongoing
+    merge relationship.
+- id: d
+  text: Repository search automatically synchronizes generated project files.
+answer:
+- c
+explanation:
+  correct: Template-generated repositories are independent and do not receive ongoing history merges from the template.
+  wrong:
+    a: A branch is part of an existing repository and does not create an independent repository with separate settings.
+    b: Forks support branches and pull requests, so those capabilities are not absent.
+    d: Search helps locate repositories but does not synchronize their files.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - Branches created from a template have unrelated histories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: pmp-q-0214
+exam: pmp
+lang: pl
+scenario: Konkurent wprowadza tańszy produkt o podobnych funkcjach. W ciągu miesiąca prognozy popytu na produkt projektu gwałtownie spadają.
+question: Jaka reakcja wspierająca projekt jest właściwa?
+options:
+- id: a
+  text: Obniżyć wszystkie standardy jakości, aby dorównać cenie
+- id: b
+  text: Poczekać na coroczny przegląd strategii
+- id: c
+  text: Ocenić wpływ sytuacji rynkowej na zakres i rejestr zadań, ustalić priorytety możliwych reakcji i regularnie ponawiać przegląd w miarę zmian na rynku
+- id: d
+  text: Kontynuować pierwotny zakres bez zmian
+explanation:
+  correct: Właściwe działanie polega na ocenie zmian na rynku zewnętrznym i ustaleniu priorytetów w rejestrze zadań. Niezmieniony zakres na zmienionym rynku podważa wiarygodność uzasadnienia biznesowego.
+  wrong:
+    a: Obniżanie jakości prowadzi do wyścigu na dno bez analizy sytuacji.
+    b: Coroczny cykl przeglądu nie uwzględnia miesięcznych zmian na rynku.
+    d: Niezmieniony zakres zakłada, że rynek się nie zmienił.

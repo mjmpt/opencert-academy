@@ -1,0 +1,47 @@
+---
+id: tf-q-0080
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6a
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A consultant starts in a fresh local Terraform directory and needs to prepare it before planning.
+question: Which command should replace the blank in `terraform ____` to initialize the directory before planning?
+options:
+- id: a
+  text: plan
+- id: b
+  text: init
+- id: c
+  text: apply
+- id: d
+  text: validate
+answer:
+- b
+explanation:
+  correct: '`terraform init` initializes a working directory before a plan can be generated.'
+  wrong:
+    a: '`terraform plan` creates a proposed execution plan after initialization.'
+    c: '`terraform apply` executes a plan and is not the initialization command.'
+    d: '`terraform validate` checks configuration, but initialization should be completed first.'
+sources:
+- url: https://developer.hashicorp.com/terraform/language/backend
+  title: Backend Configuration
+  checked: '2026-12-12'
+  expect:
+  - backend defines where Terraform stores its state data files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- init
+fold_case: true
+---

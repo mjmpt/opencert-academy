@@ -1,0 +1,19 @@
+id: pmp-q-0157
+exam: pmp
+lang: pl
+scenario: Po raz pierwszy w programie prawidłowo przeprowadzane jest zamknięcie etapu.
+question: Które dwie czynności należą do kończenia zamknięcia? (Wybierz dwie.)
+options:
+- id: a
+  text: Zakończyć sprawy związane z zamówieniami, finansami i zasobami zgodnie z dokumentacją
+- id: b
+  text: Po cichu rozpocząć zakres kolejnego etapu
+- id: c
+  text: Usunąć artefakty robocze, aby zaoszczędzić miejsce
+- id: d
+  text: Sporządzić końcowe wnioski wyciągnięte z doświadczeń i syntezę retrospektywy oraz zarchiwizować je na potrzeby przyszłych etapów
+explanation:
+  correct: Kończenie zamknięcia wyraźnie obejmuje wnioski i retrospektywy oraz zakończenie spraw związanych z zamówieniami, finansami i zasobami. Ciche rozpoczęcie kolejnego etapu omija nadzór, a usunięcie dokumentów niszczy ścieżkę audytu.
+  wrong:
+    b: Ciche kontynuowanie omija nadzór nad etapami.
+    c: Usunięcie dokumentacji niszczy możliwość prześledzenia działań.

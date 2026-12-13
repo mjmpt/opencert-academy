@@ -1,0 +1,20 @@
+id: ckad-q-0051
+exam: ckad
+lang: zh-hans
+scenario: 一个 Pod 包含一个请求 300m CPU 的应用容器和一个请求 150m CPU 的日志 sidecar。两者同时运行。候选节点还剩 400m 可分配 CPU。
+question: 为什么调度器可能会拒绝将 Pod 放置到该节点？
+options:
+- id: a
+  text: 调度器比较近期 CPU 使用量，而不是声明的请求量
+- id: b
+  text: Pod 请求量为 300m，因为调度时不计入 sidecar 的请求
+- id: c
+  text: 即使没有设置限制，也必须把 sidecar 的限制加到应用容器的请求上
+- id: d
+  text: 常规容器的请求总量为 450m，超过节点剩余容量
+explanation:
+  correct: 同时运行的常规容器会将各自的请求量计入 Pod 的需求。总计 450m，超过了该节点剩余的 400m。
+  wrong:
+    a: 调度器根据声明的请求量决定放置位置，而不是仅依据近期使用量。
+    b: sidecar 是常规容器，其请求量会计入放置决策。
+    c: 题目没有给出 sidecar 的限制，而且限制不会加到请求量上。

@@ -1,0 +1,45 @@
+id: ghf-q-0039
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintainer has an agreed fix for a documented bug. An engineer has committed the implementation and
+  test to a feature branch. The team wants reviewers to inspect the proposed diff before it becomes part of the
+  default branch.
+question: Which collaboration feature best supports this review step?
+options:
+- id: a
+  text: A pull request from the feature branch to the intended base branch.
+- id: b
+  text: A repository discussion announcing that code exists.
+- id: c
+  text: A new issue containing only the branch name.
+- id: d
+  text: A release note published before the change is merged.
+answer:
+- a
+explanation:
+  correct: A pull request proposes branch changes for discussion and review before merge, letting reviewers inspect
+    the diff and checks.
+  wrong:
+    b: A discussion can announce a topic, but it does not provide the branch diff and review workflow.
+    c: An issue tracks work, but it does not present the feature branch as a proposed change for review.
+    d: Release notes describe a release and do not replace pre-merge code review.
+sources:
+- url: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests
+  title: Pull requests documentation (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use pull requests to propose, discuss, and merge changes on GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

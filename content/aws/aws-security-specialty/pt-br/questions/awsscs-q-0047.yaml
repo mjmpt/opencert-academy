@@ -1,0 +1,23 @@
+id: awsscs-q-0047
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma política de plataforma concede a uma função de desenvolvedor ec2:RunInstances. O limite de permissões
+  da conta permite ações do S3 e do CloudWatch, mas não permite ações do EC2. Não há nenhuma negação explícita.
+question: Qual é o resultado efetivo quando a função tenta iniciar uma instância?
+options:
+- id: a
+  text: A solicitação é negada porque a permissão concedida pela identidade excede o limite
+- id: b
+  text: A solicitação é permitida porque a política de identidade a concede
+- id: c
+  text: O limite concede a inicialização porque define o máximo
+- id: d
+  text: A solicitação é permitida, a menos que uma SCP também a negue
+explanation:
+  correct: As permissões de identidade e um limite se intersectam. O limite não inclui a ação do EC2, portanto a
+    função não pode executá-la.
+  wrong:
+    b: Uma permissão concedida pela identidade é insuficiente quando um limite de permissões não permite a mesma
+      ação.
+    c: Um limite define um teto e não concede ações por si só.
+    d: O limite já restringe esta solicitação. Não é necessária uma SCP para essa negação.

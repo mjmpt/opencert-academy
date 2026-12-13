@@ -1,0 +1,44 @@
+id: otca-q-0041
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service runs on a virtual machine and must send traces to a local process before any data leaves
+  the host. The platform team is comparing Collector deployment patterns.
+question: Which deployment pattern best matches this requirement?
+options:
+- id: a
+  text: A gateway Collector shared by every service in the region
+- id: b
+  text: A backend exporter configured directly in the application SDK
+- id: c
+  text: A Collector agent running alongside the application on its host
+- id: d
+  text: A central Collector with no local process or forwarding hop
+answer:
+- c
+explanation:
+  correct: The agent pattern places a Collector alongside an application or on the same host, making it the local
+    telemetry hop.
+  wrong:
+    a: A gateway is a central endpoint, not a local Collector beside the application.
+    b: Direct SDK export skips the requested local Collector process.
+    d: A central Collector is not a local process on the application host.
+sources:
+- url: https://opentelemetry.io/docs/collector/deploy/agent/
+  title: Agent deployment pattern
+  checked: '2026-12-13'
+  expect:
+  - Collector instance that runs alongside the application or on the same host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

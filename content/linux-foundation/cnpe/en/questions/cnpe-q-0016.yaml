@@ -1,0 +1,47 @@
+id: cnpe-q-0016
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance platform is preparing a candidate version that must pass automated validation before normal
+  users reach it. The team has configured distinct active and preview Services and wants the validation result to
+  control promotion.
+question: Which rollout mechanism should the team configure to hold the Service switch until its candidate checks
+  succeed?
+options:
+- id: a
+  text: A canary traffic weight that immediately increases candidate exposure.
+- id: b
+  text: A post-promotion analysis that runs only after the traffic switch.
+- id: c
+  text: A Kubernetes readiness probe on the active Service object.
+- id: d
+  text: A pre-promotion AnalysisRun associated with the blue-green strategy.
+answer:
+- d
+explanation:
+  correct: A blue-green pre-promotion analysis can gate the Service selector switch until the candidate analysis
+    succeeds.
+  wrong:
+    a: A traffic weight describes staged canary exposure and does not provide the requested blue-green pre-switch
+      validation gate.
+    b: Post-promotion analysis runs after traffic has changed, so it cannot hold the initial Service switch.
+    c: Readiness probes are configured for containers or Pods, not as a Service-level promotion analysis mechanism.
+sources:
+- url: https://argo-rollouts.readthedocs.io/en/stable/features/analysis/
+  title: Argo Rollouts analysis
+  checked: '2026-12-13'
+  expect:
+  - block the Service selector switch until the AnalysisRun finishes successfully
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

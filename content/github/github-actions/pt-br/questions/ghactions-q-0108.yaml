@@ -1,0 +1,27 @@
+id: ghactions-q-0108
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho de lançamento precisa criar um lançamento em um segundo repositório, mas a política da organização
+  impede que o `GITHUB_TOKEN` do repositório atual acesse esse repositório. A tarefa foi aprovada para automação com escopo
+  restrito.
+question: Qual próxima etapa trata melhor o limite de acesso e mantém o escopo da credencial fácil de revisar?
+options:
+- id: a
+  text: Altere todos os trabalhos do fluxo de trabalho para `write-all` e tente novamente a solicitação de lançamento.
+- id: b
+  text: Coloque um PAT clássico de um mantenedor no YAML do fluxo de trabalho para que fique disponível em todas as execuções.
+- id: c
+  text: Desative a restrição da organização e use o token atual sem alterar o fluxo de trabalho.
+- id: d
+  text: Use um token de instalação do GitHub App aprovado ou um PAT com escopo restrito, armazenado como segredo e limitado
+    ao acesso necessário ao repositório.
+explanation:
+  correct: O GitHub documenta um token de instalação do GitHub App ou um PAT como alternativas quando o token integrado não
+    tem as permissões necessárias. Limite o escopo da credencial ao acesso necessário, armazene-a como segredo e gerencie
+    seu ciclo de vida.
+  wrong:
+    a: '`write-all` altera as permissões do contexto do token atual e não resolve um limite de política da organização para
+      outro repositório.'
+    b: Um PAT não deve ser incorporado ao código-fonte do fluxo de trabalho. O token amplo de um mantenedor também pode expor
+      autoridade de usuário sem relação com a tarefa.
+    c: Contornar o controle não é um projeto de credenciais e remove o limite de acesso pretendido pela organização.

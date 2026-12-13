@@ -1,0 +1,46 @@
+id: pcet-q-0056
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A test captures one error record twice in the console. The named child logger and the root logger each
+  have a handler, and propagation remains enabled.
+question: What is the most direct configuration change to prevent duplicate handling while retaining centralized
+  root output?
+options:
+- id: a
+  text: Remove the child handler and let records propagate to the root handler.
+- id: b
+  text: Raise the child logger level so the root handler receives fewer records.
+- id: c
+  text: Set every ancestor logger to DEBUG so records are formatted once.
+- id: d
+  text: Replace the child logger with a direct call to print().
+answer:
+- a
+explanation:
+  correct: A child handler and an ancestor handler can both process the propagated record. Removing the redundant
+    child handler preserves root handling.
+  wrong:
+    b: A higher threshold may hide needed events and does not address duplicated handler placement.
+    c: Ancestor levels do not ensure one formatting pass and setting them to DEBUG can increase output.
+    d: print bypasses the logging hierarchy and removes structured level and routing behavior.
+sources:
+- url: https://docs.python.org/3/library/logging.html
+  title: logging, Logging facility for Python
+  checked: '2026-12-13'
+  expect:
+  - it may emit the same record multiple times
+  - propagation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

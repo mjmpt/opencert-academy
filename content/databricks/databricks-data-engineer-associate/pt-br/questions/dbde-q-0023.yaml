@@ -1,0 +1,26 @@
+id: dbde-q-0023
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um aplicativo exporta uma população crescente de arquivos que deverá chegar a milhões. Novos campos JSON
+  opcionais aparecem várias vezes por trimestre.
+question: Qual abordagem o engenheiro de dados deve avaliar primeiro?
+options:
+- id: a
+  text: Auto Loader com um local de esquema e um comportamento de evolução do destino projetados explicitamente.
+- id: b
+  text: Um loop de notebook mantido manualmente que lista todos os objetos antes de cada carga.
+- id: c
+  text: Uma consulta JDBC contínua ao bucket do armazenamento de objetos.
+- id: d
+  text: COPY INTO, porque sempre descobre milhões de arquivos com mais eficiência do que o Auto Loader.
+explanation:
+  correct: O Databricks identifica o Auto Loader como a opção escalável para populações de arquivos na casa dos
+    milhões e destaca seus recursos primitivos de inferência e evolução de esquema. O esquema Delta de destino também
+    precisa ser tratado.
+  wrong:
+    b: A listagem manual repetida aumenta a responsabilidade operacional personalizada e não é a primeira opção
+      escalável na situação descrita.
+    c: JDBC é um método de conectividade com bancos de dados, não uma interface de ingestão de arquivos do armazenamento
+      de objetos.
+    d: A documentação distingue o Auto Loader como mais adequado para milhões de arquivos; COPY INTO ainda pode
+      ser útil para recargas selecionadas.

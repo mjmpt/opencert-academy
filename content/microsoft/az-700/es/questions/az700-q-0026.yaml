@@ -1,0 +1,26 @@
+id: az700-q-0026
+exam: az-700
+lang: es
+scenario: Una plataforma de pagos debe seguir funcionando si falla su ubicación principal de emparejamiento de ExpressRoute.
+  El proveedor puede ofrecer un segundo circuito en otra ubicación mediante una ruta física independiente.
+question: ¿Qué diseño satisface mejor el requisito?
+options:
+- id: a
+  text: Usar dos sesiones BGP en un circuito y mantener ambas en la ubicación principal
+- id: b
+  text: Habilitar FastPath en la puerta de enlace existente y aumentar el ancho de banda del circuito
+- id: c
+  text: Implementar un segundo circuito en una ubicación de emparejamiento distinta y probar la conmutación por
+    error
+- id: d
+  text: Agregar un segundo emparejamiento privado en el mismo circuito y en la ubicación principal
+explanation:
+  correct: Los circuitos independientes en ubicaciones de emparejamiento distintas responden ante el fallo de una
+    ubicación. La ruta física independiente mejora la diversidad de dominios de fallo, y una prueba de conmutación
+    por error controlada verifica la ruta de recuperación.
+  wrong:
+    a: El circuito ya tiene conexiones perimetrales redundantes, pero una segunda sesión en la misma ubicación no
+      protege ante el fallo de esa ubicación.
+    b: FastPath se refiere a rutas de datos de puerta de enlace aptas, y el ancho de banda no proporciona resiliencia
+      ante el fallo de una ubicación.
+    d: Un segundo emparejamiento en la misma ubicación no protege ante la interrupción de esa ubicación.

@@ -1,0 +1,45 @@
+id: cnpa-q-0035
+exam: cnpa
+objective_ids:
+- cnpa-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A policy denies a Pod created directly with kubectl. A Deployment is accepted, but its Pods never become
+  available.
+question: What should the operator inspect first?
+options:
+- id: a
+  text: The Deployment API response only, because it proves the Pods were admitted.
+- id: b
+  text: Events and admission results for the controller-created Pod objects.
+- id: c
+  text: The RoleBinding for the kubelet, because admission does not inspect Pods.
+- id: d
+  text: The container image pull policy, because it controls API admission.
+answer:
+- b
+explanation:
+  correct: Controllers submit separate Pod creation requests. Inspecting events and admission results for those
+    Pods can reveal the rejection that prevents rollout.
+  wrong:
+    a: An accepted Deployment object does not establish that its separately created Pods passed admission; the controller
+      can still fail to create them.
+    c: The stated symptom points to admission feedback; changing kubelet RBAC is not the first diagnostic step.
+    d: Image pull policy affects image retrieval behavior, not admission policy evaluation.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Validating admission policies allow configurable validation checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,44 @@
+id: ghactions-q-0008
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: 'A build job creates a binary on its runner. A deploy job has `needs: build` but starts on another hosted
+  runner and cannot find the file.'
+question: What should the administrator add?
+options:
+- id: a
+  text: A job output containing the full binary bytes.
+- id: b
+  text: 'An `if: always()` condition on deploy.'
+- id: c
+  text: A `needs` entry for the workflow name.
+- id: d
+  text: Artifact upload in build and artifact download in deploy.
+answer:
+- d
+explanation:
+  correct: A job dependency controls ordering and exposes metadata, not the runner filesystem. Transfer the binary
+    as an artifact.
+  wrong:
+    a: Outputs are intended for small values, not transferring a build file.
+    b: This changes execution conditions and does not transfer any files.
+    c: '`needs` names job IDs, and a dependency alone still would not share files.'
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/storing-workflow-data-as-artifacts
+  title: Store and share data with workflow artifacts
+  checked: '2026-12-13'
+  expect:
+  - upload-artifact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

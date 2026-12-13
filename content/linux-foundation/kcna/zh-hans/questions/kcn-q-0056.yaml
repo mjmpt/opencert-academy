@@ -1,0 +1,21 @@
+id: kcn-q-0056
+exam: kcna
+lang: zh-hans
+scenario: '`shipping` 命名空间中的客户端 Pod 将 `inventory-api.fulfillment` 解析为一个地址，但其 HTTP
+  请求超时。同一请求从 `fulfillment` 中的 Pod 发出时则成功。'
+question: 哪项调查最有助于区分可能的原因？
+options:
+- id: a
+  text: 在收集更多证据前替换应用镜像
+- id: b
+  text: 在管理员工作站上反复验证 DNS 记录
+- id: c
+  text: 提高所有后端 Pod 的存活探针 failureThreshold
+- id: d
+  text: 比较特定命名空间的 NetworkPolicy 和客户端路径行为
+explanation:
+  correct: 名称解析成功，而且同一 Service 从另一个命名空间访问时正常。应先比较策略，并检查从 shipping 发出的确切客户端路径，再考虑更改后端镜像。
+  wrong:
+    a: 现有证据并未指向镜像，替换镜像还有可能引入另一个变量。
+    b: 故障客户端所在的上下文中已经成功解析名称。
+    c: 只有一个命名空间出现超时，并不能证明后端存活状态检查失败。

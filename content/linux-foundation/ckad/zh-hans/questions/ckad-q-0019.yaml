@@ -1,0 +1,20 @@
+id: ckad-q-0019
+exam: ckad
+lang: zh-hans
+scenario: 平台团队已批准 chart `platform/reporting` 的 `3.6.1` 版本。命名空间 `qa` 中尚无该 release。
+question: 应使用哪个命令将其安装为名为 `reporting-qa` 的 release，并在需要时创建 `qa`？
+options:
+- id: a
+  text: helm upgrade reporting-qa platform/reporting --version 3.6.1 -n qa
+- id: b
+  text: helm repo add reporting-qa platform/reporting -n qa
+- id: c
+  text: kubectl apply -f platform/reporting:3.6.1 -n qa
+- id: d
+  text: helm install reporting-qa platform/reporting --version 3.6.1 -n qa --create-namespace
+explanation:
+  correct: 所需操作是首次安装。该命令指定了 release 名称、chart、固定版本、命名空间以及创建命名空间的选项。
+  wrong:
+    a: upgrade 假定该 release 已存在。
+    b: 仓库别名用于配置 chart 来源，不会安装 release。
+    c: kubectl apply 接受 Kubernetes 清单，而不是 chart 引用。

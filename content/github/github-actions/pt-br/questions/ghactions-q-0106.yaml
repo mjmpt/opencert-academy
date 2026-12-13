@@ -1,0 +1,25 @@
+id: ghactions-q-0106
+exam: github-actions
+lang: pt-br
+scenario: 'Um fluxo de trabalho atualiza um rótulo em um problema do repositório. No momento, seu trabalho solicita
+  `contents: write` e `issues: write`, embora não altere arquivos do repositório.'
+question: Qual ajuste de permissões segue o princípio do menor privilégio para esta operação?
+options:
+- id: a
+  text: 'Mantenha `issues: write` e remova `contents: write` se nenhuma outra etapa precisar dele.'
+- id: b
+  text: Remova o mapa de permissões e aceite qualquer acesso fornecido pelo executor.
+- id: c
+  text: 'Defina `permissions: write-all` para que chamadas futuras à API do GitHub não falhem.'
+- id: d
+  text: Substitua o token integrado por um token de acesso pessoal com acesso de administração ao repositório.
+explanation:
+  correct: 'O fluxo de trabalho precisa atualizar um rótulo de problema, então `issues: write` é relevante. Remover
+    a autoridade de gravação de conteúdo não utilizada restringe o que uma etapa comprometida pode fazer.'
+  wrong:
+    b: Omitir um mapa explícito não demonstra uma decisão de menor privilégio e pode deixar os padrões mais amplos
+      do que o necessário.
+    c: '`write-all` concede amplo acesso sem relação com a rotulagem de problemas e dificulta a auditoria da autoridade
+      do trabalho.'
+    d: Uma credencial vinculada a um usuário com acesso administrativo concede muito mais autoridade do que esta
+      operação em um problema do repositório exige.

@@ -1,0 +1,24 @@
+id: lfcs-q-0077
+exam: lfcs
+lang: de
+scenario: Während einer kurzen Verlangsamung führt ein Administrator `vmstat 2 6` aus. Die erste Zeile zeigt hohe historische
+  Paging-Gesamtwerte, während die späteren Zeilen wenig Aktivität zeigen.
+question: Wie sollte der Administrator den ersten Bericht interpretieren?
+options:
+- id: a
+  text: Er stellt exakt die ersten zwei Sekunden nach dem Start des Befehls dar.
+- id: b
+  text: Er zeigt den Durchschnitt seit dem Systemstart. Verwenden Sie daher spätere Intervallzeilen, um die Verlangsamung
+    zu beurteilen.
+- id: c
+  text: Er meldet nur den Prozess, der aktuell den meisten Speicher belegt.
+- id: d
+  text: Er zeigt die prognostizierte Paging-Rate für die nächsten sechs Intervalle.
+explanation:
+  correct: Der anfängliche `vmstat`-Bericht fasst die Durchschnittswerte seit dem letzten Neustart zusammen. Nachfolgende
+    Berichte beschreiben die angeforderten Messzeiträume.
+  wrong:
+    a: Die erste Zeile ist keine Zwei-Sekunden-Messung; die Verzögerung gilt für zusätzliche Berichte.
+    c: '`vmstat` meldet systemweite Informationen zu Prozessen, Speicher, Paging, E/A und CPU statt des Speicherverbrauchs
+      eines einzelnen Prozesses.'
+    d: Der Befehl meldet gemessene Statistiken und keine Prognose für zukünftiges Paging.

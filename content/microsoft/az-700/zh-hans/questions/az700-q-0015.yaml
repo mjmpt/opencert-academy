@@ -1,0 +1,20 @@
+id: az700-q-0015
+exam: az-700
+lang: zh-hans
+scenario: 面向 Internet 的服务托管在 VNet 中的公共 IP 资源上。安全团队要求提供网络层防护，以抵御分布式拒绝服务攻击。
+question: 哪项操作可以满足所述可用性要求？
+options:
+- id: a
+  text: 启用 WAF 策略，并将其 HTTP 规则集视为网络层 DDoS 缓解措施。
+- id: b
+  text: 为该 VNet 配置 DDoS Network Protection，并确认公共资源在其保护范围内。
+- id: c
+  text: 添加 NSG 拒绝规则，阻止所有来自陌生源地址的入站流量。
+- id: d
+  text: 创建专用 DNS 区域，并将其链接到包含该公共服务的 VNet。
+explanation:
+  correct: DDoS Network Protection 是 Azure 为关联 VNet 范围内符合条件的公共资源提供网络层 DDoS 防护的控制措施。
+  wrong:
+    a: WAF 用于处理应用程序层 HTTP 流量，与网络层 DDoS 防护不同。
+    c: 宽泛的源地址拒绝规则不等同于托管 DDoS 缓解措施，还可能阻止合法用户。
+    d: 专用 DNS 支持专用名称解析，不能缓解针对公共端点的流量洪泛攻击。

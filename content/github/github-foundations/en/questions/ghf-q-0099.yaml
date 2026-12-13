@@ -1,0 +1,46 @@
+id: ghf-q-0099
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team needs reliable alerts for vulnerability advisories affecting a dependency. An engineer follows
+  the project maintainer and sees dashboard activity.
+question: What should the team do next?
+options:
+- id: a
+  text: Assume following grants access to private advisories and organization repositories.
+- id: b
+  text: Treat the personal dashboard as a complete audit log for every repository event.
+- id: c
+  text: Keep the follow for discovery, and use its approved repository or security monitoring process for required
+    alerts.
+- id: d
+  text: Remove the dependency because following cannot replace a security process.
+answer:
+- c
+explanation:
+  correct: Following helps discover public activity, while required vulnerability alerts should come from an approved
+    security or repository monitoring process.
+  wrong:
+    a: Following does not grant access to private advisories or repositories.
+    b: A dashboard feed is not a complete, durable record of every repository event.
+    d: Following is not a substitute for security monitoring, but that alone does not mean the dependency should
+      be removed.
+sources:
+- url: https://docs.github.com/en/get-started/exploring-projects-on-github/following-people
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - receive notifications about their activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

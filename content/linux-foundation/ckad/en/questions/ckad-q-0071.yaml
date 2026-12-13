@@ -1,0 +1,46 @@
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+lang: en
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ckad-q-0071
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: medium
+scenario: The `store` Ingress rule sends `/shop` traffic to a Service using pathType Prefix. A user reports that
+  `/shopping` also reaches that backend, but the application team intended only `/shop` and descendants.
+question: Which interpretation of Prefix is correct?
+options:
+- id: a
+  text: It matches any path whose characters begin with `/shop`, including `/shopping`.
+- id: b
+  text: It matches `/shop` and paths below that path element, such as `/shop/cart`.
+- id: c
+  text: It matches only the exact path `/shop`, including no trailing slash.
+- id: d
+  text: It interprets `/shop` as a regular expression by default.
+answer:
+- b
+explanation:
+  correct: Ingress Prefix matching is path-element based, so `/shop` and `/shop/cart` match while `/shopping` does
+    not.
+  wrong:
+    a: That describes a raw character prefix and would incorrectly include `/shopping`.
+    c: Exact is the path type for an exact path match.
+    d: Regular-expression behavior is not the standard meaning of Prefix.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName

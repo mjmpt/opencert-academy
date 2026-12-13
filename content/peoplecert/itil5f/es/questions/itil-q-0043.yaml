@@ -1,0 +1,27 @@
+id: itil-q-0043
+exam: itil5f
+lang: es
+scenario: Un centro de servicio mide el tiempo de primera respuesta en minutos y celebra
+  la rapidez, mientras que los clientes valoran que los problemas queden resueltos.
+  Aumenta el número de tickets a medida que crecen los contactos repetidos.
+question: ¿Qué principios deberían corregir el conjunto de métricas?
+options:
+- id: a
+  text: Centrarse en el valor y progresar iterativamente con retroalimentación, evaluando
+    los resultados y comentarios de los clientes en vez de medir solo la rapidez interna
+- id: b
+  text: Colaborar y promover la visibilidad únicamente
+- id: c
+  text: Mantenerlo simple midiendo un solo dato
+- id: d
+  text: Optimizar y automatizar todo lo que gestione el centro
+explanation:
+  correct: Centrarse en el valor vuelve a poner en primer plano los resultados para
+    los consumidores. La retroalimentación iterativa de los clientes revela los contactos
+    repetidos que las métricas de rapidez ocultan.
+  wrong:
+    b: La colaboración ayuda, pero la corrección de las métricas requiere centrarse
+      en el valor y establecer ciclos de retroalimentación.
+    c: Una única métrica sencilla que mide lo equivocado es una simplificación perjudicial.
+    d: Sin centrarse en el valor, la automatización solo acelera un comportamiento
+      equivocado.

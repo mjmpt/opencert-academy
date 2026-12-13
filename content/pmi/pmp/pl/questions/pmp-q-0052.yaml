@@ -1,0 +1,15 @@
+id: pmp-q-0052
+exam: pmp
+lang: pl
+scenario: "Dla usługi zarządzanej opracowywany jest kwartalny przegląd oczekiwań."
+question: "Które dwie praktyki najlepiej pomagają zarządzać oczekiwaniami w czasie? (Wybierz dwie odpowiedzi.)"
+options:
+  - { id: a, text: "Śledzić satysfakcję i sygnały dotyczące oczekiwań w poszczególnych grupach klientów między formalnymi przeglądami" }
+  - { id: b, text: "Ponownie potwierdzać zobowiązania dotyczące wyników, gdy zmieniają się zachowania lub pojawiają sygnały zmiany zakresu" }
+  - { id: c, text: "Zamrozić pierwotną wartość bazową oczekiwań i zabronić jej ponownego rozpatrywania" }
+  - { id: d, text: "Przeprowadzać ankiety wyłącznie po otrzymaniu skarg" }
+explanation:
+  correct: "Ciągłe monitorowanie i ponowne potwierdzanie ustaleń po zmianie sygnałów pomaga utrzymać zgodność wyników z oczekiwaniami. Zamrożona wartość bazowa i ankiety wyłącznie po skargach wykrywają problem dopiero po jego wystąpieniu."
+  wrong:
+    c: "Zamrożona wartość bazowa wprowadza w błąd, gdy rzeczywistość się zmienia."
+    d: "Ankiety uruchamiane skargami są opóźnionymi wskaźnikami."

@@ -1,0 +1,20 @@
+id: gcpnet-q-0022
+exam: google-cloud-network-engineer
+lang: ja
+scenario: 検査パスは、タグ付き VM グループからのパケットにのみ適用し、送信元範囲と宛先範囲の両方に一致させる必要があります。
+question: このトラフィック選択をサポートするルートと次ホップはどれですか？
+options:
+- id: a
+  text: 数値の優先度がより低い、広範囲を対象とするデフォルト静的ルート。
+- id: b
+  text: ポリシーをピアにエクスポートする VPC Network Peering。
+- id: c
+  text: VM ネットワーク タグをエンコードする Cloud Router のアドバタイズメント。
+- id: d
+  text: 内部パススルー Network Load Balancer をターゲットとするポリシーベースのルート。
+explanation:
+  correct: ポリシーベースのルートでは、ネットワーク タグによって VM への適用対象を指定し、一致するトラフィックを内部パススルー Network Load Balancer に直接送信できます。
+  wrong:
+    a: 広範囲を対象とする静的ルートは宛先プレフィックスで選択されるため、意図した範囲を超えるトラフィックに影響します。
+    b: ポリシーベースのルートは VPC Network Peering を介して交換されません。
+    c: BGP アドバタイズメントで交換するのはプレフィックスであり、VM タグに基づくパケット選択ではありません。

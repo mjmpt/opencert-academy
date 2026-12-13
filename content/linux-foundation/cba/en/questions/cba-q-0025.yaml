@@ -1,0 +1,44 @@
+id: cba-q-0025
+exam: cba
+objective_ids:
+- cba-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Backstage operator keeps shared settings in app-config.yaml and selects app-config.production.yaml after
+  it. The production overlay changes only app.baseUrl.
+question: How should the operator expect the configuration values to be combined?
+options:
+- id: a
+  text: The two files are ignored unless BACKSTAGE_ENV is also set.
+- id: b
+  text: The files merge, with the later baseUrl taking precedence and other base values retained.
+- id: c
+  text: The production file replaces the entire base configuration document.
+- id: d
+  text: The production file can override only environment variables, not YAML values.
+answer:
+- b
+explanation:
+  correct: Backstage merges configuration sources. Objects merge recursively, and the later value for a conflicting
+    key has higher priority.
+  wrong:
+    a: BACKSTAGE_ENV is one way to select environment files, but explicit config flags also select files.
+    c: A later file does not discard all earlier object keys when it contains only a partial overlay.
+    d: Later YAML files can override earlier YAML values.
+sources:
+- url: https://backstage.io/docs/next/conf/writing/
+  title: Writing Backstage Configuration Files
+  checked: '2026-12-13'
+  expect:
+  - Configuration is stored in YAML format in app-config.yaml files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

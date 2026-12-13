@@ -1,0 +1,20 @@
+id: pmp-q-0154
+exam: pmp
+lang: pl
+scenario: Etap kończy się po wytworzeniu produktów końcowych, ale nikt nie uzyskał od zainteresowanych stron zatwierdzenia zakończenia ani nie potwierdził gotowości do przekazania.
+question: Których czynników wspomagających zamknięcie brakuje?
+options:
+- id: a
+  text: Zwolnić zasoby
+- id: b
+  text: Zarchiwizować dokumenty
+- id: c
+  text: Uzyskać od zainteresowanych stron zatwierdzenie zakończenia i potwierdzić gotowość do przejścia do operacji lub kolejnego etapu
+- id: d
+  text: Zarejestrować wnioski wyciągnięte z doświadczeń
+explanation:
+  correct: Zamknięcie rozpoczyna się od zatwierdzenia względem kryteriów ukończenia i potwierdzenia gotowości do przekazania. Rejestracja i archiwizacja następują po odbiorze.
+  wrong:
+    a: Zwolnienie zasobów przed potwierdzeniem gotowości zagraża przekazaniu.
+    b: Zarchiwizowanie nieodebranej pracy ukrywa problem.
+    d: Wnioski wyciągnięte z doświadczeń zakładają zaakceptowane zakończenie, z którego można się uczyć.

@@ -1,0 +1,44 @@
+id: pcpp1-q-0072
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application reads retry_limit from an INI section. The setting must be an integer from one through
+  five, and startup should fail for an invalid value rather than silently use a default.
+question: Which configuration handling best meets this requirement?
+options:
+- id: a
+  text: Read the value with get(), then treat any string as a valid retry count
+- id: b
+  text: Use getint() without a fallback, then reject values outside the allowed range
+- id: c
+  text: Use getboolean() and convert False to one retry
+- id: d
+  text: Use getint() with fallback=3 and skip range validation
+answer:
+- b
+explanation:
+  correct: getint() converts the setting and raises for a missing or invalid required value. A separate range check
+    enforces the application constraint.
+  wrong:
+    a: get() returns text, so it neither converts nor validates an integer.
+    c: A retry count is numeric, not a boolean setting.
+    d: A fallback hides a missing required value, and a converted integer can still lie outside the permitted range.
+sources:
+- url: https://docs.python.org/3/library/configparser.html#supported-datatypes
+  title: configparser supported datatypes
+  checked: '2026-12-13'
+  expect:
+  - Supported Datatypes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

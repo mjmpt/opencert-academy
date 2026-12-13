@@ -1,0 +1,20 @@
+id: awsdop-q-0019
+exam: aws-devops-pro
+lang: ko
+scenario: EC2 배포 그룹에 배포 구성이 지정되어 있지 않습니다.
+question: CodeDeploy는 기본적으로 어떤 사전 정의 구성을 사용합니까?
+options:
+- id: a
+  text: CodeDeployDefault.OneAtATime
+- id: b
+  text: CodeDeployDefault.HalfAtATime
+- id: c
+  text: CodeDeployDefault.AllAtOnce
+- id: d
+  text: 한 번에 하나의 가용 영역을 업데이트하는 사용자 지정 구성.
+explanation:
+  correct: EC2/온프레미스에서는 배포 구성을 지정하지 않은 경우 CodeDeploy가 OneAtATime을 사용합니다.
+  wrong:
+    b: HalfAtATime은 별도로 선택할 수 있는 사전 정의 구성입니다.
+    c: AllAtOnce는 문서화된 기본값이 아니라 직접 선택해야 합니다.
+    d: 영역별 정상 호스트 동작이 필요한 경우 사용자 지정 영역 구성을 만들어야 합니다.

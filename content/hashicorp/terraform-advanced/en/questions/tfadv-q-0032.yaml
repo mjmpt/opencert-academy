@@ -1,0 +1,45 @@
+id: tfadv-q-0032
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A deployment pipeline reads a production password from Vault with a Terraform data source and passes it
+  to a managed database resource. The security team requires that pipeline logs never expose the value.
+question: What additional control is most directly needed?
+options:
+- id: a
+  text: Store the Vault path in a sensitive output for the pipeline to read.
+- id: b
+  text: Rename the data source so its address does not mention the database.
+- id: c
+  text: Restrict state and saved-plan access because Terraform may record the retrieved value.
+- id: d
+  text: Run terraform refresh before each plan to clear older state values.
+answer:
+- c
+explanation:
+  correct: Reading a value through Vault does not prevent Terraform from handling or recording it. State and plans
+    should be treated as sensitive and access restricted.
+  wrong:
+    a: The path is not a substitute for protecting the returned secret, and an output adds an unnecessary interface.
+    b: Resource labels do not change whether Terraform evaluates or persists a returned value.
+    d: Refresh updates Terraform's view of managed objects. It is not a secure deletion operation for earlier state
+      versions.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/manage-sensitive-data
+  title: Manage sensitive data in your configuration (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Terraform stores those secrets in its state and plan files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

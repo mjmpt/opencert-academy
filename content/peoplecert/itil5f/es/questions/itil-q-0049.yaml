@@ -1,0 +1,29 @@
+id: itil-q-0049
+exam: itil5f
+lang: es
+scenario: Un incidente relacionado con un nuevo proveedor provoca el incumplimiento
+  de dos contratos. En la revisión se descubre que no había umbrales de escalado,
+  por lo que cada equipo esperó a que decidiera otra persona.
+question: ¿Qué mejora de gobernanza aborda la causa raíz?
+options:
+- id: a
+  text: Añadir más paneles de control
+- id: b
+  text: Excluir a los proveedores de las decisiones
+- id: c
+  text: Formar al personal para que tenga más valor
+- id: d
+  text: Definir de antemano las estructuras de gobernanza, los derechos de decisión,
+    las vías de escalado y los umbrales, utilizando los activos de procesos de la
+    organización
+explanation:
+  correct: 'El fallo se debe a un diseño de gobernanza incompleto: quién decide, cuándo
+    se escalan los problemas y a partir de qué umbrales. Los paneles y la valentía
+    no sustituyen los derechos de decisión.'
+  wrong:
+    a: La visibilidad sin derechos de decisión deja a todo el mundo informado, pero
+      a nadie responsable.
+    b: Se necesita la aportación del proveedor. La gobernanza determina cómo vinculan
+      las decisiones a todas las partes.
+    c: La valentía individual no es fiable. Las vías de escalado convierten el escalado
+      en un procedimiento habitual.

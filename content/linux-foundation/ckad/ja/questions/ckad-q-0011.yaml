@@ -1,0 +1,20 @@
+id: ckad-q-0011
+exam: ckad
+lang: ja
+scenario: ワーカーでヘルパーコンテナと一時ファイルを共有する必要があります。Pod の削除時にファイルが失われても問題ありません。
+question: どのボリュームソースが適していますか？
+options:
+- id: a
+  text: Use a standalone PVC and retain it after every rollout.
+- id: b
+  text: Use hostPath so the helper sees the node filesystem.
+- id: c
+  text: Use an emptyDir mounted by both containers.
+- id: d
+  text: Use a Secret volume for mutable work files.
+explanation:
+  correct: Pod のスコープに属する emptyDir は両方のコンテナにマウントでき、意図した一時的なライフサイクルを持ちます。
+  wrong:
+    a: PVC を使うと、使い捨ての作業領域には不要な独立したストレージのライフサイクルが加わります。
+    d: Secret ボリュームは機密設定を公開するためのものであり、一般的な変更可能な作業領域には適しません。
+    b: hostPath はワークロードをノード上のローカルパスに依存させます。Pod 間共有には不要です。

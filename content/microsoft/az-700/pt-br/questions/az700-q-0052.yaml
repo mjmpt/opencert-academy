@@ -1,0 +1,24 @@
+id: az700-q-0052
+exam: az-700
+lang: pt-br
+scenario: Um desenvolvedor informa que o tráfego TCP pela porta 8443 de uma VM Web para uma VM de API está sendo
+  negado.
+question: Qual recurso do Network Watcher identifica a regra de NSG correspondente a esse fluxo específico?
+options:
+- id: a
+  text: Captura de pacotes
+- id: b
+  text: Connection Monitor
+- id: c
+  text: Verificação de fluxo de IP
+- id: d
+  text: Topologia
+explanation:
+  correct: A verificação de fluxo de IP avalia um fluxo especificado e informa se ele é permitido ou negado e qual
+    regra de segurança correspondeu.
+  wrong:
+    a: A captura de pacotes registra pacotes e não identifica diretamente a regra de NSG correspondente como resultado
+      principal.
+    b: O Connection Monitor avalia a conectividade ao longo do tempo, mas a saída solicitada é a regra de segurança
+      correspondente a um fluxo fornecido.
+    d: A Topologia visualiza recursos de rede e suas relações, em vez de avaliar essa tupla de fluxo.

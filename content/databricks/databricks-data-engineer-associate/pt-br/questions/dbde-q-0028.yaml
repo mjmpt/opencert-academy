@@ -1,0 +1,26 @@
+id: dbde-q-0028
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe de varejo percebe que cadeias de caracteres de quantidade malformadas se tornam nulas durante
+  a conversão de tipo. O contrato Silver exige uma quantidade inteira positiva e registros rejeitados rastreáveis.
+question: O que a transformação deve fazer antes da publicação?
+options:
+- id: a
+  text: Substituir toda quantidade nula por zero para que as somas posteriores continuem numéricas.
+- id: b
+  text: Filtrar silenciosamente as linhas malformadas e publicar apenas os registros restantes.
+- id: c
+  text: Manter a quantidade como uma cadeia de caracteres sem validação e depender da conversão de tipo do painel.
+- id: d
+  text: Contabilizar as conversões inválidas, separar as linhas rejeitadas e publicar as linhas válidas de acordo
+    com a regra documentada.
+explanation:
+  correct: Contabilizar as conversões inválidas e encaminhar as linhas rejeitadas separadamente para que a saída
+    Silver válida siga o contrato de inteiro positivo e preserve a rastreabilidade.
+  wrong:
+    a: Substituir quantidades malformadas ou ausentes por zero fabrica dados de negócio aparentemente válidos e
+      oculta a falha na conversão de tipo.
+    b: A filtragem silenciosa perde os registros rejeitados e sua trilha de auditoria, contrariando o requisito
+      de rastreabilidade.
+    c: Manter o campo como texto adia a validação e deixa os consumidores posteriores sem o contrato de inteiro
+      exigido.

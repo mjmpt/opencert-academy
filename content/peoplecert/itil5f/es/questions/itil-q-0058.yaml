@@ -1,0 +1,20 @@
+id: itil-q-0058
+exam: itil5f
+lang: es
+scenario: 'Dos regiones aplican de forma distinta la gestión de incidentes: una registra primero el impacto en el cliente y la otra, los nombres de los dispositivos. Comparar los informes del grupo se vuelve imposible.'
+question: ¿Qué beneficio de la guía de prácticas falta?
+options:
+- id: a
+  text: Eliminar el contexto local
+- id: b
+  text: Contar con la misma plantilla en todas las regiones
+- id: c
+  text: Usar una única herramienta en todas las regiones
+- id: d
+  text: Contar con una estructura de prácticas coherente basada en las guías oficiales, que permita compartir propósito, entradas, salidas y métricas con adaptación local
+explanation:
+  correct: Las guías de prácticas proporcionan una estructura y unas definiciones comunes. Las regiones pueden adaptar la ejecución y, a la vez, mantener comparables el propósito, las interfaces y las métricas.
+  wrong:
+    a: Las guías permiten adaptar las prácticas. No eliminan el contexto.
+    b: Los niveles de dotación pueden variar legítimamente. La comparabilidad se consigue mediante definiciones y métricas compartidas.
+    c: Las herramientas pueden variar. La estructura de la guía, no la herramienta, permite la comparación.

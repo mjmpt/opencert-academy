@@ -1,0 +1,44 @@
+id: dbde-q-0017
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants persisted destination tables from a supported operational database and managed incremental
+  movement.
+question: Which pattern fits?
+options:
+- id: a
+  text: Lakeflow Connect managed ingestion using a governed connection and pipeline.
+- id: b
+  text: A query against the source from a notebook with embedded credentials.
+- id: c
+  text: A file connector configured to write directly into the source database.
+- id: d
+  text: Lakehouse Federation only, because it always materializes source tables.
+answer:
+- a
+explanation:
+  correct: Managed connectors use a connection and ingestion pipeline to move source data into Unity Catalog destination
+    tables.
+  wrong:
+    b: Embedded credentials violate the governed connection model and leave retries unmanaged.
+    c: The proposed direction and connector type do not describe Lakeflow Connect ingestion.
+    d: Federation supports querying external data without moving all data into destination tables.
+sources:
+- url: https://docs.databricks.com/aws/en/ingestion/lakeflow-connect
+  title: Lakeflow Connect connector concepts
+  checked: '2026-12-13'
+  expect:
+  - Managed connectors produce ingestion pipelines that are governed by Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

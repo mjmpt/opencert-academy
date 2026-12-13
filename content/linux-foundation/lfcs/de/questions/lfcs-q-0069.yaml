@@ -1,0 +1,26 @@
+id: lfcs-q-0069
+exam: lfcs
+lang: de
+scenario: Ein virtuelles Blockgerät meldet bei der Verarbeitung paralleler Anforderungen eine Auslastung von 100
+  Prozent. Sein Durchsatz ist stabil, die Anwendungslatenz normal, und die Speicherplattform stellt separate Metriken
+  für Warteschlange und Latenz bereit.
+question: Welche Interpretation ist vor einer Empfehlung zur Änderung des Volumes am sinnvollsten?
+options:
+- id: a
+  text: Das Volume sofort vergrößern, weil allein die Auslastung eine Sättigung beweist.
+- id: b
+  text: Schlussfolgern, dass das Gerät seinen maximal möglichen Durchsatz erreicht hat.
+- id: c
+  text: Die Auslastung als einen Messwert behandeln und Warteschlange, Wartezeit, Durchsatz, Workload und Plattformmetriken
+    vergleichen.
+- id: d
+  text: Den Gerätebericht ignorieren, weil paralleler Speicher nicht mit Linux-Zählern überwacht werden kann.
+explanation:
+  correct: Die Auslastung muss zusammen mit anderen Messwerten und dem Parallelitätsmodell des Geräts interpretiert
+    werden. Die angegebene normale Latenz und der stabile Durchsatz belegen keine schädliche Sättigung.
+  wrong:
+    a: Ein einzelner Prozentwert reicht als Beleg für eine Kapazitätsänderung nicht aus. Einer solchen Änderung
+      sollten eine Prüfung des Workloads und der Plattform vorausgehen.
+    b: Die Kernel-Dokumentation weist darauf hin, dass die Auslastung kein universeller Messwert für den maximalen
+      Durchsatz ist, insbesondere bei Geräten mit paralleler E/A.
+    d: Linux-Zähler liefern weiterhin nützliche Trends. Sie brauchen Kontext und sollten nicht verworfen werden.

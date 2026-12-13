@@ -1,0 +1,20 @@
+id: awsdeng-q-0049
+exam: aws-data-engineer
+lang: ko
+scenario: 운영자는 실행 결과에 실행 ID뿐 아니라 Glue 작업을 식별하는 안정적인 방법도 포함되기를 원합니다.
+question: 최적화된 통합은 어떤 동작을 제공합니까?
+options:
+- id: a
+  text: 요청에서 JobName을 추출하여 응답에 삽입합니다
+- id: b
+  text: 모든 출력 파티션에 대해 크롤러를 생성합니다
+- id: c
+  text: 전체 S3 데이터 세트를 Step Functions 기록에 저장합니다
+- id: d
+  text: ETL 작업이 기록한 모든 행을 반환합니다
+explanation:
+  correct: 최적화된 통합은 JobName을 추출하여 응답에 삽입합니다. 그렇지 않으면 응답에는 일반적으로 JobRunID만 포함됩니다.
+  wrong:
+    b: 크롤러는 자동으로 생성되지 않습니다.
+    c: 대용량 데이터는 실행 기록이 아니라 S3에 저장해야 합니다.
+    d: 통합은 태스크 메타데이터를 반환하며 전체 데이터 세트를 반환하지 않습니다.

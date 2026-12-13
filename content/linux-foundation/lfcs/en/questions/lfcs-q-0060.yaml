@@ -1,0 +1,45 @@
+id: lfcs-q-0060
+exam: lfcs
+objective_ids:
+- lfcs-storage-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A remote NFS mount fails after a storage-server maintenance event. The local root filesystem is healthy,
+  and the application reports that the remote path is unavailable.
+question: Which investigation is the best first step before considering filesystem repair?
+options:
+- id: a
+  text: Run e2fsck on the NFS mount path while the application retries writes.
+- id: b
+  text: Reformat the client root filesystem to recreate the remote export.
+- id: c
+  text: Check server name resolution, network reachability, export status, and mount state.
+- id: d
+  text: Run mkfs.ext4 on the server export path from the client.
+answer:
+- c
+explanation:
+  correct: A remote mount outage should first be isolated across name resolution, transport, server export, and
+    client mount state.
+  wrong:
+    a: e2fsck checks local ext-family block filesystems and is not a repair tool for an NFS path.
+    b: Reformatting the root device is unrelated and would destroy local system data without restoring server availability.
+    d: mkfs requires a block-device target and would not repair an unavailable NFS export.
+sources:
+- url: https://docs.kernel.org/admin-guide/nfs/nfs-client.html
+  title: NFS Client, Linux kernel documentation
+  checked: '2026-12-13'
+  expect:
+  - NFS client
+  - File open and lock state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

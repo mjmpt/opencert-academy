@@ -1,0 +1,39 @@
+id: tf-q-0111
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8d
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security review finds the HCP Terraform VCS connection can access repositories unrelated to infrastructure.
+question: What is the best remediation?
+options:
+- id: a
+  text: Move all workspaces into one project so the token is hidden.
+- id: b
+  text: Replace the VCS connection with a notification integration.
+- id: c
+  text: Narrow the provider authorization to the smallest supported repository scope and recheck workspace associations.
+- id: d
+  text: Rename repositories so HCP Terraform will ignore unrelated code.
+answer:
+- c
+explanation:
+  correct: Provider authorization scope should be limited where supported, and workspace links should be checked
+    against intended repositories.
+  wrong:
+    a: Project placement does not change the provider authorization scope.
+    b: A notification integration cannot provide repository configuration.
+    d: Repository names do not restrict access.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/vcs
+  title: Connect to VCS providers
+  checked: '2026-12-12'
+  expect:
+  - To find out which repositories are available, access their contents, and create webhooks, HCP Terraform needs
+    access to your VCS provider
+  - HCP Terraform usually performs VCS actions using a designated VCS user account, but it has no other knowledge
+    about your VCS's authorization controls
+status: draft

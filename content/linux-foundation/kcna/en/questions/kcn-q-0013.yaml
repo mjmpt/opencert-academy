@@ -1,0 +1,47 @@
+id: kcn-q-0013
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital deployment must run only on nodes labeled for its hardware security module.
+question: Which scheduling control makes that label a hard requirement?
+options:
+- id: a
+  text: Pod anti-affinity against other API Pods
+- id: b
+  text: Preferred node affinity for the HSM label
+- id: c
+  text: A toleration for an HSM pool taint alone
+- id: d
+  text: nodeSelector requiring the HSM label
+answer:
+- d
+explanation:
+  correct: A nodeSelector requires every listed label to match before a node is eligible.
+  wrong:
+    a: Pod anti-affinity relates Pods to other Pods, not node hardware labels.
+    b: Preferred affinity is a preference, so other feasible nodes remain eligible.
+    c: A toleration permits a matching taint but does not select nodes by label.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - kube-scheduler
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - node affinity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: gdp-q-0037
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics company must process an unbounded stream of device events with coded transformations and write
+  the processed output to an analytics destination.
+question: Which processing pattern best matches the stated need?
+options:
+- id: a
+  text: A nightly Dataform workflow that reads only tables loaded after midnight.
+- id: b
+  text: A BigQuery view that waits for each device event before applying a code pipeline.
+- id: c
+  text: An Apache Beam pipeline executed by Dataflow for streaming processing.
+- id: d
+  text: A Cloud Storage lifecycle rule that converts event records as objects arrive.
+answer:
+- c
+explanation:
+  correct: Dataflow executes Apache Beam pipelines, which support streaming processing for unbounded events.
+  wrong:
+    a: A nightly table workflow is batch oriented and does not meet the continuous event requirement.
+    b: A view is a SQL query over data, not a code based stream processing runtime.
+    d: A lifecycle rule manages stored object transitions or deletion, not event transformation.
+sources:
+- url: https://cloud.google.com/dataflow/docs/overview
+  title: Dataflow overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - same programming model for both batch and stream analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

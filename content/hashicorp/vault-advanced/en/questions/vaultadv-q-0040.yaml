@@ -1,0 +1,43 @@
+id: vaultadv-q-0040
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A three-node Vault cluster uses Integrated Storage. One node is active and two are standbys. A maintenance
+  ticket asks whether deploying another Vault server will distribute ordinary read traffic across all nodes.
+question: What behavior should the operator expect from HA mode?
+options:
+- id: a
+  text: The active node handles requests, while standbys forward or redirect them.
+- id: b
+  text: Each node independently serves requests from its own Raft data copy.
+- id: c
+  text: The standby with the newest snapshot becomes a read-only active node.
+- id: d
+  text: Raft disables client traffic until all nodes hold the active lock.
+answer:
+- a
+explanation:
+  correct: HA elects one active node; standbys forward or redirect requests according to configuration.
+  wrong:
+    b: Replicated copies do not mean every node independently serves normal client requests as an active server.
+    c: A standby is not promoted based on snapshot age and does not become an additional active reader.
+    d: The cluster coordinates a single active node rather than requiring every node to hold the lock.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/ha
+  title: High availability mode (HA)
+  checked: '2026-12-13'
+  expect:
+  - all other nodes become standby nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

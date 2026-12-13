@@ -1,0 +1,44 @@
+id: ghactions-q-0070
+exam: github-actions
+objective_ids:
+- gha-actions-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineering group wants any workflow in its organization to reuse an action whose source should remain
+  internal.
+question: Which distribution model best fits the stated audience and visibility?
+options:
+- id: a
+  text: A starter workflow copied into every repository
+- id: b
+  text: A public repository with no access review
+- id: c
+  text: A Marketplace listing that hides its repository source
+- id: d
+  text: A private repository action with consumer access configured
+answer:
+- d
+explanation:
+  correct: A private repository can support controlled internal reuse when access and organization policies allow
+    the consuming repositories.
+  wrong:
+    a: A copied workflow is not a shared action distribution model and creates independent copies to maintain.
+    b: A public repository exposes source broadly and does not preserve the requested internal visibility.
+    c: Marketplace does not hide source or convert public action content into private content.
+sources:
+- url: https://docs.github.com/en/actions/creating-actions/about-custom-actions
+  title: About custom actions
+  checked: '2026-12-13'
+  expect:
+  - Actions can run directly on a machine or in a Docker container
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

@@ -1,0 +1,20 @@
+id: psmi-q-0072
+exam: psm-i
+lang: zh-hans
+scenario: 发布计划列出了目标日期和候选范围。一项新的客户测试揭示了一个可用性障碍。
+question: 应该怎么做？
+options:
+- id: a
+  text: 由于计划已获批准，因此保持范围不变。
+- id: b
+  text: 检查证据，并调整待办事项的排序或发布预测。
+- id: c
+  text: 为避免更改估算，在发布后再查看测试结果。
+- id: d
+  text: 要求 Developers 降低 Definition of Done 的标准，以保住日期。
+explanation:
+  correct: 客户测试证据可能改变产品价值或可行性，因此应检查证据，并调整待办事项的排序或预测。
+  wrong:
+    a: 出现新证据时，批准并不意味着范围不可更改。
+    c: 等到发布后再处理，会使团队无法在当前决策中利用相关证据。
+    d: Definition of Done 是质量承诺，不是保住日期的手段。

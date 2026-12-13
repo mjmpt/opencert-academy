@@ -1,0 +1,23 @@
+id: dbde-q-0046
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: A tabela Silver de um varejista recebe ocasionalmente registros com uma chave de transação nula. A equipe
+  quer manter esses registros visíveis durante uma migração de origem e, ao mesmo tempo, medir as violações.
+question: Qual comportamento de expectativa é mais adequado para esse período de monitoramento?
+options:
+- id: a
+  text: Descartar os registros que violam a condição antes que cheguem ao destino
+- id: b
+  text: Manter os registros que violam a condição e emitir métricas de expectativa
+- id: c
+  text: Interromper o fluxo no primeiro registro que violar a condição
+- id: d
+  text: Converter cada chave ausente em um identificador gerado
+explanation:
+  correct: O comportamento padrão de `expect` mantém os registros inválidos enquanto monitora as violações, permitindo
+    que a equipe observe a migração de origem.
+  wrong:
+    a: Uma política de descarte exclui as linhas inválidas, o que entra em conflito com o requisito de mantê-las
+      visíveis.
+    c: Uma política de falha interrompe o fluxo em vez de permitir que o processamento monitorado continue.
+    d: Uma expectativa avalia e responde a uma condição; ela não corrige nem cria automaticamente chaves de negócio.

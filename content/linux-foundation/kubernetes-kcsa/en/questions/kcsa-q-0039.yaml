@@ -1,0 +1,48 @@
+id: kcsa-q-0039
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A namespace is being moved to Pod Security Admission enforcement after several weeks of warning and audit
+  collection. One controller template still requests a privileged container, and its team says an existing replica
+  is healthy.
+question: Which action best handles the rollout?
+options:
+- id: a
+  text: Enforce immediately because existing healthy replicas prove future Pod requests comply.
+- id: b
+  text: Remove the controller and let its current Pod become unmanaged.
+- id: c
+  text: Keep warning indefinitely because admission cannot reject Pod creation requests.
+- id: d
+  text: Work with the owner to remediate or narrowly isolate the incompatible template, then validate enforcement
+    in staging.
+answer:
+- d
+explanation:
+  correct: Warning and audit provide discovery. Before enforcement, owners should correct nonconforming templates
+    or handle a justified exception narrowly, then test the policy transition.
+  wrong:
+    a: A healthy existing Pod does not prove a future create request will pass enforcement.
+    b: Removing the controller loses workload management and does not resolve the security requirement.
+    c: Enforce mode is specifically intended to reject nonconforming requests; warning mode is not mandatory forever.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - enforce
+  - audit
+  - warn
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

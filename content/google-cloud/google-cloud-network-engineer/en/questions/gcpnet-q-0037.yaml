@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team creates a private zone for a Shared VPC workload.
+question: Where should the zone be created to bind the Shared VPC network using the documented host-project model?
+options:
+- id: a
+  text: In the Shared VPC host project
+- id: b
+  text: In the workload VM project
+- id: c
+  text: In a separate billing account project
+- id: d
+  text: In the DNS registrar project
+answer:
+- a
+explanation:
+  correct: Cloud DNS private zones for Shared VPC use the host project and authorize the network.
+  wrong:
+    b: The host-project model places the zone with the Shared VPC owner.
+    c: A VM project is not necessarily the Shared VPC host.
+    d: Billing ownership does not establish Shared VPC zone scope.
+sources:
+- url: https://cloud.google.com/dns/docs/zones
+  title: Create, modify, and delete zones (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Each managed zone that you create is associated with a Google Cloud project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0037

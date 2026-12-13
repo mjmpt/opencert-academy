@@ -1,0 +1,47 @@
+id: psmi-q-0035
+exam: psm-i
+objective_ids:
+- psmi-framework-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A supplier team and an internal team contribute to one product. They disagree whether a verified integration
+  test is required before work counts in the shared Increment.
+question: Which response keeps the Sprint Backlog transparent while preserving the Sprint Goal?
+options:
+- id: a
+  text: Each team may use its own Definition of Done and combine results at review.
+- id: b
+  text: The Product Owner chooses the definition for each item.
+- id: c
+  text: The Scrum Master decides which test is mandatory for every product.
+- id: d
+  text: The teams mutually define and comply with the same Definition of Done.
+answer:
+- d
+explanation:
+  correct: Teams working together on one product must mutually define and comply with the same Definition of Done.
+  wrong:
+    a: Separate definitions can produce incompatible quality claims for a shared product.
+    b: The Product Owner is accountable for product value and backlog management, not defining quality alone.
+    c: The Scrum Master helps establish Scrum and effectiveness, but does not unilaterally set the product quality
+      standard.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

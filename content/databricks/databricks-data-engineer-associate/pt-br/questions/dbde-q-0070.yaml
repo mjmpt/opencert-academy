@@ -1,0 +1,21 @@
+id: dbde-q-0070
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um fluxo de trabalho de release deve implantar em staging somente se a configuração do bundle for válida.
+question: Qual comando deve ser usado na etapa bloqueante anterior à implantação?
+options:
+- id: a
+  text: databricks bundle validate -t staging
+- id: b
+  text: databricks bundle deploy -t staging
+- id: c
+  text: databricks bundle run -t staging
+- id: d
+  text: databricks bundle destroy -t staging
+explanation:
+  correct: bundle validate verifica a configuração do bundle e informa o target selecionado e a identidade do workspace.
+    Deve bloquear a implantação antes da execução de bundle deploy.
+  wrong:
+    b: Isso implanta recursos e não é a etapa de validação anterior à implantação.
+    c: Isso inicia um recurso em vez de validar a configuração.
+    d: Esse é um comando destrutivo do ciclo de vida, não a validação solicitada.

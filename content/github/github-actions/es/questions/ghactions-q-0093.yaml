@@ -1,0 +1,30 @@
+id: ghactions-q-0093
+exam: github-actions
+lang: es
+scenario: Una empresa agrega un token de producción como secreto de entorno y configura revisores obligatorios para
+  su entorno de producción. Un flujo de trabajo implementa una vista previa desde solicitudes de incorporación de
+  cambios y publica versiones de producción desde la rama predeterminada. El trabajo de vista previa no declara
+  ningún entorno.
+question: ¿Qué cambio conserva mejor los límites previstos para las credenciales?
+options:
+- id: a
+  text: Mueva el token a un secreto de organización visible para todos los repositorios, de modo que ambos trabajos
+    puedan usar el mismo nombre.
+- id: b
+  text: Declare el entorno de producción en ambos trabajos y luego confíe en los revisores para distinguir la implementación
+    de vista previa.
+- id: c
+  text: Copie el token en una variable de repositorio porque el flujo de trabajo de vista previa no usa un entorno
+    de producción.
+- id: d
+  text: Mantenga el secreto en el entorno de producción y declare ese entorno únicamente en el trabajo de producción.
+explanation:
+  correct: Los secretos de entorno están asociados al entorno con nombre. Solo el trabajo de producción debe usar
+    ese entorno protegido y recibir el secreto de implementación.
+  wrong:
+    a: El ámbito de organización aumenta el alcance potencial de la credencial y elimina el límite claro del entorno
+      descrito en el diseño de implementación.
+    b: Agregar el trabajo de vista previa al entorno de producción lo sometería a ese entorno y podría exponer el
+      secreto de producción al código de vista previa.
+    c: Las variables no son un lugar seguro para las credenciales, y mover el token al ámbito del repositorio amplía
+      los flujos de trabajo que pueden acceder a él.

@@ -1,0 +1,46 @@
+id: jsec-q-0027
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A data center sends a controlled test through a route-based VPN. The local encrypted packet counter increases,
+  the decrypted counter stays unchanged, and the remote administrator confirms the peer SA is active.
+question: What is the most useful next comparison?
+options:
+- id: a
+  text: Replace the local application policy with a permit for every destination.
+- id: b
+  text: Rebuild the local IKE proposal before collecting more traffic evidence.
+- id: c
+  text: Compare the remote route to the source subnet and the peer's directional counters.
+- id: d
+  text: Clear the association counters so the existing discrepancy disappears.
+answer:
+- c
+explanation:
+  correct: Local encryption without observed inbound decryption points toward the remote path or return traffic.
+    Peer routes and directional counters help locate where packets stop.
+  wrong:
+    a: Broadening local authorization does not explain why encrypted packets are not reflected in the peer's return
+      path.
+    b: The active peer SA makes an IKE proposal failure less consistent with the evidence; compare data-path evidence
+      first.
+    d: Clearing counters removes evidence and does not repair packet forwarding.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/vpn-ipsec/topics/topic-map/security-route-based-ipsec-vpns.html
+  title: Route-Based IPsec VPNs
+  checked: '2026-12-13'
+  expect:
+  - encrypted and decrypted packet counters are incrementing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

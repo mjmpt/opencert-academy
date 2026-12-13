@@ -1,0 +1,16 @@
+id: pmp-q-0014
+exam: pmp
+lang: pl
+scenario: "Po nieudanym uruchomieniu kierownik projektu ponownie organizuje sposób zarządzania konfliktami. Zespół chce ograniczyć powtarzające się spory."
+question: "Które dwa działania najlepiej pomogą stworzyć odpowiednie środowisko? (Wybierz dwie odpowiedzi.)"
+options:
+  - { id: a, text: "Zakazać niezgody podczas spotkań dotyczących realizacji" }
+  - { id: b, text: "Kierować każdy spór do sponsora" }
+  - { id: c, text: "Uzgodnić i opublikować wspólne zasady prowadzenia sporów i podejmowania decyzji" }
+  - { id: d, text: "Wyznaczać rotacyjnie moderatora na sporne spotkania i rejestrować nierozstrzygnięte kwestie wraz z osobami odpowiedzialnymi" }
+explanation:
+  correct: "Wspólne zasady oraz moderowanie rozmów z przypisaniem nierozstrzygniętych kwestii do konkretnych osób tworzą środowisko opisane przez czynniki umożliwiające. Zakaz sporów tłumi sygnały o problemach, a przekazywanie każdej sprawy sponsorowi go przeciąża."
+  wrong:
+    a: "Zakaz sporów ukrywa problemy, aż do ich eskalacji."
+    b: "Kierowanie do sponsora jest zbyt powolne w przypadku rutynowych konfliktów."
+---

@@ -1,0 +1,26 @@
+id: ghactions-q-0005
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo reutilizable central necesita una credencial de firma. El repositorio invocador almacena
+  esa credencial como PACKAGE_KEY, y los revisores de seguridad quieren que el punto de invocación muestre exactamente
+  qué secreto se comparte.
+question: ¿Qué configuración del invocador cumple mejor el requisito?
+options:
+- id: a
+  text: 'Use secrets: inherit para que todos los secretos de la organización lleguen al flujo de trabajo invocado.'
+- id: b
+  text: Coloque PACKAGE_KEY en with y márquela como oculta en el resumen del flujo de trabajo.
+- id: c
+  text: Asigne PACKAGE_KEY al nombre de secreto declarado bajo la clave secrets del trabajo.
+- id: d
+  text: Agregue PACKAGE_KEY a las entradas de workflow_dispatch con el tipo string.
+explanation:
+  correct: La asignación explícita del secreto del invocador al secreto declarado por el flujo de trabajo invocado
+    expone únicamente la credencial prevista y permite revisar la interfaz.
+  wrong:
+    a: La herencia transfiere un conjunto más amplio de secretos disponibles y no cumple la solicitud del revisor
+      de una asignación limitada con nombre explícito.
+    b: with sirve para entradas ordinarias, y ocultar un valor en un resumen no convierte el paso de entradas en
+      un canal seguro para secretos.
+    d: Las entradas de dispatch las proporciona quien invoca el flujo de trabajo y no son el mecanismo adecuado
+      para recuperar un secreto almacenado.

@@ -1,0 +1,20 @@
+id: kcn-q-0028
+exam: kcna
+lang: zh-hans
+scenario: '某策略选择带有 `app: api` 标签的 Pod，并声明 `policyTypes: [Ingress]`，但 ingress 规则列表为空。没有其他策略选择这些 Pod。'
+question: 该 NetworkPolicy 对 ingress 会产生什么预期影响？
+options:
+- id: a
+  text: 由于规则列表为空，ingress 仍不受限制
+- id: b
+  text: 默认只允许来自同一命名空间的流量
+- id: c
+  text: 所选 Pod 的 ingress 被隔离，且此策略不允许任何 ingress 流量
+- id: d
+  text: egress 被隔离，而 ingress 仍开放
+explanation:
+  correct: 该策略选择 Pod 进行 ingress 隔离，却没有允许 ingress 的规则，因此不会通过此策略允许任何 ingress 流量。
+  wrong:
+    a: 规则列表为空并不表示允许所有流量。
+    b: 此策略模型中没有默认允许同一命名空间流量的规则。
+    d: '`policyTypes` 指定的是 Ingress，而不是 Egress。'

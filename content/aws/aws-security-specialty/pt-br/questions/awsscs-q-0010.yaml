@@ -1,0 +1,28 @@
+id: awsscs-q-0010
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de operações de segurança precisa de pesquisas interativas em logs de serviço recentes e de um arquivo
+  durável para investigações futuras. As equipes querem evitar conceder acesso amplo aos registros brutos.
+question: Qual projeto separa melhor essas necessidades?
+options:
+- id: a
+  text: Mantenha todos os registros apenas em valores de métricas do CloudWatch e remova os eventos de log de origem após
+    gerar alertas.
+- id: b
+  text: Use o CloudWatch Logs para pesquisas operacionais configuradas e retenha logs brutos selecionados em um arquivo S3
+    com acesso controlado.
+- id: c
+  text: Armazene todos os registros apenas em um arquivo de uma instância do EC2 e compartilhe a chave SSH dessa instância
+    com os investigadores.
+- id: d
+  text: Envie todos os registros de log a um tópico do SNS e use o histórico de notificações como arquivo pesquisável de longo
+    prazo.
+explanation:
+  correct: O CloudWatch Logs oferece pesquisa e análise centralizadas, enquanto o S3 pode armazenar um arquivo durável com
+    acesso governado separadamente.
+  wrong:
+    a: As métricas resumem padrões selecionados e não preservam o contexto original dos eventos necessário para investigações
+      futuras.
+    c: Uma única instância cria uma dependência evitável de disponibilidade e controle de acesso e não oferece a pesquisa
+      de logs gerenciada descrita.
+    d: O SNS distribui notificações. Ele não é um arquivo de logs nem um mecanismo de consulta para registros brutos de eventos.

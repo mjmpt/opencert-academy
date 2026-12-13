@@ -1,0 +1,20 @@
+id: ckad-q-0035
+exam: ckad
+lang: zh-hans
+scenario: TLS 故障已定位到 Pod `gateway-5dfc7c78c6-pt9jx` 中的 `proxy` sidecar；`gateway` 容器有独立的日志。
+question: 请在 `kubectl logs gateway-5dfc7c78c6-pt9jx -n edge ____ proxy` 中使用用于选择指定容器的短选项。
+options:
+- id: a
+  text: -c
+- id: b
+  text: -p
+- id: c
+  text: -f
+- id: d
+  text: -l
+explanation:
+  correct: 短选项 `-c` 用于选择指定容器的日志流。长选项形式为 `--container`。
+  wrong:
+    b: '`-p` 请求上一个已终止容器实例的日志。'
+    c: '`-f` 不是 `kubectl logs` 中用于选择容器的选项。'
+    d: '`-l` 用于指定标签选择器，而不是容器名称。'

@@ -1,0 +1,20 @@
+id: gcpnet-q-0073
+exam: google-cloud-network-engineer
+lang: ja
+scenario: ある企業はGoogleのコロケーション施設から遠く離れており、キャリア経由のハイブリッド接続を必要としています。
+question: 最も適した選択肢はどれですか？
+options:
+- id: a
+  text: Dedicated Interconnect
+- id: b
+  text: Cloud DNS peering
+- id: c
+  text: Cross-Cloud Interconnect
+- id: d
+  text: Partner Interconnect
+explanation:
+  correct: Partner Interconnectは、サポート対象のプロバイダを利用してオンプレミスとVPCを接続します。
+  wrong:
+    a: Dedicatedでは、コロケーション施設で顧客が直接、物理接続する必要があります。
+    b: DNSピアリングはネットワーク接続を提供しません。
+    c: Cross-Cloudは、Googleと別のクラウドプロバイダ間の接続を目的としています。

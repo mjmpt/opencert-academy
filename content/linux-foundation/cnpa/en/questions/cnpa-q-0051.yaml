@@ -1,0 +1,42 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0051
+objective_ids:
+- cnpa-3.2
+difficulty_target: hard
+scenario: A connection-pool mitigation reduced errors, but the cause is unknown and service is stable.
+question: What is the best next action?
+options:
+- id: a
+  text: Close the record and rely on operator memory
+- id: b
+  text: Track investigation and detection improvements as owned follow-up actions
+- id: c
+  text: Revert the mitigation in production to reproduce the outage
+- id: d
+  text: Assign the review to the engineer who merged the change
+answer:
+- b
+explanation:
+  correct: Owned follow-up addresses unresolved causes after active response ends.
+  wrong:
+    a: Untracked work is easily lost.
+    c: Reproduction should happen in a controlled environment.
+    d: A review examines system conditions, not blame.
+sources:
+- url: https://sre.google/workbook/incident-response/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - incident response

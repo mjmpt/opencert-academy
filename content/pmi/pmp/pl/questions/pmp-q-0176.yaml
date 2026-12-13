@@ -1,0 +1,20 @@
+id: pmp-q-0176
+exam: pmp
+lang: pl
+scenario: W trakcie projektu trzeba zmierzyć jego obecny stopień zgodności.
+question: Który element wspomagający to opisuje?
+options:
+- id: a
+  text: Określić wymagane podejście i działania, aby spełnić potrzeby w zakresie zgodności, oraz zmierzyć jej stopień
+- id: b
+  text: Potwierdzić wymagania tylko raz, na samym początku
+- id: c
+  text: Sklasyfikować kategorie w raporcie zamknięcia
+- id: d
+  text: Przeanalizować skutki braku zgodności
+explanation:
+  correct: Pomiar stopnia zgodności jest wyraźnym wymaganiem i powinien odbywać się okresowo, a nie wyłącznie przy zamknięciu projektu.
+  wrong:
+    b: Potwierdzenie na początku nie pozwala zmierzyć bieżącego stanu.
+    c: Klasyfikacja przy zamknięciu dokumentuje historię, a nie zapewnia kontroli.
+    d: Analiza skutków pomaga określić pilność. Pomiar pokazuje aktualny stan.

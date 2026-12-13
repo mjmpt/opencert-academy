@@ -1,0 +1,16 @@
+id: pmp-q-0062
+exam: pmp
+lang: pl
+scenario: "Do zespołu wsparcia dołącza nowy analityk. Lider chce przekazać mu krytyczną wiedzę bez wprowadzania chaosu."
+question: "Która kolejność działań sprawdzi się najlepiej?"
+options:
+  - { id: a, text: "Najpierw polecić analitykowi przeczytanie całej wiki" }
+  - { id: b, text: "Pozwolić analitykowi obserwować pracę przez miesiąc" }
+  - { id: c, text: "Przydzielić analityka doświadczonym pracownikom do wspólnej obsługi rzeczywistych spraw, a następnie rozszerzać zakres jego zadań w miarę wykazywania kompetencji" }
+  - { id: d, text: "Przekazać analitykowi całą kolejkę zgłoszeń pierwszego dnia" }
+explanation:
+  correct: "Stopniowe budowanie kompetencji przez nadzorowaną praktykę wspiera zdobywanie i przekazywanie wiedzy w bezpieczny sposób."
+  wrong:
+    a: "Samo czytanie rzadko rozwija osąd operacyjny."
+    b: "Miesiąc samej obserwacji opóźnia wkład analityka i nie daje korzyści z praktyki."
+    d: "Przekazanie całej kolejki pierwszego dnia zagraża jakości obsługi i pewności siebie analityka."

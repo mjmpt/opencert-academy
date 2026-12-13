@@ -1,0 +1,44 @@
+id: lpidev-q-0009
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team moves image uploads to an object storage service. Its legacy application expects a shared POSIX
+  filesystem and performs file locking across workers.
+question: What should the architect verify before selecting object storage for this workload?
+options:
+- id: a
+  text: Whether the service automatically converts every object operation into POSIX locking.
+- id: b
+  text: Whether the application can use the object API without filesystem and locking assumptions.
+- id: c
+  text: Whether the object namespace can replace the application's database transactions.
+- id: d
+  text: Whether each worker can mount the object bucket as its container root filesystem.
+answer:
+- b
+explanation:
+  correct: Object storage exposes an object API and does not inherently provide filesystem semantics or shared file
+    locking.
+  wrong:
+    a: POSIX locking is not implied by an object API. The workload's semantics must be checked.
+    c: Object keys do not provide relational transactions or replace application metadata storage.
+    d: A bucket is not a container root filesystem. The image and object store have separate roles.
+sources:
+- url: https://docs.docker.com/learn/paths/get-started-with-docker-containers/
+  title: Get started with Docker containers
+  checked: '2026-12-13'
+  expect:
+  - volumes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

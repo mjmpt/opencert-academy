@@ -1,0 +1,20 @@
+id: ica-q-0063
+exam: istio-ica
+lang: ja
+scenario: あるプロキシは SYNCED で、リクエストは想定どおりのホストに一致しますが、トラフィックに対してアップストリームエンドポイントが返されません。
+question: Envoy が読み込んだエンドポイントの集合を最も直接的に確認できる診断ビューはどれですか？
+options:
+- id: a
+  text: '`istioctl proxy-status` を使用し、SYNCED をエンドポイントが存在する証拠として扱います。'
+- id: b
+  text: 影響を受けたワークロードプロキシに対して `istioctl proxy-config endpoints` を使用します。
+- id: c
+  text: 空のディレクトリに対して `istioctl analyze --use-kube=false` を使用します。
+- id: d
+  text: 選択されたサービスエンドポイントを特定するため、Gateway の証明書 Secret を読み取ります。
+explanation:
+  correct: proxy-config の endpoints ビューには、Envoy がクラスターに使用できるエンドポイントが表示されます。
+  wrong:
+    a: SYNCED が確認するのは設定への確認応答であり、クラスターに正常なエンドポイントがあることではありません。
+    c: 空のファイル群を対象としたオフライン解析では、稼働中のプロキシに割り当てられたエンドポイントは確認できません。
+    d: Ingress の証明書 Secret が管理するのは TLS 認証情報であり、バックエンドのエンドポイント構成ではありません。

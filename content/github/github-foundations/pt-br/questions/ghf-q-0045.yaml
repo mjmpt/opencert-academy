@@ -1,0 +1,24 @@
+id: ghf-q-0045
+exam: github-foundations
+lang: pt-br
+scenario: Um revisor termina de ler uma notificação sobre uma issue, mas a issue permanece aberta porque o trabalho de implementação
+  ainda está em andamento. O revisor quer remover da caixa de entrada ativa a atualização já tratada sem alterar o estado
+  do fluxo de trabalho da issue.
+question: Qual ação da caixa de entrada o revisor deve executar?
+options:
+- id: a
+  text: Marque a notificação como concluída.
+- id: b
+  text: Feche a issue no menu de notificações.
+- id: c
+  text: Deixe de acompanhar o repositório em nome de todos os colaboradores.
+- id: d
+  text: Converta a notificação em uma revisão de pull request.
+explanation:
+  correct: Marcar uma notificação como concluída remove essa atualização tratada da caixa de entrada ativa e mantém inalterado
+    o estado da issue.
+  wrong:
+    b: Fechar uma issue altera o registro de trabalho de origem, que o revisor precisa manter aberto.
+    c: Deixar de acompanhar altera uma inscrição do usuário e não limpa somente a notificação tratada.
+    d: Uma notificação não pode ser convertida em uma revisão, e a issue não tem nenhuma alteração de código proposta para
+      revisar.

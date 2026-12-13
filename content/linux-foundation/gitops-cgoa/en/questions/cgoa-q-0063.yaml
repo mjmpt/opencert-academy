@@ -1,0 +1,43 @@
+id: cgoa-q-0063
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Argo CD Application points to a repository path that contains a kustomization.yaml file. A reviewer
+  proposes adding a second controller solely to convert that directory into Kubernetes resources.
+question: Which response best fits the documented behavior?
+options:
+- id: a
+  text: The extra renderer is required because Argo CD only accepts pre-rendered YAML.
+- id: b
+  text: Kustomize is usable only for local kubectl commands, not controller reconciliation.
+- id: c
+  text: The Application source path is ignored when the repository contains multiple directories.
+- id: d
+  text: Argo CD can render the Kustomize directory identified by the Application source path.
+answer:
+- d
+explanation:
+  correct: Argo CD uses the repository, revision, and path, and renders Kustomize when the file is present there.
+  wrong:
+    a: Argo CD supports rendering configured sources and need not receive pre-rendered output in this case.
+    b: Argo CD documents declarative Kustomize applications, so it is not limited to local use.
+    c: The configured path still selects a source directory; multiple directories do not make it irrelevant.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/kustomize/
+  title: Kustomize (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - If the kustomization.yaml file exists
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

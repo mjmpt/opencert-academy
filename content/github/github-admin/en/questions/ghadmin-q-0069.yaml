@@ -1,0 +1,45 @@
+id: ghadmin-q-0069
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new maximum lifetime policy is enabled while a member has a longer-lived PAT used by a nightly job.
+question: What is the best administrative response?
+options:
+- id: a
+  text: Identify the consumer, plan a compliant replacement, and explain that non-compliant tokens can be blocked
+    on organization access.
+- id: b
+  text: Assume the setting immediately deletes the token and monitor nothing.
+- id: c
+  text: Disable the lifetime policy because all existing tokens are unaffected.
+- id: d
+  text: Extend the token lifetime so the scheduled job has time to migrate.
+answer:
+- a
+explanation:
+  correct: The documentation says policy configuration does not revoke or disable the token, but non-compliant member
+    tokens can be blocked from organization access. Coordinate a replacement.
+  wrong:
+    b: The policy does not automatically delete tokens.
+    c: Existing tokens are not simply unaffected; access can be blocked when used.
+    d: Extending the lifetime conflicts with the purpose of the policy.
+sources:
+- url: https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization
+  title: Setting a personal access token policy for your organization
+  checked: '2026-12-13'
+  expect:
+  - Require administrator approval
+  - Setting this policy does not revoke or disable these tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

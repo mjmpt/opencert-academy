@@ -1,0 +1,45 @@
+id: prom-q-0029
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-data-model
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A dispatch service exposes a request counter. Engineers want to compare HTTP methods, but the proposed
+  method label has hundreds of generated values such as POST_20261213_104501.
+question: What is the best instrumentation change for this comparison?
+options:
+- id: a
+  text: Move the timestamp into a new label so each observation has a unique identity
+- id: b
+  text: Keep a bounded method value such as GET or POST and record observations as samples
+- id: c
+  text: Rename the counter to include the current method and timestamp in its metric name
+- id: d
+  text: Remove the method dimension and combine request duration with request count
+answer:
+- b
+explanation:
+  correct: A bounded method label supports grouping while repeated observations add timestamped samples to stable
+    series identities.
+  wrong:
+    a: A changing timestamp label creates new series identities instead of adding samples to stable series.
+    c: Dynamic metric names have the same uncontrolled identity problem and obscure the measured quantity.
+    d: Removing useful dimensions loses the comparison, and mixing duration with count combines different quantities.
+sources:
+- url: https://prometheus.io/docs/practices/naming/
+  title: Metric and label naming
+  checked: '2026-12-13'
+  expect:
+  - SHOULD represent the same logical thing-being-measured across all label dimensions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

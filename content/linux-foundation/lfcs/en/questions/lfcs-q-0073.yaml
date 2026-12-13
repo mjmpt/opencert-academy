@@ -1,0 +1,46 @@
+id: lfcs-q-0073
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-essential-commands-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator adds `/etc/systemd/system/inventory.service` and runs `systemctl start inventory.service`,
+  but systemd reports that the requested unit cannot be found. The file is valid and has the correct name.
+question: Which command should the administrator run before requesting the start again?
+options:
+- id: a
+  text: systemctl daemon-reload
+- id: b
+  text: systemctl reset-failed inventory.service
+- id: c
+  text: systemctl enable inventory.service
+- id: d
+  text: journalctl --flush
+answer:
+- a
+explanation:
+  correct: '`daemon-reload` makes the manager reread unit files added or changed on disk, so the new unit can be
+    loaded.'
+  wrong:
+    b: '`reset-failed` clears failure state and start-rate counters for a known unit. It does not discover a newly
+      written definition.'
+    c: Enabling configures boot activation for a unit systemd can already load. It does not reload new files into
+      the manager.
+    d: Flushing the journal concerns journal storage handling and does not change systemd's loaded unit definitions.
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemctl.html
+  title: systemctl
+  checked: '2026-12-13'
+  expect:
+  - Reload the systemd manager configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

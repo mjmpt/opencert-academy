@@ -1,0 +1,44 @@
+id: cnpa-q-0099
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After automating namespace creation, a platform team sees provisioning time fall by half. In the same
+  period, abandoned namespaces and support requests about missing network access increase.
+question: What is the best next step before declaring the platform change successful?
+options:
+- id: a
+  text: Publish the faster median as proof and remove the older dashboard measures.
+- id: b
+  text: Increase the rollout target so every team must use the new workflow immediately.
+- id: c
+  text: Review comparable requests, pair flow time with cleanup and quality signals, and inspect user feedback.
+- id: d
+  text: Replace the measure with monthly cloud spend because it is available organization-wide.
+answer:
+- c
+explanation:
+  correct: The faster result has possible side effects. Comparable data, lifecycle quality, and developer evidence
+    help determine whether effort was reduced overall.
+  wrong:
+    a: One speed measure cannot show whether the workflow remains reliable or creates cleanup work.
+    b: Forced adoption before understanding the failures can expand the operational impact.
+    d: Broad spend does not explain the task outcome and may combine unrelated workloads.
+sources:
+- url: https://dora.dev/capabilities/
+  title: DORA capabilities catalog
+  checked: '2026-12-13'
+  expect:
+  - Find out about the importance of ensuring your people have the tools and resources to do their job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

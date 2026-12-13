@@ -1,0 +1,43 @@
+id: lpiweb-q-0050
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service status label displays a plain string returned from a validated set of server states. The developer
+  wants to put the string into an existing paragraph without creating markup.
+question: Which DOM property best fits this update?
+options:
+- id: a
+  text: innerHTML, because every string should be parsed as document markup
+- id: b
+  text: querySelector, because it writes the selected value into the page
+- id: c
+  text: classList, because it replaces the paragraph's text node
+- id: d
+  text: textContent, because the value should be displayed as plain text
+answer:
+- d
+explanation:
+  correct: textContent sets the element's text content without parsing the supplied string as markup.
+  wrong:
+    a: Parsing the value as HTML is unnecessary for plain text and can create an injection risk.
+    b: querySelector locates an element; it does not write a value into it.
+    c: classList manages CSS classes and does not replace the message text.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model
+  title: Document Object Model (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - DOM methods allow programmatic access to the tree
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghf-q-0018
+exam: github-foundations
+lang: pt-br
+scenario: Uma pull request implementa uma correção para uma issue relatada anteriormente e precisa fornecer uma transição
+  clara.
+question: O que o autor deve incluir para tornar a alteração rastreável até o problema relatado?
+options:
+- id: a
+  text: Colar todo o registro da issue no título
+- id: b
+  text: Adicionar um link para a issue e resumir a alteração no corpo da pull request
+- id: c
+  text: Usar apenas um emoji no corpo
+- id: d
+  text: Substituir a issue por uma página wiki e omitir o contexto da pull request
+explanation:
+  correct: As orientações do GitHub Flow recomendam um resumo da pull request e um link para a issue relacionada, para que
+    as partes interessadas possam navegar entre eles.
+  wrong:
+    a: Um título não consegue transmitir contexto suficiente, e registros brutos podem expor informações confidenciais.
+    c: Um emoji não explica o escopo nem conecta os registros.
+    d: Uma página wiki não substitui o contexto na pull request.

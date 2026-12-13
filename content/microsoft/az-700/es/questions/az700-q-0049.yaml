@@ -1,0 +1,25 @@
+id: az700-q-0049
+exam: az-700
+lang: es
+scenario: Una subred usa un punto de conexión de servicio Microsoft.Storage. La aplicación debe acceder a dos cuentas
+  de almacenamiento aprobadas y bloquear las demás cuentas.
+question: ¿Qué control debe restringir la subred a esas cuentas específicas?
+options:
+- id: a
+  text: Agregar un punto de conexión privado para cada cuenta y mantener todo el tráfico dirigido al nombre de host
+    público.
+- id: b
+  text: Deshabilitar el firewall de Storage para permitir que el punto de conexión de servicio enrute el tráfico.
+- id: c
+  text: Agregar una regla de NSG que permita la etiqueta de servicio regional de Storage.
+- id: d
+  text: Asociar una directiva de punto de conexión de servicio que enumere los ID de recurso de Storage aprobados.
+explanation:
+  correct: Una directiva de punto de conexión de servicio puede restringir la salida de la subred a recursos especificados
+    de Azure Storage. Un punto de conexión de servicio por sí solo no define una lista de cuentas permitidas.
+  wrong:
+    a: Los puntos de conexión privados proporcionan direccionamiento privado, pero esta opción no crea la lista
+      de permitidos solicitada mediante una directiva de punto de conexión de servicio.
+    b: Deshabilitar el firewall elimina un control de destino en vez de limitar el acceso.
+    c: Una etiqueta de servicio regional identifica un amplio rango de direcciones del servicio, no las dos cuentas
+      específicas.

@@ -1,0 +1,20 @@
+id: ghactions-q-0019
+exam: github-actions
+lang: ko
+scenario: 릴리스 작업은 태그 푸시 후 실행되며 감사 로그에 트리거된 ref를 기록해야 합니다. 운영자는 완전한 형식의 값을 원합니다.
+question: 어떤 컨텍스트 속성이 해당 ref를 제공하나요?
+options:
+- id: a
+  text: github.sha
+- id: b
+  text: github.run_attempt
+- id: c
+  text: github.ref
+- id: d
+  text: runner.os
+explanation:
+  correct: github.ref는 완전한 형식의 브랜치 또는 태그 참조를 제공하므로 refs/tags와 refs/heads를 구분하는 데 유용합니다.
+  wrong:
+    a: github.sha는 트리거된 커밋을 식별하며 완전한 형식의 태그 참조를 제공하지 않습니다.
+    b: github.run_attempt는 재실행 시도를 구분하며 ref를 설명하지 않습니다.
+    d: runner.os는 머신의 운영 체제를 설명하며 트리거 이벤트의 ref를 설명하지 않습니다.

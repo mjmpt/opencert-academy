@@ -1,0 +1,45 @@
+id: ica-q-0042
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has four endpoints, and one repeatedly returns 5xx responses while the other three are healthy.
+  The team wants the caller proxy to temporarily stop selecting the failing endpoint.
+question: Which DestinationRule feature directly addresses this condition?
+options:
+- id: a
+  text: Configure a route timeout so each request waits longer for the failing host.
+- id: b
+  text: Configure outlierDetection with a consecutive 5xx threshold and ejection settings.
+- id: c
+  text: Increase maxRequestsPerConnection so the failing host receives more work per connection.
+- id: d
+  text: Configure a retry policy that repeats every request until it succeeds.
+answer:
+- b
+explanation:
+  correct: Outlier detection evaluates host failures and can eject a repeatedly failing endpoint for a configured
+    period, leaving healthy peers eligible.
+  wrong:
+    a: A timeout bounds waiting for a request but does not remove a host from endpoint selection.
+    c: Increasing requests per connection changes connection reuse behavior and can send more work toward the unhealthy
+      host.
+    d: Unbounded retries can amplify load and do not reliably stop selection of the failing endpoint.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+  title: Circuit Breaking
+  checked: '2026-12-13'
+  expect:
+  - configure circuit breaking for connections, requests, and outlier detection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

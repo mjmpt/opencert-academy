@@ -1,0 +1,20 @@
+id: psmi-q-0067
+exam: psm-i
+lang: zh-hans
+scenario: 一位 Developer 就如何与不熟悉的利益相关者交谈向 Scrum Master 征求建议。Scrum Master 有相关经验。
+question: 最佳回应是什么？
+options:
+- id: a
+  text: 写好消息，并要求 Developer 原样发送。
+- id: b
+  text: 将自己的经验作为一种观点分享，确认它是否有帮助，并让 Developer 自行决定。
+- id: c
+  text: 拒绝分享经验，因为只允许进行辅导。
+- id: d
+  text: 请利益相关者代为进行这次交谈。
+explanation:
+  correct: 将经验作为可选观点分享，既能提供帮助，也能让 Developer 保有对交谈和决策的主导权。
+  wrong:
+    a: 要求 Developer 发送指定消息会剥夺其自主权，并将建议变成指示。
+    c: Scrum Master 可以分享相关经验；辅导并不要求隐瞒有用信息。
+    d: 把交谈交给利益相关者处理，未能支持主动寻求帮助的 Developer。

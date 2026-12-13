@@ -1,0 +1,43 @@
+id: pcet-q-0016
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer has changed a Python function that formats a date string. The function can be called with
+  fixed values and has no database or network dependencies.
+question: Which testing level gives the most focused check of this function's formatting rule?
+options:
+- id: a
+  text: Acceptance testing by the department that uses the service
+- id: b
+  text: System testing of the configured application end to end
+- id: c
+  text: Unit testing of the function with representative date values
+- id: d
+  text: Integration testing between the database and message provider
+answer:
+- c
+explanation:
+  correct: A function with controlled inputs and no external dependency is a suitable unit-level target.
+  wrong:
+    a: Acceptance testing evaluates intended use and stakeholder needs, a broader decision than one formatting rule.
+    b: System testing covers the integrated application rather than isolating this local behavior.
+    d: The function has no database or provider boundary to integrate in the stated case.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: kca-q-0027
+exam: kca
+objective_ids:
+- kca-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform has a high Pod count but few Kyverno policies, each matching only a narrow set of resources.
+  Another team proposes sizing Kyverno from Pod count alone.
+question: Which sizing approach best follows Kyverno's guidance?
+options:
+- id: a
+  text: Set replicas from total Pod count because all Pods generate equal policy load
+- id: b
+  text: Measure representative workloads and account for policy matches and operations
+- id: c
+  text: Set every controller to the same replica count as the worker nodes
+- id: d
+  text: Disable all policies during measurement and extrapolate from node count
+answer:
+- b
+explanation:
+  correct: Kyverno notes that workload and policy match breadth affect processing, so representative environment
+    testing is more informative than Pod count alone.
+  wrong:
+    a: Pod count alone does not determine the AdmissionReview load; policies may not match Pods.
+    c: Node count is not a direct measure of controller work or availability needs.
+    d: Removing policies omits the processing that must be sized and gives no reliable projection.
+sources:
+- url: https://kyverno.io/docs/installation/scaling/
+  title: Scaling Kyverno
+  checked: '2026-12-13'
+  expect:
+  - sizing a Kyverno installation based solely upon Node or Pod count
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

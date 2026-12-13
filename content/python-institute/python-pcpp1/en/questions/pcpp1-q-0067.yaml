@@ -1,0 +1,44 @@
+id: pcpp1-q-0067
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintenance import updates four SQLite work orders. The third update violates a constraint, and the
+  business requires the batch to be all-or-nothing.
+question: Which approach gives the import the required transaction behavior?
+options:
+- id: a
+  text: Run the batch in a connection context and let the database error escape
+- id: b
+  text: Commit after each update, then retry the failed row
+- id: c
+  text: Catch each database error and continue without rolling back
+- id: d
+  text: Use a new connection for every update and close it immediately
+answer:
+- a
+explanation:
+  correct: A connection context commits when the block completes normally and rolls back an active transaction when
+    an exception escapes it. That matches an atomic batch.
+  wrong:
+    b: Per-row commits make earlier updates permanent before the later constraint failure, leaving a partial batch.
+    c: Swallowing the error does not undo earlier statements and can allow the context to exit normally.
+    d: Separate connections do not make the set of updates one transaction and can preserve partial results.
+sources:
+- url: https://docs.python.org/3/library/sqlite3.html#how-to-use-the-connection-context-manager
+  title: sqlite3 connection context manager
+  checked: '2026-12-13'
+  expect:
+  - Connection context manager
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

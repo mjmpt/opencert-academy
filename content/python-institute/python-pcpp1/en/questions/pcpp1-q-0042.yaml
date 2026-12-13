@@ -1,0 +1,44 @@
+id: pcpp1-q-0042
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A maintenance script has a condition that exceeds the team's 79-character line target. The team has no
+  documented exception to its line-length rule, and the condition contains three independent checks.
+question: How should the engineer make the condition easier to review while retaining implicit line continuation?
+options:
+- id: a
+  text: Add a backslash after every operator and leave the condition otherwise compressed.
+- id: b
+  text: Put the entire condition on one line and shorten meaningful names until it fits.
+- id: c
+  text: Wrap the condition in parentheses and place the checks on consistently indented continuation lines.
+- id: d
+  text: Replace the condition with a single-line `if` suite so the expression occupies fewer lines.
+answer:
+- c
+explanation:
+  correct: Parentheses allow implicit continuation, and separate aligned checks expose the condition's structure.
+  wrong:
+    a: Backslashes are fragile and are unnecessary when the expression can use implicit continuation.
+    b: PEP 8's usual line target exists to aid review; obscuring names makes the decision less understandable.
+    d: A one-line suite compresses both the decision and its body, reducing clarity rather than exposing the checks.
+sources:
+- url: https://peps.python.org/pep-0008/
+  title: PEP 8, Style Guide for Python Code
+  checked: '2026-12-13'
+  expect:
+  - Limit all lines to a maximum of 79 characters
+  - The preferred way of wrapping long lines is by using Python’s implied line continuation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

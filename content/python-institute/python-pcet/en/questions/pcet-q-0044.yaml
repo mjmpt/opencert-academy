@@ -1,0 +1,44 @@
+id: pcet-q-0044
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A test executes the line that calculates a late fee, and the coverage report marks it as hit. A review
+  finds that the test never checks the returned amount.
+question: What conclusion about the test is justified by the coverage result?
+options:
+- id: a
+  text: The fee calculation is correct for every allowed input.
+- id: b
+  text: The test would detect any defect in the fee calculation.
+- id: c
+  text: The test covers every outcome of the calculation's decisions.
+- id: d
+  text: The statement ran, but the result still needs an appropriate assertion.
+answer:
+- d
+explanation:
+  correct: Statement coverage records execution. It does not prove that the test checks the result or covers every
+    relevant input.
+  wrong:
+    a: A line can run and still compute a wrong amount. The report does not verify its result.
+    b: Detection depends on assertions that fail when the behavior is wrong, not only on execution.
+    c: Statement coverage alone does not establish that each decision outcome was exercised.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace module documentation
+  checked: '2026-12-13'
+  expect:
+  - shows how many times each statement was executed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

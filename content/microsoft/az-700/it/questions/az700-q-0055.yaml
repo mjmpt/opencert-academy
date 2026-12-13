@@ -1,0 +1,25 @@
+id: az700-q-0055
+exam: az-700
+lang: it
+scenario: Uno spoke di Claims deve raggiungere tramite nome un’API HTTPS di un fornitore.
+  La route punta già ad Azure Firewall.
+question: Quale tipo di regola esprime al meglio il requisito relativo alla destinazione?
+options:
+- id: a
+  text: Una regola di rete per tutte le porte TCP in uscita
+- id: b
+  text: Una regola applicativa per il nome FQDN approvato e HTTPS
+- id: c
+  text: Una regola NAT che traduce l’indirizzo sorgente dello spoke
+- id: d
+  text: Una regola DNS personalizzata in Firewall Manager
+explanation:
+  correct: Una regola applicativa esprime un protocollo applicativo supportato e una
+    destinazione specificata tramite nome.
+  wrong:
+    a: Una regola di rete ampia è meno specifica e non esprime una destinazione applicativa
+      FQDN.
+    c: Le regole NAT traducono indirizzi o porte e non definiscono questa autorizzazione
+      applicativa in uscita.
+    d: Firewall Manager gestisce i criteri e l’instradamento, ma non offre un tipo
+      di regola DNS.

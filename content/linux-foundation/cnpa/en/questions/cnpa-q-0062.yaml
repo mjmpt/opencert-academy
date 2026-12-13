@@ -1,0 +1,44 @@
+id: cnpa-q-0062
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application image passed acceptance testing in staging. Production uses a different image that was
+  rebuilt from the same source branch during promotion.
+question: Which promotion change best preserves confidence that production receives the tested artifact?
+options:
+- id: a
+  text: Change production to a mutable latest tag and restart the workload.
+- id: b
+  text: Rebuild the image on the production cluster after approval.
+- id: c
+  text: Promote the accepted image's stable version or immutable digest.
+- id: d
+  text: Copy the staging Deployment into production and remove its image field.
+answer:
+- c
+explanation:
+  correct: Promoting the same identified artifact preserves the link between staging validation and the production
+    version.
+  wrong:
+    a: A mutable tag can point to different content later and does not provide a stable promotion record.
+    b: A new build may not be byte-for-byte identical to the accepted artifact.
+    d: Removing the image hides the artifact choice and makes the declared release incomplete.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Versioned and Immutable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

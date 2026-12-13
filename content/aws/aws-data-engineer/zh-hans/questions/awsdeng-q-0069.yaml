@@ -1,0 +1,20 @@
+id: awsdeng-q-0069
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据工程师配置了 Lake Formation 表筛选器，其中包含行表达式，并授予对所有列的访问权限。所有者询问该筛选器能解决哪种信息暴露问题。
+question: 工程师应预期此配置会产生什么结果？
+options:
+- id: a
+  text: 在查询引擎读取匹配的行之前对其进行加密。
+- id: b
+  text: 阻止对该表对象发起的所有直接 S3 API 请求。
+- id: c
+  text: 限制受支持的读取操作所返回的行，但不重写存储的数据。
+- id: d
+  text: 从底层文件中永久删除不匹配的行。
+explanation:
+  correct: Lake Formation 筛选器应用于读取操作并调整查询结果。它们不会转换或删除存储的源行。
+  wrong:
+    a: 行筛选器是授权控制，不是加密操作。
+    b: 直接 S3 访问是单独的访问途径，表筛选器不会自动阻止这种访问。
+    d: 筛选器不会重写底层文件。

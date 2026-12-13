@@ -1,0 +1,28 @@
+id: ghactions-q-0091
+exam: github-actions
+lang: es
+scenario: Un equipo de ingeniería de versiones tiene 18 repositorios, pero solo dos publican versiones firmadas. El nombre
+  de host del registro es compartido por todos los repositorios de compilación, mientras que la credencial de publicación
+  debe limitarse a esos dos repositorios de versiones.
+question: ¿Qué configuración es la más adecuada?
+options:
+- id: a
+  text: Almacene ambos valores como variables a nivel de organización y permita el acceso a todos los repositorios.
+- id: b
+  text: Almacene el nombre de host como variable de organización con acceso a los repositorios seleccionados, y la credencial
+    como secreto limitado a los dos repositorios de versiones.
+- id: c
+  text: Almacene el nombre de host como secreto de repositorio en cada repositorio de compilación, y la credencial como variable
+    de organización.
+- id: d
+  text: Confirme el nombre de host y la credencial en un archivo de flujo de trabajo compartido que usen todos los repositorios.
+explanation:
+  correct: El nombre de host es una configuración compartida no confidencial, por lo que una variable de organización es adecuada.
+    La credencial de publicación es confidencial y debe ser un secreto con acceso limitado a los dos repositorios.
+  wrong:
+    a: Una variable no es el lugar adecuado para una credencial, y permitir el acceso a todos los repositorios amplía el acceso
+      más allá de los límites establecidos para las versiones.
+    c: Un secreto de repositorio duplica datos no confidenciales, mientras que una variable de organización expondría la credencial
+      como configuración sin enmascarar.
+    d: El código fuente del flujo de trabajo es configuración visible, no un almacén de credenciales protegido, y el archivo
+      compartido revelaría la credencial a todos sus usuarios.

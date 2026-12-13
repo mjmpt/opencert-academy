@@ -1,0 +1,20 @@
+id: lfcs-q-0011
+exam: lfcs
+lang: zh-hans
+scenario: 某个 systemd 日历定时器在一次维护重启期间处于非活动状态，导致一个计划的导出时间已过。团队希望在定时器再次启用时运行一次。
+question: 哪项定时器设置可以提供这种补执行？
+options:
+- id: a
+  text: 在服务单元中设置 Unit=partner-export.timer。
+- id: b
+  text: 在日历定时器上设置 Persistent=true。
+- id: c
+  text: 设置 AccuracySec=0 并移除 OnCalendar 表达式。
+- id: d
+  text: 设置 OnBootSec=0，使服务重复执行所有错过的日历事件。
+explanation:
+  correct: Persistent=true 会保存日历定时器的上次触发时间；如果定时器处于非活动状态时有事件已过，那么重新启用时会激活服务。
+  wrong:
+    a: Unit=用于指定由定时器激活的服务，应设置在定时器配置中。将其指向另一个定时器并不能请求补执行。
+    c: AccuracySec 控制调度时间窗口，而移除 OnCalendar 会删除团队所需的日历触发条件。
+    d: OnBootSec 是启动后的单调时钟延迟，并不是重放错过的日历事件的机制。

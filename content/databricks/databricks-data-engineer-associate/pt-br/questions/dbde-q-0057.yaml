@@ -1,0 +1,22 @@
+id: dbde-q-0057
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe financeira precisa executar uma reconciliação às 06:00 todos os dias, inclusive nos dias em que não chegam
+  novas transações. A atualidade das entradas é verificada pela tarefa.
+question: Qual gatilho deve fornecer o registro de execução diária exigido?
+options:
+- id: a
+  text: Um gatilho programado para o horário diário acordado
+- id: b
+  text: Um gatilho de atualização de tabela na saída da reconciliação
+- id: c
+  text: Um gatilho de chegada de arquivo com um caminho de entrada restrito
+- id: d
+  text: Um gatilho de qualquer tabela nas tabelas de transações e contas
+explanation:
+  correct: O requisito de negócio é baseado em horário e exige explicitamente uma execução mesmo quando os dados de origem
+    não mudam.
+  wrong:
+    b: Uma atualização da tabela de saída ocorre após o processamento e não garante um início diário.
+    c: Sem chegada em um dia tranquilo, o gatilho de arquivo não forneceria a execução exigida.
+    d: Um gatilho de qualquer tabela inicia com alterações, que podem não ocorrer todos os dias.

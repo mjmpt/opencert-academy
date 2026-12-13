@@ -1,0 +1,25 @@
+id: pcet-q-0015
+exam: python-pcet
+lang: es
+scenario: Una biblioteca de Python publica ejemplos interactivos en sus cadenas de documentación. Una versión cambió la firma
+  de una función, y los encargados del mantenimiento necesitan una comprobación rápida y repetible para confirmar que los
+  ejemplos documentados sigan coincidiendo con el resultado real.
+question: ¿Qué herramienta de la biblioteca estándar comprueba esos ejemplos interactivos de forma más directa?
+options:
+- id: a
+  text: venv, porque crea un entorno aislado para paquetes
+- id: b
+  text: typing, porque las anotaciones hacen cumplir los valores de retorno mostrados
+- id: c
+  text: doctest, porque ejecuta ejemplos y comprueba los resultados que muestran
+- id: d
+  text: logging, porque compara los mensajes de registro con el resultado de la documentación
+explanation:
+  correct: doctest encuentra ejemplos interactivos y los ejecuta para verificar que se comporten como se muestra, lo cual
+    responde a la necesidad de regresión de la documentación.
+  wrong:
+    a: venv aísla los paquetes, pero no ejecuta ni compara ejemplos de cadenas de documentación.
+    b: Python no hace cumplir las anotaciones de funciones y variables en tiempo de ejecución, y las anotaciones no validan
+      los ejemplos mostrados.
+    d: El registro de eventos guarda eventos de la aplicación; no ejecuta ejemplos al estilo de doctest frente a los resultados
+      esperados.

@@ -1,0 +1,43 @@
+id: kcsa-q-0029
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster administrator sees successful anonymous requests reaching a worker's kubelet endpoint. The intended
+  production configuration requires callers to present a recognized identity before node operations are considered.
+question: Which configuration change addresses the missing identity check?
+options:
+- id: a
+  text: Increase the API server request timeout for kubelet calls.
+- id: b
+  text: Set the kubelet read-only port to a nonzero value.
+- id: c
+  text: Enable Pod topology spread for all namespaces.
+- id: d
+  text: Disable anonymous kubelet authentication and use a supported authenticated mechanism.
+answer:
+- d
+explanation:
+  correct: Disabling anonymous authentication requires requests to establish an identity through an approved method.
+  wrong:
+    a: A timeout changes request duration and does not authenticate a caller.
+    b: A nonzero read-only port enables a separate unauthenticated service instead of closing the gap.
+    c: Topology spread controls workload placement and has no authentication effect.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/kubelet-authn-authz/
+  title: Kubelet authentication and authorization
+  checked: '2026-12-13'
+  expect:
+  - Webhook
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

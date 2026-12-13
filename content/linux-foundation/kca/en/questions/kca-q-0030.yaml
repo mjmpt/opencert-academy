@@ -1,0 +1,45 @@
+id: kca-q-0030
+exam: kca
+objective_ids:
+- kca-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During preparation for a target release, an administrator finds deprecated policy resources. The Helm
+  chart blocks the upgrade and offers an acknowledgement setting. The change request says the team wants those policies
+  to remain enforced.
+question: What is the correct next action?
+options:
+- id: a
+  text: Migrate the policies to supported types, then validate enforcement before upgrading.
+- id: b
+  text: Delete the resources and continue because the chart preserves their enforcement.
+- id: c
+  text: Set the acknowledgement option because it migrates the policy resources automatically.
+- id: d
+  text: Apply the new images directly so the chart cannot inspect the existing resources.
+answer:
+- a
+explanation:
+  correct: The upgrade documentation says the acknowledgement does not migrate resources or keep them enforced.
+    Complete the migration and verify policy behavior when continued enforcement is required.
+  wrong:
+    b: Deleting resources removes policies rather than preserving their enforcement.
+    c: The acknowledgement records acceptance of changed behavior; it does not migrate the legacy resources.
+    d: Bypassing the chart avoids a safety check and does not provide a supported migration.
+sources:
+- url: https://kyverno.io/docs/installation/upgrading/
+  title: Upgrading Kyverno (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - The acknowledgement does not migrate or delete the legacy resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

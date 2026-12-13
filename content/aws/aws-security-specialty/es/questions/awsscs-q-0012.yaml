@@ -1,0 +1,24 @@
+id: awsscs-q-0012
+exam: aws-security-specialty
+lang: es
+scenario: Una función de Lambda se ejecuta correctamente, pero su grupo de registros predeterminado de CloudWatch
+  está vacío. La configuración de la función muestra un grupo de registros personalizado.
+question: ¿Qué comprobación aborda mejor esta discrepancia?
+options:
+- id: a
+  text: Aumentar el tiempo de espera de la función porque las invocaciones correctas no generan registros.
+- id: b
+  text: Crear una alarma de métricas para el nombre del grupo de registros predeterminado.
+- id: c
+  text: Conceder al servicio Lambda permiso para leer el bucket de origen de la aplicación.
+- id: d
+  text: Inspeccionar el grupo de registros personalizado y los permisos del rol de ejecución para ese destino.
+explanation:
+  correct: Lambda se puede configurar para enviar registros a un grupo distinto. Verifique ese grupo y las acciones
+    del rol de ejecución necesarias para cargar eventos.
+  wrong:
+    a: El tiempo de espera afecta la duración de la ejecución y no explica por qué se buscan los registros en el
+      grupo equivocado.
+    b: Una alarma con el nombre predeterminado supervisará el destino equivocado y no puede reparar la entrega de
+      registros.
+    c: Leer el origen de la aplicación no está relacionado con escribir registros de invocación en CloudWatch Logs.

@@ -1,0 +1,43 @@
+id: psmi-q-0019
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A product includes software, compliance review, and customer operations work.
+question: Who can be Developers?
+options:
+- id: a
+  text: Only people who write application code
+- id: b
+  text: Only people with Developer job titles
+- id: c
+  text: Anyone attending the Sprint Review
+- id: d
+  text: People creating any aspect of a usable Increment
+answer:
+- d
+explanation:
+  correct: Developers are the people in the Scrum Team committed to creating any aspect of a usable Increment each
+    Sprint.
+  wrong:
+    a: Developers can create any aspect of a usable Increment, not only application code.
+    b: Developer is a Scrum accountability, not a required job title.
+    c: Attending the Sprint Review alone does not make someone a Developer.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - any aspect of a usable Increment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

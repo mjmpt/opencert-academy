@@ -1,0 +1,44 @@
+id: ghf-q-0011
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Six business units already have GitHub organizations, and leadership wants a single administrative view
+  across them.
+question: Which account type provides the requested cross-organization administrative scope?
+options:
+- id: a
+  text: A personal Pro account
+- id: b
+  text: An organization team
+- id: c
+  text: A managed user account
+- id: d
+  text: An enterprise account
+answer:
+- d
+explanation:
+  correct: Enterprise accounts provide a central point for managing multiple organizations, including policy and
+    billing.
+  wrong:
+    a: A personal plan is an individual account level, not the multi-organization control layer.
+    b: Teams group members within an organization and do not centrally govern several organizations.
+    c: A managed user is a user identity type, not a central administrative layer.
+sources:
+- url: https://docs.github.com/en/get-started/learning-about-github/types-of-github-accounts
+  title: Types of GitHub accounts
+  checked: '2026-12-13'
+  expect:
+  - An enterprise account allows central management of multiple organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

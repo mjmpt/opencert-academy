@@ -1,0 +1,46 @@
+id: otca-q-0066
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A gateway Collector shows receiver activity and a debug exporter prints the expected spans. The next Collector
+  reports no incoming spans, while the gateway exporter logs connection timeouts after a network policy change.
+question: Which investigation best isolates the first failing boundary?
+options:
+- id: a
+  text: Recheck the application instrumentation and restart both services.
+- id: b
+  text: Change the processor order on the next Collector without testing its receiver.
+- id: c
+  text: Inspect the gateway to next-hop route, policy, and exporter connection from the gateway environment.
+- id: d
+  text: Increase backend storage because the gateway already printed the spans.
+answer:
+- c
+explanation:
+  correct: The gateway has evidence of ingestion and processing, while export timeouts and absent next-hop reception
+    place the suspected failure on the inter-Collector boundary.
+  wrong:
+    a: The gateway debug output shows that the application signal reached that Collector, so restarting applications
+      is not the first discriminating check.
+    b: The next Collector has no receive evidence. Processor ordering matters only after data enters its pipeline.
+    d: Gateway debug output does not prove that the backend received data, and the logged timeout points to the
+      network path before backend storage.
+sources:
+- url: https://opentelemetry.io/docs/collector/troubleshooting/
+  title: OpenTelemetry Collector troubleshooting
+  checked: '2026-12-13'
+  expect:
+  - Are there any network policies that prevent data from getting in or out?
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

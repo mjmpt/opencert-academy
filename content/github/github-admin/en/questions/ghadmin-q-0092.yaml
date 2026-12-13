@@ -1,0 +1,45 @@
+id: ghadmin-q-0092
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization runner appears Offline in settings, and several jobs requiring its labels remain queued.
+  The host is powered on, but no one has checked the runner application.
+question: Which next step best tests the likely failure layer?
+options:
+- id: a
+  text: Increase the workflow timeout so queued jobs can wait longer.
+- id: b
+  text: Change every workflow to use GitHub-hosted runners immediately.
+- id: c
+  text: Check the runner service and inspect its recent _diag logs.
+- id: d
+  text: Remove the runner labels so any job can select the host.
+answer:
+- c
+explanation:
+  correct: Offline status can reflect a stopped runner application or lost GitHub connectivity; service state and
+    diagnostic logs help distinguish them.
+  wrong:
+    a: A longer timeout does not reconnect an offline runner or make it eligible.
+    b: A wholesale migration is not a diagnosis and could alter capacity and security assumptions.
+    d: Removing labels can route jobs to an inappropriate host and does not restore connectivity.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot
+  title: Monitoring and troubleshooting self-hosted runners (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'Offline: The runner is not connected to GitHub'
+  - Log files are kept in the _diag directory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

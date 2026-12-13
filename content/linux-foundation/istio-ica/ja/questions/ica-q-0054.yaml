@@ -1,0 +1,20 @@
+id: ica-q-0054
+exam: istio-ica
+lang: ja
+scenario: 移行期間中、複数のレガシークライアントは引き続き平文を送信し、アップグレード済みのクライアントは mTLS を使用します。チームは一時的に両方の接続方式を受け入れ、その後、厳格な適用に移行する計画です。
+question: 移行を支援するモードはどれですか？
+options:
+- id: a
+  text: STRICT の後に DISABLE に変更する
+- id: b
+  text: DISABLE の後に AUDIT に変更する
+- id: c
+  text: PERMISSIVE を設定し、計画に沿って STRICT に変更する
+- id: d
+  text: AUDIT の後に PERMISSIVE に変更する
+explanation:
+  correct: PERMISSIVE は平文と mTLS の両方を受け入れるため、厳格な適用に移る前の、状況を把握しながら進める移行に適しています。
+  wrong:
+    a: STRICT は平文を拒否するため、記載されたレガシークライアントの利用期間には対応できません。
+    b: DISABLE は Istio の相互 TLS を無効にします。AUDIT は認可アクションであり、ピアモードではありません。
+    d: AUDIT は PeerAuthentication の mTLS モードではありません。PERMISSIVE が移行用のモードです。

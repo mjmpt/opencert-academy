@@ -1,0 +1,20 @@
+id: az700-q-0044
+exam: az-700
+lang: zh-hans
+scenario: 某公司要将 `/old-login` 更改为 `/signin`。浏览器地址必须更新，以便书签和复制的链接都使用替代路径。
+question: 哪种 Front Door 行为符合要求？
+options:
+- id: a
+  text: A URL rewrite from `/old-login` to `/signin`
+- id: b
+  text: A cache rule that stores the `/signin` response under the old path
+- id: c
+  text: An origin path that maps all requests to `/signin`
+- id: d
+  text: A redirect from `/old-login` to the HTTPS `/signin` URL
+explanation:
+  correct: Front Door 使用重定向指示客户端请求新的 HTTPS URL `/signin`。重写只会更改发送到源站的请求，不会更改客户端看到的 URL。
+  wrong:
+    a: 重写会更改发送到源站的请求，但客户端看到的 URL 保持不变。
+    b: 缓存会更改响应的复用方式，不会迁移客户端可见的 URL。
+    c: 源站路径会更改转发到后端的行为，不会通知浏览器更新地址。

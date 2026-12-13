@@ -1,0 +1,45 @@
+id: cca-q-0058
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an incident, an operator sees a policy object in Kubernetes but a test connection still behaves
+  unexpectedly. They need to distinguish the policy's intended access from evidence of traffic actually observed
+  at an endpoint.
+question: Which pair of evidence sources addresses those two questions most directly?
+options:
+- id: a
+  text: Pod restart count for intent and a node hostname for observed traffic
+- id: b
+  text: The policy object for intended access and Hubble flow records for observed behavior
+- id: c
+  text: A service name for intent and the container image digest for traffic verdict
+- id: d
+  text: The namespace description for both intent and observed flow outcome
+answer:
+- b
+explanation:
+  correct: Policy expresses intended access, while Hubble provides flow visibility that can help show observed communication
+    and verdict context.
+  wrong:
+    a: Restarts and hostnames do not explain the policy selection or observed flow verdict.
+    c: A service name and image digest alone do not establish either policy intent or a specific flow outcome.
+    d: Namespace metadata does not report whether a particular flow was allowed or dropped.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Which services had connections blocked due to network policy?
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

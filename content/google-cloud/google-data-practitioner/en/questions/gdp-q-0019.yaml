@@ -1,0 +1,43 @@
+id: gdp-q-0019
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public health analyst charts weekly clinic visits. One week is absent because the clinic reporting feed
+  failed, but the plotting tool connects the prior and next points with a line.
+question: What should the analyst do before sharing the trend?
+options:
+- id: a
+  text: Replace the missing week with zero visits so the time series has no gap.
+- id: b
+  text: Remove the week and describe the line as continuous because adjacent dates remain.
+- id: c
+  text: Determine whether the missing week means zero, outage, or unavailable data and disclose it.
+- id: d
+  text: Duplicate the preceding week so the chart retains the expected number of points.
+answer:
+- c
+explanation:
+  correct: A missing observation must be interpreted from the source process, not silently imputed.
+  wrong:
+    a: Zero asserts that no visits occurred, which is not supported by a feed outage.
+    b: Removing the point can imply continuous coverage when the observation is absent.
+    d: Duplicating a value invents data and biases the trend.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/visualize-data-colab
+  title: Visualize query results (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - visualization cells in Colab Enterprise notebooks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

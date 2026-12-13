@@ -1,0 +1,45 @@
+id: awsdop-q-0041
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production change must not execute when a State Manager association is created. The team wants it to
+  wait for the next cron occurrence.
+question: Which setting should it use?
+options:
+- id: a
+  text: Disable the SSM Agent until the next window
+- id: b
+  text: Set the inventory collection interval to 30 minutes
+- id: c
+  text: Set the ALB healthy threshold to one
+- id: d
+  text: Apply association only at the next specified Cron interval
+answer:
+- d
+explanation:
+  correct: The association option to apply only at the next specified Cron interval defers execution until that
+    scheduled occurrence.
+  wrong:
+    a: Disabling SSM Agent prevents management communication rather than scheduling an association for the next
+      cron occurrence.
+    b: Inventory collection frequency does not control when a State Manager association first runs.
+    c: An ALB healthy threshold controls target health evaluation, not State Manager execution timing.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-state.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - Apply association only at the next specified Cron interval
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

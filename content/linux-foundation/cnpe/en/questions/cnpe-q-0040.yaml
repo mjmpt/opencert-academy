@@ -1,0 +1,46 @@
+id: cnpe-q-0040
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team is onboarding a legacy client that sends plaintext to a new Istio workload. The service
+  must reject plaintext after the migration, while accepting authenticated mesh clients.
+question: Which PeerAuthentication mode enforces that requirement for the selected workload?
+options:
+- id: a
+  text: PERMISSIVE, because it negotiates mTLS when a client supports it.
+- id: b
+  text: UNSET, because it inherits an encryption requirement from the client.
+- id: c
+  text: STRICT, because it requires the incoming connection to use mTLS.
+- id: d
+  text: DISABLE, because it rejects clients without a mesh proxy.
+answer:
+- c
+explanation:
+  correct: STRICT requires an mTLS tunnel and client certificate, so plaintext clients are rejected at the selected
+    workload.
+  wrong:
+    a: PERMISSIVE accepts plaintext as well as mTLS, so the legacy plaintext client would still connect.
+    b: UNSET inherits a parent value or falls back to permissive when no parent applies; it does not itself guarantee
+      strict enforcement.
+    d: DISABLE turns off the mesh tunnel requirement, which does not reject plaintext on the basis requested.
+sources:
+- url: https://istio.io/latest/docs/reference/config/security/peer_authentication/
+  title: PeerAuthentication
+  checked: '2026-12-13'
+  expect:
+  - PeerAuthentication
+  - PeerAuthentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

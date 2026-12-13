@@ -1,0 +1,44 @@
+id: tf-q-0092
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-7a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A resource is declared inside module.storage and uses for_each key "archive". The existing remote object
+  must be imported into that instance.
+question: Which address property must the operator include?
+options:
+- id: a
+  text: Only the cloud resource display name
+- id: b
+  text: The state file path and a new local backend name
+- id: c
+  text: The module path and the for_each instance key in the Terraform address
+- id: d
+  text: The provider alias, with no resource address
+answer:
+- c
+explanation:
+  correct: The address identifies the configuration instance, including module and for_each key. The provider-specific
+    ID identifies the remote object.
+  wrong:
+    a: A display name is not necessarily a Terraform address or import identifier.
+    b: The local state path is unrelated to identifying the resource instance.
+    d: Provider configuration does not replace the target resource address.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/import
+  title: terraform import command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform import command reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

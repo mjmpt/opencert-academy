@@ -1,0 +1,22 @@
+id: ghactions-q-0053
+exam: github-actions
+lang: pt-br
+scenario: Um arquivo de workflow compartilhado declara workflow_call. No chamador, uma equipe adiciona uma referência a ele,
+  mas a coloca dentro de uma etapa, ao lado de actions/checkout.
+question: Para onde a referência ao workflow reutilizável deve ser movida?
+options:
+- id: a
+  text: Para uma chave uses no nível do job, sob jobs
+- id: b
+  text: Para a lista de eventos on.pull_request
+- id: c
+  text: Para o mapa env da etapa checkout
+- id: d
+  text: Para a declaração secrets do workflow reutilizável
+explanation:
+  correct: Um workflow reutilizável é chamado diretamente dentro de um job usando jobs.<job_id>.uses, portanto a referência
+    deve ficar no nível do job.
+  wrong:
+    b: Os gatilhos de evento determinam quando um workflow começa e não chamam outro arquivo de workflow.
+    c: As variáveis de ambiente fornecem valores a uma etapa e não são um ponto de invocação de workflows.
+    d: A declaração secrets define os dados aceitos por um workflow chamado; ela não chama esse workflow a partir do chamador.

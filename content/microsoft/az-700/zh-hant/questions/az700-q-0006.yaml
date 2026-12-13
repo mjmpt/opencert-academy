@@ -1,0 +1,21 @@
+id: az700-q-0006
+exam: az-700
+lang: zh-hant
+scenario: Spoke VNet 中的 Azure VM 必須解析內部部署環境中保存的 `corp.example` 記錄。組織已部署 Azure DNS Private Resolver，且可連線至內部部署 DNS
+  伺服器。
+question: 網路工程師應為 Azure 至內部部署的查詢路徑設定什麼？
+options:
+- id: a
+  text: Private DNS 區域連結，但不設定轉送規則或解析器端點
+- id: b
+  text: 輸入端點，以及每部公司主機各一筆公用 DNS 記錄
+- id: c
+  text: 輸出端點、適用於 corp.example 的轉送規則，以及與 Spoke VNet 的規則集關聯
+- id: d
+  text: 每部 VM 的公用 IP 位址與靜態主機項目
+explanation:
+  correct: Azure 用戶端會使用輸出端點與轉送規則，將查詢傳送至公司 DNS 伺服器。規則集必須與 Spoke VNet 建立關聯。
+  wrong:
+    a: Private DNS 區域連結不會將公司網域查詢轉送至內部部署 DNS。
+    b: 輸入端點會接收外部用戶端傳往 Azure 的查詢，並非 Azure 轉送至內部部署環境的路徑。
+    d: VM 公用位址與逐主機項目無法提供受控的網域尾碼 DNS 轉送。

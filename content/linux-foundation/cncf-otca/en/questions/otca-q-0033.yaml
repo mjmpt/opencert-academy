@@ -1,0 +1,45 @@
+id: otca-q-0033
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment API exports every ended span immediately during a low-volume staging test. In production, the
+  same synchronous pattern raises request latency during a burst.
+question: Which SDK component should the team compare with the current processor to collect finished spans before
+  exporting them?
+options:
+- id: a
+  text: A batch span processor
+- id: b
+  text: A sampler that records every span
+- id: c
+  text: A resource detector
+- id: d
+  text: A propagator for HTTP headers
+answer:
+- a
+explanation:
+  correct: A batch processor groups finished spans and passes exportable representations to its exporter. This can
+    reduce per-span export work, although its queue and delay must be monitored.
+  wrong:
+    b: A sampler affects recording decisions, not how ended spans are grouped for export.
+    c: A resource detector supplies identifying resource information and does not batch spans.
+    d: A propagator carries context across boundaries and does not process completed spans for export.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/trace/sdk/
+  title: OpenTelemetry Tracing SDK specification
+  checked: '2026-12-13'
+  expect:
+  - Built-in span processors are responsible for batching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: pcet-q-0017
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service maps database appointment rows into a message-provider request. Both components pass
+  their isolated checks, but a timezone field is sometimes lost at the boundary.
+question: Which test level most directly examines whether this data exchange works correctly?
+options:
+- id: a
+  text: Integration testing of the database mapping and provider adapter
+- id: b
+  text: Acceptance testing of the clinic's reminder wording
+- id: c
+  text: Unit testing of the date formatter alone
+- id: d
+  text: System testing of the completed release against all user requirements
+answer:
+- a
+explanation:
+  correct: The reported defect occurs where components exchange data, which is the focus of integration testing.
+  wrong:
+    b: Acceptance of wording concerns user suitability and would not specifically check the data boundary.
+    c: A formatter-only unit test does not exercise the database-to-adapter interaction where the field is lost.
+    d: System testing can uncover the problem broadly, but integration testing directly targets the stated component
+      boundary.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test suite is a collection of test cases
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

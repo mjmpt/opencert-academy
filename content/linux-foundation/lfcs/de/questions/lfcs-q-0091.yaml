@@ -1,0 +1,22 @@
+id: lfcs-q-0091
+exam: lfcs
+lang: de
+scenario: Ein Linux-Supportteam fügt für einen Operator einen exportierten PATH-Eintrag hinzu, doch dieser erscheint
+  in einem neuen Terminalfenster und nicht in einer neu geöffneten SSH-Anmelde-Shell. Das Konto verwendet Bash.
+question: Welche Prüfung erkennt am besten die wahrscheinliche Abweichung bei den Startdateien?
+options:
+- id: a
+  text: Den Wert zu /etc/security/limits.conf hinzufügen, das exportierte Variablen für Anmeldeprozesse bereitstellt.
+- id: b
+  text: Prüfen, ob die SSH-Anmelde-Shell das ausgewählte Bash-Anmeldeprofil liest und ob dieses .bashrc einliest.
+- id: c
+  text: Die primäre Gruppe des Benutzers ändern, da Bash die Gruppenzugehörigkeit als Umgebungsprofil liest.
+- id: d
+  text: Den Wert zu /etc/fstab hinzufügen, das bei jedem Start eines Terminalemulators gelesen wird.
+explanation:
+  correct: Bash-Anmelde-Shells lesen /etc/profile und anschließend die erste lesbare benutzerspezifische Anmeldedatei.
+    Diese Datei kann .bashrc einlesen. Die Bestätigung dieses Pfads erklärt, warum sich zwei Shell-Typen unterscheiden.
+  wrong:
+    a: limits.conf wird von pam_limits für Ressourcenbeschränkungen verwendet, nicht für Bash-Umgebungsvariablen.
+    c: Die Gruppenzugehörigkeit bestimmt nicht, welche Bash-Startdateien gelesen werden oder PATH exportieren.
+    d: fstab beschreibt Dateisystemeinbindungen und ist keine Konfigurationsdatei für den Shell-Start.

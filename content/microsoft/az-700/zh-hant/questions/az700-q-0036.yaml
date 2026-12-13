@@ -1,0 +1,20 @@
+id: az700-q-0036
+exam: az-700
+lang: zh-hant
+scenario: 兩個 Web 區域使用 Traffic Manager 優先順序路由。監視系統偵測到主要端點故障，但有些使用者在接下來幾分鐘仍連到該端點。
+question: 哪一項解釋最符合此行為？
+options:
+- id: a
+  text: Traffic Manager 持續將已建立的工作階段代理至故障區域。
+- id: b
+  text: 優先順序設定檔需要先手動編輯 DNS 區域才能進行容錯移轉。
+- id: c
+  text: 健康狀態正常的備份端點會被排除，直到將其優先順序改成與主要端點相同。
+- id: d
+  text: 快取的 DNS 回應可能會繼續將用戶端導向先前的端點。
+explanation:
+  correct: Traffic Manager 會傳回 DNS 回應，而遞迴解析器或用戶端可能會保留快取結果，直到重新整理為止。
+  wrong:
+    a: Traffic Manager 不是工作階段代理伺服器，也不會承載已建立的應用程式連線。
+    b: 監視與優先順序路由會選取可用端點，不需要手動編輯區域。
+    c: 優先順序端點會依序排列；較高優先順序的端點降級時，就可能傳回備份端點。

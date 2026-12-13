@@ -1,0 +1,20 @@
+id: lfcs-q-0073
+exam: lfcs
+lang: ja
+scenario: 管理者が `/etc/systemd/system/inventory.service` を追加して `systemctl start inventory.service` を実行しますが、systemd は要求されたユニットが見つからないと報告します。ファイルは有効で、名前も正しいものです。
+question: 開始を再度要求する前に、管理者はどのコマンドを実行すべきですか？
+options:
+- id: a
+  text: systemctl daemon-reload
+- id: b
+  text: systemctl reset-failed inventory.service
+- id: c
+  text: systemctl enable inventory.service
+- id: d
+  text: journalctl --flush
+explanation:
+  correct: '`daemon-reload` は、ディスク上で追加または変更されたユニットファイルをマネージャーに再読み込みさせるため、新しいユニットを読み込めるようにします。'
+  wrong:
+    b: '`reset-failed` は、既知のユニットの失敗状態と起動レートカウンターをクリアします。新たに書き込まれた定義を検出する機能はありません。'
+    c: 有効化すると、systemd がすでに読み込み可能なユニットが起動時にアクティブ化されるよう設定されます。新しいファイルをマネージャーに再読み込みさせる機能はありません。
+    d: フラッシュはジャーナルのストレージ処理に関するもので、systemd が読み込み済みのユニット定義は変更しません。

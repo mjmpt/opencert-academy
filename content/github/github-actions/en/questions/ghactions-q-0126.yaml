@@ -1,0 +1,47 @@
+id: ghactions-q-0126
+exam: github-actions
+objective_ids:
+- gha-secure-10
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Developers push several commits to the same pull request branch within a few minutes. Each new commit
+  makes the previous test run obsolete, but production deployments must not be canceled this way.
+question: Which optimization best reduces wasted validation work while respecting the stated boundary?
+options:
+- id: a
+  text: Make each newer validation wait for every older validation to finish.
+- id: b
+  text: Disable every test in the workflow after the first pull request commit.
+- id: c
+  text: Put all generated reports in a cache and delete the test jobs.
+- id: d
+  text: Use a concurrency group for pull-request validation that cancels superseded runs, and scope it away from
+    deployment workflows.
+answer:
+- d
+explanation:
+  correct: A scoped concurrency group can cancel outdated validation for the same branch while leaving deployment
+    workflows outside that cancellation policy.
+  wrong:
+    a: Serially completing obsolete runs consumes the runner time the team is trying to save.
+    b: Removing validation eliminates feedback instead of avoiding redundant runs, and it would leave later changes
+      unchecked.
+    c: A cache cannot replace test execution or act as the run-specific archive for reports.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-when-workflows-run/control-workflow-concurrency
+  title: Control the concurrency of workflows and jobs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'cancel-in-progress: true'
+  - same concurrency group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

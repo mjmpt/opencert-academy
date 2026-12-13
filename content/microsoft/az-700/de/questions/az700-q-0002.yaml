@@ -1,0 +1,23 @@
+id: az700-q-0002
+exam: az-700
+lang: de
+scenario: Ein Team dimensioniert ein IPv4-Subnetz für eine festgelegte Gruppe von Azure-Ressourcen. Das Subnetzpräfix
+  lautet /27, und es gilt keine dienstspezifische Mindestgröße.
+question: Wie viele Adressen können nach den Reservierungen von Azure im Subnetz zugewiesen werden?
+options:
+- id: a
+  text: 32 Adressen
+- id: b
+  text: 27 Adressen
+- id: c
+  text: 29 Adressen
+- id: d
+  text: 27 Adressen plus die erste und die letzte Adresse
+explanation:
+  correct: Ein /27 umfasst 32 IPv4-Adressen. Azure reserviert in jedem Subnetz fünf Adressen, sodass 27 zuweisbare
+    Adressen verbleiben.
+  wrong:
+    a: Dies ist die Gesamtgröße des /27, bevor die fünf von Azure reservierten Adressen abgezogen werden.
+    c: Wenn nur drei reservierte Adressen abgezogen werden, ergibt sich eine falsche nutzbare Kapazität.
+    d: Die erste und die letzte Adresse gehören zu den fünf von Azure reservierten Adressen und können keinen Ressourcen
+      zugewiesen werden.

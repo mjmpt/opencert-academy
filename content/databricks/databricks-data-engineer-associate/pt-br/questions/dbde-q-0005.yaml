@@ -1,0 +1,22 @@
+id: dbde-q-0005
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job de produção exige uma biblioteca personalizada compatível e uma rota de rede que a equipe ainda
+  não verificou para computação serverless.
+question: O que o engenheiro de plataforma deve verificar antes de selecionar a computação?
+options:
+- id: a
+  text: Mova o job imediatamente para serverless, pois isso remove todas as restrições da carga de trabalho.
+- id: b
+  text: Aumente a simultaneidade do SQL warehouse para fornecer a rota de rede necessária.
+- id: c
+  text: Use o cluster interativo de um analista e instale a biblioteca manualmente antes de cada execução.
+- id: d
+  text: Verifique a compatibilidade de recursos e da rede, depois teste a opção candidata com uma configuração representativa.
+explanation:
+  correct: A disponibilidade e o suporte à configuração serverless variam conforme a carga de trabalho; valide os
+    recursos e a conectividade necessários.
+  wrong:
+    a: Serverless não elimina todas as restrições de recursos, políticas ou rede.
+    b: A simultaneidade do warehouse não cria uma rota de rede para um job.
+    c: Alterações manuais em um cluster interativo tornam a execução de produção menos reproduzível.

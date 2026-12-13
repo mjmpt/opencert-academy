@@ -1,0 +1,37 @@
+id: cba-q-0058
+exam: cba
+objective_ids:
+- cba-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team enables repository discovery, and the same service identity is already supplied by a separately
+  managed inventory provider.
+question: What should the platform team do before enabling both sources in production?
+options:
+- id: a
+  text: Increase the catalog polling frequency so both providers can race more often.
+- id: b
+  text: Assign one authoritative provider to that entity identity and separate the source scopes.
+- id: c
+  text: Give both provider configurations the same identifier.
+- id: d
+  text: Remove the entity namespace so the catalog merges the records.
+answer:
+- b
+explanation:
+  correct: Entity ownership should be unambiguous; providers should not compete to output the same entity.
+  wrong:
+    a: Faster polling increases activity but does not resolve conflicting ownership.
+    c: Matching provider identifiers do not establish safe ownership and can obscure source responsibility.
+    d: Removing a namespace can create more identity collisions instead of merging records safely.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Entity providers
+  - feed initial raw entity data into the catalog
+status: draft
+exam_version: Current public CBA curriculum, unversioned

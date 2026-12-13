@@ -1,0 +1,45 @@
+id: awsdop-q-0094
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer has 18 AWS accounts and uses a workforce identity provider. Engineers should receive temporary
+  access to selected accounts, while onboarding and removal remain centralized.
+question: Which approach best meets the access requirement?
+options:
+- id: a
+  text: Create an IAM user for each engineer in every account and rotate access keys monthly.
+- id: b
+  text: Use IAM Identity Center group assignments and permission sets to provision account roles.
+- id: c
+  text: Store one administrator access key in the corporate password vault for the engineering team.
+- id: d
+  text: Attach an organization SCP that grants the engineers read-only permissions in each account.
+answer:
+- b
+explanation:
+  correct: IAM Identity Center group assignments and permission sets centrally provision temporary role access to
+    selected accounts.
+  wrong:
+    a: IAM users and long-lived keys in every account make onboarding and removal account-by-account.
+    c: A shared administrator key is long-lived, difficult to attribute, and grants excessive access.
+    d: An SCP sets an organization guardrail; it does not grant engineers account access.
+sources:
+- url: https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsets.html
+  title: Create, manage, and delete permission sets
+  checked: '2026-12-13'
+  expect:
+  - Permission sets define the level of access that users and groups have to an AWS account
+  - Each permission set that you create and assign to your user appears as an available role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

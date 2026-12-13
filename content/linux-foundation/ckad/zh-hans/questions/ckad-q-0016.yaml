@@ -1,0 +1,22 @@
+id: ckad-q-0016
+exam: ckad
+lang: zh-hans
+scenario: storefront 的发布工单要求：在将流量切换到 payments-api 的新版本之前，必须先获得明确的完成信号。
+question: 请在 `kubectl rollout ____ deployment/payments-api -n storefront` 中填写相应子命令，使其等待最新一次发布完成。
+options:
+- id: a
+  text: status
+- id: b
+  text: history
+- id: c
+  text: pause
+- id: d
+  text: restart
+explanation:
+  correct: '`status` 会监视发布状态，直到发布完成。'
+  wrong:
+    b: history 会列出修订版本，但不会等待当前发布完成。
+    c: pause 会暂停 Deployment 发布，而不是等待其完成。
+    d: restart 会触发一次发布，不会等待现有发布完成。
+accept:
+- status

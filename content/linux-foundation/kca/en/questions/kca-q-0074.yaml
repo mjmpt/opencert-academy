@@ -1,0 +1,42 @@
+id: kca-q-0074
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team finds a `skip` result for a workload and confirms a PolicyException matches it.
+question: How should the result be interpreted?
+options:
+- id: a
+  text: Evaluation was bypassed; verify exception scope and approval
+- id: b
+  text: The workload passed every policy check
+- id: c
+  text: Kyverno encountered an engine evaluation error
+- id: d
+  text: The workload was rejected during admission
+answer:
+- a
+explanation:
+  correct: A matching PolicyException can cause a skip; verify that its scope and approval are appropriate.
+  wrong:
+    b: A `skip` means the check was bypassed, so it does not establish that the workload passed.
+    c: An engine evaluation error is distinct from a skip caused by an applicable exception.
+    d: A rejected admission is not what a report `skip` result indicates.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports
+  checked: '2026-12-13'
+  expect:
+  - Reports represent the current state of resources in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

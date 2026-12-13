@@ -1,0 +1,48 @@
+id: vault-q-0114
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-9a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team configures Agent caching and tells the application owner that credentials will remain
+  available during any Vault outage. The requested database credentials are renewable leases.
+question: Which correction is most accurate?
+options:
+- id: a
+  text: Caching makes every Vault endpoint available offline until an operator deletes the cache.
+- id: b
+  text: Caching removes the need for the application token to have policy capabilities.
+- id: c
+  text: Caching converts every renewable secret into a static KV value with no expiry.
+- id: d
+  text: Caching can manage eligible tokens and leased responses, but the team must account for request support,
+    lease state, and refresh failures.
+answer:
+- d
+explanation:
+  correct: Agent caching can manage eligible tokens and leased responses, but it is not a universal offline store.
+    Cache behavior depends on the request and lease lifecycle.
+  wrong:
+    a: Caching does not guarantee that every endpoint works offline or that all cached data remains usable indefinitely.
+    b: Vault still evaluates authorization for requests. A cache does not replace token policies.
+    c: Caching does not change a secret engine or lease into static KV data.
+sources:
+- url: https://developer.hashicorp.com/vault/tutorials/vault-agent/agent-caching
+  title: Cache secrets with Vault Agent | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault Agent Caching can cache the tokens and leased secrets proxied through the agent
+  - manage the lifecycle of cached tokens and leases automatically
+  - The agent forwarded the request to the Vault server and cached the response
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

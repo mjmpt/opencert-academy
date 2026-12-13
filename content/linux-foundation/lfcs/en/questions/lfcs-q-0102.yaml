@@ -1,0 +1,43 @@
+id: lfcs-q-0102
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-users-and-groups-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A remote directory user resolves on one Linux host but shows a different numeric UID on another.
+question: What should the team investigate before broad deployment?
+options:
+- id: a
+  text: Whether both hosts use the same shell prompt theme
+- id: b
+  text: The identity schema and UID/GID mapping policy used by both clients
+- id: c
+  text: Whether the user has an SSH key installed
+- id: d
+  text: The local file ownership display format only
+answer:
+- b
+explanation:
+  correct: Linux file ownership uses numeric IDs, so inconsistent identity mapping can make the same name own different
+    files on different hosts.
+  wrong:
+    a: Prompt appearance has no effect on account identity or numeric ownership.
+    c: SSH keys affect one authentication method and do not correct UID mapping.
+    d: This is an identity mapping problem, not merely a display formatting issue.
+sources:
+- url: https://sssd.io/docs/ldap/ldap-introduction.html
+  title: SSSD or Red Hat documentation
+  checked: '2026-12-13'
+  expect:
+  - SSSD can connect to any LDAP server to lookup POSIX accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

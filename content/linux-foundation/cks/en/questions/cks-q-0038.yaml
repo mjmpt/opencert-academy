@@ -1,0 +1,45 @@
+id: cks-q-0038
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A rendering workload uses a custom seccomp profile named render.json. Pods select that profile but fail
+  when scheduled on newly added workers. The profile was copied manually to only the original nodes.
+question: What is the most durable corrective action?
+options:
+- id: a
+  text: Put render.json in the container image and keep the Localhost profile reference
+- id: b
+  text: Add a node bootstrap or image step that installs and verifies the profile on eligible workers
+- id: c
+  text: Change every Pod to Unconfined so new workers can start containers
+- id: d
+  text: Store the file in a ConfigMap because kubelet reads all mounted ConfigMaps as profiles
+answer:
+- b
+explanation:
+  correct: A Localhost seccomp profile must be present in the node's configured profile directory. Provisioning
+    should install and verify it on every eligible worker, including replacements.
+  wrong:
+    a: A file inside the container image is not the node-local profile referenced by Localhost.
+    c: Unconfined removes the requested filtering and does not correct profile distribution.
+    d: A mounted ConfigMap does not automatically install a profile in the kubelet's node profile directory.
+sources:
+- url: https://kubernetes.io/docs/reference/node/seccomp/
+  title: Seccomp and Kubernetes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - localhostProfile
+  - Localhost
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

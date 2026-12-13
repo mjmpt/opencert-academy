@@ -1,0 +1,24 @@
+id: az700-q-0010
+exam: az-700
+objective_ids:
+- az700-core-3
+type: single
+difficulty_target: hard
+lang: zh-hans
+scenario: 某工作负载子网必须将发往 0.0.0.0/0 的 IPv4 流量发送到检查用 NVA。路由表中包含该路由，但 VM 仍采用其他路径。
+question: 首先应进行哪项检查？
+options:
+- id: a
+  text: 为 VM 添加公共 IP 地址，以便路由表能够应用于 Internet 流量。
+- id: b
+  text: 在每个子网上启用路由传播，并从路由表中删除 NVA 路由。
+- id: c
+  text: 将路由下一跃点类型更改为 Internet，同时保留 NVA 专用地址作为下一跃点。
+- id: d
+  text: 确认路由表已关联到 VM 子网，然后检查 NIC 的有效路由和 NVA 转发路径。
+explanation:
+  correct: 只有在路由表与某个子网关联时，用户定义路由才会影响该子网的流量。有效路由会显示应用于 VM 网络接口的结果；NVA 转发则需要单独检查。
+  wrong:
+    a: 用户定义路由选择 NVA 作为下一跃点不需要公共 IP 地址；添加公共 IP 也无法解决子网未关联路由表的问题。
+    b: 路由传播是独立设置。在所有位置启用它无法修复未关联的路由表。
+    c: 目标为 NVA 专用 IP 时，用户定义路由应使用 Virtual appliance 下一跃点类型。

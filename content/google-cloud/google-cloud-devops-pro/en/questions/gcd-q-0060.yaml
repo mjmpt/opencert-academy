@@ -1,0 +1,44 @@
+id: gcd-q-0060
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payments service has intermittent customer failures. The team wants an alert that pages only when a
+  sustained share of requests fail, then links responders to diagnosis steps.
+question: Which policy design best meets the requirement?
+options:
+- id: a
+  text: Evaluate a scoped failure ratio over a retest window and route it to on-call with dashboard and runbook
+    context
+- id: b
+  text: Page whenever any VM CPU series exceeds a threshold for one sample
+- id: c
+  text: Create a log policy for every informational entry and send it to all engineers
+- id: d
+  text: Put the failure ratio on a dashboard without configuring notifications
+answer:
+- a
+explanation:
+  correct: This condition represents sustained customer impact and provides a notification route and response context.
+  wrong:
+    b: A single CPU sample is not the requested sustained user-impact signal and may be noisy.
+    c: Informational log volume does not measure the requested failure share and would create excessive notifications.
+    d: A chart helps investigation but does not notify responders when a condition is met.
+sources:
+- url: https://docs.cloud.google.com/monitoring/alerts
+  title: Alerts
+  checked: '2026-12-13'
+  expect:
+  - When the monitored data meets the conditions that you specify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

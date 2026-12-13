@@ -1,0 +1,25 @@
+id: itil-q-0046
+exam: itil5f
+lang: pl
+scenario: Zespół automatyzuje comiesięczny raport, którego nikt nie czyta, wykorzystując
+  złożonego robota, choć sponsorowi wystarczyłoby jednostronicowe podsumowanie.
+question: Która zasada jest naruszana w najbardziej bezpośredni sposób?
+options:
+- id: a
+  text: Skupienie na wartości nigdy nie dotyczy raportów
+- id: b
+  text: Współpracuj i promuj widoczność
+- id: c
+  text: Zacznij od tego, co już jest, zakazuje automatyzacji
+- id: d
+  text: Zachowaj prostotę i praktyczność
+explanation:
+  correct: Zasada „Zachowaj prostotę i praktyczność” wymaga rozwiązania najmniej złożonego
+    spośród tych, które spełniają potrzebę, proporcjonalnie do wartości.
+  wrong:
+    a: Skupienie na wartości również podważyłoby sens raportu. Bezpośrednio do nadmiernej
+      złożoności rozwiązania odnosi się zasada prostoty.
+    b: Współpraca jest właściwa. Problemem jest nadmierne projektowanie artefaktu
+      o niskiej wartości.
+    c: Rozpoczynanie od obecnego stanu dopuszcza automatyzację, jeśli uzasadnia ją
+      jego ocena.

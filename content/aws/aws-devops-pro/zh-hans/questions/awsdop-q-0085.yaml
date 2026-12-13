@@ -1,0 +1,20 @@
+id: awsdop-q-0085
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 运行手册启动者有权开始执行，但第一个 API 步骤因访问被拒绝而失败。
+question: 操作员应首先检查哪些权限？
+options:
+- id: a
+  text: 仅检查 EventBridge 规则模式，因为匹配事件会提供角色权限。
+- id: b
+  text: 仅检查附加到目标的实例配置文件，无论运行手册执行什么操作。
+- id: c
+  text: 检查 CloudWatch 警报阈值，因为它控制 API 授权。
+- id: d
+  text: 检查启动者权限，以及 Automation 执行角色的信任策略和 API 权限。
+explanation:
+  correct: 启动执行与执行其中的步骤是两项独立的权限决策。检查调用方的访问权限以及 Automation 承担的角色，包括所需操作和资源范围。
+  wrong:
+    a: 事件匹配用于选择事件，不会向目标授予 API 权限。
+    b: 如果 Automation 通过其执行角色进行 API 调用，实例配置文件可能与此无关。
+    c: 警报阈值决定状态何时变化，而不是 IAM 主体可以调用什么。

@@ -1,0 +1,22 @@
+id: pcet-q-0034
+exam: python-pcet
+lang: es
+scenario: Una regla de enrutamiento de tickets envía las puntuaciones inferiores a 80 a la cola normal y las puntuaciones
+  de 80 o más a la cola urgente. El desarrollador necesita una comprobación repetible en el límite.
+question: ¿Qué prueba verifica directamente el comportamiento indicado en el límite de 80?
+options:
+- id: a
+  text: Afirmar que al llamar a la función con 80 devuelve `urgent`.
+- id: b
+  text: Afirmar que al llamar a la función con 80 devuelve cualquier cadena no vacía.
+- id: c
+  text: Analizar el código fuente y confirmar que contiene una instrucción `if`.
+- id: d
+  text: Ejecutar la función una vez con 20 e inferir el resultado para todas las puntuaciones.
+explanation:
+  correct: El requisito especifica el resultado exacto esperado para 80, por lo que una aserción de igualdad comprueba
+    directamente el contrato.
+  wrong:
+    b: Un valor no vacío aún podría corresponder a la cola equivocada, por lo que esta aserción es demasiado débil.
+    c: La estructura sintáctica no permite establecer el resultado producido para una entrada específica.
+    d: Un ejemplo por debajo del umbral no prueba el límite ni demuestra el comportamiento para los demás valores.

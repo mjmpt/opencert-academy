@@ -1,0 +1,22 @@
+id: ckad-q-0022
+exam: ckad
+lang: zh-hans
+scenario: A 位审查者希望在变更审批期间检查渲染后的生产清单。集群必须保持不变。
+question: 使用能在本地渲染 Kustomize 目录且不提交资源的子命令，补全 `kubectl ____ overlays/production`。
+options:
+- id: a
+  text: kustomize
+- id: b
+  text: apply
+- id: c
+  text: replace
+- id: d
+  text: create
+explanation:
+  correct: '`kustomize` 会在本地渲染目录并打印结果。'
+  wrong:
+    b: '`apply` 会向集群提交资源，并且处理 Kustomize 目录时需要 `-k` 选项。'
+    c: '`replace` 会提交资源定义，不会渲染 Kustomize 目录。'
+    d: '`create` 会提交资源，不会渲染 Kustomize 目录。'
+accept:
+- kustomize

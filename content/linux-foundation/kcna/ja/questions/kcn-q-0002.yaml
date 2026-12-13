@@ -1,0 +1,21 @@
+id: kcn-q-0002
+exam: kcna
+lang: ja
+scenario: チームが Pod template の label 名を変更した後、Service に endpoint がありません。Deployment の rollout は Ready です。operator が最初に確認すべきことは何ですか？
+question: Service の endpoint 選択を復旧するために、operator は何を比較すべきですか？
+options:
+- id: a
+  text: Deployment のレプリカ数と API server のプロセス一覧。
+- id: b
+  text: アプリケーションが mount する ConfigMap のデータキー。
+- id: c
+  text: クラスター内のすべての node の kubelet バージョン。
+- id: d
+  text: Service の selector と Ready な Pod の label。
+explanation:
+  correct: Service の選択は、Pod の label が Service の selector と一致するかどうかで決まります。Deployment が Ready でも、この Service に選択される
+    Pod がないことがあります。
+  wrong:
+    a: レプリカ数では selector の不一致を説明できません。また、API server のプロセス一覧は最初に確認すべき関連情報ではありません。
+    b: ConfigMap のキーはアプリケーションの動作に影響することがありますが、Service の endpoint に含まれるかどうかは決めません。
+    c: 他の証拠から node の非互換性が疑われる場合を除き、クラスター全体の kubelet バージョン監査は、label の直接的な関係とは無関係です。

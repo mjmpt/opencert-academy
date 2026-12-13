@@ -1,0 +1,46 @@
+id: jsec-q-0006
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a controlled review, an SRX reports that its installed IDP package version equals the version at
+  the signature server. A later support request asks for a full package refresh despite that match.
+question: Which command behavior satisfies the request?
+options:
+- id: a
+  text: Run the ordinary download command, which always retrieves the server package.
+- id: b
+  text: Run the full-update download form, which requests the latest package regardless of the version match.
+- id: c
+  text: Run the install status command, which forces retrieval of the complete table.
+- id: d
+  text: Run check-server repeatedly until the installed database changes automatically.
+answer:
+- b
+explanation:
+  correct: The full-update option retrieves the latest security package with the full attack signature tables regardless
+    of whether local and server versions match.
+  wrong:
+    a: The ordinary download command does not download package files when the installed version is the same as the
+      server version.
+    c: Install status reports the result of an installation. It is not a package retrieval command.
+    d: check-server reports remote version information. Repeating the check does not download or install a package.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/cli-reference/topics/ref/command/request-security-idp-security-package-download.html
+  title: request security idp security-package download (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - full-update
+  - does not download security package files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

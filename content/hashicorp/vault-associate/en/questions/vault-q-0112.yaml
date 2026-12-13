@@ -1,0 +1,48 @@
+id: vault-q-0112
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-9a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Linux workload must log in to Vault using its runtime identity and keep a local token current for a
+  client that reads a token file.
+question: Which Vault Agent functions directly fit this requirement?
+options:
+- id: a
+  text: A secrets engine mount that writes the token into every application policy.
+- id: b
+  text: Auto-authentication with a configured method and a token sink.
+- id: c
+  text: A listener that converts the client process into a Vault server.
+- id: d
+  text: A template stanza that chooses the workload identity and grants access.
+answer:
+- b
+explanation:
+  correct: Auto-auth uses a configured method to obtain a token, and a sink writes the token where the client can
+    read it. The Vault policy still controls what that token may do.
+  wrong:
+    a: A secrets engine provides secret operations. It does not automatically grant policies or deliver the login
+      token.
+    c: Agent is a client helper, not a replacement Vault server.
+    d: Templates render data. Authentication method configuration and Vault policies determine identity and access.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/autoauth
+  title: What is Auto-authentication? | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Auto-auth consists of two parts
+  - the desired authentication method for the current environment
+  - location where tools save tokens when the token value changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,20 @@
+id: kcn-q-0013
+exam: kcna
+lang: ja
+scenario: 病院の Deployment は、ハードウェア セキュリティ モジュール用のラベルが付いた Node でのみ実行する必要があります。
+question: そのラベルを必須条件にするスケジューリング制御はどれですか？
+options:
+- id: a
+  text: 他の API Pod に対する Pod anti-affinity
+- id: b
+  text: HSM ラベルに対する Preferred node affinity
+- id: c
+  text: HSM プールの taint に対する toleration のみ
+- id: d
+  text: HSM ラベルを必須とする nodeSelector
+explanation:
+  correct: nodeSelector は、Node がスケジュール対象になる前に、指定されたすべてのラベルとの一致を必須にします。
+  wrong:
+    a: Pod anti-affinity は Pod と他の Pod との関係を指定するもので、Node のハードウェア ラベルを指定しません。
+    b: Preferred affinity は優先設定なので、条件を満たす他の Node も引き続き対象になります。
+    c: toleration は一致する taint を許容しますが、ラベルで Node を選択するものではありません。

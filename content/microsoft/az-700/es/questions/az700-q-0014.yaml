@@ -1,0 +1,24 @@
+id: az700-q-0014
+exam: az-700
+lang: es
+scenario: El responsable de un servicio informa de pérdidas intermitentes de paquetes entre una VM de Azure y el
+  punto de conexión de un socio. Una prueba puntual tiene éxito y el equipo de operaciones necesita mediciones continuas.
+question: ¿Qué capacidad permite observar continuamente la conexión de la mejor manera?
+options:
+- id: a
+  text: La supervisión de Secure Score, porque registra la pérdida de paquetes de red.
+- id: b
+  text: IP flow verify ejecutado una vez con la tupla actual de origen y destino.
+- id: c
+  text: Una exportación de la tabla de rutas que se revisa después de cada fallo informado.
+- id: d
+  text: Connection Monitor configurado entre la VM y el punto de conexión del socio.
+explanation:
+  correct: Connection Monitor proporciona supervisión continua de puntos de conexión y mide valores como la pérdida
+    de paquetes y la latencia, adecuados para un problema intermitente.
+  wrong:
+    a: Secure Score describe la postura de seguridad, no el rendimiento de las conexiones en tiempo de ejecución.
+    b: IP flow verify evalúa una decisión específica de la NSG en un momento determinado y no proporciona supervisión
+      continua del rendimiento.
+    c: Una exportación de rutas puede ayudar a investigar el enrutamiento, pero no mide continuamente la capacidad
+      de conexión ni la pérdida de paquetes.

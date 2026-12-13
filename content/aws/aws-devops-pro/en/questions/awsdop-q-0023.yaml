@@ -1,0 +1,45 @@
+id: awsdop-q-0023
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An EC2 fleet has limited spare capacity, and the application can tolerate mixed versions while instances
+  update.
+question: Which approach best fits the stated constraint?
+options:
+- id: a
+  text: Create a parallel replacement fleet and shift all traffic before validating it.
+- id: b
+  text: Deploy all instances simultaneously and assume the load balancer will preserve capacity.
+- id: c
+  text: Use an in-place deployment with a conservative minimum healthy host configuration and monitor host and application
+    health.
+- id: d
+  text: Change the EBS data format before validating application compatibility.
+answer:
+- c
+explanation:
+  correct: An in-place rollout avoids requiring a full parallel fleet; minimum healthy host rules and health evidence
+    constrain availability risk.
+  wrong:
+    a: A parallel fleet requires additional capacity and should be validated before traffic moves.
+    b: Updating all instances at once can remove too much serving capacity.
+    d: Data format changes are not a deployment strategy and can block rollback.
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - number or percentage of instances that must remain available
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: pmp-q-0111
+exam: pmp
+lang: pl
+scenario: "Dostawca regularnie nie dotrzymuje docelowych czasów reakcji, choć faktury są opłacane w całości. Nikt nie ocenia wyników w odniesieniu do umowy."
+question: "Którego czynnika wspierającego brakuje?"
+options:
+  - { id: a, text: "Sprawdzić realizację celów wyłącznie przy zamknięciu" }
+  - { id: b, text: "Ocenić wyniki dostawcy" }
+  - { id: c, text: "Zaplanować zamówienia" }
+  - { id: d, text: "Wybrać rodzaje umów" }
+explanation:
+  correct: "Wyraźnie wskazano ocenę wyników dostawcy w trakcie realizacji, a nie tylko przy zamknięciu. Wczesna ocena pozwala wprowadzić korekty, gdy zamawiający ma jeszcze możliwości negocjacyjne."
+  wrong:
+    a: "Weryfikacja dopiero przy zamknięciu uniemożliwia wprowadzenie korekt."
+    c: "Planowanie odbyło się przy udzielaniu zamówienia. Wyników nie sprawdzano."
+    d: "Wybór rodzaju umowy jest już za nami. Obecnym problemem jest brak oceny wyników."

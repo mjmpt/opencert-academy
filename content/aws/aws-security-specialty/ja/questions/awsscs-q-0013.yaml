@@ -1,0 +1,20 @@
+id: awsscs-q-0013
+exam: aws-security-specialty
+lang: ja
+scenario: CloudTrail トレイルに `LatestCloudWatchLogsDeliveryError` の値が報告されていますが、S3 への配信は最新の状態です。
+question: 対応担当者はどの修復方法を調べるべきですか？
+options:
+- id: a
+  text: トレイルが使用する CloudWatch Logs ロールポリシーを修正する。
+- id: b
+  text: S3 バケットポリシーに CloudWatch Logs のアクセス許可を追加する。
+- id: c
+  text: トレイルのリージョンを確認せずに、すべてのメンバーアカウントでオプトインリージョンを有効にする。
+- id: d
+  text: S3 バケットの暗号化キーのポリシーのみを変更する。
+explanation:
+  correct: AWS は CloudWatch Logs の配信エラーフィールドを特定し、CloudWatch Logs ロールポリシーを確認するよう運用担当者に案内しています。
+  wrong:
+    b: S3 バケットポリシーは S3 へのアクセスを制御するもので、CloudWatch Logs への配信を認可するものではありません。
+    c: リージョンへの登録はメンバーアクティビティの欠落に関係しますが、報告されたエラーは Logs の宛先経路を示しています。
+    d: S3 暗号化キーのポリシーでは、CloudWatch Logs ロールの別個の認可エラーに対処できません。

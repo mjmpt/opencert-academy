@@ -1,0 +1,46 @@
+id: ghactions-q-0076
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization permits only its own actions. A private platform repository contains the approved reusable
+  workflow, but callers in another private repository receive an access error.
+question: Which setting should the platform repository owner inspect to grant intended callers access?
+options:
+- id: a
+  text: The caller's default branch protection rule.
+- id: b
+  text: The action's Marketplace listing visibility.
+- id: c
+  text: The caller workflow's job timeout value.
+- id: d
+  text: The private repository's Actions General Access setting.
+answer:
+- d
+explanation:
+  correct: The called private repository has an Access control that can allow other private repositories in the
+    organization to use its actions and reusable workflows.
+  wrong:
+    a: Branch protection governs changes to branches. It does not grant another repository permission to retrieve
+      a private reusable workflow.
+    b: Marketplace publication is not required for private organization sharing and would change the distribution
+      model.
+    c: A timeout controls job duration after execution begins, not whether the caller can access the workflow source.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/share-with-your-organization
+  title: Sharing actions and workflows with your organization
+  checked: '2026-12-13'
+  expect:
+  - To grant access to other private repositories in the organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

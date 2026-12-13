@@ -1,0 +1,20 @@
+id: lpiweb-q-0012
+exam: lpi-web
+lang: ja
+scenario: リバースプロキシが、診療所へのリクエストをアプリケーションに転送する前に HTTPS を終端します。アプリケーションは、暗号化されていないブラウザー接続では送信されてはならないセッション Cookie を発行します。
+question: その Cookie をセキュアな接続でのみ送信するようブラウザーに指示する属性はどれですか？
+options:
+- id: a
+  text: HttpOnly
+- id: b
+  text: SameSite
+- id: c
+  text: Secure
+- id: d
+  text: Path
+explanation:
+  correct: Secure は、HTTPS などのセキュアな接続に Cookie の送信を限定します。
+  wrong:
+    a: HttpOnly は通常のスクリプトから Cookie にアクセスできないようにしますが、それ自体では HTTPS への転送制限を行いません。
+    b: SameSite はクロスサイトの状況における Cookie の送信を制御するもので、別のブラウザー動作に対処します。
+    d: Path はブラウザーが Cookie を送信するリクエストパスの範囲を指定します。接続が暗号化されているかどうかは指定しません。

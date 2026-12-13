@@ -1,0 +1,47 @@
+id: kcsa-q-0121
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is reviewing a Kubernetes design and wants a prompt to examine each trust boundary for
+  broad classes of possible security events. The team will assess likelihood separately.
+question: Which method best fits this first pass?
+options:
+- id: a
+  text: Rank controls by implementation cost alone.
+- id: b
+  text: Generate an SBOM for each container image.
+- id: c
+  text: Map observed attacker techniques to detection coverage.
+- id: d
+  text: Apply STRIDE categories to components and data flows.
+answer:
+- d
+explanation:
+  correct: STRIDE prompts analysis of spoofing, tampering, repudiation, information disclosure, denial of service,
+    and elevation of privilege around modeled components and flows.
+  wrong:
+    a: Cost can inform treatment decisions, but cost alone does not identify threat types or risk.
+    b: An SBOM inventories software components. It does not categorize threats across system flows.
+    c: ATT&CK organizes adversary tactics and techniques and can inform detection, but it is not the requested threat-category
+      pass.
+sources:
+- url: https://owasp.org/www-community/Threat_Modeling
+  title: Threat Modeling (OWASP)
+  checked: '2026-12-13'
+  expect:
+  - identify
+  - communicate
+  - and understand threats
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

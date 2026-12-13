@@ -1,0 +1,46 @@
+id: kcsa-q-0041
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A self-managed control plane team configures etcd to accept client certificates from its trusted CA. It
+  must configure each API server to present a client certificate and validate the etcd server certificate.
+question: Which API server settings provide the relevant client identity and trust material?
+options:
+- id: a
+  text: A kubeconfig user token and the cluster's Pod CIDR.
+- id: b
+  text: The etcd client certificate, its private key, and the trusted CA certificate.
+- id: c
+  text: The peer certificate key pair and a service account signing key.
+- id: d
+  text: An ingress TLS secret and the API server's service ClusterIP.
+answer:
+- b
+explanation:
+  correct: The Kubernetes etcd operation guide documents API server client certificate, key, and CA settings for
+    secure client communication.
+  wrong:
+    a: A user token and Pod network range do not provide the mutual TLS client identity and server CA trust described.
+    c: Peer credentials serve etcd member communication, while a service account key has a different purpose.
+    d: Ingress TLS material does not configure the API server's etcd client connection.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/configure-upgrade-etcd/
+  title: Operating etcd clusters for Kubernetes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - --etcd-certfile
+  - --etcd-keyfile
+  - --etcd-cafile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

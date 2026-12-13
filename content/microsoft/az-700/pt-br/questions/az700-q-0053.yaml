@@ -1,0 +1,23 @@
+id: az700-q-0053
+exam: az-700
+lang: pt-br
+scenario: Uma camada de API é expandida semanalmente, fazendo com que os endereços IP privados mudem. As regras
+  de NSG devem continuar permitindo que somente as interfaces da camada Web alcancem as interfaces da camada de
+  API pela porta TCP 8443.
+question: O que o administrador deve usar?
+options:
+- id: a
+  text: Referenciar grupos de segurança de aplicativos de origem e destino na regra do NSG.
+- id: b
+  text: Usar uma marca de serviço da Internet como origem e restringir somente a porta.
+- id: c
+  text: Colocar as máquinas virtuais de API em um pool de back-end de um balanceador de carga público.
+- id: d
+  text: Criar um NSG separado para cada máquina virtual de API.
+explanation:
+  correct: Os grupos de segurança de aplicativos permitem que as regras de NSG façam referência a interfaces de
+    rede por função do aplicativo, reduzindo a dependência de endereços explícitos que mudam.
+  wrong:
+    b: Uma origem da Internet é mais abrangente do que a camada Web e viola a restrição especificada.
+    c: Um balanceador de carga público não é necessário para expressar uma política de NSG entre camadas.
+    d: Um NSG por VM não resolve a rotatividade dos membros e torna a administração das políticas mais complexa.

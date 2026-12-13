@@ -1,0 +1,43 @@
+id: dbde-q-0058
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A daily dashboard must not publish until its sales and returns tables have both been refreshed for the
+  same cycle.
+question: Which event rule most directly reflects this dependency?
+options:
+- id: a
+  text: A scheduled trigger every five minutes
+- id: b
+  text: A file arrival trigger on the dashboard location
+- id: c
+  text: A table update trigger that starts on any monitored table
+- id: d
+  text: A table update trigger that starts after all monitored tables update
+answer:
+- d
+explanation:
+  correct: Requiring all monitored tables to update represents the stated need for both inputs before starting.
+  wrong:
+    a: A schedule can fire before either source is ready and creates unnecessary polling.
+    b: The dependency is on source tables rather than a dashboard file.
+    c: Any can start after only one source changes, before the second is refreshed.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/trigger-table-update
+  title: Trigger jobs when source tables are updated (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - all tables being monitored by the trigger are updated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

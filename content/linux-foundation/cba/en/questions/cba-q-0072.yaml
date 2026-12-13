@@ -1,0 +1,45 @@
+id: cba-q-0072
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Backstage page contains a component with class names beginning with `bui-`. A developer plans to add
+  a Material UI theme override because the page also contains older MUI widgets.
+question: What should the developer verify before choosing the styling API?
+options:
+- id: a
+  text: Assume a Material UI theme controls all components rendered in the Backstage app.
+- id: b
+  text: Determine whether the target component belongs to Backstage UI or Material UI, then use its system's styling
+    guidance.
+- id: c
+  text: Replace the component library across the portal before adjusting a single style.
+- id: d
+  text: Apply one global CSS rule to every element with a class attribute.
+answer:
+- b
+explanation:
+  correct: Backstage UI and Material UI can coexist, and the target component's owning system determines the applicable
+    styling approach.
+  wrong:
+    a: A MUI theme does not automatically control components implemented by the separate Backstage UI system.
+    c: A focused style request does not require migrating the whole component library.
+    d: A broad selector can affect unrelated controls and bypass both design systems' intended styling boundaries.
+sources:
+- url: https://backstage.io/docs/conf/user-interface/
+  title: Customizing Your App's UI (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Backstage currently supports two parallel UI systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: pcet-q-0064
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A tester has 25 minutes to investigate whether a registration screen handles pasted whitespace correctly.
+  The expected behavior is documented, and staging uses synthetic accounts.
+question: Which session setup gives the tester the clearest focus while preserving room to investigate?
+options:
+- id: a
+  text: Click every screen until time expires, without recording actions.
+- id: b
+  text: Repeat the entire scripted acceptance suite from its first step.
+- id: c
+  text: Explore unrelated features to increase the number of screens visited.
+- id: d
+  text: Write a short charter naming the whitespace risk, staging limits, and time box.
+answer:
+- d
+explanation:
+  correct: A charter bounds the investigation around the reported risk while allowing the tester to follow useful
+    observations within the stated time.
+  wrong:
+    a: Unstructured clicking without notes makes the session difficult to reproduce or evaluate.
+    b: Repeating a fixed suite may be useful for regression, but it does not target the specific uncertain behavior.
+    c: Visiting unrelated features spends limited time without addressing the reported risk.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test fixture represents the preparation needed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

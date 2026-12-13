@@ -1,0 +1,27 @@
+id: itil-q-0026
+exam: itil5f
+lang: es
+scenario: A mitad de la operación, los comentarios de los consumidores muestran que
+  una función perjudica el resultado que debía favorecer. El equipo devuelve el asunto
+  a las fases de rediseño y reconstrucción.
+question: ¿Cómo se describe este ciclo en términos del ciclo de vida?
+options:
+- id: a
+  text: Como prueba de que las actividades del ciclo de vida eran innecesarias
+- id: b
+  text: Como un fallo del ciclo de vida, porque la operación debe ser la fase final
+- id: c
+  text: Como un defecto de gestión de proyectos sin relación con el ciclo de vida
+- id: d
+  text: Como un uso iterativo normal del ciclo de vida, en el que lo aprendido durante
+    la operación y el soporte vuelve a alimentar el descubrimiento, el diseño y la
+    construcción
+explanation:
+  correct: Se esperan ciclos de retroalimentación. La evidencia de la operación modifica
+    el descubrimiento y el diseño, y así el ciclo de vida genera valor de forma continua.
+  wrong:
+    a: El aprendizaje posterior depende de que las actividades anteriores tengan propósitos
+      y resultados claros.
+    b: Volver a actividades anteriores es un comportamiento previsto, no un fallo.
+    c: El ciclo es un mecanismo del ciclo de vida. Mantiene los productos alineados
+      con los resultados cuando cambian las condiciones.

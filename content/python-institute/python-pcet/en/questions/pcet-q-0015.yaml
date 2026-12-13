@@ -1,0 +1,45 @@
+id: pcet-q-0015
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python library publishes interactive examples in its docstrings. A release changed a function signature,
+  and maintainers need a quick repeatable check that the documented examples still match actual output.
+question: Which standard-library tool most directly checks those interactive examples?
+options:
+- id: a
+  text: venv, because it creates an isolated package environment
+- id: b
+  text: typing, because annotations enforce the displayed return values
+- id: c
+  text: doctest, because it executes examples and checks their shown results
+- id: d
+  text: logging, because log messages are compared with documentation output
+answer:
+- c
+explanation:
+  correct: doctest finds interactive examples and executes them to verify that they behave as shown, which fits
+    the documentation regression need.
+  wrong:
+    a: venv isolates packages but does not execute or compare docstring examples.
+    b: Python does not enforce function and variable annotations at runtime, and annotations do not validate displayed
+      examples.
+    d: Logging records application events; it does not run doctest-style examples against expected output.
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - then executes those sessions to verify that they work exactly as shown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

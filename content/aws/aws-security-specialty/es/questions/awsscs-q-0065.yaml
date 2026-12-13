@@ -1,0 +1,30 @@
+id: awsscs-q-0065
+exam: aws-security-specialty
+lang: es
+scenario: Durante una migración de claves, un equipo cambia un secreto de una clave KMS administrada por el cliente
+  antigua a una nueva. El plan de seguridad exige que la versión actual del secreto solo se pueda descifrar con
+  la clave nueva.
+question: ¿Qué acción se ajusta al comportamiento documentado de las versiones?
+options:
+- id: a
+  text: Crear una nueva versión del secreto con la clave nueva, verificar su recuperación y planificar la conservación
+    de la clave antigua.
+- id: b
+  text: Cambiar la asociación de claves y suponer que ahora todas las versiones conservadas requieren únicamente
+    la clave nueva.
+- id: c
+  text: Eliminar la clave antigua antes de cambiar la clave asociada al secreto.
+- id: d
+  text: Eliminar todos los permisos de KMS y confiar en que la política de recursos del secreto descifre el valor.
+explanation:
+  correct: AWS documenta la creación de una nueva versión del secreto con la clave nueva cuando el objetivo es que
+    la versión actual requiera esa clave. La clave antigua debe seguir disponible hasta que se hayan resuelto las
+    necesidades de conservación y reversión.
+  wrong:
+    b: Volver a asociar una clave puede cifrar de nuevo las versiones actuales y preparadas, mientras que las versiones
+      existentes pueden seguir utilizándose con la clave anterior; por sí solo, esto no establece el comportamiento
+      exclusivo indicado.
+    c: Eliminar primero la clave antigua puede impedir que Secrets Manager descifre las versiones existentes para
+      realizar la migración.
+    d: Secrets Manager usa KMS para descifrar la clave de datos cifrada, por lo que eliminar todas las autorizaciones
+      de KMS impide recuperar el texto sin formato.

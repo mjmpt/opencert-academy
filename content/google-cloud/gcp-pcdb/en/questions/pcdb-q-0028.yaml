@@ -1,0 +1,44 @@
+id: pcdb-q-0028
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team adds AI retrieval over internal documents already stored in its application database. Some documents
+  are restricted to specific departments and are periodically deleted.
+question: Which design requirement should be verified before exposing retrieved results?
+options:
+- id: a
+  text: Generate embeddings once and retain them regardless of source changes
+- id: b
+  text: Use the analytical warehouse as the authority for all application updates
+- id: c
+  text: Grant the retrieval service project-wide access to all application data
+- id: d
+  text: Ensure retrieval permissions and deletion state follow the current source records
+answer:
+- d
+explanation:
+  correct: Retrieval must preserve source authorization and lifecycle rules so that restricted or deleted content
+    is not returned from a stale index.
+  wrong:
+    a: Stale embeddings can continue surfacing content after its source has changed or been deleted.
+    b: An analytical copy is not automatically the authoritative application system for updates.
+    c: Broad project access does not enforce department-specific authorization and increases exposure.
+sources:
+- url: https://cloud.google.com/firestore/docs/overview
+  title: Firestore overview
+  checked: '2026-12-13'
+  expect:
+  - Easily build generative AI applications with Firestore vector search
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

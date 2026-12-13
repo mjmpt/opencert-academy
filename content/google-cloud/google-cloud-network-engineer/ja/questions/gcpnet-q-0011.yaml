@@ -1,0 +1,20 @@
+id: gcpnet-q-0011
+exam: google-cloud-network-engineer
+lang: ja
+scenario: ある企業は、データセンターと VPC の間に、暗号化され、動的にルーティングされるバックアップ接続を必要としています。対向ファイアウォールチームは BGP のサポートを確認しています。
+question: これらの要件に適合する Google Cloud VPN のパターンはどれですか？
+options:
+- id: a
+  text: ポリシーベースの静的ルートを使用する Classic VPN。
+- id: b
+  text: 各 VM にカスタム静的ルートを設定した VPC ネットワーク ピアリング。
+- id: c
+  text: 予約済みのパブリック アドレスとルート アドバタイズを使用する Cloud NAT。
+- id: d
+  text: BGP セッションと冗長トンネル設計を使用する HA VPN。
+explanation:
+  correct: HA VPN は IPsec を使用し、動的な BGP ルーティングをサポートします。冗長なトンネルと対向側の設計により、選択したトポロジと構成に応じて可用性の目標を達成できます。
+  wrong:
+    a: Classic VPN は静的ルーティングを使用するため、動的ルーティングの要件を満たしません。
+    b: VPC ネットワーク ピアリングは VPC ネットワークを接続するもので、データセンターへの暗号化されたハイブリッド トンネルではありません。
+    c: Cloud NAT はアウトバウンド トラフィックの変換を行うもので、サイト間 VPN や BGP 交換を確立するものではありません。

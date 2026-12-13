@@ -1,0 +1,23 @@
+id: ghf-q-0061
+exam: github-foundations
+lang: es
+scenario: Una persona revisora necesita corregir un error tipográfico en un archivo Markdown desde un navegador.
+  El cambio no requiere compilación ni pruebas.
+question: ¿Qué herramienta es la más adecuada?
+options:
+- id: a
+  text: Un Codespace con una máquina virtual grande
+- id: b
+  text: Un ejecutor de GitHub Actions iniciado manualmente
+- id: c
+  text: Un entorno de implementación de producción
+- id: d
+  text: VS Code for the Web abierto mediante github.dev
+explanation:
+  correct: VS Code for the Web ofrece una experiencia ligera de edición en el navegador, adecuada para cambios sencillos
+    en un repositorio.
+  wrong:
+    a: Un Codespace es útil cuando se necesita capacidad de cómputo remota o una terminal, algo que esta tarea no
+      requiere.
+    b: Un ejecutor se usa para la automatización y es innecesario para una edición sencilla.
+    c: Un entorno de producción no es un espacio de trabajo de edición.

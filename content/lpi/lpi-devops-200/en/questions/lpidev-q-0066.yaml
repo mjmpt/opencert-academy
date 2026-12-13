@@ -1,0 +1,44 @@
+id: lpidev-q-0066
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The release pipeline uses a repository chart name without a version. Reviewers want repeatable deployments
+  after the repository publishes updates.
+question: Which change most directly pins the package selected by the upgrade command?
+options:
+- id: a
+  text: Add a second namespace argument to the command
+- id: b
+  text: Add an explicit chart version with the version flag
+- id: c
+  text: Run repository search after every deployment
+- id: d
+  text: Set the release name to the chart repository name
+answer:
+- b
+explanation:
+  correct: The version flag selects a specific chart version instead of resolving the latest version for a repository
+    reference.
+  wrong:
+    a: A namespace scopes the release but does not select a chart package version.
+    c: Search helps discover charts but does not pin the version used by an upgrade.
+    d: Release naming is independent of chart version selection.
+sources:
+- url: https://helm.sh/docs/helm/helm_upgrade/
+  title: helm upgrade (Helm)
+  checked: '2026-12-13'
+  expect:
+  - unless the '--version' flag is set
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

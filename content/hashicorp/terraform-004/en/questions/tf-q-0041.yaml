@@ -1,0 +1,43 @@
+id: tf-q-0041
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3g
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A contributor formatted only the root module, but CI reports an unformatted file under modules/network.
+question: What likely explains the difference?
+options:
+- id: a
+  text: terraform fmt checks only provider lock files.
+- id: b
+  text: The local command omitted -recursive, so nested directories were not processed.
+- id: c
+  text: CI uses data sources, which format nested modules.
+- id: d
+  text: Terraform requires -auto-approve to format child modules.
+answer:
+- b
+explanation:
+  correct: Without recursive mode, fmt processes the current directory or specified target, not its subdirectories.
+  wrong:
+    a: fmt formats Terraform configuration, not only lock files.
+    c: Data sources do not control formatting.
+    d: Auto approval is unrelated.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/fmt
+  title: terraform fmt command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform fmt command formats Terraform configuration file contents so that it matches the canonical format
+    and style
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

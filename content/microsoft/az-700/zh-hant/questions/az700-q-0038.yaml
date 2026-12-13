@@ -1,0 +1,20 @@
+id: az700-q-0038
+exam: az-700
+lang: zh-hant
+scenario: Application Gateway 將 API 集區中的所有伺服器標示為不健康。API 使用 HTTPS 8443 接聽，依主機名稱選取網站，並在 `/ready` 提供就緒狀態。
+question: 工程師應先在自訂探查和後端設定中確認什麼？
+options:
+- id: a
+  text: 以預期的主機名稱，透過 HTTPS 8443 探查 `/ready`，並允許閘道子網路流量
+- id: b
+  text: 探查 HTTP 80 的 `/`，並移除 API 主機名稱
+- id: c
+  text: 從用戶端子網路探查連接埠 443 上的公用接聽程式
+- id: d
+  text: 停用探查並增加接聽程式要求逾時
+explanation:
+  correct: 探查必須透過應用程式所需的主機行為，連到後端實際使用的 HTTPS 連接埠和就緒路徑。
+  wrong:
+    b: API 沒有在 HTTP 80 接聽，而且其網站選取依賴預期的主機名稱。
+    c: 探查評估的是後端健康狀態，因此檢查公用接聽程式無法測試後端端點。
+    d: 停用健康檢查可能會將要求傳送至無法使用的執行個體，而接聽程式逾時也無法修正探查不相符的問題。

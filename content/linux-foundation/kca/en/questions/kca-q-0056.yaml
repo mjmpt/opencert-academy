@@ -1,0 +1,44 @@
+id: kca-q-0056
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A namespace provisioning workflow must create a standard ResourceQuota object with fixed limits for each
+  newly admitted namespace.
+question: Which approach best matches this requirement?
+options:
+- id: a
+  text: Use validation to append quota fields to the namespace
+- id: b
+  text: Use a mutate rule to change the namespace name
+- id: c
+  text: Use a generate rule with rule-defined data for the ResourceQuota
+- id: d
+  text: Use a JSON patch to create a separate quota object
+answer:
+- c
+explanation:
+  correct: A generate rule can create a supporting resource such as a quota, and rule-defined data supplies its
+    content.
+  wrong:
+    a: A patch mutates the matched object rather than creating a distinct resource.
+    b: Validation evaluates conditions rather than creating objects.
+    d: A JSON patch changes the matched object; it does not create a separate quota resource.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/generate/
+  title: Generate Rules (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - create new Kubernetes resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

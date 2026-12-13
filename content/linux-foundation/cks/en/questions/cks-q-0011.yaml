@@ -1,0 +1,47 @@
+id: cks-q-0011
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster team creates an egress NetworkPolicy that denies a Pod CIDR containing the node metadata address.
+  The policy object is accepted, but a test Pod on the same node still reaches the endpoint.
+question: What is the best next step to establish whether the metadata path is actually controlled?
+options:
+- id: a
+  text: Add a second identical policy because Kubernetes evaluates only the newest policy.
+- id: b
+  text: Change the policy to ingress only because metadata requests enter the Pod from the node.
+- id: c
+  text: Check plugin enforcement and node traffic behavior, then apply an appropriate provider or host-level metadata
+    restriction.
+- id: d
+  text: Move the policy to the default namespace so it applies to Pods in every namespace.
+answer:
+- c
+explanation:
+  correct: NetworkPolicy depends on plugin enforcement, and Kubernetes documents a node-traffic exception for IP-block
+    matching. Provider or host controls should protect node metadata paths.
+  wrong:
+    a: Policies are additive. Duplicating the same rule does not create a deny override or change evaluation order.
+    b: The workload initiates an outbound connection, so egress is the relevant Pod direction. The node exception
+      still matters.
+    d: A policy is namespace scoped. Moving it does not make it global, and it would not resolve the node-path limitation.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Your cluster must use a network plugin that supports NetworkPolicy enforcement
+  - traffic to and from the node where a Pod is running is always allowed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

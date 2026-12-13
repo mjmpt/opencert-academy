@@ -1,0 +1,20 @@
+id: lfcs-q-0071
+exam: lfcs
+lang: zh-hans
+scenario: 一个受 Git 跟踪的脚本，其目标版本已暂存到索引中，之后又意外产生了尚未暂存的编辑。另一个受跟踪的文件有自己的无关未暂存更改，必须保留。
+question: 管理员怎样才能只丢弃脚本后来产生的编辑，并保留其已暂存版本？
+options:
+- id: a
+  text: 对脚本运行 git restore --staged，然后运行 git clean。
+- id: b
+  text: 对每个已修改的路径运行 git restore --source=HEAD --staged --worktree。
+- id: c
+  text: 对脚本路径运行 git restore，然后检查其差异和仓库状态。
+- id: d
+  text: 运行 git reset --hard HEAD，然后凭记忆重新创建已暂存的脚本更改。
+explanation:
+  correct: 不带 --staged 选项时，restore 会以索引为源来还原工作树路径，用已暂存版本替换后来产生的编辑。
+  wrong:
+    a: 取消暂存会保留工作树中的内容，而 clean 针对的是未跟踪路径，在这里没有必要。
+    b: 这会从 HEAD 还原索引和工作树，因此会移除所需的已暂存版本，并影响无关路径。
+    d: 硬重置会大范围丢弃索引中的更改和受跟踪工作树文件的更改，包括无关编辑。

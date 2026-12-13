@@ -1,0 +1,45 @@
+id: pcdb-q-0004
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team plans a 300 GB database in Spanner and asks whether it must provision 300 GB of storage as a separate
+  capacity setting.
+question: Which explanation best guides the initial capacity discussion?
+options:
+- id: a
+  text: Spanner uses a capacity model in PUs or nodes, and storage guidance is tied to that compute capacity.
+- id: b
+  text: Spanner capacity is selected only as a count of physical servers.
+- id: c
+  text: Each zone receives only an equal fraction of configured PUs.
+- id: d
+  text: Database size alone determines the instance configuration and replication topology.
+answer:
+- a
+explanation:
+  correct: Spanner documents compute capacity in PUs or nodes and relates storage allotment to that capacity; verify
+    the current requirements for the actual workload.
+  wrong:
+    b: The documentation defines logical nodes and PUs, not a direct physical server count selected by the user.
+    c: Configured Spanner capacity is available in its entirety within each replica zone, rather than divided among
+      zones.
+    d: Geography and replication requirements influence instance configuration separately from stored bytes.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/compute-capacity
+  title: Compute capacity, nodes and processing units (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - 1000 PUs being equal to 1 node
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

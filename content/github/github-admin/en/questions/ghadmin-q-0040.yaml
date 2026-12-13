@@ -1,0 +1,44 @@
+id: ghadmin-q-0040
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A media company wants GitHub repositories hosted and maintained by GitHub, with current service features.
+  It has no requirement to operate its own GitHub instance.
+question: Which deployment option best matches the stated need?
+options:
+- id: a
+  text: GitHub Enterprise Server operated by the company
+- id: b
+  text: GitHub Enterprise Cloud hosted by GitHub
+- id: c
+  text: A self-managed mirror with no enterprise account
+- id: d
+  text: A GHE.com Server appliance in its data center
+answer:
+- b
+explanation:
+  correct: Enterprise Cloud repositories and resources are hosted by GitHub, which provides current features and
+    bug fixes.
+  wrong:
+    a: Server requires the customer to run and operate the instance.
+    c: A mirror is not the described Enterprise Cloud service or governance model.
+    d: GHE.com is a Cloud hosting pattern, not a Server appliance.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/overview/about-github-for-enterprises
+  title: About GitHub for enterprises
+  checked: '2026-12-13'
+  expect:
+  - Your repositories and other resources are hosted by GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

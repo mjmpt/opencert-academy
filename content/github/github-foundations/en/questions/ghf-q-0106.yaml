@@ -1,0 +1,45 @@
+id: ghf-q-0106
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A department wants each new service repository to start with the same directory layout and files, then
+  develop independently.
+question: Which feature is suitable?
+options:
+- id: a
+  text: A branch in the shared production repository.
+- id: b
+  text: A topic applied to the department’s organization.
+- id: c
+  text: A template repository used to generate a new repository.
+- id: d
+  text: A fork of the current production service.
+answer:
+- c
+explanation:
+  correct: A template repository can generate new repositories with the same initial files and layout for independent
+    development.
+  wrong:
+    a: A branch stays within the shared production repository rather than creating an independent service repository.
+    b: A topic labels repositories for discovery; it does not generate a repository scaffold.
+    d: A fork copies an existing repository and preserves its fork relationship, rather than starting from a reusable
+      scaffold.
+sources:
+- url: https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-template-repository
+  title: Creating a template repository
+  checked: '2026-12-13'
+  expect:
+  - generate new repositories with the same directory structure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

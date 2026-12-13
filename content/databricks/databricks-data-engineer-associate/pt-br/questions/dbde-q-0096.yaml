@@ -1,0 +1,23 @@
+id: dbde-q-0096
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe tem uma regra de região exclusiva para uma tabela estável, e o proprietário da tabela deve
+  manter o controle localmente.
+question: Qual implementação é a mais adequada?
+options:
+- id: a
+  text: Aplique um filtro de linhas no nível da tabela com uma UDF SQL revisada nessa tabela.
+- id: b
+  text: Conceda MANAGE ao proprietário da tabela no metastore inteiro.
+- id: c
+  text: Adicione uma política ABAC de tags governadas em todo o catálogo sem verificar outras tabelas.
+- id: d
+  text: Crie uma exibição dinâmica e conceda aos consumidores acesso direto a todas as tabelas de origem.
+explanation:
+  correct: Um filtro de linhas no nível da tabela é apropriado para lógica específica da tabela e é gerenciado na
+    tabela individual.
+  wrong:
+    b: MANAGE em todo o metastore é excessivo para um controle específico de uma tabela.
+    c: Uma política ABAC em todo o catálogo é mais abrangente do que o requisito de uma tabela e pode afetar tabelas
+      não relacionadas.
+    d: Conceder aos consumidores acesso direto a todas as tabelas de origem compromete o limite de dados curados.

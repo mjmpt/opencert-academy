@@ -1,0 +1,21 @@
+id: az700-q-0017
+exam: az-700
+lang: zh-hans
+scenario: 网络工程师正在为分支机构创建 Azure S2S VPN。分支机构的公共终结点为 203.0.113.40，可访问的 LAN 为 10.44.0.0/16。Azure
+  VNet 使用 10.70.0.0/16。
+question: 应使用哪项 Azure 资源来描述分支机构终结点和 LAN 前缀？
+options:
+- id: a
+  text: 与分支子网关联的路由表
+- id: b
+  text: 为每台分支路由器创建一个 Azure VPN 客户端配置文件
+- id: c
+  text: 包含公共终结点和远程前缀的本地网络网关
+- id: d
+  text: 将远程网络设为服务标记的网络安全组
+explanation:
+  correct: 本地网络网关在 Azure 配置中表示远程 VPN 设备，并记录其公共地址和可访问前缀。
+  wrong:
+    a: 路由表控制 Azure 子网路由，不用于表示远程 VPN 对等端。
+    b: P2S 客户端配置文件供单个客户端使用，不能定义 S2S 远程站点。
+    d: NSG 用于筛选流量，不能定义远程 VPN 终结点或路由前缀。

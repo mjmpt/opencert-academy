@@ -1,0 +1,45 @@
+id: pcet-q-0045
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service's report shows 88 percent statement coverage. This release adds a new permission check with
+  two outcomes, but the test suite only exercises the allowed request. The coverage tool reports statements, not
+  branches.
+question: What is the most useful next step for the reviewer?
+options:
+- id: a
+  text: Add a denied-request test that asserts the required rejection behavior.
+- id: b
+  text: Exclude the permission module so the project percentage increases.
+- id: c
+  text: Replace the permission check with logging so its line is easier to observe.
+- id: d
+  text: Approve because the percentage is above a typical project target.
+answer:
+- a
+explanation:
+  correct: A test for the denied outcome checks a risk-relevant behavior that the current run misses. Its assertion
+    can verify the rejection contract.
+  wrong:
+    b: Excluding a risky module conceals the gap instead of providing evidence about its behavior.
+    c: Logging does not test the rejection outcome and may add noise without protecting the permission rule.
+    d: A project-wide percentage cannot establish whether this newly changed security decision is adequately tested.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace module documentation
+  checked: '2026-12-13'
+  expect:
+  - When generating annotated listings, mark lines which were not executed with
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

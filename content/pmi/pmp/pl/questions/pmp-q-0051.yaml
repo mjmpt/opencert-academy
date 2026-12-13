@@ -1,0 +1,16 @@
+id: pmp-q-0051
+exam: pmp
+lang: pl
+scenario: "Sponsor oczekuje cotygodniowych prognoz kosztów. Użytkownicy końcowi oczekują, że projekt nada priorytet ich potrzebom szkoleniowym, a nie eleganckiej formie raportów. Oba oczekiwania są uzasadnione."
+question: "Jak kierownik powinien sobie z nimi poradzić?"
+options:
+  - { id: a, text: "Ignorować oczekiwania użytkowników końcowych podczas realizacji" }
+  - { id: b, text: "Najpierw spełnić oczekiwania sponsora i pozostawić użytkownikom dostosowanie się" }
+  - { id: c, text: "Ustalić oba zestawy oczekiwań, dopasować wyniki do każdego z nich i monitorować satysfakcję w obu obszarach" }
+  - { id: d, text: "Połączyć je w jedno uśrednione oczekiwanie" }
+explanation:
+  correct: "Oczekiwania sponsora wewnętrznego i użytkowników należy jawnie uwzględniać. Ustalanie priorytetów wyłącznie według hierarchii zaniedbuje jedną ze stron."
+  wrong:
+    a: "Ignorowanie użytkowników podczas realizacji gwarantuje problemy z wdrożeniem."
+    b: "Bezwzględne stawianie sponsora na pierwszym miejscu odbywa się kosztem wdrożenia."
+    d: "Uśrednione oczekiwania nie zadowalają żadnej z grup."

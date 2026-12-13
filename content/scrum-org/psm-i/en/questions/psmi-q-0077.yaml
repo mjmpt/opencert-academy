@@ -1,0 +1,43 @@
+id: psmi-q-0077
+exam: psm-i
+objective_ids:
+- psmi-products-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Several department heads request separate dashboards, while patients struggle to reschedule.
+question: Who is accountable for ordering the Product Backlog?
+options:
+- id: a
+  text: The Product Owner, considering stakeholder input and product value.
+- id: b
+  text: The Developers, because they implement the items.
+- id: c
+  text: The Scrum Master, because the request is a conflict.
+- id: d
+  text: The department heads by majority vote.
+answer:
+- a
+explanation:
+  correct: The Product Owner is accountable for Product Backlog ordering and weighs stakeholder needs against product
+    value.
+  wrong:
+    b: Developers contribute technical insight but are not accountable for ordering the Product Backlog.
+    c: The Scrum Master helps the Scrum Team work effectively but does not own backlog ordering.
+    d: Stakeholder input informs priorities, but a majority vote does not replace the Product Owner's accountability.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

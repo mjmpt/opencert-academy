@@ -1,0 +1,21 @@
+id: ckad-q-0037
+exam: ckad
+lang: ja
+scenario: リリース後、`billing` の Pod `checkout-0` がクラッシュループしています。現在のインスタンスには、失敗した実行時の起動トレースがありません。
+question: 最後に終了したコンテナインスタンスのログを要求するフラグを使って、`kubectl -n billing logs checkout-0 ____`
+  を完成させてください。
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --timestamps
+- id: d
+  text: --since=5m
+explanation:
+  correct: '`--previous` は、Pod 内で最後に終了したコンテナインスタンスのログを要求します。'
+  wrong:
+    b: '`--tail=100` は、現在のログ出力を行数で制限します。'
+    c: '`--timestamps` はログ行にタイムスタンプを追加しますが、直前のインスタンスは選択しません。'
+    d: '`--since=5m` は時間でログを選択し、直前のインスタンスは選択しません。'

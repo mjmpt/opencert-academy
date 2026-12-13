@@ -1,0 +1,20 @@
+id: ica-q-0009
+exam: istio-ica
+lang: zh-hans
+scenario: 某平台工程师正准备安装新的 ambient 环境，并希望使用 Helm。集群尚未拥有 Istio 的基础 CRD 或集群角色。
+question: 按照文档中的 Helm 组件顺序，首先应执行哪项操作？
+options:
+- id: a
+  text: 安装 ingress gateway，因为它会创建 Istio 集群角色
+- id: b
+  text: 在其他 Istio 组件之前安装 base chart
+- id: c
+  text: 先于 base 安装 ztunnel，以便节点代理创建 CRD
+- id: d
+  text: 在创建 Istio 系统命名空间之前，将所有命名空间接入
+explanation:
+  correct: Base chart 安装基础 CRD 和集群角色，并且应先于其他 Istio 组件安装。
+  wrong:
+    a: 对于入口流量用例，ingress gateway 是可选的。安装基础 CRD 和集群角色的是 base chart，而不是 gateway chart。
+    c: Ztunnel 是数据平面组件，依赖安装基础。它不会创建 base CRD。
+    d: 接入是 ambient 组件就绪后选择工作负载的步骤。它不会创建 Istio 基础 API。

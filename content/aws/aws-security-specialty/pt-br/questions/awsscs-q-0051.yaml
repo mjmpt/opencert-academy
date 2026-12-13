@@ -1,0 +1,26 @@
+id: awsscs-q-0051
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um pipeline de dados envia solicitações de objetos para um bucket do Amazon S3. Uma análise constatou
+  que um cliente usa HTTP, e a equipe quer que o próprio bucket rejeite solicitações sem criptografia, mesmo que
+  uma política de identidade permita o acesso.
+question: Qual condição de política de bucket aplica melhor o uso de HTTPS sem especificar uma versão mínima de
+  TLS?
+options:
+- id: a
+  text: Exigir criptografia no lado do servidor em todas as solicitações PutObject.
+- id: b
+  text: Negar solicitações quando s3:TlsVersion for maior que 1.2.
+- id: c
+  text: Permitir solicitações somente quando o IP de origem estiver dentro do CIDR da VPC.
+- id: d
+  text: Negar solicitações quando aws:SecureTransport for false.
+explanation:
+  correct: aws:SecureTransport avalia se a solicitação usou HTTPS. Uma negação explícita quando o valor é false
+    bloqueia o transporte sem criptografia, sem restringir a versão exata do TLS.
+  wrong:
+    a: A criptografia no lado do servidor protege os objetos armazenados após o recebimento. Ela não impede que
+      o conteúdo da solicitação chegue por HTTP.
+    b: Uma comparação de maior que para a versão do TLS não expressa o comportamento de aceitar somente HTTPS e
+      restringiria as versões na direção errada para um requisito mínimo.
+    c: Uma condição de IP de origem limita a origem da rede, mas não determina se a solicitação usa transporte criptografado.

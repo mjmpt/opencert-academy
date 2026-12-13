@@ -1,0 +1,43 @@
+id: kcn-q-0004
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A controller assigns a newly created Pod to a worker node. Which component is responsible for managing
+  that Pod on the selected node?
+question: Which component manages the workload after node assignment?
+options:
+- id: a
+  text: The scheduler on the control plane.
+- id: b
+  text: The API server on the control plane.
+- id: c
+  text: The kubelet on that node.
+- id: d
+  text: The etcd backing store.
+answer:
+- c
+explanation:
+  correct: The kubelet on each node manages Pods assigned to that node and works with the container runtime.
+  wrong:
+    a: The scheduler selects a node for an unassigned Pod; it does not manage the local container lifecycle.
+    b: The API server serves and validates API requests, but is not the node agent.
+    d: etcd stores cluster state in self-managed control planes; it does not start containers.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - kubelet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

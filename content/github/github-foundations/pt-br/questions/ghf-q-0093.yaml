@@ -1,0 +1,22 @@
+id: ghf-q-0093
+exam: github-foundations
+lang: pt-br
+scenario: Uma empresa depende de um projeto cujo trabalho mais útil é a documentação e a triagem de problemas.
+question: Qual conclusão melhor se enquadra nas orientações de elegibilidade do GitHub Sponsors?
+options:
+- id: a
+  text: A empresa precisa primeiro criar um fork do projeto e publicar uma versão concorrente.
+- id: b
+  text: O patrocínio torna automaticamente a pessoa colaboradora uma mantenedora do projeto.
+- id: c
+  text: Somente colaboradores com código mesclado podem receber patrocínio.
+- id: d
+  text: Contribuições que não envolvem código podem atender aos critérios de elegibilidade, então a empresa pode
+    considerar patrocinar essa pessoa colaboradora.
+explanation:
+  correct: A elegibilidade pode incluir contribuições valiosas que não envolvem código, como documentação e triagem
+    de problemas, então a empresa pode considerar patrocinar essa pessoa colaboradora.
+  wrong:
+    a: Criar um fork e publicar uma versão concorrente não tem relação com a elegibilidade de colaboradores.
+    b: O patrocínio não confere automaticamente o status de pessoa mantenedora.
+    c: Código mesclado não é o único tipo de contribuição que pode se qualificar para patrocínio.

@@ -1,0 +1,44 @@
+id: dbde-q-0098
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-gov-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst can query a table but reports that an ABAC mask does not take effect after a workspace change.
+  The job now uses standard compute on an older runtime.
+question: What should the administrator verify first?
+options:
+- id: a
+  text: Whether the user has BROWSE on the parent catalog.
+- id: b
+  text: Whether the policy was converted into a direct GRANT statement.
+- id: c
+  text: Whether the table has a primary key.
+- id: d
+  text: Whether the compute configuration meets the documented ABAC policy requirements.
+answer:
+- d
+explanation:
+  correct: ABAC row-filter and column-mask policies require supported compute, including serverless or supported
+    runtime/access-mode configurations.
+  wrong:
+    a: BROWSE affects metadata discovery and does not determine whether compute can evaluate an ABAC mask.
+    b: An ABAC mask remains a policy restriction and is not converted into a direct grant.
+    c: A primary key is not the compute prerequisite for ABAC policy evaluation.
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/abac/requirements
+  title: Databricks Unity Catalog documentation
+  checked: '2026-12-13'
+  expect:
+  - To use ABAC policies, you must use one of the following compute configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

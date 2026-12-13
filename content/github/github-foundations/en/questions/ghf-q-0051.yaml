@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0051
+objective_ids:
+- ghf-4.1
+type: single
+difficulty_target: medium
+scenario: A pull request workflow has one job that checks out source and then runs a test command in order.
+question: Which description correctly identifies these workflow parts?
+answer:
+- a
+options:
+- id: a
+  text: The job runs on a runner and contains ordered steps.
+- id: b
+  text: The test command is the workflow, and checkout is the event.
+- id: c
+  text: The runner is the trigger, and the job is the action.
+- id: d
+  text: Each step runs as a separate workflow automatically.
+explanation:
+  correct: A job executes on a runner and contains a sequence of steps.
+  wrong:
+    b: The workflow is the overall automation, and checkout is typically a reusable action used in a step.
+    c: The runner provides compute; an event triggers a workflow.
+    d: Steps belong to a job and do not each create a separate workflow.
+sources:
+- url: https://docs.github.com/en/actions/get-started/understand-github-actions
+  title: Understanding GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - one or more

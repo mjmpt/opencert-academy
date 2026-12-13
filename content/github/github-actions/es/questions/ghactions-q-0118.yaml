@@ -1,0 +1,26 @@
+id: ghactions-q-0118
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo de publicación compila `dist/agent`, genera una atestación del artefacto para esa
+  ruta y carga el archivo. Un paso posterior de empaquetado vuelve a compilar el binario antes de adjuntarlo a la
+  publicación.
+question: ¿Qué debería cambiar el equipo de publicación para que la comprobación de procedencia se aplique al binario
+  distribuido?
+options:
+- id: a
+  text: Conservar la atestación actual y verificar únicamente el nombre del archivo del paquete.
+- id: b
+  text: Atestar el artefacto final distribuible o verificar una transformación documentada desde el sujeto atestado.
+- id: c
+  text: Generar una segunda suma de comprobación para el binario recompilado y tratarla como prueba de procedencia.
+- id: d
+  text: Añadir la etiqueta de publicación al resumen del flujo de trabajo sin cambiar la secuencia de compilación.
+explanation:
+  correct: El sujeto implementado debe ser el artefacto cubierto por la evidencia de procedencia. Atestar el archivo
+    final o verificar cada transformación mantiene esa relación.
+  wrong:
+    a: Que coincida el nombre de archivo no demuestra que los bytes publicados sean el sujeto indicado en la atestación
+      existente.
+    c: Una suma de comprobación puede detectar una discrepancia con respecto a un resumen criptográfico de confianza,
+      pero no indica cómo ni quién compiló el binario.
+    d: Una etiqueta en un resumen es metadato descriptivo y no vincula los bytes recompilados con la atestación.

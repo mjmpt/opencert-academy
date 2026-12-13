@@ -1,0 +1,43 @@
+id: ghadmin-q-0063
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository has a SECURITY.md file, but a researcher cannot find GitHub’s private vulnerability
+  reporting form.
+question: What should the administrator check?
+options:
+- id: a
+  text: Whether the repository has a public release in the past month
+- id: b
+  text: Whether Dependabot security updates are disabled
+- id: c
+  text: Whether private vulnerability reporting is enabled for the repository
+- id: d
+  text: Whether the researcher has write access
+answer:
+- c
+explanation:
+  correct: GitHub private vulnerability reporting is separate from SECURITY.md and must be enabled.
+  wrong:
+    a: Release activity is unrelated to report form availability.
+    b: Dependabot update settings do not control private researcher reports.
+    d: Anyone can report privately when the repository has enabled the feature; write access is not required.
+sources:
+- url: https://docs.github.com/en/code-security/how-tos/report-and-fix-vulnerabilities/report-privately
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - anyone can submit a private vulnerability report to the repository maintainers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

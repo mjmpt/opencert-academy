@@ -1,0 +1,43 @@
+id: prom-q-0031
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-exposition
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service exposes a Prometheus text response. The `checkout_total` sample appears before its `TYPE` declaration.
+question: What change makes the metric metadata conform to the exposition rules?
+options:
+- id: a
+  text: Replace the `TYPE` declaration with a `HELP` line after the sample.
+- id: b
+  text: Repeat the `TYPE` declaration immediately after every sample.
+- id: c
+  text: Move the `TYPE` declaration before the first sample for that metric.
+- id: d
+  text: Put the declaration in the scrape configuration instead.
+answer:
+- c
+explanation:
+  correct: Prometheus requires a metric's TYPE line to precede its first sample.
+  wrong:
+    a: HELP describes a metric but does not declare its type, and its placement does not repair TYPE ordering.
+    b: A metric has one TYPE line, and it belongs before the first sample.
+    d: Scrape configuration controls collection; exposition metadata is returned by the target.
+sources:
+- url: https://prometheus.io/docs/instrumenting/exposition_formats/
+  title: Exposition formats (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - The TYPE line for a metric name must appear before the first sample
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: kcn-q-0026
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A client in namespace `reports` must connect to Service `ledger` in namespace
+  `finance`. Both namespaces use cluster DNS.
+question: Which hostname names that Service across namespaces?
+options:
+- id: a
+  text: ledger.finance
+- id: b
+  text: finance.ledger.pod
+- id: c
+  text: ledger.finance.svc.cluster.local
+- id: d
+  text: ledger.cluster.local.finance
+answer:
+- c
+explanation:
+  correct: The fully qualified Service name includes Service, namespace, svc, and
+    the cluster domain.
+  wrong:
+    a: The short two-part form may resolve through search paths, but it is not the
+      fully qualified name requested.
+    b: The DNS name order and suffix are incorrect.
+    d: The namespace and cluster domain are in the wrong order.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/dns-pod-service/
+  title: Kubernetes networking documentation
+  checked: '2026-12-12'
+  expect:
+  - fully qualified domain name
+  - svc.cluster.local
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

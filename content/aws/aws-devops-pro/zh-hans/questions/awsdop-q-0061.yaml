@@ -1,0 +1,20 @@
+id: awsdop-q-0061
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 平台团队需要获取一组 EC2 实例的操作系统内存数据。基本实例指标无法提供所需的测量值。
+question: 团队应部署什么？
+options:
+- id: a
+  text: 记录实例 API 调用的 CloudTrail 跟踪
+- id: b
+  text: 配置为收集所需主机指标的 CloudWatch 代理
+- id: c
+  text: 导出现有 CloudWatch 指标的指标流
+- id: d
+  text: 针对应用程序请求事件运行的 Logs Insights 查询
+explanation:
+  correct: CloudWatch 代理可从 EC2 实例收集详细的系统指标，包括内存。CloudTrail 记录 API 活动，指标流导出现有指标，而不是创建缺失的主机遥测数据；查询无法从输入数据中推导出不存在的内存测量值。
+  wrong:
+    a: CloudTrail 记录控制平面 API 活动，而不是内存利用率等操作系统测量值。
+    c: 指标流导出已存在的指标数据。它无法创建缺失的主机指标。
+    d: 查询可以分析已收集的事件，但请求日志不包含主机内存值，除非某个来源明确记录了这些值。

@@ -1,0 +1,23 @@
+id: ghf-q-0065
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe de entrega quer que sua reunião diária mostre quantos itens estão em Backlog, Ready, In progress
+  e Review. Os membros devem discutir os gargalos por etapa.
+question: Qual exibição o líder do projeto deve configurar?
+options:
+- id: a
+  text: Uma tabela ordenada alfabeticamente pelo título
+- id: b
+  text: Um roteiro agrupado pela data prevista
+- id: c
+  text: Um quadro agrupado pelo campo Status
+- id: d
+  text: Um gráfico filtrado para solicitações de pull fechadas
+explanation:
+  correct: Um quadro organiza os itens em colunas, e o agrupamento por Status torna visíveis as etapas do fluxo
+    de trabalho e os acúmulos.
+  wrong:
+    a: Ordenar títulos em uma tabela não organiza o trabalho por etapas do fluxo de trabalho.
+    b: Um roteiro organiza o planejamento por datas, e não pelo fluxo atual entre as etapas.
+    d: Um gráfico de solicitações de pull fechadas omite o trabalho ativo e não mostra a distribuição solicitada
+      por etapa.

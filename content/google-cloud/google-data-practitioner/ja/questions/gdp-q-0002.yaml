@@ -1,0 +1,20 @@
+id: gdp-q-0002
+exam: google-data-practitioner
+lang: ja
+scenario: アナリストは、永続的な BigQuery コピーを作成せずに、外部ソースにあるファイルをクエリする必要があります。
+question: チームはどの方法を選ぶべきですか？
+options:
+- id: a
+  text: ファイルを毎時、標準 BigQuery テーブルに読み込む
+- id: b
+  text: ファイルに対する BigQuery 外部データソーステーブルを作成する
+- id: c
+  text: ソースファイルをエクスポートする BigQuery スケジュールクエリを設定する
+- id: d
+  text: Dataflow を使用して永続的なコピーを BigQuery に書き込む
+explanation:
+  correct: 外部データソーステーブルを使うと、外部ソースに残っているデータを BigQuery からクエリできます。
+  wrong:
+    a: 標準テーブルを作成すると BigQuery にコピーが作られ、要件に反します。
+    c: スケジュールクエリは BigQuery のデータを処理するもので、ソースファイルをエクスポートする仕組みではありません。
+    d: Dataflow で BigQuery に書き込む場合も、データをその場でクエリするのではなく、コピー先に複製を作成します。

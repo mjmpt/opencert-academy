@@ -1,0 +1,46 @@
+id: cks-q-0040
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is migrating a namespace whose older Pods use hostPath volumes. It wants to identify violations
+  of the Restricted policy without blocking the next release while owners remediate them.
+question: Which Pod Security Admission configuration best supports this assessment?
+options:
+- id: a
+  text: Warn and audit at Restricted while retaining the existing enforcement level.
+- id: b
+  text: Enforce Restricted immediately and review only Pods rejected during rollout.
+- id: c
+  text: Exempt the namespace and run a periodic report from cluster state.
+- id: d
+  text: Set the namespace to Privileged and enable audit at Baseline.
+answer:
+- a
+explanation:
+  correct: Warn reports violations to requesters and audit records annotations while allowing requests, so owners
+    can identify compatibility work before Restricted enforcement.
+  wrong:
+    b: Immediate enforcement can block Pod creation and does not provide a non-blocking migration period.
+    c: An exemption skips admission behaviors and hides the evidence the team needs from those modes.
+    d: Privileged enforcement does not establish a useful Restricted assessment, and Baseline audit is less strict
+      than the intended target.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-admission/
+  title: Pod Security Admission (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Policy violations will trigger a user-facing warning
+  - audit annotation to the event recorded in the audit log
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

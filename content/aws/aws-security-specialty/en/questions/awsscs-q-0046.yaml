@@ -1,0 +1,46 @@
+id: awsscs-q-0046
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data account owns an S3 bucket. A role in a separate build account has an identity policy allowing GetObject,
+  and the bucket policy names that role, but the role cannot be assumed by the build service.
+question: Which policy should the administrator inspect first to resolve the failed role assumption?
+options:
+- id: a
+  text: The role permissions policy for the GetObject action
+- id: b
+  text: The bucket policy statement that grants object reads
+- id: c
+  text: The role trust policy that names the allowed assuming principal
+- id: d
+  text: The bucket encryption configuration for the object key
+answer:
+- c
+explanation:
+  correct: A trust policy controls which principals may call AssumeRole. The failure occurs before the session can
+    use its S3 permissions.
+  wrong:
+    a: The identity policy controls actions available to an assumed role session, not who may assume the role.
+    b: The bucket policy authorizes resource access after the role session exists. It does not authorize assuming
+      the role.
+    d: Encryption can affect object retrieval after authorization, but it does not establish the role trust relationship.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - Trust policies define which principal entities
+  - cross-account principal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: cgoa-q-0069
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform group uses Flux and a new source revision is not reaching a cluster. The source object reports
+  that it fetched the revision, but the object responsible for applying a rendered configuration reports an authorization
+  error.
+question: Where should the operator focus the next investigation?
+options:
+- id: a
+  text: On source repository credentials because the source object did not fetch content.
+- id: b
+  text: On Flux notification routing because messages may be delayed.
+- id: c
+  text: On the apply controller's API permissions and the reported apply condition.
+- id: d
+  text: On the Git server's commit history because no new revision exists.
+answer:
+- c
+explanation:
+  correct: The source has fetched the revision, so the evidence points to the later apply stage. Inspect the apply
+    condition, API error, and controller permissions.
+  wrong:
+    a: The scenario says the source object fetched the revision, so source authentication is not the indicated failing
+      stage.
+    b: Notification delivery may affect who sees an event but does not explain an apply authorization failure.
+    d: A fetched new revision exists, so missing source history is not the best next diagnosis.
+sources:
+- url: https://fluxcd.io/flux/
+  title: Flux documentation
+  checked: '2026-12-13'
+  expect:
+  - keeping Kubernetes clusters in sync with sources of configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

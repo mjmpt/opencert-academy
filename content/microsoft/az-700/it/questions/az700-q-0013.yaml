@@ -1,0 +1,19 @@
+id: az700-q-0013
+exam: az-700
+lang: it
+scenario: Una VM non riesce a connettersi a una destinazione. L’operatore deve determinare sia se un NSG blocca il flusso specificato, sia quale hop successivo Azure seleziona per la destinazione.
+question: Quali due controlli di Network Watcher rispondono direttamente a queste domande? Selezionane due.
+options:
+- id: a
+  text: Connection Monitor, che segnala la connettività degli endpoint nel tempo.
+- id: b
+  text: IP flow verify per l’interfaccia e la tupla di flusso specificate.
+- id: c
+  text: Acquisizione di pacchetti, che identifica la route selezionata da Azure senza analizzare il traffico.
+- id: d
+  text: Next hop per l’interfaccia della VM e l’indirizzo di destinazione.
+explanation:
+  correct: IP flow verify valuta la decisione dell’NSG per il flusso specificato. Next hop segnala l’hop successivo della route selezionata per un’interfaccia VM e una destinazione.
+  wrong:
+    a: Connection Monitor serve a osservare la connettività nel tempo, non fornisce direttamente la coppia costituita dalla decisione NSG e dall’hop successivo selezionato.
+    c: L’acquisizione di pacchetti fornisce evidenze a livello di pacchetto, ma non segnala direttamente la selezione della route di Azure.

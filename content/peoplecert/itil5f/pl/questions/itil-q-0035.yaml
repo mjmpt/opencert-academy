@@ -1,0 +1,27 @@
+id: itil-q-0035
+exam: itil5f
+lang: pl
+scenario: Podczas przejścia kontrole gotowości wykazują, że personel wsparcia nie
+  został przeszkolony, a planu wycofania nie przećwiczono. Rada ds. wydań musi podjąć
+  decyzję.
+question: Jaka decyzja jest zgodna z logiką cyklu życia?
+options:
+- id: a
+  text: Przekazać braki zespołowi wsparcia i liczyć, że konsumenci ich nie zauważą
+- id: b
+  text: Opóźnić przejście lub ograniczyć jego zakres do czasu usunięcia braków gotowości,
+    ponieważ celem przejścia jest bezpieczne wprowadzenie do środowiska produkcyjnego
+- id: c
+  text: Zrezygnować z działań eksploatacji i dostarczania
+- id: d
+  text: Kontynuować, ponieważ przejście jest formalnością
+explanation:
+  correct: Przejście służy bezpiecznemu wprowadzeniu ofert. Nieprzeszkolony personel
+    wsparcia i nieprzećwiczone wycofanie to właśnie zagrożenia, które mają wykrywać
+    kontrole przejścia.
+  wrong:
+    a: Jeśli podczas przejścia zignoruje się braki, przejmie je zespół wsparcia. Takiej
+      sytuacji ma zapobiegać przejście.
+    c: Eksploatacja i dostarczanie stanowią istotę usługi. Gotowość chroni te działania.
+    d: Traktowanie przejścia jako formalności sprowadza je do zmiany daty i przenosi
+      ryzyko na konsumentów.

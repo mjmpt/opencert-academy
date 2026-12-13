@@ -1,0 +1,43 @@
+id: gdp-q-0068
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A data engineering service encrypts files itself and wants Cloud KMS to protect the key used for each
+  file.
+question: Which design matches envelope encryption?
+options:
+- id: a
+  text: Use the KEK directly as the file encryption key and export it to the worker
+- id: b
+  text: Encrypt file data with a DEK, then use a Cloud KMS KEK to wrap the DEK
+- id: c
+  text: Store an unencrypted DEK with the ciphertext and rotate the KEK weekly
+- id: d
+  text: Use the wrapped DEK as plaintext input to the encryption algorithm
+answer:
+- b
+explanation:
+  correct: The DEK encrypts data, while the KEK wraps the DEK. Cloud KMS retains the KEK.
+  wrong:
+    a: The KEK should not leave Cloud KMS in this documented pattern.
+    c: A plaintext DEK stored with ciphertext exposes the data key.
+    d: A wrapped DEK must be unwrapped before it can serve as a data key.
+sources:
+- url: https://docs.cloud.google.com/kms/docs/envelope-encryption
+  title: Envelope encryption
+  checked: '2026-12-13'
+  expect:
+  - envelope encryption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

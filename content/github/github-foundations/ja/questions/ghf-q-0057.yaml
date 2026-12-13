@@ -1,0 +1,20 @@
+id: ghf-q-0057
+exam: github-foundations
+lang: ja
+scenario: セキュリティ管理者が Copilot Business のシートを割り当てましたが、機能比較に表示されているモデルをユーザーが選択できません。
+question: 管理者はまず何を確認すべきですか？
+options:
+- id: a
+  text: ユーザーがリポジトリへの変更をコミットしたかどうか
+- id: b
+  text: 管理者のポリシーまたは支出管理によって利用が制限されているかどうか
+- id: c
+  text: ユーザーが Codespaces に切り替えたかどうか
+- id: d
+  text: リポジトリに README ファイルがあるかどうか
+explanation:
+  correct: ドキュメントによると、機能やモデルの利用可否は管理者のポリシーや支出管理の対象となる場合があります。
+  wrong:
+    a: リポジトリへのコミットによって、プランで利用できるモデルが決まることはありません。
+    c: Codespaces は開発環境であり、Copilot のポリシーを上書きするものではありません。
+    d: README によって Copilot のモデル利用資格が決まることはありません。

@@ -1,0 +1,16 @@
+id: itil-q-0001
+exam: itil5f
+lang: pl
+scenario: "Nowy analityk pisze, że aplikacja płatnicza jest usługą, serwerownia jest usługą, a sam czas działania dowodzi wartości. Właściciel usługi prosi o poprawne definicje przed warsztatem."
+question: "Który zestaw definicji jest poprawny?"
+options:
+  - { id: a, text: "Usługa zapewnia wartość, umożliwiając osiąganie rezultatów, utility opisuje, co umożliwia, a warranty określa, jak działa" }
+  - { id: b, text: "Utility zastępuje warranty, gdy najważniejsza jest wydajność" }
+  - { id: c, text: "Sama aplikacja jest usługą, obiekty są usługą, a czas działania dowodzi wartości" }
+  - { id: d, text: "Produkt jest rezultatem, usługa jest narzędziem, a wartość nie wymaga konsumenta" }
+explanation:
+  correct: "Usługa umożliwia osiąganie rezultatów. Utility dotyczy przydatności do celu, a warranty zapewnia gwarancję wydajności."
+  wrong:
+    b: "Zarówno utility, jak i warranty mają znaczenie. Wysoka wydajność bez użytecznej funkcji nadal oznacza, że usługa nie spełnia potrzeb konsumenta."
+    c: "Aplikacja jest produktem lub zasobem wspierającym usługę. Sama nie jest usługą, a czas działania dotyczy warranty i sam w sobie nie dowodzi wartości."
+    d: "Rezultaty należą do konsumentów. Produkty grupują zasoby na potrzeby usługi, a wartość zawsze wiąże się z oceną rezultatu przez konsumenta."

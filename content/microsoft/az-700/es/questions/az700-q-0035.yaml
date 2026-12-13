@@ -1,0 +1,24 @@
+id: az700-q-0035
+exam: az-700
+lang: es
+scenario: Una aplicación pública debe enviar el tráfico entrante y saliente a través de un conjunto de
+  escalado de firewall de terceros con estado. El equipo de firewall indica que ambas direcciones de cada
+  flujo deben llegar a la misma instancia del dispositivo.
+question: ¿Qué dos afirmaciones describen el diseño adecuado de Gateway Load Balancer? Seleccione dos.
+options:
+- id: a
+  text: Encadenar un frontend de consumidor compatible a Gateway Load Balancer.
+- id: b
+  text: Usar el enrutamiento DNS por prioridad para transportar los paquetes de la aplicación a través
+    del dispositivo.
+- id: c
+  text: Usar la ruta del dispositivo de Gateway Load Balancer y validar la simetría del flujo.
+- id: d
+  text: Establecer el frontend de Gateway Load Balancer como siguiente salto de una UDR.
+explanation:
+  correct: Gateway Load Balancer usa el encadenamiento para insertar NVA y mantiene la afinidad del flujo
+    para que el dispositivo gestione simétricamente el tráfico.
+  wrong:
+    b: Traffic Manager selecciona endpoints mediante respuestas DNS y no es una ruta de paquetes en línea.
+    d: Las direcciones IP de frontend de Gateway Load Balancer no se pueden configurar directamente como
+      siguientes saltos de UDR; los consumidores compatibles usan el encadenamiento.

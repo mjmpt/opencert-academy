@@ -1,0 +1,43 @@
+id: gdp-q-0027
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A modeler needs to add a total invoice amount users can aggregate by renewal month.
+question: Which LookML field type is the right starting point?
+options:
+- id: a
+  text: A dimension containing the total across all rows
+- id: b
+  text: A model parameter that labels the database column
+- id: c
+  text: An Explore named invoice_total
+- id: d
+  text: A measure with a sum aggregation
+answer:
+- d
+explanation:
+  correct: A measure uses an aggregate such as sum, while renewal month is a dimension used to group results. An
+    Explore is a query entry point, and model parameters do not define this row aggregation.
+  wrong:
+    a: A dimension describes values for grouping or filtering. It should not hold an aggregate across rows.
+    b: A model parameter does not define the aggregation of invoice rows.
+    c: An Explore is a user query entry point, not the field declaration that defines a sum.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/lookml-terms-and-concepts?hl=en
+  title: dimension and measure fields (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - A measure is a field that uses a SQL aggregate function
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

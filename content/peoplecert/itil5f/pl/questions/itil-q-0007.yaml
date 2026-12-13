@@ -1,0 +1,16 @@
+id: itil-q-0007
+exam: itil5f
+lang: pl
+scenario: "Dostawca usług obiecuje porozumienie dotyczące poziomu doświadczenia mierzone wyłącznie szybkością zamykania zgłoszeń. Pracownicy pierwszej linii szybko zamykają zgłoszenia, a klienci wciąż ponownie otwierają te same problemy."
+question: "Na czym polega wada tego rozwiązania?"
+options:
+  - { id: a, text: "Porozumienie dotyczące poziomu doświadczenia musi uwzględniać rezultaty i miary doświadczenia, takie jak jakość rozwiązania, ponieważ sama szybkość zachęca do manipulowania wskaźnikami, co szkodzi zaufaniu" }
+  - { id: b, text: "Ponownie otwarte zgłoszenia dowodzą, że pomiar jest niemożliwy" }
+  - { id: c, text: "Szybkość zamykania jest prawidłową miarą doświadczenia, więc niczego nie trzeba zmieniać" }
+  - { id: d, text: "Porozumienia dotyczące poziomu doświadczenia zawsze zastępują umowy dotyczące poziomu usług" }
+explanation:
+  correct: "Miary doświadczenia muszą odzwierciedlać to, co cenią konsumenci, w tym jakość rozwiązania. Samą szybkością można manipulować, a powracające problemy niszczą zaufanie."
+  wrong:
+    b: "Ponownie otwartą pracę można mierzyć i analizować. Pokazuje ona, że zestaw miar jest niepełny, a nie że pomiar się nie sprawdza."
+    c: "Szybkie zamknięcie przy problemach, które wracają, oznacza słabe rezultaty. Miara obejmuje aktywność, a nie doświadczenie."
+    d: "Miary doświadczenia uzupełniają podejście oparte na poziomach usług. Nie znoszą zobowiązań operacyjnych."

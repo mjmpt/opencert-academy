@@ -1,0 +1,46 @@
+id: gcpnet-q-0014
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster design has 60 planned nodes, expects each node to support up to 110 Pods, and uses the documented
+  default Pod allocation. The subnet has a large primary range but a small Pod secondary range.
+question: Which capacity concern should the network engineer raise?
+options:
+- id: a
+  text: The primary range alone determines whether Pods can be scheduled.
+- id: b
+  text: The Pod secondary range must account for per-node alias range allocation, not only current Pod count.
+- id: c
+  text: Service addresses can be borrowed from the node primary range after the cluster starts.
+- id: d
+  text: Pod address capacity is independent of the maximum Pods-per-node setting.
+answer:
+- b
+explanation:
+  correct: With the documented default allocation, each node receives a /24 Pod alias range for up to 110 Pods.
+    The Pod secondary range therefore needs capacity for planned nodes and growth, even if current Pod count is
+    low.
+  wrong:
+    a: The primary range supplies node addresses. Pod addresses come from a secondary range in this design.
+    c: Service allocation has separate rules and is not an automatic fallback into the node range.
+    d: The configured Pod density affects the allocation needed per node.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/alias-ips
+  title: VPC-native clusters (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - VPC-native is the default network mode
+  - single subnet secondary IPv4 address range
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

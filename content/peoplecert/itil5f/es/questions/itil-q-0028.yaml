@@ -1,0 +1,27 @@
+id: itil-q-0028
+exam: itil5f
+lang: es
+scenario: Una universidad observa que los estudiantes abandonan la matrícula porque
+  la información de los cursos está dispersa. Se encarga a un equipo comprender la
+  demanda, los puntos problemáticos y las ofertas posibles antes de iniciar cualquier
+  trabajo de diseño.
+question: ¿Qué actividad del ciclo de vida están realizando?
+options:
+- id: a
+  text: Dar soporte
+- id: b
+  text: Realizar la transición
+- id: c
+  text: Descubrir
+- id: d
+  text: Construir
+explanation:
+  correct: Descubrir permite identificar la demanda, los problemas y las oportunidades,
+    y definir propuestas iniciales antes de que el diseño comprometa recursos.
+  wrong:
+    a: El soporte ayuda a los consumidores a utilizar servicios activos. El problema
+      de matrícula se está investigando antes del diseño.
+    b: La transición lleva ofertas probadas al uso activo. Todavía no existe ninguna
+      oferta.
+    d: Aún no se ha construido nada. El equipo está investigando la demanda y los
+      resultados.

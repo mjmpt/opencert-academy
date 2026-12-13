@@ -1,0 +1,47 @@
+id: kcn-q-0021
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A logging sidecar and application container need to share a mounted directory and communicate over localhost.
+question: Which Kubernetes unit should contain both containers?
+options:
+- id: a
+  text: Two unrelated Deployments on separate Pods
+- id: b
+  text: Two separate nodes
+- id: c
+  text: One Pod with both containers mounting the same volume
+- id: d
+  text: A registry image tag
+answer:
+- c
+explanation:
+  correct: Containers in one Pod can mount a common volume and share the Pod lifecycle.
+  wrong:
+    a: Separate Pods need an explicit shared storage arrangement and have distinct network contexts.
+    b: Separate nodes do not automatically share filesystems or localhost.
+    d: An image tag identifies an artifact and does not provide shared storage.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/
+  title: Containers
+  checked: '2026-12-12'
+  expect:
+  - container runtime
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-12'
+  expect:
+  - ImagePullBackOff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

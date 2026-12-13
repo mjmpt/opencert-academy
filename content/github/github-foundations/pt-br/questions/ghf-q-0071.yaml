@@ -1,0 +1,23 @@
+id: ghf-q-0071
+exam: github-foundations
+lang: pt-br
+scenario: Uma solicitação de pull tem dois revisores, mas ninguém está coordenando o trabalho de implementação restante.
+  O líder do projeto quer que a pessoa responsável por esse trabalho fique visível.
+question: Qual ação registra melhor essa responsabilidade?
+options:
+- id: a
+  text: Adicionar o coordenador como responsável pela solicitação de pull
+- id: b
+  text: Adicionar a solicitação de pull a um marco sem atribuí-la a ninguém
+- id: c
+  text: Adicionar um rótulo que contenha o nome de usuário do coordenador
+- id: d
+  text: Criar uma resposta salva que mencione o coordenador
+explanation:
+  correct: Os responsáveis esclarecem quem está trabalhando em um problema ou solicitação de pull, deixando o coordenador
+    visível como responsável.
+  wrong:
+    b: Um marco agrupa o trabalho em direção a um objetivo do repositório, mas não identifica a pessoa que coordena
+      o trabalho.
+    c: Um rótulo classifica o item e não é o registro de responsabilidade apropriado.
+    d: Uma resposta salva é um texto de comentário e não registra atribuição.

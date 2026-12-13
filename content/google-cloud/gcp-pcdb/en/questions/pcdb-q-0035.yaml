@@ -1,0 +1,47 @@
+id: pcdb-q-0035
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application in a production project must connect to one Cloud SQL instance. A project-level Cloud SQL
+  Client binding currently permits the service account to connect to every instance in that project.
+question: Which change most directly narrows the connection authorization to the required instance?
+options:
+- id: a
+  text: Add an IAM condition to the Cloud SQL Client binding that limits the target instance
+- id: b
+  text: Grant Cloud SQL Admin at the organization level and remove the current project binding
+- id: c
+  text: Replace the workload identity with a human project Owner account
+- id: d
+  text: Grant the service account database table SELECT privileges on the target instance
+answer:
+- a
+explanation:
+  correct: Google documents an IAM condition as an option for restricting Cloud SQL connection permission to a specific
+    instance. It preserves the needed connection role while narrowing its resource scope.
+  wrong:
+    b: Cloud SQL Admin at organization scope is substantially broader than the existing project-level connection
+      role.
+    c: A human Owner account is broader, weakens workload identity separation, and does not limit the application
+      to one instance.
+    d: SQL SELECT privileges control database operations after connection. They do not narrow which Cloud SQL instances
+      the principal can connect to.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/connect-auth-proxy
+  title: Connect using the Cloud SQL Auth Proxy
+  checked: '2026-12-13'
+  expect:
+  - include an IAM condition in the IAM policy binding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

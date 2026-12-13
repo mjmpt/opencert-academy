@@ -1,0 +1,22 @@
+id: ghf-q-0034
+exam: github-foundations
+lang: pt-br
+scenario: Um projeto concluído deve permanecer disponível para consulta, mas nenhuma alteração adicional deve ser
+  aceita.
+question: Qual ação no repositório torna seu conteúdo somente leitura, preservando-o?
+options:
+- id: a
+  text: Exclua todas as branches e mantenha as configurações do repositório.
+- id: b
+  text: Arquive o repositório depois de atualizar seu status e resolver ou encaminhar o trabalho em aberto.
+- id: c
+  text: Converta o repositório em um template e mantenha-o ativo.
+- id: d
+  text: Crie um fork do repositório e remova o projeto upstream.
+explanation:
+  correct: O arquivamento preserva o repositório e torna seu conteúdo somente leitura. O GitHub recomenda atualizar
+    o README e a descrição, além de fechar issues e pull requests primeiro.
+  wrong:
+    a: Excluir branches não torna todo o conteúdo do repositório somente leitura e pode remover o histórico.
+    c: Um template serve para criar novos repositórios e não é um estado de arquivamento.
+    d: Um fork não torna o repositório upstream somente leitura.

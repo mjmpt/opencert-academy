@@ -1,0 +1,47 @@
+id: lfcs-q-0084
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: '`df` shows `/var` nearly full, but a privileged `du -x -h --max-depth=1 /var` total is much smaller.
+  The application team confirms that a large log file was deleted during cleanup.'
+question: Which investigation best explains why the blocks may still be allocated?
+options:
+- id: a
+  text: Check for a process that still has the deleted log open, then use its supported reopen or restart procedure.
+- id: b
+  text: Re-run `du` with `--apparent-size`; this forces deleted file blocks to be released.
+- id: c
+  text: Run `df -i`; inode exhaustion accounts for the missing block usage difference.
+- id: d
+  text: Delete the directory containing the log again so the kernel removes the open descriptor.
+answer:
+- a
+explanation:
+  correct: Unlinking a file removes its directory name, but a process that still holds the file open can keep its
+    allocated blocks until the descriptor closes.
+  wrong:
+    b: Apparent-size mode changes how `du` reports logical length. It does not close process descriptors or release
+      allocated blocks.
+    c: Inode usage is a separate constraint. It cannot explain why the filesystem's block usage remains high after
+      a pathname disappears.
+    d: Removing a directory entry again cannot close another process's file descriptor. Identify the owning process
+      and use an application-safe procedure.
+sources:
+- url: https://man7.org/linux/man-pages/man1/du.1.html
+  title: du(1) GNU coreutils manual page
+  checked: '2026-12-13'
+  expect:
+  - Summarize device usage of the set of FILEs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

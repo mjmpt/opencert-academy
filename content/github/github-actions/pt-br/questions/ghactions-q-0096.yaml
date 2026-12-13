@@ -1,0 +1,29 @@
+id: ghactions-q-0096
+exam: github-actions
+lang: pt-br
+scenario: Um segredo da organização deve estar disponível para exatamente três repositórios. Um administrador está
+  criando uma automação que alterna o segredo e precisa atualizar a política de acesso ao mesmo tempo.
+question: Qual abordagem de API atende a esse requisito?
+options:
+- id: a
+  text: Omita a visibilidade porque somente administradores de repositório podem acessar os segredos da organização.
+- id: b
+  text: Defina a visibilidade como `private` e informe os nomes dos repositórios no campo do valor do segredo.
+- id: c
+  text: Defina a visibilidade como `all` e confie que cada workflow ignore o segredo nos outros repositórios.
+- id: d
+  text: Defina a visibilidade como `selected` e inclua os IDs dos três repositórios permitidos.
+explanation:
+  correct: O endpoint de segredos da organização aceita visibilidade `selected` com IDs de repositórios selecionados.
+    Isso expressa a lista de permissões exigida na política de acesso ao segredo.
+  wrong:
+    a: A API exige uma escolha de visibilidade ao criar ou atualizar um segredo da organização. O status de administrador
+      do repositório não substitui essa configuração.
+    b: '`private` é uma categoria de acesso, não uma seleção exata de três repositórios, e os nomes dos repositórios
+      não devem ser incluídos no valor do segredo.
+
+      '
+    c: '`all` concede acesso aos repositórios da organização mais amplo do que o solicitado. Convenções de workflow
+      não impõem a visibilidade do segredo.
+
+      '

@@ -1,0 +1,46 @@
+id: psmi-q-0041
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A code change passes its feature example but fails a required shared accessibility measure in the Definition
+  of Done.
+question: May it count as part of the Increment?
+options:
+- id: a
+  text: No, work must meet the Definition of Done to be part of the Increment.
+- id: b
+  text: Yes, if the Product Owner approves the exception.
+- id: c
+  text: Yes, because the item-specific example passed.
+- id: d
+  text: No, because no work may be shown before release.
+answer:
+- a
+explanation:
+  correct: Work cannot be considered part of an Increment unless it meets the Definition of Done.
+  wrong:
+    b: The Product Owner cannot waive Developers conformance to the Definition of Done.
+    c: Passing item-specific behavior does not override the quality commitment.
+    d: The issue is quality conformance, not a general ban on showing work before release.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

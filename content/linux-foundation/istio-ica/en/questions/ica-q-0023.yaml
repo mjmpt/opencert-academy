@@ -1,0 +1,48 @@
+id: ica-q-0023
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+difficulty_target: medium
+objective_ids:
+- istio-ica-traffic-1
+type: single
+origin: ai-draft
+lang: en
+scenario: A payments workload calls api.partner.example over HTTPS. The security team wants the external hostname
+  represented in Istio so the mesh can recognize and manage the destination, while existing network controls continue
+  to determine which destinations are reachable.
+question: Which resource should the team add for this purpose?
+options:
+- id: a
+  text: A Gateway exposing the payments workload as an inbound service.
+- id: b
+  text: A ServiceEntry describing the external host, port, protocol, and resolution.
+- id: c
+  text: A VirtualService that creates a DNS record in the partner's zone.
+- id: d
+  text: A WorkloadEntry that imports the partner's API as a Kubernetes pod.
+answer:
+- b
+explanation:
+  correct: ServiceEntry adds an external service to the mesh service registry, enabling mesh-aware traffic handling
+    for its host and ports.
+  wrong:
+    a: An ingress Gateway configures traffic entering the mesh. The request here leaves the mesh for an external
+      API.
+    c: VirtualService configures routing for traffic already recognized by the mesh. It does not create records
+      in an external DNS zone.
+    d: WorkloadEntry represents an external workload endpoint for mesh connectivity. It is not the normal way to
+      register a public HTTPS service by hostname.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/egress/egress-control/
+  title: Accessing External Services
+  checked: '2026-12-13'
+  expect:
+  - Create a ServiceEntry to allow access to an external HTTPS service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ghadmin-q-0068
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization requires approval for fine-grained PATs. A member requests one for an internal repository.
+question: What must happen before the token can access non-public organization resources?
+options:
+- id: a
+  text: The token becomes approved automatically after its first successful API call.
+- id: b
+  text: Any repository collaborator can approve the token from a pull request.
+- id: c
+  text: An organization owner must approve the fine-grained token request.
+- id: d
+  text: The user must switch it to a classic token, which is covered by the same approval flow.
+answer:
+- c
+explanation:
+  correct: The organization approval policy requires an owner to approve fine-grained tokens before access to non-public
+    resources.
+  wrong:
+    a: The request does not automatically become approved through use.
+    b: Pull request review is not the token request approval mechanism.
+    d: Classic PATs are not covered by fine-grained approval and need separate policy controls.
+sources:
+- url: https://docs.github.com/en/organizations/managing-programmatic-access-to-your-organization/setting-a-personal-access-token-policy-for-your-organization
+  title: Setting a personal access token policy for your organization
+  checked: '2026-12-13'
+  expect:
+  - Require administrator approval
+  - Setting this policy does not revoke or disable these tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

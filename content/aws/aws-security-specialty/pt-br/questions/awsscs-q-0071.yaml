@@ -1,0 +1,26 @@
+id: awsscs-q-0071
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa usa o AWS Organizations e quer que sua equipe central de plataforma implante uma linha de
+  base de IAM aprovada em OUs selecionadas de contas-membro. A equipe não quer criar manualmente funções de execução
+  entre contas.
+question: Qual modelo de implantação atende melhor a esse requisito?
+options:
+- id: a
+  text: Uma SCP para toda a organização contendo a definição do recurso de função do IAM
+- id: b
+  text: Um StackSet autogerenciado, com funções criadas manualmente em cada conta de destino
+- id: c
+  text: Uma pilha separada do CloudFormation iniciada manualmente em cada conta
+- id: d
+  text: Um StackSet do CloudFormation gerenciado pelo serviço, com acesso confiável ativado
+explanation:
+  correct: Os StackSets gerenciados pelo serviço integram-se ao Organizations e criam as funções necessárias para
+    implantar em contas-membro após a ativação do acesso confiável.
+  wrong:
+    a: Uma SCP define limites de permissões para entidades principais. Ela não define nem provisiona funções do
+      IAM.
+    b: As permissões autogerenciadas exigem que a equipe configure funções de administração e execução, que é o
+      trabalho de manutenção que o cenário quer evitar.
+    c: Pilhas individuais podem criar recursos, mas não oferecem a implantação centralizada e compatível com a organização
+      solicitada.

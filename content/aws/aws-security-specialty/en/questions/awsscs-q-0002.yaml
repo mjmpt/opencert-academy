@@ -1,0 +1,49 @@
+id: awsscs-q-0002
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security team has enabled Security Hub CSPM in several Regions and wants analysts to review findings
+  from linked Regions in one chosen Region. The team also needs a common representation for findings from integrated
+  products.
+question: Which design directly meets both requirements?
+options:
+- id: a
+  text: Use EventBridge Pipes to convert every finding into a CloudWatch metric.
+- id: b
+  text: Export each Region's CloudWatch alarm history into a shared dashboard.
+- id: c
+  text: Configure a single-Region CloudTrail trail in each member account.
+- id: d
+  text: Enable cross-Region aggregation and use the normalized ASFF finding fields.
+answer:
+- d
+explanation:
+  correct: Security Hub CSPM normalizes integrated findings into ASFF and can aggregate new and updated findings
+    from linked Regions into a selected aggregation Region.
+  wrong:
+    a: Pipes support point-to-point event processing, but converting findings to metrics does not supply Security
+      Hub's cross-Region finding aggregation.
+    b: Alarm history provides state transitions for CloudWatch alarms. It does not normalize security findings or
+      aggregate Security Hub records.
+    c: CloudTrail records account activity, but separate trails do not provide the requested common finding format
+      or Security Hub aggregation.
+sources:
+- url: https://docs.aws.amazon.com/securityhub/latest/userguide/securityhub-findings.html
+  title: Creating and updating findings in Security Hub CSPM
+  checked: '2026-12-13'
+  expect:
+  - normalizes findings from all sources into a standard syntax and format called the AWS Security Finding Format
+  - aggregates new and updated findings automatically from all linked Regions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

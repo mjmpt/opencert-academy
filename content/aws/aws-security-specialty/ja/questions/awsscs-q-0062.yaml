@@ -1,0 +1,20 @@
+id: awsscs-q-0062
+exam: aws-security-specialty
+lang: ja
+scenario: アプリケーションロールは、顧客管理KMSキーで暗号化されたシークレットに対してGetSecretValueを呼び出せますが、取得時にアクセス拒否エラーが返されます。シークレットポリシーではそのロールが許可されており、キーも有効です。
+question: 次に行う調査として最も適切なのはどれですか？
+options:
+- id: a
+  text: KMSを介さないよう、シークレットをStringパラメータに置き換えます。
+- id: b
+  text: ロールに適用されるKMS認可と、必要な復号経路に対するキーポリシーを確認します。
+- id: c
+  text: アプリケーションロールにsecretsmanager:PutSecretValueを追加します。
+- id: d
+  text: アカウントのCloudTrailを無効にして、リクエストを再試行します。
+explanation:
+  correct: Secrets Managerは、データキーの復号をKMSに依存します。顧客管理キーの認可では、呼び出し元による関連サービスの使用を許可する必要があります。
+  wrong:
+    a: Stringパラメータは平文の設定値であり、認可チェーンを修正するのではなく、認証情報を露出させることになります。
+    c: PutSecretValueで許可されるのはシークレット値の変更であり、既存値をKMSで復号することではありません。
+    d: CloudTrailはリクエストの診断に役立ちます。無効にしてもKMSアクセスは許可されず、拒否も解消されません。

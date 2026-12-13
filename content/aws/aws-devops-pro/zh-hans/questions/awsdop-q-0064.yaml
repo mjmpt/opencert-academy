@@ -1,0 +1,20 @@
+id: awsdop-q-0064
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某个中央运维账户需要处理多个工作负载账户中应用程序日志组的选定日志事件，并将其交给下游 Lambda 函数。
+question: 应配置哪种机制？
+options:
+- id: a
+  text: 带有 SNS 操作的指标警报
+- id: b
+  text: 带有跨账户小组件的 CloudWatch 控制面板
+- id: c
+  text: 具有目标权限的 CloudWatch Logs 订阅筛选器
+- id: d
+  text: 使用 OpenTelemetry 输出格式的指标流
+explanation:
+  correct: Logs 订阅筛选器会将匹配的日志事件转发到包括 Lambda 在内的受支持目标，但需具备相应的目标权限。警报会根据指标发送通知或执行操作，控制面板用于可视化数据，而指标流导出的是指标，不是日志事件。
+  wrong:
+    a: 指标警报可以根据指标状态调用操作，但不会转发匹配的日志记录。
+    b: 控制面板用于可视化遥测数据。它不会将日志事件路由到 Lambda。
+    d: 指标流导出的是指标数据，而不是原始的选定日志事件。

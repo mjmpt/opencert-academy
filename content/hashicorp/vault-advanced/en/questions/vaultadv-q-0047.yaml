@@ -1,0 +1,44 @@
+id: vaultadv-q-0047
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The DR lead confirms the primary region is lost. The secondary is healthy, and the change record authorizes
+  failover.
+question: Which authorized action changes the secondary into the DR primary?
+options:
+- id: a
+  text: Restart the secondary so it discovers that the primary is unavailable
+- id: b
+  text: Run an ordinary client health check against the former primary
+- id: c
+  text: Enable a new KV secrets engine on the secondary cluster
+- id: d
+  text: Call the secondary promotion endpoint with a DR operation token
+answer:
+- d
+explanation:
+  correct: The DR promotion operation runs on the secondary and requires a DR operation token.
+  wrong:
+    a: Vault does not infer a failover from restart or automatically promote a secondary.
+    b: A health check may provide evidence about the former primary but cannot change the secondary's replication
+      role.
+    c: A secrets engine change is not the DR role transition and the secondary is not serving normal client operations.
+sources:
+- url: https://developer.hashicorp.com/vault/api-docs/system/replication/replication-dr
+  title: Disaster recovery replication API
+  checked: '2026-12-13'
+  expect:
+  - POST /sys/replication/dr/secondary/promote
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

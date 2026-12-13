@@ -1,0 +1,48 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.1
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0069
+difficulty_target: easy
+scenario: The clinic stores 18 available walk-in slots. Two workers need to record one admission each without overwriting
+  one another.
+question: Which operation should each worker issue for an unconditional decrement?
+options:
+- id: a
+  text: Read the count, subtract one locally, and write the result with SET.
+- id: b
+  text: Run DECR on the shared count key.
+- id: c
+  text: Queue GET and SET in a pipeline with transaction=False.
+- id: d
+  text: Watch the key but write the value calculated before WATCH.
+answer:
+- b
+explanation:
+  correct: DECR changes the current server-side integer in one command, so both decrements are applied.
+  wrong:
+    a: The two workers can read the same old value and overwrite one decrement.
+    c: This pipeline explicitly lacks transaction isolation and still uses a read-modify-write sequence.
+    d: A watched value must be read after WATCH so a later change can abort execution.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis supports optimistic locking

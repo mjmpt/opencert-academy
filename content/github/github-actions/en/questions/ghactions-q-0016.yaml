@@ -1,0 +1,44 @@
+id: ghactions-q-0016
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workflow tests three language versions on two operating systems. Both matrix axes contain all supported
+  values, and no entries are excluded.
+question: How many job runs does the base matrix create?
+options:
+- id: a
+  text: Three, one for each language version.
+- id: b
+  text: Five, one for each distinct axis value except the default runner.
+- id: c
+  text: Six, one for each language and operating-system pairing.
+- id: d
+  text: Two, because only one axis can control job count.
+answer:
+- c
+explanation:
+  correct: Matrix axes form a Cartesian product. Three language versions multiplied by two operating systems produce
+    six combinations.
+  wrong:
+    a: This counts the language values but omits running each one on both operating systems.
+    b: Matrix values are not combined by counting unique values; every pair is generated.
+    d: Both axes contribute to the product, so neither axis is ignored.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A matrix strategy lets you use variables in a single job definition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

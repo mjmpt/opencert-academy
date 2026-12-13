@@ -1,0 +1,23 @@
+id: dbde-q-0097
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe de governança quer uma máscara reutilizável para aplicar a colunas confidenciais em tabelas
+  existentes e recém-marcadas com tags em um esquema.
+question: O que a equipe deve configurar?
+options:
+- id: a
+  text: Uma máscara separada anexada manualmente apenas à tabela atual e nenhum processo de marcação com tags.
+- id: b
+  text: Uma política de máscara de coluna ABAC com escopo de esquema que corresponda a tags governadas.
+- id: c
+  text: Uma concessão BROWSE no catálogo para o grupo de privacidade.
+- id: d
+  text: Uma concessão SELECT no metastore que torne desnecessária a máscara.
+explanation:
+  correct: As políticas ABAC podem ser anexadas no escopo do esquema e corresponder a tags governadas, oferecendo
+    suporte a regras centralizadas em tabelas e colunas qualificadas.
+  wrong:
+    a: Uma máscara manual em uma tabela não cobre automaticamente outras tabelas correspondentes nem tabelas que
+      recebam novas tags.
+    c: BROWSE permite a descoberta de metadados, mas não aplica mascaramento.
+    d: SELECT concede acesso; não mascara valores de colunas confidenciais.

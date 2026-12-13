@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.1
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0072
+difficulty_target: hard
+scenario: An inventory reservation watches `stock:sku-8` and `holds:sku-8`. The decision uses both the available
+  stock and active holds, but only `stock:sku-8` is watched.
+question: Which risk remains?
+options:
+- id: a
+  text: A change to the holds key can invalidate the calculation without aborting the transaction.
+- id: b
+  text: Redis will automatically watch every key read by Python.
+- id: c
+  text: MULTI makes the earlier Python calculation execute on the server.
+- id: d
+  text: The watched stock key cannot be changed by any other client until the connection closes.
+answer:
+- a
+explanation:
+  correct: WATCH applies to keys explicitly watched. A change to the un-watched holds key can leave the application
+    acting on stale data.
+  wrong:
+    b: Python reads are not server-side transaction commands and are not automatically watched.
+    c: MULTI queues Redis commands; it does not move prior application logic to the server.
+    d: WATCH is optimistic conflict detection, not a lock held by the client.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis supports optimistic locking

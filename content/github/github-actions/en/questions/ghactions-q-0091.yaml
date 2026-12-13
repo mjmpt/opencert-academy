@@ -1,0 +1,54 @@
+id: ghactions-q-0091
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineering team has 18 repositories, but only two publish signed releases. The registry hostname
+  is shared by all build repositories, while the publishing credential must stay limited to those two release repositories.
+question: Which configuration is the best fit?
+options:
+- id: a
+  text: Store both values as variables at organization scope and allow every repository.
+- id: b
+  text: Store the hostname as an organization variable with selected repository access, and the credential as a
+    secret limited to the two release repositories.
+- id: c
+  text: Store the hostname as a repository secret in each build repository, and the credential as an organization
+    variable.
+- id: d
+  text: Commit the hostname and credential in a shared workflow file used by all repositories.
+answer:
+- b
+explanation:
+  correct: The hostname is non-sensitive shared configuration, so an organization variable fits. The publishing
+    credential is sensitive and should be a secret with access limited to the two repositories.
+  wrong:
+    a: A variable is not the right place for a credential, and allowing every repository expands access beyond the
+      stated release boundary.
+    c: A repository secret duplicates non-sensitive data, while an organization variable would expose the credential
+      as unmasked configuration.
+    d: Workflow source is visible configuration, not a protected credential store, and the shared file would disclose
+      the credential to every consumer.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/variables
+  title: Variables
+  checked: '2026-12-13'
+  expect:
+  - Variables provide a way to store and reuse non-sensitive configuration information
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

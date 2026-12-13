@@ -1,0 +1,43 @@
+id: redis-q-0045
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service uses RDB snapshots every several minutes. A host loses power shortly after accepting writes,
+  before the next snapshot completes.
+question: Which recovery limitation should the operator expect?
+options:
+- id: a
+  text: The most recent replica always contains a protected historical copy.
+- id: b
+  text: RDB replays each command since the previous snapshot automatically.
+- id: c
+  text: The latest snapshot may omit writes made since its capture point.
+- id: d
+  text: The snapshot interval affects restart speed but never recovered data.
+answer:
+- c
+explanation:
+  correct: RDB is a point-in-time representation, so later writes are absent if no newer snapshot completed.
+  wrong:
+    a: Replication does not guarantee a protected historical backup and may copy changes or deletions.
+    b: Replaying write history describes AOF behavior, not an RDB snapshot by itself.
+    d: Snapshot timing determines which point in time the file represents and therefore affects the recovery gap.
+sources:
+- url: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+  title: Redis persistence
+  checked: '2026-12-13'
+  expect:
+  - RDB persistence performs point-in-time snapshots
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghactions-q-0101
+exam: github-actions
+lang: pt-br
+scenario: A página da ação no Marketplace tem um selo de criador verificado e muitos usuários. A ação solicita um token com
+  permissão de escrita e envia metadados de compilação a um endpoint que a equipe não reconhece.
+question: O que a equipe de plataforma deve fazer antes de aprovar a ação para fluxos de trabalho de lançamento?
+options:
+- id: a
+  text: Aceitá-la porque o selo e a adoção demonstram que seu comportamento é seguro.
+- id: b
+  text: Aumentar as permissões do token para que a ação possa concluir a execução sem erros de acesso.
+- id: c
+  text: Revisar o código-fonte, os fluxos de dados, os endpoints e as permissões mínimas necessárias.
+- id: d
+  text: Adicionar a ação à lista de permissões e considerar isso uma revisão de código concluída.
+explanation:
+  correct: A revisão do código-fonte deve determinar a que a ação tem acesso, para onde envia dados e de quais permissões
+    realmente precisa antes de receber o contexto do lançamento.
+  wrong:
+    a: Um selo de criador verificado é um sinal de identidade, e a popularidade não demonstra que o código ou o tratamento
+      de dados sejam seguros.
+    b: Ampliar as permissões aumenta o impacto potencial antes que a preocupação da equipe tenha sido investigada.
+    d: Uma política de permissões controla quais ações podem ser executadas, mas não inspeciona a implementação nem o comportamento
+      de rede de uma ação.

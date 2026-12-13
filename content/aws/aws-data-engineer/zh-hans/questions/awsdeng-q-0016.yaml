@@ -1,0 +1,20 @@
+id: awsdeng-q-0016
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一个 Lambda 函数由包含多条记录的 S3 通知触发。
+question: 它的 Python 处理程序应执行什么操作？
+options:
+- id: a
+  text: 将整个事件转换为字符串，并将其用作 S3 键。
+- id: b
+  text: 假设 context 对象包含对象键。
+- id: c
+  text: 只读取 event["key"]，因为 S3 事件只包含一个对象字段。
+- id: d
+  text: 遍历文档中所述的 Records 列表，并验证每条记录中的存储桶和对象字段。
+explanation:
+  correct: S3 通知会提供一个 Records 列表，其中可能包含多条记录，因此处理程序应处理并验证每条记录中的存储桶和对象字段。
+  wrong:
+    a: 序列化后的事件不是对象键，无法标识预期的 S3 对象。
+    b: context 对象提供 Lambda 调用元数据，而不是 S3 对象键。
+    c: 该事件使用 Records 列表，而不是顶层 key，并且其中可能包含多个对象。

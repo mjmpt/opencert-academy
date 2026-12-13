@@ -1,0 +1,25 @@
+id: ghactions-q-0106
+exam: github-actions
+lang: es
+scenario: 'Un flujo de trabajo actualiza una etiqueta en una incidencia de un repositorio. Actualmente, su trabajo
+  solicita `contents: write` y `issues: write`, aunque no modifica archivos del repositorio.'
+question: ¿Qué ajuste de permisos sigue el principio de privilegio mínimo para esta operación?
+options:
+- id: a
+  text: 'Conserve `issues: write` y elimine `contents: write` si ningún otro paso lo necesita.'
+- id: b
+  text: Elimine el mapa de permisos y acepte el acceso que proporcione el ejecutor.
+- id: c
+  text: 'Configure `permissions: write-all` para que no fallen futuras llamadas a la API de GitHub.'
+- id: d
+  text: Reemplace el token integrado por un token de acceso personal que tenga acceso de administración al repositorio.
+explanation:
+  correct: 'El flujo de trabajo necesita actualizar una etiqueta de incidencia, por lo que `issues: write` es pertinente.
+    Eliminar la autoridad de escritura de contenido que no se usa limita lo que puede hacer un paso comprometido.'
+  wrong:
+    b: Omitir un mapa explícito no demuestra una decisión de privilegio mínimo y puede dejar valores predeterminados
+      más amplios de lo necesario.
+    c: '`write-all` concede un acceso amplio que no está relacionado con el etiquetado de incidencias y dificulta
+      la auditoría de la autoridad del trabajo.'
+    d: Una credencial vinculada a un usuario con acceso administrativo concede mucha más autoridad de la que requiere
+      esta operación de incidencia del repositorio.

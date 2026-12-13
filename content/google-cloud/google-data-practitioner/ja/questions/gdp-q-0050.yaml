@@ -1,0 +1,20 @@
+id: gdp-q-0050
+exam: google-data-practitioner
+lang: ja
+scenario: あるバケットではきめ細かいアクセス制御が使用されています。アナリストの IAM ロールを削除しても、アナリストはオブジェクトを読み取れます。
+question: オーナーは何を確認すべきですか？
+options:
+- id: a
+  text: BigQuery のクエリ キャッシュのみ。
+- id: b
+  text: オブジェクト ACL。ACL と IAM の付与は並行して機能することがあるためです。
+- id: c
+  text: Eventarc トリガーの再試行ポリシー。
+- id: d
+  text: 請求データのエクスポート スケジュール。
+explanation:
+  correct: きめ細かいアクセス制御モードでは、Cloud Storage IAM と ACL のどちらでもアクセスを許可できます。オブジェクト ACL によって、引き続きアナリストにアクセスが許可されている可能性があります。
+  wrong:
+    a: クエリ キャッシュは Cloud Storage オブジェクトへのアクセスを制御しません。
+    c: Eventarc の再試行ポリシーは、バケットのアクセス制御の仕組みではありません。
+    d: 請求スケジュールではオブジェクトの権限を説明できません。

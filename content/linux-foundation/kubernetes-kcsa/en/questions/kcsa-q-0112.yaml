@@ -1,0 +1,44 @@
+id: kcsa-q-0112
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator connects to a private Kubernetes API endpoint. The server certificate is issued by the
+  organization's private CA, and the administrator uses the expected DNS endpoint name.
+question: Which property does TLS certificate validation let the client check in this connection?
+options:
+- id: a
+  text: Whether NetworkPolicy blocks every Pod from sending outbound traffic.
+- id: b
+  text: Whether the API server encrypts Secrets at rest in its backing datastore.
+- id: c
+  text: Whether the authenticated user can update Deployments in every namespace.
+- id: d
+  text: Whether the API endpoint certificate chains to a trusted CA and matches the endpoint identity.
+answer:
+- d
+explanation:
+  correct: TLS validation checks the server's certificate against the client's trust and the identity used to connect.
+    API authorization and storage encryption are separate controls.
+  wrong:
+    a: NetworkPolicy concerns selected Pod traffic and does not establish the identity of the API server endpoint.
+    b: Certificate validation protects a connection; it does not show how data is stored in etcd.
+    c: RBAC or another authorization mechanism decides whether an authenticated identity can update Deployments.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: pcpp1-q-0021
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A device model exposes a required endpoint through a descriptor. Administrators may read or assign a valid
+  endpoint, but removing it would leave the model unusable. A developer is reviewing the descriptor protocol.
+question: Which change best prevents deletion through the managed attribute?
+options:
+- id: a
+  text: Define __delete__ to remove the backing value and let the next read fail.
+- id: b
+  text: Define __delete__ to raise AttributeError without changing stored state.
+- id: c
+  text: Add a getter branch that returns None when the backing value is absent.
+- id: d
+  text: Remove __get__ so the instance dictionary is used for all operations.
+answer:
+- b
+explanation:
+  correct: A deletion hook can reject del on the public attribute and preserve the required endpoint invariant.
+  wrong:
+    a: Removing the backing value permits the invalid state the scenario prohibits.
+    c: Returning None on a later read conceals deletion instead of preventing the invalid state.
+    d: A descriptor without a getter no longer implements the intended managed read interface, and it does not express
+      a deletion policy.
+sources:
+- url: https://docs.python.org/3/howto/descriptor.html
+  title: Descriptor guide (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - __delete__
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

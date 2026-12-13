@@ -1,0 +1,43 @@
+id: kca-q-0050
+exam: kca
+objective_ids:
+- kca-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A rule matches both Deployments and StatefulSets. Its preconditions.all block requires the label tier=production
+  and the resource kind Deployment. A StatefulSet with tier=production passes the match and exclusion checks.
+question: Will Kyverno begin processing the rule body for this resource?
+options:
+- id: a
+  text: Yes, because any true condition is sufficient in an all block.
+- id: b
+  text: No, because every condition in the all block must evaluate true.
+- id: c
+  text: Yes, because match always overrides preconditions.
+- id: d
+  text: No, because preconditions run before resource matching.
+answer:
+- b
+explanation:
+  correct: The all grouping requires every condition to evaluate true before processing of the rule body begins.
+  wrong:
+    a: Any is the grouping for alternatives; all requires every condition.
+    c: A successful match does not bypass a false precondition.
+    d: Preconditions run after successful match and exclusion evaluation.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/preconditions/
+  title: Preconditions (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - When preconditions are evaluated to an overall TRUE result, processing of the rule body begins
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

@@ -1,0 +1,23 @@
+id: ghf-q-0029
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro envia um arquivo de configuração pelo navegador. O repositório usa .gitattributes para normalizar
+  terminações de linha, e o arquivo enviado exibe terminações inconsistentes.
+question: O que o engenheiro deve fazer na próxima revisão?
+options:
+- id: a
+  text: Renomear o arquivo para que o GitHub aplique os atributos novamente.
+- id: b
+  text: Usar um fluxo de trabalho local com Git para aplicar os atributos do repositório e, em seguida, inspecionar
+    o diff.
+- id: c
+  text: Converter o repositório para Git LFS porque o arquivo é de texto.
+- id: d
+  text: Desativar os atributos do repositório para todos os colaboradores.
+explanation:
+  correct: O GitHub documenta que os envios pela Web ignoram o comportamento de .gitattributes. Use o Git quando
+    esse comportamento for necessário.
+  wrong:
+    a: Renomear não faz com que o envio pelo navegador aplique os atributos.
+    c: Git LFS serve para lidar com arquivos grandes, não para normalizar terminações de linha.
+    d: Um problema em um único envio não justifica remover regras compartilhadas do repositório.

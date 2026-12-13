@@ -1,0 +1,25 @@
+id: pcet-q-0039
+exam: python-pcet
+lang: es
+scenario: Un servicio de Python 3 consume un campo CSV obligatorio llamado `AccountID`. El código interno mantiene
+  esa grafía al pasarla por varias funciones, pero la interfaz externa no puede cambiar en esta versión.
+question: ¿Cómo debería mejorar el mantenedor la legibilidad interna?
+options:
+- id: a
+  text: Cambiar de inmediato el nombre de la columna CSV externa.
+- id: b
+  text: Desactivar todas las comprobaciones de nombres para el servicio.
+- id: c
+  text: Asignar al campo externo un nombre interno claro en el límite y conservar el contrato.
+- id: d
+  text: Cambiar el nombre de las funciones públicas y suponer que quienes las llaman actualizarán el código por
+    su cuenta.
+explanation:
+  correct: Asignar a `AccountID` un nombre interno claro en el límite mejora la claridad interna y conserva la grafía
+    externa.
+  wrong:
+    a: Cambiar el campo CSV incumple el contrato externo obligatorio para esta versión.
+    b: Desactivar todas las comprobaciones de nombres descarta comentarios útiles en lugar de resolver la discrepancia
+      en el límite.
+    d: No se puede suponer que quienes llaman al código actualizarán el suyo, y cambiar los nombres de funciones
+      públicas puede romper la compatibilidad.

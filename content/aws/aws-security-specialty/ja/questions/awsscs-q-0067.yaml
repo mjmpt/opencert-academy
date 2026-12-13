@@ -1,0 +1,20 @@
+id: awsscs-q-0067
+exam: aws-security-specialty
+lang: ja
+scenario: AWS Control Towerでマルチアカウント環境を管理している企業が、ランディングゾーンで設定済みのコントロールと登録を適用した新しい本番アカウントを必要としています。
+question: このアカウントを作成する推奨方法は何ですか？
+options:
+- id: a
+  text: Control TowerのAccount Factoryまたはサポート対象のAPIを使用する。
+- id: b
+  text: Organizationsで直接作成し、自動的に登録されるものとする。
+- id: c
+  text: 管理アカウント内にIAMユーザーとして作成する。
+- id: d
+  text: 新しいOUを追加し、それをAWSアカウントとして扱う。
+explanation:
+  correct: Control Towerで管理される組織内のメンバーアカウントについて、AWSはAccount FactoryまたはControl Tower APIの使用を推奨しています。これにより、プロビジョニングがそのガバナンスワークフローに沿って行われます。
+  wrong:
+    b: Organizationsで直接作成したアカウントは、Control Towerに自動登録されません。
+    c: IAMユーザーはアカウント内のアイデンティティであり、ワークロードを分離するための独立したAWSアカウントではありません。
+    d: OUはポリシー管理のためにアカウントをグループ化するものであり、アカウントのようにAWSリソースを含むものではありません。

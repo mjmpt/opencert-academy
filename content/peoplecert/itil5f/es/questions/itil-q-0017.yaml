@@ -1,0 +1,20 @@
+id: itil-q-0017
+exam: itil5f
+lang: es
+scenario: El anexo de un contrato exige un compromiso medible para cada nivel de servicio. El analista debe escribir el nombre del documento que registra los niveles de servicio acordados entre el proveedor y el consumidor.
+question: 'Escriba la abreviatura del acuerdo que registra los niveles de servicio: ____'
+options:
+- id: a
+  text: UC
+- id: b
+  text: OLA
+- id: c
+  text: KPI
+- id: d
+  text: SLA
+explanation:
+  correct: Un SLA registra los niveles de servicio acordados entre un proveedor de servicios y un consumidor.
+  wrong:
+    a: Un contrato de soporte se establece con un proveedor. Sirve de apoyo, pero no es el acuerdo con el consumidor.
+    b: Un acuerdo de nivel operativo es interno y se establece entre equipos del proveedor. La pregunta pide el acuerdo con el consumidor.
+    c: Un KPI mide el rendimiento. El documento de acuerdo es el SLA.

@@ -1,0 +1,44 @@
+id: jsec-q-0088
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ssl-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company needs its SRX to inspect HTTPS sessions initiated by staff workstations to public web servers.
+  The team has a signing CA intended for managed clients.
+question: Which proxy profile design matches this traffic direction?
+options:
+- id: a
+  text: Use a reverse proxy profile with the public web server certificate and attach it inbound.
+- id: b
+  text: Use a forward proxy profile with the root CA and attach it to the outbound security policy.
+- id: c
+  text: Use a profile with both root CA and server certificate to cover either direction.
+- id: d
+  text: Load the server certificate only and enable SSL proxy globally without a policy match.
+answer:
+- b
+explanation:
+  correct: Forward proxy is client protection for sessions initiated by internal clients. Its profile uses the root
+    CA and is applied to a matching policy.
+  wrong:
+    a: A reverse proxy protects an internal server from external clients and uses that server's certificate.
+    c: Juniper documents that configuring root-ca and server-certificate together in one profile fails commit validation.
+    d: SSL proxy selection is tied to a security policy and its match criteria, not merely a loaded server certificate.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/application-identification/topics/topic-map/security-ssl-proxy.html
+  title: SSL Proxy
+  checked: '2026-12-13'
+  expect:
+  - client protection (forward proxy)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,16 @@
+id: itil-q-0060
+exam: itil5f
+lang: pl
+scenario: "Usługa przyspiesza obsługę zgłoszeń po intensywnym szkoleniu, ale w ciągu kwartału wraca do poprzedniego poziomu, ponieważ nie prowadzono pomiarów i nikt nie kontynuował tych działań."
+question: "Która zasada doskonalenia wyjaśnia ten regres?"
+options:
+  - { id: a, text: "Measures cause regression" }
+  - { id: b, text: "Improvement as permanent system component with owners, measures, and cadence, rather than annual bursts" }
+  - { id: c, text: "Projects always produce permanent improvement" }
+  - { id: d, text: "Burst training is the model, correctly applied" }
+explanation:
+  correct: "Ciągłe doskonalenie musi być osadzone w organizacji, mieć właścicieli i regularny rytm przeglądów. Intensywne działania bez pomiarów i właścicieli tracą skuteczność, gdy zmieniają się warunki."
+  wrong:
+    a: "Pomiary ujawniają regres. Nie powodują go."
+    c: "Projekty się kończą. Bez osadzonego doskonalenia uzyskane efekty zależą od uwagi poświęcanej projektowi, która z czasem przenosi się gdzie indziej."
+    d: "Intensywne działanie może zapoczątkować zmianę. Model wymaga sprawdzania efektów i ich utrzymania."

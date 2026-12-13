@@ -1,0 +1,22 @@
+id: dbde-q-0002
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um job cluster é encerrado após uma transformação noturna bem-sucedida. A equipe de BI pergunta se a tabela
+  depende desse recurso de computação.
+question: Qual explicação o engenheiro de dados deve dar?
+options:
+- id: a
+  text: A tabela permanece no armazenamento durável, enquanto o cluster é um recurso de execução separado.
+- id: b
+  text: A tabela é excluída porque seu log de transações fica na memória do cluster.
+- id: c
+  text: A tabela permanece somente até que o mesmo cluster seja reiniciado.
+- id: d
+  text: A tabela é copiada automaticamente para a memória do Unity Catalog no encerramento.
+explanation:
+  correct: A computação executa o trabalho; os dados da tabela Delta e o estado das transações são armazenados na
+    camada de armazenamento do lakehouse.
+  wrong:
+    b: O estado da tabela Delta é representado no armazenamento, não somente na memória do cluster.
+    c: O ciclo de vida da tabela não está vinculado à reinicialização do cluster que a gravou.
+    d: O Unity Catalog governa objetos e acessos; ele não é uma cópia em memória do conteúdo das tabelas.

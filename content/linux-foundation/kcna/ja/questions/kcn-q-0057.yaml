@@ -1,0 +1,21 @@
+id: kcn-q-0057
+exam: kcna
+lang: ja
+scenario: '`inventory-api` Service は名前解決でき、Ready なエンドポイントもあります。Service の `port` は 8080、`targetPort` は 9090 ですが、アプリケーションは
+  8080 で待ち受けています。'
+question: この不一致を解消する修正はどれですか。
+options:
+- id: a
+  text: Service を ClusterIP に変更する
+- id: b
+  text: Service セレクターを Namespace 名に一致させる
+- id: c
+  text: Service の targetPort を実際のバックエンド待受ポートに設定する
+- id: d
+  text: ポートのマッピングを変えずに Ready なレプリカを増やす
+explanation:
+  correct: Service はバックエンド Pod の targetPort にトラフィックを転送します。Pod がその待受ポートに解決される名前付きポートを使用している場合を除き、targetPort はアプリケーションが待ち受けるポートと一致させる必要があります。
+  wrong:
+    a: 公開タイプを変更しても、バックエンドのポート マッピングは修正されません。
+    b: エンドポイントはすでに選択され、Ready になっているため、セレクターの不一致ではありません。
+    d: レプリカを追加しても、誤った targetPort はそのままです。

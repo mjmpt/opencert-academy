@@ -1,0 +1,20 @@
+id: dbde-q-0014
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: データ所有者は、エンジニアが新しいフィールドを調査し、型付き列に昇格させる前に、取り込みを継続したいと考えています。
+question: 最も適切なモードはどれですか？
+options:
+- id: a
+  text: 再起動の監視を行わずにaddNewColumnsを使用する
+- id: b
+  text: failOnNewColumns
+- id: c
+  text: レスキュー列を指定せずにnoneを使用する
+- id: d
+  text: rescue
+explanation:
+  correct: rescueモードでは、想定外のフィールドがレスキューデータ列に保持され、宣言済みのスキーマは進化しません。
+  wrong:
+    a: このモードではスキーマが更新されてストリームが停止するため、管理された再起動が必要です。
+    b: このモードでは処理が停止し、スキーマを更新するか、該当する入力を削除する必要があります。
+    c: レスキュー列を指定しない場合、新しいフィールドは無視されることがあります。

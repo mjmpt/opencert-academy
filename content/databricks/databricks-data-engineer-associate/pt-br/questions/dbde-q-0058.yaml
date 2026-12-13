@@ -1,0 +1,22 @@
+id: dbde-q-0058
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um painel diário não deve ser publicado até que suas tabelas de vendas e devoluções tenham sido atualizadas para
+  o mesmo ciclo.
+question: Qual regra de evento reflete mais diretamente essa dependência?
+options:
+- id: a
+  text: Um gatilho programado a cada cinco minutos
+- id: b
+  text: Um gatilho de chegada de arquivo no local do painel
+- id: c
+  text: Um gatilho de atualização de tabela que inicia quando qualquer tabela monitorada é atualizada
+- id: d
+  text: Um gatilho de atualização de tabela que inicia após a atualização de todas as tabelas monitoradas
+explanation:
+  correct: Exigir a atualização de todas as tabelas monitoradas representa a necessidade declarada de ambas as entradas antes
+    do início.
+  wrong:
+    a: Uma programação pode ser acionada antes que qualquer fonte esteja pronta e gerar sondagens desnecessárias.
+    b: A dependência é de tabelas de origem, não de um arquivo do painel.
+    c: Qualquer uma pode iniciar após a alteração de apenas uma fonte, antes que a segunda seja atualizada.

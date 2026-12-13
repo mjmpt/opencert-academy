@@ -1,0 +1,30 @@
+id: itil-q-0032
+exam: itil5f
+lang: es
+scenario: Un equipo de construcción configura una herramienta de flujos de trabajo,
+  pero nunca recibe el flujo de datos que daba por supuesto el diseño. Las pruebas
+  pasan en las pantallas de la herramienta y fallan con casos reales.
+question: ¿Qué límite entre actividades explica el fallo?
+options:
+- id: a
+  text: La construcción ya había terminado, así que los flujos de datos solo incumben
+    a la operación
+- id: b
+  text: La adquisición estaba incompleta. La construcción solo puede ensamblar lo
+    que la adquisición haya obtenido según la especificación del diseño
+- id: c
+  text: Las pruebas deberían haber inventado el flujo que faltaba
+- id: d
+  text: El diseño es responsable de las compras, así que la construcción no tiene
+    culpa
+explanation:
+  correct: La adquisición obtiene los componentes conforme al diseño. La construcción
+    ensambla lo que proporciona la adquisición. La falta de un flujo de datos es una
+    carencia de adquisición que sale a la luz durante la construcción.
+  wrong:
+    a: Los flujos de datos son componentes especificados en el diseño. Deben incluirse
+      en la planificación de la adquisición antes de la construcción.
+    c: Las pruebas verifican el cumplimiento de la especificación. No pueden hacer
+      aparecer componentes que faltan.
+    d: El diseño especifica. La adquisición obtiene. La construcción ensambla. El
+      problema está en el traspaso defectuoso, no en una sola etapa.

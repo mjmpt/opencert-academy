@@ -1,0 +1,20 @@
+id: lpiweb-q-0041
+exam: lpi-web
+lang: ja
+scenario: 外部スクリプトは正常に読み込まれますが、コンソールには`shipmentStatus`が未定義だと表示されます。ソースでは`const shipmentstatus = "Dispatched";`を宣言し、その後`shipmentStatus`をログに出力しています。
+question: このエラーの最も直接的な説明はどれですか？
+options:
+- id: a
+  text: 宣言は有効だが、後で使用する識別子の大文字と小文字が異なる。
+- id: b
+  text: ブラウザーは実行前にすべての識別子を小文字に変換する。
+- id: c
+  text: constバインディングは開発者コンソールでのみ使用できる。
+- id: d
+  text: 文字列の値はconst宣言に代入できない。
+explanation:
+  correct: JavaScriptの識別子では大文字と小文字が区別されます。`shipmentstatus`と`shipmentStatus`は異なる名前なので、ログに出力された識別子は宣言されていません。
+  wrong:
+    b: この言語では識別子は小文字に正規化されず、大文字と小文字が重要です。
+    c: スクリプト内のconst宣言は開発者ツールに限定されません。その可視性はJavaScriptのスコープ規則に従います。
+    d: 文字列はconstバインディングに有効な値であり、バインディングの再代入を防ぎます。

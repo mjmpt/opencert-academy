@@ -1,0 +1,21 @@
+id: dbde-q-0081
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um estágio apresenta spill diferente de zero, pico elevado de memória de execução e grande volume de dados intermediários
+  de shuffle. As linhas de entrada também incluem várias colunas largas não utilizadas.
+question: Qual é a otimização inicial mais alinhada às evidências?
+options:
+- id: a
+  text: Aumentar o tempo limite do job e deixar a consulta inalterada
+- id: b
+  text: Presumir que adicionar mais workers eliminará todo o spill
+- id: c
+  text: Projetar somente as colunas necessárias e medir novamente o spill e as métricas do estágio
+- id: d
+  text: Alterar o tipo de join sem verificar a semântica da consulta
+explanation:
+  correct: Reduzir dados desnecessários diminui o uso de memória intermediária e o trabalho de shuffle, preservando a semântica.
+  wrong:
+    a: Um tempo limite altera apenas um limite, não a pressão sobre os recursos.
+    b: Mais workers podem não resolver os dados intermediários por tarefa nem o skew.
+    d: Alterações no join exigem evidências semânticas e podem mudar os resultados.

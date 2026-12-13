@@ -1,0 +1,23 @@
+id: ghactions-q-0070
+exam: github-actions
+lang: es
+scenario: Un grupo de ingeniería quiere que cualquier flujo de trabajo de su organización pueda reutilizar una acción
+  cuyo código fuente debe permanecer interno.
+question: ¿Qué modelo de distribución se ajusta mejor al público destinatario y a la visibilidad indicados?
+options:
+- id: a
+  text: Un flujo de trabajo inicial copiado en cada repositorio
+- id: b
+  text: Un repositorio público sin revisión de acceso
+- id: c
+  text: Una publicación en Marketplace que oculta el código fuente del repositorio
+- id: d
+  text: Una acción en un repositorio privado con acceso configurado para quienes la consumen
+explanation:
+  correct: Un repositorio privado puede permitir la reutilización interna controlada cuando las políticas de acceso
+    y de la organización lo permiten para los repositorios que consumen la acción.
+  wrong:
+    a: Un flujo de trabajo copiado no es un modelo de distribución de acciones compartidas y genera copias independientes
+      que deben mantenerse.
+    b: Un repositorio público expone ampliamente el código fuente y no conserva la visibilidad interna solicitada.
+    c: Marketplace no oculta el código fuente ni convierte el contenido público de una acción en contenido privado.

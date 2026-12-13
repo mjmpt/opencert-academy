@@ -1,0 +1,20 @@
+id: pmp-q-0037
+exam: pmp
+lang: pl
+scenario: Wskaźniki zaangażowania pokazują, że odbyło się wiele spotkań, ale żadne decyzje nie uległy zmianie. Interesariusze mówią, że są informowani, lecz nikt ich nie słucha.
+question: Jaką korektę należy wprowadzić?
+options:
+- id: a
+  text: Dostosować sposób zaangażowania tak, aby opinie interesariuszy widocznie wpływały na decyzje, oraz informować ich, co i dlaczego przyjęto lub odrzucono
+- id: b
+  text: Zastąpić dialog ankietami
+- id: c
+  text: Ograniczyć kontakt z interesariuszami, aby chronić koncentrację na realizacji
+- id: d
+  text: Organizować więcej spotkań w tej samej formule
+explanation:
+  correct: Zaangażowanie powinno wpływać na rezultaty. Informacja zwrotna o tym, jak wykorzystano opinie, potwierdza, że interesariusze zostali wysłuchani, i odbudowuje zaufanie. Samo informowanie tego nie zapewnia.
+  wrong:
+    b: Same ankiety również mogą jedynie dostarczać informacji, bez wpływu na decyzje.
+    c: Mniejszy kontakt chroni czas realizacji kosztem uzgodnienia stanowisk.
+    d: Więcej spotkań w tej samej formule pogłębi ten sam problem.

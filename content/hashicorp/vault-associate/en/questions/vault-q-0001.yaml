@@ -1,0 +1,44 @@
+id: vault-q-0001
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service team is onboarding a client to a Vault auth mount. The client presents credentials that the
+  method accepts, then needs to call Vault APIs.
+question: What does the successful login provide for those later requests?
+options:
+- id: a
+  text: The method changes the storage backend for that client.
+- id: b
+  text: The method permanently adds the client to every policy on the server.
+- id: c
+  text: The method decrypts every secret path before checking access.
+- id: d
+  text: The method issues a Vault token that is evaluated on later requests.
+answer:
+- d
+explanation:
+  correct: A successful auth method login returns a token for subsequent Vault requests.
+  wrong:
+    a: Auth methods do not select or change the storage backend.
+    b: Policies are not automatically granted to every client.
+    c: Secret access remains subject to authorization checks.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth
+  title: Auth Methods (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Auth methods can be enabled/disabled using the CLI or the API.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

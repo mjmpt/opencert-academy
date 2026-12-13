@@ -1,0 +1,45 @@
+id: prom-q-0019
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-architecture
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout metrics endpoint is reachable and the server reports a successful scrape. The dashboard still
+  has no checkout latency series.
+question: Which component should the operator inspect first to determine whether samples are being collected?
+options:
+- id: a
+  text: The Prometheus target status and expression browser.
+- id: b
+  text: Alertmanager receiver delivery history.
+- id: c
+  text: The dashboard rendering service logs.
+- id: d
+  text: The application database query plan.
+answer:
+- a
+explanation:
+  correct: The target status confirms scrape outcome, and querying Prometheus separates collection from display
+    issues.
+  wrong:
+    b: Alertmanager handles notifications, not sample ingestion.
+    c: Dashboard logs may explain rendering but do not prove data was stored.
+    d: A database plan does not establish whether Prometheus received a metric.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - Prometheus scrapes metrics from instrumented jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

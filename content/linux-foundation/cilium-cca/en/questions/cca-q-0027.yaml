@@ -1,0 +1,46 @@
+id: cca-q-0027
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During validation, an operator sends requests between two pods scheduled on the same Kubernetes node and
+  sees no WireGuard tunnel traffic for that exchange.
+question: What is the correct next interpretation?
+options:
+- id: a
+  text: The operator must replace WireGuard with an HTTPRoute to encrypt packets
+- id: b
+  text: The CiliumNode public key must be copied into every application container
+- id: c
+  text: The behavior is expected because same-node packets are not encrypted by the node tunnel
+- id: d
+  text: The result proves that every inter-node peer is also missing
+answer:
+- c
+explanation:
+  correct: Cilium documents that packets destined to the same node are not encrypted by WireGuard because the raw
+    traffic is observable on that node.
+  wrong:
+    a: HTTPRoute models routing and does not provide node-level packet encryption.
+    b: Cilium distributes node public keys through CiliumNode resources; application containers do not receive those
+      keys for this datapath behavior.
+    d: A same-node test says nothing about whether tunnels between different nodes are established.
+sources:
+- url: https://docs.cilium.io/en/stable/security/network/encryption-wireguard/
+  title: WireGuard Transparent Encryption (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Packets are not encrypted when they are destined to the same node
+  - CiliumNode custom resource object
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

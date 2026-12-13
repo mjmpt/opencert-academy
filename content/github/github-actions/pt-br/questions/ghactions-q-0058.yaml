@@ -1,0 +1,25 @@
+id: ghactions-q-0058
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe de repositório quer uma única chamada de ação reutilizável para executar três etapas de shell
+  existentes. Os comandos já funcionam em cada executor selecionado e não precisam de pacotes extras do sistema
+  operacional.
+question: Qual tipo de ação personalizada é mais adequado para agrupar essas etapas?
+options:
+- id: a
+  text: Uma ação de contêiner Docker com uma imagem Linux separada
+- id: b
+  text: Uma ação composta contendo as três etapas do fluxo de trabalho
+- id: c
+  text: Um fluxo de trabalho reutilizável invocado no nível do trabalho
+- id: d
+  text: Uma ação JavaScript com um ponto de entrada Node
+explanation:
+  correct: Uma ação composta agrupa várias etapas do fluxo de trabalho para que um fluxo de trabalho possa invocá-las
+    como uma única etapa de ação.
+  wrong:
+    a: O Docker empacota um ambiente de contêiner e é limitado a executores Linux, algo que o cenário não exige.
+    c: Um fluxo de trabalho reutilizável invoca um fluxo de trabalho completo, em vez de expor essa sequência como
+      uma etapa de ação composta.
+    d: JavaScript é adequado para código empacotado que é executado diretamente no executor, não apenas para agrupar
+      etapas existentes do fluxo de trabalho.

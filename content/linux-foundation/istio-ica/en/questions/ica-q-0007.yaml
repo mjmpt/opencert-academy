@@ -1,0 +1,47 @@
+id: ica-q-0007
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster team has installed ambient mode with Helm. It sees `istio-base`, `istiod`, CNI, and ztunnel
+  releases, but the test namespace has not been selected for ambient mode.
+question: What should the operator do to place the test workloads in the ambient data plane?
+options:
+- id: a
+  text: Change the `istio-base` release name to the namespace name
+- id: b
+  text: Add the Gateway API CRDs, which enroll all namespaces automatically
+- id: c
+  text: Install a separate ztunnel release in every application namespace
+- id: d
+  text: Add the documented ambient dataplane label to the namespace
+answer:
+- d
+explanation:
+  correct: Ambient enrollment is an explicit workload selection step. Applying the documented label to the target
+    namespace identifies its workloads for ambient mode.
+  wrong:
+    a: The base chart installs shared CRDs and cluster roles. Renaming its Helm release does not select workloads
+      for ambient mode.
+    b: Gateway API CRDs are needed only when that API is used. Their installation does not enroll namespaces into
+      the ambient data plane.
+    c: Ztunnel is deployed as a node proxy component. It is not installed as one release per application namespace.
+sources:
+- url: https://istio.io/latest/docs/ambient/usage/add-workloads/
+  title: Add workloads to the mesh
+  checked: '2026-12-13'
+  expect:
+  - istio.io/dataplane-mode
+  - ambient
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

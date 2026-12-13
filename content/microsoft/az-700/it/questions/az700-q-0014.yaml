@@ -1,0 +1,25 @@
+id: az700-q-0014
+exam: az-700
+lang: it
+scenario: Il responsabile di un servizio segnala una perdita intermittente di pacchetti tra una VM di Azure e un
+  endpoint di un partner. Un test eseguito una sola volta ha esito positivo e il team operativo ha bisogno di misurazioni
+  continue.
+question: Quale funzionalità supporta meglio il monitoraggio continuo della connessione?
+options:
+- id: a
+  text: Il monitoraggio di Secure Score, perché registra la perdita di pacchetti di rete.
+- id: b
+  text: IP flow verify eseguito una volta con la tupla di origine e destinazione corrente.
+- id: c
+  text: Un’esportazione della tabella di route da esaminare dopo ogni problema segnalato.
+- id: d
+  text: Connection Monitor configurato tra la VM e l’endpoint del partner.
+explanation:
+  correct: Connection Monitor monitora continuamente gli endpoint e misura parametri come perdita di pacchetti e
+    latenza, caratteristiche adatte a un problema intermittente.
+  wrong:
+    a: Secure Score descrive il livello di sicurezza, non le prestazioni delle connessioni in esecuzione.
+    b: IP flow verify valuta una specifica decisione NSG in un determinato momento e non offre un monitoraggio continuo
+      delle prestazioni.
+    c: Un’esportazione delle route può aiutare a esaminare il routing, ma non misura continuamente la raggiungibilità
+      o la perdita di pacchetti.

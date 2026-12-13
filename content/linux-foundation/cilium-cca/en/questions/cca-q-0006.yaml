@@ -1,0 +1,45 @@
+id: cca-q-0006
+exam: cilium-cca
+objective_ids:
+- cilium-cca-architecture-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retail team deploys workloads across nodes whose PodCIDRs are not advertised by the data center routers.
+  The underlay provides reliable node-to-node IP connectivity, and its firewall team can permit one configured encapsulation
+  protocol.
+question: Which routing model best fits these stated network constraints?
+options:
+- id: a
+  text: Native routing, because it removes the need for underlay connectivity between nodes.
+- id: b
+  text: Kubernetes host-scope IPAM, because it tunnels Pod packets by definition.
+- id: c
+  text: CRD-backed IPAM, because it automatically advertises PodCIDRs to external routers.
+- id: d
+  text: Overlay routing, because node reachability can carry encapsulated Pod traffic without underlay PodCIDR routes.
+answer:
+- d
+explanation:
+  correct: Encapsulation carries inter-node Pod traffic over node connectivity, so the underlay does not need to
+    route each PodCIDR.
+  wrong:
+    a: Native routing relies on the routing system being able to reach Pod addresses, which is not established here.
+    b: Host-scope IPAM describes address allocation ownership. It does not itself define a tunnel datapath.
+    c: CRD-backed IPAM is an allocation integration model. It does not automatically provide external route advertisement.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/routing/
+  title: Routing (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - all cluster nodes form a mesh of tunnels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

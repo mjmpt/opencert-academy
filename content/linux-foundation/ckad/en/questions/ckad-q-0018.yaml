@@ -1,0 +1,45 @@
+id: ckad-q-0018
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Deployment update is stalled because new Pods cannot schedule during a surge. The team considers raising
+  maxUnavailable.
+question: Which statement best describes the tradeoff?
+options:
+- id: a
+  text: More unavailable replicas may permit progress but reduce serving capacity during the update.
+- id: b
+  text: Raising maxUnavailable increases the number of surge Pods allowed above desired replicas.
+- id: c
+  text: Changing maxUnavailable changes the application image without a new revision.
+- id: d
+  text: The value controls how many old ReplicaSets the Deployment deletes from history.
+answer:
+- a
+explanation:
+  correct: maxUnavailable bounds unavailable replicas. Raising it can free room for progress while accepting reduced
+    availability.
+  wrong:
+    b: maxUnavailable and maxSurge control different dimensions of the rolling update.
+    c: A strategy setting does not replace the image field in the Pod template.
+    d: Revision history cleanup is separate from availability bounds.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

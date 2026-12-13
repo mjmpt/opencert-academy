@@ -1,0 +1,20 @@
+id: psmi-q-0005
+exam: psm-i
+lang: zh-hans
+scenario: 一位产品经理希望为每个 Sprint 待办事项列表项绘制显示“完成百分比”的图表。
+question: 团队没有计算百分比的共同规则  应提出的最佳顾虑是什么？
+options:
+- id: a
+  text: Scrum 禁止使用所有进度图表。
+- id: b
+  text: 只有获得 Scrum.org 批准后，图表才有用。
+- id: c
+  text: 未定义的度量可能导致不同的解读，并削弱透明度。
+- id: d
+  text: 产品负责人必须计算每个事项的百分比。
+explanation:
+  correct: 如果没有共同的含义，完成百分比可能暗示某种状态，而利益相关者对此会有不同解读。
+  wrong:
+    a: 可以使用图表，但图表不能取代经验主义。
+    b: Scrum 不要求获得此类批准。
+    d: 开发人员负责制定自己的 Sprint 待办事项列表计划；这不是产品负责人的计算职责。

@@ -1,0 +1,20 @@
+id: az700-q-0017
+exam: az-700
+lang: it
+scenario: Un ingegnere di rete sta creando una VPN S2S di Azure verso una filiale. L’endpoint pubblico della filiale è 203.0.113.40 e la LAN raggiungibile è 10.44.0.0/16. La VNet di Azure usa 10.70.0.0/16.
+question: Quale risorsa di Azure deve descrivere l’endpoint e i prefissi LAN della filiale?
+options:
+- id: a
+  text: Una tabella di route associata alla subnet della filiale
+- id: b
+  text: Un profilo client VPN di Azure per ogni router della filiale
+- id: c
+  text: Un gateway di rete locale che contiene l’endpoint pubblico e i prefissi remoti
+- id: d
+  text: Un gruppo di sicurezza di rete con la rete remota come tag di servizio
+explanation:
+  correct: Il gateway di rete locale rappresenta il dispositivo VPN remoto nella configurazione di Azure e registra il suo indirizzo pubblico e i prefissi raggiungibili.
+  wrong:
+    a: Una tabella di route controlla il routing delle subnet di Azure e non rappresenta il peer VPN remoto.
+    b: I profili client P2S sono destinati ai singoli client e non definiscono una sede remota S2S.
+    d: Un NSG filtra il traffico e non può definire l’endpoint VPN remoto o i prefissi di route.

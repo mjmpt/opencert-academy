@@ -1,0 +1,20 @@
+id: lfcs-q-0040
+exam: lfcs
+lang: zh-hans
+scenario: 一台监控主机有可用的默认路由，但目前发往 `198.51.100.0/24` 的回复会使用不合适的上游路径。网络团队确认，通过 `ens192` 上的 `192.0.2.1` 可以到达该远程子网。
+question: 哪条即时生效的路由可以添加经已确认网关的窄范围路径，同时不替换默认路由？
+options:
+- id: a
+  text: '`ip route add 198.51.100.0/24 via 192.0.2.1 dev ens192`'
+- id: b
+  text: '`ip route add 198.51.100.0/24 dev ens192`'
+- id: c
+  text: '`ip route add 192.0.2.1/24 via 198.51.100.0 dev ens192`'
+- id: d
+  text: '`ip route add default via 192.0.2.1 dev ens192`'
+explanation:
+  correct: 此命令仅为远程前缀安装路由，并指定可达的下一跳和输出接口。
+  wrong:
+    b: 仅指定设备的路由意味着目标网段直接连接，但给定的设计要求使用 192.0.2.1 处的路由器。
+    c: 这会颠倒目标和网关的角色，并将路由器地址视为目标前缀。
+    d: 默认路由会更改所有未匹配目标的路径，其范围超出了单个子网的要求。

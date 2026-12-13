@@ -1,0 +1,44 @@
+id: vault-q-0005
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A legacy appliance has no cloud identity integration. An operator can provision and rotate a SecretID
+  through a controlled bootstrap channel.
+question: Which machine-auth approach fits, and what must be protected?
+options:
+- id: a
+  text: OIDC, with the SecretID stored in a browser cookie.
+- id: b
+  text: AppRole, with SecretID delivery and exposure carefully controlled.
+- id: c
+  text: LDAP, by creating a human user for each appliance restart.
+- id: d
+  text: Token auth, by placing an unbounded root token in source control.
+answer:
+- b
+explanation:
+  correct: AppRole supports machine login using RoleID and SecretID; delivery and exposure need controls.
+  wrong:
+    a: OIDC does not use a SecretID as its credential.
+    c: Creating human accounts for transient machine lifecycle events misrepresents identity.
+    d: Source control is not an appropriate store for a root token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/approle
+  title: AppRole authentication (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - The default endpoint is auth/approle/login . If this auth method was enabled at a different path
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

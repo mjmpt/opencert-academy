@@ -1,0 +1,30 @@
+id: az700-q-0052
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: es
+scenario: Un desarrollador informa que se deniega el tráfico TCP 8443 desde una máquina virtual web a una máquina
+  virtual de API.
+question: ¿Qué característica de Network Watcher identifica la regla de NSG coincidente para ese flujo específico?
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+explanation:
+  correct: IP flow verify evalúa un flujo especificado e informa si se permite o se deniega, además de indicar qué
+    regla de seguridad coincidió.
+  wrong:
+    a: Packet capture registra paquetes y no identifica directamente la regla de NSG coincidente como resultado
+      principal.
+    b: Connection Monitor evalúa la conectividad a lo largo del tiempo, pero el resultado solicitado es la regla
+      de seguridad coincidente para un flujo proporcionado.
+    d: Topology visualiza los recursos de red y sus relaciones, en lugar de evaluar esta tupla de flujo.

@@ -1,0 +1,44 @@
+id: ghadmin-q-0110
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: After a workflow template rollout, Actions minutes rise by 40 percent. A manager claims the rollout improved
+  developer productivity.
+question: What is the soundest administrative response?
+options:
+- id: a
+  text: Accept the claim because higher usage proves higher productivity.
+- id: b
+  text: Disable the template in repositories whose minutes increased most.
+- id: c
+  text: Replace the usage view with the invoice and treat the lower net amount as productivity.
+- id: d
+  text: Report the usage change as an observation, then validate outcomes and workload context with owners.
+answer:
+- d
+explanation:
+  correct: The usage signal describes minutes consumed; it does not establish cause or productivity. Review workflow
+    purpose and separate performance or outcome evidence.
+  wrong:
+    a: A usage change alone cannot establish productivity or causation.
+    b: A high usage signal may reflect legitimate tests or workload growth and needs investigation first.
+    c: Billing net amounts describe charges after discounts, not developer outcomes.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/collaborating-with-groups-in-organizations/viewing-github-actions-metrics-for-your-organization
+  title: Viewing GitHub Actions metrics for your organization
+  checked: '2026-12-13'
+  expect:
+  - metrics exclude skipped runs and those that use zero minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

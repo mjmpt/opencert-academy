@@ -1,0 +1,49 @@
+id: kcn-q-0062
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An alert for a streaming API fires whenever CPU briefly rises, even when
+  playback latency and errors remain normal. What is the best adjustment?
+question: How should the team reduce paging on harmless CPU spikes?
+options:
+- id: a
+  text: Use a user-facing symptom such as sustained latency or failure against a defined
+    service target for paging, and retain CPU as supporting evidence.
+- id: b
+  text: Page more often so operators can observe every CPU fluctuation.
+- id: c
+  text: Remove all service metrics and alert only when a Pod is deleted.
+- id: d
+  text: Set the CPU alert threshold to zero so it cannot miss saturation.
+answer:
+- a
+explanation:
+  correct: A symptom-based alert ties paging to user impact. Resource metrics can
+    help explain that impact without generating noise on harmless variation.
+  wrong:
+    b: Paging on every short CPU rise increases noise even when customers see no service
+      impact.
+    c: Pod deletion does not capture latency or failed requests while Pods remain
+      present.
+    d: A zero CPU threshold would create continuous alerts rather than a meaningful
+      saturation condition.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

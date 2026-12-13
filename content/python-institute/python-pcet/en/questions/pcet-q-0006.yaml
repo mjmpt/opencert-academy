@@ -1,0 +1,57 @@
+id: pcet-q-0006
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A review finds a defect in a reminder function before the next release. No incorrect reminder has yet
+  been observed in production. The team wants to describe the result of the review accurately.
+
+  '
+question: 'Which statement best describes the situation?
+
+  '
+options:
+- id: a
+  text: A defect was detected before an observed failure was reported.
+- id: b
+  text: A human error is the same thing as an observed failure.
+- id: c
+  text: The review confirms that the software is free of other defects.
+- id: d
+  text: A failure occurred because every defect is already user-visible.
+answer:
+- a
+explanation:
+  correct: 'A defect can exist in a work product without a user-visible failure having occurred. Review can find
+    a flaw before it affects an execution.
+
+    '
+  wrong:
+    b: 'A human error is a person''s mistake; a failure is observed incorrect system behavior.
+
+      '
+    c: 'Finding one defect does not prove that no additional defects remain.
+
+      '
+    d: 'A defect may remain dormant or may not yet have been exercised in a way that causes visible incorrect behavior.
+
+      '
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET-30-01 Exam Syllabus
+  checked: '2026-12-13'
+  expect:
+  - Examine how testing breaks the chain by detecting defects early, preventing failures
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

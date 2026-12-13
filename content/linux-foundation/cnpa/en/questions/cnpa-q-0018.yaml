@@ -1,0 +1,44 @@
+id: cnpa-q-0018
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online retailer offers a template for a standard web service. A data processing team has a different
+  storage and approval need, but can use the template's repository and deployment checks.
+question: How should the platform team balance the common path with this valid exception?
+options:
+- id: a
+  text: Remove the template so that no team receives a default workflow.
+- id: b
+  text: Require the data team to bypass all platform controls permanently.
+- id: c
+  text: Keep the supported common path and define a reviewed exception route.
+- id: d
+  text: Expand the template with every option any team could request.
+answer:
+- c
+explanation:
+  correct: A paved path should make common work easier while allowing justified differences through a clear, managed
+    process.
+  wrong:
+    a: Removing a useful common path discards its value for the teams whose needs it already fits.
+    b: A permanent bypass removes support and governance rather than handling a specific exception.
+    d: A universal form adds complexity to common tasks and does not establish how unusual needs are supported.
+sources:
+- url: https://tag-app-delivery.cncf.io/whitepapers/platforms/
+  title: CNCF Platforms White Paper
+  checked: '2026-12-13'
+  expect:
+  - capabilities to support the most common use cases across product teams
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

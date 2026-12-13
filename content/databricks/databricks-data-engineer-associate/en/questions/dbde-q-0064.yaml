@@ -1,0 +1,45 @@
+id: dbde-q-0064
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-cicd-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A claims job must use a separate catalog name in staging and production. The CI runner has an
+  old BUNDLE_VAR_claims_catalog value set, while databricks.yml defines values under both targets.
+question: Which value will the CLI resolve first?
+options:
+- id: a
+  text: The top-level default in variables
+- id: b
+  text: The value in the selected target mapping
+- id: c
+  text: The value from BUNDLE_VAR_claims_catalog
+- id: d
+  text: The value in the target override JSON file
+answer:
+- c
+explanation:
+  correct: The existing BUNDLE_VAR_claims_catalog environment value has higher precedence than target
+    mappings and the top-level default, so it resolves first.
+  wrong:
+    a: The top-level default is used only when no higher-precedence value supplies this variable.
+    b: The selected target mapping is lower precedence than the BUNDLE_VAR_ environment value present
+      in the runner.
+    d: A variable override file does not outrank the BUNDLE_VAR_ environment value.
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/variables
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - --var
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

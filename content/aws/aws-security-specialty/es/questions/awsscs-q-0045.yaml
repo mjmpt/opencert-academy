@@ -1,0 +1,30 @@
+id: awsscs-q-0045
+exam: aws-security-specialty
+lang: es
+scenario: Una aplicación financiera en una instancia EC2 asume correctamente su rol, pero el SDK deja de realizar
+  solicitudes a S3 después de varias horas. El equipo había copiado las credenciales de los metadatos de la instancia
+  a un archivo local durante el inicio.
+question: ¿Qué cambio resuelve mejor el fallo de autenticación y conserva el acceso basado en roles?
+options:
+- id: a
+  text: Configure la aplicación para que utilice un proveedor de credenciales del SDK que obtenga y actualice las
+    credenciales temporales del rol de la instancia.
+- id: b
+  text: Reemplace el rol de la instancia por una clave de acceso raíz que no caduque.
+- id: c
+  text: Aumente la duración máxima de la sesión en la política del bucket de S3 para que las credenciales copiadas
+    sigan siendo válidas.
+- id: d
+  text: Agregue las credenciales caducadas a la política de confianza del rol como una entidad principal adicional
+    de confianza.
+explanation:
+  correct: Las credenciales del rol proporcionadas a EC2 son temporales y se actualizan automáticamente. Un proveedor
+    de credenciales compatible del SDK obtiene las credenciales actuales en lugar de depender de una copia obsoleta
+    guardada durante el inicio.
+  wrong:
+    b: Una clave de acceso raíz tiene privilegios elevados y una duración prolongada, y reemplazaría una identidad
+      de carga de trabajo más segura por un riesgo importante de exposición de secretos.
+    c: Una política de bucket no prolonga la caducidad de las credenciales de STS; la validez de la sesión no es
+      una configuración del bucket.
+    d: Una política de confianza controla quién puede asumir un rol. No puede hacer válidas las credenciales caducadas
+      ni corregir el comportamiento de actualización de la aplicación.

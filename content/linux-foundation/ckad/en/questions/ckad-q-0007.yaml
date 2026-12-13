@@ -1,0 +1,43 @@
+id: ckad-q-0007
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A legacy app writes records to a file that a helper must continuously forward. The helper should follow
+  each app replica.
+question: Which design is most appropriate?
+options:
+- id: a
+  text: A separate CronJob that polls the file once daily
+- id: b
+  text: An init container that tails the file forever
+- id: c
+  text: A sidecar container with an explicitly shared volume
+- id: d
+  text: A DaemonSet mounted into every node without Pod changes
+answer:
+- c
+explanation:
+  correct: A sidecar runs alongside the application in the same Pod and can read a declared shared volume.
+  wrong:
+    b: A traditional init container must finish before the app starts
+    d: A node DaemonSet does not automatically see Pod files.
+    a: A daily CronJob is not continuous
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: dbde-q-0060
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two separate Lakeflow jobs prepare a regulatory extract, and the second must start only after the first
+  job completes successfully.
+question: Which orchestration signal most directly models this dependency?
+options:
+- id: a
+  text: A fixed schedule for the second job based on average duration
+- id: b
+  text: A file arrival trigger on a broad shared location
+- id: c
+  text: A continuous trigger on the second job
+- id: d
+  text: An upstream job completion trigger matching successful completion
+answer:
+- d
+explanation:
+  correct: A job completion trigger can use the upstream job's matching completion result as the start signal.
+  wrong:
+    a: Average duration does not establish that the upstream run completed successfully.
+    b: A shared path arrival is an indirect and potentially unrelated signal.
+    c: Continuous mode repeats the second job rather than representing its upstream dependency.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - completion of upstream jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0052
+objective_ids:
+- cnpa-3.2
+difficulty_target: medium
+scenario: An operator finds a likely cause while the application owner proposes shifting traffic.
+question: What should the commander request before authorizing the shift?
+options:
+- id: a
+  text: A proposal stating expected benefit, risk, and the signal that would trigger reversal
+- id: b
+  text: A complete root-cause report before mitigation
+- id: c
+  text: Approval from every engineer in the channel
+- id: d
+  text: Execute immediately because the cause is likely
+answer:
+- a
+explanation:
+  correct: A stated benefit, risk, and reversal condition support a controlled decision.
+  wrong:
+    b: Containment can precede complete root-cause analysis.
+    c: Incident authority need not require unanimity.
+    d: Likelihood does not remove the need for coordination.
+sources:
+- url: https://sre.google/sre-book/managing-incidents/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - incident commander

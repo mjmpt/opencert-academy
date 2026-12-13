@@ -1,0 +1,44 @@
+id: gcd-q-0041
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout service has low overnight traffic, and a small set of requests has high startup latency after
+  idle periods. Its downstream database has verified connection headroom.
+question: Which capacity adjustment should the team evaluate first?
+options:
+- id: a
+  text: Set a service-level minimum instance count and measure latency and idle capacity.
+- id: b
+  text: Lower the maximum instance limit to force faster startup.
+- id: c
+  text: Route all requests to an inactive tagged revision.
+- id: d
+  text: Replace request monitoring with a CPU alert.
+answer:
+- a
+explanation:
+  correct: A service-level minimum instance count can keep instances warm through idle periods. Measuring latency
+    and idle capacity shows whether the startup benefit justifies the extra capacity.
+  wrong:
+    b: A lower maximum limits scale-out and does not prevent cold starts; it may add capacity pressure.
+    c: An inactive tagged revision does not receive ordinary service traffic and will not warm the active revision.
+    d: CPU alerts do not prevent cold starts or directly track the reported startup latency.
+sources:
+- url: https://docs.cloud.google.com/run/docs/configuring/min-instances
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - Set minimum instances for services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

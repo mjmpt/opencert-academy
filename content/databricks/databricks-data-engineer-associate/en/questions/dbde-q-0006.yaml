@@ -1,0 +1,45 @@
+id: dbde-q-0006
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-plat-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A dashboard is slow during the morning peak. Query history shows substantial queue time, little execution
+  time, and high warehouse utilization.
+question: Which response best addresses the evidence?
+options:
+- id: a
+  text: Rewrite every Delta table because queue time proves poor file layout.
+- id: b
+  text: Increase the job cluster size used by a separate nightly ETL task.
+- id: c
+  text: Disable access controls so queries bypass authorization checks.
+- id: d
+  text: Evaluate warehouse concurrency and capacity against the peak workload, then compare queue time after a controlled
+    change.
+answer:
+- d
+explanation:
+  correct: Queue time and execution time are different signals; high utilization supports evaluating warehouse capacity
+    and concurrency.
+  wrong:
+    a: Queueing alone does not establish that table layout caused the delay.
+    b: A separate nightly job cluster does not address SQL warehouse queueing.
+    c: Disabling governance is unsafe and would not solve resource queueing.
+sources:
+- url: https://docs.databricks.com/en/compute/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - SQL warehouses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

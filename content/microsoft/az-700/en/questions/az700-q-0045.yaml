@@ -1,0 +1,45 @@
+id: az700-q-0045
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software provider runs its service behind an Azure load balancer and wants customers in separate VNets
+  to connect privately without VNet peering.
+question: What should the provider publish?
+options:
+- id: a
+  text: A service endpoint policy on each customer subnet
+- id: b
+  text: A public IP prefix shared with customer administrators
+- id: c
+  text: A Private Link service associated with the provider Standard Load Balancer
+- id: d
+  text: A VPN gateway connection from the provider VNet to every customer VNet
+answer:
+- c
+explanation:
+  correct: Private Link service exposes a provider service behind Standard Load Balancer to consumer private endpoints.
+  wrong:
+    a: Service endpoint policies control supported service access and do not publish the provider application privately.
+    b: A public IP prefix allocates public addresses and does not create private consumer connectivity.
+    d: Per-customer VPNs create broad network connections and are not the Private Link service pattern.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview
+  title: What is Azure Private Link service? (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Azure Private Link service is the reference to your own service
+  - Your service that is running behind Azure Standard Load Balancer
+  - Consumers to your service can access it privately from their own VNets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: gcpnet-q-0019
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A VPC range must grow to support new instances. Several peered networks and an on-premises network exchange
+  routes with it.
+question: What must the engineer validate before approving the expansion?
+options:
+- id: a
+  text: Change the subnet to auto mode so Google selects free addresses.
+- id: b
+  text: Add a second peering connection and assume overlapping routes are isolated.
+- id: c
+  text: Confirm the larger range contains the current range and does not overlap any connected or reserved range.
+- id: d
+  text: Delete existing instances so the current range is released before expansion.
+answer:
+- c
+explanation:
+  correct: Expansion requires a valid containing range and an overlap review across connected route domains.
+  wrong:
+    a: Changing network mode does not safely select a conflict-free enterprise allocation.
+    b: A second peering does not isolate overlapping address space and can worsen route ambiguity.
+    d: Existing addresses do not need to be released to expand a subnet range.
+sources:
+- url: https://cloud.google.com/vpc/docs/create-modify-vpc-networks
+  title: Create and manage VPC networks
+  checked: '2026-12-13'
+  expect:
+  - gcloud compute networks subnets expand-ip-range
+  - new, broader CIDR block
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

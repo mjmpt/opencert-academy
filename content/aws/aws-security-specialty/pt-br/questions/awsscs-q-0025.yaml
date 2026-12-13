@@ -1,0 +1,25 @@
+id: awsscs-q-0025
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma função compartilhada do IAM tem sessões ativas para um pipeline de lançamento e um analista. O GuardDuty
+  confirma que uma sessão está sendo usada para chamadas de API não autorizadas, e o responsável pelo pipeline pode
+  pausar os lançamentos.
+question: Qual decisão de contenção melhor limita o risco das credenciais e leva em conta a função compartilhada?
+options:
+- id: a
+  text: Remova permanentemente a política de confiança da função sem verificar as cargas de trabalho dependentes.
+- id: b
+  text: Altere o nome da função e mantenha intactas todas as sessões emitidas.
+- id: c
+  text: Revogue as sessões ativas da função, coordene a pausa do pipeline e verifique se a sessão foi negada.
+- id: d
+  text: Aguarde todas as sessões expirarem naturalmente antes de investigar as chamadas de API.
+explanation:
+  correct: A revogação nega as sessões atuais emitidas antes do horário selecionado, portanto coordenar o impacto
+    conhecido no pipeline torna a resposta direcionada operacionalmente controlada.
+  wrong:
+    a: Remover a confiança permanentemente pode interromper acessos futuros legítimos e não substitui a verificação
+      do comportamento da sessão atual.
+    b: Alterar o nome não invalida credenciais temporárias já emitidas para a função.
+    d: Esperar mantém utilizável uma sessão confirmada como não autorizada enquanto a equipe adia a contenção e
+      a avaliação do escopo.

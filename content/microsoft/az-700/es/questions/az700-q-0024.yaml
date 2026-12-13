@@ -1,0 +1,25 @@
+id: az700-q-0024
+exam: az-700
+lang: es
+scenario: Después de un cambio que agrega una subred privada de aplicación a las rutas P2S aprobadas, un empleado
+  aún puede conectarse a la VPN, pero no puede acceder a esa subred. El paquete de cliente importado es anterior
+  al cambio, mientras que un paquete generado recientemente incluye la configuración actualizada.
+question: ¿Cuál es el mejor paso siguiente para el equipo de dispositivos cliente?
+options:
+- id: a
+  text: Aumentar el tamaño del grupo de direcciones P2S y dejar sin cambios el perfil importado
+- id: b
+  text: Reemplazar la puerta de enlace VPN por un NSG para que el cliente aprenda la nueva ruta
+- id: c
+  text: Cambiar la autenticación del usuario de certificado a RADIUS para actualizar las rutas
+- id: d
+  text: Distribuir e importar el perfil VPN actual y, después, comprobar la ruta en el dispositivo
+explanation:
+  correct: El perfil actual contiene la configuración de cliente actualizada. Importarlo y comprobar la ruta resultante
+    en el dispositivo permite determinar si el paquete obsoleto causó el fallo de conectividad.
+  wrong:
+    a: Aumentar el grupo de direcciones cambia las direcciones de cliente disponibles, no las rutas incluidas en
+      el paquete antiguo.
+    b: Un NSG filtra el tráfico, pero no reemplaza una puerta de enlace VPN ni distribuye la configuración de rutas
+      del cliente.
+    c: Cambiar el método de autenticación no actualiza un perfil de cliente obsoleto ni instala la ruta que falta.

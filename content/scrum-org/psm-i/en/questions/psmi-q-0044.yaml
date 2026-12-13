@@ -1,0 +1,45 @@
+id: psmi-q-0044
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two teams working on one product need a common standard before combining their work.
+question: What does the Definition of Done formally describe?
+options:
+- id: a
+  text: The state of the Increment when it meets required product quality measures.
+- id: b
+  text: The selected work and actionable plan for a Sprint.
+- id: c
+  text: The future state the product is intended to reach.
+- id: d
+  text: The order in which the Product Owner will refine items.
+answer:
+- a
+explanation:
+  correct: The Definition of Done describes the state of the Increment when it meets required quality measures.
+  wrong:
+    b: That is the Sprint Backlog.
+    c: That is the Product Goal.
+    d: Ordering is Product Backlog management and is not the Definition of Done.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

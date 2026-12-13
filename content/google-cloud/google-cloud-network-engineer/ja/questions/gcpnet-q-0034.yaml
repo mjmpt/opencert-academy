@@ -1,0 +1,20 @@
+id: gcpnet-q-0034
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるパブリッシャーは、公開されている不変の商品画像をCloud Storageに保存し、エッジキャッシュを利用したいと考えています。
+question: オリジン統合の出発点として適切なのはどれですか？
+options:
+- id: a
+  text: Cloud Routerをバケットのオリジンとして使用する。
+- id: b
+  text: すべてのオブジェクトをコピーするVMインスタンスグループでバックエンド サービスを作成する。
+- id: c
+  text: Cloud Storageバケットを参照するバックエンド バケットを設定する。
+- id: d
+  text: 画像データをキャッシュするためにCloud DNS転送を設定する。
+explanation:
+  correct: バックエンド バケットは、Cloud StorageのコンテンツをロードバランシングとCloud CDNの経路に統合します。
+  wrong:
+    a: Cloud Routerはルートを交換するものであり、オブジェクトのオリジンではありません。
+    b: 静的なバケットコンテンツにVMグループは不要であり、余分な配信インフラストラクチャが追加されます。
+    d: DNS転送は名前を解決するものであり、HTTPオブジェクトの応答をキャッシュしません。

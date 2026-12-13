@@ -1,0 +1,43 @@
+id: awsscs-q-0028
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident responder must determine which AWS WAF rule matched a request and inspect request details
+  for a web ACL. Detailed logging was enabled before the incident and is delivered to an approved destination.
+question: Which evidence source is designed to provide those details?
+options:
+- id: a
+  text: CloudFront cache invalidation history
+- id: b
+  text: An S3 server access log for an unrelated archive bucket
+- id: c
+  text: AWS WAF web ACL traffic logs
+- id: d
+  text: A Route 53 health check status history
+answer:
+- c
+explanation:
+  correct: AWS WAF logging can include request details and the rules that matched the request.
+  wrong:
+    a: An invalidation record concerns cache objects and does not report WAF rule evaluation.
+    b: A bucket access log reports access to that bucket, not web ACL decisions for the application.
+    d: A health check reports endpoint health status and cannot identify the matched WAF rule.
+sources:
+- url: https://docs.aws.amazon.com/waf/latest/developerguide/logging.html
+  title: Logging AWS WAF protection pack traffic
+  checked: '2026-12-13'
+  expect:
+  - details about the rules that the request matched
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

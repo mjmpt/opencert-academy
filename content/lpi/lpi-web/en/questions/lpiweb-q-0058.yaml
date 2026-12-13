@@ -1,0 +1,43 @@
+id: lpiweb-q-0058
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workshop app stores loan records in a SQLite table. It needs to add a new row using values collected
+  from a form.
+question: Which SQL operation should the prepared statement perform?
+options:
+- id: a
+  text: SELECT with a filter for the new asset tag.
+- id: b
+  text: DELETE with a filter for the new asset tag.
+- id: c
+  text: INSERT with placeholders for the new row values.
+- id: d
+  text: UPDATE with a filter for the new asset tag.
+answer:
+- c
+explanation:
+  correct: INSERT adds a row, and placeholders allow changing values to be bound separately from the SQL text.
+  wrong:
+    a: SELECT retrieves rows that already exist. It does not create a new loan record.
+    b: DELETE removes matching rows, which would discard data rather than add the loan.
+    d: UPDATE changes an existing row and needs a predicate identifying that row.
+sources:
+- url: https://nodejs.org/api/sqlite.html
+  title: SQLite (Node.js API)
+  checked: '2026-12-13'
+  expect:
+  - database.prepare(sql[, options])
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

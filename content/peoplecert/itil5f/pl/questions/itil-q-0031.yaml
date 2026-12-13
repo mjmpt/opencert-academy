@@ -1,0 +1,16 @@
+id: itil-q-0031
+exam: itil5f
+lang: pl
+scenario: "Zatwierdzono projekt usługi. Zespół pozyskuje teraz licencje, sprzęt i platformę dostawcy, a następnie składa i konfiguruje ofertę do testów."
+question: "Które dwa działania w cyklu życia są wykonywane?"
+options:
+  - { id: a, text: "Eksploatacja i wsparcie" }
+  - { id: b, text: "Pozyskiwanie i budowanie" }
+  - { id: c, text: "Odkrywanie i projektowanie" }
+  - { id: d, text: "Przekazanie i dostarczanie" }
+explanation:
+  correct: "Pozyskiwanie zapewnia komponenty i zdolności wymagane w projekcie. Budowanie składa je i konfiguruje w ofertę gotową do testów."
+  wrong:
+    a: "Usługa nie działa jeszcze, więc nie rozpoczęły się eksploatacja ani wsparcie."
+    c: "Popyt został już rozpoznany i uwzględniony w projekcie na wcześniejszych etapach."
+    d: "Przekazanie i dostarczanie następują po testach. Opisana sytuacja dotyczy zakupu i składania rozwiązania."

@@ -1,0 +1,51 @@
+id: lfcs-q-0042
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-networking-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A server has a main-table route to `10.80.4.0/24` through `eth0`, but traffic sourced from `192.0.2.50`
+  leaves through an unexpected interface. The server has multiple uplinks.
+question: Which inspection best determines whether policy routing changes the path for this source?
+options:
+- id: a
+  text: Inspect `ip rule show`, routes across all tables, and query `ip route get 10.80.4.10 from 192.0.2.50`.
+- id: b
+  text: Run `nft list ruleset` and assume the filter's first matching rule selects the route table.
+- id: c
+  text: Read only `ip route show default` and compare the gateway names.
+- id: d
+  text: Read `/etc/hosts` and confirm the remote address has a hostname entry.
+answer:
+- a
+explanation:
+  correct: Policy rules can select non-main tables based on source, so inspect the rules and tables and query with
+    the relevant source address.
+  wrong:
+    b: nftables can filter or mark packets, but route table selection is not inferred by reading the first filter
+      rule alone.
+    c: A default-route listing omits specific prefixes and policy tables that may determine the selected path.
+    d: The destination is already an IP address, and hosts-file name resolution does not reveal the kernel's policy
+      route decision.
+sources:
+- url: https://manpages.debian.org/bookworm/iproute2/ip-route.8.en.html
+  title: ip-route(8) (Debian Manpages)
+  checked: '2026-12-13'
+  expect:
+  - ip route get
+- url: https://man7.org/linux/man-pages/man8/ip-rule.8.html
+  title: ip-rule(8) (Linux manual page)
+  checked: '2026-12-13'
+  expect:
+  - controls the route selection algorithm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

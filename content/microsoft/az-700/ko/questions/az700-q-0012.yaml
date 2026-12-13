@@ -1,0 +1,26 @@
+id: az700-q-0012
+exam: az-700
+lang: ko
+scenario: 공급업체가 애플리케이션 서브넷에서 나가는 모든 연결의 출발지가 알려진 공용 IP 주소여야 한다고 요구합니다. 공급업체는 Azure로
+  연결을 시작하지 않습니다.
+question: 이 요구 사항에 가장 적합한 서비스는 무엇입니까?
+options:
+- id: a
+  text: Azure Route Server, because BGP assigns a stable public source address to
+    each VM.
+- id: b
+  text: A site-to-site VPN gateway, because it translates every internet flow to a
+    fixed address.
+- id: c
+  text: Azure NAT Gateway associated with the application subnet and configured with
+    the approved public IP resource.
+- id: d
+  text: A private DNS zone linked to the VNet, because it controls the source address
+    visible to the vendor.
+explanation:
+  correct: NAT Gateway는 연결된 서브넷에 관리형 아웃바운드 소스 주소 변환을 제공합니다. 연결된 공용 IP 리소스가 이그레스 출발지
+    주소를 제공하므로 공급업체와 조율할 수 있습니다.
+  wrong:
+    a: Route Server는 NVA와 경로를 교환합니다. 소스 주소 변환은 수행하지 않습니다.
+    b: VPN Gateway는 사이트에 대한 프라이빗 연결을 제공합니다. 여기서 요구하는 서브넷 아웃바운드 SNAT 서비스가 아닙니다.
+    d: 프라이빗 DNS는 이름 확인을 제어하며 패킷의 출발지 주소를 변경하지 않습니다.

@@ -1,0 +1,20 @@
+id: ckad-q-0037
+exam: ckad
+lang: zh-hans
+scenario: '`billing` 中的 `checkout-0` Pod 在发布后不断崩溃重启。当前实例没有产生失败运行时的启动跟踪信息。'
+question: 请补全 `kubectl -n billing logs checkout-0 ____`，填入用于请求上一个已终止容器实例日志的标志。
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --timestamps
+- id: d
+  text: --since=5m
+explanation:
+  correct: '`--previous` 请求 Pod 中上一个已终止容器实例的日志。'
+  wrong:
+    b: '`--tail=100` 按行数限制当前日志输出。'
+    c: '`--timestamps` 会为日志行添加时间戳，但不会选择上一个实例。'
+    d: '`--since=5m` 按时间选择日志，不会选择上一个实例。'

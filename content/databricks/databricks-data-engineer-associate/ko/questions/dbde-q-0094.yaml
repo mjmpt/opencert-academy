@@ -1,0 +1,20 @@
+id: dbde-q-0094
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 지원 분석가는 고객 테이블에 대한 SELECT 권한이 있지만, 허용된 지역 외부의 레코드는 쿼리 결과에 표시되지 않습니다.
+question: 표시되지 않는 행을 가장 직접적으로 설명하는 제어 기능은 무엇인가요?
+options:
+- id: a
+  text: USE SCHEMA가 테이블 소유자를 기준으로 행을 숨겼습니다.
+- id: b
+  text: 열 마스크가 지역 값을 NULL로 바꾸고 일치하는 레코드를 삭제했습니다.
+- id: c
+  text: 행 필터 함수가 쿼리 시점에 레코드를 평가하고 조건을 충족하지 못한 행을 제외했습니다.
+- id: d
+  text: BROWSE가 메타데이터는 유지하면서 쿼리 결과에서 레코드를 제거했습니다.
+explanation:
+  correct: 행 필터는 쿼리 시점에 각 행을 평가하고 함수가 FALSE를 반환하는 행을 제외합니다.
+  wrong:
+    a: USE SCHEMA는 컨테이너 사용을 허용하며 사용자의 지역에 따라 행을 필터링하지 않습니다.
+    b: 열 마스크는 열의 값을 변경합니다. 쿼리 결과에서 레코드를 제외하지는 않습니다.
+    d: BROWSE는 메타데이터 검색을 제공하며 쿼리 결과를 변경하지 않습니다.

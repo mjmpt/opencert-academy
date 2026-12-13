@@ -1,0 +1,43 @@
+id: az700-q-0060
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: zh-hant
+scenario: 某項受管理規則封鎖了合法的搜尋要求，原因是其中一個查詢參數使用了文件記載的舊格式。
+question: 哪種微調方式最安全？
+options:
+- id: a
+  text: Use logs to identify the exact rule and field, then create the narrowest justified exclusion
+- id: b
+  text: Disable the managed rule set and rely only on NSGs
+- id: c
+  text: Exclude the entire query string from all managed rules
+- id: d
+  text: Keep detection mode forever so requests are never blocked
+answer:
+- a
+explanation:
+  correct: 使用 WAF 記錄確認誤判，然後只針對相關規則，精確排除必要欄位。
+  wrong:
+    b: NSG 會篩選網路流量，不能取代應用程式層的 WAF 檢查。
+    c: 過於廣泛的排除會使其他不相關的查詢資料失去檢查。
+    d: Detection 模式只會監視，不提供封鎖保護。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/secure-web-application-firewall
+  title: Secure your Azure Web Application Firewall deployment (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Start managed rule sets in Detection mode before Prevention mode
+  - review WAF logs, tune exclusions and overrides
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

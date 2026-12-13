@@ -1,0 +1,19 @@
+id: az700-q-0020
+exam: az-700
+lang: zh-hans
+scenario: 公司正在为新的网关配置 P2S RADIUS 身份验证。设计评审要求在用户测试前完成两项检查。
+question: 若要让网关通过 RADIUS 进行身份验证，团队必须验证哪两个条件？
+options:
+- id: a
+  text: 即使存在专用路由路径，RADIUS 服务器也必须具有公共 IP 地址
+- id: b
+  text: 网关能够通过预期的网络路径访问已配置的 RADIUS 服务器
+- id: c
+  text: 网关和 RADIUS 服务器使用匹配的共享机密配置
+- id: d
+  text: NSG 将用户名包含为服务标记
+explanation:
+  correct: 网关必须能够访问 RADIUS 终结点，并且网关与服务器配置必须使用正确且相同的机密。这两项都是 RADIUS 连接设置的一部分。
+  wrong:
+    a: 如果网关通过受支持的专用路由路径连接到服务器，则不需要公共地址。
+    d: NSG 服务标记表示服务网络范围，不代表用户身份。

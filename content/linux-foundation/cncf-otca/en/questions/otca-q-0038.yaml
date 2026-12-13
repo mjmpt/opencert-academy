@@ -1,0 +1,43 @@
+id: otca-q-0038
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A reverse proxy forwards requests to a catalog service. The team wants the default OpenTelemetry trace
+  context format to survive this hop.
+question: Which standard header should the proxy preserve for trace context propagation?
+options:
+- id: a
+  text: baggage
+- id: b
+  text: content-type
+- id: c
+  text: authorization
+- id: d
+  text: traceparent
+answer:
+- d
+explanation:
+  correct: The default propagator uses W3C Trace Context headers, including `traceparent` for trace and parent identifiers.
+  wrong:
+    a: Baggage carries application-defined values and is distinct from the W3C traceparent field.
+    b: Content-Type describes the message representation, not trace context.
+    c: Authorization carries security credentials or identity material, not trace parentage.
+sources:
+- url: https://opentelemetry.io/docs/concepts/context-propagation/
+  title: OpenTelemetry context propagation concepts
+  checked: '2026-12-13'
+  expect:
+  - The default propagator uses the headers specified by the W3C TraceContext specification.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

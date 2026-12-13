@@ -1,0 +1,44 @@
+id: cks-q-0062
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A chart scan is clean, but the release pipeline substitutes production values after the scan and renders
+  a different Pod specification.
+question: What should the security engineer do before approving the release?
+options:
+- id: a
+  text: Accept the scan because the chart source did not change.
+- id: b
+  text: Disable the misconfiguration scanner for templated files.
+- id: c
+  text: Scan an arbitrary image tag that has the same repository name.
+- id: d
+  text: Scan the manifest rendered with the exact production values.
+answer:
+- d
+explanation:
+  correct: Scanning the final rendered configuration checks the resource fields produced by the release values.
+  wrong:
+    a: Unscanned values can alter the effective manifest even when the chart source is unchanged.
+    b: Disabling the check removes visibility instead of analyzing the deployment artifact.
+    c: An image name does not represent the rendered Pod configuration or necessarily identify the released image.
+sources:
+- url: https://trivy.dev/docs/dev/docs/scanner/misconfiguration/
+  title: Misconfiguration Scanning (Trivy)
+  checked: '2026-12-13'
+  expect:
+  - directory containing IaC files
+  - Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

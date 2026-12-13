@@ -1,0 +1,44 @@
+id: tfadv-q-0051
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A root configuration passes a child module output directly into a firewall attachment argument. The output
+  value is unknown until apply because the module creates the network.
+question: What should the reviewer conclude about Terraform's dependency handling?
+options:
+- id: a
+  text: Replace the reference with a placeholder string so planning can finish.
+- id: b
+  text: Add depends_on to every resource because unknown values disable graph construction.
+- id: c
+  text: The reference can still express dependency ordering even while the final value is unknown.
+- id: d
+  text: Convert the module output into a data source to force an earlier lookup.
+answer:
+- c
+explanation:
+  correct: Terraform can construct graph relationships from references before it knows the eventual value, so the
+    dependent operation can wait for the module result.
+  wrong:
+    a: A placeholder breaks the real data flow and can direct the firewall attachment to an incorrect value.
+    b: Unknown values do not remove dependencies expressed through references, so broad explicit ordering is unnecessary.
+    d: A data source is a read operation and cannot replace the output of a resource the module is creating.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - module output values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

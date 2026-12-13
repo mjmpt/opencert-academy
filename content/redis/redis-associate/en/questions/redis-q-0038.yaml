@@ -1,0 +1,45 @@
+id: redis-q-0038
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a brief Redis outage, a Python API cannot read a cached value. The primary database remains available
+  but has limited spare capacity. Cache writes are optional, but API correctness is required.
+question: Which response policy best balances availability with source protection?
+options:
+- id: a
+  text: Fall back to the primary with bounded retries or concurrency controls, and log optional cache-write failures.
+- id: b
+  text: Retry Redis reads in a tight loop until the cache reconnects.
+- id: c
+  text: Return an empty result for every Redis connection error.
+- id: d
+  text: Treat every Redis exception as a cache miss and issue unlimited parallel database queries.
+answer:
+- a
+explanation:
+  correct: A controlled primary fallback can preserve correctness, while bounded load and logging prevent the outage
+    from producing a retry storm. Optional cache writes can fail without discarding a valid primary result.
+  wrong:
+    b: A tight retry loop increases pressure during the Redis outage and consumes request capacity.
+    c: An infrastructure error is not proof that the authoritative query has no rows.
+    d: Unlimited fallback traffic can overload the primary precisely when Redis is unavailable; programming and
+      response errors also should not be hidden as misses.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/error-handling/
+  title: Error handling (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Cache reads (fallback to database)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

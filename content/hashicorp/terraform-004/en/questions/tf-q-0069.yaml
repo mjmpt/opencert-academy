@@ -1,0 +1,43 @@
+id: tf-q-0069
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-5a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants a released network module published under a private Terraform registry namespace.
+question: Which module source approach is appropriate?
+options:
+- id: a
+  text: Use a local absolute path and add a version argument
+- id: b
+  text: Use a registry source address and constrain its version
+- id: c
+  text: Use a provider source address in a data block
+- id: d
+  text: Use a Git branch URL with a registry version constraint
+answer:
+- b
+explanation:
+  correct: Registry modules use a registry source address and support the module block version constraint.
+  wrong:
+    a: Local paths do not use registry version constraints and absolute paths reduce portability.
+    c: A provider source configures a provider dependency, not a module call.
+    d: Git sources select repository refs rather than registry module versions.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-12'
+  expect:
+  - public or a private terraform registry
+  - git repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

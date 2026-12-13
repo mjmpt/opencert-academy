@@ -1,0 +1,20 @@
+id: az700-q-0027
+exam: az-700
+lang: ja
+scenario: ネットワーク設計者が ExpressRoute Direct と Premium を比較しています。要件は、サポート対象のピアリング拠点で専用ポートによるハンドオフを行うことです。
+question: この要件を表す選択肢はどれですか。
+options:
+- id: a
+  text: Premium 回線層
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct は専用ポートによるハンドオフ方式です。Premium は地理的な到達範囲を拡張する回線層です。
+  wrong:
+    a: Premium は到達範囲や関連機能を変更しますが、専用の物理ハンドオフを指定するものではありません。
+    c: FastPath は対象となるゲートウェイ トラフィックのデータ パス向け機能です。
+    d: Global Reach は ExpressRoute 回線を介して顧客拠点を接続します。

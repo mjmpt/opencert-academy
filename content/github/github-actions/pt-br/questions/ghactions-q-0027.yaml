@@ -1,0 +1,23 @@
+id: ghactions-q-0027
+exam: github-actions
+lang: pt-br
+scenario: Um editor com reconhecimento de esquema marca uma nova entrada de ação como válida, mas a etapa falha
+  porque a ação não a reconhece.
+question: Qual é a melhor próxima verificação?
+options:
+- id: a
+  text: Converta o nome da entrada para maiúsculas porque o GitHub normaliza todas as entradas de ação.
+- id: b
+  text: Inspecione os metadados da revisão da ação ou a documentação para verificar as entradas declaradas.
+- id: c
+  text: Aumente as permissões de token no nível do workflow para que a entrada fique disponível.
+- id: d
+  text: Mova a entrada para o gatilho do workflow para que a ação possa lê-la globalmente.
+explanation:
+  correct: Os metadados da ação definem as entradas compatíveis; as sugestões do editor não podem substituir esse
+    contrato.
+  wrong:
+    a: Alterar a capitalização não declara uma entrada. Uma ação só pode aceitar as entradas compatíveis com sua
+      interface.
+    c: As permissões de token controlam a autorização da API, não a interface de entradas da ação.
+    d: As entradas do gatilho do workflow são uma interface separada e não criam entradas de ação.

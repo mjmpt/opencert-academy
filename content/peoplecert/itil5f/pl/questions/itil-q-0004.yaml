@@ -1,0 +1,16 @@
+id: itil-q-0004
+exam: itil5f
+lang: pl
+scenario: "Dostawca sprzedaje platformę monitorowania jako gotową usługę. Nabywca musi jednak zapewnić obsługę alertów, określić progi i zintegrować platformę z procesami zarządzania incydentami, zanim pojawi się jakakolwiek wartość."
+question: "Jak należy tu stosować pojęcia produktu i usługi?"
+options:
+  - { id: a, text: "Platforma jest usługą, a zapewnienie obsady to sprawa drugorzędna" }
+  - { id: b, text: "Platforma jest produktem wspierającym usługę, a usługa powstaje, gdy dostawca wykorzystuje zasoby i wiedzę fachową do osiągania rezultatów" }
+  - { id: c, text: "Ponieważ platforma działa w chmurze, z definicji jest usługą" }
+  - { id: d, text: "Nabywca nie potrzebuje zarządzania usługami, ponieważ produkt jest kompletny" }
+explanation:
+  correct: "Produkty to konfigurowalne zasoby wspierające usługi. Usługa powstaje, gdy dostawca wykorzystuje swoje możliwości do osiągania rezultatów dla konsumenta."
+  wrong:
+    a: "Zakupiona platforma nie staje się usługą, dopóki ludzie, procesy i partnerzy nie wykorzystają jej do osiągania rezultatów."
+    c: "Miejsce hostowania nie decyduje o tym, jak należy ją określić. Decyduje jej wykorzystanie w relacji usługowej."
+    d: "Produkt nadal wymaga obsługi, integracji i właściciela. Twierdzenie o kompletności pomija otaczający go system usługowy."

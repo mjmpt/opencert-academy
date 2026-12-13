@@ -1,0 +1,20 @@
+id: lfcs-q-0063
+exam: lfcs
+lang: ja
+scenario: systemd サーバーの /etc/fstab にスワップファイルが追加されました。ファイル自体は有効ですが、管理者は今すぐエントリをテストし、有効になったことを確認したいと考えています。
+question: 対象となる fstab のスワップエントリを直接テストし、現在有効かどうかを確認する操作手順はどれですか？
+options:
+- id: a
+  text: systemctl daemon-reload を実行し、その後 swapon --show を実行します。
+- id: b
+  text: swapoff -a を実行し、その後 /etc/fstab を調べます。
+- id: c
+  text: mkswap -a を実行し、その後 free の出力を調べます。
+- id: d
+  text: systemctl daemon-reload を実行し、その後 swapon -a と swapon --show を実行します。
+explanation:
+  correct: fstab の編集後に systemd を再読み込みすると、生成されたユニットが更新されます。swapon -a は対象となるエントリを有効化し、--show は有効な領域を確認します。
+  wrong:
+    a: 再読み込みだけでは fstab エントリは有効にならないため、表示されるのは以前からの有効状態だけです。
+    b: swapoff -a は既知のスワップ領域を無効にするもので、新しいエントリの有効化をテストするものではありません。
+    c: mkswap -a は有効化コマンドではなく、fstab エントリも読み込みません。

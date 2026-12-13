@@ -1,0 +1,44 @@
+id: jsec-q-0039
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During containment validation, the SRX lists the workstation in the infected-host category. The team must
+  determine whether security-intelligence rules have processed sessions and which actions they recorded.
+question: Which operational check most directly reports processed sessions and action counts?
+options:
+- id: a
+  text: Inspect only the ATP Cloud host name and threat level in the portal.
+- id: b
+  text: Run the SRX security-intelligence statistics command and review its profile counters.
+- id: c
+  text: Re-enroll the firewall and wait for every feed to be downloaded again.
+- id: d
+  text: Replace the infected-host profile with a broad permit policy for comparison.
+answer:
+- b
+explanation:
+  correct: Juniper documents `show services security-intelligence statistics` as a quick report that includes processed
+    sessions and action counts. It directly addresses enforcement processing on the SRX.
+  wrong:
+    a: The portal host record shows cloud-side host information, not the SRX's processed-session and action counters.
+    c: Re-enrollment is not a diagnostic check for policy processing and could disrupt a working configuration.
+    d: A broad permit changes enforcement and weakens containment. It does not provide the requested counters.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-infected-host-overview.html
+  title: 'Compromised Hosts: More Information (Juniper Networks)'
+  checked: '2026-12-13'
+  expect:
+  - show services security-intelligence statistics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

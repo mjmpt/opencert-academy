@@ -1,0 +1,20 @@
+id: awsdop-q-0100
+exam: aws-devops-pro
+lang: ja
+scenario: ある組織には、非準拠のセキュリティグループを特定する Config ルールがあります。セキュリティチームは、安全だと確認済みの設定ドリフトを修正するための、標準化された監査可能なアクションを求めています。
+question: チームはどの AWS Config 修復メカニズムをルールに関連付けるべきですか？
+options:
+- id: a
+  text: 範囲を限定した修復ロールを使用する Systems Manager Automation ドキュメント。
+- id: b
+  text: Config サービスにすべてのセキュリティグループを書き換えるアクセス許可を与える SCP。
+- id: c
+  text: 非準拠のすべてのリソースを自動的に変更する Security Hub の標準。
+- id: d
+  text: エンジニアをアカウントに割り当てる IAM Identity Center のアクセス許可セット。
+explanation:
+  correct: AWS Config は Systems Manager Automation を修復に使用でき、特定の安全な修正アクションに範囲を限定したロールを使えます。
+  wrong:
+    b: SCP はアクセス許可の境界を設定するものであり、リソースを書き換えるアクセス許可を Config サービスに与えるものではありません。
+    c: Security Hub の標準はセキュリティ体制の問題を検出しますが、非準拠のすべてのリソースを自動的に変更するものではありません。
+    d: アクセス許可セットは IAM Identity Center を通じて人間のユーザーにアクセスを許可するものであり、Config の検出結果を修復するものではありません。

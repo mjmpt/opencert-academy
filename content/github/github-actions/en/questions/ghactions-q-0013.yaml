@@ -1,0 +1,45 @@
+id: ghactions-q-0013
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A runner-based integration job starts its PostgreSQL service, and the test process runs directly on the
+  runner machine. The service listens on container port 5432, which the workflow publishes to host port 5432.
+question: Which host and port should the test process use to reach the service?
+options:
+- id: a
+  text: localhost on port 5432
+- id: b
+  text: postgres on port 5432
+- id: c
+  text: localhost on port 80
+- id: d
+  text: github on port 5432
+answer:
+- a
+explanation:
+  correct: The process runs on the runner host, so it reaches a published service port through localhost. The mapping
+    exposes the container's 5432 listener on host port 5432.
+  wrong:
+    b: The service label is the DNS hostname for a job process running inside a container on the shared network;
+      this process runs on the host.
+    c: Port 80 is not part of the stated mapping, so it would address a different host port.
+    d: GitHub is not the declared service hostname and does not identify this job's database endpoint.
+sources:
+- url: https://docs.github.com/en/actions/using-containerized-services/about-service-containers
+  title: About service containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - "Steps in a job can communicate with all service containers that are part of the same job"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

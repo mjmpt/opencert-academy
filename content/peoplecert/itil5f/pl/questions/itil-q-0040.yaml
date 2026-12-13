@@ -1,0 +1,26 @@
+id: itil-q-0040
+exam: itil5f
+lang: pl
+scenario: Kierownictwo proponuje usunięcie ciągłego doskonalenia ze schematu systemu
+  wartości, by zaoszczędzić miejsce. Uzasadnia to tym, że uczeniem się zajmują się
+  już projekty.
+question: Dlaczego takie usunięcie jest błędne?
+options:
+- id: a
+  text: System wartości to tylko łańcuch wartości pod inną nazwą
+- id: b
+  text: Ciągłe doskonalenie jest stałym elementem, który przekazuje wnioski do nadzoru,
+    działań łańcucha wartości i praktyk. Same projekty nie zapewnią tej pętli
+- id: c
+  text: Schematów nigdy nie wolno zmieniać
+- id: d
+  text: Za usprawnienia odpowiadają wyłącznie dostawcy
+explanation:
+  correct: Ciągłe doskonalenie pozwala każdemu elementowi uczyć się na podstawie danych,
+    także po zamknięciu projektów. Jego usunięcie przerywa uczenie się organizacji.
+  wrong:
+    a: Łańcuch wartości jest jednym z pięciu elementów. System ma szerszy zakres.
+    c: Chodzi o funkcję, a nie o zachowanie grafiki. Ciągła pętla uczenia się wymaga
+      stałego miejsca.
+    d: Usprawnienia dotyczą wszystkich w systemie dostawcy i są koordynowane przez
+      osoby odpowiedzialne.

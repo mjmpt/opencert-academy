@@ -1,0 +1,43 @@
+id: ghactions-q-0089
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team needs an exact Node.js version for a test job, while the standard hosted Ubuntu image already contains
+  several Node versions.
+question: Which approach most directly makes the required runtime explicit in the workflow?
+options:
+- id: a
+  text: Assume the newest preinstalled Node version will remain selected on every image update.
+- id: b
+  text: Change the workflow token permission to request the desired runtime version.
+- id: c
+  text: Copy the runner image's entire software inventory into a repository variable.
+- id: d
+  text: Use a setup action configured with the required Node version and print it in the job log.
+answer:
+- d
+explanation:
+  correct: A setup action can select a tool version and expose that choice in workflow configuration and logs.
+  wrong:
+    a: Preinstalled software is updated, and relying on an implicit default leaves the runtime selection unclear.
+    b: Token permissions control GitHub API access. They do not install or select Node.js.
+    c: A variable containing an inventory does not configure the VM or select the runtime used by the job.
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  title: GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - We recommend using actions to interact with the software installed on runners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

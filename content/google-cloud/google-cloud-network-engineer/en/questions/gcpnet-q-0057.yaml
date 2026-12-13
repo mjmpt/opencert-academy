@@ -1,0 +1,44 @@
+id: gcpnet-q-0057
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A branch office reports timeouts to a new VPC subnet. Its HA VPN tunnel is established, and the Cloud
+  Router BGP session is up, but the subnet is absent from the branch route table.
+question: What should the engineer verify first to explain why the branch cannot route to the new subnet?
+options:
+- id: a
+  text: Whether the VPN tunnel uses a load balancer health check.
+- id: b
+  text: Whether Cloud NAT has reserved an address for the branch gateway.
+- id: c
+  text: Whether Packet Mirroring is enabled for every VM in the VPC.
+- id: d
+  text: Whether the subnet prefix is advertised by Cloud Router and accepted by the peer.
+answer:
+- d
+explanation:
+  correct: A BGP session can be established while the required route is not advertised, accepted, or installed,
+    so inspect the exchanged prefix.
+  wrong:
+    a: VPN tunnel state and BGP route exchange are separate from load balancer health checks.
+    b: Cloud NAT is for outbound address translation and does not advertise the VPC subnet to the branch.
+    c: Packet Mirroring provides selected packet copies for analysis and does not control BGP route exchange.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - BGP sessions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

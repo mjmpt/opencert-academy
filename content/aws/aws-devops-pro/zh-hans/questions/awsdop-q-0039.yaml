@@ -1,0 +1,20 @@
+id: awsdop-q-0039
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 团队必须仅在指定的星期日维护时段内安装补丁，并为其组织保留集中管理的补丁设置。
+question: 哪种设计最合适？
+options:
+- id: a
+  text: 使用 ALB 运行状况检查触发操作系统升级
+- id: b
+  text: 创建一个在创建后立即运行的 State Manager 关联，并将所有节点设为目标
+- id: c
+  text: 将清单收集间隔用作维护计划工具
+- id: d
+  text: 配置 Quick Setup 补丁策略，并将操作安排在已批准的维护时段内
+explanation:
+  correct: 集中管理的 Quick Setup 补丁策略支持组织级别的补丁配置，而已批准的维护时段则控制操作的运行时间。
+  wrong:
+    a: ALB 运行状况检查用于监控应用程序目标，不能执行操作系统升级。
+    b: 配置为立即运行的关联可能会在指定的星期日时段之前安装补丁，而且将所有节点设为目标范围过广。
+    c: 清单收集间隔用于收集数据，不会安排补丁安装。

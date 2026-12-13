@@ -1,0 +1,20 @@
+id: ckad-q-0044
+exam: ckad
+lang: zh-hans
+scenario: 某个有效身份具有创建 Pod 的 RBAC 权限，但 API 因镜像仓库不在允许列表中而拒绝了请求。
+question: 最可能是哪种机制导致的？
+options:
+- id: a
+  text: 身份验证凭据校验。
+- id: b
+  text: 授予动词权限的 RoleBinding。
+- id: c
+  text: 准入控制器或准入策略。
+- id: d
+  text: 将节点分配给 Pod 的调度器。
+explanation:
+  correct: 准入机制可以在请求已获授权但尚未持久化之前对其进行验证或拒绝。身份验证用于确认身份，RBAC 授予所请求的操作，而调度发生在对象被接受之后。
+  wrong:
+    a: "身份验证用于确认调用者身份。题干已说明身份有效，因此拒绝发生在 API 处理的后续阶段。"
+    b: "RoleBinding 已授予 create 权限；它不会在授权之后再限制镜像仓库。"
+    d: "调度器只会在 API 接受 Pod 后分配节点，不会因镜像仓库限制而拒绝该请求。"

@@ -1,0 +1,44 @@
+id: lpiweb-q-0040
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release engineer adds a small check to an order lookup page. The behavior should live in its own file
+  so it can be maintained separately from the HTML.
+question: Which HTML element reference loads a classic external JavaScript file without blocking HTML parsing?
+options:
+- id: a
+  text: <style defer src="/assets/check.js"></style>
+- id: b
+  text: <script defer src="/assets/check.js"></script>
+- id: c
+  text: <link rel="script" href="/assets/check.js">
+- id: d
+  text: <meta src="/assets/check.js">
+answer:
+- b
+explanation:
+  correct: A script element with src loads an external script, and defer lets a classic external script be fetched
+    without blocking parsing and executed after parsing.
+  wrong:
+    a: The style element is for embedded CSS and does not load JavaScript through src.
+    c: A link element does not use this rel value to execute a JavaScript file as a classic script.
+    d: A meta element provides document metadata and does not load executable JavaScript.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/HTML/Element/script
+  title: The script element (MDN)
+  checked: '2026-12-13'
+  expect:
+  - JavaScript code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

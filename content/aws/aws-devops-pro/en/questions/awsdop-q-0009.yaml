@@ -1,0 +1,43 @@
+id: awsdop-q-0009
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pipeline must retain raw test results for an audit period longer than the CodeBuild report viewing period.
+question: Which design meets the requirement?
+options:
+- id: a
+  text: Keep only the CodeBuild report group because reports remain viewable indefinitely.
+- id: b
+  text: Copy the entire CodeBuild environment to a second account every week.
+- id: c
+  text: Configure report export to an approved S3 bucket and grant the CodeBuild service role scoped upload access.
+- id: d
+  text: Store test output in a plaintext environment variable for each pipeline run.
+answer:
+- c
+explanation:
+  correct: CodeBuild reports have a 30-day viewing period; raw results can be exported to S3 for longer retention,
+    using the service role for upload permissions.
+  wrong:
+    a: The report view expires 30 days after creation.
+    b: Duplicating the build environment does not provide a controlled test-result retention design.
+    d: Environment variables are not suitable for retaining files and can expose sensitive values.
+sources:
+- url: https://docs.aws.amazon.com/codebuild/latest/userguide/test-reporting.html
+  title: Test reports in AWS CodeBuild
+  checked: '2026-12-13'
+  expect:
+  - A report expires 30 days after it was created
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

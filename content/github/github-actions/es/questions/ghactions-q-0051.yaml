@@ -1,0 +1,27 @@
+id: ghactions-q-0051
+exam: github-actions
+lang: es
+scenario: Una plantilla de una organización pública debe estar disponible para sus repositorios internos, privados
+  y públicos. Una segunda plantilla interna debe estar restringida a los repositorios internos y privados de la
+  organización.
+question: ¿Qué configuración de visibilidad cumple esos requisitos?
+options:
+- id: a
+  text: Mantener privados ambos repositorios de plantillas porque las plantillas siempre se limitan a destinos privados
+- id: b
+  text: Hacer que el primer repositorio sea interno y el segundo público
+- id: c
+  text: Hacer públicos ambos repositorios y confiar en la protección de ramas de destino
+- id: d
+  text: Hacer que el primer repositorio sea público y el segundo interno
+explanation:
+  correct: GitHub documenta que las plantillas de flujo de trabajo de .github públicas están disponibles para todos
+    los tipos de repositorio, mientras que las plantillas internas están disponibles para los repositorios internos
+    y privados.
+  wrong:
+    a: Un repositorio de plantillas privado solo está disponible para repositorios privados, por lo que no puede
+      servir a los destinos públicos.
+    b: Un repositorio de plantillas interno no está disponible para repositorios públicos, mientras que uno público
+      haría que la segunda plantilla estuviera demasiado ampliamente disponible.
+    c: La protección de ramas rige los cambios en los repositorios de destino y no limita la disponibilidad de las
+      plantillas a los repositorios internos y privados.

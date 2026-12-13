@@ -1,0 +1,20 @@
+id: gcpnet-q-0067
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるチームには、公開リポジトリからオペレーティングシステムの更新をダウンロードする必要がある、プライベートなCompute Engine VMがあります。VMに外部IPv4アドレスを割り当てることはできず、新しいインバウンドセッションも必要ありません。
+question: 必要な接続を提供するサービスはどれですか？
+options:
+- id: a
+  text: VMサブネット向けにリージョン内で構成したPublic Cloud NAT
+- id: b
+  text: クライアントに使用させる設定を行わず、Secure Web Proxyのみを使用する
+- id: c
+  text: Cloud Armorのエッジポリシー
+- id: d
+  text: 無関係なNCCハブ向けに構成したPrivate Cloud NAT
+explanation:
+  correct: Public NATは、リージョンのゲートウェイがサブネットにサービスを提供している場合、外部IPv4アドレスを持たない対応リソースにアウトバウンドIPv4接続を提供します。確立済みフローの戻りトラフィックには対応しますが、要求されていないインバウンドセッションには対応しません。
+  wrong:
+    b: Secure Web Proxyは明示的なプロキシです。ワークロードが対応するウェブトラフィックをプロキシ経由で送信するように設定する必要があり、汎用的な送信元NATを自動的に提供するものではありません。
+    c: Cloud Armorは保護対象へのインバウンドリクエストをフィルタリングしますが、プライベートVMのエグレスアドレスは変換しません。
+    d: Private NATはプライベートネットワーク間の変換シナリオ向けです。説明されている無関係なハブは、インターネットへのエグレス要件を満たしません。

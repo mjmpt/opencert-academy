@@ -1,0 +1,21 @@
+id: ckad-q-0016
+exam: ckad
+lang: ja
+scenario: storefront のリリース チケットでは、payments-api の新しいリビジョンにトラフィックを移す前に、明確な完了シグナルが必要です。
+question: 最新のロールアウトが完了するまで待機するサブコマンドを使って、`kubectl rollout ____ deployment/payments-api
+  -n storefront` を完成させます。
+options:
+- id: a
+  text: status
+- id: b
+  text: history
+- id: c
+  text: pause
+- id: d
+  text: restart
+explanation:
+  correct: '`status` はロールアウトの状態を監視し、完了するまで待機します。'
+  wrong:
+    b: history はリビジョンを一覧表示しますが、現在のロールアウト完了を待ちません。
+    c: pause は Deployment のロールアウトを一時停止します。完了を待つ操作ではありません。
+    d: restart はロールアウトを開始します。既存のロールアウト完了を待つ操作ではありません。

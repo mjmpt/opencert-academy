@@ -1,0 +1,21 @@
+id: ckad-q-0043
+exam: ckad
+lang: ja
+scenario: デプロイパイプラインで kubeconfig のコンテキストが正しいことを確認済みです。それでも、namespace `staging` でパッチ要求を送ると
+  `Forbidden` が返されます。
+question: 現在の ID に対する動詞を確認するには、`kubectl auth can-i ____ deployments -n staging` を完成させてください。
+options:
+- id: a
+  text: patch
+- id: b
+  text: get
+- id: c
+  text: create
+- id: d
+  text: update
+explanation:
+  correct: '`auth can-i` は、指定した動詞、リソース、名前空間について、現在の ID に許可されているかを確認します。'
+  wrong:
+    b: これは読み取り権限を確認するもので、許可されているか確認したい patch 操作ではありません。
+    c: これは別のリソースに対する作成権限を確認するもので、Deployments に対する patch ではありません。
+    d: これは update 権限を確認するもので、拒否された要求とは異なる動詞です。

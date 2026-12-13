@@ -1,0 +1,46 @@
+id: jsec-q-0022
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A managed laptop reaches the company's Juniper Secure Connect gateway, but the client displays a certificate
+  warning before the user signs in. The administrator wants to preserve the intended trust check.
+question: What should the administrator do first?
+options:
+- id: a
+  text: Ask the user to accept the warning and report whether applications load.
+- id: b
+  text: Verify the gateway name, certificate chain, and renewal state with the gateway owner.
+- id: c
+  text: Add the user's account to a broader SRX security policy.
+- id: d
+  text: Reinstall the client before checking which gateway URL it uses.
+answer:
+- b
+explanation:
+  correct: The client validates the gateway certificate before authentication, so the warning needs investigation
+    before the user proceeds.
+  wrong:
+    a: Bypassing the warning removes the intended server identity check and can expose the user to an impersonated
+      gateway.
+    c: A traffic policy cannot correct a gateway certificate validation problem that occurs before the authenticated
+      session.
+    d: Reinstallation does not establish whether the configured gateway identity or certificate is valid.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/secure-connect/secure-connect-user-guide/topics/concept/how-juniper-secure-connect-works.html
+  title: How Juniper Secure Connect Works
+  checked: '2026-12-13'
+  expect:
+  - validates whether the gateway certificate is valid
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: awsscs-q-0053
+exam: aws-security-specialty
+lang: es
+scenario: Una carga de trabajo accede a un servicio administrado de AWS mediante un endpoint de interfaz en su VPC.
+  Un auditor pregunta si esto demuestra que la carga útil de la aplicación está cifrada entre la carga de trabajo
+  y el servicio.
+question: ¿Cuál es la respuesta más precisa?
+options:
+- id: a
+  text: Sí, las interfaces de red del endpoint cifran automáticamente todos los protocolos de aplicación.
+- id: b
+  text: No, la conectividad privada controla la ruta; verifique por separado el cifrado del protocolo del servicio.
+- id: c
+  text: Sí, porque el enrutamiento privado hace innecesaria la autorización del servicio.
+- id: d
+  text: No, porque los endpoints de interfaz siempre enrutan el tráfico a través de la Internet pública.
+explanation:
+  correct: Los endpoints privados proporcionan una ruta de acceso privada, pero el protocolo del cliente y la configuración
+    del servicio determinan la protección criptográfica de la conexión.
+  wrong:
+    a: La ubicación del endpoint no transforma automáticamente un protocolo de aplicación sin cifrar en TLS.
+    c: La accesibilidad de red y la autorización son controles distintos; siguen aplicándose las políticas de identidad
+      y de recursos.
+    d: Los endpoints de interfaz son un mecanismo de conectividad privada, por lo que afirmar que siempre usan el
+      enrutamiento de la Internet pública invierte su propósito.

@@ -1,0 +1,16 @@
+id: pmp-q-0032
+exam: pmp
+lang: pl
+scenario: "Po dwóch dotrzymanych obietnicach dotyczących odpowiedzi w sprawie odszkodowań rolnicy zaczynają zgłaszać obawy dotyczące powodzi podczas warsztatów zamiast za pośrednictwem lokalnej prasy. Wzrasta też frekwencja osób podejmujących decyzje."
+question: "Który czynnik wspierający jest tu widoczny?"
+options:
+  - { id: a, text: "Budowanie zaufania i wywieranie wpływu na interesariuszy w celu osiągnięcia celów projektu" }
+  - { id: b, text: "Analiza interesariuszy" }
+  - { id: c, text: "Kategoryzacja interesariuszy" }
+  - { id: d, text: "Planowanie komunikacji" }
+explanation:
+  correct: "Zaufanie zbudowane przez dotrzymywanie obietnic wpływa na interesariuszy i wspiera osiąganie celów projektu. Dowodem jest zmiana zachowania: bezpośrednie zgłaszanie obaw."
+  wrong:
+    b: "Analiza była wcześniejszym przygotowaniem. Scenariusz pokazuje jej efekt: zaufanie w praktyce."
+    c: "Kategoryzacja polega na klasyfikacji. Tutaj chodzi o osiągnięty wpływ."
+    d: "Planowanie komunikacji wspiera ten proces, ale wskazanym czynnikiem jest zaufanie."

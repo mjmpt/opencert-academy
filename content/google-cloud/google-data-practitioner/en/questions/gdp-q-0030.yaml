@@ -1,0 +1,45 @@
+id: gdp-q-0030
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital operations team predicts appointment no-shows. A feature records whether a patient actually
+  arrived, and evaluation is unexpectedly near perfect.
+question: What should the analyst do first?
+options:
+- id: a
+  text: Deploy the model because the evaluation score is strong.
+- id: b
+  text: Increase the number of training iterations while keeping all columns.
+- id: c
+  text: Remove post-appointment information from the features and rebuild the evaluation.
+- id: d
+  text: Replace the no-show label with a generated summary.
+answer:
+- c
+explanation:
+  correct: Arrival status is only known after the prediction point and leaks the outcome. More training cannot repair
+    leakage; a strong contaminated score is not deployment evidence; a generated summary does not solve the target
+    definition.
+  wrong:
+    a: A strong score on contaminated evaluation data is not deployment evidence.
+    b: More training iterations do not remove a feature that reveals the outcome after the prediction point.
+    d: Changing the label to generated text does not correct the leaked feature.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/model-overview
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - Evaluate the model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

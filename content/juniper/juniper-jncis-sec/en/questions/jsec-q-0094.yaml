@@ -1,0 +1,47 @@
+id: jsec-q-0094
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-sd-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operator is adding an already-serving SRX firewall to Security Director Cloud. The adoption workflow
+  generates Junos OS CLI commands, and the change is scheduled for a maintenance window.
+question: What should the operator do before committing the generated commands?
+options:
+- id: a
+  text: Assign a shared firewall policy first so adoption can discover the device
+- id: b
+  text: Replace the running configuration with a factory default and rerun greenfield onboarding
+- id: c
+  text: Review the commands against the device and approved change, then commit during the window
+- id: d
+  text: Commit the commands on every firewall in the inventory to keep the batch consistent
+answer:
+- c
+explanation:
+  correct: Brownfield onboarding adopts an existing device by generating Junos OS commands that are copied to the
+    firewall and committed. Reviewing scope and timing protects the live configuration.
+  wrong:
+    a: Policy assignment follows onboarding; it is not the discovery mechanism for adding the device.
+    b: The brownfield workflow is specifically for in-service devices. A factory reset is not a prerequisite and
+      risks service disruption.
+    d: Only approved target devices belong in the change. Applying generated commands to unrelated inventory devices
+      expands the impact.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/sd-cloud/sd-cloud-quick-start/index.html
+  title: Onboarding Overview, Security Director Cloud
+  checked: '2026-12-13'
+  expect:
+  - adopting the device to generate the Junos OS CLI commands
+  - committing the changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

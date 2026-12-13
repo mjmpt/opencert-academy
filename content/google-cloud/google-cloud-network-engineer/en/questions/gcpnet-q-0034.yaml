@@ -1,0 +1,42 @@
+id: gcpnet-q-0034
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A publisher stores public, immutable product images in Cloud Storage and wants edge caching.
+question: Which origin integration is the appropriate starting point?
+options:
+- id: a
+  text: Use Cloud Router as the bucket origin.
+- id: b
+  text: Create a backend service with a VM instance group that copies every object.
+- id: c
+  text: Configure a backend bucket that references the Cloud Storage bucket.
+- id: d
+  text: Configure Cloud DNS forwarding to cache image bytes.
+answer:
+- c
+explanation:
+  correct: A backend bucket integrates Cloud Storage content with the load-balancing and Cloud CDN path.
+  wrong:
+    a: Cloud Router exchanges routes and is not an object origin.
+    b: A VM group is not necessary for static bucket content and adds avoidable serving infrastructure.
+    d: DNS forwarding resolves names and does not cache HTTP object responses.
+sources:
+- url: https://docs.cloud.google.com/cdn/docs/setting-up-cdn-with-bucket
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - backend bucket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

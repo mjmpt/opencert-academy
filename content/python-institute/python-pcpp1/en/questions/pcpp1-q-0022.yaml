@@ -1,0 +1,45 @@
+id: pcpp1-q-0022
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support tool subclasses `list` for unique positive ticket numbers. Its `append` method validates a new
+  number, but another team calls `queue.extend(batch)` during imports.
+question: What should the maintainer do to enforce the same rule for imported batches?
+options:
+- id: a
+  text: Override `__iter__` so invalid values disappear while the queue is read.
+- id: b
+  text: Override `extend`, validate the complete batch and conflicts, then call `super().extend`.
+- id: c
+  text: Change the class name so Python stops exposing inherited list methods.
+- id: d
+  text: Validate only after calling the inherited `extend` method.
+answer:
+- b
+explanation:
+  correct: The inherited `extend` is a separate mutation path. Validate all incoming values and conflicts before
+    delegating, so invalid input does not partially change the queue.
+  wrong:
+    a: Iteration does not prevent invalid values from being stored and would conceal data defects from callers.
+    c: Renaming a subclass has no effect on inherited methods or their behavior.
+    d: Validation after mutation can leave the collection changed when an error is raised. Check the batch before
+      calling the parent method.
+sources:
+- url: https://docs.python.org/3/library/collections.html
+  title: Container datatypes
+  checked: '2026-12-13'
+  expect:
+  - Class that simulates a list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

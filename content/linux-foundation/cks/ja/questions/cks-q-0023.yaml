@@ -1,0 +1,20 @@
+id: cks-q-0023
+exam: cks
+lang: ja
+scenario: あるサポートグループは、1つのNamespace内のPodを調査する必要があります。管理者は、Podに対する読み取り動詞のみを含む再利用可能なClusterRoleを用意しています。
+question: この付与を要求されたNamespace内に限定するバインディングはどれですか？
+options:
+- id: a
+  text: サポートグループをサブジェクトとして指定するClusterRoleBinding。
+- id: b
+  text: ClusterRoleを参照する、対象Namespace内のRoleBinding。
+- id: c
+  text: メタデータにNamespaceラベルを付けた2つ目のClusterRole。
+- id: d
+  text: ClusterRoleを参照する、kube-system Namespace内のRoleBinding。
+explanation:
+  correct: RoleBindingは、ClusterRoleを参照する場合も含め、作成されたNamespace内で参照先の権限を付与します。
+  wrong:
+    a: ClusterRoleBindingは、そのClusterRoleの権限をクラスター全体に付与します。
+    c: メタデータラベルを付けても、ClusterRole定義がNamespaceスコープになることはありません。
+    d: バインディングのNamespaceがスコープを決定するため、kube-system内のバインディングは対象Namespaceでアクセスを許可しません。

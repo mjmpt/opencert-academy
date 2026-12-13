@@ -1,0 +1,44 @@
+id: awsdop-q-0057
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team enables S3 Cross-Region Replication today. During a recovery exercise, it discovers that older
+  objects are missing in the destination bucket.
+question: How should the team populate the destination with objects that predate the replication rule?
+options:
+- id: a
+  text: Wait for live replication to copy historical objects automatically
+- id: b
+  text: Enable S3 Batch Replication for the existing objects
+- id: c
+  text: Change the replication rule to Same-Region Replication
+- id: d
+  text: Create a Route 53 health check for the source bucket
+answer:
+- b
+explanation:
+  correct: S3 Batch Replication can replicate existing objects that were created before the live replication rule
+    was enabled.
+  wrong:
+    a: Live replication applies to eligible new objects and does not automatically backfill historical objects.
+    c: Same-Region Replication copies objects within one Region and does not populate a cross-Region destination.
+    d: A Route 53 health check monitors endpoint health; it does not copy S3 objects.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/replication.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - doesn't replicate any objects that existed in the bucket before you set up replication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: cks-q-0001
+exam: cks
+lang: ja
+scenario: プラットフォームチームは決済 Pod を選択する NetworkPolicy を適用しましたが、管理されたテストでトラフィックが依然として制限されていないことが示されました。チームは API サーバーがオブジェクトを保存したことを確認しています。
+question: 管理者はまず何を確認すべきですか？
+options:
+- id: a
+  text: NetworkPolicy をサポートするネットワークプラグインが有効かどうか。
+- id: b
+  text: 選択された Pod に readiness probe が設定されているかどうか。
+- id: c
+  text: 名前空間にデフォルトの ResourceQuota があるかどうか。
+- id: d
+  text: ポリシーに Pod レベルのセキュリティコンテキストが含まれているかどうか。
+explanation:
+  correct: Kubernetes は NetworkPolicy オブジェクトを API 経由で保存しますが、適用はポリシー API を実装するネットワークプラグインに依存します。プラグインの対応状況を確認し、パケットの動作を検証してください。
+  wrong:
+    b: readiness probe はアプリケーションの準備状態を報告するもので、ネットワークポリシールールを適用しません。
+    c: ResourceQuota は選択したリソースの消費量を制限するもので、パケットフィルタリングを実装しません。
+    d: セキュリティコンテキストはプロセスとコンテナのセキュリティ設定を制御するもので、NetworkPolicy の適用には関与しません。

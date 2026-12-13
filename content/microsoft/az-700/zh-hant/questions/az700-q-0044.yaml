@@ -1,0 +1,20 @@
+id: az700-q-0044
+exam: az-700
+lang: zh-hant
+scenario: 公司要將 `/old-login` 變更為 `/signin`。瀏覽器網址必須更新，讓書籤與複製的連結都使用替代路徑。
+question: 哪一種 Front Door 行為符合需求？
+options:
+- id: a
+  text: 將 URL 從 `/old-login` 重寫為 `/signin`
+- id: b
+  text: 設定快取規則，將 `/signin` 回應儲存在舊路徑下
+- id: c
+  text: 將來源路徑設為把所有要求對應至 `/signin`
+- id: d
+  text: 從 `/old-login` 重新導向至 HTTPS `/signin` URL
+explanation:
+  correct: Front Door 會使用重新導向，要求用戶端要求新的 HTTPS URL `/signin`。重寫只會變更傳送至來源的要求，不會變更用戶端看到的 URL。
+  wrong:
+    a: 重寫會變更傳送至來源的要求，但用戶端看到的 URL 維持不變。
+    b: 快取會變更回應重用方式，不會轉移用戶端可見的 URL。
+    c: 來源路徑會變更後端轉送行為，不會要求瀏覽器更新網址。

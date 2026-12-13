@@ -1,0 +1,24 @@
+id: ghf-q-0020
+exam: github-foundations
+lang: es
+scenario: Una persona desarrolladora en Windows debe clonar un repositorio, inspeccionar una diferencia local, preparar líneas
+  seleccionadas y enviar una confirmación.
+question: ¿Qué herramienta debe recomendar el equipo?
+options:
+- id: a
+  text: GitHub Mobile, porque admite la búsqueda de código
+- id: b
+  text: GitHub Desktop, porque visualiza los cambios locales de Git
+- id: c
+  text: GitHub Discussions, porque almacena el historial de confirmaciones
+- id: d
+  text: GitHub Pages, porque aloja archivos del repositorio
+explanation:
+  correct: GitHub Desktop permite descargar un repositorio, trabajar en una rama y volver para confirmar y enviar cambios.
+    La aplicación móvil admite la colaboración remota y la búsqueda, pero no este flujo de trabajo local centrado en una estación
+    de trabajo. Discussions es para conversaciones y Pages publica un sitio.
+  wrong:
+    a: La búsqueda de código en la aplicación móvil puede ayudar a localizar código de forma remota, pero no ofrece el flujo
+      de trabajo solicitado de diferencias locales y preparación de líneas.
+    c: Discussions aloja conversaciones del proyecto, no confirmaciones ni historial de Git local.
+    d: GitHub Pages publica un sitio web desde un repositorio; no ofrece preparación local de confirmaciones.

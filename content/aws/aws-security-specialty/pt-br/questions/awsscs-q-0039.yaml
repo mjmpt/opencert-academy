@@ -1,0 +1,25 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma análise de segurança constata que uma instância de teste antiga talvez esteja acessível por um gateway
+  da internet. O proprietário acredita que seu caminho público foi removido, mas não consegue identificar qual rota
+  ou controle ainda permite o acesso.
+question: Qual serviço foi projetado para analisar caminhos de rede em relação a um escopo de acesso definido?
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+explanation:
+  correct: O Network Access Analyzer avalia caminhos de rede com base em escopos de acesso especificados, sendo
+    adequado para investigar se um limite permite um caminho não pretendido.
+  wrong:
+    a: Os Flow Logs fornecem metadados do tráfego observado. São evidências úteis, mas não realizam a análise de
+      caminhos especificada.
+    b: O Site-to-Site VPN conecta redes; ele não analisa se uma instância tem um caminho não pretendido para a internet.
+    c: O Verified Access controla o acesso a aplicações em cenários compatíveis com usuários e não é a ferramenta
+      de análise de caminhos solicitada aqui.

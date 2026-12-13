@@ -1,0 +1,44 @@
+id: vaultadv-q-0053
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A financial services team enables seal wrap with a non-redundant HSM. During a network maintenance window,
+  Vault loses its HSM connection.
+question: Which operational consequence should the team plan for?
+options:
+- id: a
+  text: Only new audit records stop; other Vault functions remain independent.
+- id: b
+  text: Vault automatically changes to software-only seal wrapping.
+- id: c
+  text: Vault can be affected because the seal must remain available at runtime.
+- id: d
+  text: The storage backend decrypts wrapped values without the seal.
+answer:
+- c
+explanation:
+  correct: HashiCorp documents that the seal must be available during runtime and connection interruption can affect
+    Vault functionality.
+  wrong:
+    a: The documented dependency concerns Vault functionality, not only audit delivery.
+    b: The documentation does not describe automatic fallback to software-only wrapping.
+    d: The storage backend does not replace the configured seal for wrapped values.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sealwrap
+  title: Wrap seals with encryption
+  checked: '2026-12-13'
+  expect:
+  - seal must be available throughout Vault's runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

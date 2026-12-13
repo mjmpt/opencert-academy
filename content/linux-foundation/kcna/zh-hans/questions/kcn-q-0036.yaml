@@ -1,0 +1,20 @@
+id: kcn-q-0036
+exam: kcna
+lang: zh-hans
+scenario: 某个 Pod 因请求使用主机网络而违反 Restricted 策略。应用负责人称需要 privileged 模式才能修复文件权限错误。最佳的第一步是什么？
+question: 平台团队首先应怎么做？
+options:
+- id: a
+  text: 立即启用 privileged 模式并对命名空间实施强制策略
+- id: b
+  text: 检查 Pod 字段和镜像文件系统需求，然后修正工作负载并重新测试
+- id: c
+  text: 向 ServiceAccount 授予 cluster-admin 权限，以便准入继续进行
+- id: d
+  text: 禁用集群的所有准入控制
+explanation:
+  correct: 准入策略和文件系统所有权是不同的问题；应先找出并修复工作负载的具体需求，再更改策略。
+  wrong:
+    a: Privileged 模式不会自动修复镜像文件系统所有权缺陷，而且会削弱隔离。
+    c: RBAC 权限不能授权 Pod 违反安全上下文策略。
+    d: 在整个集群范围内禁用准入控制有失妥当，还会移除无关的安全防护。

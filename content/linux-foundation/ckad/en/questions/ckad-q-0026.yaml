@@ -1,0 +1,44 @@
+id: ckad-q-0026
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Deployment manifest uses an older Ingress API whose backend schema differs from the supported version.
+question: What must the migration include?
+options:
+- id: a
+  text: Update only apiVersion and retain every old field unchanged
+- id: b
+  text: Rename the Ingress to avoid the old API group
+- id: c
+  text: Disable admission so the old schema is accepted
+- id: d
+  text: Change the apiVersion and convert fields to the replacement schema, then validate against the target API
+    server
+answer:
+- d
+explanation:
+  correct: An API migration can require structural field changes; validate the updated object against the destination
+    server.
+  wrong:
+    a: The newer schema may reject old field names or nesting.
+    b: Object names do not select API versions.
+    c: Disabling admission does not restore an API schema and weakens controls.
+sources:
+- url: https://kubernetes.io/docs/reference/using-api/deprecation-guide/
+  title: Deprecated API migration guide
+  checked: '2026-12-12'
+  expect:
+  - the old API is deprecated and eventually removed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

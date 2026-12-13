@@ -1,0 +1,38 @@
+id: lfcs-q-0020
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A rootless Podman service must be reachable by a reverse proxy on the same host. The application listens
+  on container port 8080, and the proxy connects through loopback.
+question: Which port mapping matches the requirement while avoiding publication on every host interface?
+options:
+- id: a
+  text: --network=host
+- id: b
+  text: --publish 127.0.0.1:8080:8080
+- id: c
+  text: --publish 8080:8080
+- id: d
+  text: --publish 0.0.0.0:8080:8080
+answer:
+- b
+explanation:
+  correct: Binding the published host port to 127.0.0.1 makes the service available through loopback for the local
+    proxy.
+  wrong:
+    a: Host networking removes the separate container network namespace and does not provide the requested narrow
+      published-port mapping.
+    c: This mapping omits an explicit host address, so it does not express the loopback-only requirement.
+    d: Binding to 0.0.0.0 explicitly makes the published port listen on all IPv4 interfaces.
+sources:
+- url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  title: podman-run manual
+  checked: '2026-12-13'
+  expect:
+  - Run a process in a new container
+exam_version: No version identifier published on the current official pages checked
+status: draft

@@ -1,0 +1,42 @@
+id: ghactions-q-0011
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A package job computes a short image tag that a dependent publish job needs as a string.
+question: Which mechanism should carry the value across the job boundary?
+options:
+- id: a
+  text: Map a step output to a job output and read it from `needs.package.outputs`.
+- id: b
+  text: Write the value to `GITHUB_ENV` and assume the publish runner inherits it.
+- id: c
+  text: A shell variable in the package step.
+- id: d
+  text: Upload the value as an image artifact and search the binary for it.
+answer:
+- a
+explanation:
+  correct: A step output mapped to a job output is the designed path for a small value across dependent jobs.
+  wrong:
+    b: '`GITHUB_ENV` applies to later steps in the same job only.'
+    c: Shell variables do not cross step or job processes.
+    d: An artifact is unnecessary for a scalar and is not the appropriate interface.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-commands
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - setting an output parameter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

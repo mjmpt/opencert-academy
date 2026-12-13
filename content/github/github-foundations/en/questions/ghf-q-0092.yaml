@@ -1,0 +1,43 @@
+id: ghf-q-0092
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A nonprofit sponsors a maintainer and expects the payment to guarantee a response to a production bug.
+question: What should the service owner clarify before approving the payment?
+options:
+- id: a
+  text: Sponsorship replaces the nonprofit’s internal incident process.
+- id: b
+  text: A sponsor automatically receives write access to the project repository.
+- id: c
+  text: Sponsorship provides financial support, while response commitments require a separate agreement.
+- id: d
+  text: A sponsor tier requires maintainers to merge matching pull requests.
+answer:
+- c
+explanation:
+  correct: GitHub Sponsors provides financial support; a guaranteed response requires a separate agreement with
+    the maintainer.
+  wrong:
+    a: Sponsorship does not replace the nonprofit’s incident response process.
+    b: Sponsorship does not automatically grant repository write access.
+    d: A sponsorship tier does not require maintainers to merge pull requests.
+sources:
+- url: https://docs.github.com/en/sponsors/sponsoring-open-source-contributors
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - make payments through GitHub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

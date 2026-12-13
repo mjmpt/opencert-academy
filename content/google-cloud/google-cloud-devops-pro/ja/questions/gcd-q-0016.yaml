@@ -1,0 +1,20 @@
+id: gcd-q-0016
+exam: google-cloud-devops-pro
+lang: ja
+scenario: 組織が外部 Kubernetes クラスタをフリートに登録します。
+question: Google Cloud への管理接続をサポートするコンポーネントはどれですか？
+options:
+- id: a
+  text: 外部クラスタにインストールされた Connect Agent。
+- id: b
+  text: すべてのワークロードトラフィックをフリートのホストプロジェクト経由で転送する Cloud NAT ゲートウェイ。
+- id: c
+  text: 外部のコントロールプレーンに置き換わる VM インスタンス グループ。
+- id: d
+  text: 各 Kubernetes 名前空間に接続された Cloud Run リビジョン。
+explanation:
+  correct: Google Cloud のドキュメントでは、外部クラスタがフリートに参加する際にコントロールプレーン接続を確立するための Connect Agent が説明されています。これは、アプリケーションのトラフィックがホストプロジェクトを経由することを意味しません。
+  wrong:
+    b: Cloud NAT はネットワーク オプションであり、フリート登録の接続コンポーネントではありません。
+    c: マネージド インスタンス グループは VM インスタンスを管理します。フリートに登録しても、外部クラスタのコントロール プレーンは置き換わりません。
+    d: Cloud Run リビジョンは Kubernetes フリートへの参加を確立するものではありません。

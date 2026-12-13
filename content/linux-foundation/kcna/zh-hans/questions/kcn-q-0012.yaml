@@ -1,0 +1,20 @@
+id: kcn-q-0012
+exam: kcna
+lang: zh-hans
+scenario: 一个团队使用命名空间隔离两个应用。关于这一边界，哪项说法准确？
+question: 哪项说法准确描述了命名空间的作用范围及其限制？
+options:
+- id: a
+  text: 它限定命名空间级对象名称的作用范围，而访问控制和网络隔离需要相应策略。
+- id: b
+  text: 它会自动阻断所有进出 Pod 的网络流量。
+- id: c
+  text: 它包含集群范围的 Node 和 PersistentVolume。
+- id: d
+  text: 它可阻止集群管理员读取该命名空间中的对象。
+explanation:
+  correct: 命名空间限定命名空间级资源的作用范围，并有助于组织策略；RBAC 和网络策略则提供独立的控制。
+  wrong:
+    b: 网络隔离取决于策略和网络实现，单独创建命名空间并不能实现隔离。
+    c: Node 和 PersistentVolume 属于集群范围，而非命名空间内的资源。
+    d: 命名空间不会覆盖针对管理员的集群范围授权。

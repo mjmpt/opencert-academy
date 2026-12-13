@@ -1,0 +1,43 @@
+id: lfcs-q-0087
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A renewed certificate's `notAfter` date is in 45 days. The maintenance policy requires a warning when
+  fewer than 60 days remain, but the hostname and chain are checked separately.
+question: Which check tests the certificate against that 60-day expiry window?
+options:
+- id: a
+  text: '`openssl x509 -in edge.pem -noout -checkhost portal.example.net`'
+- id: b
+  text: '`openssl x509 -in edge.pem -noout -fingerprint -sha256`'
+- id: c
+  text: '`openssl verify -show_chain -CAfile roots.pem edge.pem`'
+- id: d
+  text: '`openssl x509 -in edge.pem -noout -checkend 5184000`'
+answer:
+- d
+explanation:
+  correct: Sixty days contain 5,184,000 seconds, which is the interval `-checkend` evaluates for impending expiry.
+  wrong:
+    a: Host checking validates name identity and does not compare the expiry with a future interval.
+    b: A fingerprint identifies certificate bytes and cannot determine how soon it expires.
+    c: Chain verification tests trust and certificate validity now; it is not the requested threshold alert.
+sources:
+- url: https://docs.openssl.org/master/man1/openssl-x509/
+  title: openssl-x509, OpenSSL Documentation
+  checked: '2026-12-13'
+  expect:
+  - checks if the certificate expires within the next arg seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

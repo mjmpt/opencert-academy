@@ -1,0 +1,20 @@
+id: awsdop-q-0049
+exam: aws-devops-pro
+lang: ko
+scenario: 소매 API는 EC2 Auto Scaling으로 확장됩니다. 캠페인 중 평균 CPU 사용률은 낮게 유지되지만 각 정상 대상이 평소 요청량의 두 배를 받고 지연 시간이 증가합니다.
+question: 팀은 애플리케이션 계층에 대해 어떤 확장 지표를 목표로 삼아야 합니까?
+options:
+- id: a
+  text: Auto Scaling 그룹의 인스턴스 수
+- id: b
+  text: Auto Scaling 그룹의 평균 CPU 사용률
+- id: c
+  text: 로드 밸런서가 받은 총 요청 수
+- id: d
+  text: 대상별 Application Load Balancer 요청 수
+explanation:
+  correct: 대상별 요청 수는 각 정상 대상이 처리하는 부하를 나타내므로 CPU 사용률이 낮은 상태에서도 대상별 트래픽이 증가하면 확장이 이에 대응할 수 있습니다.
+  wrong:
+    a: 인스턴스 수는 용량이며 적절한 확장을 유발할 수 있는 수요 측정값이 아닙니다.
+    b: 지연 시간이 높아져도 CPU 사용률이 낮게 유지되는 경우 CPU 지표는 요청으로 인한 병목을 감지하지 못할 수 있습니다.
+    c: 로드 밸런서의 총 요청 수는 트래픽을 공유하는 대상 수를 고려하지 않습니다.

@@ -1,0 +1,20 @@
+id: pmp-q-0201
+exam: pmp
+lang: pl
+scenario: Zidentyfikowano ryzyko, przeanalizowano je jako wysokie i zaplanowano jego ograniczenie. Po trzech miesiącach sygnały wskazują, że reakcja nie działa.
+question: Który element pozwala kontynuować cykl zarządzania ryzykiem?
+options:
+- id: a
+  text: Zamknąć ryzyko, ponieważ zaplanowano reakcję
+- id: b
+  text: Ponownie przekazać pierwotną analizę
+- id: c
+  text: Po cichu przenieść ryzyko do obszaru operacyjnego
+- id: d
+  text: Monitorować i kontrolować ryzyka, śledzić skuteczność reakcji oraz ponawiać analizę w miarę pojawiania się sygnałów
+explanation:
+  correct: Monitorowanie i kontrolowanie odbywa się ciągle. Trzeba śledzić skuteczność zaplanowanych reakcji i ponawiać analizę, gdy pojawią się sygnały.
+  wrong:
+    a: Zaplanowanie reakcji nie oznacza kontrolowania ryzyka.
+    b: Powtarzanie nieaktualnej analizy nie jest monitorowaniem.
+    c: Potajemne przeniesienie ryzyka oznacza porzucenie odpowiedzialności za narażenie.

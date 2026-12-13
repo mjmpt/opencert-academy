@@ -1,0 +1,44 @@
+id: psmi-q-0085
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During refinement for a one-Sprint data export, a manager insists on assigning each item a size so forecasts
+  match a budget.
+question: Who is responsible for sizing?
+options:
+- id: a
+  text: The Developers who will do the work.
+- id: b
+  text: The manager, because the manager owns the budget.
+- id: c
+  text: The Product Owner, because the Product Owner orders the backlog.
+- id: d
+  text: The Scrum Master, because the Scrum Master facilitates refinement.
+answer:
+- a
+explanation:
+  correct: The Developers who will perform the work are responsible for sizing it; the manager can provide budget
+    constraints as input.
+  wrong:
+    b: Budget ownership does not make the manager responsible for estimating the work.
+    c: The Product Owner orders the backlog but does not size its items.
+    d: The Scrum Master may facilitate discussion but does not assign estimates.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Developers who will be doing the work are responsible for the sizing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

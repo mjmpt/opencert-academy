@@ -1,0 +1,46 @@
+id: lfcs-q-0049
+exam: lfcs
+objective_ids:
+- lfcs-storage-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintenance ticket approves adding an empty 40 GiB disk to an existing volume group. The administrator
+  has confirmed its stable device ID and that it contains no needed data.
+question: Which command initializes that device for LVM before it is added to the volume group?
+options:
+- id: a
+  text: vgcreate
+- id: b
+  text: mkfs.xfs
+- id: c
+  text: lvcreate
+- id: d
+  text: pvcreate
+answer:
+- d
+explanation:
+  correct: pvcreate writes LVM physical volume metadata so the device can participate in a volume group. The target
+    identity must be verified because this changes the device.
+  wrong:
+    a: vgcreate creates a new volume group from physical volumes. The request is to initialize the confirmed disk
+      first.
+    b: mkfs.xfs creates an XFS filesystem on a block device and would not prepare it as an LVM physical volume.
+    c: lvcreate allocates a logical volume from free extents in an existing volume group. It does not initialize
+      a raw device as a PV.
+sources:
+- url: https://man7.org/linux/man-pages/man8/pvcreate.8.html
+  title: pvcreate(8)
+  checked: '2026-12-13'
+  expect:
+  - initializes a Physical Volume (PV) on a device
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

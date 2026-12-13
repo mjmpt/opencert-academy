@@ -1,0 +1,20 @@
+id: az700-q-0019
+exam: az-700
+lang: it
+scenario: Un’azienda deve consentire ai dipendenti di connettersi da laptop Windows e macOS gestiti. Il progetto richiede l’accesso Microsoft Entra per i singoli utenti. L’ingegnere di rete sta scegliendo un tunnel P2S e preparando il pacchetto client.
+question: Quale combinazione di tunnel e client deve essere convalidata rispetto ai requisiti Microsoft?
+options:
+- id: a
+  text: OpenVPN con Azure VPN Client supportato e configurazione del gateway Entra
+- id: b
+  text: SSTP con il client macOS integrato e una chiave precondivisa condivisa
+- id: c
+  text: IKEv2 con una regola NSG che autentica gli utenti tramite Entra ID
+- id: d
+  text: Qualsiasi tipo di tunnel, perché l’autenticazione Entra è indipendente dalla configurazione del gateway
+explanation:
+  correct: Il flusso P2S Entra documentato usa una configurazione OpenVPN supportata e impostazioni compatibili di Azure VPN Client. Il team deve verificare i requisiti aggiornati del client e del gateway.
+  wrong:
+    b: Il supporto del client SSTP è limitato in base alla piattaforma e una chiave condivisa non equivale all’autenticazione utente Microsoft Entra.
+    c: Un NSG filtra il traffico di rete; non autentica gli utenti P2S.
+    d: È necessario verificare la compatibilità della configurazione del tunnel, del gateway, del tenant e del client.

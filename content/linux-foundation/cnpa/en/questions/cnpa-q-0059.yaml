@@ -1,0 +1,44 @@
+id: cnpa-q-0059
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service team cannot reproduce a production release because its deployment configuration references an
+  image tag that is moved to newer builds over time.
+question: Which change best improves the ability to identify and roll back the deployed artifact?
+options:
+- id: a
+  text: Keep the moving tag and record its current value in a chat message.
+- id: b
+  text: Remove image references from the repository and rely on cluster defaults.
+- id: c
+  text: Rebuild the image from the same source branch during every rollback.
+- id: d
+  text: Use a stable version or immutable digest in versioned desired state.
+answer:
+- d
+explanation:
+  correct: Versioned desired state should identify the artifact intentionally deployed, making the revision and
+    rollback target traceable.
+  wrong:
+    a: Chat does not make the mutable reference reproducible or part of the reviewed source history.
+    b: An implicit default hides which artifact a source revision intends to run.
+    c: Rebuilding can produce a different artifact and does not identify the original deployed bytes.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Desired state is stored in a way that enforces immutability, versioning and retains a complete version history.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

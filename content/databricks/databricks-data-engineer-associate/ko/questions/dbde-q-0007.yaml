@@ -1,0 +1,20 @@
+id: dbde-q-0007
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 팀이 JSON 파일을 연속적으로 받고 있으며, 지속 가능한 재시작 진행 상태를 갖춘 증분 처리가 필요합니다.
+question: 이 요구 사항에 가장 적합한 수집 방식은 무엇입니까?
+options:
+- id: a
+  text: 전용 체크포인트와 스키마 위치를 지정하여 Auto Loader를 사용합니다.
+- id: b
+  text: 매 트리거마다 전체 디렉터리를 읽고 대상 테이블을 덮어씁니다.
+- id: c
+  text: 각 마이크로배치가 성공할 때마다 체크포인트를 삭제합니다.
+- id: d
+  text: 클러스터 로컬 디스크에 파일을 수동으로 복사합니다.
+explanation:
+  correct: Auto Loader는 체크포인트 기반 처리와 스키마 추적 기능을 갖춘 cloudFiles 수집을 제공합니다.
+  wrong:
+    b: 전체를 다시 읽고 덮어쓰면 증분 진행 상태가 사라지며 비용이 증가하거나 이력이 손실될 수 있습니다.
+    c: 체크포인트 상태를 삭제하면 안정적으로 복구할 수 없고 파일이 다시 검색될 수 있습니다.
+    d: 클러스터 로컬 디스크는 지속 가능한 증분 수집 설계가 아닙니다.

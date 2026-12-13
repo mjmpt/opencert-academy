@@ -1,0 +1,20 @@
+id: lfcs-q-0066
+exam: lfcs
+lang: ja
+scenario: チームがNFSのautomountユニットを追加し、ネットワークの準備完了まで待機させたいと考えています。.automountユニットにAfter=network-online.targetを指定する案が出ています。
+question: 最も適切な設定方針はどれですか？
+options:
+- id: a
+  text: .automountはネットワークマウント自体を実行するため、この順序指定を維持する。
+- id: b
+  text: .automountにUser=nfsを設定して、リモートサーバーが準備完了状態を確立できるようにする。
+- id: c
+  text: ネットワーク固有のマウント順序指定は対になるmountユニットに設定し、.automountには設定しない。
+- id: d
+  text: .automountの下にもう1つautomountを入れ子にして、ネットワークの順序指定を分離する。
+explanation:
+  correct: ファイルシステム操作はmountユニットが処理し、systemdはそこでネットワーク依存関係を指定します。systemdは、automountをnetwork-onlineの後に順序付けると循環依存が発生する可能性があると警告しています。
+  wrong:
+    a: automountユニットはパスへのアクセスを監視します。ファイルシステムのマウントは実行せず、提案された順序指定は循環依存を形成する可能性があります。
+    b: User=はマウントユニットで有用な設定ではなく、automountに指定してもネットワークの準備完了状態は表せません。
+    d: 入れ子になったautomountは推奨されません。内側のマウントポイントを確立すると外側のマウントが固定され、本来の目的が損なわれるためです。

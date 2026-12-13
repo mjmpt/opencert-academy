@@ -1,0 +1,45 @@
+id: lfcs-q-0010
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service account must run a script every Monday at 02:15 from its own crontab. The operator is checking
+  the five time fields before installation.
+question: Which schedule fields express that weekly run time?
+options:
+- id: a
+  text: 15 2 * 1 * followed by the absolute script path.
+- id: b
+  text: 2 15 * * 1 followed by the absolute script path.
+- id: c
+  text: 15 2 1 * * followed by the absolute script path.
+- id: d
+  text: 15 2 * * 1 followed by the absolute script path.
+answer:
+- d
+explanation:
+  correct: Cron fields are minute, hour, day of month, month, and day of week. The values 15 and 2 select 02:15,
+    and 1 selects Monday in the day-of-week field.
+  wrong:
+    a: The 1 is in the month field, selecting January rather than Monday.
+    b: This reverses minute and hour, scheduling at minute 2 of hour 15 rather than at 02:15.
+    c: The 1 is in day-of-month, which means the first day of each month, not every Monday.
+sources:
+- url: https://man7.org/linux/man-pages/man5/crontab.5.html
+  title: crontab(5) Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - The time and date fields are
+  - day of week
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

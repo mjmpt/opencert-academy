@@ -1,0 +1,44 @@
+id: cba-q-0047
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monorepo has two Components, each with a separate TechDocs directory. Both entity pages currently show
+  documentation generated from the first service's directory.
+question: What is the best first correction?
+options:
+- id: a
+  text: Move both TechDocs paths into metadata.tags so the catalog can compare them.
+- id: b
+  text: Add the same managed-by-origin-location value to both descriptors.
+- id: c
+  text: Set backstage.io/orphan to false on the second Component.
+- id: d
+  text: Give each descriptor the TechDocs reference that resolves to its own documentation source.
+answer:
+- d
+explanation:
+  correct: The TechDocs reference is entity metadata that identifies the documentation source, and each relative
+    path is resolved from its descriptor.
+  wrong:
+    a: Tags are not the documented TechDocs source reference.
+    b: The origin location is catalog-maintained provenance and does not select TechDocs input.
+    c: Orphan is a catalog-managed marker and does not route documentation generation.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+  title: Well-known Annotations on Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backstage.io/techdocs-ref
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

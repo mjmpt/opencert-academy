@@ -1,0 +1,45 @@
+id: pcpp1-q-0030
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.10
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python 3 scheduler copies a nested routing configuration for an operator to edit. The copy must preserve
+  the live version unchanged, including nested target lists, and the configuration contains only ordinary dictionaries,
+  lists, and scalar values.
+question: Which standard-library operation best fits this isolation requirement?
+options:
+- id: a
+  text: Call `copy.copy()` once and assume nested values are independent.
+- id: b
+  text: Assign the configuration to a second variable and edit through that name.
+- id: c
+  text: Call `id()` on the configuration and use the returned integer as a clone.
+- id: d
+  text: Call `copy.deepcopy()` on the complete configuration before editing it.
+answer:
+- d
+explanation:
+  correct: '`copy.deepcopy()` recursively copies supported contained objects, giving the edited candidate separate
+    nested dictionaries and lists for this data structure.'
+  wrong:
+    a: '`copy.copy()` is shallow. The outer dictionary is new, but nested mutable values remain shared.'
+    b: Assignment creates another binding to the same object graph, so nested edits also affect the original.
+    c: '`id()` returns an integer representing identity; it creates no object and cannot serve as a clone.'
+sources:
+- url: https://docs.python.org/3/library/copy.html
+  title: copy module (Python)
+  checked: '2026-12-13'
+  expect:
+  - A deep copy constructs a new compound object and then, recursively, inserts copies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

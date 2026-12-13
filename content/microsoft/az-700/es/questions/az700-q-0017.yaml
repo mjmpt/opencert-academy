@@ -1,0 +1,28 @@
+id: az700-q-0017
+exam: az-700
+lang: es
+scenario: Un ingeniero de redes está creando una VPN S2S de Azure hacia una sucursal.
+  El punto de conexión público de la sucursal es 203.0.113.40 y su LAN accesible es
+  10.44.0.0/16. La VNet de Azure usa 10.70.0.0/16.
+question: ¿Qué recurso de Azure debe describir el punto de conexión de la sucursal
+  y sus prefijos LAN?
+options:
+- id: a
+  text: Una tabla de rutas asociada a la subred de la sucursal
+- id: b
+  text: Un perfil de cliente VPN de Azure para cada enrutador de la sucursal
+- id: c
+  text: Una puerta de enlace de red local que contenga el punto de conexión público
+    y los prefijos remotos
+- id: d
+  text: Un grupo de seguridad de red con la red remota como etiqueta de servicio
+explanation:
+  correct: La puerta de enlace de red local representa el dispositivo VPN remoto en
+    la configuración de Azure y registra su dirección pública y los prefijos accesibles.
+  wrong:
+    a: Una tabla de rutas controla el enrutamiento de las subredes de Azure y no representa
+      el par VPN remoto.
+    b: Los perfiles de cliente P2S son para clientes individuales y no definen un
+      sitio remoto S2S.
+    d: Una NSG filtra el tráfico y no puede definir el punto de conexión VPN remoto
+      ni los prefijos de ruta.

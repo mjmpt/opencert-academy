@@ -1,0 +1,45 @@
+id: jsec-q-0012
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an incident, repeated matching traffic produces a burst of IDP events. The logging team needs enough
+  evidence to investigate without flooding its collector.
+question: Which behavior should the operator account for before increasing log volume?
+options:
+- id: a
+  text: Log suppression can consolidate repeated similar events, and it is enabled by default.
+- id: b
+  text: IDP events are generated only when system logging is disabled.
+- id: c
+  text: Disabling suppression is required for IDP events to reach a remote collector.
+- id: d
+  text: IDP writes an event for every packet, and suppression applies only to system messages.
+answer:
+- a
+explanation:
+  correct: Juniper documents log suppression as a way to reduce repeated IDP event volume and states that it is
+    enabled by default.
+  wrong:
+    b: IDP event logging supplements standard Junos system logging, which continues when IDP is enabled.
+    c: Suppression controls event volume. It is not described as a prerequisite for remote forwarding.
+    d: The documentation describes suppression of repeated IDP events and does not promise a separate record for
+      every packet.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-event-logging.html
+  title: IDP Event Logging (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - log suppression is enabled by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

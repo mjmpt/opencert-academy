@@ -1,0 +1,47 @@
+id: awsscs-q-0036
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A database subnet in a three-tier application should accept its listener connection only from application
+  instances. The application tier has a dedicated security group, and unrelated workloads share the VPC.
+question: Which inbound rule best limits database access to the intended tier?
+options:
+- id: a
+  text: Allow the database port from the entire VPC CIDR
+- id: b
+  text: Allow the database port from the internet gateway
+- id: c
+  text: Allow all TCP ports from the load balancer subnet
+- id: d
+  text: Allow the database port from the application security group
+answer:
+- d
+explanation:
+  correct: Referencing the application tier group expresses the intended workload relationship and avoids granting
+    the same database port to unrelated VPC resources.
+  wrong:
+    a: A VPC-wide CIDR includes workloads that are outside the approved application tier, so it broadens the trust
+      boundary.
+    b: An internet gateway is a routing component, not the identity of the application callers, and this would expose
+      the database boundary to public sources.
+    c: The load balancer subnet is the client-facing tier and should not receive direct database permission across
+      every TCP port.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-security-groups.html
+  title: Control traffic to your AWS resources using security groups
+  checked: '2026-12-13'
+  expect:
+  - A security group controls the traffic that is allowed to reach and leave the resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

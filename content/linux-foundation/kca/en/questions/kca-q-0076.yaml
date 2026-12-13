@@ -1,0 +1,45 @@
+id: kca-q-0076
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform administrator applies a PolicyException in a cluster where the feature has not been configured.
+  The resource is still evaluated by the referenced policy.
+question: Which configuration should the administrator verify first?
+options:
+- id: a
+  text: Convert the policy into a ClusterPolicyReport resource.
+- id: b
+  text: Turn off background scans for every policy in the cluster.
+- id: c
+  text: Enable PolicyExceptions and specify the namespaces allowed to use them.
+- id: d
+  text: Expose the metrics service through a public LoadBalancer.
+answer:
+- c
+explanation:
+  correct: PolicyExceptions are disabled by default. Kyverno requires the feature flag and an exception namespace
+    configuration before they can be used.
+  wrong:
+    a: A report records results and is not the policy being excepted.
+    b: Background scans are separate from enabling the exception resource.
+    d: Metrics exposure has no role in enabling PolicyExceptions.
+sources:
+- url: https://kyverno.io/docs/guides/exceptions/
+  title: Policy Exceptions
+  checked: '2026-12-13'
+  expect:
+  - PolicyExceptions are disabled by default
+  - exceptionNamespace flag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,96 @@
+# HashiCorp Certified: Vault Associate (003). Official certification and exam objective pages checked 2026-12-12.
+# Objective names are short paraphrases of the current numbered objective list. No domain weights are published.
+exams:
+  - id: vault-associate
+    vendor: HashiCorp
+    name: "HashiCorp Certified: Vault Associate"
+    code: "Vault Associate 003"
+    version: "Vault Associate 003; Vault 1.19"
+    target_for_content: true
+    version_notes: "The currently registerable exam is version 003 and tests Vault 1.19. Older 002 is not selected. HashiCorp's certification page identifies 003 as the current version and lists the active exam objectives."
+    exam_languages: [en]
+    language_notes: "HashiCorp lists English. No Polish or other exam language is listed on the current certification page."
+    question_count: "not published on official pages checked"
+    question_types: [multiple choice]
+    duration_minutes: 60
+    passing_score: "to confirm"
+    aliases: ["Vault Associate", "HashiCorp Certified Vault Associate"]
+    practice: { questions: 50, minutes: 60, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: ["questions", "pass"], note: "The vendor publishes an hour-long exam and item types but not an item count or passing score. A 50-item practice set and 70% practice threshold are explicit estimates, not vendor facts." }
+    price_usd: "$70.50 plus applicable tax"
+    retirement: "not stated; credential expires after 2 years"
+    level: associate
+    checked: 2026-12-12
+    notes: "Basic terminal skills and an understanding of cloud or on-premises architecture and security are recommended prerequisites."
+    sources:
+      - https://developer.hashicorp.com/certifications/vault-associate
+      - https://developer.hashicorp.com/vault/tutorials/associate-cert-003/associate-review-003
+      - https://developer.hashicorp.com/vault/tutorials/associate-cert-003/associate-study-003
+      - https://developer.hashicorp.com/vault/tutorials/associate-cert-003/associate-questions-003
+    domains:
+      - id: vault-1
+        name: "Authentication methods"
+        objectives:
+          - { id: vault-1a, name: "Explain authentication methods and their purposes" }
+          - { id: vault-1b, name: "Select authentication methods for a use case" }
+          - { id: vault-1c, name: "Distinguish human and machine authentication" }
+          - { id: vault-1d, name: "Explain identities and groups" }
+          - { id: vault-1e, name: "Authenticate through the API, CLI, and UI" }
+          - { id: vault-1f, name: "Configure authentication through the API, CLI, and UI" }
+      - id: vault-2
+        name: "Vault policies"
+        objectives:
+          - { id: vault-2a, name: "Explain how policies control access" }
+          - { id: vault-2b, name: "Read policy path syntax" }
+          - { id: vault-2c, name: "Interpret policy capabilities" }
+          - { id: vault-2d, name: "Choose policies for access requirements" }
+          - { id: vault-2e, name: "Configure policies through the UI and CLI" }
+      - id: vault-3
+        name: "Vault tokens"
+        objectives:
+          - { id: vault-3a, name: "Choose service or batch tokens for a workload" }
+          - { id: vault-3b, name: "Explain root token use and lifecycle" }
+          - { id: vault-3c, name: "Use token accessors to manage token metadata" }
+          - { id: vault-3d, name: "Explain token time-to-live effects" }
+          - { id: vault-3e, name: "Explain orphan token behavior" }
+          - { id: vault-3f, name: "Create tokens for specific requirements" }
+      - id: vault-4
+        name: "Vault leases"
+        objectives:
+          - { id: vault-4a, name: "Explain the purpose of a lease ID" }
+          - { id: vault-4b, name: "Renew leases when appropriate" }
+          - { id: vault-4c, name: "Revoke leases when appropriate" }
+      - id: vault-5
+        name: "Secrets engines"
+        objectives:
+          - { id: vault-5a, name: "Choose a secrets engine for a use case" }
+          - { id: vault-5b, name: "Compare dynamic and static secrets" }
+          - { id: vault-5c, name: "Explain Transit secrets engine use cases" }
+          - { id: vault-5d, name: "Explain the purpose of secrets engines" }
+          - { id: vault-5e, name: "Explain response wrapping" }
+          - { id: vault-5f, name: "Explain the benefits of short-lived generated secrets" }
+          - { id: vault-5g, name: "Enable secrets engines through the API, CLI, and UI" }
+          - { id: vault-5h, name: "Access secrets through the API, CLI, and UI" }
+      - id: vault-6
+        name: "Encryption as a service"
+        objectives:
+          - { id: vault-6a, name: "Encrypt and decrypt data with Transit" }
+          - { id: vault-6b, name: "Rotate Transit encryption keys" }
+      - id: vault-7
+        name: "Vault architecture fundamentals"
+        objectives:
+          - { id: vault-7a, name: "Explain how Vault encrypts stored data" }
+          - { id: vault-7b, name: "Explain sealing and unsealing" }
+          - { id: vault-7c, name: "Configure Vault environment variables" }
+      - id: vault-8
+        name: "Vault deployment architecture"
+        objectives:
+          - { id: vault-8a, name: "Choose a cluster strategy for managed or self-managed Vault" }
+          - { id: vault-8b, name: "Explain Vault storage backend options" }
+          - { id: vault-8c, name: "Explain Shamir sharing and unseal keys" }
+          - { id: vault-8d, name: "Explain disaster recovery and performance replication" }
+          - { id: vault-8e, name: "Compare managed and self-managed Vault" }
+      - id: vault-9
+        name: "Access management architecture"
+        objectives:
+          - { id: vault-9a, name: "Explain Vault Agent capabilities" }
+          - { id: vault-9b, name: "Explain Vault Secrets Operator capabilities" }

@@ -1,0 +1,45 @@
+id: cba-q-0003
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team reviews the generated Backstage directory to find where the user-facing interface and server-side
+  features are packaged.
+question: Which description matches the generated project layout?
+options:
+- id: a
+  text: The root package is the frontend, while `packages/app` contains the production database.
+- id: b
+  text: '`catalog-info.yaml` is the backend executable, while `app-config.yaml` is the frontend bundle.'
+- id: c
+  text: '`packages/app` contains the frontend app and `packages/backend` contains the backend app.'
+- id: d
+  text: '`packages/backend` contains the browser UI, while `packages/app` contains server plugins.'
+answer:
+- c
+explanation:
+  correct: The generated structure places the functioning frontend app in `packages/app` and includes a backend
+    in `packages/backend`.
+  wrong:
+    a: The root manifest coordinates the project; the app package is the frontend and is not the production database.
+    b: The catalog descriptor and app configuration are files, not executable packages or bundles.
+    d: This reverses the responsibilities shown in the generated project layout.
+sources:
+- url: https://backstage.io/docs/getting-started/
+  title: Standalone Installation (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - packages/app
+  - packages/backend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

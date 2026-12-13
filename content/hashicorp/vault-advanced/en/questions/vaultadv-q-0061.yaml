@@ -1,0 +1,44 @@
+id: vaultadv-q-0061
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company wants a western Vault Enterprise cluster to serve local reads of shared KV data while the eastern
+  cluster remains the write authority.
+question: Which topology best matches this requirement?
+options:
+- id: a
+  text: Enable performance replication with an eastern primary and western secondary
+- id: b
+  text: Add ordinary HA standby nodes to the eastern cluster
+- id: c
+  text: Configure two independent performance primaries for active-active writes
+- id: d
+  text: Replace the eastern cluster with a local storage backend in the west
+answer:
+- a
+explanation:
+  correct: Performance replication connects a primary to a separate client-serving secondary cluster for regional
+    performance.
+  wrong:
+    b: HA standbys remain nodes in the eastern cluster and do not provide a separate western cluster.
+    c: Performance replication supports only one active primary and does not support active-active writes.
+    d: A local storage backend in the west does not replicate the eastern configuration and shared secrets.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance
+  title: Performance replication
+  checked: '2026-12-13'
+  expect:
+  - Performance replication adds Vault Enterprise clusters that serve client requests.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: ghf-q-0005
+exam: github-foundations
+lang: es
+scenario: Un equipo usa GitHub para alojar su código y debatir los cambios propuestos. Un desarrollador pregunta si los comandos
+  de ramas y confirmaciones del equipo seguirán funcionando si la organización se cambia a otro servicio de alojamiento.
+question: ¿Qué respuesta distingue correctamente Git de GitHub?
+options:
+- id: a
+  text: Los comandos de Git requieren cuentas de GitHub, por lo que cambiar de proveedor elimina el historial del repositorio.
+- id: b
+  text: Git administra el historial de versiones, mientras que GitHub aloja repositorios de Git y ofrece herramientas de colaboración.
+- id: c
+  text: GitHub crea confirmaciones, mientras que Git solo almacena copias de archivos sin historial.
+- id: d
+  text: Git y GitHub son dos nombres para la misma base de datos de repositorios alojados.
+explanation:
+  correct: Git proporciona operaciones e historial de control de versiones. GitHub aloja repositorios y añade herramientas
+    de plataforma para la colaboración.
+  wrong:
+    a: Git se puede usar sin GitHub. Cambiar de proveedor de alojamiento no elimina por sí mismo el historial de Git de un
+      repositorio.
+    c: Git crea y administra confirmaciones. GitHub aloja repositorios y proporciona una plataforma de colaboración.
+    d: 'Los términos describen conceptos relacionados pero distintos: software de control de versiones y plataforma de alojamiento.'

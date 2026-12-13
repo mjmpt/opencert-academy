@@ -1,0 +1,45 @@
+id: ghactions-q-0052
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform repository contains a workflow with several jobs. Another repository needs to run that workflow
+  as part of its own release run and pass a deployment target.
+question: What must the called workflow declare to support this use?
+options:
+- id: a
+  text: A composite action declaration under runs using composite
+- id: b
+  text: The workflow_call event under on, with a declared input if needed
+- id: c
+  text: A starter-workflow metadata file beside the caller
+- id: d
+  text: A workflow_dispatch event with the target as a manual input
+answer:
+- b
+explanation:
+  correct: A reusable workflow must declare workflow_call. Its inputs can define the values a caller passes to the
+    called workflow.
+  wrong:
+    a: Composite action metadata packages steps and is invoked within a job step, not as a complete called workflow.
+    c: Template metadata describes an option presented during workflow setup; it does not define a run-time call
+      interface.
+    d: workflow_dispatch enables manual initiation and does not make a workflow callable by another workflow.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - values for on must include workflow_call
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

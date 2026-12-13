@@ -1,0 +1,45 @@
+id: vaultadv-q-0036
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Vault runs inside Kubernetes and its Kubernetes auth configuration uses a short-lived local service account
+  token for TokenReview requests. After a pod replacement, client logins fail.
+question: Which investigation is most directly relevant to this failure?
+options:
+- id: a
+  text: Disable service account token expiry for every application pod.
+- id: b
+  text: Increase the Vault client's secret policy to include all paths.
+- id: c
+  text: Replace the Vault listener certificate with the Kubernetes API certificate.
+- id: d
+  text: Check whether Vault can reread a valid local token and reach the Kubernetes TokenReview API.
+answer:
+- d
+explanation:
+  correct: Kubernetes auth depends on Vault being able to submit TokenReview requests, and short-lived reviewer
+    credentials must remain valid or be refreshed.
+  wrong:
+    a: Disabling expiry globally is not the immediate diagnosis and changes workload credential risk broadly.
+    b: A Vault policy controls post-login authorization and does not repair failed identity validation.
+    c: The listener certificate authenticates the Vault endpoint; it is not the reviewer credential for TokenReview.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth/kubernetes
+  title: Kubernetes auth method (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - TokenReview API
+  - short-lived tokens
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

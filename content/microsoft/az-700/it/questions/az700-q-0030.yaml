@@ -1,0 +1,30 @@
+id: az700-q-0030
+exam: az-700
+lang: it
+scenario: Un’azienda pianifica 85 filiali con un gateway VPN per utenti remoti nel
+  proprio hub. Il team ha stimato il traffico medio, ma non il picco durante il failover
+  regionale.
+question: Che cosa dovrebbe fare prima di scegliere le unità di scalabilità del gateway?
+options:
+- id: a
+  text: Selezionare la scalabilità minima e monitorare dopo la migrazione di tutte
+    le filiali
+- id: b
+  text: Basarsi solo sul numero di filiali, perché le unità di scalabilità rappresentano
+    il numero di filiali
+- id: c
+  text: Dimensionare ogni gateway in base a throughput, tunnel e domanda di failover
+    specifici del servizio
+- id: d
+  text: Scegliere lo stesso numero di unità di scalabilità per ogni tipo di gateway
+explanation:
+  correct: La scalabilità del gateway deve tenere conto di throughput, concorrenza,
+    numero di tunnel e carico di failover. Le indicazioni per il dimensionamento dipendono
+    dal tipo di gateway.
+  wrong:
+    a: Migrare tutte le filiali prima di convalidare la capacità di picco crea un
+      rischio di produzione evitabile.
+    b: Il solo numero di filiali non tiene conto del throughput, della concorrenza
+      degli utenti o della domanda in caso di guasto.
+    d: Le unità di scalabilità non sono una misura universale condivisa dai diversi
+      tipi di gateway.

@@ -1,0 +1,23 @@
+id: ghactions-q-0074
+exam: github-actions
+lang: es
+scenario: Una acción compartida corrige una condición de reintento sin cambiar entradas, salidas ni permisos. Su línea estable
+  actual es v3.2 y el equipo quiere el menor incremento de versión compatible.
+question: ¿Qué etiqueta de versión se ajusta a la estrategia de lanzamientos documentada?
+options:
+- id: a
+  text: v4, porque cada nueva confirmación requiere una nueva línea mayor.
+- id: b
+  text: v3.3, porque las correcciones se publican como una nueva versión menor.
+- id: c
+  text: v3.2.1, porque las correcciones de errores compatibles con versiones anteriores usan una versión de parche.
+- id: d
+  text: v3, porque los lanzamientos de parche deben reemplazar únicamente el alias mayor.
+explanation:
+  correct: La guía de lanzamientos de GitHub asigna las correcciones de errores compatibles con versiones anteriores a versiones
+    de parche, por lo que corresponde un parche posterior a v3.2.
+  wrong:
+    a: Una nueva línea mayor indica cambios incompatibles, que el escenario excluye explícitamente.
+    b: Una versión menor comunica nueva funcionalidad compatible con versiones anteriores, no solo una corrección de errores.
+    d: El alias mayor puede mantenerse para que apunte a un lanzamiento compatible, pero no es la etiqueta específica del
+      parche de ese lanzamiento.

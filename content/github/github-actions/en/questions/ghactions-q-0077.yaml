@@ -1,0 +1,48 @@
+id: ghactions-q-0077
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository owner granted organization access to a private reusable workflow. Its caller is still blocked
+  because the organization permits only locally owned components, and the shared workflow is hosted in a different
+  organization.
+question: Which administrator should change the effective policy so the caller can use this workflow?
+options:
+- id: a
+  text: The organization policy owner should review and allow the specific external reusable workflow.
+- id: b
+  text: The action author should publish an unrelated composite action to Marketplace.
+- id: c
+  text: The called repository owner should make the repository public immediately.
+- id: d
+  text: The caller repository owner should increase the job timeout.
+answer:
+- a
+explanation:
+  correct: The organization policy determines which external actions and reusable workflows may run. A narrow, reviewed
+    policy update addresses this restriction.
+  wrong:
+    b: Publishing another action does not authorize the existing reusable workflow or change the caller organization's
+      policy.
+    c: Making the repository public would widen visibility and still would not overcome a policy that permits only
+      local components.
+    d: Timeout configuration cannot change the organization allow policy that blocks the component before a job
+      can use it.
+sources:
+- url: https://docs.github.com/en/organizations/managing-organization-settings/disabling-or-limiting-github-actions-for-your-organization
+  title: Disabling or limiting GitHub Actions for your organization
+  checked: '2026-12-13'
+  expect:
+  - You can enable, disable, and limit GitHub Actions for an organization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

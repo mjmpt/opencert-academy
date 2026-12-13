@@ -1,0 +1,23 @@
+id: dbde-q-0056
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma atualização gold consome duas tabelas do Unity Catalog, ambas regravadas a cada fechamento mensal.
+  O job deve aguardar até que as duas tabelas de fechamento tenham sido alteradas.
+question: Qual condição de atualização de tabela o engenheiro deve configurar?
+options:
+- id: a
+  text: Iniciar quando qualquer tabela monitorada tiver uma atualização
+- id: b
+  text: Iniciar em uma programação horária fixa
+- id: c
+  text: Iniciar quando um arquivo chegar ao caminho de saída gold
+- id: d
+  text: Iniciar quando todas as tabelas monitoradas tiverem sido atualizadas
+explanation:
+  correct: A condição para todas as tabelas está de acordo com um contrato que exige a atualização de ambas as entradas
+    monitoradas antes da execução subsequente.
+  wrong:
+    a: Qualquer uma permite que a primeira entrada dispare o processamento antes que a outra tabela de fechamento
+      seja alterada.
+    b: Um horário não determina se ambas as tabelas de origem mensais estão prontas.
+    c: A dependência especificada é de atualizações de tabelas, não de arquivos no caminho de saída.

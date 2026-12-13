@@ -83,7 +83,7 @@
   "home.q4": "Ai-je besoin d'un compte ?",
   "home.a4": "Un compte enregistre votre progression, vous permet de passer des simulations chronométrées et conserve vos résultats. Pendant l'avant-première privée, seuls les testeurs invités peuvent se connecter.",
   "home.q5": "Quelles langues sont disponibles ?",
-  "home.a5": "Le site fonctionne en 16 langues. Chaque cours est rédigé en anglais, et aussi dans celles de ces langues où l'éditeur propose l'examen, pour que vous puissiez étudier dans la langue de votre examen. Les termes techniques des produits restent en anglais, tels qu'ils apparaissent dans la console et à l'examen.",
+  "home.a5": "Le site fonctionne en 17 langues. Chaque cours est rédigé en anglais, et aussi dans celles de ces langues où l'éditeur propose l'examen, pour que vous puissiez étudier dans la langue de votre examen. Les termes techniques des produits restent en anglais, tels qu'ils apparaissent dans la console et à l'examen.",
   "home.q6": "OpenCert Academy fait-il partie de Microsoft, d'AWS ou d'un autre éditeur ?",
   "home.a6": "Non. Il est indépendant. Les noms des éditeurs n'apparaissent que pour indiquer l'examen couvert par un cours. Vérifiez toujours les détails de l'examen sur la page de l'éditeur avant de vous inscrire.",
   "home.final_h": "Votre prochaine certification commence par une leçon",
@@ -721,5 +721,7 @@
   "palette.open": "pour ouvrir",
   "palette.anywhere": "pour chercher partout",
   "course.week_label": "Cette semaine",
-  "course.week_goal": "%d jours d'étude sur %d cette semaine"
+  "course.week_goal": "%d jours d'étude sur %d cette semaine",
+  "lang.pl": "Polski",
+  "lang.short.pl": "PL"
 }

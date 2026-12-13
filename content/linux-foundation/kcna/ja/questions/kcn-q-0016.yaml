@@ -1,0 +1,20 @@
+id: kcn-q-0016
+exam: kcna
+lang: ja
+scenario: ある Pod が Pending です。必要なラベルを持つ Node は 1 台ありますが、その Node には要求されたメモリが十分にありません。
+question: オンコール担当者は最初に何を調べるべきですか？
+options:
+- id: a
+  text: クラスターからすべての affinity と taint を削除する
+- id: b
+  text: コンテナーのイメージ プル ポリシーを Always に変更する
+- id: c
+  text: Pod のイベント、Node ラベル、要求メモリと割り当て可能メモリを調べる
+- id: d
+  text: 確認せずにすべての Node taint に対する toleration を追加する
+explanation:
+  correct: イベントと容量の情報を確認すれば、この状況に関係する両方の制約を検証できます。
+  wrong:
+    a: すべての保護策を削除しても原因の診断にはならず、安全でない配置を許すおそれがあります。
+    b: イメージのプルは Node の割り当て後に行われるため、メモリ不足は解消できません。
+    d: 広範な toleration を追加してもメモリ容量は増えず、不適切な配置を許すおそれがあります。

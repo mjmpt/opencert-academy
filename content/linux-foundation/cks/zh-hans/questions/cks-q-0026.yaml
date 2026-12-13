@@ -1,0 +1,20 @@
+id: cks-q-0026
+exam: cks
+lang: zh-hans
+scenario: 一个三节点 kubeadm 控制平面计划进行补丁升级。第一个控制平面节点已安装目标版本的 kubeadm 软件包，变更负责人希望在实施变更前检查是否可以升级以及有哪些可用版本。
+question: 负责人应运行哪个命令进行检查？
+options:
+- id: a
+  text: 在第一个控制平面节点上运行 kubeadm upgrade plan。
+- id: b
+  text: 在第一个控制平面节点上运行 kubectl uncordon。
+- id: c
+  text: 在第一个控制平面节点上运行 kubeadm upgrade node。
+- id: d
+  text: 在第一个控制平面节点上运行 kubeadm reset。
+explanation:
+  correct: kubeadm 流程使用 `kubeadm upgrade plan` 检查集群是否可以升级，并显示可用版本和组件配置状态。
+  wrong:
+    b: Uncordon 会在维护后使节点恢复可调度状态；它不会检查升级计划。
+    c: '`kubeadm upgrade node` 用于其他控制平面节点和节点配置，需在第一个控制平面节点的升级流程之后使用。'
+    d: Reset 会移除由 kubeadm 管理的本地集群状态，它不是用于规划升级的命令。

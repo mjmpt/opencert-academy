@@ -1,0 +1,44 @@
+id: pcet-q-0046
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A warehouse test suite repeats code that creates a temporary directory, writes sample data, and removes
+  the directory. A failure can currently leave the directory behind.
+question: Which unittest approach best centralizes this preparation and cleanup for each test case?
+options:
+- id: a
+  text: Store the directory path in a module global and reuse it across test runs.
+- id: b
+  text: Make one test create the directory and a later test remove it.
+- id: c
+  text: Put the preparation in setUp and register cleanup for the temporary directory.
+- id: d
+  text: Put both operations in the test runner so individual cases stay empty.
+answer:
+- c
+explanation:
+  correct: Per-test setup and cleanup keep the fixture lifecycle with each case and allow cleanup even when assertions
+    fail.
+  wrong:
+    a: A module global can leak state between cases and does not reliably clean up after an interrupted test.
+    b: Tests should not depend on execution order or on another case performing cleanup.
+    d: The runner orchestrates tests. Resource-specific preparation belongs with the tests that require it.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest documentation
+  checked: '2026-12-13'
+  expect:
+  - sharing of setup and shutdown code for tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

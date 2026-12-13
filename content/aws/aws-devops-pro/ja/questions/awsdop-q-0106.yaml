@@ -1,0 +1,20 @@
+id: awsdop-q-0106
+exam: aws-devops-pro
+lang: ja
+scenario: セキュリティチームは、GuardDuty の検出結果を EventBridge ルールにルーティングしています。チームがノイズの多い検出タイプに対する抑制ルールを作成した後、その検出結果からケースが作成されなくなりました。
+question: この動作を説明するものはどれですか？
+options:
+- id: a
+  text: AWS Config がリソースを非準拠と判定した場合にのみ、EventBridge は検出結果を受信する
+- id: b
+  text: GuardDuty の抑制は一致する検出結果を自動的にアーカイブし、EventBridge には送信しない
+- id: c
+  text: 検出タイプごとに CloudTrail の管理イベントを有効にする必要がある
+- id: d
+  text: EventBridge ルールでは、イベントソースとして組織の証跡を使用する必要がある
+explanation:
+  correct: 抑制ルールは一致する検出結果をアーカイブするため、EventBridge に送信されません。
+  wrong:
+    a: AWS Config のコンプライアンスステータスは、GuardDuty の検出結果が EventBridge に届くかどうかを制御しません。
+    c: GuardDuty の検出結果を EventBridge に配信するために、検出タイプごとに CloudTrail の管理イベントを有効にする必要はありません。
+    d: GuardDuty の検出結果のイベントソースとして、組織の証跡は必要ありません。

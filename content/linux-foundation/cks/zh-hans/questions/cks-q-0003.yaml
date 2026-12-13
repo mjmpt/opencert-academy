@@ -1,0 +1,21 @@
+id: cks-q-0003
+exam: cks
+lang: zh-hans
+scenario: 一个数据库 Pod 被两项入站策略选中。第一项允许来自 order API 的 TCP 5432 流量。第二项允许来自带有 team=analytics 标签的命名空间中 Pod 的所有端口流量。一个 analytics
+  测试 Pod 成功通过 TCP 8080 建立连接。
+question: 对观察到的连接，最合理的解释是什么？
+options:
+- id: a
+  text: 第二项策略创建时间较晚，因此会取代第一项。
+- id: b
+  text: 数据库 Pod 会从客户端继承 analytics 命名空间标签。
+- id: c
+  text: 匹配的策略会累加其允许的流量，而且第二条规则没有端口限制。
+- id: d
+  text: API 服务器将省略端口视为拒绝所有端口的请求。
+explanation:
+  correct: 对于某个方向，适用的 NetworkPolicy 是累加生效的。未设置 ports 限制的规则会允许其匹配对端在各个端口上的流量，因此 analytics 规则会允许 TCP 8080 流量。
+  wrong:
+    a: Kubernetes NetworkPolicy 规则不会按有序覆盖列表处理。匹配的策略会累加权限。
+    b: 客户端命名空间选择器会针对源命名空间进行评估；它不会作为标签继承到目标 Pod 上。
+    d: 省略 ports 字段并不表示拒绝所有端口。这表示匹配对端的流量不受目标端口限制。

@@ -1,0 +1,20 @@
+id: awsdop-q-0028
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 运营负责人需要持续根据规则评估 AWS 资源配置，并识别不合规的设置。
+question: 哪项服务最适合这种持续评估？
+options:
+- id: a
+  text: AWS Config
+- id: b
+  text: AWS SAM
+- id: c
+  text: CloudFormation 更改集
+- id: d
+  text: AWS CDK
+explanation:
+  correct: AWS Config 会评估资源配置及其合规性。它用于持续评估，而非编写或部署基础设施。
+  wrong:
+    b: SAM 支持无服务器应用程序建模和部署，不用于一般合规性评估。
+    c: 更改集会预览拟议的堆栈更新，不用于持续合规性监控。
+    d: CDK 是一种基础设施编写框架，可合成 CloudFormation 模板。

@@ -1,0 +1,45 @@
+id: gcd-q-0033
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retail team finds that its Cloud Build principal can edit project IAM even though the build only needs
+  to publish an image and write logs. The platform lead wants to reduce the blast radius while keeping builds working.
+question: Which change best meets the requirement?
+options:
+- id: a
+  text: Keep the default account and add an organization policy that hides IAM changes.
+- id: b
+  text: Move the build to a developer workstation that holds an owner credential.
+- id: c
+  text: Use a dedicated user-managed build account with only required logging and repository permissions.
+- id: d
+  text: Grant the build account project Editor so its permissions are consistent across environments.
+answer:
+- c
+explanation:
+  correct: A dedicated user-managed account allows task-scoped permissions and avoids relying on an unnecessarily
+    broad default identity.
+  wrong:
+    a: Hiding or constraining a console action does not remove excess permissions from the build principal.
+    b: A workstation with owner credentials increases exposure and weakens repeatability.
+    d: Editor broadens access instead of narrowing it.
+sources:
+- url: https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts
+  title: Run builds with a user-managed service account
+  checked: '2026-12-13'
+  expect:
+  - This default service account might have unnecessarily broad permissions
+  - principle of least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

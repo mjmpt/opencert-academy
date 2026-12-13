@@ -1,0 +1,43 @@
+id: pcpp1-q-0051
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A small support app becomes unresponsive because a button callback waits synchronously for a remote inventory
+  response.
+question: What change best preserves normal window interaction during a slow request?
+options:
+- id: a
+  text: Add more labels so the event loop has more redraw work
+- id: b
+  text: Move the slow operation off the GUI thread and return results for GUI-thread updates
+- id: c
+  text: Call mainloop a second time inside the callback
+- id: d
+  text: Replace the button command with a geometry manager
+answer:
+- b
+explanation:
+  correct: Long work must not block event processing, and widget updates should be coordinated on the GUI thread.
+  wrong:
+    a: Additional widgets do not make a blocked event loop responsive.
+    c: A nested event loop does not remove the blocking operation and complicates control flow.
+    d: A geometry manager controls placement and cannot schedule work.
+sources:
+- url: https://docs.python.org/3/library/tkinter.html
+  title: tkinter reference
+  checked: '2026-12-13'
+  expect:
+  - main loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

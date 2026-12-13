@@ -1,0 +1,44 @@
+id: awsscs-q-0014
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A CloudWatch log alarm enters ALARM during a controlled test, but the approved SNS endpoint receives nothing.
+question: What is the next best diagnostic?
+options:
+- id: a
+  text: Inspect the alarm action target and verify the SNS topic and subscription delivery path.
+- id: b
+  text: Change the Logs Insights query to return a larger count.
+- id: c
+  text: Replace the alarm with a composite alarm to force notification.
+- id: d
+  text: Treat the alarm state as proof that the subscriber accepted the message.
+answer:
+- a
+explanation:
+  correct: The alarm reached ALARM, so the input and evaluation stages operated for this test. Validate the configured
+    action target and downstream delivery.
+  wrong:
+    b: Changing a query after an ALARM transition does not diagnose a broken notification destination.
+    c: A composite alarm does not repair an invalid or unreachable SNS target.
+    d: CloudWatch does not validate configured actions; ALARM state alone does not establish subscriber receipt.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/CloudWatch_Alarms.html
+  title: Using Amazon CloudWatch alarms
+  checked: '2026-12-13'
+  expect:
+  - CloudWatch doesn’t test or validate the actions
+  - log alarm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

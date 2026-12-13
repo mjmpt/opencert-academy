@@ -1,0 +1,29 @@
+id: itil-q-0005
+exam: itil5f
+lang: es
+scenario: Un minorista mide con precisión el tiempo de respuesta del servidor, mientras
+  los clientes afirman que el proceso de pago sigue pareciendo lento y confuso en
+  el móvil. El panel de operaciones muestra todo en verde.
+question: ¿Qué afirmación explica mejor esta discrepancia?
+options:
+- id: a
+  text: El tiempo de respuesta es la única medida de experiencia que importa
+- id: b
+  text: La confianza sustituye a la medición cuando el tiempo de respuesta es rápido
+- id: c
+  text: La experiencia abarca la experiencia de usuario, la experiencia del cliente
+    y la confianza a lo largo de toda la interacción, por lo que las métricas verdes
+    de la infraestructura pueden ocultar una mala experiencia del consumidor
+- id: d
+  text: Los términos de experiencia solo se aplican a las encuestas de marketing
+explanation:
+  correct: En ITIL (Versión 5), la experiencia abarca la experiencia de usuario, la
+    experiencia del cliente y la confianza. La velocidad de un componente por sí sola
+    no demuestra que la experiencia sea buena.
+  wrong:
+    a: La medida de un componente no puede representar toda la experiencia en todos
+      los canales y momentos clave.
+    b: La confianza se construye mediante resultados coherentes y una comunicación
+      honesta. No elimina la necesidad de medir.
+    d: Las medidas de experiencia son herramientas operativas. Orientan el diseño
+      y la mejora de los servicios.

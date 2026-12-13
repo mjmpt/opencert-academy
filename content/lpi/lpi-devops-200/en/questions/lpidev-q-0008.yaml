@@ -1,0 +1,43 @@
+id: lpidev-q-0008
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API worker runs as a replaceable Kubernetes Pod. It writes customer invoices to its container filesystem,
+  then loses them when the Pod is rescheduled.
+question: What change best preserves the invoices across Pod replacement?
+options:
+- id: a
+  text: Increase the Pod CPU request so the scheduler keeps it on one node.
+- id: b
+  text: Store the invoices in a persistent storage service outside the Pod lifecycle.
+- id: c
+  text: Add a second container that copies the writable layer on shutdown.
+- id: d
+  text: Restart the Pod more often so its filesystem is refreshed.
+answer:
+- b
+explanation:
+  correct: A workload's durable data must live in storage whose lifecycle is independent from a replaceable Pod.
+  wrong:
+    a: CPU allocation affects scheduling and compute capacity, not data durability.
+    c: A sidecar does not make the Pod writable layer durable, and shutdown can be abrupt.
+    d: Restarting increases disruption and does not preserve the filesystem contents.
+sources:
+- url: https://kubernetes.io/docs/tutorials/
+  title: Kubernetes Tutorials
+  checked: '2026-12-13'
+  expect:
+  - Learn Kubernetes Basics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

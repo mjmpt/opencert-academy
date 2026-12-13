@@ -1,0 +1,39 @@
+id: lfcs-q-0024
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A local file-context rule has been approved for `/srv/records-site`. The directory already contains
+  files with old labels, and the administrator must apply the mapping without changing unrelated paths.
+question: What should the administrator do after adding the rule?
+options:
+- id: a
+  text: Reboot immediately and assume the service relabels the directory during startup.
+- id: b
+  text: Run restorecon on the whole filesystem to make the new rule take effect.
+- id: c
+  text: Run restorecon recursively on `/srv/records-site` and inspect the resulting labels.
+- id: d
+  text: Change every file to the generic default type using chcon.
+answer:
+- c
+explanation:
+  correct: Applying restorecon to the intended tree uses the policy's path mapping on existing files,
+    and inspection confirms the outcome.
+  wrong:
+    a: A reboot is not the documented step that applies a new local file-context rule to the existing
+      tree.
+    b: Relabeling the entire filesystem is unnecessarily broad for a rule scoped to one application directory.
+    d: A generic label does not apply the approved mapping and direct chcon changes are not a substitute
+      for the persistent rule.
+sources:
+- url: https://github.com/SELinuxProject/selinux-notebook/blob/main/src/policy_config_files.md
+  title: SELinux Notebook, policy configuration files
+  checked: '2026-12-13'
+  expect:
+  - "This file is added by the semanage fcontext command"
+exam_version: No version identifier published on the current official pages checked
+status: draft

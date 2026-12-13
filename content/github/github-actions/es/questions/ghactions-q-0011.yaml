@@ -1,0 +1,22 @@
+id: ghactions-q-0011
+exam: github-actions
+lang: es
+scenario: Un trabajo de empaquetado calcula una etiqueta de imagen corta que un trabajo de publicación dependiente
+  necesita como cadena.
+question: ¿Qué mecanismo debería transferir el valor entre trabajos?
+options:
+- id: a
+  text: Asigne una salida de paso a una salida de trabajo y léala desde `needs.package.outputs`.
+- id: b
+  text: Escriba el valor en `GITHUB_ENV` y suponga que el ejecutor de publicación lo hereda.
+- id: c
+  text: Una variable de shell en el paso de empaquetado.
+- id: d
+  text: Cargue el valor como un artefacto de imagen y búsquelo en el archivo binario.
+explanation:
+  correct: Una salida de paso asignada a una salida de trabajo es el mecanismo previsto para transferir un valor
+    pequeño entre trabajos dependientes.
+  wrong:
+    b: '`GITHUB_ENV` se aplica únicamente a los pasos posteriores del mismo trabajo.'
+    c: Las variables de shell no se transfieren entre procesos de pasos o trabajos.
+    d: Un artefacto es innecesario para un valor escalar y no es la interfaz adecuada.

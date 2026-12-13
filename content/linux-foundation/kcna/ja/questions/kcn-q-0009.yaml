@@ -1,0 +1,20 @@
+id: kcn-q-0009
+exam: kcna
+lang: ja
+scenario: namespace には CPU quota の残りがありますが、許可された Pod 数の上限に達したため Pod が拒否されました。正しい診断はどれですか？
+question: Pod 数の上限に達した後の拒否を説明する namespace policy はどれですか？
+options:
+- id: a
+  text: LimitRange が、より大きな container image を要求している。
+- id: b
+  text: すべての node で scheduler が CPU を使い切った。
+- id: c
+  text: object 数を対象とする ResourceQuota が admission を制限している。
+- id: d
+  text: kubelet が、すでに割り当てられた Pod を拒否した。
+explanation:
+  correct: ResourceQuota は CPU 使用量とは独立して object 数を制限できます。Pods の quota 項目と現在の使用量を確認してください。
+  wrong:
+    a: LimitRange は resource の既定値と範囲を制御しますが、image のサイズ要件は制御しません。
+    b: node の CPU 容量はスケジューリングに関する問題です。namespace の Pod 数を示す API の拒否は説明できません。
+    d: 拒否された object は kubelet による実行や node への割り当てに到達していません。

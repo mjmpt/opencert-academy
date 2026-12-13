@@ -1,0 +1,43 @@
+id: dbde-q-0007
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-ing-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team receives a continuous stream of JSON files and needs incremental processing with durable restart
+  progress.
+question: Which ingestion approach best fits this requirement?
+options:
+- id: a
+  text: Use Auto Loader with a dedicated checkpoint and schema location.
+- id: b
+  text: Run a full directory read and overwrite the target on every trigger.
+- id: c
+  text: Delete the checkpoint after each successful microbatch.
+- id: d
+  text: Use a manual file copy into the cluster local disk.
+answer:
+- a
+explanation:
+  correct: Auto Loader provides cloudFiles ingestion with checkpointed processing and schema tracking.
+  wrong:
+    b: A full reread and overwrite discards incremental progress and can increase cost or lose history.
+    c: Deleting checkpoint state prevents reliable recovery and may cause rediscovery.
+    d: Local cluster disk is not a durable incremental ingestion design.
+sources:
+- url: https://docs.databricks.com/en/ingestion/cloud-object-storage/auto-loader/index.html
+  title: Databricks documentation
+  checked: '2026-12-13'
+  expect:
+  - What is Auto Loader?
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

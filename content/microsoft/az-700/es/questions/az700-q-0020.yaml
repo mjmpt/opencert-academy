@@ -1,0 +1,29 @@
+id: az700-q-0020
+exam: az-700
+lang: es
+scenario: Una empresa está configurando la autenticación RADIUS de P2S para una nueva
+  puerta de enlace. La revisión del diseño exige dos comprobaciones antes de las pruebas
+  con usuarios.
+question: ¿Qué dos condiciones debe validar el equipo para que la puerta de enlace
+  se autentique mediante RADIUS?
+options:
+- id: a
+  text: El servidor RADIUS tiene una IP pública incluso cuando hay una ruta privada
+    disponible
+- id: b
+  text: La puerta de enlace puede llegar al servidor RADIUS configurado a través de
+    la ruta de red prevista
+- id: c
+  text: La puerta de enlace y el servidor RADIUS tienen configurado el mismo secreto
+    compartido
+- id: d
+  text: Una NSG contiene el nombre de usuario como etiqueta de servicio
+explanation:
+  correct: La puerta de enlace debe poder llegar al punto de conexión RADIUS, y la
+    configuración de la puerta de enlace y del servidor debe compartir el secreto
+    correcto. Ambos elementos forman parte de la configuración de la conexión RADIUS.
+  wrong:
+    a: No se requiere una dirección pública cuando la puerta de enlace dispone de
+      una ruta privada compatible hacia el servidor.
+    d: Las etiquetas de servicio de NSG representan rangos de red de servicios, no
+      identidades de usuario.

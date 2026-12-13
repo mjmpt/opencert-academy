@@ -1,0 +1,24 @@
+id: awsscs-q-0037
+exam: aws-security-specialty
+lang: es
+scenario: Un paquete coincide con una regla de ACL numerada 90 que permite su origen y puerto de destino. Una regla
+  posterior numerada 120 deniega el mismo rango de origen. Ambas reglas se aplican a la subred.
+question: ¿Cómo decide la ACL de red qué hacer con este paquete?
+options:
+- id: a
+  text: Aplicar el permiso porque es la primera regla coincidente
+- id: b
+  text: Combinar ambas reglas y rechazar si alguna regla deniega
+- id: c
+  text: Aplicar la denegación porque las reglas de denegación siempre prevalecen sobre las de permiso
+- id: d
+  text: Dejar la decisión en manos del grupo de seguridad
+explanation:
+  correct: Las reglas de ACL se evalúan en orden ascendente según su número, y la evaluación se detiene en la primera
+    regla coincidente, que es la regla de permiso 90.
+  wrong:
+    b: Las reglas de ACL no se agregan según una política en la que prevalecen las denegaciones; la primera entrada
+      coincidente determina el resultado.
+    c: La evaluación de las ACL es secuencial. Una regla de denegación posterior no prevalece sobre una regla de
+      permiso coincidente anterior.
+    d: Un grupo de seguridad es otra capa de filtrado, pero no cambia la decisión ordenada de la propia ACL.

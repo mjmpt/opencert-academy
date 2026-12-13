@@ -1,0 +1,45 @@
+id: ghactions-q-0119
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment job downloads a release binary and must confirm that it came from the approved `acme/platform-agent`
+  repository workflow before using production credentials.
+question: Which check best provides that provenance gate?
+options:
+- id: a
+  text: Compare the binary size with the previous release and proceed if it is similar.
+- id: b
+  text: Verify the artifact attestation with the expected repository identity before deployment.
+- id: c
+  text: Confirm that the release note contains the expected source branch name.
+- id: d
+  text: Run a checksum comparison against a digest stored beside the downloaded file.
+answer:
+- b
+explanation:
+  correct: Attestation verification can evaluate signed provenance and constrain the expected repository identity
+    before the deployment proceeds.
+  wrong:
+    a: Similar file sizes do not identify the source or workflow that produced the candidate.
+    c: Release notes are editable text and do not cryptographically connect the artifact with a repository workflow.
+    d: A checksum comparison can detect byte changes only when the digest source is trusted; it does not identify
+      the builder.
+sources:
+- url: https://docs.github.com/en/actions/security-for-github-actions/using-artifact-attestations/using-artifact-attestations-to-establish-provenance-for-builds
+  title: Using artifact attestations to establish provenance for builds (GitHub)
+  checked: '2026-12-13'
+  expect:
+  - gh attestation verify
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

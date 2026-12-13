@@ -1,0 +1,44 @@
+id: ghf-q-0088
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A documentation team needs to manage issues and pull requests in an organization repository but must not
+  push code changes.
+question: Which repository role most directly fits this responsibility?
+options:
+- id: a
+  text: Read
+- id: b
+  text: Triage
+- id: c
+  text: Write
+- id: d
+  text: Admin
+answer:
+- b
+explanation:
+  correct: Triage is intended for proactively managing issues, discussions, and pull requests without write access
+    to code.
+  wrong:
+    a: Read supports viewing and discussion but not the needed active management.
+    c: Write permits code contribution, which exceeds the stated need.
+    d: Admin grants sensitive repository controls far beyond issue and pull request management.
+sources:
+- url: https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization
+  checked: '2026-12-13'
+  expect:
+  - Triage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

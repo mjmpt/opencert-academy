@@ -1,0 +1,16 @@
+id: itil-q-0005
+exam: itil5f
+lang: pl
+scenario: "Sprzedawca detaliczny precyzyjnie mierzy czas odpowiedzi serwerów, a klienci zgłaszają, że płatność wciąż wydaje się powolna i nieintuicyjna na urządzeniach mobilnych. Wszystkie wskaźniki na panelu operacyjnym są zielone."
+question: "Które stwierdzenie najlepiej wyjaśnia tę rozbieżność?"
+options:
+  - { id: a, text: "Czas odpowiedzi to jedyny pomiar doświadczenia, który ma znaczenie" }
+  - { id: b, text: "Zaufanie zastępuje pomiary, gdy czas odpowiedzi jest krótki" }
+  - { id: c, text: "Doświadczenie obejmuje user experience, customer experience i zaufanie w całej interakcji, więc zielone wskaźniki infrastruktury mogą ukrywać złe doświadczenie konsumenta" }
+  - { id: d, text: "Pojęcia związane z doświadczeniem dotyczą wyłącznie ankiet marketingowych" }
+explanation:
+  correct: "W ITIL (Version 5) doświadczenie obejmuje user experience, customer experience i zaufanie. Sama szybkość komponentu nie dowodzi, że doświadczenie jest dobre."
+  wrong:
+    a: "Pomiar jednego komponentu nie odzwierciedla całego doświadczenia obejmującego różne kanały i kluczowe momenty interakcji."
+    b: "Zaufanie buduje się przez konsekwentne osiąganie rezultatów i szczerą komunikację. Nie eliminuje ono potrzeby pomiarów."
+    d: "Pomiary doświadczenia są narzędziami operacyjnymi. Wspierają projektowanie usług i ich doskonalenie."

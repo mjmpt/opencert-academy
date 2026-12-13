@@ -1,0 +1,22 @@
+id: ghf-q-0031
+exam: github-foundations
+lang: es
+scenario: Una persona responsable del mantenimiento quiere examinar las visitas, las clonaciones, los colaboradores, las confirmaciones
+  y las bifurcaciones del repositorio.
+question: ¿Qué área ofrece gráficos del repositorio para este tipo de indicadores?
+options:
+- id: a
+  text: La pestaña Actions, que combina las ejecuciones de flujos de trabajo con el tráfico del repositorio.
+- id: b
+  text: El área Insights del repositorio, que incluye vistas gráficas de la actividad del repositorio.
+- id: c
+  text: La página Releases, que informa sobre todos los colaboradores y los datos de clonación.
+- id: d
+  text: El selector de ramas, que convierte las ramas en métricas de popularidad.
+explanation:
+  correct: Los gráficos del repositorio en Insights abarcan el tráfico, los colaboradores, las confirmaciones, las bifurcaciones
+    y la información de la red.
+  wrong:
+    a: Actions se centra en las ejecuciones de flujos de trabajo, no en el conjunto de gráficos del repositorio.
+    c: Releases muestra información sobre las versiones, no el conjunto completo de gráficos.
+    d: El selector de ramas cambia la rama que se muestra y no ofrece métricas del repositorio.

@@ -1,0 +1,22 @@
+id: ckad-q-0029
+exam: ckad
+lang: ja
+scenario: レポートワーカーは一時的なオブジェクトストレージの停止中も実行を続けられますが、接続が復旧するまでは新しいジョブを受け取ってはいけません。
+question: この状態を反映すべき probe はどれですか？
+options:
+- id: a
+  text: Kubernetes API サーバーに対する TCP probe。
+- id: b
+  text: ストレージに接続できないたびにワーカーを再起動する liveness probe。
+- id: c
+  text: オブジェクトストレージへのリクエストがタイムアウトするたびに失敗する startup probe。
+- id: d
+  text: 新しい処理に対してワーカーを利用不可とする readiness probe。
+answer:
+- d
+explanation:
+  correct: readiness は、インスタンスがトラフィックや処理を受け取るべきかを制御します。後でチェックに成功すれば、再び対象として扱われます。
+  wrong:
+    a: API サーバーへの接続状況から、このワーカーがジョブを処理できるかどうかは分かりません。
+    b: 共有依存先の停止時に健全なプロセスを再起動すると、インシデントが拡大する可能性があります。
+    c: startup probe は初期化を対象とし、後から発生した依存関係の中断は対象としません。

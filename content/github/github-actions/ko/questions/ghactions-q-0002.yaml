@@ -1,0 +1,20 @@
+id: ghactions-q-0002
+exam: github-actions
+lang: ko
+scenario: 저장소 워크플로에 workflow_dispatch가 있지만 릴리스 관리자가 Run workflow 버튼을 볼 수 없습니다. 워크플로 파일은 기능 브랜치에만 있습니다.
+question: 관리자는 무엇을 먼저 확인해야 하나요?
+options:
+- id: a
+  text: 워크플로가 미래 시간을 지정하는 cron 표현식을 사용하는지 여부.
+- id: b
+  text: 워크플로에 pull_request 브랜치 필터가 포함되어 있는지 여부.
+- id: c
+  text: 워크플로 파일이 저장소의 기본 브랜치에 있는지 여부.
+- id: d
+  text: 디스패치 이벤트에 대해 작업 출력이 선언되어 있는지 여부.
+explanation:
+  correct: 수동 디스패치를 사용하려면 워크플로 파일이 기본 브랜치에 있어야 하므로, 파일이 기능 브랜치에만 있는 것이 컨트롤이 표시되지 않는 이유입니다.
+  wrong:
+    a: cron 일정은 수동 Run workflow 컨트롤과 관련이 없습니다.
+    b: 풀 리퀘스트 필터링은 일치하는 풀 리퀘스트 이벤트에 영향을 주며 수동 디스패치를 활성화하지 않습니다.
+    d: 작업 출력은 작업 실행 후 값을 전달하며 수동 시작 버튼에 필요하지 않습니다.

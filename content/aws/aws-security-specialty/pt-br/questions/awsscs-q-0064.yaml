@@ -1,0 +1,24 @@
+id: awsscs-q-0064
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa precisa permitir que uma carga de trabalho em outra conta da AWS recupere uma credencial de
+  banco de dados. Atualmente, o segredo usa a chave gerenciada pela AWS para o Secrets Manager.
+question: Qual alteração de projeto oferece suporte à autorização entre contas de uma chave controlada pelo cliente?
+options:
+- id: a
+  text: Usar uma chave KMS gerenciada pelo cliente com políticas de recursos coordenadas para o segredo e a chave.
+- id: b
+  text: Copiar o valor do segredo para um parâmetro não criptografado na conta da carga de trabalho.
+- id: c
+  text: Adicionar a conta externa a um perfil de shell local no host do banco de dados.
+- id: d
+  text: Manter a chave gerenciada pela AWS e conceder kms:ScheduleKeyDeletion à função externa.
+explanation:
+  correct: Uma chave gerenciada pelo cliente fornece uma política de chave que pode ser configurada para o acesso
+    entre contas pretendido, juntamente com a política de recursos do segredo e as permissões da identidade destinatária.
+  wrong:
+    b: Um parâmetro não criptografado expõe a credencial e ignora os controles previstos para segredos gerenciados.
+    c: Um perfil de shell não estabelece autorização para serviços da AWS e corre o risco de colocar credenciais
+      no host.
+    d: A chave gerenciada pela AWS não fornece ao cliente uma política de chave que possa ser configurada para esse
+      projeto de compartilhamento, e o agendamento da exclusão não concede permissão de recuperação.

@@ -1,0 +1,31 @@
+id: az700-q-0012
+exam: az-700
+lang: fr
+scenario: Un fournisseur exige que toutes les connexions sortantes d’un sous-réseau
+  d’application proviennent d’une adresse IP publique connue. Le fournisseur n’initie
+  pas de connexions vers Azure.
+question: Quel service répond le mieux à cette exigence ?
+options:
+- id: a
+  text: Azure Route Server, because BGP assigns a stable public source address to
+    each VM.
+- id: b
+  text: A site-to-site VPN gateway, because it translates every internet flow to a
+    fixed address.
+- id: c
+  text: Azure NAT Gateway associated with the application subnet and configured with
+    the approved public IP resource.
+- id: d
+  text: A private DNS zone linked to the VNet, because it controls the source address
+    visible to the vendor.
+explanation:
+  correct: NAT Gateway assure une traduction d’adresses source gérée pour un sous-réseau
+    associé. La ressource d’adresse IP publique attachée fournit l’adresse source
+    de sortie à coordonner avec le fournisseur.
+  wrong:
+    a: Route Server échange des routes avec les NVA. Il n’effectue pas de traduction
+      d’adresses source.
+    b: Une passerelle VPN fournit une connectivité privée vers un site. Ce n’est pas
+      le service SNAT sortant du sous-réseau demandé.
+    d: Le DNS privé contrôle la résolution des noms et ne modifie pas les adresses
+      source des paquets.

@@ -1,0 +1,43 @@
+id: kca-q-0010
+exam: kca
+objective_ids:
+- kca-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has approved a set of Kyverno policies and wants to store and distribute the policy files
+  through its OCI-compliant registry. Kyverno is already installed in the target cluster.
+question: Which Kyverno CLI operation publishes the policy files as an OCI image?
+options:
+- id: a
+  text: kyverno apply ./policies
+- id: b
+  text: kyverno oci push ./policies -i registry.example.org/team/policies:1.0
+- id: c
+  text: helm install policies kyverno/kyverno -n kyverno
+- id: d
+  text: kubectl create -f ./policies
+answer:
+- b
+explanation:
+  correct: The oci push command publishes a policy file or directory to an OCI image reference.
+  wrong:
+    a: The apply command evaluates policies against resources. It is not the OCI publishing operation.
+    c: This installs Kyverno from a Helm chart. It does not publish the team's policy files.
+    d: This submits Kubernetes manifests to a cluster rather than publishing an OCI bundle.
+sources:
+- url: https://main.kyverno.io/docs/kyverno-cli/reference/kyverno_oci_push/
+  title: kyverno oci push (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Push policies that are included in an OCI image to OCI registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

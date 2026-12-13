@@ -1,0 +1,44 @@
+id: cba-q-0020
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage image passed integration testing and was pushed to a registry. The release reviewer wants
+  to ensure the cluster receives that tested artifact.
+question: Which release practice best preserves the identity of the artifact that passed testing?
+options:
+- id: a
+  text: Rebuild from the approved branch after deployment and keep the same mutable tag.
+- id: b
+  text: Promote the tested image by its immutable digest into the deployment manifest.
+- id: c
+  text: Use the latest tag and rely on the registry to retain its previous contents.
+- id: d
+  text: Copy the source tree to the cluster and rebuild it during application startup.
+answer:
+- b
+explanation:
+  correct: Promoting the same tested artifact by digest ties deployment to the image that passed validation.
+  wrong:
+    a: Rebuilding creates a new artifact, even if it uses the same branch and mutable tag.
+    c: A mutable latest tag may refer to different contents later and does not identify the tested artifact.
+    d: Rebuilding on startup changes the release process and does not preserve the tested image identity.
+sources:
+- url: https://backstage.io/docs/deployment/
+  title: Deploying Backstage (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Storing the Docker image on a container registry
+  - Referencing the image in a Kubernetes Deployment YAML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

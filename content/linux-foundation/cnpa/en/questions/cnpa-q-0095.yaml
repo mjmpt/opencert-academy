@@ -1,0 +1,45 @@
+id: cnpa-q-0095
+exam: cnpa
+objective_ids:
+- cnpa-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An assistant submits a structured request for a preview namespace. A controller watches the request and
+  creates resources until the observed cluster state matches the approved specification.
+question: Which property makes the controller a better execution mechanism than asking a language model to improvise
+  API calls?
+options:
+- id: a
+  text: It can replace authorization policy with free-form natural-language reasoning.
+- id: b
+  text: It grants every request the same namespace-wide permissions by default.
+- id: c
+  text: It repeatedly compares current state with declared desired state under configured rules.
+- id: d
+  text: It treats the assistant's explanation as proof that the resources are safe.
+answer:
+- c
+explanation:
+  correct: Kubernetes controllers are control loops that observe state and act to move it toward a declared target.
+  wrong:
+    a: A controller follows configured behavior; it does not replace authorization with a language model.
+    b: Access depends on identity and authorization policy, not a blanket controller default.
+    d: An explanation is not the reconciliation mechanism or a safety check.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Controllers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - controllers are control loops
+  - desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

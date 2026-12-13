@@ -1,0 +1,22 @@
+id: ghactions-q-0074
+exam: github-actions
+lang: pt-br
+scenario: Uma action compartilhada corrige uma condição de nova tentativa sem alterar entradas, saídas ou permissões. Sua
+  linha estável atual é v3.2, e a equipe quer o menor incremento de release compatível.
+question: Qual rótulo de versão corresponde à estratégia de release documentada?
+options:
+- id: a
+  text: v4, porque cada novo commit precisa de uma nova linha major.
+- id: b
+  text: v3.3, porque as correções são publicadas como uma nova release minor.
+- id: c
+  text: v3.2.1, porque correções de bugs compatíveis com versões anteriores usam uma versão patch.
+- id: d
+  text: v3, porque releases patch devem substituir somente o alias major.
+explanation:
+  correct: As orientações de release do GitHub atribuem correções de bugs compatíveis com versões anteriores a versões patch,
+    portanto uma patch após v3.2 é adequada.
+  wrong:
+    a: Uma nova linha major indica alterações incompatíveis, que o cenário exclui explicitamente.
+    b: Uma versão minor comunica novas funcionalidades compatíveis com versões anteriores, não apenas uma correção de bug.
+    d: O alias major pode ser mantido para apontar para uma release compatível, mas não é o rótulo específico da release patch.

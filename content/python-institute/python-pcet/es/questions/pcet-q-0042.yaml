@@ -1,0 +1,24 @@
+id: pcet-q-0042
+exam: python-pcet
+lang: es
+scenario: Un equipo de Python 3 corrige una advertencia estática en un importador de archivos. El informe no muestra problemas,
+  pero la ruta también gestiona archivos vacíos y filas mal formadas.
+question: ¿Qué evidencia respalda mejor cerrar el cambio?
+options:
+- id: a
+  text: Registrar únicamente que el analizador no encontró problemas.
+- id: b
+  text: Probar entradas válidas, vacías y mal formadas, volver a ejecutar la configuración habitual del analizador y revisar
+    los cambios en las reglas.
+- id: c
+  text: Suprimir la advertencia e informar que el código es correcto.
+- id: d
+  text: Ejecutar una entrada típica y omitir la revisión del diff.
+explanation:
+  correct: Estos casos de entrada ejercitan las rutas clave del importador, y volver a ejecutar el analizador habitual junto
+    con la revisión de los cambios en las reglas verifica la corrección sin debilitar las comprobaciones.
+  wrong:
+    a: Un informe limpio del analizador no demuestra que se gestionen correctamente los archivos vacíos ni las filas mal formadas.
+    c: Una supresión oculta el hallazgo y no demuestra que el comportamiento sea correcto.
+    d: Una entrada típica no cubre los casos límite indicados, y omitir la revisión del diff puede dejar sin detectar cambios
+      no deseados.

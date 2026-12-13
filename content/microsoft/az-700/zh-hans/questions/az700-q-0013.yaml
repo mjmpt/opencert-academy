@@ -1,0 +1,19 @@
+id: az700-q-0013
+exam: az-700
+lang: zh-hans
+scenario: 某 VM 无法连接到目标。操作员需要确定 NSG 是否阻止了指定流量，以及 Azure 为该目标选择了哪个下一跃点。
+question: 哪两项 Network Watcher 检查可直接回答这些问题？请选择两项。
+options:
+- id: a
+  text: Connection Monitor，用于报告端点随时间持续保持的连接情况。
+- id: b
+  text: 针对指定接口和流量五元组运行 IP flow verify。
+- id: c
+  text: Packet capture，无需分析流量即可识别 Azure 选择的路由。
+- id: d
+  text: 针对 VM 接口和目标地址查询 Next hop。
+explanation:
+  correct: IP flow verify 会评估指定流量的 NSG 决策。Next hop 会报告 VM 接口到目标地址所选路由的下一跃点。
+  wrong:
+    a: Connection Monitor 用于持续观察连接情况，不能直接同时给出 NSG 决策和所选下一跃点。
+    c: Packet capture 提供数据包级证据，但不会直接报告 Azure 的路由选择。

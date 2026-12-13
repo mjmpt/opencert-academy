@@ -1,0 +1,44 @@
+id: kcn-q-0025
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A checkout Deployment replaces its Pods during a rollout. A client still uses an address copied from a
+  Pod that no longer exists.
+question: Which change gives the client a stable in-cluster destination?
+options:
+- id: a
+  text: Pin the replacement Pod to the previous Pod IP
+- id: b
+  text: Configure the client to call a ClusterIP Service selected by the checkout Pod labels
+- id: c
+  text: Change the Pod restart policy to Always
+- id: d
+  text: Create an EndpointSlice manually for the old address
+answer:
+- b
+explanation:
+  correct: A Service supplies a stable virtual destination and tracks selected backend endpoints as Pods change.
+  wrong:
+    a: A Pod IP is not a stable workload identity.
+    c: A restart policy does not preserve a Pod IP across replacement.
+    d: EndpointSlices represent endpoint data and should not preserve a stale address.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Kubernetes networking documentation
+  checked: '2026-12-12'
+  expect:
+  - Service
+  - selector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

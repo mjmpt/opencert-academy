@@ -1,0 +1,43 @@
+id: ghadmin-q-0037
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A publisher wants a company-wide rule limiting which GitHub Actions workflows can run. Individual repository
+  owners should not be able to override it.
+question: Which control best fits this requirement?
+options:
+- id: a
+  text: An enterprise Actions policy governing workflow execution
+- id: b
+  text: A README checklist copied into each repository
+- id: c
+  text: A branch name convention enforced only by contributors
+- id: d
+  text: A repository label applied to release pull requests
+answer:
+- a
+explanation:
+  correct: Enterprise Actions policies can govern workflow execution centrally and apply above repository configuration.
+  wrong:
+    b: Documentation can explain a standard but cannot enforce it against a workflow change.
+    c: A naming convention does not control which workflows execute.
+    d: A label organizes work but does not restrict workflow execution.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/actions/concepts/about-actions-policies
+  title: About Actions policies
+  checked: '2026-12-13'
+  expect:
+  - Actions policies are available at the enterprise, organization, and repository levels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

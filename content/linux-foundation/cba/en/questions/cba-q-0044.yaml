@@ -1,0 +1,45 @@
+id: cba-q-0044
+exam: cba
+objective_ids:
+- cba-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company wants Backstage to mirror entities from an authoritative inventory using configured processors.
+  Administrators do not want users creating or deleting locations through catalog APIs.
+question: Which catalog setting most directly matches this operating model?
+options:
+- id: a
+  text: Add an empty `catalog.rules` list to enable remote inventory mirroring.
+- id: b
+  text: Replace every URL location with a local file target in production.
+- id: c
+  text: Set `catalog.readonly` to true and verify plugins that rely on location API writes.
+- id: d
+  text: Disable all processors and allow each user to submit arbitrary locations.
+answer:
+- c
+explanation:
+  correct: Readonly mode disables registering and deleting locations through catalog APIs, supporting processor-managed
+    sources.
+  wrong:
+    a: Empty rules reject entity kinds and do not enable mirroring.
+    b: Local file locations are intended for development, tests, and examples rather than production data.
+    d: Disabling processors removes the ingestion path the mirror requires and permits the opposite of the desired
+      control.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration
+  checked: '2026-12-13'
+  expect:
+  - This configuration disables registering and deleting locations with the catalog APIs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

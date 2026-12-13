@@ -1,0 +1,20 @@
+id: lpiweb-q-0009
+exam: lpi-web
+lang: ja
+scenario: クリニックのダッシュボードは、予約場所の読み取り専用リストを取得します。開発者は、取得を目的とし、安全に繰り返せるメソッドを使いたいと考えています。
+question: このリクエストを表すのに最適なHTTPメソッドはどれですか？
+options:
+- id: a
+  text: PATCH
+- id: b
+  text: POST
+- id: c
+  text: GET
+- id: d
+  text: DELETE
+explanation:
+  correct: GETは、表現の取得を示します。リクエストを繰り返しても予約が作成されたり変更されたりすることはありません。
+  wrong:
+    a: PATCHは対象リソースの一部変更を要求します。この読み取り専用リストでは必要ありません。
+    b: POSTは処理するデータを送信するもので、サーバーの状態を変更する操作によく使われます。
+    d: DELETEは対象リソースの削除を要求するため、破壊的な操作を表します。

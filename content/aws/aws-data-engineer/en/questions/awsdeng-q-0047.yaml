@@ -1,0 +1,43 @@
+id: awsdeng-q-0047
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A state machine definition uses the optimized Glue integration but execution reports invalid argument
+  casing for the job name field.
+question: Which field form should the author use?
+options:
+- id: a
+  text: glue:JobName
+- id: b
+  text: JobName
+- id: c
+  text: JOB_NAME
+- id: d
+  text: jobName
+answer:
+- d
+explanation:
+  correct: The optimized Glue integration uses the lower camel case field jobName in the state machine request.
+  wrong:
+    a: glue:JobName is not a request field; it resembles a service-prefixed action notation.
+    b: JobName uses the service API's casing, not the field casing expected by the optimized integration.
+    c: JOB_NAME is not the expected Step Functions integration parameter name.
+sources:
+- url: https://docs.aws.amazon.com/step-functions/latest/dg/connect-glue.html
+  title: Start an AWS Glue job with Step Functions
+  checked: '2026-12-13'
+  expect:
+  - Parameters in Step Functions are expressed in PascalCase
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

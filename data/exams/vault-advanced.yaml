@@ -1,0 +1,88 @@
+# Facts checked 2026-12-13 against HashiCorp's current certification page and exam content list.
+exams:
+  - id: vault-advanced
+    vendor: HashiCorp
+    name: "HashiCorp Certified: Vault Operations Advanced"
+    code: "to confirm (not stated on current public pages checked)"
+    version: "Vault 1.16"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The current certification page lists English only. Polish and other languages are not listed there. Checked 2026-12-13."
+    question_count: "to confirm (not stated on public pages checked)"
+    question_types: [lab-based scenarios, hybrid scenarios, multiple choice]
+    duration_minutes: 240
+    passing_score: "to confirm (not stated on public pages checked)"
+    aliases: ["Vault Operations Advanced", "Vault Operations Professional"]
+    practice: { questions: 60, minutes: 240, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, pass], note: "The vendor does not publish an item count or raw percentage threshold on the checked pages. 60 practice items and 70% are OCA estimates, not HashiCorp exam values. The practice duration follows the vendor exam duration." }
+    price_usd: "$295 USD, plus locally applicable taxes and fees; free retake included, checked 2026-12-13"
+    retirement: "not stated on the pages checked"
+    level: professional
+    checked: 2026-12-13
+    notes: "HashiCorp lists the active exam as Vault Operations Advanced. The Fall 2026 notice says prior Vault Operations Professional holders are reclassified as Advanced holders and exam content and format remain the same. Credential expiration is two years. Vault production experience is necessary. The current orientation states the exam uses a Vault Enterprise binary and covers Enterprise features."
+    sources:
+      - https://developer.hashicorp.com/certifications/vault-advanced
+      - https://developer.hashicorp.com/vault/tutorials/ops-pro-cert/ops-advanced-review
+      - https://developer.hashicorp.com/vault/tutorials/ops-pro-cert/ops-advanced-overview
+      - https://developer.hashicorp.com/vault/tutorials/ops-pro-cert/ops-pro-update
+    domains:
+      - id: vault-advanced-1
+        name: Create a working Vault server configuration given a scenario
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-1a, name: Enable and configure secrets engines }
+          - { id: vault-advanced-1b, name: Apply production hardening }
+          - { id: vault-advanced-1c, name: Configure Vault auto-unseal }
+          - { id: vault-advanced-1d, name: Implement integrated storage for Community and Enterprise Vault }
+          - { id: vault-advanced-1e, name: Enable and configure authentication methods }
+          - { id: vault-advanced-1f, name: Initialize Vault securely }
+          - { id: vault-advanced-1g, name: Regenerate a root token }
+          - { id: vault-advanced-1h, name: Rekey Vault and rotate encryption keys }
+      - id: vault-advanced-2
+        name: Monitor a Vault environment
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-2a, name: Monitor and interpret Vault telemetry }
+          - { id: vault-advanced-2b, name: Monitor and interpret Vault audit logs }
+          - { id: vault-advanced-2c, name: Monitor and interpret Vault operational logs }
+      - id: vault-advanced-3
+        name: Employ the Vault security model
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-3a, name: Describe secure introduction of Vault clients }
+          - { id: vault-advanced-3b, name: Describe security implications of running Vault in Kubernetes }
+      - id: vault-advanced-4
+        name: Build fault-tolerant Vault environments
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-4a, name: Configure a highly available cluster }
+          - { id: vault-advanced-4b, name: Enable and configure Enterprise disaster recovery replication }
+          - { id: vault-advanced-4c, name: Promote a secondary Enterprise cluster }
+      - id: vault-advanced-5
+        name: Understand hardware security module integration
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-5a, name: Describe Enterprise auto-unseal benefits with an HSM }
+          - { id: vault-advanced-5b, name: Describe Enterprise seal-wrap benefits and use cases with PKCS#11 }
+      - id: vault-advanced-6
+        name: Scale Vault for performance
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-6a, name: Use batch tokens }
+          - { id: vault-advanced-6b, name: Describe Enterprise performance standby use cases }
+          - { id: vault-advanced-6c, name: Enable and configure Enterprise performance replication }
+          - { id: vault-advanced-6d, name: Create a paths filter for performance replication }
+      - id: vault-advanced-7
+        name: Configure access control
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-7a, name: Interpret Vault identity entities and groups }
+          - { id: vault-advanced-7b, name: Write, deploy, and troubleshoot ACL policies }
+          - { id: vault-advanced-7c, name: Understand Enterprise Sentinel policies }
+          - { id: vault-advanced-7d, name: Define control groups and describe their basic workflow }
+          - { id: vault-advanced-7e, name: Describe and interpret Enterprise namespace multi-tenancy }
+      - id: vault-advanced-8
+        name: Configure Vault Agent
+        weight: "not published"
+        objectives:
+          - { id: vault-advanced-8a, name: Securely configure auto-auth and token sinks }
+          - { id: vault-advanced-8b, name: Configure Vault Agent templating }

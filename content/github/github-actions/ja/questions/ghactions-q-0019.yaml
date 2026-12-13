@@ -1,0 +1,20 @@
+id: ghactions-q-0019
+exam: github-actions
+lang: ja
+scenario: リリースジョブはタグのプッシュ後に実行され、監査ログにトリガーとなった ref を記録する必要があります。オペレーターは完全な形式の値を求めています。
+question: その ref を取得できるコンテキストプロパティはどれですか？
+options:
+- id: a
+  text: github.sha
+- id: b
+  text: github.run_attempt
+- id: c
+  text: github.ref
+- id: d
+  text: runner.os
+explanation:
+  correct: github.ref は完全な形式のブランチまたはタグの参照を提供します。refs/tags と refs/heads の区別に役立ちます。
+  wrong:
+    a: github.sha はトリガーとなったコミットを識別するもので、完全な形式のタグ参照ではありません。
+    b: github.run_attempt は再実行の試行回数を区別するもので、ref を示すものではありません。
+    d: runner.os はマシンのオペレーティングシステムを示すもので、トリガーとなったイベントの ref ではありません。

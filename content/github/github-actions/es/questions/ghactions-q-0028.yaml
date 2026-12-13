@@ -1,0 +1,25 @@
+id: ghactions-q-0028
+exam: github-actions
+lang: es
+scenario: Una compilación descarga las mismas dependencias de npm en ejecuciones repetidas. El trabajo puede restaurarlas
+  desde el almacenamiento o descargarlas de nuevo.
+question: ¿Qué opción de almacenamiento conviene?
+options:
+- id: a
+  text: Escriba los archivos en la imagen del ejecutor porque los ejecutores alojados conservan los cambios del
+    trabajo.
+- id: b
+  text: Cargue el directorio como artefacto y exija que todas las ejecuciones futuras lo reutilicen.
+- id: c
+  text: Almacene el directorio en un secreto del repositorio para que persista entre ejecuciones.
+- id: d
+  text: Guarde en caché el directorio de descargas del administrador de paquetes con una clave que refleje el archivo
+    de bloqueo.
+explanation:
+  correct: Las cachés de dependencias están pensadas para reutilizar las descargas de paquetes, y la compilación
+    puede recuperarse si no hay una coincidencia en la caché.
+  wrong:
+    a: Los trabajos en ejecutores alojados comienzan con imágenes limpias, así que los cambios locales del trabajo
+      no persisten.
+    b: Los artefactos conservan los resultados de una ejecución y no son el mecanismo reutilizable para dependencias.
+    c: Los secretos almacenan valores confidenciales, no directorios grandes de dependencias.

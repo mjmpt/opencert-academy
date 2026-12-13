@@ -1,0 +1,44 @@
+id: cgoa-q-0044
+exam: gitops-cgoa
+objective_ids:
+- gitops-cgoa-related-practices-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pipeline has passed tests and proposed a production image update. Company policy requires approval before
+  customer traffic changes.
+question: Which workflow preserves the approval gate and GitOps reconciliation?
+options:
+- id: a
+  text: Give the test job cluster credentials and apply the image directly.
+- id: b
+  text: Merge the reviewed desired-state change, then let the reconciler apply it.
+- id: c
+  text: Skip the configuration change and rely on a mutable image tag.
+- id: d
+  text: Ask the reconciler to merge source code after deployment succeeds.
+answer:
+- b
+explanation:
+  correct: Review and merge record the approved desired state. The reconciler then acts on that state in the target
+    environment.
+  wrong:
+    a: Direct apply from the build job bypasses the intended review boundary.
+    c: A mutable tag does not record an approved environment change.
+    d: A reconciler applies desired state; source review and merge are separate controls.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/
+  title: Argo CD overview
+  checked: '2026-12-13'
+  expect:
+  - Declarative GitOps CD for Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CGOA outline checked 2026-12-13

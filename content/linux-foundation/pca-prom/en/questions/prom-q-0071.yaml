@@ -1,0 +1,36 @@
+id: prom-q-0071
+exam: pca-prom
+objective_ids:
+- pca-prom-alerting-rules
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team has reviewed a rule file and wants a quick syntax check before deploying it to a Prometheus server.
+question: Which command should the team run?
+options:
+- id: a
+  text: '`promtool check rules rules.yml`'
+- id: b
+  text: '`prometheus --check-alerts rules.yml`'
+- id: c
+  text: '`alertmanager --validate rules.yml`'
+- id: d
+  text: '`promtool query instant rules.yml`'
+answer:
+- a
+explanation:
+  correct: Prometheus documents `promtool check rules` as the utility for syntax-checking rule files.
+  wrong:
+    b: This is not the documented rule validation command.
+    c: Alertmanager handles notifications and does not provide the documented Prometheus rule syntax check.
+    d: A PromQL query command does not validate the YAML rule file structure.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/configuration/recording_rules/
+  title: Defining recording rules (Prometheus)
+  checked: 2026-12-13
+  expect:
+  - promtool check rules
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+status: draft

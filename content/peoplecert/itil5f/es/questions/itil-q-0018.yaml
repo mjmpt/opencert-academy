@@ -1,0 +1,28 @@
+id: itil-q-0018
+exam: itil5f
+lang: es
+scenario: Un proveedor de productos digitales vende una plataforma a una empresa.
+  Después, la empresa ofrece esa plataforma, con personal propio, a miles de clientes
+  finales como su servicio.
+question: ¿Qué afirmación distingue mejor al proveedor del servicio del vendedor?
+options:
+- id: a
+  text: Los clientes finales son los proveedores del servicio
+- id: b
+  text: Vendedor y proveedor son términos intercambiables
+- id: c
+  text: El vendedor suministra un producto. La empresa se convierte en proveedora
+    de servicios para sus clientes al combinar ese producto con sus propios recursos
+    y capacidades
+- id: d
+  text: La empresa es únicamente consumidora, por lo que no puede prestar servicios
+explanation:
+  correct: Un vendedor de productos vende recursos que respaldan los servicios. Una
+    organización que combina productos con sus capacidades para atender a los consumidores
+    actúa como proveedora del servicio.
+  wrong:
+    a: Los clientes finales consumen el servicio. No lo prestan.
+    b: Los términos designan posiciones distintas en una relación. Una organización
+      puede ser consumidora en una relación y proveedora en otra.
+    d: Quienes consumen un producto de un vendedor suelen convertirse en proveedores
+      para sus propios clientes. Esa estructura en capas es habitual.

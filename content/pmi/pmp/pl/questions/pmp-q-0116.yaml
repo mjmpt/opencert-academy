@@ -1,0 +1,23 @@
+id: pmp-q-0116
+exam: pmp
+lang: pl
+scenario: Budżet projektu to jedna kwota ryczałtowa bez podziału. Pierwsze przekroczenie kosztów zaskakuje
+  wszystkich w szóstym miesiącu.
+question: Którego czynnika wspierającego w obszarze finansów zabrakło?
+options:
+- id: a
+  text: Analiza potrzeb finansowych projektu oraz określenie ilościowe ryzyka i rezerw na nieprzewidziane
+    wydatki
+- id: b
+  text: Planowanie śledzenia wydatków przez cały cykl życia
+- id: c
+  text: Monitorowanie odchyleń finansowych
+- id: d
+  text: Zarządzanie rezerwami finansowymi
+explanation:
+  correct: Analiza potrzeb finansowych i określenie rezerw na nieprzewidziane wydatki stanowią podstawę.
+    Kwota ryczałtowa nie daje struktury, która pozwalałaby śledzić wydatki ani uzasadniać ich poziom.
+  wrong:
+    b: Śledzenie samej kwoty ryczałtowej jedynie pokazuje, jak szybko jest wydawana.
+    c: Monitorowanie odchyleń wymaga wcześniejszego ustalenia uporządkowanej wartości bazowej.
+    d: Zarządzanie rezerwami wymaga ich ilościowego określenia.

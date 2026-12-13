@@ -1,0 +1,44 @@
+id: lpidev-q-0025
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software vendor places an MIT-licensed utility inside a customer installer. The utility has an upstream
+  copyright and permission notice.
+question: What should the release team do with that notice?
+options:
+- id: a
+  text: Replace it with the vendor's product copyright statement.
+- id: b
+  text: Preserve it in materials delivered with the distributed software.
+- id: c
+  text: Keep it only in the private source repository.
+- id: d
+  text: Remove it after compiling the utility into a binary.
+answer:
+- b
+explanation:
+  correct: MIT requires the copyright and permission notice to be included with copies or substantial portions of
+    the software.
+  wrong:
+    a: A product copyright does not replace the upstream notice.
+    c: A private repository does not deliver the notice to recipients.
+    d: Compilation does not remove the notice condition for distributed copies.
+sources:
+- url: https://spdx.org/licenses/MIT.html
+  title: MIT License, SPDX
+  checked: '2026-12-13'
+  expect:
+  - shall be included in all copies or substantial portions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

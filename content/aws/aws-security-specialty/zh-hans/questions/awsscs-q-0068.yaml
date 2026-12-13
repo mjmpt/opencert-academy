@@ -1,0 +1,20 @@
+id: awsscs-q-0068
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某个工作负载角色的 IAM 策略允许执行一项 API 操作，但该成员账户加入生产 OU 后，调用被拒绝。父 OU 的 SCP 未允许该操作。
+question: 哪项更改可以解决实际的策略边界问题？
+options:
+- id: a
+  text: 再为该角色附加一项 IAM 允许策略，同时保持组织策略不变。
+- id: b
+  text: 在不更改工作负载设计的情况下，将该角色移入管理账户。
+- id: c
+  text: 添加一个标明该操作名称的账户标签，让 AWS Organizations 允许该操作。
+- id: d
+  text: 检查并修订适用的 SCP 路径，然后保留所需的 IAM 授权。
+explanation:
+  correct: 有效权限受适用的组织策略和 IAM 授权共同限制。SCP 路径必须允许该操作，同时该角色仍需获得 IAM 授权。
+  wrong:
+    a: 如果适用的上层 SCP 排除了某项操作，身份策略中的允许规则无法恢复该操作。
+    b: 将工作负载身份移入管理账户会改变安全边界，也无法安全地解决成员账户的策略设计问题。
+    c: 除非策略明确将标签用作条件，否则标签不会覆盖权限上限；本场景并未表明存在此类条件。

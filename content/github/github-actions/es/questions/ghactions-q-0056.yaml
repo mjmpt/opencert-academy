@@ -1,0 +1,24 @@
+id: ghactions-q-0056
+exam: github-actions
+lang: es
+scenario: Un administrador deshabilita un flujo de trabajo después de descubrir que ha enviado actualizaciones de inventario
+  duplicadas. Una ejecución comenzó dos minutos antes de que el administrador cambiara el estado del flujo de trabajo.
+question: ¿Qué debería hacer el administrador con esa ejecución?
+options:
+- id: a
+  text: Suponer que deshabilitar el flujo de trabajo termina la ejecución de inmediato
+- id: b
+  text: Eliminar el archivo del flujo de trabajo para cancelar el trabajo en ejecución
+- id: c
+  text: Inspeccionar la ejecución y cancelarla por separado si el trabajo restante no es seguro
+- id: d
+  text: Volver a habilitar el flujo de trabajo para que GitHub pueda detener la ejecución existente
+explanation:
+  correct: La deshabilitación bloquea los nuevos desencadenadores, pero no cancela las ejecuciones que ya están en curso,
+    por lo que debe inspeccionar y gestionar la ejecución por separado.
+  wrong:
+    a: El comportamiento de deshabilitación documentado deja en curso las ejecuciones existentes, a menos que un operador
+      realice una acción por separado.
+    b: Quitar el código fuente no es el control para cancelar la ejecución y puede dificultar la recuperación de la definición
+      del flujo de trabajo.
+    d: Volver a habilitar permite que se desencadene de nuevo; no es la forma de detener una ejecución activa.

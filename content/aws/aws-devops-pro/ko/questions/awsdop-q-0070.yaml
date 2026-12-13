@@ -1,0 +1,21 @@
+id: awsdop-q-0070
+exam: aws-devops-pro
+lang: ko
+scenario: 보안 팀은 API 호출이 이루어졌는지, 그리고 그 결과로 생성된 리소스 구성이 필수 규칙을 위반하는지 확인해야 합니다.
+question: 두 질문에 모두 답할 수 있는 조합은 무엇입니까?
+options:
+- id: a
+  text: API ID와 구성 규정 준수 모두를 확인하는 CloudWatch 지표 경보
+- id: b
+  text: API 활동 확인을 위한 CloudTrail과 구성 규정 준수 확인을 위한 AWS Config
+- id: c
+  text: API ID 확인을 위한 애플리케이션 로그와 Config 규칙 규정 준수 확인을 위한 X-Ray
+- id: d
+  text: API ID 확인을 위한 지표 필터와 애플리케이션 요청 결과 확인을 위한 CloudTrail
+explanation:
+  correct: CloudTrail은 API 활동 증거를 제공하고 AWS Config 규칙은 리소스 구성을 평가합니다. 지표 경보는 API 작업자를 식별하거나 Config 규정 준수를 평가하지 않습니다.
+    애플리케이션 로그와 추적 데이터, 지표 필터도 각각 다른 범위의 정보를 다룹니다.
+  wrong:
+    a: 지표 경보는 지표 상태를 평가하며 API 호출자를 식별하거나 AWS Config 규정 준수를 평가하지 않습니다.
+    c: 애플리케이션 로그는 요청을 설명할 수 있지만 X-Ray 추적은 리소스 규정 준수를 위한 Config 규칙을 평가하지 않습니다.
+    d: 지표 필터는 API 작업자를 식별하지 않으며 CloudTrail은 일반적으로 애플리케이션 요청 결과를 캡처하지 않습니다.

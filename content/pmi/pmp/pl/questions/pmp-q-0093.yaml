@@ -1,0 +1,16 @@
+id: pmp-q-0093
+exam: pmp
+lang: pl
+scenario: 'Przegląd korzyści po sześciu miesiącach wykazuje, że pierwsza część rozwiązania przyniosła oszczędności, które sfinansowały kolejną. Pierwotny plan zakładał uzyskanie wartości dopiero po zakończeniu projektu i w skali roku.'
+question: 'Który mechanizm został zademonstrowany?'
+options:
+  - { id: a, text: 'Identify value components' }
+  - { id: b, text: 'Verify measurement systems' }
+  - { id: c, text: 'Evaluate delivery options' }
+  - { id: d, text: 'Assess opportunities to deliver value incrementally' }
+explanation:
+  correct: 'Zademonstrowano mechanizm stopniowego dostarczania wartości i wcześniejszego uzyskiwania korzyści. Wcześnie uzyskana wartość finansuje nawet kontynuację projektu.'
+  wrong:
+    a: 'Składniki wartości zidentyfikowano wcześniej. W scenariuszu pokazano dostarczanie etapowe.'
+    b: 'Pomiar pozwolił potwierdzić wartość, ale opisane działanie to jej stopniowe dostarczanie.'
+    c: 'Ocena opcji służy wyborowi. Wartość została już uzyskana.'

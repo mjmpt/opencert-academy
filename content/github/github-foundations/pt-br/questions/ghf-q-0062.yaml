@@ -1,0 +1,22 @@
+id: ghf-q-0062
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor edita um arquivo de código-fonte no github.dev e precisa compilá-lo e executar o conjunto
+  de testes antes de abrir uma solicitação de pull.
+question: Qual ambiente oferece o recurso necessário?
+options:
+- id: a
+  text: github.dev, porque sempre inclui um terminal do projeto
+- id: b
+  text: Um GitHub Wiki, porque pode executar o código do repositório
+- id: c
+  text: GitHub Codespaces, porque fornece uma máquina virtual e um terminal
+- id: d
+  text: Um Gist, porque clona o repositório completo
+explanation:
+  correct: O Codespaces fornece processamento remoto e um terminal onde os desenvolvedores podem compilar e executar
+    código.
+  wrong:
+    a: O editor Web não tem recursos de processamento associados nem um terminal integrado para executar o projeto.
+    b: Um Wiki é documentação e não executa o conjunto de testes de um repositório.
+    d: Um Gist não é um ambiente completo de desenvolvimento do Codespaces.

@@ -1,0 +1,27 @@
+id: itil-q-0076
+exam: itil5f
+lang: es
+scenario: Se presenta ante la autoridad de cambios la evidencia de la canalización,
+  como pruebas automatizadas, revisiones e historial de despliegues, en lugar de formularios
+  de firma. Mejora la calidad de las auditorías y se reduce el plazo de entrega.
+question: ¿Qué mecanismo de coordinación se demuestra?
+options:
+- id: a
+  text: La gestión de incidentes se hace cargo de los despliegues
+- id: b
+  text: Se elimina el gobierno de cambios
+- id: c
+  text: La gestión de problemas aprueba las versiones
+- id: d
+  text: La habilitación del cambio de ITIL utiliza la evidencia de la canalización
+    de DevOps para tomar decisiones más rápidas y sujetas a gobierno
+explanation:
+  correct: La habilitación del cambio utiliza la evidencia de la canalización para
+    evaluar el riesgo y autorizar cambios al ritmo de la entrega, manteniendo la calidad
+    de la auditoría.
+  wrong:
+    a: La gestión de incidentes restaura el servicio. No se encarga de las decisiones
+      sobre versiones.
+    b: La autorización basada en evidencias es el gobierno en funcionamiento, no su
+      eliminación.
+    c: La gestión de problemas investiga las causas. No aprueba versiones.

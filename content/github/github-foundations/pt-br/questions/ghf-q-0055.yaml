@@ -1,0 +1,23 @@
+id: ghf-q-0055
+exam: github-foundations
+lang: pt-br
+scenario: Uma organização de engenharia com 25 pessoas precisa que os administradores atribuam licenças do Copilot
+  e apliquem controles de políticas da organização.
+question: Qual plano atende melhor a esse requisito?
+options:
+- id: a
+  text: Copilot Enterprise sem uma conta empresarial
+- id: b
+  text: Copilot Pro para cada desenvolvedor
+- id: c
+  text: Copilot Free para todos os desenvolvedores
+- id: d
+  text: Copilot Business para membros da organização
+explanation:
+  correct: O Copilot Business foi desenvolvido para organizações e oferece gerenciamento centralizado e controles
+    de políticas.
+  wrong:
+    a: O Enterprise foi desenvolvido para empresas que usam o GitHub Enterprise Cloud, e o cenário não estabelece
+      esse contexto.
+    b: O Pro é um plano individual e não oferece o limite de licenças organizacionais descrito.
+    c: O Free é uma opção de acesso individual e não atende à necessidade descrita de gerenciamento centralizado.

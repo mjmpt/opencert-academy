@@ -1,0 +1,25 @@
+id: az700-q-0057
+exam: az-700
+lang: fr
+scenario: Lors d’une revue de conception, on demande de décrire correctement deux
+  fonctions d’Azure Firewall Manager et d’Azure Firewall.
+question: Sélectionnez deux affirmations.
+options:
+- id: a
+  text: Firewall Manager assure la gestion centralisée des stratégies de sécurité
+    et des routes
+- id: b
+  text: Azure Firewall évalue le trafic en fonction des règles configurées
+- id: c
+  text: Firewall Manager est le moteur d’inspection avec état des paquets
+- id: d
+  text: Une stratégie de pare-feu modifie automatiquement toutes les routes d’un réseau
+    virtuel
+explanation:
+  correct: Firewall Manager assure la gestion centralisée des stratégies de sécurité
+    et des routes. Azure Firewall est le service d’inspection qui évalue les flux.
+  wrong:
+    c: Le rôle documenté de Firewall Manager est la gestion, et non l’inspection des
+      paquets.
+    d: Azure Firewall effectue l’inspection du trafic et l’évaluation des règles.
+      Une stratégie ne modifie pas automatiquement toutes les routes d’un réseau virtuel.

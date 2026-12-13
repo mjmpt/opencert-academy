@@ -1,0 +1,46 @@
+id: tf-q-0066
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4h
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Terraform run needs AWS credentials for a short deployment window. The
+  organization already operates Vault and an AWS secrets engine.
+question: Which design best reduces reliance on long-lived cloud keys?
+options:
+- id: a
+  text: Store an IAM key in a committed tfvars file
+- id: b
+  text: Request scoped, short-lived credentials from Vault for the run
+- id: c
+  text: Put the key in a Terraform output marked sensitive
+- id: d
+  text: Use a shared admin key and delete it from the terminal history
+answer:
+- b
+explanation:
+  correct: Vault can generate scoped, short-lived AWS credentials for Terraform through
+    its AWS secrets engine.
+  wrong:
+    a: A committed variable file exposes a long-lived credential in repository history.
+    c: Sensitive output redaction does not remove the credential from state.
+    d: A shared long-lived administrator key has broad access and deleting shell history
+      does not rotate it.
+sources:
+- url: https://developer.hashicorp.com/terraform/tutorials/secrets/secrets-vault
+  title: Inject secrets into Terraform using the Vault provider
+  checked: '2026-12-12'
+  expect:
+  - configure AWS Secrets Engine in Vault
+  - appropriately scoped & short-lived AWS credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

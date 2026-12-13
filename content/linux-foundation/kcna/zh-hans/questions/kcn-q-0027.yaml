@@ -1,0 +1,21 @@
+id: kcn-q-0027
+exam: kcna
+lang: zh-hans
+scenario: '一个 Service 对象已经存在，但请求没有到达任何应用副本。该 Service 的选择器是 `app: billing`，Pod 已就绪，标签为
+  `app: biller`。'
+question: 运维人员首先应修正什么？
+options:
+- id: a
+  text: 将 Pod 改为 ClusterIP 地址
+- id: b
+  text: '为目标 Pod 添加匹配的 `app: billing` 标签，或调整选择器使其匹配'
+- id: c
+  text: 将 `externalTrafficPolicy` 设为 Local
+- id: d
+  text: 将 Service 替换为 ExternalName
+explanation:
+  correct: Service 选择器必须与目标后端 Pod 上的标签匹配。
+  wrong:
+    a: ClusterIP 是一种 Service 类型，不能修复标签不匹配。
+    c: 此设置不会使选择器与标签匹配。
+    d: ExternalName 用于映射 DNS 别名，不会选择 Pod。

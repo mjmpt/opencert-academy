@@ -1,0 +1,26 @@
+id: ghf-q-0090
+exam: github-foundations
+lang: es
+scenario: Una empresa permite que sus ingenieros de producto creen repositorios, pero quiere impedir que creen repositorios
+  públicos. También necesita un proceso de revisión independiente para cambiar la visibilidad de los repositorios
+  existentes.
+question: ¿Qué plan de configuración aborda ambos requisitos?
+options:
+- id: a
+  text: Exigir revisiones de ramas y suponer que los repositorios se crean como privados
+- id: b
+  text: Establecer los permisos base en lectura y suponer que la creación está deshabilitada
+- id: c
+  text: Restringir la visibilidad al crear repositorios y restringir por separado los cambios de visibilidad
+- id: d
+  text: Asignar responsables de mantenimiento de equipo y suponer que la visibilidad existente queda bloqueada
+explanation:
+  correct: La configuración de creación de repositorios limita lo que pueden crear los miembros, mientras que cambiar
+    la visibilidad de los repositorios existentes es un control independiente.
+  wrong:
+    a: Las revisiones de ramas regulan los cambios en ramas protegidas, no la creación de repositorios ni los cambios
+      de visibilidad.
+    b: Los permisos base definen el acceso de los miembros a los repositorios; no determinan la visibilidad al crear
+      repositorios.
+    d: Los responsables de mantenimiento de equipo gestionan la pertenencia y la configuración del equipo; ese rol
+      no bloquea la visibilidad del repositorio.

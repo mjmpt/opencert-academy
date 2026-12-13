@@ -1,0 +1,44 @@
+id: kcsa-q-0091
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A finance Pod needs one database password, while its service account should not read other Secret objects.
+question: Which control most directly limits what that service account can retrieve through the Kubernetes API?
+options:
+- id: a
+  text: Encode Secret values with base64 before storing them.
+- id: b
+  text: Grant only required Secret verbs and scope them with RBAC.
+- id: c
+  text: Set a memory limit on the finance container.
+- id: d
+  text: Place the Pod and Secret in namespaces with matching names.
+answer:
+- b
+explanation:
+  correct: RBAC evaluates the identity, verb, resource, and scope. Narrow permissions reduce API access to Secret
+    data.
+  wrong:
+    a: Base64 is reversible encoding and does not restrict an API reader.
+    c: A memory limit controls resource consumption, not access to API objects.
+    d: Namespace placement alone does not determine which identities can read objects. Bindings and workload permissions
+      still matter.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+  title: Good practices for Kubernetes Secrets
+  checked: '2026-12-13'
+  expect:
+  - Restrict Access for Secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

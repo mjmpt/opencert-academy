@@ -1,0 +1,46 @@
+id: cgoa-q-0040
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team builds a container image in CI and has a GitOps controller pull environment manifests after a reviewed
+  repository change. Operations receives alerts about request failures after deployment.
+question: Which practice best reflects the shared delivery responsibilities associated with DevOps?
+options:
+- id: a
+  text: Keep all deployment knowledge with the build engineers because they run CI.
+- id: b
+  text: Have developers and operators review change impact and use service health feedback to guide follow-up work.
+- id: c
+  text: Replace runtime monitoring with a successful image build result.
+- id: d
+  text: Let the reconciler make every release decision without service owners.
+answer:
+- b
+explanation:
+  correct: DevOps combines delivery automation with shared responsibility for operating the service and learning
+    from production feedback.
+  wrong:
+    a: Isolating deployment knowledge in one group weakens shared ownership and makes handoffs harder.
+    c: A build result covers only configured build checks. It does not show whether the running service is healthy.
+    d: Reconciliation applies declared state according to policy. It does not replace release risk decisions or
+      service ownership.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - Desired state is stored in a way that enforces immutability, versioning and retains a complete version history.
+  - Software agents continuously observe actual system state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

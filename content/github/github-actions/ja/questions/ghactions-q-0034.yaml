@@ -1,0 +1,20 @@
+id: ghactions-q-0034
+exam: github-actions
+lang: ja
+scenario: あるチームは、ワークフロー実行の閲覧者が生ログを開かずに、Markdown形式の短いテスト概要を確認できるようにしたいと考えています。ジョブの実行中に、あるステップがその概要を生成します。
+question: そのステップはMarkdownをどこに追記すべきですか？
+options:
+- id: a
+  text: ランナーの一時ディレクトリにあるワークフロー実行のログファイル。
+- id: b
+  text: 概要キーを使ってワークフローのGITHUB_OUTPUTファイルに追記する。
+- id: c
+  text: チェックアウトしたワークスペース内のリポジトリREADMEファイル。
+- id: d
+  text: ジョブのGITHUB_STEP_SUMMARYファイルパス。
+explanation:
+  correct: GITHUB_STEP_SUMMARYは、ワークフロー実行ページで現在のジョブの概要として表示されるMarkdown用の、ランナー提供のファイルです。
+  wrong:
+    a: ログにはコマンド出力と診断情報が記録されます。ジョブ概要のMarkdown領域として表示されるものではありません。
+    b: GITHUB_OUTPUTは式で参照するステップ出力を定義します。Markdownを実行概要として表示する機能はありません。
+    c: READMEを編集するとリポジトリの内容が変更され、実行の概要パネルには反映されません。

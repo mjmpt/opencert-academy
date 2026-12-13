@@ -1,0 +1,23 @@
+id: ghf-q-0003
+exam: github-foundations
+lang: pt-br
+scenario: Após um problema em produção, um auditor pede ao responsável pelo serviço que explique qual alteração no código-fonte
+  introduziu o comportamento e se a edição foi realmente implantada.
+question: Qual combinação de evidências separa melhor o histórico do código-fonte das evidências de implantação em tempo de
+  execução?
+options:
+- id: a
+  text: Compare os commits do repositório e, em seguida, consulte os registros de implantação da versão em execução.
+- id: b
+  text: Leia a mensagem do commit mais recente e presuma que ele está em execução na produção.
+- id: c
+  text: Verifique a quantidade de issues do repositório e considere-a uma linha do tempo de implantação.
+- id: d
+  text: Inspecione um arquivo local não confirmado e considere-o a versão lançada.
+explanation:
+  correct: O histórico do repositório ajuda a identificar alterações no código-fonte, enquanto os registros de implantação
+    estabelecem qual versão foi enviada para produção. Nenhuma dessas fontes de evidência, por si só, comprova ambos os fatos.
+  wrong:
+    b: Uma mensagem de commit descreve o histórico registrado do código-fonte, mas não comprova que o commit foi implantado.
+    c: A quantidade de issues não identifica a versão em execução na produção.
+    d: O trabalho local não confirmado não está registrado no histórico do repositório e pode não ter sido implantado.

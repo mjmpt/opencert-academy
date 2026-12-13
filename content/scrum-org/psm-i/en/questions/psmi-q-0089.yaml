@@ -1,0 +1,44 @@
+id: psmi-q-0089
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During Sprint Planning, the top backlog item still has an unresolved integration question.
+question: What is the most appropriate next step?
+options:
+- id: a
+  text: The Product Owner sizes it and tells Developers how to build it.
+- id: b
+  text: The stakeholder committee chooses the implementation and Sprint scope.
+- id: c
+  text: The Scrum Master assigns an integration specialist and locks the item.
+- id: d
+  text: The Developers and Product Owner discuss the item, refine understanding, and select work they can forecast.
+answer:
+- d
+explanation:
+  correct: Developers and the Product Owner can clarify the item through discussion and refinement, then select
+    work the Developers can forecast for the Sprint.
+  wrong:
+    a: The Product Owner does not size the item or direct Developers on how to build it.
+    b: Stakeholders can advise, but they do not choose the implementation or Sprint scope.
+    c: The Scrum Master does not assign specialists or lock items into scope.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Through discussion with the Product Owner, the Developers select items
+  - The Sprint Backlog is a plan by and for the Developers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

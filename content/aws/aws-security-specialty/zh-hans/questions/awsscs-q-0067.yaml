@@ -1,0 +1,20 @@
+id: awsscs-q-0067
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一家使用 AWS Control Tower 管理多账户环境的公司，需要创建一个新的生产账户，该账户应采用登录区配置的控制措施并完成注册。
+question: 推荐如何创建该账户？
+options:
+- id: a
+  text: 使用 Control Tower 中的 Account Factory 或其受支持的 API。
+- id: b
+  text: 直接通过 Organizations 创建账户，并假设它会自动注册。
+- id: c
+  text: 在管理账户中将其创建为 IAM 用户。
+- id: d
+  text: 添加一个新的 OU，并将其视为 AWS 账户。
+explanation:
+  correct: AWS 建议在由 Control Tower 管理的组织中，使用 Account Factory 或 Control Tower API 创建成员账户，以便资源调配遵循该治理工作流程。
+  wrong:
+    b: 通过 Organizations 直接创建的账户不会自动注册到 Control Tower。
+    c: IAM 用户是账户中的身份，不是用于工作负载隔离的独立 AWS 账户。
+    d: OU 用于对账户进行分组，以便组织策略；它不像账户那样包含 AWS 资源。

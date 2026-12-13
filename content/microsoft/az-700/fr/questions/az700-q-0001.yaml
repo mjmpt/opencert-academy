@@ -1,0 +1,25 @@
+id: az700-q-0001
+exam: az-700
+lang: fr
+scenario: Une entreprise doit connecter un nouveau réseau virtuel Azure à un centre de données existant par VPN.
+  IPAM indique que le centre de données utilise 10.0.0.0/8, et la plage proposée pour le réseau virtuel est 10.42.0.0/16.
+question: Que doit faire l’ingénieur réseau avant de déployer le réseau virtuel ?
+options:
+- id: a
+  text: Keep the range because VPN traffic uses encryption
+- id: b
+  text: Create separate subnets for each workload in the same range
+- id: c
+  text: Select a nonoverlapping range after checking connected networks
+- id: d
+  text: Use a public IP prefix for the VNet address space
+explanation:
+  correct: Les espaces d’adressage du réseau virtuel et du centre de données connecté ne doivent pas se chevaucher
+    pour permettre un routage sans ambiguïté. Le chiffrement ne résout pas un chevauchement d’adresses IP.
+  wrong:
+    a: Le chiffrement VPN protège le trafic, mais ne permet pas de router sans ambiguïté des préfixes privés qui
+      se chevauchent.
+    b: Les limites des sous-réseaux dans le réseau virtuel ne suppriment pas le chevauchement avec le centre de
+      données.
+    d: Un préfixe d’adresses IP publiques réserve des adresses publiques. Il ne définit pas l’espace d’adressage
+      privé d’un réseau virtuel.

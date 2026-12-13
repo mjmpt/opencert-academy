@@ -1,0 +1,45 @@
+id: kcsa-q-0078
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an investigation, an audit search finds no Secret `get` event for a contractor. The cluster retained
+  only API audit events for seven days, while the incident occurred three weeks earlier. The team has no retained
+  node or network telemetry for that period.
+question: What is the most defensible conclusion from the available evidence?
+options:
+- id: a
+  text: The available records cannot establish whether the older Secret access occurred.
+- id: b
+  text: A Secret could not have been exposed unless its Pod still exists.
+- id: c
+  text: The contractor did not read a Secret because the audit search returned no result.
+- id: d
+  text: NetworkPolicy blocked access because no network event was found.
+answer:
+- a
+explanation:
+  correct: The relevant audit retention window has expired, and missing telemetry does not establish that an event
+    did not occur.
+  wrong:
+    b: Data may have been read or copied before a Pod was deleted; object deletion does not prove no prior access.
+    c: The search covers only seven retained days, not the incident date.
+    d: NetworkPolicy enforcement and network events are not evidenced by the expired API audit search.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

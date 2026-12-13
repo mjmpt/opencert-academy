@@ -1,0 +1,20 @@
+id: ghf-q-0010
+exam: github-foundations
+lang: ja
+scenario: 地域のエンジニアリング会社が、GitHub上で個人と部門のリポジトリをどのように表すべきかを検討しています。
+question: 個人への帰属を維持しながら、各部門に共有所有権を与えるアカウント構成はどれですか？
+options:
+- id: a
+  text: 各部門がOrganizationを使用し、各従業員がユーザーアカウントでサインインする
+- id: b
+  text: 1つの共有ユーザーアカウントがすべての部門リポジトリを所有する
+- id: c
+  text: 各部門がリポジトリごとにEnterpriseアカウントを作成する
+- id: d
+  text: 従業員がOrganizationアカウントにサインインする
+explanation:
+  correct: Organizationは共有リソースを所有でき、一方で個人はユーザーアカウントでサインインし、操作はその個人に帰属します。
+  wrong:
+    b: 共有ログインでは個人への帰属が不明瞭になり、Organizationのモデルには適しません。
+    c: Enterpriseアカウントは複数のOrganizationを管理するものであり、リポジトリごとに作成するものではありません。
+    d: 個人がOrganizationアカウントにサインインすることはありません。

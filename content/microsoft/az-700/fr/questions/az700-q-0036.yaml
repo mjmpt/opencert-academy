@@ -1,0 +1,25 @@
+id: az700-q-0036
+exam: az-700
+lang: fr
+scenario: Deux régions web utilisent le routage par priorité de Traffic Manager. La surveillance détecte la panne
+  du point de terminaison principal, mais certains utilisateurs continuent de l’atteindre pendant plusieurs minutes.
+question: Quelle explication correspond le mieux à ce comportement ?
+options:
+- id: a
+  text: Traffic Manager continue de mandater les sessions établies vers la région en panne.
+- id: b
+  text: Un profil de priorité exige une modification manuelle de la zone DNS avant le basculement.
+- id: c
+  text: Un point de terminaison de secours sain est exclu jusqu’à ce que sa priorité soit modifiée pour correspondre
+    à celle du principal.
+- id: d
+  text: Les réponses DNS mises en cache peuvent continuer à diriger les clients vers le point de terminaison précédent.
+explanation:
+  correct: Traffic Manager renvoie des réponses DNS, et les résolveurs récursifs ou les clients peuvent conserver
+    les résultats en cache jusqu’à leur actualisation.
+  wrong:
+    a: Traffic Manager n’est pas un proxy de session et ne transporte pas la connexion applicative déjà établie.
+    b: La surveillance et le routage par priorité sélectionnent un point de terminaison disponible sans nécessiter
+      de modification manuelle de zone.
+    c: Les points de terminaison sont ordonnés par priorité. Un point de secours peut être renvoyé lorsque les points
+      de priorité supérieure sont dégradés.

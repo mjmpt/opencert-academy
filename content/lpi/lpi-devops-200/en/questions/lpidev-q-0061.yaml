@@ -1,0 +1,46 @@
+id: lpidev-q-0061
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team has already added the `stable` chart repository on its deployment runner. An administrator
+  must install the repository's `payments` chart as release `checkout` in namespace `shop`.
+question: Which command uses the repository-qualified chart reference and sets the intended release and namespace?
+options:
+- id: a
+  text: helm install payments checkout --namespace shop
+- id: b
+  text: helm install checkout stable/payments --namespace shop
+- id: c
+  text: helm upgrade checkout stable/payments --namespace shop
+- id: d
+  text: helm install checkout stable --namespace payments
+answer:
+- b
+explanation:
+  correct: The install syntax places the release name before the chart reference. `stable/payments` resolves the
+    chart through the configured repository named `stable`, and the namespace flag targets `shop`.
+  wrong:
+    a: The arguments reverse chart and release roles, and `payments` is not the configured repository-qualified
+      reference.
+    c: Upgrade operates on an existing release; the scenario requires creating this release.
+    d: '`stable` alone does not identify the `payments` chart, and the namespace value is wrong.'
+sources:
+- url: https://helm.sh/docs/helm/helm_install/
+  title: helm install (Helm)
+  checked: '2026-12-13'
+  expect:
+  - This command installs a chart archive
+  - example/mariadb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: gcpnet-q-0065
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A network security team is migrating organization-wide firewall controls. Existing project rules target
+  VMs with network tags. The new hierarchical policy must restrict database access to approved application workloads.
+question: Which targeting approach should the team use in the hierarchical policy?
+options:
+- id: a
+  text: Copy every network tag into the hierarchical rule target field.
+- id: b
+  text: Translate each tag into a target service account or VPC network and verify assignments and scope.
+- id: c
+  text: Create a Cloud Armor policy and attach it to the database backend service.
+- id: d
+  text: Use Cloud NAT source ports to identify the application instances.
+answer:
+- b
+explanation:
+  correct: Hierarchical firewall policies support targeting by VPC network and service account rather than network
+    tags. The team should map intent to a supported target and validate who can assign that identity.
+  wrong:
+    a: Hierarchical firewall policy rules do not support network tag targets.
+    c: Cloud Armor protects supported application backends from request traffic; it does not replace the required
+      organization-level VM firewall targeting.
+    d: Cloud NAT ports are translation resources and do not provide workload identity for hierarchical firewall
+      rules.
+sources:
+- url: https://cloud.google.com/firewall/docs/firewall-policies
+  title: Hierarchical firewall policies (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Lower-level rules cannot override
+  - goto_next
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

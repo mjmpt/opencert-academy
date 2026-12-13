@@ -1,0 +1,21 @@
+id: az700-q-0018
+exam: az-700
+lang: zh-hans
+scenario: 合作伙伴使用旧版 VPN 设备，该设备要求使用固定的本地和远程流量选择器。它无法使用拟议 BGP 设计所需的基于路由的配置。Azure 团队必须选择可互操作的
+  VPN 类型。
+question: 团队首先应评估什么？
+options:
+- id: a
+  text: 使用 P2S 网关，因为它接受任意流量选择器
+- id: b
+  text: 使用 ExpressRoute 专用对等互连来承载 IPsec 选择器
+- id: c
+  text: 继续使用基于路由的模式，因为所有 Azure VPN 网关都要求使用该模式
+- id: d
+  text: 检查受支持的基于策略的网关配置是否满足合作伙伴要求及其功能限制
+explanation:
+  correct: 基于策略的 VPN 使用流量选择器，可用于解决互操作性受限的情况，但其支持的 SKU 和功能范围较窄，必须加以核实。
+  wrong:
+    a: P2S 用于连接单个客户端，不能因此让任意 S2S 选择器变得有效。
+    b: ExpressRoute 是另一种连接服务，不能按所述方式承载合作伙伴的 IPsec 协商。
+    c: Azure 在受限场景中支持基于策略的配置。基于路由是常见设计，但并非唯一选择。

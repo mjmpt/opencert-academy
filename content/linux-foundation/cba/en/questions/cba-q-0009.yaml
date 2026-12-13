@@ -1,0 +1,44 @@
+id: cba-q-0009
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Backstage developer wants to know whether a TypeScript expression agrees with its declared types before
+  reviewing generated runtime files.
+question: Which check directly answers that concern?
+options:
+- id: a
+  text: Validate the application configuration against its schema.
+- id: b
+  text: Create a production bundle for the frontend application.
+- id: c
+  text: Run the package test suite against its fixtures.
+- id: d
+  text: Run the TypeScript type check for the relevant project scope.
+answer:
+- d
+explanation:
+  correct: Type checking verifies whether TypeScript types are valid. It addresses the stated concern before runtime
+    bundling.
+  wrong:
+    a: Configuration validation checks configuration structure, not TypeScript expressions.
+    b: Bundling assembles runtime code and dependencies. It is not the direct type-validity check.
+    c: Tests check behavior under their test inputs. They do not replace the compiler's type check.
+sources:
+- url: https://backstage.io/docs/tooling/cli/build-system/
+  title: Backstage build system
+  checked: '2026-12-13'
+  expect:
+  - TypeScript types are valid
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

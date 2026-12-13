@@ -1,0 +1,42 @@
+id: kcsa-q-0034
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A frontend Pod connects to a stable ClusterIP address while the backend Pods are replaced during a rollout.
+question: What does kube-proxy primarily contribute to this Service path on a node?
+options:
+- id: a
+  text: It assigns a new ClusterIP every time an endpoint changes.
+- id: b
+  text: It validates the user's password before the request reaches the frontend.
+- id: c
+  text: It encrypts all application payloads between the frontend and backend.
+- id: d
+  text: It programs packet forwarding so Service traffic can reach backend endpoints.
+answer:
+- d
+explanation:
+  correct: kube-proxy observes Service and endpoint information and configures node forwarding behavior.
+  wrong:
+    a: The Service provides a stable virtual address while endpoints can change.
+    b: User authentication belongs to the application or an identity layer, not kube-proxy.
+    c: Packet forwarding does not itself provide application payload encryption.
+sources:
+- url: https://kubernetes.io/docs/reference/networking/virtual-ips/
+  title: Virtual IPs and Service Proxies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - kube-proxy configures packet forwarding rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

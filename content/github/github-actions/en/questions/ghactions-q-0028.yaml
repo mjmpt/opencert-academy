@@ -1,0 +1,45 @@
+id: ghactions-q-0028
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-10
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build downloads the same npm dependencies on repeated runs. The job can restore them from storage or
+  download them again.
+question: Which storage choice fits?
+options:
+- id: a
+  text: Write the files into the runner image because hosted runners keep job changes.
+- id: b
+  text: Upload the directory as an artifact and require every future run to reuse it.
+- id: c
+  text: Store the directory in a repository secret so it persists between runs.
+- id: d
+  text: Cache the package manager download directory using a key that reflects the lockfile.
+answer:
+- d
+explanation:
+  correct: Dependency caches are intended to reuse package downloads, while the build remains able to recover on
+    a miss.
+  wrong:
+    a: Hosted runner jobs start on clean images, so job-local changes do not persist.
+    b: Artifacts preserve run outputs and are not the reusable dependency mechanism.
+    c: Secrets store sensitive values, not large dependency directories.
+sources:
+- url: https://docs.github.com/en/actions/concepts/workflows-and-actions/dependency-caching
+  title: Dependency caching
+  expect:
+  - Artifacts versus dependency caching
+  - cache files you frequently use
+  checked: '2026-12-13'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

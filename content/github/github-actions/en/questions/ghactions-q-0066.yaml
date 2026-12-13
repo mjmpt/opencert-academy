@@ -1,0 +1,46 @@
+id: ghactions-q-0066
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A composite action declares output `short-label` with a value mapped from `steps.normalize.outputs.label`.
+  The caller reads `steps.make-label.outputs.short-label`, but receives an empty string after the action completes.
+question: Which part of the action should the maintainer verify first?
+options:
+- id: a
+  text: Whether the workflow runs on a schedule instead of a push event.
+- id: b
+  text: Whether the caller repeats the action description next to its `with` mapping.
+- id: c
+  text: Whether the `normalize` step actually sets an output named `label` at runtime.
+- id: d
+  text: Whether the metadata output ID uses uppercase letters in the display name.
+answer:
+- c
+explanation:
+  correct: The declared composite output is mapped from the normalize step's label output. If that producer value
+    is never set, the action output has nothing to return.
+  wrong:
+    b: The action description is human-readable metadata and does not determine the output value passed to the caller.
+    d: The output identifier must match the caller reference, but capitalization of a separate display name is not
+      the cause described here.
+    a: The workflow already ran and the action completed, so changing the trigger does not address an empty output
+      handoff.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - outputs.<output_id>.value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

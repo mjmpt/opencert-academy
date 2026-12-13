@@ -1,0 +1,44 @@
+id: psmi-q-0017
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A transit agency Product Owner delegates backlog item drafting to an analyst.
+question: Who remains accountable for effective Product Backlog management?
+options:
+- id: a
+  text: The Developers who select Sprint work
+- id: b
+  text: The analyst who drafts most items
+- id: c
+  text: The Scrum Master who facilitates refinement
+- id: d
+  text: The Product Owner who delegated the work
+answer:
+- d
+explanation:
+  correct: The Product Owner remains accountable for effective Product Backlog management even when drafting work
+    is delegated.
+  wrong:
+    a: Developers select work for the Sprint, not manage the Product Backlog.
+    b: Drafting items does not transfer accountability for Product Backlog management.
+    c: The Scrum Master supports Scrum and may facilitate refinement, but is not accountable for Product Backlog
+      management.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Owner remains accountable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,28 @@
+id: awsscs-q-0045
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um aplicativo financeiro em uma instância EC2 assume sua função com sucesso, mas o SDK para de fazer solicitações
+  ao S3 após várias horas. A equipe copiou anteriormente credenciais dos metadados da instância para um arquivo
+  local durante a inicialização.
+question: Qual alteração corrige melhor a falha de autenticação e mantém o acesso baseado em função?
+options:
+- id: a
+  text: Configure o aplicativo para usar um provedor de credenciais do SDK que obtenha e atualize as credenciais
+    temporárias da função da instância.
+- id: b
+  text: Substitua a função da instância por uma chave de acesso raiz que não expire.
+- id: c
+  text: Aumente a duração máxima da sessão na política do bucket do S3 para manter válidas as credenciais copiadas.
+- id: d
+  text: Adicione as credenciais expiradas à política de confiança da função como um principal confiável adicional.
+explanation:
+  correct: As credenciais da função fornecidas ao EC2 são temporárias e atualizadas automaticamente. Um provedor
+    de credenciais do SDK compatível recupera as credenciais atuais, em vez de depender de uma cópia desatualizada
+    criada na inicialização.
+  wrong:
+    b: Uma chave de acesso raiz tem privilégios elevados e longa duração, e sua adoção substituiria uma identidade
+      de carga de trabalho mais segura por um grande risco de exposição de segredo.
+    c: Uma política de bucket não prolonga a expiração de credenciais do STS; a validade da sessão não é uma configuração
+      do bucket.
+    d: Uma política de confiança controla quem pode assumir uma função. Ela não pode tornar válidas credenciais
+      expiradas nem corrigir o comportamento de atualização do aplicativo.

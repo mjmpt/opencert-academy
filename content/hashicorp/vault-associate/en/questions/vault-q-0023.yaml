@@ -1,0 +1,46 @@
+id: vault-q-0023
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team grants access to records beneath the KV v2 `billing` subtree. Sibling `payroll` records must remain
+  outside the grant.
+question: Which policy path pattern best preserves that boundary?
+options:
+- id: a
+  text: An exact path for kv-apps/data/ with no billing segment.
+- id: b
+  text: A wildcard immediately after kv-apps/ so all mount paths match.
+- id: c
+  text: '`kv-apps/data/billing/*`, with the glob at the end of the billing subtree.'
+- id: d
+  text: A wildcard under kv-apps/metadata/payroll/.
+answer:
+- c
+explanation:
+  correct: A suffix wildcard anchored at the billing subtree expresses the intended prefix boundary. A mount-wide
+    pattern includes siblings. The exact data prefix omits the required subtree, and payroll metadata is unrelated.
+  wrong:
+    a: This omits the billing subtree and does not cover its records.
+    b: That pattern includes sibling subtrees such as payroll, contrary to the stated boundary.
+    d: This targets payroll metadata, a different subtree and API endpoint.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

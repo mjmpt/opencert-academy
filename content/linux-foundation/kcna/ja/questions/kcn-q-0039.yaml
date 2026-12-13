@@ -1,0 +1,20 @@
+id: kcn-q-0039
+exam: kcna
+lang: ja
+scenario: Pod は Running のままですが、readiness probe に失敗した後、Service からのリクエスト送信が止まりました。アプリケーションプロセスはまだ稼働しています。オペレーターはどのような動作を想定すべきですか？
+question: probe の解釈として正しいものはどれですか？
+options:
+- id: a
+  text: readiness の失敗により、チェックに失敗するたびにコンテナが再起動する
+- id: b
+  text: readiness の失敗により、Pod は Ready なトラフィックエンドポイントから除外されるが、それ自体で再起動が必要になるわけではない
+- id: c
+  text: readiness の失敗により、Pod のフェーズが Succeeded になる
+- id: d
+  text: readiness の失敗により、すべての Pod に対する Service セレクターが無効になる
+explanation:
+  correct: readiness は、Pod が Service トラフィックを受け取るべきかどうかを示します。readiness probe の失敗だけではコンテナは再起動しません。
+  wrong:
+    a: 再起動動作に関連するのは liveness probe または startup probe の失敗であり、readiness の失敗だけではありません。
+    c: ヘルスチェックに失敗しても、稼働中のワークロードが正常終了のフェーズに変わることはありません。
+    d: Pod の readiness 結果によって Service セレクターが書き換えられたり、選択されたすべての Pod に影響したりすることはありません。

@@ -1,0 +1,20 @@
+id: ghactions-q-0015
+exam: github-actions
+lang: ja
+scenario: '統合ジョブは`container: node:22`を宣言し、PostgreSQLがデフォルトのコンテナポートで待ち受ける`postgres`という名前のサービスを指定しています。テストプロセスはNodeジョブコンテナ内で実行されます。'
+question: ジョブのコンテナネットワークを正しく使う接続先はどれですか？
+options:
+- id: a
+  text: localhost:5432。localhostは常にサービスコンテナを指すため。
+- id: b
+  text: github-hosted:5432。ホスト型ランナーはすべてのサービスポートをそこに転送するため。
+- id: c
+  text: postgres:5432。サービスポートにはサービスラベルを使い、コンテナポートに接続する。
+- id: d
+  text: postgres:80。サービスポートはHTTPに変換されるため。
+explanation:
+  correct: コンテナジョブとそのサービスはネットワークを共有しており、サービスラベルはサービスコンテナに解決されます。データベースは内部ポート5432で待ち受けています。
+  wrong:
+    a: Nodeコンテナ内のlocalhostはそのコンテナを指し、別のPostgreSQLサービスは指しません。
+    b: ホスト型ランナーの名前は、ジョブネットワークで利用できるサービスのDNS名ではありません。
+    d: このシナリオではPostgreSQLが5432で待ち受けると指定されています。ポート80へのHTTP変換はありません。

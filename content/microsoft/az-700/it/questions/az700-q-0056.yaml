@@ -1,0 +1,25 @@
+id: az700-q-0056
+exam: az-700
+lang: it
+scenario: Un team associa un criterio di Azure Firewall a un hub Virtual WAN protetto, ma il traffico Internet delle
+  filiali continua a uscire localmente.
+question: Che cosa dovrebbe verificare per prima cosa il tecnico?
+options:
+- id: a
+  text: Che il criterio del firewall contenga una regola di rete per ogni destinazione pubblica
+- id: b
+  text: Che la configurazione di sicurezza e instradamento dell’hub invii il traffico Internet attraverso Azure
+    Firewall
+- id: c
+  text: Che la subnet del carico di lavoro sia rinominata AzureFirewallSubnet
+- id: d
+  text: Che il criterio WAF sia impostato sulla modalità di prevenzione
+explanation:
+  correct: L’associazione di un criterio non dimostra di per sé che il traffico previsto venga instradato attraverso
+    il firewall. Verificare la configurazione di instradamento dell’hub protetto.
+  wrong:
+    a: Il comportamento mancante descritto riguarda l’instradamento del traffico, non una regola generale per tutte
+      le destinazioni pubbliche.
+    c: AzureFirewallSubnet è una subnet di distribuzione del firewall in una VNet e non risolve l’instradamento
+      delle filiali di Virtual WAN.
+    d: WAF controlla il traffico applicativo HTTP e non instrada il traffico Internet delle filiali di Virtual WAN.

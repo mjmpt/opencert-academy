@@ -1,0 +1,24 @@
+id: dbde-q-0053
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Duas tarefas de preparação independentes atualizam eventos de medidores e dados de referência de áreas
+  de serviço. Uma tarefa de criação de relatório lê as duas saídas, portanto, deve aguardar a conclusão de cada
+  atualização.
+question: Como o grafo do job deve representar esse requisito?
+options:
+- id: a
+  text: Faça as duas tarefas de preparação dependerem uma da outra
+- id: b
+  text: Deixe todas as tarefas desconectadas e confie na ordem de exibição
+- id: c
+  text: Faça a tarefa de relatório depender das duas tarefas de preparação
+- id: d
+  text: Faça uma tarefa de preparação depender da tarefa de relatório
+explanation:
+  correct: As duas tarefas upstream são pré-requisitos para o relatório, portanto, as duas arestas de dependência
+    devem apontar para a tarefa de relatório.
+  wrong:
+    a: As preparações são independentes e não exigem ordenação entre si.
+    b: A posição no grafo não codifica um pré-requisito; são necessárias dependências explícitas.
+    d: Isso inverte o fluxo necessário e pode iniciar a geração do relatório antes de os dados de entrada estarem
+      prontos.

@@ -1,0 +1,45 @@
+id: redis-q-0030
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service uses redis-py and stores JSON text under clinic:provider:4821. The service expects strings
+  from GET and wants each populated entry to expire after 180 seconds.
+question: Which call stores the JSON text and sets the intended lifetime in one operation?
+options:
+- id: a
+  text: cache.set(key, payload) followed by cache.get(key, ex=180)
+- id: b
+  text: cache.delete(key, ex=180)
+- id: c
+  text: cache.expire(key, payload, 180)
+- id: d
+  text: cache.set(key, payload, ex=180)
+answer:
+- d
+explanation:
+  correct: redis-py set accepts the expiration in seconds through ex, so the value and its TTL are set together.
+  wrong:
+    a: GET reads a key and does not set its expiration. The initial SET would leave the key without the intended
+      TTL.
+    b: DELETE removes the key. It does not store a value or establish a lifetime.
+    c: EXPIRE accepts a key and a seconds value, not the payload as an extra argument. It also operates on an existing
+      key.
+sources:
+- url: https://redis.io/docs/latest/commands/expire/
+  title: EXPIRE command reference
+  checked: '2026-12-13'
+  expect:
+  - Sets the expiration time of a key in seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

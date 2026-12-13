@@ -1,0 +1,43 @@
+id: lpidev-q-0022
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company wants every validated change to be ready for release, while its change manager must still authorize
+  production publication during a scheduled window.
+question: Which practice best matches this release policy?
+options:
+- id: a
+  text: Continuous deployment that publishes every passing change to production automatically.
+- id: b
+  text: Continuous delivery with an explicit production approval gate.
+- id: c
+  text: A nightly build that ignores test results until the release window.
+- id: d
+  text: Continuous integration that stops after compilation and has no release preparation.
+answer:
+- b
+explanation:
+  correct: Continuous delivery prepares validated software for release while allowing a human release decision.
+  wrong:
+    a: Automatic production publication removes the approval boundary specified in the scenario.
+    c: Deferring checks until release time gives the manager no validated candidate to approve.
+    d: Compilation alone does not prepare a validated release candidate.
+sources:
+- url: https://docs.github.com/en/actions/get-started/continuous-deployment
+  title: Continuous deployment (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - As part of the typical CD process, the code is automatically built and tested before deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

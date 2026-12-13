@@ -1,0 +1,26 @@
+id: awsscs-q-0056
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma organização habilita a criptografia do EBS por padrão em us-east-1 após encontrar volumes de dados antigos sem
+  criptografia. As novas instâncias devem usar a chave padrão, enquanto os volumes existentes precisam de um plano de auditoria
+  e correção.
+question: O que o engenheiro de segurança deve esperar dessa configuração da conta?
+options:
+- id: a
+  text: Ela criptografa imediatamente todos os volumes e snapshots existentes na Região.
+- id: b
+  text: Ela criptografa novos volumes e cópias de snapshots na Região, enquanto os recursos existentes precisam de correção
+    separada.
+- id: c
+  text: Ela habilita a criptografia para novos volumes em todas as Regiões da conta.
+- id: d
+  text: Ela criptografa volumes existentes somente quando as instâncias correspondentes são reiniciadas.
+explanation:
+  correct: A criptografia padrão do EBS é específica de cada Região e se aplica a volumes e cópias de snapshots recém-criados.
+    Volumes e snapshots existentes não são alterados.
+  wrong:
+    a: Essa configuração não é um mecanismo de conversão retroativa, portanto ainda são necessários um inventário e uma migração
+      explícita.
+    c: A criptografia padrão do EBS é configurada separadamente para cada Região, e não para todas as Regiões da conta de
+      forma geral.
+    d: Reiniciar uma instância não converte um volume existente; é necessário um fluxo de trabalho com snapshot ou substituição.

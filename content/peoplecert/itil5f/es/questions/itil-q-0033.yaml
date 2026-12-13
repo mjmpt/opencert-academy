@@ -1,0 +1,29 @@
+id: itil-q-0033
+exam: itil5f
+lang: es
+scenario: Un responsable propone omitir la adquisición y permitir que los equipos
+  de construcción compren herramientas con tarjetas del equipo cuando las necesiten.
+  Los costes se fragmentan y nunca se realizan revisiones de seguridad.
+question: ¿Qué gobernanza del ciclo de vida se pierde?
+options:
+- id: a
+  text: Nada. La adquisición es burocracia
+- id: b
+  text: La revisión de seguridad solo corresponde a la operación
+- id: c
+  text: La adquisición gobierna la obtención de capacidades conforme a la especificación,
+    incluidos los proveedores, la seguridad y el control de costes. Omitirla cambia
+    una pequeña ganancia de velocidad por un riesgo sin control
+- id: d
+  text: La construcción incluye conocimientos de legislación sobre compras en todos
+    los equipos
+explanation:
+  correct: La adquisición existe para obtener las capacidades adecuadas bajo control.
+    Eliminarla fragmenta el gasto y evita la gobernanza de proveedores y seguridad.
+  wrong:
+    a: Las compras con tarjetas de equipo ocultan el coste total y omiten la diligencia
+      debida con los proveedores.
+    b: Los requisitos de seguridad se establecen en el diseño y se aplican cuando
+      se adquieren y construyen las capacidades.
+    d: Las compras y la gobernanza de proveedores son responsabilidades de la adquisición,
+      no tareas secundarias de quienes construyen.

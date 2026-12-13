@@ -1,0 +1,43 @@
+id: ghf-q-0059
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer edits `.devcontainer/devcontainer.json` to add a required tool. An already-running Codespace
+  still lacks it.
+question: What action applies the updated configuration to that Codespace?
+options:
+- id: a
+  text: Switch to a personal Copilot plan
+- id: b
+  text: Change the repository visibility
+- id: c
+  text: Create a GitHub Pages deployment
+- id: d
+  text: Rebuild the container
+answer:
+- d
+explanation:
+  correct: The dev container documentation says configuration changes can be applied by rebuilding the container.
+  wrong:
+    a: Copilot plan selection does not install tools in a Codespace.
+    b: Repository visibility does not apply container configuration.
+    c: Pages deployment is unrelated to development environment setup.
+sources:
+- url: https://docs.github.com/en/codespaces/setting-up-your-project-for-codespaces/adding-a-dev-container-configuration/introduction-to-dev-containers
+  title: Introduction to dev containers (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - rebuild the container to apply the changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

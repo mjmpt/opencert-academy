@@ -1,0 +1,46 @@
+id: ghadmin-q-0026
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release coordinator must manage repository topics and configure pull request merges but must not manage
+  rulesets or destructive repository actions.
+question: Which built-in role is the best fit?
+options:
+- id: a
+  text: Write, because contributors who push can also configure repository management settings.
+- id: b
+  text: Admin, because all repository management requires full access.
+- id: c
+  text: Triage, because issue management includes repository topics and merge configuration.
+- id: d
+  text: Maintain, because it supports repository management without sensitive or destructive actions.
+answer:
+- d
+explanation:
+  correct: Maintain is intended for project managers who manage a repository without sensitive or destructive actions.
+    Admin includes full access, while lower roles lack the needed management capabilities.
+  wrong:
+    a: Write supports active contribution but does not include repository management capabilities such as configuring
+      merge settings.
+    b: Admin includes broader sensitive and destructive capabilities than the stated tasks require.
+    c: Triage focuses on issue and pull request management, not repository topics and merge configuration.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization
+  checked: '2026-12-13'
+  expect:
+  - 'Maintain: Recommended for project managers who need to manage the repository without access to sensitive or
+    destructive actions'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

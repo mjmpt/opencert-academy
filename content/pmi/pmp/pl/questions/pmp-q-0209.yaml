@@ -1,0 +1,20 @@
+id: pmp-q-0209
+exam: pmp
+lang: pl
+scenario: Ocena kultury organizacyjnej wykazała silną dumę z biegłości w pracy ręcznej. Kierownictwo przedstawia system automatyczny jako coś, co zastąpi osąd pracowników. Opór narasta po cichu.
+question: Która strategia wspierania zmiany będzie odpowiednia?
+options:
+- id: a
+  text: Nakazać korzystanie z systemu, popierając to sankcjami dyscyplinarnymi
+- id: b
+  text: Ogłosić, że sprzeciw wobec zmiany jest niewłaściwym zachowaniem
+- id: c
+  text: Odłożyć komunikację do momentu uruchomienia systemu
+- id: d
+  text: "Zmienić sposób przedstawienia zmiany i zaangażować pracowników: pokazać automatyzację jako sposób na ograniczenie rutynowych zadań, włączyć ekspertów w projektowanie przepływu pracy i otwarcie odnieść się do obaw o utratę statusu"
+explanation:
+  correct: Wspieranie zmiany organizacyjnej wymaga wykorzystania wniosków z oceny kultury, zaangażowania pracowników, uczciwego przedstawienia zmiany i bezpośredniego odniesienia się do obaw o status.
+  wrong:
+    a: Nakazy bez rozwiązania problemu obaw o status utrwalają opór.
+    b: Przedstawianie problemu kulturowego jako wykroczenia zaostrza go i zmienia w problem dyscyplinarny.
+    c: Późna komunikacja gwarantuje, że opór zaskoczy organizację.

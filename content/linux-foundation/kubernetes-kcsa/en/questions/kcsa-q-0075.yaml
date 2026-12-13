@@ -1,0 +1,48 @@
+id: kcsa-q-0075
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team has two egress policies selecting the same database Pods.
+  One allows TCP 5432 only to an approved reporting namespace. The other allows TCP
+  5432 to every Pod in the cluster. The security review expects the first policy to
+  take precedence.
+question: How does the standard NetworkPolicy allow model treat these rules?
+options:
+- id: a
+  text: Allowed traffic from applicable policies is combined, so the broad rule remains
+    effective.
+- id: b
+  text: The API server rejects both policies because their selectors overlap.
+- id: c
+  text: The narrower policy overrides the broader policy for matching Pods.
+- id: d
+  text: The most recently created policy takes precedence over earlier policies.
+answer:
+- a
+explanation:
+  correct: Applicable NetworkPolicies contribute allowed traffic additively. A broad
+    allow is not canceled by a narrower policy.
+  wrong:
+    d: NetworkPolicy has no creation-time priority ordering.
+    c: A narrow allow does not override another applicable allow rule.
+    b: Overlapping selectors are permitted; they do not make the resources invalid
+      by themselves.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

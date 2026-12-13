@@ -1,0 +1,42 @@
+id: tf-q-0106
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform group wants two production portfolios to share ownership discovery while keeping separate state
+  and run histories.
+question: What should the administrator do?
+options:
+- id: a
+  text: Put both configurations in one workspace and rely on directory names.
+- id: b
+  text: Use Terraform CLI workspaces in one directory and treat them as projects.
+- id: c
+  text: Create a project for the portfolio and retain one workspace per independent lifecycle.
+- id: d
+  text: Create an organization for each configuration so state remains separate.
+answer:
+- c
+explanation:
+  correct: A project groups related HCP Terraform workspaces, while each workspace retains its own operational context
+    and state.
+  wrong:
+    a: One workspace would combine independent operational lifecycles.
+    b: Terraform CLI workspaces are not HCP Terraform projects.
+    d: Separate organizations are unnecessary when project and workspace boundaries suffice.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/projects
+  title: Projects in HCP Terraform
+  checked: '2026-12-12'
+  expect:
+  - Projects let you organize your workspaces and Stacks and scope access to those workspace and Stack resources
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces
+  title: HCP Terraform workspaces
+  checked: '2026-12-12'
+  expect:
+  - Separate workspaces function like completely separate working directories
+status: draft

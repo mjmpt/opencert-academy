@@ -1,0 +1,20 @@
+id: ica-q-0002
+exam: istio-ica
+lang: zh-hans
+scenario: 变更审核人员希望在团队通过清单工作流应用资源之前，检查 Istio 生成的确切资源。
+question: 哪项操作会生成供检查的 Istio 离线清单？
+options:
+- id: a
+  text: 运行 istioctl install，并将其完成消息作为清单。
+- id: b
+  text: 使用预期的安装设置运行 istioctl manifest generate。
+- id: c
+  text: 运行 kubectl get all in istio-system，并保存当前资源。
+- id: d
+  text: 运行 helm status istiod，以输出渲染后的 Kubernetes 对象。
+explanation:
+  correct: manifest generate 子命令会渲染安装资源，供操作人员在应用之前检查或跟踪输出。
+  wrong:
+    a: install 命令会操作集群，其完成输出不是已保存的渲染清单。
+    c: 实时资源列表描述的是现有资源，不会渲染计划安装的配置。
+    d: Helm status 会概述一个 release，不会将 Istio 配置渲染为安装清单。

@@ -1,0 +1,48 @@
+id: jsec-q-0076
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital's roaming clinician receives a new wireless address. The directory shows the expected clinical
+  group, but the SRX applies its unauthenticated-user rule to the request.
+question: Which check best identifies the missing link in the identity-aware data flow?
+options:
+- id: a
+  text: Move the records application definition into the directory user's group record.
+- id: b
+  text: Add the wireless subnet to the destination address book for the records server.
+- id: c
+  text: Replace the zone-pair policy with a policy that matches any source identity.
+- id: d
+  text: Confirm that the current source IP is associated with the clinician and role in the SRX identity table.
+answer:
+- d
+explanation:
+  correct: Identity lookup relies on an association between the packet source address and user or role data. A roaming
+    address can make an otherwise valid directory membership irrelevant until the new mapping reaches the SRX.
+  wrong:
+    a: Application matching belongs to the firewall policy. Directory group membership supplies identity context,
+      not application definitions.
+    b: A destination address object describes the records server, not the identity of the clinician sending the
+      packet.
+    c: Matching any identity avoids the failed identity check and may grant access without establishing which users
+      are authorized.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: JIMS Architecture, Workflow and Functionalities (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - maps IP addresses to users and devices
+  - authentication tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

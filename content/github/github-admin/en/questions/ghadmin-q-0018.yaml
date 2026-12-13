@@ -1,0 +1,47 @@
+id: ghadmin-q-0018
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'Software acquisition team: An organization owner removes a contractor from the organization after an
+  acquisition. A repository audit shows the contractor previously used a deploy key.'
+question: What additional action is necessary to close that access path?
+options:
+- id: a
+  text: Review and remove or rotate the deploy key as appropriate, because its private key can retain repository
+    access independently of membership.
+- id: b
+  text: No action, because removing organization membership invalidates every deploy key automatically.
+- id: c
+  text: Promote the former contractor to repository Admin temporarily so the key can be inspected.
+- id: d
+  text: Change the organization billing manager, because billing roles own deploy keys.
+answer:
+- a
+explanation:
+  correct: GitHub warns that a user holding a deploy key private key can retain read or write access according to
+    the key settings even after removal from the organization. Review credential-based access separately from user
+    roles.
+  wrong:
+    b: The documentation explicitly warns that deploy key access can persist after the user is removed.
+    c: Elevating a former contractor is unsafe and unnecessary; an authorized repository administrator can review
+      the key.
+    d: Billing roles do not manage repository deploy keys.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - any user who has the private key can read from or write to the repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

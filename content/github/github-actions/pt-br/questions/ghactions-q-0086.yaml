@@ -1,0 +1,24 @@
+id: ghactions-q-0086
+exam: github-actions
+lang: pt-br
+scenario: Um workflow direcionado a um executor Linux auto-hospedado permanece na fila. Em Configurações da organização,
+  o executor aparece como offline e seus rótulos correspondem aos do workflow.
+question: O que o administrador deve investigar primeiro?
+options:
+- id: a
+  text: Se o comando de compilação do workflow usa a flag correta do compilador.
+- id: b
+  text: Se o repositório tem uma tag de lançamento para a execução do workflow.
+- id: c
+  text: Se deve adicionar todos os repositórios da organização ao grupo de executores.
+- id: d
+  text: Se o host do executor e o serviço da aplicação conseguem se conectar ao GitHub.
+explanation:
+  correct: Offline significa que o executor não está conectado ao GitHub. A disponibilidade do host, o estado do
+    serviço e a conectividade de rede são verificações iniciais relevantes.
+  wrong:
+    a: Ocorre um erro do compilador depois que um job é atribuído e uma etapa é executada. Este job está na fila
+      e o executor está offline.
+    b: Uma tag de lançamento não tem relação com a conexão de um executor auto-hospedado.
+    c: Um acesso mais amplo aos repositórios não coloca novamente online um host offline. A política de repositórios
+      especificada deve ser verificada somente se houver dúvida sobre o acesso.

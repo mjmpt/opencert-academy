@@ -1,0 +1,48 @@
+id: ghactions-q-0039
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator selects branch hotfix/2.1 using the Run workflow control. The workflow file is already on
+  the default branch, and the resulting run reports that selected ref.
+question: Which revision should the operator expect the dispatch run to evaluate?
+options:
+- id: a
+  text: The latest commit on the repository default branch in all cases.
+- id: b
+  text: The merge commit of the most recently opened pull request.
+- id: c
+  text: The commit that last changed the workflow file, regardless of ref.
+- id: d
+  text: The last commit on the selected hotfix/2.1 branch.
+answer:
+- d
+explanation:
+  correct: For workflow_dispatch, GitHub associates the run with the last commit on the selected GITHUB_REF branch
+    or tag. Here the selected ref is hotfix/2.1.
+  wrong:
+    a: The default branch must contain the workflow file for the manual trigger to be available, but dispatch can
+      target a selected branch or tag.
+    b: A pull request merge commit is associated with a different context and is not implied by manually selecting
+      a branch.
+    c: The workflow definition may come from the default branch requirement, but the run's selected ref determines
+      the dispatch revision in this case.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows
+  title: Events that trigger workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - workflow_dispatch
+  - Last commit on the GITHUB_REF branch or tag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

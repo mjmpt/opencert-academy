@@ -1,0 +1,44 @@
+id: vault-q-0054
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-4a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer assumes the characters in a lease ID reveal when the credential expires.
+question: What should the client use to schedule renewal?
+options:
+- id: a
+  text: Infer expiry from the role path name.
+- id: b
+  text: Parse the suffix because it encodes the TTL.
+- id: c
+  text: Substitute the token accessor for the lease ID.
+- id: d
+  text: Use returned lease duration and renewable metadata; treat the ID as opaque.
+answer:
+- d
+explanation:
+  correct: The ID is an opaque lifecycle handle. Use the response duration and renewable field for scheduling.
+  wrong:
+    a: A role path names shared configuration and does not establish one credential’s expiry.
+    b: Lease IDs are opaque. Their characters do not encode the expiration time.
+    c: A token accessor manages an authentication token and cannot substitute for a secret lease ID.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/lease
+  title: Lease, renew, and revoke | Vault
+  checked: '2026-12-12'
+  expect:
+  - lease ID
+  - renew the lease
+  - revoked
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

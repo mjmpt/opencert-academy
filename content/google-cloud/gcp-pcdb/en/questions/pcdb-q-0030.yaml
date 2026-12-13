@@ -1,0 +1,45 @@
+id: pcdb-q-0030
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team grants a service account Cloud SQL Client and configures a private IP endpoint. The connector can
+  reach the instance, but IAM database authentication rejects the login.
+question: Which additional IAM role should the team verify for the service account's database login?
+options:
+- id: a
+  text: Cloud SQL Admin, because every IAM database user must administer instances
+- id: b
+  text: Cloud SQL Viewer, because reading instance metadata grants database login
+- id: c
+  text: Cloud SQL Instance User, which includes the IAM database login permission
+- id: d
+  text: Compute Network Viewer, which converts a VPC identity into a database user
+answer:
+- c
+explanation:
+  correct: Cloud SQL Instance User includes cloudsql.instances.login, the permission relevant to IAM database authentication.
+    Cloud SQL Client addresses the separate connection authorization.
+  wrong:
+    a: Instance administration is broader than database login. Cloud SQL Admin is not the least-privilege role identified
+      for this login permission.
+    b: Viewer permits inspection of resources but does not supply the IAM database login permission.
+    d: Network Viewer can inspect network resources. It neither grants Cloud SQL login nor creates a database identity.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/iam-authentication
+  title: IAM authentication for Cloud SQL for PostgreSQL
+  checked: '2026-12-13'
+  expect:
+  - cloudsql.instances.login
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

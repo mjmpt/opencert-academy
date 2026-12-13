@@ -1,0 +1,44 @@
+id: cgoa-q-0019
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service rollback restores an earlier container image, but the newer release also applied a database
+  migration. The old application now fails queries.
+question: What is the most important next step before treating the rollback as complete?
+options:
+- id: a
+  text: Disable reconciliation permanently to preserve the current pods.
+- id: b
+  text: Reapply the same image reference until the query errors stop.
+- id: c
+  text: Assess data compatibility and use the service recovery plan for the migration.
+- id: d
+  text: Revert every repository commit created since the migration.
+answer:
+- c
+explanation:
+  correct: Restoring manifests cannot reverse data transformations, so the team must assess compatibility and follow
+    a tested data recovery or forward repair plan.
+  wrong:
+    a: Disabling reconciliation does not repair incompatible data and removes ongoing management.
+    b: Reapplying an image does not change the database schema and may repeat the same failure.
+    d: A broad commit rollback can remove unrelated changes and cannot by itself restore transformed data.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps principles
+  checked: '2026-12-13'
+  expect:
+  - continuously observe actual system state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

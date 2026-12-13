@@ -1,0 +1,20 @@
+id: pmp-q-0213
+exam: pmp
+lang: pl
+scenario: Nowe przepisy zmienią zakres rezultatów projektu wymaganych w przyszłym kwartale. Rejestr zadań nadal odzwierciedla przepisy z poprzedniego kwartału.
+question: Która sekwencja działań wspierających projekt jest właściwa?
+options:
+- id: a
+  text: Najpierw zrealizować rejestr zadań, a dopiero potem wprowadzić zmiany
+- id: b
+  text: Ignorować przepisy do czasu rozpoczęcia ich egzekwowania
+- id: c
+  text: Natychmiast przebudować cały projekt
+- id: d
+  text: Monitorować zmiany zewnętrzne, ocenić i ustalić priorytety ich wpływu na zakres i rejestr zadań oraz regularnie ponawiać przegląd
+explanation:
+  correct: Ocena zmian w otoczeniu zewnętrznym wymaga ich monitorowania, ustalania priorytetów wpływu na rejestr zadań i regularnego przeglądu. Realizowanie zadań w nieaktualnym zakresie marnuje wysiłek.
+  wrong:
+    a: Dostarczanie rezultatów w nieaktualnym zakresie to marnotrawstwo przedstawiane jako lojalność wobec planu.
+    b: Ignorowanie obowiązków wynikających z przepisów oznacza planowanie niezgodności.
+    c: Całkowita przebudowa bez analizy wpływu i ustalenia priorytetów to przesada.

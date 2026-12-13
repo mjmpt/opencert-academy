@@ -1,0 +1,20 @@
+id: lfcs-q-0026
+exam: lfcs
+lang: zh-hans
+scenario: 服务器应在重启后获得固定的 IPv4 地址。NetworkManager 当前自动获取地址，且更改必须由活动连接配置文件管理。
+question: 哪项配置文件设置可以选择持久化的静态 IPv4 寻址？
+options:
+- id: a
+  text: 将 ipv4.method 设置为 manual，并使用所需的地址和前缀进行指定。
+- id: b
+  text: 将 ipv4.method 设置为 auto，并使用 ip address 添加临时地址。
+- id: c
+  text: 将 ipv4.method 设置为 shared，并依赖其本地 DHCP 服务。
+- id: d
+  text: 将 ipv4.method 设置为 disabled，并添加默认路由。
+explanation:
+  correct: NetworkManager 的 manual 模式用于静态 IPv4 配置，并要求在配置文件中指定地址和前缀。
+  wrong:
+    b: 配置文件仍会请求自动配置，而且单独运行 ip address 命令只会更改运行时设置。
+    c: Shared 模式为主机上的客户端提供连接，它不是为此服务器分配固定地址的常用模式。
+    d: 禁用 IPv4 会阻止配置所需的地址系列，无论是否添加路由条目。

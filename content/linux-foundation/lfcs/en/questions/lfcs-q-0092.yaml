@@ -1,0 +1,47 @@
+id: lfcs-q-0092
+exam: lfcs
+objective_ids:
+- lfcs-users-and-groups-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator sets TOOL_HOME in a Bash profile. The interactive shell displays it, but a command launched
+  from that shell cannot see the value.
+question: What should the administrator verify first?
+options:
+- id: a
+  text: Whether TOOL_HOME is exported into the environment inherited by child processes.
+- id: b
+  text: Whether the profile was made executable so the child process can parse it.
+- id: c
+  text: Whether the hard nofile limit is higher than the value of TOOL_HOME.
+- id: d
+  text: Whether /etc/profile has been copied into the command's working directory.
+answer:
+- a
+explanation:
+  correct: A shell variable is visible in the shell, but a child process receives it only when exported or otherwise
+    included in its environment.
+  wrong:
+    b: Startup files are read by the shell, not executed by the child as executable programs; the missing export
+      is the relevant issue.
+    c: nofile controls file descriptors and has no relationship to whether an environment variable is inherited.
+    d: Bash reads applicable startup files according to invocation mode; it does not require /etc/profile in the
+      current directory.
+sources:
+- url: https://www.gnu.org/software/bash/manual/html_node/Environment.html
+  title: Bash Reference Manual, Environment
+  checked: '2026-12-13'
+  expect:
+  - marking it for export to child processes
+  - Executed commands inherit the environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

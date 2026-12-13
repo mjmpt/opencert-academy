@@ -1,0 +1,46 @@
+id: pcet-q-0019
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payroll developer needs fast feedback on a pure function that calculates overtime pay from hours and
+  an hourly rate. The function does not access storage or an external service.
+question: Which test layer is the best first place to verify the overtime calculation?
+options:
+- id: a
+  text: An end-to-end browser test that creates a complete payroll run.
+- id: b
+  text: A manual integration test that submits a payroll file to accounting.
+- id: c
+  text: A production monitoring check that compares monthly totals.
+- id: d
+  text: A unit test that supplies hours and rate, then checks the calculated amount.
+answer:
+- d
+explanation:
+  correct: The calculation has a narrow deterministic input and output, so a unit test gives focused feedback without
+    unrelated setup.
+  wrong:
+    a: A browser workflow can cover a user path, but it adds layers that are unnecessary for checking this arithmetic
+      rule.
+    b: An accounting submission checks a broader boundary and would make a simple arithmetic defect slower to localize.
+    c: Monitoring can detect operational trends after deployment, but it does not replace a repeatable pre-release
+      check of the function.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

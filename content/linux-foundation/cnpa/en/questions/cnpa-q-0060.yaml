@@ -1,0 +1,44 @@
+id: cnpa-q-0060
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team uses Flux to reconcile only the production directory from a configuration repository. A reviewer
+  needs to confirm which directory the Kustomization controller will build.
+question: Which setting identifies that directory within the source artifact?
+options:
+- id: a
+  text: The source object's metadata.namespace field
+- id: b
+  text: The workload container's imagePullPolicy field
+- id: c
+  text: The Kustomization object's spec.path field
+- id: d
+  text: The Git branch's commit author field
+answer:
+- c
+explanation:
+  correct: Flux Kustomization spec.path selects the directory in the source artifact that contains manifests to
+    build and reconcile.
+  wrong:
+    a: Namespace identifies where the Kubernetes object exists, not which repository directory it builds.
+    b: imagePullPolicy controls image retrieval behavior for a container and does not select source content.
+    d: Commit author metadata does not define the controller's configured path.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Flux Kustomization configuration
+  checked: '2026-12-13'
+  expect:
+  - .spec.path is an optional field to specify the path to the directory in the Source Artifact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

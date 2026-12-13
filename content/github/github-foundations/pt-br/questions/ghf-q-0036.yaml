@@ -1,0 +1,22 @@
+id: ghf-q-0036
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório foi arquivado. Um colaborador descobre um endereço de suporte incorreto no README e quer
+  editá-lo.
+question: O que precisa acontecer primeiro?
+options:
+- id: a
+  text: O colaborador pode editá-lo porque os repositórios arquivados são somente leitura apenas para mantenedores.
+- id: b
+  text: O colaborador deve criar um issue porque os issues arquivados continuam editáveis.
+- id: c
+  text: Um administrador precisa desarquivar o repositório antes que alterações possam ser feitas.
+- id: d
+  text: Um fork grava automaticamente a correção de volta no repositório de origem arquivado.
+explanation:
+  correct: O conteúdo de um repositório arquivado é somente leitura. O repositório precisa ser desarquivado antes
+    de fazer alterações.
+  wrong:
+    a: O comportamento de somente leitura se aplica a todos os usuários.
+    b: Issues e outros registros do repositório também são somente leitura quando ele está arquivado.
+    d: Um fork é uma cópia separada e não grava alterações de volta no repositório upstream.

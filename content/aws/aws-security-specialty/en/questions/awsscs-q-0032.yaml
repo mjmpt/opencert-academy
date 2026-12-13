@@ -1,0 +1,52 @@
+id: awsscs-q-0032
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A container team wants findings when a new language-package vulnerability is disclosed, including for
+  images that were pushed before the disclosure. Its repository contains active and archived images.
+question: Which scanning design best meets the requirement for active images?
+options:
+- id: a
+  text: Use ECR basic scanning only when developers push an image.
+- id: b
+  text: Use ECR enhanced scanning with continuous scanning for the repositories.
+- id: c
+  text: Run Patch Manager against the ECR repository each night.
+- id: d
+  text: Enable GuardDuty runtime monitoring without configuring image scanning.
+answer:
+- b
+explanation:
+  correct: Enhanced scanning integrates with Inspector, includes programming language package vulnerabilities, and
+    can continuously update results as new vulnerabilities appear.
+  wrong:
+    a: Basic scanning covers operating system vulnerabilities and its scan-on-push mode does not meet the stated
+      ongoing language-package requirement.
+    c: Patch Manager applies updates to managed nodes. It is not the control that scans registry images for package
+      vulnerabilities.
+    d: Runtime monitoring looks for suspicious workload behavior. It does not provide the requested continuous image
+      package findings for active images.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Scan compute resources for known vulnerabilities
+- url: https://docs.aws.amazon.com/AmazonECR/latest/userguide/image-scanning.html
+  title: Scan images for software vulnerabilities in Amazon ECR
+  checked: '2026-12-13'
+  expect:
+  - Amazon ECR integrates with Amazon Inspector to provide automated, continuous scanning of your repositories
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

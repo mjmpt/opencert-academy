@@ -1,0 +1,46 @@
+id: prom-q-0049
+exam: pca-prom
+objective_ids:
+- pca-prom-promql-histograms
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticketing service exports a classic request-duration histogram. An operator needs the estimated 90th
+  percentile by service across instances.
+question: Which query preserves the bucket boundaries required for that calculation?
+options:
+- id: a
+  text: histogram_quantile(0.9, sum by (service, le) (rate(http_request_duration_seconds_bucket[5m])))
+- id: b
+  text: histogram_quantile(0.9, sum by (service) (rate(http_request_duration_seconds_bucket[5m])))
+- id: c
+  text: histogram_quantile(0.9, sum by (service, le) (http_request_duration_seconds_bucket))
+- id: d
+  text: quantile_over_time(0.9, http_request_duration_seconds_bucket[5m])
+answer:
+- a
+explanation:
+  correct: Classic bucket quantiles require the le boundary label, and counters should be rated over a range before
+    aggregation.
+  wrong:
+    b: Grouping only by service drops le.
+    c: Using raw counters skips rate and its reset handling.
+    d: quantile_over_time computes a quantile across sample values in each series, not the classic histogram distribution.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: Query functions (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - histogram_quantile(φ scalar, b instant-vector) calculates the φ-quantile
+  - Use the rate() function to specify the time window for the quantile calculation.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

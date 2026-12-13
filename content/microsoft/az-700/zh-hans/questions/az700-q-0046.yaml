@@ -1,0 +1,20 @@
+id: az700-q-0046
+exam: az-700
+lang: zh-hans
+scenario: 某使用者工程师使用合作伙伴服务别名创建了专用终结点。该终结点一直处于待处理状态，应用程序连接也超时。
+question: 在连接能够承载流量之前，必须执行什么操作？
+options:
+- id: a
+  text: The consumer must change the endpoint NIC to a static public IP
+- id: b
+  text: The provider must approve the private endpoint connection request
+- id: c
+  text: The consumer must create a VNet peering connection to the provider
+- id: d
+  text: The provider must add the consumer subnet to a public DNS record
+explanation:
+  correct: 提供商必须批准专用终结点连接请求。待处理的连接尚不能传输流量。
+  wrong:
+    a: 专用终结点在使用者虚拟网络中使用专用地址，而不是公共 IP。
+    c: Private Link 服务无需提供商与使用者的虚拟网络直接进行对等互连。
+    d: 公共 DNS 记录既不能批准提供商一侧的连接，也不能建立专用数据路径。

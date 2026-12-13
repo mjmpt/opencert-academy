@@ -1,0 +1,20 @@
+id: cks-q-0050
+exam: cks
+lang: zh-hans
+scenario: 某团队启用 Cilium WireGuard，并确认不同节点上的 Pod 之间的请求使用了隧道。安全要求还涵盖部署在同一节点上的两个 Pod。
+question: 运维人员应得出什么结论？
+options:
+- id: a
+  text: 增加 NetworkPolicy 的数量，直到本地流量进入隧道。
+- id: b
+  text: 确认 WireGuard 对等节点数量包含这两个本地 Pod。
+- id: c
+  text: 将同一节点上的路径视为不在此 WireGuard 保护范围内；如有需要，应选择额外的保护措施。
+- id: d
+  text: 将 Service 暴露为 NodePort，以强制对本地数据包进行加密。
+explanation:
+  correct: Cilium 文档说明，WireGuard 不会加密目标为发送节点上某个 Pod 的数据包。如果要求保护此路径，则需要另一项控制措施。
+  wrong:
+    a: NetworkPolicy 用于过滤通信，不会使本地数据包通过 WireGuard 加密。
+    b: WireGuard 对等节点表示节点之间的关系，而非单个 Pod。对等节点数量无法证明同一节点上的流量已加密。
+    d: NodePort 会改变服务的暴露方式，但不能保证本地流量得到加密。

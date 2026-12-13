@@ -1,0 +1,47 @@
+id: awsdeng-q-0071
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A security analyst needs a searchable view of recent AWS management activity in one Region and has not
+  yet configured an archive.
+question: Which CloudTrail capability should the analyst use first?
+options:
+- id: a
+  text: AWS Glue Data Catalog
+- id: b
+  text: An Amazon Macie discovery job
+- id: c
+  text: CloudTrail Event history
+- id: d
+  text: An AWS Config conformance pack
+answer:
+- c
+explanation:
+  correct: Event history provides a searchable view of recent management events in a Region.
+  wrong:
+    a: Glue Data Catalog stores and exposes data metadata, not account event history.
+    b: Macie discovers sensitive data in S3 and evaluates bucket security posture.
+    d: Config evaluates resource configuration and records configuration changes, not CloudTrail management event
+      history.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+  title: What Is AWS CloudTrail?
+  checked: '2026-12-13'
+  expect:
+  - Event history provides a viewable
+  - searchable
+  - downloadable
+  - and immutable record
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

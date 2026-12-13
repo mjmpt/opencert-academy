@@ -1,0 +1,27 @@
+id: awsscs-q-0060
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma equipe de aplicação solicita a exclusão de uma chave KMS gerenciada pelo cliente após remover o banco
+  de dados atual. A chave também criptografa snapshots retidos devido a uma obrigação de recuperação de sete anos.
+question: Qual é a decisão mais segura antes de programar a exclusão da chave?
+options:
+- id: a
+  text: Manter a chave disponível até que os snapshots retidos sejam migrados ou que a obrigação de recuperação
+    termine e verificar um caminho de recuperação.
+- id: b
+  text: Alterar o alias da chave e, em seguida, programar a exclusão, pois os aliases preservam textos cifrados
+    antigos.
+- id: c
+  text: Revogar a função da aplicação e programar a exclusão porque os snapshots não usam o KMS após serem criados.
+- id: d
+  text: Excluir a chave porque a instância do banco de dados não existe mais.
+explanation:
+  correct: Snapshots continuam sendo dados criptografados que podem precisar da chave para restauração. A exclusão
+    pode tornar esses dados irrecuperáveis, portanto as dependências e os requisitos de recuperação devem ser resolvidos
+    primeiro.
+  wrong:
+    b: Um alias é um nome que aponta para uma chave; alterá-lo não substitui o material da chave que protege os
+      textos cifrados existentes.
+    c: Revogar o acesso da aplicação não elimina a dependência criptográfica do snapshot, e os snapshots ainda podem
+      precisar da chave durante a restauração.
+    d: A remoção do banco de dados ativo não elimina as dependências nos snapshots retidos.

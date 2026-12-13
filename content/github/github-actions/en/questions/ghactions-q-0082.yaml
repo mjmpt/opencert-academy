@@ -1,0 +1,43 @@
+id: ghactions-q-0082
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A vendor firewall must accept deployment requests from one stable public source range.
+question: Which design fits when supported Linux larger runners are available?
+options:
+- id: a
+  text: Allow every range returned under the Actions key in REST metadata
+- id: b
+  text: Use Azure VNET injection and treat dynamic addresses as fixed
+- id: c
+  text: Assign a static IP range to the larger runner pool and allow it at the vendor
+- id: d
+  text: Use ubuntu-latest and read its address from the job log
+answer:
+- c
+explanation:
+  correct: Correct. Supported larger runner pools can receive a static range for firewall rules.
+  wrong:
+    a: The metadata ranges are shared and broad.
+    b: Azure VNET runner addresses are dynamic in this mode.
+    d: Standard hosted jobs do not provide a stable per-repository public address.
+sources:
+- url: https://docs.github.com/en/actions/reference/runners/larger-runners
+  title: Larger runners reference
+  checked: '2026-12-13'
+  expect:
+  - When enabled, instances of the larger runner will receive IP addresses from specific ranges that are unique
+    to the runner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

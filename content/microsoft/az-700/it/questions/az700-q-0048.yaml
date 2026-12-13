@@ -1,0 +1,27 @@
+id: az700-q-0048
+exam: az-700
+lang: it
+scenario: Un host di compilazione locale è connesso ad Azure tramite ExpressRoute. Il nome host di archiviazione
+  continua a essere risolto pubblicamente, mentre una VM nella VNet dell’endpoint ottiene un indirizzo privato.
+question: Che cosa deve configurare il team DNS per i client ibridi?
+options:
+- id: a
+  text: Un secondo endpoint privato nella rete locale
+- id: b
+  text: Un forwarder condizionale per il suffisso DNS Private Link del servizio verso un resolver Azure in grado
+    di interrogare la zona privata collegata
+- id: c
+  text: Un record A DNS pubblico che associa il nome host di archiviazione all’IP privato dell’endpoint
+- id: d
+  text: Un forwarder condizionale per la zona DNS pubblica del servizio di archiviazione `blob.core.windows.net`
+    verso un endpoint in ingresso di Azure Private Resolver in grado di risolvere la zona DNS privata collegata
+explanation:
+  correct: Per gli endpoint blob di Azure Storage, Microsoft consiglia di inoltrare in modo condizionale la zona
+    DNS pubblica del servizio `blob.core.windows.net` ad Azure Private Resolver. Il resolver può interrogare Azure
+    DNS e la zona DNS privata collegata, consentendo ai client ibridi di risolvere il nome host di archiviazione
+    nell’indirizzo dell’endpoint privato. ExpressRoute fornisce il trasporto di rete.
+  wrong:
+    a: Gli endpoint privati vengono distribuiti nelle VNet di Azure, non direttamente in una rete locale.
+    b: Una route non modifica la risoluzione DNS. Inoltre, i criteri potrebbero bloccare l’endpoint pubblico.
+    c: Pubblicare un IP di endpoint privato nel DNS pubblico espone l’indirizzamento privato e non è il modello
+      supportato per le zone private.

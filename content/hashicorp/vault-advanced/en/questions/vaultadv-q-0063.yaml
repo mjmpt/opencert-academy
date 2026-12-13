@@ -1,0 +1,45 @@
+id: vaultadv-q-0063
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A western performance secondary loses its connection to the primary during a regional network incident.
+  A service reads replicated KV data and then attempts to update a shared policy.
+question: What should operators expect while the secondary is disconnected?
+options:
+- id: a
+  text: Both requests fail because all secondary traffic requires the primary
+- id: b
+  text: The secondary becomes an independent primary automatically
+- id: c
+  text: The read is current and the policy write commits locally for later replay
+- id: d
+  text: The KV read may succeed with stale data, while the shared policy write fails
+answer:
+- d
+explanation:
+  correct: A disconnected secondary can serve reads from its last replicated state, but writes to replicated data
+    require forwarding to the primary.
+  wrong:
+    a: The secondary can continue requests it can complete from local storage, including replicated-data reads.
+    b: Disconnection does not automatically promote the secondary or authorize two primaries.
+    c: Reads can be stale, and replicated writes are not committed locally for later replay.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication/performance
+  title: Performance replication
+  checked: '2026-12-13'
+  expect:
+  - Reads of replicated data still succeed, but they return the data as of the last successful replication and can
+    be stale.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

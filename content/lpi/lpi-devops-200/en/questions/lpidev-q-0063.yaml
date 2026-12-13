@@ -1,0 +1,43 @@
+id: lpidev-q-0063
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release command used two configuration files. Both set `replicaCount`, and the environment file was
+  supplied after the shared file.
+question: Which file's value takes precedence for that key?
+options:
+- id: a
+  text: The final values file because it is rightmost
+- id: b
+  text: The first values file because it loads first
+- id: c
+  text: The chart README because it documents the setting
+- id: d
+  text: The chart metadata because it defines the package
+answer:
+- a
+explanation:
+  correct: Helm gives precedence to the rightmost values file when multiple files set the same key.
+  wrong:
+    b: Earlier files supply values unless a later input replaces the same key.
+    c: Documentation can describe a value but does not override runtime inputs.
+    d: Chart metadata identifies the package and does not outrank supplied values.
+sources:
+- url: https://helm.sh/docs/helm/helm_upgrade/
+  title: helm upgrade (Helm)
+  checked: '2026-12-13'
+  expect:
+  - priority will be given to the last (right-most) file specified
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

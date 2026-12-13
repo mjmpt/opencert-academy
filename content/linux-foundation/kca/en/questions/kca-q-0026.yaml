@@ -1,0 +1,44 @@
+id: kca-q-0026
+exam: kca
+objective_ids:
+- kca-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An audit team depends on PolicyReports, while deployment admission already has three ready admission replicas.
+  A maintenance window is planned for the reports controller.
+question: Which availability conclusion is most accurate?
+options:
+- id: a
+  text: Admission replicas automatically make the reports controller highly available
+- id: b
+  text: Reports and admission are separate controller workloads with separate replica decisions
+- id: c
+  text: Reports remain available only when the cleanup controller has three replicas
+- id: d
+  text: The reports controller can replace admission if its replicas are increased
+answer:
+- b
+explanation:
+  correct: Kyverno separates controller capabilities into Deployments, so reporting and admission availability must
+    be considered independently.
+  wrong:
+    a: Admission replicas serve admission work, not the reports controller Deployment.
+    c: Cleanup handles deletion work and does not provide report reconciliation.
+    d: The admission controller is required and reports replicas cannot replace it.
+sources:
+- url: https://kyverno.io/docs/guides/high-availability/
+  title: High Availability
+  checked: '2026-12-13'
+  expect:
+  - each controller runs in its own Kubernetes Deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

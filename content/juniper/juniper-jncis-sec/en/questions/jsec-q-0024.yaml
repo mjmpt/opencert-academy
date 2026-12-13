@@ -1,0 +1,46 @@
+id: jsec-q-0024
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ipsec-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization issues a gateway URL containing `/engineering` for its engineering staff. A newly enrolled
+  user enters only the hostname and connects to a different profile. The certificate is valid and authentication
+  succeeds.
+question: What is the most direct corrective action?
+options:
+- id: a
+  text: Increase the site's IPsec lifetime so the profile remains available.
+- id: b
+  text: Change the user's authentication method from credentials to certificates.
+- id: c
+  text: Replace the SRX external interface with the tunnel interface.
+- id: d
+  text: Publish the exact gateway URL, including its assigned realm path.
+answer:
+- d
+explanation:
+  correct: The issued address includes a realm path. Users should enter the supplied gateway URL with that path
+    to reach the intended connection context.
+  wrong:
+    a: IPsec lifetime is unrelated to selecting the intended remote access realm.
+    b: Authentication already succeeds, and changing its method does not correct a missing realm in the gateway
+      address.
+    c: The external interface and tunnel interface have different roles; this does not address the client's URL.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/secure-connect/secure-connect-user-guide/topics/concept/how-juniper-secure-connect-works.html
+  title: How Juniper Secure Connect Works
+  checked: '2026-12-13'
+  expect:
+  - remote user enters the gateway address in the URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

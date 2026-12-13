@@ -1,0 +1,48 @@
+id: cgoa-q-0016
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A logistics service uses one Git repository for two clusters. Each reconciler points at a different regional
+  overlay, and the production workload still runs an earlier image after a new commit. The change ticket names only
+  the branch.
+question: What should the on-call engineer verify first to identify the configuration intended for the affected
+  cluster?
+options:
+- id: a
+  text: The node age and pod restart count in the affected cluster.
+- id: b
+  text: The reconciler's resolved revision, selected overlay, and target mapping.
+- id: c
+  text: The image publisher's build log and the service's alert threshold.
+- id: d
+  text: The branch protection rule and the repository's default branch name.
+answer:
+- b
+explanation:
+  correct: A branch name can move and does not identify the selected regional configuration. The reconciler mapping
+    and resolved revision establish the effective desired state for this target.
+  wrong:
+    a: Node and pod health may explain runtime symptoms but do not identify the selected source configuration.
+    c: Build logs may identify an image artifact, but they do not establish the cluster's source path or resolved
+      revision.
+    d: Protections are relevant to governance, but branch names alone do not show which revision or overlay this
+      reconciler selected.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux Core Concepts
+  checked: '2026-12-13'
+  expect:
+  - Artifact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

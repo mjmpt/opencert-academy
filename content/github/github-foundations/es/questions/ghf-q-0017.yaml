@@ -1,0 +1,23 @@
+id: ghf-q-0017
+exam: github-foundations
+lang: es
+scenario: Un informe de soporte debe presentar una secuencia ordenada para reproducir el problema y un fragmento
+  sanitizado de respuesta de varias líneas.
+question: ¿Qué par de estructuras Markdown se adapta mejor a los pasos para reproducir el problema y a las pruebas
+  de la respuesta?
+options:
+- id: a
+  text: Un encabezado para cada línea de la respuesta
+- id: b
+  text: Una sola celda de tabla que contenga todo el informe
+- id: c
+  text: Código en línea alrededor de toda la incidencia
+- id: d
+  text: Una lista numerada para las acciones y un bloque de código cercado para la respuesta
+explanation:
+  correct: Los pasos ordenados se entienden con claridad en una lista numerada; un bloque cercado separa los resultados
+    literales de varias líneas de la explicación.
+  wrong:
+    a: Los encabezados deben organizar secciones, no reemplazar el formato de código línea por línea.
+    b: Una celda demasiado grande es difícil de leer, sobre todo en pantallas estrechas.
+    c: El código en línea es para fragmentos literales breves, no para un informe completo.

@@ -1,0 +1,45 @@
+id: jsec-q-0051
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization creates an IP threat feed and plans to add a selected feed's contents to its infected-host
+  feed. The team also wants stale indicators removed automatically.
+question: Which feed settings match the documented constraints?
+options:
+- id: a
+  text: Use IP content and configure an allowed TTL in days
+- id: b
+  text: Use IP content and set the TTL to zero days
+- id: c
+  text: Use USER_ID content and disable entry expiration
+- id: d
+  text: Use any content type because the infected-host feed accepts all values
+answer:
+- a
+explanation:
+  correct: The documentation states that only IP address feed content can be added to infected hosts and that TTL
+    controls automatic entry removal within the allowed range.
+  wrong:
+    b: A zero-day TTL is outside the documented 1 to 365 day range.
+    c: USER_ID content cannot be added to the infected-host feed under the documented constraint.
+    d: The infected-host feed does not accept all content types.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/task/atp-cloud-security-profile-add.html
+  title: Create an Adaptive Threat Profiling Feed
+  checked: '2026-12-13'
+  expect:
+  - Time to Live
+  - only add IP addresses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghf-q-0036
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A repository has been archived. A collaborator discovers an incorrect support address in its README and
+  wants to edit it.
+question: What must happen first?
+options:
+- id: a
+  text: The collaborator can edit it because archived repositories are read-only only for maintainers.
+- id: b
+  text: The collaborator should create an issue because archived issues remain editable.
+- id: c
+  text: An administrator must unarchive the repository before changes can be made.
+- id: d
+  text: A fork automatically writes the correction back to the archived source.
+answer:
+- c
+explanation:
+  correct: Archived repository content is read-only. The repository must be unarchived before making changes.
+  wrong:
+    a: The read-only behavior applies to all users.
+    b: Issues and other repository records are also read-only when archived.
+    d: A fork is a separate copy and does not write changes back to upstream.
+sources:
+- url: https://docs.github.com/en/repositories/archiving-a-github-repository/archiving-repositories
+  title: Archiving repositories (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To make changes in an archived repository, you must unarchive the repository first
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: ckad-q-0009
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A support process must run continuously beside each application Pod and communicate over localhost.
+question: How should the support process share localhost access while remaining alongside each application Pod?
+options:
+- id: a
+  text: It can be a sidecar; containers share the Pod network namespace but need declared shared storage
+- id: b
+  text: It needs a separate Pod because containers have separate Pod IPs
+- id: c
+  text: It must be an init container because localhost is unavailable to sidecars
+- id: d
+  text: It shares every filesystem path automatically with the application
+answer:
+- a
+explanation:
+  correct: A sidecar stays alongside the application and shares its Pod network namespace, so both can use the Pod
+    localhost. Files are isolated unless both containers mount a common volume.
+  wrong:
+    c: A conventional init container completes before the application starts, so it cannot provide the continuously
+      running companion requested. Sidecars can use localhost because containers in a Pod share the network namespace.
+    d: Containers do not automatically see each other’s filesystem paths. Declare a common Pod volume and mount
+      it in both containers to exchange files.
+    b: Containers in different Pods have separate network namespaces and Pod IP addresses, so they cannot share
+      the application Pod’s localhost.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Sidecar containers are the secondary containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

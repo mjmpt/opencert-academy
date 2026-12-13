@@ -1,0 +1,16 @@
+id: itil-q-0020
+exam: itil5f
+lang: pl
+scenario: "Szpital cyfryzuje przekazywanie dyżuru przy łóżku pacjenta. Oprogramowanie działa, ale pielęgniarki nadal robią notatki na papierze, ponieważ urządzenia współdzielą jedno konto, a nowe czynności wydłużają obsługę każdego pacjenta o cztery minuty."
+question: "Które wymiary ograniczają osiągnięcie rezultatu?"
+options:
+  - { id: a, text: "Wyłącznie informacje i technologia, ponieważ używane jest oprogramowanie" }
+  - { id: b, text: "Partnerzy i dostawcy, ponieważ dostawca dostarczył oprogramowanie" }
+  - { id: c, text: "Organizacje i ludzie (wspólne konto, obciążenie pracą) oraz strumienie wartości i procesy (dodatkowe czynności), a nie sama technologia" }
+  - { id: d, text: "Nie dotyczy to żadnego wymiaru, ponieważ oprogramowanie przeszło testy" }
+explanation:
+  correct: "Wspólne konta i dodatkowe obciążenie pracą dotyczą organizacji i ludzi. Zmienione czynności dotyczą strumieni wartości i procesów. Pomyślne testy technologii nie gwarantują rezultatów."
+  wrong:
+    a: "Technologia działa. Wartość blokują zachowania i sposób zaprojektowania procesu."
+    b: "Dostawca dostarczył działające oprogramowanie. Ograniczeniem jest lokalne wdrożenie i projekt przepływu pracy."
+    d: "Testowanie potwierdza działanie produktu. Wymiary pomagają wyjaśnić, dlaczego działający produkt nadal zawodzi w użyciu."

@@ -1,0 +1,43 @@
+id: cgoa-q-0026
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital cluster is configured to follow a protected release reference. The team needs to correct a
+  bad replica value while preserving evidence for the incident review.
+question: What should the operator do after confirming the prior configuration is safe?
+options:
+- id: a
+  text: Force-push rewritten history so the faulty revision disappears
+- id: b
+  text: Change the live object and disable the source controller indefinitely
+- id: c
+  text: Commit and review a corrective desired-state revision that restores the prior value
+- id: d
+  text: Delete the repository and recreate it from the live cluster
+answer:
+- c
+explanation:
+  correct: A new reviewed revision preserves the faulty change and records the recovery as part of the version history.
+  wrong:
+    a: Rewriting history removes useful evidence and can confuse consumers of the repository.
+    b: A live edit without a managed follow-up leaves the declared source inconsistent and disables normal convergence.
+    d: Recreating the repository discards provenance and does not provide a controlled recovery record.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - complete version history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

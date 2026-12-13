@@ -1,0 +1,16 @@
+id: itil-q-0075
+exam: itil5f
+lang: pl
+scenario: "Zespół produktowy twierdzi, że należy porzucić ITIL, ponieważ za dostarczanie odpowiada teraz DevOps. Właściciel usługi prosi o opinię doradczą przed kolejną rundą planowania."
+question: "Które stanowisko jest zgodne z ITIL (Version 5)?"
+options:
+  - { id: a, text: "DevOps całkowicie zastępuje ITIL" }
+  - { id: b, text: "ITIL zabrania stosowania praktyk DevOps" }
+  - { id: c, text: "W organizacji może działać tylko jeden framework" }
+  - { id: d, text: "ITIL i DevOps wzajemnie się uzupełniają: DevOps zapewnia informację zwrotną i automatyzację w cyklu życia zarządzanym z myślą o wynikach usług" }
+explanation:
+  correct: "Frameworki uzupełniają się w cyklu życia produktów i usług. DevOps zapewnia szybką informację zwrotną opartą na dowodach. ITIL zapewnia zarządzanie usługami, cele i praktyki."
+  wrong:
+    a: "Mówienie o zastąpieniu pomija odpowiedzialność operacyjną, której sama szybkość dostarczania nie zapewnia."
+    b: "ITIL pozwala stosować sposoby pracy DevOps w ramach zarządzania usługami."
+    c: "Uzupełniające się frameworki często działają równocześnie, gdy każdy spełnia swoją rolę."

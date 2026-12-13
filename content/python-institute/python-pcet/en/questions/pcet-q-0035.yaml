@@ -1,0 +1,44 @@
+id: pcet-q-0035
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A library includes a short interactive example in a function docstring. The maintainer wants CI to execute
+  that example and detect when its displayed result no longer matches the implementation.
+question: Which standard-library tool best serves that purpose?
+options:
+- id: a
+  text: '`doctest`, because it executes interactive examples and checks their output.'
+- id: b
+  text: '`ast`, because parsing automatically runs examples found in docstrings.'
+- id: c
+  text: '`logging`, because log levels validate expected return values.'
+- id: d
+  text: '`compileall`, because byte compilation compares displayed output with execution results.'
+answer:
+- a
+explanation:
+  correct: '`doctest` finds interactive examples in docstrings or text and executes them to compare actual output
+    with the displayed expectation.'
+  wrong:
+    b: AST parsing describes source structure and does not run docstring examples.
+    c: Logging records diagnostic messages. It does not perform expected-output comparisons for examples.
+    d: Byte compilation checks whether source can compile. It does not execute examples or compare their output.
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest module documentation
+  checked: '2026-12-13'
+  expect:
+  - The doctest module searches for pieces of text that look like interactive Python sessions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

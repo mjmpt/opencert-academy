@@ -1,0 +1,26 @@
+id: itil-q-0036
+exam: itil5f
+lang: pl
+scenario: Po uruchomieniu produkcyjnym zespół ogłasza, że cykl życia kończy się na
+  dostarczaniu. Rok później nikt nie odpowiada za pomysły na usprawnienia zgłaszane
+  w zgłoszeniach do pomocy technicznej.
+question: Jaki błąd dotyczący cyklu życia przedstawia ta sytuacja?
+options:
+- id: a
+  text: Usprawnienia należą wyłącznie do pierwotnego projektu
+- id: b
+  text: Eksploatacja, dostarczanie i wsparcie są kontynuacją cyklu życia i dostarczają
+    danych do usprawnień. Zakończenie na dostarczaniu porzuca pętlę uczenia się
+- id: c
+  text: Zgłoszenia do pomocy technicznej nie mają znaczenia dla działań w cyklu życia
+- id: d
+  text: Nie ma błędu. Dostarczanie kończy cykl życia
+explanation:
+  correct: Usługi są nadal eksploatowane, dostarczane i wspierane, co dostarcza danych
+    na potrzeby ciągłego doskonalenia i ewentualnego przeprojektowania lub wycofania.
+  wrong:
+    a: Usprawnianie jest stałym elementem systemu wartości, a nie fazą projektu.
+    c: Dane ze wsparcia są ważnym źródłem informacji dla usprawnień i ponownego odkrywania
+      potrzeb.
+    d: Dostarczanie oznacza przekazanie do ciągłego tworzenia wartości, a nie koniec
+      odpowiedzialności.

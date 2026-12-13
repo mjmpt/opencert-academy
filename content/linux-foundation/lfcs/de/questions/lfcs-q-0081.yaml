@@ -1,0 +1,28 @@
+id: lfcs-q-0081
+exam: lfcs
+lang: de
+scenario: Ein PAM-Limit für das Konto `batch` wurde während eines Wartungsfensters angehoben. Der bereits lange
+  laufende Worker zeigt weiterhin seinen alten weichen Wert für `nproc` an, während eine neu geöffnete Sitzung den
+  aktualisierten Wert anzeigt.
+question: Was ist die richtige Erklärung für diesen Unterschied?
+options:
+- id: a
+  text: Die neue Richtlinie ändert das globale Kernel-Prozesslimit, aber nur neue Sitzungen können es anzeigen.
+- id: b
+  text: Der Worker liest limits.conf kontinuierlich ein und wird nach seinem nächsten geplanten Auftrag aktualisiert.
+- id: c
+  text: Ein Prozess kann niemals Ressourcenlimits von seinem Elternprozess erhalten.
+- id: d
+  text: PAM-Limits werden pro Anmeldesitzung angewendet, daher behält der bestehende Worker die Limits, die er geerbt
+    hat.
+explanation:
+  correct: Die Limitkonfiguration wird beim Einrichten der Sitzung angewendet. Ein laufender Prozess behält seine
+    geerbten Ressourcenlimits, bis sie durch eine autorisierte Änderung auf Prozessebene oder einen Neustart geändert
+    werden.
+  wrong:
+    a: Das Handbuch beschreibt Einstellungen pro Sitzung, keine globale Kernel-Einstellung für die Prozessanzahl.
+      Der beobachtete Unterschied weist nicht auf eine systemweite Änderung hin.
+    b: Ein laufender Prozess liest die PAM-Richtlinie nicht kontinuierlich erneut ein. Einen weiteren Auftrag einzuplanen
+      aktualisiert die Limits des bestehenden Workers nicht.
+    c: Kindprozesse erben normalerweise die geltenden Prozesslimits von ihrem Elternprozess. Deshalb ist der Startkontext
+      von Bedeutung.

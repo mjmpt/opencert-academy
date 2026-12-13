@@ -1,0 +1,43 @@
+id: jsec-q-0075
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: an SRX stops receiving identity data after the JIMS HTTPS listener changes from its default, while the
+  SRX WebAPI setting is unchanged.
+question: What is the direct test?
+options:
+- id: a
+  text: Make the HTTPS listener and SRX WebAPI port settings agree, then test that flow.
+- id: b
+  text: Enable debug HTTP on 8082.
+- id: c
+  text: Open UDP 443 to every server VLAN.
+- id: d
+  text: Change directory transport from LDAPS to LDAP.
+answer:
+- a
+explanation:
+  correct: The configured HTTPS listener must match the SRX WebAPI port.
+  wrong:
+    b: Debug HTTP is separate and does not fix the HTTPS mismatch.
+    c: The path is TCP/TLS, not broad UDP.
+    d: Directory transport does not select the SRX-facing listener port.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/jims-new/JIMS/topics/topic-map/jims-ui-configuration.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - port 443
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

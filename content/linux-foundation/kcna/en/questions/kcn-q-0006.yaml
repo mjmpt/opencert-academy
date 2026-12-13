@@ -1,0 +1,44 @@
+id: kcn-q-0006
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team needs to explain why an accepted object has not become usable. Which sequence best follows Kubernetes
+  component responsibilities?
+question: What is the correct order of component responsibilities?
+options:
+- id: a
+  text: API acceptance, controller-created resources, scheduling, node startup, then readiness and service checks.
+- id: b
+  text: Container logs, Service traffic test, API authentication, then Deployment creation.
+- id: c
+  text: Scheduler placement, API persistence, node startup, then controller observation.
+- id: d
+  text: Service endpoint creation, image pull, manifest validation, then node selection.
+answer:
+- a
+explanation:
+  correct: The sequence follows the request from API validation and persistence through reconciliation and placement
+    to node execution and application readiness.
+  wrong:
+    b: This begins with logs and traffic before confirming that an object was accepted or its workload created.
+    c: API acceptance and controller observation precede scheduling, not follow it.
+    d: Manifest validation and API acceptance happen before endpoint creation and node execution.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/components/
+  title: Kubernetes Components
+  checked: '2026-12-12'
+  expect:
+  - Control Plane Components
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

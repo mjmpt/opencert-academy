@@ -1,0 +1,20 @@
+id: cks-q-0068
+exam: cks
+lang: zh-hans
+scenario: 运行时告警指出容器中存在 shell，同时平台团队正在核实是否有部署或已批准的诊断会话可以解释这一情况。
+question: 哪条补充记录最能直接识别通过 Kubernetes API 更改 Pod 的已认证主体？
+options:
+- id: a
+  text: 包含 Pod 名称的容器 stdout 行。
+- id: b
+  text: 与相关请求对应的 Kubernetes API 审计事件。
+- id: c
+  text: 告警时间段内的节点 CPU 利用率采样值。
+- id: d
+  text: 列出 Pod 选择器的 Service 对象。
+explanation:
+  correct: API 审计事件会记录请求上下文，其中包括策略所捕获的已认证用户。
+  wrong:
+    a: 应用程序输出可能会提及 Pod，但无法证明谁通过 API 完成了身份验证。
+    c: CPU 采样值描述的是资源使用情况，而非 API 请求背后的身份。
+    d: Service 选择器用于识别匹配的工作负载，而非更改它们的主体。

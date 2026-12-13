@@ -1,0 +1,20 @@
+id: lfcs-q-0012
+exam: lfcs
+lang: zh-hans
+scenario: 某个 cron 作业在管理员的交互式 shell 中可以运行，但在计划运行时因找不到某个实用程序而失败。该任务从该账户自己的 crontab 运行。
+question: 哪项更改最直接地解决环境差异？
+options:
+- id: a
+  text: 使用实用程序的绝对路径，并在 crontab 中设置所需的环境值。
+- id: b
+  text: 在用户的 crontab 中，将账户名放在计划字段之前。
+- id: c
+  text: 将管理员的交互式别名添加到 crontab。
+- id: d
+  text: 使用 sudo 运行 crontab 命令，以便加载 shell 配置文件。
+explanation:
+  correct: Cron 不会继承交互式登录环境。使用可执行文件的绝对路径并显式设置所需的配置，可使作业不依赖 shell 启动文件。
+  wrong:
+    b: 系统 crontab 格式使用用户名字段。用户自己的 crontab 已经以其所有者身份执行。
+    c: 别名是 shell 启动时使用的便利功能，并不是 cron 的非交互式 shell 可依赖的命令接口。
+    d: sudo 会更改执行身份，但不能确保加载管理员的配置文件；它还可能让该作业获得过多权限。

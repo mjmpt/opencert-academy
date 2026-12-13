@@ -1,0 +1,45 @@
+id: pcdb-q-0022
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic runs a PostgreSQL application with relational constraints and wants a managed service. It has
+  not identified a need for a distributed multi-region database.
+question: Which service should the architect evaluate first for a managed PostgreSQL deployment?
+options:
+- id: a
+  text: Firestore with each relational table encoded as a document
+- id: b
+  text: Bigtable with a row key for each patient
+- id: c
+  text: BigQuery as the transactional system of record
+- id: d
+  text: Cloud SQL for PostgreSQL
+answer:
+- d
+explanation:
+  correct: Cloud SQL provides a managed relational database service for PostgreSQL, matching the stated engine and
+    relational application model.
+  wrong:
+    a: Firestore is document-oriented and would require redesign of relational operations and constraints.
+    b: Bigtable is a wide-column key-value service, so it does not directly preserve relational constraints and
+      query behavior.
+    c: BigQuery is intended for data management and analysis, not as the clinic's relational transaction system.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/introduction
+  title: Cloud SQL overview
+  checked: '2026-12-13'
+  expect:
+  - Cloud SQL is a fully managed relational database service for MySQL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

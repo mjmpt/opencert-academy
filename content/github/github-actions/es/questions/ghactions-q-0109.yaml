@@ -1,0 +1,26 @@
+id: ghactions-q-0109
+exam: github-actions
+lang: es
+scenario: Un trabajo de publicación del repositorio `payments-api` debe cargar un paquete en una cuenta de almacenamiento
+  en la nube. El equipo de seguridad quiere dejar de almacenar una clave permanente de la nube en los secretos del repositorio.
+question: ¿Qué diseño de autenticación satisface la solicitud y mantiene la autorización de la nube bajo el control del proveedor
+  de la nube?
+options:
+- id: a
+  text: Almacene un token de acceso personal como secreto de la organización y úselo para la carga
+- id: b
+  text: Solicite un token OIDC de GitHub y cámbielo mediante una política de confianza en la nube restringida al repositorio
+- id: c
+  text: 'Conceda `contents: write` al trabajo y use el `GITHUB_TOKEN` proporcionado automáticamente como clave de la nube'
+- id: d
+  text: Incluya la contraseña de la cuenta en la nube en una variable del flujo de trabajo y rótela cada mes
+explanation:
+  correct: OIDC permite que el flujo de trabajo presente un token de identidad de GitHub al proveedor de la nube, que puede
+    emitir acceso de corta duración después de validar las declaraciones configuradas.
+  wrong:
+    a: Un token de acceso personal es una credencial de GitHub y no sustituye el intercambio de credenciales del proveedor
+      de la nube.
+    c: '`GITHUB_TOKEN` es para el acceso a la API de GitHub; el permiso de contenido del repositorio no establece la federación
+      con la nube.'
+    d: Una variable no es un almacén de secretos protegido, y una contraseña que se cambia periódicamente sigue siendo una
+      credencial de nube de larga duración.

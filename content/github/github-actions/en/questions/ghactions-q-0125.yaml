@@ -1,0 +1,47 @@
+id: ghactions-q-0125
+exam: github-actions
+objective_ids:
+- gha-secure-10
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release qualification run must report failures for every operating-system and runtime combination, even
+  if an early matrix job fails. The team accepts extra runner use to complete this diagnostic pass.
+question: Which matrix behavior should the team configure for this run?
+options:
+- id: a
+  text: Disable fail-fast so the other matrix jobs can finish and report results.
+- id: b
+  text: Set max-parallel to 1 so later combinations are skipped after a failure.
+- id: c
+  text: Keep fail-fast enabled so the first failure cancels the other matrix jobs.
+- id: d
+  text: Set a concurrency group that cancels every job after the first failure.
+answer:
+- a
+explanation:
+  correct: Disabling fail-fast allows the other matrix jobs to continue after one fails, producing a fuller compatibility
+    report at the cost of more execution.
+  wrong:
+    b: A concurrency cap of one serializes work; it neither guarantees completion of later jobs after a failure
+      nor controls fail-fast behavior.
+    c: With fail-fast enabled, GitHub cancels queued and in-progress matrix jobs after a failure, which hides results
+      the release team requested.
+    d: Concurrency groups manage overlapping workflow runs. They are not the matrix failure policy and this cancellation
+      would remove desired diagnostics.
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-syntax-for-github-actions
+  title: Workflow syntax for GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - fail-fast
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

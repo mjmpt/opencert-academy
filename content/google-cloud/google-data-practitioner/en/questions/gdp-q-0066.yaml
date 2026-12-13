@@ -1,0 +1,42 @@
+id: gdp-q-0066
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cross-bucket replication job is enabled today.
+question: Which action is needed to ensure objects already in the source bucket are copied?
+options:
+- id: a
+  text: Wait for the replication job to backfill all historical objects automatically.
+- id: b
+  text: Delete and recreate the destination bucket to trigger a full copy.
+- id: c
+  text: Change the source bucket class to Standard.
+- id: d
+  text: Run a one-time transfer for existing objects, then validate ongoing replication.
+answer:
+- d
+explanation:
+  correct: Cross-bucket replication copies new and updated objects; existing objects need a one-time transfer.
+  wrong:
+    a: Existing objects are not automatically backfilled.
+    b: Recreating the destination is not the documented backfill method.
+    c: Class changes do not seed existing objects.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/availability-durability
+  title: Data availability and durability
+  checked: '2026-12-13'
+  expect:
+  - Object writes to a bucket are only confirmed as successful after data has been redundantly stored
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

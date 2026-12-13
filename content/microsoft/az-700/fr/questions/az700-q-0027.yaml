@@ -1,0 +1,31 @@
+id: az700-q-0027
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+lang: fr
+scenario: Un architecte réseau compare ExpressRoute Direct et Premium. L’exigence porte sur un raccordement dédié
+  par port dans un site de peering pris en charge.
+question: Quelle option décrit cette exigence ?
+options:
+- id: a
+  text: Niveau de circuit Premium
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct est le modèle de raccordement dédié par port. Premium est un niveau de circuit qui
+    étend la portée géographique.
+  wrong:
+    a: Premium modifie la portée et les fonctionnalités associées. Il ne définit pas un raccordement physique dédié.
+    c: FastPath est une fonctionnalité destinée aux chemins de trafic admissibles de la passerelle.
+    d: Global Reach relie les sites du client via des circuits ExpressRoute.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction
+  title: Documentation Microsoft Learn
+  checked: '2026-12-12'
+  expect:
+  - Layer 3 connectivity between your on-premises network and the Microsoft cloud

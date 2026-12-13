@@ -1,0 +1,45 @@
+id: gcpnet-q-0023
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two policy-based routes can match the same packet and currently have the same priority. The team expects
+  the longer destination prefix to win.
+question: How should the team remove this route-selection ambiguity?
+options:
+- id: a
+  text: Set unique priorities for the policy-based routes and review their match scopes.
+- id: b
+  text: Replace both rules with a subnet route so the source range is considered.
+- id: c
+  text: Keep priorities equal because policy-based routes use longest-prefix matching.
+- id: d
+  text: Advertise both route priorities through Cloud Router BGP.
+answer:
+- a
+explanation:
+  correct: Policy-based routes do not use longest-prefix matching to resolve equal-priority matches; unique priorities
+    avoid ambiguous selection.
+  wrong:
+    b: Subnet routes do not select traffic by policy source criteria.
+    c: This assumes a route-selection behavior that policy-based routes do not provide.
+    d: Cloud Router does not distribute policy-based route priorities.
+sources:
+- url: https://cloud.google.com/vpc/docs/policy-based-routes
+  title: Policy-based routes
+  checked: '2026-12-13'
+  expect:
+  - unique priorities
+  - longest-prefix matching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

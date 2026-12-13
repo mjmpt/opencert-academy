@@ -1,0 +1,50 @@
+id: ica-q-0011
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital platform team must enable mesh access logging and preserve the decision in its production installation
+  change. The team uses istioctl and wants the setting visible in code review.
+question: Which customization best records the requested mesh-wide logging setting?
+options:
+- id: a
+  text: Add `meshConfig.accessLogFile` to an IstioOperator YAML file and install with `istioctl install -f`.
+- id: b
+  text: Edit the `istio-base` Helm release name so Kubernetes enables access logs automatically.
+- id: c
+  text: Add a `VirtualService` route that sends every request to standard output.
+- id: d
+  text: Set an access log path only in the operator shell profile and run the default install.
+answer:
+- a
+explanation:
+  correct: '`meshConfig` expresses mesh configuration, and a checked-in IstioOperator file makes the setting reviewable
+    when passed to `istioctl install -f`.'
+  wrong:
+    b: A Helm release name identifies a chart release. Renaming it does not configure mesh access logging.
+    c: A VirtualService controls request routing. It does not configure the proxy access log destination.
+    d: A shell profile does not become an Istio installation setting, and the default install will not read an arbitrary
+      shell variable as this field.
+sources:
+- url: https://istio.io/latest/docs/setup/install/istioctl/
+  title: Install with Istioctl (Istio)
+  checked: '2026-12-13'
+  expect:
+  - strongly recommended for production
+- url: https://istio.io/latest/docs/reference/config/istio.operator.v1alpha1/
+  title: IstioOperator Options (Istio)
+  checked: '2026-12-13'
+  expect:
+  - meshConfig
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

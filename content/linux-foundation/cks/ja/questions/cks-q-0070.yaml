@@ -1,0 +1,20 @@
+id: cks-q-0070
+exam: cks
+lang: ja
+scenario: エラーの後にサービスコンテナが再起動しました。当番エンジニアは直前のコンテナインスタンスの出力を必要としています。
+question: 直前のコンテナインスタンスのログを取得するkubectlコマンドはどれですか？
+options:
+- id: a
+  text: kubectl logs service-abc -n app --previous
+- id: b
+  text: kubectl describe pod service-abc -n app
+- id: c
+  text: kubectl get events -n app --watch
+- id: d
+  text: kubectl get pod service-abc -n app -o wide
+explanation:
+  correct: previousフラグを指定すると、利用可能な場合にkubectl logsが直前に終了したコンテナインスタンスのログを取得します。
+  wrong:
+    b: describeはステータスとイベントを表示しますが、コンテナの直前の出力ストリームは取得しません。
+    c: Eventsはオブジェクトの動作を示すものであり、直前のコンテナのログストリームではありません。
+    d: wide出力では配置情報が追加されますが、アプリケーションログは返されません。

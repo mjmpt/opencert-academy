@@ -1,0 +1,47 @@
+id: ghadmin-q-0099
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release workflow was updated to reference `${{ secrets.PUBLISH_TOKEN }}`, but the publish step receives
+  an empty value. The repository has several secrets, and the administrator must find the issue without disclosing
+  any credential.
+question: Which first check is most appropriate?
+options:
+- id: a
+  text: Print the complete `secrets` context in the job log.
+- id: b
+  text: Rotate every organization secret before checking the workflow configuration.
+- id: c
+  text: Replace the secret reference with a repository variable and rerun the release.
+- id: d
+  text: Verify the exact secret name, repository or environment scope, and triggering event, then check presence
+    without printing the value.
+answer:
+- d
+explanation:
+  correct: An unset secret resolves to an empty string, so check the name, scope, and event conditions while keeping
+    the value out of logs.
+  wrong:
+    a: Dumping the context risks exposing sensitive data and is unnecessary for checking whether one value is available.
+    b: Rotation may be needed after exposure or compromise, but it does not diagnose a misspelled name or mismatched
+      scope.
+    c: A variable is not an appropriate replacement for a sensitive credential.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - will be an empty string
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

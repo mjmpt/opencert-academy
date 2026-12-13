@@ -1,0 +1,21 @@
+id: ica-q-0030
+exam: istio-ica
+lang: ja
+scenario: チームは storefront 名前空間に、ホスト catalog を持つ DestinationRule を保存しています。対象の Kubernetes サービスは inventory 名前空間の catalog
+  ですが、このルールにはトラフィックへの効果がありません。
+question: ホスト解決の問題に対処する最適な修正はどれですか？
+options:
+- id: a
+  text: ルールが storefront に保存されているため、catalog.storefront.svc.cluster.local を使う
+- id: b
+  text: ホストを DestinationRule オブジェクトの名前に置き換える
+- id: c
+  text: 対象サービスを識別するため、catalog.inventory.svc.cluster.local を使う
+- id: d
+  text: ホストに名前空間名 inventory だけを設定する
+explanation:
+  correct: DestinationRule 内の Kubernetes の短縮名は、ルールの名前空間を基準に解釈されます。完全修飾名を使えば、inventory 内のサービスを明示的に指定できます。
+  wrong:
+    a: これは短縮名を storefront で補完しますが、対象サービスが存在する名前空間ではありません。
+    b: メタデータ名は構成オブジェクトに名前を付けます。サービスレジストリのホストを識別するものではありません。
+    d: 名前空間だけではサービスのホスト名にならず、catalog サービスを識別できません。

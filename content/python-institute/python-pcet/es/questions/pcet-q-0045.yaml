@@ -1,0 +1,24 @@
+id: pcet-q-0045
+exam: python-pcet
+lang: es
+scenario: El informe de un servicio muestra una cobertura de instrucciones del 88 por ciento. Esta versión incorpora
+  una nueva comprobación de permisos con dos resultados, pero el conjunto de pruebas solo ejercita la solicitud
+  permitida. La herramienta de cobertura informa sobre instrucciones, no sobre ramas.
+question: ¿Cuál es el siguiente paso más útil para quien revisa el cambio?
+options:
+- id: a
+  text: Añadir una prueba de solicitud denegada que compruebe el comportamiento de rechazo requerido.
+- id: b
+  text: Excluir el módulo de permisos para que aumente el porcentaje del proyecto.
+- id: c
+  text: Sustituir la comprobación de permisos por registros para que sea más fácil observar su línea.
+- id: d
+  text: Aprobarlo porque el porcentaje supera un objetivo habitual del proyecto.
+explanation:
+  correct: Una prueba del resultado denegado comprueba un comportamiento relevante para el riesgo que la ejecución
+    actual no cubre. Su aserción puede verificar el contrato de rechazo.
+  wrong:
+    b: Excluir un módulo de riesgo oculta la brecha en lugar de aportar evidencia sobre su comportamiento.
+    c: El registro no prueba el resultado de rechazo y puede añadir ruido sin proteger la regla de permisos.
+    d: Un porcentaje global del proyecto no permite determinar si esta decisión de seguridad modificada recientemente
+      está suficientemente probada.

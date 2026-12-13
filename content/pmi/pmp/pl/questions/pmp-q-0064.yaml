@@ -1,0 +1,16 @@
+id: pmp-q-0064
+exam: pmp
+lang: pl
+scenario: "Sponsor oczekuje raportów ułatwiających podejmowanie decyzji: wariantów, kosztów i rekomendacji. Zespół wysyła dzienniki aktywności. Podczas posiedzeń komitetu sterującego ponownie rozpatruje się rozstrzygnięte kwestie, ponieważ decyzji nigdy nie podsumowano."
+question: "Którego czynnika wspierającego brakuje?"
+options:
+  - { id: a, text: "Tworzenia raportów zgodnych z oczekiwaniami sponsora i interesariuszy" }
+  - { id: b, text: "Określenia strategii komunikacji" }
+  - { id: c, text: "Wspierania przejrzystości" }
+  - { id: d, text: "Zrozumienia wymagań dotyczących raportowania" }
+explanation:
+  correct: "Raporty muszą odpowiadać oczekiwaniom sponsora i interesariuszy. Dzienniki aktywności odpowiadają na pytanie, którego nikt w strukturach zarządzania nie zadał."
+  wrong:
+    b: "Strategia jest elementem dalszego procesu. Bezpośrednim problemem jest niedopasowana treść raportów."
+    c: "Przejrzyste przedstawienie niewłaściwych treści nadal wprowadza w błąd."
+    d: "Wymagania można było poznać. Wynik ich nie uwzględnił."

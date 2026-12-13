@@ -1,0 +1,20 @@
+id: az700-q-0052
+exam: az-700
+lang: ko
+scenario: 개발자가 웹 VM에서 API VM으로 가는 TCP 8443 트래픽이 거부된다고 보고합니다.
+question: 특정 흐름에 일치하는 NSG 규칙을 식별하는 Network Watcher 기능은 무엇입니까?
+options:
+- id: a
+  text: 패킷 캡처
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP 흐름 확인
+- id: d
+  text: 토폴로지
+explanation:
+  correct: IP 흐름 확인은 지정된 흐름을 평가하고 허용 또는 거부 여부와 일치한 보안 규칙을 보고합니다.
+  wrong:
+    a: 패킷 캡처는 패킷을 기록하며, 일치하는 NSG 규칙을 직접 식별하는 것이 주된 결과는 아닙니다.
+    b: Connection Monitor는 시간에 따른 연결 상태를 평가하지만, 요청된 결과는 지정한 흐름에 일치하는 보안 규칙입니다.
+    d: 토폴로지는 네트워크 리소스와 관계를 시각화하며 이 흐름 튜플을 평가하지 않습니다.

@@ -1,0 +1,25 @@
+id: ghactions-q-0114
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe fixa cada ação externa em um SHA completo analisado. Um comunicado de segurança relata uma
+  vulnerabilidade corrigida em uma versão mais recente, e o fluxo de trabalho não tem um responsável pelas atualizações
+  de dependências.
+question: Qual alteração melhor preserva a execução estável e, ao mesmo tempo, trata o comunicado?
+options:
+- id: a
+  text: Mudar as ações afetadas para os branches padrão para que as correções cheguem automaticamente
+- id: b
+  text: Manter o SHA antigo permanentemente porque referências imutáveis não podem se tornar vulneráveis
+- id: c
+  text: Designar um responsável para analisar a correção upstream, verificar o repositório e o commit, testá-la
+    e atualizar a referência fixa
+- id: d
+  text: Substituir a ação afetada por um resultado do Marketplace com nome semelhante, sem analisar o código-fonte
+explanation:
+  correct: Revisões fixadas não avançam automaticamente para correções upstream; por isso, os mantenedores precisam
+    de um processo deliberado de análise, verificação, teste e atualização.
+  wrong:
+    a: Um branch acompanha código em constante mudança, elimina a seleção estável e aumenta a incerteza na cadeia
+      de fornecimento.
+    b: Um commit imutável ainda pode conter uma vulnerabilidade; imutabilidade não implica correção nem segurança.
+    d: Nomes semelhantes e a presença no Marketplace não comprovam que o código substituto seja confiável ou adequado.

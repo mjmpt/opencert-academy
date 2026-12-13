@@ -1,0 +1,20 @@
+id: kcn-q-0057
+exam: kcna
+lang: zh-hans
+scenario: '`inventory-api` Service 可以解析且具有就绪端点。其 `port` 为 8080，`targetPort` 为 9090，而应用在 8080 端口上侦听。'
+question: 哪项修正可以解决此不匹配？
+options:
+- id: a
+  text: 将 Service 转换为 ClusterIP
+- id: b
+  text: 更改 Service 选择器，使其与命名空间名称匹配
+- id: c
+  text: 将 Service 的 targetPort 设置为后端实际侦听的端口
+- id: d
+  text: 不更改端口映射，只增加就绪副本
+explanation:
+  correct: Service 会将流量转发到后端 Pod 上的 targetPort。该值必须与应用的侦听端口一致，除非 Pod 使用了会解析到该侦听端口的命名端口。
+  wrong:
+    a: 更改暴露类型无法修正后端端口映射。
+    b: 端点已经被选中且处于就绪状态，因此这不是选择器不匹配。
+    d: 增加副本仍会沿用错误的 targetPort。

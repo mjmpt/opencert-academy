@@ -1,0 +1,48 @@
+id: lfcs-q-0009
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Fedora build host needs a package update. An administrator also needs to verify the enabled software
+  sources and inspect package availability before allowing a transaction.
+question: Which workflow uses DNF package and repository controls for this task?
+options:
+- id: a
+  text: Refresh the APT index, then use dpkg-query to install the package.
+- id: b
+  text: Download an RPM from an arbitrary mirror and disable signature checking if installation fails.
+- id: c
+  text: Inspect dnf repolist and repoquery results, then review the dnf upgrade transaction.
+- id: d
+  text: Remove repository files, then run dnf install from the package cache.
+answer:
+- c
+explanation:
+  correct: repolist identifies enabled repositories, repoquery inspects available package metadata, and upgrade
+    calculates a DNF transaction. Reviewing the transaction lets the administrator catch unexpected sources or removals.
+  wrong:
+    a: APT and dpkg-query are Debian-family tools, so this workflow does not inspect Fedora's configured DNF sources
+      or perform an RPM transaction.
+    b: An arbitrary mirror has no established trust. Disabling signature checks removes an important validation
+      step rather than diagnosing the failure.
+    d: Removing repository configuration discards source definitions and does not provide the requested candidate
+      inspection. A package cache may also lack the required version and dependencies.
+sources:
+- url: https://dnf5.readthedocs.io/en/stable/dnf5.8.html
+  title: DNF5 Package Management Utility
+  checked: '2026-12-13'
+  expect:
+  - repoquery
+  - dnf upgrade
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

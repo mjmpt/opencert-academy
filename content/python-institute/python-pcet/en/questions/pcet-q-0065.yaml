@@ -1,0 +1,46 @@
+id: pcet-q-0065
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python test probe generates synthetic names and finds one that causes a display failure. The run used
+  `random.Random(417)` and the failure report currently records only the seed.
+question: What evidence should the tester preserve to make the finding easiest to reproduce?
+options:
+- id: a
+  text: The seed, actual failing input, runtime context, and steps to reach the screen.
+- id: b
+  text: Only the name of the random module used by the probe.
+- id: c
+  text: The screen capture with the input value blurred and no written steps.
+- id: d
+  text: A new random seed that produces a different set of names.
+answer:
+- a
+explanation:
+  correct: The seed can help repeat generation, while retaining the actual value and environment details avoids
+    dependence on generator or runtime changes.
+  wrong:
+    b: Naming a generator does not identify the generated value or the conditions that exposed the issue.
+    c: A redacted image can protect information, but without the synthetic input and reproduction steps it may not
+      support reliable diagnosis.
+    d: Changing the seed discards the known failing sequence and does not preserve the failure evidence.
+sources:
+- url: https://docs.python.org/3/library/random.html
+  title: random, Generate pseudo-random numbers
+  checked: '2026-12-13'
+  expect:
+  - By reusing a seed value, the same sequence should be reproducible from run to run as long as multiple threads
+    are not running
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

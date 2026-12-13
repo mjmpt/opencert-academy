@@ -1,0 +1,20 @@
+id: lfcs-q-0101
+exam: lfcs
+lang: zh-hans
+scenario: 配置 SSSD 后，`getent passwd builduser` 会返回预期的 UID 和主目录。
+question: 此结果支持什么结论？
+options:
+- id: a
+  text: 密码有效，用户可以登录所有服务
+- id: b
+  text: 该用户没有附加组
+- id: c
+  text: LDAP 服务器没有 TLS 配置
+- id: d
+  text: 该身份记录可通过 NSS 解析，但仍需单独验证登录授权
+explanation:
+  correct: NSS 查询成功确认了账户信息可以解析，但这并不测试身份验证或访问策略。
+  wrong:
+    a: 名称解析无法验证密码，也不能证明所有服务都允许登录。
+    b: passwd 查询无法确定附加组成员身份；请检查 `id` 或 `getent group`。
+    c: 查询结果无法提供有关传输安全配置的证据。

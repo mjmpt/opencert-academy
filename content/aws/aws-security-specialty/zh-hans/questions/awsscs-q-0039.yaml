@@ -1,0 +1,20 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全审查发现，某个旧测试实例可能可从互联网网关访问。实例所有者认为其公共路径已移除，但无法确定仍允许该路径的路由或控制措施。
+question: 哪项服务专为根据定义的访问范围分析网络路径而设计？
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+explanation:
+  correct: Network Access Analyzer 根据指定的访问范围评估网络路径，因此适合用于调查某个边界是否允许了非预期路径。
+  wrong:
+    a: Flow Logs 提供已观测流量的元数据。它们是有用的证据，但不会执行所述路径分析。
+    b: Site-to-Site VPN 用于连接网络；它不会分析实例是否存在非预期的互联网路径。
+    c: Verified Access 在支持的用户场景中控制应用程序访问权限，并不是此处所需的路径分析工具。

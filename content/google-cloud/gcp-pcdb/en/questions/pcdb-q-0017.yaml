@@ -1,0 +1,44 @@
+id: pcdb-q-0017
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance team selects CMEK for a supported Cloud SQL configuration. During review, it finds that the
+  Cloud SQL service agent lacks permission to use the chosen key.
+question: What is the principal operational risk if the team proceeds without fixing the key permission?
+options:
+- id: a
+  text: The application will be unable to resolve the database hostname.
+- id: b
+  text: The key will automatically become a database read-only role.
+- id: c
+  text: The database will stop requiring SQL authentication for private clients.
+- id: d
+  text: Cloud SQL may be unable to use the key required for its encrypted data operations.
+answer:
+- d
+explanation:
+  correct: CMEK depends on the service having permission to use the configured key, so key IAM is an availability
+    dependency.
+  wrong:
+    a: DNS resolution is a separate network naming function and is not repaired by granting key use.
+    b: A KMS key permission does not create or alter SQL roles.
+    c: Encryption key selection does not remove database authentication requirements.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/mysql/configure-cmek
+  title: Configure customer-managed encryption keys (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - customer-managed encryption keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

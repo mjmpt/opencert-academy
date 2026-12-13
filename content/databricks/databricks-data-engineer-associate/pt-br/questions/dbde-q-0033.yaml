@@ -1,0 +1,24 @@
+id: dbde-q-0033
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um relatório de suporte deve listar todos os pedidos do lado esquerdo cuja chave de cliente não tenha
+  correspondência no conjunto aprovado de clientes. Ele não precisa de atributos do cliente.
+question: Qual comportamento de junção expressa isso diretamente?
+options:
+- id: a
+  text: Junção interna.
+- id: b
+  text: Junção externa à esquerda seguida de um filtro em um campo arbitrário do cliente.
+- id: c
+  text: Junção externa completa.
+- id: d
+  text: Junção anti à esquerda.
+explanation:
+  correct: Uma junção anti à esquerda retorna as linhas do lado esquerdo sem uma linha correspondente do lado direito
+    e é adequada para um relatório de registros sem correspondência. Junções internas removem linhas sem correspondência.
+    Junções externas podem reter mais dados do que o necessário e exigem condições adicionais.
+  wrong:
+    a: Esta opção não atende ao requisito de transformação informado. Junção interna.
+    b: Esta opção não atende ao requisito de transformação informado. Junção externa à esquerda seguida de um filtro
+      em um campo arbitrário do cliente.
+    c: Esta opção não atende ao requisito de transformação informado. Junção externa completa.

@@ -1,0 +1,24 @@
+id: ghactions-q-0086
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo dirigido a un ejecutor Linux autohospedado permanece en cola. En Configuración de
+  la organización, el ejecutor aparece como desconectado y sus etiquetas coinciden con las del flujo de trabajo.
+question: ¿Qué debería investigar primero el administrador?
+options:
+- id: a
+  text: Si el comando de compilación del flujo de trabajo usa la opción del compilador correcta.
+- id: b
+  text: Si el repositorio tiene una etiqueta de versión para la ejecución del flujo de trabajo.
+- id: c
+  text: Si se deben agregar todos los repositorios de la organización al grupo de ejecutores.
+- id: d
+  text: Si el host del ejecutor y su servicio de aplicación pueden conectarse a GitHub.
+explanation:
+  correct: Desconectado significa que el ejecutor no está conectado a GitHub. La disponibilidad del host, el estado
+    del servicio y la conectividad de red son comprobaciones iniciales pertinentes.
+  wrong:
+    a: Se produce un error del compilador después de que se asigna un trabajo y se ejecuta un paso. Este trabajo
+      está en cola y el ejecutor está desconectado.
+    b: Una etiqueta de versión no tiene relación con que un ejecutor autohospedado esté conectado.
+    c: Un acceso más amplio a los repositorios no vuelve a conectar un host desconectado. La política del repositorio
+      indicada solo debe comprobarse si hay dudas sobre el acceso.

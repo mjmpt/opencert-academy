@@ -1,0 +1,45 @@
+id: pcet-q-0026
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A billing import test fails only on one build agent. The report says the expected result was not seen,
+  but it omits the revision and environment. The release owner asks what information should be added first to make
+  the failure reproducible.
+question: Which addition most directly helps another tester repeat the failed execution?
+options:
+- id: a
+  text: A broader statement that the import is business critical.
+- id: b
+  text: The exact case input, build revision, environment, and observed output.
+- id: c
+  text: A list of every developer who reviewed the pull request.
+- id: d
+  text: A proposed code fix written before the failure is reproduced.
+answer:
+- b
+explanation:
+  correct: Input, revision, environment, and actual output describe the conditions and evidence needed to reproduce
+    the result.
+  wrong:
+    a: Risk context can guide priority, but it does not give the execution conditions.
+    c: Reviewer identities do not identify the failing test data or runtime context.
+    d: A guessed fix can bias investigation and does not establish what failed.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: prom-q-0028
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-fundamentals-data-model
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API counter exports samples for the same metric and response code in two regions. The values have matching
+  metric names and response labels, but different region label values.
+question: How does Prometheus treat the regional measurements?
+options:
+- id: a
+  text: As one series because only the metric name determines identity
+- id: b
+  text: As one series because labels are descriptive metadata only
+- id: c
+  text: As distinct series because the complete label sets differ
+- id: d
+  text: As samples in one series because timestamps are different
+answer:
+- c
+explanation:
+  correct: Series identity includes the metric name and key-value labels, so different region values identify distinct
+    series.
+  wrong:
+    a: Metric name alone does not determine series identity.
+    b: Labels are part of the time-series identity, not merely external annotations.
+    d: Samples at different timestamps can belong to one series, but the differing region label makes these identities
+      distinct.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Prometheus overview
+  checked: '2026-12-13'
+  expect:
+  - time series data identified by metric name and key/value pairs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

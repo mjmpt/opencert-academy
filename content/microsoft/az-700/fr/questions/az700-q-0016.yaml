@@ -1,0 +1,25 @@
+id: az700-q-0016
+exam: az-700
+lang: fr
+scenario: Defender for Cloud détecte un chemin modélisé entre un point de terminaison de gestion largement exposé
+  et une charge de travail sensible. L’équipe de sécurité doit expliquer la signification de cette détection.
+question: Comment l’équipe doit-elle interpréter et utiliser ce résultat ?
+options:
+- id: a
+  text: As proof that an attacker used the path, requiring incident declaration without validating telemetry.
+- id: b
+  text: As a live DDoS mitigation report that confirms which public IP is under attack.
+- id: c
+  text: As a modeled risk relationship to validate and remediate by addressing the conditions that create the path.
+- id: d
+  text: As a packet capture showing the exact commands executed against the workload.
+explanation:
+  correct: L’analyse des chemins d’attaque modélise les relations et les conditions susceptibles d’exposer une ressource
+    de grande valeur. Les équipes doivent valider les ressources et corriger les conditions contributives. Le chemin
+    seul ne prouve pas une compromission.
+  wrong:
+    a: Un chemin modélisé indique un risque potentiel, et non la preuve qu’un attaquant l’a emprunté. Avant de déclarer
+      une compromission, recoupez les données de télémétrie de l’incident.
+    b: La télémétrie DDoS signale l’activité d’atténuation. Elle est distincte de l’analyse des chemins d’attaque
+      de Defender.
+    d: L’analyse des chemins d’attaque n’est pas une capture de paquets et ne fournit pas les commandes exécutées.

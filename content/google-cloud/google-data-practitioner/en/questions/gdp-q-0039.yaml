@@ -1,0 +1,44 @@
+id: gdp-q-0039
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A clinic's policy prohibits direct patient identifiers from entering an analytics dataset. The team also
+  wants to build flexible aggregates from approved records in BigQuery.
+question: Where should the mandatory identifier removal occur?
+options:
+- id: a
+  text: Before records cross into the analytics dataset covered by the policy, then use ELT for approved records.
+- id: b
+  text: Only in a Dataform model, even if raw identifiers first land in the broadly accessible dataset.
+- id: c
+  text: In an analyst dashboard after raw records become available to all report authors.
+- id: d
+  text: In a scheduled query after dashboard publication.
+answer:
+- a
+explanation:
+  correct: A required pre-load privacy boundary must be enforced before records enter the prohibited destination;
+    approved data can then be transformed in BigQuery.
+  wrong:
+    b: A later model does not prevent raw identifiers from entering the prohibited location.
+    c: Removing fields in a dashboard is too late if report authors can access the raw dataset.
+    d: A post-publication query cannot satisfy a boundary that applies at dataset entry.
+sources:
+- url: https://cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

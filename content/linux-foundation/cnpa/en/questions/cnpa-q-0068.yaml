@@ -1,0 +1,45 @@
+id: cnpa-q-0068
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Deployment requests four replicas. Four Pods exist, but one remains Pending with a scheduler event stating
+  that no node satisfies its CPU request. The ReplicaSet reports four desired and four current replicas.
+question: Which next action best addresses the evidence?
+options:
+- id: a
+  text: Delete the ReplicaSet so the Deployment controller rebuilds the same four-Pod request.
+- id: b
+  text: Restart the API server so it can schedule the Pending Pod directly.
+- id: c
+  text: Create a fifth Pod manually to provide the Deployment with another scheduling choice.
+- id: d
+  text: Inspect node capacity and the Pod request, then resolve the capacity mismatch through the owning change
+    process.
+answer:
+- d
+explanation:
+  correct: The Pod exists, and the event identifies scheduling capacity as the current blocker. Investigate requests
+    and available node resources.
+  wrong:
+    a: Recreating the ReplicaSet leaves the same scheduling requirement and does not address the reported constraint.
+    b: The scheduler, not the API server, places existing Pods. Restarting the API server does not add capacity.
+    c: A manual Pod does not resolve the declared workload's capacity issue and may add more demand.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Kubernetes Controllers
+  checked: '2026-12-13'
+  expect:
+  - "controllers are control loops that watch the state"
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

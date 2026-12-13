@@ -1,0 +1,43 @@
+id: cnpa-q-0044
+exam: cnpa
+objective_ids:
+- cnpa-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company runs external contribution builds on a persistent self-hosted runner that also handles release
+  builds.
+question: What is the safest operational improvement?
+options:
+- id: a
+  text: Use isolated runners for untrusted contributions and separate them from privileged release runners.
+- id: b
+  text: Keep one runner and clear its work directory after each build.
+- id: c
+  text: Allow contribution jobs to run only at night.
+- id: d
+  text: Give the runner broader network access so cleanup can complete.
+answer:
+- a
+explanation:
+  correct: Persistent workers can retain files or access across jobs, so trust levels should be isolated.
+  wrong:
+    b: Cleanup helps but does not establish isolation of credentials, processes, or host access.
+    c: Scheduling jobs at night leaves the same host state and access available across builds.
+    d: Broader network access increases what a job can reach and does nothing to separate the two types of build.
+sources:
+- url: https://docs.github.com/en/actions/reference/security/secure-use
+  title: Secure use reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - minimum required permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

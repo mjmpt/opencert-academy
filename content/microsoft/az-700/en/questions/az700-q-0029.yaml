@@ -1,0 +1,44 @@
+id: az700-q-0029
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-connectivity-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer needs branch VPN connectivity, VNet transit and advanced hub routing policies across Azure
+  regions.
+question: Which Virtual WAN SKU should the architect select?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+answer:
+- a
+explanation:
+  correct: Standard supports the broader Virtual WAN capabilities used for production transit designs, including
+    VNet connectivity and advanced hub routing.
+  wrong:
+    b: Basic is intended for a limited site-to-site VPN architecture.
+    c: Local is an ExpressRoute tier, not a Virtual WAN SKU.
+    d: Premium is an ExpressRoute tier, not a Virtual WAN SKU.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: Microsoft Learn documentation
+  checked: '2026-12-12'
+  expect:
+  - Azure Virtual WAN is a networking service that brings many networking
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

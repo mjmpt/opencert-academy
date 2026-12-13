@@ -1,0 +1,25 @@
+id: az700-q-0051
+exam: az-700
+lang: pt-br
+scenario: Uma revisão de projeto compara os pontos de extremidade de serviço e o Private Link para um aplicativo
+  que acessa o Azure Storage.
+question: Qual afirmação está correta?
+options:
+- id: a
+  text: Um ponto de extremidade de serviço atribui um endereço IP privado da sub-rede à conta do Storage.
+- id: b
+  text: Um ponto de extremidade de serviço não pode ser usado a menos que uma política de ponto de extremidade de
+    serviço esteja associada.
+- id: c
+  text: Um ponto de extremidade de serviço do Storage substitui a autorização de dados baseada em identidade.
+- id: d
+  text: Um ponto de extremidade de serviço mantém em uso o nome do host do ponto de extremidade público do serviço.
+explanation:
+  correct: Um ponto de extremidade de serviço fornece a identidade da sub-rede enquanto o aplicativo continua usando
+    o nome do host do ponto de extremidade do serviço. As políticas de ponto de extremidade adicionam um filtro
+    de recursos do Storage.
+  wrong:
+    a: Um ponto de extremidade de serviço não cria um endereço IP privado para o serviço na sub-rede.
+    b: As políticas de ponto de extremidade podem especificar recursos do Storage, mas esta afirmação não descreve
+      o comportamento selecionado do ponto de extremidade de serviço.
+    c: A acessibilidade da rede e a autorização de dados continuam sendo controles separados.

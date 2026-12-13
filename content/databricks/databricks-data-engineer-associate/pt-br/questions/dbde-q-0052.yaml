@@ -1,0 +1,21 @@
+id: dbde-q-0052
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe de dados tem um pipeline Lakeflow existente que atualiza uma tabela de streaming. Um job agendado deve
+  executar esse pipeline como uma etapa antes da tarefa SQL de relatório.
+question: Que tipo de tarefa a equipe deve usar para a etapa do pipeline?
+options:
+- id: a
+  text: Uma tarefa Pipeline que faz referência ao pipeline existente
+- id: b
+  text: Uma tarefa For each com um notebook aninhado nela
+- id: c
+  text: Uma tarefa SQL que seleciona dados da tabela de destino
+- id: d
+  text: Uma condição Run if sem tarefa upstream
+explanation:
+  correct: Uma tarefa Pipeline executa um pipeline Lakeflow existente como tarefa de job.
+  wrong:
+    b: Uma tarefa For each serve para repetir uma tarefa aninhada para várias entradas, não para invocar diretamente o pipeline.
+    c: Uma consulta à tabela de saída não executa o pipeline que a produz.
+    d: Run if controla se uma tarefa downstream é executada com base nos resultados; não executa um pipeline.

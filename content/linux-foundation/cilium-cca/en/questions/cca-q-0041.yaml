@@ -1,0 +1,43 @@
+id: cca-q-0041
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A site reliability engineer sees every Cilium pod in Running state, but the incident record requires a
+  summary of Cilium component health.
+question: Which command provides that deployment-level view?
+options:
+- id: a
+  text: kubectl get nodes
+- id: b
+  text: helm list -A
+- id: c
+  text: kubectl get services -A
+- id: d
+  text: cilium status
+answer:
+- d
+explanation:
+  correct: Reports Cilium agent and operator health, including component status across the deployment.
+  wrong:
+    a: Lists node readiness and Kubernetes node conditions, not Cilium component health.
+    b: Shows installed Helm releases and their release status, not the health of Cilium components.
+    c: Lists Kubernetes Services, not Cilium component health.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/troubleshooting/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - cilium status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

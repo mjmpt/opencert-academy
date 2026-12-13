@@ -1,0 +1,24 @@
+id: ghactions-q-0050
+exam: github-actions
+lang: es
+scenario: Un grupo de ingeniería modifica la plantilla de origen de la organización para agregar un paso de prueba.
+  Un equipo informa que su flujo de trabajo existente sigue sin incluir ese paso después del cambio en la plantilla.
+question: ¿Qué explica el comportamiento del repositorio existente?
+options:
+- id: a
+  text: Las actualizaciones de la plantilla solo surten efecto después de que un repositorio vuelve a seleccionarla
+- id: b
+  text: El flujo de trabajo copiado pertenece al repositorio de destino y requiere una actualización deliberada
+- id: c
+  text: GitHub pone en cola las actualizaciones de la plantilla hasta el siguiente cambio en la rama predeterminada
+- id: d
+  text: El ejecutor de Actions almacena en caché el contenido de la plantilla para cada repositorio
+explanation:
+  correct: Al seleccionar una plantilla de flujo de trabajo, se crea un archivo de flujo de trabajo en el repositorio
+    de destino. Luego, esa copia confirmada se mantiene allí.
+  wrong:
+    a: Volver a seleccionar una plantilla no es un mecanismo de sincronización automática y puede crear otro archivo
+      de flujo de trabajo.
+    c: Un cambio en la rama predeterminada no hace que GitHub combine una plantilla con un flujo de trabajo existente.
+    d: La diferencia se debe a quién es propietario de un archivo copiado, no al comportamiento de la caché del
+      ejecutor.

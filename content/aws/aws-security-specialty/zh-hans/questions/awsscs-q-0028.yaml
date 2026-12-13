@@ -1,0 +1,20 @@
+id: awsscs-q-0028
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 事件响应人员必须确定哪个 AWS WAF 规则匹配了某个请求，并检查 Web ACL 的请求详细信息。事件发生前已启用详细日志记录，并将日志传送到获准的目标。
+question: 哪种证据来源专门用于提供这些详细信息？
+options:
+- id: a
+  text: CloudFront 缓存失效历史记录
+- id: b
+  text: 与无关归档存储桶对应的 S3 服务器访问日志
+- id: c
+  text: AWS WAF Web ACL 流量日志
+- id: d
+  text: Route 53 运行状况检查状态历史记录
+explanation:
+  correct: AWS WAF 日志可以包含请求详细信息以及匹配该请求的规则。
+  wrong:
+    a: 失效记录涉及缓存对象，不会报告 WAF 规则评估结果。
+    b: 存储桶访问日志报告对该存储桶的访问，不报告应用程序的 Web ACL 决策。
+    d: 运行状况检查报告端点运行状况，无法识别匹配的 WAF 规则。

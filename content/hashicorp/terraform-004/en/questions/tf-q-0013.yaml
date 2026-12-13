@@ -1,0 +1,50 @@
+id: tf-q-0013
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The configuration declares `hashicorp/aws` as the provider source address.
+question: What does this source address identify?
+options:
+- id: a
+  text: The cloud account that Terraform will create resources inside.
+- id: b
+  text: The provider plugin distribution source used to resolve the local provider name.
+- id: c
+  text: The region where every AWS resource will be created.
+- id: d
+  text: The state backend that stores resource identifiers.
+answer:
+- b
+explanation:
+  correct: The source address identifies the provider distribution. Account, backend, and region settings are configured
+    separately.
+  wrong:
+    a: The provider source address identifies where Terraform obtains the provider plugin, not the target cloud
+      account.
+    c: A provider source does not select a region. Region is normally configured as a provider argument or resource-specific
+      setting.
+    d: The backend is configured separately and stores Terraform state. A provider source is a dependency address.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers
+  title: Providers (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - plugins called providers to interact with cloud providers
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

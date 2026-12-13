@@ -1,0 +1,20 @@
+id: ghf-q-0016
+exam: github-foundations
+lang: ko
+scenario: 유지 관리자가 GitHub 이슈에 짧은 응답 코드를 기록하고 있습니다.
+question: 이 짧은 리터럴 값을 산문과 가장 잘 구분하는 서식 구문은 무엇인가요?
+options:
+- id: a
+  text: 2단계 제목
+- id: b
+  text: 번호 매기기 목록
+- id: c
+  text: 인라인 코드
+- id: d
+  text: 이슈 전체를 감싸는 펜스 코드 블록
+explanation:
+  correct: 인라인 코드는 파일 이름과 식별자 같은 짧은 리터럴 값을 표시합니다.
+  wrong:
+    a: 제목은 섹션 제목을 만들며, 인라인 기술 서식에는 사용되지 않습니다.
+    b: 번호 매기기 목록은 순서가 있는 항목을 표현합니다.
+    d: 펜스 코드 블록은 여러 줄의 코드나 출력을 표시하는 데 사용됩니다.

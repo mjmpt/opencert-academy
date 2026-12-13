@@ -1,0 +1,45 @@
+id: cba-q-0069
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A custom service panel displays an entity owner, but some catalog entities have no owner. The page already
+  fetches the entity in its parent component, and the panel is purely presentational.
+question: Which implementation best preserves the existing data boundary and handles missing values?
+options:
+- id: a
+  text: Fetch the entity again inside the panel and render the raw response without checking it.
+- id: b
+  text: Pass the owner as a prop and render a clear fallback when the value is absent.
+- id: c
+  text: Read the entity from a global browser variable so every panel can share it.
+- id: d
+  text: Store the owner prop in local state and keep the first value even when the parent updates.
+answer:
+- b
+explanation:
+  correct: The parent already owns the entity data, so passing a value keeps display code focused. A visible fallback
+    handles incomplete catalog records.
+  wrong:
+    a: A second request duplicates existing work and bypasses the established data owner. Rendering unchecked data
+      can expose an empty or invalid label.
+    c: An undocumented global hides the component's dependency and creates a fragile data path.
+    d: Copying a prop into state can make the displayed owner stale when the parent receives updated entity data.
+sources:
+- url: https://backstage.io/docs/frontend-system/building-apps/index/
+  title: Building Frontend Apps (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - This creates a React element that renders the entire app
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

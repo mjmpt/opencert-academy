@@ -1,0 +1,54 @@
+id: ghactions-q-0092
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A repository has an organization variable `DEPLOY_REGION=eu-west` and a production environment variable
+  with the same name set to `eu-central`. The deployment job declares `environment: production`. Which value should
+  the job use from the `vars` context once it runs?
+
+  '
+question: Which region value takes precedence for that job?
+options:
+- id: a
+  text: 'An empty string, because defining a name at two scopes makes it ambiguous.
+
+    '
+- id: b
+  text: '`eu-west`, because organization variables always override environment settings.
+
+    '
+- id: c
+  text: Both values are concatenated in alphabetical scope order.
+- id: d
+  text: '`eu-central`, because the environment-level variable is the narrowest applicable scope.
+
+    '
+answer:
+- d
+explanation:
+  correct: GitHub's configuration variable precedence gives the lower, narrower scope priority. The production environment
+    value therefore takes precedence when available to the job.
+  wrong:
+    a: Duplicate names are resolved by precedence rather than treated as an ambiguity error.
+    b: Organization values provide a broad default, but a more specific environment-level value takes precedence
+      for the deployment job.
+    c: Scope precedence selects a value; GitHub does not concatenate same-named variables from different levels.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/variables
+  title: Variables reference
+  checked: '2026-12-13'
+  expect:
+  - the environment-level variable takes precedence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

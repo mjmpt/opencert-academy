@@ -1,0 +1,20 @@
+id: az700-q-0012
+exam: az-700
+lang: zh-hant
+scenario: 供應商要求應用程式子網路的所有輸出連線都必須來自已知的公用 IP 位址。供應商不會發起連線進入 Azure。
+question: 哪一項服務最符合此需求？
+options:
+- id: a
+  text: Azure Route Server，因為 BGP 會為每部 VM 指派穩定的公用來源位址。
+- id: b
+  text: 站對站 VPN 閘道，因為它會將每個網際網路流量轉譯為固定位址。
+- id: c
+  text: 與應用程式子網路相關聯，並設定核准公用 IP 資源的 Azure NAT Gateway。
+- id: d
+  text: 連結至 VNet 的私人 DNS 區域，因為它會控制供應商所見的來源位址。
+explanation:
+  correct: NAT Gateway 為相關聯的子網路提供受控輸出來源位址轉譯。其附加的公用 IP 資源會提供輸出來源位址，供您與供應商協調。
+  wrong:
+    a: Route Server 會與 NVA 交換路由，不會執行來源位址轉譯。
+    b: VPN 閘道提供與站台的私人連線能力，不是此處要求的子網路輸出 SNAT 服務。
+    d: 私人 DNS 會控制名稱解析，不會變更封包來源位址。

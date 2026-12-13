@@ -1,0 +1,21 @@
+id: dbde-q-0030
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: パイプラインが `(col("status") == "ready") & (col("amount") > 0)` を含む行をフィルターします。一部の行では status が null です。チームはそれらを明示的に除外し、無効としてカウントする必要があります。
+question: 次に行う最善の手順は何ですか？
+options:
+- id: a
+  text: null の動作を確定させるため、`&` の代わりに Python の `and` を使用する。
+- id: b
+  text: 条件を評価する前に、null の status を ready に置き換える。
+- id: c
+  text: status が null でないことを必須条件に追加し、完全な述語を満たさない行を例外 DataFrame に振り分ける。
+- id: d
+  text: フィルター前に status 列を削除し、amount だけで受け入れを判定する。
+explanation:
+  correct: 必須フィールドには明示的な非 null 条件が必要であり、失敗した行には観測可能な例外経路が必要です。null を ready で埋めることは、根拠のない値を断定することになります。Python の and
+    は Spark の列演算子ではありません。このフィールドを削除すると、必須の業務チェックがなくなります。
+  wrong:
+    a: この選択肢は、明記された変換要件を満たしません。null の動作を確定させるため、`&` の代わりに Python の `and` を使用してください。
+    b: この選択肢は、明記された変換要件を満たしません。条件を評価する前に、null の status を ready に置き換えてください。
+    d: この選択肢は、明記された変換要件を満たしません。フィルター前に status 列を削除し、amount だけで受け入れを判定してください。

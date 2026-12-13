@@ -1,0 +1,20 @@
+id: awsscs-q-0007
+exam: aws-security-specialty
+lang: ja
+scenario: インシデント調査担当者は、すでにS3に配信されたCloudTrailファイルが改ざんまたは削除されていないか確認する必要があります。証跡ではダイジェストファイルを作成するよう設定されていますが、検証プロセスはまだ実行されていません。
+question: 配信済みファイルを検証するには、調査担当者は何をすべきですか？
+options:
+- id: a
+  text: CloudWatch Logs Insightsでダイジェストファイルをクエリし、クエリが成功すれば検証済みとみなす。
+- id: b
+  text: ログファイルの整合性検証を再度有効にすると、保存済みのすべてのオブジェクトが自動的に検証される。
+- id: c
+  text: S3サーバーアクセスログを有効にして、既存のCloudTrailオブジェクトを遡及的に検証する。
+- id: d
+  text: CloudTrailがファイルを配信した場所に対して、AWS CLIの整合性検証オペレーションを実行する。
+explanation:
+  correct: CloudTrailの整合性検証は、AWS CLIまたは適切な実装を使用して実施する必要があります。CLIは配信先でファイルを検証します。
+  wrong:
+    a: CloudWatch Logs Insightsは取り込まれたログイベントを検索します。CloudTrailのダイジェスト署名やファイルハッシュは検証しません。
+    b: この機能を有効にするとダイジェストが配信されますが、AWSは有効化とファイルの検証を明確に区別しています。
+    c: S3サーバーアクセスログはバケットへのリクエストを記録します。CloudTrailオブジェクトの整合性を遡及的に検証するものではありません。

@@ -1,0 +1,23 @@
+id: awsscs-q-0014
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um alarme de log do CloudWatch entra em ALARM durante um teste controlado, mas o endpoint SNS aprovado
+  não recebe nada.
+question: Qual é o próximo melhor diagnóstico?
+options:
+- id: a
+  text: Inspecionar o destino da ação do alarme e verificar o tópico SNS e o caminho de entrega da assinatura.
+- id: b
+  text: Alterar a consulta do Logs Insights para retornar uma contagem maior.
+- id: c
+  text: Substituir o alarme por um alarme composto para forçar a notificação.
+- id: d
+  text: Tratar o estado ALARM como prova de que o assinante aceitou a mensagem.
+explanation:
+  correct: O alarme atingiu ALARM, então os estágios de entrada e avaliação funcionaram neste teste. Valide o destino
+    da ação configurado e a entrega subsequente.
+  wrong:
+    b: Alterar uma consulta após uma transição para ALARM não diagnostica um destino de notificação com falha.
+    c: Um alarme composto não corrige um destino SNS inválido ou inacessível.
+    d: O CloudWatch não valida as ações configuradas; o estado ALARM, por si só, não comprova o recebimento pelo
+      assinante.

@@ -1,0 +1,44 @@
+id: pcet-q-0008
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An online store deploys small code changes several times each week. A recent change to discount calculation
+  broke an existing cart behavior.
+question: Which lifecycle practice is most likely to provide repeatable feedback after each proposed change?
+options:
+- id: a
+  text: Run automated tests as part of the change workflow and review failures.
+- id: b
+  text: Ask operations to inspect source files after each deployment.
+- id: c
+  text: Hold all checks until a monthly manual release review.
+- id: d
+  text: Replace regression checks with a single customer survey.
+answer:
+- a
+explanation:
+  correct: Automated checks can run repeatedly during development and deployment workflows, while people still review
+    what failures mean.
+  wrong:
+    b: Source inspection alone does not repeatedly exercise expected behavior.
+    c: A monthly review gives delayed feedback and may leave intervening changes unchecked.
+    d: Customer feedback can reveal issues, but it does not replace repeatable regression checks.
+sources:
+- url: https://pythoninstitute.org/pcet-exam-syllabus
+  title: PCET Exam Syllabus (Python Institute)
+  checked: '2026-12-13'
+  expect:
+  - automated testing throughout
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

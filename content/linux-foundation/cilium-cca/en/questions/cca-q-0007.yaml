@@ -1,0 +1,44 @@
+id: cca-q-0007
+exam: cilium-cca
+objective_ids:
+- cilium-cca-architecture-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team has enabled native routing. A Pod on node A can send a small request to a remote Pod,
+  but the reply never arrives. Network staff confirm that node A has a route to the destination PodCIDR.
+question: What should the team verify next to test the most likely routing gap?
+options:
+- id: a
+  text: Whether the Cilium operator is encapsulating the reply with VXLAN by default.
+- id: b
+  text: Whether Hubble Relay has reserved a second address for the source Pod.
+- id: c
+  text: Whether the source Pod has the same security identity as every endpoint on node A.
+- id: d
+  text: Whether the destination side and intervening routers have a valid return route to the source PodCIDR.
+answer:
+- d
+explanation:
+  correct: Native routing depends on end-to-end routing. A forward route without a return route can produce the
+    described one-way failure.
+  wrong:
+    a: The operator is not the packet forwarder, and the described mode is native rather than VXLAN encapsulation.
+    b: Hubble Relay observes flows and does not reserve endpoint addresses.
+    c: Identities are policy context and are not required to be identical across unrelated endpoints for basic routing.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/routing/
+  title: Routing (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - routing subsystem of the Linux kernel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

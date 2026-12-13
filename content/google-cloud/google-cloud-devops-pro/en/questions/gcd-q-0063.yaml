@@ -1,0 +1,43 @@
+id: gcd-q-0063
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A custom metric chart becomes empty immediately after a deployment. A wide time range and a simple query
+  still show no series, while built-in service metrics remain available.
+question: What is the best next diagnostic step?
+options:
+- id: a
+  text: Grant project Owner to the deployment identity
+- id: b
+  text: Delete the custom metric and create a new metric with a different name
+- id: c
+  text: Check the producer, writer identity, agent or instrumentation changes, and write errors
+- id: d
+  text: Assume that no matching events occurred and close the incident
+answer:
+- c
+explanation:
+  correct: These checks test whether the custom metric is still being emitted and accepted.
+  wrong:
+    a: Broad access is not justified; first inspect the custom metric’s writer and ingestion evidence.
+    b: Replacing the metric can discard useful continuity and does not identify why writes stopped.
+    d: The timing after deployment and continued service activity warrant checking collection and writes.
+sources:
+- url: https://docs.cloud.google.com/monitoring/charts/troubleshooting-charts
+  title: Troubleshooting Charts
+  checked: '2026-12-13'
+  expect:
+  - No data is available for the selected time frame
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,27 @@
+id: az700-q-0004
+exam: az-700
+lang: es
+scenario: Un servicio de plataforma debe implementarse en una subred. La documentación
+  del servicio exige delegación de subred, y el equipo de redes está planificando
+  la capacidad para futuras ampliaciones.
+question: ¿Qué dos acciones debe realizar el equipo? Seleccione dos.
+options:
+- id: a
+  text: Confirmar el espacio de nombres de delegación y las restricciones de subred
+    del servicio
+- id: b
+  text: Suponer que la delegación equivale a un punto de conexión de servicio
+- id: c
+  text: Reservar suficiente capacidad de subred sin superposición para el crecimiento
+    previsto del servicio
+- id: d
+  text: Colocar dispositivos de red no relacionados en la subred sin comprobar las
+    reglas del servicio
+explanation:
+  correct: Los requisitos de delegación y dimensionamiento dependen del servicio,
+    y la capacidad de la subred debe contemplar el crecimiento previsto.
+  wrong:
+    b: La delegación y los puntos de conexión de servicio son mecanismos de red diferentes
+      y tienen propósitos distintos.
+    d: Las subredes delegadas pueden tener límites de colocación específicos del servicio;
+      hay que confirmar en la documentación si se pueden compartir.

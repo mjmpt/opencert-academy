@@ -1,0 +1,43 @@
+id: gdp-q-0070
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A BigQuery table contains sales totals and customer email addresses. Most analysts need totals, while
+  only a privacy response group may read email addresses.
+question: Which control best fits the field-specific requirement?
+options:
+- id: a
+  text: Apply a policy tag to the email column and grant fine-grained access to the response group
+- id: b
+  text: Use row-level security to hide email values while showing each same row
+- id: c
+  text: Move the email column to another project but grant all analysts project access
+- id: d
+  text: Encrypt the entire table with TLS and leave query permissions unchanged
+answer:
+- a
+explanation:
+  correct: Policy tags provide column-level access control for sensitive fields.
+  wrong:
+    b: Row-level security scopes records, not selected columns in the same row.
+    c: Broad project access would not create the intended restricted reader group.
+    d: TLS protects data in transit, not query authorization to a column.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/column-level-security
+  title: Protect a sensitive column
+  checked: '2026-12-13'
+  expect:
+  - restrict access to sensitive data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

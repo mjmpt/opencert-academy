@@ -1,0 +1,20 @@
+id: awsdop-q-0047
+exam: aws-devops-pro
+lang: ko
+scenario: 서비스 소유자는 비정상 웹 리소스에서 정상 상태인 동등한 리소스로 트래픽을 보내도록 Route 53을 설정하려고 합니다.
+question: 무엇을 구성해야 합니까?
+options:
+- id: a
+  text: 웹 서버를 30분마다 스캔하는 Inventory 연결
+- id: b
+  text: 리더 인스턴스가 있는 RDS Multi-AZ DB 클러스터
+- id: c
+  text: 리소스에 대한 Route 53 상태 확인 및 DNS 장애 조치 레코드
+- id: d
+  text: 대상 그룹이 없는 ALB 리스너 규칙
+explanation:
+  correct: Route 53 상태 확인은 같은 기능을 수행하는 리소스 간 DNS 장애 조치를 지원할 수 있습니다.
+  wrong:
+    a: Inventory는 메타데이터를 수집하며 DNS 장애 조치를 구성하지 않습니다.
+    b: RDS 클러스터 토폴로지는 웹 트래픽을 리소스 간에 라우팅하는 것과 관련이 없습니다.
+    d: ALB 리스너 규칙에는 라우팅 대상이 필요하며 Route 53 DNS 장애 조치가 아닙니다.

@@ -1,0 +1,44 @@
+id: vaultadv-q-0050
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Vault node using an HSM-backed seal cannot reach the HSM after a network outage. An administrator has
+  the recovery key shares available.
+question: Which statement accurately describes those shares in this situation?
+options:
+- id: a
+  text: They decrypt the root key directly and allow the node to unseal without the HSM
+- id: b
+  text: They convert the DR secondary into a performance primary
+- id: c
+  text: They authorize selected quorum operations but cannot replace the unavailable seal for unsealing
+- id: d
+  text: They recreate the HSM key from the Vault storage snapshot
+answer:
+- c
+explanation:
+  correct: Auto-unseal initialization yields recovery keys. These support certain quorum operations, but they cannot
+    decrypt the root key if the HSM mechanism is unavailable.
+  wrong:
+    a: Recovery keys are not Shamir unseal keys and are not sufficient to unseal an auto-sealed Vault.
+    b: Recovery keys do not alter replication roles or cluster topology.
+    d: A Vault snapshot does not recreate a deleted HSM key; HSM key backup and recovery are separate responsibilities.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/seal
+  title: Seal and unseal
+  checked: '2026-12-13'
+  expect:
+  - Recovery keys cannot decrypt the root key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

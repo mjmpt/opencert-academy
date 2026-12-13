@@ -1,0 +1,45 @@
+id: awsdeng-q-0059
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst can submit Athena queries but receives an access denied error for a Lake Formation governed
+  table. The role has the required query actions. The table is registered in the Data Catalog, and the analyst is
+  expected to use governed access.
+question: Which check should the administrator perform first in Lake Formation?
+options:
+- id: a
+  text: Replace the analyst role with the data lake administrator role.
+- id: b
+  text: Add s3:PutObject permission to the analyst role.
+- id: c
+  text: Verify the analyst has SELECT permission on the table.
+- id: d
+  text: Disable encryption on the S3 bucket temporarily.
+answer:
+- c
+explanation:
+  correct: SELECT is the Lake Formation table permission required for reading governed table data. The administrator
+    should also trace other layers if that grant is present.
+  wrong:
+    a: An administrator role is excessive for an analyst and does not diagnose the missing grant.
+    b: PutObject is a write action and does not authorize reading the table.
+    d: Disabling encryption is not a suitable authorization fix and can create exposure.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html
+  title: Underlying data access control
+  checked: '2026-12-13'
+  expect:
+  - Lake Formation data access permissions on the Data Catalog tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

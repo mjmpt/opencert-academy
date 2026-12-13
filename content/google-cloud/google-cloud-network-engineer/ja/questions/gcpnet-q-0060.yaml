@@ -1,0 +1,20 @@
+id: gcpnet-q-0060
+exam: google-cloud-network-engineer
+lang: ja
+scenario: インシデント対応中、オペレーターは過去 1 時間にデータベースと通信した VM のアドレス範囲を特定する必要があります。VPC Flow Logs は有効で、オペレーターは SQL の作成を避けたいと考えています。
+question: このトラフィック分析タスクに最適なツールはどれですか？
+options:
+- id: a
+  text: Flow Analyzer
+- id: b
+  text: Connectivity Tests
+- id: c
+  text: Performance Dashboard
+- id: d
+  text: Network Topology
+explanation:
+  correct: Flow Analyzer は、ガイド付きインターフェースを通じて VPC Flow Logs から VPC のトラフィック フローを分析するために設計されています。
+  wrong:
+    b: Connectivity Tests は定義済みフローの想定される転送経路を評価するもので、一定期間にわたるトラフィック履歴を分析するものではありません。
+    c: Performance Dashboard はレイテンシやパケット損失などのネットワーク パフォーマンス指標を表示しますが、送信元と宛先のフローレコードは表示しません。
+    d: Network Topology はネットワークの関係と選択した指標を可視化しますが、観測されたフローレコードをクエリするものではありません。

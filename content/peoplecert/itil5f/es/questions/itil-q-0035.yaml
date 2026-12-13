@@ -1,0 +1,28 @@
+id: itil-q-0035
+exam: itil5f
+lang: es
+scenario: Durante la transición, las comprobaciones de preparación detectan que el
+  personal de soporte no está formado y que no se ha ensayado la reversión. El comité
+  de cambios debe decidir.
+question: ¿Qué decisión sigue la lógica del ciclo de vida?
+options:
+- id: a
+  text: Trasladar las carencias al soporte y esperar que los consumidores no las noten
+- id: b
+  text: Retrasar o limitar la transición hasta cerrar las carencias de preparación,
+    ya que su propósito es introducir el servicio de forma segura en producción
+- id: c
+  text: Cancelar las actividades de operación y entrega
+- id: d
+  text: Seguir adelante porque la transición es un mero trámite
+explanation:
+  correct: La transición existe para introducir las ofertas de forma segura. La falta
+    de formación del soporte y una reversión sin ensayar son precisamente los riesgos
+    que deben detectar las comprobaciones de transición.
+  wrong:
+    a: Si la transición deja pasar las carencias, el soporte las hereda. La transición
+      evita precisamente ese fallo.
+    c: La operación y la entrega son el propósito del servicio. La preparación las
+      protege.
+    d: Tratar la transición como un trámite la reduce a cambiar una fecha y traslada
+      el riesgo a los consumidores.

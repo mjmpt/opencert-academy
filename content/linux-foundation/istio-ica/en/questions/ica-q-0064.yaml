@@ -1,0 +1,46 @@
+id: ica-q-0064
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A VirtualService was accepted by Kubernetes, yet the new URI prefix is absent from the affected Envoy
+  route table.
+question: What is the best next step?
+options:
+- id: a
+  text: Edit Envoy’s generated route configuration directly to insert the missing prefix.
+- id: b
+  text: Rotate the service certificate because missing HTTP routes indicate invalid certificate delivery.
+- id: c
+  text: Inspect the VirtualService host and gateway references, then compare the affected proxy route configuration
+    with a healthy peer.
+- id: d
+  text: Delete all DestinationRules because accepted resources are never analyzed by Istio.
+answer:
+- c
+explanation:
+  correct: A missing route in Envoy calls for checking the source route’s scope and references, followed by runtime
+    comparison.
+  wrong:
+    a: Generated Envoy state should be corrected through source Istio resources, not hand-edited.
+    b: A route absence is not evidence that the TLS certificate is invalid.
+    d: DestinationRules affect destination policies and deleting all of them is unrelated and disruptive.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze
+  checked: '2026-12-13'
+  expect:
+  - istioctl analyze is a diagnostic tool that can detect potential issues
+  - The tool also supports performing analysis of a set of local Kubernetes yaml configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

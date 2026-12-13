@@ -1,0 +1,20 @@
+id: kcn-q-0032
+exam: kcna
+lang: ja
+scenario: 有効な ServiceAccount トークンを使って名前空間内の ConfigMap を一覧表示しようとすると、Forbidden が返されます。この応答は何を示していますか？
+question: この応答を説明するリクエスト処理の段階はどれですか？
+options:
+- id: a
+  text: Pod Security Admission が API の一覧表示リクエストを拒否した
+- id: b
+  text: API サーバーはトークンをまったく解析できなかった
+- id: c
+  text: その名前空間には ConfigMap オブジェクトが存在しない
+- id: d
+  text: ID は認証されたが、認可でリクエストが拒否された
+explanation:
+  correct: Forbidden 応答は、リクエストが認可処理に到達し、その ID に適用できる権限がないことを示します。
+  wrong:
+    a: Pod Security Admission は Pod の受付を評価するもので、通常の ConfigMap 一覧表示に対する認可は評価しません。
+    b: 認証情報が無効、または認識されない場合は、この認可結果ではなく認証に失敗します。
+    c: 呼び出し元に認可があり、一致するオブジェクトがなければ、通常は空のコレクションが返されます。

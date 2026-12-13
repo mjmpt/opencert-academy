@@ -1,0 +1,46 @@
+id: jsec-q-0007
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-idp-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A firewall permits HTTPS from an application zone to an external payment gateway. The change ticket requires
+  inspection, but review finds only a configured IDP policy and no IDP application service on the permitting security
+  policy.
+question: What change makes the permitted sessions enter the configured IDP policy?
+options:
+- id: a
+  text: Set an alert notification on the IDP rulebase without changing the security policy.
+- id: b
+  text: Add an exempt rule for the payment gateway destination address.
+- id: c
+  text: Add the IDP policy as an application service to the matching permitting security policy.
+- id: d
+  text: Move the IDP policy name into the source-zone definition.
+answer:
+- c
+explanation:
+  correct: Juniper documents enabling IDP application services on the permitting security policy so matching transit
+    traffic is inspected.
+  wrong:
+    a: Notifications control event recording. They do not direct sessions into the IDP engine.
+    b: An exempt rule excludes selected matching traffic from an IPS response. It does not enable traffic inspection.
+    d: Zones classify traffic boundaries. The policy reference belongs in the security policy treatment of the permitted
+      flow.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/idp-policy/topics/topic-map/security-idp-policies-overview.html
+  title: IDP Policies (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - For transit traffic to pass through IDP inspection, you configure a security policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

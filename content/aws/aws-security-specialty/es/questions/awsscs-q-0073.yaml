@@ -1,0 +1,26 @@
+id: awsscs-q-0073
+exam: aws-security-specialty
+lang: es
+scenario: Una solicitud de incorporación de cambios añade una plantilla de CloudFormation con un recurso de almacenamiento
+  que no incluye la propiedad de cifrado requerida por la organización. El equipo quiere que los autores vean el
+  error antes de la implementación, y su canalización de CI puede ejecutar comprobaciones de políticas.
+question: ¿Qué control debería añadir el equipo para ofrecer comentarios anticipados?
+options:
+- id: a
+  text: Una regla de AWS Config que evalúe el recurso después de crearlo
+- id: b
+  text: Un paso de validación de CloudFormation Guard en la compilación automatizada
+- id: c
+  text: Un Hook de CloudFormation configurado solo después de que se completen las operaciones de la pila
+- id: d
+  text: Una política de control de servicios que inserte el cifrado en la plantilla
+explanation:
+  correct: Guard evalúa configuraciones JSON o YAML según reglas de políticas y puede ejecutarse en una compilación
+    automatizada antes de la implementación.
+  wrong:
+    a: AWS Config evalúa la configuración registrada de los recursos después de la implementación, por lo que no
+      ofrece los comentarios previos a la implementación que se solicitan para los autores.
+    c: Los Hooks evalúan las operaciones de CloudFormation configuradas antes de permitirlas, pero la necesidad
+      indicada es comprobar una plantilla en la canalización de compilación del equipo.
+    d: Una SCP controla si los principales pueden invocar API. No edita ni inserta propiedades en una plantilla
+      enviada.

@@ -1,0 +1,20 @@
+id: ica-q-0011
+exam: istio-ica
+lang: zh-hans
+scenario: 医院平台团队必须启用网格访问日志，并在其生产环境安装变更中保留这一决策。团队使用 istioctl，并希望该设置能在代码审查中看到。
+question: 哪种自定义方式最适合记录所请求的全网格日志设置？
+options:
+- id: a
+  text: 将 `meshConfig.accessLogFile` 添加到 IstioOperator YAML 文件中，并使用 `istioctl install -f` 安装。
+- id: b
+  text: 编辑 `istio-base` Helm 发布名称，使 Kubernetes 自动启用访问日志。
+- id: c
+  text: 添加一个 `VirtualService` 路由，将每个请求发送到标准输出。
+- id: d
+  text: 仅在操作员的 shell 配置文件中设置访问日志路径，然后运行默认安装。
+explanation:
+  correct: '`meshConfig` 用于表达网格配置；将 IstioOperator 文件提交到代码库，并在传递给 `istioctl install -f` 时使用该文件，可使此设置便于审查。'
+  wrong:
+    b: Helm 发布名称用于标识图表发布。重命名它不会配置网格访问日志。
+    c: VirtualService 用于控制请求路由。它不会配置代理的访问日志目标位置。
+    d: shell 配置文件不会成为 Istio 安装设置，而且默认安装不会将任意 shell 变量作为此字段读取。

@@ -1,0 +1,44 @@
+id: awsscs-q-0078
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-governance-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An audit report shows a higher Config compliance percentage this month. Two accounts were closed, and
+  the encryption rule parameters were changed during the month.
+question: What should the analyst do before presenting the percentage as an improvement?
+options:
+- id: a
+  text: Compare the percentages directly because Config calculates both values.
+- id: b
+  text: Document the population and rule definitions for both periods, then compare like scope.
+- id: c
+  text: Exclude all noncompliant resources from both months to normalize the totals.
+- id: d
+  text: Replace the compliance data with a Security Hub finding count.
+answer:
+- b
+explanation:
+  correct: Account population and rule parameters affect what the percentage represents. The analyst must describe
+    these dimensions and compare equivalent scope before drawing a trend conclusion.
+  wrong:
+    a: A calculated percentage does not ensure that the denominator or control definition stayed constant.
+    c: Removing failing resources biases the measure and conceals the control outcome.
+    d: A different service's finding count measures a different dataset and cannot normalize Config results.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/aggregate-data.html
+  title: Viewing aggregated AWS Config data
+  checked: '2026-12-13'
+  expect:
+  - An aggregator is an AWS Config resource type
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,25 @@
+id: dbde-q-0024
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma equipe de governança precisa manter um snapshot Delta independente dos dados de uma fonte SaaS compatível, mas
+  quer minimizar o código personalizado de autenticação e leitura incremental.
+question: O que o engenheiro deve avaliar primeiro?
+options:
+- id: a
+  text: Lakehouse Federation, porque sempre cria uma cópia física retida.
+- id: b
+  text: Um conector gerenciado do Lakeflow Connect para a fonte SaaS, incluindo seus pré-requisitos e o comportamento do destino.
+- id: c
+  text: Um trabalho contínuo do Spark com uma fonte vazia e um CSV carregado manualmente.
+- id: d
+  text: Um cliente ODBC instalado no servidor do aplicativo SaaS.
+explanation:
+  correct: Um conector gerenciado do Lakeflow Connect foi projetado para reduzir operações de ingestão personalizadas, como
+    autenticação e leituras incrementais. A equipe precisa confirmar se o conector oferece suporte à fonte e aos requisitos
+    necessários.
+  wrong:
+    a: A Federation serve para consultar dados externos compatíveis no local e, por si só, não atende ao requisito de manter
+      um snapshot independente carregado.
+    c: O projeto não tem conexão com a fonte e não implementaria o fluxo de dados.
+    d: Um driver ODBC serve para conectividade de clientes com bancos de dados e não fornece o projeto gerenciado de ingestão
+      SaaS solicitado.

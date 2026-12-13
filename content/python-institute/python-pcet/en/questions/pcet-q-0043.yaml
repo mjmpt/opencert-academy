@@ -1,0 +1,43 @@
+id: pcet-q-0043
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-3.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A billing team runs its Python unit tests and wants to find statements that were never reached during
+  the run. The team has only Python's standard library available.
+question: Which tool feature should the maintainer use to identify unexecuted statements?
+options:
+- id: a
+  text: Add logging calls to every function and compare log file sizes.
+- id: b
+  text: Use unittest discovery to list test methods without executing them.
+- id: c
+  text: Run the trace module with counting and missing-line reporting enabled.
+- id: d
+  text: Measure how many assertions appear in the test source files.
+answer:
+- c
+explanation:
+  correct: The trace module can generate annotated statement coverage listings and mark missing lines when requested.
+  wrong:
+    a: Logs can help diagnose runtime behavior, but file size does not define statement coverage.
+    b: Discovery finds test cases and runs them. It does not report which application statements were missed.
+    d: Counting assertions does not show which production statements the tests execute.
+sources:
+- url: https://docs.python.org/3/library/trace.html
+  title: trace module documentation
+  checked: '2026-12-13'
+  expect:
+  - generate annotated statement coverage listings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

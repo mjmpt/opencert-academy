@@ -1,0 +1,20 @@
+id: awsdeng-q-0081
+exam: aws-data-engineer
+lang: ko
+scenario: 쿼리의 원본 테이블이 올바른 버킷을 가리키는데도 예상하지 못한 S3 접두사에 출력이 기록됩니다.
+question: 분석가는 어떤 구성 영역을 확인해야 합니까?
+options:
+- id: a
+  text: 테이블 열 정렬 순서만
+- id: b
+  text: 원본의 Glue 작업 북마크
+- id: c
+  text: 선택한 워크그룹과 해당 쿼리 결과 설정
+- id: d
+  text: Redshift 쿼리 편집기 연결
+explanation:
+  correct: 워크그룹은 쿼리 결과 위치 설정을 적용할 수 있으며, 선택한 워크그룹은 쿼리 실행 구성에 영향을 줍니다.
+  wrong:
+    a: 열 순서 지정은 결과 접두사를 선택하지 않습니다.
+    b: 작업 북마크는 Glue 작업에 적용되며 Athena 결과에는 적용되지 않습니다.
+    d: Redshift 연결은 Athena 결과 출력과 관련이 없습니다.

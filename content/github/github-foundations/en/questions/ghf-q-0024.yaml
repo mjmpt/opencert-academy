@@ -1,0 +1,46 @@
+id: ghf-q-0024
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A researcher finds a vulnerability that is not fixed. The maintainers want reports sent privately rather
+  than posted with exploit details in a public issue.
+question: Which file should explain the reporting route?
+options:
+- id: a
+  text: SECURITY.md
+- id: b
+  text: README.md only
+- id: c
+  text: CODEOWNERS
+- id: d
+  text: A license notice
+answer:
+- a
+explanation:
+  correct: A security policy gives people the route for reporting project vulnerabilities and can direct them to
+    a private channel. README may link to it but does not replace a clear policy. CODEOWNERS routes code review,
+    and a license sets reuse terms.
+  wrong:
+    b: A README can link to reporting guidance, but relying on it alone does not establish a clear vulnerability
+      reporting policy.
+    c: CODEOWNERS routes code review requests and does not explain confidential vulnerability reporting.
+    d: A license defines reuse terms, not a way to disclose vulnerabilities.
+sources:
+- url: https://docs.github.com/en/code-security/getting-started/adding-a-security-policy-to-your-repository
+  title: Adding A Security Policy To Your Repository
+  checked: '2026-12-13'
+  expect:
+  - You can give instructions for how to report a security vulnerability in your project
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghf-q-0035
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe central publica um repositório inicial para novos serviços internos. As equipes que criaram
+  cópias no trimestre passado precisam receber futuras melhorias do template.
+question: O que o mantenedor deve planejar?
+options:
+- id: a
+  text: Converter todas as cópias em forks do template sem revisar suas alterações.
+- id: b
+  text: Arquivar o template para que o GitHub propague atualizações a todas as cópias.
+- id: c
+  text: Comunicar e distribuir as atualizações separadamente, pois as cópias existentes não são sincronizadas automaticamente
+    com o template.
+- id: d
+  text: Renomear o template, pois isso envia alterações para os repositórios criados.
+explanation:
+  correct: Um template fornece um ponto de partida. Os repositórios existentes criados a partir dele são separados
+    e não recebem automaticamente alterações posteriores.
+  wrong:
+    a: Alterar relacionamentos sem revisar o trabalho independente traz o risco de sobrescrever alterações ou gerar
+      confusão sobre a propriedade.
+    b: O arquivamento não propaga atualizações.
+    d: Renomear um template não atualiza as cópias.

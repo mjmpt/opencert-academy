@@ -1,0 +1,45 @@
+id: cca-q-0033
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-observability-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer sees a request failing and wants Hubble evidence for whether the datapath forwarded
+  or dropped HTTP traffic to one backend pod.
+question: Which query best narrows the observation to HTTP flows for that pod?
+options:
+- id: a
+  text: cilium status --pod billing-api --protocol http
+- id: b
+  text: kubectl get networkpolicy --watch --protocol http
+- id: c
+  text: hubble status --verdict DROPPED --protocol http
+- id: d
+  text: hubble observe --pod billing-api --protocol http
+answer:
+- d
+explanation:
+  correct: The Hubble observe command supports filtering observed flows by pod and protocol, which targets the backend
+    HTTP traffic described.
+  wrong:
+    a: cilium status reports Cilium status and does not provide the Hubble flow query requested.
+    b: kubectl get networkpolicy lists Kubernetes policy objects and has no HTTP flow protocol filter.
+    c: hubble status checks API access and status. Verdict filtering belongs to an observe query, and this command
+      does not select the pod.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+  title: Inspecting Network Flows with the CLI (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - hubble observe --pod deathstar --protocol http
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

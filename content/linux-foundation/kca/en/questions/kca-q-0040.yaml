@@ -1,0 +1,46 @@
+id: kca-q-0040
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer has reviewed a Kyverno policy manifest and wants the Kubernetes API server to store
+  that policy object. The team will test its effect after installation.
+question: Which action applies the policy resource to the current cluster?
+options:
+- id: a
+  text: Run `kubectl describe policy.yaml` to create the policy object.
+- id: b
+  text: Run `kyverno apply policy.yaml` to install the policy custom resource.
+- id: c
+  text: Run `kubectl apply -f policy.yaml` with the intended cluster context.
+- id: d
+  text: Run `kubectl apply -f workload.yaml` to register the policy rules.
+answer:
+- c
+explanation:
+  correct: '`kubectl apply -f` submits the manifest as a Kubernetes API resource, assuming the context, permissions,
+    and schema are correct.'
+  wrong:
+    a: '`kubectl describe` reads an existing object and does not create one.'
+    b: The Kyverno CLI evaluates policies against resource manifests; this does not install the policy custom resource
+      in a cluster.
+    d: Applying a workload manifest creates or updates that workload, not the policy definition.
+sources:
+- url: https://kyverno.io/docs/guides/applying-policies/
+  title: Applying Policies in Clusters
+  checked: '2026-12-13'
+  expect:
+  - Kyverno receives validating and mutating admission webhook HTTP callbacks from the Kubernetes API server and
+    applies matching policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

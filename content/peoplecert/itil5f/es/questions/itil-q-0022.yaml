@@ -1,0 +1,28 @@
+id: itil-q-0022
+exam: itil5f
+lang: es
+scenario: Una nueva ley de protección de datos eleva el coste de almacenar registros
+  de clientes en el extranjero. En una revisión del servicio, se debe clasificar esta
+  influencia sobre las cuatro dimensiones.
+question: ¿Cómo se clasifica esta influencia?
+options:
+- id: a
+  text: Como un factor irrelevante, porque los proveedores se encargan de la ley
+- id: b
+  text: Como una preferencia personal del equipo de cumplimiento
+- id: c
+  text: Como un factor interno que afecta únicamente a información y tecnología
+- id: d
+  text: Como un factor político y legal externo que puede influir en varias dimensiones,
+    incluidos los socios, la tecnología y los procesos
+explanation:
+  correct: 'Los factores PESTLE son influencias externas: políticas, económicas, sociales,
+    tecnológicas, legales y medioambientales. Una ley de protección de datos es un
+    factor legal y repercute en varias dimensiones.'
+  wrong:
+    a: Que el proveedor se ocupe de algo no elimina la responsabilidad de la organización
+      de cumplir la ley.
+    b: Las leyes obligan a la organización y limitan tanto a los proveedores como
+      las decisiones de diseño.
+    c: Los factores externos se originan fuera de la organización. No pertenecen a
+      una sola dimensión.

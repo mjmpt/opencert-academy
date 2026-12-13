@@ -1,0 +1,46 @@
+id: pcpp1-q-0055
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reporting job must retrieve JSON from a partner's HTTPS endpoint. The team wants Python to handle HTTP
+  request and response behavior without implementing framing itself.
+question: Which standard-library interface best matches this requirement?
+options:
+- id: a
+  text: '`socket.gethostbyname` and a UDP datagram'
+- id: b
+  text: '`socket.socket` followed by an unframed `recv` call'
+- id: c
+  text: '`urllib.request.urlopen` with an explicit timeout'
+- id: d
+  text: '`socket.socket` bound to the partner''s listening port'
+answer:
+- c
+explanation:
+  correct: '`urllib.request` opens URLs and handles HTTP-level request behavior. An explicit timeout bounds blocking
+    operations.'
+  wrong:
+    a: Name resolution returns addressing information and UDP does not implement the partner's HTTPS exchange.
+    b: A raw TCP socket does not implement HTTPS or HTTP framing, and one receive call does not define a complete
+      response.
+    d: A client connects to a server endpoint. Binding locally to the partner's port is not how an HTTP client retrieves
+      a URL.
+sources:
+- url: https://docs.python.org/3/library/urllib.request.html
+  title: urllib.request documentation
+  checked: '2026-12-13'
+  expect:
+  - module defines functions and classes which help in opening URLs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

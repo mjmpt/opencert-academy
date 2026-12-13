@@ -1,0 +1,24 @@
+id: az700-q-0007
+exam: az-700
+lang: it
+scenario: Le VM Azure devono risolvere record in uno spazio dei nomi aziendale ospitato in locale. La VNet è configurata
+  per usare i server DNS personalizzati dell’organizzazione, raggiungibili tramite ExpressRoute.
+question: Che cosa deve garantire il team DNS affinché questi client possano risolvere i nomi aziendali?
+options:
+- id: a
+  text: Creare una zona DNS pubblica di Azure con il suffisso aziendale
+- id: b
+  text: Configurare i server DNS personalizzati affinché ospitino o inoltrino lo spazio dei nomi aziendale
+- id: c
+  text: Collegare una zona DNS privata a una VNet e fare affidamento sul collegamento perché prevalga sul DNS personalizzato
+- id: d
+  text: Aggiungere una voce alla tabella di routing per ogni singolo record DNS
+explanation:
+  correct: Le VM che usano DNS personalizzato inviano le query ai server configurati. Tali server devono disporre
+    di un percorso autorevole o di inoltro verso lo spazio dei nomi aziendale.
+  wrong:
+    a: Una zona pubblica è visibile nel DNS pubblico e non fornisce automaticamente i record interni dell’organizzazione
+      ai client che usano DNS personalizzato.
+    c: Il collegamento di una zona privata a una VNet non reindirizza automaticamente i client che usano server
+      DNS personalizzati arbitrari.
+    d: Le route forniscono raggiungibilità IP e non implementano la risoluzione dei nomi DNS.

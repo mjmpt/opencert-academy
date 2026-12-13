@@ -1,0 +1,25 @@
+id: awsscs-q-0017
+exam: aws-security-specialty
+lang: es
+scenario: Una alarma de CloudWatch informa de actividad inusual de la API y crea un elemento de trabajo de OpsCenter.
+  Un analista aún no ha evaluado el evento.
+question: ¿Qué paso siguiente preserva mejor un proceso sólido para tomar decisiones sobre el incidente?
+options:
+- id: a
+  text: Ejecutar de inmediato la automatización para terminar instancias porque se creó un OpsItem.
+- id: b
+  text: Tratar el OpsItem como prueba confirmada de una vulneración y notificar a los clientes.
+- id: c
+  text: Deshabilitar EventBridge para evitar que se creen OpsItems duplicados.
+- id: d
+  text: Clasificar el origen del OpsItem y las pruebas relacionadas, y luego decidir si el evento cumple los criterios
+    de incidente antes de aplicar medidas correctivas.
+explanation:
+  correct: OpsCenter puede recibir OpsItems creados por alarmas y proporcionar contexto para la investigación. La
+    clasificación inicial distingue el enrutamiento operativo de la confirmación de un incidente de seguridad.
+  wrong:
+    a: Un elemento de trabajo no demuestra que la terminación esté justificada o sea segura.
+    b: Un OpsItem es un elemento de trabajo operativo, no un hallazgo de seguridad validado por sí mismo ni una
+      base para notificar a los clientes.
+    c: Deshabilitar la entrega de eventos elimina un enrutamiento útil y no resuelve la deduplicación ni la calidad
+      de las señales.

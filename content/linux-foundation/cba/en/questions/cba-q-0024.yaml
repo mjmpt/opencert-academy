@@ -1,0 +1,48 @@
+id: cba-q-0024
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two backend plugins need to exchange information in a Backstage deployment. A proposal has one plugin
+  import the other plugin's private implementation package.
+question: Which design follows the documented backend plugin boundary?
+options:
+- id: a
+  text: Share a private source import because plugins in one repository always run in one process.
+- id: b
+  text: Copy both plugin database schemas into the frontend app and let the browser join them.
+- id: c
+  text: Replace both plugins with core services, since services are required to implement every feature.
+- id: d
+  text: Use a supported API and communicate over the wire between the backend plugins.
+answer:
+- d
+explanation:
+  correct: Backend plugins operate independently and communicate over the wire when they interact. Supported interfaces
+    preserve the boundary.
+  wrong:
+    a: Plugins are not guaranteed to run in one process, and direct implementation sharing violates their documented
+      separation.
+    b: The frontend app does not own backend plugin schemas, and browser-side database joins are not the described
+      model.
+    c: Core services provide shared utilities; they do not replace every plugin feature.
+sources:
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Backend plugins
+  - If plugins want to communicate with each other, they must do so over the wire
+  - core services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

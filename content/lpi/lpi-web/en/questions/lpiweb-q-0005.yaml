@@ -1,0 +1,43 @@
+id: lpiweb-q-0005
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-031.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A parts catalogue page loads its HTML and stylesheet. When staff search for an item, the browser sends
+  a request and receives an empty JSON array, although the item is visible in the database.
+question: Which component should the team inspect first to understand why the matching database record was excluded?
+options:
+- id: a
+  text: The stylesheet rules that control the page layout.
+- id: b
+  text: The HTML template that defines the page heading.
+- id: c
+  text: The browser cache that stores downloaded images.
+- id: d
+  text: The application logic that builds and filters the database query.
+answer:
+- d
+explanation:
+  correct: The application processes the request and applies query or business filters before returning data.
+  wrong:
+    a: Stylesheets affect presentation and do not determine which database rows the application returns.
+    b: A page heading template does not usually control the application query that returns search results.
+    c: An image cache does not explain an empty response from the catalogue data request.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction
+  title: Introduction to the server side (MDN)
+  checked: '2026-12-13'
+  expect:
+  - server-side code handles tasks like validating submitted data and requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

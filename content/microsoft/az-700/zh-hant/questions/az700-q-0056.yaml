@@ -1,0 +1,43 @@
+id: az700-q-0056
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hant
+scenario: 團隊將 Azure Firewall policy 與受保護的 Virtual WAN hub 建立關聯，但分支的網際網路流量仍從本機輸出。
+question: 工程師應先確認什麼？
+options:
+- id: a
+  text: The firewall policy has a network rule for every public destination
+- id: b
+  text: The hub security and routing configuration sends internet traffic through Azure Firewall
+- id: c
+  text: The workload subnet is renamed AzureFirewallSubnet
+- id: d
+  text: The WAF policy is set to prevention
+answer:
+- b
+explanation:
+  correct: Policy 建立關聯本身無法證明預期流量已經透過防火牆路由。請確認受保護 hub 的路由設定。
+  wrong:
+    a: 題目描述的缺失行為是流量導向，而不是針對所有公用目的地設定一條通用規則。
+    c: AzureFirewallSubnet 是在 VNet 中部署防火牆時使用的子網路，無法修正 Virtual WAN 分支路由。
+    d: WAF 控制 HTTP 應用程式流量，不會導向 Virtual WAN 分支的網際網路流量。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/firewall-manager/secure-cloud-network
+  title: 'Tutorial: Secure your virtual hub using Azure Firewall Manager (Microsoft Learn)'
+  checked: '2026-12-13'
+  expect:
+  - Using Azure Firewall Manager, you can create secured virtual hubs
+  - Traffic routing to the firewall is automated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

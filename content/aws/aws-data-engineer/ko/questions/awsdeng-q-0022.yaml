@@ -1,0 +1,20 @@
+id: awsdeng-q-0022
+exam: aws-data-engineer
+lang: ko
+scenario: 애플리케이션 팀은 소형 계정 레코드에 대한 예측할 수 없는 읽기 요청을 받습니다. 요청 경로는 키로 계정 하나를 가져오며, 데이터베이스 서버를 관리하지 않고도 확장되어야 합니다.
+question: 처음 검토할 저장소로 가장 적합한 것은 무엇입니까?
+options:
+- id: a
+  text: Amazon Redshift. 웨어하우스는 키 기반 애플리케이션 트랜잭션용으로 설계되었기 때문입니다.
+- id: b
+  text: Amazon S3. 객체 키를 사용하면 계정 레코드 간 관계형 조인을 수행할 수 있기 때문입니다.
+- id: c
+  text: Amazon DynamoDB. 계정 액세스 패턴을 고려해 테이블과 인덱스를 설계합니다.
+- id: d
+  text: AWS Glue Data Catalog. 카탈로그 테이블에 애플리케이션 레코드가 들어 있기 때문입니다.
+explanation:
+  correct: DynamoDB는 일관된 성능으로 운영 액세스에 적합한 관리형 NoSQL 데이터베이스입니다. 키와 인덱스는 애플리케이션 쿼리를 따르도록 설계해야 합니다.
+  wrong:
+    a: Redshift는 분석용 웨어하우스이며 키 기반 애플리케이션 트랜잭션 경로의 첫 번째 선택이 아닙니다.
+    b: S3 객체 키는 관계형 조인이나 데이터베이스 레코드 의미 체계를 제공하지 않습니다.
+    d: Data Catalog에는 메타데이터 정의가 저장되며, 실제 계정 레코드는 저장되지 않습니다.

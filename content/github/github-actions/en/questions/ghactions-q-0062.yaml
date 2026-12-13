@@ -1,0 +1,47 @@
+id: ghactions-q-0062
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A failed Actions run has ordinary logs, but they do not show whether the runner worker failed while preparing
+  the job. A maintainer can rerun the workflow and has permission to set repository variables.
+question: Which diagnostic setting adds runner process and worker process logs to the downloaded archive?
+options:
+- id: a
+  text: Set ACTIONS_STEP_DEBUG to true, which adds runner process and worker process logs.
+- id: b
+  text: Set GITHUB_ACTION_PATH to true, which records job coordination details.
+- id: c
+  text: Set ACTIONS_RUNNER_DEBUG to true, which adds runner process and worker process logs.
+- id: d
+  text: Set RUNNER_TEMP to true, which expands the workflow event payload.
+answer:
+- c
+explanation:
+  correct: ACTIONS_RUNNER_DEBUG enables runner diagnostic logging. GitHub documents that the archive then includes
+    runner process and worker process logs.
+  wrong:
+    a: ACTIONS_STEP_DEBUG increases verbosity in step logs. It is not the setting documented for the two runner
+      diagnostic log files.
+    b: GITHUB_ACTION_PATH identifies the action directory for action code. It does not enable diagnostic logging.
+    d: RUNNER_TEMP is a runner environment path, not a documented switch for runner diagnostic logs or event payload
+      output.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/monitor-workflows/enable-debug-logging
+  title: Enabling debug logging (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The runner process log
+  - The worker process log
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

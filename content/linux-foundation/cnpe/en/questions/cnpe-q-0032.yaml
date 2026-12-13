@@ -1,0 +1,47 @@
+id: cnpe-q-0032
+exam: cnpe
+objective_ids:
+- cnpe-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team sees an increasing number of application errors and needs a signal that can be compared
+  over time and filtered by service.
+question: Which data model is designed to store timestamped measurements with optional key-value labels?
+options:
+- id: a
+  text: A Kubernetes event stream attached to API objects.
+- id: b
+  text: A structured log file containing one record per event.
+- id: c
+  text: A trace tree containing parent and child spans.
+- id: d
+  text: A Prometheus time series containing samples and labels.
+answer:
+- d
+explanation:
+  correct: Prometheus stores metric samples as time series with timestamps and optional labels, which supports filtering
+    and trend queries.
+  wrong:
+    a: Kubernetes events describe object-related occurrences and are not the general time-series model for application
+      measurements.
+    b: Structured logs are discrete event records; they can be queried by fields but are not the Prometheus metric
+      data model.
+    c: A trace and its spans describe operation relationships and timing for request flows rather than a stream
+      of metric samples.
+sources:
+- url: https://prometheus.io/docs/introduction/overview/
+  title: Overview (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - time series data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

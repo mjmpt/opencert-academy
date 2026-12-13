@@ -1,0 +1,22 @@
+id: lfcs-q-0047
+exam: lfcs
+lang: de
+scenario: Zwei Anwendungsserver haben eine ähnliche Kapazität, und die Dauer von Anfragen variiert. Die Betreiber möchten,
+  dass neue Anfragen bevorzugt an den Server mit weniger aktiven Verbindungen gehen.
+question: Welche nginx-HTTP-Load-Balancing-Methode erfüllt diese Anforderung am direktesten?
+options:
+- id: a
+  text: IP-Hash, der eine Client-Adresse einem ausgewählten Server zuordnet.
+- id: b
+  text: Least-Connected, das einen Server mit weniger aktiven Verbindungen bevorzugt.
+- id: c
+  text: Round-Robin, das Anfragen der Reihe nach verteilt, ohne die Anzahl der Verbindungen zu berücksichtigen.
+- id: d
+  text: Statisches Routing, das anhand des Zielpräfixes den IP-Netzwerkknoten auswählt.
+explanation:
+  correct: Die Least-Connected-Auswahl von nginx berücksichtigt die Anzahl aktiver Verbindungen und eignet sich, wenn Anfragen
+    unterschiedlich lange dauern.
+  wrong:
+    a: IP-Hash zielt auf eine adressbasierte Affinität ab. Die Auswahl erfolgt nicht anhand der Anzahl aktiver Verbindungen.
+    c: Round-Robin verteilt Anfragen der Reihe nach und berücksichtigt nicht die aktuelle Verbindungsauslastung eines Backends.
+    d: Statisches Routing steuert Paketpfade auf Layer 3 und ist keine HTTP-Methode zur Upstream-Lastverteilung.

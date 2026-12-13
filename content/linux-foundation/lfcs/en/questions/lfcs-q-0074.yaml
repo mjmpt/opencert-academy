@@ -1,0 +1,47 @@
+id: lfcs-q-0074
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-essential-commands-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A foreground worker exits with a nonzero status after losing access to its upstream queue. The administrator
+  wants systemd to attempt recovery after that failure while preserving a deliberate manual stop.
+question: Which service setting best matches this recovery policy?
+options:
+- id: a
+  text: Restart=always
+- id: b
+  text: Type=oneshot
+- id: c
+  text: RemainAfterExit=yes
+- id: d
+  text: Restart=on-failure
+answer:
+- d
+explanation:
+  correct: '`on-failure` restarts a long-running service after an unclean exit or timeout, while a stop requested
+    through systemctl does not trigger a restart.'
+  wrong:
+    a: '`always` also restarts after clean exits, which is not the stated policy and can defeat an application''s
+      intentional exit.'
+    b: '`oneshot` describes a short task that exits after its command. It does not express recovery behavior for
+      a persistent worker.'
+    c: '`RemainAfterExit` changes whether a completed service is considered active. It does not restart a failed
+      worker.'
+sources:
+- url: https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+  title: systemd.service
+  checked: '2026-12-13'
+  expect:
+  - recommended choice for long-running services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: vault-q-0028
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workload reads known report values. It does not enumerate keys, write values, or delete records.
+question: Which policy capability and scope best fit the workload?
+options:
+- id: a
+  text: All capabilities on every path under the KV mount.
+- id: b
+  text: Create, update, and delete on the report path.
+- id: c
+  text: Read on the narrow report data path.
+- id: d
+  text: List on all metadata and data paths.
+answer:
+- c
+explanation:
+  correct: The narrow read grant directly matches the stated need. Mount-wide wildcard access and write or delete
+    exceed it. Listing is not needed for known paths.
+  wrong:
+    a: This grants unrelated read, write, and destructive operations outside the report requirement.
+    b: The workload only reads known values, so write and delete are unnecessary.
+    d: The client does not enumerate, and this exposes paths across the mount.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Policies are deny by default
+  - Policies are written in HCL or JSON
+  - describe which paths in Vault a user or machine is allowed to access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.1
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0073
+difficulty_target: hard
+scenario: A Python service uses WATCH and retries conflicts without a maximum. During a traffic spike, one inventory
+  key is modified continuously.
+question: Which change best limits the operational impact?
+options:
+- id: a
+  text: Increase the retry loop to continue until the write succeeds.
+- id: b
+  text: Add a bounded retry count, surface contention, and return a retryable outcome when exhausted.
+- id: c
+  text: Disable WATCH and write the cached value.
+- id: d
+  text: Run every request through one shared pipeline object.
+answer:
+- b
+explanation:
+  correct: A hot key can keep invalidating optimistic transactions. Bounded retries prevent unbounded work and let
+    the service expose contention for handling.
+  wrong:
+    a: Unbounded retries can worsen load and latency during contention.
+    c: A stale cached value reintroduces the lost-update race.
+    d: Sharing mutable pipeline state across requests risks cross-operation interference and does not resolve contention.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Redis supports optimistic locking

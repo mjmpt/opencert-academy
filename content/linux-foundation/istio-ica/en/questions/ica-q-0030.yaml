@@ -1,0 +1,44 @@
+id: ica-q-0030
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team stores a DestinationRule in namespace storefront with host catalog. The intended Kubernetes service
+  is catalog in namespace inventory, but the rule has no traffic effect.
+question: Which correction best addresses the host resolution issue?
+options:
+- id: a
+  text: Use catalog.storefront.svc.cluster.local because the rule is stored in storefront
+- id: b
+  text: Replace the host with the name of the DestinationRule object
+- id: c
+  text: Use catalog.inventory.svc.cluster.local to identify the intended service
+- id: d
+  text: Set the host to the namespace name inventory only
+answer:
+- c
+explanation:
+  correct: Kubernetes short names in a DestinationRule are interpreted relative to the rule namespace. The fully
+    qualified name identifies the service in inventory explicitly.
+  wrong:
+    a: This expands the short name using storefront, which is not the namespace containing the intended service.
+    b: The metadata name labels the configuration object. It does not identify a service registry host.
+    d: A namespace alone is not a service hostname and cannot identify the catalog service.
+sources:
+- url: https://istio.io/latest/docs/reference/config/networking/destination-rule/
+  title: DestinationRule reference (Istio)
+  checked: '2026-12-13'
+  expect:
+  - short name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

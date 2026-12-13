@@ -1,0 +1,45 @@
+id: gcpnet-q-0056
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A managed instance group rollout stops an old backend before its replacement passes the configured probe.
+  The load balancer begins returning errors during the transition.
+question: Which change best reduces the risk of sending production traffic to an unready replacement?
+options:
+- id: a
+  text: Remove the health check and rely on the deployment job exit code.
+- id: b
+  text: Set connection draining to zero on every backend.
+- id: c
+  text: Add replacement capacity and confirm it is healthy before removing the old backend.
+- id: d
+  text: Route all clients directly to the instance group VM addresses.
+answer:
+- c
+explanation:
+  correct: Replacement capacity should pass health checks before old capacity is removed, preserving readiness evidence
+    and service capacity.
+  wrong:
+    a: The deployment job does not establish that the backend can serve requests, and removing probes loses readiness
+      information.
+    b: A zero drain interval provides no wait for existing connections and does not make the replacement ready.
+    d: Direct client routing bypasses the load balancer's backend management and health-based selection.
+sources:
+- url: https://cloud.google.com/load-balancing/docs/health-check-concepts
+  title: Health checks overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - The overall health state of each backend determines eligibility to receive new requests or connections
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

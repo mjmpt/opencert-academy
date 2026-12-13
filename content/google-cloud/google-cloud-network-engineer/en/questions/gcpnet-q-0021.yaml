@@ -1,0 +1,44 @@
+id: gcpnet-q-0021
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A VM must send traffic to a fixed partner CIDR through a known next hop. The destination does not change
+  dynamically, and packet source does not affect the choice.
+question: Which route type should the engineer configure?
+options:
+- id: a
+  text: A Cloud Router dynamic route learned through BGP.
+- id: b
+  text: A policy-based route matching a protocol and source range.
+- id: c
+  text: A custom static route for the partner destination prefix.
+- id: d
+  text: A subnet route created automatically by the partner network.
+answer:
+- c
+explanation:
+  correct: A custom static route expresses an administrator-selected destination prefix and next hop.
+  wrong:
+    a: BGP is useful for exchanged and changing reachability, which is not the stated need.
+    b: Policy-based routing adds selectors that are not needed for destination-only routing.
+    d: The remote partner subnet does not automatically create a local subnet route.
+sources:
+- url: https://cloud.google.com/vpc/docs/routes
+  title: Routes
+  checked: '2026-12-13'
+  expect:
+  - single destination prefix in CIDR format and a single next hop
+  - destination prefix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

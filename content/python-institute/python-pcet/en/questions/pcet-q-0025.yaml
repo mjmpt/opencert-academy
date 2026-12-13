@@ -1,0 +1,43 @@
+id: pcet-q-0025
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A utility tester is preparing evidence for a new meter date parser. The requirement states that impossible
+  calendar dates must be rejected, and the tester needs a repeatable check before the release review.
+question: Which test case record gives the clearest basis for reproducing the check?
+options:
+- id: a
+  text: A note that the parser was reviewed by two developers last month.
+- id: b
+  text: A screenshot of the team's release dashboard with its overall pass count.
+- id: c
+  text: A case identifier, the input date, the action, and the expected exception.
+- id: d
+  text: A defect priority copied from a similar issue without reproduction details.
+answer:
+- c
+explanation:
+  correct: A concrete input, action, and observable expected result let another tester repeat the condition.
+  wrong:
+    a: Review history may be useful context, but it does not define an executable test case.
+    b: A summary count does not explain the tested input or expected behavior.
+    d: A priority does not describe the steps or result needed to reproduce the behavior.
+sources:
+- url: https://docs.python.org/3/library/unittest.html
+  title: unittest, Unit testing framework (Python)
+  checked: '2026-12-13'
+  expect:
+  - A test case is the individual unit of testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

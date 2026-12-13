@@ -1,0 +1,43 @@
+id: ghf-q-0033
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization wants to find pull request review coverage gaps and inspect Copilot code review outcomes.
+question: Which source best matches that need?
+options:
+- id: a
+  text: The star count, because interest measures pull request quality.
+- id: b
+  text: The Traffic graph, because clone counts indicate review coverage.
+- id: c
+  text: The network graph, because forks show Copilot review outcomes.
+- id: d
+  text: The organization Repository Insights experience, after checking its separate access requirements.
+answer:
+- d
+explanation:
+  correct: Repository Insights for organization-owned repositories presents pull request activity and Copilot code
+    review outcomes, with separate access requirements.
+  wrong:
+    a: Stars express interest and do not measure pull request quality.
+    b: Traffic and clone activity do not report review coverage.
+    c: Fork networks do not show Copilot review outcomes.
+sources:
+- url: https://docs.github.com/en/repositories/viewing-activity-and-data-for-your-repository/about-repository-graphs
+  title: About repository graphs (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - It shows pull request activity and Copilot code review outcomes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: prom-q-0037
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-rates-derivatives
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API team needs a stable per-second error signal for an alert. Its http_errors_total metric is a cumulative
+  counter scraped every 30 seconds.
+question: Which PromQL expression best estimates the average error rate over five minutes?
+options:
+- id: a
+  text: deriv(http_errors_total[5m])
+- id: b
+  text: rate(http_errors_total[5m])
+- id: c
+  text: max_over_time(http_errors_total[5m])
+- id: d
+  text: count_over_time(http_errors_total[5m])
+answer:
+- b
+explanation:
+  correct: rate over a range vector estimates a counter's average per-second increase and adjusts for resets.
+  wrong:
+    a: deriv fits a slope to gauge samples and is not the counter rate function.
+    c: max_over_time returns the highest sampled counter value, which is not a per-second increase.
+    d: count_over_time counts samples and does not measure counter growth.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/functions/
+  title: PromQL query functions
+  checked: '2026-12-13'
+  expect:
+  - rate(v range-vector)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

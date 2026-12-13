@@ -1,0 +1,44 @@
+id: gdp-q-0001
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer receives a supported SaaS export each morning. The requirement is a scheduled load into BigQuery
+  with minimal custom transformation.
+question: Which approach should the team choose?
+options:
+- id: a
+  text: BigQuery Data Transfer Service configured for the supported source
+- id: b
+  text: A custom Dataflow streaming job that parses records continuously
+- id: c
+  text: An external table that leaves the SaaS data at its current source
+- id: d
+  text: A scheduled query that runs before the source data has been loaded
+answer:
+- a
+explanation:
+  correct: The managed transfer service supports scheduled inbound transfers for supported sources.
+  wrong:
+    b: A Dataflow pipeline adds processing machinery when a supported scheduled connector meets the need.
+    c: The external table option does not perform the requested scheduled load into BigQuery storage.
+    d: A scheduled query operates on data available to BigQuery and does not fetch this SaaS source.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/dts-introduction
+  title: BigQuery Data Transfer Service overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - automate scheduled, managed data transfers into BigQuery
+  - You can also initiate data backfills
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

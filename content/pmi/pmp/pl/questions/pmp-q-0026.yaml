@@ -1,0 +1,16 @@
+id: pmp-q-0026
+exam: pmp
+lang: pl
+scenario: "Członek zespołu mówi: Nie będę już zgłaszać przeszkód, bo ostatnim razem nic się nie wydarzyło i wyszedłem na osobę sprawiającą problemy."
+question: "Jakie zachowanie przywódcze pomoże odbudować zaufanie?"
+options:
+  - { id: a, text: "Poprosić tę osobę, by zgłaszała przeszkody na piśmie sponsorowi" }
+  - { id: b, text: "Rotacyjnie przydzielać zgłaszanie przeszkód, aby nikt nie był narażony" }
+  - { id: c, text: "Podziękować tej osobie, widocznie zająć się przeszkodą i poinformować zespół o wyniku" }
+  - { id: d, text: "Wyjaśnić, że zgłaszanie przeszkód należy do obowiązków pracownika" }
+explanation:
+  correct: "Przyznanie zespołowi uprawnień oznacza reagowanie w sposób, który sprawia, że zabieranie głosu jest bezpieczne i ma sens. Widoczne działanie zamyka pętlę informacji zwrotnej."
+  wrong:
+    a: "Kierowanie sprawy do sponsora zwiększa narażenie tej osoby zamiast zapewnić jej bezpieczeństwo."
+    b: "Rotacja omija naprawę zaufania, którą zapewnia bezpośrednia reakcja."
+    d: "Przypominanie o obowiązku bez podjęcia działania uczy milczenia."

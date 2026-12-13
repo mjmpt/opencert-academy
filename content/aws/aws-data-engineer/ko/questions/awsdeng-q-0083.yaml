@@ -1,0 +1,20 @@
+id: awsdeng-q-0083
+exam: aws-data-engineer
+lang: ko
+scenario: 개발자가 JDBC와 콘솔에서 동일한 쿼리를 실행하지만, 실행에 사용되는 워크그룹이 서로 다릅니다.
+question: 어떤 설정으로 JDBC 워크그룹을 지정할 수 있습니까?
+options:
+- id: a
+  text: Redshift 데이터베이스 검색 경로
+- id: b
+  text: SQL 카탈로그 테이블 속성
+- id: c
+  text: Glue 워크플로 실행 속성
+- id: d
+  text: Workgroup 연결 매개변수
+explanation:
+  correct: Athena JDBC 또는 ODBC 연결은 Workgroup 구성 매개변수로 워크그룹을 지정할 수 있습니다.
+  wrong:
+    a: Redshift 검색 경로는 관련이 없습니다.
+    b: 테이블 속성은 실행 워크그룹을 선택하지 않습니다.
+    c: Glue 워크플로 속성은 JDBC를 구성하지 않습니다.

@@ -1,0 +1,44 @@
+id: cnpa-q-0071
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team limits database request objects to each application namespace. It wants namespace admins
+  to create requests while preventing unrelated teams from reading them.
+question: Which control should the team configure for the custom resource?
+options:
+- id: a
+  text: A node selector that maps each request to a node owned by its namespace.
+- id: b
+  text: A finalizer that authorizes namespace administrators when they delete requests.
+- id: c
+  text: A schema default that assigns a different namespace to each object.
+- id: d
+  text: RBAC rules for the CRD's API group and plural resource, scoped to the intended namespaces.
+answer:
+- d
+explanation:
+  correct: CRD-backed resources use Kubernetes authorization, and access to a new API resource must be granted with
+    appropriate RBAC rules.
+  wrong:
+    a: Node selection concerns Pod placement and does not authorize API reads or writes.
+    b: Finalizers delay deletion for cleanup. They do not authenticate or authorize users.
+    c: Namespace scope is part of the CRD definition and object metadata, not a schema default that grants access.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources
+  checked: '2026-12-13'
+  expect:
+  - You'll need to explicitly grant access to the new resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

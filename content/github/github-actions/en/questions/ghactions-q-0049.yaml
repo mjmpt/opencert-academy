@@ -1,0 +1,46 @@
+id: ghactions-q-0049
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization wants its recommended CI workflow to appear in the Actions setup chooser for repositories
+  across the company. Maintainers should receive a file they can customize.
+question: Where should the organization place its template files?
+options:
+- id: a
+  text: In the organization's .github repository under workflow-templates
+- id: b
+  text: In each repository's .github/workflows directory as a called workflow
+- id: c
+  text: In a repository's .github/actions directory as composite metadata
+- id: d
+  text: In an organization secret named workflow-templates
+answer:
+- a
+explanation:
+  correct: Organization workflow templates are provided from the organization's .github repository in its workflow-templates
+    directory, with metadata describing the chooser entry.
+  wrong:
+    b: A workflow in a destination repository is the resulting workflow file, not the shared organization template
+      location.
+    c: The .github/actions directory is used for action content, and composite metadata defines an action rather
+      than a chooser workflow template.
+    d: Secrets hold sensitive values for workflows and cannot publish workflow template files.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/create-workflow-templates
+  title: Creating workflow templates for your organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create a new repository named .github
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

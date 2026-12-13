@@ -1,0 +1,19 @@
+id: az700-q-0020
+exam: az-700
+lang: zh-hant
+scenario: 公司正在為新的閘道設定 P2S RADIUS 驗證。設計審查要求在使用者測試前完成兩項檢查。
+question: 團隊必須驗證哪兩項條件，才能讓閘道透過 RADIUS 進行驗證？
+options:
+- id: a
+  text: 即使有可用的私人路由路徑，RADIUS 伺服器仍須有公用 IP 位址
+- id: b
+  text: 閘道可透過預定的網路路徑連線至設定的 RADIUS 伺服器
+- id: c
+  text: 閘道和 RADIUS 伺服器使用相符的共用密碼設定
+- id: d
+  text: NSG 包含以使用者名稱作為服務標籤的規則
+explanation:
+  correct: 閘道必須能連線至 RADIUS 端點，而且閘道與伺服器設定必須使用正確且相符的密碼。這兩項都是 RADIUS 連線設定的一部分。
+  wrong:
+    a: 若閘道有受支援的私人路由路徑可連線至伺服器，就不需要公用位址。
+    d: NSG 服務標籤代表服務網路範圍，不代表使用者身分。

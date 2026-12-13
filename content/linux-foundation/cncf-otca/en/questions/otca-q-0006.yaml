@@ -1,0 +1,43 @@
+id: otca-q-0006
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API dashboard groups spans by concrete URL paths, and every appointment identifier creates a separate
+  group.
+question: Which value should the team use for aggregation when its instrumentation exposes the matched route template?
+options:
+- id: a
+  text: http.route containing the route template
+- id: b
+  text: url.full including the query string
+- id: c
+  text: network.peer.address for the caller
+- id: d
+  text: http.request.header.authorization
+answer:
+- a
+explanation:
+  correct: http.route carries the matched route template, which groups requests without using each concrete identifier.
+  wrong:
+    b: A full URL can include unique path and query values, increasing cardinality and privacy risk.
+    c: The peer address identifies a network peer and does not describe the application route.
+    d: An authorization header can contain sensitive credentials and does not identify a route template.
+sources:
+- url: https://opentelemetry.io/docs/specs/semconv/http/http-spans/
+  title: Semantic conventions for HTTP spans (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - http.route
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: awsdop-q-0048
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A retailer wants database failover support and additional database read capacity from its standby instances.
+question: Which RDS deployment should it evaluate?
+options:
+- id: a
+  text: A Multi-AZ DB instance deployment only
+- id: b
+  text: A Multi-AZ DB cluster deployment
+- id: c
+  text: A Route 53 health check with a CloudWatch alarm
+- id: d
+  text: A single-AZ DB instance with an ALB target group
+answer:
+- b
+explanation:
+  correct: A Multi-AZ DB cluster has standby instances that provide failover support and can also serve read traffic.
+  wrong:
+    a: A Multi-AZ DB instance standby provides failover support but does not serve read traffic.
+    c: Route 53 health checks and alarms do not create database read capacity.
+    d: ALB target groups route application traffic and do not add database read capacity.
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - standby DB instances that provide failover support and can also serve read traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

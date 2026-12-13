@@ -1,0 +1,22 @@
+id: az700-q-0005
+exam: az-700
+lang: es
+scenario: Una máquina virtual de aplicación usa el DNS proporcionado por Azure. El nombre de una base de datos privada
+  existe en una zona DNS privada de Azure, pero la búsqueda no devuelve una dirección privada.
+question: ¿Qué configuración debe comprobar primero el ingeniero?
+options:
+- id: a
+  text: Que la subred de la base de datos tenga un prefijo de IP pública
+- id: b
+  text: Que la zona DNS privada tenga el registro correcto y esté vinculada a la VNet de la máquina virtual
+- id: c
+  text: Que la zona privada esté delegada en el registrador del dominio público
+- id: d
+  text: Que la máquina virtual tenga una ruta predeterminada a Internet
+explanation:
+  correct: El DNS proporcionado por Azure resuelve registros de zonas privadas para una VNet cuando la zona está
+    vinculada a esa VNet y el registro existe.
+  wrong:
+    a: Un prefijo de IP pública no está relacionado con la visibilidad de una zona DNS privada.
+    c: Las zonas DNS privadas no se delegan mediante el registrador del dominio público.
+    d: La búsqueda del registro privado no depende de una ruta predeterminada a Internet.

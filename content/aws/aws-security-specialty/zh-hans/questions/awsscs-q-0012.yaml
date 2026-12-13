@@ -1,0 +1,20 @@
+id: awsscs-q-0012
+exam: aws-security-specialty
+lang: zh-hans
+scenario: Lambda 函数运行成功，但其默认 CloudWatch 日志组为空。函数配置显示使用了自定义日志组。
+question: 哪项检查最能解决这一差异？
+options:
+- id: a
+  text: 增加函数超时时间，因为成功调用不会发出日志。
+- id: b
+  text: 在默认日志组名称上创建指标警报。
+- id: c
+  text: 授予 Lambda 服务读取应用程序源存储桶的权限。
+- id: d
+  text: 检查自定义日志组，以及执行角色对该目标所拥有的权限。
+explanation:
+  correct: 可以将 Lambda 配置为向其他日志组发送日志。请验证该日志组，以及执行角色向其中上传事件所需的操作权限。
+  wrong:
+    a: 超时时间会影响运行时长，无法解释为什么要在错误的日志组中查找日志。
+    b: 针对默认名称创建的警报会监控错误的目标，也无法修复日志传送问题。
+    c: 读取应用程序源代码与向 CloudWatch Logs 写入调用日志无关。

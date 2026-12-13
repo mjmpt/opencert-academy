@@ -1,0 +1,22 @@
+id: ckad-q-0025
+exam: ckad
+lang: zh-hans
+scenario: 集群升级后，apply 因 API 版本错误而失败。首先要确定服务器当前提供哪些 API 版本字符串。
+question: 使用可打印集群所提供 API 版本字符串的命令，补全 `kubectl api-____`。
+options:
+- id: a
+  text: versions
+- id: b
+  text: resources
+- id: c
+  text: groups
+- id: d
+  text: objects
+explanation:
+  correct: '`api-versions` 会列出服务器提供的 API 组/版本字符串。'
+  wrong:
+    b: '`api-resources` 会列出资源种类及其 API 组，而不是题目要求的版本列表。'
+    c: '`api-groups` 不是用于列出所提供 API 版本字符串的 kubectl 子命令。'
+    d: '`api-objects` 不是用于列出所提供 API 版本字符串的 kubectl 子命令。'
+accept:
+- versions

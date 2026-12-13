@@ -1,0 +1,20 @@
+id: awsdop-q-0008
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一个 CodeBuild 项目运行 JUnit 测试。团队需要在 CodeBuild 报告视图中查看具名的测试失败项。
+question: 工程师应配置什么？
+options:
+- id: a
+  text: 将 XML 文件作为普通构建构件存档，不添加 reports 部分。
+- id: b
+  text: 创建一个新的 CodePipeline 部署操作来解析测试日志。
+- id: c
+  text: 将测试输出重命名为 buildspec.yml，以便 CodeBuild 自动发现。
+- id: d
+  text: 在 buildspec 的 reports 部分中添加测试结果文件模式和 JUnit XML 格式。
+explanation:
+  correct: CodeBuild 报告使用 buildspec 报告配置来指定输出文件和格式。
+  wrong:
+    a: 普通构件可以保留文件，但无法配置结构化测试报告。
+    b: 部署操作无法配置 CodeBuild 测试报告发现。
+    c: buildspec 是命令和设置文件，不是测试结果。

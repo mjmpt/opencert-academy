@@ -1,0 +1,20 @@
+id: az700-q-0055
+exam: az-700
+lang: ja
+scenario: 請求用スポークは、名前を指定してベンダーの HTTPS API 1 つに到達する必要があります。ルートはすでに Azure Firewall を指しています。
+question: 宛先要件を最も適切に表現する規則の種類はどれですか。
+options:
+- id: a
+  text: すべての送信 TCP ポートを対象とするネットワーク規則
+- id: b
+  text: 承認済みの FQDN と HTTPS を指定するアプリケーション規則
+- id: c
+  text: スポークの送信元アドレスを変換する NAT 規則
+- id: d
+  text: Firewall Manager のカスタム DNS 規則
+explanation:
+  correct: アプリケーション規則では、サポートされているアプリケーション プロトコルと名前付き宛先を指定できます。
+  wrong:
+    a: 広範なネットワーク規則は具体性が低く、FQDN を使ったアプリケーション宛先を表現できません。
+    c: NAT 規則はアドレスまたはポートを変換するもので、この送信アプリケーションの許可を定義しません。
+    d: Firewall Manager はポリシーとルーティングを管理しますが、DNS 規則の種類は提供しません。

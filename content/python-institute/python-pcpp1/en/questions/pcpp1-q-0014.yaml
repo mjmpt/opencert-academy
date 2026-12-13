@@ -1,0 +1,45 @@
+id: pcpp1-q-0014
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring package has a base Device class and a Router subclass. The inherited mapping factory is called
+  as Router.from_mapping(data), and it constructs an object with cls(name, address).
+question: What type will the factory construct if both constructors accept those arguments?
+options:
+- id: a
+  text: A Router instance because cls is bound to the calling class
+- id: b
+  text: A dict because the factory input determines the result type
+- id: c
+  text: A Device instance because the method was first defined there
+- id: d
+  text: A static method error because inherited factories cannot use cls
+answer:
+- a
+explanation:
+  correct: When a class method is invoked through a derived class, Python supplies that derived class as the implicit
+    first argument. Calling cls constructs Router here.
+  wrong:
+    b: The factory returns the result of calling the class, not the input mapping.
+    c: The defining class does not replace the receiver supplied at access time; the inherited method is bound through
+      Router.
+    d: The code describes class method binding and can operate through inheritance when signatures remain compatible.
+sources:
+- url: https://docs.python.org/3/library/functions.html#classmethod
+  title: Built-in Functions, classmethod (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - If a class method is called for a derived class, the derived class object is passed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

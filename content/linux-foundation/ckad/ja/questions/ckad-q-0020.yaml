@@ -1,0 +1,20 @@
+id: ckad-q-0020
+exam: ckad
+lang: ja
+scenario: namespace `finance` に `invoices` というリリースが存在します。レビュー済みの values ファイルでレプリカ数を変更します。
+question: この設定を既存のリリースに適用するには、どの操作を行いますか？
+options:
+- id: a
+  text: helm install invoices platform/invoices -n finance -f prod.yaml
+- id: b
+  text: helm repo update invoices -n finance -f prod.yaml
+- id: c
+  text: kubectl rollout restart deployment/invoices -n finance -f prod.yaml
+- id: d
+  text: helm upgrade invoices platform/invoices -n finance -f prod.yaml
+explanation:
+  correct: upgrade は指定された chart と values ファイルを使って、既存のリリースを変更します。
+  wrong:
+    a: 既存のリリースを更新する通常の操作は、2 回目の install ではありません。
+    b: リポジトリの更新で変更されるのはインデックスのメタデータであり、リリースではありません。
+    c: rollout restart は chart の値を適用しません。また、kubectl は Helm の values ファイルを受け付けません。

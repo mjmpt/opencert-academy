@@ -1,0 +1,44 @@
+id: ghadmin-q-0052
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The enterprise security overview shows no active alerts for a production repository. The security team
+  has not confirmed whether scanning is enabled.
+question: What conclusion is justified by this view alone?
+options:
+- id: a
+  text: The repository has no vulnerabilities or code errors.
+- id: b
+  text: The repository's default branch was scanned successfully.
+- id: c
+  text: The repository meets the enterprise security baseline.
+- id: d
+  text: No active alert is shown in this view for the viewer's scope.
+answer:
+- d
+explanation:
+  correct: Security overview shows active alerts raised by security features, and no alert does not prove that no
+    undetected issue exists or that the feature is enabled.
+  wrong:
+    a: The documentation explicitly cautions that undetected vulnerabilities or code errors may still exist.
+    b: The view alone does not prove a successful scan occurred.
+    c: Baseline compliance requires separate coverage and configuration verification.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/security-at-scale/security-overview
+  title: Security overview
+  checked: '2026-12-13'
+  expect:
+  - Security overview displays active alerts raised by security features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

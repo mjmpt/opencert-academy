@@ -1,0 +1,45 @@
+id: cgoa-q-0062
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team upgrades a vendor Helm chart in production. The pull request changes the chart version
+  and one values file, but reviewers cannot tell which Kubernetes fields will change.
+question: What should the team add to its review?
+options:
+- id: a
+  text: A list of resources in the current cluster without their desired configuration.
+- id: b
+  text: A screenshot of the values file after the chart upgrade.
+- id: c
+  text: A rendered manifest diff produced with the same chart version and values used by the reconciler.
+- id: d
+  text: A note that Helm templates always render identical resources for every values file.
+answer:
+- c
+explanation:
+  correct: Rendering the selected chart with its effective values exposes the resource definitions that the controller
+    will apply.
+  wrong:
+    a: An inventory of current objects does not show the new desired output.
+    b: A values file may omit chart defaults and conditional template behavior, so it is not the full effective
+      configuration.
+    d: Templates and values can produce different resources, so output must be inspected for the actual inputs.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/helm/
+  title: Helm (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - Helm
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

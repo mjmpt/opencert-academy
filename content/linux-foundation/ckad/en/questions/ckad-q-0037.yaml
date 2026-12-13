@@ -1,0 +1,46 @@
+id: ckad-q-0037
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.5
+type: fill
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The `checkout-0` Pod in `billing` is crash-looping after a release. The current instance has
+  not produced the startup trace from the failed run.
+question: 'Complete `kubectl -n billing logs checkout-0 ____` with the flag that requests logs from the
+  last terminated container instance.'
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --timestamps
+- id: d
+  text: --since=5m
+answer:
+- a
+explanation:
+  correct: '`--previous` requests logs from the last terminated container instance in the Pod.'
+  wrong:
+    b: '`--tail=100` limits the current log output by line count.'
+    c: '`--timestamps` adds timestamps to log lines but does not select the previous instance.'
+    d: '`--since=5m` selects logs by time and does not select the previous instance.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  title: kubectl logs (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - --previous
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- --previous

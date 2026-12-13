@@ -1,0 +1,21 @@
+id: ckad-q-0048
+exam: ckad
+lang: ja
+scenario: 'プラットフォームチームは監視で CPU 使用率が低いことを確認していますが、新しい Service の作成はクォータに関するメッセージで失敗します。名前空間のクォータには services: 12 が設定され、現在の使用量も
+  12 です。'
+question: 直接の原因は何ですか？
+options:
+- id: a
+  text: 名前空間の Service オブジェクト数が上限に達している
+- id: b
+  text: CPU 使用率がリクエストを下回っているため、Service コントローラーがスケジュールできない
+- id: c
+  text: クォータで受け付けられる前に、Service に CPU 上限が必要である
+- id: d
+  text: Service オブジェクトは Pod クォータから Pod を 1 つ自動的に消費する
+explanation:
+  correct: services クォータはオブジェクト数の上限であり、使用量がハード上限に達しています。CPU の監視結果は無関係です。
+  wrong:
+    b: 観測された CPU 使用率が低くても、Service オブジェクト数のクォータは変わりません。
+    c: 指定されている制約はオブジェクト数であり、コンテナーの CPU 設定ではありません。
+    d: Service は独立した API オブジェクトであり、それ自体が Pod を作成することはありません。

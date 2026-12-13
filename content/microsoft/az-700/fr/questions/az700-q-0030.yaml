@@ -1,0 +1,40 @@
+id: az700-q-0030
+exam: az-700
+objective_ids:
+- az700-connectivity-4
+type: single
+lang: fr
+scenario: Une entreprise prévoit 85 succursales et une passerelle VPN pour les utilisateurs
+  distants dans son hub. L’équipe a estimé le trafic moyen, mais pas le pic pendant
+  un basculement régional.
+question: Que doit-elle faire avant de choisir le nombre d’unités de mise à l’échelle
+  de la passerelle ?
+options:
+- id: a
+  text: Sélectionner la plus petite échelle et surveiller après la migration de toutes
+    les succursales
+- id: b
+  text: Se baser uniquement sur le nombre de succursales, car les unités de mise à
+    l’échelle représentent le nombre de succursales
+- id: c
+  text: Dimensionner chaque passerelle selon le débit, le nombre de tunnels et la
+    demande en situation de basculement propres au service
+- id: d
+  text: Choisir le même nombre d’unités de mise à l’échelle pour chaque type de passerelle
+explanation:
+  correct: Le dimensionnement de la passerelle doit tenir compte du débit, de la simultanéité,
+    du nombre de tunnels et de la charge en situation de basculement. Les recommandations
+    de dimensionnement dépendent du type de passerelle.
+  wrong:
+    a: Migrer toutes les succursales avant de valider la capacité de pointe crée un
+      risque de production évitable.
+    b: Le seul nombre de succursales ne tient pas compte du débit, de la simultanéité
+      des utilisateurs ni de la demande en cas de défaillance.
+    d: Les unités de mise à l’échelle ne constituent pas une mesure universelle commune
+      aux différents types de passerelle.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about
+  title: Documentation Microsoft Learn
+  checked: '2026-12-12'
+  expect:
+  - Connectivity automation from Virtual WAN Partner devices

@@ -1,0 +1,43 @@
+id: gcpnet-q-0050
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company enables site-to-site data transfer for hybrid spokes in two different routing VPC networks.
+  The BGP sessions are established, but the sites do not exchange the expected dynamic routes.
+question: Which design correction addresses the NCC scope requirement?
+options:
+- id: a
+  text: Make the NCC hub regional and attach both sites there
+- id: b
+  text: Create a VPC spoke for each BGP session
+- id: c
+  text: Move the participating site-to-site hybrid spokes to the same routing VPC network
+- id: d
+  text: Replace the dynamic routes with static routes on each site
+answer:
+- c
+explanation:
+  correct: Hybrid spokes that use site-to-site data transfer must share a routing VPC network.
+  wrong:
+    a: NCC hubs are global resources, and regionalizing the hub does not satisfy the VPC requirement.
+    b: A BGP-connected external network is represented by a hybrid spoke, not a VPC spoke.
+    d: Static routes do not implement the documented dynamic route advertisement behavior of site-to-site transfer.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/network-connectivity-center/concepts/overview
+  title: NCC overview
+  checked: '2026-12-13'
+  expect:
+  - all hybrid spokes that have site-to-site data transfer enabled must be in the same routing VPC network
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

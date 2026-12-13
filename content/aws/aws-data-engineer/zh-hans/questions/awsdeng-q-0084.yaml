@@ -1,0 +1,20 @@
+id: awsdeng-q-0084
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 财务分析师在 Query Editor v2 中看到 100 行，于是认为源表只包含 100 条记录。
+question: 分析师应核实什么？
+options:
+- id: a
+  text: 查询是否已保存为笔记本
+- id: b
+  text: Glue 作业是否配置了爬网程序触发器
+- id: c
+  text: 编辑器显示限制是否已启用，以及 SQL 本身是否限制了行数
+- id: d
+  text: 数据库是否使用 S3 结果存储桶
+explanation:
+  correct: Query Editor v2 默认将结果限制为 Limit 100，而 SQL LIMIT 是单独的查询选项。
+  wrong:
+    a: 保存的查询表单无法确定表的基数。
+    b: Glue 触发器设置不会决定显示的数据仓库行数。
+    d: Redshift 查询结果不是通过 Athena 的 S3 结果存储桶配置的。

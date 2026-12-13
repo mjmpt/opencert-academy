@@ -1,0 +1,46 @@
+id: ckad-q-0043
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.2
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The deployment pipeline has confirmed its kubeconfig context. Its patch request still returns
+  `Forbidden` in namespace `staging`.
+question: 'Complete `kubectl auth can-i ____ deployments -n staging` with the verb to check for the
+  current identity.'
+options:
+- id: a
+  text: patch
+- id: b
+  text: get
+- id: c
+  text: create
+- id: d
+  text: update
+answer:
+- a
+explanation:
+  correct: '`auth can-i` checks the current identity for the requested verb, resource, and namespace.'
+  wrong:
+    b: This checks read permission, not the authorized patch operation.
+    c: This checks create permission on a different resource, not patch on Deployments.
+    d: This checks update permission, a different verb from the denied request.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_auth/kubectl_auth_can-i/
+  title: kubectl auth can-i (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Check whether an action is allowed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- patch

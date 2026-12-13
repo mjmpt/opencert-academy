@@ -1,0 +1,20 @@
+id: az700-q-0033
+exam: az-700
+lang: zh-hant
+scenario: 某區域 API 在單一 Azure 區域的 VM 執行個體上使用 TCP 和 UDP 服務。團隊需要供連線至 VNet 的呼叫端使用的私人虛擬 IP。
+question: 工程師應選擇哪項服務與前端？
+options:
+- id: a
+  text: Traffic Manager 搭配私人 DNS 端點
+- id: b
+  text: Gateway Load Balancer 作為應用程式前端
+- id: c
+  text: Application Gateway 搭配公用接聽程式
+- id: d
+  text: 區域性內部 Azure Load Balancer
+explanation:
+  correct: 區域性內部 Load Balancer 可為該區域中的 TCP 或 UDP 後端提供私人第 4 層前端。
+  wrong:
+    a: Traffic Manager 會傳回 DNS 端點答案，無法提供所需的私人第 4 層虛擬 IP。
+    b: Gateway Load Balancer 會將支援的網路設備插入流量路徑，不是消費端應用程式的私人前端。
+    c: Application Gateway 處理 HTTP 和 HTTPS 應用程式流量，不符合一般 TCP 或 UDP 服務需求。

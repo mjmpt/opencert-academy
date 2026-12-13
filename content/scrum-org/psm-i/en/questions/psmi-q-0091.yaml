@@ -1,0 +1,45 @@
+id: psmi-q-0091
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital operations director requests a new alert. Nurses say the actual problem is that existing alerts
+  lack a clear next action.
+question: How should the Product Owner treat the request?
+options:
+- id: a
+  text: As a reason to let all stakeholders directly reorder backlog items.
+- id: b
+  text: As a binding instruction that Developers must implement next.
+- id: c
+  text: As a hypothesis about a need, then seek evidence and decide how the backlog should respond.
+- id: d
+  text: As proof that the Product Goal must be abandoned.
+answer:
+- c
+explanation:
+  correct: A request is useful input, but the Product Owner should assess the underlying need and evidence before
+    deciding how the Product Backlog should respond.
+  wrong:
+    a: Stakeholders can advise, but the Product Owner remains accountable for Product Backlog ordering.
+    b: Stakeholders cannot direct Developers to implement an item next; the Product Owner orders the Product Backlog.
+    d: One request does not establish that the Product Goal is invalid or should be abandoned.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Product Owner may represent the needs of many stakeholders
+  - Those wanting to change the Product Backlog can do so by trying to convince the Product Owner
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

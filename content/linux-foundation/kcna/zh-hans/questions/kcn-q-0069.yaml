@@ -1,0 +1,21 @@
+id: kcn-q-0069
+exam: kcna
+lang: zh-hans
+scenario: 一名工程师想改进 Kubernetes 文档，但不熟悉该项目的工作流程。最佳的起点是什么？
+question: 首次参与文档贡献的人在提出更改前应阅读并采取什么行动？
+options:
+- id: a
+  text: Edit the website directly and ask maintainers to review the change after publication.
+- id: b
+  text: Read the current contribution guidance and use the documented contributor
+    channel to ask a focused question.
+- id: c
+  text: Ask a commercial support provider to approve the upstream documentation change.
+- id: d
+  text: Wait until a SIG chair assigns a task before reading the contributor guidance.
+explanation:
+  correct: 当前的贡献指南和沟通渠道会说明如何提出更改，以及如何获取项目特定的帮助。
+  wrong:
+    a: 上游文档更改仍须遵循项目的审查和发布流程。
+    c: 支持提供商可以向其客户提供建议，但无权批准上游项目更改。
+    d: 新贡献者可以先阅读指南并找到合适的贡献方式，无需等待任务分配。

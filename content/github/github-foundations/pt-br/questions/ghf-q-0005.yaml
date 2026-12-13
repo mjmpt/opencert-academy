@@ -1,0 +1,22 @@
+id: ghf-q-0005
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe usa o GitHub para hospedar seu código e discutir alterações propostas. Um desenvolvedor pergunta se os
+  comandos de ramificação e commit da equipe ainda funcionarão caso a organização migre para outro serviço de hospedagem.
+question: Qual resposta distingue corretamente Git de GitHub?
+options:
+- id: a
+  text: Os comandos do Git exigem contas do GitHub, então a mudança de serviço de hospedagem remove o histórico do repositório.
+- id: b
+  text: O Git gerencia o histórico de versões, enquanto o GitHub hospeda repositórios Git e fornece ferramentas de colaboração.
+- id: c
+  text: O GitHub cria commits, enquanto o Git apenas armazena cópias de arquivos sem histórico.
+- id: d
+  text: Git e GitHub são dois nomes para o mesmo banco de dados de repositórios hospedados.
+explanation:
+  correct: O Git fornece operações e histórico de controle de versão. O GitHub hospeda repositórios e adiciona ferramentas
+    de plataforma para colaboração.
+  wrong:
+    a: É possível usar o Git sem o GitHub. A mudança de serviço de hospedagem não remove por si só o histórico Git de um repositório.
+    c: O Git cria e gerencia commits. O GitHub hospeda repositórios e oferece uma plataforma de colaboração.
+    d: 'Os termos descrevem coisas relacionadas, mas diferentes: um software de controle de versão e uma plataforma de hospedagem.'

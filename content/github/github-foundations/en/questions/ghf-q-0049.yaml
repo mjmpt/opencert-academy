@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0049
+objective_ids:
+- ghf-4.2
+type: single
+difficulty_target: medium
+scenario: A developer wants to switch the AI model used for the current Copilot Chat interaction without changing
+  the task mode.
+question: Which control is intended for selecting among available chat models?
+answer:
+- c
+options:
+- id: a
+  text: The repository branch selector
+- id: b
+  text: The workflow trigger menu
+- id: c
+  text: The chat model selector
+- id: d
+  text: The pull request review setting
+explanation:
+  correct: Copilot Chat provides a model selection control for choosing among models available in the supported
+    client and account context.
+  wrong:
+    a: A branch selector changes repository context, not the model used for chat.
+    b: A workflow trigger controls GitHub Actions automation.
+    d: A review setting affects pull request policy, not Copilot model choice.
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/chat-with-copilot/change-the-chat-model
+  title: Changing the AI model for GitHub Copilot Chat
+  checked: '2026-12-13'
+  expect:
+  - Changing the AI model for GitHub Copilot Chat

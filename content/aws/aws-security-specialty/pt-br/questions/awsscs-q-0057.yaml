@@ -1,0 +1,25 @@
+id: awsscs-q-0057
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma plataforma de registros exige controle centralizado da rotação de chaves e auditoria para novos objetos
+  carregados no S3. As funções de aplicação e restauração devem continuar podendo ler os objetos.
+question: Qual projeto atende melhor ao requisito?
+options:
+- id: a
+  text: Manter o SSE-S3 e adicionar uma política de bucket do IAM que exija TLS para todas as solicitações.
+- id: b
+  text: Habilitar a criptografia do EBS por padrão na Região do bucket.
+- id: c
+  text: Configurar o SSE-KMS com a chave gerenciada pelo cliente aprovada e autorizar as funções de aplicação e
+    restauração para as ações necessárias do S3 e do KMS.
+- id: d
+  text: Criptografar o volume do banco de dados e presumir que os objetos do S3 herdam essa configuração.
+explanation:
+  correct: O SSE-KMS com uma chave gerenciada pelo cliente fornece controle de política de chave e rotação para
+    a criptografia de novos objetos. Os leitores precisam das permissões de acesso aplicáveis ao S3 e de permissão
+    para usar a chave.
+  wrong:
+    a: O TLS protege os dados em trânsito, e o SSE-S3 não fornece o controle de chave gerenciada pelo cliente solicitado.
+    b: As configurações do EBS controlam volumes do EBS e cópias de snapshots, não a criptografia de objetos do
+      S3.
+    d: A criptografia do armazenamento do banco de dados não se propaga para objetos em um bucket do S3.

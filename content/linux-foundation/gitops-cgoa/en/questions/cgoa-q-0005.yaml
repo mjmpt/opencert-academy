@@ -1,0 +1,45 @@
+id: cgoa-q-0005
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital platform team has an approved configuration that specifies four portal replicas. During an
+  incident, an operator changes the running workload to two replicas from the console. The GitOps controller later
+  compares the cluster with the approved declaration.
+question: What does the declared replica value represent in this workflow?
+options:
+- id: a
+  text: The lasting target the managed system is expected to match.
+- id: b
+  text: A record of the last command sent to the cluster.
+- id: c
+  text: A guarantee that four pods are already ready.
+- id: d
+  text: A limit on how many revisions the repository can retain.
+answer:
+- a
+explanation:
+  correct: Desired state records the target properties. The controller may attempt to bring the observed workload
+    toward that target, but status must confirm the result.
+  wrong:
+    b: A declaration describes an outcome, not a command history.
+    c: A requested replica count does not guarantee scheduling or readiness.
+    d: Replica configuration is unrelated to repository history retention.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - desired state expressed declaratively
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

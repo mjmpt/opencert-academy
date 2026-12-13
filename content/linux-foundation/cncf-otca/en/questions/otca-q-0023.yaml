@@ -1,0 +1,44 @@
+id: otca-q-0023
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company retains its established logging framework but wants records available through its OpenTelemetry
+  pipeline during a gradual migration.
+question: Which extension point should the team evaluate first?
+options:
+- id: a
+  text: A trace sampler that converts every log message into a sampled span.
+- id: b
+  text: A log appender that bridges framework records to the OpenTelemetry Logs API.
+- id: c
+  text: A resource detector that forwards framework events to a backend.
+- id: d
+  text: A propagator that serializes each log line as baggage.
+answer:
+- b
+explanation:
+  correct: The Logs API supports appenders that bridge existing logging libraries into the OpenTelemetry log data
+    model.
+  wrong:
+    a: A sampler makes trace recording decisions; it does not bridge framework log records.
+    c: Resource detection supplies entity attributes, not log event conversion or export.
+    d: Propagators carry context across boundaries and do not convert log records.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/logs/api/
+  title: Logs API (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - log appenders
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

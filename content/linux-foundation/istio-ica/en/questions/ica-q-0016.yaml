@@ -1,0 +1,47 @@
+id: ica-q-0016
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment platform wants to test a new Istio control plane with one low-risk namespace while the rest
+  of the cluster continues using the current control plane.
+question: Which upgrade approach best fits this requirement?
+options:
+- id: a
+  text: Perform an in-place upgrade because it keeps both control planes active.
+- id: b
+  text: Generate manifests offline and apply them to all namespaces at once.
+- id: c
+  text: Use a canary upgrade with a new control-plane revision for selected workloads.
+- id: d
+  text: Change application request weights between service versions.
+answer:
+- c
+explanation:
+  correct: A canary upgrade runs a new control plane alongside the existing one so selected workloads can be evaluated
+    first.
+  wrong:
+    a: An in-place upgrade changes the existing installation; it does not keep the old and new control planes side
+      by side for a canary period.
+    b: Applying generated manifests to every namespace at once does not provide staged workload migration, and offline
+      generation has environment caveats.
+    d: Application traffic weights control routing between service versions, not which control-plane revision configures
+      a workload.
+sources:
+- url: https://istio.io/latest/docs/setup/upgrade/
+  title: Upgrade Istio
+  checked: '2026-12-13'
+  expect:
+  - Upgrade Istio by first running a canary deployment of a new control plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

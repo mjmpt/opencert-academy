@@ -1,0 +1,54 @@
+id: dbde-q-0032
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claim enrichment left join produces twice as many rows as the claim input. Every claim should match
+  at most one current provider record.
+question: What should the engineer inspect first?
+options:
+- id: a
+  text: Whether the claim input needs a cross join.
+- id: b
+  text: Whether a semi join can append the provider name.
+- id: c
+  text: Whether to apply `distinct` to the final result.
+- id: d
+  text: Whether provider_id is unique in the filtered right-side provider DataFrame.
+answer:
+- d
+explanation:
+  correct: Multiple right-side matches for a join key multiply left rows. Check key cardinality and correct the
+    dimension selection. Distinct can hide symptoms and remove legitimate records. A semi join does not append right-side
+    attributes.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. Whether the claim input needs a cross join.
+    b: This choice does not meet the stated transformation requirement. Whether a semi join can append the provider
+      name.
+    c: This choice does not meet the stated transformation requirement. Whether to apply `distinct` to the final
+      result.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+- url: https://docs.databricks.com/aws/en/sql/language-manual/sql-ref-syntax-qry-select-join
+  title: JOIN
+  checked: '2026-12-13'
+  expect:
+  - Returns the rows that have matching values
+  - Returns all values from the left table reference
+  - If you omit the join_criteria
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

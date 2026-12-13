@@ -1,0 +1,44 @@
+id: cnpa-q-0064
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team separates development and production overlays in one repository but configures both reconcilers
+  with the same cluster-wide identity.
+question: Which improvement most directly reduces the risk that a development change modifies production resources?
+options:
+- id: a
+  text: Use shorter reconciliation intervals for the development overlay.
+- id: b
+  text: Rename the production directory to include the cluster name.
+- id: c
+  text: Add more comments to the shared base manifests.
+- id: d
+  text: Give the development reconciler scoped credentials without production write access.
+answer:
+- d
+explanation:
+  correct: Distinct, scoped identities and permissions create an authorization boundary independent of directory
+    naming.
+  wrong:
+    a: Reconciliation speed does not constrain which resources the identity can change.
+    b: Names improve clarity but do not alter credentials or access control.
+    c: Comments can explain configuration but do not enforce cluster permissions.
+sources:
+- url: https://fluxcd.io/flux/guides/repository-structure/
+  title: Ways of structuring your repositories
+  checked: '2026-12-13'
+  expect:
+  - environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

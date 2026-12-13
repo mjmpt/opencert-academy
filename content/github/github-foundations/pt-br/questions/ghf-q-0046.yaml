@@ -1,0 +1,21 @@
+id: ghf-q-0046
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro de suporte precisa compartilhar publicamente um exemplo curto de shell, e o exemplo não
+  contém dados confidenciais.
+question: Qual recurso do GitHub é mais adequado para esse trecho específico?
+options:
+- id: a
+  text: Um Gist público
+- id: b
+  text: Um site do GitHub Pages
+- id: c
+  text: Uma página Wiki do repositório
+- id: d
+  text: Um ambiente de implantação protegido
+explanation:
+  correct: Um Gist é destinado ao compartilhamento de arquivos e trechos específicos.
+  wrong:
+    b: O Pages publica um site, o que oferece mais estrutura do que esse trecho precisa.
+    c: Uma Wiki é mais adequada para documentação mais extensa do projeto.
+    d: Um ambiente de implantação controla versões e não é um recurso para compartilhar conteúdo.

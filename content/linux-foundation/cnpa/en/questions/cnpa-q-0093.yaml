@@ -1,0 +1,44 @@
+id: cnpa-q-0093
+exam: cnpa
+objective_ids:
+- cnpa-5.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform assistant can search service documentation and propose a configuration update. The organization
+  requires normal security checks before any production change.
+question: How should the assistant's proposed update enter the production workflow?
+options:
+- id: a
+  text: Apply it immediately when the model reports high confidence.
+- id: b
+  text: Store its prompt in the catalog and let the next controller infer the change.
+- id: c
+  text: Give the assistant a shared administrator token for faster approvals.
+- id: d
+  text: Submit it as a reviewable change that passes existing checks and approval.
+answer:
+- d
+explanation:
+  correct: Generated output is a proposal and should pass validation and authorized review before consequential
+    production changes.
+  wrong:
+    a: Model confidence does not replace policy validation or production authorization.
+    b: A prompt is not a structured, reviewed desired-state change.
+    c: Shared administrator credentials bypass accountability and least privilege.
+sources:
+- url: https://backstage.io/docs/ai/
+  title: AI in Backstage (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - AI coding assistants
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,46 @@
+id: ckad-q-0039
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.5
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Pods from three unrelated Deployments failed within the same minute, and all were scheduled
+  on `worker-7`.
+question: 'Complete `kubectl describe ____ worker-7` with the resource type whose conditions and recent
+  events explain a failure shared by Pods on that machine.'
+options:
+- id: a
+  text: node
+- id: b
+  text: pod
+- id: c
+  text: deployment
+- id: d
+  text: service
+answer:
+- a
+explanation:
+  correct: Node description shows node conditions and recent events for the shared failure scope.
+  wrong:
+    b: Pod description covers one workload instance, not shared node conditions for Pods from three Deployments.
+    c: Deployment description covers an application controller rather than the shared machine.
+    d: Service description does not report node conditions or node events.
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_describe/
+  title: kubectl describe (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Show details of a specific resource or group of resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- node

@@ -1,0 +1,44 @@
+id: redis-q-0046
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a maintenance window, an engineer requests a manual Redis snapshot and sees the BGSAVE response
+  before the backup transfer job starts.
+question: What should the engineer do before declaring the backup ready?
+options:
+- id: a
+  text: Treat the command response as proof that an off-host restore was tested.
+- id: b
+  text: Run SAVE repeatedly until the command output includes a file checksum.
+- id: c
+  text: Wait for persistence completion, verify the artifact, copy it safely, and test restoration.
+- id: d
+  text: Delete the prior backup so Redis must complete the newly requested snapshot.
+answer:
+- c
+explanation:
+  correct: BGSAVE is asynchronous. Backup readiness also requires artifact validation, protected transfer, and a
+    tested recovery procedure.
+  wrong:
+    a: A scheduled background save does not itself verify transfer or restoration.
+    b: SAVE is not a checksum or validation workflow, and repeated foreground saves can disrupt service.
+    d: Removing the prior known-good backup reduces recovery options without ensuring the new artifact is valid.
+sources:
+- url: https://redis.io/docs/latest/commands/bgsave/
+  title: BGSAVE command reference
+  checked: '2026-12-13'
+  expect:
+  - Asynchronously saves the database(s) to disk
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: ghadmin-q-0072
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An integration receives a 429 response. The primary remaining count is above zero, and the message indicates
+  a secondary rate limit.
+question: What should the client do?
+options:
+- id: a
+  text: Retry immediately with more parallel workers to finish before the reset.
+- id: b
+  text: Honor retry-after if present, otherwise wait at least one minute and use bounded exponential backoff.
+- id: c
+  text: Rotate the PAT and retry the same request without delay.
+- id: d
+  text: Assume the remaining primary count is authoritative proof that no limit was reached.
+answer:
+- b
+explanation:
+  correct: Secondary limits can apply independently of primary allowance. The documented handling uses retry-after
+    or a wait of at least one minute, then increasing delays for repeated failures.
+  wrong:
+    a: More concurrency may worsen secondary throttling.
+    c: Credential rotation does not resolve a request pattern limit.
+    d: Primary remaining count does not rule out secondary limits.
+sources:
+- url: https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api
+  title: Rate limits for the REST API
+  checked: '2026-12-13'
+  expect:
+  - All of these requests count towards your personal rate limit of 5,000 requests per hour
+  - Primary rate limits for GitHub App user access tokens
+  - The x-ratelimit-remaining header
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

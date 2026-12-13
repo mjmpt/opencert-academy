@@ -1,0 +1,42 @@
+id: ckad-q-0008
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API must validate a generated configuration file before its application container starts.
+question: Which Pod feature provides the required ordering?
+options:
+- id: a
+  text: A readiness probe on the application
+- id: b
+  text: A Service with a readiness-aware selector
+- id: c
+  text: A second ordinary application container listed first
+- id: d
+  text: A conventional init container that exits successfully
+answer:
+- d
+explanation:
+  correct: Init containers complete before regular application containers start.
+  wrong:
+    a: Readiness gates traffic after startup
+    c: Ordinary container ordering is not guaranteed
+    b: A Service does not order container startup.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/sidecar-containers/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Sidecar containers are the secondary containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

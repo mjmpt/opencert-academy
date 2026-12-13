@@ -1,0 +1,43 @@
+id: vaultadv-q-0052
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hospital uses Vault Enterprise with a supported PKCS#11 HSM. Its auditor asks for an additional encryption
+  layer on supported Vault values.
+question: Which capability best addresses this requirement?
+options:
+- id: a
+  text: Enable seal wrap for the supported seal integration.
+- id: b
+  text: Move the Vault audit device to the HSM network.
+- id: c
+  text: Replace the storage backend with an HSM-mounted filesystem.
+- id: d
+  text: Attach a broader policy to the application token.
+answer:
+- a
+explanation:
+  correct: Seal wrap adds an extra encryption layer to supported values with supported seals.
+  wrong:
+    b: Audit-device placement does not add a cryptographic layer to Vault values.
+    c: A storage backend change is not the documented seal-wrap capability.
+    d: Policy scope controls authorization and does not provide additional encryption.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sealwrap
+  title: Wrap seals with encryption
+  checked: '2026-12-13'
+  expect:
+  - extra layer of encryption
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

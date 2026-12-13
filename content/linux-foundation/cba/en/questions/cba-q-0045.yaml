@@ -1,0 +1,44 @@
+id: cba-q-0045
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service descriptor is stored in services/ledger/catalog-info.yaml. Its TechDocs configuration is in
+  services/ledger/docs/mkdocs.yml, and the team wants the catalog integration to build those documents.
+question: Which annotation value should the team use to point TechDocs at the documentation directory?
+options:
+- id: a
+  text: backstage.io/techdocs-ref with the relative value dir:./docs.
+- id: b
+  text: backstage.io/managed-by-location with the relative value dir:./docs.
+- id: c
+  text: backstage.io/orphan with the string value dir:./docs.
+- id: d
+  text: backstage.io/source-location with the relative value dir:./docs.
+answer:
+- a
+explanation:
+  correct: The TechDocs reference identifies where documentation source is stored, and a directory value is relative
+    to the descriptor.
+  wrong:
+    b: The catalog maintains managed-by-location to record ingestion provenance.
+    c: The orphan annotation is a catalog-maintained marker, not a documentation path.
+    d: Source-location points to source code through a location reference, not the TechDocs source directory.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+  title: Well-known Annotations on Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backstage.io/techdocs-ref
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

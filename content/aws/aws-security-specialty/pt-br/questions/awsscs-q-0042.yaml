@@ -1,0 +1,27 @@
+id: awsscs-q-0042
+exam: aws-security-specialty
+lang: pt-br
+scenario: O IdP SAML de uma corporação autentica um engenheiro, mas o engenheiro recebe uma resposta de acesso negado
+  ao abrir o console da AWS. O caminho de acesso previsto usa uma função federada do IAM na conta de destino.
+question: Qual configuração o administrador deve verificar primeiro para confirmar que o IdP é confiável para estabelecer
+  essa sessão de função?
+options:
+- id: a
+  text: A política de permissões da função inclui a ação de login no console para todos os serviços da AWS.
+- id: b
+  text: A conta de destino tem um provedor SAML do IAM e uma política de confiança da função que permite o provedor
+    esperado e a ação de federação.
+- id: c
+  text: O funcionário tem uma chave de acesso do IAM registrada como segundo fator no diretório corporativo.
+- id: d
+  text: O usuário raiz da conta da AWS tem a mesma senha que a conta do engenheiro no IdP.
+explanation:
+  correct: O acesso a funções por SAML depende de uma configuração de provedor do IAM e de uma relação de confiança
+    da função com o IdP esperado. Depois que a função é assumida, suas permissões determinam as ações permitidas.
+  wrong:
+    a: Uma política de permissões da função rege as ações após sua assunção. Ela não estabelece confiança no provedor
+      de identidade SAML.
+    c: Chaves de acesso do IAM não são um segundo fator para um login corporativo por SAML e não devem ser vinculadas
+      à identidade de um funcionário dessa forma.
+    d: A identidade raiz é separada e não deve compartilhar credenciais com usuários da força de trabalho; ela não
+      faz parte deste fluxo de federação.

@@ -1,0 +1,26 @@
+id: lfcs-q-0086
+exam: lfcs
+lang: de
+scenario: Ein TLS-Zertifikat wird über ein Zwischenzertifikat verkettet, das nicht im genehmigten Root-Zertifikatsspeicher
+  des Rechners enthalten ist. Der Administrator verfügt über die Datei des Zwischenzertifikats und muss testen,
+  ohne ihm als Vertrauensanker zu vertrauen.
+question: Welcher Befehl stellt das Zwischenzertifikat als Eingabe für den Kettenaufbau bereit und behält `roots.pem`
+  als Vertrauensquelle bei?
+options:
+- id: a
+  text: '`openssl verify -CAfile intermediate.pem -untrusted roots.pem site.pem`'
+- id: b
+  text: '`openssl x509 -in site.pem -noout -issuer -CAfile roots.pem`'
+- id: c
+  text: '`openssl verify -no-CAfile -untrusted intermediate.pem site.pem`'
+- id: d
+  text: '`openssl verify -CAfile roots.pem -untrusted intermediate.pem site.pem`'
+explanation:
+  correct: '`-CAfile` stellt die vertrauenswürdigen Zertifikate bereit, während `-untrusted` mögliche Ausstellerzertifikate
+    für den Kettenaufbau bereitstellt.'
+  wrong:
+    a: Damit werden die vorgesehenen Rollen vertauscht und die Datei des Zwischenzertifikats als konfigurierte Vertrauensquelle
+      festgelegt.
+    b: '`openssl x509` zeigt Zertifikatsfelder an; dieser Aufruf ist nicht der Ablauf zur Überprüfung der Zertifikatskette.'
+    c: Durch das Deaktivieren der CA-Datei werden die angegebenen Vertrauensanker entfernt. Daher kann damit nicht
+      gegen `roots.pem` getestet werden.

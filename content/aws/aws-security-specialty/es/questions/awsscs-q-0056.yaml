@@ -1,0 +1,25 @@
+id: awsscs-q-0056
+exam: aws-security-specialty
+lang: es
+scenario: Una organización habilita el cifrado de EBS de forma predeterminada en us-east-1 después de encontrar volúmenes
+  de datos antiguos sin cifrar. Las instancias nuevas deben usar la clave predeterminada, mientras que los volúmenes existentes
+  requieren un plan de auditoría y corrección.
+question: ¿Qué debería esperar el ingeniero de seguridad de esta configuración de la cuenta?
+options:
+- id: a
+  text: Cifra inmediatamente todos los volúmenes y las instantáneas existentes en la región.
+- id: b
+  text: Cifra los volúmenes nuevos y las copias de instantáneas en la región, mientras que los recursos existentes requieren
+    una corrección por separado.
+- id: c
+  text: Habilita el cifrado para los volúmenes nuevos en todas las regiones de la cuenta.
+- id: d
+  text: Cifra los volúmenes existentes solo cuando se reinician sus instancias.
+explanation:
+  correct: El cifrado predeterminado de EBS es específico de cada región y se aplica a los volúmenes y las copias de instantáneas
+    que se creen. Los volúmenes y las instantáneas existentes no se modifican.
+  wrong:
+    a: La configuración no es un mecanismo de conversión retroactiva, por lo que siguen siendo necesarios un inventario y
+      una migración explícita.
+    c: El cifrado predeterminado de EBS se configura por separado para cada región, no para toda la cuenta en todas las regiones.
+    d: Reiniciar una instancia no convierte un volumen existente; se necesita un flujo de trabajo de instantánea o reemplazo.

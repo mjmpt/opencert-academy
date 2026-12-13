@@ -1,0 +1,20 @@
+id: awsdeng-q-0050
+exam: aws-data-engineer
+lang: ko
+scenario: 운영자가 동기식 Glue 태스크를 중지하려 하지만 워크플로 역할에 후속 작업을 중지할 권한이 없습니다.
+question: 문서화된 .sync 정책 템플릿과 연결된 작업은 무엇입니까?
+options:
+- id: a
+  text: states:DeleteStateMachine
+- id: b
+  text: glue:DeleteTable
+- id: c
+  text: glue:BatchStopJobRun
+- id: d
+  text: events:PutTargets
+explanation:
+  correct: Glue .sync IAM 템플릿에는 시작 및 모니터링 권한과 함께 BatchStopJobRun이 포함됩니다.
+  wrong:
+    a: 상태 머신을 삭제해도 Glue 실행은 중지되지 않습니다.
+    b: 테이블 삭제는 태스크 취소가 아닙니다.
+    d: EventBridge 대상 관리는 Glue 작업 중지 권한이 아닙니다.

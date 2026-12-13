@@ -1,0 +1,21 @@
+id: awsdop-q-0083
+exam: aws-devops-pro
+lang: ko
+scenario: 2026년 12월에 새 AWS 계정이 인시던트 대응 프로세스를 설계하고 있습니다. 제안된 런북은 Systems Manager Incident Manager에 등록해 대응 계획과 참여를
+  관리할 수 있다고 가정합니다.
+question: 아키텍트는 해당 종속성을 도입하기 전에 무엇을 해야 합니까?
+options:
+- id: a
+  text: 시험 가이드에 서비스가 나와 있으므로 모든 신규 계정이 사용할 수 있다고 가정합니다.
+- id: b
+  text: 인시던트 대응 프로세스를 CloudTrail만으로 대체합니다.
+- id: c
+  text: 현재 계정의 이용 자격을 확인하고, 신규 등록이 불가능하면 이용 가능한 워크플로를 선택합니다.
+- id: d
+  text: Incident Manager를 사용할 수 없으므로 AWS Health 이벤트 라우팅을 비활성화합니다.
+explanation:
+  correct: AWS 문서에 따르면 Incident Manager는 2025년 11월 7일부터 신규 고객을 받지 않으므로, 새 계정은 이용 자격을 확인하고 사용 가능한 접근 방식을 선택해야 합니다.
+  wrong:
+    a: 시험 가이드의 예시는 현재 서비스 등록 가능 여부보다 우선하지 않습니다.
+    b: CloudTrail은 감사 소스이지, 완전한 인시던트 조정 워크플로가 아닙니다.
+    d: Health 이벤트는 다른 사용 가능한 서비스를 통해 계속 라우팅하고 처리할 수 있습니다.

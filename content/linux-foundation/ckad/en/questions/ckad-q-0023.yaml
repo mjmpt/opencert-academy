@@ -1,0 +1,43 @@
+id: ckad-q-0023
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Test and production share the same Deployment and Service definitions. Production needs four replicas
+  while test remains at one.
+question: Where should the difference normally be expressed?
+options:
+- id: a
+  text: Change the shared base to four replicas and add a test patch back to one
+- id: b
+  text: Add a production overlay patch that sets the replica count while both environments reuse the base
+- id: c
+  text: Copy every base manifest into a separate production directory and stop referencing the base
+- id: d
+  text: Create a Helm release history entry for the production replica count
+answer:
+- b
+explanation:
+  correct: A targeted overlay keeps the common resources reusable and captures the production-only replica setting.
+  wrong:
+    a: Changing the base changes both environments unless separately overridden.
+    c: Copying all manifests forks the shared configuration and invites drift.
+    d: Kustomize overlays do not create Helm releases.
+sources:
+- url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/
+  title: Declarative management with Kustomize
+  checked: '2026-12-12'
+  expect:
+  - kubectl apply with --kustomize or -k flag
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

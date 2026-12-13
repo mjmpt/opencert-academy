@@ -1,0 +1,43 @@
+id: psmi-q-0024
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A manager wants the Scrum Master to guarantee that all selected features ship.
+question: Which response reflects the Scrum Master accountability?
+options:
+- id: a
+  text: Guarantee delivery by directing Developers
+- id: b
+  text: Order the Product Backlog personally
+- id: c
+  text: Help the team focus on valuable Increments that meet the Definition of Done
+- id: d
+  text: Approve each Developer’s estimate
+answer:
+- c
+explanation:
+  correct: The Scrum Master helps establish Scrum and improve the team’s effectiveness, supporting focus on valuable,
+    Done Increments.
+  wrong:
+    a: The Scrum Master does not direct Developers or guarantee delivery; Developers manage their work.
+    b: The Product Owner is accountable for effective Product Backlog management, not the Scrum Master.
+    d: Developers decide how to estimate their work; the Scrum Master does not approve each estimate.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - focus on creating high-value Increments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

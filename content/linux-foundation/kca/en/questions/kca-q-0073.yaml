@@ -1,0 +1,42 @@
+id: kca-q-0073
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator needs current policy results for a namespaced Deployment in `production`.
+question: Which report resource should they inspect?
+options:
+- id: a
+  text: PolicyReport in the production namespace
+- id: b
+  text: PolicyException
+- id: c
+  text: ClusterPolicyReport
+- id: d
+  text: GlobalContextEntry
+answer:
+- a
+explanation:
+  correct: PolicyReport is namespaced, so inspect the one in `production` for a namespaced Deployment there.
+  wrong:
+    b: PolicyException controls policy evaluation exceptions; it is not a results report.
+    c: ClusterPolicyReport is for results associated with cluster-scoped resources.
+    d: GlobalContextEntry provides shared context data, not policy results.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports
+  checked: '2026-12-13'
+  expect:
+  - Reports represent the current state of resources in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

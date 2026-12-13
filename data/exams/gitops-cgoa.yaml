@@ -1,0 +1,74 @@
+# Certified GitOps Associate. Vendor facts and current public outline verified 2026-12-13.
+exams:
+  - id: gitops-cgoa
+    vendor: Linux Foundation
+    name: "Certified GitOps Associate"
+    code: CGOA
+    version: "Current public CGOA outline checked 2026-12-13"
+    target_for_content: true
+    version_notes: "The Linux Foundation certification page currently lists the exam for purchase and publishes the outline below. No outline version number or retirement date is stated."
+    exam_languages: [en]
+    language_notes: "The Linux Foundation Available Languages table lists CGOA under English only. German, Japanese, and Simplified Chinese are not marked for CGOA. Polish is not listed as an available CGOA exam language. Checked 2026-12-13."
+    question_count: "to confirm (not stated on official pages checked)"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "75% (Linux Foundation Multiple Choice Exams FAQ)"
+    aliases: [CGOA, "Certified GitOps Associate"]
+    practice: { questions: 60, minutes: 90, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, pass], note: "60 practice items is an OCA estimate because the vendor does not publish an exam question count on the checked pages. The 75% practice threshold matches the Linux Foundation multiple-choice exam pass threshold. Practice duration matches the stated exam duration." }
+    price_usd: "$250 (exam only, listed price; regional pricing may vary)"
+    retirement: "not stated on the pages checked"
+    level: associate
+    checked: 2026-12-13
+    notes: "Online, remotely proctored exam. Linux Foundation lists no prerequisites and certification validity of two years."
+    sources:
+      - https://training.linuxfoundation.org/certification/certified-gitops-associate-cgoa/
+      - https://github.com/cncf/curriculum/blob/main/CGOA_Curriculum.pdf
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+    authoring_sources:
+      - https://opengitops.dev/
+      - https://fluxcd.io/flux/
+      - https://argo-cd.readthedocs.io/en/stable/
+    domains:
+      - id: gitops-cgoa-terminology
+        name: "GitOps Terminology"
+        weight: "20%"
+        objectives:
+          - { id: gitops-cgoa-terminology-1, name: "Explain continuous reconciliation" }
+          - { id: gitops-cgoa-terminology-2, name: "Recognize declarative descriptions and desired state" }
+          - { id: gitops-cgoa-terminology-3, name: "Identify state drift, reconciliation, and feedback loops" }
+          - { id: gitops-cgoa-terminology-4, name: "Describe GitOps managed systems and state stores" }
+          - { id: gitops-cgoa-terminology-5, name: "Explain rollback in a GitOps workflow" }
+      - id: gitops-cgoa-principles
+        name: "GitOps Principles"
+        weight: "30%"
+        objectives:
+          - { id: gitops-cgoa-principles-1, name: "Apply declarative desired state" }
+          - { id: gitops-cgoa-principles-2, name: "Explain versioned and immutable state" }
+          - { id: gitops-cgoa-principles-3, name: "Explain automatic pull of desired state" }
+          - { id: gitops-cgoa-principles-4, name: "Explain continuous reconciliation by agents" }
+      - id: gitops-cgoa-related-practices
+        name: "Related Practices"
+        weight: "16%"
+        objectives:
+          - { id: gitops-cgoa-related-practices-1, name: "Relate Configuration as Code to GitOps" }
+          - { id: gitops-cgoa-related-practices-2, name: "Relate Infrastructure as Code to GitOps" }
+          - { id: gitops-cgoa-related-practices-3, name: "Map DevOps and DevSecOps practices to GitOps" }
+          - { id: gitops-cgoa-related-practices-4, name: "Distinguish CI and CD roles in GitOps workflows" }
+      - id: gitops-cgoa-patterns
+        name: "GitOps Patterns"
+        weight: "20%"
+        objectives:
+          - { id: gitops-cgoa-patterns-1, name: "Compare deployment and release patterns" }
+          - { id: gitops-cgoa-patterns-2, name: "Describe progressive delivery patterns" }
+          - { id: gitops-cgoa-patterns-3, name: "Compare pull and event-driven approaches" }
+          - { id: gitops-cgoa-patterns-4, name: "Recognize in-cluster and external reconciler architectures" }
+          - { id: gitops-cgoa-patterns-5, name: "Explain state store management choices" }
+      - id: gitops-cgoa-tooling
+        name: "Tooling"
+        weight: "14%"
+        objectives:
+          - { id: gitops-cgoa-tooling-1, name: "Compare manifest formats and packaging" }
+          - { id: gitops-cgoa-tooling-2, name: "Compare Git and alternative state store systems" }
+          - { id: gitops-cgoa-tooling-3, name: "Describe Argo CD, Flux, and alternative reconciliation engines" }
+          - { id: gitops-cgoa-tooling-4, name: "Relate GitOps tools to notifications, observability, and CI tools" }

@@ -1,0 +1,26 @@
+id: ghf-q-0084
+exam: github-foundations
+lang: es
+scenario: Un miembro de una organización tiene una licencia de Copilot Business y puede usar Copilot en la mayoría
+  de los repositorios. El miembro no puede usar Copilot en un repositorio que la organización excluyó intencionalmente
+  del alcance de sus características en la nube.
+question: ¿Qué revisión permite identificar mejor el control que causa esta diferencia?
+options:
+- id: a
+  text: Elevar el rol del miembro en la organización al de propietario
+- id: b
+  text: Reemplazar la identidad administrada por una cuenta de colaborador externo
+- id: c
+  text: Comparar el alcance de las características del repositorio con los permisos del miembro en el repositorio
+- id: d
+  text: Cambiar la visibilidad del repositorio de privada a pública
+explanation:
+  correct: Las licencias, el alcance de las políticas y los permisos del repositorio son controles distintos; comparar
+    el repositorio excluido con uno permitido permite identificar el alcance pertinente.
+  wrong:
+    a: La propiedad de la organización es excesiva y no garantiza que el repositorio esté incluido en el alcance
+      de las características.
+    b: Cambiar el tipo de identidad no guarda relación con una exclusión del alcance de Copilot específica para
+      un repositorio.
+    d: La visibilidad pública no otorga por sí misma elegibilidad ni anula los controles de acceso al repositorio
+      de Copilot.

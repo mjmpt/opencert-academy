@@ -1,0 +1,21 @@
+id: ghf-q-0078
+exam: github-foundations
+lang: es
+scenario: Un desarrollador afirma que habilitar 2FA hará que su flujo de trabajo de Git por SSH actual solicite
+  un segundo factor en cada envío.
+question: ¿Qué explicación es correcta?
+options:
+- id: a
+  text: 2FA reemplaza la clave SSH por una clave de acceso
+- id: b
+  text: 2FA no cambia la autenticación SSH; SSH sigue usando la clave configurada
+- id: c
+  text: La clave de acceso del navegador se copia al cliente SSH
+- id: d
+  text: SSH se deshabilita cuando se habilita 2FA en la cuenta
+explanation:
+  correct: Habilitar 2FA no cambia la autenticación de la línea de comandos que usa URL SSH.
+  wrong:
+    a: Una clave de acceso no reemplaza la clave SSH.
+    c: Las claves de acceso del navegador no se copian automáticamente a la configuración SSH.
+    d: SSH sigue disponible con la clave configurada.

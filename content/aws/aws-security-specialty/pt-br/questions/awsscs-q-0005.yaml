@@ -1,0 +1,26 @@
+id: awsscs-q-0005
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa usa uma regra de supressão do GuardDuty para um recurso de teste conhecido. A equipe presume
+  que as descobertas suprimidas ainda criarão tíquetes no EventBridge para a revisão mensal de tendências, mas os
+  testes mostram que nenhum tíquete chega.
+question: Qual explicação deve orientar a próxima decisão de design da equipe?
+options:
+- id: a
+  text: O EventBridge recebe descobertas do GuardDuty somente depois que um alarme do CloudWatch muda de estado.
+- id: b
+  text: O GuardDuty envia descobertas ao EventBridge somente quando uma assinatura de e-mail do SNS é confirmada.
+- id: c
+  text: Descobertas arquivadas automaticamente por regras de supressão não são enviadas ao EventBridge.
+- id: d
+  text: A agregação do Security Hub desabilita a entrega pelo EventBridge em todas as regiões vinculadas.
+explanation:
+  correct: O GuardDuty informa que as descobertas arquivadas automaticamente por regras de supressão não são enviadas
+    ao EventBridge, inclusive as ocorrências subsequentes após a supressão.
+  wrong:
+    a: O GuardDuty publica eventos de descoberta diretamente no EventBridge. Um alarme do CloudWatch não é um pré-requisito
+      para a geração de eventos.
+    b: A confirmação da assinatura do SNS é relevante quando o SNS é o destino selecionado, mas não controla se
+      o GuardDuty publica um evento no EventBridge.
+    d: A agregação entre regiões do Security Hub não desabilita, em geral, o caminho separado de eventos do GuardDuty
+      pelo EventBridge.

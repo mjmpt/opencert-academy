@@ -1,0 +1,45 @@
+id: az700-q-0042
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Front Door origin group has two healthy application origins that should both receive normal traffic.
+  One origin is intended to receive twice the share of the other.
+question: Which setting expresses the intended distribution?
+options:
+- id: a
+  text: Give the first origin a lower numeric priority and leave weights equal
+- id: b
+  text: Assign relative weights of two to one at the same priority
+- id: c
+  text: Disable health probes so both origins remain eligible
+- id: d
+  text: Set the origin host header to the preferred origin hostname
+answer:
+- b
+explanation:
+  correct: Front Door origins support priority for primary and backup behavior and weight for distribution.
+  wrong:
+    a: Priority expresses preference and failover order, not the relative share among same-tier backends.
+    c: Disabling probes removes health-based eligibility and does not express a two-to-one distribution.
+    d: The host header supports application routing and certificate behavior, not origin traffic proportions.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-origin
+  title: How to configure an origin for Azure Front Door (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Before you can create an Azure Front Door origin
+  - With this value you can set primary, secondary, and backup origins
+  - Assign weights to your origins to determine how traffic gets distributed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

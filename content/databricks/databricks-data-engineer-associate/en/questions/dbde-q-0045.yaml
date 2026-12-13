@@ -1,0 +1,47 @@
+id: dbde-q-0045
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Gold aggregate reads sources that can receive corrections and deletes. The dashboard needs
+  a persisted current result but does not require millisecond updates.
+question: Which design is the best fit?
+options:
+- id: a
+  text: An append-only streaming table that ignores source corrections
+- id: b
+  text: A materialized view refreshed by a Lakeflow pipeline
+- id: c
+  text: A regular view persisted as a physical table automatically
+- id: d
+  text: A temporary view queried by external dashboards
+answer:
+- b
+explanation:
+  correct: A materialized view is appropriate for a persisted aggregate that must reflect source corrections
+    and deletes when refresh latency is acceptable.
+  wrong:
+    a: An append-only streaming table does not inherently reconcile source corrections and deletes into
+      the current aggregate.
+    c: A regular view computes from its sources when queried; it is not automatically persisted as a physical
+      table.
+    d: A temporary view is scoped to the pipeline and is not the persisted dataset required by external
+      dashboards.
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/concepts
+  title: Lakeflow pipeline concepts
+  checked: '2026-12-13'
+  expect:
+  - A materialized view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

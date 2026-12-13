@@ -1,0 +1,16 @@
+id: pmp-q-0030
+exam: pmp
+lang: pl
+scenario: "Analiza pokazuje, że organ regulacyjny ma duże uprawnienia, ale niewielkie zainteresowanie, o ile zestawy dowodów są przekazywane w terminach ustawowych. Grupa rolników ma duże zainteresowanie i umiarkowany wpływ."
+question: "Jak właściwie dostosować działania?"
+options:
+  - { id: a, text: "Ignorować organ regulacyjny do dnia złożenia dokumentów" }
+  - { id: b, text: "Przekazać rolnikom bez zmian zestaw dokumentów składanych organowi regulacyjnemu" }
+  - { id: c, text: "Wysyłać obu grupom ten sam comiesięczny biuletyn" }
+  - { id: d, text: "Organowi regulacyjnemu przekazywać dowody zgodnie z harmonogramem ustawowym. Rolnikom zapewnić wieczorne spotkania, mapy prostym językiem i odpowiedzi przed rozpoczęciem modelowania" }
+explanation:
+  correct: "Dostosowanie uwzględnia treść, kanał i termin zgodnie z przeanalizowanymi potrzebami. Organ regulacyjny wymaga dotrzymania harmonogramu. Rolnicy potrzebują przystępnych formatów i konkretnych odpowiedzi."
+  wrong:
+    a: "Nieoczekiwane przekazanie dokumentów narusza oczekiwania wynikające z wymogów ustawowych."
+    b: "Nieprzystosowane dokumenty techniczne nie zaspokajają potrzeby użycia prostego języka."
+    c: "Jednolite biuletyny nie odpowiadają na potrzeby żadnej z grup."

@@ -1,0 +1,26 @@
+id: lfcs-q-0074
+exam: lfcs
+lang: de
+scenario: Ein Vordergrund-Worker wird nach dem Verlust des Zugriffs auf seine vorgelagerte Warteschlange mit einem
+  Status ungleich null beendet. Die Administration möchte, dass systemd nach diesem Fehler eine Wiederherstellung
+  versucht und einen ausdrücklich angeforderten manuellen Stopp respektiert.
+question: Welche Diensteinstellung entspricht dieser Wiederherstellungsrichtlinie am besten?
+options:
+- id: a
+  text: Restart=always
+- id: b
+  text: Type=oneshot
+- id: c
+  text: RemainAfterExit=yes
+- id: d
+  text: Restart=on-failure
+explanation:
+  correct: '`on-failure` startet einen langlebigen Dienst nach einem nicht ordnungsgemäßen Beenden oder einer Zeitüberschreitung
+    neu. Ein über systemctl angeforderter Stopp löst keinen Neustart aus.'
+  wrong:
+    a: '`always` startet auch nach ordnungsgemäßem Beenden neu. Das entspricht nicht der angegebenen Richtlinie
+      und kann einen beabsichtigten Programmabschluss verhindern.'
+    b: '`oneshot` beschreibt eine kurze Aufgabe, die nach ihrem Befehl beendet wird. Damit wird kein Wiederherstellungsverhalten
+      für einen dauerhaft laufenden Worker festgelegt.'
+    c: '`RemainAfterExit` ändert, ob ein abgeschlossener Dienst als aktiv gilt. Ein fehlgeschlagener Worker wird
+      dadurch nicht neu gestartet.'

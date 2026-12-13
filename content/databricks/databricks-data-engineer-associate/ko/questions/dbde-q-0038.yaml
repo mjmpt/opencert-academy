@@ -1,0 +1,20 @@
+id: dbde-q-0038
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 데이터 웨어하우스는 정확히 중복될 수 있는 판매 행을 받습니다. 보고서에는 business_date 및 store_id별 총계 하나가 필요하며 각 행에는 item_id가 포함됩니다.
+question: 요청한 출력 단위를 생성하는 그룹화는 무엇입니까?
+options:
+- id: a
+  text: business_date, store_id 및 item_id로 그룹화
+- id: b
+  text: store_id 및 transaction_id로 그룹화
+- id: c
+  text: business_date 및 store_id로 그룹화
+- id: d
+  text: 모든 입력 열로 그룹화
+explanation:
+  correct: 이 그룹화 열은 날짜 및 매장마다 하나의 집계 결과를 생성합니다.
+  wrong:
+    a: item_id를 포함하면 품목별로 별도의 행이 생성되어 요청한 출력 단위보다 세분화됩니다.
+    b: 트랜잭션 단위 그룹은 요청한 일일 총계를 생성하지 않습니다.
+    d: 모든 열로 그룹화하면 대부분 행 수준의 세부 정보가 그대로 유지됩니다.

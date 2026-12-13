@@ -1,0 +1,21 @@
+id: ghf-q-0047
+exam: github-foundations
+lang: pt-br
+scenario: Um engenheiro cria um Gist secreto contendo uma reprodução sanitizada e envia a URL para um contato do
+  fabricante.
+question: Que suposição sobre o acesso a esse Gist o engenheiro deve fazer?
+options:
+- id: a
+  text: Somente colaboradores do repositório podem visualizá-lo.
+- id: b
+  text: Ele fica visível somente depois que uma solicitação de pull é mesclada.
+- id: c
+  text: Qualquer pessoa que receber a URL pode visualizá-lo.
+- id: d
+  text: É necessário implantar o GitHub Pages para abri-lo.
+explanation:
+  correct: Um Gist secreto não é listado, mas as pessoas que conhecem sua URL podem visualizá-lo.
+  wrong:
+    a: O acesso a uma URL de Gist não se limita aos colaboradores do repositório.
+    b: Os Gists são independentes do estado de mesclagem das solicitações de pull.
+    d: Os Gists não dependem da implantação do Pages.

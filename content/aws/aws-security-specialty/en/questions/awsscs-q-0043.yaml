@@ -1,0 +1,49 @@
+id: awsscs-q-0043
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data processing service runs on Amazon EC2 and must read objects from one S3 prefix. An engineer proposes
+  putting a long-lived IAM access key in the application's configuration file.
+question: Which authentication approach should the security engineer recommend?
+options:
+- id: a
+  text: Add the account root user's access key to the instance user data so each process can retrieve it at startup.
+- id: b
+  text: Attach an IAM role through an instance profile and have the application use a credential provider that refreshes
+    temporary credentials.
+- id: c
+  text: Create an IAM user for the EC2 instance and copy its access key into the machine image.
+- id: d
+  text: Put the access key in an S3 object and grant the instance public read access to that object.
+answer:
+- b
+explanation:
+  correct: An instance profile makes the attached role available to applications on the instance, which can use
+    temporary credentials that refresh automatically. The role can be scoped to the required S3 prefix.
+  wrong:
+    a: Root credentials provide excessive account-wide authority and user data is not a suitable secret distribution
+      mechanism.
+    c: Baking an IAM user's long-lived key into an image spreads a reusable secret to every copy and requires manual
+      rotation.
+    d: Public access to a credential object exposes the secret beyond the workload and creates a path for unauthorized
+      AWS use.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html
+  title: Use an IAM role to grant permissions to applications running on Amazon EC2 instances
+  checked: '2026-12-13'
+  expect:
+  - use an IAM role to manage temporary credentials
+  - role credentials are temporary and updated automatically
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ghf-q-0049
+exam: github-foundations
+lang: ko
+scenario: 개발자가 작업 모드를 변경하지 않고 현재 Copilot Chat 상호 작용에 사용되는 AI 모델을 바꾸려고 합니다.
+question: 사용 가능한 채팅 모델을 선택하기 위한 컨트롤은 무엇인가요?
+options:
+- id: a
+  text: 리포지토리 브랜치 선택기
+- id: b
+  text: 워크플로 트리거 메뉴
+- id: c
+  text: 채팅 모델 선택기
+- id: d
+  text: 풀 리퀘스트 검토 설정
+explanation:
+  correct: Copilot Chat은 지원되는 클라이언트와 계정 환경에서 사용할 수 있는 모델 중 하나를 선택하는 모델 선택 컨트롤을 제공합니다.
+  wrong:
+    a: 브랜치 선택기는 리포지토리 컨텍스트를 변경하며, 채팅에 사용되는 모델을 변경하지 않습니다.
+    b: 워크플로 트리거는 GitHub Actions 자동화를 제어합니다.
+    d: 검토 설정은 풀 리퀘스트 정책에 영향을 주며, Copilot 모델 선택에는 영향을 주지 않습니다.

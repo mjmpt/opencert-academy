@@ -1,0 +1,46 @@
+id: redis-q-0041
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A search result is refreshed by replacing its string value. The original key had 600 seconds remaining,
+  but after client.set(key, new_value) ttl returns -1.
+question: Which explanation fits Redis behavior?
+options:
+- id: a
+  text: TTL returns -1 whenever a string value is updated.
+- id: b
+  text: redis-py converts seconds into a persistent timeout unless setex is used.
+- id: c
+  text: Ordinary SET replaced the value and cleared the prior expiration.
+- id: d
+  text: Redis expiration applies only to keys created by EXPIRE, not keys set by clients.
+answer:
+- c
+explanation:
+  correct: A replacement with SET clears an existing timeout unless the command supplies a new expiry or uses KEEPTTL.
+    TTL -1 therefore indicates the key is persistent.
+  wrong:
+    a: TTL does not return -1 for every string update; in-place mutations can retain the timeout.
+    b: redis-py forwards the command semantics; it does not make SET persistent by default as a special client rule.
+    d: A client can establish expiry with SET options or a later expiration command; expiry is not restricted to
+      a key created by EXPIRE.
+sources:
+- url: https://redis.io/docs/latest/commands/expire/
+  title: TTL command reference (Redis)
+  checked: '2026-12-13'
+  expect:
+  - The timeout will only be cleared by commands that delete or overwrite the contents of the key
+  - KEEPTTL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

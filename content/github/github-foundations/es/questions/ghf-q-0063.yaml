@@ -1,0 +1,22 @@
+id: ghf-q-0063
+exam: github-foundations
+lang: es
+scenario: Un colaborador hace una pequeña edición en github.dev, pero no la ha confirmado. Planea cambiar de navegador
+  antes de volver al trabajo.
+question: ¿Cuál es el siguiente paso más seguro?
+options:
+- id: a
+  text: Cerrar el navegador porque las ediciones se envían automáticamente
+- id: b
+  text: Suponer que GitHub ya guardó la edición en el repositorio
+- id: c
+  text: Crear un Codespace y esperar que importe el almacenamiento local del navegador
+- id: d
+  text: Confirmar el cambio en la rama prevista antes de cambiar de navegador
+explanation:
+  correct: El editor web conserva el trabajo en el almacenamiento local del navegador hasta que se confirma, por
+    lo que confirmarlo hace que el cambio quede registrado de forma duradera en el historial del repositorio.
+  wrong:
+    a: Las ediciones no se confirman ni se envían automáticamente al cerrar el navegador.
+    b: Las ediciones sin confirmar todavía no se han guardado como un cambio en el repositorio.
+    c: Un Codespace no importa automáticamente el almacenamiento local del editor del navegador.

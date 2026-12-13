@@ -1,0 +1,26 @@
+id: az700-q-0004
+exam: az-700
+lang: it
+scenario: Un servizio della piattaforma deve essere distribuito in una subnet. La
+  documentazione del servizio richiede la delega della subnet e il team di rete sta
+  pianificando la capacità per la futura scalabilità orizzontale.
+question: Quali due azioni deve intraprendere il team? Selezionane due.
+options:
+- id: a
+  text: Verificare lo spazio dei nomi di delega del servizio e i vincoli della subnet
+- id: b
+  text: Presumere che la delega equivalga a un endpoint di servizio
+- id: c
+  text: Riservare capacità sufficiente in subnet non sovrapposte per la crescita prevista
+    del servizio
+- id: d
+  text: Inserire nella subnet appliance di rete non correlate senza verificare le
+    regole del servizio
+explanation:
+  correct: I requisiti di delega e dimensionamento dipendono dal servizio; la capacità
+    della subnet deve tenere conto della crescita prevista.
+  wrong:
+    b: La delega e gli endpoint di servizio sono meccanismi di rete diversi, con finalità
+      differenti.
+    d: Le subnet delegate possono avere limiti specifici del servizio per il posizionamento;
+      la condivisione va confermata nella documentazione del servizio.

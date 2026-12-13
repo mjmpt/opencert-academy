@@ -1,0 +1,47 @@
+id: cks-q-0013
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster administrator downloads kubectl v1.37.1 for a Linux amd64 jump host. The approved change requires
+  the binary to be checked before installation.
+question: Which validation step best detects a corrupted or mismatched download?
+options:
+- id: a
+  text: Download the v1.37.1 amd64 checksum and compare it with the staged binary using sha256sum --check.
+- id: b
+  text: Run kubectl version and install if it reports v1.37.1.
+- id: c
+  text: Compare the binary's file size with the ARM64 kubectl file from the cache.
+- id: d
+  text: Rename the executable to kubectl-v1.37.1 and copy it into /usr/local/bin.
+answer:
+- a
+explanation:
+  correct: The checksum must correspond to the same release and architecture as the binary. A matching SHA-256 comparison
+    checks the staged bytes against the published digest.
+  wrong:
+    b: Version output reports build information, but does not compare the file with the published artifact digest.
+    c: A different architecture's size is not an integrity reference and does not establish that the amd64 file
+      is intact.
+    d: Renaming and installing do not validate artifact bytes and would place the unchecked file in a privileged
+      path.
+sources:
+- url: https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/
+  title: Install and Set Up kubectl on Linux (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Download the same version of the binary and checksum.
+  - sha256sum --check
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

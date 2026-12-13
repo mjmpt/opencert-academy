@@ -1,0 +1,25 @@
+id: ghactions-q-0124
+exam: github-actions
+lang: es
+scenario: Una matriz de compatibilidad tiene doce trabajos independientes. Un grupo de ejecutores autohospedados puede manejar
+  cuatro trabajos simultáneamente de forma segura antes de que aumenten considerablemente los tiempos de espera en la cola.
+question: ¿Qué configuración de la estrategia limita directamente los trabajos simultáneos de la matriz a la capacidad disponible?
+options:
+- id: a
+  text: Establezca fail-fast en false para que GitHub no programe más de cuatro trabajos.
+- id: b
+  text: Establezca max-parallel en 4 en la estrategia de la matriz.
+- id: c
+  text: Establezca el tiempo de espera del trabajo en cuatro minutos para restringir el uso del ejecutor.
+- id: d
+  text: Agregue needs entre cada trabajo de la matriz para que se ejecuten en serie.
+explanation:
+  correct: La configuración max-parallel de la matriz limita cuántos trabajos de la matriz se ejecutan al mismo tiempo, lo
+    que permite al equipo ajustar la simultaneidad a la capacidad de los ejecutores.
+  wrong:
+    a: fail-fast controla si se cancela el trabajo restante de la matriz después de un fallo. No establece el número máximo
+      de trabajos simultáneos.
+    c: Un tiempo de espera controla cuánto puede ejecutarse un trabajo antes de que se cancele. No limita cuántos trabajos
+      se inician a la vez.
+    d: needs expresa dependencias entre trabajos. Las dependencias artificiales serializan el trabajo en lugar de establecer
+      un límite claro de simultaneidad.

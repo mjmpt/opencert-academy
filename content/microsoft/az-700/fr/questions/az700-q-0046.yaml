@@ -1,0 +1,25 @@
+id: az700-q-0046
+exam: az-700
+lang: fr
+scenario: Un ingénieur consommateur crée un point de terminaison privé à l’aide de l’alias d’un service partenaire.
+  Le point de terminaison reste en attente et la connexion de l’application expire.
+question: Quelle action doit avoir lieu avant que la connexion puisse transporter du trafic ?
+options:
+- id: a
+  text: Le consommateur doit attribuer une adresse IP publique statique à la carte réseau du point de terminaison
+- id: b
+  text: Le fournisseur doit approuver la demande de connexion du point de terminaison privé
+- id: c
+  text: Le consommateur doit créer un appairage de réseaux virtuels avec le fournisseur
+- id: d
+  text: Le fournisseur doit ajouter le sous-réseau du consommateur à un enregistrement DNS public
+explanation:
+  correct: Le fournisseur doit approuver la demande de connexion du point de terminaison privé. Une connexion en
+    attente ne peut pas encore transporter de trafic.
+  wrong:
+    a: Un point de terminaison privé utilise une adresse privée dans le réseau virtuel du consommateur, et non une
+      adresse IP publique.
+    c: Le service Private Link évite d’exiger un appairage direct des réseaux virtuels entre le fournisseur et le
+      consommateur.
+    d: Un enregistrement DNS public n’approuve pas la connexion côté fournisseur et ne crée pas le chemin de données
+      privé.

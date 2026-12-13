@@ -1,0 +1,25 @@
+id: pcet-q-0024
+exam: python-pcet
+lang: es
+scenario: La compilación candidata de una biblioteca supera todas las comprobaciones planificadas, excepto una prueba de integración
+  bloqueada porque el receptor controlado de avisos no está disponible. El responsable de versiones debe documentar la evidencia
+  y decidir si se procede.
+question: ¿Qué informe ofrece la base más clara para revisar posteriormente esa decisión?
+options:
+- id: a
+  text: Una nota que diga que la compilación parecía aceptable y que el equipo estaba ocupado.
+- id: b
+  text: La revisión candidata, el alcance y el comando de prueba, los resultados, el comportamiento bloqueado y los riesgos
+    aceptados o sin resolver.
+- id: c
+  text: Una afirmación de que el conjunto de pruebas se superó porque la prueba bloqueada no se ejecutó.
+- id: d
+  text: Una copia de los nombres de las pruebas sin la revisión, los resultados ni el entorno.
+explanation:
+  correct: Un informe de finalización útil identifica qué revisión y alcance se comprobaron, qué se ejecutó, qué no se ejecutó
+    y cómo se gestionó el riesgo restante.
+  wrong:
+    a: Esta nota no aporta evidencia reproducible ni identifica el comportamiento que sigue sin verificarse.
+    c: Una prueba bloqueada no es un resultado satisfactorio. El informe debe conservar esa limitación en lugar de presentarla
+      como un éxito.
+    d: Los nombres de las pruebas por sí solos no muestran qué versión candidata se probó ni qué resultados se observaron.

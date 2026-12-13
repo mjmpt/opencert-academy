@@ -1,0 +1,25 @@
+id: ghactions-q-0064
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe publica uma action em JavaScript cujos metadados apontam para `dist/index.js`. Usuários relatam
+  que a action não encontra seu ponto de entrada depois que fixam a nova tag de lançamento.
+question: Qual verificação de metadados e pacote a equipe deve realizar?
+options:
+- id: a
+  text: Confirme que `dist/index.js` existe na referência selecionada e corresponde ao runtime Node declarado.
+- id: b
+  text: Mova `action.yml` para `.github/workflows` para que seja lido como um job de workflow.
+- id: c
+  text: Substitua a seção `runs` por uma declaração de evento `workflow_dispatch`.
+- id: d
+  text: Coloque a descrição da saída em `package.json` e remova o arquivo de metadados da action.
+explanation:
+  correct: Os metadados de JavaScript identificam tanto o runtime Node quanto o arquivo de entrada `runs.main`.
+    A referência selecionada da action deve conter esse arquivo no caminho indicado.
+  wrong:
+    b: Um arquivo de workflow pertence a `.github/workflows`; os metadados da action ficam junto ao pacote da action
+      e descrevem sua implementação.
+    c: '`workflow_dispatch` é um gatilho de workflow. Não pode substituir os metadados de execução exigidos pela
+      action.'
+    d: Os metadados do pacote não substituem o contrato obrigatório de metadados da action, incluindo a configuração
+      de execução.

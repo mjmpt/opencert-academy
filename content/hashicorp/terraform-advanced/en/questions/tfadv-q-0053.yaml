@@ -1,0 +1,44 @@
+id: tfadv-q-0053
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release pipeline uses a module hosted in a Git repository. The operations lead needs every deployment
+  to use the exact same reviewed source revision.
+question: Which source reference best supports repeatable installation of that Git module?
+options:
+- id: a
+  text: The repository default branch with no query parameter
+- id: b
+  text: A mutable development branch named in the source URL
+- id: c
+  text: The repository URL with no revision because init caches the code
+- id: d
+  text: A specific reviewed commit hash in the source URL ref query
+answer:
+- d
+explanation:
+  correct: A commit hash identifies the specific Git revision to retrieve, which makes the intended module code
+    explicit for repeatable deployment.
+  wrong:
+    a: The default branch can advance, so a later initialization can retrieve different module content.
+    b: A branch name is a moving reference and may resolve to a different commit after a push.
+    c: A local initialization cache does not make an unpinned source reproducible across clean workers.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - SHA-1 hash
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

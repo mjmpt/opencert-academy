@@ -1,0 +1,21 @@
+id: awsdop-q-0072
+exam: aws-devops-pro
+lang: ko
+scenario: 중앙 모니터링 계정에서 연결된 워크로드 계정의 지표와 로그를 확인하여 계정 간 애플리케이션 문제를 해결해야 합니다.
+question: 이 요구를 충족하는 CloudWatch 기능은 무엇입니까?
+options:
+- id: a
+  text: CloudWatch 지표 필터
+- id: b
+  text: CloudWatch Logs 보존 정책
+- id: c
+  text: CloudWatch 계정 간 관측성
+- id: d
+  text: CloudTrail 이벤트 기록
+explanation:
+  correct: 계정 간 관측성을 사용하면 중앙 모니터링 계정에서 연결된 소스 계정의 지표, 로그 및 추적을 확인할 수 있습니다. 지표 필터는 로그에서 지표를 도출하고, 보존은 데이터 수명을 제어하며,
+    이벤트 기록은 API 감사 보기입니다.
+  wrong:
+    a: 지표 필터는 일치하는 로그 이벤트에서 지표를 도출하지만, 그 자체로 계정 간 가시성을 설정하지는 않습니다.
+    b: 보존 정책은 로그 수명을 설정하며 워크로드 계정을 모니터링 계정에 연결하지 않습니다.
+    d: CloudTrail 이벤트 기록은 API 감사 소스이며, 통합된 계정 간 CloudWatch 보기가 아닙니다.

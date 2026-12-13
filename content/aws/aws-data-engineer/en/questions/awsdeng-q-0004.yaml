@@ -1,0 +1,43 @@
+id: awsdeng-q-0004
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A consumer writes an S3 object and then fails before its next checkpoint. It restarts and reads the same
+  records again.
+question: Which pipeline property should the team design for?
+options:
+- id: a
+  text: Consumers always receive each record once after a successful write.
+- id: b
+  text: The stream changes the business event identifier during a retry.
+- id: c
+  text: Checkpointing should be disabled so the consumer skips the records.
+- id: d
+  text: Consumer retries can repeat processing, so output effects need safe retry behavior.
+answer:
+- d
+explanation:
+  correct: A restart from the last checkpoint can redeliver records, so the destination effect should tolerate repeats.
+  wrong:
+    a: A write may succeed before the consumer checkpoints, which allows the record to be processed again.
+    b: The cited retry behavior does not imply the service rewrites a business identifier.
+    c: Disabling checkpoints does not provide reliable processing and can lose progress tracking.
+sources:
+- url: https://docs.aws.amazon.com/streams/latest/dev/kinesis-record-processor-duplicates.html
+  title: Handle duplicate records (AWS)
+  checked: '2026-12-13'
+  expect:
+  - restart processing records from the last checkpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

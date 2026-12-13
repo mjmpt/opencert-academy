@@ -1,0 +1,24 @@
+id: ghf-q-0026
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe pretende contribuir com uma correção para um projeto público existente e abrir uma solicitação
+  de pull no repositório original.
+question: Qual ponto de partida preserva essa relação de colaboração?
+options:
+- id: a
+  text: Um repositório gerado a partir de um modelo
+- id: b
+  text: Um novo repositório sem relação, com arquivos copiados
+- id: c
+  text: Uma nova ramificação em um repositório sem relação
+- id: d
+  text: Um fork do repositório upstream
+explanation:
+  correct: Um fork mantém uma relação com o repositório upstream e é apropriado para contribuir com alterações de
+    volta ao projeto original. Repositórios gerados a partir de modelos têm históricos sem relação, enquanto arquivos
+    copiados ou ramificações em repositórios sem relação não estabelecem a relação necessária.
+  wrong:
+    a: Um repositório gerado a partir de um modelo tem um histórico sem relação, portanto não é o ponto de partida
+      vinculado ao upstream para uma contribuição.
+    b: Arquivos copiados em um novo repositório sem relação não preservam a relação de fork com o upstream.
+    c: Uma ramificação em um repositório sem relação continua sem ter relação com o projeto original.

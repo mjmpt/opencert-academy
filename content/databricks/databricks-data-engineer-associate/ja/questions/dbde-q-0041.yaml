@@ -1,0 +1,20 @@
+id: dbde-q-0041
+exam: databricks-data-engineer-associate
+lang: ja
+scenario: バッチ集計に多数の小さなシャッフルタスクがあります。エンジニアはAQEが有効であることを確認し、Sparkに実行計画と入力サイズに基づいてシャッフルのパーティション分割を選択させたいと考えています。
+question: 自動最適化シャッフルで、ドキュメントに記載されている設定値はどれですか？
+options:
+- id: a
+  text: spark.sql.shuffle.partitions = 200
+- id: b
+  text: spark.sql.shuffle.partitions = auto
+- id: c
+  text: spark.databricks.optimizer.adaptive.enabled = false
+- id: d
+  text: spark.sql.adaptive.coalescePartitions.enabled = false
+explanation:
+  correct: AQEのドキュメントによると、autoは対応するワークロードで自動最適化シャッフルを有効にします。
+  wrong:
+    a: 200はドキュメントに記載されているデフォルト値であり、自動最適化の設定値ではありません。
+    c: AQEを無効にすると適応的な動作がなくなり、シャッフルのパーティション分割を選択するよう求めることにはなりません。
+    d: コアレッシングを無効にすると、過剰なシャッフルパーティションを減らすことに逆行します。

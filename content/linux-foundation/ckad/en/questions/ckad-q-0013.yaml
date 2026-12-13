@@ -1,0 +1,44 @@
+id: ckad-q-0013
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release manager wants to validate green Pods privately, then switch all production Service traffic from
+  blue.
+question: Which approach matches blue-green delivery?
+options:
+- id: a
+  text: Delete blue Pods after changing the green image in place.
+- id: b
+  text: Put both colors behind one selector and assume the Service assigns equal traffic.
+- id: c
+  text: Run both Deployments and patch the production Service selector after validation.
+- id: d
+  text: Scale the blue Deployment to zero, then create green with the same labels.
+answer:
+- c
+explanation:
+  correct: Blue-green keeps parallel versions and switches the active Service selector after candidate validation.
+  wrong:
+    a: Changing one Deployment image is a rolling update, not a parallel blue-green pair.
+    b: A basic Service selector does not configure a precise or equal percentage split.
+    d: Scaling blue to zero removes the ready rollback fleet before green is proven.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - A Deployment provides declarative updates for Pods and ReplicaSets
+  - maxUnavailable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

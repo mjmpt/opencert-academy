@@ -1,0 +1,23 @@
+id: az700-q-0038
+exam: az-700
+lang: pt-br
+scenario: O Application Gateway marca todos os servidores de um pool de API como não íntegros. A API atende por
+  HTTPS na porta 8443, seleciona o site pelo nome do host e disponibiliza a prontidão em `/ready`.
+question: O que o engenheiro deve verificar primeiro na sonda personalizada e na configuração do back-end?
+options:
+- id: a
+  text: Sondar HTTPS na porta 8443 em `/ready` com o host esperado e tráfego permitido da sub-rede do gateway
+- id: b
+  text: Sondar HTTP na porta 80 em `/` e remover o nome do host da API
+- id: c
+  text: Sondar o listener público na porta 443 a partir da sub-rede do cliente
+- id: d
+  text: Desabilitar as sondas e aumentar o tempo limite das solicitações do listener
+explanation:
+  correct: A sonda deve alcançar a porta HTTPS e o caminho de prontidão reais do back-end, usando o comportamento
+    de host exigido pelo aplicativo.
+  wrong:
+    b: A API não atende em HTTP na porta 80, e a seleção do site depende do host esperado.
+    c: A sonda avalia a integridade do back-end, portanto verificar o listener público não testa o endpoint de back-end.
+    d: Desabilitar as verificações de integridade pode enviar solicitações a instâncias indisponíveis, e o tempo
+      limite do listener não corrige a incompatibilidade da sonda.

@@ -1,0 +1,46 @@
+id: jsec-q-0054
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The SRX is connected to ATP Cloud and the expected security rule is installed. The help desk says that
+  a known test flow creates no cloud sample, and the administrator needs to determine whether the configured policy
+  view selects the intended profile.
+question: Which command is the most direct next check?
+options:
+- id: a
+  text: show services advanced-anti-malware policy
+- id: b
+  text: show chassis cluster information
+- id: c
+  text: show services advanced-anti-malware statistics
+- id: d
+  text: show system users
+answer:
+- a
+explanation:
+  correct: The policy command displays the ATP Cloud policy on the SRX for debugging and lets the administrator
+    compare its effective settings with the intended profile.
+  wrong:
+    b: Cluster information concerns chassis cluster state, not the effective ATP Cloud policy.
+    c: Statistics show service counts such as processed or blocked sessions, but do not directly verify the policy
+      selection.
+    d: Logged-in users do not show which ATP Cloud policy or profile is applied.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/task/atp-cloud-policy-creating-cli.html
+  title: Configure Juniper ATP Cloud Policy
+  checked: 2026-12-13
+  expect:
+  - Configure the firewall policy to enable the advanced anti-malware (AAMW) application service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

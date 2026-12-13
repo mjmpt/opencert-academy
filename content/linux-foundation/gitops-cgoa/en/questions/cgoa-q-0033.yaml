@@ -1,0 +1,45 @@
+id: cgoa-q-0033
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team removes a manifest from its Git path while investigating a replacement. Flux still
+  manages the old object, and the Kustomization has pruning enabled.
+question: What is the likely consequence after Flux reconciles the changed source?
+options:
+- id: a
+  text: The old object is guaranteed to remain because GitOps only updates existing objects.
+- id: b
+  text: The previously applied object can be deleted because pruning is enabled.
+- id: c
+  text: The controller converts the missing manifest into a disabled resource in Git.
+- id: d
+  text: The controller permanently suspends reconciliation whenever a file is removed.
+answer:
+- b
+explanation:
+  correct: Flux pruning garbage collects objects previously applied but missing from the current source revision.
+    A removal should be reviewed as a potentially destructive change.
+  wrong:
+    a: Pruning explicitly allows removal of tracked objects missing from source.
+    c: The controller does not rewrite the repository or synthesize a disabled manifest.
+    d: Removing a source file does not itself suspend the controller or its reconciliation loop.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Flux Kustomization
+  checked: '2026-12-13'
+  expect:
+  - correcting any existing drift
+  - The minimum value should be 60 seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

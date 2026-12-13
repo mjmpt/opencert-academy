@@ -1,0 +1,45 @@
+id: otca-q-0009
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Java service needs request and database spans before the next release, but the team cannot safely make
+  broad application changes during its freeze.
+question: Which first step best fits this constraint while still allowing the team to check coverage?
+options:
+- id: a
+  text: Enable a supported zero-code integration on one staging instance and inspect representative requests.
+- id: b
+  text: Add a custom span to every method in the application and deploy it fleet-wide.
+- id: c
+  text: Configure a Collector exporter and assume it will create spans for framework calls.
+- id: d
+  text: Increase backend retention and wait for existing application logs to become traces.
+answer:
+- a
+explanation:
+  correct: A supported automatic integration can provide framework telemetry with limited application edits. A staging
+    pilot lets the team verify actual coverage before expanding.
+  wrong:
+    b: A broad source change conflicts with the freeze and creates unnecessary instrumentation volume.
+    c: A Collector can receive and process telemetry, but it does not create application spans that were never recorded.
+    d: Retention changes storage duration. Logs do not become trace spans through retention.
+sources:
+- url: https://opentelemetry.io/docs/concepts/instrumentation/zero-code/
+  title: Zero-code instrumentation (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Zero-code instrumentation
+  - typically as an agent or agent-like installation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

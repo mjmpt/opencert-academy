@@ -1,0 +1,49 @@
+id: awsscs-q-0022
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An incident team changes an EC2 instance's security groups to a restrictive isolation group. A suspicious
+  connection established before the change continues to exchange data.
+question: What should the responders understand about this result?
+options:
+- id: a
+  text: Tracked connections can remain active, so evaluate a narrowly scoped network ACL control for the suspicious
+    flow.
+- id: b
+  text: The security group change failed, so it must be repeated in every account.
+- id: c
+  text: The instance is safe because the replacement security group blocks future connections.
+- id: d
+  text: Security groups cannot isolate an instance unless it is stopped first.
+answer:
+- a
+explanation:
+  correct: Changing security groups blocks future traffic but does not terminate existing tracked connections. AWS
+    identifies network ACLs as an additional way to block suspicious existing connections, with subnet-wide impact
+    to assess.
+  wrong:
+    b: A live tracked flow does not show that the group association failed. Repeating changes across accounts would
+      expand impact without evidence.
+    c: A connection that is still active means containment is incomplete for that flow; responders must assess and
+      block it if required.
+    d: Security groups can be changed while an instance runs. Stopping it is a separate, more disruptive response
+      choice.
+sources:
+- url: https://docs.aws.amazon.com/guardduty/latest/ug/compromised-ec2.html
+  title: Remediating a potentially compromised Amazon EC2 instance
+  checked: '2026-12-13'
+  expect:
+  - existing tracked connections won't be terminated
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

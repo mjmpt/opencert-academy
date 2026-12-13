@@ -1,0 +1,44 @@
+id: kcsa-q-0103
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder needs historical CPU and memory trends for a week and alerts when checkout latency rises.
+  `kubectl top` works today but provides only current resource usage.
+question: Which design supplies the broader monitoring capability?
+options:
+- id: a
+  text: Increase the Metrics API polling rate and treat its samples as durable cluster history
+- id: b
+  text: Enable distributed tracing alone and derive every resource trend from spans
+- id: c
+  text: Scrape component and application metrics into time-series storage, then define dashboards and alerts
+- id: d
+  text: Retain only Pod events because they include all numeric performance measurements
+answer:
+- c
+explanation:
+  correct: A metrics pipeline can retain samples over time and support dashboards and alert rules. The Metrics API
+    is a narrow resource-usage interface.
+  wrong:
+    a: Faster polling does not turn the Metrics API into a full historical monitoring system.
+    b: Traces describe request paths and timing, not all resource metrics.
+    d: Events are not a replacement for numeric time-series measurements.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Observability (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - not a replacement for a full monitoring pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

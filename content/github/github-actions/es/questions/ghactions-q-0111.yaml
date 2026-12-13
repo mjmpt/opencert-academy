@@ -1,0 +1,28 @@
+id: ghactions-q-0111
+exam: github-actions
+lang: es
+scenario: Una organización utiliza un entorno `production` protegido y federación OIDC. El permiso del token del
+  flujo de trabajo está habilitado, pero los ingenieros suponen que esto por sí solo impide que una implementación
+  no aprobada obtenga acceso a la nube.
+question: ¿Qué configuración de controles separa correctamente las responsabilidades?
+options:
+- id: a
+  text: Incluya la lógica de aprobación en el nombre del rol en la nube y deje amplia la política de confianza del
+    proveedor
+- id: b
+  text: Confíe únicamente en la aprobación del entorno y otorgue acceso de administrador al rol en la nube
+- id: c
+  text: 'Quite `id-token: write` y otorgue en su lugar administración del repositorio `GITHUB_TOKEN`'
+- id: d
+  text: Mantenga las reglas de aprobación del entorno en GitHub, restrinja las declaraciones de confianza de la
+    nube y limite los permisos del rol en la nube
+explanation:
+  correct: La protección del entorno controla el acceso al trabajo de GitHub, las declaraciones del proveedor determinan
+    si se confía en la identidad y los permisos del rol limitan el acceso resultante a la nube.
+  wrong:
+    a: El nombre de un rol no aplica la aprobación, y una política de confianza amplia puede aceptar identidades
+      de flujos de trabajo no previstas.
+    b: La aprobación es útil, pero no sustituye las condiciones de identidad del proveedor ni los permisos de nube
+      con privilegios mínimos.
+    c: La administración del repositorio no tiene relación con la solicitud de un token OIDC y añade un acceso excesivo
+      a GitHub.

@@ -1,0 +1,20 @@
+id: psmi-q-0066
+exam: psm-i
+lang: zh-hans
+scenario: 团队反复受到一个阻碍，这个阻碍由其控制范围之外的访问审批造成。
+question: Scrum Master 可以采取什么有益的辅导相关行动？
+options:
+- id: a
+  text: 向团队承诺，本周会取消所有审批。
+- id: b
+  text: 帮助团队明确展示这一影响，并与组织合作解决障碍。
+- id: c
+  text: 告诉 Developers 使用共享管理员账户。
+- id: d
+  text: 要求团队在访问权限恢复前不要讨论受阻的工作。
+explanation:
+  correct: 明确展示影响有助于组织了解这一阻碍，而协作则可以解决团队控制范围之外的障碍。
+  wrong:
+    a: Scrum Master 无法保证外部审批流程会在一周内发生变化。
+    c: 共享管理员账户会带来安全和责任归属风险，并不能解决审批障碍。
+    d: 不讨论受阻的工作会掩盖有用信息，使团队和利益相关者无法作出响应。

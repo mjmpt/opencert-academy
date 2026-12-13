@@ -1,0 +1,45 @@
+id: vaultadv-q-0026
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team scrapes a Vault cluster through a load balancer. During a leadership transition, one
+  target returns no metrics while the new active node returns data. The team has not enabled unauthenticated metrics
+  access on standbys.
+question: Which explanation best fits the observed behavior?
+options:
+- id: a
+  text: Standby nodes queue metrics requests until the leader can answer.
+- id: b
+  text: Vault metrics are cluster-wide, but Prometheus discarded standby labels.
+- id: c
+  text: Prometheus must use the Vault health endpoint before each scrape.
+- id: d
+  text: The metrics endpoint is active-node-specific unless standby access is enabled.
+answer:
+- d
+explanation:
+  correct: HashiCorp documents that the metrics endpoint is active-node-only by default and standby nodes do not
+    forward requests to the leader.
+  wrong:
+    a: Standby nodes do not queue and forward this endpoint request for the active node.
+    b: The telemetry endpoint returns node-specific measurements; this is not explained by label removal alone.
+    c: The health endpoint can inform health checks, but it is not a prerequisite for the metrics request.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/configuration/telemetry
+  title: Telemetry configuration (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - The /v1/sys/metrics endpoint is only accessible on active nodes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

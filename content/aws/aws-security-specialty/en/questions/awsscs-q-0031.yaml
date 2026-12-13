@@ -1,0 +1,57 @@
+id: awsscs-q-0031
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A finance team runs two ECS services. The task agent needs to pull images
+  and publish logs, while invoice-processing code needs to read one S3 prefix and
+  update a queue. Auditors found that both functions currently share one broad role.
+question: How should the team separate these permissions?
+options:
+- id: a
+  text: Give the execution role all permissions and remove the task role.
+- id: b
+  text: Put image and log permissions in the task role and business access in the
+    execution role.
+- id: c
+  text: Give the execution role startup permissions and the task role only the invoice
+    code permissions.
+- id: d
+  text: Store separate access keys for the agent and application in the image.
+answer:
+- c
+explanation:
+  correct: The execution role supports service startup operations such as image retrieval
+    and configured logging. The task role supplies permissions to application code,
+    so it can be scoped to the invoice resources.
+  wrong:
+    a: Removing the task role forces application code to use permissions intended
+      for the service agent and prevents a clean identity boundary.
+    b: This reverses the intended roles. Image retrieval and service logging belong
+      to execution operations, while the application's S3 and queue calls use its
+      task role.
+    d: Static keys in an image persist across copies and require manual rotation.
+      ECS roles provide the appropriate temporary workload credentials.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain3.html
+  title: 'Content Domain 3: Infrastructure Security'
+  checked: '2026-12-13'
+  expect:
+  - Apply instance profiles, service roles, and execution roles appropriately
+- url: https://docs.aws.amazon.com/AmazonECS/latest/developerguide/task-iam-roles.html
+  title: IAM roles for tasks
+  checked: '2026-12-13'
+  expect:
+  - task role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: dbde-q-0082
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: A equipe de análise tem uma tabela Delta gerenciada cujos dashboards filtram por cliente e data do evento.
+  O padrão de acesso muda a cada trimestre e não há uma chave de particionamento ampla e estável.
+question: Qual layout é adequado?
+options:
+- id: a
+  text: Usar clustering líquido em colunas filtradas com frequência e revisar as chaves quando as evidências da
+    carga de trabalho mudarem.
+- id: b
+  text: Adicionar colunas Z-order e também habilitar o clustering líquido nesta tabela.
+- id: c
+  text: Particionar a tabela por cada cliente, para que cada valor tenha seu próprio diretório.
+- id: d
+  text: Executar VACUUM porque ele seleciona automaticamente as chaves de clustering.
+explanation:
+  correct: O clustering líquido permite que as chaves evoluam de acordo com padrões de acesso às consultas que mudam.
+  wrong:
+    b: O clustering líquido não pode ser combinado com Z-ordering na mesma tabela.
+    c: O particionamento de alta cardinalidade pode criar um layout fixo de diretórios inadequado.
+    d: VACUUM remove arquivos antigos elegíveis; não seleciona chaves de clustering.

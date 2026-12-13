@@ -1,0 +1,45 @@
+id: ghactions-q-0090
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Forty jobs repeatedly need the same approved system libraries and certificates. Setup is slow, and the
+  platform team can maintain a patched machine image.
+question: Which option meets the need for a preconfigured hosted VM image?
+options:
+- id: a
+  text: Use a job artifact as the base disk image for every hosted runner.
+- id: b
+  text: Put the certificate bundle in the runner group's repository access policy.
+- id: c
+  text: Add all system libraries as `runs-on` labels and rely on label matching to install them.
+- id: d
+  text: Evaluate a GitHub-hosted custom image on a larger runner and manage its version lifecycle.
+answer:
+- d
+explanation:
+  correct: Custom images provide preconfigured VM environments, are supported with larger runners, and require image
+    version and maintenance governance.
+  wrong:
+    a: Workflow artifacts store and transfer files. They do not become the VM image used to provision a hosted runner.
+    b: Repository access policies decide which repositories can use a runner group. They do not install system certificates.
+    c: Labels describe runner characteristics for scheduling. They do not provision packages or alter a runner's
+      filesystem.
+sources:
+- url: https://docs.github.com/en/actions/concepts/runners/github-hosted-runners
+  title: GitHub-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - Custom images can only be used with larger runners
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

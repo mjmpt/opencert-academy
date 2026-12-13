@@ -1,0 +1,20 @@
+id: ckad-q-0002
+exam: ckad
+lang: ja
+scenario: レジストリ移行後、Pod が ImagePullBackOff を報告しています。開発者はノート PC からイメージを pull できます。
+question: 最初に行う診断手順として最適なのはどれですか？
+options:
+- id: a
+  text: pull の回数を増やすため Deployment のレプリカ数を増やす
+- id: b
+  text: Pod のイベントを調べ、レジストリからの pull が失敗した正確な理由を確認する
+- id: c
+  text: トラフィックを遅らせるため readiness probe を変更する
+- id: d
+  text: コンテナプロセスのアプリケーションログを読む
+explanation:
+  correct: Pod のイベントを確認すれば、プロセスの起動前に、イメージの欠落、認証、接続のどれが失敗したかを判別できます。
+  wrong:
+    a: レプリカを増やしても同じ pull 失敗が繰り返されます。
+    c: readiness はイメージ取得の問題を解決しません。
+    d: イメージが起動するまでは、アプリケーションログが存在しない場合があります。

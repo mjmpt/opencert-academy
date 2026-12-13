@@ -1,0 +1,47 @@
+id: redis-q-0043
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A customer correction must appear in cached search results immediately after the source update. The existing
+  result TTL is ten minutes.
+question: Which design best meets the freshness requirement?
+options:
+- id: a
+  text: Use PERSIST after each refresh so the value remains available until the next deployment.
+- id: b
+  text: Increase the TTL to one hour so concurrent requests reuse the same result.
+- id: c
+  text: Read TTL before every response and serve the value whenever at least one second remains.
+- id: d
+  text: Invalidate or version the affected result key after the authoritative update, while retaining TTL as a cleanup
+    bound.
+answer:
+- d
+explanation:
+  correct: A finite TTL bounds stale age but does not make a correction visible immediately. Explicit invalidation
+    or versioning forces later reads onto refreshed data. Longer TTL and PERSIST extend staleness, while a TTL precheck
+    races with subsequent reads.
+  wrong:
+    a: PERSIST removes automatic cleanup and can keep stale data indefinitely.
+    b: A longer TTL increases the maximum stale window instead of making a correction visible sooner.
+    c: A TTL check is a snapshot and cannot ensure that a later read sees current data.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/keyspace/
+  title: Keys and values (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Key expiration lets you set a timeout for a key
+  - PERSIST makes the key permanent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

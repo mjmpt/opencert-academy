@@ -1,0 +1,16 @@
+id: itil-q-0049
+exam: itil5f
+lang: pl
+scenario: "Incydent z udziałem nowego dostawcy doprowadził do naruszenia dwóch umów. Podczas przeglądu ustalono, że nie określono progów eskalacji, więc każdy zespół czekał, aż ktoś inny podejmie decyzję."
+question: "Która zmiana w zakresie ładu organizacyjnego rozwiązuje przyczynę źródłową?"
+options:
+  - { id: a, text: "Add more dashboards" }
+  - { id: b, text: "Remove supplier involvement from decisions" }
+  - { id: c, text: "Train staff to be braver" }
+  - { id: d, text: "Define governance structures, decision rights, escalation paths, and thresholds in advance, using organisational process assets" }
+explanation:
+  correct: "Problemem jest brak zaprojektowanego ładu: nie określono, kto podejmuje decyzje, kiedy eskalować sprawy ani jakie progi stosować. Pulpity i odwaga nie zastępują uprawnień decyzyjnych."
+  wrong:
+    a: "Widoczność bez uprawnień decyzyjnych sprawia, że wszyscy mają informacje, ale nikt nie ponosi odpowiedzialności."
+    b: "Potrzebny jest wkład dostawcy. Ład określa, jak decyzje wiążą wszystkie strony."
+    c: "Nie można polegać na indywidualnej odwadze. Ścieżki eskalacji sprawiają, że eskalowanie jest normalną procedurą."

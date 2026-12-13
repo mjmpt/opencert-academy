@@ -1,0 +1,44 @@
+id: cnpa-q-0096
+exam: cnpa
+objective_ids:
+- cnpa-5.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An AI integration needs to read approved catalog records and submit preview requests. During a review,
+  the security team finds that its Kubernetes identity can also read secrets and modify production workloads.
+question: What is the most appropriate corrective action?
+options:
+- id: a
+  text: Keep the access and rely on prompt instructions to prevent production operations.
+- id: b
+  text: Replace the workload identity with a shared human administrator credential.
+- id: c
+  text: Restrict the integration identity to required actions and record its activity.
+- id: d
+  text: Remove audit records so the assistant can operate without exposing user data.
+answer:
+- c
+explanation:
+  correct: A distinct least-privilege identity limits impact, while an audit trail supports accountability and review.
+  wrong:
+    a: Prompt instructions do not enforce Kubernetes authorization boundaries.
+    b: A shared administrator credential expands privilege and obscures which actor performed a change.
+    d: Removing auditability makes it harder to detect misuse; logs should instead minimize and redact sensitive
+      data.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/configure-service-account/
+  title: Configure Service Accounts for Pods (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - level of access depends on the authorization plugin and policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

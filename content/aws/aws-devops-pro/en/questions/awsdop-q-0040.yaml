@@ -1,0 +1,43 @@
+id: awsdop-q-0040
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An auditor asks how frequently Systems Manager Inventory can collect data at its shortest documented interval.
+question: What should the administrator report?
+options:
+- id: a
+  text: Every 15 minutes
+- id: b
+  text: Every 24 hours
+- id: c
+  text: Every 30 minutes
+- id: d
+  text: Every 5 minutes
+answer:
+- c
+explanation:
+  correct: Systems Manager Inventory supports collection as often as every 30 minutes. Allow additional time before
+    the data appears in a report.
+  wrong:
+    a: A 15-minute interval is shorter than the minimum Inventory collection interval.
+    b: Daily collection is possible, but more frequent schedules are available.
+    d: Inventory cannot run a scheduled collection every five minutes.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/systems-manager-inventory.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - The shortest collection interval is every 30 minutes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

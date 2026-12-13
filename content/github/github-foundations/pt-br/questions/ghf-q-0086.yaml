@@ -1,0 +1,22 @@
+id: ghf-q-0086
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório público contém uma credencial que foi enviada por engano em um commit. O proprietário da
+  organização planeja tornar o repositório privado e descobriu que outros usuários já criaram forks dele.
+question: Qual resposta aborda mais diretamente a exposição da credencial?
+options:
+- id: a
+  text: Revogar ou trocar a credencial e avaliar a exposição separadamente
+- id: b
+  text: Renomear o branch padrão e confiar na configuração de privacidade
+- id: c
+  text: Excluir a regra do repositório que permite forks
+- id: d
+  text: Converter o repositório para visibilidade interna
+explanation:
+  correct: Alterar a visibilidade não revoga uma credencial nem desfaz o acesso já obtido. Portanto, é preciso revogar
+    ou trocar a credencial e avaliar a exposição.
+  wrong:
+    b: O nome do branch e a visibilidade do repositório não invalidam uma credencial enviada em um commit.
+    c: Uma configuração de forks não remove as cópias existentes nem torna a credencial segura.
+    d: A visibilidade interna altera o acesso atual, mas não revoga um segredo que foi exposto.

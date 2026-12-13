@@ -1,0 +1,44 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator has reviewed a guest XML file and wants it registered so it remains in libvirt's domain
+  inventory while stopped. The guest should not start until a maintenance window.
+question: Which command registers the persistent definition without starting the guest?
+options:
+- id: a
+  text: virsh start guest-name
+- id: b
+  text: virsh create guest.xml
+- id: c
+  text: virsh destroy guest-name
+- id: d
+  text: virsh define guest.xml
+answer:
+- d
+explanation:
+  correct: define registers domain XML as a persistent definition and leaves starting it as a separate lifecycle
+    action.
+  wrong:
+    a: start requires a domain already known to libvirt and changes its runtime state to active.
+    b: create starts a domain from XML immediately and may create a transient runtime guest.
+    c: destroy immediately stops an active guest; it does not register XML.
+sources:
+- url: https://www.libvirt.org/manpages/virsh.html
+  title: virsh command reference (libvirt)
+  checked: '2026-12-13'
+  expect:
+  - persistent guests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0017

@@ -1,0 +1,43 @@
+id: psmi-q-0073
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Product Owner needs to describe a release forecast to executives.
+question: Which communication is most useful?
+options:
+- id: a
+  text: The number of tasks assigned to each Developer.
+- id: b
+  text: A single date with no assumptions, to avoid confusion.
+- id: c
+  text: A range or scenarios, key assumptions, and the decision the forecast supports.
+- id: d
+  text: A guarantee conditioned on no stakeholder feedback.
+answer:
+- c
+explanation:
+  correct: Scenarios, assumptions, and the decision at hand let executives understand uncertainty and use the forecast
+    appropriately.
+  wrong:
+    a: Task assignments describe work distribution, not a useful product release forecast.
+    b: A date without assumptions hides uncertainty and can be mistaken for a commitment.
+    d: Stakeholder feedback cannot be ruled out to turn an uncertain forecast into a guarantee.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

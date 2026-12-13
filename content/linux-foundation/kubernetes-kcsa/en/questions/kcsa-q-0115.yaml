@@ -1,0 +1,44 @@
+id: kcsa-q-0115
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has a simple rule limiting Deployment replicas and wants to validate requests without
+  operating another service.
+question: Which Kubernetes mechanism best fits this requirement?
+options:
+- id: a
+  text: A ValidatingAdmissionPolicy using a CEL expression
+- id: b
+  text: A ClusterRole with a resource quota rule
+- id: c
+  text: A NetworkPolicy selecting the Deployment namespace
+- id: d
+  text: A validating webhook that calls an external policy server
+answer:
+- a
+explanation:
+  correct: A native ValidatingAdmissionPolicy evaluates CEL validation in the control plane and avoids running a
+    webhook server for a straightforward rule.
+  wrong:
+    b: RBAC grants API permissions and does not validate replica field values.
+    c: NetworkPolicy governs selected network traffic and does not validate Deployment replicas.
+    d: A webhook can validate complex rules, but adds an external service this simple requirement does not need.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/admission-webhooks-good-practices/
+  title: Admission Webhook Good Practices (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - The Kubernetes project recommends that you use CEL-based admission control when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

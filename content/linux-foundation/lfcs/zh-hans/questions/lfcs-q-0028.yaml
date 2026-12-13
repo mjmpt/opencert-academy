@@ -1,0 +1,20 @@
+id: lfcs-q-0028
+exam: lfcs
+lang: zh-hans
+scenario: Linux 服务器运行 chrony。其监控仪表板显示守护进程正在运行，但最新的跟踪输出指出主机尚未同步。
+question: 哪个命令可以显示 chrony 的时间源及其当前选择状态？
+options:
+- id: a
+  text: timedatectl set-timezone UTC
+- id: b
+  text: date --set="now"
+- id: c
+  text: timedatectl timesync-status
+- id: d
+  text: chronyc sources -v
+explanation:
+  correct: chronyc sources -v 会显示 chrony 当前的时间源，并提供详细状态列以供解读。
+  wrong:
+    a: 更改时区会改变本地时间的显示方式，与选择 chrony 时间源无关。
+    b: 手动设置时钟不会显示时间源选择情况，也无法建立持续同步。
+    c: 此 timedatectl 状态操作适用于 systemd-timesyncd，不会详细显示 chrony 的时间源选择情况。

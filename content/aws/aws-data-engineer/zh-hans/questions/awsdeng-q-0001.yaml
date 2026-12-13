@@ -1,0 +1,20 @@
+id: awsdeng-q-0001
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 一家零售商需要将相同的实时购买事件提供给一个告警使用者和一个独立的归档使用者。各团队必须独立处理记录。
+question: 哪种数据摄取服务最适合满足这一共享事件流需求？
+options:
+- id: a
+  text: Amazon Kinesis Data Streams，由不同的使用者应用程序分别读取该数据流。
+- id: b
+  text: Amazon Data Firehose，配置一个同时供两个团队使用的目标。
+- id: c
+  text: AWS Glue Data Catalog，每分钟安排一次爬网程序运行。
+- id: d
+  text: Amazon S3，让每个使用者轮询同一个共享对象。
+explanation:
+  correct: Kinesis Data Streams 支持多个应用程序从同一个数据流中独立使用记录。
+  wrong:
+    b: Firehose 传输流针对一个目标进行配置，提供的是托管式传输，而不是供多个独立使用者使用的通用共享数据流。
+    c: Data Catalog 用于存储元数据；爬网程序不能提供实时记录流。
+    d: 轮询共享对象无法提供题述的独立、持续的数据流使用方式。

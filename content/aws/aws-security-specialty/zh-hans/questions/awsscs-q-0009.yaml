@@ -1,0 +1,20 @@
+id: awsscs-q-0009
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全工程师在 Resolver 查询日志组中找不到与疑似 DNS 查询匹配的记录。工作负载 VPC 允许应用程序团队配置自定义 DNS 转发。
+question: 最合适的首要判断和后续措施是什么？
+options:
+- id: a
+  text: 断定该主机名未被查询，因为 Resolver 日志涵盖所有 DNS 路径。
+- id: b
+  text: 延长 CloudTrail 事件历史记录时段，因为 DNS 查询属于管理事件。
+- id: c
+  text: 禁用自定义转发器，使现有查询结果变得完整。
+- id: d
+  text: 在将空结果视为证据之前，先验证工作负载的解析器路径和日志记录配置。
+explanation:
+  correct: Resolver 查询日志涵盖已配置的 Resolver 路径。自定义转发路径可能使用其他解析器，因此在解读缺失记录之前必须先确定覆盖范围。
+  wrong:
+    a: 存在 Resolver 日志组，并不能证明每个工作负载查询都经过已记录的 Resolver 端点。
+    b: DNS 查询记录不是 CloudTrail 管理事件，扩展事件历史记录也不会添加此类源数据。
+    c: 禁用生产解析器路径会造成干扰，也无法确定之前是否发生过该查询。应先追踪并监控现有路径。

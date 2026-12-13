@@ -1,0 +1,51 @@
+id: kcsa-q-0020
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team wants to prevent authorized namespace administrators from
+  creating Pods that violate the cluster's security baseline. Requests must still
+  be attributable to their authenticated users.
+question: Which API server control can reject an otherwise authorized object that
+  violates the configured baseline?
+options:
+- id: a
+  text: Authentication, which assigns a username after validating the submitted object
+    fields.
+- id: b
+  text: Authorization, which rewrites unsafe Pod fields to match the namespace policy.
+- id: c
+  text: Admission control, which evaluates applicable objects before accepted changes
+    are persisted.
+- id: d
+  text: Audit logging, which blocks requests when an event matches a security rule.
+answer:
+- c
+explanation:
+  correct: Admission controllers can validate or mutate applicable objects and can
+    reject a request that violates policy.
+  wrong:
+    a: Authentication identifies a principal from request credentials. It does not
+      evaluate Pod security fields.
+    b: Authorization checks whether the principal may perform an action. It does not
+      rewrite objects to meet policy.
+    d: Auditing records API activity for review. It is not the admission decision
+      point that blocks a submitted object.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

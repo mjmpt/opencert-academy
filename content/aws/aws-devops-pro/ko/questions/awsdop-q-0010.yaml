@@ -1,0 +1,20 @@
+id: awsdop-q-0010
+exam: aws-devops-pro
+lang: ko
+scenario: CodePipeline CodeBuild 작업은 두 개의 입력 아티팩트를 받으며 빌드 사양은 애플리케이션 소스에서 가져와야 합니다.
+question: 이 소스를 지정하는 작업 설정은 무엇입니까?
+options:
+- id: a
+  text: 아티팩트 이름을 일반 텍스트 환경 변수로만 설정합니다.
+- id: b
+  text: 두 아티팩트를 모두 출력 아티팩트로 구성하고 CodeBuild가 선택하도록 합니다.
+- id: c
+  text: 두 입력에서 빌드 사양을 제거하고 프로젝트 역할에 의존합니다.
+- id: d
+  text: 의도한 빌드 사양이 포함된 입력 아티팩트로 PrimarySource를 설정합니다.
+explanation:
+  correct: 입력 아티팩트가 여러 개 지정된 경우 PrimarySource가 필요하며, 빌드 사양이 있는 디렉터리를 포함한 아티팩트를 지정합니다.
+  wrong:
+    a: 환경 변수는 PrimarySource 작업 설정을 대체하지 않습니다.
+    b: 출력 아티팩트는 작업에서 생성되며 해당 작업의 소스 디렉터리를 선택하지 않습니다.
+    c: 서비스 역할은 권한을 제공하며 빌드 명령을 제공하지 않습니다.

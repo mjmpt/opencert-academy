@@ -1,0 +1,20 @@
+id: ica-q-0049
+exam: istio-ica
+lang: ja
+scenario: namespace ledger の finance API は、report サービスアカウントからの呼び出しだけを許可する必要があります。HTTP パスが異なる場合も含め、他の呼び出し元は拒否しなければなりません。
+question: オペレーターはどの制御を設定すべきですか？
+options:
+- id: a
+  text: API を選択し、report プリンシパルと許可する操作にマッチする ALLOW AuthorizationPolicy
+- id: b
+  text: PERMISSIVE モードの PeerAuthentication ポリシー。サービスアカウントで呼び出し元をフィルターします。
+- id: c
+  text: JWT ルールがなく、1 つのワークロード ID を許可する RequestAuthentication ポリシー
+- id: d
+  text: TLS モードを設定した DestinationRule。他のサービスアカウントからのリクエストを拒否します。
+explanation:
+  correct: ALLOW ポリシーでは、選択したワークロードに対する送信元プリンシパルと操作をマッチ条件にできます。適用される allow ルールがある場合、マッチしないリクエストは拒否されます。
+  wrong:
+    b: PERMISSIVE は、インバウンド接続で mTLS を使用するかどうかを制御します。許可する呼び出し元は選択しません。
+    c: RequestAuthentication は JWT を検証しますが、それだけではワークロードプリンシパルを検証しません。また、ルールが空では、この許可リストを提供できません。
+    d: DestinationRule は TLS などのクライアント側のトラフィック動作を設定するものであり、リクエストの認可には使用しません。

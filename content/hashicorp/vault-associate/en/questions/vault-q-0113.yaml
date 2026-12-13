@@ -1,0 +1,50 @@
+id: vault-q-0113
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-9a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Java application can only load database settings from a JSON file. Its database secret is leased and
+  can rotate while the process remains running.
+question: Which Agent capability best delivers selected secret fields to the application, and what must the team
+  also plan?
+options:
+- id: a
+  text: Use a token sink and assume the application will parse the Vault token as database JSON.
+- id: b
+  text: Use process supervision because every supervised child automatically reloads file contents.
+- id: c
+  text: Use template rendering to write the fields, then verify how the application reloads updated output.
+- id: d
+  text: Use auto-auth alone because it copies every authorized secret into a local file.
+answer:
+- c
+explanation:
+  correct: Agent templates render selected secret data into a destination file. The application must be able to
+    reload changed content or otherwise adopt rotated credentials.
+  wrong:
+    a: A token sink contains the Vault token, not a formatted database response. The application should not treat
+      the token as database configuration.
+    b: Process supervisor mode can supply environment variables to a child, but it does not guarantee that an application
+      reloads a separate file.
+    d: Auto-auth obtains a token; it does not copy every authorized secret into files.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/agent-and-proxy/agent/template
+  title: Use Vault Agent templates | HashiCorp Developer
+  checked: '2026-12-12'
+  expect:
+  - Vault Agent's Template functionality allows Vault secrets to be rendered to files
+  - using Consul Template markup
+  - The template stanza configures the Vault Agent for rendering secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

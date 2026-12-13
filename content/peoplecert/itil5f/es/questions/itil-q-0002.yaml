@@ -1,0 +1,32 @@
+id: itil-q-0002
+exam: itil5f
+lang: es
+scenario: Un portal de una clínica permite a los pacientes reservar citas, pero las
+  reservas siguen fallando durante los picos de demanda porque se agota el tiempo
+  de espera de la comprobación de identidad subyacente. Un informe culpa al equipo
+  del portal por una utilidad deficiente.
+question: ¿Por qué es incorrecto ese diagnóstico?
+options:
+- id: a
+  text: La utilidad abarca lo que el servicio permite hacer al consumidor, por lo
+    que una comprobación dependiente que impide reservar reduce la utilidad de toda
+    la oferta de servicio
+- id: b
+  text: La utilidad solo tiene que ver con la apariencia, por lo que la comprobación
+    de identidad es irrelevante
+- id: c
+  text: La utilidad significa tiempo de actividad, así que el equipo del portal es
+    responsable del fallo
+- id: d
+  text: Los fallos de garantía nunca afectan a la utilidad
+explanation:
+  correct: La utilidad tiene que ver con la adecuación al resultado del consumidor.
+    Una comprobación de soporte que impide alcanzar el resultado reduce la utilidad,
+    aunque las pantallas del portal parezcan correctas.
+  wrong:
+    b: La utilidad es adecuación práctica, no presentación. La comprobación bloqueada
+      limita directamente lo que pueden hacer los consumidores.
+    c: El tiempo de actividad corresponde a la garantía. La utilidad pregunta si el
+      consumidor puede alcanzar el resultado.
+    d: Una garantía deficiente limita la utilidad real porque el resultado no se puede
+      alcanzar de forma fiable.

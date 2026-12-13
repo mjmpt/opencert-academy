@@ -1,0 +1,27 @@
+id: itil-q-0038
+exam: itil5f
+lang: es
+scenario: 'En un taller se enumeran los componentes del sistema de valor: principios
+  guía, gobernanza, cadena de valor, prácticas de gestión y mejora continua. Una persona
+  pregunta qué los mantiene unidos.'
+question: ¿Qué afirmación describe el Sistema de Valor de ITIL?
+options:
+- id: a
+  text: Muestra cómo interactúan los cinco componentes para responder a las oportunidades
+    y la demanda, y crear valor
+- id: b
+  text: Se aplica únicamente a los proveedores
+- id: c
+  text: Es una herramienta de software que automatiza la gestión de servicios
+- id: d
+  text: Sustituye por completo al ciclo de vida
+explanation:
+  correct: El Sistema de Valor de ITIL integra los principios guía, la gobernanza,
+    las actividades de la cadena de valor, las prácticas de gestión y la mejora continua
+    para convertir las oportunidades y la demanda en valor.
+  wrong:
+    b: Los proveedores, los consumidores y los socios operan dentro del sistema.
+    c: El sistema de valor es un modelo de interacción entre componentes. Las herramientas
+      lo respaldan, pero no lo constituyen.
+    d: El ciclo de vida sigue una oferta a lo largo del tiempo. El sistema de valor
+      es el modelo operativo más amplio que abarca todas las ofertas.

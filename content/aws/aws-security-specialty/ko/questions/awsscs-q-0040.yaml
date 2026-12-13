@@ -1,0 +1,20 @@
+id: awsscs-q-0040
+exam: aws-security-specialty
+lang: ko
+scenario: 기업은 일련의 프라이빗 애플리케이션 경로를 위해 데이터 센터와 AWS 간 전용 네트워크 링크가 필요합니다. 보안 설계에서는 전용 전송을 트래픽 권한 부여와 혼동하지 않도록 해야 합니다.
+question: 전송 및 보안 요구 사항을 올바르게 다루는 설계 설명은 무엇입니까?
+options:
+- id: a
+  text: Direct Connect는 애플리케이션 ID를 기준으로 트래픽을 자동 필터링합니다
+- id: b
+  text: Transit Gateway는 연결된 모든 VPC 흐름을 암호화합니다
+- id: c
+  text: 전용 전송에는 Direct Connect를 사용하고, 필터링과 필요한 암호화는 별도로 적용합니다
+- id: d
+  text: MACsec은 연결된 모든 워크로드에서 보안 그룹을 대체합니다
+explanation:
+  correct: Direct Connect는 전용 연결 옵션을 제공하며, 워크로드 필터링 및 암호화 요구 사항은 별도의 제어로 설계하고 검증해야 합니다.
+  wrong:
+    a: 전용 전송은 통신할 수 있는 애플리케이션 ID를 결정하지 않으므로, 설계에 경로 제어와 워크로드 권한 부여 제어가 여전히 필요합니다.
+    b: Transit Gateway는 라우팅 허브이며 연결 간 모든 트래픽을 자동으로 암호화하지 않습니다.
+    d: MACsec은 지원되는 이더넷 링크를 제한된 계층에서 보호하며, 워크로드 수준 권한이나 보안 그룹을 대체하지 않습니다.

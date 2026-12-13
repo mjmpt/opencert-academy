@@ -1,0 +1,20 @@
+id: az700-q-0058
+exam: az-700
+lang: ja
+scenario: チームが誤検知を確認する間、新しい Application Gateway WAF ポリシーを評価しています。
+question: 一致する要求をブロックせずにログに記録するモードはどれですか。
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+explanation:
+  correct: Detection モードでは、一致した要求を監視してログに記録し、その要求の処理は続行します。
+  wrong:
+    a: Prevention は、一致した要求に構成済みのアクションを適用します。
+    b: Disabled は検査を一時停止し、WAF による評価を省略します。
+    d: Redirect はアクションの設定であり、ここで説明されている WAF の動作モードではありません。

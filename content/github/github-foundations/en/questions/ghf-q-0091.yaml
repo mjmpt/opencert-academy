@@ -1,0 +1,43 @@
+id: ghf-q-0091
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A software team uses an open-source parser in a service and wants to help its maintainers sustain the
+  work.
+question: Which GitHub feature directly supports financial sponsorship of eligible project contributors?
+options:
+- id: a
+  text: GitHub Sponsors
+- id: b
+  text: A repository star saved by the team lead
+- id: c
+  text: A pull request assigning project ownership
+- id: d
+  text: A fork that transfers upstream administration
+answer:
+- a
+explanation:
+  correct: GitHub Sponsors lets people and organizations provide financial support to eligible open-source contributors.
+  wrong:
+    b: A star bookmarks or signals interest in a repository; it does not send money to its maintainers.
+    c: Assigning a pull request tracks work and ownership, not financial support.
+    d: A fork creates a separate copy and does not transfer upstream administration or fund contributors.
+sources:
+- url: https://docs.github.com/en/sponsors/getting-started-with-github-sponsors/about-github-sponsors
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - financially support the people and organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0050
+objective_ids:
+- ghf-4.1
+type: single
+difficulty_target: easy
+scenario: A team wants unit tests to run automatically whenever a pull request targets its main branch.
+question: Which workflow component specifies the repository activity that starts the run?
+answer:
+- d
+options:
+- id: a
+  text: Runner
+- id: b
+  text: Artifact
+- id: c
+  text: Step
+- id: d
+  text: Trigger event
+explanation:
+  correct: A trigger event defines the activity that causes the workflow to run.
+  wrong:
+    a: A runner provides the execution environment after a run starts.
+    b: An artifact is output from a workflow, not its starting event.
+    c: A step performs work inside a job.
+sources:
+- url: https://docs.github.com/en/actions/writing-workflows/choosing-when-your-workflow-runs/events-that-trigger-workflows
+  title: Events that trigger workflows
+  checked: '2026-12-13'
+  expect:
+  - Workflow triggers are events that cause a workflow to run

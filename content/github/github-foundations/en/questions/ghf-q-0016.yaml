@@ -1,0 +1,42 @@
+id: ghf-q-0016
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A maintainer is documenting a short response code in a GitHub issue.
+question: Which formatting syntax best distinguishes this short literal value from prose?
+options:
+- id: a
+  text: A level-two heading
+- id: b
+  text: A numbered list
+- id: c
+  text: Inline code
+- id: d
+  text: A fenced block spanning the whole issue
+answer:
+- c
+explanation:
+  correct: Inline code marks short literal values such as filenames and identifiers.
+  wrong:
+    a: A heading creates a section title, not inline technical formatting.
+    b: A numbered list expresses ordered items.
+    d: A fenced block is intended for multi-line code or output.
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github
+  title: Getting started with writing and formatting on GitHub
+  checked: '2026-12-13'
+  expect:
+  - GitHub combines a syntax for formatting text called GitHub Flavored Markdown with a few unique writing features
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

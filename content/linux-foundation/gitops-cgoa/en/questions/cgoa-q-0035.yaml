@@ -1,0 +1,45 @@
+id: cgoa-q-0035
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A software team’s CI pipeline validates a manifest and marks commit 8f2c green. The production controller
+  has not yet reported the commit it observes, and the service dashboard has no new deployment signal.
+question: Which evidence would best show that the GitOps delivery stage has applied the accepted desired state?
+options:
+- id: a
+  text: The controller reports the expected source revision and successful reconciliation, followed by service health
+    checks.
+- id: b
+  text: The pull request has an approval from the service owner.
+- id: c
+  text: The CI job has completed its syntax check successfully.
+- id: d
+  text: The repository contains a README explaining the deployment process.
+answer:
+- a
+explanation:
+  correct: Controller status identifying the expected revision and successful reconciliation is direct delivery
+    evidence; service checks separately establish runtime behavior.
+  wrong:
+    b: Approval authorizes a change but does not show it reached the cluster.
+    c: CI validation checks the revision but does not prove a target applied it.
+    d: A README describes a process but does not show that the controller applied a particular revision.
+sources:
+- url: https://fluxcd.io/flux/concepts/
+  title: Flux core concepts
+  checked: '2026-12-13'
+  expect:
+  - Reconciliation refers to ensuring that a given state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: dbde-q-0054
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-jobs-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An outage report task should always run after its source pipeline, but it must run only when the pipeline
+  succeeds. An engineer proposes a dependency configured to run after any outcome.
+question: What dependency setting preserves the reporting safety requirement?
+options:
+- id: a
+  text: Keep the dependency condition set to all upstream tasks succeeded
+- id: b
+  text: Remove the dependency and start both tasks in parallel
+- id: c
+  text: Set the condition to all upstream tasks done
+- id: d
+  text: Add a For each wrapper without changing the dependency
+answer:
+- a
+explanation:
+  correct: A success dependency ensures the report waits for its producer and does not proceed when the producer
+    fails.
+  wrong:
+    b: Parallel execution could read incomplete or missing pipeline output.
+    c: An all-done condition allows downstream execution after completion regardless of success, which violates
+      the requirement.
+    d: A For each task changes repeated execution structure, not the upstream success condition.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/control-flow
+  title: Control the flow of tasks within Lakeflow Jobs
+  checked: '2026-12-13'
+  expect:
+  - All succeeded
+  - All done
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

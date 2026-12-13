@@ -1,0 +1,48 @@
+id: lfcs-q-0051
+exam: lfcs
+objective_ids:
+- lfcs-storage-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A storage engineer extended an LV successfully, but `df -hT /srv/archive` still reports the old filesystem
+  size. The volume is mounted as XFS, and the change plan includes online growth.
+question: What is the next appropriate step to make the added LV capacity usable by this mounted filesystem?
+options:
+- id: a
+  text: Run pvcreate on the LV so XFS discovers the new physical extents.
+- id: b
+  text: Run the filesystem's supported grow operation for XFS, targeting the mounted path.
+- id: c
+  text: Unmount the volume and run mkfs.xfs to recreate the filesystem at its new size.
+- id: d
+  text: Add the LV path to the volume group's PV list with vgextend.
+answer:
+- b
+explanation:
+  correct: LV growth enlarges the block device layer. XFS must then be grown using its supported procedure, which
+    can target the mounted filesystem.
+  wrong:
+    a: pvcreate initializes a physical volume, not a filesystem. Applying it to the LV would overwrite data structures
+      rather than grow XFS.
+    c: mkfs.xfs creates a new filesystem and would destroy the existing contents. Reformatting is not the growth
+      procedure.
+    d: vgextend adds physical volumes to a volume group. The LV has already been extended, and XFS still needs its
+      own growth step.
+sources:
+- url: https://man7.org/linux/man-pages/man8/xfs_growfs.8.html
+  title: xfs_growfs(8), XFS filesystem growth
+  checked: '2026-12-13'
+  expect:
+  - xfs_growfs expands an existing XFS filesystem
+  - The filesystem must be mounted to be grown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

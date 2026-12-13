@@ -1,0 +1,25 @@
+id: ghactions-q-0102
+exam: github-actions
+lang: pt-br
+scenario: Uma organização fixa ações de terceiros a SHAs de commit completos. Seis meses depois, uma das ações fixadas recebe
+  uma correção de segurança em uma versão mais recente, mas os fluxos de trabalho continuam usando o commit antigo que passou
+  por revisão.
+question: Qual mudança de governança resolve melhor a lacuna de manutenção sem dispensar a revisão?
+options:
+- id: a
+  text: Designar uma pessoa responsável por acompanhar avisos e atualizar a referência fixada mediante revisão.
+- id: b
+  text: Substituir todos os SHAs por main para que todos os fluxos de trabalho usem o código atual.
+- id: c
+  text: Manter o SHA antigo permanentemente porque referências imutáveis recebem correções.
+- id: d
+  text: Conceder acesso de administrador do repositório à ação para que ela atualize a própria referência fixada no fluxo
+    de trabalho.
+explanation:
+  correct: Uma referência fixada por SHA preserva a revisão selecionada, mas não adota correções automaticamente. Uma pessoa
+    responsável deve acompanhar os avisos e atualizar a referência conforme o processo de revisão estabelecido.
+  wrong:
+    b: Uma ramificação móvel elimina a garantia de que o fluxo de trabalho executará o código que foi revisado.
+    c: Um SHA imutável continua identificando o código antigo; ele não recebe correções de segurança posteriores.
+    d: Dar a um repositório de ação externa autoridade para alterar fluxos de trabalho ampliaria a confiança e o acesso de
+      escrita, em vez de estabelecer uma manutenção controlada.

@@ -1,0 +1,43 @@
+id: awsdeng-q-0006
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A scheduled Glue job reads supported S3 source objects and should avoid repeatedly processing unchanged
+  objects on normal runs.
+question: Which feature should the team evaluate for tracking previously processed input?
+options:
+- id: a
+  text: A Glue job bookmark enabled for the supported source pattern.
+- id: b
+  text: A Data Catalog crawler that deletes source objects after discovery.
+- id: c
+  text: A Firehose backup bucket with all retention disabled.
+- id: d
+  text: A JDBC bookmark key applied to every S3 object.
+answer:
+- a
+explanation:
+  correct: Glue job bookmarks track processed state for supported sources, including some S3 source patterns.
+  wrong:
+    b: A crawler discovers metadata; it is not a source cleanup or bookmark mechanism.
+    c: A Firehose backup is unrelated to Glue job source progress.
+    d: JDBC bookmark keys are for JDBC inputs, not S3 objects.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html
+  title: Tracking processed data using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - AWS Glue tracks data that has already been processed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghadmin-q-0116
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise has 100 currently consumed licenses and a report shows 108 unique users consumed licenses
+  during the billing cycle.
+question: What is the best first interpretation?
+options:
+- id: a
+  text: The eight-user difference proves duplicate billing.
+- id: b
+  text: The administrator should remove eight current users immediately.
+- id: c
+  text: Current consumption and cycle billable usage can differ; inspect the billing model and cycle history.
+- id: d
+  text: The report is invalid because the counts must always match.
+answer:
+- c
+explanation:
+  correct: Usage-based licensing distinguishes currently consumed licenses from unique licenses used during a cycle.
+    The count difference needs context, not immediate removal.
+  wrong:
+    a: The difference alone does not demonstrate duplicate billing.
+    b: Removing users without identity and access review can revoke needed access and may not alter the current
+      cycle charge.
+    d: The two measurements can legitimately differ during a cycle.
+sources:
+- url: https://docs.github.com/en/billing/concepts/enterprise-billing/usage-based-licenses
+  title: Usage-based billing for enterprise licenses
+  checked: '2026-12-13'
+  expect:
+  - The number of licenses currently in use
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,23 @@
+id: dbde-q-0044
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Vários painéis consultam repetidamente uma junção e agregação dispendiosas. Os resultados podem ser atualizados
+  a cada poucos minutos, e jobs subsequentes fora do pipeline que os define precisam de acesso.
+question: Qual tipo de conjunto de dados atende melhor a esses requisitos?
+options:
+- id: a
+  text: Visualização local ao pipeline
+- id: b
+  text: Tabela de streaming somente para acréscimos
+- id: c
+  text: Visualização materializada
+- id: d
+  text: Cache temporário de DataFrame
+explanation:
+  correct: Uma visualização materializada armazena os resultados da consulta e pode ser consumida fora do pipeline
+    que a define.
+  wrong:
+    a: Uma visualização de pipeline não é materializada para uso por consumidores externos.
+    b: Uma tabela de streaming é adequada para processamento incremental por acréscimo, não para uma agregação atualizada
+      repetidamente sobre entradas que mudam.
+    d: Um cache de DataFrame não é um conjunto de dados durável do catálogo para jobs separados.

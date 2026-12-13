@@ -1,0 +1,45 @@
+id: vault-q-0039
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-3b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A root token appears in a shared build log that was accessible to contractors.
+question: What is the best immediate response?
+options:
+- id: a
+  text: Delete the log only and assume the token becomes invalid.
+- id: b
+  text: Revoke the exposed token, preserve audit evidence, and assess actions and related credentials.
+- id: c
+  text: Create another root token and leave the exposed one active.
+- id: d
+  text: Change the token display name so it cannot be used.
+answer:
+- b
+explanation:
+  correct: Revoke the exposed token promptly, preserve the relevant audit evidence, and assess activity and credentials
+    that may also be exposed.
+  wrong:
+    a: Deleting a log copy does not invalidate a token that may already have been copied.
+    c: Issuing another root token leaves the exposed credential usable and does not contain the incident.
+    d: A display name is metadata; changing it does not invalidate the token.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/tokens
+  title: Tokens (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - service tokens
+  - batch tokens
+  - time-to-live
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

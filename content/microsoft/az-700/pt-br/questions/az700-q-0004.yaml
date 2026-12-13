@@ -1,0 +1,26 @@
+id: az700-q-0004
+exam: az-700
+lang: pt-br
+scenario: Um serviço de plataforma precisa ser implantado em uma sub-rede. A documentação
+  do serviço exige delegação de sub-rede, e a equipe de rede está planejando a capacidade
+  para expansão futura.
+question: Quais duas ações a equipe deve tomar? Selecione duas.
+options:
+- id: a
+  text: Confirmar o namespace de delegação do serviço e as restrições da sub-rede
+- id: b
+  text: Presumir que a delegação equivale a um ponto de extremidade de serviço
+- id: c
+  text: Reservar capacidade suficiente de sub-rede sem sobreposição para o crescimento
+    esperado do serviço
+- id: d
+  text: Colocar dispositivos de rede sem relação na sub-rede sem verificar as regras
+    do serviço
+explanation:
+  correct: Os requisitos de delegação e dimensionamento são específicos de cada serviço,
+    e a capacidade da sub-rede deve considerar o crescimento esperado.
+  wrong:
+    b: Delegação e pontos de extremidade de serviço são mecanismos de rede diferentes,
+      com finalidades diferentes.
+    d: Sub-redes delegadas podem ter limites específicos de posicionamento do serviço;
+      o compartilhamento precisa ser confirmado na documentação do serviço.

@@ -1,0 +1,21 @@
+id: kcn-q-0051
+exam: kcna
+lang: ja
+scenario: データベースを使用するサービスが Deployment で稼働しています。新しいリリースでは列を削除するスキーマ移行も適用され、アプリケーションがエラーを返し始めました。なぜ `kubectl rollout
+  undo` だけでは完全な復旧計画にならないのでしょうか。
+question: この障害に対する Deployment のロールバックが不完全なのはなぜですか。
+options:
+- id: a
+  text: undo は以前の Pod テンプレートを復元するが、データベース移行は元に戻さない
+- id: b
+  text: undo は StatefulSet にしか使えない
+- id: c
+  text: undo はイメージを復元する前に Namespace を削除する
+- id: d
+  text: undo はレジストリのダイジェストを自動的に以前のタグへ変更する
+explanation:
+  correct: Deployment のロールバックで変更されるのはワークロードのテンプレートです。データベースの状態やその他の外部への影響には、それぞれ互換性のある復旧手順が必要です。
+  wrong:
+    b: rollout undo は Deployment に対応しています。
+    c: 通常のロールバック動作の一部として Namespace を削除することはありません。
+    d: Kubernetes がレジストリのタグを書き換えたり、その内容を変更したりすることはありません。

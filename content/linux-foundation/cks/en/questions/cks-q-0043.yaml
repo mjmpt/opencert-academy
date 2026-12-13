@@ -1,0 +1,44 @@
+id: cks-q-0043
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster administrator reviews the API server configuration after an audit finds credential values in
+  a copied etcd snapshot.
+question: Which check directly confirms that new Secret writes use an encryption provider?
+options:
+- id: a
+  text: Confirm that the Secret object has an owner reference.
+- id: b
+  text: Confirm that Secret data fields contain base64 text.
+- id: c
+  text: Confirm that each Pod mounts its Secret as a volume.
+- id: d
+  text: Confirm that the first configured provider for secrets is not identity.
+answer:
+- d
+explanation:
+  correct: Kubernetes uses the first provider in the applicable ordered list for new writes, and identity does not
+    encrypt data.
+  wrong:
+    a: An owner reference affects object relationships and garbage collection, not encryption.
+    b: Base64 is reversible encoding and does not provide confidentiality.
+    c: A mount controls workload delivery, not etcd storage encryption.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  title: Encrypting Confidential Data at Rest
+  checked: '2026-12-13'
+  expect:
+  - The first provider in the list is used to encrypt resources written into the storage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

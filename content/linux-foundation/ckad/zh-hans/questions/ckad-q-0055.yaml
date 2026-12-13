@@ -1,0 +1,20 @@
+id: ckad-q-0055
+exam: ckad
+lang: zh-hans
+scenario: 一个 Pod 只需要将 billing-credentials 中的 database-password 键作为 DB_PASSWORD 使用。
+question: 哪种引用方式最严格地限定为所请求的值？
+options:
+- id: a
+  text: 将 Secret 卷挂载到每个容器
+- id: b
+  text: 在 DB_PASSWORD 下使用 secretKeyRef，指定 billing-credentials 和 database-password
+- id: c
+  text: 使用 billing-credentials 的 envFrom.secretRef
+- id: d
+  text: 将编码后的 Secret 数据复制到镜像中
+explanation:
+  correct: secretKeyRef 会选择一个 Secret 键，并将其赋给所需的环境变量。
+  wrong:
+    a: 将其挂载到每个容器会让不必要的工作负载组件也能访问该值。
+    c: envFrom 会导入所有符合条件的 Secret 键。
+    d: 将凭据打包进镜像会使其传播到 Secret 访问边界之外。

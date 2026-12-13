@@ -1,0 +1,20 @@
+id: awsdeng-q-0056
+exam: aws-data-engineer
+lang: ko
+scenario: 팀은 일정에 따라 카탈로그에 등록된 테이블을 평가하고 기존 데이터에서 도출한 후보 규칙을 받아보려고 합니다.
+question: 이 요구 사항에 적합한 AWS Glue Data Quality 진입점은 무엇인가요?
+options:
+- id: a
+  text: Glue ETL 작업 평가만
+- id: b
+  text: 테이블 접두사에 구성된 S3 Inventory
+- id: c
+  text: 규칙 세트가 없는 CloudWatch 이상 탐지
+- id: d
+  text: Data Catalog 평가
+explanation:
+  correct: Data Catalog 평가는 규칙 추천과 카탈로그에 등록된 데이터의 예약 평가를 지원합니다. ETL 평가는 처리 중 사전 점검에 유용하지만 작업 기능으로 규칙 추천을 제공하지는 않습니다.
+  wrong:
+    a: 이 선택지는 Glue ETL 작업 평가에만 초점을 두므로 시나리오의 운영상 근거나 요구 사항을 충족하지 못합니다.
+    b: 이 선택지는 테이블 접두사에 구성된 S3 Inventory에 초점을 두므로 시나리오의 운영상 근거나 요구 사항을 충족하지 못합니다.
+    c: 이 선택지는 규칙 세트가 없는 CloudWatch 이상 탐지에 초점을 두므로 시나리오의 운영상 근거나 요구 사항을 충족하지 못합니다.

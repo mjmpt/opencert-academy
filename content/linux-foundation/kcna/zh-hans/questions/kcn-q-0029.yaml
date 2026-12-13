@@ -1,0 +1,20 @@
+id: kcn-q-0029
+exam: kcna
+lang: zh-hans
+scenario: 安全审查发现有两个 NetworkPolicy 选择了相同的数据库 Pod。一个允许应用 Pod 通过 TCP 5432 端口通信，另一个允许监控命名空间通过 TCP 9100 端口通信。
+question: 如何评估适用的策略？
+options:
+- id: a
+  text: 最近创建的策略会覆盖较早的策略
+- id: b
+  text: 选择器范围最窄的策略优先
+- id: c
+  text: 第一个匹配的策略会停止后续评估
+- id: d
+  text: 两个策略允许的流量会合并计算
+explanation:
+  correct: NetworkPolicy 的允许规则是累加的，因此匹配任一适用允许规则的流量都会被允许。
+  wrong:
+    a: 创建时间不会决定覆盖优先级。
+    b: 选择器的具体程度不会产生优先级。
+    c: 这种累加模型不存在先匹配即停止的行为。

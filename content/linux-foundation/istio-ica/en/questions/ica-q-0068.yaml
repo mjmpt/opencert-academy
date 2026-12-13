@@ -1,0 +1,44 @@
+id: ica-q-0068
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Istiod pods are Ready, and all proxies report synchronized. A VirtualService still sends traffic to an
+  unexpected gateway because its selector matches no gateway workload.
+question: What is the best next step?
+options:
+- id: a
+  text: Increase the Istiod CPU limit so it can distribute the resource faster.
+- id: b
+  text: Reboot all client pods to force them to use the intended gateway.
+- id: c
+  text: Correct the gateway selector, analyze the resource, and verify the resulting proxy configuration.
+- id: d
+  text: Disable the sidecar injector and recreate the namespace.
+answer:
+- c
+explanation:
+  correct: Synchronization only confirms delivery. The selector must match the intended gateway workload, after
+    which analysis and proxy inspection can verify the fix.
+  wrong:
+    a: Distribution is already synchronized, so additional CPU does not repair a selector that matches no workload.
+    b: Restarting clients cannot make a non-matching gateway selector select the correct workload.
+    d: Injection is unrelated to the gateway selector and would introduce additional workload changes.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze (Istio)
+  checked: '2026-12-13'
+  expect:
+  - Referenced selector not found
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

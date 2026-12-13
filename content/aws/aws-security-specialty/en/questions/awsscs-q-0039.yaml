@@ -1,0 +1,46 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security review finds that an old test instance may be reachable from an internet gateway. The owner
+  believes its public path was removed, but cannot identify which route or control still permits it.
+question: Which service is designed to analyze network paths against a defined access scope?
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+answer:
+- d
+explanation:
+  correct: Network Access Analyzer evaluates network paths based on specified access scopes, making it suitable
+    for investigating whether a boundary permits an unintended path.
+  wrong:
+    a: Flow Logs provide observed traffic metadata. They are useful evidence but do not perform the specified path
+      analysis.
+    b: Site-to-Site VPN connects networks; it does not analyze whether an instance has an unintended internet path.
+    c: Verified Access controls application access in supported user scenarios and is not the path-analysis tool
+      requested here.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/network-access-analyzer/what-is-network-access-analyzer.html
+  title: What is Network Access Analyzer?
+  checked: '2026-12-13'
+  expect:
+  - identify potential network paths that do not meet your specified requirements
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

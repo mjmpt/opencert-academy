@@ -1,0 +1,45 @@
+id: vault-q-0076
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5f
+lang: en
+difficulty_target: easy
+type: single
+scenario: A reporting platform starts a short-lived database login for every job. The database supports scoped users,
+  and unused accounts should be removed when each job finishes.
+question: Which Vault workflow matches these requirements?
+options:
+- id: a
+  text: Store one shared password in KV and distribute it to concurrent jobs.
+- id: b
+  text: Issue credentials from a database dynamic role and revoke each lease when its job ends.
+- id: c
+  text: Use a database static role and embed its password in each job image.
+- id: d
+  text: Create a Vault policy that directly deletes database users when it expires.
+answer:
+- b
+explanation:
+  correct: A dynamic role issues credentials with a lease; revocation invokes configured cleanup for the issued
+    credential.
+  wrong:
+    a: A shared static password does not create isolated identities or per-job revocation.
+    c: Embedding a fixed password bypasses Vault's credential lifecycle and spreads the secret.
+    d: Policies authorize Vault requests. Database cleanup is handled through the database secrets engine lease
+      lifecycle.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - The database secrets engine generates database credentials dynamically based on configured roles.
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

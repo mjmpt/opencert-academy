@@ -1,0 +1,44 @@
+id: ghactions-q-0002
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository workflow has workflow_dispatch, but the Run workflow button is missing for the release manager.
+  The workflow file exists only on a feature branch.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether the workflow uses a cron expression with a future time.
+- id: b
+  text: Whether the workflow includes a pull_request branch filter.
+- id: c
+  text: Whether the workflow file is present on the repository default branch.
+- id: d
+  text: Whether a job output is declared for the dispatch event.
+answer:
+- c
+explanation:
+  correct: The workflow file must be on the default branch for manual dispatch to be available, so the feature-branch-only
+    file explains the missing control.
+  wrong:
+    a: A cron schedule is unrelated to the manual Run workflow control.
+    b: Pull request filtering affects matching pull request events and does not enable manual dispatch.
+    d: Job outputs pass values after jobs run and are not required for the manual start button.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/manually-run-a-workflow
+  title: Manually running a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - To trigger the workflow_dispatch event, your workflow must be in the default branch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

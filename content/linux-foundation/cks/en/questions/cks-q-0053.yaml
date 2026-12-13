@@ -1,0 +1,45 @@
+id: cks-q-0053
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compiled service starts in its builder image but fails when copied into an empty scratch runtime. The
+  process opens outbound HTTPS connections.
+question: What should the team investigate first?
+options:
+- id: a
+  text: The builder image's package manager database.
+- id: b
+  text: The builder's source-control metadata directory.
+- id: c
+  text: The certificate bundle required to validate remote TLS peers.
+- id: d
+  text: The compiler's interactive shell history.
+answer:
+- c
+explanation:
+  correct: An application that validates outbound TLS peers needs trusted CA certificates available in its runtime
+    filesystem, unless it supplies them another way.
+  wrong:
+    a: The package manager database is not normally required by the running service and should not be copied without
+      a specific runtime need.
+    b: Source-control metadata is build input history, not a dependency for the service's HTTPS validation.
+    d: Shell history does not provide the service with trusted certificates or application runtime data.
+sources:
+- url: https://github.com/GoogleContainerTools/distroless
+  title: Distroless container images (GoogleContainerTools)
+  checked: '2026-12-13'
+  expect:
+  - Distroless images are minimal and lack shell access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: dbde-q-0039
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um feed de pagamentos em streaming apresenta novas tentativas ocasionais com o mesmo payment_id, mas com
+  horários de evento ligeiramente diferentes. O fluxo precisa eliminar duplicatas por payment_id, e o estado precisa
+  ser limitado por uma política de atraso.
+question: Qual abordagem corresponde ao comportamento documentado dentro do intervalo definido pelo watermark?
+options:
+- id: a
+  text: Adicione um watermark e use dropDuplicatesWithinWatermark em payment_id
+- id: b
+  text: Use dropDuplicates em payment_id sem watermark
+- id: c
+  text: Use dropDuplicates em payment_id e amount e, em seguida, remova o checkpoint
+- id: d
+  text: Agrupe por payment_id somente em cada microlote
+explanation:
+  correct: Um watermark limita o horizonte de atraso, e dropDuplicatesWithinWatermark elimina duplicatas por payment_id,
+    mesmo quando os horários de evento diferem dentro desse horizonte.
+  wrong:
+    b: Sem um watermark, a eliminação de duplicatas em streaming pode reter estado sem o limite de atraso especificado.
+    c: Adicionar amount altera a chave de eliminação de duplicatas, e excluir o checkpoint não fornece a política
+      de watermark necessária.
+    d: O agrupamento por microlote não consegue detectar uma nova tentativa que chega em um disparo posterior.

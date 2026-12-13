@@ -1,0 +1,25 @@
+id: itil-q-0045
+exam: itil5f
+lang: es
+scenario: Un proveedor, un equipo interno de plataforma y un grupo de consumidores
+  optimizan cada uno su propio KPI. El proceso de compra de extremo a extremo sigue
+  fallando porque nadie es responsable del resultado conjunto.
+question: ¿Qué principio guía aborda directamente esta situación?
+options:
+- id: a
+  text: Progresar iterativamente con retroalimentación
+- id: b
+  text: Empezar desde donde se está
+- id: c
+  text: Pensar y trabajar de forma holística
+- id: d
+  text: Mantenerlo simple y práctico
+explanation:
+  correct: Pensar y trabajar de forma holística significa gestionar el sistema conectado
+    en su conjunto y sus resultados, en vez de optimizar cada parte localmente de
+    una forma que rompa la cadena.
+  wrong:
+    a: La retroalimentación ayuda a aprender, pero la solución directa es asumir de
+      forma holística la responsabilidad del resultado de extremo a extremo.
+    b: Evaluar el punto de partida no conecta los objetivos de las tres partes.
+    d: La simplicidad no asigna la responsabilidad sobre el sistema.

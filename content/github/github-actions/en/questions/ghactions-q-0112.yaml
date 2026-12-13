@@ -1,0 +1,43 @@
+id: ghactions-q-0112
+exam: github-actions
+objective_ids:
+- gha-secure-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workflow references `acme/build@main`. The action repository's maintainers may push changes to that
+  branch at any time.
+question: Which edit gives the workflow a stable reference to the reviewed action revision?
+options:
+- id: a
+  text: Replace the branch with the verified full commit SHA from the upstream action repository
+- id: b
+  text: Change `main` to the tag `v2`
+- id: c
+  text: Change `main` to the branch name `stable`
+- id: d
+  text: Keep `main` and add a comment naming the release version
+answer:
+- a
+explanation:
+  correct: A full commit SHA identifies the selected commit and does not follow later branch or tag movement.
+  wrong:
+    b: A tag is a readable release label, but the tag can be moved by its repository owner.
+    c: A branch name still resolves to its current head and can move.
+    d: A comment records intent for maintainers but does not change the ref GitHub resolves.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/find-and-customize-actions
+  title: Using pre-written building blocks in your workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - SHAs are immutable and therefore more reliable than tags or branches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

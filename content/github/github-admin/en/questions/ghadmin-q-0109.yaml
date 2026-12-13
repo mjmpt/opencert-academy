@@ -1,0 +1,44 @@
+id: ghadmin-q-0109
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineering director asks which repositories in a rollout cohort have no Actions activity in the last
+  month.
+question: Which review method best answers the bounded adoption question?
+options:
+- id: a
+  text: Filter Actions usage metrics to the rollout repositories and a defined 30-day period.
+- id: b
+  text: Compare organization-wide minutes since account creation.
+- id: c
+  text: Rank individual developers by workflow minutes for the current week.
+- id: d
+  text: Use the enterprise invoice total as a proxy for repository adoption.
+answer:
+- a
+explanation:
+  correct: The organization metrics view supports time periods and filters, so the cohort and window can be stated
+    explicitly.
+  wrong:
+    b: An all-time aggregate does not isolate the cohort or the month.
+    c: An individual ranking does not answer repository adoption and can misrepresent scheduled or shared work.
+    d: An invoice total does not identify which repositories had activity.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/actions/how-tos/administer/view-metrics
+  title: Viewing GitHub Actions metrics
+  checked: '2026-12-13'
+  expect:
+  - metrics to monitor where your organization or repositories use GitHub Actions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: ghactions-q-0049
+exam: github-actions
+lang: pt-br
+scenario: Uma organização quer que seu workflow de CI recomendado apareça no seletor de configuração do Actions
+  para os repositórios da empresa. Os mantenedores devem receber um arquivo que possam personalizar.
+question: Onde a organização deve colocar os arquivos de modelo?
+options:
+- id: a
+  text: No repositório .github da organização, dentro de workflow-templates
+- id: b
+  text: No diretório .github/workflows de cada repositório, como um workflow chamado
+- id: c
+  text: No diretório .github/actions de um repositório, como metadados de uma ação composta
+- id: d
+  text: Em um segredo da organização chamado workflow-templates
+explanation:
+  correct: Os modelos de workflow da organização são fornecidos pelo repositório .github da organização, em seu
+    diretório workflow-templates, com metadados que descrevem a entrada no seletor.
+  wrong:
+    b: Um workflow em um repositório de destino é o arquivo de workflow resultante, não o local compartilhado dos
+      modelos da organização.
+    c: O diretório .github/actions é usado para o conteúdo de ações, e os metadados de uma ação composta definem
+      uma ação, não um modelo de workflow para o seletor.
+    d: Segredos armazenam valores confidenciais para workflows e não podem publicar arquivos de modelo de workflow.

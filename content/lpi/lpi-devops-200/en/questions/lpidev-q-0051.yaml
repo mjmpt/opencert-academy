@@ -1,0 +1,43 @@
+id: lpidev-q-0051
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support engineer sees a Pod in `orders` but cannot find it with a command that omitted `-n`.
+question: Which command explicitly lists Pods in the orders namespace?
+options:
+- id: a
+  text: kubectl get nodes -n orders
+- id: b
+  text: kubectl get pods -n orders
+- id: c
+  text: kubectl config use-context orders
+- id: d
+  text: kubectl get namespaces -n orders
+answer:
+- b
+explanation:
+  correct: Pods are namespaced resources. Supplying `-n orders` explicitly scopes the list request to the intended
+    namespace. Nodes are cluster-scoped, and changing context is not namespace selection.
+  wrong:
+    a: Nodes are cluster-scoped and do not belong to the `orders` namespace.
+    c: This attempts to select a context named orders, which is a different client configuration action.
+    d: Namespaces themselves are cluster-scoped objects, so this does not list Pods in the namespace.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Namespace-based scoping is applicable only for namespaced objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

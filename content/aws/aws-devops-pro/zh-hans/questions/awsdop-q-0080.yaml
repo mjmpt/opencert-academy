@@ -1,0 +1,20 @@
+id: awsdop-q-0080
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某团队发布一个运营事件，并需要发送电子邮件通知，还需要一个持久积压队列，以便工单处理器在维护后继续处理。
+question: 哪种设计最能满足这两种交付需求？
+options:
+- id: a
+  text: 将事件放入一个 SQS 队列，并期望两个使用者各自收到每条消息。
+- id: b
+  text: 发布到 SNS 主题并分发给订阅者，其中包括用于持久处理的 SQS 队列。
+- id: c
+  text: 将事件直接发送到 Lambda 函数，并在调用后丢弃。
+- id: d
+  text: 将事件写入 CloudTrail，并依靠每日导出触发告警。
+explanation:
+  correct: SNS 支持扇出，而 SQS 订阅可以保留待处理的工作，供稍后处理的使用者使用。
+  wrong:
+    a: 同一个标准队列的使用者会竞争获取消息，而不是各自收到副本。
+    c: 直接调用无法提供所需的持久积压队列。
+    d: CloudTrail 不是通用的应用事件扇出服务，每日导出也不适合及时通知。

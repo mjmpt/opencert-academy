@@ -1,0 +1,44 @@
+id: psmi-q-0086
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-products-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A nonprofit team says a backlog item is “ready” only after a weekly committee signs a checklist.
+question: What should the Scrum Master clarify?
+options:
+- id: a
+  text: An item can be selected only after the Sprint Review.
+- id: b
+  text: Refinement is a formal event that must happen once per week.
+- id: c
+  text: Refinement is ongoing; items that can be Done within one Sprint are deemed ready for Sprint Planning.
+- id: d
+  text: Scrum requires a readiness committee for each item.
+answer:
+- c
+explanation:
+  correct: The Scrum Guide says items that can be Done by the Scrum Team within one Sprint are deemed ready for
+    Sprint Planning; refinement has no prescribed committee or checklist.
+  wrong:
+    a: Sprint selection happens in Sprint Planning, not after the Sprint Review.
+    b: Refinement is an ongoing activity, not a required weekly event.
+    d: Scrum does not require a readiness committee.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Product Backlog refinement is the act of breaking down
+  - ongoing activity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

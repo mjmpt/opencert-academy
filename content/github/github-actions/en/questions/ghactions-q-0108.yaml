@@ -1,0 +1,48 @@
+id: ghactions-q-0108
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-secure-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release workflow must create a release in a second repository, but organization policy prevents the
+  current repository's `GITHUB_TOKEN` from accessing that repository. The task is approved for narrowly scoped automation.
+question: Which next step best addresses the access boundary while keeping credential scope reviewable?
+options:
+- id: a
+  text: Change every workflow job to `write-all` and retry the release request.
+- id: b
+  text: Put a maintainer's classic PAT in the workflow YAML so it is available to every run.
+- id: c
+  text: Disable the organization restriction and use the current token without changing the workflow.
+- id: d
+  text: Use an approved GitHub App installation token or narrowly scoped PAT, stored as a secret and limited to
+    the required repository access.
+answer:
+- d
+explanation:
+  correct: GitHub documents a GitHub App installation token or PAT as alternatives when the built-in token lacks
+    required permissions. Scope the credential to the necessary access, store it as a secret, and manage its lifecycle.
+  wrong:
+    a: '`write-all` changes permissions for the current token context and does not resolve an organization policy
+      boundary to another repository.'
+    b: A PAT must not be embedded in workflow source. A maintainer's broad token also risks exposing unrelated user
+      authority.
+    c: Bypassing the control is not a credential design and removes the organization's intended access boundary.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/authenticate-with-github_token
+  title: Use GITHUB_TOKEN for authentication in workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create a GitHub App and generate an installation access token
+  - store it as a secret in your repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

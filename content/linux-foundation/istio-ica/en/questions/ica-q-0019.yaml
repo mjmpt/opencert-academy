@@ -1,0 +1,49 @@
+id: ica-q-0019
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team installed Istio with Helm and is preparing a canary release. A reviewer notices the
+  runbook contains only a new `istioctl install` command and no record of the Helm release names or values.
+question: What is the most important correction before the change window?
+options:
+- id: a
+  text: Remove the current Helm releases so the new installation starts from an empty namespace.
+- id: b
+  text: Use `helm template` and assume it applies resources in the same order as Helm.
+- id: c
+  text: Preserve the Helm-managed workflow, inspect current releases and values, and follow the version-specific
+    Helm upgrade guidance.
+- id: d
+  text: Leave out custom values so the chart selects the previous settings automatically.
+answer:
+- c
+explanation:
+  correct: The team should match the upgrade process to its installation method, preserve release identity and configuration,
+    and use the documented Helm path for the target version.
+  wrong:
+    a: Removing releases before understanding the current installation can cause disruption and does not preserve
+      the canary or rollback plan.
+    b: The Helm documentation explains that rendered manifests can have different sequencing and environment-specific
+      caveats compared with Helm installation.
+    d: Omitting values can change behavior because the release's custom settings are not guaranteed to be inferred
+      from prior state in a new command.
+sources:
+- url: https://istio.io/latest/docs/setup/install/helm/
+  title: Install Istio with Helm
+  checked: '2026-12-13'
+  expect:
+  - helm upgrade workflow
+  - Updating your Istio configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: otca-q-0060
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Collector pipeline uses an OTTL transformation to remove a sensitive attribute. The team is considering
+  an error mode that allows processing to continue when a statement fails.
+question: What is the most important risk to test before enabling that behavior?
+options:
+- id: a
+  text: Whether failed redaction can allow an unmodified record to continue to an exporter.
+- id: b
+  text: Whether the receiver can automatically install a missing processor at runtime.
+- id: c
+  text: Whether a pipeline can use more than one signal receiver.
+- id: d
+  text: Whether exporter names must use the same identifier as receiver names.
+answer:
+- a
+explanation:
+  correct: Error handling can change whether telemetry continues after a transformation fails, which matters for
+    a privacy control.
+  wrong:
+    b: Component availability is determined by the deployed distribution and configuration, not runtime auto-installation.
+    c: The question concerns the outcome of transformation errors, not receiver composition.
+    d: Receivers and exporters have their own component identifiers and need not share one name.
+sources:
+- url: https://opentelemetry.io/docs/collector/transforming-telemetry/
+  title: Transforming telemetry (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Telemetry that matches any condition is dropped
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

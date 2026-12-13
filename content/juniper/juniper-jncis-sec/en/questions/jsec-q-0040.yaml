@@ -1,0 +1,46 @@
+id: jsec-q-0040
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch SRX is enrolled with ATP Cloud. A file matches the configured inspection criteria, but the security
+  lead needs to distinguish cloud analysis from the device's final session action.
+question: Which component decides whether the session is permitted or denied after the verdict is returned?
+options:
+- id: a
+  text: The cloud portal directly resets the client TCP session.
+- id: b
+  text: The endpoint chooses an action from its browser download history.
+- id: c
+  text: The SRX compares the verdict with its ATP policy settings.
+- id: d
+  text: The DNS server applies the verdict to the active file transfer.
+answer:
+- c
+explanation:
+  correct: ATP Cloud supplies a verdict, and the SRX compares it with configured policy settings to permit or deny
+    the session.
+  wrong:
+    a: The SRX firewall applies the session action; the cloud returns analysis rather than directly resetting the
+      client connection.
+    b: Endpoint download history is not the documented enforcement decision point for the SRX ATP workflow.
+    d: DNS resolution does not apply the file verdict to the established file-transfer session.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-admin-guide/topics/concept/atp-cloud-policy-overview.html
+  title: Juniper ATP Cloud Policy Overview
+  checked: '2026-12-13'
+  expect:
+  - verdict number (1 through 10)
+  - either permits or denies the session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

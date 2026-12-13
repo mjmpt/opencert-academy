@@ -1,0 +1,43 @@
+id: gdp-q-0036
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer has cleaned sales and inventory tables in BigQuery. The analyst needs a repeatable SQL join
+  and aggregate with documented dependencies between output tables.
+question: Which product best fits managing these SQL transformation workflows?
+options:
+- id: a
+  text: Cloud Scheduler, because a schedule defines the SQL transformations and their dependencies.
+- id: b
+  text: Pub/Sub, because a message topic computes warehouse aggregates.
+- id: c
+  text: Cloud Storage, because object storage automatically joins relational records.
+- id: d
+  text: Dataform, because it manages SQL based transformation workflows in BigQuery.
+answer:
+- d
+explanation:
+  correct: Dataform is designed to manage data transformation workflows in BigQuery, including SQL actions and dependencies.
+  wrong:
+    a: A schedule can start work, but it does not itself define the SQL models and their dependencies.
+    b: Pub/Sub transports messages and does not compute warehouse aggregates.
+    c: Cloud Storage stores objects. It does not provide the requested SQL workflow management.
+sources:
+- url: https://cloud.google.com/dataform/docs/overview
+  title: Dataform overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - complex workflows for data transformation in BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

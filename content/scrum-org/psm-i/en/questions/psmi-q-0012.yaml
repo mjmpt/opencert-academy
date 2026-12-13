@@ -1,0 +1,43 @@
+id: psmi-q-0012
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Developer discovers a defect that could expose account information and is unsure whether it affects
+  the Sprint Goal.
+question: What should the team member do?
+options:
+- id: a
+  text: Make the risk visible promptly and collaborate on a safe investigation.
+- id: b
+  text: Ship the feature so the team can learn from customer complaints.
+- id: c
+  text: Ask a manager to rewrite the Definition of Done.
+- id: d
+  text: Keep quiet until the Retrospective.
+answer:
+- a
+explanation:
+  correct: Openness and courage support surfacing a material risk so the team can inspect and adapt.
+  wrong:
+    b: Releasing a known potential exposure is not a responsible experiment.
+    c: The situation calls for inspection, not an arbitrary quality-rule rewrite.
+    d: Waiting can allow further risk and reduces transparency.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

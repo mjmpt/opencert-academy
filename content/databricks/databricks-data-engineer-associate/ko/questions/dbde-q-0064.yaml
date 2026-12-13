@@ -1,0 +1,21 @@
+id: dbde-q-0064
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: claims 작업은 스테이징과 프로덕션에서 서로 다른 카탈로그 이름을 사용해야 합니다. CI 러너에는 이전 BUNDLE_VAR_claims_catalog 값이 설정되어 있으며, databricks.yml에는
+  두 대상의 값이 정의되어 있습니다.
+question: CLI는 어떤 값을 먼저 확인하나요?
+options:
+- id: a
+  text: variables의 최상위 기본값
+- id: b
+  text: 선택한 대상 매핑의 값
+- id: c
+  text: BUNDLE_VAR_claims_catalog의 값
+- id: d
+  text: 대상 재정의 JSON 파일의 값
+explanation:
+  correct: 기존 BUNDLE_VAR_claims_catalog 환경 변수 값은 대상 매핑과 최상위 기본값보다 우선순위가 높으므로 먼저 적용됩니다.
+  wrong:
+    a: 변수에 더 높은 우선순위의 값이 제공되지 않을 때만 최상위 기본값이 사용됩니다.
+    b: 러너에 BUNDLE_VAR_ 환경 변수가 설정되어 있으면 선택한 대상 매핑의 우선순위가 그보다 낮습니다.
+    d: 변수 재정의 파일은 BUNDLE_VAR_ 환경 변수 값보다 우선하지 않습니다.

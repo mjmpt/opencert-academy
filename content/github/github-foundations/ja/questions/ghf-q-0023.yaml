@@ -1,0 +1,20 @@
+id: ghf-q-0023
+exam: github-foundations
+lang: ja
+scenario: メンテナーは、`/deploy/`に触れるプルリクエストでプラットフォームチームにレビューを依頼したいと考えています。
+question: その振り分けに対応するリポジトリのファイルはどれですか？
+options:
+- id: a
+  text: CODEOWNERS
+- id: b
+  text: CONTRIBUTING.md
+- id: c
+  text: LICENSE
+- id: d
+  text: README.md
+explanation:
+  correct: CODEOWNERSはパスと担当者を対応付けるため、一致するプルリクエストでGitHubが担当者にレビューを依頼できます。CONTRIBUTINGは貢献方法を説明し、LICENSEは再利用条件を示し、READMEはプロジェクトを紹介します。
+  wrong:
+    b: CONTRIBUTINGは貢献の手順を説明します。ファイルパスとレビュー担当者を対応付けるものではありません。
+    c: LICENSEは再利用条件を示すもので、プラットフォームチームにレビューを依頼することはできません。
+    d: READMEはプロジェクトを紹介しますが、パスに応じたレビュー依頼を振り分けるものではありません。

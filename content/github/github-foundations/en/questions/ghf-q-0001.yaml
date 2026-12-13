@@ -1,0 +1,46 @@
+id: ghf-q-0001
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic's scheduling team needs to determine which configuration edit preceded a reminder failure and
+  restore a known earlier version if necessary.
+question: Which capability of version control most directly helps the team investigate this change?
+options:
+- id: a
+  text: A permission rule that approves every edit before it is saved.
+- id: b
+  text: A monitor that records every reminder delivered by the running service.
+- id: c
+  text: A history that records project changes and lets contributors compare versions.
+- id: d
+  text: A deployment scheduler that automatically restores service after an outage.
+answer:
+- c
+explanation:
+  correct: Version control records change history and supports comparing earlier and later project versions. That
+    helps locate a source change, while runtime evidence may still be needed to explain the failure.
+  wrong:
+    a: Access and review policies can control changes, but version control does not automatically approve every
+      edit.
+    b: Runtime monitoring may provide delivery evidence, but it is not the version history capability described
+      here.
+    d: Deployment scheduling is a separate operational capability and is not the core purpose of version control.
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - A version control system, or VCS, tracks the history of changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

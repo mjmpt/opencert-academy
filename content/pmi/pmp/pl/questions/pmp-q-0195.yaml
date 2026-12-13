@@ -1,0 +1,20 @@
+id: pmp-q-0195
+exam: pmp
+lang: pl
+scenario: Prawdopodobieństwo wystąpienia jednego ryzyka wynosi 0,3, a jego wpływ to 200 000. W przypadku drugiego ryzyka wartości te wynoszą odpowiednio 0,9 i 50 000. Zespół w pierwszej kolejności finansuje reakcję na drugie ryzyko, ponieważ wydaje się bardziej prawdopodobne.
+question: Która analiza jest prawidłowa?
+options:
+- id: a
+  text: Sfinansować oba ryzyka w równym stopniu
+- id: b
+  text: Najpierw sfinansować bardziej prawdopodobne ryzyko, ponieważ prawdopodobieństwo ma największe znaczenie
+- id: c
+  text: 'Oczekiwana wartość pieniężna: 60 000 wobec 45 000. Rzadsze, lecz poważniejsze ryzyko wiąże się z większym narażeniem i zasługuje na priorytetową uwagę'
+- id: d
+  text: Zignorować oba ryzyka, ponieważ są to tylko szacunki
+explanation:
+  correct: 'Wartości oczekiwane można porównać: 0,3 x 200 000 = 60 000, co przewyższa 0,9 x 50 000 = 45 000. O priorytecie decyduje narażenie, a nie samo prawdopodobieństwo.'
+  wrong:
+    a: Równe finansowanie pomija różnice w poziomie narażenia.
+    b: Ranking oparty wyłącznie na prawdopodobieństwie błędnie ustala kolejność oczekiwanych strat.
+    d: Oszacowane narażenie dostarcza podstaw do podejmowania decyzji, nawet przy niepewności.

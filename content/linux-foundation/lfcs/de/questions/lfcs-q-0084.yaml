@@ -1,0 +1,27 @@
+id: lfcs-q-0084
+exam: lfcs
+lang: de
+scenario: '`df` zeigt an, dass `/var` fast voll ist, aber eine privilegierte Gesamtgröße von `du -x -h --max-depth=1
+  /var` ist deutlich kleiner. Das Anwendungsteam bestätigt, dass bei der Bereinigung eine große Protokolldatei gelöscht
+  wurde.'
+question: Welche Untersuchung erklärt am besten, warum die Blöcke weiterhin belegt sein könnten?
+options:
+- id: a
+  text: Prüfen, ob ein Prozess die gelöschte Protokolldatei noch geöffnet hat, und dann das unterstützte Verfahren
+    zum erneuten Öffnen oder Neustarten verwenden.
+- id: b
+  text: '`du` mit `--apparent-size` erneut ausführen. Dadurch werden gelöschte Dateiblöcke zwangsweise freigegeben.'
+- id: c
+  text: '`df -i` ausführen. Eine Erschöpfung der Inodes erklärt die fehlende Differenz bei der Blockbelegung.'
+- id: d
+  text: Das Verzeichnis mit der Protokolldatei erneut löschen, damit der Kernel den offenen Dateideskriptor entfernt.
+explanation:
+  correct: Beim Aufheben der Verknüpfung wird der Dateiname aus dem Verzeichnis entfernt. Ein Prozess, der die Datei
+    weiterhin geöffnet hält, kann ihre belegten Blöcke jedoch behalten, bis der Deskriptor geschlossen wird.
+  wrong:
+    b: Der Modus für die scheinbare Größe ändert, wie `du` die logische Länge angibt. Er schließt keine Prozessdeskriptoren
+      und gibt keine belegten Blöcke frei.
+    c: Die Inode-Auslastung ist eine separate Einschränkung. Sie erklärt nicht, warum die Blockbelegung des Dateisystems
+      hoch bleibt, nachdem ein Pfadname verschwunden ist.
+    d: Durch erneutes Entfernen eines Verzeichniseintrags lässt sich der Dateideskriptor eines anderen Prozesses
+      nicht schließen. Den Prozess ermitteln, dem die Datei gehört, und ein anwendungssicheres Verfahren verwenden.

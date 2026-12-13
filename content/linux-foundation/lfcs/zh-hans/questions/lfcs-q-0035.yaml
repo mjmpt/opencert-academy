@@ -1,0 +1,20 @@
+id: lfcs-q-0035
+exam: lfcs
+lang: zh-hans
+scenario: 一项配置更改禁用了 Linux 服务器上的密码验证。管理员想在重新加载 SSH 守护进程前确认语法，同时保持当前会话打开。
+question: 哪个命令可以检查守护进程配置是否存在语法错误，而不执行重新加载？
+options:
+- id: a
+  text: ssh -G server-alias
+- id: b
+  text: sudo sshd -t
+- id: c
+  text: ssh-keygen -R server.example.net
+- id: d
+  text: sudo systemctl restart sshd
+explanation:
+  correct: '`sshd -t` 会测试守护进程配置和主机密钥的有效性，不会启动新的服务实例，也不会重新加载正在运行的守护进程。'
+  wrong:
+    a: '`ssh -G` 会输出针对某个目标解析后的客户端配置。它不会解析服务器守护进程配置。'
+    c: 这会从客户端的 known-hosts 数据中移除一个主机条目。此操作会削弱身份记录，且不会检查守护进程语法。
+    d: 重启会应用服务更改，并可能终止访问。它不是仅验证语法的步骤。

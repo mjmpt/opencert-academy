@@ -1,0 +1,44 @@
+id: ghadmin-q-0088
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization uses a GitHub IP allow list and needs GitHub Actions jobs to access organization
+  resources.
+question: Which runner options does GitHub document for this requirement?
+options:
+- id: a
+  text: Standard hosted runners with their current public address ranges.
+- id: b
+  text: Any hosted runner because workflow tokens bypass the allow list.
+- id: c
+  text: Self-hosted runners or GitHub-hosted larger runners with static IP address ranges.
+- id: d
+  text: Only local actions running on a developer workstation.
+answer:
+- c
+explanation:
+  correct: GitHub documents self-hosted runners or GitHub-hosted larger runners with static IP address
+    ranges for Actions when an IP allow list is used.
+  wrong:
+    a: Standard hosted runner addresses are not the documented stable source option for this requirement.
+    b: Workflow tokens do not bypass the IP allow list requirement.
+    d: Developer workstations are not an Actions runner design for organization workflows.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/managing-allowed-ip-addresses-for-your-organization
+  title: Managing allowed IP addresses for your organization
+  checked: '2026-12-13'
+  expect:
+  - you must use self-hosted runners or GitHub-hosted larger runners with static IP address ranges
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

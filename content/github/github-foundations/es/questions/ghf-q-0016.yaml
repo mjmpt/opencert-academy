@@ -1,0 +1,21 @@
+id: ghf-q-0016
+exam: github-foundations
+lang: es
+scenario: Una persona responsable del mantenimiento documenta un código de respuesta breve en una incidencia de
+  GitHub.
+question: ¿Qué sintaxis de formato distingue mejor este valor literal breve del texto explicativo?
+options:
+- id: a
+  text: Un encabezado de nivel dos
+- id: b
+  text: Una lista numerada
+- id: c
+  text: Código en línea
+- id: d
+  text: Un bloque cercado que abarque toda la incidencia
+explanation:
+  correct: El código en línea marca valores literales breves, como nombres de archivo e identificadores.
+  wrong:
+    a: Un encabezado crea el título de una sección, no un formato técnico en línea.
+    b: Una lista numerada expresa elementos ordenados.
+    d: Un bloque cercado está pensado para código o resultados de varias líneas.

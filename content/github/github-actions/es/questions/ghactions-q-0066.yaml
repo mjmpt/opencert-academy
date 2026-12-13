@@ -1,0 +1,25 @@
+id: ghactions-q-0066
+exam: github-actions
+lang: es
+scenario: Una acción compuesta declara la salida `short-label` con un valor asignado desde `steps.normalize.outputs.label`.
+  El invocador lee `steps.make-label.outputs.short-label`, pero recibe una cadena vacía después de que finaliza la acción.
+question: ¿Qué parte de la acción debe verificar primero quien la mantiene?
+options:
+- id: a
+  text: Si el flujo de trabajo se ejecuta según una programación en lugar de hacerlo ante un evento de inserción.
+- id: b
+  text: Si el invocador repite la descripción de la acción junto a su asignación `with`.
+- id: c
+  text: Si el paso `normalize` realmente establece en tiempo de ejecución una salida llamada `label`.
+- id: d
+  text: Si el identificador de salida de los metadatos usa letras mayúsculas en el nombre para mostrar.
+explanation:
+  correct: La salida compuesta declarada se asigna desde la salida label del paso normalize. Si ese valor de origen nunca
+    se establece, la salida de la acción no tiene nada que devolver.
+  wrong:
+    b: La descripción de la acción es metadato legible para las personas y no determina el valor de salida que se pasa al
+      invocador.
+    d: El identificador de salida debe coincidir con la referencia del invocador, pero el uso de mayúsculas en un nombre para
+      mostrar independiente no es la causa descrita aquí.
+    a: El flujo de trabajo ya se ejecutó y la acción finalizó, por lo que cambiar el desencadenador no resuelve la transferencia
+      de una salida vacía.

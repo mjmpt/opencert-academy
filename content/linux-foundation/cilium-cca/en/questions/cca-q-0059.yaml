@@ -1,0 +1,44 @@
+id: cca-q-0059
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster team explains that Cilium uses eBPF, and a manager asks whether that means Kubernetes packets
+  use a new network protocol instead of IP.
+question: What is the most accurate clarification?
+options:
+- id: a
+  text: eBPF is a Linux kernel technology that runs programs at supported hooks
+- id: b
+  text: eBPF is a container overlay protocol that wraps every application request
+- id: c
+  text: eBPF is a replacement IP addressing scheme used only between nodes
+- id: d
+  text: eBPF is a user-space proxy protocol that replaces TCP
+answer:
+- a
+explanation:
+  correct: eBPF is a Linux kernel technology that allows programs to be attached at defined hooks; it does not replace
+    IP or TCP.
+  wrong:
+    b: Overlay encapsulation is a distinct networking mode, not the definition of eBPF.
+    c: Cilium still uses IP networking; eBPF is not an addressing scheme.
+    d: eBPF programs execute in the kernel and do not replace TCP with a proxy protocol.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - At the foundation of Cilium is a new Linux kernel technology called eBPF
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

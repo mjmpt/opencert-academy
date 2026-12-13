@@ -1,0 +1,47 @@
+id: ica-q-0058
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: After a certificate rotation, a client reports a hostname mismatch when connecting to the gateway by IP.
+  The DNS name is `portal.example.net`, and its certificate is installed.
+question: What is the best verification?
+options:
+- id: a
+  text: Disable certificate verification so the request tests only whether port 443 is reachable.
+- id: b
+  text: Repeat the request using the DNS hostname and resolve that hostname to the gateway IP while keeping certificate
+    verification enabled.
+- id: c
+  text: Change the Gateway host to the gateway IP and leave the certificate unchanged.
+- id: d
+  text: Switch to mesh-wide workload mTLS because it supplies the public certificate hostname.
+answer:
+- b
+explanation:
+  correct: Using the expected host tests SNI selection and hostname verification while resolve directs the connection
+    to the chosen gateway address.
+  wrong:
+    a: Disabling verification hides identity and trust failures, so it cannot verify the rotated certificate.
+    c: The configured host and certificate identity are DNS names; changing the listener host to an IP does not
+      repair the certificate SAN.
+    d: Workload mTLS is a separate mesh connection policy and does not configure the edge certificate.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - The TLS mode should have the value of SIMPLE
+  - An HTTPS Gateway will perform SNI matching against its configured host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

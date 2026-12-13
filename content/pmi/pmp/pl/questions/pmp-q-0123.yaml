@@ -1,0 +1,25 @@
+id: pmp-q-0123
+exam: pmp
+lang: pl
+scenario: Projekt ma rezerwę zarządczą utrzymywaną przez sponsora na nieznane, nieznane ryzyka, oddzieloną
+  od rezerwy na znane ryzyka.
+question: Który sposób postępowania jest prawidłowy?
+options:
+- id: a
+  text: Ignorowanie rezerw aż do zamknięcia projektu
+- id: b
+  text: Wykorzystywanie obu rezerw zamiennie na dowolne przekroczenie kosztów
+- id: c
+  text: Wykorzystanie rezerwy na nieprzewidziane wydatki dla zidentyfikowanych ryzyk w ramach kontroli
+    projektu, a rezerwy zarządczej wyłącznie na nieprzewidziane prace po uzyskaniu zgody sponsora w ramach
+    ładu zarządczego
+- id: d
+  text: Przekazanie obu rezerw do budżetów zespołów na początku
+explanation:
+  correct: Rodzaje rezerw różnią się przeznaczeniem i wymaganymi uprawnieniami. Rezerwa na nieprzewidziane
+    wydatki pokrywa znane ryzyka. Wykorzystanie rezerwy zarządczej na nieprzewidziany zakres wymaga zgody
+    w ramach ładu zarządczego.
+  wrong:
+    a: Ignorowanie rezerw niweczy ich cel.
+    b: Swobodne wykorzystywanie rezerw zamiennie niszczy obie mechanizmy kontroli.
+    d: Wczesne rozdysponowanie środków pozbawia rezerwy ochrony, dla której je utworzono.

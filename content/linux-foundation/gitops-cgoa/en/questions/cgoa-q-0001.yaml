@@ -1,0 +1,45 @@
+id: cgoa-q-0001
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic platform declares three replicas for its scheduling Deployment in Git. During a traffic incident,
+  an operator changes the live replica count to six. After a later controller cycle, the count returns to three.
+question: What best explains the change?
+options:
+- id: a
+  text: The health check automatically selected the earlier replica count as a rollback.
+- id: b
+  text: The source controller converted the manual edit into a new approved commit.
+- id: c
+  text: The reconciler compared live state with the declared target and corrected the difference.
+- id: d
+  text: The cluster discarded the Deployment because its source revision was unchanged.
+answer:
+- c
+explanation:
+  correct: The declared value remains three. A controller managing that field can detect the live difference and
+    reapply the source-defined value.
+  wrong:
+    a: A health check reports workload status; it does not inherently select a replica value for rollback.
+    b: A direct cluster edit does not create an approved repository commit.
+    d: An unchanged revision can still be reconciled against live state.
+sources:
+- url: https://fluxcd.io/flux/faq/
+  title: Frequently asked questions, Flux
+  checked: '2026-12-13'
+  expect:
+  - The 15 minutes reconciliation interval
+  - reapplying the latest commit
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

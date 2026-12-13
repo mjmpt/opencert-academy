@@ -1,0 +1,44 @@
+id: tfadv-q-0048
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service team has moved a new configuration collection into a child module. During review, an engineer
+  expects variables.tf to be evaluated before main.tf because its filename sorts first.
+question: How should the reviewer correct that assumption?
+options:
+- id: a
+  text: Rename variables.tf to 00-variables.tf so Terraform processes it first.
+- id: b
+  text: Treat the .tf files in the directory as one module configuration, independent of filename order.
+- id: c
+  text: Add depends_on to each variable so resources wait for input evaluation.
+- id: d
+  text: Move every input and resource into one main.tf because modules allow only one file.
+answer:
+- b
+explanation:
+  correct: Terraform loads the configuration files in a module directory together, so conventional filenames aid
+    organization rather than execution ordering.
+  wrong:
+    a: A numeric prefix can change readability but does not establish a Terraform evaluation phase.
+    c: Variables are input values, not resources that accept dependency meta-arguments.
+    d: A module can use multiple Terraform files; a single file is not required.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/develop
+  title: Creating Modules
+  checked: '2026-12-13'
+  expect:
+  - standard module structure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

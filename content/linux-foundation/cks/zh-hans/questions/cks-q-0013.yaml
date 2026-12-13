@@ -1,0 +1,20 @@
+id: cks-q-0013
+exam: cks
+lang: zh-hans
+scenario: 集群管理员为 Linux amd64 跳板主机下载 kubectl v1.37.1。获批的变更要求在安装前检查该二进制文件。
+question: 哪项验证步骤最能检测下载文件是否损坏或不匹配？
+options:
+- id: a
+  text: 下载 v1.37.1 amd64 校验和，并使用 sha256sum --check 将其与暂存的二进制文件进行比较。
+- id: b
+  text: 运行 kubectl version，如果报告 v1.37.1 就进行安装。
+- id: c
+  text: 将该二进制文件的大小与缓存中的 ARM64 kubectl 文件进行比较。
+- id: d
+  text: 将可执行文件重命名为 kubectl-v1.37.1，并复制到 /usr/local/bin。
+explanation:
+  correct: 校验和必须与二进制文件的发布版本和架构相对应。匹配的 SHA-256 比较会根据已发布的摘要检查暂存文件的字节。
+  wrong:
+    b: 版本输出会报告构建信息，但不会将文件与已发布的制品摘要进行比较。
+    c: 其他架构的文件大小不是完整性参考，也无法证明 amd64 文件完好无损。
+    d: 重命名和安装无法验证制品字节，还会将未经检查的文件放入特权路径。

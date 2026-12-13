@@ -1,0 +1,20 @@
+id: lfcs-q-0074
+exam: lfcs
+lang: ja
+scenario: フォアグラウンドワーカーがアップストリームキューへのアクセスを失い、ゼロ以外のステータスで終了します。管理者は、明示的な手動停止は維持したまま、その失敗後に systemd が復旧を試みるようにしたいと考えています。
+question: この復旧ポリシーに最も適したサービス設定はどれですか？
+options:
+- id: a
+  text: Restart=always
+- id: b
+  text: Type=oneshot
+- id: c
+  text: RemainAfterExit=yes
+- id: d
+  text: Restart=on-failure
+explanation:
+  correct: '`on-failure` は、長時間実行されるサービスが異常終了またはタイムアウトした後に再起動します。一方、systemctl から要求された停止では再起動しません。'
+  wrong:
+    a: '`always` は正常終了後も再起動します。これは指定されたポリシーとは異なり、アプリケーションが意図的に終了する動作を妨げる可能性があります。'
+    b: '`oneshot` は、コマンドの実行後に終了する短時間のタスクを表します。常駐ワーカーの復旧動作を指定するものではありません。'
+    c: '`RemainAfterExit` は、完了したサービスをアクティブと見なすかどうかを変更します。失敗したワーカーを再起動する機能はありません。'

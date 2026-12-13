@@ -1,0 +1,24 @@
+id: itil-q-0045
+exam: itil5f
+lang: pl
+scenario: Dostawca, wewnętrzny zespół platformowy i grupa konsumentów optymalizują
+  każdy własny wskaźnik KPI. Realizacja zamówienia od początku do końca nadal zawodzi,
+  ponieważ nikt nie odpowiada za wspólny rezultat.
+question: Która zasada przewodnia odnosi się bezpośrednio do tej sytuacji?
+options:
+- id: a
+  text: Postępuj iteracyjnie, uwzględniając informacje zwrotne
+- id: b
+  text: Zacznij od tego, co już jest
+- id: c
+  text: Myśl i działaj holistycznie
+- id: d
+  text: Zachowaj prostotę i praktyczność
+explanation:
+  correct: Myślenie i działanie holistyczne oznacza zarządzanie całym powiązanym systemem
+    i jego wynikami, a nie lokalnymi optymalizacjami, które zakłócają cały łańcuch.
+  wrong:
+    a: Informacje zwrotne wspierają uczenie się, ale bezpośrednim rozwiązaniem jest
+      holistyczna odpowiedzialność za rezultat całego procesu.
+    b: Ocena punktu wyjścia nie łączy celów trzech stron.
+    d: Prostota nie przypisuje odpowiedzialności za cały system.

@@ -1,0 +1,20 @@
+id: awsdop-q-0048
+exam: aws-devops-pro
+lang: ko
+scenario: 한 소매업체는 데이터베이스 장애 조치 지원과 대기 인스턴스를 통한 추가 데이터베이스 읽기 용량을 원합니다.
+question: 어떤 RDS 배포를 평가해야 합니까?
+options:
+- id: a
+  text: Multi-AZ DB 인스턴스 배포만
+- id: b
+  text: Multi-AZ DB 클러스터 배포
+- id: c
+  text: CloudWatch 경보가 있는 Route 53 상태 확인
+- id: d
+  text: ALB 대상 그룹이 있는 단일 AZ DB 인스턴스
+explanation:
+  correct: Multi-AZ DB 클러스터에는 장애 조치를 지원하고 읽기 트래픽도 처리할 수 있는 대기 인스턴스가 있습니다.
+  wrong:
+    a: Multi-AZ DB 인스턴스의 대기 인스턴스는 장애 조치를 지원하지만 읽기 트래픽을 처리하지 않습니다.
+    c: Route 53 상태 확인 및 경보는 데이터베이스 읽기 용량을 만들지 않습니다.
+    d: ALB 대상 그룹은 애플리케이션 트래픽을 라우팅하며 데이터베이스 읽기 용량을 늘리지 않습니다.

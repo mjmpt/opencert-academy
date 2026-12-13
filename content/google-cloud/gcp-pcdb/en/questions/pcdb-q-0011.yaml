@@ -1,0 +1,44 @@
+id: pcdb-q-0011
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Spanner operator discovers a faulty batch deleted rows yesterday. The team has an available backup created
+  before the batch and must preserve valid writes made to production since then.
+question: What is the safest initial recovery action?
+options:
+- id: a
+  text: Restore the backup to a separate destination, validate it, then plan a controlled data repair.
+- id: b
+  text: Replace the production database immediately with the backup and discard later writes.
+- id: c
+  text: Promote a same-region read-only replica because it contains an earlier database version.
+- id: d
+  text: Enable regional HA and expect the deleted rows to return from the standby.
+answer:
+- a
+explanation:
+  correct: A separate restore preserves the live database while the team validates the recovery point and reconciles
+    the missing data with subsequent valid writes.
+  wrong:
+    b: Immediate replacement would discard valid changes made after the backup and skips validation.
+    c: A read replica follows database changes and is not a historical backup chosen to reverse a logical deletion.
+    d: HA copies current writes for availability. It does not undo a replicated deletion.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/backup
+  title: Backups overview for Spanner
+  checked: '2026-12-13'
+  expect:
+  - The backup contains a consistent view of the database at the versionTime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

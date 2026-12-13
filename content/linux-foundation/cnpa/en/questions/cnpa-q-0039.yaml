@@ -1,0 +1,45 @@
+id: cnpa-q-0039
+exam: cnpa
+objective_ids:
+- cnpa-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A workload does not call the Kubernetes API, but its Pods use a service account that has wildcard access
+  to Secrets and ConfigMaps.
+question: What is the best remediation?
+options:
+- id: a
+  text: Keep the permissions because the namespace is already isolated.
+- id: b
+  text: Remove unnecessary API permissions and use a minimally privileged identity for the workload.
+- id: c
+  text: Replace the Role with a ClusterRole and bind it only to the same service account.
+- id: d
+  text: Grant the same wildcard permissions to the human operators for consistency.
+answer:
+- b
+explanation:
+  correct: A workload that does not need API access should not retain broad permissions. Least privilege reduces
+    impact if its process is compromised.
+  wrong:
+    a: Namespace separation alone does not revoke the service account's wildcard permissions or prevent a compromised
+      workload from using them.
+    c: A ClusterRole can preserve or broaden the authority and does not address unnecessary access.
+    d: Granting humans the same broad access compounds the problem.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Avoid providing wildcard permissions when possible
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

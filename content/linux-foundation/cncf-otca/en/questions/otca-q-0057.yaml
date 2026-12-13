@@ -1,0 +1,43 @@
+id: otca-q-0057
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A telemetry team needs a component that consumes output from one Collector pipeline and presents it as
+  input to another pipeline for derived processing.
+question: Which component role is designed to connect those two pipelines?
+options:
+- id: a
+  text: Receiver because it converts any pipeline output into a network listener.
+- id: b
+  text: Extension because it adds capabilities outside the data path.
+- id: c
+  text: Processor because it creates a new pipeline from each attribute.
+- id: d
+  text: Connector because it acts as an exporter and a receiver between pipelines.
+answer:
+- d
+explanation:
+  correct: A connector links pipelines, acting as an exporter on one side and a receiver on the other.
+  wrong:
+    a: A receiver accepts data at an input boundary and does not inherently link pipeline output to another pipeline.
+    b: Extensions add capabilities such as health checks rather than carrying signal data between pipelines.
+    c: Processors handle telemetry within a pipeline; they do not themselves define the pipeline connection.
+sources:
+- url: https://opentelemetry.io/docs/collector/components/
+  title: Collector components (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - Connect two pipelines, acting as both exporter and receiver
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

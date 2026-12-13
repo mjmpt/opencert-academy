@@ -1,0 +1,20 @@
+id: pmp-q-0171
+exam: pmp
+lang: pl
+scenario: Zakres uzgodniono i zapisano w planie bazowym. Później nowy interesariusz upiera się, że moduł szkoleniowy był oczywiście uwzględniony, choć opis zakresu wyraźnie go wyklucza.
+question: Jak należy prawidłowo zarządzić zakresem?
+options:
+- id: a
+  text: Ponownie otworzyć całe uzgodnienie zakresu
+- id: b
+  text: Po cichu dodać szkolenie, by uniknąć konfliktu
+- id: c
+  text: Wykorzystać uzgodnione elementy w zakresie i wyłączenia do oceny wniosku jako zmiany oraz przeprowadzić analizę wpływu w ramach zasad zarządzania
+- id: d
+  text: Zaprzeczyć, że ta osoba kiedykolwiek była interesariuszem
+explanation:
+  correct: Uzgodniony zakres wraz z wyłączeniami stanowi punkt odniesienia do oceny nowych wniosków jako zmian. Potajemne dodanie elementu i ponowne otwarcie całości omijają kontrolę zakresu.
+  wrong:
+    a: Ponowne otwieranie całości odrzuca działający plan bazowy z powodu jednego elementu.
+    b: Potajemne dodanie zakresu to niekontrolowany rozrost zakresu pod pozorem dobrej woli.
+    d: Zaprzeczanie statusowi interesariusza jest sprzeczne z dokumentacją.

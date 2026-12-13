@@ -1,0 +1,22 @@
+id: ghactions-q-0007
+exam: github-actions
+lang: pt-br
+scenario: Um workflow de lançamento tem jobs independentes de lint e teste. O job de empacotamento deve aguardar os testes,
+  enquanto um job de diagnóstico deve coletar o status após o resultado dos testes, mesmo quando eles falharem.
+question: Qual projeto expressa essa política?
+options:
+- id: a
+  text: Liste package após test no YAML e diagnostics após package, confiando na ordem de declaração.
+- id: b
+  text: Defina package.needs como test e diagnostics.needs como test, com uma condição que permita a execução após uma falha.
+- id: c
+  text: Defina continue-on-error em test e deixe package e diagnostics serem executados normalmente.
+- id: d
+  text: Faça package e diagnostics dependerem de lint e, em seguida, inspecione o log do teste manualmente.
+explanation:
+  correct: A dependência faz de test uma barreira para o empacotamento, enquanto uma condição explícita de status permite
+    que diagnostics seja executado após um resultado de falha.
+  wrong:
+    a: A ordem de declaração no YAML não cria dependências entre jobs, portanto package pode começar em paralelo.
+    c: Ignorar a falha no teste também remove sua proteção do empacotamento.
+    d: O teste não é uma dependência neste projeto, portanto não pode servir de barreira para o job de empacotamento.

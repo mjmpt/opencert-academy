@@ -1,0 +1,43 @@
+id: lpidev-q-0058
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Warehouse clients are configured with the current IP address of a stock API Pod. A Deployment replaces
+  Pods during each release, causing those clients to lose their destination.
+question: Which Kubernetes resource should the clients use as a stable in-cluster endpoint?
+options:
+- id: a
+  text: A node address assigned to the current Pod.
+- id: b
+  text: A ReplicaSet name generated for the latest rollout.
+- id: c
+  text: A Service selecting the stock API Pod labels.
+- id: d
+  text: A readiness probe path on the container.
+answer:
+- c
+explanation:
+  correct: A Service provides a stable endpoint and tracks the set of selected backend Pods as that set changes.
+  wrong:
+    a: The Pod can move or be replaced, so its node address is not a durable service identity.
+    b: ReplicaSets manage Pod counts for a revision and are not the client-facing stable network abstraction.
+    d: A readiness probe reports whether a Pod should receive traffic; it is not a network endpoint.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/service/
+  title: Service (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Each Service object defines a logical set of endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

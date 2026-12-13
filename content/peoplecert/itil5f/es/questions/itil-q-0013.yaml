@@ -1,0 +1,20 @@
+id: itil-q-0013
+exam: itil5f
+lang: es
+scenario: En una revisión del servicio se distingue entre lo que produjo el proveedor (informes emitidos) y lo que obtuvo la organización (decisiones más rápidas). El segundo elemento debe indicarse en la plantilla.
+question: 'Escriba el término que designa el resultado que obtiene el consumidor del servicio: ____'
+options:
+- id: a
+  text: Outcome
+- id: b
+  text: Output
+- id: c
+  text: Warranty
+- id: d
+  text: Utility
+explanation:
+  correct: Un resultado es el efecto que experimenta el consumidor, distinto de los productos generados durante el proceso.
+  wrong:
+    b: Los productos son entregables de una actividad, como los informes emitidos. El resultado obtenido es el outcome.
+    c: Warranty es la garantía del rendimiento. No designa el resultado del consumidor.
+    d: Utility describe la adecuación al propósito. El término para el resultado experimentado es outcome.

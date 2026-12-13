@@ -1,0 +1,44 @@
+id: kca-q-0067
+exam: kca
+objective_ids:
+- kca-5.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A namespace administrator wants a scheduled cleanup policy to remove only preview Jobs in the `sandbox`
+  namespace.
+question: Which cleanup policy scope best matches this requirement?
+options:
+- id: a
+  text: ClusterCleanupPolicy, because all cleanup resources must be cluster-scoped.
+- id: b
+  text: PolicyException, because exceptions delete matching resources.
+- id: c
+  text: ClusterPolicy, because it evaluates Jobs on a schedule.
+- id: d
+  text: CleanupPolicy, because it is namespaced and can be created in `sandbox`.
+answer:
+- d
+explanation:
+  correct: CleanupPolicy is the namespaced cleanup resource, so it provides the requested namespace boundary.
+  wrong:
+    a: ClusterCleanupPolicy is cluster-scoped and broader than the stated requirement.
+    b: PolicyException affects policy evaluation and is not the cleanup policy resource.
+    c: ClusterPolicy is a different policy type and does not provide scheduled cleanup behavior.
+sources:
+- url: https://kyverno.io/docs/policy-types/cleanup-policy/
+  title: Cleanup Policy
+  checked: '2026-12-13'
+  expect:
+  - A CleanupPolicy being Namespaced
+  - ClusterCleanupPolicy being cluster scoped
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

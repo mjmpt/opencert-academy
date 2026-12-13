@@ -1,0 +1,20 @@
+id: ckad-q-0005
+exam: ckad
+lang: ja
+scenario: レポート処理を毎晩実行して完了させ、運用担当者が確認できる Job の結果を残す必要があります。
+question: 最も適したワークロードリソースはどれですか？
+options:
+- id: a
+  text: 1 レプリカと sleep ループを指定した Deployment
+- id: b
+  text: 各ノードでレポート Pod を 1 つ実行する DaemonSet
+- id: c
+  text: 上限のある Job を作成するテンプレートを持つ CronJob
+- id: d
+  text: レポートコンテナを選択する Service
+explanation:
+  correct: CronJob は Job をスケジュールし、Job が有限の実行とその結果を表します。
+  wrong:
+    a: Deployment は Pod の実行状態を維持しようとします。
+    b: DaemonSet はノードごとに処理を実行します。
+    d: Service はエンドポイントを公開しますが、処理はスケジュールしません。

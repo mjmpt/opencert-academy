@@ -1,0 +1,43 @@
+id: ghadmin-q-0115
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A member belongs to three organizations in the same GitHub Enterprise Cloud deployment.
+question: How should the administrator generally interpret the license count?
+options:
+- id: a
+  text: As one unique user for enterprise license measurement.
+- id: b
+  text: As no license until the user pushes a commit.
+- id: c
+  text: As three separate licenses because each organization membership is distinct.
+- id: d
+  text: As a separate license for every repository accessed.
+answer:
+- a
+explanation:
+  correct: GitHub determines license consumption by unique users across deployments, not the number of organization
+    memberships.
+  wrong:
+    b: License use is not defined by whether a user pushed a commit.
+    c: Membership in multiple organizations does not itself multiply the unique-user license count.
+    d: Repositories do not each create a separate Enterprise license for the same user.
+sources:
+- url: https://docs.github.com/en/billing/concepts/enterprise-billing/billing-for-enterprises
+  title: Billing for GitHub Enterprise
+  checked: '2026-12-13'
+  expect:
+  - number of unique users across your deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

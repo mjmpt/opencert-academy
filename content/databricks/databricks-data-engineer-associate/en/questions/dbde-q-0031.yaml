@@ -1,0 +1,44 @@
+id: dbde-q-0031
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two clinic feeds contain the same named fields in different column orders. The team wants to append their
+  records while matching fields by name.
+question: Which operation fits?
+options:
+- id: a
+  text: An inner join on every shared column.
+- id: b
+  text: A union by name after aligning and checking types.
+- id: c
+  text: A cross join followed by a projection.
+- id: d
+  text: A positional union after reading both schemas.
+answer:
+- b
+explanation:
+  correct: A union by name appends rows using column names, after the target schema and types are reviewed. Positional
+    union risks misalignment. Joins match records, and a cross join multiplies combinations.
+  wrong:
+    a: This choice does not meet the stated transformation requirement. An inner join on every shared column.
+    c: This choice does not meet the stated transformation requirement. A cross join followed by a projection.
+    d: This choice does not meet the stated transformation requirement. A positional union after reading both schemas.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/basics
+  title: PySpark basics
+  checked: '2026-12-13'
+  expect:
+  - perform basic transformations including row and column operations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

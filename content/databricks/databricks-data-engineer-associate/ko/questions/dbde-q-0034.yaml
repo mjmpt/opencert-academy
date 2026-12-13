@@ -1,0 +1,21 @@
+id: dbde-q-0034
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 한 텔레메트리 이벤트의 배열에는 센서 측정값이 세 개 들어 있습니다. 대상 테이블에는 측정값마다 한 행이 필요합니다.
+question: 변환에 무엇을 사용해야 하나요?
+options:
+- id: a
+  text: 이벤트 DataFrame에 `distinct`를 적용합니다.
+- id: b
+  text: 이벤트 식별자를 유지하면서 측정값 배열에 `explode`를 적용합니다.
+- id: c
+  text: 이벤트 타임스탬프를 기준으로 필터링합니다.
+- id: d
+  text: 배열을 문자열로 캐스팅합니다.
+explanation:
+  correct: 배열을 펼치면 각 요소에 대해 행이 생성됩니다. 이벤트 식별자를 유지하면 계보를 보존할 수 있습니다. Distinct, 필터링 및 문자열 변환으로는 측정값 단위의 필수 행이 생성되지
+    않습니다.
+  wrong:
+    a: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. 이벤트 DataFrame에 `distinct`를 적용합니다.
+    c: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. 이벤트 타임스탬프를 기준으로 필터링합니다.
+    d: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. 배열을 문자열로 캐스팅합니다.

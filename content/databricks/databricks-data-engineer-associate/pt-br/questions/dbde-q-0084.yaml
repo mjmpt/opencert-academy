@@ -1,0 +1,22 @@
+id: dbde-q-0084
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um engenheiro altera as chaves de clustering em uma tabela grande existente e espera que todos os arquivos
+  antigos sejam reorganizados imediatamente.
+question: O que o engenheiro deve fazer?
+options:
+- id: a
+  text: Executar VACUUM para regravar os arquivos na nova ordem de clustering.
+- id: b
+  text: Adicionar particionamento nas mesmas colunas e deixar a otimização preditiva escolher o layout.
+- id: c
+  text: Definir as novas chaves, acionar OPTIMIZE e, em seguida, medir quais arquivos e consultas se beneficiam.
+- id: d
+  text: Presumir que a alteração dos metadados das chaves reorganiza todos os arquivos de forma síncrona.
+explanation:
+  correct: Definir as chaves altera a definição do layout; OPTIMIZE executa o trabalho de clustering nos arquivos
+    que precisam dele.
+  wrong:
+    a: VACUUM remove arquivos elegíveis sem referência; não reorganiza os dados por clustering.
+    b: O clustering líquido não é compatível com particionamento.
+    d: Alterar a declaração das chaves não regrava de forma síncrona todos os dados existentes.

@@ -1,0 +1,20 @@
+id: lfcs-q-0029
+exam: lfcs
+lang: zh-hans
+scenario: 生产数据库主机的时间比批准的时间源慢了几分钟。团队正在调查，之后再决定是否适合直接跳变时钟。
+question: 哪项 chrony 操作会立即跳变时钟，以应用剩余的校正量？
+options:
+- id: a
+  text: 确认运维影响可接受后，运行 chronyc makestep。
+- id: b
+  text: 运行 timedatectl timesync-status 以检查同步状态。
+- id: c
+  text: 运行 chronyc tracking 以输出当前偏移量。
+- id: d
+  text: 将时区更改为源服务器所在的时区。
+explanation:
+  correct: chronyc makestep 会取消剩余的渐进校正，并立即完成等效的校正，因此必须评估其影响。
+  wrong:
+    b: 此命令会报告 systemd-timesyncd 状态，不会跳变由 chrony 管理的时钟。
+    c: Tracking 会报告本地时钟状态，但本身不会应用校正。
+    d: 时区会影响本地时间的显示，而不会影响相对于参考时间的底层偏移量。

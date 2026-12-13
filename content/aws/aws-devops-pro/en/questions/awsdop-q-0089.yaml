@@ -1,0 +1,44 @@
+id: awsdop-q-0089
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An EC2 instance is running, but its system status check fails.
+question: Which investigation direction best matches this signal?
+options:
+- id: a
+  text: Assume the application process crashed and immediately change its code.
+- id: b
+  text: Treat the guest network configuration as the only possible cause.
+- id: c
+  text: Investigate the AWS infrastructure supporting the instance and review relevant service events.
+- id: d
+  text: Ignore the signal because running state proves the host is healthy.
+answer:
+- c
+explanation:
+  correct: A system status check concerns the underlying AWS system supporting the instance, so infrastructure events
+    are a relevant first check.
+  wrong:
+    a: The signal does not by itself establish an application code fault.
+    b: Guest reachability is more closely associated with instance-level troubleshooting, not the only explanation
+      for a system check failure.
+    d: Lifecycle state does not establish status-check health.
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  title: system status checks
+  checked: '2026-12-13'
+  expect:
+  - system status checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

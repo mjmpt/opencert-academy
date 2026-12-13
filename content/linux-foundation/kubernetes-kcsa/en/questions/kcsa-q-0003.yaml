@@ -1,0 +1,45 @@
+id: kcsa-q-0003
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A managed cluster has a restricted API endpoint and Pods run without root. A workload can still obtain
+  a broad cloud identity through the worker metadata service. The team plans to disable that path and use a supported
+  workload identity.
+question: Which explanation best describes why the team is changing this access path?
+options:
+- id: a
+  text: It makes container isolation unnecessary because the provider identity is now scoped.
+- id: b
+  text: It moves the application dependency review from Code to the Cloud layer.
+- id: c
+  text: It replaces Kubernetes authorization because provider identity controls all API requests.
+- id: d
+  text: It adds a cloud control while reducing a cross-layer path from a workload to provider permissions.
+answer:
+- d
+explanation:
+  correct: The change addresses cloud identity exposure and the connection between a compromised workload and provider
+    permissions. Other cluster and container controls remain necessary.
+  wrong:
+    a: Scoped identity limits authority, but it does not remove the need for container isolation.
+    b: Dependency review remains a Code concern and is unrelated to the credential path.
+    c: Cloud identity does not replace Kubernetes authentication or authorization for Kubernetes API operations.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/security-checklist/
+  title: Security Checklist (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - access from pods to the cloud metadata api
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

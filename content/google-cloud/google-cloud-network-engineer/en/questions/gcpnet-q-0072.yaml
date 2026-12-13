@@ -1,0 +1,47 @@
+id: gcpnet-q-0072
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team mirrors traffic from a VM with interfaces in two VPC networks. Its collector sees packets
+  from the primary interface, but an audit requires visibility into traffic using the secondary interface as well.
+question: What should the team change to capture traffic from the secondary interface?
+options:
+- id: a
+  text: Increase the priority of the existing mirroring policy so it covers every interface.
+- id: b
+  text: Configure another applicable mirroring policy in the VPC network attached to the secondary interface.
+- id: c
+  text: Enable IP forwarding on the collector load balancer so it copies traffic from other networks.
+- id: d
+  text: Add the secondary interface's subnet as a destination range in the VPC route table.
+answer:
+- b
+explanation:
+  correct: Packet Mirroring collects traffic from an instance interface in the network where the policy applies.
+    The other interfaces are not mirrored unless another policy is configured for them.
+  wrong:
+    a: Packet Mirroring policy priority does not expand its network scope to the VM's other interfaces.
+    c: IP forwarding on a collector or load balancer does not cause a mirroring policy in another VPC network to
+      capture the interface.
+    d: A route table entry changes packet forwarding. It does not configure a packet capture policy for the secondary
+      interface.
+sources:
+- url: https://docs.cloud.google.com/vpc/docs/packet-mirroring
+  title: Packet Mirroring (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - In cases where an instance has multiple network interfaces, the other interfaces aren't mirrored unless another
+    policy has been configured to do so.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

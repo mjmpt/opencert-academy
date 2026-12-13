@@ -1,0 +1,20 @@
+id: cks-q-0037
+exam: cks
+lang: zh-hans
+scenario: 支付服务团队需要为容器设置基线系统调用过滤器，但尚未编写自定义配置文件。集群使用受支持的容器运行时。
+question: 团队应选择哪种配置文件类型作为起点？
+options:
+- id: a
+  text: Unconfined，因为它继承主机的默认策略
+- id: b
+  text: Localhost，因为 Kubernetes 会在每个节点上生成配置文件
+- id: c
+  text: RuntimeDefault，因为它请求运行时的默认 seccomp 配置文件
+- id: d
+  text: Pod Security Admission 标签，因为它会选择系统调用规则
+explanation:
+  correct: RuntimeDefault 会请求容器运行时的默认 seccomp 配置文件。团队仍应在其受支持的运行时上验证行为。
+  wrong:
+    a: Unconfined 不会请求运行时的默认过滤器。
+    b: Localhost 引用的是已安装在节点上的配置文件；Kubernetes 不会生成该文件。
+    d: Pod Security Admission 管理 Pod 安全标准，本身不会选择 seccomp 配置文件。

@@ -25,6 +25,25 @@ rm -rf "$OUT"
 mkdir -p "$OUT/stage"
 echo "$VERSION" >"$OUT/VERSION"
 
+# One read-only course tree per job. The outer installers and archives
+# compress it, so store the original bytes and avoid double compression.
+python3 - "$OUT/stage/content.zip" <<'PYTHON'
+from pathlib import Path
+import sys
+import zipfile
+
+with zipfile.ZipFile(sys.argv[1], "w") as archive:
+    for source in sorted(Path("content").rglob("*")):
+        if source.suffix.lower() not in {".md", ".yaml", ".yml"}:
+            continue
+        if any(part.startswith("_") for part in source.parts[:-1]):
+            continue
+        if source.is_file() and not source.is_symlink():
+            archive.write(source, source.as_posix())
+    if not archive.filelist:
+        raise SystemExit("no course content to package")
+PYTHON
+
 build_target() {
 	target=$1
 	os=${target%/*}
@@ -50,11 +69,7 @@ build_target() {
 	# content tree (lesson and question templates excluded).
 	cp data/exam-registry.yaml data/paths.yaml "$dir/data/"
 	cp -R data/exams "$dir/data/"
-	mkdir -p "$dir/content"
-	for d in content/*/; do
-		case $(basename "$d") in _*) continue ;; esac
-		cp -R "$d" "$dir/content/"
-	done
+	cp "$OUT/stage/content.zip" "$dir/data/content.zip"
 	cp LICENSE "$dir/LICENSE.txt"
 	cp content/LICENSE "$dir/CONTENT-LICENSE.txt"
 	cp app/deploy/desktop/README.txt "$dir/README.txt"
@@ -89,6 +104,7 @@ for pid in $pids; do
 done
 [ "$fail" = 0 ] || { echo "one or more targets failed to build" >&2; exit 1; }
 
+rm -f "$OUT/stage/content.zip"
 [ "${KEEP_STAGE:-}" = 1 ] || rm -rf "$OUT/stage"
 cd "$OUT"
 if command -v sha256sum >/dev/null; then

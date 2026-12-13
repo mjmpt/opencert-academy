@@ -1,0 +1,22 @@
+id: az700-q-0008
+exam: az-700
+lang: ko
+scenario: 프라이빗 DNS 영역에는 올바른 데이터베이스 레코드가 있으며 애플리케이션 VNet에 연결되어 있습니다. 애플리케이션 VM은 VNet에 직접 구성된 사용자 지정 DNS 서버를 사용하는데
+  이름을 확인할 수 없습니다.
+question: 다음으로 확인할 설계 항목은 무엇입니까?
+options:
+- id: a
+  text: Configure the custom resolver to forward the private suffix through an Azure DNS Private Resolver inbound
+    endpoint
+- id: b
+  text: Replace the private zone with a public DNS zone
+- id: c
+  text: Confirm the VM has an Internet-facing public IP address
+- id: d
+  text: Peer the VNet with itself so the private zone link is applied
+explanation:
+  correct: VM은 사용자 지정 확인자에 쿼리를 보냅니다. 해당 확인자에는 확인자 인바운드 엔드포인트를 대상으로 하는 조건부 전달자와 같이 Azure DNS로 이어지는 전달 경로가 필요합니다.
+  wrong:
+    b: 영역을 공용으로 바꾸면 네임스페이스가 노출되고 사용자 지정 DNS 쿼리 경로 문제도 해결되지 않습니다.
+    c: 인터넷에 연결된 주소는 프라이빗 영역 확인과 관련이 없으며 사용자 지정 DNS 쿼리 경로도 수정하지 않습니다.
+    d: 프라이빗 DNS 영역 링크와 VNet 피어링은 목적이 다릅니다. VNet을 자기 자신과 피어링하는 것은 DNS 해결책이 아닙니다.

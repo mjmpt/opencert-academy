@@ -1,0 +1,43 @@
+id: gcd-q-0058
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an incident, the average request latency remains steady, but customers report a small number of
+  very slow requests after a regional rollout. The dashboard can filter series by region and revision.
+question: Which chart change is most useful for exposing the affected population?
+options:
+- id: a
+  text: Use a fixed one-hour range for every incident
+- id: b
+  text: Sum latency across every revision and region
+- id: c
+  text: Replace latency with total instance count
+- id: d
+  text: Display a high latency percentile and group by region and revision
+answer:
+- d
+explanation:
+  correct: A high percentile exposes tail behavior, while grouping reveals whether one region or revision is responsible.
+  wrong:
+    a: A fixed range can omit or dilute the event and does not expose the affected series by itself.
+    b: A sum combines populations and does not isolate a tail or identify the affected deployment.
+    c: Instance count may provide capacity context but does not measure slow customer requests.
+sources:
+- url: https://docs.cloud.google.com/monitoring/dashboards
+  title: Dashboards
+  checked: '2026-12-13'
+  expect:
+  - visualize, correlate, and monitor telemetry data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

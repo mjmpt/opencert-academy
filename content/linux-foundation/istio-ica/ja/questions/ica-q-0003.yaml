@@ -1,0 +1,20 @@
+id: ica-q-0003
+exam: istio-ica
+lang: ja
+scenario: クラスターのチームは、クリーンな名前空間で Istio カスタムリソースを作成し、Helm でコントロールプレーンをデプロイする計画です。
+question: 必要な Istio API 定義を利用できるようにするため、最初にインストールするチャートはどれですか？
+options:
+- id: a
+  text: istio/istiod
+- id: b
+  text: istio/gateway
+- id: c
+  text: istio/base
+- id: d
+  text: istio/cni
+explanation:
+  correct: base チャートは Istio カスタムリソース定義と共有リソースを提供します。これらはコントロールプレーンが使用する前に存在している必要があります。
+  wrong:
+    a: discovery チャートはコントロールプレーンをデプロイするもので、base リソースのインストール後に続きます。
+    b: gateway チャートはオプションのデータプレーンコンポーネントであり、Istio の中核となるカスタムリソース定義の提供元ではありません。
+    d: CNI プラグインはオプションのネットワークコンポーネントであり、必須の base チャートの手順に代わるものではありません。

@@ -1,0 +1,23 @@
+id: lfcs-q-0018
+exam: lfcs
+lang: de
+scenario: Ein Speichergast führt eine datenbankintensive Anwendung aus. Ein Hostadministrator muss ihn für geplante
+  Wartungsarbeiten stoppen, und das Gastbetriebssystem reagiert.
+question: Welche Lebenszyklusaktion sollte der Administrator zuerst anfordern?
+options:
+- id: a
+  text: virsh create mit derselben XML-Datei verwenden, um die bestehende Domain zu stoppen.
+- id: b
+  text: virsh destroy verwenden, da dadurch alle laufenden Schreibvorgänge des Gasts erhalten bleiben.
+- id: c
+  text: virsh undefine verwenden, um das Gastbetriebssystem zum ordnungsgemäßen Herunterfahren aufzufordern.
+- id: d
+  text: virsh shutdown verwenden und bestätigen, dass der Gast den gestoppten Zustand erreicht.
+explanation:
+  correct: shutdown fordert über die unterstützten Mechanismen des Gasts ein ordnungsgemäßes Herunterfahren an.
+    Das ist die passende erste Aktion, wenn der Gast reagiert.
+  wrong:
+    a: create startet eine Domain aus XML. Der Befehl stoppt den laufenden Gast nicht.
+    b: destroy stoppt sofort, vergleichbar mit dem Trennen der Stromversorgung, und kann Schreibvorgänge des Gasts
+      unterbrechen.
+    c: undefine entfernt eine persistente Definition. Der Befehl fordert kein Herunterfahren des Gasts an.

@@ -1,0 +1,45 @@
+id: ica-q-0004
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The Istio base Helm release is deployed and verified. The change ticket next calls for the control plane,
+  with Helm waiting for resources to become ready.
+question: Which command performs the next installation step?
+options:
+- id: a
+  text: istioctl install --set profile=minimal
+- id: b
+  text: helm install istio-base istio/base -n istio-system --wait
+- id: c
+  text: helm template istiod istio/istiod -n istio-system --wait
+- id: d
+  text: helm install istiod istio/istiod -n istio-system --wait
+answer:
+- d
+explanation:
+  correct: After the base release, install the discovery chart as the istiod release. The wait option asks Helm
+    to wait for readiness.
+  wrong:
+    a: This invokes the separate istioctl lifecycle and could conflict with Helm ownership of the same resources.
+    b: This repeats the base chart instead of installing the control plane that follows it.
+    c: Helm template renders manifests offline; it does not install a release, and wait is not the requested install
+      workflow.
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/helm/
+  title: Install with Helm
+  checked: '2026-12-13'
+  expect:
+  - Install the Istio discovery chart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

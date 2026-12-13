@@ -1,0 +1,48 @@
+id: kcsa-q-0042
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security team enables an API server encryption provider for Secret objects. A later control-plane node
+  has a different provider order and cannot read some stored values.
+question: Which rollout practice would have reduced this risk?
+options:
+- id: a
+  text: Allow each API server to use its own provider list so every node can choose independently.
+- id: b
+  text: Remove all key material after the first API server restarts successfully.
+- id: c
+  text: Keep compatible encryption configuration across API servers and preserve decryption ability during rollout.
+- id: d
+  text: Encrypt only the etcd snapshot while leaving API server resource storage configuration inconsistent.
+answer:
+- c
+explanation:
+  correct: Kubernetes documentation warns that control-plane encryption configuration should be consistent and that
+    rollout planning must preserve the ability to decrypt stored data.
+  wrong:
+    a: Divergent provider configuration can leave some API servers unable to decrypt data written under another
+      node's configuration.
+    b: Key material must remain available as long as stored data depends on it and should be protected and managed
+      carefully.
+    d: Snapshot protection does not make inconsistent API server encryption configuration safe for live resource
+      reads.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/encrypt-data/
+  title: Encrypting Confidential Data at Rest (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - encryption configuration should be identical across each control plane node
+  - can always decrypt the stored data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

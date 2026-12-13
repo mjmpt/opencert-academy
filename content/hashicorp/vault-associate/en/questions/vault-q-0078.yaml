@@ -1,0 +1,43 @@
+id: vault-q-0078
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5f
+lang: en
+difficulty_target: hard
+type: single
+scenario: A workload using a dynamic database credential has stopped early. The operator has the lease ID and wants
+  the database account cleaned up before its TTL ends.
+question: What action should the operator take?
+options:
+- id: a
+  text: Delete the Vault policy and expect the remote account to disappear.
+- id: b
+  text: Revoke the lease through Vault, then confirm the configured database cleanup succeeded.
+- id: c
+  text: Disable the whole database mount to revoke only this credential.
+- id: d
+  text: Rotate Vault's storage encryption key.
+answer:
+- b
+explanation:
+  correct: Lease revocation invokes the configured cleanup for that issued credential; verify the external result.
+  wrong:
+    a: Removing a policy changes authorization, not the lifecycle of an already issued database credential.
+    c: Disabling the mount is broader than needed and is not the targeted lease-revocation action.
+    d: Storage encryption key rotation is unrelated to a database secret lease.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/databases
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - The user specified here to create/update/revoke database credentials.
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

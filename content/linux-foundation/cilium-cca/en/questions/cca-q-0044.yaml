@@ -1,0 +1,45 @@
+id: cca-q-0044
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cilium operator is preparing a change after an upgrade. Several agents are ready, but one node reports
+  unhealthy controllers.
+question: Which evidence should be collected first?
+options:
+- id: a
+  text: Inspect that node agent status and timestamped logs, then compare with a healthy peer
+- id: b
+  text: Apply the same configuration to every node manually
+- id: c
+  text: Treat the Helm release status as proof of health
+- id: d
+  text: Disable health checks before collecting evidence
+answer:
+- a
+explanation:
+  correct: Node-specific status and timestamped logs expose the failure details, while a healthy peer provides a
+    useful comparison.
+  wrong:
+    b: Manually applying configuration before diagnosing the unhealthy node risks inconsistent settings and obscures
+      the cause.
+    c: A successful Helm release status does not establish that agents or their controllers are healthy.
+    d: Disabling health checks removes useful evidence and can hide the problem.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/troubleshooting/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - kubectl logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,44 @@
+id: ica-q-0067
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-troubleshooting-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer wants to catch an invalid gateway reference before applying a routing bundle. The bundle includes
+  all referenced Istio resources and should be checked without cluster access.
+question: Which command mode fits this pre-deployment check?
+options:
+- id: a
+  text: istioctl proxy-status --use-kube=false ./manifests
+- id: b
+  text: kubectl apply --dry-run=server followed by a mesh-wide restart
+- id: c
+  text: istioctl proxy-config routes --all-namespaces ./manifests
+- id: d
+  text: istioctl analyze --use-kube=false ./manifests/*.yaml
+answer:
+- d
+explanation:
+  correct: analyze can inspect local configuration files, and --use-kube=false prevents it from using a live Kubernetes
+    cluster for this self-contained bundle.
+  wrong:
+    a: proxy-status reports connected proxy synchronization and is not the local manifest analyzer.
+    b: Server-side dry run validates Kubernetes admission, but restarting the mesh is unrelated and disruptive.
+    c: proxy-config reads generated configuration from a specific proxy and does not analyze a local resource bundle.
+sources:
+- url: https://istio.io/latest/docs/ops/diagnostic-tools/istioctl-analyze/
+  title: Diagnose your Configuration with Istioctl Analyze (Istio)
+  checked: '2026-12-13'
+  expect:
+  - When analyzing a set of local files, the file-set is expected to be fully self-contained
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

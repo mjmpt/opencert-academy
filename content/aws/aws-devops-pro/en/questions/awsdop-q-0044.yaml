@@ -1,0 +1,43 @@
+id: awsdop-q-0044
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workload requires a standby database for failover, and its reporting reads remain on the primary.
+question: Which RDS deployment description matches this need?
+options:
+- id: a
+  text: A Multi-AZ DB cluster where every standby must be used for reads
+- id: b
+  text: A single-AZ database with an ALB health check
+- id: c
+  text: A Multi-AZ DB instance deployment with one standby that does not serve read traffic
+- id: d
+  text: A Route 53 health check that stores database backups
+answer:
+- c
+explanation:
+  correct: A Multi-AZ DB instance deployment has one standby for failover support that does not serve read traffic.
+  wrong:
+    a: A Multi-AZ DB cluster standby can also serve read traffic, so this description is inaccurate.
+    b: A single-AZ database does not provide the stated Multi-AZ standby.
+    d: Route 53 health checks do not store database backups.
+sources:
+- url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.MultiAZ.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - A Multi-AZ DB instance deployment has one standby DB instance that provides failover support, but doesn’t serve
+    read traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

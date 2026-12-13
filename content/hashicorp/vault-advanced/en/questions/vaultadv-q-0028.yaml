@@ -1,0 +1,45 @@
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-2b
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: vaultadv-q-0028
+difficulty_target: easy
+scenario: A Vault operations analyst is reviewing audit evidence during a production incident.
+question: A responder finds a Vault request entry and its matching response entry. The response has no `error` field
+  and includes response data. What is the soundest interpretation?
+options:
+- id: a
+  text: The request cannot be correlated because response entries use a new request identifier.
+- id: b
+  text: The request was rejected because successful responses always contain an error field.
+- id: c
+  text: The record proves the human named in the token display name approved the read.
+- id: d
+  text: The API request appears to have succeeded, subject to validating the matching record and context.
+answer:
+- d
+explanation:
+  correct: The schema omits `error` for successful transactions, and the matching response provides the outcome
+    context. This does not establish business approval.
+  wrong:
+    a: The response and request share the request object ID, which is the correlation key.
+    b: The documented schema says the error field is omitted for successful transactions, not required on success.
+    c: A token label is not proof of human identity or approval. Correlate with independent identity and change
+      evidence.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/audit/schema
+  title: Audit log entry schema (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - included in both entries

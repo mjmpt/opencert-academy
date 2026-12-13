@@ -1,0 +1,26 @@
+id: az700-q-0016
+exam: az-700
+lang: pt-br
+scenario: O Defender for Cloud identifica um caminho modelado de um ponto de extremidade de gerenciamento amplamente
+  exposto até uma carga de trabalho confidencial. A equipe de segurança precisa explicar o significado dessa descoberta.
+question: Como a equipe deve interpretar e usar esse resultado?
+options:
+- id: a
+  text: Como prova de que um invasor usou o caminho, exigindo declarar um incidente sem validar a telemetria.
+- id: b
+  text: Como um relatório de mitigação de DDoS em tempo real que confirma qual IP público está sob ataque.
+- id: c
+  text: Como uma relação de risco modelada que deve ser validada e corrigida, tratando as condições que criam o
+    caminho.
+- id: d
+  text: Como uma captura de pacotes que mostra os comandos exatos executados contra a carga de trabalho.
+explanation:
+  correct: A análise de caminho de ataque modela relações e condições que podem expor um recurso de alto valor.
+    As equipes devem validar os recursos e corrigir as condições contribuintes. O caminho, por si só, não é evidência
+    de comprometimento.
+  wrong:
+    a: Um caminho modelado indica risco potencial, não prova de que um invasor o percorreu. Correlacione os dados
+      de telemetria do incidente antes de declarar um comprometimento.
+    b: A telemetria de DDoS informa a atividade de mitigação. Ela é separada da análise de caminho de ataque do
+      Defender.
+    d: A análise de caminho de ataque não é uma captura de pacotes e não fornece os comandos executados.

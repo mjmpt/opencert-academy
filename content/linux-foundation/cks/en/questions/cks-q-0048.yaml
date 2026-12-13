@@ -1,0 +1,43 @@
+id: cks-q-0048
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A RuntimeClass is configured for a sandbox handler, but a Pod that requests it remains unscheduled because
+  only a subset of nodes has that handler installed.
+question: Which configuration change addresses the node compatibility gap?
+options:
+- id: a
+  text: Add a RuntimeClass scheduling node selector matching the supported nodes.
+- id: b
+  text: Add a Secret volume containing the handler name.
+- id: c
+  text: Remove the Pod's namespace so it can schedule cluster-wide.
+- id: d
+  text: Set the Pod restart policy to Always.
+answer:
+- a
+explanation:
+  correct: RuntimeClass scheduling constraints can target nodes configured to support the selected runtime handler.
+  wrong:
+    b: A Secret volume cannot install or select node runtime configuration.
+    c: Pods must belong to a namespace, and namespace removal would not make nodes support the handler.
+    d: Restart policy does not alter node runtime capabilities or scheduling compatibility.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/runtime-class/
+  title: Runtime Class
+  checked: '2026-12-13'
+  expect:
+  - To ensure pods land on nodes supporting a specific RuntimeClass
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

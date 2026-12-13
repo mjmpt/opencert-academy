@@ -1,0 +1,20 @@
+id: pmp-q-0203
+exam: pmp
+lang: pl
+scenario: Zasoby procesowe nadal zalecają starą metodę szacowania, która dwukrotnie doprowadziła do przekroczenia rezerw. Starsi kosztorysanci nieformalnie stosują już nową metodę.
+question: Który element należy zastosować?
+options:
+- id: a
+  text: Zaktualizować zasoby podczas przyszłorocznego przeglądu portfela
+- id: b
+  text: Zaktualizować organizacyjne zasoby procesowe, aby sprawdzona metoda stała się standardowym podejściem
+- id: c
+  text: Pozostawić zasoby bez zmian, aby zachować stabilność
+- id: d
+  text: Pozwolić każdemu kosztorysantowi samodzielnie wybierać metodę
+explanation:
+  correct: Wyraźnym wymaganiem jest aktualizowanie organizacyjnych zasobów procesowych. Sprawdzoną praktykę nieformalną należy wdrożyć jako udokumentowany standard.
+  wrong:
+    a: Odkładanie zmiany utrwala znany problem.
+    c: Niezmieniane zasoby utrwalają znane przyczyny niepowodzeń.
+    d: Indywidualne wybory uniemożliwiają zachowanie spójności i wyciąganie wniosków.

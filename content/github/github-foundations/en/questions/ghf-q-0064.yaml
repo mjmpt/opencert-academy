@@ -1,0 +1,44 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0064
+objective_ids:
+- ghf-5.1
+difficulty_target: easy
+scenario: A release coordinator needs to find every open issue without an owner and compare its priority and target
+  date. The project already contains those fields.
+question: Which project layout best supports this review?
+options:
+- id: a
+  text: A table view showing the relevant fields
+- id: b
+  text: A board grouped only by current status
+- id: c
+  text: A roadmap showing dates without the priority field
+- id: d
+  text: A chart summarizing completed items
+answer:
+- a
+explanation:
+  correct: A table can display and compare multiple item fields in a dense list, which fits triage for missing ownership.
+  wrong:
+    b: A board grouped only by status emphasizes workflow stage and may not expose all comparison fields together.
+    c: A roadmap emphasizes timeline placement and omits the requested ownership and priority comparison.
+    d: A completed-items chart does not identify open unassigned work item by item.
+sources:
+- url: https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project
+  title: Customizing views in your project
+  checked: '2026-12-13'
+  expect:
+  - high-density table
+  - customizing the table layout

@@ -1,0 +1,23 @@
+id: pmp-q-0113
+exam: pmp
+lang: pl
+scenario: Rozwiązanie dostawy wymaga hostingu wewnętrznego oraz dwóch usług zewnętrznych. Dział zaopatrzenia
+  planuje tylko zakupy zewnętrzne i pomija zatwierdzenie zasobów hostingowych.
+question: Który czynnik wspierający obejmuje tę lukę?
+options:
+- id: a
+  text: Wybór preferowanych typów umów
+- id: b
+  text: Weryfikacja celów dostawcy
+- id: c
+  text: Ocena wyników dostawcy
+- id: d
+  text: Planowanie strategii zaopatrzenia i zarządzanie nią oraz opracowanie kompleksowego rozwiązania
+    dostawy
+explanation:
+  correct: Opracowanie rozwiązania dostawy oznacza zaplanowanie całej ścieżki realizacji, wewnętrznej
+    i zewnętrznej, jako jednej strategii.
+  wrong:
+    a: Typy umów określa się po ustaleniu kształtu rozwiązania dostawy.
+    b: Weryfikacja zakłada, że zamówiono już kompletne rozwiązanie.
+    c: Ocena wyników nie obejmie tego, czego nigdy nie zaplanowano.

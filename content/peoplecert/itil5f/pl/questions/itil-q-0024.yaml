@@ -1,0 +1,16 @@
+id: itil-q-0024
+exam: itil5f
+lang: pl
+scenario: "W przeglądzie wymieniono falę cyberataków, wahania kursu walut i wewnętrzną reorganizację jako jednakowe przyczyny wzrostu kosztów usług, bez ich rozróżnienia."
+question: "Która korekta usprawni analizę?"
+options:
+  - { id: a, text: "Czynniki wewnętrzne są ważniejsze, więc należy zignorować zewnętrzne" }
+  - { id: b, text: "Kosztami spowodowanymi zewnętrznie nie można w ogóle zarządzać" }
+  - { id: c, text: "Wszystkie trzy to czynniki zewnętrzne i nie trzeba ich rozróżniać" }
+  - { id: d, text: "Fala ataków i wahania kursu walut to czynniki zewnętrzne, a reorganizacja jest czynnikiem wewnętrznym. Każdy wymaga innego sposobu reakcji" }
+explanation:
+  correct: "Analiza w stylu PESTLE oddziela wpływy zewnętrzne od stanu wewnętrznego. Różni się sposób przypisania odpowiedzialności za reakcję: na zewnątrz trzeba się dostosowywać i wywierać wpływ, a wewnątrz podejmować decyzje i wprowadzać zmiany."
+  wrong:
+    a: "Obie kategorie mają znaczenie. Korekta polega na klasyfikacji, a nie na ustalaniu ważności wyłącznie według pochodzenia."
+    b: "Czynniki zewnętrzne wymagają strategii dostosowania, działań awaryjnych i wywierania wpływu. Można nimi zarządzać, choć w inny sposób."
+    c: "Połączenie różnych przyczyn zaciera różnicę między tym, na co organizacja może bezpośrednio wpływać, a tym, na co nie może."

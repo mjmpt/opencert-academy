@@ -1,0 +1,43 @@
+id: cnpa-q-0011
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service release changes a database schema. New application Pods pass health checks, but a rollback to
+  the prior image fails because that image cannot read the new schema.
+question: Which release-planning improvement best reduces this rollback risk?
+options:
+- id: a
+  text: Put the database and application in separate namespaces.
+- id: b
+  text: Increase the Deployment replica count before changing the schema.
+- id: c
+  text: Make schema changes backward compatible while old and new application versions overlap.
+- id: d
+  text: Rebuild the prior image with a new tag after the rollout begins.
+answer:
+- c
+explanation:
+  correct: A compatibility window lets both application versions use the schema during rollout and rollback.
+  wrong:
+    a: Namespace placement does not change application and schema compatibility.
+    b: More replicas do not make an incompatible schema readable by the old version.
+    d: Retagging or rebuilding the old release does not restore its compatibility with the changed data model.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/
+  title: Workloads (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - A workload is an application running on Kubernetes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

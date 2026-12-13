@@ -1,0 +1,24 @@
+id: ghf-q-0045
+exam: github-foundations
+lang: es
+scenario: Una persona revisora termina de leer una notificación sobre una incidencia, pero la incidencia permanece abierta
+  porque el trabajo de implementación sigue en curso. La persona revisora quiere quitar la actualización atendida de la bandeja
+  de entrada activa sin cambiar el estado del flujo de trabajo de la incidencia.
+question: ¿Qué acción de la bandeja de entrada debe realizar la persona revisora?
+options:
+- id: a
+  text: Marcar la notificación como Hecha.
+- id: b
+  text: Cerrar la incidencia desde el menú de notificaciones.
+- id: c
+  text: Dejar de seguir el repositorio para todas las personas colaboradoras.
+- id: d
+  text: Convertir la notificación en una revisión de solicitud de incorporación de cambios.
+explanation:
+  correct: Marcar una notificación como Hecha quita esa actualización completada de la bandeja de entrada activa y mantiene
+    sin cambios el estado de la incidencia.
+  wrong:
+    b: Cerrar una incidencia cambia el registro de trabajo original, que la persona revisora debe dejar abierto específicamente.
+    c: Dejar de seguir cambia una suscripción de la persona usuaria y no quita solo la notificación atendida.
+    d: Una notificación no se puede convertir en una revisión, y la incidencia no tiene ningún cambio de código propuesto
+      que revisar.

@@ -1,0 +1,20 @@
+id: awsdop-q-0067
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 响应人员发现 5xx 响应增加，但 EC2 CPU 保持正常。
+question: 接下来哪项措施最能利用遥测数据缩小受影响工作负载的范围？
+options:
+- id: a
+  text: 检查同一时间范围内的应用程序日志，并按路由或版本分组查看故障
+- id: b
+  text: 将指标告警替换为 CloudTrail 控制面板
+- id: c
+  text: 提高 CPU 告警阈值，直到它与 5xx 计数相符
+- id: d
+  text: 由于 CPU 正常即可排除应用程序故障，因此关闭事件
+explanation:
+  correct: 应用程序日志分析可以揭示哪些路由或版本产生了故障。CPU 正常并不能排除应用程序、依赖项或路由问题。CloudTrail 记录 API 调用，而更改无关的 CPU 阈值无法解释错误激增。
+  wrong:
+    b: CloudTrail 记录 AWS API 调用。它不会按路由或版本对应用程序故障进行分组。
+    c: 更改 CPU 阈值无法测量或解释观察到的 HTTP 5xx 响应。
+    d: CPU 正常并不能排除应用程序、依赖项、数据库或路由故障，因此不能据此关闭事件。

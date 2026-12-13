@@ -1,0 +1,20 @@
+id: ica-q-0065
+exam: istio-ica
+lang: ja
+scenario: チームが VirtualService を適用しましたが、アナライザーは参照先のホストがメッシュ内に存在しないと報告しています。オブジェクトは Kubernetes に保存されており、トラフィックにも変化は見られません。
+question: オペレーターが最初に確認すべきことは何ですか？
+options:
+- id: a
+  text: VirtualService と関連するサービスリソースのホスト名および namespace の参照。
+- id: b
+  text: クラスター内のすべてのワークロードにおける Envoy アクセスログの形式。
+- id: c
+  text: 各 Istiod コンテナに設定された CPU リクエスト。
+- id: d
+  text: 公開 Ingress Gateway の TLS 証明書の有効期限。
+explanation:
+  correct: 報告されたホストの欠落は、設定間の関連付けの問題です。無関係な実行時設定を調べる前に、スペル、namespace、および対応するサービスを確認します。
+  wrong:
+    b: アクセスログは観測されたリクエストの説明に役立つ場合がありますが、アナライザーはすでに設定参照の欠落を特定しています。
+    c: リソースのサイズを調整しても、メッシュ内に一致するサービスがない VirtualService のホストは解決されません。
+    d: Gateway 証明書の有効性が影響するのはエッジでの TLS であり、このルートのホストがメッシュサービスに解決されるかどうかではありません。

@@ -1,0 +1,46 @@
+id: pcpp1-q-0025
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An import function catches a ValueError while converting a vendor field. The caller needs an ImportRecordError,
+  and the original conversion failure must remain the explicitly identified cause.
+question: Which statement performs that translation while recording the direct cause?
+options:
+- id: a
+  text: raise ImportRecordError('bad field')
+- id: b
+  text: return ImportRecordError('bad field', exc)
+- id: c
+  text: raise ImportRecordError('bad field') from exc
+- id: d
+  text: raise exc from ImportRecordError('bad field')
+answer:
+- c
+explanation:
+  correct: The from clause sets the caught exception as the new exception's explicit cause, preserving both the
+    domain-level message and the conversion failure.
+  wrong:
+    a: Inside a handler this creates implicit context, but it does not explicitly mark the caught exception as the
+      direct cause.
+    b: Returning an exception object does not raise it, and constructor arguments do not create Python exception
+      chaining.
+    d: This raises the original exception with the new error as its cause, reversing which failure the caller receives.
+sources:
+- url: https://docs.python.org/3/tutorial/errors.html
+  title: Errors and Exceptions, Python Tutorial
+  checked: '2026-12-13'
+  expect:
+  - The above exception was the direct cause of the following exception
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

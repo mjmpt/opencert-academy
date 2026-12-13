@@ -1,0 +1,20 @@
+id: lfcs-q-0083
+exam: lfcs
+lang: ja
+scenario: メールスプールで、メッセージファイルを作成できないというエラーが報告されています。`df -h /var/spool/mail` にはかなりの空き容量がありますが、スプールには小さなファイルが多数あります。
+question: 該当するファイルシステムについて、管理者が次に確認すべき測定値はどれですか？
+options:
+- id: a
+  text: ルートファイルシステムのブロック使用可能数だけを調べる `df -h /`。
+- id: b
+  text: 空き inode 数を調べる `du --apparent-size -s /var/spool/mail`。
+- id: c
+  text: inode の使用可能数を調べる `df -i /var/spool/mail`。
+- id: d
+  text: ファイルシステムの inode 上限を計算する `ls -l /var/spool/mail`。
+explanation:
+  correct: '`df -i` は inode の使用状況を報告します。ファイルシステムに空きデータブロックがあっても、新しいファイルを作成するための空き inode がない場合があります。'
+  wrong:
+    a: ルートファイルシステムにスプールが含まれているとは限りません。失敗したパスを対象に確認する必要があります。
+    b: 見かけのサイズを使う `du` は、可視ファイルの論理バイト数を推定します。空き inode 容量は報告しません。
+    d: ディレクトリ一覧にはエントリーが表示されますが、マウント全体の inode 数や空き inode 数は計算されません。

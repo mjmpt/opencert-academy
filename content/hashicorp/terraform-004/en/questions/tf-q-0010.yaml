@@ -1,0 +1,50 @@
+id: tf-q-0010
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-2a
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team needs to require Terraform CLI 1.12 while allowing compatible AWS provider releases in the 5.x
+  series.
+question: Where do these constraints belong?
+options:
+- id: a
+  text: CLI requirement in required_version, provider range in required_providers.
+- id: b
+  text: CLI requirement in .terraform.lock.hcl and provider range in provider alias.
+- id: c
+  text: Both constraints in required_version because providers are CLI components.
+- id: d
+  text: CLI requirement in a resource block and provider range in state.
+answer:
+- a
+explanation:
+  correct: required_version constrains Terraform CLI. required_providers sets provider source and version constraints.
+    The lock file records selected versions, not the configuration policy.
+  wrong:
+    b: The lock file records selected provider versions and checksums; it is not the CLI constraint declaration.
+      A provider alias selects a configuration, not a version range.
+    c: '`required_version` constrains the Terraform CLI. Provider versions are declared separately under `required_providers`.'
+    d: A resource block and state file do not declare either the required CLI version or provider version range.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/providers/requirements
+  title: Provider Requirements (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - required_providers
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command (HashiCorp)
+  checked: '2026-12-12'
+  expect:
+  - the terraform init command initializes a working directory containing terraform configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

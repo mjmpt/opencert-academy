@@ -1,0 +1,46 @@
+id: jsec-q-0033
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security analyst sees a known command-and-control destination in threat intelligence and a separate
+  suspicious file verdict from malware analysis.
+question: Which statement best distinguishes the two ATP Cloud inputs?
+options:
+- id: a
+  text: Both are only profile synchronization events from the portal.
+- id: b
+  text: Both are local SRX configuration databases with no cloud role.
+- id: c
+  text: The feed evaluates file behavior, while malware analysis maps IP addresses to regions.
+- id: d
+  text: The feed describes a network indicator, while malware analysis evaluates a submitted file.
+answer:
+- d
+explanation:
+  correct: C&C feeds identify known servers and malware download sources; malware analysis evaluates file content
+    or related evidence.
+  wrong:
+    a: Feed intelligence and malware analysis are distinct inputs, not merely profile synchronization.
+    b: ATP Cloud includes cloud threat intelligence and cloud analysis components.
+    c: The roles are reversed, and GeoIP feeds map addresses to regions.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/atp-cloud-admin-guide/topics/concept/atp-cloud-about.html
+  title: About Juniper ATP Cloud (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - C&C cloud feeds
+  - Malware Analysis
+  - GeoIP cloud feeds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

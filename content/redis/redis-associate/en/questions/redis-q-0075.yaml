@@ -1,0 +1,49 @@
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-5.2
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: redis-q-0075
+difficulty_target: medium
+scenario: A redis-py pipeline queues SET commands for a short group of related keys. The service requires that another
+  client not run between those queued writes.
+question: What behavior should the developer expect from the default pipeline?
+options:
+- id: a
+  text: It batches commands but always allows other clients between every command.
+- id: b
+  text: It watches every key named in a queued command automatically.
+- id: c
+  text: It runs the pipeline as a transaction unless transaction=False is specified.
+- id: d
+  text: It rolls back earlier successful writes if a later command returns a runtime error.
+answer:
+- c
+explanation:
+  correct: Redis-py pipeline uses transaction behavior by default, so its queued commands execute in an uninterrupted
+    sequence.
+  wrong:
+    a: This describes a non-transactional pipeline, not the documented default.
+    b: WATCH must be requested explicitly for keys whose changes should abort a conditional transaction.
+    d: Redis transactions do not support rollback of successful commands after a runtime error.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/transpipe/
+  title: Pipelines and transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - transaction parameter to False
+- url: https://redis.io/docs/latest/develop/using-commands/transactions/
+  title: Transactions (Redis)
+  checked: '2026-12-13'
+  expect:
+  - All the commands in a transaction are serialized

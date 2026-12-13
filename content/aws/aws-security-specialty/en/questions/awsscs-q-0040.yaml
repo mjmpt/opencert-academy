@@ -1,0 +1,50 @@
+id: awsscs-q-0040
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise needs a dedicated network link from its data center to AWS
+  for a set of private application routes. The security design must ensure the dedicated
+  transport is not mistaken for traffic authorization.
+question: Which design statement correctly addresses the transport and security requirements?
+options:
+- id: a
+  text: Direct Connect automatically filters traffic by application identity
+- id: b
+  text: Transit Gateway encrypts every attached VPC flow
+- id: c
+  text: Use Direct Connect for dedicated transport and separately enforce filtering
+    and required encryption
+- id: d
+  text: MACsec replaces security groups for all attached workloads
+answer:
+- c
+explanation:
+  correct: Direct Connect supplies a dedicated connection option, while workload filtering
+    and encryption requirements must be designed and verified as separate controls.
+  wrong:
+    a: Dedicated transport does not decide which application identities may communicate,
+      so the design still needs route and workload authorization controls.
+    b: Transit Gateway is a routing hub and does not automatically encrypt all traffic
+      between attachments.
+    d: MACsec protects supported Ethernet links at a limited layer and does not replace
+      workload-level permissions or security groups.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+  title: What is Amazon VPC?
+  checked: '2026-12-13'
+  expect:
+  - Use a transit gateway
+  - which acts as a central hub
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

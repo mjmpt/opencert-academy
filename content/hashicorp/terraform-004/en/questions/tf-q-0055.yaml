@@ -1,0 +1,44 @@
+id: tf-q-0055
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A tag map starts with team defaults and then receives an environment-specific map. Environment values
+  should override duplicate keys.
+question: How should `merge` arguments be ordered?
+options:
+- id: a
+  text: Pass environment tags first and defaults last
+- id: b
+  text: Use `keys` to concatenate the maps
+- id: c
+  text: Pass defaults first and environment tags later
+- id: d
+  text: Use a conditional expression with no map result
+answer:
+- c
+explanation:
+  correct: '`merge` uses values from later maps when keys overlap, so defaults first and environment tags last gives
+    the environment precedence.'
+  wrong:
+    a: This order puts defaults last, so defaults would overwrite environment values for duplicate keys.
+    b: '`keys` extracts keys and does not merge map values.'
+    d: A conditional selects between values rather than merging both maps.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/functions
+  title: Built-in Functions
+  checked: '2026-12-12'
+  expect:
+  - Built-in Functions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

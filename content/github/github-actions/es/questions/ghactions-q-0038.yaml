@@ -1,0 +1,27 @@
+id: ghactions-q-0038
+exam: github-actions
+lang: es
+scenario: Un responsable de mantenimiento espera una ejecución de pull_request después de una edición de documentación.
+  El flujo de trabajo tiene un filtro paths para src/**, el cambio tiene como destino main y no aparece ninguna
+  ejecución.
+question: ¿Cuál es la explicación más directa que se debe comprobar primero?
+options:
+- id: a
+  text: La dependencia needs del trabajo impidió que GitHub creara una ejecución.
+- id: b
+  text: Un fallo del ejecutor eliminó la ejecución antes de que apareciera en el historial.
+- id: c
+  text: GitHub requiere que cada solicitud de incorporación de cambios use workflow_dispatch.
+- id: d
+  text: Los archivos modificados no coinciden con el filtro de rutas configurado.
+explanation:
+  correct: El flujo de trabajo requiere que haya una ruta modificada bajo src/. Los cambios que solo afectan a la
+    documentación no cumplen ese filtro, así que primero compare las rutas modificadas con la configuración del
+    evento.
+  wrong:
+    a: Las dependencias entre trabajos se evalúan dentro de una ejecución del flujo de trabajo. No explican por
+      qué no se creó ninguna ejecución cuando la ruta no coincide.
+    b: Un fallo del ejecutor ocurre después de que GitHub crea una ejecución y programa un trabajo. No es la primera
+      explicación para la ausencia de una ejecución en el historial.
+    c: pull_request es un desencadenador válido por sí solo. workflow_dispatch es un evento manual independiente
+      y no es necesario en este caso.

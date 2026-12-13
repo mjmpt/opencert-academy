@@ -1,0 +1,20 @@
+id: lfcs-q-0088
+exam: lfcs
+lang: zh-hans
+scenario: 技术人员需要一个名为 `mrivera` 的交互式本地帐户，该帐户具有主目录，并属于现有的 `ops-read` 组。该帐户应保留主机的常规默认主组。
+question: 哪个命令会显式创建主目录并添加所需的附加组？
+options:
+- id: a
+  text: '`useradd -m -G ops-read mrivera`'
+- id: b
+  text: '`groupadd -m -G ops-read mrivera`'
+- id: c
+  text: '`usermod -aG ops-read mrivera`'
+- id: d
+  text: '`useradd -g ops-read mrivera`'
+explanation:
+  correct: '`useradd -m` 请求创建主目录，`-G` 则在创建时设置附加组成员身份。'
+  wrong:
+    b: '`groupadd` 会创建组帐户，而不是所需的用户登录帐户。'
+    c: '`usermod` 会修改现有帐户，因此不会创建这个新用户。'
+    d: '`-g` 用于选择主组，而此命令未显式请求创建主目录。'

@@ -1,0 +1,26 @@
+id: ghactions-q-0076
+exam: github-actions
+lang: es
+scenario: Una organización solo permite sus propias acciones. Un repositorio privado de la plataforma contiene el
+  flujo de trabajo reutilizable aprobado, pero los llamadores de otro repositorio privado reciben un error de acceso.
+question: ¿Qué configuración debería revisar el propietario del repositorio de la plataforma para conceder acceso
+  a los llamadores previstos?
+options:
+- id: a
+  text: La regla de protección de la rama predeterminada del llamador.
+- id: b
+  text: La visibilidad de la publicación de la acción en Marketplace.
+- id: c
+  text: El valor de tiempo de espera del trabajo del flujo de trabajo llamador.
+- id: d
+  text: La configuración de acceso general de Actions del repositorio privado.
+explanation:
+  correct: El repositorio privado llamado tiene un control de acceso que puede permitir que otros repositorios privados
+    de la organización usen sus acciones y flujos de trabajo reutilizables.
+  wrong:
+    a: La protección de ramas rige los cambios en las ramas. No concede a otro repositorio permiso para recuperar
+      un flujo de trabajo reutilizable privado.
+    b: La publicación en Marketplace no es necesaria para compartir de forma privada dentro de la organización y
+      cambiaría el modelo de distribución.
+    c: Un tiempo de espera controla la duración del trabajo después de que comienza la ejecución, no si el llamador
+      puede acceder al código fuente del flujo de trabajo.

@@ -1,0 +1,45 @@
+id: cca-q-0025
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team is removing repeated per-pod proxy containers while retaining Cilium network processing
+  and selected HTTP-aware features.
+question: Which design description best matches this target?
+options:
+- id: a
+  text: Keep an Envoy sidecar in every pod and disable the node datapath
+- id: b
+  text: Replace all network policy with TLS certificates stored in each pod
+- id: c
+  text: Use the Cilium datapath for core networking and shared proxy support for selected L7 handling
+- id: d
+  text: Move application routing into Kubernetes DNS and remove Cilium agents
+answer:
+- c
+explanation:
+  correct: Cilium uses eBPF for core network processing and a proxy such as Envoy for application-layer protocols,
+    without requiring a proxy container beside every workload.
+  wrong:
+    a: This retains the per-pod sidecar pattern and incorrectly removes the Cilium datapath.
+    b: Certificates do not replace network policy, and this option still distributes per-pod material.
+    d: DNS does not replace datapath policy or application-layer proxy processing.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/
+  title: Service Mesh (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - eBPF as the highly efficient in-kernel datapath
+  - parsed using a proxy such as Envoy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

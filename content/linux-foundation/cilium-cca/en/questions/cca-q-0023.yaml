@@ -1,0 +1,47 @@
+id: cca-q-0023
+exam: cilium-cca
+objective_ids:
+- cilium-cca-service-mesh-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator applies a Gateway and HTTPRoute manifest, but kubectl reports that the Gateway resource
+  kind is unknown. The cluster has a running Cilium agent and operator.
+question: What should the administrator verify first?
+options:
+- id: a
+  text: Whether the backend Service has a public DNS record.
+- id: b
+  text: Whether the required Gateway API custom resource definitions are installed.
+- id: c
+  text: Whether the application container listens on port 443.
+- id: d
+  text: Whether the Ingress resource has a Cilium class annotation.
+answer:
+- b
+explanation:
+  correct: Kubernetes must know the Gateway API resource types before it can accept Gateway objects. Cilium's Gateway
+    API documentation lists the CRDs that must be installed.
+  wrong:
+    a: DNS affects client discovery after routing resources and an address exist. It cannot make an unknown Kubernetes
+      resource kind available.
+    c: Backend port readiness matters during traffic validation, but it does not register the Gateway API type with
+      the Kubernetes API server.
+    d: An Ingress class selects a controller for an Ingress resource. It does not install Gateway API CRDs.
+sources:
+- url: https://docs.cilium.io/en/stable/network/servicemesh/gateway-api/gateway-api/
+  title: Gateway API Support (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - The below CRDs from Gateway API
+  - must be installed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,45 @@
+id: gcd-q-0018
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer stops a Cloud Workstation and later finds that files in its runtime directory are gone. The
+  team wants selected home-directory files to remain available after future sessions.
+question: What should the administrator configure and explain to the developer?
+options:
+- id: a
+  text: Enable a persistent home directory and identify which data it retains.
+- id: b
+  text: Increase the workstation cluster size so stopped VM files remain available.
+- id: c
+  text: Keep every workstation running because stopped workstations delete all storage.
+- id: d
+  text: Add a second workstation configuration to replicate the runtime directory.
+answer:
+- a
+explanation:
+  correct: A configured persistent home directory uses persistent storage for data that should survive sessions;
+    runtime VM data remains ephemeral.
+  wrong:
+    b: Cluster size concerns placement and capacity, not persistence of a stopped workstation's runtime files.
+    c: A running workstation is not a substitute for documented persistent storage and lifecycle controls.
+    d: Another configuration templates environments; it does not replicate a developer's files.
+sources:
+- url: https://docs.cloud.google.com/workstations/docs/overview
+  title: Cloud Workstations overview
+  checked: '2026-12-13'
+  expect:
+  - persistent home directory
+  - runtime data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

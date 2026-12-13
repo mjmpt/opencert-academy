@@ -1,0 +1,44 @@
+id: lpiweb-q-0018
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support team maintains a long troubleshooting page. The title is an h1, each major repair topic is an
+  h2, and a subsection under “Network checks” needs its own label. The editor wants the heading to express the content
+  hierarchy.
+question: Which heading level should label that subsection?
+options:
+- id: a
+  text: h2
+- id: b
+  text: h1
+- id: c
+  text: h5
+- id: d
+  text: h3
+answer:
+- d
+explanation:
+  correct: An h3 is one level below the h2 topic and expresses the subsection relationship.
+  wrong:
+    a: An h2 labels a peer major topic, not a subsection nested under another h2.
+    b: An h1 is the top-level heading and is already used for the page title.
+    c: An h5 skips levels and implies several nesting layers that are not present.
+sources:
+- url: https://www.w3.org/WAI/tutorials/page-structure/
+  title: WAI Tutorials, Page Structure
+  checked: '2026-12-13'
+  expect:
+  - Add headings and nest them logically
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

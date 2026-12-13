@@ -1,0 +1,42 @@
+id: tf-q-0081
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6a
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team marks an output sensitive and stores state in a local file.
+question: Which security conclusion is correct?
+options:
+- id: a
+  text: The value is omitted from all state snapshots.
+- id: b
+  text: Sensitive display behavior does not encrypt the state file.
+- id: c
+  text: The value can be committed safely if the terminal redacts it.
+- id: d
+  text: The local backend encrypts state because the output is sensitive.
+answer:
+- b
+explanation:
+  correct: Sensitive marking affects display behavior, not whether the state file contains the value.
+  wrong:
+    a: State may retain sensitive values.
+    c: A redacted terminal display does not make a committed state file safe.
+    d: The local backend does not imply encryption from an output annotation.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state
+  title: Terraform State
+  checked: '2026-12-12'
+  expect:
+  - Terraform expects a one-to-one mapping between configured resource instances and remote objects.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

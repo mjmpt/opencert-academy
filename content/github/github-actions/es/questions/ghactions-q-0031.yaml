@@ -1,0 +1,27 @@
+id: ghactions-q-0031
+exam: github-actions
+lang: es
+scenario: Un trabajo de compilación calcula una versión corta del paquete, y un trabajo de publicación posterior
+  necesita ese valor. El flujo de trabajo ya usa `needs` para ordenar los trabajos.
+question: ¿Qué configuración adicional permite que el trabajo de publicación acceda a la cadena de versión?
+options:
+- id: a
+  text: Añada el valor a GITHUB_ENV en el trabajo de compilación y haga referencia a env.version en el de publicación.
+- id: b
+  text: Defina una variable de shell en el último paso de compilación y use el mismo nombre de variable en el trabajo
+    de publicación.
+- id: c
+  text: Cargue un archivo llamado version.txt y léalo desde el trabajo de publicación sin descargarlo.
+- id: d
+  text: Asigne un id al paso que produce el valor, escríbalo en GITHUB_OUTPUT y asigne esa salida del paso como
+    salida del trabajo.
+explanation:
+  correct: Una salida de paso escrita mediante GITHUB_OUTPUT se puede asignar como salida de un trabajo, que el
+    trabajo dependiente lee con el contexto needs.
+  wrong:
+    a: GITHUB_ENV establece un valor de entorno para los pasos posteriores del mismo trabajo. No expone un valor
+      a otro trabajo.
+    b: Las variables de shell pertenecen al entorno de un proceso y no se comparten entre trabajos separados ni
+      entre máquinas ejecutoras.
+    c: El consumidor debe descargar explícitamente un artefacto. Cargarlo por sí solo no hace que el archivo aparezca
+      en el espacio de trabajo de otro ejecutor.

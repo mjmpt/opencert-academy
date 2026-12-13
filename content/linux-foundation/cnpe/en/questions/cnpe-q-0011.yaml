@@ -1,0 +1,48 @@
+id: cnpe-q-0011
+exam: cnpe
+objective_ids:
+- cnpe-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A rendering change in a production application unexpectedly produces zero Kubernetes objects. Automated
+  sync and pruning are enabled. The platform team expects a temporary generator failure, not a planned teardown.
+question: What is the safest immediate control to prevent the empty render from deleting managed resources?
+options:
+- id: a
+  text: Set allowEmpty to true so the controller completes the sync.
+- id: b
+  text: Keep the empty-output safeguard, stop the faulty change from syncing, and verify rendered output.
+- id: c
+  text: Disable the empty-application safeguard and inspect the deletion later.
+- id: d
+  text: Add a broad ignore rule for all differences in the namespace.
+answer:
+- b
+explanation:
+  correct: With pruning enabled, an empty desired set can result in deletion. The team should preserve the safeguard,
+    prevent the faulty revision from being applied, and inspect the source and rendered object set before resuming
+    delivery.
+  wrong:
+    a: Allowing an empty application removes a protection against accidental mass pruning, which is the risk in
+      this incident.
+    c: Removing the safeguard before investigating permits the unintended destructive outcome.
+    d: Ignore rules change diff treatment. They do not validate generated output or provide a reliable deletion
+      safeguard.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - allowEmpty
+  - automatically sync an application
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

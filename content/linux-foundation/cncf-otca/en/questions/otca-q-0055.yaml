@@ -1,0 +1,43 @@
+id: otca-q-0055
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-3.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer configures an OTLP receiver for traces, metrics, and logs. Only traces currently reach
+  the shared backend.
+question: Which change explicitly routes the other two signals through the Collector?
+options:
+- id: a
+  text: Enable the health-check extension for the receiver.
+- id: b
+  text: Add metrics and logs protocols to the exporter configuration.
+- id: c
+  text: Add metrics and logs pipelines under service.pipelines, each referencing the receiver and exporter.
+- id: d
+  text: Rename the traces pipeline to telemetry.
+answer:
+- c
+explanation:
+  correct: Each signal route is declared as a pipeline under the service section and must reference its components.
+  wrong:
+    a: An extension adds a Collector capability and does not route telemetry signals.
+    b: Protocols configure receiver ingestion. Exporters send data and do not define receiver protocols.
+    d: Renaming a traces pipeline does not create metrics or logs pipelines.
+sources:
+- url: https://opentelemetry.io/docs/collector/configuration/
+  title: Collector configuration (OpenTelemetry)
+  checked: '2026-12-13'
+  expect:
+  - After each pipeline component is configured you must enable it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

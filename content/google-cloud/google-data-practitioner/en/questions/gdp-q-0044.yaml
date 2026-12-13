@@ -1,0 +1,43 @@
+id: gdp-q-0044
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A scheduled sales report must select the logical day represented by its run, even if execution starts
+  late.
+question: Which parameter should the query use?
+options:
+- id: a
+  text: The last row timestamp in the destination table.
+- id: b
+  text: CURRENT_TIMESTAMP() at query start.
+- id: c
+  text: A date parsed from the scheduler name.
+- id: d
+  text: The scheduled query `@run_date` parameter.
+answer:
+- d
+explanation:
+  correct: The `@run_date` value represents the logical calendar date for the scheduled run.
+  wrong:
+    a: Destination contents can be empty, delayed, or unrelated to the intended run date.
+    b: CURRENT_TIMESTAMP() reflects execution time, which can differ from the logical schedule date.
+    c: A display name is not a run-time parameter and can be changed independently.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/scheduling-queries
+  title: '@run_date'
+  checked: '2026-12-13'
+  expect:
+  - Scheduling queries | BigQuery
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

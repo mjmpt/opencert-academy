@@ -1,0 +1,49 @@
+id: awsscs-q-0001
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company adds a second AWS account and wants its organization trail to
+  cover activity in enabled Regions. A review finds that one member account has a
+  failed S3 delivery validation.
+question: Which action best confirms that the new account's events are reaching the
+  central trail destination?
+options:
+- id: a
+  text: Confirm that the trail appears in the member account's trail list.
+- id: b
+  text: Check the trail delivery status and correct the destination policy failure.
+- id: c
+  text: Open Event history in the organization management account.
+- id: d
+  text: Create a CloudWatch dashboard containing the trail name.
+answer:
+- b
+explanation:
+  correct: Trail creation can succeed while resource validation fails. Delivery status
+    and the S3 bucket policy reveal whether events can reach the destination.
+  wrong:
+    a: A visible organization trail confirms configuration propagation, but it does
+      not prove that S3 accepted log delivery.
+    c: Organization Event history in the management account shows that account's own
+      recent management events, not member-account event history.
+    d: A dashboard can display selected telemetry, but merely listing a trail name
+      does not validate CloudTrail delivery.
+sources:
+- url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/creating-trail-organization.html
+  title: Creating a trail for an organization (AWS CloudTrail)
+  checked: '2026-12-13'
+  expect:
+  - organization trail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: dbde-q-0094
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um analista de suporte tem SELECT em uma tabela de clientes, mas os registros fora da região permitida
+  ao analista não aparecem nos resultados da consulta.
+question: Qual controle explica mais diretamente a ausência das linhas?
+options:
+- id: a
+  text: USE SCHEMA ocultou linhas com base no proprietário da tabela.
+- id: b
+  text: Uma máscara de coluna converteu o valor da região em NULL e excluiu os registros correspondentes.
+- id: c
+  text: Uma função de filtro de linhas avaliou os registros e excluiu as linhas que não atenderam à sua condição.
+- id: d
+  text: BROWSE removeu registros do resultado da consulta, preservando os metadados.
+explanation:
+  correct: Um filtro de linhas avalia cada linha no momento da consulta e exclui aquelas para as quais sua função
+    retorna FALSE.
+  wrong:
+    a: USE SCHEMA permite usar um contêiner e não filtra linhas com base na região do usuário.
+    b: Uma máscara de coluna altera os valores de uma coluna; ela não exclui registros dos resultados da consulta.
+    d: BROWSE permite descobrir metadados e não altera os resultados da consulta.

@@ -1,0 +1,42 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0046
+objective_ids:
+- ghf-3.4
+type: single
+difficulty_target: easy
+scenario: A support engineer needs to share a short shell example publicly, and the example has no sensitive data.
+question: Which GitHub feature best fits this focused snippet?
+answer:
+- a
+options:
+- id: a
+  text: A public Gist
+- id: b
+  text: A GitHub Pages site
+- id: c
+  text: A repository Wiki page
+- id: d
+  text: A protected deployment environment
+explanation:
+  correct: A Gist is intended for sharing focused files and snippets.
+  wrong:
+    b: Pages publishes a website, which is more structure than this snippet needs.
+    c: A Wiki is better suited to longer project documentation.
+    d: A deployment environment controls releases and is not a content-sharing feature.
+sources:
+- url: https://docs.github.com/en/get-started/writing-on-github/editing-and-sharing-content-with-gists/creating-gists
+  title: Creating gists
+  checked: '2026-12-13'
+  expect:
+  - Gists provide a simple way to share code snippets

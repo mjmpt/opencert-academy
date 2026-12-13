@@ -1,0 +1,19 @@
+id: az700-q-0013
+exam: az-700
+lang: zh-hant
+scenario: 虛擬機器無法連線至某個目的地。操作人員需要確認 NSG 是否封鎖指定流量，以及 Azure 為該目的地選擇的下一個躍點。
+question: 哪兩項 Network Watcher 檢查可直接回答這些問題？選取兩項。
+options:
+- id: a
+  text: Connection Monitor，會回報一段時間內端點連線能力的持續狀況。
+- id: b
+  text: 針對指定介面和流量組合執行 IP flow verify。
+- id: c
+  text: 封包擷取，可在不分析流量的情況下識別 Azure 選擇的路由。
+- id: d
+  text: 針對 VM 介面和目的地位址執行 Next hop。
+explanation:
+  correct: IP flow verify 會評估指定流量的 NSG 判定。Next hop 會回報 VM 介面和目的地所選路由的下一個躍點。
+  wrong:
+    a: Connection Monitor 用於持續觀察連線狀況，無法直接回答 NSG 判定和所選下一個躍點這兩個問題。
+    c: 封包擷取可提供封包層級的證據，但不會直接回報 Azure 的路由選擇。

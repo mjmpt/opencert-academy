@@ -1,0 +1,24 @@
+id: pmp-q-0144
+exam: pmp
+lang: pl
+scenario: Analiza wykazuje SPI 0.85. Zespół reaguje, skracając jednakowo czas wszystkich
+  działań, także tych niekrytycznych, które mają zapas czasu.
+question: Która reakcja na analizę harmonogramu jest prawidłowa?
+options:
+- id: a
+  text: Analizować odchylenia na ścieżce krytycznej i tam odrabiać opóźnienia, jawnie
+    zarządzając zapasem czasu
+- id: b
+  text: Równomierne przyspieszenie wszystkich działań jest najsprawiedliwsze
+- id: c
+  text: Zignorować SPI, ponieważ zespoły zwinne samoorganizują się
+- id: d
+  text: Ponownie ustalić bazę, aby wymazać odchylenie
+explanation:
+  correct: Analiza odchyleń harmonogramu powinna koncentrować się na ścieżce krytycznej.
+    Równomierne skracanie czasu marnuje zasoby na działaniach z zapasem i często zwiększa
+    ryzyko.
+  wrong:
+    b: Równomierne skracanie zużywa budżet, nie przesuwając kamienia milowego.
+    c: SPI 0.85 jest sygnałem wymagającym analizy działań naprawczych w ramach nadzoru.
+    d: Ponowne ustalenie bazy w celu wymazania odchylenia niszczy pomiar.

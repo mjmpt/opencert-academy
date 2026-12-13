@@ -1,0 +1,44 @@
+id: vaultadv-q-0020
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1g
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an approved root token regeneration, the operator's terminal disconnects after the progress display
+  shows that some key shares were accepted.
+question: What should the operator do before continuing?
+options:
+- id: a
+  text: Start a second regeneration immediately so the custodians can submit again.
+- id: b
+  text: Reconnect to the verified cluster and inspect the active operation status and nonce.
+- id: c
+  text: Ask each custodian to send their share to the operator for comparison.
+- id: d
+  text: Change the Vault address to a standby and submit the same shares there.
+answer:
+- b
+explanation:
+  correct: Inspecting the operation on the verified target establishes whether the existing quorum operation is
+    still pending and prevents overlapping ceremonies.
+  wrong:
+    a: A new initialization can create confusion while the original operation may still be active.
+    c: Key shares are sensitive and should not be collected in messages or compared outside the controlled procedure.
+    d: Changing targets can direct shares to a different cluster and does not establish the original operation state.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/generate-root
+  title: operator generate-root command (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - generates a new root token by combining a quorum of share holders
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

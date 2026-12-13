@@ -1,0 +1,47 @@
+id: kcn-q-0017
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team reserves a node pool for approved workloads and wants ordinary Pods kept away.
+question: Which paired controls express that policy?
+options:
+- id: a
+  text: Label nodes only and rely on every workload to avoid them
+- id: b
+  text: Taint the nodes and give approved workloads a matching toleration
+- id: c
+  text: Add a toleration to every workload and remove node labels
+- id: d
+  text: Use Pod anti-affinity with the node pool name
+answer:
+- b
+explanation:
+  correct: The taint repels Pods without a matching toleration, while approved Pods can tolerate it.
+  wrong:
+    a: A label alone does not repel workloads.
+    c: Giving every workload a toleration defeats the pool reservation; labels also do not select placement.
+    d: Pod anti-affinity matches Pods, not a node pool name.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/kube-scheduler/
+  title: Kubernetes Scheduler
+  checked: '2026-12-12'
+  expect:
+  - kube-scheduler
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/assign-pod-node/
+  title: Assigning Pods to Nodes
+  checked: '2026-12-12'
+  expect:
+  - node affinity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

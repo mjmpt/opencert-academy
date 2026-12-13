@@ -1,0 +1,23 @@
+id: pmp-q-0140
+exam: pmp
+lang: pl
+scenario: Zarządzanie harmonogramem zawodzi, ponieważ każdy zespół prowadzi własne,
+  nieudostępniane terminy, a wspólne kamienie milowe niepostrzeżenie się opóźniają.
+question: Które dwa działania przywrócą kontrolę nad harmonogramem? (Wybierz dwa.)
+options:
+- id: a
+  text: Skonsolidować zależności i wspólne kamienie milowe w jednym harmonogramie,
+    ustalonym jako baza i objętym kontrolą zmian
+- id: b
+  text: Koordynować harmonogram z innymi projektami i zobowiązaniami operacyjnymi
+- id: c
+  text: Pozwolić każdemu zespołowi publikować własne terminy
+- id: d
+  text: Usunąć kamienie milowe, aby zmniejszyć presję
+explanation:
+  correct: Dyscyplina polega na połączeniu jednego harmonogramu bazowego z koordynacją
+    z sąsiednimi projektami i działaniami. Nieudostępniane terminy i usunięcie kamieni
+    milowych ukrywają opóźnienia zamiast nimi zarządzać.
+  wrong:
+    c: Nieudostępniane terminy ponownie prowadzą do niezauważonych opóźnień.
+    d: Usunięcie kamieni milowych likwiduje punkty kontroli.

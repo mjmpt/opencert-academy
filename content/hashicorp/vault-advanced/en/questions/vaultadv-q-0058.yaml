@@ -1,0 +1,43 @@
+id: vaultadv-q-0058
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-6b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Vault Enterprise HA cluster has two performance standbys. An application reads a shared KV secret through
+  a standby address.
+question: Where does Vault normally serve this read request?
+options:
+- id: a
+  text: The active node, because all client reads must be forwarded
+- id: b
+  text: The storage backend directly, bypassing Vault nodes
+- id: c
+  text: A separate performance secondary in another cluster
+- id: d
+  text: The performance standby, using its local state
+answer:
+- d
+explanation:
+  correct: Performance standbys handle read-only requests locally within the HA cluster.
+  wrong:
+    a: The active node receives requests that require storage writes, not every read.
+    b: Clients access Vault through its API; Vault nodes mediate secret access.
+    c: A performance secondary is a separate replication topology and is not implied by an HA standby.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/performance-standby
+  title: Use performance standby nodes
+  checked: '2026-12-13'
+  expect:
+  - If the request is read-only the Performance Standby will handle the requests locally.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

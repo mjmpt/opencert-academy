@@ -1,0 +1,44 @@
+id: lpidev-q-0027
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A proprietary service launches a GPL-licensed helper as a separate process and ships both in one installer.
+  The team has not reviewed the exact license version or integration details.
+question: What is the sound next step before approving distribution?
+options:
+- id: a
+  text: Approve because a process boundary always makes the programs unrelated.
+- id: b
+  text: Rename the helper so its license no longer applies to the package.
+- id: c
+  text: Record the exact terms and architecture, then obtain a qualified compatibility review.
+- id: d
+  text: Remove the license file from the installer to avoid confusing recipients.
+answer:
+- c
+explanation:
+  correct: Compatibility depends on exact terms, integration facts, modifications, and distribution, so these should
+    be reviewed together.
+  wrong:
+    a: A separate process is relevant evidence but does not automatically settle the legal analysis.
+    b: Renaming software does not change the license granted by its rights holders.
+    d: Removing license material can violate obligations and deprive recipients of required information.
+sources:
+- url: https://spdx.org/licenses/GPL-3.0-only.html
+  title: GNU GPL version 3, SPDX
+  checked: '2026-12-13'
+  expect:
+  - you must show them these terms
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

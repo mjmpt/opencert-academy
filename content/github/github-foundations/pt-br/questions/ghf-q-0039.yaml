@@ -1,0 +1,23 @@
+id: ghf-q-0039
+exam: github-foundations
+lang: pt-br
+scenario: Um mantenedor tem uma correção acordada para um bug documentado. Um engenheiro confirmou a implementação
+  e o teste em uma branch de recurso. A equipe quer que revisores examinem o diff proposto antes que ele passe a
+  fazer parte da branch padrão.
+question: Qual recurso de colaboração oferece o melhor suporte a esta etapa de revisão?
+options:
+- id: a
+  text: Um pull request da branch de recurso para a branch base pretendida.
+- id: b
+  text: Uma discussão do repositório anunciando que o código existe.
+- id: c
+  text: Um novo issue contendo apenas o nome da branch.
+- id: d
+  text: Uma nota de versão publicada antes de a alteração ser mesclada.
+explanation:
+  correct: Um pull request propõe alterações em uma branch para discussão e revisão antes da mesclagem, permitindo
+    que os revisores examinem o diff e as verificações.
+  wrong:
+    b: Uma discussão pode anunciar um tópico, mas não oferece o diff da branch nem o fluxo de trabalho de revisão.
+    c: Um issue acompanha o trabalho, mas não apresenta a branch de recurso como uma alteração proposta para revisão.
+    d: As notas de versão descrevem um lançamento e não substituem a revisão de código antes da mesclagem.

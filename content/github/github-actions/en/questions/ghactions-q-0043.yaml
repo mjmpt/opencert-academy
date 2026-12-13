@@ -1,0 +1,44 @@
+id: ghactions-q-0043
+exam: github-actions
+objective_ids:
+- gha-consume-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A workflow tests three language versions on two operating systems. There are no include or exclude entries,
+  and all matrix values are literal arrays.
+question: How many job runs does the matrix create?
+options:
+- id: a
+  text: Six, one for every language and operating system pair.
+- id: b
+  text: Five, one for each distinct axis value except the duplicate category.
+- id: c
+  text: Three, one for each language version.
+- id: d
+  text: Two, one for each operating system.
+answer:
+- a
+explanation:
+  correct: Each language value combines with each operating system value, so the expansion contains three times
+    two configurations.
+  wrong:
+    b: Matrix values across axes are combined, not counted as one flat list of unique labels.
+    c: This counts only the language axis and ignores the separate operating system choices.
+    d: This counts only operating systems and omits the language variants that run on each one.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/run-job-variations
+  title: Running variations of jobs in a workflow
+  checked: '2026-12-13'
+  expect:
+  - A job will run for each possible combination
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

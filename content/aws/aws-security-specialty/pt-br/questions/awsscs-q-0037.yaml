@@ -1,0 +1,24 @@
+id: awsscs-q-0037
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um pacote corresponde a uma regra de ACL numerada como 90 que permite sua origem e porta de destino. Uma
+  regra posterior, numerada como 120, nega o mesmo intervalo de origem. Ambas as regras se aplicam à sub-rede.
+question: Como a ACL de rede decide o que fazer com esse pacote?
+options:
+- id: a
+  text: Aplicar a permissão porque é a primeira regra correspondente
+- id: b
+  text: Combinar ambas as regras e rejeitar se qualquer regra negar
+- id: c
+  text: Aplicar a negação porque regras de negação sempre prevalecem sobre permissões
+- id: d
+  text: Delegar a decisão ao grupo de segurança
+explanation:
+  correct: As regras de ACL são avaliadas em ordem crescente de número, e a avaliação para na primeira regra correspondente,
+    que é a permissão na regra 90.
+  wrong:
+    b: As regras de ACL não são agregadas como uma política em que a negação prevalece; a primeira entrada correspondente
+      controla o resultado.
+    c: A avaliação da ACL segue uma ordem. Uma negação posterior não prevalece sobre uma permissão correspondente
+      anterior.
+    d: Um grupo de segurança é outra camada de filtragem, mas não altera a decisão ordenada da própria ACL.

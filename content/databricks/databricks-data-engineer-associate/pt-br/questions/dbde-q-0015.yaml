@@ -1,0 +1,21 @@
+id: dbde-q-0015
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um esquema fornecido está configurado e o autor espera que o comportamento padrão seja addNewColumns.
+question: O que o revisor deve corrigir?
+options:
+- id: a
+  text: Um esquema fornecido sempre amplia automaticamente todos os tipos existentes.
+- id: b
+  text: A evolução do esquema é controlada apenas pelo local do ponto de verificação.
+- id: c
+  text: O padrão para um esquema fornecido é none, e addNewColumns não é permitido com um esquema fornecido.
+- id: d
+  text: O Auto Loader não pode processar JSON quando um esquema é fornecido.
+explanation:
+  correct: Quando um esquema é fornecido, o modo de evolução padrão é none; addNewColumns não é permitido com um
+    esquema fornecido, embora dicas de esquema possam orientar a inferência.
+  wrong:
+    a: Os tipos existentes não são ampliados automaticamente no modo addNewColumns.
+    b: O estado do ponto de verificação acompanha o progresso, enquanto a evolução do esquema é configurada separadamente.
+    d: JSON é compatível; o fornecimento de um esquema não proíbe o formato.

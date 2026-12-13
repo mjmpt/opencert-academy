@@ -1,0 +1,24 @@
+id: ghactions-q-0046
+exam: github-actions
+lang: es
+scenario: Una ejecución del flujo de trabajo falló en el trabajo `integration`. El resumen muestra un paso fallido
+  y un ingeniero necesita la salida del comando que explica por qué.
+question: ¿Adónde debería ir primero el ingeniero?
+options:
+- id: a
+  text: Abra el trabajo `integration` de la ejecución y revise los registros de su paso fallido.
+- id: b
+  text: Abra la página Settings del repositorio y revise la facturación de Actions.
+- id: c
+  text: Abra el archivo de origen del flujo de trabajo y suponga que el último paso causó el fallo.
+- id: d
+  text: Descargue un artefacto de otra ejecución correcta.
+explanation:
+  correct: Los detalles del trabajo muestran los estados y la salida de los pasos, y GitHub expande los pasos fallidos
+    para que el mensaje de diagnóstico sea visible.
+  wrong:
+    b: Los datos de facturación no muestran la salida del comando de un trabajo fallido en particular.
+    c: El origen del flujo de trabajo describe los pasos configurados, pero no puede revelar el error de ejecución
+      producido por este intento.
+    d: Un artefacto de una ejecución correcta puede ayudar a comparar las salidas, pero no explica el comando que
+      falla en esta ejecución.

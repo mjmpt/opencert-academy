@@ -1,0 +1,20 @@
+id: pmp-q-0215
+exam: pmp
+lang: pl
+scenario: Zakłócenia dostaw związane z sytuacją geopolityczną podwajają cenę kluczowego komponentu. Uzasadnienie biznesowe nadal wskazuje wysoką marżę, ponieważ nikt ponownie nie ocenił otoczenia zewnętrznego.
+question: Który ciąg działań wspierających projekt zawiódł?
+options:
+- id: a
+  text: Ocena wpływu dopiero na zamknięciu projektu
+- id: b
+  text: Bieżący przegląd wpływu otoczenia zewnętrznego na zakres i rejestr zadań oraz ustalanie priorytetów reakcji
+- id: c
+  text: Jednorazowe monitorowanie zmian na początku projektu
+- id: d
+  text: Przekazanie sponsorowi informacji o nowej cenie
+explanation:
+  correct: Bieżący przegląd jest wymagany. Jednorazowe monitorowanie na początku projektu nie wykryje zakłóceń dostaw, które wystąpią w jego trakcie.
+  wrong:
+    a: Ocena przy zamknięciu jest analizą po fakcie.
+    c: Ocena na początku była wtedy aktualna. Zabrakło jej uaktualniania.
+    d: Sama komunikacja bez ponownego ustalenia priorytetów jedynie informuje o pogarszającej się sytuacji.

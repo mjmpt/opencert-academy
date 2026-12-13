@@ -1,0 +1,20 @@
+id: awsdeng-q-0088
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 工程师在新选项卡中打开已保存的查询，并准备对生产环境运行该查询。
+question: 执行前，工程师应确认什么？
+options:
+- id: a
+  text: 结果选项卡已导出
+- id: b
+  text: 查询恰好有 100 个字符
+- id: c
+  text: SQL 已存储在 Glue 目录中
+- id: d
+  text: 所选集群或工作组以及数据库
+explanation:
+  correct: AWS 指示用户在运行查询前确认正确的集群或工作组以及数据库。
+  wrong:
+    a: 导出先前的结果不会选择执行目标。
+    b: 查询长度不是相关的目标检查项。
+    c: 已保存的 SQL 无需存储在 Glue Catalog 中。

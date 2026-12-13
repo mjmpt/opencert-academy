@@ -1,0 +1,20 @@
+id: ica-q-0060
+exam: istio-ica
+lang: zh-hans
+scenario: 服务所有者要求后端向外部客户端提供自己的证书。Ingress gateway 必须仅根据 TLS 服务器名称进行路由，且不得解密客户端连接。
+question: 哪种方法符合要求？
+options:
+- id: a
+  text: 配置 SNI 透传，使加密的 TLS 会话到达后端并由后端终止。
+- id: b
+  text: 在网关使用 HTTPRoute 路径匹配，同时保持发往后端的 TLS 加密。
+- id: c
+  text: 在网关启用客户端证书身份验证，并在那里终止会话。
+- id: d
+  text: 配置 SIMPLE 终止，并将后端证书安装在网关 Secret 中。
+explanation:
+  correct: SNI 透传会根据服务器名称转发加密会话，并将 TLS 终止留给后端处理。
+  wrong:
+    b: HTTP 路径位于加密的 HTTP 会话中，未终止连接时无法检查。
+    c: 网关客户端证书身份验证要求网关参与并终止 TLS 握手。
+    d: SIMPLE 会在网关终止 TLS，因此外部客户端看到的证书就是网关提供的证书。

@@ -1,0 +1,44 @@
+id: pcdb-q-0020
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An auditor asks which administrator changed a Cloud SQL instance setting last week. The team has Cloud
+  Audit Logs access but has not yet identified the event category.
+question: Where should the investigation begin?
+options:
+- id: a
+  text: Application connection pool wait-time charts.
+- id: b
+  text: SQL query plans for the application's busiest statement.
+- id: c
+  text: Cloud Audit Logs Admin Activity records for the instance and time range.
+- id: d
+  text: The Cloud SQL private services access allocation record.
+answer:
+- c
+explanation:
+  correct: Admin Activity records are the relevant starting point for identifying principals behind cloud administrative
+    changes.
+  wrong:
+    a: Pool metrics help diagnose session contention but do not identify a control-plane configuration change.
+    b: Query plans explain database execution behavior, not who changed an instance setting.
+    d: A service networking allocation can establish connectivity but is not the audit record for the instance change.
+sources:
+- url: https://docs.cloud.google.com/logging/docs/audit
+  title: Cloud Audit Logs overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Data Access audit logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

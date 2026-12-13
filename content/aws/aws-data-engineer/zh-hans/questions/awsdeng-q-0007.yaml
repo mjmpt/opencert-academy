@@ -1,0 +1,20 @@
+id: awsdeng-q-0007
+exam: aws-data-engineer
+lang: zh-hans
+scenario: Glue Spark 作业将书签回退以重建某个历史日期的数据，然后将行写入同一个在线目标，其中仍保留着旧行。
+question: 在公开重建后的数据之前，操作员必须规划什么？
+options:
+- id: a
+  text: Glue 会自动删除先前运行写入的所有目标行。
+- id: b
+  text: 目标输出需要单独的替换或去重策略。
+- id: c
+  text: 重置书签也会删除匹配的源对象。
+- id: d
+  text: 回退会将架构目录更改为较早的版本。
+explanation:
+  correct: 书签会跟踪源状态，但不会清理目标文件，因此操作员必须控制如何替换先前的输出。
+  wrong:
+    a: AWS 明确指出，回退或重置不会清理目标文件。
+    c: 书签操作不会删除源对象。
+    d: 书签状态不会回滚目录架构版本。

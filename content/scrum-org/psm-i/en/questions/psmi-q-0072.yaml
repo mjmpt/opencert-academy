@@ -1,0 +1,43 @@
+id: psmi-q-0072
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release plan lists a target date and candidate scope. A new customer test reveals a usability barrier.
+question: What should happen?
+options:
+- id: a
+  text: Keep scope fixed because the plan was approved.
+- id: b
+  text: Inspect the evidence and adapt backlog ordering or the release forecast.
+- id: c
+  text: Ignore the test until after release to avoid changing estimates.
+- id: d
+  text: Ask Developers to lower the Definition of Done to preserve the date.
+answer:
+- b
+explanation:
+  correct: Customer test evidence may change product value or feasibility, so inspect it and adjust backlog ordering
+    or the forecast.
+  wrong:
+    a: Approval does not make the scope immutable when new evidence appears.
+    c: Waiting until after release prevents the team from using relevant evidence in its current decisions.
+    d: The Definition of Done is a quality commitment, not a lever for preserving a date.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

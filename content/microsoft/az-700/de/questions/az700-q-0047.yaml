@@ -1,0 +1,27 @@
+id: az700-q-0047
+exam: az-700
+lang: de
+scenario: Ein Unternehmen hat private Endpunkte für zwei Speicherkonten desselben
+  Diensttyps. Der Administrator möchte für beide privates DNS einrichten, ohne einen
+  der Endpunkteinträge zu verlieren. Wählen Sie zwei Aktionen aus.
+question: Welche zwei Aktionen sollte der Administrator ausführen?
+options:
+- id: a
+  text: Die passende private DNS-Zone mit den virtuellen Netzwerken verknüpfen, die
+    Namensauflösung benötigen
+- id: b
+  text: Dieselbe private DNS-Zone für einen einzelnen Dienst beiden Endpunktzonengruppen
+    zuordnen, ohne das Verhalten der Einträge zu prüfen
+- id: c
+  text: Die dokumentierte dienstspezifische private DNS-Zone verwenden und die Endpunkteinträge
+    korrekt zugeordnet lassen
+- id: d
+  text: Anwendungsnamen durch die IP-Adresse der jeweiligen Endpunkt-NIC ersetzen
+explanation:
+  correct: Das DNS privater Endpunkte hängt von verknüpften privaten Zonen und dem
+    sorgfältigen Umgang mit mehreren Endpunkten für gleichartige Dienste ab.
+  wrong:
+    b: Microsoft weist darauf hin, dass die Zuordnung einer Zone zu mehreren Endpunkten
+      für gleichartige Dienste den ursprünglichen A-Eintrag entfernen kann.
+    d: Fest codierte IP-Adressen umgehen DNS und können die TLS-Hostnamenvalidierung
+      sowie das Dienstverhalten beeinträchtigen.

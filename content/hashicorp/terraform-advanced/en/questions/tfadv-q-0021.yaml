@@ -1,0 +1,44 @@
+id: tfadv-q-0021
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A root module has default and aliased provider configurations for two accounts. A data-source lookup must
+  read a shared DNS zone in the central account, while the default account will create a record.
+question: How should the configuration make the intended query context explicit?
+options:
+- id: a
+  text: Put the central account number in the data block's local label.
+- id: b
+  text: Rename the data block label to the central account's account number.
+- id: c
+  text: Add depends_on referencing the default provider configuration.
+- id: d
+  text: Set the data block's provider meta-argument to the central provider alias.
+answer:
+- d
+explanation:
+  correct: The provider meta-argument selects the aliased provider configuration that Terraform uses for the data-source
+    query.
+  wrong:
+    a: A local label does not configure authentication or select the provider instance.
+    b: The data source label is a local Terraform name. It does not choose provider credentials or account context.
+    c: depends_on expresses an ordering dependency. It does not select a provider configuration.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Alternate provider configurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: az700-q-0016
+exam: az-700
+lang: de
+scenario: Defender for Cloud identifiziert einen modellierten Pfad von einem allgemein zugänglichen Verwaltungsendpunkt
+  zu einer sensiblen Workload. Das Sicherheitsteam muss erklären, was dieser Befund bedeutet.
+question: Wie sollte das Team dieses Ergebnis interpretieren und verwenden?
+options:
+- id: a
+  text: Als Beweis dafür, dass ein Angreifer den Pfad genutzt hat, sodass ohne Prüfung der Telemetriedaten ein Vorfall
+    erklärt werden muss.
+- id: b
+  text: Als aktiven DDoS-Abwehrbericht, der bestätigt, welche öffentliche IP angegriffen wird.
+- id: c
+  text: Als modellierte Risikobeziehung, die geprüft und durch Behebung der Bedingungen, aus denen der Pfad entsteht,
+    entschärft werden sollte.
+- id: d
+  text: Als Paketerfassung, die die genau auf der Workload ausgeführten Befehle zeigt.
+explanation:
+  correct: Die Angriffspfadanalyse modelliert Beziehungen und Bedingungen, durch die eine hochwertige Ressource
+    gefährdet sein kann. Teams sollten die Ressourcen prüfen und die beitragenden Bedingungen beheben. Der Pfad
+    allein ist kein Nachweis für eine Kompromittierung.
+  wrong:
+    a: Ein modellierter Pfad weist auf ein potenzielles Risiko hin, nicht darauf, dass ein Angreifer ihn durchlaufen
+      hat. Vor der Erklärung einer Kompromittierung sind die Telemetriedaten zum Vorfall heranzuziehen.
+    b: DDoS-Telemetriedaten melden Abwehraktivitäten. Sie sind von der Angriffspfadanalyse in Defender getrennt.
+    d: Die Angriffspfadanalyse ist keine Paketerfassung und liefert keine ausgeführten Befehle.

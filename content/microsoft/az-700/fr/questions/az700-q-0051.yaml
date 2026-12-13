@@ -1,0 +1,23 @@
+id: az700-q-0051
+exam: az-700
+lang: fr
+scenario: Une revue de conception compare les service endpoints et Private Link pour une application qui accède
+  à Azure Storage.
+question: Quelle affirmation est exacte ?
+options:
+- id: a
+  text: A service endpoint attribue une adresse IP privée du sous-réseau au compte Storage.
+- id: b
+  text: Un service endpoint est inutilisable sans l’association d’une service endpoint policy.
+- id: c
+  text: Un service endpoint Storage remplace l’autorisation des données fondée sur l’identité.
+- id: d
+  text: Un service endpoint conserve le nom d’hôte du point de terminaison public du service.
+explanation:
+  correct: Un service endpoint fournit une identité de sous-réseau tandis que l’application continue d’utiliser
+    le nom d’hôte du point de terminaison du service. Les endpoint policies ajoutent un filtre de ressources Storage.
+  wrong:
+    a: Un service endpoint ne crée pas d’adresse IP privée pour le service dans le sous-réseau.
+    b: Les endpoint policies peuvent spécifier des ressources Storage, mais cette affirmation ne décrit pas le comportement
+      du service endpoint sélectionné.
+    c: L’accessibilité réseau et l’autorisation des données restent des contrôles distincts.

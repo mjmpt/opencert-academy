@@ -1,0 +1,23 @@
+id: ghactions-q-0053
+exam: github-actions
+lang: es
+scenario: Un archivo de flujo de trabajo compartido declara workflow_call. En el llamador, un equipo agrega una referencia
+  a este, pero coloca la referencia dentro de un paso junto a actions/checkout.
+question: ¿A dónde debe moverse la referencia al flujo de trabajo reutilizable?
+options:
+- id: a
+  text: A una clave uses a nivel de trabajo bajo jobs
+- id: b
+  text: A la lista de eventos on.pull_request
+- id: c
+  text: Al mapa env del paso de checkout
+- id: d
+  text: A la declaración secrets del flujo de trabajo reutilizable
+explanation:
+  correct: Un flujo de trabajo reutilizable se llama directamente dentro de un trabajo usando jobs.<job_id>.uses, por lo que
+    la referencia corresponde al nivel del trabajo.
+  wrong:
+    b: Los activadores de eventos determinan cuándo comienza un flujo de trabajo y no llaman a otro archivo de flujo de trabajo.
+    c: Las variables de entorno proporcionan valores a un paso y no son un punto de invocación para los flujos de trabajo.
+    d: La declaración secrets define los datos que acepta un flujo de trabajo llamado; no llama a ese flujo de trabajo desde
+      el llamador.

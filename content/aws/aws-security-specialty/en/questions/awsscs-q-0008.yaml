@@ -1,0 +1,47 @@
+id: awsscs-q-0008
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A responder sees accepted connections to an unexpected database address in VPC Flow Logs. The responder
+  needs to know which HTTP path a client requested from the application.
+question: Which additional source is most useful for identifying the request path?
+options:
+- id: a
+  text: Route 53 Resolver query logging for the VPC.
+- id: b
+  text: Application or load balancer access logs configured to record request metadata.
+- id: c
+  text: CloudTrail management events for IAM and network configuration changes.
+- id: d
+  text: A second VPC Flow Logs subscription with a shorter delivery interval.
+answer:
+- b
+explanation:
+  correct: Request-level access records can include the path and response metadata when configured. They complement
+    network flow metadata.
+  wrong:
+    a: Resolver query logs show DNS questions handled by the configured resolver, not the HTTP path sent after name
+      resolution.
+    c: Management events record control-plane API activity. They do not contain ordinary application request paths.
+    d: A different delivery interval changes when flow records arrive, not their data fields. Flow logs are not
+      packet or HTTP logs.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/security-specialty-03/security-specialty-03-domain1.html
+  title: 'Content Domain 1: Detection (AWS)'
+  checked: '2026-12-13'
+  expect:
+  - Determine and configure appropriate log sources based on network design
+  - Configure logging for AWS services and applications
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

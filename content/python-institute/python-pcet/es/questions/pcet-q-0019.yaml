@@ -1,0 +1,26 @@
+id: pcet-q-0019
+exam: python-pcet
+lang: es
+scenario: Un desarrollador de nóminas necesita recibir rápidamente comentarios sobre una función pura que calcula
+  el pago de horas extra a partir de las horas trabajadas y la tarifa por hora. La función no accede al almacenamiento
+  ni a un servicio externo.
+question: ¿Qué capa de pruebas es el mejor primer lugar para verificar el cálculo de las horas extra?
+options:
+- id: a
+  text: Una prueba de navegador de extremo a extremo que crea una nómina completa.
+- id: b
+  text: Una prueba manual de integración que envía un archivo de nómina a contabilidad.
+- id: c
+  text: Una comprobación de supervisión en producción que compara los totales mensuales.
+- id: d
+  text: Una prueba unitaria que proporciona las horas y la tarifa y luego comprueba el importe calculado.
+explanation:
+  correct: El cálculo tiene una entrada y una salida deterministas y acotadas, por lo que una prueba unitaria ofrece
+    comentarios específicos sin configuraciones ajenas al caso.
+  wrong:
+    a: Un flujo de trabajo en el navegador puede abarcar un recorrido del usuario, pero añade capas que no son necesarias
+      para comprobar esta regla aritmética.
+    b: El envío a contabilidad comprueba un límite más amplio y haría más lenta la localización de un defecto aritmético
+      sencillo.
+    c: La supervisión puede detectar tendencias operativas después de la implementación, pero no sustituye una comprobación
+      repetible de la función antes de la publicación.

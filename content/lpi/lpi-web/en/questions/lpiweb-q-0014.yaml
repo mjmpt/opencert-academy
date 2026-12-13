@@ -1,0 +1,43 @@
+id: lpiweb-q-0014
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A UTF-8 encoded clinic page shows patient names with accented characters as garbled text in one browser.
+  The source file is confirmed to be saved as UTF-8.
+question: Which head declaration should the developer verify is present near the start of the document?
+options:
+- id: a
+  text: <meta name="charset" content="utf-8">
+- id: b
+  text: <meta encoding="utf-8">
+- id: c
+  text: <meta charset="utf-8">
+- id: d
+  text: <html charset="utf-8">
+answer:
+- c
+explanation:
+  correct: The charset attribute on a meta element declares the document encoding, and the value is utf-8.
+  wrong:
+    a: name identifies named metadata and does not use the charset declaration syntax.
+    b: encoding is not the attribute used for an HTML character encoding declaration.
+    d: The html element does not declare the serialized document character encoding with a charset attribute.
+sources:
+- url: https://html.spec.whatwg.org/multipage/semantics.html
+  title: HTML Living Standard, document metadata
+  checked: '2026-12-13'
+  expect:
+  - actual character encoding used to encode the document must be UTF-8
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

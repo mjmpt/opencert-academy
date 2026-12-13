@@ -1,0 +1,45 @@
+id: gcd-q-0027
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses a canary strategy for its first release to a new target. The rollout proceeds to the stable
+  phase, and the change manager claims the canary proved safety.
+question: What should the auditor verify before accepting that claim?
+options:
+- id: a
+  text: Whether the canary traffic percentage was raised after the stable phase.
+- id: b
+  text: Whether the pipeline had deployment metrics enabled for 30 days.
+- id: c
+  text: Whether an existing application version was available for traffic splitting.
+- id: d
+  text: Whether the test image was built from the production target.
+answer:
+- c
+explanation:
+  correct: A first deployment to a target may lack an existing version to receive split traffic, so the claimed
+    canary may not have provided a meaningful comparison.
+  wrong:
+    a: Raising canary traffic after the stable phase does not address whether the initial canary had a valid traffic
+      split.
+    b: Pipeline deployment metrics do not establish that this first canary tested the new target safely.
+    d: The image's build target does not prove that canary traffic was split against an existing version.
+sources:
+- url: https://docs.cloud.google.com/deploy/docs/deployment-strategies/manage-rollout
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - there's no old version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

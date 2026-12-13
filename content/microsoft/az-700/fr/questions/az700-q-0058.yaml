@@ -1,0 +1,23 @@
+id: az700-q-0058
+exam: az-700
+lang: fr
+scenario: Une nouvelle stratégie WAF d’Application Gateway est en cours d’évaluation
+  pendant que l’équipe recherche d’éventuels faux positifs.
+question: Quel mode consigne les requêtes correspondantes sans les bloquer ?
+options:
+- id: a
+  text: Prévention
+- id: b
+  text: Désactivé
+- id: c
+  text: Détection
+- id: d
+  text: Redirection
+explanation:
+  correct: Le mode Détection surveille et consigne les requêtes correspondantes tout
+    en les laissant continuer.
+  wrong:
+    a: Le mode Prévention applique les actions configurées aux requêtes correspondantes.
+    b: Le mode Désactivé suspend l’inspection et ignore l’évaluation WAF.
+    d: La redirection est un paramètre d’action, et non le mode de fonctionnement
+      WAF décrit ici.

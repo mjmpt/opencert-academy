@@ -1,0 +1,21 @@
+id: awsdop-q-0062
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一家公司希望持续将选定的 CloudWatch 指标馈送到 S3 数据湖进行分析。
+question: 哪项服务功能符合此要求？
+options:
+- id: a
+  text: 设置较长过期时间的日志组保留策略
+- id: b
+  text: 指向 Lambda 的 CloudWatch Logs 订阅筛选器
+- id: c
+  text: 配置为传送到 S3 或 Firehose 的 CloudWatch 指标流
+- id: d
+  text: 每小时安排一次 CloudTrail 事件历史记录查找
+explanation:
+  correct: 指标流会持续导出 CloudWatch 指标，并支持将数据传送到 S3 或 Firehose。Logs 订阅会转发日志事件，保留策略控制存储日志的保留时长，而 CloudTrail 事件历史记录提供的是
+    API 审计证据，并非指标馈送。
+  wrong:
+    a: 保留策略控制日志事件的可用时长。它不会向分析系统提供实时指标馈送。
+    b: Logs 订阅会将日志事件发送到某个目标。它不会持续导出 CloudWatch 指标数据。
+    d: CloudTrail 事件历史记录用于调查 API 活动，而非持续导出指标。

@@ -1,0 +1,28 @@
+id: itil-q-0036
+exam: itil5f
+lang: es
+scenario: Tras la puesta en producción, el equipo declara que el ciclo de vida ha
+  terminado con la entrega. Un año después, nadie se hace cargo de las ideas de mejora
+  surgidas de los tickets de soporte.
+question: ¿Qué error sobre el ciclo de vida se observa?
+options:
+- id: a
+  text: La mejora solo corresponde al proyecto original
+- id: b
+  text: La operación, la entrega y el soporte mantienen el ciclo de vida y alimentan
+    la mejora. Detenerse en la entrega abandona el ciclo de aprendizaje
+- id: c
+  text: Los tickets de soporte no guardan relación con las actividades del ciclo de
+    vida
+- id: d
+  text: Ninguno. La entrega pone fin al ciclo de vida
+explanation:
+  correct: Los servicios continúan mediante la operación, la entrega y el soporte,
+    que generan evidencias para la mejora continua y, con el tiempo, para rediseñar
+    o retirar el servicio.
+  wrong:
+    a: La mejora es un componente permanente del sistema de valor, no una fase de
+      proyecto.
+    c: Las evidencias del soporte son una fuente clave para la mejora y para volver
+      a descubrir necesidades.
+    d: La entrega da paso a la generación continua de valor, no pone fin a la responsabilidad.

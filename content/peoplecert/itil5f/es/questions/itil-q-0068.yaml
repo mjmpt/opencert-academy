@@ -1,0 +1,27 @@
+id: itil-q-0068
+exam: itil5f
+lang: es
+scenario: Dos cambios candidatos prometen ahorros. Uno está respaldado por tiempos
+  de cola medidos en el paso que constituye la restricción. El otro se apoya en una
+  votación durante un taller celebrado en el puesto con más carga de trabajo.
+question: ¿Qué datos deben orientar las prioridades del mapeo del flujo de valor?
+options:
+- id: a
+  text: Los votos del taller prevalecen sobre las mediciones
+- id: b
+  text: Las impresiones del puesto con más carga, porque el esfuerzo equivale a la
+    demora
+- id: c
+  text: Ninguno. El mapeo es decorativo
+- id: d
+  text: Los datos medidos del estado actual, porque el propósito del mapeo es eliminar
+    restricciones basándose en pruebas
+explanation:
+  correct: El mapeo sirve para sustituir las opiniones por datos medidos del flujo,
+    en especial sobre el tiempo de espera frente al tiempo de trabajo en la restricción.
+  wrong:
+    a: Los votos agregan opiniones. Las colas medidas en casos reales muestran dónde
+      se concentra el tiempo de flujo.
+    b: El personal ocupado puede estar aguas abajo de la verdadera restricción. El
+      esfuerzo no indica dónde se produce la demora.
+    c: Un mapeo medido correctamente orienta las inversiones. No es decorativo.

@@ -1,0 +1,37 @@
+id: cca-q-0010
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cilium policy selects checkout pods and allows egress to a payment gateway. The policy has no ingress
+  section. A reviewer is assessing the likely default enforcement change for those selected endpoints.
+question: Which statement best describes the effect of this policy in default enforcement mode?
+options:
+- id: a
+  text: The policy has no effect because every Cilium policy needs both directions.
+- id: b
+  text: The selected endpoints enter default deny for ingress and egress because every selector isolates both.
+- id: c
+  text: The selected endpoints enter default deny for egress, while ingress is unaffected by this rule.
+- id: d
+  text: The policy allows only ingress from the payment gateway and leaves egress open.
+answer:
+- c
+explanation:
+  correct: A selected endpoint with an egress section enters default-deny for egress. The absent ingress section
+    does not impose ingress default deny through this rule.
+  wrong:
+    a: Either ingress or egress may be supplied. The rule has a meaningful egress section.
+    b: Enforcement is per direction. A selector alone does not make both directions default deny.
+    d: Egress describes traffic leaving selected endpoints, and the scenario names an egress destination.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - If any rule selects an Endpoint and the rule has an egress section
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

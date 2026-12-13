@@ -1,0 +1,46 @@
+id: cba-q-0029
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team plans to run three Backstage app replicas in Kubernetes. Catalog data must remain available
+  when a pod is replaced during a rollout.
+question: Which design best supports that requirement?
+options:
+- id: a
+  text: Mount one pod's temporary directory into every app replica.
+- id: b
+  text: Store the catalog database in each app container's writable filesystem.
+- id: c
+  text: Run the app as a stateless deployment and connect it to an external PostgreSQL database.
+- id: d
+  text: Configure each app replica with an independent local database.
+answer:
+- c
+explanation:
+  correct: The Backstage Kubernetes guidance describes a stateless app with an external PostgreSQL database, separating
+    replaceable pods from durable application data.
+  wrong:
+    a: A temporary directory is not a suitable persistence or database sharing design for production.
+    b: A container filesystem is tied to that container lifecycle and does not provide the intended shared durable
+      database.
+    d: Independent local databases would fragment application data instead of providing a shared service.
+sources:
+- url: https://backstage.io/docs/deployment/k8s/
+  title: Deploying with Kubernetes (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Backstage is designed to fit this model and run as a stateless application
+  - Backstage in production uses PostgreSQL as a database
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

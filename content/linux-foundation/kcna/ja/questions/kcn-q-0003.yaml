@@ -1,0 +1,20 @@
+id: kcn-q-0003
+exam: kcna
+lang: ja
+scenario: チームが Deployment によって作成された Pod を編集して image を変更しましたが、Pod の置き換え後に以前の image に戻りました。修正を永続化するには、どの変更が必要ですか？
+question: image の修正を永続化するには、どこを変更すべきですか？
+options:
+- id: a
+  text: ReplicaSet を削除し、編集した Pod を管理対象外にする。
+- id: b
+  text: Deployment の Pod template にある image を更新し、その rollout を確認する。
+- id: c
+  text: Service の targetPort を image tag に変更する。
+- id: d
+  text: 実行中の Pod に image 名を annotation として追加する。
+explanation:
+  correct: Deployment template は、置き換え用 Pod の作成に使われる希望状態の情報源です。ここを更新すると変更が記録され、controller による調整が始まります。
+  wrong:
+    a: ReplicaSet を削除しても、管理対象の Pod が適切で永続的な設定元になるわけではありません。Deployment は自身の template から別の ReplicaSet を作成できます。
+    c: targetPort はネットワークトラフィックの転送先ポートを対応付けるもので、コンテナ image は選択しません。
+    d: annotation はコンテナの image フィールドも controller の template も変更しません。

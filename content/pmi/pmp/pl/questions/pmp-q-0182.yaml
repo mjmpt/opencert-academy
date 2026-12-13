@@ -1,0 +1,15 @@
+id: pmp-q-0182
+exam: pmp
+lang: pl
+scenario: "Komitet ds. zmian musi rozpatrywać napływające wnioski, nie stając się wąskim gardłem ani organem zatwierdzającym wszystko bez oceny."
+question: "Które dwie praktyki najlepiej wspierają zarządzanie zmianami i ich kontrolę? (Wybierz dwie odpowiedzi.)"
+options:
+- { id: a, text: "Podejmować decyzje na podstawie stażu wnioskodawcy" }
+- { id: b, text: "Rozpatrywać wszystkie decyzje raz w miesiącu, niezależnie od pilności" }
+- { id: c, text: "Przed podjęciem decyzji oceniać wpływ każdego wniosku na zakres, harmonogram, koszty, ryzyko i wartość" }
+- { id: d, text: "Rejestrować decyzje wraz z uzasadnieniem oraz informować wnioskodawców i zainteresowane zespoły o statusie" }
+explanation:
+  correct: "Dyscyplina kontroli wymaga oceny wpływu, a także rejestrowania decyzji i informowania o nich. Decydowanie według stażu i sztywne grupowanie wniosków niweczą proporcjonalną kontrolę."
+  wrong:
+    a: "Staż nie zastępuje analizy wpływu."
+    b: "Comiesięczne rozpatrywanie opóźnia pilne zmiany i wymusza pośpiech przy złożonych wnioskach."

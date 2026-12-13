@@ -1,0 +1,45 @@
+id: tfadv-q-0079
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants one policy framework for a new Stack deployment and existing workspaces. It uses HCL and
+  requires the same policy set in both locations.
+question: Which framework matches the current HCP Terraform scope described in the documentation?
+options:
+- id: a
+  text: OPA, because Rego policy sets are supported for both workspaces and Stacks.
+- id: b
+  text: Sentinel, because HashiCorp policy sets apply to every deployment type.
+- id: c
+  text: Any framework, because policy set scope is independent of the framework.
+- id: d
+  text: Terraform policy, provided the Terraform version meets its documented requirement.
+answer:
+- d
+explanation:
+  correct: Terraform policy is the framework documented for both workspaces and Stacks. The current docs specify
+    Terraform v1.17 or later for this framework.
+  wrong:
+    a: OPA policy sets support workspaces, not Stacks, in the documented scope.
+    b: Sentinel policy sets also support workspaces only.
+    c: Framework choice affects where a policy set can be applied. Scope is not framework-independent.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement
+  title: Policy enforcement overview
+  checked: '2026-12-13'
+  expect:
+  - Terraform policy requires Terraform v1.17 or later
+  - Sentinel and OPA policy sets only support workspaces
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

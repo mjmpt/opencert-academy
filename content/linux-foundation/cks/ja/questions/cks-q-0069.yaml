@@ -1,0 +1,20 @@
+id: cks-q-0069
+exam: cks
+lang: ja
+scenario: 監査アナリストがPodの変更に関するポリシーを設計しています。チームは誰がいつ変更したかを特定する必要がありますが、リクエストまたはレスポンスの本文を保持してはなりません。
+question: この要件に合う監査レベルはどれですか？
+options:
+- id: a
+  text: Metadata
+- id: b
+  text: Request
+- id: c
+  text: RequestResponse
+- id: d
+  text: None
+explanation:
+  correct: Metadataは、リクエストとレスポンスの本文を含めずに、リクエスト元とリクエストのコンテキストを記録します。
+  wrong:
+    b: Requestはリクエスト本文を含むため、指定された要件を超えます。
+    c: RequestResponseはリクエストとレスポンスの本文を含み、不要な内容まで追加します。
+    d: Noneは該当するイベントを記録せず、メタデータも保持しません。

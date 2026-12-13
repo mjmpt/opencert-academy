@@ -1,0 +1,48 @@
+id: vault-q-0031
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-2e
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During a quarterly access review, an administrator must apply a reviewed HCL policy file and confirm the
+  named policy was stored.
+question: Which CLI sequence meets both requirements?
+options:
+- id: a
+  text: Write the policy and assume every existing token receives it.
+- id: b
+  text: Attach the file as a token policy, then list auth methods.
+- id: c
+  text: Write the named policy from the reviewed file, then read the named policy back.
+- id: d
+  text: Read an unrelated policy and test with a root token.
+answer:
+- c
+explanation:
+  correct: Writing the reviewed file under a policy name stores that policy; reading the same name verifies the
+    stored text.
+  wrong:
+    a: A policy write changes the named policy document, but does not automatically attach it to every existing
+      token.
+    b: Token policies are attached by name, not by attaching a file as a token policy; listing auth methods does
+      not verify policy storage.
+    d: Reading another policy does not verify this change, and a root token does not test the client grant.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy/write
+  title: policy write command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - vault policy write
+  - PATH
+  - policy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

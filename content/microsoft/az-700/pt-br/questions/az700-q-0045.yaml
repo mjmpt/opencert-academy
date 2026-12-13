@@ -1,0 +1,24 @@
+id: az700-q-0045
+exam: az-700
+lang: pt-br
+scenario: Um provedor de software executa seu serviço atrás de um balanceador de carga do Azure e quer que clientes
+  em VNets separadas se conectem de forma privada, sem emparelhamento de VNets.
+question: O que o provedor deve publicar?
+options:
+- id: a
+  text: Uma política de ponto de extremidade de serviço em cada sub-rede do cliente
+- id: b
+  text: Um prefixo de IP público compartilhado com os administradores dos clientes
+- id: c
+  text: Um serviço Private Link associado ao Standard Load Balancer do provedor
+- id: d
+  text: Uma conexão de gateway de VPN da VNet do provedor para cada VNet do cliente
+explanation:
+  correct: Um serviço Private Link expõe um serviço do provedor por trás de um Standard Load Balancer para pontos
+    de extremidade privados dos consumidores.
+  wrong:
+    a: As políticas de ponto de extremidade de serviço controlam o acesso a serviços compatíveis e não publicam
+      o aplicativo do provedor de forma privada.
+    b: Um prefixo de IP público aloca endereços públicos e não cria conectividade privada para os consumidores.
+    d: VPNs individuais por cliente criam conexões de rede amplas e não correspondem ao padrão de serviço Private
+      Link.

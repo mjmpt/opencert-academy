@@ -1,0 +1,16 @@
+id: pmp-q-0073
+exam: pmp
+lang: pl
+scenario: "Zespół ma zaproponować podejście do zmiany w raportowaniu regulacyjnym. Prawo określa stałe wymagania, potrzeby audytu wymagają zatwierdzonego planu, a użytkownicy dokonują walidacji wyłącznie w terminach ustawowych."
+question: "Która rekomendacja jest najlepsza?"
+options:
+  - { id: a, text: "Planowanie predykcyjne z formalnymi liniami bazowymi, kontrolą zmian i etapowym odbiorem zgodnym z terminami regulacyjnymi" }
+  - { id: b, text: "Podejście hybrydowe z cotygodniowym renegocjowaniem zakresu" }
+  - { id: c, text: "Brak planu i odpowiadanie na wiadomości organu nadzorczego w miarę ich otrzymywania" }
+  - { id: d, text: "Czyste podejście zwinne z ciągłą zmianą priorytetów" }
+explanation:
+  correct: "Stałe wymagania prawne i linie bazowe na potrzeby audytu przemawiają za predykcyjną integracją. Cotygodniowe renegocjowanie naruszałoby założenie zgodności."
+  wrong:
+    b: "Renegocjowanie zakresu opartego na stałych przepisach powoduje chaos audytowy."
+    c: "Reaktywne działanie nie pozwala dotrzymać terminów ustawowych."
+    d: "Ciągłe zmienianie priorytetów uniemożliwia utrzymanie ustawowej linii bazowej."

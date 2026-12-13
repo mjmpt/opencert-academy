@@ -1,0 +1,45 @@
+id: kca-q-0022
+exam: kca
+objective_ids:
+- kca-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform operator sees a forbidden response when the background controller attempts to create a ConfigMap
+  in the apps namespace. The team must check the authorization for that exact identity and operation.
+question: Which check directly tests whether the controller service account may create ConfigMaps in apps?
+options:
+- id: a
+  text: Run kubectl auth can-i create configmaps as the service account in apps
+- id: b
+  text: Read the admission controller's webhook timeout configuration
+- id: c
+  text: Inspect a ClusterRoleBinding for the controller account and its referenced rules
+- id: d
+  text: Increase the background controller Deployment replica count
+answer:
+- a
+explanation:
+  correct: The authorization check evaluates the verb, resource, namespace, and impersonated identity. It isolates
+    the RBAC question.
+  wrong:
+    b: Webhook timeout settings do not grant permission to create a ConfigMap.
+    c: Reviewing bindings can help diagnose the grant, but looking only at ClusterRoleBindings can miss a RoleBinding
+      scoped to apps. The direct can-i query tests the requested authorization.
+    d: More replicas do not change the service account's RBAC rules.
+sources:
+- url: https://kyverno.io/docs/installation/customization/
+  title: Configuring Kyverno
+  checked: '2026-12-13'
+  expect:
+  - Role Based Access Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

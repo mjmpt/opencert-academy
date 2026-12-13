@@ -1,0 +1,47 @@
+id: cgoa-q-0052
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team receives a signed repository webhook after a reviewed merge. The cluster controller runs
+  inside the network and has read access to the repository plus scoped permissions to manage its namespace.
+question: Which sequence preserves a pull-based reconciliation model while responding quickly?
+options:
+- id: a
+  text: The webhook carries full manifests and writes them directly to the Kubernetes API.
+- id: b
+  text: The receiver signals the controller, which fetches the configured source and reconciles it.
+- id: c
+  text: The controller treats the webhook payload as authoritative desired state and skips source retrieval.
+- id: d
+  text: The CI runner uses its administrator token to apply the merge to every cluster.
+answer:
+- b
+explanation:
+  correct: An event can wake the in-cluster agent, which still fetches authoritative desired state and applies it
+    with its own scoped authority.
+  wrong:
+    a: Direct API writes from the sender are push deployment, and treating webhook content as manifests changes
+      the trust boundary.
+    c: The event is a trigger. The configured source remains the authority for desired state.
+    d: CI directly mutating clusters is a push model and the administrator token is broader than the described reconciler
+      permissions.
+sources:
+- url: https://fluxcd.io/flux/guides/webhook-receivers/
+  title: Webhook receivers (Flux)
+  checked: '2026-12-13'
+  expect:
+  - webhook receiver
+  - reconcile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

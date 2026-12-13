@@ -1,0 +1,45 @@
+id: cca-q-0014
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-policy-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A platform lead checks a Cilium installation configured with `enable-policy: never`. A CiliumNetworkPolicy
+  selects the payment API and has an ingress allow rule, but the security team expects the object alone to block
+  unlisted sources.'
+question: What should the lead expect while the agent remains in this mode?
+options:
+- id: a
+  text: Only ingress is enforced because the policy contains an ingress section.
+- id: b
+  text: Unselected endpoints are open, while selected endpoints are default-deny.
+- id: c
+  text: Enforcement is disabled and traffic is allowed despite the selecting rule.
+- id: d
+  text: The policy is enforced after the first packet reaches the API endpoint.
+answer:
+- c
+explanation:
+  correct: In `never` mode, Cilium disables policy enforcement on all endpoints even when rules select them. The
+    policy resource does not impose a traffic restriction in this mode.
+  wrong:
+    a: That describes a directional policy effect in the default enforcement model, not the global `never` mode.
+    b: That describes endpoint selection behavior in `default` mode, not the configured mode.
+    d: Policy enforcement does not turn on after a packet arrives when the agent is configured with `never`.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - policy enforcement is disabled on all endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

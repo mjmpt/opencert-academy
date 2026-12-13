@@ -1,0 +1,45 @@
+id: gcpnet-q-0015
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security review requires worker nodes to have no external IP addresses. A workload still needs to download
+  container images and call an approved external API.
+question: What additional network design is required?
+options:
+- id: a
+  text: Replace the VPC-native cluster with a routes-based cluster to create internet access.
+- id: b
+  text: Expose the GKE control plane externally so nodes can use its endpoint for egress.
+- id: c
+  text: Add the workload Pod range to authorized networks.
+- id: d
+  text: Enable Cloud NAT or another defined egress path for the private nodes.
+answer:
+- d
+explanation:
+  correct: Private nodes have internal IP addresses only. Workloads that need internet egress require Cloud NAT
+    or another defined egress solution, with policy controls for allowed destinations.
+  wrong:
+    a: Cluster route mode does not itself supply an egress gateway.
+    b: The control plane endpoint governs administrative API access, not node workload internet egress.
+    c: Authorized networks restrict IP-based control plane access and do not provide outbound connectivity.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/network-isolation
+  title: About network isolation in GKE (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - authorized networks
+  - Use only the DNS-based endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

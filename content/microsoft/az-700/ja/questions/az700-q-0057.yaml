@@ -1,0 +1,19 @@
+id: az700-q-0057
+exam: az-700
+lang: ja
+scenario: 設計レビューで、Azure Firewall Manager と Azure Firewall についての正しい説明を 2 つ求められています。
+question: 正しい説明を 2 つ選択してください。
+options:
+- id: a
+  text: Firewall Manager は、セキュリティ ポリシーとルートを一元管理する。
+- id: b
+  text: Azure Firewall は、構成済みの規則に照らしてトラフィックを評価する。
+- id: c
+  text: Firewall Manager は、ステートフル パケット検査エンジンである。
+- id: d
+  text: ファイアウォール ポリシーは、VNet 内のすべてのルートを自動的に変更する。
+explanation:
+  correct: Firewall Manager はセキュリティ ポリシーとルートを一元管理します。Azure Firewall はフローを評価する検査サービスです。
+  wrong:
+    c: これは Firewall Manager に関するドキュメント上の管理機能です。
+    d: Azure Firewall はトラフィック検査と規則の評価を行います。

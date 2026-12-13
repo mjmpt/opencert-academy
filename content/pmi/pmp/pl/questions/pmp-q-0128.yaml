@@ -1,0 +1,24 @@
+id: pmp-q-0128
+exam: pmp
+lang: pl
+scenario: 'Koszty wad wykrytych u klienta (roszczenia gwarancyjne: 600 000) znacznie przewyższają wydatki
+  na zapobieganie (60 000). Zespół proponuje dalsze ograniczenie wydatków na zapobieganie, aby oszczędzić.'
+question: Jakie zasady ekonomiki jakości mają zastosowanie?
+options:
+- id: a
+  text: Zapobieganie to koszty ogólne. Należy je ograniczyć.
+- id: b
+  text: Analiza kosztów jakości wskazuje dominację wad zewnętrznych. Należy przenieść wydatki na wcześniejsze
+    zapobieganie i ocenę tam, gdzie obniży to koszt całkowity.
+- id: c
+  text: Liczą się wyłącznie koszty inspekcji jakości.
+- id: d
+  text: Gwarancja to problem sprzedaży, a nie koszt jakości.
+explanation:
+  correct: Koszty jakości obejmują zapobieganie, ocenę, wady wewnętrzne i wady zewnętrzne. Dziesięciokrotnie
+    wyższy koszt wad zewnętrznych niż zapobiegania wskazuje, że inwestycja na wcześniejszym etapie się
+    opłaci.
+  wrong:
+    a: Ograniczenie wydatków na zapobieganie przy dominacji wad zewnętrznych podnosi koszt całkowity.
+    c: Sama inspekcja wykrywa wady późno, gdy ich usunięcie jest najdroższe.
+    d: Roszczenia gwarancyjne to klasyczny koszt wad zewnętrznych.

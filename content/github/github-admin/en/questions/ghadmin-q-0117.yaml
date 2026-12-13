@@ -1,0 +1,43 @@
+id: ghadmin-q-0117
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-5.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Actions cache usage is rising in one production repository. The release team relies on repeatable builds.
+question: Which optimization recommendation is most defensible?
+options:
+- id: a
+  text: Disable Actions for the repository until the next invoice.
+- id: b
+  text: Reduce cache retention across every repository immediately.
+- id: c
+  text: Inspect the SKU and workflow, test a targeted cache change, and compare usage and build reliability.
+- id: d
+  text: Move all workflows to self-hosted runners because they are always cheaper.
+answer:
+- c
+explanation:
+  correct: A targeted change should be based on the usage driver and tested against operational needs, with a comparable
+    follow-up measure.
+  wrong:
+    a: Disabling Actions interrupts production processes without diagnosing the cause.
+    b: A blanket retention change can break useful release workflows and lacks repository-specific evidence.
+    d: Runner cost depends on the environment and operating requirements; self-hosted is not universally cheaper.
+sources:
+- url: https://docs.github.com/en/billing/concepts/product-billing/github-actions
+  title: GitHub Actions billing
+  checked: '2026-12-13'
+  expect:
+  - For cached storage, billing charts and reports show only the cost of usage beyond the included 10 GB.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

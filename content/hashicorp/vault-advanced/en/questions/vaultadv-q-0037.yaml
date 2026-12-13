@@ -1,0 +1,45 @@
+id: vaultadv-q-0037
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service mesh decrypts traffic at a sidecar and forwards requests as plaintext to the Vault pod. The
+  cluster network is shared by several application teams.
+question: What is the strongest corrective action for the Vault traffic path?
+options:
+- id: a
+  text: Trust the cluster network because both endpoints use private addresses.
+- id: b
+  text: Disable client certificate checks so the proxy can connect reliably.
+- id: c
+  text: Keep TLS protected through to the Vault listener and validate the server certificate.
+- id: d
+  text: Move the Vault API behind a Kubernetes service with a random name.
+answer:
+- c
+explanation:
+  correct: HashiCorp recommends end-to-end TLS so an intermediary does not create a plaintext segment before Vault.
+  wrong:
+    a: Private addressing does not encrypt traffic or establish trust between tenants.
+    b: Removing certificate validation weakens endpoint authentication and does not restore encryption on the backend
+      hop.
+    d: A service name is not a transport security control and leaves the plaintext forwarding path intact.
+sources:
+- url: https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-security-concerns
+  title: Vault on Kubernetes security considerations (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - End-to-End TLS
+  - should not terminate TLS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

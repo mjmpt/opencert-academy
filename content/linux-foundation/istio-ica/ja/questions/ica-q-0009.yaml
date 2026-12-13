@@ -1,0 +1,20 @@
+id: ica-q-0009
+exam: istio-ica
+lang: ja
+scenario: プラットフォームエンジニアがHelmを使った新しいambientインストールを準備しています。クラスタにはまだIstioのbase CRDもクラスターロールもありません。
+question: ドキュメントに記載されたHelmコンポーネントの順序で、最初に行うべき操作はどれですか？
+options:
+- id: a
+  text: Istioのクラスターロールを作成するため、ingress gatewayをインストールする
+- id: b
+  text: 他のIstioコンポーネントより先にbase chartをインストールする
+- id: c
+  text: ノードプロキシがCRDを作成できるように、baseより先にztunnelをインストールする
+- id: d
+  text: Istioのシステムnamespaceを作成する前に、すべてのnamespaceを登録する
+explanation:
+  correct: base chartは基盤となるCRDとクラスターロールをインストールするため、他のIstioコンポーネントより先にインストールします。
+  wrong:
+    a: ingress gatewayは、ingressのユースケースで必要に応じて使うオプションです。基本的なCRDとクラスターロールをインストールするのはgateway chartではなくbase chartです。
+    c: ztunnelはデータプレーンコンポーネントであり、インストールの基盤に依存します。base CRDを作成するものではありません。
+    d: 登録はambientコンポーネントが利用可能になった後に行う、ワークロードの選択手順です。基盤となるIstio APIを作成するものではありません。

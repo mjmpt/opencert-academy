@@ -1,0 +1,46 @@
+id: az700-q-0041
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer needs `/catalog/*` requests forwarded to a storage origin while `/api/*` continues to the application
+  origin. The public hostname must stay the same.
+question: Which Front Door configuration should the engineer use?
+options:
+- id: a
+  text: Create a second Front Door endpoint and ask users to browse to it for catalog files
+- id: b
+  text: Change the DNS record so catalog requests resolve to the storage account
+- id: c
+  text: Create a route for the catalog path pattern and associate it with the storage origin group
+- id: d
+  text: Set the application origin host header to the storage account hostname
+answer:
+- c
+explanation:
+  correct: Front Door route configuration accepts URL path patterns and binds domains to origin groups.
+  wrong:
+    a: A second endpoint would require a different entry point and does not provide path selection on the existing
+      hostname.
+    b: DNS resolves hostnames, not URL paths, so it cannot direct these two paths independently.
+    d: The host header identifies the backend request host and does not implement route selection.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/frontdoor/how-to-configure-endpoints
+  title: Configure an Azure Front Door route (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Configure all URL path patterns that this route accepts
+  - Azure Front Door determines the traffic based on exact match first
+  - Specify whether HTTPS is enforced for the incoming HTTP requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

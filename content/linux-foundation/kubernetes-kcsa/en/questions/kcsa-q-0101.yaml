@@ -1,0 +1,48 @@
+id: kcsa-q-0101
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: New nodes must run precisely the reviewed checkout artifact. The registry
+  team confirms tags can be reassigned during promotion.
+question: Which deployment practice best prevents different nodes from resolving the
+  release name to different content?
+options:
+- id: a
+  text: Use a digest reference and update it explicitly for each approved release
+- id: b
+  text: Omit the tag and rely on the runtime cache
+- id: c
+  text: Use Never so the registry cannot change the image
+- id: d
+  text: Use the latest tag with imagePullPolicy Always
+answer:
+- a
+explanation:
+  correct: A digest selects exact image content, and an explicit manifest change records
+    promotion to a new approved artifact.
+  wrong:
+    d: Always controls registry resolution behavior but does not make a mutable tag
+      immutable.
+    b: Omitting the tag does not identify the intended reviewed artifact and cache
+      state may vary.
+    c: Never disables pulling and can fail on nodes without the image; it does not
+      establish which content was approved.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  checked: '2026-12-13'
+  expect:
+  - imagePullPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

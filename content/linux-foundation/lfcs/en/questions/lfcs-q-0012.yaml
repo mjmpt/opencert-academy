@@ -1,0 +1,47 @@
+id: lfcs-q-0012
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cron job works from an administrator's interactive shell but fails under its scheduled run because a
+  utility cannot be found. The task runs from the account's own crontab.
+question: Which change most directly addresses the environment difference?
+options:
+- id: a
+  text: Use the utility's absolute path and set any required environment values in the crontab.
+- id: b
+  text: Put the account name before the schedule fields in the user's crontab.
+- id: c
+  text: Add the administrator's interactive aliases to the crontab.
+- id: d
+  text: Run the crontab command with sudo so the shell profile is loaded.
+answer:
+- a
+explanation:
+  correct: Cron does not inherit an interactive login environment. An absolute executable path and explicit required
+    settings make the job independent of shell startup files.
+  wrong:
+    b: The username field is used by system crontab formats. A user's own crontab already executes under its owner.
+    c: Aliases are shell startup conveniences and are not a reliable command interface for cron's non-interactive
+      shell.
+    d: sudo changes the execution identity and does not ensure the administrator's profile is loaded; it can also
+      grant excessive privileges to the job.
+sources:
+- url: https://man7.org/linux/man-pages/man5/crontab.5.html
+  title: crontab(5) Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - SHELL is set to /bin/sh
+  - HOME and SHELL can be overridden
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

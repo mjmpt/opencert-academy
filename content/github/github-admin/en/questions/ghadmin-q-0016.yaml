@@ -1,0 +1,44 @@
+id: ghadmin-q-0016
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'Medical-device company: A release coordinator must label, assign, and close issues and request pull request
+  reviews in one repository. The coordinator must not push code.'
+question: Which repository role is the best fit?
+options:
+- id: a
+  text: Read, because all issue-management actions are included in view access.
+- id: b
+  text: Write, because requesting reviews always requires permission to push code.
+- id: c
+  text: Admin, because labels and assignments are repository settings.
+- id: d
+  text: Triage, because it supports active issue and pull request management without write access.
+answer:
+- d
+explanation:
+  correct: Triage is recommended for contributors who proactively manage issues, discussions, and pull requests
+    without write access. It fits the task while avoiding code push permission.
+  wrong:
+    a: Read is intended for viewing and discussion; it does not provide the stated proactive management capabilities.
+    b: Write is for people who actively push to the project, which the coordinator does not need.
+    c: Admin includes sensitive and destructive project actions and exceeds the request.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization
+  title: Repository roles for an organization (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - 'Triage: Recommended for contributors who need to proactively manage issues'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

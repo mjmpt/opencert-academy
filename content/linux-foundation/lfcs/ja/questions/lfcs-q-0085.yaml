@@ -1,0 +1,20 @@
+id: lfcs-q-0085
+exam: lfcs
+lang: ja
+scenario: デプロイチケットには `reports.example.org` と記載されていますが、オペレーターは更新された証明書が別の仮想ホスト用にのみ発行されたのではないかと疑っています。
+question: 証明書がチケットに記載されたホスト名と一致するかを直接確認する OpenSSL コマンドはどれですか？
+options:
+- id: a
+  text: '`openssl x509 -in report.pem -noout -issuer`'
+- id: b
+  text: '`openssl x509 -in report.pem -noout -checkend 86400`'
+- id: c
+  text: '`openssl verify -CAfile roots.pem report.pem`'
+- id: d
+  text: '`openssl x509 -in report.pem -noout -checkhost reports.example.org`'
+explanation:
+  correct: '`-checkhost` オプションは、証明書を指定された DNS ホスト名と照合します。'
+  wrong:
+    a: 発行者フィールドが示すのは署名した認証局であり、サービス名ではありません。
+    b: '`-checkend` は有効期限の範囲を確認するもので、識別名については何も示しません。'
+    c: CA ファイルを使ったチェーン検証だけでは、このホスト名の照合は要求されません。

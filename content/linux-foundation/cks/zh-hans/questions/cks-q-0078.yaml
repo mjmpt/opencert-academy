@@ -1,0 +1,20 @@
+id: cks-q-0078
+exam: cks
+lang: zh-hans
+scenario: 控制平面 Pod 将审计事件写入其容器文件系统中的路径。团队确认正常运行期间事件确实存在，但每当 Pod 被替换时，这些事件都会丢失。
+question: 哪项更改最能直接解决证据保留问题？
+options:
+- id: a
+  text: 每小时将 Kubernetes Event 对象复制到同一个容器路径。
+- id: b
+  text: 将已配置审计后端的记录持久化或导出到受控的持久化目标。
+- id: c
+  text: 将每条审计规则都提升为 RequestResponse，使事件在重启后仍然保留。
+- id: d
+  text: 为使用该集群的应用工作负载添加就绪探针。
+explanation:
+  correct: 记录必须存储到能够在 Pod 被替换后继续保留，并能防止未经授权更改的位置。日志后端可以使用挂载的持久化存储或集群支持的导出路径。
+  wrong:
+    a: Kubernetes Events 不能替代 API 审计记录，将它们复制到同一个临时路径会保留原有故障。
+    c: 审计详细级别会改变记录内容，但不会影响存储能否在 Pod 被替换后继续保留。
+    d: 工作负载就绪探针不会配置控制平面审计持久化。

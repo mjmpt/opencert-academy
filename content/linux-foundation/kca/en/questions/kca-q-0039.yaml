@@ -1,0 +1,45 @@
+id: kca-q-0039
+exam: kca
+objective_ids:
+- kca-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An engineer downloaded the Kyverno CLI archive for a Linux x86_64 build runner, then tries to install
+  the same archive on a Linux ARM64 workstation.
+question: What is the correct next step before placing the executable on the workstation PATH?
+options:
+- id: a
+  text: Use the Linux ARM64 release artifact and verify it through the approved software process
+- id: b
+  text: Rename the archive to indicate ARM64 and install it unchanged
+- id: c
+  text: Install the Kyverno Helm chart on the workstation instead
+- id: d
+  text: Copy the x86_64 executable into the cluster controller container
+answer:
+- a
+explanation:
+  correct: A manual release installation must use an artifact matching the host operating system and CPU architecture,
+    then follow the organization's verification process.
+  wrong:
+    b: Renaming does not change the binary architecture, so the executable remains incompatible with the ARM64 host.
+    c: Helm installs Kyverno components in a Kubernetes cluster and does not provide the requested local CLI binary.
+    d: Moving the binary into a controller container is unrelated to installing a workstation executable and changes
+      cluster runtime contents.
+sources:
+- url: https://kyverno.io/docs/subprojects/kyverno-cli/
+  title: Kyverno CLI
+  checked: '2026-12-13'
+  expect:
+  - compiled binary available on the releases page
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

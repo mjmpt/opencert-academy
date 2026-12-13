@@ -1,0 +1,20 @@
+id: lfcs-q-0017
+exam: lfcs
+lang: zh-hans
+scenario: 管理员已检查来宾机 XML 文件，并希望将其注册，使其在停止时仍保留在 libvirt 的域清单中。来宾机应在维护窗口开始前保持不启动。
+question: 哪个命令可以注册持久化定义而不启动来宾机？
+options:
+- id: a
+  text: virsh start guest-name
+- id: b
+  text: virsh create guest.xml
+- id: c
+  text: virsh destroy guest-name
+- id: d
+  text: virsh define guest.xml
+explanation:
+  correct: define 会将域 XML 注册为持久化定义，并将启动留作单独的生命周期操作。
+  wrong:
+    a: start 要求 libvirt 已知该域，并会将其运行时状态更改为活动状态。
+    b: create 会立即从 XML 启动域，并可能创建临时运行时来宾机。
+    c: destroy 会立即停止活动的来宾机；它不会注册 XML。

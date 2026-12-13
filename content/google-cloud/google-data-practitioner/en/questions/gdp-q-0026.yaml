@@ -1,0 +1,45 @@
+id: gdp-q-0026
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Finance and Operations need the same approved definition of “active clinic,” with role-aware access and
+  recurring exploration.
+question: Which product characteristic best supports the requirement?
+options:
+- id: a
+  text: Looker Studio’s one-off report orientation
+- id: b
+  text: Looker’s governed metric definitions and data access permissions
+- id: c
+  text: A separate spreadsheet copied for each department
+- id: d
+  text: A public dashboard link with a shared metric note
+answer:
+- b
+explanation:
+  correct: The official comparison identifies governance for key metric definitions and robust data access permissions
+    as Looker use cases. Looker Studio can make flexible reports, but duplicated spreadsheets and public links weaken
+    centralized definition and controlled access.
+  wrong:
+    a: Flexible one-off reporting does not by itself provide the shared governed metric model requested.
+    c: Separate spreadsheets can drift in definitions and are difficult to govern as a shared source of truth.
+    d: A public link weakens the required role-aware access boundary; a note cannot enforce authorization.
+sources:
+- url: https://docs.cloud.google.com/looker/docs/studio-comparison
+  title: Robust data access permissions (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Governance for key metric definitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

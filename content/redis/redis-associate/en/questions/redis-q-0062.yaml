@@ -1,0 +1,43 @@
+id: redis-q-0062
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application needs redis-py client-side caching for local read reuse. A proxy rejects HELLO and the
+  client falls back to RESP2.
+question: What is the correct next step?
+options:
+- id: a
+  text: Switch all reads to pipelines.
+- id: b
+  text: Ignore the fallback because caching only changes Python types.
+- id: c
+  text: Use a RESP3-compatible path because client-side caching requires RESP3.
+- id: d
+  text: Keep RESP2 and enable decode_responses.
+answer:
+- c
+explanation:
+  correct: Redis-py client-side caching requires RESP3, so use a path where HELLO and RESP3 are supported.
+  wrong:
+    a: Pipelines batch commands but do not provide the RESP3 tracking support client-side caching needs.
+    b: Client-side caching depends on Redis protocol features, not Python value conversion.
+    d: Decoding changes returned values, while RESP2 still lacks the required caching support.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/connect/
+  title: Connect to the server (Redis)
+  checked: '2026-12-13'
+  expect:
+  - client-side caching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

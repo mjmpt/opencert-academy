@@ -1,0 +1,16 @@
+id: pmp-q-0054
+exam: pmp
+lang: pl
+scenario: "Projekt kończy się odbiorem rezultatów, ale kluczowy klient nisko ocenia współpracę, ponieważ nigdy nie omówiono jego oczekiwań dotyczących przekazania do wsparcia."
+question: "Którego czynnika wspierającego zabrakło podczas realizacji?"
+options:
+  - { id: a, text: "Zarządzanie spotkaniami dotyczącymi zaangażowania interesariuszy" }
+  - { id: b, text: "Zaplanowanie kanałów komunikacji" }
+  - { id: c, text: "Uzgadnianie i podtrzymywanie zgodności wyników z oczekiwaniami klienta, w tym oczekiwaniami dotyczącymi przekazania, przez cały projekt" }
+  - { id: d, text: "Wypracowanie wspólnej wizji wyłącznie na spotkaniu inauguracyjnym" }
+explanation:
+  correct: "Zarządzanie oczekiwaniami obejmuje cały cykl życia projektu, w tym sposób wspierania rezultatów po ich odbiorze. Sama wizja ze spotkania inauguracyjnego nie pozwala zarządzać oczekiwaniami podczas realizacji."
+  wrong:
+    a: "Spotkania z interesariuszami bez rozmowy o oczekiwaniach nie rozwiązują problemu."
+    b: "Kanały służyły do przekazywania wiadomości. Zabrakło uzgodnienia wyników."
+    d: "Wizja wyznaczyła początkowy kierunek. Zarządzanie oczekiwaniami wymagało ciągłego uzgadniania."

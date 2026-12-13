@@ -1,0 +1,47 @@
+id: pcdb-q-0027
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A PostgreSQL application performs joins and multi-record transactions in one region. It has no evidence
+  of capacity pressure, but the team wants to adopt a globally distributed database because customers use the site
+  worldwide.
+question: What should the architect do first?
+options:
+- id: a
+  text: Move all tables to Bigtable because customers are geographically distributed
+- id: b
+  text: Validate whether global writes, consistency, or recovery requirements justify distribution
+- id: c
+  text: Replace the relational schema with Firestore documents before measuring demand
+- id: d
+  text: Select the largest available Spanner configuration to avoid future reviews
+answer:
+- b
+explanation:
+  correct: User geography alone does not establish a need for distributed writes; the architect should map actual
+    consistency, scale, and recovery requirements before selecting a service.
+  wrong:
+    a: Bigtable's key-value model does not directly preserve the application's joins and relational transactions.
+    c: A document redesign is unsupported by the described relational operations and has no workload evidence behind
+      it.
+    d: Choosing maximum capacity without a measured requirement can add cost and complexity without solving a demonstrated
+      problem.
+sources:
+- url: https://docs.cloud.google.com/spanner/docs/editions-overview
+  title: Spanner editions overview
+  checked: '2026-12-13'
+  expect:
+  - Spanner editions overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

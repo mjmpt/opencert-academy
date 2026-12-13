@@ -1,0 +1,43 @@
+id: tf-q-0046
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A network module creates one subnet and an endpoint resource needs its provider-assigned ID.
+question: Which expression passes that value and lets Terraform infer ordering?
+options:
+- id: a
+  text: '"subnet-123456"'
+- id: b
+  text: var.aws_subnet_app_id
+- id: c
+  text: aws_subnet.app.id
+- id: d
+  text: data.aws_subnet.app.id
+answer:
+- c
+explanation:
+  correct: The managed resource attribute reference passes the subnet ID and lets Terraform infer an implicit dependency
+    edge.
+  wrong:
+    a: A literal ID is hard-coded and does not create a dependency edge to the managed subnet.
+    b: A variable could carry a caller-supplied value but does not inherently reference this resource.
+    d: A data source address is for a data block, not this managed resource.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/references
+  title: References to Values
+  checked: '2026-12-12'
+  expect:
+  - resource reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

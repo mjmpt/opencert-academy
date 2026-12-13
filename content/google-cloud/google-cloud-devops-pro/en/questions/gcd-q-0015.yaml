@@ -1,0 +1,44 @@
+id: gcd-q-0015
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Run container image specifies root and the application invokes sudo to configure a device. The
+  deployment fails.
+question: What is the soundest remediation?
+options:
+- id: a
+  text: Grant the service account project Owner so the container can access host devices.
+- id: b
+  text: Refactor to the documented container contract or choose a runtime that supports the required host control.
+- id: c
+  text: Use a privileged Docker image and retain the Cloud Run deployment.
+- id: d
+  text: Disable namespace isolation for the service revision.
+answer:
+- b
+explanation:
+  correct: Cloud Run restricts host capabilities, privilege escalation, device manipulation, and privileged mode.
+    IAM roles cannot remove those runtime boundaries.
+  wrong:
+    a: Project IAM does not grant host kernel capabilities to the container.
+    c: Cloud Run does not support Docker privileged mode.
+    d: There is no setting to disable Cloud Run namespace isolation.
+sources:
+- url: https://cloud.google.com/run/docs/container-contract
+  title: Container runtime contract (Cloud Run)
+  checked: '2026-12-13'
+  expect:
+  - Privilege escalation is also disabled in your containers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

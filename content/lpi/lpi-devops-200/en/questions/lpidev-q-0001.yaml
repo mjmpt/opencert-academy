@@ -1,0 +1,44 @@
+id: lpidev-q-0001
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A delivery service accepts an order while dispatch is unavailable. The customer should receive an accepted
+  response without falsely claiming a driver is assigned.
+question: What should the order service do after accepting it?
+options:
+- id: a
+  text: Wait synchronously for dispatch with no timeout before responding.
+- id: b
+  text: Discard the order and ask the customer to retry when dispatch recovers.
+- id: c
+  text: Return success only after writing directly to the dispatch database.
+- id: d
+  text: Persist the accepted order and publish durable dispatch work for later processing.
+answer:
+- d
+explanation:
+  correct: Persisting the order and durable work lets the customer request complete while dispatch recovers, with
+    a visible pending state.
+  wrong:
+    a: An unbounded synchronous wait ties customer latency and availability to dispatch.
+    b: Discarding accepted work loses the order and makes the response misleading.
+    c: Direct writes bypass the dispatch service data owner and couple its schema.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices
+  title: Microservices architecture style (Microsoft)
+  checked: '2026-12-13'
+  expect:
+  - independently deployable
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

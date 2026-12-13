@@ -1,0 +1,42 @@
+id: redis-q-0063
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer wants to verify whether a stored value differs between redis-cli and a Python application.
+question: Which principle should guide the comparison?
+options:
+- id: a
+  text: The Redis command has the same server effect across clients, so inspect client conversion and return handling.
+- id: b
+  text: RESP is only used by command-line tools.
+- id: c
+  text: Python clients change the server meaning of GET.
+- id: d
+  text: redis-cli writes a different Redis data type than redis-py.
+answer:
+- a
+explanation:
+  correct: Compare the command's server-side value and account for client decoding or other return-value handling.
+  wrong:
+    b: RESP is the Redis serialization protocol used by clients including command-line tools and libraries.
+    c: A client may convert a reply for application use, but it does not change GET's server-side meaning.
+    d: Redis commands operate on the same server data types regardless of whether redis-cli or redis-py sends them.
+sources:
+- url: https://redis.io/docs/latest/develop/using-commands/
+  title: Using Redis commands (Redis)
+  checked: '2026-12-13'
+  expect:
+  - same regardless of whether you send it from a client library
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0086
+exam: psm-i
+lang: zh-hans
+scenario: 一个非营利团队表示，只有每周委员会签署检查清单后，待办事项才算“就绪”。
+question: Scrum Master 应澄清什么？
+options:
+- id: a
+  text: 只有在 Sprint 评审之后才能选择事项。
+- id: b
+  text: 待办事项梳理是一项正式活动，必须每周进行一次。
+- id: c
+  text: 待办事项梳理是持续进行的；能够在一个 Sprint 内完成的事项被视为已准备好纳入 Sprint 计划。
+- id: d
+  text: Scrum 要求每个事项都由就绪委员会审核。
+explanation:
+  correct: 《Scrum 指南》指出，能够由 Scrum 团队在一个 Sprint 内完成的事项被视为已准备好纳入 Sprint 计划；指南没有规定委员会或检查清单。
+  wrong:
+    a: 在 Sprint 计划中选择 Sprint 工作，而不是在 Sprint 评审之后选择。
+    b: 待办事项梳理是一项持续进行的活动，并非每周必须举行的活动。
+    d: Scrum 不要求设立就绪委员会。

@@ -1,0 +1,23 @@
+id: ghf-q-0006
+exam: github-foundations
+lang: es
+scenario: Una persona responsable del mantenimiento puede ver la rama de un desarrollador en GitHub, pero el equipo
+  aún no ha revisado ni implementado el cambio propuesto.
+question: ¿Qué proporciona la plataforma alojada en esta etapa del flujo de trabajo?
+options:
+- id: a
+  text: La garantía de que la rama ya se ha fusionado con la rama predeterminada.
+- id: b
+  text: Prueba de que la rama ha superado todas las pruebas que usa la organización.
+- id: c
+  text: Una implementación automática de la rama en el servicio de producción.
+- id: d
+  text: Una interfaz de pull request para debatir y revisar los cambios de la rama.
+explanation:
+  correct: GitHub proporciona pull requests para proponer cambios y debatirlos con las personas revisoras. Las comprobaciones
+    y la implementación dependen de los flujos de trabajo configurados y de las decisiones del equipo.
+  wrong:
+    a: Una rama alojada puede permanecer separada de la rama predeterminada hasta que se fusione.
+    b: Se pueden configurar comprobaciones, pero ver una rama no demuestra que se hayan superado todas las pruebas
+      requeridas.
+    c: La implementación es un flujo de trabajo independiente y no se deduce del hecho de que una rama esté alojada.

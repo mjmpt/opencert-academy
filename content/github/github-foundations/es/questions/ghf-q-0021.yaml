@@ -1,0 +1,29 @@
+id: ghf-q-0021
+exam: github-foundations
+lang: es
+scenario: Un ingeniero de guardia quiere editar en un teléfono una corrección de una línea, pero el cambio afecta
+  el comportamiento en producción y requiere una suite de pruebas local, además de una revisión en una rama protegida.
+question: ¿Cuál es el flujo de trabajo más adecuado?
+options:
+- id: a
+  text: Editar en Mobile y fusionar de inmediato porque se admite la edición de archivos
+- id: b
+  text: Desactivar la protección de la rama durante el incidente y restablecerla después
+- id: c
+  text: Usar Desktop en una estación de trabajo, ejecutar las pruebas y enviar una solicitud de incorporación de
+    cambios para la revisión obligatoria
+- id: d
+  text: Publicar el parche en una notificación y pedir a un compañero que lo confirme
+explanation:
+  correct: Mobile permite editar archivos en solicitudes de incorporación de cambios, pero esa capacidad no exime
+    de la validación ni de la política de ramas. El ingeniero debe usar el flujo de trabajo admitido en una estación
+    de trabajo para ejecutar las pruebas y enviar el cambio mediante la revisión obligatoria. La fusión inmediata
+    y la desactivación de la protección eluden los controles; una notificación no es un cambio de código versionado
+    y revisado.
+  wrong:
+    a: La edición de archivos en Mobile no satisface el requisito de ejecutar una suite de pruebas local ni el de
+      revisar la rama protegida, y la fusión inmediata elude los controles indicados.
+    b: Desactivar la protección elimina el control justo cuando el cambio es arriesgado y no es necesario para implementar
+      una corrección durante un incidente.
+    d: Una notificación no es una propuesta de cambio versionada y no aporta pruebas de ejecución ni la revisión
+      obligatoria.

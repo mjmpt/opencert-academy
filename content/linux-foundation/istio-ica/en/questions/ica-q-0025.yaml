@@ -1,0 +1,46 @@
+id: ica-q-0025
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support team wants requests for `/help` on the in-mesh `portal` service to reach the same service while
+  all other portal paths continue unchanged.
+question: Which VirtualService design applies a path-specific route and preserves a default for other paths?
+options:
+- id: a
+  text: Match the portal host, add an HTTP URI prefix condition for `/help`, then add a later default HTTP route.
+- id: b
+  text: Match the portal host and route every request to the `portal` destination without a URI condition.
+- id: c
+  text: Create a DestinationRule subset named `help` and expect it to inspect request paths.
+- id: d
+  text: Add an ingress Gateway listener for `/help` and omit a VirtualService from the mesh.
+answer:
+- a
+explanation:
+  correct: An HTTP match can select the URI prefix, and a later default route can handle requests that do not match
+    that specialized rule.
+  wrong:
+    b: A host-only route has no path condition, so it cannot make `/help` behave differently from other portal paths.
+    c: A DestinationRule defines destination policies and subsets. Request URI matching belongs in a VirtualService
+      route.
+    d: An ingress Gateway configures external entry behavior. It does not replace the mesh route required by this
+      internal caller.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-routing/
+  title: Request Routing (Istio)
+  checked: '2026-12-13'
+  expect:
+  - PathPrefix
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

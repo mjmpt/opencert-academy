@@ -1,0 +1,46 @@
+id: prom-q-0062
+exam: pca-prom
+objective_ids:
+- pca-prom-instrumentation-exporters
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team selects a community exporter for a database appliance. The exporter requires a source
+  account and exposes optional per-record metrics that can grow with customer activity.
+question: Which deployment plan best limits operational and data risks?
+options:
+- id: a
+  text: Use a read-only account, review the project and source version, then test selected collectors.
+- id: b
+  text: Grant administrator access and enable all collectors to avoid missing data.
+- id: c
+  text: Place the exporter on a public address and rely on an obscure endpoint path.
+- id: d
+  text: Disable source authentication and let network routing provide the only control.
+answer:
+- a
+explanation:
+  correct: Exporter selection requires checking maintenance and compatibility. A narrow account and staged selection
+    of collectors limit privileges and avoid unnecessary detail or cost.
+  wrong:
+    b: Administrative permissions and every collector increase the impact of compromise and may create expensive
+      or excessive metrics.
+    c: An obscure path does not control network access or authenticate clients.
+    d: Routing restrictions do not replace source authentication and least privilege.
+sources:
+- url: https://prometheus.io/docs/instrumenting/writing_exporters/
+  title: Writing exporters (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - the ability to filter out certain metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.

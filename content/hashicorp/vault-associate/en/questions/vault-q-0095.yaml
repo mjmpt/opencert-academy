@@ -1,0 +1,50 @@
+id: vault-q-0095
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-7b
+type: single
+difficulty_target: medium
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/init
+  title: operator init | HashiCorp Developer
+  checked: '2026-12-13'
+  expect:
+  - This command cannot be run against already-initialized Vault cluster.
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/unseal
+  title: operator unseal | HashiCorp Developer
+  checked: '2026-12-13'
+  expect:
+  - Vault starts in a sealed state. It cannot perform operations until it is unsealed.
+origin: ai-draft
+lang: en
+scenario: An operator is restoring access to an existing production Vault after a restart. A teammate proposes running
+  `vault operator init` because the server reports sealed.
+question: What is the correct recovery action?
+options:
+- id: a
+  text: Run initialization again to recreate the cluster root key.
+- id: b
+  text: Confirm the cluster is initialized, then follow its configured unseal procedure.
+- id: c
+  text: Delete the current backend files so Vault can initialize cleanly.
+- id: d
+  text: Create a root policy token and use it to bypass the seal.
+answer:
+- b
+explanation:
+  correct: Initialization creates initial state and cannot be run against an already-initialized Vault cluster.
+    An existing sealed cluster needs its configured unseal procedure.
+  wrong:
+    a: The initialization command is for a new cluster and cannot be run against an already-initialized cluster.
+    c: Deleting backend files risks destroying persisted Vault data and does not recover the existing cluster.
+    d: A Vault token authorizes API requests after unsealing. It does not replace the key material required to unseal
+      Vault.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

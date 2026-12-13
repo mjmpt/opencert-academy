@@ -1,0 +1,23 @@
+id: az700-q-0044
+exam: az-700
+lang: fr
+scenario: Une entreprise remplace `/old-login` par `/signin`. L’adresse affichée dans le navigateur doit être mise
+  à jour afin que les favoris et les liens copiés utilisent le nouveau chemin.
+question: Quel comportement de Front Door répond à cette exigence ?
+options:
+- id: a
+  text: Une réécriture d’URL de `/old-login` vers `/signin`
+- id: b
+  text: Une règle de cache qui stocke la réponse de `/signin` sous l’ancien chemin
+- id: c
+  text: Un chemin d’origine qui associe toutes les requêtes à `/signin`
+- id: d
+  text: Une redirection de `/old-login` vers l’URL HTTPS `/signin`
+explanation:
+  correct: Front Door utilise une redirection pour demander au client d’ouvrir la nouvelle URL HTTPS `/signin`.
+    Une réécriture modifie seulement la requête envoyée à l’origine et laisse inchangée l’URL visible par le client.
+  wrong:
+    a: Une réécriture modifie la requête envoyée à l’origine tout en laissant inchangée l’URL visible par le client.
+    b: La mise en cache modifie la réutilisation des réponses et ne migre pas l’URL visible par le client.
+    c: Un chemin d’origine modifie le comportement de transfert vers le serveur principal et ne demande pas au navigateur
+      de mettre à jour son adresse.

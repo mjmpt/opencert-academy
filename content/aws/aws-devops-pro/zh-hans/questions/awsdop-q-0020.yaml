@@ -1,0 +1,20 @@
+id: awsdop-q-0020
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 某服务团队希望先向少量流量开放新的 ECS 任务集，观察指标，然后逐步提高流量占比。
+question: 哪类部署配置符合这一目标？
+options:
+- id: a
+  text: 使用 OneAtATime 的 EC2 最低运行状况正常主机数配置。
+- id: b
+  text: ECS 金丝雀或线性流量转移。
+- id: c
+  text: 使用非当前版本过期规则的 S3 对象版本控制。
+- id: d
+  text: 将 Lambda 别名流量路由到 `$LATEST`。
+explanation:
+  correct: ECS 金丝雀或线性部署配置会逐步转移流量，从而能够在增加流量占比之前进行观察。
+  wrong:
+    a: 这控制的是 EC2 主机更新，而不是 ECS 任务集之间的流量转移。
+    c: S3 生命周期版本控制不会控制 ECS 请求流量。
+    d: Lambda 别名流量路由适用于 Lambda 版本，而非 ECS 任务集。

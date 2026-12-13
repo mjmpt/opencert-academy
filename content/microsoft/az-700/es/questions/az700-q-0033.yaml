@@ -1,0 +1,25 @@
+id: az700-q-0033
+exam: az-700
+lang: es
+scenario: Una API regional usa servicios TCP y UDP en instancias de VM de una región de Azure. El equipo necesita
+  una dirección IP virtual privada para los clientes conectados a la VNet.
+question: ¿Qué servicio y frontend debería elegir el ingeniero?
+options:
+- id: a
+  text: Traffic Manager con un punto de conexión DNS privado
+- id: b
+  text: Gateway Load Balancer como frontend de la aplicación
+- id: c
+  text: Application Gateway con un agente de escucha público
+- id: d
+  text: Azure Load Balancer interno regional
+explanation:
+  correct: Un Load Balancer interno regional proporciona un frontend privado de capa 4 para backends TCP o UDP de
+    la región.
+  wrong:
+    a: Traffic Manager devuelve respuestas de puntos de conexión DNS y no proporciona la dirección IP virtual privada
+      de capa 4 solicitada.
+    b: Gateway Load Balancer inserta dispositivos de red compatibles en una ruta; no es el frontend privado de la
+      aplicación cliente.
+    c: Application Gateway gestiona el tráfico de aplicaciones HTTP y HTTPS, no el requisito de servicio TCP o UDP
+      genérico.

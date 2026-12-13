@@ -1,0 +1,46 @@
+id: lfcs-q-0054
+exam: lfcs
+objective_ids:
+- lfcs-storage-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A containerized service reports that `/data` is a bind mount, while the host administrator's mount listing
+  shows no mount at that path. The service runs in an isolated mount namespace.
+question: Which explanation best accounts for the different observations?
+options:
+- id: a
+  text: Bind mounts duplicate file contents, so each copy can have a different mount listing.
+- id: b
+  text: The VFS allows only the initial mount namespace to see mounted directories.
+- id: c
+  text: The service's mount namespace can expose a mount tree different from the host shell's view.
+- id: d
+  text: A process namespace automatically converts every bind mount into tmpfs.
+answer:
+- c
+explanation:
+  correct: Mount namespaces isolate mount tree views. Inspecting only the host shell's view may not show mounts
+    visible to a process in another namespace.
+  wrong:
+    a: A bind mount exposes an existing directory tree at another location. It does not create an independent copy
+      of the files.
+    b: Mount namespaces provide separate mount views to processes. They are not limited to the initial namespace.
+    d: Namespace isolation does not change a bind mount's filesystem type into tmpfs. The mount source and type
+      remain properties to inspect.
+sources:
+- url: https://www.man7.org/linux/man-pages/man7/mount_namespaces.7.html
+  title: mount_namespaces(7), Linux manual page
+  checked: '2026-12-13'
+  expect:
+  - Mount namespaces provide isolation of the list of mounts seen by the processes in each namespace instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

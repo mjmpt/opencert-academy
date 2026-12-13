@@ -1,0 +1,50 @@
+id: cba-q-0061
+objective_ids:
+- cba-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A catalog entity page needs a browser-rendered card showing deployment status. The status itself is returned
+  by an internal API that requires a private service credential.
+question: Where should the credentialed API call be implemented?
+options:
+- id: a
+  text: In a frontend plugin, with the credential stored in its configuration.
+- id: b
+  text: In the app navigation configuration, which can execute the API request.
+- id: c
+  text: In the browser page, with the credential hidden in a bundled environment variable.
+- id: d
+  text: In a backend plugin, with the frontend requesting authorized status data.
+answer:
+- d
+explanation:
+  correct: The backend can protect the credential and enforce access while the frontend renders returned data.
+  wrong:
+    a: Frontend configuration is delivered to the browser and cannot keep a private credential secret.
+    b: Navigation configuration composes user-facing routes; it is not a trusted server execution layer.
+    c: Bundled browser code and its environment values can be inspected by users.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The frontend includes the core Backstage UI
+  - The backend includes the backend plugins
+- url: https://backstage.io/docs/backend-system/architecture/index/
+  title: Backend System Architecture (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Plugins provide the actual features
+  - There can be no direct communication between plugins through code
+exam: cba
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

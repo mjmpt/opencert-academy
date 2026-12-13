@@ -1,0 +1,42 @@
+id: gcd-q-0072
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Finance needs an initial monthly estimate for a proposed service but understands actual traffic is uncertain.
+question: What is the appropriate use of the pricing calculator?
+options:
+- id: a
+  text: Enter documented workload assumptions, compare design options, and validate later against actual billing
+- id: b
+  text: Use it to enforce budget limits automatically
+- id: c
+  text: Skip assumptions and use the most expensive configuration
+- id: d
+  text: Treat its result as the final bill
+answer:
+- a
+explanation:
+  correct: The calculator estimates cost from assumptions and its result may differ from the final bill.
+  wrong:
+    b: The pricing calculator estimates costs; it does not enforce a budget.
+    c: Without explicit assumptions, design comparisons are not meaningful.
+    d: A pricing estimate is not a guaranteed final bill.
+sources:
+- url: https://cloud.google.com/products/calculator
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - These estimates may not accurately reflect the final costs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

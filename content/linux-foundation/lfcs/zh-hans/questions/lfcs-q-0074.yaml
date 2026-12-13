@@ -1,0 +1,20 @@
+id: lfcs-q-0074
+exam: lfcs
+lang: zh-hans
+scenario: 一个前台工作进程在失去对上游队列的访问权限后以非零状态退出。管理员希望 systemd 在发生此类故障后尝试恢复，同时保留有意执行的手动停止操作。
+question: 哪项服务设置最符合此恢复策略？
+options:
+- id: a
+  text: Restart=always
+- id: b
+  text: Type=oneshot
+- id: c
+  text: RemainAfterExit=yes
+- id: d
+  text: Restart=on-failure
+explanation:
+  correct: '`on-failure` 会在长时间运行的服务异常退出或超时后重启该服务，而通过 systemctl 请求停止则不会触发重启。'
+  wrong:
+    a: '`always` 也会在正常退出后重启，这不符合所述策略，还可能妨碍应用程序有意退出。'
+    b: '`oneshot` 描述的是运行命令后退出的短时任务，并未表达持久运行工作进程的恢复行为。'
+    c: '`RemainAfterExit` 会改变已完成的服务是否被视为活动状态，但不会重启故障工作进程。'

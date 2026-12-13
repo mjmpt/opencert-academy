@@ -1,0 +1,25 @@
+id: ghactions-q-0085
+exam: github-actions
+lang: pt-br
+scenario: Um repositório de implantação precisa de acesso a um grupo de executores auto-hospedados usado por uma
+  rede de integração isolada. Atualmente, o grupo permite apenas outros dois repositórios.
+question: O que um proprietário da organização deve alterar para conceder acesso a este repositório e manter o escopo
+  do grupo?
+options:
+- id: a
+  text: Adicionar um rótulo personalizado de executor ao fluxo de trabalho do repositório.
+- id: b
+  text: Adicionar o repositório à política de acesso aos repositórios selecionados do grupo.
+- id: c
+  text: Adicionar o nome do grupo de executores como um segredo do repositório.
+- id: d
+  text: Mover o repositório para o grupo padrão do executor alterando `runs-on`.
+explanation:
+  correct: As configurações do grupo de executores controlam quais repositórios podem acessar o grupo. Adicionar
+    este repositório à lista selecionada concede o acesso solicitado com o escopo definido.
+  wrong:
+    a: Os rótulos ajudam a associar jobs a executores compatíveis, mas não alteram a política de acesso aos repositórios
+      do grupo.
+    c: Um segredo armazena um valor para uso no fluxo de trabalho. Ele não concede permissão para usar um grupo
+      de executores.
+    d: '`runs-on` seleciona os requisitos do executor. Não pode mover um repositório nem ignorar a política do grupo.'

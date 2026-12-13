@@ -1,0 +1,43 @@
+id: gdp-q-0016
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service manager wants to know whether the share of late shipments changed while weekly volume also varied.
+  The event table has one row per shipment event and a reliable shipment ID.
+question: Which result best supports a fair week-to-week comparison?
+options:
+- id: a
+  text: The number of event rows marked late, without a total shipment count.
+- id: b
+  text: The largest daily late count from each week, excluding other days.
+- id: c
+  text: The eligible late shipment count and eligible shipment denominator for each week.
+- id: d
+  text: The late count divided by all rows, including canceled shipments.
+answer:
+- c
+explanation:
+  correct: A rate needs a numerator and a consistent eligible denominator, with the count retained for context.
+  wrong:
+    a: Event rows may repeat a shipment and do not provide a stable count.
+    b: One daily maximum ignores most of the week and can be driven by volume.
+    d: Including canceled shipments changes the denominator population and can distort the rate.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/query-overview
+  title: Query overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - You can run queries in the Google Cloud console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

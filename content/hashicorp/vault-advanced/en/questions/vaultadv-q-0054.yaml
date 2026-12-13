@@ -1,0 +1,44 @@
+id: vaultadv-q-0054
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-5b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A compliance lead sees seal wrap in a Vault design and asks whether that feature alone certifies the complete
+  service for a regulated workload.
+question: What is the most accurate response?
+options:
+- id: a
+  text: Yes, because using PKCS#11 certifies every application using Vault.
+- id: b
+  text: No, map validated module evidence and deployment controls to the specific requirement.
+- id: c
+  text: Yes, if all Vault nodes use the same HSM vendor.
+- id: d
+  text: No, because seal wrap only encrypts audit log files.
+answer:
+- b
+explanation:
+  correct: Seal wrap can support key-handling requirements, but compliance depends on validated modules, configuration,
+    procedures, and the control being assessed.
+  wrong:
+    a: An integration does not certify applications or the entire service.
+    c: Vendor consistency does not establish a compliance claim.
+    d: Seal wrap applies to supported Vault values, not only audit files.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/sealwrap
+  title: Wrap seals with encryption
+  checked: '2026-12-13'
+  expect:
+  - Conformance with FIPS 140-2/3 directives
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

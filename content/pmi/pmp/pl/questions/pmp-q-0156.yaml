@@ -1,0 +1,20 @@
+id: pmp-q-0156
+exam: pmp
+lang: pl
+scenario: Weryfikacja gotowości do przekazania wykazuje, że dział operacyjny nie ma instrukcji operacyjnych, przeszkolonych pracowników ani kontaktów do dostawców nowej usługi. Zespół projektowy mimo to ogłasza sukces etapu.
+question: Który czynnik wspomagający zamknięcie zawiódł?
+options:
+- id: a
+  text: Przed zamknięciem projektu potwierdzić gotowość do przekazania, zespołowi operacyjnemu lub do kolejnego etapu
+- id: b
+  text: Zakończyć działania związane z zamówieniami
+- id: c
+  text: Zwolnić zasoby projektu
+- id: d
+  text: Uzyskać zatwierdzenie ukończenia
+explanation:
+  correct: Wyraźnie wymagane jest potwierdzenie gotowości do przekazania. Ogłoszenie sukcesu mimo braku gotowości operacyjnej przerzuca zaległości projektu na zespoły usługowe.
+  wrong:
+    b: Zamknięcie zamówień bez gotowości operacyjnej pozbawia zespół wsparcia.
+    c: Zwolnienie zasobów przed potwierdzeniem gotowości odbiera możliwość naprawienia braków.
+    d: Zatwierdzenie bez dowodów gotowości jest nieświadomą decyzją.

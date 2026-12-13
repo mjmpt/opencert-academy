@@ -1,0 +1,47 @@
+id: cba-q-0031
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release pipeline builds a Backstage backend on Node.js 22, while the Dockerfile uses a Node.js 24 base
+  image. A native dependency fails after deployment.
+question: Which corrective action best addresses the documented build risk?
+options:
+- id: a
+  text: Pin the production image to the older version and leave the build unchanged.
+- id: b
+  text: Increase the Kubernetes memory limit and rebuild the same artifact.
+- id: c
+  text: Run the documented build commands with the same Node version as the Docker base image.
+- id: d
+  text: Remove the dependency lockfile so the runtime selects compatible packages.
+answer:
+- c
+explanation:
+  correct: The Backstage Docker guide says to use the same Node version as the Docker base image because a mismatch
+    can cause native modules to fail at runtime.
+  wrong:
+    a: Changing the production base without aligning the build process leaves the version mismatch and may create
+      a different untested runtime.
+    b: More memory does not correct a native module compiled or packaged under a mismatched Node version.
+    d: Removing dependency locking weakens reproducibility and does not address the documented version alignment
+      issue.
+sources:
+- url: https://backstage.io/docs/deployment/docker/
+  title: Building a Docker image (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Run these commands with the same Node version as the Docker base image
+  - native modules to fail at runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

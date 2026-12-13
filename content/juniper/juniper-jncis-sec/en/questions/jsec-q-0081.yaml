@@ -1,0 +1,49 @@
+id: jsec-q-0081
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A user reports that access to an internal application stopped after moving to a new access point. The
+  role policy and application definition have not changed.
+question: Which troubleshooting sequence best isolates whether the problem is identity distribution or policy matching?
+options:
+- id: a
+  text: Verify the observed source address and SRX identity entry first, then inspect role availability and ordered
+    policy criteria.
+- id: b
+  text: Add a permit for any identity, then remove the identity source if the test succeeds.
+- id: c
+  text: Rebuild the application definition before checking the user's current address or role.
+- id: d
+  text: Delete all zone-pair policies and recreate them in alphabetical order.
+answer:
+- a
+explanation:
+  correct: The new access point may have changed the source address or identity mapping. Checking the live source
+    and table entry first separates a distribution failure from a later role or policy match failure.
+  wrong:
+    b: A blanket permit masks both identity and authorization defects and risks granting access beyond the intended
+      group.
+    c: Application definitions are unchanged, so rebuilding them does not test whether the new source address has
+      an identity entry.
+    d: Alphabetical ordering has no authorization meaning and deleting policies removes evidence while creating
+      avoidable outage risk.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/jims-ui-configuration.html
+  title: JIMS Administrative User Interface and Configuration (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - enforcement points
+  - cannot pull user, device, and group information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

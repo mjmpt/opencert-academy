@@ -1,0 +1,44 @@
+id: tfadv-q-0020
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2b
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change creates a network resource and a data source filters for a separate service using the new network's
+  computed identifier. During planning, Terraform cannot yet know that identifier.
+question: What should the reviewer expect Terraform to do with the data-source read?
+options:
+- id: a
+  text: Defer the read until apply when the required identifier becomes available.
+- id: b
+  text: Convert the data block into a managed resource in the state automatically.
+- id: c
+  text: Read it during planning by substituting an empty string for the unknown identifier.
+- id: d
+  text: Skip the read permanently because data sources cannot depend on resources.
+answer:
+- a
+explanation:
+  correct: When a data-source argument depends on a value that is unknown until apply, Terraform defers the query
+    and marks the result computed in the plan.
+  wrong:
+    b: A data block remains a read-only query. A deferred read does not change it into a managed resource.
+    c: Terraform does not silently replace an unknown argument with an empty value to force the query.
+    d: Data sources can participate in dependencies. The read is delayed until the needed argument is known.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Terraform attempts to query data sources during the planning phase
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

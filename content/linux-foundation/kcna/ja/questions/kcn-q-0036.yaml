@@ -1,0 +1,21 @@
+id: kcn-q-0036
+exam: kcna
+lang: ja
+scenario: ある Pod は host networking を要求しているため Restricted ポリシーに違反しています。アプリケーションの担当者は、ファイル権限エラーを修正するために privileged
+  モードが必要だと言っています。最初に行う最善の対応は何ですか？
+question: プラットフォームチームが最初に行うべきことは何ですか？
+options:
+- id: a
+  text: privileged モードを有効にし、直ちに名前空間で enforce を設定する
+- id: b
+  text: Pod のフィールドとイメージのファイルシステム要件を調査し、ワークロードを修正して再テストする
+- id: c
+  text: Admission を通すため、ServiceAccount に cluster-admin を付与する
+- id: d
+  text: クラスタのすべての Admission コントロールを無効にする
+explanation:
+  correct: Admission ポリシーとファイルシステムの所有権は別の問題です。ポリシーを変更する前に、ワークロードが実際に必要とするものを特定して修正してください。
+  wrong:
+    a: privileged モードにしても、イメージのファイルシステム所有権の不具合が自動的に直るわけではなく、分離も弱まります。
+    c: RBAC 権限では、Pod のセキュリティコンテキスト違反は許可されません。
+    d: クラスタ全体で Admission を無効にするのは不釣り合いな対応であり、無関係な保護機能も取り除きます。

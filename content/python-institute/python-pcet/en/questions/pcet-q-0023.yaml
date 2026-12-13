@@ -1,0 +1,47 @@
+id: pcet-q-0023
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python package publishes a documented function example showing how to parse an ISO date. The example
+  is part of the supported usage, and a code change may have altered its output.
+question: Which Python tool directly checks whether the interactive example still behaves as documented?
+options:
+- id: a
+  text: The logging module, configured to write debug messages.
+- id: b
+  text: The doctest module, which executes examples embedded in text.
+- id: c
+  text: The trace module, used to count executed statements.
+- id: d
+  text: The pdb module, used to step through the function manually.
+answer:
+- b
+explanation:
+  correct: '`doctest` finds interactive Python examples in docstrings or text, executes them, and checks their displayed
+    results.'
+  wrong:
+    a: Logging can record application events, but it does not compare an example's actual output with the expected
+      transcript.
+    c: '`trace` can report statement execution and coverage information, but it does not check the example''s expected
+      output as shown.'
+    d: '`pdb` supports interactive debugging and can help investigate a problem, but it does not automatically validate
+      the published example.'
+sources:
+- url: https://docs.python.org/3/library/doctest.html
+  title: doctest, Test interactive Python examples
+  checked: '2026-12-13'
+  expect:
+  - executes those sessions to verify that they work exactly as shown
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cgoa-q-0009
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-terminology-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment service operator manually changes the production replica count, but the reviewed repository
+  still declares the previous value. The controller is watching that repository path.
+question: What does the mismatch represent?
+options:
+- id: a
+  text: A source revision that has already been applied successfully.
+- id: b
+  text: State drift between declared desired state and observed actual state.
+- id: c
+  text: A health check that proves the service is ready.
+- id: d
+  text: A repository branch that is outside the reconciler scope.
+answer:
+- b
+explanation:
+  correct: The declared target and observed workload differ, which is state drift. The operator should investigate
+    the change and its ownership before deciding how to resolve it.
+  wrong:
+    a: A manual live edit does not establish that a new source revision was applied.
+    c: A replica count mismatch alone provides no readiness evidence.
+    d: The scenario states that the controller watches the repository path; scope mismatch is not indicated.
+sources:
+- url: https://opengitops.dev/
+  title: OpenGitOps Principles
+  checked: '2026-12-13'
+  expect:
+  - continuously observe actual system state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

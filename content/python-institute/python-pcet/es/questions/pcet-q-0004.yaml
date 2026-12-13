@@ -1,0 +1,39 @@
+id: pcet-q-0004
+exam: python-pcet
+lang: es
+scenario: 'Un programador interpreta mal un requisito y escribe código Python que selecciona la fecha de creación
+  de una reserva. Cuando la aplicación envía esa fecha en lugar de la fecha programada, el personal de la clínica
+  informa del problema.
+
+  '
+question: '¿Qué clasificación describe correctamente los tres eventos?
+
+  '
+options:
+- id: a
+  text: La interpretación incorrecta es un fallo, el defecto en el código es un error y la fecha incorrecta notificada
+    es un defecto.
+- id: b
+  text: La interpretación incorrecta es un error humano, el defecto en el código es un defecto y la fecha incorrecta
+    es un fallo.
+- id: c
+  text: La interpretación incorrecta es un defecto, el defecto en el código es un fallo y el informe es un error.
+- id: d
+  text: La interpretación incorrecta es un defecto, el defecto en el código es un error y la fecha incorrecta es
+    un fallo.
+explanation:
+  correct: 'El error de la persona es un error humano, el origen incorrecto es un defecto y el recordatorio incorrecto
+    observado es un fallo.
+
+    '
+  wrong:
+    a: 'Esto invierte los tres conceptos: la persona cometió un error, el código contiene un defecto y los usuarios
+      observan un fallo.
+
+      '
+    c: 'El código es el producto de trabajo defectuoso, mientras que el recordatorio incorrecto es el fallo observado.
+
+      '
+    d: 'La interpretación incorrecta es un error humano y el defecto en el código es un defecto, no al revés.
+
+      '

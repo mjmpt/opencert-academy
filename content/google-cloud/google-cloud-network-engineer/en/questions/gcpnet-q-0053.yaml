@@ -1,0 +1,43 @@
+id: gcpnet-q-0053
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A responder can view ordinary project logs but cannot read Data Access audit entries stored in the `_Default`
+  bucket. The logging policy is confirmed active.
+question: What access should the administrator review for the responder?
+options:
+- id: a
+  text: The Private Logs Viewer role or equivalent log access permissions
+- id: b
+  text: Permission to create VPC peering connections
+- id: c
+  text: Permission to enable packet mirroring
+- id: d
+  text: The Network Viewer role on every subnet
+answer:
+- a
+explanation:
+  correct: Data Access audit logs in the default bucket require permissions included in Private Logs Viewer.
+  wrong:
+    b: Peering permissions do not grant access to private audit log entries.
+    c: Packet mirroring controls traffic copies and is unrelated to audit log visibility.
+    d: Network Viewer grants network resource visibility, not private log access.
+sources:
+- url: https://cloud.google.com/logging/docs/audit/configure-data-access
+  title: Enable Data Access audit logs
+  checked: '2026-12-13'
+  expect:
+  - Private Logs Viewer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

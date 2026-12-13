@@ -1,0 +1,20 @@
+id: ica-q-0042
+exam: istio-ica
+lang: zh-hans
+scenario: 某项服务有四个端点，其中一个反复返回 5xx 响应，另外三个运行正常。团队希望调用方代理暂时停止选择故障端点。
+question: 哪项 DestinationRule 功能可以直接解决这一问题？
+options:
+- id: a
+  text: 配置路由超时，让每个请求等待故障主机更长时间。
+- id: b
+  text: 配置 outlierDetection，并设置连续 5xx 阈值和驱逐参数。
+- id: c
+  text: 增大 maxRequestsPerConnection，使故障主机通过每个连接接收更多工作。
+- id: d
+  text: 配置重试策略，在请求成功之前重复每个请求。
+explanation:
+  correct: 异常检测会评估主机故障，并可在配置的时段内驱逐反复发生故障的端点，同时让健康的同级端点仍可被选择。
+  wrong:
+    a: 超时会限制请求的等待时长，但不会将主机从端点选择中移除。
+    c: 增加每个连接的请求数会改变连接复用行为，并可能将更多工作发送到不健康的主机。
+    d: 无限重试可能加剧负载，也无法可靠地阻止对故障端点的选择。

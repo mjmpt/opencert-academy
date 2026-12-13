@@ -1,0 +1,45 @@
+id: awsscs-q-0025
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-incident-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A shared IAM role has active sessions for a release pipeline and an analyst. GuardDuty confirms that one
+  session is being used for unauthorized API calls, and the pipeline owner can pause releases.
+question: Which containment decision best limits the credential risk while accounting for the shared role?
+options:
+- id: a
+  text: Remove the role's trust policy permanently without checking dependent workloads.
+- id: b
+  text: Rename the role and leave all issued sessions untouched.
+- id: c
+  text: Revoke active sessions for the role, coordinate the pipeline pause, and verify the denied session.
+- id: d
+  text: Wait for every session to expire naturally before investigating the API calls.
+answer:
+- c
+explanation:
+  correct: Revocation denies current sessions issued before the selected time, so coordinating the known pipeline
+    impact makes the targeted response operationally controlled.
+  wrong:
+    a: Removing trust permanently may break future legitimate access and does not replace checking the current session
+      behavior.
+    b: Renaming does not invalidate temporary credentials already issued for the role.
+    d: Waiting leaves a confirmed unauthorized session usable while the team delays containment and scoping.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_revoke-sessions.html
+  title: Revoke IAM role temporary security credentials
+  checked: '2026-12-13'
+  expect:
+  - Revoke active sessions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

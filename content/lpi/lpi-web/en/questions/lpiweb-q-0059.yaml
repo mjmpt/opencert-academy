@@ -1,0 +1,43 @@
+id: lpiweb-q-0059
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-035.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A route searches device records using a value supplied by a visitor. A review finds that the route appends
+  that text directly to the SQL string.
+question: What change best prevents the supplied value from changing the query structure?
+options:
+- id: a
+  text: Escape quote characters manually and keep concatenating the search text.
+- id: b
+  text: Convert the input to uppercase and use it as a SQL fragment.
+- id: c
+  text: Remove spaces from the value before appending it to the statement.
+- id: d
+  text: Place a SQL parameter marker in the statement and bind the search value.
+answer:
+- d
+explanation:
+  correct: A prepared statement binds the search input as a value, separate from the SQL expression structure.
+  wrong:
+    a: Manual escaping is error-prone and leaves the application constructing SQL from untrusted input.
+    b: Changing letter case does not make input safe to treat as SQL syntax.
+    c: Removing spaces neither guarantees safety nor preserves the intended search value.
+sources:
+- url: https://www.sqlite.org/lang_expr.html
+  title: SQL Language Expressions (SQLite)
+  checked: '2026-12-13'
+  expect:
+  - Parameters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

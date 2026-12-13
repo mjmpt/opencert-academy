@@ -1,0 +1,25 @@
+id: ckad-q-0064
+exam: ckad
+objective_ids:
+- ckad-5.1
+type: single
+difficulty_target: easy
+lang: ja
+scenario: チームは Ingress NetworkPolicy で API Pod を選択します。ある送信元を許可する Ingress ルールがない場合の効果を説明しているのはどれですか？
+question: その送信元からのトラフィックはどうなりますか？
+options:
+- id: a
+  text: Selector が宛先 Pod を指定するため、このポリシーは Egress だけを分離する。
+- id: b
+  text: Service に一致する Endpoint があれば、その送信元は自動的に許可される。
+- id: c
+  text: 選択された Pod は Ingress 分離され、その送信元からの通信は拒否されます。ただし、ネットワークプラグインがポリシーを適用している必要があります。
+- id: d
+  text: Namespace 内のすべての Pod を選択しない限り、ポリシーオブジェクトは拒否される。
+explanation:
+  correct: Ingress の対象として Pod を選択すると、その Pod は Ingress 分離されます。許可される通信は Ingress ルールで例外として定義します。Service の Endpoint
+    があってもポリシーを迂回できません。
+  wrong:
+    a: Ingress ポリシーは受信トラフィックから保護する Pod を選択し、選択された Pod を Ingress 分離します。
+    b: Service はトラフィックを Endpoint にルーティングしますが、選択された Pod に対する NetworkPolicy を回避しません。
+    d: NetworkPolicy は対象となる Pod だけを選択できます。Namespace 内の全 Pod を選択する必要はありません。

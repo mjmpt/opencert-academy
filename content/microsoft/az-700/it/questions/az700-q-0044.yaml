@@ -1,0 +1,22 @@
+id: az700-q-0044
+exam: az-700
+lang: it
+scenario: Un’azienda sostituisce `/old-login` con `/signin`. L’indirizzo nel browser deve aggiornarsi, così che
+  segnalibri e link copiati usino il percorso sostitutivo.
+question: Quale comportamento di Front Door soddisfa il requisito?
+options:
+- id: a
+  text: Una riscrittura URL da `/old-login` a `/signin`
+- id: b
+  text: Una regola di cache che memorizza la risposta di `/signin` sotto il vecchio percorso
+- id: c
+  text: Un percorso di origine che mappa tutte le richieste su `/signin`
+- id: d
+  text: Un reindirizzamento da `/old-login` all’URL HTTPS `/signin`
+explanation:
+  correct: Front Door usa un reindirizzamento per chiedere al client di aprire il nuovo URL HTTPS `/signin`. Una
+    riscrittura modifica solo la richiesta inviata all’origine e lascia invariato l’URL visibile al client.
+  wrong:
+    a: Una riscrittura modifica la richiesta inviata all’origine, lasciando invariato l’URL visibile al client.
+    b: La memorizzazione nella cache modifica il riutilizzo delle risposte e non trasferisce l’URL visibile al client.
+    c: Un percorso di origine modifica l’inoltro al backend e non comunica al browser di aggiornare l’indirizzo.

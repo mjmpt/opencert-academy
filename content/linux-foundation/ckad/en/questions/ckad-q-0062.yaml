@@ -1,0 +1,44 @@
+id: ckad-q-0062
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Admission rejects a Pod in a namespace enforcing the Restricted Pod Security Standard. It requests privileged
+  mode. What is the appropriate correction?
+question: What Pod change addresses privileged mode being rejected by Restricted enforcement?
+options:
+- id: a
+  text: Change namespace enforcement to Privileged
+- id: b
+  text: Grant the Pod a broader ClusterRoleBinding
+- id: c
+  text: Set allowPrivilegeEscalation true
+- id: d
+  text: Remove privileged mode and address any further admission findings
+answer:
+- d
+explanation:
+  correct: Restricted disallows privileged containers. Remove that setting and resolve any other reported controls.
+    Relaxing namespace policy undermines it; escalation worsens risk; RBAC does not affect Pod security admission.
+  wrong:
+    a: "Changing enforcement to Privileged weakens or bypasses the namespace control instead of making this Pod comply with Restricted."
+    c: "Restricted requires privilege escalation to be disabled; setting it true adds a violation."
+    b: "RBAC controls API permissions and does not change Pod Security Admission validation of the Pod specification."
+sources:
+- url: https://kubernetes.io/docs/concepts/security/pod-security-standards/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - Restricted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

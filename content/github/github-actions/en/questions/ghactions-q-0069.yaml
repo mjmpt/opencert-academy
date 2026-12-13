@@ -1,0 +1,44 @@
+id: ghactions-q-0069
+exam: github-actions
+objective_ids:
+- gha-actions-4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A tool returns a value containing arbitrary multiline text. An action author plans to write it into a
+  runner environment file with a fixed delimiter.
+question: What is the safest documented concern to address before using that format?
+options:
+- id: a
+  text: Assume masking will remove delimiter collisions
+- id: b
+  text: Convert the value to a workflow warning first
+- id: c
+  text: Write the delimiter into GITHUB_PATH instead
+- id: d
+  text: Ensure the delimiter cannot occur alone within the value
+answer:
+- d
+explanation:
+  correct: The multiline environment-file format relies on a delimiter, so the delimiter must not appear alone in
+    the data. Use a file or encoding for arbitrary content.
+  wrong:
+    a: Masking affects log redaction and does not change environment-file parsing.
+    b: A warning is a diagnostic annotation and does not make environment-file framing safe.
+    c: GITHUB_PATH adds executable search paths and is unrelated to storing arbitrary multiline values.
+sources:
+- url: https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions
+  title: Workflow commands for GitHub Actions
+  checked: '2026-12-13'
+  expect:
+  - delimiter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

@@ -1,0 +1,45 @@
+id: ghactions-q-0055
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A public repository's scheduled deployment workflow is producing invalid requests after a vendor API change.
+  The team plans to repair the workflow and resume it after review.
+question: Which action pauses future workflow triggers while preserving its definition in the repository?
+options:
+- id: a
+  text: Delete the YAML file from the default branch
+- id: b
+  text: Disable the workflow from the Actions page
+- id: c
+  text: Remove the schedule event from the YAML file
+- id: d
+  text: Archive the repository until the vendor responds
+answer:
+- b
+explanation:
+  correct: GitHub's workflow controls stop triggering while retaining the workflow file, which can later be enabled
+    again.
+  wrong:
+    a: Removing the file changes repository contents and does not provide a simple enabled-state toggle.
+    c: Removing one event leaves other configured triggers intact and requires a committed source edit.
+    d: Repository archiving affects broader repository access and collaboration; it is not the workflow-level pause
+      control.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-workflow-runs/disable-and-enable-workflows
+  title: Disabling and enabling a workflow (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - without having to delete the file from the repo
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

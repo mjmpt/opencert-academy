@@ -1,0 +1,45 @@
+id: lpidev-q-0036
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operations container needs to read a host-managed configuration file. The container must not modify
+  the source file, and the team has confirmed the host path exists.
+question: Which mount approach most directly expresses this requirement?
+options:
+- id: a
+  text: Attach an anonymous writable volume over the configuration directory
+- id: b
+  text: Copy the file into the container writable layer after startup
+- id: c
+  text: Publish the configuration directory as a host network port
+- id: d
+  text: Bind mount the host file to the container path as read-only
+answer:
+- d
+explanation:
+  correct: A read-only bind mount exposes the specified host-managed path while preventing writes through that mount
+    from the container.
+  wrong:
+    a: An anonymous volume is a different storage source and writable mode does not enforce the required read-only
+      access.
+    b: Copying creates an instance-local copy rather than exposing the host-managed source path.
+    c: Port publishing configures network access and has no role in mounting a file.
+sources:
+- url: https://docs.docker.com/engine/storage/bind-mounts/
+  title: Bind mounts (Docker Docs)
+  checked: '2026-12-13'
+  expect:
+  - Bind mounts have write access to files on the host by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

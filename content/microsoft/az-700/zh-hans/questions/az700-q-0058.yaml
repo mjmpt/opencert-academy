@@ -1,0 +1,20 @@
+id: az700-q-0058
+exam: az-700
+lang: zh-hans
+scenario: 团队在检查误报的同时，正在评估新的 Application Gateway WAF 策略。
+question: 哪种模式会记录匹配的请求，但不会阻止这些请求？
+options:
+- id: a
+  text: Prevention
+- id: b
+  text: Disabled
+- id: c
+  text: Detection
+- id: d
+  text: Redirect
+explanation:
+  correct: Detection 模式会监视并记录匹配的请求，同时允许请求继续处理。
+  wrong:
+    a: Prevention 会对匹配的请求应用已配置的操作。
+    b: Disabled 会暂停检查并跳过 WAF 评估。
+    d: Redirect 是操作设置，不是题目所述的 WAF 运行模式。

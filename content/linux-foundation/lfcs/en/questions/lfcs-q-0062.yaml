@@ -1,0 +1,45 @@
+id: lfcs-q-0062
+exam: lfcs
+objective_ids:
+- lfcs-storage-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A server uses /dev/vdc2 as swap today, but disk discovery order can change after hardware maintenance.
+  The administrator is adding a persistent fstab record.
+question: Which identifier is the best choice when the partition has a verified swap UUID?
+options:
+- id: a
+  text: Use /dev/vdc2, because kernel device names remain assigned to the same disk.
+- id: b
+  text: Use UUID=<verified-swap-uuid> with none and swap in the fstab fields.
+- id: c
+  text: Use the current mount directory of the partition as the swap target.
+- id: d
+  text: Use LABEL=<filesystem-label> and set the type field to ext4.
+answer:
+- b
+explanation:
+  correct: A verified UUID identifies the intended area independently of enumeration order; swap entries use none
+    for the target and swap for type.
+  wrong:
+    a: Device names can change when hardware discovery order changes, which is the stated risk.
+    c: A swap entry does not mount a filesystem at a directory; its target field is none.
+    d: The entry type must describe swap, and a filesystem label is not the verified swap UUID in this case.
+sources:
+- url: https://man7.org/linux/man-pages/man5/fstab.5.html
+  title: fstab(5) (Linux man-pages)
+  checked: '2026-12-13'
+  expect:
+  - LABEL=<label> or UUID=<uuid> may be given
+  - An entry swap denotes a file or partition to be used for swapping
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

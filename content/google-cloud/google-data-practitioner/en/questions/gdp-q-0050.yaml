@@ -1,0 +1,43 @@
+id: gdp-q-0050
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A bucket uses fine-grained access. An analyst still reads an object after their IAM role is removed.
+question: What should the owner inspect?
+options:
+- id: a
+  text: The BigQuery query cache only.
+- id: b
+  text: The object ACL, because ACL and IAM grants can operate in parallel.
+- id: c
+  text: The Eventarc trigger retry policy.
+- id: d
+  text: The billing export schedule.
+answer:
+- b
+explanation:
+  correct: Cloud Storage IAM and ACLs can both grant access in fine-grained mode; an object ACL may still authorize
+    the analyst.
+  wrong:
+    a: Query cache does not control Cloud Storage object access.
+    c: An Eventarc retry policy is not the bucket access mechanism.
+    d: Billing schedules do not explain object permissions.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/uniform-bucket-level-access
+  title: only one of the systems needs to grant the user permission
+  checked: '2026-12-13'
+  expect:
+  - Uniform bucket-level access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

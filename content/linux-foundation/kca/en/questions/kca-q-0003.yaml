@@ -1,0 +1,47 @@
+id: kca-q-0003
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During admission, a policy mutation adds a default label. A validation rule checks the resulting object.
+  The validation and mutation are defined in separate policies, and the team assumes the mutation policy always
+  runs first.
+question: Which statement best describes the documented evaluation model?
+options:
+- id: a
+  text: All validation rules run before mutation so they inspect only the submitted object.
+- id: b
+  text: A namespaced policy can override the cluster-wide policy order for its namespace.
+- id: c
+  text: Admission mutation runs before validation, but no general order is guaranteed across separate policies.
+- id: d
+  text: Policy names determine a stable alphabetical execution order across the cluster.
+answer:
+- c
+explanation:
+  correct: Kyverno applies mutation rules before validation rules during admission. The documentation does not promise
+    a general ordering across separate policies.
+  wrong:
+    a: The documented admission sequence applies mutation before validation, allowing validation to evaluate post-mutation
+      changes.
+    b: A namespaced policy cannot override or modify behavior described in a cluster-wide policy.
+    d: Policy names do not establish an alphabetical evaluation order.
+sources:
+- url: https://release-1-18-0.kyverno.io/docs/policy-types/cluster-policy/overview/
+  title: ClusterPolicy Overview (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - mutation rules are applied before validation rules
+  - There is no ordering within or across policies
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,46 @@
+id: cca-q-0038
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-observability-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A payment team reports intermittent HTTP failures to one service. Hubble is reachable through Relay, and
+  the operator wants to isolate HTTP events involving the destination pod before reviewing policy.
+question: Which command is the most direct first query?
+options:
+- id: a
+  text: cilium status --pod payment-api --protocol http
+- id: b
+  text: hubble observe --pod payment-api --protocol http
+- id: c
+  text: kubectl get networkpolicy --watch payment-api
+- id: d
+  text: hubble status --verdict DROPPED --protocol http
+answer:
+- b
+explanation:
+  correct: '`hubble observe` queries flow records, and the pod and protocol filters focus the output on the destination
+    workload and HTTP traffic.'
+  wrong:
+    a: '`cilium status` checks Cilium health and does not provide Hubble flow filters in this form.'
+    c: This is not a valid command for inspecting observed HTTP flows, and Kubernetes policy objects do not show
+      flow events.
+    d: '`hubble status` checks API connectivity; it is not the flow observation command for verdict-filtered traffic.'
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/hubble-cli/
+  title: Inspecting Network Flows with the CLI
+  checked: '2026-12-13'
+  expect:
+  - hubble observe --pod deathstar --protocol http
+  - The command below filters all traffic on the application layer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

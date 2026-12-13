@@ -1,0 +1,20 @@
+id: awsdeng-q-0085
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 更改联接后，报表查询变慢了，工程师希望检查计划中的操作。
+question: 应启用哪个编辑器功能？
+options:
+- id: a
+  text: Limit 100
+- id: b
+  text: 共享连接模式
+- id: c
+  text: Explain，可选用 Explain graph
+- id: d
+  text: 查询导出
+explanation:
+  correct: 启用 Explain 后，Query Editor v2 可以显示查询计划。
+  wrong:
+    a: 结果行显示无法说明执行计划的结构。
+    b: 连接共享会更改会话可见性，不会更改计划的呈现方式。
+    d: 导出会复制结果，而不是解释计划中的操作。

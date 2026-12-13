@@ -1,0 +1,20 @@
+id: az700-q-0052
+exam: az-700
+lang: zh-hans
+scenario: 开发人员报告说，从 Web VM 到 API VM 的 TCP 8443 流量遭到拒绝。
+question: Network Watcher 的哪项功能可以识别该特定流匹配的 NSG 规则？
+options:
+- id: a
+  text: Packet capture
+- id: b
+  text: Connection Monitor
+- id: c
+  text: IP flow verify
+- id: d
+  text: Topology
+explanation:
+  correct: IP flow verify 会评估指定的流，并报告该流是允许还是拒绝，以及匹配了哪条安全规则。
+  wrong:
+    a: Packet capture 会记录数据包，但不会以识别匹配的 NSG 规则作为主要结果。
+    b: Connection Monitor 会随时间评估连接状况，但题目要求的是为指定流报告匹配的安全规则。
+    d: Topology 会显示网络资源及其关系，而不会评估此流的元组。

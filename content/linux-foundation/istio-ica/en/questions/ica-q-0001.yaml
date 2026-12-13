@@ -1,0 +1,45 @@
+id: ica-q-0001
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer has confirmed the staging API endpoint and needs the standard Istio starting configuration
+  for a new cluster.
+question: Which command installs the default profile using the active Kubernetes context?
+options:
+- id: a
+  text: istioctl install --set profile=demo
+- id: b
+  text: istioctl install
+- id: c
+  text: istioctl manifest generate
+- id: d
+  text: helm install istiod istio/istiod -n istio-system
+answer:
+- b
+explanation:
+  correct: The direct install command uses the default profile against the cluster in the current Kubernetes configuration.
+  wrong:
+    a: This explicitly selects the demo profile, which is intended for evaluation rather than the standard starting
+      profile.
+    c: Manifest generation renders resources offline and does not perform the direct cluster installation.
+    d: This installs the Helm control-plane chart but omits the preceding base-chart step and is not the istioctl
+      default-profile command.
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/istioctl/
+  title: Install with Istioctl
+  checked: '2026-12-13'
+  expect:
+  - istioctl install
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

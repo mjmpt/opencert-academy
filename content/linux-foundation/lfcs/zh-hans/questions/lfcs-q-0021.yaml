@@ -1,0 +1,20 @@
+id: lfcs-q-0021
+exam: lfcs
+lang: zh-hans
+scenario: 管理员发现一个容器进程在无 root 的 Podman 容器内以 root 身份运行，并据此认为它拥有不受限制的主机 root 访问权限。主机账户配置了用户命名空间。
+question: 哪项说法最能说明权限边界？
+options:
+- id: a
+  text: 容器 root 始终与主机 root 拥有相同权限，因为二者都使用 UID 0。
+- id: b
+  text: 无 root 执行保证每个挂载的主机文件都为只读。
+- id: c
+  text: 无 root 执行会为所有容器进程禁用 SELinux 检查。
+- id: d
+  text: 无 root 执行使用用户命名空间，因此容器 root 映射在该命名空间内，不会自动成为主机 root。
+explanation:
+  correct: 在无 root 操作中，用户命名空间将容器身份映射到主机身份；容器中的 UID 0 本身并不会授予不受限制的主机 root 权限。
+  wrong:
+    a: 命名空间映射是关键区别，因此显示的数字 UID 相同并不能证明主机权限相同。
+    b: 挂载访问取决于挂载选项、主机权限和标签。无 root 模式不会使每个挂载都变为只读。
+    c: 用户命名空间和 SELinux 是彼此独立的控制机制。无 root 操作不会关闭 SELinux 策略。

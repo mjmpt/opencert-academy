@@ -1,0 +1,16 @@
+id: pmp-q-0186
+exam: pmp
+lang: pl
+scenario: "Kolejka do środowiska testowego blokuje wszystkie zespoły. Programiści tracą dwa dni w każdym cyklu, czekając na swoją kolej. Problem jest zgłaszany podczas codziennych spotkań od miesiąca, ale nikt nie podjął działań."
+question: "Który element wspomagający ma tu zastosowanie?"
+options:
+- { id: a, text: "Pozwalać zespołom codziennie walczyć o dostępne terminy" }
+- { id: b, text: "Przeznaczyć więcej czasu podczas codziennych spotkań na rozmowę o odczuciach" }
+- { id: c, text: "Ocenić wpływ przeszkód, ustalić ich priorytety i je uwidocznić oraz zastosować strategię interwencji, aby je usunąć lub ograniczyć" }
+- { id: d, text: "Czekać, aż zespół zarządzający środowiskiem sam zauważy problem" }
+explanation:
+  correct: "Usuwanie przeszkód wymaga ich oceny, ustalenia priorytetów, uwidocznienia i podjęcia działań. Miesiąc zgłaszania problemu na codziennych spotkaniach bez interwencji pokazuje, na czym polega błąd."
+  wrong:
+    a: "Codzienne spory marnują ograniczone zasoby."
+    b: "Rozmowa bez strategii interwencji niczego nie zmieni."
+    d: "Samo zauważenie problemu nie jest interwencją."

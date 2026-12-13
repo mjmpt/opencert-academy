@@ -1,0 +1,20 @@
+id: ghf-q-0040
+exam: github-foundations
+lang: ja
+scenario: ある開発者のプルリクエストには、同じリポジトリにあるIssue 42の修正全体が含まれています。レビュー担当者は、PRがデフォルトブランチにマージされた場合に限り、Issueをクローズするべきだと確認しています。
+question: 開発者は、Issue 42に修正を関連付け、マージ時にクローズするよう指定するために、PRの説明でどの参照を使うべきですか？
+options:
+- id: a
+  text: 'Related to #42。PRを開くとIssueが完了になります。'
+- id: b
+  text: 'クローズ用の参照としてサポートされているFixes #42。'
+- id: c
+  text: 'Subscribe #42。レビューが終わるまでIssueがブロックされます。'
+- id: d
+  text: 'Watch #42。IssueがPRの作成者に割り当てられます。'
+explanation:
+  correct: 'Fixes #42のようなクローズキーワードは、プルリクエストをIssueにリンクします。変更がデフォルトブランチにマージされると、GitHubはリンクされたIssueをクローズします。'
+  wrong:
+    a: 通常の関連付け参照はコンテキストを結び付けますが、マージ時にIssueをクローズすることは示しません。
+    c: Subscribeは会話の更新通知を管理するもので、Issueをブロックしたりクローズしたりしません。
+    d: Watchは通知の購読を管理するもので、PRのクローズ参照でも割り当て操作でもありません。

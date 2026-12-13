@@ -1,0 +1,20 @@
+id: ghf-q-0033
+exam: github-foundations
+lang: ko
+scenario: 조직에서 풀 리퀘스트 검토 범위의 공백을 찾고 Copilot 코드 검토 결과를 살펴보려고 합니다.
+question: 이러한 요구에 가장 적합한 출처는 무엇인가요?
+options:
+- id: a
+  text: 관심도가 풀 리퀘스트 품질을 측정하므로 별 수
+- id: b
+  text: 복제 수가 검토 범위를 나타내므로 Traffic 그래프
+- id: c
+  text: 포크가 Copilot 검토 결과를 보여주므로 네트워크 그래프
+- id: d
+  text: 별도의 액세스 요구 사항을 확인한 후 사용하는 조직 Repository Insights 환경
+explanation:
+  correct: 조직 소유 저장소의 Repository Insights는 별도의 액세스 요구 사항과 함께 풀 리퀘스트 활동 및 Copilot 코드 검토 결과를 보여줍니다.
+  wrong:
+    a: 별은 관심도를 나타내며 풀 리퀘스트 품질을 측정하지 않습니다.
+    b: Traffic 및 복제 활동은 검토 범위를 보고하지 않습니다.
+    c: 포크 네트워크에는 Copilot 검토 결과가 표시되지 않습니다.

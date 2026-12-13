@@ -1,0 +1,48 @@
+id: tf-q-0043
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared network is owned by a platform team. An application stack needs its ID to create a firewall rule
+  but must not manage the network lifecycle.
+question: Which block is appropriate for the network?
+options:
+- id: a
+  text: A resource block declaring a second network with the same name.
+- id: b
+  text: A data block that queries the existing network.
+- id: c
+  text: A destroy block that retains the network ID.
+- id: d
+  text: An output block that takes ownership of the network.
+answer:
+- b
+explanation:
+  correct: A data source reads an externally managed object and exposes its attributes.
+  wrong:
+    a: A resource asserts lifecycle ownership and risks duplicate management.
+    c: There is no destroy block for this purpose.
+    d: Output exposes values and does not own resources.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources
+  checked: '2026-12-12'
+  expect:
+  - fetch data from a range of data sources, including APIs, external Terraform workspaces, and function outputs
+- url: https://developer.hashicorp.com/terraform/language/resources
+  title: Learn about the workflow for creating and managing resources declared with the `resource` block in Terraform
+  checked: '2026-12-12'
+  expect:
+  - workflow for creating and managing resources in Terraform configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

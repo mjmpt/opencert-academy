@@ -1,0 +1,46 @@
+id: vault-q-0003
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1a
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A review finds confusion between an auth mount, an identity entity, and ACL policies. The team
+  needs to document where login occurs and how later API access is decided.
+question: Which two statements describe those roles accurately?
+options:
+- id: a
+  text: Changing a mount path automatically grants broader access to its tokens.
+- id: b
+  text: A successful login bypasses policy checks for reads.
+- id: c
+  text: The mount path locates a login method, while policy rules control path capabilities.
+- id: d
+  text: An entity can correlate aliases from multiple authentication methods.
+answer:
+- c
+- d
+explanation:
+  correct: An auth mount provides the login endpoint. ACL policies authorize later path operations, and
+    an entity can link aliases from multiple auth methods.
+  wrong:
+    a: Mount naming does not itself confer authorization.
+    b: Subsequent requests still require authorization.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/auth
+  title: Auth Methods (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Auth methods can be enabled/disabled using the CLI or the API.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

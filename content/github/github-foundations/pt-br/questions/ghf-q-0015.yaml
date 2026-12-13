@@ -1,0 +1,22 @@
+id: ghf-q-0015
+exam: github-foundations
+lang: pt-br
+scenario: Um repositório está configurado para exigir duas aprovações e verificações de status bem-sucedidas antes
+  da integração. No momento, uma verificação está falhando.
+question: O que a equipe precisa resolver antes que este repositório permita a integração?
+options:
+- id: a
+  text: Mesclar porque uma aprovação é suficiente em todos os repositórios
+- id: b
+  text: Resolver a verificação com falha e cumprir o requisito de aprovação configurado
+- id: c
+  text: Excluir o branch para limpar a verificação
+- id: d
+  text: Criar uma nova issue e mesclar sem executar novamente as verificações
+explanation:
+  correct: As regras do repositório podem exigir aprovações e verificações; todos os requisitos de mesclagem configurados
+    precisam ser atendidos.
+  wrong:
+    a: O enunciado afirma que são necessárias duas aprovações e uma verificação aprovada.
+    c: Excluir um branch não satisfaz uma verificação obrigatória com falha.
+    d: Uma issue não substitui a verificação de status obrigatória.

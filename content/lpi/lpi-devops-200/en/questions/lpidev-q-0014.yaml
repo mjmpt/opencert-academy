@@ -1,0 +1,43 @@
+id: lpidev-q-0014
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two engineers have each added commits to separate branches from the same base. The maintainer wants the
+  target history to record that both lines were joined.
+question: Which integration result explicitly records both histories as parents of a new commit?
+options:
+- id: a
+  text: A fast-forward that only advances the target reference.
+- id: b
+  text: A mixed reset that moves the target reference backward.
+- id: c
+  text: A lightweight tag created on the feature tip.
+- id: d
+  text: A merge commit that joins the two branch histories.
+answer:
+- d
+explanation:
+  correct: A merge commit has parents from the histories it joins and records the integration point.
+  wrong:
+    a: A fast-forward moves a reference and does not create a two-parent commit.
+    b: Reset moves a reference and does not join the two lines of work.
+    c: A lightweight tag names an object and does not integrate branches.
+sources:
+- url: https://git-scm.com/docs/git-merge
+  title: git-merge reference
+  checked: '2026-12-13'
+  expect:
+  - Join two or more development histories together
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

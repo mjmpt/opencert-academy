@@ -1,0 +1,45 @@
+id: tfadv-q-0071
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A run's plan shows a route addition and then pauses for human confirmation. The operator confirms it and
+  the apply completes successfully.
+question: Which statement accurately describes the evidence from this sequence?
+options:
+- id: a
+  text: Confirmation records a decision, and the completed apply records execution.
+- id: b
+  text: The plan alone proves the provider changed the route.
+- id: c
+  text: A successful apply proves the application is healthy.
+- id: d
+  text: Confirmation makes future plans from the branch automatically approved.
+answer:
+- a
+explanation:
+  correct: Planning, confirmation, and application are separate run stages. The completed apply is evidence that
+    Terraform executed the approved operations.
+  wrong:
+    b: A plan describes proposed actions. It does not show that Terraform applied them.
+    c: Terraform apply output does not replace independent application or network health checks.
+    d: Confirmation is associated with a particular run, not every future plan from that branch.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/workspaces/run/manage
+  title: Manage and view runs (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Confirm & Apply
+  - The output from both the terraform plan and terraform apply commands
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

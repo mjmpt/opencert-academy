@@ -1,0 +1,48 @@
+id: ghadmin-q-0102
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization uses an external vault action. The workflow can authenticate, but a job from
+  an unexpected repository can also obtain a staging credential.
+question: Which control should be fixed first?
+options:
+- id: a
+  text: Constrain the vault trust policy to the expected issuer, audience, repository, and deployment
+    context.
+- id: b
+  text: Increase the vault token lifetime so the action has time to complete.
+- id: c
+  text: Move the same credential into a wider organization secret.
+- id: d
+  text: Enable debug logging for every workflow run.
+answer:
+- a
+explanation:
+  correct: The unexpected repository indicates the identity trust claims are too broad. Restrict the subject
+    and audience to the intended workflow context.
+  wrong:
+    b: A longer-lived Vault token increases the time an improperly trusted repository can use the credential;
+      it does not narrow who may obtain it.
+    c: Moving the credential to a broader organization secret expands workflow availability and does not
+      correct the external Vault trust policy.
+    d: Debug logs can help diagnose a failure but do not prevent an unexpected repository identity from
+      satisfying the trust policy.
+sources:
+- url: https://docs.github.com/en/actions/concepts/security/openid-connect
+  title: OpenID Connect
+  checked: '2026-12-13'
+  expect:
+  - long-lived GitHub secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

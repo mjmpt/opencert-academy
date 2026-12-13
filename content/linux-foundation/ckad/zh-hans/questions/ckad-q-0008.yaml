@@ -1,0 +1,20 @@
+id: ckad-q-0008
+exam: ckad
+lang: zh-hans
+scenario: 某 API 必须在应用容器启动前验证生成的配置文件。
+question: 哪项 Pod 功能可以提供所需的启动顺序？
+options:
+- id: a
+  text: 应用程序上的就绪探针
+- id: b
+  text: 使用感知就绪状态选择器的 Service
+- id: c
+  text: 列表中排在第一位的第二个普通应用容器
+- id: d
+  text: 成功退出的常规 init 容器
+explanation:
+  correct: init 容器会先完成，然后常规应用容器才会启动。
+  wrong:
+    a: 就绪状态会在启动后控制流量。
+    c: 普通容器的启动顺序没有保证。
+    b: Service 不会控制容器启动顺序。

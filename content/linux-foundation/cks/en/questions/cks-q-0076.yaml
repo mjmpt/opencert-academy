@@ -1,0 +1,45 @@
+id: cks-q-0076
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A cluster operator reviews an audit policy after a RoleBinding change is missing from the central
+  records. The API server has an audit policy file configured, and the relevant request matches a metadata-level
+  rule.
+question: What information should the operator expect that matching rule to record?
+options:
+- id: a
+  text: The complete application container filesystem at request time.
+- id: b
+  text: The full request and response bodies, but no user identity.
+- id: c
+  text: Only a Kubernetes Event object created by the RoleBinding controller.
+- id: d
+  text: The user and request context without the request or response body.
+answer:
+- d
+explanation:
+  correct: Metadata level records request context such as user, timestamp, resource, and verb without
+    request or response bodies.
+  wrong:
+    a: Audit events record API activity, not snapshots of container filesystems.
+    b: Capturing bodies requires a higher audit level, and the stated option incorrectly omits metadata.
+    c: API audit records are different from Kubernetes Event objects and describe API request activity.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - log events with metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

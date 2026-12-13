@@ -1,0 +1,43 @@
+id: tf-q-0083
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two Terraform commands target the same supported backend state, and the second cannot proceed because
+  the first holds the state lock.
+question: What mechanism coordinates them?
+options:
+- id: a
+  text: A state lock
+- id: b
+  text: snapshot
+- id: c
+  text: lease
+- id: d
+  text: workspace
+answer:
+- a
+explanation:
+  correct: A state lock coordinates operations that could write the same state.
+  wrong:
+    b: A snapshot is a saved state version, not the coordination token.
+    c: A lease may be a backend-specific implementation term, but the Terraform concept asked for is a lock.
+    d: Workspace identifies state context; it is not the held coordination mechanism.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/state/locking
+  title: State Locking
+  checked: '2026-12-12'
+  expect:
+  - State locking happens automatically on all operations that could write state.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

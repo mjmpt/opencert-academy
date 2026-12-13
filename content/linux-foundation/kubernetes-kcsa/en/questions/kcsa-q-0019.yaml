@@ -1,0 +1,45 @@
+id: kcsa-q-0019
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital developer's client certificate is accepted, but a request to delete a Deployment returns HTTP
+  403. The cluster team is separating identity checks from permission checks.
+question: Which API server stage determines whether the identified developer may delete that resource?
+options:
+- id: a
+  text: Persistence, because etcd decides which user may issue each API verb.
+- id: b
+  text: Authorization, because it evaluates the requested action against access policy.
+- id: c
+  text: Authentication, because it maps the client credential to a user identity.
+- id: d
+  text: Admission, because it validates every read and write before identification.
+answer:
+- b
+explanation:
+  correct: Authorization evaluates whether the authenticated identity can perform the requested verb on that resource.
+  wrong:
+    a: The API server mediates access to stored objects. The backing datastore is not the user's Kubernetes authorization
+      policy engine.
+    c: Authentication establishes the caller's identity. It does not grant delete permission.
+    d: Admission evaluates applicable object operations after authorization. It is not the identity mapping stage
+      and does not govern every read.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/controlling-access/
+  title: Controlling Access to the Kubernetes API
+  checked: '2026-12-13'
+  expect:
+  - Transport security
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

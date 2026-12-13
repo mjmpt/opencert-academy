@@ -1,0 +1,20 @@
+id: dbde-q-0001
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 보고 분석가는 SQL 웨어하우스를 시작할 수 있지만 `main.sales.orders`을(를) 쿼리할 때 권한 오류가 발생합니다. Unity Catalog에서 카탈로그와 스키마를 관리합니다.
+question: 어떤 액세스 검토가 실패 원인을 가장 잘 진단합니까?
+options:
+- id: a
+  text: 분석가에게 클라우드 스토리지 버킷에 대한 직접 액세스 권한만 부여합니다.
+- id: b
+  text: SQL 웨어하우스 크기를 늘리고 쿼리를 다시 시도합니다.
+- id: c
+  text: 마지막으로 테이블에 쓴 클러스터를 다시 시작합니다.
+- id: d
+  text: 사용자 또는 그룹에 카탈로그와 스키마 사용 권한 및 테이블에 대한 SELECT 권한이 있는지 확인합니다.
+explanation:
+  correct: Unity Catalog 권한 부여는 관리 대상 객체와 네임스페이스 사용에 적용되며, 컴퓨팅 가용성은 별개입니다.
+  wrong:
+    a: 스토리지에 직접 액세스하는 것은 의도된 관리 대상 테이블 권한을 대신하지 않으며 승인된 액세스 경로를 우회할 수 있습니다.
+    b: 웨어하우스 용량은 실행에 영향을 주지만 관리 대상 테이블을 읽을 권한에는 영향을 주지 않습니다.
+    c: 클러스터를 다시 시작해도 Unity Catalog 권한은 변경되지 않습니다.

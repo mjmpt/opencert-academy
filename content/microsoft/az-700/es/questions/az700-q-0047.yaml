@@ -1,0 +1,27 @@
+id: az700-q-0047
+exam: az-700
+lang: es
+scenario: Una empresa tiene puntos de conexión privados para dos cuentas de almacenamiento del mismo tipo
+  de servicio. El administrador quiere usar DNS privado para ambas sin perder el registro de ninguno de
+  los puntos de conexión. Seleccione dos acciones.
+question: ¿Qué dos acciones debe realizar el administrador?
+options:
+- id: a
+  text: Vincular la zona DNS privada adecuada a las redes virtuales que necesitan resolución
+- id: b
+  text: Asociar la misma zona DNS privada de un único servicio a los grupos de zonas de ambos puntos de
+    conexión sin comprobar el comportamiento de los registros
+- id: c
+  text: Usar la zona DNS privada específica del servicio documentada y mantener correctamente asociados
+    los registros de los puntos de conexión
+- id: d
+  text: Reemplazar los nombres de host de la aplicación por la dirección IP de la NIC de cada punto de
+    conexión
+explanation:
+  correct: La configuración de DNS de los puntos de conexión privados depende de zonas privadas vinculadas
+    y de una gestión cuidadosa de varios puntos de conexión para servicios similares.
+  wrong:
+    b: Microsoft advierte que asociar una zona a varios puntos de conexión de servicios similares puede
+      eliminar el registro A inicial.
+    d: Las IP codificadas en la configuración omiten DNS y pueden interrumpir la validación del nombre
+      de host TLS y el comportamiento del servicio.

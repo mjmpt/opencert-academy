@@ -1,0 +1,20 @@
+id: psmi-q-0028
+exam: psm-i
+lang: zh-hans
+scenario: 一个团队希望检查团队成员之间的互动、工具和完成的定义，以提高效能。
+question: 哪项活动适合？
+options:
+- id: a
+  text: Sprint 评审
+- id: b
+  text: 每日 Scrum
+- id: c
+  text: Sprint 回顾
+- id: d
+  text: Sprint 计划
+explanation:
+  correct: Sprint 回顾检查上一个 Sprint 的情况，包括人员、互动、工具和完成的定义，并据此规划改进。
+  wrong:
+    a: Sprint 评审检查产品成果，并与利益相关者考虑未来的调整。
+    b: 每日 Scrum 供开发人员检查 Sprint 目标的进展并调整计划。
+    d: Sprint 计划制定 Sprint 目标，并规划该 Sprint 的工作。

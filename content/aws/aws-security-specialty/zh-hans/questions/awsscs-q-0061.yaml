@@ -1,0 +1,20 @@
+id: awsscs-q-0061
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 某支付服务使用的数据库密码必须按计划定期更改。团队目前将其存储为 Parameter Store SecureString，且没有更新数据库凭证的流程。
+question: 哪项更改最能满足凭证生命周期要求？
+options:
+- id: a
+  text: 保留 SecureString，并安排每月重启一次实例。
+- id: b
+  text: 使用客户 KMS 密钥加密部署存储库中的密码。
+- id: c
+  text: 将密码存储为 String 参数，并限制控制台访问。
+- id: d
+  text: 将凭证移至 Secrets Manager，并配置经过测试的轮换工作流。
+explanation:
+  correct: Secrets Manager 专为凭证设计，并支持轮换工作流，以协调存储的值与目标服务。
+  wrong:
+    a: 重启实例不会更改数据库密码，也不会更新存储的值。
+    b: 即使对存储库进行加密，团队仍需负责分发凭证并在目标端轮换凭证，而且这会扩大部署身份的暴露范围。
+    c: String 参数未加密，限制控制台访问也无法实现凭证轮换。

@@ -1,0 +1,25 @@
+id: lfcs-q-0079
+exam: lfcs
+lang: de
+scenario: Ein systemd-Dienst meldet, dass er keine weiteren Dateien öffnen kann. Das Limit der interaktiven Shell
+  des Administrators ist höher, daher benötigt das Team Informationen zum laufenden Daemon.
+question: Welche Prüfung meldet direkt die aktuellen Ressourcenlimits des Daemon-Prozesses?
+options:
+- id: a
+  text: '`ulimit -n` in der interaktiven Shell des Administrators ausführen.'
+- id: b
+  text: '`/etc/security/limits.conf` lesen, ohne den Prozess zu prüfen.'
+- id: c
+  text: '`prlimit --pid 2480` für die aktuelle PID des Daemons ausführen.'
+- id: d
+  text: '`df -h /var/log` ausführen, um die Obergrenze für geöffnete Dateien des Daemons anzuzeigen.'
+explanation:
+  correct: '`prlimit` kann Limits für eine angegebene PID abrufen und misst damit den im Vorfall genannten Prozess
+    statt einer anderen Shell.'
+  wrong:
+    a: Das Limit der Shell gilt für diese Shell und ihre Kindprozesse. Es belegt nicht, welche Limits ein bereits
+      laufender Systemdienst geerbt hat.
+    b: Die Datei kann die PAM-Sitzungsrichtlinie beschreiben, belegt aber weder, welcher Starter diesen Daemon gestartet
+      hat, noch welche Werte sein laufender Prozess hat.
+    d: '`df` meldet die Dateisystemkapazität. Es zeigt weder Ressourcenlimits von Prozessen noch die Anzahl geöffneter
+      Dateideskriptoren an.'

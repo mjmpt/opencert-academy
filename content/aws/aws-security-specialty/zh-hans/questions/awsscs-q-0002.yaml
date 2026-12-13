@@ -1,0 +1,20 @@
+id: awsscs-q-0002
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 安全团队已在多个区域启用 Security Hub CSPM，并希望分析人员在一个指定区域查看来自关联区域的调查发现。团队还需要为集成产品的调查发现提供通用表示形式。
+question: 哪种设计能直接满足这两项要求？
+options:
+- id: a
+  text: 使用 EventBridge Pipes 将每项调查发现转换为 CloudWatch 指标。
+- id: b
+  text: 将每个区域的 CloudWatch 警报历史记录导出到共享控制面板。
+- id: c
+  text: 在每个成员账户中配置单区域 CloudTrail 跟踪。
+- id: d
+  text: 启用跨区域聚合，并使用规范化的 ASFF 调查发现字段。
+explanation:
+  correct: Security Hub CSPM 会将集成调查发现规范化为 ASFF，并可将关联区域中的新增和更新调查发现聚合到选定的聚合区域。
+  wrong:
+    a: Pipes 支持点对点事件处理，但将调查发现转换为指标并不能提供 Security Hub 的跨区域调查发现聚合功能。
+    b: 警报历史记录提供 CloudWatch 警报的状态转换信息。它不会规范化安全调查发现，也不会聚合 Security Hub 记录。
+    c: CloudTrail 会记录账户活动，但单独的跟踪无法提供所需的通用调查发现格式或 Security Hub 聚合功能。

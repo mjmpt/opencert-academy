@@ -1,0 +1,23 @@
+id: ghactions-q-0002
+exam: github-actions
+lang: pt-br
+scenario: Um fluxo de trabalho do repositório tem workflow_dispatch, mas o botão Run workflow não aparece para o
+  gerente de versões. O arquivo do fluxo de trabalho existe somente em um branch de recurso.
+question: O que o administrador deve verificar primeiro?
+options:
+- id: a
+  text: Se o fluxo de trabalho usa uma expressão cron com um horário futuro.
+- id: b
+  text: Se o fluxo de trabalho inclui um filtro de branch para pull_request.
+- id: c
+  text: Se o arquivo do fluxo de trabalho está presente no branch padrão do repositório.
+- id: d
+  text: Se uma saída do trabalho está declarada para o evento de execução manual.
+explanation:
+  correct: O arquivo do fluxo de trabalho precisa estar no branch padrão para que a execução manual esteja disponível,
+    então o fato de o arquivo existir somente no branch de recurso explica a ausência do controle.
+  wrong:
+    a: Um agendamento cron não tem relação com o controle manual Run workflow.
+    b: A filtragem de pull requests afeta os eventos de pull request correspondentes e não habilita a execução manual.
+    d: As saídas de trabalhos passam valores após a execução dos trabalhos e não são necessárias para o botão de
+      início manual.

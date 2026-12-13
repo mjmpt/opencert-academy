@@ -1,0 +1,22 @@
+id: ghf-q-0076
+exam: github-foundations
+lang: es
+scenario: Un ingeniero habilita la autenticación de dos factores (2FA) y quiere iniciar sesión en el navegador en
+  un solo paso que cumpla tanto los requisitos de contraseña como los del segundo factor.
+question: ¿Qué debería configurar el ingeniero?
+options:
+- id: a
+  text: Una clave de implementación del repositorio
+- id: b
+  text: Un token de acceso personal
+- id: c
+  text: Un agente SSH
+- id: d
+  text: Una clave de acceso
+explanation:
+  correct: Con la autenticación de dos factores (2FA) habilitada, una clave de acceso puede cumplir los requisitos
+    de contraseña y 2FA para iniciar sesión en el navegador.
+  wrong:
+    a: Una clave de implementación concede acceso al repositorio para la automatización.
+    b: Un token sirve para flujos de trabajo de API o HTTPS, no para iniciar sesión en el navegador.
+    c: Un agente SSH administra credenciales SSH, no la autenticación 2FA del navegador.

@@ -1,0 +1,53 @@
+id: gcpnet-q-0069
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A compliance team requires build workers to reach only approved HTTP and HTTPS destinations. Workers currently
+  have a default route and Public Cloud NAT. They can be configured to use Secure Web Proxy.
+question: Which design enforces the intended web egress policy?
+options:
+- id: a
+  text: Allow TCP 443 directly from the build subnet and rely on NAT IP allowlisting.
+- id: b
+  text: Enable Public NAT and assume it blocks all destinations absent from a NAT rule.
+- id: c
+  text: Create a deny-by-default proxy policy with narrow destination allows, configure workers to use the proxy,
+    and restrict direct egress paths.
+- id: d
+  text: Attach a Cloud Armor backend policy to each build VM.
+answer:
+- c
+explanation:
+  correct: Secure Web Proxy evaluates outbound web requests. Client configuration and network controls are needed
+    so direct paths cannot bypass the proxy; NAT can still translate the proxy’s outbound connections.
+  wrong:
+    a: A broad direct TCP 443 path allows clients to bypass hostname policy, and NAT IP allowlisting concerns source
+      identity rather than destinations.
+    b: Cloud NAT translates addresses and does not make destination authorization decisions.
+    d: Cloud Armor backend policies protect supported inbound resources and do not govern VM web egress.
+sources:
+- url: https://cloud.google.com/secure-web-proxy/docs/overview
+  title: Secure Web Proxy overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - deny-all
+  - filters destination hostnames, URLs, headers, and methods
+- url: https://cloud.google.com/nat/docs/overview
+  title: Cloud NAT overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - doesn't allow unsolicited inbound connections
+  - Public NAT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

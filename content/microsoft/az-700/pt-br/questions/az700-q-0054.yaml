@@ -1,0 +1,24 @@
+id: az700-q-0054
+exam: az-700
+lang: pt-br
+scenario: Uma regra de administrador de segurança do VNet Manager nega um fluxo de gerenciamento. Um administrador
+  adiciona uma regra de permissão no NSG, mas o fluxo continua sendo negado.
+question: O que explica esse resultado?
+options:
+- id: a
+  text: As regras de NSG são avaliadas antes das regras do VNet Manager, por isso a permissão tem prioridade maior.
+- id: b
+  text: Os grupos de segurança de aplicativos sempre substituem as regras de administrador de segurança e as regras
+    de NSG.
+- id: c
+  text: O Bastion nega automaticamente todo o tráfego de gerenciamento quando um NSG está associado.
+- id: d
+  text: As regras de administrador de segurança são avaliadas antes das regras de NSG.
+explanation:
+  correct: As regras de administrador de segurança do VNet Manager são avaliadas antes das regras de NSG, portanto
+    uma negação central não pode ser revertida por uma permissão local no NSG.
+  wrong:
+    a: A ordem de avaliação é inversa à explicação apresentada.
+    b: Os grupos de segurança de aplicativos são referências usadas nas regras de NSG e não substituem as políticas
+      centrais ou do NSG.
+    c: O Bastion não nega fluxos automaticamente porque um NSG está associado.

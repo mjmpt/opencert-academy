@@ -1,0 +1,45 @@
+id: az700-q-0060
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A managed rule blocks a legitimate search request because one query parameter uses a documented legacy
+  format.
+question: What is the safest tuning approach?
+options:
+- id: a
+  text: Use logs to identify the exact rule and field, then create the narrowest justified exclusion
+- id: b
+  text: Disable the managed rule set and rely only on NSGs
+- id: c
+  text: Exclude the entire query string from all managed rules
+- id: d
+  text: Keep detection mode forever so requests are never blocked
+answer:
+- a
+explanation:
+  correct: Use WAF logs to confirm the false positive, then narrowly exclude only the necessary field for the relevant
+    rule.
+  wrong:
+    b: NSGs filter network flows and do not replace application-layer WAF inspection.
+    c: A broad exclusion removes inspection from unrelated query data.
+    d: Detection mode observes but does not provide blocking protection.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/web-application-firewall/secure-web-application-firewall
+  title: Secure your Azure Web Application Firewall deployment (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Start managed rule sets in Detection mode before Prevention mode
+  - review WAF logs, tune exclusions and overrides
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

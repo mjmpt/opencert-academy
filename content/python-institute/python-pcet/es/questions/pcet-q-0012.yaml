@@ -1,0 +1,24 @@
+id: pcet-q-0012
+exam: python-pcet
+lang: es
+scenario: Un servicio de citas añadió una segunda clínica y ahora acepta marcas de tiempo de varias zonas horarias.
+  La lista de riesgos existente se redactó antes de esta ampliación.
+question: ¿Qué debería hacer el responsable de pruebas con la priorización anterior?
+options:
+- id: a
+  text: Mantenerla sin cambios porque la versión anterior superó sus pruebas.
+- id: b
+  text: Eliminar todos los riesgos anteriores y probar únicamente la nueva clínica.
+- id: c
+  text: Dejar de probar porque ahora los requisitos son más complejos.
+- id: d
+  text: Reevaluar los riesgos y añadir condiciones para el contexto de zonas horarias modificado.
+explanation:
+  correct: Los nuevos usuarios y contextos de marcas de tiempo pueden cambiar la probabilidad y el impacto de los
+    fallos, por lo que la estrategia debería actualizarse con casos pertinentes.
+  wrong:
+    a: Un resultado satisfactorio anterior se aplica al contexto probado y no demuestra la seguridad en el entorno
+      ampliado.
+    b: El comportamiento existente todavía puede ser importante, por lo que no se justifica descartar todos los
+      riesgos anteriores.
+    c: La complejidad requiere un diseño y una priorización cuidadosos de las pruebas, no abandonar las pruebas.

@@ -1,0 +1,41 @@
+id: cnpe-q-0038
+exam: cnpe
+objective_ids:
+- cnpe-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+status: draft
+lang: en
+scenario: A worker container entered CrashLoopBackOff after a configuration rollout. Current logs show only a short
+  startup message, and the Pod description records two recent restarts. The operator needs the failure output from
+  the instance that just exited.
+question: Which command retrieves that prior container instance's logs?
+options:
+- id: a
+  text: kubectl logs report-worker-6bbd -n reports -c worker --previous
+- id: b
+  text: kubectl get events -A --sort-by=.metadata.creationTimestamp
+- id: c
+  text: kubectl logs report-worker-6bbd -n reports -c worker
+- id: d
+  text: kubectl describe node worker-3
+answer:
+- a
+explanation:
+  correct: The previous flag requests output from the prior instance of the selected container when that output
+    is available, which fits a container that has restarted.
+  wrong:
+    b: A cluster-wide event listing can provide lifecycle clues, but it does not return the prior container log
+      stream.
+    c: This command requests the current worker container's logs, which may omit the output from the instance that
+      exited.
+    d: Node description can reveal node conditions and events, but it does not retrieve the exited container's application
+      output.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Logging Architecture
+  checked: '2026-12-13'
+  expect:
+  - use kubectl logs --previous to retrieve logs from a previous instantiation of a container
+exam_version: Current CNCF CNPE curriculum, unversioned

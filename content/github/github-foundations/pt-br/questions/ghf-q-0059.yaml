@@ -1,0 +1,22 @@
+id: ghf-q-0059
+exam: github-foundations
+lang: pt-br
+scenario: Um responsável edita `.devcontainer/devcontainer.json` para adicionar uma ferramenta obrigatória. Um Codespace
+  que já está em execução continua sem ela.
+question: Que ação aplica a configuração atualizada a esse Codespace?
+options:
+- id: a
+  text: Mudar para um plano pessoal do Copilot
+- id: b
+  text: Alterar a visibilidade do repositório
+- id: c
+  text: Criar uma implantação do GitHub Pages
+- id: d
+  text: Reconstruir o contêiner
+explanation:
+  correct: A documentação dos contêineres de desenvolvimento informa que as alterações de configuração podem ser
+    aplicadas reconstruindo o contêiner.
+  wrong:
+    a: A seleção do plano do Copilot não instala ferramentas em um Codespace.
+    b: A visibilidade do repositório não aplica a configuração do contêiner.
+    c: A implantação do Pages não tem relação com a configuração do ambiente de desenvolvimento.

@@ -1,0 +1,21 @@
+id: cks-q-0034
+exam: cks
+lang: ja
+scenario: あるチームが、namespace 内のすべての Pod を選択する、送信専用の NetworkPolicy を追加します。policyTypes には Egress が指定され、egress ルールはありません。CNI
+  は Kubernetes NetworkPolicy をサポートしています。
+question: 選択された Pod について、チームはどのような送信動作を想定すべきですか？
+options:
+- id: a
+  text: 他の namespace への接続だけが拒否され、インターネットアクセスは許可されたままになる。
+- id: b
+  text: 別のルールで許可されない限り、DNS を含む新しい送信接続は拒否される。
+- id: c
+  text: ポリシーは受信アクセスを変更するが、すべての送信接続は変更されない。
+- id: d
+  text: 一致する ingress ポリシーが作成されるまで、送信接続は許可される。
+explanation:
+  correct: Egress 分離が適用されると、適用対象の egress ルールに一致するトラフィックだけが許可されます。egress エントリがない場合、新しい宛先への送信は許可されず、DNS には個別の許可が必要です。
+  wrong:
+    a: Egress 分離の適用後もインターネットアクセスがデフォルトで維持されることはありません。
+    c: policyTypes により、このポリシーは ingress ではなく egress に適用されます。
+    d: Ingress 分離と egress 分離は、独立した方向に適用されます。

@@ -1,0 +1,20 @@
+id: awsdeng-q-0040
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某 Glue 流式 ETL 作业从一个关联到 AWS Glue Schema Registry 的 Data Catalog 表读取数据。注册表架构发生更改，但正在运行的作业仍使用已加载的配置。
+question: AWS 文档指定应对流式作业执行哪项操作，以反映架构更改？
+options:
+- id: a
+  text: 架构更改后重启 AWS Glue 流式作业。
+- id: b
+  text: 重命名 Kinesis 流，使作业自动发现新架构。
+- id: c
+  text: 在 DynamoDB 中运行表扫描，以刷新 Glue 架构缓存。
+- id: d
+  text: 在下一个批次之前删除并重新创建 Data Catalog 数据库。
+explanation:
+  correct: AWS 文档指出，Glue 流式作业需要重启才能反映注册表架构更改。
+  wrong:
+    b: 无需重命名源流，而且这样做可能会破坏源配置。
+    c: DynamoDB 与刷新此 Glue 流式作业使用的架构无关。
+    d: 删除目录数据库具有破坏性，也不是文档中指定的刷新操作。

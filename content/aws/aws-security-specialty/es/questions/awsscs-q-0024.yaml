@@ -1,0 +1,26 @@
+id: awsscs-q-0024
+exam: aws-security-specialty
+lang: es
+scenario: Un responsable del incidente ha aislado una carga de trabajo comprometida y restaurado el servicio desde
+  una imagen de confianza. Durante la validación, los investigadores descubren una segunda cuenta con actividad
+  relacionada.
+question: ¿Qué debe hacer el responsable a continuación?
+options:
+- id: a
+  text: Cierre el incidente porque la carga de trabajo original superó su comprobación de estado.
+- id: b
+  text: Continúe la recuperación sin cambiar el alcance actual del incidente.
+- id: c
+  text: Vuelva al análisis, amplíe el alcance y aplique medidas de contención cuando las pruebas lo justifiquen.
+- id: d
+  text: Elimine los recursos de la segunda cuenta antes de registrar su estado.
+explanation:
+  correct: Las fases de respuesta a incidentes pueden repetirse. La actividad relacionada en otra cuenta cambia
+    el alcance y requiere análisis, con medidas de contención basadas en la amenaza y el impacto.
+  wrong:
+    a: El estado correcto de la aplicación no demuestra que los recursos y las identidades relacionados sean seguros
+      ni que el incidente esté contenido.
+    b: Continuar la recuperación con un alcance que se sabe incompleto conlleva el riesgo de devolver los sistemas
+      afectados al servicio antes de comprender el incidente en su conjunto.
+    d: Eliminar recursos antes de preservar las pruebas pertinentes puede perjudicar la investigación y causar un
+      impacto evitable en el servicio.

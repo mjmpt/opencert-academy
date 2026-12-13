@@ -1,0 +1,16 @@
+id: itil-q-0026
+exam: itil5f
+lang: pl
+scenario: "W połowie eksploatacji informacje zwrotne od odbiorców pokazują, że funkcja szkodzi rezultatowi, któremu miała służyć. Zespół przekazuje problem z powrotem do przeprojektowania i ponownego zbudowania rozwiązania."
+question: "Jak opisuje się tę pętlę w terminologii cyklu życia?"
+options:
+  - { id: a, text: "Dowodzi, że działania w cyklu życia były niepotrzebne" }
+  - { id: b, text: "To błąd cyklu życia, ponieważ eksploatacja musi być etapem końcowym" }
+  - { id: c, text: "To wada zarządzania projektem bez znaczenia dla cyklu życia" }
+  - { id: d, text: "To normalne iteracyjne wykorzystanie cyklu życia. Wiedza z eksploatacji i wsparcia ponownie zasila odkrywanie, projektowanie i budowanie" }
+explanation:
+  correct: "Pętle informacji zwrotnych są oczekiwane. Dowody z eksploatacji zmieniają sposób odkrywania i projektowania, dzięki czemu cykl życia pozwala stale tworzyć wartość."
+  wrong:
+    a: "Późniejsze wnioski zależą od tego, czy wcześniejsze działania miały jasno określone cele i wyniki."
+    b: "Powrót do wcześniejszych działań jest przewidzianym elementem, a nie porażką."
+    c: "Ta pętla jest mechanizmem cyklu życia. Utrzymuje zgodność produktów z oczekiwanymi rezultatami, gdy zmieniają się warunki."

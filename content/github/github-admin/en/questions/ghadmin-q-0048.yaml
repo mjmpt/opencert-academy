@@ -1,0 +1,44 @@
+id: ghadmin-q-0048
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-2.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report suggests that two Cloud accounts may belong to one employee. Their account emails differ, and
+  a recent identity correction has not appeared in the latest license report.
+question: Which investigation best follows GitHub's documented troubleshooting guidance?
+options:
+- id: a
+  text: Compare display names and delete the less active account.
+- id: b
+  text: Review verified-domain email mismatches and the last license sync.
+- id: c
+  text: Ask the employee to remove access from one organization.
+- id: d
+  text: Export repository activity and infer which account is primary.
+answer:
+- b
+explanation:
+  correct: The guidance recommends reviewing verified-domain mismatches, matching email addresses across accounts,
+    and checking whether a sync occurred after a correction.
+  wrong:
+    a: Display-name similarity does not establish identity, and deletion needs an authorized access review.
+    c: Organization removal does not resolve an account matching or synchronization issue.
+    d: Repository activity is not the documented identity reconciliation method.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/billing/how-tos/troubleshooting/enterprise-license-usage
+  title: Troubleshooting license usage for GitHub Enterprise
+  checked: '2026-12-13'
+  expect:
+  - same email address is associated with all of the user's accounts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

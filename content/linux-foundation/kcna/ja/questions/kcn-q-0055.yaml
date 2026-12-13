@@ -1,0 +1,20 @@
+id: kcn-q-0055
+exam: kcna
+lang: ja
+scenario: Service に Ready なエンドポイントがありません。Pod は Running ですが、どの Pod でも Readiness Probe が失敗しています。
+question: 次に行う最善の対応は何ですか。
+options:
+- id: a
+  text: Probe の設定とアプリケーションの Readiness 動作を調べる
+- id: b
+  text: Service を NodePort に変更する
+- id: c
+  text: 直ちに Deployment のレプリカ数を増やす
+- id: d
+  text: Service を削除して再作成する
+explanation:
+  correct: Running であることは Ready であることを意味しません。Probe のパス、ポート、応答をアプリケーションの動作と照合し、Readiness の定義または根本の障害を修正します。
+  wrong:
+    b: NodePort への変更は公開方法を変えるだけで、Ready でない Pod を Ready にはしません。
+    c: 同じ Probe が失敗したままレプリカを増やしても、Ready なエンドポイントが得られない可能性があります。
+    d: Service を再作成しても Pod の Readiness 失敗は解消しません。

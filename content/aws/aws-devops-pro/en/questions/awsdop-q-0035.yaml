@@ -1,0 +1,45 @@
+id: awsdop-q-0035
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An organization wants to block member account roles from using unapproved Regions while preserving a separate
+  role grant that allows deployments in approved Regions.
+question: How should the controls be composed?
+options:
+- id: a
+  text: Use only an SCP allow list because it grants the role permitted actions
+- id: b
+  text: Use only the role trust policy to block AWS service operations
+- id: c
+  text: Use an SCP as the maximum-permission guardrail and IAM policies to grant the deployment role allowed actions
+- id: d
+  text: Use a resource policy on each resource as the organization-wide maximum
+answer:
+- c
+explanation:
+  correct: The SCP constrains maximum permissions, while IAM policies grant the role the actions it needs. Both
+    must permit the intended operation.
+  wrong:
+    a: SCPs never grant permissions; IAM permission policies are still required.
+    b: A trust policy controls who may assume a role, not the actions its session may perform.
+    d: Resource policies do not replace organization-level SCP guardrails for principals across member accounts.
+sources:
+- url: https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies_scps.html
+  title: Service control policies
+  checked: '2026-12-13'
+  expect:
+  - SCPs do not grant permissions
+  - effective permissions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

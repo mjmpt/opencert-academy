@@ -1,0 +1,44 @@
+id: kca-q-0047
+exam: kca
+objective_ids:
+- kca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During admission review, two matching Kyverno policies each mutate a Pod, and a validation policy then
+  checks the result. The team asks whether one policy can be relied on to run after the other.
+question: What ordering behavior should the administrator design around?
+options:
+- id: a
+  text: All matching mutations run before validations, without a general order among policies.
+- id: b
+  text: Each policy completes all rules before the next policy starts.
+- id: c
+  text: Policies are evaluated alphabetically by metadata.name.
+- id: d
+  text: Validation rules run first and mutations run only after they pass.
+answer:
+- a
+explanation:
+  correct: Kyverno applies matching mutation rules before validation during admission, and does not provide general
+    ordering across policies.
+  wrong:
+    b: Processing is not defined as completing each policy in isolation before moving to another.
+    c: Policy names do not establish an ordering contract.
+    d: The documented admission order applies mutations before validations.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/overview/
+  title: ClusterPolicy overview (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - all mutation rules are applied first across all policies before any validation rules are applied
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

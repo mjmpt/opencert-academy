@@ -1,0 +1,42 @@
+id: tf-q-0103
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-8b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company wants to block a production plan when its required policy fails.
+question: Which enforcement behavior best matches this requirement?
+options:
+- id: a
+  text: Advisory, which reports the finding but allows the run to continue
+- id: b
+  text: Hard-mandatory, which can stop a failed run from applying
+- id: c
+  text: Workspace description, which records an informational note
+- id: d
+  text: Variable set, which automatically validates resource plans
+answer:
+- b
+explanation:
+  correct: A hard-mandatory policy failure can stop a run, subject to the configured permitted override path.
+  wrong:
+    a: Advisory findings do not block the run.
+    c: A description does not enforce plan rules.
+    d: Variable sets supply values and do not replace policy evaluation.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/policy-enforcement
+  title: Policy enforcement overview
+  checked: '2026-12-12'
+  expect:
+  - Policy enforcement overview
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

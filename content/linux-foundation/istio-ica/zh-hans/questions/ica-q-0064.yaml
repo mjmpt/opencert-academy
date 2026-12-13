@@ -1,0 +1,20 @@
+id: ica-q-0064
+exam: istio-ica
+lang: zh-hans
+scenario: VirtualService 已被 Kubernetes 接受，但受影响 Envoy 的路由表中没有新的 URI 前缀。
+question: 下一步最佳做法是什么？
+options:
+- id: a
+  text: 直接编辑 Envoy 生成的路由配置，以插入缺失的前缀。
+- id: b
+  text: 轮换服务证书，因为 HTTP 路由缺失表示证书交付无效。
+- id: c
+  text: 检查 VirtualService 的主机和网关引用，然后将受影响代理的路由配置与正常对等代理进行比较。
+- id: d
+  text: 删除所有 DestinationRule，因为 Istio 从不分析已接受的资源。
+explanation:
+  correct: Envoy 中缺少路由时，应检查源路由的作用范围和引用，随后进行运行时比较。
+  wrong:
+    a: 应通过源 Istio 资源修正生成的 Envoy 状态，而非手动编辑。
+    b: 路由缺失并不能证明 TLS 证书无效。
+    d: DestinationRule 会影响目标策略，删除所有这些规则既无关又会造成干扰。

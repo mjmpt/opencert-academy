@@ -1,0 +1,20 @@
+id: awsdeng-q-0082
+exam: aws-data-engineer
+lang: ko
+scenario: 팀이 워크그룹 하나를 공유하지만, 사용자가 Athena 콘솔에서 해당 워크그룹을 선택할 수 없습니다.
+question: 가장 직접적인 원인은 무엇입니까?
+options:
+- id: a
+  text: 사용자에게 해당 워크그룹을 사용할 권한이 없습니다
+- id: b
+  text: S3 테이블에서 vacuum을 실행하지 않았습니다
+- id: c
+  text: 워크그룹은 Redshift에서 생성해야 합니다
+- id: d
+  text: SQL 문에 열이 너무 많습니다
+explanation:
+  correct: 사용자는 사용하려는 워크그룹에서 쿼리를 실행할 권한이 필요합니다.
+  wrong:
+    b: Vacuum은 Redshift 작업이며 Athena에 권한을 부여하지 않습니다.
+    c: Athena 워크그룹은 Redshift에서 생성하지 않습니다.
+    d: SQL 열 개수는 워크그룹을 선택할 수 없는 이유가 아닙니다.

@@ -1,0 +1,20 @@
+id: pmp-q-0048
+exam: pmp
+lang: pl
+scenario: Ankiety satysfakcji klientów pokazują, że użytkownicy wewnętrzni są zadowoleni, ale dwóch klientów zewnętrznych po cichu zrezygnowało ze współpracy. Nikt nie monitorował wskaźników satysfakcji klientów zewnętrznych.
+question: Który czynnik wspierający został pominięty?
+options:
+- id: a
+  text: Monitorowanie satysfakcji i oczekiwań klientów wewnętrznych oraz zewnętrznych i reagowanie w razie potrzeby
+- id: b
+  text: Uzgadnianie rezultatów z oczekiwaniami
+- id: c
+  text: Rozpoznawanie oczekiwań na początku projektu
+- id: d
+  text: Budowanie zaufania
+explanation:
+  correct: Pominięto monitorowanie satysfakcji zarówno klientów wewnętrznych, jak i zewnętrznych oraz reagowanie na wyniki. Rezygnacje klientów były sygnałem, którego nie monitorowano.
+  wrong:
+    b: Uzgodnienie na początku projektu traci aktualność, jeśli nie jest monitorowane.
+    c: Oczekiwania zostały rozpoznane. Zabrakło monitorowania.
+    d: Budowanie zaufania dotyczy relacji w obszarze People. W tym scenariuszu problemem jest brak monitorowania satysfakcji.

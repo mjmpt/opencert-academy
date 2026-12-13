@@ -1,0 +1,20 @@
+id: awsscs-q-0071
+exam: aws-security-specialty
+lang: zh-hans
+scenario: 一家公司使用 AWS Organizations，希望中央平台团队将经批准的 IAM 基线部署到选定的成员账户 OU。团队不想手动创建跨账户执行角色。
+question: 哪种部署模式最符合此要求？
+options:
+- id: a
+  text: 包含 IAM 角色资源定义的组织级 SCP
+- id: b
+  text: 在每个目标账户中手动创建角色的自托管型 StackSet
+- id: c
+  text: 在每个账户中手动启动单独的 CloudFormation 堆栈
+- id: d
+  text: 启用可信访问的服务托管型 CloudFormation StackSet
+explanation:
+  correct: 服务托管型 StackSets 与 Organizations 集成，并在激活可信访问后创建向成员账户部署所需的角色。
+  wrong:
+    a: SCP 为主体设置权限护栏。它不会定义或预置 IAM 角色。
+    b: 自托管权限要求团队设置管理角色和执行角色，而该情景正是想避免这项维护工作。
+    c: 单独的堆栈可以创建资源，但无法提供所要求的集中管理、适配组织的部署。

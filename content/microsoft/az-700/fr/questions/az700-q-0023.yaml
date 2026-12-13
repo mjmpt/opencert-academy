@@ -1,0 +1,34 @@
+id: az700-q-0023
+exam: az-700
+objective_ids:
+- az700-connectivity-2
+type: single
+lang: fr
+scenario: Un administrateur prépare un pilote VPN P2S. IPAM indique que le pool client proposé, 10.40.8.0/24, est
+  déjà attribué à un bureau distant connecté au même environnement routé. Le réseau virtuel Azure utilise 10.40.0.0/16.
+question: Que doit faire l’administrateur avant d’activer le pilote ?
+options:
+- id: a
+  text: Conserver le pool, car les adresses des clients P2S sont traduites avant le routage
+- id: b
+  text: Choisir un pool d’adresses client inutilisé qui ne chevauche pas les réseaux connectés
+- id: c
+  text: Ajouter une route définie par l’utilisateur pour 10.40.8.0/24 afin de résoudre le chevauchement
+- id: d
+  text: Modifier la préférence de route du bureau distant afin qu’Azure annonce la plage en double
+explanation:
+  correct: Le pool client doit être unique dans le réseau virtuel et parmi les réseaux routés qui y sont connectés.
+    Choisir une plage inutilisée évite les routes ambiguës et les conflits d’adresses avant la connexion des clients.
+  wrong:
+    a: Les clients P2S reçoivent des adresses du pool configuré. La conception ne rend pas sûr un chevauchement
+      grâce à une traduction automatique.
+    c: Une route définie par l’utilisateur ne peut pas rendre accessibles de façon unique deux réseaux qui utilisent
+      la même plage d’adresses.
+    d: La préférence de route ne permet pas de distinguer deux hôtes utilisant des adresses qui se chevauchent.
+      Annoncer la plage en double accroît l’ambiguïté.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about
+  title: À propos du VPN point à site (Microsoft Learn)
+  checked: '2026-12-12'
+  expect:
+  - A Point-to-Site (P2S) VPN gateway connection lets you create a secure connection

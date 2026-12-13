@@ -1,0 +1,44 @@
+id: lfcs-q-0083
+exam: lfcs
+objective_ids:
+- lfcs-essential-commands-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A mail spool reports that it cannot create message files. `df -h /var/spool/mail` shows substantial free
+  space, but the spool contains many tiny files.
+question: Which measurement should the administrator check next for the affected filesystem?
+options:
+- id: a
+  text: '`df -h /` to inspect only the root filesystem''s block availability.'
+- id: b
+  text: '`du --apparent-size -s /var/spool/mail` to inspect the number of free inodes.'
+- id: c
+  text: '`df -i /var/spool/mail` to inspect inode availability.'
+- id: d
+  text: '`ls -l /var/spool/mail` to calculate the filesystem inode ceiling.'
+answer:
+- c
+explanation:
+  correct: '`df -i` reports inode usage. A filesystem can have free data blocks but no free inodes for creating
+    additional files.'
+  wrong:
+    a: The root filesystem may not contain the spool. The check must target the path that failed.
+    b: Apparent-size `du` estimates logical bytes in visible files. It does not report free inode capacity.
+    d: A directory listing shows entries but does not calculate the mount's total or available inode count.
+sources:
+- url: https://www.man7.org/linux/man-pages/man1/df.1.html
+  title: df(1) GNU coreutils manual page
+  checked: '2026-12-13'
+  expect:
+  - report file system space usage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

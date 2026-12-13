@@ -1,0 +1,16 @@
+id: itil-q-0080
+exam: itil5f
+lang: pl
+scenario: "W uzasadnieniu korzyści założono skrócenie czasu obsługi o 30 procent. Na początku projektu nie zarejestrowano wartości bazowej, więc przegląd po projekcie nie może zweryfikować tego założenia."
+question: "Jaki wniosek dotyczący cyklu życia należy uwzględnić?"
+options:
+  - { id: a, text: "Projekty muszą rejestrować bazowe wartości wyników usługi na początku, aby eksploatacja i ciągłe doskonalenie w ITIL mogły potwierdzić korzyści po przekazaniu" }
+  - { id: b, text: "Korzyści przyjmuje się bez pomiarów" }
+  - { id: c, text: "Wartości bazowe służą wyłącznie audytom finansowym" }
+  - { id: d, text: "Zamknięcie projektu w PRINCE2 zastępuje przegląd korzyści" }
+explanation:
+  correct: "Potwierdzenie korzyści wymaga wartości bazowej sprzed zmiany, której utrzymanie należy do eksploatacji usługi. Bez niej opinie przy zamknięciu projektu nie staną się dowodami."
+  wrong:
+    b: "Zakładanie korzyści bez dowodów pozwala trwać słabym uzasadnieniom. Pomiar temu zapobiega."
+    c: "Wartości bazowe są dowodami wyników służącymi ciągłym decyzjom dotyczącym usługi, a nie tylko artefaktami audytowymi."
+    d: "Zamknięcie przekazuje odpowiedzialność. Późniejszy przegląd korzyści weryfikuje uzasadnienie."

@@ -1,0 +1,45 @@
+id: vaultadv-q-0039
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-3b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A production Vault pod is correctly set to run as a non-root user, but the node team enables core dumps
+  for all processes and stores dump files on a shared diagnostic volume.
+question: Which conclusion should the security review reach?
+options:
+- id: a
+  text: Non-root execution makes memory dumps safe to share with application teams.
+- id: b
+  text: Core dumps contain only Kubernetes metadata and cannot expose Vault data.
+- id: c
+  text: Core dumps can contain process memory, so disable them or protect resulting artifacts as sensitive.
+- id: d
+  text: The diagnostic volume should be mounted read-write in every Vault sidecar.
+answer:
+- c
+explanation:
+  correct: A dump may expose Vault process memory, including material useful for recovering sensitive data, and
+    access to it must be controlled.
+  wrong:
+    a: Running non-root does not remove sensitive values from process memory or make a dump safe for broad access.
+    b: Core dumps capture process state, not only Kubernetes metadata.
+    d: A wider writable mount increases exposure and does not address the sensitive contents of dumps.
+sources:
+- url: https://developer.hashicorp.com/vault/tutorials/kubernetes/kubernetes-security-concerns
+  title: Vault on Kubernetes security considerations (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Turn Off Core Dumps
+  - access to the resulting file
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,27 +1,26 @@
 package content
 
 import (
+	"archive/zip"
 	"os"
 	"path/filepath"
 	"strings"
+	"sync"
 	"testing"
 )
 
-func projectRoot(t *testing.T) string {
-	t.Helper()
+// Tests share only the read-only repository fixture. Temporary trees still load independently.
+var repositoryLibrary = sync.OnceValues(func() (*Library, error) {
 	root, err := filepath.Abs(filepath.Join("..", "..", ".."))
 	if err != nil {
-		t.Fatal(err)
+		return nil, err
 	}
-	if _, err := os.Stat(filepath.Join(root, "data", "exam-registry.yaml")); err != nil {
-		t.Skip("project root not found")
-	}
-	return root
-}
+	return Load(root)
+})
 
 // The real content in the repository must pass every rule.
 func TestRepositoryContentIsClean(t *testing.T) {
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -34,7 +33,7 @@ func TestRepositoryContentIsClean(t *testing.T) {
 }
 
 func TestRegistryIndex(t *testing.T) {
-	lib, err := Load(projectRoot(t))
+	lib, err := repositoryLibrary()
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -139,6 +138,51 @@ func TestCheckAcceptsGoodItem(t *testing.T) {
 	}
 }
 
+func TestCheckSourceURLVendorDomains(t *testing.T) {
+	allowed := []string{
+		"https://scrum.org/",
+		"https://www.scrumguides.org/scrum-guide.html",
+		"https://istqb.org/",
+		"https://sjsi.org/",
+		"https://www.isaca.org/resources",
+		"https://docs.github.com/en",
+		"https://github.com/cncf/curriculum/blob/main/cks/README.md",
+		"https://github.com/GoogleContainerTools/distroless",
+		"https://cli.github.com/manual/gh_secret_set",
+		"https://prometheus.io/docs/",
+		"https://kyverno.io/docs/",
+		"https://docs.cilium.io/",
+		"https://opengitops.dev/",
+	}
+	for _, raw := range allowed {
+		t.Run(raw, func(t *testing.T) {
+			if msg := checkSourceURL(raw); msg != "" {
+				t.Errorf("checkSourceURL(%q) = %q, want accepted", raw, msg)
+			}
+		})
+	}
+
+	rejected := []string{
+		"https://scrum.org.example.com/",
+		"https://scrumguides.org.evil.test/",
+		"https://istqb.org.attacker.test/",
+		"https://sjsi.org.attacker.test/",
+		"https://isaca.org.attacker.test/",
+		"https://docs.github.com.attacker.test/",
+		"https://github.com/user/repo",
+		"https://github.com/GoogleContainerTools/distroless/issues/1",
+		"https://github.com/cncf/curriculum/blob/main/cks/README.md/../../other",
+		"https://user.github.io/course/",
+	}
+	for _, raw := range rejected {
+		t.Run(raw, func(t *testing.T) {
+			if msg := checkSourceURL(raw); msg != "domain is not on the allowed vendor list" {
+				t.Errorf("checkSourceURL(%q) = %q, want domain rejection", raw, msg)
+			}
+		})
+	}
+}
+
 func TestCheckRejectsBadItems(t *testing.T) {
 	cases := map[string]struct{ from, to, want string }{
 		"unknown objective":         {"[ex1-1.1]", "[ex1-9.9]", "not in the registry"},
@@ -149,13 +193,19 @@ func TestCheckRejectsBadItems(t *testing.T) {
 		"answer not option":         {"answer: [a]", "answer: [z]", "not an option"},
 		"two answers":               {"answer: [a]", "answer: [a, b]", "has 2 answers"},
 		"duplicate answer":          {"answer: [a]", "answer: [a, a]", "duplicate answer"},
+		"duplicate option text":     {`text: "B"`, `text: " A "`, "duplicate option text"},
 		"contradictory explanation": {"{ b: No., c: No. }", "{ a: No., b: No., c: No. }", "also has a wrong explanation"},
 		"unknown explanation":       {"{ b: No., c: No. }", "{ z: No., b: No., c: No. }", "wrong explanation for unknown option"},
 		"blank explanation":         {"correct: Because.", "correct: '  '", "missing explanation"},
+		"wrong ID only":             {"{ b: No., c: No. }", "{ b: c, c: No. }", "only an option ID"},
+		"correct ID only":           {"correct: Because.", "correct: a", "only an option ID"},
 		"missing wrong":             {"{ b: No., c: No. }", "{ b: No. }", `"c" has no explanation`},
 		"version mismatch":          {`exam_version: "v1"`, `exam_version: "v0"`, "does not match"},
 		"bad status":                {"status: draft", "status: live", "not valid"},
 		"published alone":           {"status: draft", "status: published", "expert and a second"},
+		"answer as stem":            {"question: What?", "question: A", "question text duplicates option"},
+		"repeated scenario":         {"question: What?", "scenario: What?\nquestion: What?", "scenario duplicates"},
+		"punctuation only":          {"question: What?", "scenario: What.\nquestion: What?", "scenario duplicates"},
 		"placeholder stem":          {"question: What?", "question: placeholder?", "placeholder stub"},
 		"placeholder expl":          {"correct: Because.", "correct: placeholder correct", "placeholder stub"},
 	}
@@ -227,10 +277,7 @@ explanation:
 }
 
 func TestUnknownFieldRejected(t *testing.T) {
-	dir := t.TempDir()
-	p := filepath.Join(dir, "q.yaml")
-	os.WriteFile(p, []byte(goodQ+"answr: [b]\n"), 0o644)
-	if _, err := loadQuestion(p); err == nil {
+	if _, err := loadQuestion([]byte(goodQ + "answr: [b]\n")); err == nil {
 		t.Fatal("a misspelled field should fail to load")
 	}
 }
@@ -292,5 +339,97 @@ func TestMatchFill(t *testing.T) {
 func TestNormalize(t *testing.T) {
 	if normalize("  Read-Access&nbsp;Geo\n Redundant  ") != "read-access geo redundant" {
 		t.Errorf("normalize: %q", normalize("  Read-Access&nbsp;Geo\n Redundant  "))
+	}
+}
+
+func TestLoadExams(t *testing.T) {
+	root := t.TempDir()
+	for _, dir := range []string{"data", "content/vendor/a/en", "content/vendor/b/en", "content/vendor/c/en"} {
+		if err := os.MkdirAll(filepath.Join(root, dir), 0700); err != nil {
+			t.Fatal(err)
+		}
+	}
+	for path, data := range map[string]string{
+		"data/exam-registry.yaml":      "exams: [{id: a}, {id: b}, {id: c}]",
+		"content/vendor/a/en/intro.md": "---\nexam: a\nlang: en\n---\n",
+		"content/vendor/b/en/intro.md": "---\nexam: b\nlang: en\n---\n",
+		"content/vendor/c/en/intro.md": "broken",
+	} {
+		if err := os.WriteFile(filepath.Join(root, path), []byte(data), 0600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	lib, err := LoadExams(root, []string{"a", " b "})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lib.introList) != 2 || lib.Exam("c") == nil {
+		t.Fatal("expected two intros and the complete registry")
+	}
+	if _, err := LoadExams(root, []string{"missing"}); err == nil {
+		t.Fatal("unknown exam accepted")
+	}
+	if _, err := Load(root); err == nil {
+		t.Fatal("full load missed malformed intro")
+	}
+}
+
+func TestPackagedContent(t *testing.T) {
+	root := t.TempDir()
+	data := filepath.Join(root, "data")
+	if err := os.Mkdir(data, 0700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(data, "exam-registry.yaml"), []byte("exams: [{id: ex}]"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	file := filepath.Join(data, "content.zip")
+	if err := os.WriteFile(file, []byte("broken"), 0600); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := Load(root); err == nil {
+		t.Fatal("corrupt archive accepted")
+	}
+	f, err := os.Create(file)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w := zip.NewWriter(f)
+	for name, body := range map[string]string{
+		"content/vendor/ex/en/intro.md":           "---\nexam: ex\nlang: en\n---\nWelcome",
+		"content/vendor/ex/en/lessons/example.md": "---\nexam: ex\nlang: en\nid: example\n---\nExample",
+		"content/vendor/ex/en/questions/q.yaml":   goodQ,
+		"content/_templates/invalid.md":           "broken",
+	} {
+		entry, err := w.Create(name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := entry.Write([]byte(body)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := w.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if err := f.Close(); err != nil {
+		t.Fatal(err)
+	}
+	lib, err := Load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(lib.introList) != 1 || len(lib.Lessons) != 1 || len(lib.Questions) != 1 || lib.Questions[0].Path != "content/vendor/ex/en/questions/q.yaml" {
+		t.Fatal("incorrect packaged catalog")
+	}
+	if err := os.Mkdir(filepath.Join(root, "content"), 0700); err != nil {
+		t.Fatal(err)
+	}
+	updated, err := Load(root)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(updated.Lessons) != 1 || len(updated.Questions) != 1 {
+		t.Fatal("loose content from a previous installation hid the packaged catalog")
 	}
 }

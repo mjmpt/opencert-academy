@@ -1,0 +1,45 @@
+id: gcd-q-0047
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A candidate revision is correct but its low maximum instance limit causes rising latency. Database connections
+  remain below the approved ceiling, and the stable revision is also serving traffic.
+question: Which response best addresses the diagnosed condition?
+options:
+- id: a
+  text: Delete the candidate and roll back without further measurement.
+- id: b
+  text: Raise the maximum without checking the traffic split or other revisions.
+- id: c
+  text: Make a bounded capacity adjustment, then measure latency, instance count, and downstream use.
+- id: d
+  text: Increase candidate traffic so it receives more requests per instance.
+answer:
+- c
+explanation:
+  correct: A bounded increase tests whether the low instance limit is the bottleneck while monitoring latency, instance
+    count, and downstream usage.
+  wrong:
+    a: The candidate is correct, and rollback would discard it without addressing the measured capacity constraint.
+    b: Raising the limit without checking traffic allocation or other revisions risks excess resource use and does
+      not verify the latency cause.
+    d: More traffic per instance increases load and is likely to worsen latency when capacity is already constrained.
+sources:
+- url: https://docs.cloud.google.com/run/docs/about-instance-autoscaling
+  title: Google Cloud documentation
+  checked: '2026-12-13'
+  expect:
+  - About instance autoscaling in Cloud Run services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

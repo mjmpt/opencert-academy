@@ -1,0 +1,20 @@
+id: ckad-q-0012
+exam: ckad
+lang: ja
+scenario: アプリケーションのロールアウト後も PVC が Pending のままです。Pod にはボリューム要求への参照が表示されていますが、起動していません。
+question: 管理者はまず何を調べるべきですか？
+options:
+- id: a
+  text: The claim events, requested StorageClass, capacity, and available PVs.
+- id: b
+  text: The container readiness path and Service endpoint selector.
+- id: c
+  text: The node logs for the application process that has not started.
+- id: d
+  text: The Deployment rollout history and previous image digest.
+explanation:
+  correct: 要求が Pending であることは、ストレージ要求がまだバインドされていないことを示します。クラス、容量、アクセス要件、適合する PV、イベントを調べます。
+  wrong:
+    b: Readiness と Service のルーティングが関係するのは、Pod が起動してストレージをマウントできた後です。
+    c: アプリケーションプロセスはまだ起動していないため、最初に確認すべき診断情報はアプリケーションログではありません。
+    d: イメージのリビジョンでは、PVC のバインド要求が満たされていない理由は説明できません。

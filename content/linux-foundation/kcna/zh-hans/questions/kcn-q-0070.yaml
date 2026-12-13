@@ -1,0 +1,21 @@
+id: kcn-q-0070
+exam: kcna
+lang: zh-hans
+scenario: 团队既需要在生产中断期间获得有保障的响应，也希望将可复用的缺陷报告给上游。哪种做法能满足这两项需求？
+question: 团队应如何将合同约定的中断支持与有用的上游报告结合起来？
+options:
+- id: a
+  text: Rely on a public issue as the contractual response path and include full production logs.
+- id: b
+  text: Use a support agreement with explicit escalation terms, and file a sanitized upstream report for the general
+    defect.
+- id: c
+  text: Open the same detailed incident in several SIG trackers to increase response likelihood.
+- id: d
+  text: Ask the foundation to take ownership of the outage because the component is cloud native.
+explanation:
+  correct: 合同可以规定事件响应义务，而单独提交经过清理的上游报告则有助于开展共享的技术工作。
+  wrong:
+    a: 公开问题报告不能确立合同关系，而且完整日志可能会泄露敏感信息。
+    c: 重复报告会造成混乱；团队应通过负责该项目的渠道报告，并保护事件细节。
+    d: 加入基金会并不意味着基金会是该部署的运营方或合同约定的响应方。

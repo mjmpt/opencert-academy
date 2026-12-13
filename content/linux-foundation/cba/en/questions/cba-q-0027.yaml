@@ -1,0 +1,43 @@
+id: cba-q-0027
+exam: cba
+objective_ids:
+- cba-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A plugin setting expects a string. An operator sets APP_CONFIG_example_enabled=false and the application
+  reads a boolean instead of the literal text.
+question: Which change makes the override value a string?
+options:
+- id: a
+  text: Wrap the word false in JSON string quotes in the environment value.
+- id: b
+  text: Rename the variable prefix from APP_CONFIG_ to BACKSTAGE_ENV.
+- id: c
+  text: Move the value into app-config.local.yaml without changing its type.
+- id: d
+  text: Add a second underscore so the parser skips JSON conversion.
+answer:
+- a
+explanation:
+  correct: APP_CONFIG_ values are parsed as JSON when possible. A quoted JSON string preserves false as text.
+  wrong:
+    b: BACKSTAGE_ENV selects environment configuration files; it is not the prefix for an individual key override.
+    c: Moving the same unquoted YAML boolean does not make it a string.
+    d: Underscores participate in converting the key path and do not disable value parsing.
+sources:
+- url: https://backstage.io/docs/next/conf/writing/
+  title: Writing Backstage Configuration Files
+  checked: '2026-12-13'
+  expect:
+  - parsed as JSON
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

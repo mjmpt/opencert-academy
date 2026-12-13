@@ -1,0 +1,46 @@
+id: cba-q-0030
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company packages its Backstage app in a container. The production cluster currently starts the app with
+  the default Guest authentication provider.
+question: What should the release owner do before treating the container deployment as production-ready?
+options:
+- id: a
+  text: Increase the replica count so anonymous sessions are spread across pods.
+- id: b
+  text: Disable backend routes until the application is placed behind an ingress.
+- id: c
+  text: Move the Guest provider configuration into a Kubernetes Secret.
+- id: d
+  text: Replace the provider with an authentication integration intended for the deployment.
+answer:
+- d
+explanation:
+  correct: Backstage's Docker deployment documentation says the default Guest provider is not intended for containerized
+    environments, so the app should use an appropriate authentication provider.
+  wrong:
+    a: More replicas do not change the authentication model or make Guest authentication suitable for production.
+    b: An ingress does not replace authentication configuration, and disabling backend routes would prevent normal
+      application functions.
+    c: A Secret protects supplied values through the runtime mechanism, but it does not turn the Guest provider
+      into a suitable identity integration.
+sources:
+- url: https://backstage.io/docs/deployment/docker/
+  title: Building a Docker image (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - The default Guest auth provider is not intended for use in containerized environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

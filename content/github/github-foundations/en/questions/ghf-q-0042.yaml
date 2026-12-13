@@ -1,0 +1,45 @@
+id: ghf-q-0042
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During triage, a maintainer needs a repeatable view of open issues carrying the `bug` label. The team
+  uses a project for priority fields, but the immediate search should use issue state and label.
+question: Which approach best finds the requested repository items?
+options:
+- id: a
+  text: Use issue search qualifiers for open state and the `bug` label.
+- id: b
+  text: Assign every open item to the maintainer, then sort by title.
+- id: c
+  text: Watch the repository and wait for an email digest.
+- id: d
+  text: Create a pull request template with a bug label in its text.
+answer:
+- a
+explanation:
+  correct: Issue search can combine qualifiers such as open state and a label to filter the list without changing
+    the underlying records.
+  wrong:
+    b: Assigning changes ownership and sorting changes display order, but neither precisely filters by the requested
+      state and label.
+    c: Watching affects notification subscriptions and does not create a focused search result.
+    d: A pull request template guides PR descriptions and does not filter existing issues.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/filtering-and-searching-issues-and-pull-requests
+  title: Filtering and searching issues and pull requests (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - filter, sort, and search issues and pull requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

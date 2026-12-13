@@ -1,0 +1,46 @@
+id: cgoa-q-0071
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-tooling-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A repository push should prompt Flux to reconcile two named configuration resources without granting the
+  repository webhook unrestricted control over the cluster.
+question: What should the team configure on the Flux Receiver?
+options:
+- id: a
+  text: A cluster-admin role binding for the webhook sender.
+- id: b
+  text: A list of specific Flux resources the incoming event may trigger.
+- id: c
+  text: An Alert with every possible notification provider enabled.
+- id: d
+  text: A CI job that applies every manifest in the repository directly.
+answer:
+- b
+explanation:
+  correct: A Flux Receiver specifies the resources to reconcile when its webhook path is called, allowing the trigger
+    scope to be explicit.
+  wrong:
+    a: The webhook sender should not receive broad Kubernetes authority; the Receiver and controllers define the
+      intended scope.
+    c: An Alert routes outgoing events and does not define which Flux resources an incoming webhook triggers.
+    d: Direct CI application bypasses the intended reconciler boundary and is broader than the specified trigger
+      requirement.
+sources:
+- url: https://fluxcd.io/flux/components/notification/receivers/
+  title: Flux receivers
+  checked: '2026-12-13'
+  expect:
+  - request a reconciliation for all listed Resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

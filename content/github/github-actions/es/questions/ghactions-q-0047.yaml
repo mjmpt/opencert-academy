@@ -1,0 +1,23 @@
+id: ghactions-q-0047
+exam: github-actions
+lang: es
+scenario: El primer intento de una ejecución ejecutó los trabajos `build` y `package`. Un ingeniero volvió a ejecutar
+  solo el trabajo fallido `package` y descargó el archivo de registros del intento repetido.
+question: ¿Por qué podría omitirse del archivo los registros del trabajo original `build`?
+options:
+- id: a
+  text: GitHub elimina los registros de los trabajos correctos en cuanto comienza otro intento.
+- id: b
+  text: Los archivos de una ejecución parcial repetida solo incluyen los trabajos que se ejecutaron en ese intento.
+- id: c
+  text: Los registros de los trabajos solo se almacenan si el flujo de trabajo tiene artefactos.
+- id: d
+  text: Volver a ejecutar un trabajo elimina los registros de todos los intentos anteriores.
+explanation:
+  correct: El archivo de una ejecución parcial repetida se limita a los trabajos que se volvieron a ejecutar, por
+    lo que los registros de compilación del intento anterior deben recuperarse por separado.
+  wrong:
+    a: El estado correcto no hace que los registros desaparezcan simplemente porque se vuelva a ejecutar otro trabajo.
+    c: Los registros y los artefactos cargados son datos de ejecución separados; los artefactos no son un requisito
+      previo para los registros de trabajos.
+    d: El intento anterior sigue siendo pertinente y se puede descargar su archivo para completar el registro.

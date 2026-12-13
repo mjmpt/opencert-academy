@@ -1,0 +1,45 @@
+id: kcn-q-0035
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API client must read only ConfigMap named report-settings. Which rule most directly expresses that
+  need?
+question: Which RBAC rule is the narrowest fit?
+options:
+- id: a
+  text: get on all resources in the core API group
+- id: b
+  text: list and watch all ConfigMaps across the cluster
+- id: c
+  text: get on configmaps with resourceNames set to report-settings
+- id: d
+  text: create and update ConfigMaps in its namespace
+answer:
+- c
+explanation:
+  correct: The rule can restrict the resource to configmaps, the verb to get, and the name to report-settings.
+  wrong:
+    a: The wildcard resource set includes unrelated kinds and is broader than needed.
+    b: Cluster-wide list and watch expose every matching object and exceed the single-object need.
+    d: Write verbs allow changes that the workload does not require.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: RBAC Authorization
+  expect:
+  - RoleBinding
+  - ClusterRoleBinding
+  - resourceNames
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

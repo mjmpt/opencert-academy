@@ -1,0 +1,20 @@
+id: ghf-q-0012
+exam: github-foundations
+lang: ko
+scenario: 규제를 받는 회사는 자체 관리하는 인프라에서 GitHub 배포를 운영해야 합니다.
+question: 이 호스팅 제약 조건에 대해 관리자는 어떤 배포 모델을 검토해야 합니까?
+options:
+- id: a
+  text: 조직용 GitHub Free
+- id: b
+  text: GitHub Enterprise Cloud
+- id: c
+  text: GitHub Enterprise Server
+- id: d
+  text: Enterprise Managed Users
+explanation:
+  correct: Enterprise Server는 자체 호스팅 배포 옵션이며, Enterprise Cloud는 GitHub에서 호스팅합니다.
+  wrong:
+    a: 이 플랜은 고객이 GitHub 인프라를 운영한다는 의미가 아닙니다.
+    b: GitHub에서 호스팅하므로 명시된 호스팅 요구 사항을 충족하지 않습니다.
+    d: 이는 배포 플랫폼이 아니라 계정 프로비저닝을 설명합니다.

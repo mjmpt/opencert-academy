@@ -1,0 +1,45 @@
+id: vaultadv-q-0019
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-1g
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A production team must regenerate its root token and wants the operator who gathers key shares to remain
+  unable to read the plaintext result.
+question: Which output protection best matches this requirement?
+options:
+- id: a
+  text: Generate an OTP and store it beside the returned encoded token.
+- id: b
+  text: Initialize generation with the intended recipient's verified PGP public key.
+- id: c
+  text: Submit the shares first, then copy the plaintext token into the ticket.
+- id: d
+  text: Use the recovery token flag because it encrypts every root token.
+answer:
+- b
+explanation:
+  correct: The command can encrypt its resulting token to a PGP public key so the corresponding private key holder
+    can decrypt it.
+  wrong:
+    a: Keeping the OTP with the encoded output defeats the separation that makes the OTP flow useful.
+    c: Plaintext in a ticket gives the operator and ticket readers unnecessary exposure to root authority.
+    d: Recovery tokens are a distinct token type and the flag does not encrypt a root token result.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/operator/generate-root
+  title: operator generate-root command (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - resulting token is encrypted with this public key
+  - -pgp-key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

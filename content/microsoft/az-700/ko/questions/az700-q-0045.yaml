@@ -1,0 +1,20 @@
+id: az700-q-0045
+exam: az-700
+lang: ko
+scenario: 소프트웨어 공급자는 Azure Load Balancer 뒤에서 서비스를 운영하며, 별도의 VNet에 있는 고객이 VNet 피어링 없이 비공개로 연결할 수 있도록 하려 합니다.
+question: 공급자는 무엇을 게시해야 합니까?
+options:
+- id: a
+  text: 각 고객 서브넷에 서비스 엔드포인트 정책을 적용합니다
+- id: b
+  text: 고객 관리자와 공용 IP 접두사를 공유합니다
+- id: c
+  text: 공급자의 Standard Load Balancer와 연결된 Private Link 서비스를 설정합니다
+- id: d
+  text: 공급자 VNet에서 모든 고객 VNet으로 VPN 게이트웨이 연결을 설정합니다
+explanation:
+  correct: Private Link 서비스는 Standard Load Balancer 뒤의 공급자 서비스를 소비자의 프라이빗 엔드포인트에 노출합니다.
+  wrong:
+    a: 서비스 엔드포인트 정책은 지원되는 서비스에 대한 액세스를 제어하며 공급자 애플리케이션을 비공개로 게시하지 않습니다.
+    b: 공용 IP 접두사는 공용 주소를 할당하며 소비자 비공개 연결을 만들지 않습니다.
+    d: 고객별 VPN을 설정하면 광범위한 네트워크 연결이 만들어지며 Private Link 서비스 패턴이 아닙니다.

@@ -1,0 +1,44 @@
+id: cnpa-q-0036
+exam: cnpa
+objective_ids:
+- cnpa-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring DaemonSet needs a policy exception for host access.
+question: How should the platform team reduce the chance that application teams inherit the bypass?
+options:
+- id: a
+  text: Remove the policy binding and document the exception in a ticket.
+- id: b
+  text: Exclude every namespace with a generic team label from all policies.
+- id: c
+  text: Make every workload privileged so the DaemonSet behaves consistently.
+- id: d
+  text: Constrain the exception to the specific workload or isolated namespace and control who can change its selector.
+answer:
+- d
+explanation:
+  correct: A narrowly scoped exception with controlled selector ownership limits the bypass to the workload with
+    a justified need.
+  wrong:
+    a: Removing the binding disables the control broadly rather than managing a bounded exception.
+    b: A generic namespace label can match unrelated workloads, creating a broad policy bypass instead of a workload-specific
+      exception.
+    c: Privileged settings grant unnecessary authority to ordinary workloads.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - can be used to block, audit, and warn users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

@@ -1,0 +1,43 @@
+id: psmi-q-0071
+exam: psm-i
+objective_ids:
+- psmi-products-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Done Increment is available before the Sprint Review, and users can benefit from it now.
+question: What is accurate?
+options:
+- id: a
+  text: It may be released when appropriate; the review is not a mandatory release gate.
+- id: b
+  text: Only the Scrum Master can authorize its release.
+- id: c
+  text: It must wait until the Sprint Review ends.
+- id: d
+  text: It may be released only if all backlog items forecast for the Sprint are Done.
+answer:
+- a
+explanation:
+  correct: A Done Increment can be released when appropriate, and the Sprint Review is not a required release gate.
+  wrong:
+    b: The Scrum Master does not have sole authority to authorize release; release decisions depend on the organization’s
+      context.
+    c: The Scrum Guide does not require an Increment to wait for the Sprint Review before release.
+    d: A Done Increment can be released without completing every item forecast for the Sprint.
+sources:
+- url: https://www.scrum.org/assessments/professional-scrum-master-i-certification
+  title: Professional Scrum Master I Certification (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Forecasting & Release Planning, Product Value, Product Backlog Management, Stakeholders & Customers
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

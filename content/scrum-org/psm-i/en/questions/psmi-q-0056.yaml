@@ -1,0 +1,52 @@
+id: psmi-q-0056
+exam: psm-i
+objective_ids:
+- psmi-people-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A planning discussion jumps immediately to a proposed interface, but participants disagree about the user
+  problem.
+question: What facilitation move is most useful?
+options:
+- id: a
+  text: Clarify the user impact, evidence, and outcome the group is trying to achieve.
+- id: b
+  text: Take a vote on the proposed interface to end the debate.
+- id: c
+  text: Ask Developers to implement both designs before stakeholders decide.
+- id: d
+  text: Have the Scrum Master choose the design with the fewest objections.
+answer:
+- a
+explanation:
+  correct: Clarifying the user problem, evidence, and desired outcome gives the group a shared basis for evaluating
+    possible solutions.
+  wrong:
+    b: Voting on a design before understanding the disagreement can settle the choice without addressing the underlying
+      user need.
+    c: Building both designs spends effort before the group has clarified the problem or established what evidence
+      would help.
+    d: Choosing for the group exceeds the Scrum Master’s facilitation role and substitutes preference for shared
+      understanding.
+sources:
+- url: https://www.scrum.org/pathway/scrum-master/developing-people-and-teams/facilitating
+  title: 'Scrum Master Learning Path: Facilitation'
+  checked: '2026-12-13'
+  expect:
+  - facilitation principles
+- url: https://scrumguides.org/scrum-guide.html?lang=en
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - The Sprint Review is a working session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

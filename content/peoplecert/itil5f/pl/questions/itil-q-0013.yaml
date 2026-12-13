@@ -1,0 +1,19 @@
+id: itil-q-0013
+exam: itil5f
+lang: pl
+scenario: "Podczas przeglądu usługi rozróżnia się to, co wytworzył dostawca (opublikowane raporty), od tego, co zyskała organizacja (szybsze podejmowanie decyzji). W szablonie trzeba nazwać drugi element."
+question: "Wpisz termin określający rezultat, który konsument uzyskuje dzięki usłudze: ____"
+options:
+  - { id: a, text: "Outcome" }
+  - { id: b, text: "Output" }
+  - { id: c, text: "Warranty" }
+  - { id: d, text: "Utility" }
+accept:
+  - "Outcome"
+fold_case: true
+explanation:
+  correct: "Outcome to rezultat lub skutek doświadczany przez konsumenta, odrębny od outputs wytwarzanych po drodze."
+  wrong:
+    b: "Outputs to produkty działań, takie jak opublikowane raporty. Uzyskany rezultat to outcome."
+    c: "Warranty oznacza zapewnienie wydajności. Nie określa rezultatu konsumenta."
+    d: "Utility opisuje przydatność do celu. Termin określający doświadczany rezultat to outcome."

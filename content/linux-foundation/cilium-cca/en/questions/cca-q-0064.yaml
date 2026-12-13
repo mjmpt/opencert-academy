@@ -1,0 +1,44 @@
+id: cca-q-0064
+exam: cilium-cca
+objective_ids:
+- cilium-cca-ebpf-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform team has a healthy eBPF-enabled staging cluster and wants to claim that it will be faster and
+  safe to migrate in production. The production nodes use a different kernel and host monitoring stack.
+question: What evidence should the change owner gather before approving the migration?
+options:
+- id: a
+  text: A screenshot of the staging dashboard and confirmation that no Pods restarted
+- id: b
+  text: A benchmark from one idle node and the number of policy objects in Git
+- id: c
+  text: Kernel and configuration support, netfilter dependencies, and workload tests against a baseline
+- id: d
+  text: Confirmation that both clusters have the same namespace names
+answer:
+- c
+explanation:
+  correct: Datapath behavior depends on kernel and configuration, and compatibility depends on integrations. Representative
+    tests compared with a baseline provide relevant migration evidence.
+  wrong:
+    a: Dashboard health and no restarts do not validate packet paths, compatibility, or workload performance.
+    b: An idle-node benchmark and policy count are not representative of the target traffic or integration behavior.
+    d: Namespace names do not establish kernel support or datapath compatibility.
+sources:
+- url: https://docs.cilium.io/en/stable/operations/performance/tuning/
+  title: Tuning Guide (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - The default out of the box deployment of Cilium is focused on maximum compatibility
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

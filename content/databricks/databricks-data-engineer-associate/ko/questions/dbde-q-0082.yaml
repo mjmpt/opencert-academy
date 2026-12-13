@@ -1,0 +1,20 @@
+id: dbde-q-0082
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 분석 팀에는 대시보드에서 고객 및 이벤트 날짜로 필터링하는 관리형 Delta 테이블이 있습니다. 액세스 패턴은 분기마다 바뀌며 안정적인 상위 수준 파티션 키가 없습니다.
+question: 어떤 레이아웃이 적합합니까?
+options:
+- id: a
+  text: 자주 필터링하는 열에 liquid clustering을 사용하고 워크로드 근거가 바뀌면 키를 수정합니다.
+- id: b
+  text: 이 테이블에서 Z-order 열을 추가하는 동시에 liquid clustering도 활성화합니다.
+- id: c
+  text: 모든 고객을 기준으로 테이블을 파티셔닝하여 값마다 자체 디렉터리를 만듭니다.
+- id: d
+  text: VACUUM을 실행합니다. 클러스터링 키를 자동으로 선택하기 때문입니다.
+explanation:
+  correct: Liquid clustering은 쿼리 액세스 패턴이 바뀌어도 키를 변경할 수 있도록 지원합니다.
+  wrong:
+    b: Liquid clustering은 동일한 테이블에서 Z-ordering과 함께 사용할 수 없습니다.
+    c: 카디널리티가 높은 파티셔닝은 적합하지 않은 고정 디렉터리 레이아웃을 만들 수 있습니다.
+    d: VACUUM은 삭제 가능한 오래된 파일을 제거하며 클러스터링 키를 선택하지 않습니다.

@@ -1,0 +1,44 @@
+id: cba-q-0051
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A manually registered Location entity used to lead to three Components. The operator removes one downstream
+  file from the Location descriptor, and that Component no longer has an active registered source.
+question: What catalog state should the operator investigate?
+options:
+- id: a
+  text: The catalog must delete all three Components immediately.
+- id: b
+  text: The Component may remain with backstage.io/orphan set to true.
+- id: c
+  text: The Component is converted automatically into a Location entity.
+- id: d
+  text: The catalog overwrites the Component name with the source URL.
+answer:
+- b
+explanation:
+  correct: The catalog can retain an entity that has lost its active source and mark it as orphaned for operator
+    attention.
+  wrong:
+    a: The documented behavior avoids automatic removal to reduce accidental data loss.
+    c: Removing a source reference does not change the entity kind.
+    d: Source provenance is recorded in managed-by annotations, not by replacing the entity name.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/well-known-annotations/
+  title: Well-known Annotations on Catalog Entities (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backstage.io/orphan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

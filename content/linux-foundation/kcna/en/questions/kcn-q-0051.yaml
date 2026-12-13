@@ -1,0 +1,47 @@
+id: kcn-q-0051
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A database-backed service uses a Deployment. A new release also applies a schema migration that removes
+  a column, and the application begins returning errors. Why is `kubectl rollout undo` alone insufficient as a complete
+  recovery plan?
+question: Why is a Deployment rollback incomplete for this failure?
+options:
+- id: a
+  text: Undo restores a prior Pod template but does not reverse the database migration
+- id: b
+  text: Undo only works for StatefulSets
+- id: c
+  text: Undo deletes the namespace before restoring the image
+- id: d
+  text: Undo changes the registry digest to the previous tag automatically
+answer:
+- a
+explanation:
+  correct: Deployment rollback changes the workload template. Database state and other external side effects need
+    their own compatible recovery procedure.
+  wrong:
+    b: Rollout undo supports Deployments.
+    c: It does not delete the namespace as part of normal rollback behavior.
+    d: Kubernetes does not rewrite registry tags or change their content.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/controllers/deployment/
+  title: Deployments
+  expect:
+  - rollout undo
+  - Deployment revision
+  - rollback
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

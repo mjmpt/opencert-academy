@@ -1,0 +1,44 @@
+id: vault-q-0061
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release team stores deployment settings that operators update between approved releases. The values
+  must remain available for later reads, and Vault should not create external accounts.
+question: Which secrets engine fits this storage requirement?
+options:
+- id: a
+  text: Wrap each read response and treat the wrapper as versioned storage.
+- id: b
+  text: Generate a database user with a database role.
+- id: c
+  text: Encrypt each value with Transit and expect Vault to retain it.
+- id: d
+  text: Store and retrieve the supplied values with KV.
+answer:
+- d
+explanation:
+  correct: KV stores caller-supplied key-value data, which matches settings managed by operators.
+  wrong:
+    a: Response wrapping protects a response handoff. It does not provide persistent versioned storage.
+    b: The database engine issues database credentials, not general configuration values.
+    c: Transit performs cryptographic operations and does not serve as a record store.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets
+  title: Secrets Engines | Vault
+  checked: '2026-12-12'
+  expect:
+  - KV secrets engine
+  - Secrets engines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

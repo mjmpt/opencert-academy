@@ -1,0 +1,24 @@
+id: ghactions-q-0036
+exam: github-actions
+lang: pt-br
+scenario: Um job de implantação em produção usa uma credencial que só deve ficar disponível depois que um revisor
+  autorizado aprovar a implantação. O repositório tem um ambiente de produção configurado com revisores obrigatórios.
+question: Qual alteração no workflow coloca a etapa de aprovação no job que usa a credencial?
+options:
+- id: a
+  text: 'Adicione uma referência `environment: production` ao job que realiza a implantação e usa o segredo do ambiente.'
+- id: b
+  text: Renomeie o job `production` e mantenha a credencial nos segredos do repositório.
+- id: c
+  text: Adicione um resumo em Markdown informando que um revisor deve aprovar antes da implantação.
+- id: d
+  text: Adicione uma dependência `needs` no job de teste e armazene a credencial na saída de uma etapa.
+explanation:
+  correct: Um job que referencia o ambiente configurado deve satisfazer as regras de proteção antes de ser executado
+    ou acessar os segredos desse ambiente.
+  wrong:
+    b: O nome de um job serve apenas para descrevê-lo. Ele não associa o job à proteção do ambiente nem define o
+      escopo dos segredos do repositório.
+    c: Um resumo informa os leitores, mas não bloqueia a execução nem controla o acesso às credenciais de implantação.
+    d: needs define a ordem dos jobs, mas não cria uma etapa de aprovação. Os segredos não devem ser transmitidos
+      por meio das saídas de etapas ou jobs.

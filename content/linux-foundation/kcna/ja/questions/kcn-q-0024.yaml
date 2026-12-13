@@ -1,0 +1,20 @@
+id: kcn-q-0024
+exam: kcna
+lang: ja
+scenario: '新しいノードにはイメージのキャッシュがなく、その Pod では `imagePullPolicy: Never` が指定されています。'
+question: オペレーターはどのような結果を想定すべきですか？
+options:
+- id: a
+  text: イメージがローカルに存在するまで、コンテナは起動できない
+- id: b
+  text: スケジューラーが別のノードからイメージをコピーする
+- id: c
+  text: Kubernetes が Never を Always に置き換える
+- id: d
+  text: ランタイムはそれでもイメージを取得する
+explanation:
+  correct: Never はイメージがローカルで利用可能であることを要求します。イメージの取得は要求しません。
+  wrong:
+    b: Kubernetes はローカルイメージをノード間で自動的にコピーしません。
+    c: Kubernetes は宣言されたプルポリシーを Always に書き換えません。
+    d: Never は、見つからないイメージをランタイムに取得するよう要求しません。

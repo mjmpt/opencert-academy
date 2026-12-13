@@ -1,0 +1,27 @@
+id: awsscs-q-0020
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um exercício de mesa revela um contato desatualizado de plantão e a falta de acesso ao arquivo para uma
+  conta provisionada recentemente.
+question: O que a pessoa responsável pelo exercício deve fazer?
+options:
+- id: a
+  text: Registrar ambos como riscos aceitos porque não ocorreu nenhum incidente de produção.
+- id: b
+  text: Ampliar a função central para administrador em todas as contas a fim de evitar futuras lacunas de acesso.
+- id: c
+  text: Atribuir responsáveis e datas de conclusão, corrigir o contato e a configuração de acesso à conta e, em
+    seguida, testar novamente o caminho de resposta.
+- id: d
+  text: Reescrever a escala de gravidade de incidentes para que a página não atendida deixe de ser considerada uma
+    falha.
+explanation:
+  correct: As atividades pós-incidente e os exercícios devem gerar melhorias com responsáveis definidos. Um novo
+    teste confirma que a correção funciona.
+  wrong:
+    a: Um exercício serve para revelar lacunas de prontidão antes de um incidente real. Deixá-las sem solução mantém
+      falhas conhecidas.
+    b: O acesso amplo de administrador não é proporcional a dados de contato desatualizados e a uma lacuna específica
+      nas permissões do arquivo.
+    d: Alterar as definições de gravidade não corrige o encaminhamento nem o acesso às evidências e ocultaria o
+      defeito.

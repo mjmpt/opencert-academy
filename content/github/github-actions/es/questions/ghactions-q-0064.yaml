@@ -1,0 +1,26 @@
+id: ghactions-q-0064
+exam: github-actions
+lang: es
+scenario: Un equipo publica una acción de JavaScript cuyos metadatos apuntan a `dist/index.js`. Los usuarios informan
+  que la acción no encuentra su punto de entrada después de fijarla a la nueva etiqueta de versión.
+question: ¿Qué comprobación de metadatos y del paquete debería realizar el equipo?
+options:
+- id: a
+  text: Confirme que `dist/index.js` existe en la referencia seleccionada y coincide con el entorno de ejecución
+    de Node declarado.
+- id: b
+  text: Mueva `action.yml` a `.github/workflows` para que se lea como un trabajo del flujo de trabajo.
+- id: c
+  text: Reemplace la sección `runs` por una declaración de evento `workflow_dispatch`.
+- id: d
+  text: Coloque la descripción de la salida en `package.json` y elimine el archivo de metadatos de la acción.
+explanation:
+  correct: Los metadatos de JavaScript identifican tanto el entorno de ejecución de Node como el archivo de entrada
+    `runs.main`. La referencia de acción seleccionada debe contener ese archivo en la ruta indicada.
+  wrong:
+    b: Un archivo de flujo de trabajo pertenece a `.github/workflows`; los metadatos de la acción deben estar junto
+      con el paquete de la acción y describir su implementación.
+    c: '`workflow_dispatch` es un activador del flujo de trabajo. No puede reemplazar los metadatos de ejecución
+      obligatorios de la acción.'
+    d: Los metadatos del paquete no reemplazan el contrato obligatorio de metadatos de la acción, incluida la configuración
+      de ejecución.

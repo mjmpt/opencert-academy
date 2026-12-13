@@ -1,0 +1,42 @@
+id: ghf-q-0008
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer stages two related files and records them in one saved change before sharing the work.
+question: Which concept describes that recorded snapshot in repository history?
+options:
+- id: a
+  text: A remote, which is the repository stored on GitHub rather than locally.
+- id: b
+  text: A clone, which is a single saved edit without prior history.
+- id: c
+  text: A branch, which is the comparison view for a proposed change.
+- id: d
+  text: A commit, which records a snapshot of staged project changes.
+answer:
+- d
+explanation:
+  correct: A commit records a snapshot of staged changes in the project's history.
+  wrong:
+    a: A remote is a repository stored elsewhere, often on GitHub. It is not the snapshot itself.
+    b: A clone is a local copy of repository data and history, not a single edit.
+    c: A branch is a line of development. A pull request provides a comparison and review view.
+sources:
+- url: https://docs.github.com/en/get-started/using-git/about-git
+  title: About Git (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - git commit saves the snapshot to the project history
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

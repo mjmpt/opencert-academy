@@ -1,0 +1,45 @@
+id: awsdop-q-0073
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A SaaS operator receives deployment events from eight workload accounts. Each selected failure must reach
+  both the on-call topic and a durable ticket queue. The producers should not call either consumer directly.
+question: Which design best separates the producers from both consumers?
+options:
+- id: a
+  text: Configure a central EventBridge event bus with a rule and both targets.
+- id: b
+  text: Poll CloudTrail from a scheduled function and send every record to both targets.
+- id: c
+  text: Configure one EventBridge Pipe for each consumer from every producer.
+- id: d
+  text: Have each producer invoke the on-call Lambda synchronously.
+answer:
+- a
+explanation:
+  correct: An event bus rule can route matching events to multiple targets, decoupling producers from consumers.
+  wrong:
+    b: Polling all CloudTrail records is a poor fit for selected deployment events and adds delay and filtering
+      work.
+    c: A pipe is a point-to-point source-to-target integration and duplicates the routing configuration.
+    d: Synchronous invocation couples each producer to a consumer and does not provide the requested central routing.
+sources:
+- url: https://docs.aws.amazon.com/eventbridge/latest/userguide/eb-what-is.html
+  title: What Is Amazon EventBridge? (AWS)
+  checked: '2026-12-13'
+  expect:
+  - zero or more targets
+  - many sources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

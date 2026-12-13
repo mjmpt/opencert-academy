@@ -1,0 +1,43 @@
+id: awsdeng-q-0016
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Lambda function is invoked by an S3 notification containing several records.
+question: What should its Python handler do?
+options:
+- id: a
+  text: Convert the complete event to a string and use it as an S3 key.
+- id: b
+  text: Assume the context object contains the object key.
+- id: c
+  text: Read only event["key"] because S3 events contain one object field.
+- id: d
+  text: Iterate over the documented Records list and validate each record’s bucket and object fields.
+answer:
+- d
+explanation:
+  correct: S3 notifications provide a Records list that can contain multiple entries, so the handler should process
+    and validate each record’s bucket and object fields.
+  wrong:
+    a: The serialized event is not an object key and cannot identify the intended S3 object.
+    b: The context object provides Lambda invocation metadata, not the S3 object key.
+    c: The event uses a Records list rather than a top-level key, and it may contain multiple objects.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/with-s3.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - '"Records": ['
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

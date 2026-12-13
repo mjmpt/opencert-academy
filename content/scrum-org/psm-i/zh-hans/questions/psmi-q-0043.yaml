@@ -1,0 +1,20 @@
+id: psmi-q-0043
+exam: psm-i
+lang: zh-hans
+scenario: 一个团队在周四有一个可用的增量，且符合其“完成的定义”。Sprint 评审在周五举行。
+question: 哪项说法准确？
+options:
+- id: a
+  text: 必须等到 Sprint 评审之后才能交付。
+- id: b
+  text: 可以在 Sprint 评审之前交付；评审不是发布关卡。
+- id: c
+  text: 必须等到产品负责人宣布 Sprint 目标已完成。
+- id: d
+  text: 只有 Sprint 选定的所有待办事项都已完成，才能交付。
+explanation:
+  correct: 《Scrum 指南》指出，增量可以在 Sprint 评审之前交付，而且评审不是发布关卡。
+  wrong:
+    a: 《指南》明确允许在 Sprint 评审之前交付。
+    c: 该说法添加了 Scrum 未规定的发布条件。
+    d: 尚未完成的选定工作，不会使已完成且符合要求的增量工作变得不可用。

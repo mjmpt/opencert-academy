@@ -1,0 +1,46 @@
+id: tfadv-q-0011
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release pipeline requires a human to approve a specific cleanup proposal, then an unattended job must
+  perform those exact actions.
+question: Which command sequence best supports review of a saved destroy plan followed by its execution?
+options:
+- id: a
+  text: terraform destroy -auto-approve, then terraform state list
+- id: b
+  text: terraform plan -destroy, then terraform destroy -auto-approve
+- id: c
+  text: terraform state rm -
+- id: d
+  text: terraform plan -destroy -out=cleanup.tfplan, then terraform apply cleanup.tfplan
+answer:
+- d
+explanation:
+  correct: The first command saves a destroy-mode execution plan for inspection. Applying that saved plan later
+    executes the reviewed proposal, assuming the artifact and approval controls are handled by the pipeline.
+  wrong:
+    a: This runs a fresh destroy without a separate saved-plan review. Listing state afterward does not provide
+      approval of the actions.
+    b: The first command previews a proposal, but the second command creates and executes a new destroy plan instead
+      of applying the reviewed artifact.
+    c: Removing state tracking does not run provider deletion operations and cannot implement the cleanup.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/apply
+  title: terraform apply command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - You can pass the -auto-approve option to instruct Terraform to apply the plan without asking for confirmation.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

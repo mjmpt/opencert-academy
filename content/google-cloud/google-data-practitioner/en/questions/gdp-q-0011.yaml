@@ -1,0 +1,43 @@
+id: gdp-q-0011
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance team receives complete daily snapshots of an appointments table. The dashboard can be one day
+  behind, needs reproducible daily reports, and the source has no change log.
+question: Which design is the best starting point?
+options:
+- id: a
+  text: Use Datastream append-only mode and treat each snapshot as individual change events.
+- id: b
+  text: Use streaming ingestion because batch files cannot be loaded from Cloud Storage.
+- id: c
+  text: Use a scheduled batch load with an explicit interval and a controlled replace or deduplication rule.
+- id: d
+  text: Create a multi-region bucket, which automatically schedules the BigQuery transfer.
+answer:
+- c
+explanation:
+  correct: Scheduled batch loading matches the daily cadence; destination replacement or deduplication must be explicit.
+  wrong:
+    a: A complete snapshot is not a sequence of source change events.
+    b: BigQuery supports batch loading from Cloud Storage, and nightly batch matches the stated freshness.
+    d: Bucket location does not schedule data transfer.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/loading-data
+  title: Introduction to loading data (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - schedule load jobs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

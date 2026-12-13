@@ -1,0 +1,44 @@
+id: vault-q-0067
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service encrypts customer records through Transit and stores the ciphertext in its own database.
+  The application team is reviewing its data-handling responsibilities.
+question: Which responsibility remains with the application?
+options:
+- id: a
+  text: Expect Vault to store and query all customer records automatically.
+- id: b
+  text: Give every application user permission to rotate the Transit key.
+- id: c
+  text: Choose the fields to encrypt, store returned ciphertext, and associate it with records.
+- id: d
+  text: Copy plaintext into KV so the database can search it.
+answer:
+- c
+explanation:
+  correct: The caller remains responsible for application data handling and persistence of ciphertext.
+  wrong:
+    a: Transit does not retain application records or provide their database query layer.
+    b: Key rotation is an administrative capability and is not required by every application user.
+    d: Copying plaintext into KV would not implement the stated ciphertext storage design.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: Transit Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+    - The primary use case for transit is to encrypt data from applications while still storing that encrypted data in some primary data store.
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

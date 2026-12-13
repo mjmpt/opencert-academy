@@ -1,0 +1,44 @@
+id: cca-q-0034
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-observability-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring engineer must provide a team with visibility into flows across multiple cluster nodes. The
+  current Hubble CLI connection reaches one node's agent API.
+question: What should the engineer use to obtain cluster-wide flow visibility?
+options:
+- id: a
+  text: Increase the local agent's log verbosity and keep the same API connection.
+- id: b
+  text: Deploy Hubble Relay and direct the Hubble CLI to its service.
+- id: c
+  text: Open the Hubble UI without changing the observation endpoint.
+- id: d
+  text: Query Kubernetes events because they aggregate all packet flows.
+answer:
+- b
+explanation:
+  correct: Hubble Relay provides cluster-level visibility by making flows from the agents accessible through a shared
+    service endpoint.
+  wrong:
+    a: More local logging does not change the scope of the node-local Hubble API.
+    c: The UI needs access to the appropriate Hubble data source. Opening it does not make a local API cluster-wide.
+    d: Kubernetes events are not an aggregation service for network flow records.
+sources:
+- url: https://docs.cilium.io/en/stable/observability/hubble/
+  title: Network Observability with Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Upon deploying Hubble Relay, network visibility is provided for the entire cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

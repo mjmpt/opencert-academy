@@ -1,0 +1,44 @@
+id: ica-q-0003
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-installation-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cluster team plans to create Istio custom resources and deploy the control plane with Helm in a clean
+  namespace.
+question: Which chart should the team install first so the required Istio API definitions are available?
+options:
+- id: a
+  text: istio/istiod
+- id: b
+  text: istio/gateway
+- id: c
+  text: istio/base
+- id: d
+  text: istio/cni
+answer:
+- c
+explanation:
+  correct: The base chart provides Istio custom resource definitions and shared resources that need to exist before
+    the control plane uses them.
+  wrong:
+    a: The discovery chart deploys the control plane and follows installation of the base resources.
+    b: The gateway chart is an optional data-plane component, not the source of the core Istio custom resource definitions.
+    d: The CNI plugin is an optional networking component and does not replace the required base chart step.
+sources:
+- url: https://istio.io/v1.26/docs/setup/install/helm/
+  title: Install with Helm
+  checked: '2026-12-13'
+  expect:
+  - Install the Istio base chart
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

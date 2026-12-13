@@ -1,0 +1,20 @@
+id: ica-q-0045
+exam: istio-ica
+lang: zh-hans
+scenario: 某零售团队希望合成结账调用延迟两秒，同时其他请求保持正常。测试客户端可以发送专用标头。
+question: 工程师应在哪里配置延迟和请求匹配条件？
+options:
+- id: a
+  text: 在 VirtualService 的 HTTP 路由中配置标头匹配和延迟故障。
+- id: b
+  text: 在会更改库存连接池的 DestinationRule 子集中。
+- id: c
+  text: 在会延迟工作负载握手的 PeerAuthentication 资源中。
+- id: d
+  text: 在会将结账主机标记为外部服务的 ServiceEntry 中。
+explanation:
+  correct: VirtualService HTTP 路由可将请求匹配条件与 HTTP 故障行为组合起来。可用专用标头限定测试范围，并在路由故障操作下配置延迟。
+  wrong:
+    b: DestinationRule 用于配置路由目标和子集的策略，不用于配置此处所述的 HTTP 请求匹配条件和故障操作。
+    c: PeerAuthentication 控制工作负载的 mTLS 行为，不会注入应用程序响应延迟。
+    d: ServiceEntry 用于添加或配置服务注册表条目，不提供此处所述的 HTTP 路由延迟。

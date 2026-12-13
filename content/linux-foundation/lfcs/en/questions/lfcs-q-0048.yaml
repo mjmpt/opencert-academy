@@ -1,0 +1,45 @@
+id: lfcs-q-0048
+exam: lfcs
+objective_ids:
+- lfcs-networking-8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A backend accepts TCP connections but returns an application error because it cannot reach its database.
+  The load balancer currently checks only whether the backend port is open.
+question: What change best tests whether the application can serve the readiness condition required by this service?
+options:
+- id: a
+  text: Replace the check with ICMP echo and treat any reply as application readiness.
+- id: b
+  text: Increase the backend port number and keep the same TCP connection check.
+- id: c
+  text: Remove all checks so the load balancer never takes a server out of rotation.
+- id: d
+  text: Configure an HTTP health check against an endpoint that reflects required application dependencies.
+answer:
+- d
+explanation:
+  correct: An HTTP check can evaluate an application response. The endpoint should reflect the readiness conditions
+    that matter, such as required dependency availability.
+  wrong:
+    a: ICMP reachability only indicates network response and says nothing about whether the HTTP application or
+      database path works.
+    b: Changing a port does not make a TCP check evaluate application behavior or dependency health.
+    c: Removing checks leaves failed backends eligible for new traffic and defeats the stated availability goal.
+sources:
+- url: https://www.haproxy.com/documentation/haproxy-configuration-tutorials/reliability/health-checks/
+  title: Health checks (HAProxy)
+  checked: '2026-12-13'
+  expect:
+  - only healthy servers are kept in the load balancing rotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

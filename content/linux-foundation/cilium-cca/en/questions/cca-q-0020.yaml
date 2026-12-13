@@ -1,0 +1,45 @@
+id: cca-q-0020
+exam: cilium-cca
+objective_ids:
+- cilium-cca-network-policy-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Security requires only GET requests to /summary for report pods selected across namespaces labeled data-zone=regulated.
+  The cluster uses Cilium and the team has confirmed HTTP policy support.
+question: Which resource and capability align with both the requested clusterwide endpoint scope and request-level
+  restriction?
+options:
+- id: a
+  text: A standard NetworkPolicy with TCP port 8443
+- id: b
+  text: A namespaced CiliumNetworkPolicy in the gateway namespace
+- id: c
+  text: CiliumClusterwideNetworkPolicy with endpoint selection and an HTTP rule
+- id: d
+  text: A Kubernetes Service with a namespace selector
+answer:
+- c
+explanation:
+  correct: CCNP provides clusterwide selection, and Cilium policy can express supported HTTP method and path constraints.
+  wrong:
+    a: Standard NetworkPolicy can constrain peers and ports but does not express HTTP methods or paths and has no
+      clusterwide resource scope.
+    b: A namespaced CNP selects local endpoints and does not satisfy the stated clusterwide protected endpoint scope.
+    d: A Service does not authorize HTTP methods or select protected endpoints for network policy.
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/kubernetes/
+  title: Using Kubernetes Constructs In Policy (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - CiliumClusterwideNetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

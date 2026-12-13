@@ -1,0 +1,44 @@
+id: gdp-q-0056
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A compliance team expects to retrieve a signed report once every few years and must keep it for seven
+  years.
+question: Which storage decision is most accurate?
+options:
+- id: a
+  text: Use Archive because that class by itself prevents deletion for seven years.
+- id: b
+  text: Use Standard because retention duration determines the storage class.
+- id: c
+  text: Use Archive if access economics fit, and enforce seven-year retention with a separate approved retention
+    control.
+- id: d
+  text: Use Nearline and treat its minimum duration as the complete retention policy.
+answer:
+- c
+explanation:
+  correct: Archive can fit rarely accessed long-lived data, while retention must be enforced separately.
+  wrong:
+    a: Storage class does not itself impose seven-year retention.
+    b: Retention does not dictate a single class; observed access and cost matter.
+    d: Nearline minimum duration is not a seven-year retention control.
+sources:
+- url: https://docs.cloud.google.com/storage/docs/storage-classes
+  title: Storage classes
+  checked: '2026-12-13'
+  expect:
+  - Storage class set for an object affects the object's availability and pricing model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

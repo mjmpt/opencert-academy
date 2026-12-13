@@ -1,0 +1,20 @@
+id: ica-q-0051
+exam: istio-ica
+lang: zh-hans
+scenario: 网格运维人员希望为 analytics 命名空间中的每个工作负载设置通用访问规则。由于团队经常添加服务，该策略不应依赖 Pod 标签。
+question: 应将策略放在哪里，范围应如何设定？
+options:
+- id: a
+  text: 在 analytics 中创建不带工作负载选择器的 AuthorizationPolicy
+- id: b
+  text: 在 analytics 中创建带有 app=reports 选择器的 AuthorizationPolicy
+- id: c
+  text: 在 analytics 中创建不带 JWT 提供程序的 RequestAuthentication
+- id: d
+  text: 在根命名空间中创建不带选择器的 PeerAuthentication
+explanation:
+  correct: 不带选择器的命名空间策略适用于该命名空间中的工作负载。添加服务时，团队仍应审查其影响。
+  wrong:
+    b: 该选择器将策略限制为带有 app=reports 标签的工作负载。其他工作负载不在其范围内。
+    c: RequestAuthentication 需要 JWT 提供程序配置，且不定义工作负载授权。
+    d: PeerAuthentication 配置入站 mTLS 行为，不用于表达访问规则。

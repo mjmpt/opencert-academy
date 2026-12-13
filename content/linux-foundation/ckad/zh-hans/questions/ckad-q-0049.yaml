@@ -1,0 +1,20 @@
+id: ckad-q-0049
+exam: ckad
+lang: zh-hans
+scenario: 某团队希望容器在调度时请求四分之一 CPU。哪种数量表示该请求？
+question: 他们应在 requests.cpu 下填写哪个值？
+options:
+- id: a
+  text: 0.25Mi
+- id: b
+  text: 250Gi
+- id: c
+  text: 250m
+- id: d
+  text: '25'
+explanation:
+  correct: Kubernetes CPU 数量 250m 表示 250 毫核，即四分之一 CPU。
+  wrong:
+    a: Mi 是内存数量后缀，不表示 CPU 的一部分。
+    d: 不带后缀的 25 表示 25 个 CPU，而不是 250 毫核。
+    b: Gi 是内存数量后缀，远大于所请求的 CPU 数量。

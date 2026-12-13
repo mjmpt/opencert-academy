@@ -1,0 +1,35 @@
+id: pcet-q-0001
+exam: python-pcet
+lang: es
+scenario: 'Un equipo de facturación tiene tres pruebas para la tarifa en ciertas distancias de entrega. Las tres pasan, pero
+  el analista no ha revisado otras entradas posibles. El gerente de lanzamientos pregunta qué establecen los resultados.
+
+  '
+question: '¿Qué conclusión está justificada por los resultados satisfactorios de las pruebas?
+
+  '
+options:
+- id: a
+  text: Los casos probados coincidieron con los resultados esperados en las condiciones utilizadas.
+- id: b
+  text: Todas las distancias de entrega posibles producen la tarifa correcta.
+- id: c
+  text: El requisito de la tarifa no tiene ambigüedades ni casos faltantes.
+- id: d
+  text: No queda ningún defecto en el servicio de facturación.
+explanation:
+  correct: 'Una ejecución satisfactoria aporta evidencia sobre los casos ejecutados y sus criterios. No establece el comportamiento
+    para todas las entradas posibles.
+
+    '
+  wrong:
+    b: 'Las pruebas finitas no pueden ejercitar todas las distancias y condiciones del sistema posibles.
+
+      '
+    c: 'Los resultados satisfactorios no establecen que el requisito esté completo o sea claro.
+
+      '
+    d: 'Las pruebas pueden revelar defectos, pero los resultados satisfactorios de casos seleccionados no pueden demostrar
+      que no quede ninguno.
+
+      '

@@ -1,0 +1,47 @@
+id: awsdeng-q-0058
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ops-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A catalog quality task fails with an access error even though its DQDL rules are valid. The selected role
+  can read table metadata but cannot read the underlying S3 objects or publish results.
+question: What should the operator change?
+options:
+- id: a
+  text: Replace all rules with recommendations so the task runs without permissions
+- id: b
+  text: Grant the task role the required source and result-location permissions, including needed encryption access
+- id: c
+  text: Move the table to a different catalog database without changing the role
+- id: d
+  text: Change the score threshold to zero
+answer:
+- b
+explanation:
+  correct: The evaluation role needs access to resources used by the task, including the underlying data and the
+    configured result destination. Required encryption permissions may also apply.
+  wrong:
+    a: This choice focuses on Replace all rules with recommendations so the task runs without permissions, which
+      does not resolve the operational evidence or requirement in the scenario.
+    c: This choice focuses on Move the table to a different catalog database without changing the role, which does
+      not resolve the operational evidence or requirement in the scenario.
+    d: This choice focuses on Change the score threshold to zero, which does not resolve the operational evidence
+      or requirement in the scenario.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/data-quality-getting-started.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - IAM role for AWS Glue that you supply when you generate rule recommendations or run a data quality task
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

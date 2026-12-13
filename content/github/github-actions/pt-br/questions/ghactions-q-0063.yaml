@@ -1,0 +1,25 @@
+id: ghactions-q-0063
+exam: github-actions
+lang: pt-br
+scenario: Um workflow chega a uma action composta. Sua entrada é declarada como `artifact-name`, mas a etapa de
+  shell lê `INPUT_ARTIFACT_NAME` e recebe um valor vazio. A action não mapeou a entrada para o ambiente da etapa.
+question: Qual alteração segue o mecanismo documentado de entrada de actions compostas?
+options:
+- id: a
+  text: Renomeie o arquivo de metadados para workflow.yml para que o GitHub exporte cada entrada automaticamente.
+- id: b
+  text: Faça referência a `inputs.artifact-name` na action composta e mapeie-a para o ambiente da etapa.
+- id: c
+  text: Declare `artifact-name` como uma saída do job e leia-a no contexto needs.
+- id: d
+  text: Adicione um valor padrão ao gatilho do workflow para que o shell possa ler a variável de entrada original.
+explanation:
+  correct: Actions compostas não recebem variáveis INPUT automaticamente. Suas etapas podem usar o contexto inputs,
+    e mapear esse valor para env o disponibiliza em uma variável de shell escolhida.
+  wrong:
+    a: Os metadados da action usam action.yml ou action.yaml. Renomeá-los para um arquivo de workflow altera a finalidade
+      do arquivo e não cria variáveis de entrada automáticas para actions compostas.
+    c: As saídas de job pertencem à interface do job do workflow. Elas não substituem a leitura de uma entrada passada
+      para esta etapa da action composta.
+    d: Um valor padrão do gatilho não tem relação com o mapeamento de entrada da action composta e não faria a variável
+      de shell aparecer.

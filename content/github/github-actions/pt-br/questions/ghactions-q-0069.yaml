@@ -1,0 +1,23 @@
+id: ghactions-q-0069
+exam: github-actions
+lang: pt-br
+scenario: Uma ferramenta retorna um valor que contém texto arbitrário em várias linhas. A pessoa que desenvolve
+  a action planeja gravá-lo em um arquivo de ambiente do runner usando um delimitador fixo.
+question: Qual preocupação documentada é mais segura abordar antes de usar esse formato?
+options:
+- id: a
+  text: Supor que a aplicação de máscara removerá colisões com o delimitador
+- id: b
+  text: Converter primeiro o valor em um aviso do workflow
+- id: c
+  text: Gravar o delimitador em GITHUB_PATH
+- id: d
+  text: Garantir que o delimitador não apareça sozinho no valor
+explanation:
+  correct: O formato de várias linhas do arquivo de ambiente depende de um delimitador, portanto ele não pode aparecer
+    sozinho nos dados. Para conteúdo arbitrário, use um arquivo ou uma codificação.
+  wrong:
+    a: A aplicação de máscara afeta a ocultação de dados nos logs e não altera a análise do arquivo de ambiente.
+    b: Um aviso é uma anotação de diagnóstico e não torna seguro o enquadramento do arquivo de ambiente.
+    c: GITHUB_PATH adiciona caminhos de pesquisa de executáveis e não tem relação com o armazenamento de valores
+      arbitrários em várias linhas.

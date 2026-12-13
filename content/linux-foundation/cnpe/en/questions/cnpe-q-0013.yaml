@@ -1,0 +1,44 @@
+id: cnpe-q-0013
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform pipeline builds and scans an application image, then must publish the approved artifact for
+  a GitOps deployment. The registry permits tags to be moved, and audit staff need to identify the exact image that
+  passed scanning.
+question: Which image reference provides the strongest content identity for the release?
+options:
+- id: a
+  text: A mutable `latest` tag shared by all production builds.
+- id: b
+  text: A registry digest captured from the scanned image.
+- id: c
+  text: A branch name copied into the Deployment annotation.
+- id: d
+  text: A timestamp tag generated before the image is built.
+answer:
+- b
+explanation:
+  correct: A digest identifies image content and lets the pipeline promote the same artifact that it scanned.
+  wrong:
+    a: A mutable tag can point to different content later, which weakens reproducibility.
+    c: A branch label describes source context but does not uniquely identify registry content.
+    d: A timestamp created before the build does not prove which content was published or scanned.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - imagePullPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

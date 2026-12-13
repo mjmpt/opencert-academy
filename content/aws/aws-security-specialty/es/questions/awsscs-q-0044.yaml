@@ -1,0 +1,31 @@
+id: awsscs-q-0044
+exam: aws-security-specialty
+lang: es
+scenario: Un servicio de CI alojado puede emitir tokens OIDC para trabajos individuales. Una canalización debe cargar
+  artefactos de implementación en un único bucket de producción, y el equipo de seguridad prohíbe los secretos persistentes
+  de AWS en la configuración del repositorio.
+question: ¿Qué diseño proporciona acceso de AWS a la canalización y, a la vez, limita qué carga de trabajo puede
+  asumir el rol?
+options:
+- id: a
+  text: Cree un usuario de IAM y almacene su clave de acceso como un secreto de CI para toda la organización que
+    utilicen todos los repositorios.
+- id: b
+  text: Permita que cualquier token OIDC autenticado del proveedor asuma un rol con permisos de administrador.
+- id: c
+  text: Configure el proveedor OIDC y las condiciones de confianza del rol para el repositorio y el contexto del
+    trabajo previstos; después, conceda solo las acciones requeridas en el bucket.
+- id: d
+  text: Incorpore una clave de acceso temporal del rol en el archivo del flujo de trabajo y renuévela manualmente
+    antes de cada versión.
+explanation:
+  correct: OIDC permite que una carga de trabajo compatible intercambie un token del proveedor por credenciales
+    temporales de rol. Las condiciones de confianza deben identificar la carga de trabajo prevista, y los permisos
+    del rol deben limitar el acceso a los artefactos.
+  wrong:
+    a: Una clave compartida de larga duración crea un ciclo de vida de secretos amplio y proporciona a repositorios
+      no relacionados la misma identidad de AWS.
+    b: El proveedor por sí solo no distingue el trabajo previsto, y los permisos de administrador exceden ampliamente
+      lo necesario para la tarea con artefactos.
+    d: Las credenciales temporales se generan dinámicamente y caducan; incluir una copia en el código fuente del
+      flujo de trabajo no es fiable ni seguro.

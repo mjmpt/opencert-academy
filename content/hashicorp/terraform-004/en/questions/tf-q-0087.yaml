@@ -1,0 +1,42 @@
+id: tf-q-0087
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Before enabling team writes after a backend migration, the operator verifies the target state context.
+question: Which Terraform context should the operator verify?
+options:
+- id: a
+  text: provider
+- id: b
+  text: module
+- id: c
+  text: variable
+- id: d
+  text: workspace
+answer:
+- d
+explanation:
+  correct: The active workspace is part of state identity and must point to the intended environment.
+  wrong:
+    a: A provider selection is important but does not identify the Terraform state workspace.
+    b: A module source does not identify the active state.
+    c: A variable value does not replace workspace verification.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/backend
+  title: Backend Configuration
+  checked: '2026-12-12'
+  expect:
+  - backend defines where Terraform stores its state data files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

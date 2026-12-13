@@ -1,0 +1,20 @@
+id: az700-q-0054
+exam: az-700
+lang: ko
+scenario: VNet Manager 보안 관리자 규칙이 관리 트래픽을 거부합니다. 관리자가 NSG 허용 규칙을 추가했지만 트래픽은 계속 거부됩니다.
+question: 이 결과를 설명하는 것은 무엇입니까?
+options:
+- id: a
+  text: NSG 규칙이 VNet Manager 규칙보다 먼저 평가되므로 허용 규칙의 우선순위가 더 높습니다.
+- id: b
+  text: ASG는 항상 보안 관리자 규칙과 NSG 규칙을 모두 재정의합니다.
+- id: c
+  text: NSG가 연결되면 Bastion이 모든 관리 트래픽을 자동으로 거부합니다.
+- id: d
+  text: 보안 관리자 규칙이 NSG 규칙보다 먼저 평가됩니다.
+explanation:
+  correct: VNet Manager 보안 관리자 규칙은 NSG 규칙보다 먼저 평가되므로 중앙 거부를 로컬 NSG 허용으로 되돌릴 수 없습니다.
+  wrong:
+    a: 평가 순서는 설명에 나온 것과 반대입니다.
+    b: ASG는 NSG 규칙에서 참조하는 대상이며 중앙 정책이나 NSG 정책을 재정의하지 않습니다.
+    c: NSG가 연결되어 있다고 해서 Bastion이 흐름을 자동으로 거부하지는 않습니다.

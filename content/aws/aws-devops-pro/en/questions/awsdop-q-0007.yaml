@@ -1,0 +1,43 @@
+id: awsdop-q-0007
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A code review changes a tax calculation in a payment service.
+question: Which test should provide the earliest routine feedback before deployment?
+options:
+- id: a
+  text: Run a full regional failover exercise before each code review.
+- id: b
+  text: Run a month-long production traffic replay after the merge.
+- id: c
+  text: Run a browser acceptance suite against the live customer portal.
+- id: d
+  text: Run an isolated unit test for the changed calculation during the pull request.
+answer:
+- d
+explanation:
+  correct: A focused unit test is fast and can check the changed logic without deployed dependencies.
+  wrong:
+    a: A regional failover exercise tests resilience and is too costly for routine feedback on a calculation change.
+    b: A production-scale replay is expensive and belongs in a controlled later stage.
+    c: A browser suite checks a user workflow but does not give the narrowest early feedback on calculation logic.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+  title: 'Content Domain 1: SDLC Automation'
+  checked: '2026-12-13'
+  expect:
+  - different types of tests
+  - reasonable use of different types of tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

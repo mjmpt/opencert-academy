@@ -1,0 +1,42 @@
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two attachments share one underlying physical circuit.
+question: Can the team assume they provide independent physical failure protection?
+options:
+- id: a
+  text: Yes, each attachment is a separate failure domain
+- id: b
+  text: No, unless DNSSEC is enabled
+- id: c
+  text: Yes, if their VLAN IDs differ
+- id: d
+  text: No, both still depend on the shared physical circuit
+answer:
+- d
+explanation:
+  correct: Attachments sharing one circuit also share that circuit failure mode.
+  wrong:
+    a: Separate attachments do not guarantee distinct physical paths.
+    b: DNSSEC is unrelated to link resilience.
+    c: VLAN identifiers do not create physical diversity.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/interconnect/concepts/overview
+  title: Cloud Interconnect overview (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Traffic between your networks doesn't traverse the public internet
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: gcpnet-q-0078

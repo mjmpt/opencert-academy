@@ -1,0 +1,23 @@
+id: ghactions-q-0030
+exam: github-actions
+lang: es
+scenario: Un repositorio público solicita conservar un artefacto del flujo de trabajo durante 30 días, mientras
+  que una política de la organización limita los artefactos a 10 días.
+question: ¿Durante cuánto tiempo debería esperar el equipo que el artefacto esté disponible?
+options:
+- id: a
+  text: Hasta que la expulsión de la caché lo elimine, porque las cachés y los artefactos comparten el período de
+    retención.
+- id: b
+  text: Exactamente 30 días, porque una configuración de artefacto siempre prevalece sobre la política de la organización.
+- id: c
+  text: Indefinidamente, si el artefacto tiene un nombre único.
+- id: d
+  text: Como máximo 10 días, porque la política de la organización limita la solicitud de carga.
+explanation:
+  correct: La retención específica de los artefactos sigue sujeta a los límites de la organización y del repositorio.
+  wrong:
+    a: Las cachés de dependencias y los artefactos del flujo de trabajo tienen reglas de retención independientes.
+      La expulsión de la caché no determina cuánto tiempo se conserva un artefacto.
+    b: Una solicitud de carga no puede anular una política aplicable más estricta.
+    c: Un nombre de artefacto único no desactiva la caducidad ni la política.

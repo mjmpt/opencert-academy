@@ -1,0 +1,27 @@
+id: itil-q-0038
+exam: itil5f
+lang: pl
+scenario: 'Podczas warsztatu wymieniono elementy systemu wartości: zasady przewodnie,
+  nadzór, łańcuch wartości, praktyki zarządzania i ciągłe doskonalenie. Jeden z uczestników
+  pyta, co je łączy.'
+question: Które stwierdzenie opisuje system wartości ITIL?
+options:
+- id: a
+  text: Pokazuje, jak pięć elementów współdziała, by odpowiadać na szanse i zapotrzebowanie
+    oraz tworzyć wartość
+- id: b
+  text: Dotyczy wyłącznie dostawców
+- id: c
+  text: Jest narzędziem programowym automatyzującym zarządzanie usługami
+- id: d
+  text: Całkowicie zastępuje cykl życia
+explanation:
+  correct: System wartości ITIL łączy zasady przewodnie, nadzór, działania łańcucha
+    wartości, praktyki zarządzania i ciągłe doskonalenie, aby przekształcać szanse
+    i zapotrzebowanie w wartość.
+  wrong:
+    b: W ramach systemu działają dostawcy, konsumenci i partnerzy.
+    c: System wartości to model współdziałania elementów. Narzędzia go wspierają,
+      ale nie są jego istotą.
+    d: Cykl życia opisuje ofertę w czasie. System wartości to szerszy model działania
+      obejmujący wszystkie oferty.

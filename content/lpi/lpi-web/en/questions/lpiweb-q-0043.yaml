@@ -1,0 +1,44 @@
+id: lpiweb-q-0043
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-034.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hosting company receives a maintenance limit from a text input. A user enters the text 12, and the script
+  must calculate how many systems can be checked. The displayed value is currently combined with another number
+  using the plus operator.
+question: Which preparation makes the limit suitable for numeric addition?
+options:
+- id: a
+  text: Keep it as text because plus always performs arithmetic.
+- id: b
+  text: Convert it with Number and validate the resulting value.
+- id: c
+  text: Convert it with String and compare its length.
+- id: d
+  text: Store it as null until the calculation is complete.
+answer:
+- b
+explanation:
+  correct: Number converts a numeric string to a number, after which validation can reject unsuitable input.
+  wrong:
+    a: A string operand can make plus concatenate text instead of adding numbers.
+    c: String preserves text and its length does not represent the requested count.
+    d: Null represents an absent value and does not provide the numeric limit.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Grammar_and_types
+  title: Grammar and types (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - With all other operators, JavaScript does not convert numeric values to strings
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

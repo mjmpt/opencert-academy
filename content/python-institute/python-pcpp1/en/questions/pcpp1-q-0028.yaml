@@ -1,0 +1,44 @@
+id: pcpp1-q-0028
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.10
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python 3 monitoring agent parses two separate JSON responses containing the same site and status fields.
+  The records compare equal, but a diagnostic identity check reports different objects.
+question: Which comparison should the agent use to determine whether the parsed records have equal values?
+options:
+- id: a
+  text: Use `is`, because it compares the contents of mappings.
+- id: b
+  text: Use `==`, because it compares values according to the object's equality behavior.
+- id: c
+  text: Use `id()`, because it returns a durable identifier for the record.
+- id: d
+  text: Use assignment, because binding the records makes their values equal.
+answer:
+- b
+explanation:
+  correct: '`==` applies value equality. Separate dictionaries with matching key and value pairs compare equal even
+    though they are distinct objects.'
+  wrong:
+    a: '`is` tests whether both references identify the same object. It does not compare mapping contents.'
+    c: '`id()` reports an identity value for the object''s lifetime, not a durable key or equality test.'
+    d: Assignment binds a name to an existing object and does not compare or normalize separate records.
+sources:
+- url: https://docs.python.org/3/reference/datamodel.html#objects-values-and-types
+  title: Objects, values and types (Python)
+  checked: '2026-12-13'
+  expect:
+  - The is operator compares the identity of two objects
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

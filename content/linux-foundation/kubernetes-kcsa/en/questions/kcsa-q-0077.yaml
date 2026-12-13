@@ -1,0 +1,44 @@
+id: kcsa-q-0077
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An incident review confirms that an API client used TLS to read a Secret. The Secret was later mounted
+  in a workload Pod, and that Pod had unrestricted egress. The team must identify what TLS alone established.
+question: Which conclusion is supported by the use of TLS on the API connection?
+options:
+- id: a
+  text: The workload cannot send Secret contents to an external destination.
+- id: b
+  text: Every copy of the Secret is encrypted in storage and on the worker node.
+- id: c
+  text: The API connection had transport protection, but access and later workload flows need separate controls.
+- id: d
+  text: The authenticated client was authorized to read only that one Secret.
+answer:
+- c
+explanation:
+  correct: TLS protects a configured connection in transit; authorization, storage encryption, mounts, and workload
+    egress are distinct controls.
+  wrong:
+    a: Pod egress requires appropriate network and workload controls; TLS on the API request does not restrict it.
+    b: API transport TLS does not prove encryption at rest for the control plane, node, or workload storage.
+    d: Authorization scope comes from applicable access policy, not from using TLS.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Security (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

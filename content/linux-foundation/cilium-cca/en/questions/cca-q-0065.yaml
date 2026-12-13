@@ -1,0 +1,46 @@
+id: cca-q-0065
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A data team reports that a pod can connect to a partner API, but the partner logs show a node address.
+  The partner accepts only registered source addresses.
+question: Which first step best confirms whether the current behavior meets the stated source identity requirement?
+options:
+- id: a
+  text: Add a cluster-wide ingress policy that permits the partner destination.
+- id: b
+  text: Check the source address recorded by the partner and trace the translation and return path.
+- id: c
+  text: Advertise the pod CIDR through BGP without checking source translation.
+- id: d
+  text: Disable masquerading for all traffic leaving every node.
+answer:
+- b
+explanation:
+  correct: The partner's observed source address directly tests whether the registered identity requirement is met;
+    tracing translation and the return path identifies how that address arose.
+  wrong:
+    a: Ingress policy controls traffic entering selected workloads and does not establish the source address seen
+      by the partner.
+    c: Advertising pod routes alone does not establish whether source NAT changes the address seen by the partner.
+    d: Disabling masquerading cluster-wide is a broad change and does not first confirm the current translated source
+      or return path.
+sources:
+- url: https://docs.cilium.io/en/stable/network/concepts/masquerading/
+  title: Masquerading (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - automatically masquerade the source IP address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

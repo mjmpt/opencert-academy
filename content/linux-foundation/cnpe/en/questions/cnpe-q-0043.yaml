@@ -1,0 +1,44 @@
+id: cnpe-q-0043
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform engineer defines a ClusterRole containing read access to Pods. The payments team should receive
+  that access only in the payments namespace, while other namespaces remain outside the grant.
+question: Which binding scope should the engineer use?
+options:
+- id: a
+  text: A ClusterRoleBinding that names the payments support group.
+- id: b
+  text: A RoleBinding in payments that references the ClusterRole.
+- id: c
+  text: A second ClusterRole with a payments namespace label.
+- id: d
+  text: A ServiceAccount annotation on the support group.
+answer:
+- b
+explanation:
+  correct: A RoleBinding grants permissions within its namespace, and it can reference a ClusterRole. The payments
+    namespace then limits where this rule set applies.
+  wrong:
+    a: A ClusterRoleBinding grants its permissions cluster-wide, which exceeds the requested boundary.
+    c: ClusterRoles are not namespaced, and a label does not scope their authorization grants.
+    d: An annotation records metadata and does not bind RBAC permissions to a group.
+sources:
+- url: https://kubernetes.io/docs/reference/access-authn-authz/rbac/
+  title: Using RBAC Authorization
+  checked: '2026-12-13'
+  expect:
+  - A RoleBinding grants permissions within a specific namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

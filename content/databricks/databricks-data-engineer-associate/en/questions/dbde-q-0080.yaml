@@ -1,0 +1,43 @@
+id: dbde-q-0080
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A join stage reports substantial shuffle read and write across many tasks, while task durations are relatively
+  even and spill is absent.
+question: Which next step best targets the observed pattern?
+options:
+- id: a
+  text: Inspect the join plan and evaluate shuffle partitioning on comparable input
+- id: b
+  text: Add a random salt to every key immediately
+- id: c
+  text: Increase memory because spill is confirmed
+- id: d
+  text: Disable all shuffle operations in Spark
+answer:
+- a
+explanation:
+  correct: Evenly distributed high shuffle points to examining data exchange and partition strategy.
+  wrong:
+    b: Salting is targeted at skew, which these measurements do not show.
+    c: Spill is explicitly absent, so memory pressure is not established.
+    d: Joins may require shuffle; it cannot generally be disabled wholesale.
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/long-spark-stage-io
+  title: Long Spark Stage Io
+  checked: '2026-12-13'
+  expect:
+  - Shuffle Read
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: psmi-q-0008
+exam: psm-i
+lang: zh-hans
+scenario: 团队将一项未完成的工作项标记为 Done，以使发布预测看起来按计划进行。
+question: 该工作项尚未满足约定的 Definition of Done。主要的框架问题是什么？
+options:
+- id: a
+  text: Increment 和工作状态不再透明。
+- id: b
+  text: Product Owner 已失去排列 Product Backlog 顺序的权限。
+- id: c
+  text: 超出了 Daily Scrum 的时间盒。
+- id: d
+  text: Sprint Goal 会自动变得过时。
+explanation:
+  correct: 将未完成的工作称为 Done，会歪曲 Increment 的情况并损害透明度。
+  wrong:
+    b: 这不会改变 Product Owner 的责任。
+    c: 该情境与 Daily Scrum 的时长无关。
+    d: 仅仅更改标签不会使目标过时。

@@ -1,0 +1,22 @@
+id: ghactions-q-0041
+exam: github-actions
+lang: pt-br
+scenario: Um workflow ancora o valor escalar 15 como &job_timeout. Um segundo job define timeout-minutes como *job_timeout
+  e não especifica outro valor de timeout.
+question: Que valor de timeout o revisor deve registrar para o segundo job?
+options:
+- id: a
+  text: 30, porque um alias aumenta o timeout para o próximo intervalo compatível.
+- id: b
+  text: 15 e o valor padrão do runner, porque aliases adicionam um segundo timeout.
+- id: c
+  text: 15, porque o alias se refere ao valor escalar ancorado.
+- id: d
+  text: Nenhum timeout, porque aliases não podem ser usados para valores escalares.
+explanation:
+  correct: O alias resolve para o valor escalar 15, que é o valor do campo timeout-minutes do segundo job.
+  wrong:
+    a: Aliases YAML reutilizam o valor referenciado; eles não ajustam valores numéricos para outro intervalo.
+    b: Um alias fornece um único valor escalar para o campo. Ele não acrescenta outro timeout nem aciona um valor
+      padrão do runner.
+    d: Aliases YAML podem se referir a valores escalares, assim como a mapeamentos, e este fornece o valor 15.

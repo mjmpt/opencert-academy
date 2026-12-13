@@ -1,0 +1,51 @@
+id: awsscs-q-0050
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-iam-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security analyst finds that an S3 bucket policy grants an external account
+  access. The business confirms that one named vendor role needs to download a specific
+  report prefix.
+question: What is the best next action to reduce unintended access and retain the
+  approved use?
+options:
+- id: a
+  text: Remove the entire bucket policy and ask the vendor to retry
+- id: b
+  text: Keep the account-wide grant because the vendor has a business contract
+- id: c
+  text: Add AdministratorAccess to the vendor role to avoid future denials
+- id: d
+  text: Narrow the principal, actions, and resources to the approved role and prefix,
+    then test access
+answer:
+- d
+explanation:
+  correct: The confirmed use case supports a narrow external grant. Restrict its principal
+    and object scope, then verify both permitted and denied requests.
+  wrong:
+    a: Removing all access may break the approved workflow and does not preserve the
+      documented business need.
+    b: A contract does not justify account-wide access when a named role and prefix
+      are sufficient.
+    c: AdministratorAccess greatly exceeds report downloads and does not correct the
+      overly broad resource grant.
+sources:
+- url: https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html
+  title: Policies and permissions in IAM
+  checked: 2026-12-13
+  expect:
+  - resource-based policies grant
+  - cross-account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

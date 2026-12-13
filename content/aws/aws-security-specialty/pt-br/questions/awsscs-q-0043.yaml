@@ -1,0 +1,28 @@
+id: awsscs-q-0043
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um serviço de processamento de dados é executado no Amazon EC2 e precisa ler objetos de um único prefixo
+  do S3. Um engenheiro propõe colocar uma chave de acesso do IAM de longa duração no arquivo de configuração do
+  aplicativo.
+question: Qual abordagem de autenticação o engenheiro de segurança deve recomendar?
+options:
+- id: a
+  text: Adicione a chave de acesso do usuário raiz da conta aos dados do usuário da instância para que cada processo
+    possa recuperá-la na inicialização.
+- id: b
+  text: Anexe uma função do IAM por meio de um perfil de instância e faça o aplicativo usar um provedor de credenciais
+    que atualize as credenciais temporárias.
+- id: c
+  text: Crie um usuário do IAM para a instância EC2 e copie sua chave de acesso para a imagem da máquina.
+- id: d
+  text: Coloque a chave de acesso em um objeto do S3 e conceda à instância acesso público de leitura a esse objeto.
+explanation:
+  correct: Um perfil de instância disponibiliza a função anexada aos aplicativos na instância, que podem usar credenciais
+    temporárias atualizadas automaticamente. A função pode ter permissões limitadas ao prefixo necessário do S3.
+  wrong:
+    a: As credenciais raiz fornecem autoridade excessiva sobre toda a conta, e os dados do usuário não são um mecanismo
+      adequado para distribuir segredos.
+    c: Incorporar a chave de longa duração de um usuário do IAM em uma imagem espalha um segredo reutilizável para
+      cada cópia e exige rotação manual.
+    d: O acesso público a um objeto com credenciais expõe o segredo além da carga de trabalho e cria um caminho
+      para uso não autorizado da AWS.

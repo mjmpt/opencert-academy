@@ -1,0 +1,27 @@
+id: az700-q-0027
+exam: az-700
+objective_ids:
+- az700-connectivity-3
+type: single
+difficulty_target: easy
+lang: de
+scenario: Ein Netzwerkarchitekt vergleicht ExpressRoute Direct mit Premium. Gefordert ist eine dedizierte Portübergabe
+  an einem unterstützten Peeringstandort.
+question: Welche Option beschreibt diese Anforderung?
+options:
+- id: a
+  text: Premium-Circuit-Stufe
+- id: b
+  text: ExpressRoute Direct
+- id: c
+  text: FastPath
+- id: d
+  text: Global Reach
+explanation:
+  correct: ExpressRoute Direct ist das Modell für eine dedizierte Portübergabe. Premium ist eine Circuit-Stufe,
+    die die geografische Reichweite erweitert.
+  wrong:
+    a: Premium erweitert die Reichweite und bietet zugehörige Funktionen. Es legt keine dedizierte physische Übergabe
+      fest.
+    c: FastPath ist ein Feature für geeignete Gateway-Datenpfade.
+    d: Global Reach verbindet Kundenstandorte über ExpressRoute-Circuits.

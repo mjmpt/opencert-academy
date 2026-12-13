@@ -1,0 +1,16 @@
+id: pmp-q-0069
+exam: pmp
+lang: pl
+scenario: "Raportowanie pochłania trzydzieści procent czasu zespołu. Powstają prezentacje, których nikt nie otwiera, podczas gdy rzeczywiste decyzje zapadają w rozmowach telefonicznych, których się nie rejestruje."
+question: "Która korekta jest zgodna z ECO?"
+options:
+  - { id: a, text: "Poznać wymagania dotyczące raportowania, tworzyć raporty dopasowane do faktycznie podejmowanych decyzji oraz wspierać ład projektu za pomocą rejestru decyzji" }
+  - { id: b, text: "Zrezygnować z całego raportowania" }
+  - { id: c, text: "Przenieść przygotowywanie prezentacji do biura sponsora" }
+  - { id: d, text: "Przygotowywać prezentacje szybciej dzięki szablonom" }
+explanation:
+  correct: "Zarządzanie komunikacją dopasowuje raporty do wymagań i decyzji podejmowanych w ramach ładu projektu. Raportowanie pozorujące aktywność należy zastąpić użytecznymi zapisami decyzji."
+  wrong:
+    b: "Rezygnacja z raportowania całkowicie usuwa dowody potrzebne do nadzoru."
+    c: "Przeniesienie przygotowywania prezentacji nie naprawia niedopasowania ich treści."
+    d: "Szybsze pozorowanie pracy nadal pozostaje pozorowaniem pracy."

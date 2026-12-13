@@ -1,0 +1,46 @@
+id: lpiweb-q-0036
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-033.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A municipal booking page has dark text on a pale background and uses a border around required fields.
+  A proposed refresh changes only the text color to pale blue, while the background and border stay the same.
+question: Which review action best checks whether the revised text remains usable?
+options:
+- id: a
+  text: Verify the foreground and background contrast, then retain a non-color cue for required status
+- id: b
+  text: Replace the text color with a larger margin so it has more visual weight
+- id: c
+  text: Set the border color to match the text and assume the labels remain readable
+- id: d
+  text: Remove the background color because foreground color controls both surfaces
+answer:
+- a
+explanation:
+  correct: The color property controls foreground text, while background-color controls the surface behind it. Contrast
+    needs to be evaluated together, and required status should have an additional cue such as text or a marker.
+  wrong:
+    b: Margin changes spacing around the element and cannot improve the text's color contrast.
+    c: Matching the border to the text does not establish readable contrast against the background and may make
+      the required marker harder to see.
+    d: Foreground and background are separate properties. Removing the background does not guarantee a readable
+      surface.
+sources:
+- url: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/color
+  title: color (MDN Web Docs)
+  checked: '2026-12-13'
+  expect:
+  - foreground color value
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: redis-q-0002
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python portal reads and changes the status field of a flat work-order record while leaving its depot
+  field untouched.
+question: Which model best supports field-level operations?
+options:
+- id: a
+  text: Store all work orders in a list and scan each value.
+- id: b
+  text: Store the fields in a Redis hash and use field commands.
+- id: c
+  text: Store the work order identifier in a set.
+- id: d
+  text: Store only the status in a sorted set score.
+answer:
+- b
+explanation:
+  correct: A hash supports independent field reads and writes for a flat record.
+  wrong:
+    a: A list is an ordered sequence and would require application-side record parsing.
+    c: A set records membership, not field-value records.
+    d: A score is numeric ranking data and does not model the depot field.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/hashes/
+  title: Redis data modeling documentation (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Creates or modifies the value of a field in a hash
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

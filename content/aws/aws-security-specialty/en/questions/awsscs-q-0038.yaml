@@ -1,0 +1,47 @@
+id: awsscs-q-0038
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-infra-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A worker can send a request to a service, but the response times out. The security group permits the initiating
+  connection. The subnet ACL allows the inbound service port, but its outbound rules are restrictive.
+question: Which change should the engineer investigate first?
+options:
+- id: a
+  text: Add a second inbound security group rule for the response
+- id: b
+  text: Check ACL rules for the return packet in the reverse direction
+- id: c
+  text: Add an internet gateway route to the worker subnet
+- id: d
+  text: Replace the subnet ACL with the default ACL
+answer:
+- b
+explanation:
+  correct: Network ACLs are stateless, so the response is evaluated separately against the outbound rules of the
+    service subnet and inbound rules of the worker subnet.
+  wrong:
+    a: Security groups track permitted connections and allow their response traffic automatically, so a duplicate
+      inbound rule does not address the stateless ACL path.
+    c: An internet gateway route is unrelated to a private worker-to-service return path and may create an unsafe
+      public route.
+    d: Replacing the ACL with a broad default policy may expose unrelated traffic and skips identifying the specific
+      missing return rule.
+sources:
+- url: https://docs.aws.amazon.com/vpc/latest/userguide/vpc-network-acls.html
+  title: Control subnet traffic with network access control lists
+  checked: '2026-12-13'
+  expect:
+  - NACLs are stateless
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

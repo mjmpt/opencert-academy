@@ -1,0 +1,46 @@
+id: gcd-q-0023
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company requires a release build to wait for a release manager, while pull request builds must run tests
+  automatically. The approved release must deploy the same image that passed validation.
+question: Which pipeline design best meets these requirements?
+options:
+- id: a
+  text: Hold all pull request builds for approval, then rebuild the main branch after approval.
+- id: b
+  text: Run validation automatically, retain the tested image by digest, and require approval before its release
+    deployment.
+- id: c
+  text: Publish a mutable latest tag from every branch and let production resolve it at deployment time.
+- id: d
+  text: Approve the repository trigger once and remove test steps from subsequent builds.
+answer:
+- b
+explanation:
+  correct: Automated validation can run promptly, while an approval gate controls release execution and the recorded
+    digest identifies the tested artifact.
+  wrong:
+    a: This delays routine validation and rebuilds after approval, which can create a different artifact.
+    c: A mutable tag can point to a different image and does not identify the validated output.
+    d: Trigger approval does not replace tests for each candidate build.
+sources:
+- url: https://docs.cloud.google.com/build/docs/securing-builds/gate-builds-on-approval
+  title: Gate builds on approval
+  checked: '2026-12-13'
+  expect:
+  - pending build
+  - approve
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

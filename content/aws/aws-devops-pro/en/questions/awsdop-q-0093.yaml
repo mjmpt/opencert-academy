@@ -1,0 +1,45 @@
+id: awsdop-q-0093
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A new application version shows increased timeouts to one dependency, while the prior version remains
+  healthy.
+question: What is the most useful next step?
+options:
+- id: a
+  text: Increase retries for all requests and declare the incident resolved.
+- id: b
+  text: Compare the versions’ dependency configuration and request path, then test a rollback only if its data effects
+    are understood.
+- id: c
+  text: Disable all dependency logging to reduce noise.
+- id: d
+  text: Replace the EC2 hosts because their lifecycle state may be stale.
+answer:
+- b
+explanation:
+  correct: The version-specific symptom points toward a change in configuration or behavior. Compare the paths and
+    evaluate rollback consequences before acting.
+  wrong:
+    a: Retries may amplify load and do not establish recovery.
+    c: Removing telemetry makes the active diagnosis harder and does not address the timeouts.
+    d: No host-level evidence supports replacing instances.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: What is Amazon CloudWatch?
+  checked: '2026-12-13'
+  expect:
+  - Collect, store, and query logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

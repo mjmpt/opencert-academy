@@ -1,0 +1,43 @@
+id: ghf-q-0029
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer uploads a configuration file through the browser. The repository uses .gitattributes to normalize
+  line endings, and the uploaded file displays inconsistent endings.
+question: What should the engineer do for the next revision?
+options:
+- id: a
+  text: Rename the file so GitHub re-applies the attributes.
+- id: b
+  text: Use a local Git workflow so the repository attributes apply, then inspect the diff.
+- id: c
+  text: Convert the repository to Git LFS because the file is text.
+- id: d
+  text: Disable the repository attributes for every contributor.
+answer:
+- b
+explanation:
+  correct: GitHub documents that web uploads ignore .gitattributes behavior. Use Git when that behavior is required.
+  wrong:
+    a: Renaming does not cause the browser upload to apply attributes.
+    c: Git LFS is for large-file handling, not line-ending normalization.
+    d: A single upload issue does not justify removing shared repository rules.
+sources:
+- url: https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository
+  title: Adding a file to a repository (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Uploading a file through the GitHub web interface will ignore .gitattributes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

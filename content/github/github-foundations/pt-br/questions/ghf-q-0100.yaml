@@ -1,0 +1,23 @@
+id: ghf-q-0100
+exam: github-foundations
+lang: pt-br
+scenario: Uma equipe de engenharia de lançamentos quer uma extensão do catálogo para comentar em pull requests.
+question: A organização exige uma análise do acesso solicitado antes da implementação. O que o administrador deve
+  inspecionar durante a configuração?
+options:
+- id: a
+  text: A sintaxe do arquivo de workflow em cada repositório que o utiliza.
+- id: b
+  text: As permissões do aplicativo e os repositórios selecionados para a instalação.
+- id: c
+  text: A lista de tópicos do repositório e o nome do branch padrão.
+- id: d
+  text: O número de estrelas e a quantidade de seguidores do fabricante.
+explanation:
+  correct: Analisar as permissões solicitadas e os repositórios selecionados mostra o que o aplicativo pode acessar
+    e onde será instalado.
+  wrong:
+    a: A sintaxe de workflow é relevante para utilizar um workflow, não para analisar o acesso solicitado por um
+      aplicativo durante a instalação.
+    c: Os tópicos e o branch padrão não determinam o escopo de acesso do aplicativo.
+    d: Indicadores de popularidade não mostram as permissões solicitadas nem os repositórios abrangidos.

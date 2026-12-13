@@ -1,0 +1,24 @@
+id: az700-q-0003
+exam: az-700
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: medium
+lang: zh-hans
+scenario: 合作伙伴只接受来自一组已记录公司公共地址的入站连接。Azure 服务将在一个区域中使用 6 个静态 Standard 公共 IP 资源。
+question: 哪种设计最适合满足对已知连续地址范围的要求？
+options:
+- id: a
+  text: 在不同区域中创建 6 个动态 Basic 公共 IP 地址
+- id: b
+  text: 从委派的应用程序子网分配专用 IP
+- id: c
+  text: 创建一个公共 IP 并在全部 6 个终结点之间重复使用
+- id: d
+  text: 创建大小满足所需地址数量的 Standard 公共 IP 前缀，并从中分配静态 IP
+explanation:
+  correct: 公共 IP 前缀会预留一个连续范围，可从中创建静态 Standard 公共 IP 资源，但需满足资源和区域兼容性要求。
+  wrong:
+    a: 动态 Basic 地址无法提供所要求的当前 Standard 静态前缀分配设计。
+    b: 子网专用地址不是可通过 Internet 路由的公共允许列表地址。
+    c: 一个地址不能充当 6 个独立的公共 IP 资源，除非服务架构明确支持共享前端，而题目未说明这一点。

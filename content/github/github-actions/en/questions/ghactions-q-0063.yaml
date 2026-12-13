@@ -1,0 +1,47 @@
+id: ghactions-q-0063
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-actions-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A workflow reaches a composite action. Its input is declared as `artifact-name`, but the shell step reads
+  `INPUT_ARTIFACT_NAME` and receives an empty value. The action has not mapped the input into the step environment.
+question: What change follows the documented composite action input mechanism?
+options:
+- id: a
+  text: Rename the metadata file to workflow.yml so GitHub exports each input automatically.
+- id: b
+  text: Reference `inputs.artifact-name` in the composite action and map it into the step environment.
+- id: c
+  text: Declare `artifact-name` as a job output and read it from the needs context.
+- id: d
+  text: Add a default to the workflow trigger so the shell can read the original input variable.
+answer:
+- b
+explanation:
+  correct: Composite actions do not automatically receive INPUT variables. Their steps can use the inputs context,
+    and mapping that value into env makes it available under a chosen shell variable.
+  wrong:
+    a: Action metadata uses action.yml or action.yaml. Renaming it to a workflow file changes the file's purpose
+      and does not create automatic composite input variables.
+    c: Job outputs belong to the workflow job interface. They do not replace reading an input passed to this composite
+      action step.
+    d: A trigger default is unrelated to the composite action's input mapping and would not make the shell variable
+      appear.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/metadata-syntax
+  title: Metadata syntax reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - With composite actions you can use the inputs context to access action inputs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

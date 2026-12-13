@@ -1,0 +1,44 @@
+id: prom-q-0044
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-dimension-aggregation
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team wants to collapse pod and instance labels while preserving every other dimension for a
+  diagnostic panel.
+question: Which aggregation expresses that label-retention rule?
+options:
+- id: a
+  text: count without (service) (worker_jobs_total)
+- id: b
+  text: sum by (pod, instance) (rate(worker_jobs_total[5m]))
+- id: c
+  text: sum without (pod, instance) (rate(worker_jobs_total[5m]))
+- id: d
+  text: avg(rate(worker_jobs_total[5m]))
+answer:
+- c
+explanation:
+  correct: '`without` drops the named labels and keeps all remaining labels in the output grouping.'
+  wrong:
+    a: This counts series and removes service, which is not the stated rate calculation.
+    b: This explicitly keeps the replica labels and groups by them.
+    d: The ungrouped average collapses all dimensions and returns a mean, not the desired retained dimensions.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - by and without are only used to bucket the input vector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ghadmin-q-0049
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An enterprise owner discovers that each organization can set its own repository base permissions, but
+  an audit now requires one value across every owned organization.
+question: Which policy approach meets that requirement?
+options:
+- id: a
+  text: Leave the enterprise policy unenforced and email organization owners.
+- id: b
+  text: Ask repository administrators to set a repository ruleset.
+- id: c
+  text: Enforce the required base-permissions value at enterprise level.
+- id: d
+  text: Export organization settings and compare them quarterly.
+answer:
+- c
+explanation:
+  correct: Enterprise policy can enforce a specific base-permissions level across organizations owned by the enterprise.
+  wrong:
+    a: An unenforced policy leaves organization owners able to configure the local policy.
+    b: A repository ruleset does not set the organization base-permissions policy.
+    d: Reporting detects drift after the fact but does not enforce a common value.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/security-and-compliance/enterprise-policies
+  title: Enterprise policies
+  checked: '2026-12-13'
+  expect:
+  - enforce a specific base permissions level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

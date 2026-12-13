@@ -1,0 +1,46 @@
+id: lfcs-q-0050
+exam: lfcs
+objective_ids:
+- lfcs-storage-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A server's volume group has 120 GiB free. Its data LV is 300 GiB, and the filesystem on it is 94 percent
+  full. A change approves adding 25 GiB to that LV.
+question: Which action allocates the approved additional capacity to the logical volume?
+options:
+- id: a
+  text: Run lvextend with an explicit 25 GiB increase against the data LV.
+- id: b
+  text: Run mkfs on the existing logical volume to refresh its filesystem allocation.
+- id: c
+  text: Run vgextend against the volume group using the already-present physical volume.
+- id: d
+  text: Run pvcreate again on the existing PV to release unused physical extents.
+answer:
+- a
+explanation:
+  correct: lvextend allocates free volume-group extents to an existing logical volume. The separate filesystem growth
+    step must then follow that filesystem's supported procedure.
+  wrong:
+    b: Reformatting with mkfs risks destroying existing data. It does not safely enlarge the current filesystem.
+    c: vgextend adds a physical volume to a volume group. The group already has free capacity, and this action would
+      not allocate it to the LV.
+    d: pvcreate initializes a device for LVM and may overwrite identifying metadata. It does not free extents or
+      enlarge the desired LV.
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/lvcreate.8.html
+  title: lvcreate(8), LVM command reference
+  checked: '2026-12-13'
+  expect:
+  - requires allocating logical extents from the VG's free physical extents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

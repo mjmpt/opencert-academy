@@ -1,0 +1,50 @@
+id: pcpp1-q-0010
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A campus monitoring adapter must accept two required positional values, preserve any additional positional
+  labels, and maintain an independent reading counter for each building. A developer returns a nested function from
+  a factory and updates the counter inside that nested function.
+question: Which implementation both captures the configured threshold and updates the factory's counter on each
+  call?
+options:
+- id: a
+  text: Define the counter globally and assign to it inside the nested function without a declaration.
+- id: b
+  text: Use **kwargs to collect positional labels and update the nested function's local counter.
+- id: c
+  text: Store the threshold as a mutable default list shared by every factory call.
+- id: d
+  text: Declare the enclosing counter nonlocal inside the nested function, then increment it.
+answer:
+- d
+explanation:
+  correct: A closure retains access to the enclosing function's local values after that function returns. The nonlocal
+    declaration makes assignment target the enclosing counter, and each factory call creates a separate scope.
+  wrong:
+    a: A global declaration is required to rebind a module global, and shared global state would mix readings from
+      different buildings.
+    b: Double-star collection receives extra keyword arguments, not extra positional labels, and an ordinary local
+      counter would not update the enclosing binding.
+    c: A mutable default is evaluated once at definition and does not provide a fresh threshold state per factory
+      call.
+sources:
+- url: https://docs.python.org/3/tutorial/controlflow.html
+  title: More Control Flow Tools, arbitrary argument lists and closures (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - these arguments will be wrapped up in a tuple
+  - can reference variables from the containing scope
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

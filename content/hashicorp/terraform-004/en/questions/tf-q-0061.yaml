@@ -1,0 +1,45 @@
+id: tf-q-0061
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4g
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A production deployment request sets environment to "production", but the module contract allows only
+  dev, stage, and prod.
+question: Which condition mechanism rejects this value before Terraform generates a plan?
+options:
+- id: a
+  text: An input variable validation
+- id: b
+  text: A resource postcondition
+- id: c
+  text: A check block at the end of apply
+- id: d
+  text: A data source precondition
+answer:
+- a
+explanation:
+  correct: Input variable validation evaluates the caller-supplied value before planning and can return a contract-specific
+    message.
+  wrong:
+    b: A postcondition checks a result after the associated object is evaluated.
+    c: A check runs at the end of plan or apply and reports a warning.
+    d: A data source precondition checks an assumption about the data source, not this caller input.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/validate
+  title: Validate your infrastructure in Terraform’s configuration language
+  checked: '2026-12-12'
+  expect:
+  - Validation helps you verify that your Terraform configuration works as you intend
+  - preconditions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

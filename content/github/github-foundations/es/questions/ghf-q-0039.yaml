@@ -1,0 +1,25 @@
+id: ghf-q-0039
+exam: github-foundations
+lang: es
+scenario: Un mantenedor tiene una solución acordada para un error documentado. Un ingeniero ha confirmado la implementación
+  y la prueba en una rama de funcionalidades. El equipo quiere que los revisores examinen la diferencia propuesta
+  antes de que forme parte de la rama predeterminada.
+question: ¿Qué funcionalidad de colaboración permite realizar mejor este paso de revisión?
+options:
+- id: a
+  text: Un pull request desde la rama de funcionalidades hacia la rama base prevista.
+- id: b
+  text: Una conversación de Discussions del repositorio que anuncia que hay código.
+- id: c
+  text: Un issue nuevo que solo contiene el nombre de la rama.
+- id: d
+  text: Una nota de lanzamiento publicada antes de integrar el cambio.
+explanation:
+  correct: Un pull request propone cambios en una rama para debatirlos y revisarlos antes de la integración, lo
+    que permite a los revisores examinar la diferencia y las comprobaciones.
+  wrong:
+    b: Una conversación de Discussions puede anunciar un tema, pero no ofrece la diferencia de la rama ni el flujo
+      de revisión.
+    c: Un issue permite hacer seguimiento del trabajo, pero no presenta la rama de funcionalidades como un cambio
+      propuesto para revisión.
+    d: Las notas de lanzamiento describen una versión y no sustituyen la revisión del código antes de la integración.

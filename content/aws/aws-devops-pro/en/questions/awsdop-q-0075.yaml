@@ -1,0 +1,45 @@
+id: awsdop-q-0075
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An asynchronous ticket consumer sometimes retries after timing out. The ticket API may have created a
+  ticket even though the consumer did not receive the response. Operations must avoid duplicate tickets during retries
+  and redrive.
+question: Which consumer behavior best addresses this requirement?
+options:
+- id: a
+  text: Delete the event from the queue before calling the ticket API.
+- id: b
+  text: Disable all retries and discard messages after the first timeout.
+- id: c
+  text: Use a longer queue retention period and assume each message is delivered once.
+- id: d
+  text: Persist a stable event identifier with the ticket result and check it before creating another ticket.
+answer:
+- d
+explanation:
+  correct: An idempotency record keyed by a stable event identifier prevents repeated side effects when delivery
+    or responses are retried.
+  wrong:
+    a: Deleting before the side effect risks losing work if the API call fails.
+    b: Disabling retries trades duplicates for lost ticket requests.
+    c: Retention does not create exactly-once business effects.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+  title: DOP-C02 Domain 4 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - event-driven, asynchronous design patterns
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

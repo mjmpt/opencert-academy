@@ -1,0 +1,79 @@
+exams:
+  - id: cnpa
+    vendor: Linux Foundation
+    name: "Certified Cloud Native Platform Engineering Associate"
+    code: CNPA
+    version: "Current CNCF CNPA curriculum, unversioned"
+    target_for_content: true
+    version_notes: "The current official curriculum is published as CNPA_Curriculum.pdf without a version number. The CNCF and Linux Foundation exam pages agree on the present domain outline."
+    exam_languages: [en]
+    language_notes: "The official Linux Foundation language matrix lists CNPA as English only. Polish is not listed as available for CNPA. Checked 2026-12-13."
+    question_count: 85
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "75%"
+    aliases: [CNPA, "Cloud Native Platform Engineering Associate"]
+    practice: { questions: 85, minutes: 120, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, minutes, pass], note: "Practice targets are OCA estimates. The exam has 85 questions and 120 minutes, and the official passing score is 75%. The practice session has 85 questions. A 120-minute practice session and 75% practice threshold are OCA estimates matching the official duration and score threshold." }
+    price_usd: 250
+    retirement: "No retirement date stated on the official pages checked 2026-12-13."
+    level: associate
+    checked: 2026-12-13
+    notes: "Online, remotely proctored multiple-choice certification. Current official title includes Engineering. Certification validity is two years. Price is the stated exam-only price in USD; regional taxes or checkout variation may apply."
+    sources:
+      - https://www.cncf.io/training/certification/cnpa/
+      - https://training.linuxfoundation.org/certification/certified-cloud-native-platform-engineering-associate-cnpa/
+      - https://docs.linuxfoundation.org/tc-docs/certification/important-instructions-mc
+      - https://docs.linuxfoundation.org/tc-docs/certification/faq-mc
+      - https://docs.linuxfoundation.org/tc-docs/certification/lf-handbook2/language
+      - https://github.com/cncf/curriculum
+    domains:
+      - id: cnpa-domain-1
+        name: "Platform Engineering Core Fundamentals"
+        weight: "36%"
+        objectives:
+          - { id: cnpa-1.1, name: "Explain declarative resource management" }
+          - { id: cnpa-1.2, name: "Describe DevOps practices in platform engineering" }
+          - { id: cnpa-1.3, name: "Explain application environments and infrastructure concepts" }
+          - { id: cnpa-1.4, name: "Describe platform architecture and capabilities" }
+          - { id: cnpa-1.5, name: "Explain platform engineering goals, objectives, and approaches" }
+          - { id: cnpa-1.6, name: "Describe continuous integration fundamentals" }
+      - id: cnpa-domain-2
+        name: "Platform Observability, Security, and Conformance"
+        weight: "20%"
+        objectives:
+          - { id: cnpa-2.1, name: "Explain traces, metrics, logs, and events" }
+          - { id: cnpa-2.2, name: "Describe secure service communication" }
+          - { id: cnpa-2.3, name: "Explain policy engines for platform governance" }
+          - { id: cnpa-2.4, name: "Describe Kubernetes security essentials" }
+          - { id: cnpa-2.5, name: "Explain security in CI/CD pipelines" }
+      - id: cnpa-domain-3
+        name: "Continuous Delivery & Platform Engineering"
+        weight: "16%"
+        objectives:
+          - { id: cnpa-3.1, name: "Describe continuous integration pipelines" }
+          - { id: cnpa-3.2, name: "Explain incident response in platform engineering" }
+          - { id: cnpa-3.3, name: "Explain the relationship between CI and CD" }
+          - { id: cnpa-3.4, name: "Describe GitOps principles and workflows" }
+          - { id: cnpa-3.5, name: "Explain GitOps use for application environments" }
+      - id: cnpa-domain-4
+        name: "Platform APIs and Provisioning Infrastructure"
+        weight: "12%"
+        objectives:
+          - { id: cnpa-4.1, name: "Explain the Kubernetes reconciliation loop" }
+          - { id: cnpa-4.2, name: "Describe self-service platform APIs using CRDs" }
+          - { id: cnpa-4.3, name: "Explain infrastructure provisioning with Kubernetes" }
+          - { id: cnpa-4.4, name: "Describe the Kubernetes Operator pattern for integration" }
+      - id: cnpa-domain-5
+        name: "IDPs and Developer Experience"
+        weight: "8%"
+        objectives:
+          - { id: cnpa-5.1, name: "Explain simplified access to platform capabilities" }
+          - { id: cnpa-5.2, name: "Describe API-driven service catalogs" }
+          - { id: cnpa-5.3, name: "Explain developer portals for platform adoption" }
+          - { id: cnpa-5.4, name: "Describe AI and ML use in platform automation" }
+      - id: cnpa-domain-6
+        name: "Measuring your Platform"
+        weight: "8%"
+        objectives:
+          - { id: cnpa-6.1, name: "Explain platform efficiency and team productivity measures" }
+          - { id: cnpa-6.2, name: "Describe DORA metrics for platform initiatives" }

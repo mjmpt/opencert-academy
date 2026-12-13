@@ -1,0 +1,27 @@
+id: lfcs-q-0039
+exam: lfcs
+lang: de
+scenario: Ein Linux-Router hat zwei adressierte Schnittstellen. Eine Firewallregel akzeptiert ein neues Paket in
+  der forward-Chain, aber das Paket verlässt sein Eingangsnetzwerk nie. Der Host soll IPv4 zwischen diesen Schnittstellen
+  weiterleiten.
+question: Welche Kernel-Einstellung sollte der Administrator zuerst prüfen, um zu bestätigen, dass die IPv4-Paketweiterleitung
+  aktiviert ist?
+options:
+- id: a
+  text: '`net.ipv4.conf.default.rp_filter`'
+- id: b
+  text: '`net.ipv4.conf.all.accept_redirects`'
+- id: c
+  text: '`net.ipv4.tcp_syncookies`'
+- id: d
+  text: '`net.ipv4.ip_forward`'
+explanation:
+  correct: Der Kernel dokumentiert `net.ipv4.ip_forward` als Steuerung für die Weiterleitung von Paketen zwischen
+    Schnittstellen; standardmäßig ist sie deaktiviert.
+  wrong:
+    a: Reverse-Path-Filtering prüft die Konsistenz des Quellroutenpfads und kann die Paketannahme beeinflussen,
+      schaltet aber die IPv4-Weiterleitung nicht ein.
+    b: Diese Einstellung steuert die Annahme von ICMP-Redirect-Nachrichten, nicht die Weiterleitung von Paketen
+      zwischen Schnittstellen durch den Host.
+    c: TCP-Syncookies betreffen die Verarbeitung unter bestimmten Bedingungen bei einem SYN-Backlog und aktivieren
+      kein IP-Routing.

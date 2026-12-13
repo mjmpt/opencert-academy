@@ -1,0 +1,45 @@
+id: ghadmin-q-0023
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An enterprise auditor needs to correlate access changes across all organizations owned by an enterprise
+  account and retain a copy for offline analysis.
+question: Which approach best meets both needs?
+options:
+- id: a
+  text: Read current repository roles and treat them as a history of prior changes.
+- id: b
+  text: Review one organization’s repository access page and export its team list.
+- id: c
+  text: Use source IP display to infer every account that had repository access.
+- id: d
+  text: Search the enterprise audit log at enterprise scope, then export the relevant audit activity.
+answer:
+- d
+explanation:
+  correct: The enterprise audit log aggregates actions across owned organizations and supports export for offline
+    analysis. Current access views do not provide historical events.
+  wrong:
+    a: Current roles do not reconstruct prior changes, and repository roles alone omit enterprise-wide event history.
+    b: A single organization view does not cover all organizations in the enterprise and a team list is not historical
+      audit evidence.
+    c: Source IP display can add context to events but cannot identify every principal with access.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/monitoring-activity-in-your-enterprise/reviewing-audit-logs-for-your-enterprise
+  title: Reviewing audit logs for your enterprise
+  checked: '2026-12-13'
+  expect:
+  - You can view aggregated actions from all of the organizations owned by an enterprise account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

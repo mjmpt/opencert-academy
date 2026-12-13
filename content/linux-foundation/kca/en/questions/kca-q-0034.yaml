@@ -1,0 +1,45 @@
+id: kca-q-0034
+exam: kca
+objective_ids:
+- kca-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform pull request adds a Deployment manifest. The team wants a local policy check before any cluster
+  request is made.
+question: Which Kyverno CLI command is intended to run declared test cases with expected outcomes?
+options:
+- id: a
+  text: kyverno version
+- id: b
+  text: kyverno create test
+- id: c
+  text: kyverno test tests/
+- id: d
+  text: kyverno apply policy.yaml --cluster
+answer:
+- c
+explanation:
+  correct: The test command runs test cases from a local filesystem or remote Git repository, allowing expected
+    policy behavior to be checked before deployment.
+  wrong:
+    a: The version command prints CLI version information and does not evaluate test cases.
+    b: The create test command helps create test resources; it does not execute the suite.
+    d: Apply with cluster evaluates against resources in a cluster context, which is not the requested local declared
+      test run.
+sources:
+- url: https://kyverno.io/docs/guides/testing-policies/
+  title: Kyverno CLI
+  checked: '2026-12-13'
+  expect:
+  - The Kyverno CLI test command can be used to test if a policy is behaving as expected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

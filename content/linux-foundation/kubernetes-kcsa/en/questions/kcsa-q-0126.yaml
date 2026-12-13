@@ -1,0 +1,48 @@
+id: kcsa-q-0126
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-6.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A software supplier needs to map an organization's secure development requirements to repeatable practices
+  and retain evidence for an audit. The team is not selecting a Kubernetes admission policy.
+question: Which reference is designed to provide recommendations for mitigating software vulnerability risk through
+  secure development practices?
+options:
+- id: a
+  text: The Kubernetes Security Checklist, as a cross-industry development framework.
+- id: b
+  text: SPDX specifications, as a complete secure development lifecycle framework.
+- id: c
+  text: NIST SP 800-218 SSDF, as secure software development recommendations.
+- id: d
+  text: MITRE ATT&CK, as a set of software acquisition requirements.
+answer:
+- c
+explanation:
+  correct: NIST SP 800-218 describes the Secure Software Development Framework and provides recommendations intended
+    to mitigate software vulnerability risk.
+  wrong:
+    a: The Kubernetes checklist concerns Kubernetes security practices, not a cross-industry secure development
+      framework.
+    b: SPDX provides specifications for describing software bills of materials and related information, not a complete
+      development lifecycle framework.
+    d: ATT&CK describes adversary tactics and techniques. It is not a secure development requirements framework.
+sources:
+- url: https://csrc.nist.gov/Pubs/sp/800/218/Final
+  title: SP 800-218 SSDF (NIST)
+  checked: '2026-12-13'
+  expect:
+  - Secure Software Development Framework
+  - Recommendations for Mitigating the Risk of Software Vulnerabilities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

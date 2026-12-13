@@ -1,0 +1,20 @@
+id: awsdeng-q-0048
+exam: aws-data-engineer
+lang: ja
+scenario: Glue タスクは正常に開始しますが、ステートマシンが実行ステータスを特定できないため、進行中のままになります。
+question: ステータスのポーリングに直接関係する権限はどれですか？
+options:
+- id: a
+  text: glue:GetJobRun
+- id: b
+  text: athena:StartQueryExecution
+- id: c
+  text: glue:CreateDatabase
+- id: d
+  text: s3:ListAllMyBuckets
+explanation:
+  correct: Step Functions のドキュメントでは、Glue 統合の必須の監視権限として glue:GetJobRun が指定されています。
+  wrong:
+    b: Athena のクエリ実行は、Glue の実行監視とは関係ありません。
+    c: データベースの作成ではジョブのステータスを報告しません。
+    d: バケットの一覧表示では、Glue ジョブの状態を取得できません。

@@ -1,0 +1,45 @@
+id: awsdop-q-0071
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-4-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service has a well-understood maximum acceptable error count each minute. The operator wants notification
+  when the measured count exceeds that boundary.
+question: What should be configured?
+options:
+- id: a
+  text: A CloudWatch Logs retention period equal to one minute
+- id: b
+  text: A CloudTrail lookup for each application error
+- id: c
+  text: An AWS Config rule that evaluates request counts
+- id: d
+  text: A CloudWatch alarm associated with the error metric and an appropriate threshold
+answer:
+- d
+explanation:
+  correct: A CloudWatch alarm continuously evaluates metrics against user-defined thresholds and can alert on a
+    breach. Retention controls stored log lifetime, CloudTrail captures AWS API activity, and Config evaluates resource
+    configuration rather than application error counts.
+  wrong:
+    a: Log retention controls storage duration, not whether an error-count metric crosses an operational threshold.
+    b: CloudTrail records AWS API activity, not each application error count.
+    c: AWS Config evaluates resource configuration, not request-count metrics.
+sources:
+- url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - alarms that continuously monitor CloudWatch metrics against user-defined thresholds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

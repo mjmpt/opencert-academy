@@ -1,0 +1,42 @@
+id: vaultadv-q-0070
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A KV v2 service needs to read one secret without accessing neighboring secrets.
+question: Which ACL path and capability should the administrator grant?
+options:
+- id: a
+  text: '`kv/apps/payments/db` with `read`'
+- id: b
+  text: '`kv/metadata/apps/payments` with `list`'
+- id: c
+  text: '`kv/data/apps/payments/db` with `read`'
+- id: d
+  text: '`kv/data/apps/*` with `read` and `list`'
+answer:
+- c
+explanation:
+  correct: KV v2 data operations use the data route. Read on the exact secret path is narrow and fits the requirement.
+  wrong:
+    a: The path omits the KV v2 data route segment.
+    b: This authorizes listing metadata rather than reading the secret value.
+    d: The wildcard grants access to a subtree and adds listing beyond the stated need.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/policies
+  title: Policies (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Policies are deny by default
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

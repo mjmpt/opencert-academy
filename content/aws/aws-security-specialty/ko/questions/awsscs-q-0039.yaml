@@ -1,0 +1,21 @@
+id: awsscs-q-0039
+exam: aws-security-specialty
+lang: ko
+scenario: 보안 검토 결과 오래된 테스트 인스턴스가 인터넷 게이트웨이에서 연결 가능할 수 있는 것으로 확인되었습니다. 소유자는 퍼블릭 경로를 제거했다고 생각하지만, 어떤 경로나 제어가 여전히 연결을
+  허용하는지 파악하지 못하고 있습니다.
+question: 정의된 액세스 범위를 기준으로 네트워크 경로를 분석하도록 설계된 서비스는 무엇입니까?
+options:
+- id: a
+  text: VPC Flow Logs
+- id: b
+  text: AWS Site-to-Site VPN
+- id: c
+  text: AWS Verified Access
+- id: d
+  text: AWS Network Access Analyzer
+explanation:
+  correct: Network Access Analyzer는 지정된 액세스 범위를 기준으로 네트워크 경로를 평가하므로, 경계가 의도하지 않은 경로를 허용하는지 조사하는 데 적합합니다.
+  wrong:
+    a: Flow Logs는 관찰된 트래픽 메타데이터를 제공합니다. 유용한 증거이지만 지정된 경로 분석을 수행하지는 않습니다.
+    b: Site-to-Site VPN은 네트워크를 연결하는 서비스이며, 인스턴스에 의도하지 않은 인터넷 경로가 있는지 분석하지 않습니다.
+    c: Verified Access는 지원되는 사용자 시나리오에서 애플리케이션 액세스를 제어하며, 여기서 요청한 경로 분석 도구는 아닙니다.

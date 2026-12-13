@@ -1,0 +1,45 @@
+id: tfadv-q-0052
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-4c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team consumes a module from the public Terraform Registry and wants to permit patch updates
+  in the tested 3.4 release line.
+question: Which module block argument expresses the permitted registry module releases?
+options:
+- id: a
+  text: '`provider_version = "~> 3.4"` in the module block'
+- id: b
+  text: '`required_version = "~> 3.4"` inside the provider block'
+- id: c
+  text: '`ref = "~> 3.4"` in the module source URL'
+- id: d
+  text: '`version = "~> 3.4"` in the module block'
+answer:
+- d
+explanation:
+  correct: Registry modules accept a `version` argument with a version constraint. This controls the acceptable
+    module release selection.
+  wrong:
+    a: '`provider_version` is not the module argument for selecting a registry release. Provider constraints are
+      declared separately.'
+    b: '`required_version` constrains the Terraform CLI version for the configuration, not the module release.'
+    c: Git sources use a `ref` query for a Git revision. A registry module constraint belongs in `version`.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/modules/configuration
+  title: Use modules in your configuration
+  checked: '2026-12-13'
+  expect:
+  - Install a specific version of the module
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

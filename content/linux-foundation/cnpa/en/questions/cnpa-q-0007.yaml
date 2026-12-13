@@ -1,0 +1,46 @@
+id: cnpa-q-0007
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A product team merges code to its shared branch once every two weeks. Its CI job then runs a large test
+  suite, and failures are difficult to link to a particular change.
+question: Which change most directly improves the team’s integration practice?
+options:
+- id: a
+  text: Move all tests to the monthly production readiness meeting.
+- id: b
+  text: Keep the long-lived branches and ask the platform team to merge them before each release.
+- id: c
+  text: Merge smaller changes into the shared mainline at least daily and run fast automated checks on each check-in.
+- id: d
+  text: Send build failures only to the release manager after the weekly deployment window.
+answer:
+- c
+explanation:
+  correct: Frequent integration in small batches with automated checks gives prompt feedback and narrows the likely
+    source of a failure.
+  wrong:
+    a: Delaying tests increases the time between a change and feedback, making failures harder to diagnose.
+    b: A merge service does not address infrequent integration or the difficulty of locating failures across large
+      batches.
+    d: Routing failures only to a release manager delays feedback and makes CI results less visible to the team
+      changing the code.
+sources:
+- url: https://dora.dev/capabilities/continuous-integration/
+  title: DORA Continuous Integration
+  checked: '2026-12-13'
+  expect:
+  - merge their work into a shared trunk/mainline at least daily
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

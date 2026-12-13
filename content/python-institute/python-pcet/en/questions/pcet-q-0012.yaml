@@ -1,0 +1,44 @@
+id: pcet-q-0012
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An appointment service added a second clinic and now accepts timestamps from multiple time zones. The
+  existing risk list was written before this expansion.
+question: What should the test lead do with the prior prioritization?
+options:
+- id: a
+  text: Keep it unchanged because the earlier release passed its tests.
+- id: b
+  text: Remove all previous risks and test only the new clinic.
+- id: c
+  text: Stop testing because the requirements are now more complex.
+- id: d
+  text: Reassess the risks and add conditions for the changed timezone context.
+answer:
+- d
+explanation:
+  correct: New users and timestamp contexts can change failure likelihood and impact, so the strategy should be
+    updated with relevant cases.
+  wrong:
+    a: A prior passing result applies to its tested context and does not establish safety for the expanded environment.
+    b: Existing behavior may still be important, so discarding all earlier risks is not justified.
+    c: Complexity calls for careful test design and prioritization, not abandonment of testing.
+sources:
+- url: https://istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/
+  title: Certified Tester Foundation Level (ISTQB)
+  checked: '2026-12-13'
+  expect:
+  - impact of risk on testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

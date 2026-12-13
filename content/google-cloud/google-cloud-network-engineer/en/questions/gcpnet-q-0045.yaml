@@ -1,0 +1,49 @@
+id: gcpnet-q-0045
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has built a second HA VPN tunnel. The tunnel status is established, but the application cannot
+  reach the data center subnet. The change plan requires route exchange and application validation.
+question: What should the engineer inspect next?
+options:
+- id: a
+  text: Delete and recreate the HA VPN gateway to force a new external address.
+- id: b
+  text: Increase the peer BGP ASN until the application responds.
+- id: c
+  text: Check the Cloud Router BGP session, learned prefix, VPC route, firewall policy, and return path.
+- id: d
+  text: Treat the established tunnel as proof of route installation and investigate DNS only.
+answer:
+- c
+explanation:
+  correct: Tunnel establishment confirms an IPsec path, not route exchange or application access. The engineer should
+    inspect BGP, installed routing, policy in both directions, and then the service path.
+  wrong:
+    a: Delete and recreate the HA VPN gateway to force a new external address.
+    b: Increase the peer BGP ASN until the application responds.
+    d: Treat the established tunnel as proof of route installation and investigate DNS only.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/vpn/how-to/creating-ha-vpn
+  title: Create an HA VPN gateway to a peer VPN gateway
+  checked: '2026-12-13'
+  expect:
+  - Make sure that your peer VPN gateway supports Border Gateway Protocol
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview
+  checked: '2026-12-13'
+  expect:
+  - dynamic routes in VPC networks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

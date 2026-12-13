@@ -1,0 +1,43 @@
+id: lpidev-q-0023
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A transit service can deploy a new version while retaining the current environment. Operators want to
+  test the inactive environment, then switch user traffic as one controlled action.
+question: Which deployment pattern most directly fits this traffic-switch requirement?
+options:
+- id: a
+  text: A feature flag that changes source code after the package is built.
+- id: b
+  text: A rolling deployment that replaces each instance in small groups.
+- id: c
+  text: A scheduled pipeline that rebuilds the service every evening.
+- id: d
+  text: A blue-green deployment with traffic directed to the validated environment.
+answer:
+- d
+explanation:
+  correct: Blue-green deployment keeps two environments and switches traffic to the validated one.
+  wrong:
+    a: A feature flag controls application behavior and does not itself switch traffic between environments.
+    b: Rolling deployment gradually replaces instances rather than switching between retained environments.
+    c: Scheduling controls when work runs, not how traffic moves between environments.
+sources:
+- url: https://www.jenkins.io/doc/book/pipeline/
+  title: Pipeline (Jenkins)
+  checked: '2026-12-13'
+  expect:
+  - multiple stages of testing and deployment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

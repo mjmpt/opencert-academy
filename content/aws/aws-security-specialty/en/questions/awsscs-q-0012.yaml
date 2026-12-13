@@ -1,0 +1,45 @@
+id: awsscs-q-0012
+exam: aws-security-specialty
+exam_version: SCS-C03, in use beginning 2025-12-02
+objective_ids:
+- awsscs-detect-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Lambda function runs successfully, but its default CloudWatch log group is empty. The function configuration
+  shows a custom log group.
+question: Which check best addresses the discrepancy?
+options:
+- id: a
+  text: Increase the function timeout because successful invocations do not emit logs.
+- id: b
+  text: Create a metric alarm on the default log group name.
+- id: c
+  text: Grant the Lambda service permission to read the application source bucket.
+- id: d
+  text: Inspect the custom log group and the execution role permissions for that destination.
+answer:
+- d
+explanation:
+  correct: Lambda can be configured to send logs to a different group. Verify that group and the execution role
+    actions needed to upload events.
+  wrong:
+    a: Timeout affects runtime duration and does not explain why logs are being searched in the wrong group.
+    b: An alarm on the default name will monitor the wrong destination and cannot repair log delivery.
+    c: Reading application source is unrelated to writing invocation logs to CloudWatch Logs.
+sources:
+- url: https://docs.aws.amazon.com/lambda/latest/dg/monitoring-cloudwatchlogs.html
+  title: Sending Lambda Event Function logs to CloudWatch Logs
+  checked: '2026-12-13'
+  expect:
+  - different group
+  - logs:PutLogEvents
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

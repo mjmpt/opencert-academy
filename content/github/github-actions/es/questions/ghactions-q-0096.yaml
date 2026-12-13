@@ -1,0 +1,32 @@
+id: ghactions-q-0096
+exam: github-actions
+lang: es
+scenario: Un secreto de una organización debe estar disponible exactamente para tres repositorios. Un administrador
+  está escribiendo una automatización que rota el secreto y debe actualizar al mismo tiempo su política de acceso.
+question: ¿Qué enfoque de la API cumple ese requisito?
+options:
+- id: a
+  text: Omita la visibilidad porque solo los administradores de repositorios pueden acceder a los secretos de la
+    organización.
+- id: b
+  text: Establezca la visibilidad en `private` e indique los nombres de los repositorios en el campo del valor del
+    secreto.
+- id: c
+  text: Establezca la visibilidad en `all` y confíe en que cada flujo de trabajo ignore el secreto en los demás
+    repositorios.
+- id: d
+  text: Establezca la visibilidad en `selected` e incluya los ID de los tres repositorios permitidos.
+explanation:
+  correct: El endpoint de secretos de la organización admite la visibilidad `selected` con los ID de los repositorios
+    seleccionados. Así se expresa la lista de permitidos requerida en la política de acceso al secreto.
+  wrong:
+    a: La API requiere una opción de visibilidad al crear o actualizar un secreto de la organización. El estado
+      de administrador del repositorio no sustituye esa configuración.
+    b: '`private` es una categoría de acceso, no una selección exacta de tres repositorios, y los nombres de los
+      repositorios no corresponden al valor del secreto.
+
+      '
+    c: '`all` concede acceso a más repositorios de la organización de los solicitados. Las convenciones del flujo
+      de trabajo no hacen cumplir la visibilidad del secreto.
+
+      '

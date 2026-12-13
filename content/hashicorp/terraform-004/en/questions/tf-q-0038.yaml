@@ -1,0 +1,47 @@
+id: tf-q-0038
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-3f
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A reviewed destroy plan was saved to retire.tfplan.
+question: Which command executes the reviewed plan artifact?
+options:
+- id: a
+  text: terraform destroy retire.tfplan
+- id: b
+  text: terraform plan retire.tfplan
+- id: c
+  text: terraform apply retire.tfplan
+- id: d
+  text: terraform show -destroy retire.tfplan
+answer:
+- c
+explanation:
+  correct: A saved plan is passed to terraform apply. terraform destroy does not accept a plan file argument.
+  wrong:
+    a: Destroy does not accept a plan-file argument.
+    b: Plan creates a plan rather than applying a saved artifact.
+    d: Show displays a plan and does not execute it.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/destroy
+  title: Terraform destroy command reference
+  checked: '2026-12-12'
+  expect:
+  - terraform destroy command deprovisions all objects managed by a Terraform configuration
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: Terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - without the -out=FILE option then it will create a speculative plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

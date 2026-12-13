@@ -1,0 +1,22 @@
+id: ghf-q-0072
+exam: github-foundations
+lang: es
+scenario: Una persona encargada del mantenimiento quiere que una incidencia muestre quién es responsable de investigarla.
+  Una parte interesada supone que asignar a un ingeniero también registra la aprobación formal del cambio final.
+question: ¿Qué afirmación debería usar la persona encargada del mantenimiento para aclarar la función de esta característica?
+options:
+- id: a
+  text: La asignación identifica quién está trabajando, mientras que la aprobación sigue siendo una decisión de revisión independiente
+- id: b
+  text: La asignación aprueba automáticamente la siguiente solicitud de incorporación de cambios de ese usuario
+- id: c
+  text: La asignación elimina la necesidad de hacer seguimiento de la incidencia en el proyecto
+- id: d
+  text: La asignación garantiza que la incidencia se completará para la fecha límite del hito
+explanation:
+  correct: Los responsables aclaran quién se encarga del trabajo, pero la asignación no representa por sí misma una aprobación.
+  wrong:
+    b: Asignar una incidencia no aprueba solicitudes de incorporación de cambios ni cambios futuros.
+    c: Se puede seguir haciendo seguimiento de una incidencia en un proyecto; la asignación y el seguimiento del proyecto
+      cumplen propósitos distintos.
+    d: La asignación no garantiza que el trabajo se complete ni que se cumpla una fecha límite.

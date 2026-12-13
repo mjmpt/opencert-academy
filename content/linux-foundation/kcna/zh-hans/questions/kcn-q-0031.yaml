@@ -1,0 +1,20 @@
+id: kcn-q-0031
+exam: kcna
+lang: zh-hans
+scenario: 某个部署不会调用 Kubernetes API，但其 Pod 挂载了自动提供的令牌。最精简且有效的改动是什么？
+question: 哪项改动最适合移除不必要的凭据？
+options:
+- id: a
+  text: 为该工作负载将 automountServiceAccountToken 设为 false
+- id: b
+  text: 授予该账户对所有命名空间对象的只读访问权限
+- id: c
+  text: 用 default 账户替换该 ServiceAccount
+- id: d
+  text: 创建一个不含任何规则的 ClusterRoleBinding
+explanation:
+  correct: 不会调用 API 的工作负载不需要挂载 API 凭据；可在 Pod 或 ServiceAccount 上禁用自动挂载。
+  wrong:
+    b: 授予广泛的读取权限会扩大权限范围，也无法移除不必要的凭据。
+    c: 禁用令牌不会更改账户身份，也不会使其成为 default 账户。
+    d: 空绑定不会授予任何权限，但会增加不必要的策略，而且不会禁用令牌挂载。

@@ -1,0 +1,42 @@
+id: jsec-q-0070
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: wired-to-wireless client gets a new address while its directory group stays the same.
+question: What information must JIMS update for the SRX to recognize the user?
+options:
+- id: a
+  text: Map the current address to the user and deliver it to the SRX.
+- id: b
+  text: Copy the group list into an address book.
+- id: c
+  text: Route the client traffic through the JIMS server.
+- id: d
+  text: Replace identity matching with a wider subnet.
+answer:
+- a
+explanation:
+  correct: JIMS correlates address and user information and supplies mappings to SRX enforcement points.
+  wrong:
+    b: An address book does not provide the identity correlation.
+    c: The SRX enforces traffic; JIMS provides identity data.
+    d: A wider subnet can include unrelated clients.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - maps IP addresses to users and devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

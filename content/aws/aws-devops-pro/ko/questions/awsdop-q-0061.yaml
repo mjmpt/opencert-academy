@@ -1,0 +1,21 @@
+id: awsdop-q-0061
+exam: aws-devops-pro
+lang: ko
+scenario: 플랫폼 팀은 여러 EC2 인스턴스에서 운영 체제 메모리 데이터를 가져와야 합니다. 기본 인스턴스 지표에는 필요한 측정값이 표시되지 않습니다.
+question: 팀은 무엇을 배포해야 합니까?
+options:
+- id: a
+  text: 인스턴스 API 호출을 기록하는 CloudTrail 추적
+- id: b
+  text: 필요한 호스트 지표를 수집하도록 구성한 CloudWatch 에이전트
+- id: c
+  text: 기존 CloudWatch 지표를 내보내는 지표 스트림
+- id: d
+  text: 애플리케이션 요청 이벤트를 대상으로 하는 Logs Insights 쿼리
+explanation:
+  correct: CloudWatch 에이전트는 메모리를 포함한 상세한 시스템 지표를 EC2 인스턴스에서 수집합니다. CloudTrail은 API 활동을 기록하고, 지표 스트림은 누락된 호스트 텔레메트리를
+    생성하는 대신 기존 지표를 내보냅니다. 쿼리는 입력 데이터에 없는 메모리 측정값을 산출할 수 없습니다.
+  wrong:
+    a: CloudTrail은 메모리 사용률과 같은 운영 체제 측정값이 아니라 컨트롤 플레인 API 활동을 기록합니다.
+    c: 지표 스트림은 이미 존재하는 지표 데이터를 내보냅니다. 누락된 호스트 지표를 생성할 수 없습니다.
+    d: 쿼리는 수집된 이벤트를 분석할 수 있지만, 요청 로그에 호스트 메모리 값이 명시적으로 기록되어 있지 않다면 해당 값은 포함되지 않습니다.

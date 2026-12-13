@@ -1,0 +1,44 @@
+id: ghf-q-0086
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-6.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A public repository contains a credential that was accidentally committed. The organization owner plans
+  to make the repository private and has found that other users already forked it.
+question: Which response addresses the credential exposure most directly?
+options:
+- id: a
+  text: Rotate the credential and assess the exposure separately
+- id: b
+  text: Rename the default branch and rely on the private setting
+- id: c
+  text: Delete the repository rule that permits forks
+- id: d
+  text: Convert the repository to internal visibility
+answer:
+- a
+explanation:
+  correct: Changing visibility cannot revoke a credential or undo access already obtained, so the credential must
+    be revoked or rotated and exposure assessed.
+  wrong:
+    b: Branch naming and repository visibility do not invalidate a committed credential.
+    c: A fork setting does not remove existing copies or make the credential safe.
+    d: Internal visibility changes current access but does not revoke a secret that was exposed.
+sources:
+- url: https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/managing-repository-settings/setting-repository-visibility
+  title: Setting repository visibility
+  checked: '2026-12-13'
+  expect:
+  - public forks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

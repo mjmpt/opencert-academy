@@ -1,0 +1,45 @@
+id: cnpa-q-0074
+exam: cnpa
+objective_ids:
+- cnpa-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cloud team wants to let application teams request a database while keeping account, network, and encryption
+  choices under platform control. Several lower-level resources must be created together.
+question: Which design gives consumers one platform-defined request while allowing the platform to compose the underlying
+  resources?
+options:
+- id: a
+  text: Define a composite Kubernetes API and a Composition that produces the required resources
+- id: b
+  text: Give consumers separate provider credentials and ask them to create each cloud object manually
+- id: c
+  text: Put all values in a ConfigMap and rely on the scheduler to create cloud services
+- id: d
+  text: Replace the cloud provider with a kubelet configuration on each worker node
+answer:
+- a
+explanation:
+  correct: A composite resource can present a platform contract, and a Composition can create multiple resources
+    for that request.
+  wrong:
+    b: Direct credentials and manual provisioning do not provide the requested controlled Kubernetes interface.
+    c: A ConfigMap stores data and the scheduler does not provision external cloud services.
+    d: Kubelet configuration does not create a composite cloud provisioning API.
+sources:
+- url: https://docs.crossplane.io/latest/composition/compositions/
+  title: Compositions
+  checked: '2026-12-13'
+  expect:
+  - A Composition composes individual resources together into a larger
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

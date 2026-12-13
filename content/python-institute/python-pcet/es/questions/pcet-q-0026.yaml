@@ -1,0 +1,24 @@
+id: pcet-q-0026
+exam: python-pcet
+lang: es
+scenario: Una prueba de importación de facturación falla solo en un agente de compilación. El informe indica que no se observó
+  el resultado esperado, pero omite la revisión y el entorno. La persona responsable de la versión pregunta qué información
+  debe añadirse primero para que el fallo sea reproducible.
+question: ¿Qué dato adicional ayuda más directamente a que otra persona encargada de las pruebas repita la ejecución fallida?
+options:
+- id: a
+  text: Una afirmación más general de que la importación es fundamental para el negocio.
+- id: b
+  text: La entrada exacta del caso, la revisión de compilación, el entorno y el resultado observado.
+- id: c
+  text: Una lista de todas las personas desarrolladoras que revisaron la solicitud de incorporación de cambios.
+- id: d
+  text: Una corrección de código propuesta antes de reproducir el fallo.
+explanation:
+  correct: La entrada, la revisión, el entorno y el resultado real describen las condiciones y las pruebas necesarias para
+    reproducir el resultado.
+  wrong:
+    a: El contexto del riesgo puede orientar la prioridad, pero no proporciona las condiciones de ejecución.
+    c: La identidad de quienes revisaron el cambio no permite identificar los datos de prueba que fallaron ni el contexto
+      de ejecución.
+    d: Una corrección conjeturada puede sesgar la investigación y no establece qué falló.

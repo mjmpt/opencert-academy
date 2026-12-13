@@ -1,0 +1,44 @@
+id: cca-q-0070
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A peer session is established, but external clients still cannot reach the newly exposed service. The
+  operator needs to determine whether Cilium advertised the approved prefix.
+question: Which command is the best next inspection step?
+options:
+- id: a
+  text: cilium bgp routes advertised ipv4 unicast
+- id: b
+  text: cilium status --wait
+- id: c
+  text: cilium hubble port-forward
+- id: d
+  text: kubectl get networkpolicy --all-namespaces
+answer:
+- a
+explanation:
+  correct: This command inspects IPv4 unicast routes advertised by Cilium, allowing the operator to check whether
+    the approved prefix was sent.
+  wrong:
+    b: This waits for Cilium status and does not show advertised BGP routes.
+    c: Hubble port forwarding provides access to observability tools, not route advertisement details.
+    d: This lists Kubernetes NetworkPolicy resources and does not reveal BGP advertisements.
+sources:
+- url: https://docs.cilium.io/en/stable/network/bgp-control-plane/bgp-control-plane-operation/
+  title: BGP Control Plane Operation Guide (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - cilium bgp routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,20 @@
+id: lfcs-q-0031
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Debian 应用主机在维护期间短暂丢失了默认路由。管理员想在路由消失前捕获内核路由切换，并附上时间戳。
+question: 哪个命令适合用紧凑时间戳监控路由事件？
+options:
+- id: a
+  text: ip -ts monitor route
+- id: b
+  text: ip route flush cache
+- id: c
+  text: ip neigh show nud reachable
+- id: d
+  text: ip address replace default via 192.0.2.1
+explanation:
+  correct: '`ip monitor route` 会监听路由变化，`-ts` 会为事件添加紧凑时间戳。此命令会在变化发生时记录变化，而不会修改路由表。'
+  wrong:
+    b: 这不是路由事件订阅，而且该命令会更改内核路由缓存状态，而不是记录路由切换。
+    c: 这会显示某一种状态的邻居条目。它不会监控路由更新，也不会为事件附加时间戳。
+    d: '`ip address` 用于管理接口地址。所提议的默认路由语法也属于路由管理，会改变状态，而不是进行观察。'

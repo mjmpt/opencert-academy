@@ -1,0 +1,20 @@
+id: awsdeng-q-0003
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 数据湖团队需要一条托管路径，将传入记录批量写入 S3 对象。没有其他应用程序需要独立读取该事件流。
+question: 哪项服务最符合这一传输需求？
+options:
+- id: a
+  text: Amazon Kinesis Data Streams，搭配将对象写入 S3 的自定义使用者。
+- id: b
+  text: 使用 S3 源表的 AWS Glue 作业书签。
+- id: c
+  text: 配置了 S3 目标和缓冲设置的 Amazon Data Firehose。
+- id: d
+  text: AWS Glue Data Catalog，在生产者主机上运行爬网程序。
+explanation:
+  correct: Firehose 会缓冲传入记录，并将其作为对象传输到所选的 S3 目标。
+  wrong:
+    a: 这种方式可行，但需要自定义使用者，并非题目所要求的最贴切的托管式传输路径。
+    b: 作业书签会跟踪 Glue 作业中受支持的数据源处理状态；它们不会将生产者的实时记录传输到 S3。
+    d: Data Catalog 用于描述数据，不负责传输生产者发出的记录。

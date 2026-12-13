@@ -1,0 +1,20 @@
+id: ica-q-0066
+exam: istio-ica
+lang: ja
+scenario: ルーティングの更新後、32個中31個のサイドカーが同期済みの状態を示しています。1つのレプリカは古い状態のままで、そのレプリカを経由するリクエストには以前の動作が適用されます。
+question: 同期されていないプロキシを特定するには、オペレーターはどの診断機能を使うべきですか？
+options:
+- id: a
+  text: VirtualServiceをkubectl describeで確認し、作成タイムスタンプを調べる。
+- id: b
+  text: istioctl proxy-statusを実行し、該当するプロキシを他のプロキシと比較する。
+- id: c
+  text: 無関係なイングレスゲートウェイでistioctl proxy-config endpointsを実行する。
+- id: d
+  text: すべてのワークロードとIstiodのデプロイをkubectl rollout restartで再起動する。
+explanation:
+  correct: proxy-statusは、プロキシとIstiodの同期状態を要約します。障害を伴う操作を行う前に、古い状態のプロキシを1つ特定するのに役立ちます。
+  wrong:
+    a: リソースのタイムスタンプからは、個々のプロキシが最新の設定を受け取ったかどうかは分かりません。
+    c: 無関係なゲートウェイのエンドポイント状態を見ても、どのサイドカーが古いコントロールプレーン設定を持っているかは特定できません。
+    d: 一斉再起動を行うと有用な証拠が失われ、接続障害を特定できないまま正常なプロキシにも影響します。

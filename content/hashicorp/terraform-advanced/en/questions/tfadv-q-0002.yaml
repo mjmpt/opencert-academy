@@ -1,0 +1,44 @@
+id: tfadv-q-0002
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1a
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team intentionally changes a root module's backend and wants the existing resource mappings copied to
+  the new backend. It has verified access to both endpoints.
+question: Which initialization option expresses the team's state migration intent?
+options:
+- id: a
+  text: -reconfigure
+- id: b
+  text: -backend=false
+- id: c
+  text: -migrate-state
+- id: d
+  text: -get=false
+answer:
+- c
+explanation:
+  correct: -migrate-state asks Terraform to migrate existing state to the newly configured backend.
+  wrong:
+    a: -reconfigure selects backend settings without migrating existing state.
+    b: This skips backend initialization, so it does not perform the requested migration.
+    d: This skips module installation and has no state migration effect.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/init
+  title: terraform init command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - Either -reconfigure or -migrate-state
+  - copy existing state to the new backend
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

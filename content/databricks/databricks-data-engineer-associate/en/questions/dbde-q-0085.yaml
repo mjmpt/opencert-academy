@@ -1,0 +1,42 @@
+id: dbde-q-0085
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A job cluster never reaches running state, and its first application task has not started.
+question: Which evidence should the operator inspect first?
+options:
+- id: a
+  text: The query plan for the reconciliation aggregation.
+- id: b
+  text: The compute event log and startup error details for provisioning or connectivity failures.
+- id: c
+  text: Task-level shuffle read metrics for the first stage.
+- id: d
+  text: Executor memory profiles from failed task attempts.
+answer:
+- b
+explanation:
+  correct: Startup evidence identifies whether provisioning, networking, or environment setup failed before execution.
+  wrong:
+    a: A query plan is not the first signal when compute has not started.
+    c: No task shuffle metrics exist before application tasks run.
+    d: There is no failed task memory profile before tasks exist.
+sources:
+- url: https://docs.databricks.com/aws/en/compute/troubleshooting
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - topics in this article relate to compute start-up issues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

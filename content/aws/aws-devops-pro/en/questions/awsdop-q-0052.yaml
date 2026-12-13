@@ -1,0 +1,44 @@
+id: awsdop-q-0052
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A document service receives bursty jobs. Workers process each message independently, and the team wants
+  EC2 capacity to grow based on unprocessed work while accounting for the number of workers.
+question: Which workload signal should drive scaling of the worker fleet?
+options:
+- id: a
+  text: Scale on queue backlog per worker or an equivalent workload metric
+- id: b
+  text: Scale on the total number of messages ever received
+- id: c
+  text: Scale on the number of queues configured
+- id: d
+  text: Scale on total CPU of the API fleet
+answer:
+- a
+explanation:
+  correct: Backlog per worker relates queued work to available processing capacity, so scaling can add workers as
+    work per worker grows.
+  wrong:
+    b: Messages ever received includes completed work and does not represent the current backlog.
+    c: Queue count describes configuration, not the amount of work waiting for workers.
+    d: API fleet CPU does not measure the worker fleet's unprocessed jobs.
+sources:
+- url: https://docs.aws.amazon.com/autoscaling/ec2/userguide/as-using-sqs-queue.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - backlog per instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

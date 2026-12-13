@@ -1,0 +1,26 @@
+id: az700-q-0007
+exam: az-700
+lang: fr
+scenario: Les machines virtuelles Azure doivent résoudre les enregistrements d’un espace de noms d’entreprise hébergé
+  sur site. Le réseau virtuel est configuré pour utiliser les serveurs DNS personnalisés de l’organisation, accessibles
+  via ExpressRoute.
+question: Que doit garantir l’équipe DNS pour que ces clients puissent résoudre les noms de l’entreprise ?
+options:
+- id: a
+  text: Create a public Azure DNS zone with the corporate suffix
+- id: b
+  text: Configure the custom DNS servers to host or forward the corporate namespace
+- id: c
+  text: Link a private DNS zone to a VNet and rely on the link to override custom DNS
+- id: d
+  text: Add a route table entry for each individual DNS record
+explanation:
+  correct: Les machines virtuelles qui utilisent un DNS personnalisé envoient leurs requêtes aux serveurs configurés.
+    Ces serveurs doivent héberger l’espace de noms de l’entreprise avec autorité ou disposer d’un chemin de transfert
+    vers celui-ci.
+  wrong:
+    a: Une zone publique est visible dans le DNS public. Elle ne fournit pas automatiquement les enregistrements
+      internes de l’organisation aux clients utilisant un DNS personnalisé.
+    c: La liaison d’une zone privée à un réseau virtuel ne redirige pas automatiquement les clients qui utilisent
+      des serveurs DNS personnalisés quelconques.
+    d: Les routes assurent la connectivité IP et ne réalisent pas la résolution des noms DNS.

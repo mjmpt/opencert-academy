@@ -1,0 +1,46 @@
+id: pcpp1-q-0023
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A monitoring utility subclasses `dict` and defines `__missing__` to return a configured fallback for the
+  `region` key without inserting it.
+question: What happens when code evaluates `settings["region"]` while that key is absent?
+options:
+- id: a
+  text: The subclass's `__missing__` method can supply a value for bracket lookup.
+- id: b
+  text: Python inserts the fallback and then returns the stored value.
+- id: c
+  text: Python calls `get()` with the key as its fallback argument.
+- id: d
+  text: The expression must raise `KeyError` because built-in types cannot be subclassed.
+answer:
+- a
+explanation:
+  correct: For a dict subclass, the missing-key hook can provide the result of bracket lookup. The hook's implementation
+    controls whether it also stores anything.
+  wrong:
+    b: Returning from `__missing__` does not itself insert a value. The subclass must explicitly assign if it wants
+      mutation.
+    c: Bracket lookup uses item access. It does not delegate to `get` with a different default.
+    d: Python permits subclassing built-in classes such as `dict`; the standard library also provides dict subclasses
+      such as `defaultdict`.
+sources:
+- url: https://docs.python.org/3/library/collections.html
+  title: Container datatypes
+  checked: '2026-12-13'
+  expect:
+  - dict subclass that calls a factory function to supply missing values
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

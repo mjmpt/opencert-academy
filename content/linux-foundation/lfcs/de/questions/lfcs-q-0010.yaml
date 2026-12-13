@@ -1,0 +1,23 @@
+id: lfcs-q-0010
+exam: lfcs
+lang: de
+scenario: Ein Dienstkonto muss jeden Montag um 02:15 ein Skript aus seiner eigenen Crontab ausführen. Der Betreiber
+  prüft vor der Einrichtung die fünf Zeitfelder.
+question: Welche Zeitfelder drücken diesen wöchentlichen Ausführungszeitpunkt aus?
+options:
+- id: a
+  text: 15 2 * 1 * gefolgt vom absoluten Skriptpfad.
+- id: b
+  text: 2 15 * * 1 gefolgt vom absoluten Skriptpfad.
+- id: c
+  text: 15 2 1 * * gefolgt vom absoluten Skriptpfad.
+- id: d
+  text: 15 2 * * 1 gefolgt vom absoluten Skriptpfad.
+explanation:
+  correct: Die Cron-Felder lauten Minute, Stunde, Tag des Monats, Monat und Wochentag. Die Werte 15 und 2 legen
+    02:15 fest, und 1 steht im Wochentagfeld für Montag.
+  wrong:
+    a: Die 1 steht im Monatsfeld und wählt Januar statt Montag aus.
+    b: Hier sind Minute und Stunde vertauscht. Dadurch wird der Lauf für Minute 2 der Stunde 15 statt für 02:15
+      eingeplant.
+    c: Die 1 steht im Feld für den Tag des Monats und bedeutet den ersten Tag jedes Monats, nicht jeden Montag.

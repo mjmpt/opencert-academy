@@ -1,0 +1,48 @@
+id: ghadmin-q-0077
+objective_ids:
+- gha-3.10
+type: single
+difficulty_target: hard
+scenario: Organization policy requires only owners to install GitHub Apps. A repository administrator requests an
+  app that needs organization permissions and access to two repositories.
+question: Which review action respects the stated policy and least-privilege boundary?
+options:
+- id: a
+  text: Allow the repository administrator to install it because they administer the target repositories.
+- id: b
+  text: Approve access to every repository so future teams do not need another review.
+- id: c
+  text: Have an organization owner review requested permissions and install it only for the two approved repositories.
+- id: d
+  text: Grant the requester the GitHub App manager role and treat that as installation approval.
+answer:
+- c
+explanation:
+  correct: The organization owner is the authorized installer under this policy. The owner should review permissions
+    and select only the repositories required.
+  wrong:
+    a: The scenario states that policy restricts installation to owners, so repository administration alone does
+      not satisfy it.
+    b: All-repository access exceeds the stated request and least-privilege scope.
+    d: The GitHub App manager role manages app settings and does not grant organization installation authority.
+sources:
+- url: https://docs.github.com/en/apps/using-github-apps/installing-a-github-app-from-a-third-party
+  title: Installing a GitHub App from a third party
+  checked: '2026-12-13'
+  expect:
+  - Organization owners can install GitHub Apps on their organization
+  - When you install an app that requests repository permissions, you will also choose which repositories to grant
+    the GitHub App access to
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

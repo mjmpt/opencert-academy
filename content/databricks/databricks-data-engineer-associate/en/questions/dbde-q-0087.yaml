@@ -1,0 +1,43 @@
+id: dbde-q-0087
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-opt-5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Executors repeatedly disappear during a shuffle stage. The event log shows no node loss, and failures
+  cluster around a skewed key range.
+question: What is the best next diagnostic step?
+options:
+- id: a
+  text: Disable retries so the stage stops consuming resources.
+- id: b
+  text: Raise driver memory because every Spark failure is coordinated by the driver.
+- id: c
+  text: Inspect failed tasks and stage metrics, then test a skew-aware workload change on a representative run.
+- id: d
+  text: Reinstall libraries because executor removal indicates dependency conflict.
+answer:
+- c
+explanation:
+  correct: Task and stage evidence points to uneven data distribution; inspect it and test the workload cause.
+  wrong:
+    a: Disabling retries does not diagnose skew and can make transient issues fail faster.
+    b: Driver memory is not implicated by skewed executor tasks.
+    d: Library installation occurs before task execution and is not indicated by this stage evidence.
+sources:
+- url: https://docs.databricks.com/aws/en/optimizations/spark-ui-guide/spark-memory-issues
+  title: Databricks product documentation
+  checked: '2026-12-13'
+  expect:
+  - Too few shuffle partitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

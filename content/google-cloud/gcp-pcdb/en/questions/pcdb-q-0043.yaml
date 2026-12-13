@@ -1,0 +1,47 @@
+id: pcdb-q-0043
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL for MySQL administrator has a daily backup schedule and is about to run a schema migration
+  during tonight's change window. The release manager asks for a recovery point created specifically before the
+  migration.
+question: Which backup action best meets the release manager's request?
+options:
+- id: a
+  text: Create a read replica and treat it as the pre-migration recovery copy.
+- id: b
+  text: Increase the instance machine type so the daily backup finishes sooner.
+- id: c
+  text: Create an on-demand backup and verify that the operation completes before the migration.
+- id: d
+  text: Export a SQL dump after the migration and label it as the pre-change backup.
+answer:
+- c
+explanation:
+  correct: An on-demand backup creates an intentional checkpoint without waiting for the scheduled cadence. Verifying
+    completion makes it a usable gate for the change.
+  wrong:
+    a: A replica follows database changes and is designed for availability or read scaling, not as a protected historical
+      checkpoint.
+    b: A larger machine does not create a backup at the requested time or establish that a recovery point exists.
+    d: An export created after the migration represents the later state, so it cannot serve as the requested pre-change
+      recovery point.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/backup-recovery/backups
+  title: Cloud SQL backups overview
+  checked: '2026-12-13'
+  expect:
+  - On-demand backups are backups that can be created at any time
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

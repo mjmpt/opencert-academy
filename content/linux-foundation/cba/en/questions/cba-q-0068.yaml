@@ -1,0 +1,45 @@
+id: cba-q-0068
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A portal team maintains an older Backstage app whose routes and sidebar are composed in App.tsx. A developer
+  sees a guide for extension based customization and is unsure whether to copy its file structure into this repository.
+question: What is the safest next step before editing the app?
+options:
+- id: a
+  text: Rename App.tsx to the newer documented filename before making any change.
+- id: b
+  text: Inspect the repository's current app structure and use the customization model it already implements.
+- id: c
+  text: Add both customization systems to every route so either can render the page.
+- id: d
+  text: Move route composition into a backend plugin because the app uses an older pattern.
+answer:
+- b
+explanation:
+  correct: Backstage apps may use different frontend generations. The actual repository structure determines the
+    relevant extension or route customization path.
+  wrong:
+    a: Documentation examples do not require renaming a working app entry point, and a filename change alone does
+      not migrate the architecture.
+    c: Duplicating customization mechanisms can create conflicts and does not address which system owns a route.
+    d: Route and page composition is frontend work. An older frontend pattern does not make it backend behavior.
+sources:
+- url: https://backstage.io/docs/frontend-system/building-apps/index/
+  title: Building Frontend Apps (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Previously you would customize the application routes, components, apis, sidebar, etc. through the code in App.tsx
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

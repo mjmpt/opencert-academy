@@ -1,0 +1,65 @@
+# Python Institute PCET-30-01 facts and objectives verified on 2026-12-13.
+# Objectives are short paraphrases of the public PCET-30-01 syllabus.
+exams:
+  - id: python-pcet
+    vendor: Python Institute
+    name: "Certified Entry-Level Tester with Python"
+    code: PCET-30-01
+    version: "PCET-30-01"
+    target_for_content: true
+    version_notes: "The Python Institute exam page identifies PCET-30-01 as the active version. The linked syllabus says it is aligned with PCET-30-01."
+    exam_languages: [en, es]
+    language_notes: "The current PCET exam page lists English and Spanish. Polish is not listed. No other exam language is inferred."
+    question_count: 35
+    question_types: [single-select, multiple-select, scenario-based]
+    duration_minutes: 45
+    passing_score: "75%"
+    aliases: [PCET, PCET-30-01, "Certified Entry-Level Tester with Python"]
+    practice: { questions: 42, minutes: 45, scale_min: 0, scale_max: 100, pass: 75, percent: true, estimated: [questions, minutes, pass], note: "OCA practice estimates only. The vendor states 35 scored items, 45 minutes, and a 75% pass threshold. The 42-item practice pool size, 45-minute practice timer, and 75% practice threshold are OCA choices, not vendor exam specifications." }
+    price_usd: "from $69 (exam voucher; regional pricing may vary)"
+    retirement: "not stated; current exam page marks PCET-30-01 active"
+    level: fundamentals
+    checked: 2026-12-13
+    notes: "The exam page lists a seven-year certification validity period. Duration is 45 minutes plus NDA. The page lists OpenEDG Testing Service (TestNow) as the delivery channel. The syllabus page contains inconsistent stale references to PCET-30-02 in explanatory copy, while its heading and alignment line identify PCET-30-01; the active exam page also identifies PCET-30-01."
+    sources:
+      - https://pythoninstitute.org/pcet
+      - https://pythoninstitute.org/pcet-exam-syllabus
+    domains:
+      - id: python-pcet-domain-1
+        name: "Core Software Testing Concepts"
+        weight: "17.1%"
+        objectives:
+          - { id: python-pcet-1.1, name: "Explain software testing's purpose and limitations" }
+          - { id: python-pcet-1.2, name: "Relate human errors, software defects, and failures" }
+          - { id: python-pcet-1.3, name: "Describe testing across development lifecycles" }
+          - { id: python-pcet-1.4, name: "Apply risk-based testing principles" }
+      - id: python-pcet-domain-2
+        name: "Software Testing Types, Levels, and Processes"
+        weight: "22.9%"
+        objectives:
+          - { id: python-pcet-2.1, name: "Choose suitable manual, automated, functional, and non-functional testing" }
+          - { id: python-pcet-2.2, name: "Distinguish and apply testing levels" }
+          - { id: python-pcet-2.3, name: "Use the Test Pyramid to shape test strategy" }
+          - { id: python-pcet-2.4, name: "Apply a structured testing process" }
+          - { id: python-pcet-2.5, name: "Prepare and interpret test documentation" }
+          - { id: python-pcet-2.6, name: "Use test doubles to isolate code under test" }
+      - id: python-pcet-domain-3
+        name: "Static Analysis, Dynamic Testing, and Code Refactoring"
+        weight: "28.6%"
+        objectives:
+          - { id: python-pcet-3.1, name: "Apply static testing and review techniques" }
+          - { id: python-pcet-3.2, name: "Apply dynamic testing techniques" }
+          - { id: python-pcet-3.3, name: "Apply coding standards to improve code quality" }
+          - { id: python-pcet-3.4, name: "Use static analysis findings to improve code" }
+          - { id: python-pcet-3.5, name: "Interpret and use test coverage measures" }
+          - { id: python-pcet-3.6, name: "Refactor tests and code using maintainability principles" }
+      - id: python-pcet-domain-4
+        name: "Debugging, Assertions, and Testing Techniques"
+        weight: "31.4%"
+        objectives:
+          - { id: python-pcet-4.1, name: "Debug programs with basic and interactive tools" }
+          - { id: python-pcet-4.2, name: "Use assertions to check expected conditions" }
+          - { id: python-pcet-4.3, name: "Use logging to trace program behavior" }
+          - { id: python-pcet-4.4, name: "Apply white-box testing and coverage techniques" }
+          - { id: python-pcet-4.5, name: "Apply black-box test design techniques" }
+          - { id: python-pcet-4.6, name: "Use exploratory and other experience-based testing" }

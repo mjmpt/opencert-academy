@@ -1,0 +1,16 @@
+id: itil-q-0025
+exam: itil5f
+lang: pl
+scenario: "Zespół upiera się, że cykl życia oznacza, iż odkrywanie musi zakończyć się przed rozpoczęciem projektowania, projektowanie przed budowaniem, a budowanie przed eksploatacją, bez powrotu do wcześniejszych działań."
+question: "Która korekta odzwierciedla ITIL (Version 5)?"
+options:
+  - { id: a, text: "Iteracyjność oznacza, że działania nie mają żadnego celu" }
+  - { id: b, text: "Cykl życia ma zastosowanie dopiero po uruchomieniu usługi" }
+  - { id: c, text: "Działania w cyklu życia są iteracyjne, a nie sekwencyjne. W miarę zdobywania wiedzy można wracać do wcześniejszych działań, a w praktyce działania mogą się nakładać" }
+  - { id: d, text: "Zespół ma rację. Cykl życia to ścisły model kaskadowy" }
+explanation:
+  correct: "Cykl życia produktu i usługi obejmuje odkrywanie, projektowanie, pozyskiwanie, budowanie, przekazanie, eksploatację, dostarczanie i wsparcie. Działania są iteracyjne, a nie realizowane w stałej kolejności."
+  wrong:
+    a: "Każde działanie ma określony cel. Iteracyjność zmienia kolejność, a nie cel."
+    b: "Cykl życia obejmuje tworzenie i wycofywanie produktów oraz usług, a nie tylko okres po ich uruchomieniu."
+    d: "Sztywny model kaskadowy ignoruje informacje zwrotne z eksploatacji i od odbiorców, które regularnie zmieniają projekt i budowę."

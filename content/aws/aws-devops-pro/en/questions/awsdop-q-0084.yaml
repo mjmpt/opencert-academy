@@ -1,0 +1,44 @@
+id: awsdop-q-0084
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A monitoring event identifies a test instance whose agent setting drifted. The remediation must leave
+  production untouched.
+question: What should the Automation runbook do before its modifying step?
+options:
+- id: a
+  text: Read the resource metadata and require the expected account, Region, and environment tag.
+- id: b
+  text: Trust the event source because EventBridge already selected the target.
+- id: c
+  text: Apply the change to every instance in the account, then inspect the result.
+- id: d
+  text: Use the instance display name as the only resource identity.
+answer:
+- a
+explanation:
+  correct: Systems Manager Automation can execute a runbook, but event inputs still need validation. Check the resource
+    identity and eligibility before a mutation.
+  wrong:
+    b: An event match does not establish that the specific resource is in scope.
+    c: A broad change increases impact and does not satisfy the stated boundary.
+    d: Display names can be duplicated or changed and do not prove environment membership.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/automation-working.html
+  title: Automation runbooks
+  checked: '2026-12-13'
+  expect:
+  - Run an automated operation powered by Systems Manager Automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

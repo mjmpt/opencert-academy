@@ -1,0 +1,20 @@
+id: lfcs-q-0039
+exam: lfcs
+lang: zh-hans
+scenario: 一台 Linux 路由器有两个已配置地址的接口。防火墙规则在 forward 链中接受了一个新数据包，但该数据包始终没有离开其入口网络。该主机应在这两个接口之间路由 IPv4 流量。
+question: 管理员应首先检查哪个内核设置，以确认 IPv4 数据包转发已启用？
+options:
+- id: a
+  text: '`net.ipv4.conf.default.rp_filter`'
+- id: b
+  text: '`net.ipv4.conf.all.accept_redirects`'
+- id: c
+  text: '`net.ipv4.tcp_syncookies`'
+- id: d
+  text: '`net.ipv4.ip_forward`'
+explanation:
+  correct: 内核文档将 `net.ipv4.ip_forward` 说明为控制接口间数据包转发的设置，其默认值为禁用。
+  wrong:
+    a: 反向路径过滤会检查源地址与路由的一致性，并可能影响数据包是否被接受，但不会启用 IPv4 转发。
+    b: 此设置控制是否接受 ICMP 重定向消息，而不是控制主机是否在接口间路由数据包。
+    c: TCP syncookies 用于处理特定 SYN backlog 情况下的问题，不会启用 IP 路由。

@@ -1,0 +1,75 @@
+# AWS Certified DevOps Engineer Professional (DOP-C02). Verified against AWS exam guide and certification page on 2026-12-12.
+exams:
+  - id: aws-devops-pro
+    vendor: AWS
+    name: "AWS Certified DevOps Engineer Professional"
+    code: DOP-C02
+    version: "DOP-C02"
+    target_for_content: true
+    version_notes: "AWS's current certification page links to the DOP-C02 guide. The Korean language exam is scheduled for retirement after 2026-12-31; the other listed language retirement status was not stated."
+    exam_languages: [en, ja, ko, zh-hans]
+    language_notes: "AWS lists English, Japanese, Korean, and Simplified Chinese. Korean exam retirement is after 2026-12-31. Polish is not listed."
+    question_count: "75 total: 65 scored and 10 unscored"
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 180
+    passing_score: "750 on a scaled score of 100 to 1,000"
+    aliases: [DOP-C02, "AWS Certified DevOps Engineer Professional"]
+    practice: { questions: 90, minutes: 180, scale_min: 0, scale_max: 100, pass: 70, percent: true, estimated: [questions, minutes, pass], note: "Practice count, time limit, and 70% practice threshold are OCA estimates. The actual exam has 75 questions, 180 minutes, and a scaled passing score of 750; AWS does not equate 750 with a fixed percentage correct." }
+    price_usd: "300"
+    retirement: "Korean-language exam retires after 2026-12-31; retirement of other language versions not stated"
+    level: professional
+    checked: 2026-12-12
+    notes: "AWS recommends at least two years of experience provisioning, operating, and managing AWS environments, plus SDLC and programming or scripting experience. Exam results use compensatory scoring; section-level passing scores are not required."
+    sources:
+      - https://aws.amazon.com/certification/certified-devops-engineer-professional/
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain1.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain2.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain3.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain4.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+      - https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain6.html
+    domains:
+      - id: awsdop-1
+        name: "SDLC Automation"
+        weight: "22%"
+        objectives:
+          - { id: awsdop-1-1, name: "Implement CI/CD pipelines across application environments." }
+          - { id: awsdop-1-2, name: "Integrate automated tests at suitable CI/CD stages." }
+          - { id: awsdop-1-3, name: "Create, store, secure, and manage build artifacts." }
+          - { id: awsdop-1-4, name: "Deploy instances, containers, and serverless applications with suitable strategies." }
+      - id: awsdop-2
+        name: "Configuration Management and IaC"
+        weight: "17%"
+        objectives:
+          - { id: awsdop-2-1, name: "Define reusable infrastructure and manage its lifecycle with IaC and configuration tools." }
+          - { id: awsdop-2-2, name: "Automate onboarding, provisioning, and security for multi-account or multi-Region environments." }
+          - { id: awsdop-2-3, name: "Build automated solutions for complex operations at scale." }
+      - id: awsdop-3
+        name: "Resilient Cloud Solutions"
+        weight: "15%"
+        objectives:
+          - { id: awsdop-3-1, name: "Implement high availability to satisfy resilience and business needs." }
+          - { id: awsdop-3-2, name: "Implement scalable systems to satisfy business needs." }
+          - { id: awsdop-3-3, name: "Automate recovery to meet recovery time and recovery point requirements." }
+      - id: awsdop-4
+        name: "Monitoring and Logging"
+        weight: "15%"
+        objectives:
+          - { id: awsdop-4-1, name: "Configure collection, aggregation, and storage of logs and metrics." }
+          - { id: awsdop-4-2, name: "Audit and analyze telemetry to detect operational issues." }
+          - { id: awsdop-4-3, name: "Automate monitoring and event handling in complex environments." }
+      - id: awsdop-5
+        name: "Incident and Event Response"
+        weight: "14%"
+        objectives:
+          - { id: awsdop-5-1, name: "Process events and configure notifications and responses from event sources." }
+          - { id: awsdop-5-2, name: "Apply system and infrastructure configuration changes in response to events." }
+          - { id: awsdop-5-3, name: "Troubleshoot system and application failures." }
+      - id: awsdop-6
+        name: "Security and Compliance"
+        weight: "17%"
+        objectives:
+          - { id: awsdop-6-1, name: "Implement identity and access management patterns at scale." }
+          - { id: awsdop-6-2, name: "Automate security controls and data protection." }
+          - { id: awsdop-6-3, name: "Implement security monitoring and audit solutions." }

@@ -1,0 +1,43 @@
+id: awsdop-q-0042
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-2-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A fleet patch scan reports missing updates, but the change board has not approved installation.
+question: Which next step preserves assessment without changing nodes?
+options:
+- id: a
+  text: Start an install operation against all production nodes
+- id: b
+  text: Run a scan-only Patch Manager operation and review compliance results
+- id: c
+  text: Use State Manager to force an operating system major-version upgrade
+- id: d
+  text: Treat the scan report as proof that all updates are safe to install
+answer:
+- b
+explanation:
+  correct: A scan-only Patch Manager operation assesses missing updates and provides compliance results without
+    installing them.
+  wrong:
+    a: An install operation changes nodes and would apply updates before change approval.
+    c: Forcing a major-version upgrade changes the operating system and exceeds the requested assessment.
+    d: A scan identifies missing updates but does not establish that each update is safe or approved to install.
+sources:
+- url: https://docs.aws.amazon.com/systems-manager/latest/userguide/patch-manager.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - You can scan instances to see only a report of missing patches
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

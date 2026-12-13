@@ -1,0 +1,24 @@
+id: az700-q-0006
+exam: az-700
+objective_ids:
+- az700-core-2
+type: single
+difficulty_target: hard
+lang: zh-hans
+scenario: Spoke VNet 中的 Azure VM 必须解析本地部署的 `corp.example` 记录。组织已部署 Azure DNS Private Resolver，并且可访问本地 DNS 服务器。
+question: 对于从 Azure 到本地的查询路径，网络工程师应配置什么？
+options:
+- id: a
+  text: 专用 DNS 区域链接，但不配置转发规则或解析器终结点
+- id: b
+  text: 入站终结点，以及每台企业主机对应的公共 DNS 记录
+- id: c
+  text: 出站终结点、针对 corp.example 的转发规则，以及与 Spoke VNet 的规则集关联
+- id: d
+  text: 为每台 VM 配置公共 IP 地址和静态主机条目
+explanation:
+  correct: Azure 客户端使用出站终结点和转发规则，将查询发送到企业 DNS 服务器。规则集必须与 Spoke VNet 关联。
+  wrong:
+    a: 专用区域链接不会将企业查询转发到本地 DNS。
+    b: 入站终结点接收外部客户端发往 Azure 的查询，并非从 Azure 转发到本地的路径。
+    d: 公共 VM 地址和逐台配置的条目无法提供托管式的后缀 DNS 转发。

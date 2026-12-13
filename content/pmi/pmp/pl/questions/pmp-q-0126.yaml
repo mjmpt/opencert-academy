@@ -1,0 +1,23 @@
+id: pmp-q-0126
+exam: pmp
+lang: pl
+scenario: W projekcie wyrobu medycznego nie zebrano żadnych wymagań jakościowych poza testami funkcjonalnymi.
+  Podczas audytu ujawniają się wymogi dotyczące dowodów zgodności z przepisami i standardów użyteczności,
+  a produkt ich nie spełnia.
+question: Który czynnik wspierający pominięto?
+options:
+- id: a
+  text: Realizacja planu zarządzania jakością
+- id: b
+  text: Wdrożenie ciągłego doskonalenia
+- id: c
+  text: Zebranie wymagań jakościowych dla produktów projektu
+- id: d
+  text: Zaplanowanie procesów i narzędzi jakościowych
+explanation:
+  correct: Zebranie wymagań jakościowych jest pierwszym krokiem. Wymogi dotyczące regulacji i użyteczności,
+    odkryte podczas audytu, można było zebrać na etapie planowania.
+  wrong:
+    a: Realizacja pustego planu niczego nie gwarantuje.
+    b: Cykle doskonalenia nie pozwolą tanio uzupełnić brakujących wymagań regulacyjnych.
+    d: Procesy bez wymagań zapewniają jakość niewłaściwych cech.

@@ -1,0 +1,44 @@
+id: kcsa-q-0093
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-4.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application team cannot read Secret objects directly, but it can create Pods in the namespace that
+  contains the application's database credential.
+question: Which risk should the security reviewer investigate first?
+options:
+- id: a
+  text: The team may read Secrets in every namespace because Pod creation is cluster scoped.
+- id: b
+  text: The Pod controller will automatically copy the Secret into the team’s namespace.
+- id: c
+  text: Creating a Pod bypasses authentication for all API requests.
+- id: d
+  text: The team may create a Pod that references the namespace Secret and exposes it to its process.
+answer:
+- d
+explanation:
+  correct: A workload creator may be able to arrange for a Pod in that namespace to consume a Secret, so indirect
+    access must be considered alongside direct get permission.
+  wrong:
+    a: Pod creation is generally authorized within a namespace and does not automatically grant Secret reads everywhere.
+    b: Kubernetes does not automatically copy referenced Secret objects between namespaces.
+    c: Creating a Pod does not bypass API authentication. The API request still uses an authenticated identity.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+  title: Good practices for Kubernetes Secrets
+  checked: '2026-12-13'
+  expect:
+  - Use separate namespaces to isolate access to mounted secrets.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

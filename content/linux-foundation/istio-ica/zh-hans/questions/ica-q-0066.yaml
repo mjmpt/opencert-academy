@@ -1,0 +1,20 @@
+id: ica-q-0066
+exam: istio-ica
+lang: zh-hans
+scenario: 路由更新后，32 个 sidecar 中有 31 个显示已同步状态。一个副本仍处于陈旧状态，经过该副本路由的请求仍采用旧行为。
+question: 操作员应使用哪种诊断方法来找出不同步的代理？
+options:
+- id: a
+  text: 使用 kubectl describe 查看 VirtualService，并检查其创建时间戳。
+- id: b
+  text: 使用 istioctl proxy-status，并将受影响的代理与其他代理进行比较。
+- id: c
+  text: 在无关的入口网关上使用 istioctl proxy-config endpoints。
+- id: d
+  text: 重启每个工作负载和 Istiod 部署。
+explanation:
+  correct: proxy-status 汇总代理与 Istiod 的同步情况，有助于在采取任何可能造成中断的操作之前，定位唯一陈旧的代理。
+  wrong:
+    a: 资源时间戳无法显示某个代理是否已确认最新配置。
+    c: 无关网关上的端点状态无法确定哪个 sidecar 的控制平面配置已过期。
+    d: 大范围重启会破坏有用的证据，并影响健康代理，却无法找出连接失败的原因。

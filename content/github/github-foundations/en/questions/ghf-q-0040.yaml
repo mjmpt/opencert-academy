@@ -1,0 +1,45 @@
+id: ghf-q-0040
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer's pull request contains the complete fix for issue 42 in the same repository. The reviewer
+  confirms that the PR should close the issue only if the change is merged into the default branch.
+question: Which PR description reference should the developer use to connect the fix to issue 42 and request its
+  closure on merge?
+options:
+- id: a
+  text: 'Related to #42, which marks the issue complete when the PR opens.'
+- id: b
+  text: 'Fixes #42, a supported closing reference.'
+- id: c
+  text: 'Subscribe #42, which blocks the issue until review.'
+- id: d
+  text: 'Watch #42, which assigns the issue to the PR author.'
+answer:
+- b
+explanation:
+  correct: 'A closing keyword such as Fixes #42 links the pull request to the issue. GitHub closes the linked issue
+    when the change merges into the default branch.'
+  wrong:
+    a: A plain related reference connects context but does not state that the issue should close on merge.
+    c: Subscribing controls conversation updates and does not block or close the issue.
+    d: Watching controls notification subscriptions and is not a PR closing reference or assignment action.
+sources:
+- url: https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue
+  title: Linking a pull request to an issue (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - automatically close the issue when the pull request or branch is merged
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

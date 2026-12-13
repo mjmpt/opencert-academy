@@ -1,0 +1,43 @@
+id: dbde-q-0057
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-jobs-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A finance team must run a reconciliation at 06:00 every day, including days when no new transactions arrive.
+  Input freshness is checked by the task.
+question: Which trigger should provide the required daily run record?
+options:
+- id: a
+  text: A scheduled trigger at the agreed daily time
+- id: b
+  text: A table update trigger on the reconciliation output
+- id: c
+  text: A file arrival trigger with a narrow input path
+- id: d
+  text: An any-table trigger on transaction and account tables
+answer:
+- a
+explanation:
+  correct: The business requirement is time based and explicitly requires a run even when source data does not change.
+  wrong:
+    b: An output table update happens after processing and does not ensure a daily start.
+    c: No arrival on a quiet day means the file trigger would not provide the required run.
+    d: An any-table trigger starts on changes, which may not occur every day.
+sources:
+- url: https://docs.databricks.com/aws/en/jobs/triggers
+  title: Automate jobs with schedules and triggers (Databricks)
+  checked: '2026-12-13'
+  expect:
+  - On a time-based schedule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: awsdop-q-0004
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pipeline in a tooling account invokes a deployment action for a production account. The action fails
+  with AccessDenied when trying to assume its deployment role. The platform operator is checking the trust configuration.
+question: Which configuration pair should be reviewed first?
+options:
+- id: a
+  text: The pipeline role permission to assume the target role and the target role trust policy
+- id: b
+  text: The target account bucket lifecycle rule and the source branch name
+- id: c
+  text: The CodeBuild artifact path and the deployment health alarm
+- id: d
+  text: The production role's console password and the pipeline type
+answer:
+- a
+explanation:
+  correct: Role assumption requires caller permission and a target role trust relationship that admits the caller.
+  wrong:
+    b: Bucket lifecycle and branch selection do not authorize STS role assumption.
+    c: Artifact paths and health alarms may affect later stages but do not grant role assumption.
+    d: IAM roles do not require console passwords, and pipeline type does not establish trust.
+sources:
+- url: https://docs.aws.amazon.com/codepipeline/latest/userguide/pipelines-create-cross-account.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - set up account policies and roles to enable cross-account access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

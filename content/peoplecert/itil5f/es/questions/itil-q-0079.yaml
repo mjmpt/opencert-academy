@@ -1,0 +1,27 @@
+id: itil-q-0079
+exam: itil5f
+lang: es
+scenario: Una revisión de una puerta de fase debe decidir si continúa un proyecto
+  de cambio del servicio. La evidencia muestra que la formación está incompleta y
+  que faltan turnos de soporte asignados, aunque los hitos de construcción figuran
+  en verde.
+question: ¿Qué decisión aplica conjuntamente la lógica de PRINCE2 e ITIL?
+options:
+- id: a
+  text: Transferir los riesgos al equipo del servicio sin comunicarlo
+- id: b
+  text: Continuar, ya que la construcción está en verde
+- id: c
+  text: Escalar dentro de las tolerancias o pausar en la puerta de fase, porque la
+    preparación operativa forma parte de la entrega de un cambio viable del servicio
+- id: d
+  text: Recortar el trabajo de preparación para proteger la fecha
+explanation:
+  correct: El gobierno por fases permite detener o corregir el trabajo basándose en
+    evidencias. La preparación determina si la transición tendrá éxito, por lo que
+    una construcción en verde por sí sola no justifica continuar.
+  wrong:
+    a: Transferir riesgos en silencio traslada los defectos del proyecto a operaciones.
+    b: El color del hito ignora los riesgos de la puesta en producción que las puertas
+      de fase deben detectar.
+    d: Recortar la preparación protege una fecha a costa del resultado.

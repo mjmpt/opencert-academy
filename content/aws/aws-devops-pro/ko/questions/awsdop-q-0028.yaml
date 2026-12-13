@@ -1,0 +1,20 @@
+id: awsdop-q-0028
+exam: aws-devops-pro
+lang: ko
+scenario: 운영 책임자는 AWS 리소스 구성을 규칙에 따라 지속적으로 평가하고 규정을 준수하지 않는 설정을 식별해야 합니다.
+question: 이러한 지속적 평가에 가장 적합한 서비스는 무엇입니까?
+options:
+- id: a
+  text: AWS Config
+- id: b
+  text: AWS SAM
+- id: c
+  text: CloudFormation 변경 세트
+- id: d
+  text: AWS CDK
+explanation:
+  correct: AWS Config는 리소스 구성과 규정 준수 여부를 평가합니다. 인프라를 작성하거나 배포하는 대신 지속적인 평가를 수행합니다.
+  wrong:
+    b: SAM은 서버리스 애플리케이션 모델링과 배포를 지원하며 일반적인 규정 준수 평가를 수행하지는 않습니다.
+    c: 변경 세트는 제안된 스택 업데이트를 미리 보여 주며 지속적인 규정 준수 모니터링 기능은 아닙니다.
+    d: CDK는 CloudFormation 템플릿을 합성하는 인프라 작성 프레임워크입니다.

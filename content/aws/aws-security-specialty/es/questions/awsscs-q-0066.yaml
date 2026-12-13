@@ -1,0 +1,27 @@
+id: awsscs-q-0066
+exam: aws-security-specialty
+lang: es
+scenario: Una empresa tiene cuentas de cargas de trabajo separadas y quiere que su equipo de seguridad administre
+  un servicio de detección integrado con la organización desde una cuenta dedicada. El servicio admite la administración
+  delegada.
+question: ¿Qué cuenta debería designar la organización para administrar este servicio?
+options:
+- id: a
+  text: La cuenta de administración, porque solo ella puede administrar los servicios de la organización.
+- id: b
+  text: Cada cuenta de carga de trabajo, porque las integraciones con la organización no pueden usar una cuenta
+    central.
+- id: c
+  text: Una cuenta miembro dedicada en la OU de seguridad, designada como administrador delegado.
+- id: d
+  text: La cuenta pagadora fuera de la organización, para evitar las restricciones de las cuentas miembro.
+explanation:
+  correct: Un servicio compatible puede usar un administrador delegado en una cuenta miembro, lo que permite separar
+    la administración rutinaria del servicio de la propiedad de la organización.
+  wrong:
+    a: La cuenta de administración es propietaria de la organización, pero la delegación existe para que un servicio
+      compatible pueda administrarse desde una cuenta miembro.
+    b: La delegación centraliza la administración del servicio. Las cuentas de cargas de trabajo siguen siendo miembros
+      y no necesitan administrar cada una la integración con la organización.
+    d: Una cuenta fuera de la organización no puede ser su administrador delegado, y la propiedad del pago no es
+      el criterio pertinente.

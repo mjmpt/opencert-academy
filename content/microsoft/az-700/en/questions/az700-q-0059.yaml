@@ -1,0 +1,49 @@
+id: az700-q-0059
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public app uses Front Door globally and a regional Application Gateway
+  origin. The origin also has a direct public listener.
+question: What change best closes a WAF bypass risk?
+options:
+- id: a
+  text: Use only the Front Door WAF and leave the origin public
+- id: b
+  text: Apply the required gateway WAF policy and restrict unintended direct origin
+    access
+- id: c
+  text: Turn both WAF policies to detection permanently
+- id: d
+  text: Add a NAT rule to the WAF policy
+answer:
+- b
+explanation:
+  correct: Protect the gateway enforcement point where required and prevent clients
+    from bypassing the intended path through direct origin access.
+  wrong:
+    a: The exposed origin permits a path that may not pass through the intended WAF
+      enforcement point.
+    c: A gateway policy protects its own traffic path; restricting bypass routes is
+      part of the architecture.
+    d: Detection mode does not block matched traffic and is not an enduring bypass
+      mitigation.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Associate the policy with one or more targets to control protection scope
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

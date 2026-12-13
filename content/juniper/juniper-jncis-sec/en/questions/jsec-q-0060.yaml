@@ -1,0 +1,39 @@
+id: jsec-q-0060
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-ha-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During a pre-install review, both SRX members have matching software and licenses. The design has a working
+  control connection but no documented fabric connection.
+question: Which design concern must be resolved before relying on the cluster for traffic forwarding?
+options:
+- id: a
+  text: The control link must carry all user data before a fabric link is added.
+- id: b
+  text: The fabric path supports unified data-plane operation and cross-node flow processing.
+- id: c
+  text: Redundancy groups cannot be configured until both Routing Engines share one hostname.
+- id: d
+  text: A second control connection can replace the fabric connection on every platform.
+answer:
+- b
+explanation:
+  correct: Juniper describes the fabric link as connecting the data planes and supporting cross-node flow processing
+    and session redundancy.
+  wrong:
+    a: The control link handles cluster control-plane communication and synchronization, not the fabric's data-plane
+      role.
+    c: Hostname configuration is not the documented replacement for a fabric connection.
+    d: Control-link redundancy and fabric connectivity serve different purposes, and platform-specific support must
+      be checked.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/junos/chassis-cluster-security-devices/topics/concept/chassis-cluster-formation-understanding.html
+  title: Preparing Your Equipment for Chassis Cluster Formation (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - The data plane on the respective nodes is connected over the fabric ports
+status: draft

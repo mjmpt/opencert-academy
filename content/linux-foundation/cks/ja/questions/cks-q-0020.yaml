@@ -1,0 +1,21 @@
+id: cks-q-0020
+exam: cks
+lang: ja
+scenario: dispatch 名前空間のコントローラーは、maintenance 名前空間内の Job オブジェクトを読み取り、自身の status オブジェクトを更新する必要があります。チームは専用の ServiceAccount と、status
+  更新用の名前空間スコープの Role を作成済みです。
+question: maintenance 内の Job への読み取りアクセスをコントローラーに許可する Role は、どこでバインドすべきですか？
+options:
+- id: a
+  text: Role を参照する ClusterRoleBinding を dispatch 内に作成します。
+- id: b
+  text: dispatch の ServiceAccount を subject とする RoleBinding を maintenance 内に作成します。
+- id: c
+  text: dispatch 内の ServiceAccount オブジェクトに Job の読み取り動詞を追加します。
+- id: d
+  text: コントローラーの Pod で automountServiceAccountToken を false に設定します。
+explanation:
+  correct: 名前空間スコープの Job アクセスを許可する名前空間に RoleBinding を置きます。また、その subject には別の名前空間にある ServiceAccount を指定できます。
+  wrong:
+    a: ClusterRoleBinding は、この名前空間スコープのアクセスに必要な限定的な範囲ではなく、Role ではなく ClusterRole を参照します。
+    c: ServiceAccount オブジェクトには RBAC ルールは含まれません。バインディングによって subject とロールを結び付けます。
+    d: 認証情報のマウントを無効にすると、コントローラーが Kubernetes ID を提示できなくなります。また、認可が付与されるわけではありません。

@@ -1,0 +1,20 @@
+id: ckad-q-0060
+exam: ckad
+lang: zh-hans
+scenario: Deployment 模板现在指定了 ServiceAccount report-reader，但现有 Pod 仍在使用先前的身份。接下来该怎么做？
+question: 如何让更新后的 ServiceAccount 身份应用于正在运行的 Deployment 工作负载？
+options:
+- id: a
+  text: 删除并重新创建 ServiceAccount
+- id: b
+  text: 编辑正在运行的 Pod 状态以更改其身份
+- id: c
+  text: 向旧身份授予 cluster-admin 权限
+- id: d
+  text: 检查模板和滚动更新，然后检查替换后的 Pod
+explanation:
+  correct: 身份在 Pod 规范中选择，因此应验证滚动更新并检查新创建的 Pod。无需重新创建账户；RBAC 不会更改 Pod 身份，也不能通过编辑状态来替换其规范。
+  wrong:
+    a: 重新创建 ServiceAccount 不会更改现有 Pod 中记录的身份；Deployment 必须根据更新后的模板创建 Pod。
+    b: Pod status 是观测状态，不能通过编辑它来更改身份；serviceAccountName 属于 Pod 规范。
+    c: 授予 cluster-admin 会扩大权限，但不会更改 Pod 模板或 Pod 中记录的 ServiceAccount 身份。

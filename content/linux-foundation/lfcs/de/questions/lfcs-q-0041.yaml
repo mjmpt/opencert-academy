@@ -1,0 +1,27 @@
+id: lfcs-q-0041
+exam: lfcs
+lang: de
+scenario: Ein Administrator fügt über `192.0.2.1` auf `ens192` eine Route für `203.0.113.0/24` hinzu. Die Route
+  erscheint in der Live-Tabelle und funktioniert bis zu einem Neustart. Danach verschwindet sie.
+question: Was ist der geeignete nächste Schritt, damit die Route einen Neustart übersteht?
+options:
+- id: a
+  text: '`ip route add` in einer interaktiven Shell erneut ausführen und das Terminal während des Neustarts geöffnet
+    lassen.'
+- id: b
+  text: Die Route zur persistenten Konfiguration hinzufügen, die vom Dienst verwaltet wird, der für `ens192` zuständig
+    ist, und sie nach dem Neuladen überprüfen.
+- id: c
+  text: '`net.ipv4.ip_forward` auf 1 setzen, da alle persistenten Routen von der Paketweiterleitung abhängen.'
+- id: d
+  text: Eine zweite Standardroute hinzufügen, damit der Kernel die spezifische Route in den permanenten Speicher
+    kopiert.
+explanation:
+  correct: '`ip route add` ändert die Tabelle des laufenden Kernels. Die Persistenz gehört in die Konfiguration
+    des aktiven Netzwerkmanagers.'
+  wrong:
+    a: Ein interaktiver Befehl ändert nur den aktuellen Zustand, und die Shell stellt Routen beim Start nicht wieder
+      her.
+    c: Das Weiterleitungs-sysctl steuert das Routing von Paketen zwischen Schnittstellen, nicht die Persistenz dieser
+      Hostroute.
+    d: Eine zweite Standardroute erweitert die Verkehrsauswahl und speichert das spezifische Präfix nicht dauerhaft.

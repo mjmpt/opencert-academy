@@ -1,0 +1,45 @@
+id: cba-q-0012
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage CI run reports that a property may be undefined after an interface change. The team wants
+  a valid fix that keeps compiler checks useful.
+question: What should the change owner do first?
+options:
+- id: a
+  text: Remove the full TypeScript check and rely on a passing unit test.
+- id: b
+  text: Rebuild the Docker image without changing the TypeScript source.
+- id: c
+  text: Trace the declaration and consumer, then handle the optional value explicitly.
+- id: d
+  text: Cast the property to any so later expressions compile without diagnostics.
+answer:
+- c
+explanation:
+  correct: The error indicates that the declared contract permits a missing value. The caller should handle that
+    case or the contract should be corrected based on the data model.
+  wrong:
+    a: A unit test does not provide the compiler's project-wide type validation.
+    b: Docker packaging is later in the pipeline and does not repair the source-level contract.
+    d: A broad assertion suppresses the diagnostic without establishing that the runtime value is present.
+sources:
+- url: https://backstage.io/docs/getting-started/ci/
+  title: Setting up CI for Backstage
+  checked: '2026-12-13'
+  expect:
+  - A TypeScript error in one package
+  - full TypeScript compilation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

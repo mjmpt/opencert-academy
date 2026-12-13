@@ -1,0 +1,45 @@
+id: tfadv-q-0019
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-2b
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team owns a production subnet. An application configuration needs its identifier to attach
+  a managed compute instance, but the application team must not manage the subnet lifecycle.
+question: Which configuration construct should the application team use to read the subnet information?
+options:
+- id: a
+  text: A data block using a provider-supported subnet data source.
+- id: b
+  text: A resource block that declares the subnet as managed by the application configuration.
+- id: c
+  text: A local value containing a guessed subnet identifier.
+- id: d
+  text: An output block that creates the subnet identifier in the provider.
+answer:
+- a
+explanation:
+  correct: A provider data source performs a read query and exposes returned attributes without declaring lifecycle
+    ownership.
+  wrong:
+    b: A resource represents an object Terraform manages. That would claim lifecycle responsibility instead of performing
+      a read-only lookup.
+    c: A local value can hold an expression but does not query the provider or verify that the identifier exists.
+    d: An output exposes a value from the configuration. It does not query or create a remote subnet.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/data-sources
+  title: Query data from external sources (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - data sources fetch data from the provider
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,45 @@
+id: ghactions-q-0032
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-11
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Linux build job creates `dist/app.tar.gz`. A Windows deployment job runs on a separate runner and must
+  publish the exact file that passed tests.
+question: What should the workflow do to transfer that package?
+options:
+- id: a
+  text: Upload the archive as a named artifact, then download that artifact in the deployment job.
+- id: b
+  text: Write the archive bytes to GITHUB_ENV so the deployment job inherits the file contents.
+- id: c
+  text: Store the archive path in a job output and expect GitHub to copy the file automatically.
+- id: d
+  text: Add a dependency on the build job and use the same relative workspace path.
+answer:
+- a
+explanation:
+  correct: Artifacts transfer files between jobs. The deployment job should download the named artifact and deploy
+    the tested package.
+  wrong:
+    b: GITHUB_ENV sets variables for later steps in one job. It is not a binary transfer mechanism or cross-job
+      storage.
+    c: A job output carries a string value such as a path or version, not the file bytes at that path.
+    d: needs establishes ordering and output access, but separate jobs do not share their runner workspace.
+sources:
+- url: https://docs.github.com/en/actions/tutorials/store-and-share-data
+  title: Store and share data with workflow artifacts (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use artifacts to share data between jobs in a workflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

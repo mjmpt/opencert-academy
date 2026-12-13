@@ -1,0 +1,44 @@
+id: lpidev-q-0052
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-703.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Deployment shows four desired replicas but only two ready Pods. The operator must gather evidence without
+  changing state.
+question: Which command gives detailed Deployment conditions and recent events without changing state?
+options:
+- id: a
+  text: kubectl delete pods -l app=api -n storefront
+- id: b
+  text: kubectl describe deployment api -n storefront
+- id: c
+  text: kubectl scale deployment/api --replicas=2 -n storefront
+- id: d
+  text: kubectl exec deployment/api -n storefront -- sh
+answer:
+- b
+explanation:
+  correct: Describe provides detailed object information and recent events, which helps explain a mismatch between
+    desired and ready replicas without mutating the workload.
+  wrong:
+    a: Deleting Pods changes state and may interrupt service. It also does not explain the readiness gap.
+    c: Scaling changes desired state and could mask the symptom instead of gathering evidence.
+    d: Exec is not a read-only controller diagnosis, may not be supported by the image, and can affect a live container.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-application/debug-running-pod/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - kubectl describe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

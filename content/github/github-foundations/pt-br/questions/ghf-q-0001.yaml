@@ -1,0 +1,26 @@
+id: ghf-q-0001
+exam: github-foundations
+lang: pt-br
+scenario: A equipe de agendamento de uma clínica precisa determinar qual edição de configuração ocorreu antes de
+  uma falha nos lembretes e restaurar uma versão anterior conhecida, se necessário.
+question: Qual recurso do controle de versão ajuda mais diretamente a equipe a investigar essa alteração?
+options:
+- id: a
+  text: Uma regra de permissão que aprova cada edição antes de ela ser salva.
+- id: b
+  text: Um monitor que registra cada lembrete enviado pelo serviço em execução.
+- id: c
+  text: Um histórico que registra as alterações do projeto e permite que os colaboradores comparem versões.
+- id: d
+  text: Um agendador de implantações que restaura automaticamente o serviço após uma interrupção.
+explanation:
+  correct: O controle de versão registra o histórico de alterações e permite comparar versões anteriores e posteriores
+    do projeto. Isso ajuda a localizar uma alteração no código-fonte, embora ainda possam ser necessárias evidências
+    de execução para explicar a falha.
+  wrong:
+    a: Políticas de acesso e revisão podem controlar alterações, mas o controle de versão não aprova automaticamente
+      cada edição.
+    b: O monitoramento em tempo de execução pode fornecer evidências de entrega, mas não é o recurso de histórico
+      de versões descrito aqui.
+    d: O agendamento de implantações é um recurso operacional separado e não é a finalidade principal do controle
+      de versão.

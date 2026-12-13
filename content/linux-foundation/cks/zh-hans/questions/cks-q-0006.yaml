@@ -1,0 +1,20 @@
+id: cks-q-0006
+exam: cks
+lang: zh-hans
+scenario: 一次事故中，kubeadm 团队修复了一个控制平面清单。之后在计划中的集群升级期间，由于该清单是根据存储的配置生成的，同一设置又丢失了。
+question: 哪项更改最能防止该设置在今后的维护期间丢失？
+options:
+- id: a
+  text: 将该值添加到工作负载 ConfigMap，以便控制平面组件自动读取。
+- id: b
+  text: 提高生成的清单的文件权限，防止 kubeadm 替换它。
+- id: c
+  text: 将生成的清单副本存入工单，并在每次升级后恢复它。
+- id: d
+  text: 更新持久化的 kubeadm 配置和保留的补丁文件，然后在升级演练中验证它们。
+explanation:
+  correct: Kubernetes 将存储的 ClusterConfiguration 记录为控制平面的主要配置源，并支持使用补丁自定义静态 Pod 清单。保留该配置源和补丁文件，可使这项更改成为维护流程的一部分。
+  wrong:
+    a: 除非控制平面静态 Pod 的组件明确设计为使用工作负载 ConfigMap，否则该 ConfigMap 无法配置该组件。
+    b: 文件权限无法使生成的清单成为持久化配置源，还可能干扰 kubeadm 的操作。
+    c: 工单中的副本不会更新用于生成清单的配置，还会导致手动恢复错误。

@@ -1,0 +1,45 @@
+id: dbde-q-0046
+exam: databricks-data-engineer-associate
+objective_ids:
+- dbde-xform-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer's Silver table receives occasional records with a null transaction key. The team wants to keep
+  those records visible during a source migration while measuring the violations.
+question: Which expectation behavior best fits this monitoring period?
+options:
+- id: a
+  text: Drop violating records before they reach the target
+- id: b
+  text: Retain violating records and emit expectation metrics
+- id: c
+  text: Stop the flow at the first violating record
+- id: d
+  text: Convert each missing key to a generated identifier
+answer:
+- b
+explanation:
+  correct: The default `expect` behavior retains invalid records while tracking violations, allowing the team to
+    observe the source migration.
+  wrong:
+    a: A drop policy excludes invalid rows, which conflicts with the requirement to keep them visible.
+    c: A fail policy stops the flow instead of allowing monitored processing to continue.
+    d: An expectation evaluates and responds to a condition; it does not automatically repair or synthesize business
+      keys.
+sources:
+- url: https://docs.databricks.com/aws/en/ldp/expectations
+  title: Manage data quality with pipeline expectations
+  checked: '2026-12-13'
+  expect:
+  - Retaining invalid records is the default behavior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Exam guide effective May 4, 2026

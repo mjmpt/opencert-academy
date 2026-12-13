@@ -1,0 +1,44 @@
+id: pcdb-q-0060
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team is planning a major Cloud SQL database version upgrade. A test instance starts successfully, but
+  the application has not been exercised against it.
+question: What evidence should the team require before approving the production change?
+options:
+- id: a
+  text: A screenshot showing the test instance in a running state
+- id: b
+  text: A successful restore and representative application, query, and recovery tests
+- id: c
+  text: Confirmation that the maintenance window is one hour long
+- id: d
+  text: A lower CPU utilization reading from the test instance
+answer:
+- b
+explanation:
+  correct: Application compatibility and recovery tests provide evidence about the workload and fallback path, beyond
+    database startup.
+  wrong:
+    a: A running instance does not validate drivers, SQL behavior, or application transactions.
+    c: The maintenance window is a scheduling control, not proof that a major upgrade is safe.
+    d: Lower CPU alone does not establish correctness or compatibility after the version change.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/maintenance
+  title: Maintenance updates on Cloud SQL instances (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Database version upgrades
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

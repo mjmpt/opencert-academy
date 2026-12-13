@@ -1,0 +1,45 @@
+id: kcn-q-0030
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-orch-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Pod can resolve `metrics.apps.svc.cluster.local`, but its TCP connection to the Service times out. The
+  Service has ready endpoints.
+question: Which troubleshooting step best separates a policy denial from a listener problem?
+options:
+- id: a
+  text: Change the cluster DNS domain
+- id: b
+  text: Replace the Service with an ExternalName record
+- id: c
+  text: Verify selected ingress or egress policies and test the destination port from a representative source Pod
+- id: d
+  text: Assume that successful DNS proves the connection should work
+answer:
+- c
+explanation:
+  correct: DNS success and ready endpoints narrow the issue, so inspect policy direction and port, then test the
+    connection path.
+  wrong:
+    a: Name resolution already succeeded, so changing the DNS suffix is not the next step.
+    b: ExternalName does not diagnose policy or listener behavior.
+    d: DNS resolution does not prove that network traffic or the process listener works.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Kubernetes networking documentation
+  checked: '2026-12-12'
+  expect:
+  - network plugin that supports NetworkPolicy enforcement
+  - ingress
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

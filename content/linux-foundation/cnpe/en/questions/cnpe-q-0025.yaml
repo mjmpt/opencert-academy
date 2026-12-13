@@ -1,0 +1,50 @@
+id: cnpe-q-0025
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-3.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has registered a custom DatabaseService kind. A team creates an instance, but no database
+  or child Kubernetes resources appear. The controller Deployment was never installed.
+question: Which missing component is responsible for translating the requested object into managed resources?
+options:
+- id: a
+  text: A kubeconfig context that converts API objects into provider resources.
+- id: b
+  text: A second CRD that copies each custom resource into a built-in Deployment.
+- id: c
+  text: A controller that observes the custom resource and reconciles its requested state.
+- id: d
+  text: A namespace annotation that makes the API server execute the provisioning steps.
+answer:
+- c
+explanation:
+  correct: The CRD registers the API type, while a controller watches instances and takes actions to move actual
+    state toward the requested state.
+  wrong:
+    a: A kubeconfig selects cluster access credentials and context. It does not run reconciliation or translate
+      resources.
+    b: A CRD defines an API type and schema. It does not copy objects or implement provisioning behavior.
+    d: Namespace metadata does not make the API server perform application-specific operator logic.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/operator/
+  title: Operator pattern
+  checked: '2026-12-13'
+  expect:
+  - Operator pattern
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Controllers (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Each controller tries to move the current cluster state closer to the desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

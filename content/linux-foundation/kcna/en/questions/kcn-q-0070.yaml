@@ -1,0 +1,47 @@
+id: kcn-q-0070
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team needs guaranteed response during a production outage and also wants to report a reusable defect
+  upstream. Which approach fits both needs?
+question: How should the team combine contractual outage coverage with useful upstream reporting?
+options:
+- id: a
+  text: Rely on a public issue as the contractual response path and include full production logs.
+- id: b
+  text: Use a support agreement with explicit escalation terms, and file a sanitized upstream report for the general
+    defect.
+- id: c
+  text: Open the same detailed incident in several SIG trackers to increase response likelihood.
+- id: d
+  text: Ask the foundation to take ownership of the outage because the component is cloud native.
+answer:
+- b
+explanation:
+  correct: A contract can define incident response obligations while a separate sanitized upstream report supports
+    shared technical work.
+  wrong:
+    a: A public issue does not establish a contract, and full logs may disclose sensitive information.
+    c: Duplicate reports create confusion; the team should use the owning project and protect incident details.
+    d: Foundation affiliation does not make the foundation the operator or contractual responder for a deployment.
+sources:
+- url: https://kubernetes.io/community/
+  title: Kubernetes Community
+  expect:
+  - Join the Kubernetes community
+  - Develop and Contribute
+  - Contribution Guidelines
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -239,38 +239,20 @@ func loadSecret(varDir string) ([]byte, error) {
 func check(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
 	links := fs.Bool("links", false, "also request every source URL and require HTTP 200")
-	exam := fs.String("exam", "", "only check lessons and questions of this exam id (comma-separated list allowed)")
+	exam := fs.String("exam", "", "only check content of this exam id (comma-separated list allowed)")
 	timeout := fs.Duration("timeout", 2*time.Minute, "time limit for the link checks")
 	fs.Parse(args)
 	root, err := projectRoot()
 	if err != nil {
 		return err
 	}
-	lib, err := content.Load(root)
+	var ids []string
+	if *exam != "" {
+		ids = strings.Split(*exam, ",")
+	}
+	lib, err := content.LoadExams(root, ids)
 	if err != nil {
 		return err
-	}
-	if *exam != "" {
-		keep := map[string]bool{}
-		for _, id := range strings.Split(*exam, ",") {
-			if lib.Exam(strings.TrimSpace(id)) == nil {
-				return fmt.Errorf("unknown exam %q", id)
-			}
-			keep[strings.TrimSpace(id)] = true
-		}
-		var ls []*content.Lesson
-		for _, l := range lib.Lessons {
-			if keep[l.Exam] {
-				ls = append(ls, l)
-			}
-		}
-		var qs []*content.Question
-		for _, q := range lib.Questions {
-			if keep[q.Exam] {
-				qs = append(qs, q)
-			}
-		}
-		lib.Lessons, lib.Questions = ls, qs
 	}
 	probs := lib.Check()
 	if *links {

@@ -1,0 +1,24 @@
+id: pcet-q-0046
+exam: python-pcet
+lang: es
+scenario: Un conjunto de pruebas de almacén repite código que crea un directorio temporal, escribe datos de ejemplo
+  y elimina el directorio. Actualmente, un fallo puede dejar el directorio sin eliminar.
+question: ¿Qué enfoque de unittest centraliza mejor esta preparación y limpieza para cada caso de prueba?
+options:
+- id: a
+  text: Almacene la ruta del directorio en una variable global del módulo y reutilícela en las ejecuciones de prueba.
+- id: b
+  text: Haga que una prueba cree el directorio y que otra posterior lo elimine.
+- id: c
+  text: Coloque la preparación en setUp y registre la limpieza del directorio temporal.
+- id: d
+  text: Coloque ambas operaciones en el ejecutor de pruebas para que los casos individuales no tengan contenido.
+explanation:
+  correct: La preparación y limpieza por prueba mantienen el ciclo de vida del dispositivo de prueba en cada caso
+    y permiten realizar la limpieza incluso si fallan las aserciones.
+  wrong:
+    a: Una variable global del módulo puede filtrar estado entre casos y no garantiza una limpieza fiable tras una
+      prueba interrumpida.
+    b: Las pruebas no deben depender del orden de ejecución ni de que otro caso realice la limpieza.
+    d: El ejecutor coordina las pruebas. La preparación específica de los recursos corresponde a las pruebas que
+      los necesitan.

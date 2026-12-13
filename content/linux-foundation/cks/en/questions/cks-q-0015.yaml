@@ -1,0 +1,50 @@
+id: cks-q-0015
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A platform engineer runs Cosign against a downloaded Kubernetes binary. Verification fails because the
+  certificate identity differs from the expected release identity, although the downloaded checksum file matches.
+  The production change is scheduled for tonight.
+question: What is the correct response?
+options:
+- id: a
+  text: Change the certificate identity in the command to the value shown by the unexpected certificate.
+- id: b
+  text: Install the binary because the matching checksum overrides a signature identity mismatch.
+- id: c
+  text: Remove the identity and issuer flags, then accept any signature that Cosign reports as valid.
+- id: d
+  text: Block installation and investigate the release path and verification materials, then retry from a clean
+    staging directory if a download issue is confirmed.
+answer:
+- d
+explanation:
+  correct: A signer identity mismatch means the artifact has not passed the required release identity check. The
+    engineer must stop deployment and investigate without weakening the verification policy.
+  wrong:
+    a: Trust policy must come from the approved official release documentation, not be changed to fit an unexpected
+      certificate.
+    b: A checksum match does not establish publisher identity, so it cannot override a failed signature identity
+      constraint.
+    c: Removing identity constraints discards the control that associates the signature with the expected Kubernetes
+      release process.
+sources:
+- url: https://kubernetes.io/docs/tasks/administer-cluster/verify-signed-artifacts/
+  title: Verify Signed Kubernetes Artifacts (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - --certificate-identity
+  - --certificate-oidc-issuer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

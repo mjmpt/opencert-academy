@@ -1,0 +1,43 @@
+id: pcet-q-0050
+exam: python-pcet
+exam_version: PCET-30-01
+objective_ids:
+- python-pcet-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A warehouse import fails only for one sanitized record. During a pdb session, the engineer wants to move
+  to the caller frame and inspect the local value passed into the parser.
+question: Which debugging approach directly supports this inspection?
+options:
+- id: a
+  text: Restart the process with optimization enabled to preserve the failing frame.
+- id: b
+  text: Use the frame-navigation command to move up, then print the local name.
+- id: c
+  text: Use unittest discovery to list the active stack frame variables.
+- id: d
+  text: Read the final exception message because it always includes all local values.
+answer:
+- b
+explanation:
+  correct: pdb frame navigation and expression printing let the operator inspect caller locals directly.
+  wrong:
+    a: Optimization does not preserve or display a debugger frame.
+    c: Test discovery finds tests and does not expose a live application frame.
+    d: Exception messages do not necessarily include local variable values.
+sources:
+- url: https://docs.python.org/3/library/pdb.html
+  title: pdb, The Python Debugger (Python documentation)
+  checked: '2026-12-13'
+  expect:
+  - single stepping at the source line level
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ckad-q-0046
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment in namespace billing is rejected when it creates a third replica. The API response says requests.memory
+  quota exceeded. Nodes have free memory.
+question: What should the operator inspect first?
+options:
+- id: a
+  text: The scheduler profile, because API quota checks occur during placement
+- id: b
+  text: The container memory limit, then lower it until the API accepts the Pod
+- id: c
+  text: The node image cache, because free memory does not include cached layers
+- id: d
+  text: The namespace ResourceQuota usage for requests.memory and the replica request
+answer:
+- d
+explanation:
+  correct: The rejection names a namespace quota dimension. Compare its used and hard values with the replica request.
+    Free node memory does not override namespace admission. That request quota and scheduling capacity are distinct.
+  wrong:
+    b: The response identifies requests.memory, not the runtime memory limit.
+    c: Image cache state does not determine ResourceQuota accounting.
+    a: Quota admission happens before the scheduler places the admitted Pod.
+sources:
+- url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
+  title: Resource Quotas
+  checked: '2026-12-12'
+  expect:
+  - provides constraints that limit aggregate resource consumption per namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

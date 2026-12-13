@@ -1,0 +1,20 @@
+id: cks-q-0071
+exam: cks
+lang: zh-hans
+scenario: 响应人员可以修补普通 Pod，但在向运行中的工作负载添加已批准的诊断容器时收到禁止响应。
+question: 集群管理员应检查此操作所需的哪项权限？
+options:
+- id: a
+  text: 工作负载命名空间中对 services 的 get 权限。
+- id: b
+  text: 工作负载命名空间中对 deployments 的 create 权限。
+- id: c
+  text: 对 pods/ephemeralcontainers 的 patch 和 update 权限。
+- id: d
+  text: 集群中对 nodes 的 list 权限。
+explanation:
+  correct: 添加临时容器会使用 pods/ephemeralcontainers 子资源，并且需要显式授权。
+  wrong:
+    a: 读取 Services 并不意味着有权更新 Pod 的临时容器子资源。
+    b: 创建 Deployments 并不会授予不同的 ephemeralcontainers 操作权限。
+    d: 列出节点可访问清单，但不能授权对 Pod 子资源的请求。

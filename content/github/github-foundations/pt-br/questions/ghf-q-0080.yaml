@@ -1,0 +1,23 @@
+id: ghf-q-0080
+exam: github-foundations
+lang: pt-br
+scenario: Um gerente de produto precisa atualizar descrições e rótulos do repositório e gerenciar o trabalho rotineiro
+  do projeto, mas não pode alterar as configurações de segurança nem excluir o repositório.
+question: Qual função do repositório é mais adequada?
+options:
+- id: a
+  text: Leitura
+- id: b
+  text: Manutenção
+- id: c
+  text: Gravação
+- id: d
+  text: Administrador
+explanation:
+  correct: A função de manutenção destina-se a gerentes de projeto que gerenciam um repositório sem acesso a ações
+    confidenciais ou destrutivas.
+  wrong:
+    a: A função de leitura não oferece recursos de gerenciamento do repositório.
+    c: A função de gravação permite enviar alterações, mas não atende tão diretamente às responsabilidades de gerenciamento
+      solicitadas.
+    d: A função de administrador inclui controles confidenciais e destrutivos que o gerente não deve receber.

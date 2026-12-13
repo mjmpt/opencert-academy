@@ -1,0 +1,23 @@
+id: ghactions-q-0034
+exam: github-actions
+lang: pt-br
+scenario: Uma equipe quer que os leitores de uma execução do workflow vejam um breve resumo dos testes em Markdown
+  sem abrir os logs brutos. Uma etapa gera o resumo durante o job.
+question: Onde a etapa deve acrescentar o Markdown?
+options:
+- id: a
+  text: No arquivo de log da execução do workflow, dentro do diretório temporário do runner.
+- id: b
+  text: No arquivo GITHUB_OUTPUT do workflow, usando uma chave de resumo.
+- id: c
+  text: No arquivo README do repositório, no workspace com o código extraído.
+- id: d
+  text: No caminho de arquivo GITHUB_STEP_SUMMARY do job.
+explanation:
+  correct: GITHUB_STEP_SUMMARY é o arquivo fornecido pelo runner para conteúdo Markdown exibido como resumo do job
+    atual na página de execução do workflow.
+  wrong:
+    a: Os logs registram a saída de comandos e diagnósticos. Eles não são renderizados na área de resumo do job
+      em Markdown.
+    b: GITHUB_OUTPUT define saídas de etapas para expressões. Ele não renderiza Markdown como resumo da execução.
+    c: Editar o README altera o conteúdo do repositório e não preenche o painel de resumo da execução.

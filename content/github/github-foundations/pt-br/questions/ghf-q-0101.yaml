@@ -1,0 +1,23 @@
+id: ghf-q-0101
+exam: github-foundations
+lang: pt-br
+scenario: Uma organização quer uma integração que leia metadados de issues e aja em nome de um usuário quando autorizada.
+question: Qual distinção o administrador deve usar ao avaliar a configuração?
+options:
+- id: a
+  text: Uma GitHub Action e um aplicativo OAuth usam configurações de permissão idênticas.
+- id: b
+  text: Uma listagem do Marketplace sempre concede instalação e autorização do usuário.
+- id: c
+  text: A autorização seleciona repositórios, enquanto a instalação seleciona a identidade do usuário.
+- id: d
+  text: Instalação e autorização são concessões separadas, com contextos de acesso diferentes.
+explanation:
+  correct: A instalação concede a um aplicativo acesso aos recursos selecionados, enquanto a autorização do usuário
+    concede acesso no contexto desse usuário quando solicitada.
+  wrong:
+    a: GitHub Actions e aplicativos OAuth têm modelos diferentes de permissões e autorização.
+    b: Uma listagem do Marketplace não concede automaticamente instalação e autorização do usuário; essas são etapas
+      distintas.
+    c: A instalação determina o acesso do aplicativo aos recursos, enquanto a autorização está vinculada à identidade
+      e ao consentimento de um usuário.

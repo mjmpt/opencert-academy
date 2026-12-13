@@ -1,0 +1,20 @@
+id: az700-q-0033
+exam: az-700
+lang: ko
+scenario: 지역 API에서 한 Azure 지역의 VM 인스턴스를 대상으로 TCP 및 UDP 서비스를 제공합니다. 팀은 VNet에 연결된 호출자가 사용할 프라이빗 가상 IP를 필요로 합니다.
+question: 엔지니어는 어떤 서비스와 프런트 엔드를 선택해야 합니까?
+options:
+- id: a
+  text: 프라이빗 DNS 엔드포인트를 사용하는 Traffic Manager
+- id: b
+  text: 애플리케이션 프런트 엔드로 사용하는 Gateway Load Balancer
+- id: c
+  text: 공용 리스너가 있는 Application Gateway
+- id: d
+  text: 지역 내부 Azure Load Balancer
+explanation:
+  correct: 지역 내부 Load Balancer는 해당 지역의 TCP 또는 UDP 백 엔드에 프라이빗 Layer 4 프런트 엔드를 제공합니다.
+  wrong:
+    a: Traffic Manager는 DNS 엔드포인트 응답을 반환하며 요청된 프라이빗 Layer 4 가상 IP를 제공하지 않습니다.
+    b: Gateway Load Balancer는 지원되는 네트워크 어플라이언스를 트래픽 경로에 삽입합니다. 소비자 애플리케이션의 프라이빗 프런트 엔드가 아닙니다.
+    c: Application Gateway는 HTTP 및 HTTPS 애플리케이션 트래픽을 처리하며 일반 TCP 또는 UDP 서비스 요구 사항에는 맞지 않습니다.

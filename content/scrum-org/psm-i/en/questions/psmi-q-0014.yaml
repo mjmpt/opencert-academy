@@ -1,0 +1,44 @@
+id: psmi-q-0014
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Sprint Goal remains useful, but a newly discovered compliance constraint makes one selected item too
+  large to complete.
+question: What is the best response?
+options:
+- id: a
+  text: Keep every item fixed because commitment forbids scope changes.
+- id: b
+  text: Cancel the Sprint because any scope change makes the goal invalid.
+- id: c
+  text: Developers collaborate with the Product Owner to renegotiate scope without endangering the Sprint Goal.
+- id: d
+  text: Have the Scrum Master remove the item unilaterally.
+answer:
+- c
+explanation:
+  correct: The Scrum Guide allows Sprint Backlog scope to be negotiated with the Product Owner as more is learned,
+    while protecting the Sprint Goal.
+  wrong:
+    a: Commitment is to the goal, not immutable item scope.
+    b: Scope change does not itself make the goal obsolete.
+    d: The Scrum Master does not unilaterally own the Sprint Backlog.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Commitment, Focus, Openness, Respect, and Courage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

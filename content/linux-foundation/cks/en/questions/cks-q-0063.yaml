@@ -1,0 +1,45 @@
+id: cks-q-0063
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-5.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team scans image `payments:stable`, then a deployment controller resolves that tag to a newer digest
+  before rollout. The approved report names only the tag.
+question: Which evidence change best ties the scan to the deployed artifact?
+options:
+- id: a
+  text: Record the tag string again in the approval ticket.
+- id: b
+  text: Record the node name where the scanner happened to run.
+- id: c
+  text: Record only the chart version that referenced the tag.
+- id: d
+  text: Record the image digest and scan that same digest used by the deployment.
+answer:
+- d
+explanation:
+  correct: The immutable digest identifies image content, allowing the review to match the scanned artifact to the
+    deployed one.
+  wrong:
+    a: A mutable tag can resolve to different image bytes over time.
+    b: A node name identifies scan location, not the image bytes evaluated.
+    c: A chart version can still reference a mutable tag that resolves to different content.
+sources:
+- url: https://trivy.dev/docs/latest/guide/target/kubernetes/
+  title: Kubernetes target (Trivy)
+  checked: '2026-12-13'
+  expect:
+  - container image is scanned separately
+  - Misconfigurations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

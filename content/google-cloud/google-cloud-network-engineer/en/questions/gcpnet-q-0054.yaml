@@ -1,0 +1,44 @@
+id: gcpnet-q-0054
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A network operations team needs a time series that counts log entries for a specific network error so
+  it can alert on rising frequency. The entries are already routed into Cloud Logging.
+question: Which monitoring component should the team create?
+options:
+- id: a
+  text: A counter-type log-based metric with a filter for the relevant resource and error
+- id: b
+  text: A VPC subnet with a smaller primary range
+- id: c
+  text: An audit log exemption for the operations service account
+- id: d
+  text: A dashboard widget that reads packet payloads from flow records
+answer:
+- a
+explanation:
+  correct: A counter-type log-based metric counts entries matching its filter and can supply a series for monitoring
+    and alerting.
+  wrong:
+    b: A subnet range does not count log events.
+    c: An exemption would suppress eligible audit records instead of measuring matching entries.
+    d: Flow records do not provide packet payloads, and a dashboard alone does not define the log-entry count metric.
+sources:
+- url: https://cloud.google.com/logging/docs/logs-based-metrics/counter-metrics
+  title: Configure counter metrics
+  checked: '2026-12-13'
+  expect:
+  - count the number of log entries that match a given filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

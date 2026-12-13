@@ -1,0 +1,22 @@
+id: dbde-q-0030
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 파이프라인이 `(col("status") == "ready") & (col("amount") > 0)`을(를) 사용해 행을 필터링합니다. 일부 행의 status는 null입니다. 팀은
+  이러한 행을 명시적으로 제외하고 유효하지 않은 것으로 집계해야 합니다.
+question: 가장 적절한 다음 단계는 무엇입니까?
+options:
+- id: a
+  text: null 동작을 결정적으로 만들기 위해 `&` 대신 Python `and`을(를) 사용합니다.
+- id: b
+  text: 조건을 평가하기 전에 null status를 ready로 바꿉니다.
+- id: c
+  text: 필수 비 null status 검사를 추가하고 전체 조건을 충족하지 못하는 행을 예외 DataFrame으로 전달합니다.
+- id: d
+  text: 필터링 전에 status 열을 제거하여 amount만으로 승인 여부를 결정합니다.
+explanation:
+  correct: 필수 필드에는 명시적인 비 null 조건이 필요하며 실패한 행을 관찰 가능한 예외 경로로 보내야 합니다. null을 ready로 채우면 근거 없는 값을 지정하게 됩니다. Python의
+    and는 Spark 열 연산자가 아닙니다. 해당 필드를 제거하면 필수 비즈니스 검사가 사라집니다.
+  wrong:
+    a: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. null 동작을 결정적으로 만들기 위해 `&` 대신 Python `and`을(를) 사용합니다.
+    b: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. 조건을 평가하기 전에 null status를 ready로 바꿉니다.
+    d: 이 선택은 명시된 변환 요구 사항을 충족하지 않습니다. 필터링 전에 status 열을 제거하여 amount만으로 승인 여부를 결정합니다.

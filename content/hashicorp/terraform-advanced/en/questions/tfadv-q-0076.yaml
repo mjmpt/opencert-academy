@@ -1,0 +1,49 @@
+id: tfadv-q-0076
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-6c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has stored an AWS access key as a sensitive HCP Terraform workspace variable. Security
+  wants each run to obtain temporary credentials tied to the workspace.
+question: Which change best meets that requirement?
+options:
+- id: a
+  text: Move the key into Terraform state so each run can retrieve it from a managed resource.
+- id: b
+  text: Mark the existing key as sensitive again and copy it into a variable set shared by all workspaces.
+- id: c
+  text: Place the access key in the provider block and commit the configuration to the private repository.
+- id: d
+  text: Configure a cloud trust relationship for HCP Terraform workload identity and set the workspace's documented
+    dynamic credential variables.
+answer:
+- d
+explanation:
+  correct: Dynamic credentials use a workload identity token and cloud trust to obtain temporary credentials for
+    a run. Configure both the cloud side and the HCP Terraform workspace.
+  wrong:
+    a: State can contain sensitive data and is not a credential broker. Storing the key there does not create temporary
+      identity.
+    b: A sensitive marker controls UI and API visibility. A shared static key remains long lived and broadens its
+      scope.
+    c: A private repository does not make a committed credential safe. Provider configuration should not embed the
+      key.
+sources:
+- url: https://developer.hashicorp.com/terraform/cloud-docs/dynamic-provider-credentials
+  title: Dynamic provider credentials in HCP Terraform
+  checked: '2026-12-13'
+  expect:
+  - HCP Terraform generates a workload identity token
+  - returns a set of fresh temporary credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

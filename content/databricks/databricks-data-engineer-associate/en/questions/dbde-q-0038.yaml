@@ -1,0 +1,43 @@
+id: dbde-q-0038
+exam: databricks-data-engineer-associate
+exam_version: Exam guide effective May 4, 2026
+objective_ids:
+- dbde-xform-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A warehouse receives sales rows that may be repeated exactly. Reporting requires one total per business_date
+  and store_id, while each row carries item_id.
+question: Which grouping produces the requested output grain?
+options:
+- id: a
+  text: Group by business_date, store_id, and item_id
+- id: b
+  text: Group by store_id and transaction_id
+- id: c
+  text: Group by business_date and store_id
+- id: d
+  text: Group by every input column
+answer:
+- c
+explanation:
+  correct: These grouping columns produce one aggregate per date and store.
+  wrong:
+    a: Including item_id creates separate rows by item, which is finer than the requested grain.
+    b: Transaction-level groups do not produce the requested daily total.
+    d: Grouping by all columns mostly preserves row-level detail.
+sources:
+- url: https://docs.databricks.com/aws/en/pyspark/reference/classes/dataframe/dropDuplicates
+  title: DataFrame API reference
+  checked: '2026-12-13'
+  expect:
+  - List of columns to use for duplicate comparison
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

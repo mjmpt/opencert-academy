@@ -1,0 +1,20 @@
+id: kcn-q-0020
+exam: kcna
+lang: zh-hans
+scenario: 一个 Pod 被迁移到替代节点后，现在报告 `ImagePullBackOff`。
+question: 操作员应首先调查哪些证据？
+options:
+- id: a
+  text: Registry 的可达性、镜像引用和拉取凭据
+- id: b
+  text: Pod 反亲和性选择器
+- id: c
+  text: 应用启动后的响应代码
+- id: d
+  text: 仅检查就绪探针的时序
+explanation:
+  correct: 该状态表示镜像反复拉取失败，因此应检查镜像和 registry 访问情况。
+  wrong:
+    b: 反亲和性影响节点放置，不影响已分配节点上的镜像拉取。
+    c: 只有进程已经启动后，应用才会返回响应。
+    d: 就绪状态是在镜像拉取之后检查的，无法修复拉取失败。

@@ -1,0 +1,21 @@
+id: dbde-q-0016
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um administrador da plataforma cria uma conexão SaaS de produção.
+question: O que um autor de pipeline deve receber para criar um pipeline sem acessar as credenciais de origem armazenadas?
+options:
+- id: a
+  text: Acesso de proprietário ao notebook do administrador.
+- id: b
+  text: Uma cópia da senha de origem em uma célula secreta.
+- id: c
+  text: USE CONNECTION na conexão governada.
+- id: d
+  text: Direitos de administrador do workspace durante a execução do pipeline.
+explanation:
+  correct: Uma conexão do Unity Catalog armazena detalhes de autenticação. Usuários com USE CONNECTION podem criar pipelines
+    sem acessar as credenciais de origem.
+  wrong:
+    a: A propriedade do notebook não fornece um limite adequado para as credenciais.
+    b: Copiar senhas para notebooks as expõe no código e no histórico.
+    d: A administração ampla do workspace não é necessária para essa tarefa delegada.

@@ -1,0 +1,23 @@
+id: ghf-q-0095
+exam: github-foundations
+lang: pt-br
+scenario: Uma pessoa mantenedora pede aos usuários que discutam uma proposta de direcionamento antes que qualquer
+  tarefa seja definida.
+question: Por onde uma pessoa colaboradora deve começar se o repositório tiver discussões habilitadas?
+options:
+- id: a
+  text: Abrir uma solicitação de pull com uma implementação que ainda não foi revisada.
+- id: b
+  text: Iniciar uma discussão na categoria relevante.
+- id: c
+  text: Criar um problema com o rótulo de uma versão concluída.
+- id: d
+  text: Adicionar uma estrela ao repositório e aguardar uma resposta de uma pessoa mantenedora.
+explanation:
+  correct: As discussões são adequadas para propostas abertas e comentários da comunidade antes que o trabalho se
+    transforme em uma tarefa definida.
+  wrong:
+    a: Uma solicitação de pull propõe alterações de código, o que é prematuro antes que haja acordo sobre o direcionamento.
+    c: Um problema acompanha trabalho executável, e um rótulo de versão representaria incorretamente uma proposta
+      ainda em aberto.
+    d: Uma estrela registra interesse, mas não inicia uma conversa com as pessoas mantenedoras.

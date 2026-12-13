@@ -1,0 +1,44 @@
+id: ghf-q-0104
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+objective_ids:
+- ghf-7.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared library is visible to enterprise members, but only its maintainers should merge changes.
+question: What arrangement best supports this goal?
+options:
+- id: a
+  text: Keep the repository undiscoverable and send code archives to requesters.
+- id: b
+  text: Give all members repository administration and ask them to self-limit.
+- id: c
+  text: Move the repository to a personal account owned by its lead developer.
+- id: d
+  text: Use broad read access and grant write access to the maintainers team.
+answer:
+- d
+explanation:
+  correct: Broad read access supports discovery, while write access limited to maintainers controls who can merge
+    changes.
+  wrong:
+    a: Undiscoverability and code archives prevent enterprise members from readily finding and collaborating on
+      the library.
+    b: Repository administration gives all members excessive privileges and does not limit merging to maintainers.
+    c: A personal account ties ownership to one developer and does not provide suitable enterprise-wide shared access.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/enterprise-best-practices/use-innersource
+  title: Using innersource in your enterprise
+  checked: '2026-12-13'
+  expect:
+  - at least a "Read" base permission
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

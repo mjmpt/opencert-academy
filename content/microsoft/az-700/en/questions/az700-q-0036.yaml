@@ -1,0 +1,45 @@
+id: az700-q-0036
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-delivery-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two web regions use Traffic Manager priority routing. Monitoring detects that the primary endpoint has
+  failed, but some users keep reaching it for several minutes.
+question: Which explanation best fits this behavior?
+options:
+- id: a
+  text: Traffic Manager continues proxying established sessions to the failed region.
+- id: b
+  text: A priority profile requires a manual DNS zone edit before failover.
+- id: c
+  text: A healthy backup is excluded until its priority is changed to match the primary.
+- id: d
+  text: Cached DNS answers can continue directing clients to the previous endpoint.
+answer:
+- d
+explanation:
+  correct: Traffic Manager returns DNS answers, and recursive resolvers or clients can retain cached results until
+    they refresh them.
+  wrong:
+    a: Traffic Manager is not a session proxy and does not carry the established application connection.
+    b: Monitoring and priority routing select an available endpoint without requiring a manual zone edit.
+    c: Priority endpoints are ordered; a backup can be returned when higher-priority endpoints are degraded.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-routing-methods
+  title: Traffic Manager routing methods (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - Clients and the recursive DNS servers that clients use
+  - caching can significantly skew the traffic distribution
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

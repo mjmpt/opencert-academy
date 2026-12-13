@@ -1,0 +1,45 @@
+id: cca-q-0016
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-policy-2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an audit, an operator confirms that Cilium is in `always` mode. A newly deployed batch endpoint
+  has no policy rule selecting it, and its team expects it to retain unrestricted network access until a policy
+  is added.
+question: What does the configured enforcement mode imply for that endpoint?
+options:
+- id: a
+  text: It stays unrestricted because no policy selects it.
+- id: b
+  text: Enforcement is enabled for it even without a selecting policy rule.
+- id: c
+  text: Only egress becomes restricted because the endpoint is newly created.
+- id: d
+  text: Enforcement remains disabled until its first matching packet is observed.
+answer:
+- b
+explanation:
+  correct: '`always` enables policy enforcement on all endpoints, including those not selected by specific rules.
+    Operators must account for the cluster-wide baseline when enabling it.'
+  wrong:
+    a: This is the unrestricted-until-selected behavior of `default` mode, not `always`.
+    c: The mode applies to all endpoints and is not triggered by endpoint creation or limited to egress.
+    d: '`always` does not wait for a matching packet before enabling enforcement.'
+sources:
+- url: https://docs.cilium.io/en/stable/security/policy/intro/
+  title: Policy Enforcement Modes (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - policy enforcement is enabled on all endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdeng-q-0056
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 团队希望按计划评估已编目的表，并接收基于现有数据生成的候选规则。
+question: 哪种 AWS Glue Data Quality 入口符合这些要求？
+options:
+- id: a
+  text: 仅评估 Glue ETL 作业
+- id: b
+  text: 在表前缀上配置 S3 Inventory
+- id: c
+  text: 不使用规则集的 CloudWatch 异常检测
+- id: d
+  text: Data Catalog 评估
+explanation:
+  correct: Data Catalog 评估支持规则推荐和对已编目数据进行计划评估。ETL 评估适用于在处理过程中进行主动检查，但不会作为作业功能提供规则推荐。
+  wrong:
+    a: 此选项仅关注 Glue ETL 作业评估，无法满足场景中的运行证据或要求。
+    b: 此选项关注在表前缀上配置 S3 Inventory，无法满足场景中的运行证据或要求。
+    c: 此选项关注不使用规则集的 CloudWatch 异常检测，无法满足场景中的运行证据或要求。

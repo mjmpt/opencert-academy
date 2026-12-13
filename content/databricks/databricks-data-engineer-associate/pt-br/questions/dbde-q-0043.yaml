@@ -1,0 +1,22 @@
+id: dbde-q-0043
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: O autor de um pipeline cria uma expressão intermediária limpa, usada apenas por conjuntos de dados posteriores
+  dentro desse mesmo pipeline. Não é necessário armazenar os resultados.
+question: Qual tipo de conjunto de dados é mais adequado para esta etapa intermediária?
+options:
+- id: a
+  text: Visualização materializada
+- id: b
+  text: Visualização temporária
+- id: c
+  text: Tabela de streaming
+- id: d
+  text: Tabela gerenciada diretamente
+explanation:
+  correct: Uma visualização é avaliada sob demanda e é adequada para lógica intermediária local ao pipeline.
+  wrong:
+    a: Uma visualização materializada armazena resultados e adiciona trabalho de atualização quando a persistência
+      é desnecessária.
+    c: Uma tabela de streaming é um destino persistido de streaming, não uma expressão intermediária transitória.
+    d: Uma tabela gerenciada diretamente persiste os dados e exige um ciclo de vida de gravação.

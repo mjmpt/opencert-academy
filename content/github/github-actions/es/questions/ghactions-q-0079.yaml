@@ -1,0 +1,22 @@
+id: ghactions-q-0079
+exam: github-actions
+lang: es
+scenario: Un equipo de documentación necesita pruebas unitarias de Linux, no tiene dependencias de red privada y quiere que
+  GitHub mantenga el sistema operativo del ejecutor.
+question: ¿Qué opción se ajusta?
+options:
+- id: a
+  text: Un servidor Linux autohospedado con mantenimiento manual
+- id: b
+  text: Un ejecutor Linux estándar alojado en GitHub, seleccionado por etiqueta
+- id: c
+  text: Un ejecutor autohospedado con alcance empresarial
+- id: d
+  text: Un ejecutor con imagen personalizada conectado a una red privada
+explanation:
+  correct: Correcto. Los ejecutores alojados son administrados por GitHub y se seleccionan mediante etiquetas del flujo de
+    trabajo.
+  wrong:
+    a: El alojamiento manual añade trabajo de aplicación de parches sin que exista una necesidad indicada.
+    c: El alcance empresarial cambia el acceso, no quién mantiene el host.
+    d: Las imágenes personalizadas y las redes privadas resuelven requisitos que no se presentan aquí.

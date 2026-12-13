@@ -1,0 +1,44 @@
+id: cks-q-0045
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service account can list Secret objects across its application namespace, although its workload needs
+  only one credential mounted into one container.
+question: Which change most directly reduces the account's unnecessary API exposure?
+options:
+- id: a
+  text: Convert the Secret value to base64 before mounting it.
+- id: b
+  text: Add the service account to a cluster-wide reader role.
+- id: c
+  text: Copy all namespace Secrets into a ConfigMap.
+- id: d
+  text: Remove broad list access and grant only the needed scoped access.
+answer:
+- d
+explanation:
+  correct: Narrowing Secret verbs and scope prevents broad enumeration, while the Pod can receive only the value
+    it needs.
+  wrong:
+    a: Base64 is not encryption and does not reduce API authorization.
+    b: A cluster-wide reader role broadens access beyond the workload requirement.
+    c: ConfigMaps are for non-confidential data and copying values expands exposure.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/secrets-good-practices/
+  title: Restricting Secret access
+  checked: '2026-12-13'
+  expect:
+  - Restrict watch or list access to only the most privileged, system-level components
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: ckad-q-0036
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team needs to investigate a crash that occurred yesterday, but the Pod has since been deleted and its
+  node rotated.
+question: What is the reliable conclusion about `kubectl logs`?
+options:
+- id: a
+  text: It can retrieve every restart from the Deployment ReplicaSet history.
+- id: b
+  text: The ordinary Pod log endpoint may no longer be available; durable history requires centralized logging.
+- id: c
+  text: The event list always contains the complete stdout and stderr stream.
+- id: d
+  text: '`--previous` downloads the deleted Pod output from the control plane.'
+answer:
+- b
+explanation:
+  correct: Node-local container log retrieval is not durable after Pod or node removal; centralized logging provides
+    retention.
+  wrong:
+    a: ReplicaSet history tracks workload revisions, not all container output.
+    c: Events are lifecycle summaries and do not store the full application stream.
+    d: '`--previous` refers to a retained previous container instance for an existing Pod, not deleted Pod history.'
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Kubernetes documentation
+  checked: '2026-12-12'
+  expect:
+  - logs are particularly useful for debugging problems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,44 @@
+id: cnpa-q-0019
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team reports that its new catalog has 40 entries. In interviews, developers cannot tell which
+  entries are maintained or whom to contact when one fails.
+question: Which change most directly addresses the gap in the platform experience?
+options:
+- id: a
+  text: Add a visible owner, support path, and lifecycle information to each capability.
+- id: b
+  text: Add more catalog entries before revisiting the existing ones.
+- id: c
+  text: Remove all documentation because the catalog already lists the services.
+- id: d
+  text: Measure success by counting catalog visits each month.
+answer:
+- a
+explanation:
+  correct: Clear ownership and lifecycle details help users understand what a capability provides and how to get
+    support.
+  wrong:
+    b: More entries increase the discovery problem without clarifying current ownership.
+    c: A catalog listing does not replace instructions, support guidance, or service expectations.
+    d: Visits can indicate discovery, but do not answer whether a service is maintained or usable.
+sources:
+- url: https://tag-app-delivery.cncf.io/wgs/platforms/glossary/
+  title: CNCF Platforms Working Group Glossary
+  checked: '2026-12-13'
+  expect:
+  - documentation, and tools that support developing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

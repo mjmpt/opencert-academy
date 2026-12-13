@@ -1,0 +1,46 @@
+id: cgoa-q-0036
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-related-practices-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A managed Argo CD application has automated sync enabled. An administrator changes a live ConfigMap directly,
+  but the manifest in Git is unchanged. The team has not enabled the application’s self-heal option.
+question: What does the documented Argo CD policy indicate about this live-only change?
+options:
+- id: a
+  text: Automated sync always restores live edits immediately, regardless of self-heal.
+- id: b
+  text: Live changes do not trigger automated sync by default; self-heal enables that response to drift.
+- id: c
+  text: The controller writes the ConfigMap edit back to Git and updates the source revision.
+- id: d
+  text: Argo CD prunes the ConfigMap because every live change counts as a removed resource.
+answer:
+- b
+explanation:
+  correct: Argo CD documents that live-cluster changes do not trigger automated sync by default. Setting selfHeal
+    enables automated sync when live state diverges from Git.
+  wrong:
+    a: Auto-sync and self-heal are distinct policy behavior; auto-sync alone does not imply immediate correction
+      of every live-only edit.
+    c: A changed value is not a resource removed from source, and pruning is a separate deletion policy.
+    d: Pruning relates to resources removed from source, not a value edit to a still-declared ConfigMap.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Argo CD automated sync policy
+  checked: '2026-12-13'
+  expect:
+  - live cluster will not trigger automated sync
+  - selfHeal
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

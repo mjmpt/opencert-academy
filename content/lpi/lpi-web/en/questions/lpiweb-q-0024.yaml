@@ -1,0 +1,44 @@
+id: lpiweb-q-0024
+exam: lpi-web
+exam_version: 1.0 (objectives version 1.0.0)
+objective_ids:
+- lpi-web-032.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A product page serves a photograph in different formats and resolutions for desktop and mobile layouts.
+  The team wants the browser to select an appropriate candidate while keeping a normal image element in the page.
+question: Which markup pattern supports that resource selection?
+options:
+- id: a
+  text: A nav element containing several links to image file names.
+- id: b
+  text: A section element with a background image and no image alternative.
+- id: c
+  text: A picture element with source candidates and a contained img element.
+- id: d
+  text: Several img elements hidden with presentation-only CSS at every viewport.
+answer:
+- c
+explanation:
+  correct: Picture provides multiple image sources for the contained img, which remains the displayed image.
+  wrong:
+    a: Navigation links let users open resources; they do not let the browser select an image for display.
+    b: A background image is not the picture and img source-selection pattern described by the HTML Standard.
+    d: Duplicating images and hiding them does not use picture's source selection and can create unnecessary requests
+      or confusing content.
+sources:
+- url: https://html.spec.whatwg.org/multipage/embedded-content.html
+  title: HTML Standard, Embedded Content
+  checked: '2026-12-13'
+  expect:
+  - The picture element is a container which provides multiple sources to its contained img element
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

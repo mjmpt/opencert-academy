@@ -1,0 +1,19 @@
+id: az700-q-0057
+exam: az-700
+lang: zh-hans
+scenario: 设计评审要求给出对 Azure Firewall Manager 和 Azure Firewall 的两项正确描述。
+question: 选择两项陈述。
+options:
+- id: a
+  text: Firewall Manager 提供集中式安全策略和路由管理
+- id: b
+  text: Azure Firewall 根据已配置的规则评估流量
+- id: c
+  text: Firewall Manager 是有状态数据包检查引擎
+- id: d
+  text: 防火墙策略会自动更改 VNet 中的每条路由
+explanation:
+  correct: Firewall Manager 提供集中式安全策略和路由管理。Azure Firewall 是用于评估流量的检查服务。
+  wrong:
+    c: 此描述对应的是 Firewall Manager 的管理职责。
+    d: Azure Firewall 执行流量检查和规则评估。

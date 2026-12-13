@@ -1,0 +1,24 @@
+id: ghactions-q-0041
+exam: github-actions
+lang: es
+scenario: Un flujo de trabajo fija el valor escalar 15 como ancla &job_timeout. Un segundo trabajo establece timeout-minutes
+  en *job_timeout y no especifica otro valor de tiempo de espera.
+question: ¿Qué valor de tiempo de espera debe registrar el revisor para el segundo trabajo?
+options:
+- id: a
+  text: 30, porque un alias eleva el tiempo de espera al siguiente intervalo admitido.
+- id: b
+  text: Tanto 15 como el valor predeterminado del ejecutor, porque los alias añaden un segundo tiempo de espera.
+- id: c
+  text: 15, porque el alias hace referencia al valor escalar anclado.
+- id: d
+  text: Ningún tiempo de espera, porque los alias no se pueden usar para valores escalares.
+explanation:
+  correct: El alias resuelve al valor escalar 15, por lo que ese es el valor del campo timeout-minutes del segundo
+    trabajo.
+  wrong:
+    a: Los alias de YAML reutilizan el valor al que hacen referencia; no ajustan los valores numéricos a otro intervalo.
+    b: Un alias proporciona un único valor escalar para el campo. No añade otro tiempo de espera ni invoca un valor
+      predeterminado del ejecutor.
+    d: Los alias de YAML pueden hacer referencia tanto a valores escalares como a asignaciones, y este proporciona
+      15.

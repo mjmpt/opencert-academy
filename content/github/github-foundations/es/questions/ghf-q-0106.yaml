@@ -1,0 +1,24 @@
+id: ghf-q-0106
+exam: github-foundations
+lang: es
+scenario: Un departamento quiere que cada nuevo repositorio de servicio comience con la misma estructura de directorios
+  y los mismos archivos, y luego se desarrolle de forma independiente.
+question: ¿Qué funcionalidad es adecuada?
+options:
+- id: a
+  text: Una rama en el repositorio de producción compartido.
+- id: b
+  text: Un tema aplicado a la organización del departamento.
+- id: c
+  text: Un repositorio de plantilla utilizado para generar un nuevo repositorio.
+- id: d
+  text: Una bifurcación del servicio de producción actual.
+explanation:
+  correct: Un repositorio de plantilla puede generar nuevos repositorios con los mismos archivos y estructura iniciales
+    para desarrollarlos de forma independiente.
+  wrong:
+    a: Una rama permanece dentro del repositorio de producción compartido, en lugar de crear un repositorio de servicio
+      independiente.
+    b: Un tema etiqueta repositorios para facilitar su descubrimiento; no genera el esqueleto de un repositorio.
+    d: Una bifurcación copia un repositorio existente y conserva su relación de bifurcación, en lugar de partir
+      de un esqueleto reutilizable.

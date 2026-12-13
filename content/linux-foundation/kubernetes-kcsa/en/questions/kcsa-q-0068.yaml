@@ -1,0 +1,44 @@
+id: kcsa-q-0068
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company installs a default-deny ingress policy and later adds another policy allowing HTTPS from a monitoring
+  namespace. A reviewer worries that the second object may override the first based on creation order.
+question: How does standard NetworkPolicy evaluate these applicable ingress rules?
+options:
+- id: a
+  text: It combines applicable allow rules additively, so the matching HTTPS path can be allowed.
+- id: b
+  text: It applies only the oldest policy, so the HTTPS path stays blocked.
+- id: c
+  text: It evaluates policies by creation time and stops after the first allowed connection.
+- id: d
+  text: It rejects the namespace's policies because one allows traffic and another denies traffic.
+answer:
+- a
+explanation:
+  correct: Applicable NetworkPolicy rules are additive. A default-deny policy isolates the selected Pods, while
+    an additional matching allow rule contributes an allowed path.
+  wrong:
+    b: Policy age does not cause the oldest policy to dominate the result.
+    c: Standard policy behavior is not first-match evaluation by creation order.
+    d: NetworkPolicy objects do not conflict in this manner; their allowances combine.
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/network-policies/
+  title: Network Policies (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - networking solution which supports NetworkPolicy
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

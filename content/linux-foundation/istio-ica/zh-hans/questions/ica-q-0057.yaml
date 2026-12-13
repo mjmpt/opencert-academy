@@ -1,0 +1,20 @@
+id: ica-q-0057
+exam: istio-ica
+lang: zh-hans
+scenario: 公共 API 团队使用 Istio ingress gateway 实现 `api.example.net`。客户端必须建立 HTTPS 连接，且网关应先解密流量，再将 HTTP 请求转发到网格内的服务。
+question: 哪种监听器设计符合要求？
+options:
+- id: a
+  text: 配置网格范围的 STRICT 工作负载 mTLS，并省略外部 HTTPS 监听器。
+- id: b
+  text: 使用 TLS 透传，这样网关转发加密流之后就能检查 HTTP 路径。
+- id: c
+  text: 只创建 Kubernetes TLS Secret，因为网关会自动提供其命名空间中的所有 Secret。
+- id: d
+  text: 配置一个 HTTPS Gateway 监听器，TLS 模式设为 SIMPLE，主机设为 api.example.net，并设置 credentialName 引用服务器证书 Secret。
+explanation:
+  correct: 采用 SIMPLE 模式的 HTTPS 终止监听器会提供服务器证书，并使 HTTP 可供网关路由。
+  wrong:
+    a: STRICT 工作负载 mTLS 管理网格工作负载连接，不会创建所需的外部监听器。
+    b: 透传会使客户端 TLS 会话在经过网关时保持加密，因此网关无法检查 HTTP 路径。
+    c: Secret 用于存储凭据，但不会定义监听器、主机或路由。

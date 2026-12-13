@@ -1,0 +1,44 @@
+id: cnpa-q-0004
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During an outage, an operator changes a Deployment's replica count directly. The Git repository still
+  contains the previous approved count, and a repository synchronization controller manages the namespace.
+question: What should the service owner do to retain the new count as the approved steady state?
+options:
+- id: a
+  text: Increase the live count again after every reconciliation until the repository is updated.
+- id: b
+  text: Delete the Deployment so the synchronization controller can discover the operator's intent.
+- id: c
+  text: Record the decision in the managed configuration and review it through the team's normal change process.
+- id: d
+  text: Copy the Deployment status into the repository because status is the authoritative desired value.
+answer:
+- c
+explanation:
+  correct: A lasting decision belongs in the configuration source that the team and its synchronization controller
+    treat as authoritative.
+  wrong:
+    a: Repeating manual changes creates competing writers and does not establish a durable approved configuration.
+    b: Deleting the resource does not communicate the desired value and can disrupt the service.
+    d: Status reports observed information. It is not the source of approved desired configuration.
+sources:
+- url: https://kubernetes.io/docs/tasks/manage-kubernetes-objects/declarative-config/
+  title: Declarative Management of Kubernetes Objects Using Configuration Files
+  checked: '2026-12-13'
+  expect:
+  - configuration files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

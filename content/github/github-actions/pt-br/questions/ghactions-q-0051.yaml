@@ -1,0 +1,25 @@
+id: ghactions-q-0051
+exam: github-actions
+lang: pt-br
+scenario: Um modelo de organização público deve estar disponível para os repositórios internos, privados e públicos.
+  Um segundo repositório de modelos interno deve ser restrito aos repositórios internos e privados da organização.
+question: Qual configuração de visibilidade atende a esses requisitos?
+options:
+- id: a
+  text: Mantenha ambos os repositórios de modelos privados, pois os modelos sempre se limitam a destinos privados
+- id: b
+  text: Torne o primeiro repositório interno e o segundo público
+- id: c
+  text: Torne ambos os repositórios públicos e confie na proteção de branches dos destinos
+- id: d
+  text: Torne o primeiro repositório público e o segundo interno
+explanation:
+  correct: O GitHub documenta que os modelos públicos de workflow .github estão disponíveis para todos os tipos
+    de repositório, enquanto os modelos internos estão disponíveis para repositórios internos e privados.
+  wrong:
+    a: Um repositório de modelos privado está disponível apenas para repositórios privados, portanto não pode atender
+      aos destinos públicos.
+    b: Um repositório de modelos interno não está disponível para repositórios públicos, enquanto um público disponibilizaria
+      o segundo modelo de forma ampla demais.
+    c: A proteção de branches controla alterações nos repositórios de destino e não limita a disponibilidade de
+      modelos aos repositórios internos e privados.

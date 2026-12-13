@@ -1,0 +1,45 @@
+id: cnpa-q-0087
+exam: cnpa
+objective_ids:
+- cnpa-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A report requests 200 catalog entities, but the API response contains only the first 20 and includes a
+  cursor. The report owner wants a complete inventory.
+question: What should the integration do next?
+options:
+- id: a
+  text: Follow the returned cursor to retrieve subsequent result pages
+- id: b
+  text: Increase the UI table size without making another API request
+- id: c
+  text: Treat the first response as complete because the default page is authoritative
+- id: d
+  text: Query the catalog browser’s visible rows through a screenshot parser
+answer:
+- a
+explanation:
+  correct: The query API supports cursors for retrieving the next or previous batch, so the client must page through
+    results.
+  wrong:
+    b: A larger table cannot display records the client has not fetched.
+    c: The documented default limit is 20, and a first page does not represent every matching entity.
+    d: Browser rendering does not replace the structured pagination interface.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/software-catalog-api/
+  title: Backstage Software Catalog API
+  checked: '2026-12-13'
+  expect:
+  - cursor
+  - for retrieving the next or previous batch of entities
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

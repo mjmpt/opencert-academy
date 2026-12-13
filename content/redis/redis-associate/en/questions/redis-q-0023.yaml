@@ -1,0 +1,43 @@
+id: redis-q-0023
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Python leaderboard uses redis-py to return ten teams from highest score to lowest, including each score.
+question: Which call uses a descending rank range with the correct inclusive boundary?
+options:
+- id: a
+  text: zrange(key, 0, 10, withscores=True)
+- id: b
+  text: zrevrange(key, 0, 10, withscores=True)
+- id: c
+  text: zrevrange(key, 0, 9, withscores=True)
+- id: d
+  text: zrange(key, 0, 9, withscores=True)
+answer:
+- c
+explanation:
+  correct: zrevrange returns members in descending score order, and ranks zero through nine contain ten entries
+    because both endpoints are included.
+  wrong:
+    a: zrange orders from low score to high score, and the inclusive endpoint 10 requests eleven ranks.
+    b: The order is descending, but the inclusive endpoint 10 requests eleven entries.
+    d: The range contains ten ranks, but zrange orders from low score to high score.
+sources:
+- url: https://redis.io/docs/latest/develop/data-types/sorted-sets/
+  title: Redis Sorted Sets
+  checked: '2026-12-13'
+  expect:
+  - A Redis sorted set is a collection of unique strings (members) ordered by an associated score
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

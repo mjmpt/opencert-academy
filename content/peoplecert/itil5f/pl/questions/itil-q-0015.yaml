@@ -1,0 +1,16 @@
+id: itil-q-0015
+exam: itil5f
+lang: pl
+scenario: "W ramach jednej umowy dyrektorka finansowa podpisuje i finansuje usługę, jej zespół płacowy korzysta z niej codziennie, a dostawca ją obsługuje. Nowy analityk ma nazwać trzy role w tej relacji."
+question: "Które nazewnictwo jest poprawne?"
+options:
+  - { id: a, text: "Sponsor, customer i user to ta sama rola w każdej umowie" }
+  - { id: b, text: "Dyrektorka finansowa jest sponsorem i przedstawicielką klienta, zespół płacowy to użytkownicy, a dostawca jest usługodawcą" }
+  - { id: c, text: "Operator jest sponsorem, podmiot finansujący jest użytkownikiem, a zespół jest klientem" }
+  - { id: d, text: "Usługodawca z definicji jest również użytkownikiem" }
+explanation:
+  correct: "Sponsorzy zatwierdzają i finansują. Klienci określają i uzgadniają wymagania. Użytkownicy korzystają z usługi na co dzień. Dostawcy ją świadczą."
+  wrong:
+    a: "Jedna osoba może pełnić kilka ról, ale definicje tych ról pozostają odrębne. W tym scenariuszu role są wyraźnie rozdzielone."
+    c: "Role wiążą się z odrębnymi obowiązkami, nawet jeśli jedna osoba pełni kilka z nich."
+    d: "Dostawcy umożliwiają korzystanie z usługi. Nie są konsumentami, dla których usługa istnieje."

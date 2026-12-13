@@ -1,0 +1,44 @@
+id: lpidev-q-0007
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A four-person team cannot safely maintain database failover and wants a managed database. Its application
+  still needs private network access and a tested restore procedure.
+question: Which responsibility should the team retain after adopting the managed service?
+options:
+- id: a
+  text: Install database hosts and replace failed physical servers.
+- id: b
+  text: Operate the provider's regional replication infrastructure.
+- id: c
+  text: Patch the provider's database control plane on a monthly schedule.
+- id: d
+  text: Define application access, retention needs, and verify a restored database.
+answer:
+- d
+explanation:
+  correct: The team continues to own its data use, access policy, and evidence that application recovery works.
+  wrong:
+    a: Host provisioning and server replacement are commonly part of the managed service boundary.
+    b: Regional service replication is provider infrastructure, although the customer must understand and configure
+      available recovery options.
+    c: The provider operates and maintains its service control plane.
+sources:
+- url: https://www.lpi.org/our-certifications/exam-701-objectives/
+  title: DevOps Tools Engineer Exam 701 Objectives (LPI)
+  checked: '2026-12-13'
+  expect:
+  - Standard Components and Platforms
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

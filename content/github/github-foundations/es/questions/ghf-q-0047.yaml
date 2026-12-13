@@ -1,0 +1,21 @@
+id: ghf-q-0047
+exam: github-foundations
+lang: es
+scenario: Un ingeniero crea un Gist secreto que contiene una reproducción depurada y envía su URL a un contacto
+  de un proveedor.
+question: ¿Qué supuesto de acceso debe tener el ingeniero sobre ese Gist?
+options:
+- id: a
+  text: Solo los colaboradores del repositorio pueden verlo.
+- id: b
+  text: Solo está visible después de que se haya combinado una solicitud de incorporación de cambios.
+- id: c
+  text: Cualquier persona que reciba la URL puede verlo.
+- id: d
+  text: Para abrirlo, se necesita una implementación de GitHub Pages.
+explanation:
+  correct: Un Gist secreto no aparece en búsquedas, pero las personas que conocen su URL pueden verlo.
+  wrong:
+    a: El acceso a una URL de Gist no está limitado a los colaboradores del repositorio.
+    b: Los Gists son independientes del estado de combinación de las solicitudes de incorporación de cambios.
+    d: Los Gists no dependen de la implementación de Pages.

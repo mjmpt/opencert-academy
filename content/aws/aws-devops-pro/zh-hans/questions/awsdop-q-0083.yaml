@@ -1,0 +1,20 @@
+id: awsdop-q-0083
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 一个新的 AWS 账户正在 2026 年 12 月设计事件响应流程。拟议的运行手册假定该账户可以注册 Systems Manager Incident Manager，以使用响应计划和响应参与流程。
+question: 采用这一依赖项之前，架构师应采取什么措施？
+options:
+- id: a
+  text: 假设该服务接受所有新账户，因为它出现在考试指南中。
+- id: b
+  text: 用 CloudTrail 单独替代事件响应流程。
+- id: c
+  text: 确认当前账户的资格，并在无法注册新账户时选择可用的工作流程。
+- id: d
+  text: 由于 Incident Manager 不可用，禁用 AWS Health 事件路由。
+explanation:
+  correct: AWS 文档说明，Incident Manager 自 2025 年 11 月 7 日起停止接受新客户，因此新账户应确认资格并选择可用的方法。
+  wrong:
+    a: 考试指南中的示例不能取代对当前服务注册可用性的确认。
+    b: CloudTrail 是审计来源，不是完整的事件协调工作流程。
+    d: 仍可通过其他可用服务路由和处理 Health 事件。

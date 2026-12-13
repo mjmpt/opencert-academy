@@ -1,0 +1,25 @@
+id: lfcs-q-0072
+exam: lfcs
+lang: de
+scenario: Ein Shell-Skript soll die Ausgabe von git status auswerten, um zu melden, wenn Repository-Dateien vorgemerkt sind.
+  Dateinamen können Leerzeichen enthalten, und die Git-Konfiguration der Benutzer darf die Feldaufteilung des Parsers nicht
+  verändern.
+question: Welches Statusformat ist für eine stabile Skriptauswertung vorgesehen?
+options:
+- id: a
+  text: Das standardmäßige Langformat, da es als Maschinenprotokoll konzipiert ist.
+- id: b
+  text: Das kurze, für Menschen bestimmte Format, wobei jede Zeile durch Aufteilen an Leerzeichen ausgewertet wird.
+- id: c
+  text: Das Porcelain-Format, bei Bedarf mit der dokumentierten Feld- und NUL-Behandlung.
+- id: d
+  text: Die Ausgabe von git diff, da sie immer alle vorgemerkten und nicht vorgemerkten Pfade gemeinsam auflistet.
+explanation:
+  correct: Git dokumentiert die Porcelain-Ausgabe als skriptgeeignet und bietet für eine robuste Behandlung von Dateinamen
+    ein NUL-getrenntes Format.
+  wrong:
+    a: Die lange Ausgabe ist für Menschen bestimmt, ausführlich und kann ihr Format ändern.
+    b: Das Aufteilen an Leerzeichen schlägt fehl, wenn ein in Anführungszeichen gesetzter Dateiname Leerraum enthält, und
+      ignoriert die dokumentierte Bedeutung der Statusspalten.
+    d: Ein Diff zeigt Inhaltsänderungen, aber kein stabiles, kombiniertes Statusprotokoll für alle vorgemerkten und nicht
+      versionierten Pfade.

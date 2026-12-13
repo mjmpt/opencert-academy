@@ -1,0 +1,43 @@
+id: awsdeng-q-0010
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-ingest-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Glue job uses an S3 source with bookmarks. An upstream process may overwrite old objects, and the business
+  accepts reprocessing those corrected files.
+question: Which output design best addresses the possibility that a file is processed again?
+options:
+- id: a
+  text: Append all rows to the live table and rely on bookmark state to remove duplicates.
+- id: b
+  text: Make writes idempotent or publish a validated replacement for the affected partition.
+- id: c
+  text: Disable all quality checks so each run finishes faster.
+- id: d
+  text: Rename the source path while keeping the same transformation context and target behavior.
+answer:
+- b
+explanation:
+  correct: Rewritten source objects can be reprocessed, so the target must safely replace or deduplicate prior results.
+  wrong:
+    a: Bookmarks track source progress and do not remove duplicate target rows.
+    c: Removing validation does not make repeated writes safe and can publish defective data.
+    d: Reusing a bookmark context for a changed source can apply stale state and does not solve duplicate output.
+sources:
+- url: https://docs.aws.amazon.com/glue/latest/dg/monitor-continuations.html
+  title: Tracking processed data using job bookmarks (AWS)
+  checked: '2026-12-13'
+  expect:
+  - If your input source data has been modified since your last job run, the files are reprocessed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

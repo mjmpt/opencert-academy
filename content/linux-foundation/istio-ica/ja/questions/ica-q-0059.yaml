@@ -1,0 +1,21 @@
+id: ica-q-0059
+exam: istio-ica
+lang: ja
+scenario: 'オペレーターは、アプリケーションの名前空間に`api-edge`をTLS Secretとして作成しました。`istio-system`のingress Gatewayは`credentialName:
+  api-edge`を参照していますが、ゲートウェイのログには認証情報が配信された形跡がありません。'
+question: オペレーターは最初に何を確認すべきですか？
+options:
+- id: a
+  text: すべてのURLパスにVirtualServiceルートを追加する。ルートによって証明書キーがEnvoyに配信されるため。
+- id: b
+  text: 認証情報が、そのingress gatewayで想定される名前空間とサポート対象のSecret形式にあることを確認し、次にゲートウェイのログでSDSによる配信を調べる。
+- id: c
+  text: TLS SecretをDestinationRuleに置き換える。DestinationRuleにはingressの秘密鍵が含まれるため。
+- id: d
+  text: アプリケーションのサイドカーがゲートウェイのSecretを配布するため、すべてのアプリケーションPodを再起動する。
+explanation:
+  correct: Secretの場所、キー形式、参照先、SDSの配信経路によって、ingress gatewayが認証情報を読み込めるかどうかが決まります。
+  wrong:
+    a: VirtualServiceはリクエストのルーティングを定義します。TLS秘密鍵のマテリアルは配信しません。
+    c: DestinationRuleは宛先へのトラフィックポリシーを構成するものであり、ingress証明書の保存先ではありません。
+    d: アプリケーションのサイドカーは、ingress gateway証明書の提供に使われる仕組みではありません。

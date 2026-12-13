@@ -1,0 +1,44 @@
+id: cba-q-0050
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage installation is configured with catalog.readonly set to true. A developer tries to register
+  a new manually curated URL through the catalog API.
+question: What behavior should the operator expect?
+options:
+- id: a
+  text: API registration and deletion of locations are disabled in readonly mode.
+- id: b
+  text: The location is registered, but its entities remain hidden until restart.
+- id: c
+  text: Only file locations can be registered through the API.
+- id: d
+  text: The URL is converted automatically into a static app-config entry.
+answer:
+- a
+explanation:
+  correct: Readonly mode enforces processor-based ingestion and disables registering or deleting locations through
+    catalog APIs.
+  wrong:
+    b: Readonly mode does not defer a successful manual registration until restart.
+    c: The documented effect is not to restrict the API to file locations.
+    d: The catalog does not rewrite runtime API requests into deployment configuration.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/configuration/
+  title: Catalog Configuration (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - readonly
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

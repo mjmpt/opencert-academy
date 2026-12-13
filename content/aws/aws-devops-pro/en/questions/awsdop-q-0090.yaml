@@ -1,0 +1,43 @@
+id: awsdop-q-0090
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An EC2 instance has passing status checks, but the load balancer marks its application target unhealthy.
+question: Which action is the best next step?
+options:
+- id: a
+  text: Replace the instance immediately because passing checks are unreliable.
+- id: b
+  text: Inspect the application health endpoint, listener path, target configuration, and dependency behavior.
+- id: c
+  text: Close the incident because EC2 status checks pass.
+- id: d
+  text: Configure host recovery based on CPU utilization without further evidence.
+answer:
+- b
+explanation:
+  correct: Passing EC2 checks narrow the fault away from basic host and instance status. Investigate the application
+    path and target health configuration.
+  wrong:
+    a: Immediate replacement is disruptive and not supported by the evidence given.
+    c: An unhealthy user-facing target remains an incident even if EC2 checks pass.
+    d: CPU pressure does not establish host impairment and recovery may not address an application issue.
+sources:
+- url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/monitoring-system-instance-status-check.html
+  title: instance status checks
+  checked: '2026-12-13'
+  expect:
+  - instance status checks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

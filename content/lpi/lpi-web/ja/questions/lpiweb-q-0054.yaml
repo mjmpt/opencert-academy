@@ -1,0 +1,20 @@
+id: lpiweb-q-0054
+exam: lpi-web
+lang: ja
+scenario: 別の管理者がNode.jsアプリケーションのリポジトリをクローンします。リポジトリにはpackage.jsonとpackage-lock.jsonがあり、チームは記録されたプロジェクトのセットアップに従って依存関係をインストールしたいと考えています。
+question: プロジェクトのコンテキストで依存関係をインストールする操作はどれですか？
+options:
+- id: a
+  text: ユーザーのホームディレクトリからnode package.jsonを実行する
+- id: b
+  text: プロジェクトディレクトリからnpm ciを実行する
+- id: c
+  text: npm initを再度実行し、生成されたメタデータをスキップする
+- id: d
+  text: グローバルnpmキャッシュをアプリケーションのソースフォルダーにコピーする
+explanation:
+  correct: npm ciは既存のpackage-lockに基づいてクリーンインストールを行い、lockとpackage.jsonが一致しない場合は終了します。また、lockfileを書き換えません。
+  wrong:
+    a: nodeはJavaScriptファイルを実行します。package.jsonはメタデータであり、アプリケーションのエントリスクリプトではありません。
+    c: npm initはパッケージのメタデータを作成または更新するもので、宣言された依存関係ツリーはインストールしません。
+    d: グローバルキャッシュは、プロジェクトで宣言されたインストールではなく、正しいローカル依存関係ツリーも構築しません。

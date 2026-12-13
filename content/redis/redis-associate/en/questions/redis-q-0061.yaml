@@ -1,0 +1,43 @@
+id: redis-q-0061
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service uses redis-py 8.2.0 through a proxy that rejects HELLO. It does not use client-side caching,
+  and operators want to avoid automatic negotiation warnings.
+question: Which configuration is appropriate?
+options:
+- id: a
+  text: Replace GET with MGET to bypass negotiation.
+- id: b
+  text: Set protocol=2 explicitly for the client.
+- id: c
+  text: Enable decode_responses and leave protocol unspecified.
+- id: d
+  text: Send HELLO before each connection is pooled.
+answer:
+- b
+explanation:
+  correct: Setting `protocol=2` explicitly avoids automatic protocol negotiation with HELLO.
+  wrong:
+    a: Changing the command does not prevent connection protocol negotiation.
+    c: Response decoding controls bytes versus strings and does not configure the protocol.
+    d: HELLO is the rejected negotiation command, so sending it again will not help.
+sources:
+- url: https://redis.io/docs/latest/develop/clients/redis-py/connect/
+  title: Connect to the server (Redis)
+  checked: '2026-12-13'
+  expect:
+  - Set protocol=2 to silence the warning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

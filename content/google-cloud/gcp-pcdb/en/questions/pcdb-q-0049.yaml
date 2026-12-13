@@ -1,0 +1,46 @@
+id: pcdb-q-0049
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud SQL for PostgreSQL dashboard became slow after a release. CPU rose, and the application team suspects
+  a single report query changed.
+question: What should the administrator inspect first to identify the query-level source of database load?
+options:
+- id: a
+  text: Add a read replica and route all dashboard traffic to it
+- id: b
+  text: Increase the primary machine size before collecting query evidence
+- id: c
+  text: Use Query Insights to compare query activity during the affected interval
+- id: d
+  text: Disable query logging and compare monthly billing totals
+answer:
+- c
+explanation:
+  correct: Query Insights is designed to detect and diagnose query performance problems, which helps identify whether
+    a statement changed or became dominant.
+  wrong:
+    a: A replica could move reads, but it does not identify whether one inefficient statement caused the incident.
+    b: More compute may help a constrained instance, but changing capacity before diagnosis obscures the source
+      of load.
+    d: Monthly billing totals do not show which query pattern caused a short latency event, and disabling evidence
+      collection is counterproductive.
+sources:
+- url: https://docs.cloud.google.com/sql/docs/postgres/using-query-insights
+  title: Use query insights to improve query performance (Google Cloud)
+  checked: '2026-12-13'
+  expect:
+  - Query insights helps you detect, diagnose, and prevent query performance problems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

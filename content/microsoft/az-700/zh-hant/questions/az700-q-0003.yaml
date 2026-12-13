@@ -1,0 +1,20 @@
+id: az700-q-0003
+exam: az-700
+lang: zh-hant
+scenario: 合作夥伴只接受來自公司已記錄公用位址集合的輸入連線。Azure 服務將在單一區域使用六個靜態 Standard 公用 IP 資源。
+question: 哪一種設計最能滿足取得已知連續位址範圍的需求？
+options:
+- id: a
+  text: 在不同區域建立六個動態 Basic 公用 IP 位址
+- id: b
+  text: 從委派的應用程式子網路指派私人 IP
+- id: c
+  text: 建立一個公用 IP，並在六個端點共用
+- id: d
+  text: 建立大小符合所需位址數的 Standard 公用 IP 前綴，並從中配置靜態 IP
+explanation:
+  correct: 公用 IP 前綴會保留一段連續範圍，可用來建立靜態 Standard 公用 IP 資源，但須符合資源與區域相容性要求。
+  wrong:
+    a: 動態 Basic 位址無法提供所要求的 Standard 靜態前綴配置設計。
+    b: 私人子網路位址不是可透過網際網路路由的公用允許清單位址。
+    c: 一個位址無法作為六個獨立公用 IP 資源，除非服務架構明確支援共用前端，而題目並未說明此點。

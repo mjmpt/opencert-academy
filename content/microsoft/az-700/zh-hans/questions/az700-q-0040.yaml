@@ -1,0 +1,20 @@
+id: az700-q-0040
+exam: az-700
+lang: zh-hans
+scenario: 旧版客户端请求 `/old/catalog?region=eu`。后端需要的是 `/catalog?region=eu`，同时浏览器应继续显示原始地址。
+question: 哪项 Application Gateway 操作符合此要求？
+options:
+- id: a
+  text: 将客户端重定向到新 URL 并结束当前请求
+- id: b
+  text: 应用 URL 重写来更改路径并保留查询字符串
+- id: c
+  text: 将侦听器证书更改为后端证书
+- id: d
+  text: 将新路径添加为后端的 DNS 别名
+explanation:
+  correct: URL 重写会更改通过网关转发的请求，同时保留客户端可见的 URL；查询字符串也可以保留。
+  wrong:
+    a: 重定向会要求客户端发起新请求，并更改客户端可见的导航目标。
+    c: 证书选择用于保护 TLS，不会更改请求 URL 的内容。
+    d: DNS 别名将名称解析到终结点，不会转换 HTTP URL 路径。

@@ -1,0 +1,45 @@
+id: awsdeng-q-0060
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-security-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An Athena query role has table SELECT permission in Lake Formation and can start queries. The S3 location
+  is registered, but the query audit shows an authorization failure when the integrated service requests governed
+  data access.
+question: Which IAM permission should the team verify on the principal used by the query path?
+options:
+- id: a
+  text: lakeformation:GrantPermissions
+- id: b
+  text: iam:CreateAccessKey
+- id: c
+  text: lakeformation:GetDataAccess
+- id: d
+  text: s3:PutBucketPolicy
+answer:
+- c
+explanation:
+  correct: The integrated access path requires lakeformation:GetDataAccess for the relevant principal or execution
+    role.
+  wrong:
+    a: GrantPermissions is an administration action for changing grants, not the normal data access permission described.
+    b: Creating long-lived credentials does not grant governed data access and is unrelated to query authorization.
+    d: Changing a bucket policy is not the required Lake Formation data access action and broadens risk.
+sources:
+- url: https://docs.aws.amazon.com/lake-formation/latest/dg/access-control-underlying-data.html
+  title: Underlying data access control
+  checked: '2026-12-13'
+  expect:
+  - lakeformation:GetDataAccess
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: az700-q-0055
+exam: az-700
+lang: zh-hans
+scenario: 一个 claims spoke 必须通过名称访问某个供应商的 HTTPS API。其路由已指向 Azure Firewall。
+question: 哪种规则类型最适合表达目标要求？
+options:
+- id: a
+  text: 允许所有出站 TCP 端口的网络规则
+- id: b
+  text: 针对获准 FQDN 和 HTTPS 的应用程序规则
+- id: c
+  text: 转换 spoke 源地址的 NAT 规则
+- id: d
+  text: Firewall Manager 中的自定义 DNS 规则
+explanation:
+  correct: 应用程序规则可以表达受支持的应用程序协议和命名目标。
+  wrong:
+    a: 范围宽泛的网络规则不够具体，也无法表达基于 FQDN 的应用程序目标。
+    c: NAT 规则用于转换地址或端口，不用于定义此类出站应用程序允许规则。
+    d: Firewall Manager 用于管理策略和路由，但不提供 DNS 规则类型。

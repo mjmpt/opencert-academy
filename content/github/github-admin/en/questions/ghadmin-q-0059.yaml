@@ -1,0 +1,42 @@
+id: ghadmin-q-0059
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer pushes a supported credential to a repository with push protection enabled.
+question: What should the developer do after GitHub blocks the push?
+options:
+- id: a
+  text: Ask an administrator to add the credential to an allowlist
+- id: b
+  text: Retry the same commit from a different branch
+- id: c
+  text: Disable secret scanning for the repository
+- id: d
+  text: Remove the credential, use a safe secret reference, and retry the push
+answer:
+- d
+explanation:
+  correct: Remove sensitive information and retry with a safe reference; rotate any credential already exposed.
+  wrong:
+    a: An allowlist would permit a sensitive value into the repository.
+    b: Changing branches does not remove the detected credential.
+    c: Disabling the detector removes the control rather than addressing the leaked value.
+sources:
+- url: https://docs.github.com/en/code-security/concepts/secret-security/push-protection
+  title: GitHub Docs
+  checked: '2026-12-13'
+  expect:
+  - remove any sensitive information
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -751,14 +751,34 @@
     });
   });
 
-  /* Search palette: items are server-rendered in layout.html, this code
-     only filters and navigates. "/" opens it (handled in the main script
+  /* Search palette. Static exports share one catalog across all pages. "/" opens it (handled in the main script
      above through _ocaOpen), Ctrl/Cmd+K toggles it anywhere. */
   var pal = doc.querySelector("[data-palette]");
   if (pal) {
     var input = pal.querySelector("[data-palette-input]");
     var form = pal.querySelector("[data-palette-form]");
     var empty = pal.querySelector("[data-palette-empty]");
+    var catalog = /*OCA_PALETTE*/[];
+    var results = pal.querySelector("[data-palette-results]");
+    if (results && results.hasAttribute("data-course-root")) {
+      var root = (doc.documentElement.getAttribute("data-base") || "") + results.getAttribute("data-course-root");
+      catalog.forEach(function (exam) {
+        var row = doc.createElement("li"), button = doc.createElement("button");
+        button.type = "button";
+        button.setAttribute("data-pal-item", "");
+        button.setAttribute("data-href", root + encodeURIComponent(exam.ID) + "/");
+        button.setAttribute("data-pal-text", [exam.Code, exam.Name, exam.Vendor].join(" ").toLowerCase());
+        button.setAttribute("aria-selected", "false");
+        ["Code", "Name", "Vendor"].forEach(function (key) {
+          var span = doc.createElement("span");
+          span.className = "pc-" + key.toLowerCase();
+          span.textContent = exam[key];
+          button.appendChild(span);
+        });
+        row.appendChild(button);
+        results.appendChild(row);
+      });
+    }
     var items = Array.prototype.slice.call(pal.querySelectorAll("[data-pal-item]"));
     var rows = items.map(function (b) { return b.closest("li"); });
     var active = -1, lastFocus = null;

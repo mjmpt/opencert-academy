@@ -1,0 +1,45 @@
+id: prom-q-0048
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-promql-binary-operators
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A recording rule compares two instant vectors. For one left-side label set, no right-side series exists.
+  The team asks whether the expression will output a zero for that row.
+question: What is the default behavior for that unmatched arithmetic vector element?
+options:
+- id: a
+  text: It is emitted with value zero.
+- id: b
+  text: It is omitted from the result vector.
+- id: c
+  text: It is copied from the left vector unchanged.
+- id: d
+  text: It causes Prometheus to backfill a matching right-side sample.
+answer:
+- b
+explanation:
+  correct: By default, arithmetic vector results include matched pairs only; a left series with no matching right
+    series is absent.
+  wrong:
+    a: A missing series is not automatically converted to numeric zero.
+    c: An arithmetic operation needs a right-side value and does not pass through the left sample.
+    d: PromQL evaluation does not create historical samples to satisfy a match.
+sources:
+- url: https://prometheus.io/docs/prometheus/latest/querying/operators/
+  title: PromQL operators, Prometheus
+  checked: '2026-12-13'
+  expect:
+  - By default, series for which no matching entry in the opposite vector can be found are not part of the result
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

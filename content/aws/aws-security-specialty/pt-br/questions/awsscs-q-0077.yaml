@@ -1,0 +1,23 @@
+id: awsscs-q-0077
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa regulamentada tem regras do AWS Config nas contas de workload. A conta de segurança tem um
+  agregador, mas uma conta de produção criada recentemente não aparece na visualização central.
+question: O que o engenheiro de segurança deve verificar primeiro para determinar se a conta está no escopo?
+options:
+- id: a
+  text: Se todos os recursos da conta estão marcados com o ID da conta de segurança.
+- id: b
+  text: Se a nova conta tem um bucket do S3 com o nome do agregador.
+- id: c
+  text: Se o painel do agregador foi atualizado manualmente por um administrador.
+- id: d
+  text: Se a configuração de origem do agregador inclui a conta e as regiões necessárias.
+explanation:
+  correct: O agregador apresenta apenas dados de fontes configuradas. Confirmar a inclusão da conta e das regiões
+    verifica diretamente o escopo da coleta central.
+  wrong:
+    a: As tags dos recursos não estabelecem a associação como fonte do agregador.
+    b: O nome do bucket não inscreve uma conta da AWS como fonte do agregador.
+    c: A conta ausente deve ser investigada na configuração da fonte e na autorização, sem presumir que seja necessária
+      uma atualização manual do painel.

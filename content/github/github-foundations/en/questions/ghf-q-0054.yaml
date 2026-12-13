@@ -1,0 +1,43 @@
+exam: github-foundations
+exam_version: Skills measured as of January 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: ghf-q-0054
+objective_ids:
+- ghf-4.2
+type: single
+difficulty_target: medium
+scenario: A developer has reviewed a bounded multi-file task and wants Copilot to edit files and run relevant commands
+  in the IDE.
+question: Which Copilot capability is intended to carry out this task using tools?
+answer:
+- b
+options:
+- id: a
+  text: Inline completion only
+- id: b
+  text: Agent mode
+- id: c
+  text: Plan mode alone
+- id: d
+  text: Changing the chat model
+explanation:
+  correct: Agent mode can work autonomously through a task, use tools, edit files, and run commands.
+  wrong:
+    a: Inline completion offers code suggestions but does not execute a multi-step task.
+    c: Plan mode produces an implementation plan rather than carrying it out.
+    d: Changing the model does not itself execute a task.
+sources:
+- url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+  title: Using agent mode in your IDE
+  checked: '2026-12-13'
+  expect:
+  - Give Copilot a task and let it work autonomously

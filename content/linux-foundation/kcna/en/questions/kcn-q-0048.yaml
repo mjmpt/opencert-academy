@@ -1,0 +1,46 @@
+id: kcn-q-0048
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A build pipeline has tested image tag `checkout:release-18`. A later push can move that tag, and the operations
+  team needs to record the exact content deployed. Which reference best provides that identity?
+question: Which reference should the release record preserve?
+options:
+- id: a
+  text: The source branch name used by the build
+- id: b
+  text: The Kubernetes Deployment name
+- id: c
+  text: The Pod name created during rollout
+- id: d
+  text: The image digest recorded by the registry
+answer:
+- d
+explanation:
+  correct: A digest identifies image content by its content address, so it records the artifact more precisely than
+    a movable tag.
+  wrong:
+    a: A branch can advance and does not identify built bytes.
+    b: The Deployment name identifies a workload, not its image content.
+    c: The Pod name identifies a runtime instance and changes as Pods are replaced.
+sources:
+- url: https://kubernetes.io/docs/concepts/containers/images/
+  title: Images
+  expect:
+  - image digest
+  - digest
+  - image tag
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,26 @@
+id: pcet-q-0023
+exam: python-pcet
+lang: es
+scenario: Un paquete de Python publica un ejemplo de función documentado que muestra cómo analizar una fecha ISO.
+  El ejemplo forma parte del uso admitido y un cambio en el código podría haber alterado su resultado.
+question: ¿Qué herramienta de Python comprueba directamente si el ejemplo interactivo sigue comportándose según
+  la documentación?
+options:
+- id: a
+  text: El módulo logging, configurado para escribir mensajes de depuración.
+- id: b
+  text: El módulo doctest, que ejecuta ejemplos incluidos en el texto.
+- id: c
+  text: El módulo trace, usado para contar las instrucciones ejecutadas.
+- id: d
+  text: El módulo pdb, usado para recorrer la función manualmente paso a paso.
+explanation:
+  correct: '`doctest` encuentra ejemplos interactivos de Python en cadenas de documentación o texto, los ejecuta
+    y comprueba los resultados que muestran.'
+  wrong:
+    a: El registro puede guardar eventos de la aplicación, pero no compara el resultado real de un ejemplo con la
+      transcripción esperada.
+    c: '`trace` puede informar sobre la ejecución de instrucciones y la cobertura, pero no comprueba el resultado
+      esperado del ejemplo tal como se muestra.'
+    d: '`pdb` permite la depuración interactiva y puede ayudar a investigar un problema, pero no valida automáticamente
+      el ejemplo publicado.'

@@ -1,0 +1,44 @@
+id: vaultadv-q-0080
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-7e
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API client operates from a parent namespace and must address a child tenant namespace. Its request
+  path is relative to that child.
+question: Which request detail selects the child namespace context?
+options:
+- id: a
+  text: The X-Vault-Namespace header with the child namespace path
+- id: b
+  text: The secret engine mount name repeated in the token
+- id: c
+  text: The audit device name in the request body
+- id: d
+  text: The token accessor appended to the API path
+answer:
+- a
+explanation:
+  correct: Vault supports selecting namespace context with the X-Vault-Namespace header; relative paths resolve
+    beneath the caller's namespace.
+  wrong:
+    b: Mount naming does not select namespace context.
+    c: Audit device configuration is unrelated to API namespace routing.
+    d: A token accessor is not a namespace routing parameter.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/namespaces
+  title: Namespace and secure multi-tenancy support in Vault
+  checked: '2026-12-13'
+  expect:
+  - X-Vault-Namespace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

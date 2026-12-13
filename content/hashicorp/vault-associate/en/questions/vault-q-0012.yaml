@@ -1,0 +1,45 @@
+id: vault-q-0012
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1d
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an OIDC migration, two aliases have similar display names but different upstream subject
+  identifiers. Administrators are considering linking them.
+question: Which two checks should precede any identity merge?
+options:
+- id: a
+  text: Review the target entity and resulting policies after the mapping.
+- id: b
+  text: Assume group membership proves that both aliases are one person.
+- id: c
+  text: Confirm authoritative identifiers and the auth mount context for each alias.
+- id: d
+  text: Merge them because display names match.
+answer:
+- a
+- c
+explanation:
+  correct: Stable identifiers and mount context help establish the correct mapping.
+  wrong:
+    d: Display names alone can collide and are not sufficient evidence.
+    b: Group membership does not prove that aliases are equivalent.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/identity
+  title: Identity (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+    - Vault provides an identity management solution through the Identity secrets engine . For more information about the Identity secrets engine
+
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

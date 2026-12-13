@@ -1,0 +1,27 @@
+id: az700-q-0008
+exam: az-700
+lang: de
+scenario: Eine Private DNS-Zone enthält den richtigen Datenbankeintrag und ist mit dem Anwendungs-VNet verknüpft.
+  Eine Anwendungs-VM verwendet einen direkt im VNet konfigurierten benutzerdefinierten DNS-Server und kann den Namen
+  nicht auflösen.
+question: Welche Entwurfsprüfung ist als Nächstes am sinnvollsten?
+options:
+- id: a
+  text: Den benutzerdefinierten Resolver so konfigurieren, dass er das private Suffix über einen Azure DNS Private
+    Resolver-Inbound-Endpoint weiterleitet
+- id: b
+  text: Die private Zone durch eine öffentliche DNS-Zone ersetzen
+- id: c
+  text: Bestätigen, dass die VM eine öffentliche, aus dem Internet erreichbare IP-Adresse hat
+- id: d
+  text: Das VNet mit sich selbst peeren, damit die Verknüpfung der privaten Zone angewendet wird
+explanation:
+  correct: Die VM sendet Abfragen an ihren benutzerdefinierten Resolver. Dieser Resolver benötigt einen Weiterleitungspfad
+    zu Azure DNS, beispielsweise einen bedingten Forwarder, der auf den Inbound Endpoint des Resolvers verweist.
+  wrong:
+    b: Eine öffentliche Zone würde einen Namensraum offenlegen und den Abfragepfad über den benutzerdefinierten
+      DNS-Server weiterhin nicht korrigieren.
+    c: Eine aus dem Internet erreichbare Adresse hat keinen Bezug zur Auflösung der privaten Zone und behebt den
+      Pfad über den benutzerdefinierten DNS-Server nicht.
+    d: Eine Verknüpfung mit einer Private DNS-Zone und VNet-Peering erfüllen unterschiedliche Zwecke. Das VNet mit
+      sich selbst zu peeren ist keine DNS-Lösung.

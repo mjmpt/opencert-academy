@@ -1,0 +1,20 @@
+id: kcn-q-0068
+exam: kcna
+lang: zh-hans
+scenario: 某存储团队在一次发布后发现控制器出现回归问题。团队已得到最小复现案例，且该问题没有安全影响。首先应采取什么行动？
+question: 对于可复现且没有安全影响的缺陷，应通过哪种上游渠道报告？
+options:
+- id: a
+  text: Wait for the next release and report only if the behavior still occurs.
+- id: b
+  text: Send the production logs to every Kubernetes SIG and ask one to own the controller.
+- id: c
+  text: Open an issue in the owning project with versions, reproduction steps, and actual versus expected behavior.
+- id: d
+  text: Open a public security advisory so maintainers prioritize the regression.
+explanation:
+  correct: 可复现的非安全缺陷应通过负责该项目的仓库流程报告，并提供足够的上下文供维护者评估。
+  wrong:
+    a: 已知的回归问题应连同证据一起报告，而不应一直搁置到后续版本。
+    b: 向多个渠道散发日志缺乏针对性，还可能暴露敏感数据；应先确定负责人并清理证据中的敏感内容。
+    d: 安全渠道用于报告疑似漏洞，公开披露可能造成不必要的风险。

@@ -1,0 +1,45 @@
+id: vault-q-0010
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An employee authenticates first through LDAP and later through OIDC. Administrators have verified that
+  the two auth identities belong to the same person.
+question: Which Vault identity construct can associate those identities?
+options:
+- id: a
+  text: A policy that rewrites one username into another.
+- id: b
+  text: An entity with aliases for the respective auth methods.
+- id: c
+  text: A token accessor mounted at the OIDC path.
+- id: d
+  text: A secret engine version shared by both logins.
+answer:
+- b
+explanation:
+  correct: An entity represents the client and can associate auth-method aliases.
+  wrong:
+    a: Policies govern capabilities rather than identity correlation.
+    c: Token accessors identify/manage tokens, not identity aliases.
+    d: Secret engine versions are unrelated to identity mapping.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/concepts/identity
+  title: Identity (HashiCorp Vault)
+  checked: 2026-12-12
+  expect:
+  - Vault provides an identity management solution through the Identity secrets engine . For more information about
+    the Identity secrets engine
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

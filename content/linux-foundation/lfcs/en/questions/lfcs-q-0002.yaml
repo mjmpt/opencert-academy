@@ -1,0 +1,45 @@
+id: lfcs-q-0002
+exam: lfcs
+objective_ids:
+- lfcs-operations-deployment-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change window requires a temporary adjustment to a kernel parameter for a controlled test. The administrator
+  must confirm the value now without editing persistent configuration.
+question: Which command both writes the runtime hostname value and is appropriate for reading it back afterward?
+options:
+- id: a
+  text: sysctl -w kernel.hostname=maintenance-node, then run sysctl kernel.hostname.
+- id: b
+  text: systemctl reload sysctl.service, then inspect the unit description.
+- id: c
+  text: grubby --update-kernel=ALL --args=kernel.example_limit=32, then read /etc/default/grub.
+- id: d
+  text: touch /etc/sysctl.d/90-test.conf, then assume the kernel accepted the setting.
+answer:
+- a
+explanation:
+  correct: sysctl -w writes the runtime hostname control, and a subsequent sysctl read reports the live value without
+    editing persistent configuration.
+  wrong:
+    b: Inspecting a service description does not demonstrate that a particular runtime key was changed to the requested
+      value.
+    c: Boot loader editing changes a future boot configuration and is outside a runtime-only test.
+    d: Creating an empty file changes no kernel value, and file presence is not evidence that a key was accepted.
+sources:
+- url: https://www.man7.org/linux/man-pages/man8/sysctl.8.html
+  title: sysctl(8), procps-ng
+  checked: '2026-12-13'
+  expect:
+  - configure kernel parameters at runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: No version identifier published on the current official pages checked

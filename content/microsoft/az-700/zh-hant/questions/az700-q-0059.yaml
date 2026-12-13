@@ -1,0 +1,44 @@
+id: az700-q-0059
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-security-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: zh-hant
+scenario: 某個公用應用程式在全球使用 Front Door，並以區域性 Application Gateway 作為來源。該來源也有直接對外的公用接聽程式。
+question: 哪項變更最能消除 WAF 繞過風險？
+options:
+- id: a
+  text: Use only the Front Door WAF and leave the origin public
+- id: b
+  text: Apply the required gateway WAF policy and restrict unintended direct origin
+    access
+- id: c
+  text: Turn both WAF policies to detection permanently
+- id: d
+  text: Add a NAT rule to the WAF policy
+answer:
+- b
+explanation:
+  correct: 在要求的位置保護 Gateway 強制執行點，並防止用戶端透過直接存取來源而繞過預期路徑。
+  wrong:
+    a: 暴露的來源允許流量走一條可能不經過預期 WAF 強制執行點的路徑。
+    c: Gateway policy 會保護其自身的流量路徑，限制可繞過該路徑的存取也是架構的一部分。
+    d: Detection 模式不會封鎖符合條件的流量，也不是長期的繞過風險緩解措施。
+sources:
+- url: https://learn.microsoft.com/en-us/azure/networking/design-guide/web-application-firewall
+  title: Web Application Firewall for Azure networks (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - Associate the policy with one or more targets to control protection scope
+  - Deploy WAF as a policy attached to either Azure Application Gateway
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

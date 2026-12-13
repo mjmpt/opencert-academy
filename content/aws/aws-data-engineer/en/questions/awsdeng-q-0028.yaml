@@ -1,0 +1,47 @@
+id: awsdeng-q-0028
+exam: aws-data-engineer
+exam_version: DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)
+objective_ids:
+- awsdeng-store-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An analyst can call the Glue API but gets an authorization failure when querying a Lake Formation governed
+  table. The table metadata is visible.
+question: Which check is the most relevant next step?
+options:
+- id: a
+  text: Grant administrator access to every user because visibility proves the data policy is broken.
+- id: b
+  text: Run a crawler again because crawling grants data permissions to consumers.
+- id: c
+  text: Change the S3 storage class because it controls catalog authorization.
+- id: d
+  text: Review IAM permissions for service APIs and Lake Formation permissions for the catalog resource and underlying
+    data.
+answer:
+- d
+explanation:
+  correct: Requests to governed catalog resources and their underlying data must satisfy applicable IAM and Lake
+    Formation checks. Metadata visibility does not prove data access.
+  wrong:
+    a: Broad administrator access is not a least-privilege diagnosis and is not justified by the symptom.
+    b: Crawlers discover metadata; they do not grant consumer permissions.
+    c: Storage class affects object access characteristics, not Lake Formation authorization.
+sources:
+- url: https://docs.aws.amazon.com/AmazonS3/latest/userguide/grant-permissions-tables.html
+  title: Managing access to a table or database with Lake Formation
+  checked: '2026-12-13'
+  expect:
+  - both IAM and Lake Formation
+  - underlying data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

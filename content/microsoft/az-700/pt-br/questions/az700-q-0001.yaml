@@ -1,0 +1,23 @@
+id: az700-q-0001
+exam: az-700
+lang: pt-br
+scenario: Uma empresa conectará uma nova VNet do Azure a um datacenter existente por VPN. O IPAM indica que o datacenter
+  usa 10.0.0.0/8, e o intervalo proposto para a VNet é 10.42.0.0/16.
+question: O que o engenheiro de rede deve fazer antes de implantar a VNet?
+options:
+- id: a
+  text: Manter o intervalo, pois o tráfego da VPN usa criptografia
+- id: b
+  text: Criar sub-redes separadas para cada carga de trabalho no mesmo intervalo
+- id: c
+  text: Selecionar um intervalo sem sobreposição após verificar as redes conectadas
+- id: d
+  text: Usar um prefixo de IP público para o espaço de endereços da VNet
+explanation:
+  correct: Uma VNet conectada e um datacenter precisam de espaços de endereços sem sobreposição para permitir o
+    roteamento sem ambiguidades. A criptografia não resolve a sobreposição de IPs.
+  wrong:
+    a: A criptografia da VPN protege o tráfego, mas não permite rotear prefixos privados sobrepostos sem ambiguidades.
+    b: Os limites das sub-redes dentro da VNet não eliminam a sobreposição com o datacenter.
+    d: Um Prefixo de IP Público reserva endereços públicos; ele não define o espaço de endereços privados de uma
+      VNet.

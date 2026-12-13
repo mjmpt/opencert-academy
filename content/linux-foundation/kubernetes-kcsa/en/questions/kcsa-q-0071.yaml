@@ -1,0 +1,44 @@
+id: kcsa-q-0071
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-3.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An administrator configures an audit policy with a broad metadata rule before a narrower rule intended
+  to record ConfigMap request bodies in the production namespace. A production update matches both rules.
+question: Which audit level is selected for that update?
+options:
+- id: a
+  text: Request, because the API server combines the detail from all matching rules.
+- id: b
+  text: Metadata, because the first matching rule determines the level.
+- id: c
+  text: RequestResponse, because the more detailed matching rule takes priority.
+- id: d
+  text: None, because broad rules are treated as exclusions.
+answer:
+- b
+explanation:
+  correct: Audit policy rules are evaluated in order, and the first matching rule sets the event level. A broad
+    earlier rule can shadow a later specific rule.
+  wrong:
+    a: Rules are not merged to produce a combined level.
+    c: The policy does not choose the most detailed matching rule.
+    d: Metadata records events; it is not an implicit exclusion.
+sources:
+- url: https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/
+  title: Auditing (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

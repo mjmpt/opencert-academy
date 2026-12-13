@@ -1,0 +1,27 @@
+id: awsscs-q-0009
+exam: aws-security-specialty
+lang: es
+scenario: Un ingeniero de seguridad no encuentra registros coincidentes de una consulta DNS sospechosa en el grupo de registros
+  de consultas de Resolver. La VPC de la carga de trabajo permite que un equipo de aplicaciones configure el reenvío DNS personalizado.
+question: ¿Cuál es la mejor conclusión inicial y el seguimiento recomendado?
+options:
+- id: a
+  text: Concluya que no se consultó el nombre de host porque los registros de Resolver son la fuente autoritativa para todas
+    las rutas DNS.
+- id: b
+  text: Aumente el período del Historial de eventos de CloudTrail porque las consultas DNS son eventos de administración.
+- id: c
+  text: Deshabilite el reenviador personalizado para que el resultado de la consulta existente sea completo.
+- id: d
+  text: Verifique la ruta del resolver de la carga de trabajo y la configuración del registro antes de considerar que el resultado
+    vacío constituye evidencia.
+explanation:
+  correct: Los registros de consultas de Resolver cubren las rutas de Resolver configuradas. Una ruta de reenvío personalizada
+    puede usar otro resolver, por lo que debe establecerse la cobertura antes de interpretar una ausencia.
+  wrong:
+    a: La existencia de un grupo de registros de Resolver no demuestra que todas las consultas de la carga de trabajo pasen
+      por el punto de conexión de Resolver registrado.
+    b: Los registros de consultas DNS no son eventos de administración de CloudTrail, y ampliar el Historial de eventos no
+      añadiría estos datos de origen.
+    c: Deshabilitar una ruta de resolver de producción es una medida disruptiva y no permite establecer si la consulta anterior
+      ocurrió. Primero, rastree e instrumente la ruta existente.

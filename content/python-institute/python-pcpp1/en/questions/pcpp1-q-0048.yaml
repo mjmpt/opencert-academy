@@ -1,0 +1,44 @@
+id: pcpp1-q-0048
+exam: python-pcpp1
+exam_version: PCPP1-32-101 Exam Syllabus, aligned with PCPP-32-101
+objective_ids:
+- python-pcpp1-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team is modernizing a Tkinter application. Its existing classic labels set foreground and background
+  colors directly, but the replacement labels should use themed widgets.
+question: What change should the team make to configure the new labels' appearance?
+options:
+- id: a
+  text: Configure a ttk style and apply that style to the themed labels.
+- id: b
+  text: Add a recurring event binding that reapplies colors after each redraw.
+- id: c
+  text: Keep the classic color options because themed widgets accept every classic option unchanged.
+- id: d
+  text: Move the color values into the event loop so the operating system chooses them.
+answer:
+- a
+explanation:
+  correct: Ttk separates widget behavior from appearance and uses ttk.Style for styling rather than classic fg and
+    bg widget options.
+  wrong:
+    b: A binding handles events and does not replace the themed widget styling mechanism.
+    c: Ttk widgets are not fully compatible with classic widget options, including the cited styling options.
+    d: The event loop dispatches events; it does not configure a widget's appearance.
+sources:
+- url: https://docs.python.org/3/library/tkinter.ttk.html
+  title: tkinter.ttk, Tk themed widgets
+  checked: '2026-12-13'
+  expect:
+  - ttk.Style
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

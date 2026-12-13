@@ -1,0 +1,22 @@
+id: pcet-q-0050
+exam: python-pcet
+lang: es
+scenario: Una importación de almacén falla solo con un registro anonimizado. Durante una sesión de pdb, el ingeniero quiere
+  pasar al marco de la función que llamó y examinar el valor local que se pasó al analizador.
+question: ¿Qué enfoque de depuración permite directamente esta inspección?
+options:
+- id: a
+  text: Reinicie el proceso con la optimización activada para conservar el marco donde ocurrió el fallo.
+- id: b
+  text: Use el comando de navegación entre marcos para subir y luego imprima el nombre local.
+- id: c
+  text: Use la detección de unittest para enumerar las variables del marco de pila activo.
+- id: d
+  text: Lea el mensaje final de excepción, ya que siempre incluye todos los valores locales.
+explanation:
+  correct: La navegación entre marcos de pdb y la impresión de expresiones permiten inspeccionar directamente las variables
+    locales de la función que llamó.
+  wrong:
+    a: La optimización no conserva ni muestra un marco del depurador.
+    c: La detección de pruebas encuentra pruebas y no expone un marco activo de la aplicación.
+    d: Los mensajes de excepción no necesariamente incluyen los valores de las variables locales.

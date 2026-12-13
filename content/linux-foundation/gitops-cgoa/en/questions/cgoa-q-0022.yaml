@@ -1,0 +1,44 @@
+id: cgoa-q-0022
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer deploys the same service to staging and production. A copied manifest caused staging to inherit
+  the production hostname, and the change is not visible in the repository's environment paths.
+question: What should the team change to make the environment target reviewable?
+options:
+- id: a
+  text: Create explicit environment-specific configuration and point each reconciler to its intended path.
+- id: b
+  text: Add a manual deployment checklist that records the hostname after each release.
+- id: c
+  text: Let the reconciler infer the environment from the current cluster hostname.
+- id: d
+  text: Keep one shared manifest and rely on operators to edit it before each sync.
+answer:
+- a
+explanation:
+  correct: Explicit environment configuration makes each desired target inspectable and connects it to a defined
+    source path.
+  wrong:
+    b: A checklist records observations but leaves the source of desired state implicit.
+    c: Inferring the target from live values can preserve an incorrect value instead of declaring intent.
+    d: Editing one shared source before each sync makes the target ambiguous and difficult to audit.
+sources:
+- url: https://fluxcd.io/flux/components/kustomize/kustomizations/
+  title: Kustomization (Flux)
+  checked: '2026-12-13'
+  expect:
+  - path to the directory in the Source Artifact
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

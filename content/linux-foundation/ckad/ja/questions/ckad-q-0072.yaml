@@ -1,0 +1,35 @@
+id: ckad-q-0072
+exam: ckad
+lang: ja
+objective_ids:
+- ckad-5.3
+type: single
+difficulty_target: hard
+scenario: 正しい Host ヘッダーを含むリクエストが Ingress ルールに一致しますが、コントローラーは upstream エラーを返します。Ingress は Service `orders` のポート 8080
+  を指定しています。
+question: バックエンドへの接続問題を切り分けるために、次に確認する項目として最適なのはどれですか？
+options:
+- id: a
+  text: 同じ Service バックエンドを使う別のホストルールを作成する。
+- id: b
+  text: コントローラーを確認せずに、Ingress のパスを ImplementationSpecific に変更する。
+- id: c
+  text: Service のポートマッピングと、ready なエンドポイントがあるかを調べる。
+- id: d
+  text: Service バックエンドを現在の Pod IP に置き換える。
+answer:
+- c
+explanation:
+  correct: ホストとパスのマッチングが確認できたら、指定された Service がポート 8080 を公開し、ready なエンドポイントにルーティングしていることを確認します。
+  wrong:
+    a: 同じホストルールを重複しても、Service のマッピングやエンドポイントの健全性は修復されません。
+    b: パスの解釈を変更しても、一致済みのルートで upstream エラーが発生する問題とは関係ありません。
+    d: Ingress のバックエンドは Service を参照します。Service は Pod の入れ替わりに対して安定したアドレスを提供します。
+sources:
+- url: https://kubernetes.io/docs/concepts/services-networking/ingress/
+  title: Ingress (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - map traffic to different backends based on rules
+  - pathType
+  - ingressClassName

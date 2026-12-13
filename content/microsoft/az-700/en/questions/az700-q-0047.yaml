@@ -1,0 +1,51 @@
+id: az700-q-0047
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-private-1
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company has private endpoints for two storage accounts of the same service
+  type. The administrator wants private DNS for both without losing either endpoint
+  record. Select two actions.
+question: Which two actions should the administrator take?
+options:
+- id: a
+  text: Link the appropriate private DNS zone to the virtual networks that need resolution
+- id: b
+  text: Associate the same single-service private DNS zone with both endpoint zone
+    groups without checking record behavior
+- id: c
+  text: Use the documented service-specific private DNS zone and keep endpoint records
+    correctly associated
+- id: d
+  text: Replace application hostnames with each endpoint NIC IP address
+answer:
+- a
+- c
+explanation:
+  correct: Private endpoint DNS depends on linked private zones and careful handling
+    of multiple endpoints for like services.
+  wrong:
+    b: Microsoft warns that associating one zone with multiple endpoints for like
+      services can remove the initial A record.
+    d: Hard-coded IPs bypass DNS and can break TLS hostname validation and service
+      behavior.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns
+  title: Azure Private Endpoint DNS configuration (Microsoft Learn)
+  checked: '2026-12-13'
+  expect:
+  - correctly configure your DNS settings to resolve the private endpoint IP address
+  - A private DNS zone can be linked to your virtual network
+  - DNS resolution and access control are independent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

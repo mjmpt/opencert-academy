@@ -1,0 +1,46 @@
+id: pcdb-q-0024
+exam: gcp-pcdb
+exam_version: Exam guide v1.2
+objective_ids:
+- gcp-pcdb-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A sensor platform writes millions of small measurements and primarily retrieves recent values by device
+  key. The team does not need joins or multi-table transactions for this path.
+question: Which data service best matches the stated access pattern?
+options:
+- id: a
+  text: Bigtable with a tested key design for device readings
+- id: b
+  text: Cloud SQL with one normalized row for every measurement
+- id: c
+  text: Firestore with one nested document for the entire fleet
+- id: d
+  text: BigQuery queried for each live device request
+answer:
+- a
+explanation:
+  correct: Bigtable is designed for high-throughput, scalable key-value data, and the keyed device lookup is aligned
+    with that model if its row design is validated.
+  wrong:
+    b: A relational service can store measurements, but the stated high-volume key-value pattern makes Bigtable
+      the closer initial fit.
+    c: One document for the entire fleet creates an unsuitable access and update boundary for frequent individual
+      readings.
+    d: BigQuery is suited to analytics, while the requirement is a live keyed operational lookup.
+sources:
+- url: https://docs.cloud.google.com/bigtable/docs/overview
+  title: Bigtable overview
+  checked: '2026-12-13'
+  expect:
+  - key-value data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

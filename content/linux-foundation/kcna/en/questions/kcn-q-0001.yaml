@@ -1,0 +1,47 @@
+id: kcn-q-0001
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-fund-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A deployment rollout reports three desired replicas but only two Ready Pods.
+  Which interpretation best fits the API model?
+question: What does the difference between desired and Ready replicas indicate?
+options:
+- id: a
+  text: The Deployment spec records the desired count, and status reports observed
+    progress.
+- id: b
+  text: The API server has rejected the third Pod even though the Deployment exists.
+- id: c
+  text: The scheduler has already confirmed that all three containers serve traffic.
+- id: d
+  text: A Service selector automatically increases the Deployment replica count.
+answer:
+- a
+explanation:
+  correct: The spec describes the target and status reports what controllers have
+    observed so far. Inspect Pod events to find why the third replica is not Ready.
+  wrong:
+    b: A Deployment object can exist while its controller continues reconciling; existence
+      alone does not establish rejection.
+    c: The reported Ready count is two, so the scheduler has not confirmed three serving
+      containers. Scheduling also differs from application traffic.
+    d: A Service selects endpoints. It does not scale a Deployment.
+sources:
+- url: https://kubernetes.io/docs/concepts/overview/working-with-objects/
+  title: Working with Kubernetes Objects
+  checked: '2026-12-12'
+  expect:
+  - desired state
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

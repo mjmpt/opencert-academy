@@ -1,0 +1,25 @@
+id: az700-q-0014
+exam: az-700
+lang: fr
+scenario: Le responsable d’un service signale une perte intermittente de paquets entre une machine virtuelle Azure
+  et un point de terminaison partenaire. Un test ponctuel réussit, et l’équipe des opérations a besoin de mesures
+  continues.
+question: Quelle fonctionnalité convient le mieux à l’observation continue de la connexion ?
+options:
+- id: a
+  text: Secure Score monitoring because it records network packet loss.
+- id: b
+  text: IP flow verify run once with the current source and destination tuple.
+- id: c
+  text: A route table export reviewed after each reported failure.
+- id: d
+  text: Connection Monitor configured between the VM and the partner endpoint.
+explanation:
+  correct: Connection Monitor assure une surveillance continue des points de terminaison et mesure notamment la
+    perte de paquets et la latence. Il convient donc à un problème intermittent.
+  wrong:
+    a: Secure Score décrit la posture de sécurité, et non les performances des connexions à l’exécution.
+    b: IP flow verify évalue une décision NSG précise à un instant donné et ne surveille pas les performances en
+      continu.
+    c: Un export de routes peut aider à examiner le routage, mais ne mesure pas en continu l’accessibilité ni la
+      perte de paquets.

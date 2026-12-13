@@ -1,0 +1,44 @@
+id: ckad-q-0047
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod is admitted in namespace analytics but remains Pending. Its event says 0/5 nodes are available because
+  the Pod request for memory cannot be satisfied. The namespace quota has substantial memory remaining.
+question: Which adjustment addresses the reported constraint?
+options:
+- id: a
+  text: Increase the namespace pods object-count quota
+- id: b
+  text: Review the Pod memory request and eligible nodes’ allocatable memory
+- id: c
+  text: Raise the memory limit while leaving the request unchanged
+- id: d
+  text: Delete the namespace ResourceQuota so the scheduler can retry
+answer:
+- b
+explanation:
+  correct: The scheduler event identifies a placement constraint involving the request and node allocatable memory.
+    Remaining namespace quota does not create node capacity.
+  wrong:
+    a: A Pod count ceiling is unrelated to the stated memory placement failure.
+    c: A higher limit does not reduce the request used for scheduling.
+    d: Deleting quota does not add memory to eligible nodes and is broader than needed.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - the kube-scheduler uses this information to decide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

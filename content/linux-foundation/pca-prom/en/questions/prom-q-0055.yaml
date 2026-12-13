@@ -1,0 +1,44 @@
+id: prom-q-0055
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-instrumentation-client-libraries
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Go service team wants to expose internal request metrics through an HTTP endpoint for Prometheus. The
+  application uses no metrics framework yet.
+question: Which implementation approach best fits the service?
+options:
+- id: a
+  text: Install a node exporter and expect it to infer the application's request outcomes.
+- id: b
+  text: Configure Prometheus to read the application's process memory directly.
+- id: c
+  text: Send every request event to the Prometheus server as an individual scrape response.
+- id: d
+  text: Add a Go Prometheus client library and expose its registered metrics on an HTTP endpoint.
+answer:
+- d
+explanation:
+  correct: The client library fits the application's language, tracks metrics in code, and exposes them for scraping.
+  wrong:
+    a: A host exporter reports host metrics and does not infer application request outcomes.
+    b: Prometheus scrapes an exposed endpoint; it does not inspect arbitrary process memory.
+    c: Scraping reads current tracked metric state, not a stream of each event.
+sources:
+- url: https://prometheus.io/docs/instrumenting/clientlibs/
+  title: Client libraries (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - Choose a Prometheus client library that matches the language
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ghactions-q-0020
+exam: github-actions
+lang: pt-br
+scenario: Um repositório exige revisões fixas de ações para um fluxo de trabalho de produção. Uma pessoa revisora
+  está atualizando actions/checkout após analisar uma versão upstream.
+question: Qual referência garante melhor que o fluxo de trabalho solicite a revisão da ação analisada?
+options:
+- id: a
+  text: actions/checkout@um SHA de commit completo verificado no repositório da ação
+- id: b
+  text: actions/checkout@v4
+- id: c
+  text: actions/checkout@main
+- id: d
+  text: actions/checkout@latest
+explanation:
+  correct: Um SHA de commit completo fixa a revisão solicitada da ação. A pessoa revisora deve verificar se o SHA
+    pertence ao repositório da ação pretendida.
+  wrong:
+    b: Uma tag de versão é legível, mas pode ser movida ou excluída.
+    c: Uma branch pode avançar e apontar para códigos diferentes posteriormente.
+    d: Um rótulo latest não é uma revisão de origem imutável e pode mudar com o tempo.

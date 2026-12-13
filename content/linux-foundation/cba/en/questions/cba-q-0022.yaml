@@ -1,0 +1,46 @@
+id: cba-q-0022
+exam: cba
+exam_version: Current public CBA curriculum, unversioned
+objective_ids:
+- cba-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Backstage user can open a custom dashboard, but its API request fails. The dashboard frontend renders,
+  and the operations team needs to locate the server-side feature boundary.
+question: Which component should the team investigate first for the server-side API behavior?
+options:
+- id: a
+  text: The frontend app extension tree, which stores the plugin database records.
+- id: b
+  text: The backend and its plugins, which wire server-side features and services together.
+- id: c
+  text: The browser route binding, which executes database migrations.
+- id: d
+  text: Core UI extensions, which provide credentials to every external API.
+answer:
+- b
+explanation:
+  correct: The Backstage backend is the server-side part that wires backend plugins and services. Its endpoint and
+    dependencies are the relevant investigation path.
+  wrong:
+    a: The extension tree assembles frontend structure. It does not store plugin database records.
+    c: Route bindings resolve navigation relationships; they do not run database migrations.
+    d: UI extensions do not automatically provide credentials to every external service.
+sources:
+- url: https://backstage.io/docs/overview/architecture-overview/
+  title: Architecture overview (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - backend plugins
+  - server-side part
+  - wiring things together
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

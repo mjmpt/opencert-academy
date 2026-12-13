@@ -1,0 +1,45 @@
+id: kca-q-0080
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-6.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new Pod request is denied by a Kyverno validating policy and no Pod is created. The operator must identify
+  evidence about that specific blocked request.
+question: Which evidence should the operator prioritize alongside metrics?
+options:
+- id: a
+  text: The Helm release history without examining the request outcome.
+- id: b
+  text: A PolicyReport for the Pod that never existed in the cluster.
+- id: c
+  text: The admission response or Kubernetes Events associated with the rejected request.
+- id: d
+  text: A dashboard screenshot showing only cluster-wide request totals.
+answer:
+- c
+explanation:
+  correct: Metrics help investigate blocked requests, and Kubernetes Events or admission evidence provide request-level
+    clues. Reports describe resources that exist in the cluster.
+  wrong:
+    a: Helm history may show configuration changes but does not explain the individual admission decision.
+    b: A denied create does not leave an ordinary extant resource for a PolicyReport to describe.
+    d: Aggregate totals lack the request-level context needed to identify why this Pod was blocked.
+sources:
+- url: https://kyverno.io/docs/guides/reports/
+  title: Policy Reports
+  checked: '2026-12-13'
+  expect:
+  - use metrics and Kubernetes Events to investigate blocked requests
+  - Reports describe resources that exist in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

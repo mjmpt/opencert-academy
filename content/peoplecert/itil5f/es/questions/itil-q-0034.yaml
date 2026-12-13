@@ -1,0 +1,27 @@
+id: itil-q-0034
+exam: itil5f
+lang: es
+scenario: Un servicio probado debe pasar a producción con personal formado, comprobaciones
+  de preparación y un plan de reversión. Una semana después, comienza la operación
+  diaria y la asistencia a los consumidores.
+question: ¿Qué actividades se realizan y en qué orden?
+options:
+- id: a
+  text: Solo entregar, ya que la operación es opcional
+- id: b
+  text: Operar primero y hacer la transición cuando convenga
+- id: c
+  text: El soporte sustituye por completo a la transición
+- id: d
+  text: Hacer la transición a producción y, después, operar, entregar y dar soporte
+    como parte del servicio continuo
+explanation:
+  correct: La transición introduce la oferta probada en el entorno de producción.
+    A partir de ahí, la operación, la entrega y el soporte mantienen el valor.
+  wrong:
+    a: La introducción, la operación y la asistencia a los consumidores tienen fines
+      distintos. Se necesitan las tres.
+    b: Operar antes de comprobar que todo está preparado provoca incidentes evitables
+      en producción.
+    c: El soporte es una actividad continua que sigue a la transición, no un sustituto
+      de una introducción controlada.

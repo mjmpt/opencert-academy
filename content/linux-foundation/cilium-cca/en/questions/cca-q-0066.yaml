@@ -1,0 +1,46 @@
+id: cca-q-0066
+exam: cilium-cca
+objective_ids:
+- cilium-cca-bgp-external-networking-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application in one namespace must reach a single external partner CIDR through an approved gateway
+  address. Other application traffic should retain its existing path.
+question: Which Cilium design most directly matches this selective egress requirement?
+options:
+- id: a
+  text: Advertise every pod prefix to the partner router and leave source handling unchanged.
+- id: b
+  text: Enable a cluster-wide policy that selects every pod and every external CIDR.
+- id: c
+  text: Set a wider native routing CIDR so all external destinations preserve pod addresses.
+- id: d
+  text: Apply an egress gateway policy scoped to the workload and destination, after confirming prerequisites.
+answer:
+- d
+explanation:
+  correct: An egress gateway policy can select the workload and destination for gateway egress while leaving other
+    traffic on its existing path, subject to prerequisites.
+  wrong:
+    a: Advertising pod prefixes does not direct only the selected workload and destination through an approved gateway
+      address.
+    b: Selecting every pod and external CIDR would alter unrelated application traffic, contrary to the requirement.
+    c: A wider native routing CIDR can affect broader external traffic and does not selectively route this workload
+      and partner CIDR through an approved gateway address.
+sources:
+- url: https://docs.cilium.io/en/stable/network/egress-gateway/egress-gateway/
+  title: Egress Gateway (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - routes all IPv4 and IPv6 connections originating from pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

@@ -1,0 +1,20 @@
+id: ckad-q-0047
+exam: ckad
+lang: zh-hans
+scenario: 某个 Pod 已在 `analytics` 命名空间中准入，但仍处于 Pending 状态。事件显示 5 个节点均不可用，因为无法满足该 Pod 的内存请求。命名空间配额仍有大量剩余内存。
+question: 哪项调整可以解决报告中指出的限制？
+options:
+- id: a
+  text: 提高命名空间的 Pod 对象数量配额
+- id: b
+  text: 检查 Pod 的内存请求和符合条件节点的可分配内存
+- id: c
+  text: 提高内存限制，同时保持请求不变
+- id: d
+  text: 删除命名空间 ResourceQuota，以便调度器重试
+explanation:
+  correct: 调度器事件指出了涉及资源请求和节点可分配内存的放置限制。命名空间配额有剩余，并不会增加节点容量。
+  wrong:
+    a: Pod 数量上限与所述内存放置失败无关。
+    c: 提高限制不会降低调度所依据的资源请求。
+    d: 删除配额不会为符合条件的节点增加内存，而且处理范围过大。

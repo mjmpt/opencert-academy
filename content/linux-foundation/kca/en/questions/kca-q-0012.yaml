@@ -1,0 +1,49 @@
+id: kca-q-0012
+exam: kca
+objective_ids:
+- kca-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A security reviewer sees a Kyverno policy bundle in the registry and asks whether its publication alone
+  activates the policies in the cluster. Kyverno controllers are running, but no deployment process has retrieved
+  the new reference.
+question: What is the correct operational conclusion?
+options:
+- id: a
+  text: The policies become active automatically because OCI publication registers them with the API server.
+- id: b
+  text: The cluster must restart its API server to discover policy files in the registry.
+- id: c
+  text: The bundle is distributed content, and a separate workflow must consume and apply the intended policies.
+- id: d
+  text: The registry converts the bundle into a Kyverno controller deployment when it is pushed.
+answer:
+- c
+explanation:
+  correct: OCI distribution stores the policy bundle. A cluster workflow must retrieve and apply the intended policy
+    content.
+  wrong:
+    a: Pushing an artifact does not register its resources with Kubernetes or activate them.
+    b: An API server restart does not retrieve the bundle or apply its policies.
+    d: A policy bundle is not a controller installation or a running container.
+sources:
+- url: https://main.kyverno.io/docs/kyverno-cli/reference/kyverno_oci/
+  title: kyverno oci command reference (Kyverno)
+  checked: '2026-12-13'
+  expect:
+  - Pushes
+  - pulls
+  - validates
+  - inspects
+  - and resolves Kyverno CEL Policy Bundles in OCI registries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public KCA domains and competencies; no outline revision date stated

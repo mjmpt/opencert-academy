@@ -1,0 +1,43 @@
+id: psmi-q-0003
+exam: psm-i
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide
+objective_ids:
+- psmi-framework-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: At Sprint Review, stakeholders see a demo but cannot tell whether it includes all work that meets the
+  product quality standard.
+question: Which artifact commitment most directly provides the shared quality description for an Increment?
+options:
+- id: a
+  text: Product Goal
+- id: b
+  text: Sprint Goal
+- id: c
+  text: Definition of Done
+- id: d
+  text: Product Backlog ordering
+answer:
+- c
+explanation:
+  correct: The Definition of Done describes the state of an Increment when it meets required quality measures.
+  wrong:
+    a: Product Goal describes a future state of the product.
+    b: Sprint Goal is the single objective for the Sprint.
+    d: Ordering helps clarify what is needed, not the quality state of an Increment.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - Transparency enables inspection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

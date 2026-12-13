@@ -1,0 +1,30 @@
+id: az700-q-0039
+exam: az-700
+exam_version: "Skills measured as of July 27, 2026"
+objective_ids: [az700-delivery-2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company hosts several HTTPS sites on one Application Gateway frontend. Each site has a distinct hostname and certificate, and `/api/*` for one site must reach a separate pool."
+question: "Which two configuration decisions support this design? Select two."
+options:
+  - { id: a, text: "Use a single basic listener and assume it selects the hostname-specific certificate." }
+  - { id: b, text: "Use host-based listeners with certificates that cover their corresponding names." }
+  - { id: c, text: "Use a path-based rule for `/api/*` on the relevant listener." }
+  - { id: d, text: "Use a Load Balancer rule to inspect the HTTPS URL path." }
+answer: [b, c]
+explanation:
+  correct: "Host-based listeners distinguish site names and bind suitable certificates; a path map can route `/api/*` to its own backend."
+  wrong:
+    a: "A basic listener does not provide the required host-specific site selection and certificate mapping."
+    d: "Azure Load Balancer operates at Layer 4 and does not inspect HTTPS URL paths."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/application-gateway/how-application-gateway-works
+    title: "How an application gateway works (Microsoft Learn)"
+    checked: 2026-12-12
+    expect: ["accepts incoming traffic on one or more listeners", "route requests to different backend pools based on the URL path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

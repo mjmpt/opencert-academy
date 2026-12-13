@@ -1,0 +1,23 @@
+id: ghf-q-0064
+exam: github-foundations
+lang: es
+scenario: Una persona coordinadora de lanzamientos necesita encontrar todas las incidencias abiertas sin responsable y comparar
+  su prioridad y fecha prevista. El proyecto ya contiene esos campos.
+question: ¿Qué diseño del proyecto facilita mejor esta revisión?
+options:
+- id: a
+  text: Una vista de tabla que muestre los campos pertinentes
+- id: b
+  text: Un tablero agrupado únicamente por estado actual
+- id: c
+  text: Una hoja de ruta que muestre fechas sin el campo de prioridad
+- id: d
+  text: Un gráfico que resuma los elementos completados
+explanation:
+  correct: Una tabla puede mostrar y comparar varios campos de elementos en una lista compacta, lo que resulta adecuado para
+    clasificar incidencias sin responsable.
+  wrong:
+    b: Un tablero agrupado únicamente por estado destaca la etapa del flujo de trabajo y quizá no muestre todos los campos
+      de comparación juntos.
+    c: Una hoja de ruta destaca la ubicación en la cronología y omite la comparación solicitada de responsables y prioridades.
+    d: Un gráfico de elementos completados no identifica cada elemento de trabajo abierto y sin asignar.

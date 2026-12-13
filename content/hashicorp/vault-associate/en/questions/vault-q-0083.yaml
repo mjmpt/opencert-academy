@@ -1,0 +1,44 @@
+id: vault-q-0083
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5h
+lang: en
+difficulty_target: medium
+type: single
+scenario: An application encrypts customer records with Transit and assumes Vault retains the submitted plaintext
+  for later retrieval. The application needs to preserve records itself.
+question: What change should the engineer make?
+options:
+- id: a
+  text: Use the Transit key name as a storage path for each record.
+- id: b
+  text: Enable KV v2 underneath the Transit mount so Transit persists its inputs.
+- id: c
+  text: Store the ciphertext returned by Transit in the application's data store.
+- id: d
+  text: Use the Transit decrypt endpoint as a permanent archive.
+answer:
+- c
+explanation:
+  correct: Transit does not store submitted data. The caller persists ciphertext and submits it later for decryption.
+  wrong:
+    a: A Transit key name identifies cryptographic key configuration, not a record storage path.
+    b: Transit and KV are separate engines; KV is not mounted underneath Transit to persist its inputs.
+    d: Decrypt is an operation on submitted ciphertext, not an archive service.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: HashiCorp Vault documentation
+  checked: '2026-12-12'
+  expect:
+  - The transit secrets engine handles cryptographic functions on data in-transit. Vault doesn't store the data
+    sent to the secrets engine.
+origin: ai-draft
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

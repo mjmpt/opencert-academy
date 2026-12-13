@@ -1,0 +1,20 @@
+id: pmp-q-0205
+exam: pmp
+lang: pl
+scenario: Podczas przeglądu wniosków z projektu ustalono, że spotkania statusowe z dostawcą pochłaniają dwa dni miesięcznie. Zmieniony proces likwiduje jedno spotkanie i przenosi raportowanie do trybu asynchronicznego. Oszczędności zostaną zmierzone w kolejnym kwartale.
+question: Który ciąg działań w ramach zarządzania ryzykiem i doskonalenia przedstawiono?
+options:
+- id: a
+  text: Przeprowadzenie retrospektywy
+- id: b
+  text: Zapisanie wniosku
+- id: c
+  text: Przedstawienie wniosku przy zamknięciu projektu
+- id: d
+  text: Wykorzystanie wniosków do aktualizacji procesów, zmierzenie efektów i uwzględnienie ich w zasobach procesowych organizacji
+explanation:
+  correct: Pełny ciąg wykorzystania wniosków obejmuje zmianę procesu, pomiar efektów i aktualizację zasobów procesowych.
+  wrong:
+    a: Sama retrospektywa nie zmienia żadnego procesu.
+    b: Zapisanie informacji przechowuje wniosek, ale nie oznacza jego zastosowania.
+    c: Przedstawienie wniosku służy komunikacji. Jego wykorzystanie prowadzi do usprawnień.

@@ -1,0 +1,20 @@
+id: az700-q-0008
+exam: az-700
+lang: zh-hant
+scenario: Private DNS 區域包含正確的資料庫記錄，且已連結至應用程式 VNet。應用程式 VM 使用直接在 VNet 上設定的自訂 DNS 伺服器，無法解析該名稱。
+question: 接下來最適合檢查哪項設計？
+options:
+- id: a
+  text: 設定自訂解析器，透過 Azure DNS Private Resolver 輸入端點轉送私人尾碼
+- id: b
+  text: 以公用 DNS 區域取代私人區域
+- id: c
+  text: 確認 VM 具有面向網際網路的公用 IP 位址
+- id: d
+  text: 讓 VNet 與自身建立對等互連，以套用 Private DNS 區域連結
+explanation:
+  correct: VM 會將查詢傳送至自訂解析器。該解析器需要通往 Azure DNS 的轉送路徑，例如以解析器輸入端點為目標的條件式轉送器。
+  wrong:
+    b: 將區域改為公用會暴露命名空間，仍無法修正自訂 DNS 查詢路徑。
+    c: 面向網際網路的位址與私人區域解析無關，也無法修正自訂 DNS 的查詢路徑。
+    d: Private DNS 區域連結與 VNet 對等互連用途不同；讓 VNet 與自身建立對等互連並非 DNS 解決方案。

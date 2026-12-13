@@ -1,0 +1,45 @@
+id: cks-q-0073
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A payment API fails after the platform team makes its image filesystem read-only. Logs show a write attempt
+  under /run/cache, and the application only needs temporary cache data during the Pod lifetime.
+question: Which change best preserves a read-only container root while meeting this runtime requirement?
+options:
+- id: a
+  text: Mount a narrowly scoped emptyDir at /run/cache for the application container.
+- id: b
+  text: Set readOnlyRootFilesystem to false for every container in the Deployment.
+- id: c
+  text: Run the application as root so it can write to the image filesystem.
+- id: d
+  text: Copy the running container filesystem into a persistent volume.
+answer:
+- a
+explanation:
+  correct: A dedicated emptyDir gives the application a writable temporary path while its root filesystem remains
+    read-only. Its contents are tied to the Pod lifecycle.
+  wrong:
+    b: Disabling the control for all containers restores broad writes instead of granting only the required path.
+    c: Root identity does not provide a narrow write boundary and increases process privilege.
+    d: Copying the filesystem does not solve the scoped temporary-write need and introduces an unnecessary persistent
+      copy.
+sources:
+- url: https://kubernetes.io/docs/concepts/storage/volumes/
+  title: Volumes (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - At its core, a volume is a directory, possibly with some data in it
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

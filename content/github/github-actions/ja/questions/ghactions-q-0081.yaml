@@ -1,0 +1,20 @@
+id: ghactions-q-0081
+exam: github-actions
+lang: ja
+scenario: ジョブは self-hosted、linux、arm64、release ラベルを要求しています。アイドル状態のランナーには self-hosted、linux、x64、release ラベルがあります。
+question: 管理者はまず何を調査すべきですか？
+options:
+- id: a
+  text: アーキテクチャラベルの不一致
+- id: b
+  text: ランナーグループで、より多くの同時ジョブが有効になっているかどうか
+- id: c
+  text: ワークフロートークンにリポジトリへの書き込み権限があるかどうか
+- id: d
+  text: 静的 IP 範囲が設定されているかどうか
+explanation:
+  correct: 正解です。x64 ランナーは、要求された arm64 ラベルを満たせません。
+  wrong:
+    b: 容量が不足している場合は同時実行数が関係しますが、このランナーは対象外です。
+    c: トークン権限は、スケジュール後の API アクセスに影響します。
+    d: 静的 IP 設定は送信トラフィックに影響しますが、スケジューリングには影響しません。

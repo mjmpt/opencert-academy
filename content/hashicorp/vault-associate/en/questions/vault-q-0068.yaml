@@ -1,0 +1,44 @@
+id: vault-q-0068
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5c
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer says Transit encryption means plaintext never enters the application environment. The service
+  submits records to Vault and later decrypts them for processing.
+question: Which response correctly describes the data flow?
+options:
+- id: a
+  text: Yes. The key stays in Vault, so the caller never handles plaintext.
+- id: b
+  text: Yes. Vault automatically writes ciphertext into the application's database.
+- id: c
+  text: No. The caller submits plaintext for encryption and receives plaintext when it requests decryption.
+- id: d
+  text: No. Transit returns its key so the application can encrypt locally.
+answer:
+- c
+explanation:
+  correct: The caller handles plaintext at the encrypt and decrypt boundaries, so the application must protect those
+    paths.
+  wrong:
+    a: Keeping key material in Vault does not prevent the caller from handling input and decrypted output.
+    b: Transit does not automatically persist ciphertext in an external database.
+    d: Transit performs the operation without returning the key to the caller.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: Transit Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+  - Vault doesn't store the data sent to the secrets engine.
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

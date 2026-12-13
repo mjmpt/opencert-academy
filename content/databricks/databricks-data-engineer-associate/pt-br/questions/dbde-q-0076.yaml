@@ -1,0 +1,22 @@
+id: dbde-q-0076
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Uma execução do Lakeflow Jobs está marcada como “Concluída com falhas”. Uma tarefa intermediária de validação
+  falhou, enquanto a tarefa de publicação downstream aparece como bem-sucedida.
+question: O que a pessoa responsável pela resposta deve inspecionar para determinar os resultados reais das tarefas
+  do job?
+options:
+- id: a
+  text: Somente o rótulo do status geral do job
+- id: b
+  text: O grafo da execução e os detalhes de cada tarefa
+- id: c
+  text: Somente a configuração do agendamento do job
+- id: d
+  text: A política do cluster sem abrir a execução
+explanation:
+  correct: O grafo e os detalhes das tarefas mostram os resultados individuais e as dependências.
+  wrong:
+    a: O rótulo geral resume os resultados das tarefas finais e não descreve todas as tarefas.
+    c: O agendamento não explica os resultados das tarefas.
+    d: A política do cluster pode ser relevante mais tarde, mas não revela os estados das tarefas desta execução.

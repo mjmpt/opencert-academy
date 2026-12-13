@@ -1,0 +1,22 @@
+id: az700-q-0002
+exam: az-700
+lang: it
+scenario: Un team dimensiona una subnet IPv4 per un insieme fisso di risorse Azure. Il prefisso della subnet è /27
+  e non si applica alcuna dimensione minima specifica del servizio.
+question: Quanti indirizzi sono disponibili per l’assegnazione dopo le riserve applicate da Azure alla subnet?
+options:
+- id: a
+  text: 32 indirizzi
+- id: b
+  text: 27 indirizzi
+- id: c
+  text: 29 indirizzi
+- id: d
+  text: 27 indirizzi più il primo e l’ultimo indirizzo
+explanation:
+  correct: Una /27 contiene 32 indirizzi IPv4. Azure ne riserva cinque in ogni subnet, lasciandone 27 assegnabili.
+  wrong:
+    a: È la dimensione totale della /27 prima di escludere i cinque indirizzi riservati da Azure.
+    c: Sottrarre soltanto tre indirizzi riservati produce una capacità utilizzabile errata.
+    d: Il primo e l’ultimo indirizzo fanno parte dei cinque indirizzi riservati da Azure e non possono essere assegnati
+      alle risorse.

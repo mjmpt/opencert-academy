@@ -1,0 +1,22 @@
+id: dbde-q-0091
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um analista financeiro recebe SELECT no catálogo de analytics e privilégios USE, e então pergunta por que um esquema
+  recém-criado pode ser consultado sem uma concessão específica para a tabela.
+question: Qual comportamento do Unity Catalog explica melhor esse resultado?
+options:
+- id: a
+  text: Os privilégios do catálogo podem ser herdados pelos esquemas descendentes atuais e futuros e pelos objetos de dados.
+- id: b
+  text: A propriedade do metastore torna automaticamente cada usuário da conta proprietário de todas as tabelas.
+- id: c
+  text: USE CATALOG sozinho concede SELECT em todas as tabelas filhas.
+- id: d
+  text: BROWSE transforma a visibilidade dos metadados em permissão para ler as linhas da tabela.
+explanation:
+  correct: Um privilégio SELECT no nível do catálogo é herdado pelos esquemas filhos e pelos objetos de dados compatíveis,
+    incluindo os filhos futuros. Os privilégios de uso necessários ainda se aplicam.
+  wrong:
+    b: A propriedade do metastore não torna automaticamente cada usuário da conta proprietário de cada objeto filho.
+    c: USE CATALOG é um privilégio de navegação e, por si só, não concede SELECT nas tabelas filhas.
+    d: BROWSE permite descobrir metadados, não ler as linhas da tabela.

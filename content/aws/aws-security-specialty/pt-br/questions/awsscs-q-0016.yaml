@@ -1,0 +1,25 @@
+id: awsscs-q-0016
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma empresa convidou uma conta existente da AWS para sua organização. Durante um exercício de resposta,
+  a equipe central de segurança constatou que a função esperada da conta-membro não existe.
+question: O que a equipe da conta deve fazer antes de declarar que o fluxo de trabalho de resposta está pronto?
+options:
+- id: a
+  text: Solicitar ao AWS Support que recrie a organização a partir da conta de gerenciamento.
+- id: b
+  text: Aguardar a organização criar a função padrão durante a próxima atualização de políticas.
+- id: c
+  text: Criar e testar uma função aprovada de resposta entre contas na conta convidada e, em seguida, registrar
+    seus limites de confiança e de permissões.
+- id: d
+  text: Criar chaves de acesso permanentes para a equipe de segurança e armazená-las no runbook compartilhado.
+explanation:
+  correct: A AWS informa que contas convidadas não recebem automaticamente OrganizationAccountAccessRole. A equipe
+    precisa estabelecer um caminho de acesso intencional e testado.
+  wrong:
+    a: Recriar a organização não tem relação com a ausência de uma função na conta e seria uma resposta disruptiva.
+    b: O comportamento de criação da função padrão não depende de uma atualização atrasada das políticas da organização.
+      Ele não se aplica a contas convidadas.
+    d: Chaves de acesso compartilhadas e de longa duração prejudicam o controle de identidade e não são um substituto
+      adequado para a assunção de uma função testada.

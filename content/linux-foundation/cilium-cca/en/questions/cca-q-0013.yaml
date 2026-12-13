@@ -1,0 +1,44 @@
+id: cca-q-0013
+exam: cilium-cca
+exam_version: Not stated on the current public exam page or exam-language guide
+objective_ids:
+- cilium-cca-network-policy-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A retailer replaces a set of worker pods during a rollout, and each replacement receives a different pod
+  IP. The database should continue accepting traffic only from the approved worker workload.
+question: Which policy selection best preserves that access intent as the pods are replaced?
+options:
+- id: a
+  text: Match the current worker pod IP addresses in a CIDR rule.
+- id: b
+  text: Allow every pod in the cluster to reach the database port.
+- id: c
+  text: Select the worker endpoints by stable workload labels and namespace.
+- id: d
+  text: Select the worker node where the current pods happen to run.
+answer:
+- c
+explanation:
+  correct: Cilium assigns security identities to workload groups and policy can select endpoints by labels. Stable
+    role labels keep the intended relationship through ordinary pod replacement.
+  wrong:
+    a: A rule tied to current pod addresses can become stale when replacement pods receive new addresses.
+    b: This expands access beyond the approved worker role and does not preserve the requested boundary.
+    d: Node placement does not identify the worker application role and can include unrelated pods on the same node.
+sources:
+- url: https://docs.cilium.io/en/stable/overview/intro/
+  title: Introduction to Cilium & Hubble (Cilium)
+  checked: '2026-12-13'
+  expect:
+  - Cilium assigns a security identity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -83,7 +83,7 @@
   "home.q4": "Apakah saya memerlukan akun?",
   "home.a4": "Akun menyimpan kemajuan Anda, memungkinkan Anda mengikuti simulasi berbatas waktu, dan menyimpan hasilnya. Selama masa pratinjau privat, hanya penguji yang diundang yang dapat masuk.",
   "home.q5": "Bahasa apa saja yang tersedia?",
-  "home.a5": "Situs ini tersedia dalam 16 bahasa. Setiap kursus ditulis dalam bahasa Inggris, dan juga dalam bahasa-bahasa ini yang ditawarkan vendor untuk ujiannya, sehingga Anda dapat belajar dalam bahasa yang akan Anda gunakan saat ujian. Istilah teknis produk tetap dalam bahasa Inggris, seperti yang muncul di konsol dan di ujian.",
+  "home.a5": "Situs ini tersedia dalam 17 bahasa. Setiap kursus ditulis dalam bahasa Inggris, dan juga dalam bahasa-bahasa ini yang ditawarkan vendor untuk ujiannya, sehingga Anda dapat belajar dalam bahasa yang akan Anda gunakan saat ujian. Istilah teknis produk tetap dalam bahasa Inggris, seperti yang muncul di konsol dan di ujian.",
   "home.q6": "Apakah OpenCert Academy bagian dari Microsoft, AWS, atau vendor lain?",
   "home.a6": "Tidak. Situs ini independen. Nama vendor hanya digunakan untuk menyatakan ujian yang dicakup kursus. Selalu pastikan detail ujian di halaman resmi vendor sebelum mendaftar.",
   "home.final_h": "Sertifikasi Anda berikutnya dimulai dari satu pelajaran",
@@ -721,5 +721,7 @@
   "palette.open": "untuk membuka",
   "palette.anywhere": "untuk mencari dari mana saja",
   "course.week_label": "Minggu ini",
-  "course.week_goal": "%d dari %d hari belajar minggu ini"
+  "course.week_goal": "%d dari %d hari belajar minggu ini",
+  "lang.pl": "Polski",
+  "lang.short.pl": "PL"
 }

@@ -1,0 +1,43 @@
+id: kcsa-q-0105
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-5.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A node outage removes local container logs, and the operations team needs records to survive future Pod
+  and node replacement.
+question: Which logging design best meets the retention requirement?
+options:
+- id: a
+  text: Forward logs through a node-level collection agent to centrally managed storage with separate retention
+- id: b
+  text: Collect only node CPU measurements and reconstruct the original log messages later
+- id: c
+  text: Increase each container's local log file size and keep the only copy on its node
+- id: d
+  text: Put application log messages into Pod labels so the API server retains them
+answer:
+- a
+explanation:
+  correct: Cluster-level logging stores records separately from the lifecycle of the node, Pod, or container.
+  wrong:
+    b: Metrics cannot reconstruct the original event messages.
+    c: A larger local file still disappears if the node fails and has finite local capacity.
+    d: Pod labels are object metadata, not a durable high-volume log store.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/logging/
+  title: Logging Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - separate storage and lifecycle
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

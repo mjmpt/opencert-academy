@@ -1,0 +1,42 @@
+id: tf-q-0086
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6c
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maintainer tries to set a backend bucket using `var.state_bucket` inside the backend block.
+question: Why does Terraform reject this design?
+options:
+- id: a
+  text: Variables are permitted only in provider blocks.
+- id: b
+  text: Backend blocks are evaluated only after resources are created.
+- id: c
+  text: Backend initialization occurs before normal input variables and expressions are evaluated.
+- id: d
+  text: Terraform requires every backend to use a hard-coded credential.
+answer:
+- c
+explanation:
+  correct: Terraform must initialize state access before evaluating ordinary configuration expressions.
+  wrong:
+    a: Input variables are used throughout Terraform configuration, just not in backend configuration.
+    b: Backend initialization is early, not after resource creation.
+    d: Backend settings and credentials are separate; credentials should use secure mechanisms.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/backend
+  title: Backend Configuration
+  checked: '2026-12-12'
+  expect:
+  - backend defines where Terraform stores its state data files
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

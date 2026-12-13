@@ -1,0 +1,52 @@
+id: kcn-q-0058
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team can see CPU and memory for Pods with `kubectl top`, but
+  has no request history or latency measurements. What does this indicate?
+question: Which monitoring capability is missing when only current CPU and memory are available?
+options:
+- id: a
+  text: The resource metrics path works, but application monitoring and retention
+    need separate telemetry components.
+- id: b
+  text: The Kubernetes API server has converted every application log into a resource
+    metric.
+- id: c
+  text: The cluster has complete historical monitoring, but the dashboard is filtering
+    only traces.
+- id: d
+  text: Metrics Server should be configured to retain application traces before Prometheus
+    can scrape them.
+answer:
+- a
+explanation:
+  correct: The resource metrics pipeline supports CPU and memory views, while historical
+    application telemetry requires additional instrumentation and systems.
+  wrong:
+    b: The Kubernetes API does not automatically convert application logs into resource
+      metrics.
+    c: Current CPU and memory visibility does not establish historical retention or
+      trace collection.
+    d: Metrics Server serves resource metrics; it is not a trace-retention service
+      or prerequisite for Prometheus.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: pcet-q-0047
+exam: python-pcet
+lang: es
+scenario: En un cambio de mantenimiento, se extrae un cálculo de impuestos de una función que también lee una base
+  de datos. El equipo quiere que el cálculo extraído sea fácil de probar sin una base de datos.
+question: ¿Qué diseño ofrece el punto de prueba más claro para el cálculo?
+options:
+- id: a
+  text: Permita que el cálculo abra una conexión a la base de datos cada vez que necesite una tasa impositiva.
+- id: b
+  text: Pase la tasa necesaria a una función de cálculo y pruebe directamente su resultado.
+- id: c
+  text: Reemplace la base de datos por un objeto global que cada prueba configure.
+- id: d
+  text: Conserve la función combinada y simule cada operación aritmética interna.
+explanation:
+  correct: Las entradas explícitas permiten que una prueba unitaria verifique el cálculo sin configurar la base
+    de datos, mientras que otra función puede encargarse de recuperar los datos.
+  wrong:
+    a: Abrir una base de datos dentro del cálculo conserva la dependencia externa y dificulta las pruebas aisladas.
+    c: Un objeto global de prueba introduce un estado mutable compartido y oculta la dependencia del cálculo.
+    d: Simular las operaciones aritméticas prueba detalles de implementación y deja el cálculo sin verificar.

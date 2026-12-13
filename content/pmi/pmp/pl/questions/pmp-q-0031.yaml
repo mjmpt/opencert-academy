@@ -1,0 +1,16 @@
+id: pmp-q-0031
+exam: pmp
+lang: pl
+scenario: "Istnieje plan zaangażowania interesariuszy i odbywają się spotkania, ale ważna dyrektorka szpitala nadal blokuje udostępnianie danych. Z wywiadów wynika, że nie konsultowano z nią projektu danych, który ma teraz zatwierdzić."
+question: "Który czynnik wspierający zawiódł?"
+options:
+  - { id: a, text: "Częstsza komunikacja" }
+  - { id: b, text: "Realizacja planu zaangażowania interesariuszy" }
+  - { id: c, text: "Optymalizacja zgodności potrzeb i oczekiwań interesariuszy z celami projektu przez ich rzeczywiste wczesne zaangażowanie" }
+  - { id: d, text: "Jednorazowa analiza interesariuszy na początku projektu" }
+explanation:
+  correct: "Zgodność wymaga zaangażowania interesariuszy przy kształtowaniu ich celów, a nie informowania ich po zakończeniu projektowania. Późne zaangażowanie zmienia osobę zatwierdzającą w przeszkodę."
+  wrong:
+    a: "Częstsza komunikacja bez wpływu na decyzje zwiększa irytację."
+    b: "Spotkania odbywały się zgodnie z planem. Sam plan nie uwzględnił właściwego terminu zaangażowania."
+    d: "Jednorazowa analiza nie uwzględniła zmieniającej się potrzeby udziału w projektowaniu."

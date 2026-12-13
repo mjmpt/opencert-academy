@@ -1,0 +1,44 @@
+id: awsdop-q-0020
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-1-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service team wants to expose a new ECS task set to a small share of traffic, observe metrics, then increase
+  exposure gradually.
+question: Which deployment configuration family matches this goal?
+options:
+- id: a
+  text: EC2 minimum healthy hosts with OneAtATime.
+- id: b
+  text: ECS canary or linear traffic shifting.
+- id: c
+  text: S3 object versioning with noncurrent expiration.
+- id: d
+  text: Lambda alias routing to `$LATEST`.
+answer:
+- b
+explanation:
+  correct: ECS canary or linear deployment configurations shift traffic gradually, allowing observation before increasing
+    exposure.
+  wrong:
+    a: This controls EC2 host updates, not traffic shifting between ECS task sets.
+    c: S3 lifecycle versioning does not control ECS request traffic.
+    d: Lambda alias routing applies to Lambda versions, not ECS task sets.
+sources:
+- url: https://docs.aws.amazon.com/codedeploy/latest/userguide/deployment-configurations.html
+  title: AWS documentation
+  checked: '2026-12-13'
+  expect:
+  - CodeDeployDefault.AllAtOnce
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

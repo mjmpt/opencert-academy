@@ -1,0 +1,45 @@
+id: kcsa-q-0027
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster team wants two workload placement policies but needs scheduler instances to share one pending
+  queue and cache. The team has proposed deploying two independent scheduler processes against the same node pool.
+question: Which design best avoids competing placement decisions while supporting distinct scheduler behavior?
+options:
+- id: a
+  text: Configure multiple profiles in one kube-scheduler process and select a profile by scheduler name.
+- id: b
+  text: Disable the API server binding endpoint for one process only.
+- id: c
+  text: Assign every Pod directly to a node so no scheduler is involved.
+- id: d
+  text: Run two processes with different scheduler names and no node separation.
+answer:
+- a
+explanation:
+  correct: Multiple profiles in one scheduler process share its queue and cache and can use distinct plugin configuration.
+  wrong:
+    b: Disabling binding prevents a scheduler from completing its placement action and is not profile isolation.
+    c: Direct node assignment bypasses the intended scheduling workflow and does not provide controlled profile
+      behavior.
+    d: Independent scheduler processes do not coordinate and can make conflicting placement decisions on shared
+      nodes.
+sources:
+- url: https://kubernetes.io/docs/concepts/scheduling-eviction/running-multiple-schedulers/
+  title: Running multiple schedulers
+  checked: '2026-12-13'
+  expect:
+  - Multiple profiles in one instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

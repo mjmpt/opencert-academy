@@ -1,0 +1,16 @@
+id: itil-q-0065
+exam: itil5f
+lang: pl
+scenario: "Zespół wsparcia interweniuje w splątanej sieci incydentów. Każda poprawka przenosi awarie gdzie indziej, a skutki pojawiają się po kilku tygodniach w pozornie niezwiązanych usługach."
+question: "Jakie podejście powinno kierować zarządzaniem w tej sytuacji?"
+options:
+  - { id: a, text: "Optymalizować każdy zespół niezależnie, a łączne wyniki same się poprawią" }
+  - { id: b, text: "Szczegółowo przewidywać każdy skutek w długim horyzoncie" }
+  - { id: c, text: "Ignorować informacje zwrotne, ponieważ systemy są nieprzewidywalne" }
+  - { id: d, text: "Myślenie o złożoności: krótkie pętle informacji zwrotnej, małe zmiany, widoczne kolejki i dostosowywanie działań w miarę ujawniania się skutków" }
+explanation:
+  correct: "W warunkach złożoności systemy reagują nierównomiernie i z opóźnieniem. Krótkie pętle i dostosowywanie działań zastępują złudne przekonanie o pewności prognoz."
+  wrong:
+    a: "Niezależna optymalizacja to właśnie błąd, przed którym ostrzega myślenie o złożoności."
+    b: "Szczegółowe prognozy długoterminowe obiecują precyzję, której system nie może zapewnić."
+    c: "Nieprzewidywalność przemawia za szybszym uzyskiwaniem informacji zwrotnej, a nie za jej brakiem."

@@ -1,0 +1,44 @@
+id: ghadmin-q-0084
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A public repository runs untrusted pull request code. Its release workflow has a privileged manual dispatch,
+  but untrusted contributors must not start that event.
+question: Which control directly addresses the trigger requirement?
+options:
+- id: a
+  text: Require signed commits for every branch in the repository.
+- id: b
+  text: Restrict the allowed actors for workflow_dispatch through Actions policy.
+- id: c
+  text: Allow all actors but require a full SHA for every action.
+- id: d
+  text: Move the release workflow into a self-hosted runner group.
+answer:
+- b
+explanation:
+  correct: Actor rules can limit who triggers workflows, while event rules can restrict which events are permitted.
+    Apply the release control at the policy scope.
+  wrong:
+    a: Commit signing does not define who may trigger a workflow_dispatch event.
+    c: SHA pinning constrains action references, not the identity that starts a workflow.
+    d: Runner groups control runner access and routing, not event actor eligibility.
+sources:
+- url: https://docs.github.com/en/actions/concepts/about-actions-policies
+  title: About Actions policies
+  checked: '2026-12-13'
+  expect:
+  - Actor rules control who can trigger workflows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

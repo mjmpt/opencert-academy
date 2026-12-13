@@ -1,0 +1,20 @@
+id: awsdeng-q-0075
+exam: aws-data-engineer
+lang: ko
+scenario: 개인 식별 정보가 포함되어 있을 가능성이 있는 S3 객체를 찾아 잠재적인 버킷 노출 결과를 검토하려는 개인정보 보호팀이 있습니다.
+question: 이러한 검색 작업을 위해 설계된 AWS 서비스는 무엇입니까?
+options:
+- id: a
+  text: AWS CloudTrail
+- id: b
+  text: Amazon Macie
+- id: c
+  text: AWS Lake Formation
+- id: d
+  text: AWS Glue Data Catalog
+explanation:
+  correct: Macie는 S3에서 민감한 데이터를 검색하고 검토할 수 있도록 잠재적인 보안 및 개인정보 보호 문제를 보고합니다.
+  wrong:
+    a: CloudTrail은 계정 활동과 API 이벤트를 기록하며, S3 객체 내 민감한 콘텐츠를 검색하지 않습니다.
+    c: Lake Formation은 데이터 액세스와 공유를 관리하지만, 민감한 데이터 검색 서비스는 아닙니다.
+    d: Glue Data Catalog는 메타데이터와 스키마를 관리하며 민감한 식별자를 검색하지 않습니다.

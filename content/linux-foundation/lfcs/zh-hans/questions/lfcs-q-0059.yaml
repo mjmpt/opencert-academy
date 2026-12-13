@@ -1,0 +1,20 @@
+id: lfcs-q-0059
+exam: lfcs
+lang: zh-hans
+scenario: Linux 客户端需要将远程导出呈现为块设备，以便单个测试主机创建并挂载分配给它的文件系统。
+question: 哪种技术可提供这种块设备抽象？
+options:
+- id: a
+  text: NFS，作为共享目录树挂载
+- id: b
+  text: fstab，用于创建网络块连接
+- id: c
+  text: NBD，作为远程块设备连接
+- id: d
+  text: df，用于将远程容量映射到设备节点
+explanation:
+  correct: NBD 允许 Linux 客户端将远程服务器导出用作块设备，之后客户端可按设计管理存储层。
+  wrong:
+    a: NFS 通过已挂载的文件系统公开文件和目录，而不是原始块设备。
+    b: fstab 用于记录文件系统挂载配置，不会建立 NBD 客户端连接。
+    d: df 会报告文件系统空间使用情况，不会创建或连接存储设备。

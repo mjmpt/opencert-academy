@@ -1,0 +1,46 @@
+id: ckad-q-0034
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.4
+type: fill
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A support ticket reports an unusually long current log stream from a healthy API Pod. The operator
+  wants a bounded sample for the first review.
+question: 'The current container in Pod `api-7d8f6c6d9c-v2r4p` has a long log stream. Complete `kubectl
+  logs api-7d8f6c6d9c-v2r4p -n web ____` with the option that limits output to the last 100 lines.'
+options:
+- id: a
+  text: --previous
+- id: b
+  text: --tail=100
+- id: c
+  text: --since=5m
+- id: d
+  text: --timestamps
+answer:
+- b
+explanation:
+  correct: '`--tail=100` limits the current container output to its last 100 lines.'
+  wrong:
+    a: '`--previous` selects the last terminated container instance instead of limiting current output by line count.'
+    c: '`--since=5m` selects output by time, not by line count.'
+    d: '`--timestamps` adds timestamps and does not limit the output to 100 lines.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_logs/
+  title: kubectl logs (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - --tail
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- --tail=100

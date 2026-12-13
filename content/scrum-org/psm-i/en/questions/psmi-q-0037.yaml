@@ -1,0 +1,45 @@
+id: psmi-q-0037
+exam: psm-i
+objective_ids:
+- psmi-framework-5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During refinement, Developers need to size a complex item. The Product Owner has a preferred estimate.
+question: Who is responsible for sizing?
+options:
+- id: a
+  text: Stakeholders vote on the estimate.
+- id: b
+  text: The Product Owner, because the item is in the Product Backlog.
+- id: c
+  text: The Scrum Master, to keep estimates consistent.
+- id: d
+  text: The Developers who will do the work.
+answer:
+- d
+explanation:
+  correct: Developers who will do the work are responsible for sizing.
+  wrong:
+    a: Stakeholder votes are not the defined responsibility.
+    b: The Product Owner may influence trade-offs but does not own Developers sizing.
+    c: The Scrum Master does not estimate for Developers.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

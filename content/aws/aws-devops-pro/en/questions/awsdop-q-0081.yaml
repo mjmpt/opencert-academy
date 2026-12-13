@@ -1,0 +1,43 @@
+id: awsdop-q-0081
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-5-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Three independent analytics teams need to read ordered application records at different rates and resume
+  from their own positions. A short-lived work queue would not satisfy their replay needs.
+question: Which service pattern is the strongest fit?
+options:
+- id: a
+  text: Use a Step Functions schedule that requests the latest record once per day.
+- id: b
+  text: Use one SQS queue and let each analytics team poll the same messages.
+- id: c
+  text: Use Kinesis Data Streams with separate consumers and monitor each consumer lag.
+- id: d
+  text: Use one SNS email subscription for all records.
+answer:
+- c
+explanation:
+  correct: A retained stream supports independent consumers and progress tracking for stream processing.
+  wrong:
+    a: A daily schedule does not provide the required continuous ordered consumption.
+    b: A shared queue distributes work among consumers instead of giving each team an independent copy and position.
+    d: Email is not an ordered replayable data stream.
+sources:
+- url: https://docs.aws.amazon.com/aws-certification/latest/devops-engineer-professional-02/devops-engineer-professional-02-domain5.html
+  title: DOP-C02 Domain 5 task statements (AWS)
+  checked: '2026-12-13'
+  expect:
+  - event streaming
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

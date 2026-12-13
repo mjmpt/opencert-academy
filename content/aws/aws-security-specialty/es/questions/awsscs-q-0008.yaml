@@ -1,0 +1,26 @@
+id: awsscs-q-0008
+exam: aws-security-specialty
+lang: es
+scenario: Un respondedor observa conexiones aceptadas a una dirección de base de datos inesperada en los registros
+  de flujo de VPC. Necesita saber qué ruta HTTP solicitó un cliente a la aplicación.
+question: ¿Qué fuente adicional es más útil para identificar la ruta de la solicitud?
+options:
+- id: a
+  text: Registro de consultas de Route 53 Resolver para la VPC.
+- id: b
+  text: Registros de acceso de la aplicación o del balanceador de carga configurados para registrar metadatos de
+    las solicitudes.
+- id: c
+  text: Eventos de administración de CloudTrail para cambios de configuración de IAM y de red.
+- id: d
+  text: Una segunda suscripción a los registros de flujo de VPC con un intervalo de entrega más corto.
+explanation:
+  correct: Los registros de acceso a nivel de solicitud pueden incluir la ruta y los metadatos de respuesta si se
+    configuran. Complementan los metadatos del flujo de red.
+  wrong:
+    a: Los registros de consultas de Resolver muestran las consultas DNS gestionadas por el Resolver configurado,
+      no la ruta HTTP enviada después de la resolución del nombre.
+    c: Los eventos de administración registran la actividad de la API del plano de control. No contienen las rutas
+      de solicitudes normales de la aplicación.
+    d: Un intervalo de entrega distinto cambia cuándo llegan los registros de flujo, no sus campos de datos. Los
+      registros de flujo no son registros de paquetes ni de HTTP.

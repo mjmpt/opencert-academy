@@ -1,0 +1,44 @@
+id: cgoa-q-0024
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-principles-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform reviewer sees that a proposed source change removes a production Service manifest. The controller's
+  garbage collection settings have not yet been checked.
+question: What is the most appropriate review action before approving the removal?
+options:
+- id: a
+  text: Approve because declarative systems never delete live objects.
+- id: b
+  text: Replace the Service with a manual runbook step and approve the commit.
+- id: c
+  text: Determine whether the controller prunes removed resources and review the service and recovery impact.
+- id: d
+  text: Disable every reconciliation controller in the cluster.
+answer:
+- c
+explanation:
+  correct: Desired-state removal can trigger deletion under controller-specific pruning or garbage-collection settings,
+    so its live impact must be understood.
+  wrong:
+    a: Declarative controllers can delete managed resources when configured to prune or garbage collect them.
+    b: A manual step does not resolve the effect of the existing controller configuration.
+    d: Cluster-wide disablement is broader than needed and does not answer what this change will do.
+sources:
+- url: https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/
+  title: Automated Sync Policy (Argo CD)
+  checked: '2026-12-13'
+  expect:
+  - Automatic Pruning
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

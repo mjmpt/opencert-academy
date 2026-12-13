@@ -1,0 +1,44 @@
+id: otca-q-0071
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HTTP convention migration changes an attribute used by dashboards. Some services have the new instrumentation
+  while others still emit the previous form.
+question: How should the observability team reduce query gaps during this mixed-version period?
+options:
+- id: a
+  text: Rename stored fields without checking whether their meanings and units match.
+- id: b
+  text: Delete every query for the earlier attribute before upgrading any service.
+- id: c
+  text: Make consumers handle both forms, test mixed telemetry, and remove compatibility after rollout.
+- id: d
+  text: Configure each service to emit a different service name during migration.
+answer:
+- c
+explanation:
+  correct: A staged consumer migration can support old and new producers, with testing during mixed deployment and
+    later removal of temporary compatibility.
+  wrong:
+    a: A matching rename is safe only when the mapping preserves meaning. Validate the migration guidance and telemetry.
+    b: Removing old queries early creates gaps for services that have not yet been upgraded.
+    d: Changing service identity confuses resource attribution and does not resolve an attribute convention change.
+sources:
+- url: https://opentelemetry.io/docs/specs/semconv/non-normative/http-migration/
+  title: HTTP semantic convention stability migration
+  checked: '2026-12-13'
+  expect:
+  - implement a migration plan
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

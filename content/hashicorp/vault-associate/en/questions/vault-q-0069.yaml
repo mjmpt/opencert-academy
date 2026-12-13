@@ -1,0 +1,44 @@
+id: vault-q-0069
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-5c
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team rotates a Transit key. Archived ciphertext remains in an application database, and no migration
+  job has been run.
+question: What should the operator expect for those records?
+options:
+- id: a
+  text: Enabling KV automatically moves the records to the new key version.
+- id: b
+  text: Vault rewrites every ciphertext record in the external database during rotation.
+- id: c
+  text: Rotation changes key-version behavior; migrating stored ciphertext is a separate application task.
+- id: d
+  text: Ciphertext made with an older key version can no longer be decrypted.
+answer:
+- c
+explanation:
+  correct: Rotation affects key versions used by Transit. Rewriting external records requires a separate data workflow.
+  wrong:
+    a: KV is a separate storage engine and does not migrate Transit ciphertext.
+    b: Vault cannot rewrite records in an application database as a side effect of key rotation.
+    d: Older ciphertext can remain decryptable using its key version unless version policy or key deletion prevents
+      it.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/secrets/transit
+  title: Transit Secrets Engine | Vault
+  checked: '2026-12-12'
+  expect:
+  - existing values can then be rewrapped against the new key version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

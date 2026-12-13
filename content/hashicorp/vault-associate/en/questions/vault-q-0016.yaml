@@ -1,0 +1,46 @@
+id: vault-q-0016
+exam: vault-associate
+exam_version: Vault Associate 003; Vault 1.19
+objective_ids:
+- vault-1f
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change ticket requires an approved HCL policy file to be uploaded to Vault under a named policy,
+  then reviewed from the server.
+question: Which CLI subcommand uploads the local policy file?
+options:
+- id: a
+  text: write
+- id: b
+  text: read
+- id: c
+  text: list
+- id: d
+  text: delete
+answer:
+- a
+explanation:
+  correct: '`vault policy write` uploads a policy document from the specified local file under the given
+    name. A separate review can use `vault policy read`.'
+  wrong:
+    b: '`read` retrieves a policy already stored in Vault; it does not upload the local file.'
+    c: '`list` returns policy names, not the contents of a local file.'
+    d: '`delete` removes a policy and would reverse the requested change.'
+sources:
+- url: https://developer.hashicorp.com/vault/docs/commands/policy
+  title: policy command (HashiCorp Vault)
+  checked: '2026-12-12'
+  expect:
+  - Users can write, read, and list policies in Vault
+  - vault policy write
+  - vault policy list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: awsdop-q-0107
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 中央安全账户需要查看组织账户和区域中的 AWS Config 合规数据，只读即可。团队还必须将规则部署到每个源账户中。
+question: 哪项陈述正确描述了聚合器的作用？
+options:
+- id: a
+  text: 它收集合规数据，并自动将规则部署到所有源账户
+- id: b
+  text: 它提供写入权限，以更改源资源配置
+- id: c
+  text: 它取代每个源账户中的 Config 记录
+- id: d
+  text: 它聚合只读视图；通过单独的组织部署机制部署规则
+explanation:
+  correct: 聚合器提供跨账户和跨区域的只读视图；应单独部署规则，例如通过组织级部署进行部署。
+  wrong:
+    a: 聚合器会收集数据，但不会跨源账户部署 Config 规则。
+    b: 聚合器提供只读视图，无法更改源资源配置。
+    c: 每个源账户都必须继续记录配置，才能聚合数据。

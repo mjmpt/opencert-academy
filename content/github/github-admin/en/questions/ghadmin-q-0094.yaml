@@ -1,0 +1,43 @@
+id: ghadmin-q-0094
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-4.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Only the `catalog-api` repository needs a test registry credential. The organization has many other repositories
+  that should not receive it.
+question: Which secret scope best matches this requirement?
+options:
+- id: a
+  text: A repository secret configured in `catalog-api`.
+- id: b
+  text: An organization secret available to all repositories.
+- id: c
+  text: A user secret intended for Codespaces.
+- id: d
+  text: A workflow variable committed beside the workflow file.
+answer:
+- a
+explanation:
+  correct: Repository scope makes the credential available to the workflows in the one repository that needs it.
+  wrong:
+    b: Organization scope is broader than required, even if it is convenient to configure.
+    c: A user secret is not the appropriate Actions boundary for this repository workflow.
+    d: A variable is not a protected secret store, and committing a credential exposes it in repository history.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets
+  title: Using secrets in GitHub Actions (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - create secrets at the repository, environment, and organization levels
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

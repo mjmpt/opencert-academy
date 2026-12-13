@@ -1,0 +1,23 @@
+id: ghf-q-0058
+exam: github-foundations
+lang: es
+scenario: Un equipo quiere que cada nuevo entorno de desarrollo en la nube incluya el entorno de ejecución del proyecto
+  y las herramientas acordadas.
+question: ¿Qué deberían agregar los responsables del mantenimiento del repositorio?
+options:
+- id: a
+  text: Solo un repositorio personal de dotfiles
+- id: b
+  text: Una configuración de contenedor de desarrollo del repositorio
+- id: c
+  text: Un flujo de trabajo de GitHub Pages
+- id: d
+  text: Una plantilla de solicitud de incorporación de cambios
+explanation:
+  correct: Una configuración de contenedor de desarrollo del repositorio adapta el entorno de Codespaces a los requisitos
+    del proyecto.
+  wrong:
+    a: Los dotfiles personalizan el entorno de un usuario y no son la configuración compartida del proyecto.
+    c: Los flujos de trabajo de Pages publican sitios y no definen el entorno de desarrollo.
+    d: Una plantilla de solicitud de incorporación de cambios estructura el texto de colaboración, no el contenedor
+      de desarrollo.

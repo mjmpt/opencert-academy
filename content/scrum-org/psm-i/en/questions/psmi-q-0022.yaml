@@ -1,0 +1,44 @@
+id: psmi-q-0022
+exam: psm-i
+objective_ids:
+- psmi-framework-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security specialist says only she can review every access change.
+question: What is consistent with cross-functionality?
+options:
+- id: a
+  text: Keep the specialist isolated as a sub-team
+- id: b
+  text: Remove security review from the Definition of Done
+- id: c
+  text: Expose the capability risk and support sharing or acquiring skills
+- id: d
+  text: Ask the Product Owner to perform all reviews
+answer:
+- c
+explanation:
+  correct: Cross-functional teams have the skills needed to create value, so surfacing the single-person risk and
+    supporting shared or acquired skills fits Scrum.
+  wrong:
+    a: Isolating the specialist as a sub-team preserves a dependency instead of building cross-functionality.
+    b: Removing security review from the Definition of Done weakens the quality commitment rather than addressing
+      the skill dependency.
+    d: The Product Owner is accountable for maximizing value, not for performing all security reviews.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide
+  checked: '2026-12-13'
+  expect:
+  - share or acquire such skills
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

@@ -1,0 +1,16 @@
+id: itil-q-0066
+exam: itil5f
+lang: pl
+scenario: "Na ściennej tablicy pokazano dwanaście etapów procesu wypisu pacjenta, ale nie odnotowano czasu, kolejek, osób odpowiedzialnych ani liczby niepowodzeń. Liderzy spierają się o priorytety na podstawie własnych opinii."
+question: "Czego brakuje na tej tablicy?"
+options:
+  - { id: a, text: "Większej liczby etapów" }
+  - { id: b, text: "Wyłącznie oznaczenia kolorami" }
+  - { id: c, text: "Logo certyfikacji" }
+  - { id: d, text: "Elementów mapy strumienia wartości: etapów z przypisanymi osobami, czasu pracy i oczekiwania, kolejek, przekazań, poprawek oraz miar wyników" }
+explanation:
+  correct: "Przydatna mapa mierzy przepływ. Same etapy nie pokazują, gdzie kumuluje się czas ani które ograniczenie należy usunąć."
+  wrong:
+    a: "Więcej pól bez pomiarów pogłębi zamieszanie."
+    b: "Sposób prezentacji nie zapewnia trafnych decyzji. Zapewniają je mierzone elementy."
+    c: "Logo nie wnosi wartości analitycznej."

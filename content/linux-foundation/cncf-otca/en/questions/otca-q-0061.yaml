@@ -1,0 +1,44 @@
+id: otca-q-0061
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticketing service publishes a job to a message broker. The worker creates spans, but the backend shows
+  a separate trace for the worker operation.
+question: Which change should the team make so the worker can continue the producer's trace context?
+options:
+- id: a
+  text: Copy only the producer's trace identifier into a span attribute.
+- id: b
+  text: Add the producer's service name as a resource attribute on the worker.
+- id: c
+  text: Increase the batch processor timeout on the worker Collector.
+- id: d
+  text: Inject the active context into message metadata and extract it in the worker.
+answer:
+- d
+explanation:
+  correct: Message metadata is the carrier across the asynchronous boundary. Injection and extraction allow the
+    worker span to use the propagated context.
+  wrong:
+    a: A span attribute is descriptive data. Copying one identifier does not establish the full trace context.
+    b: A service name describes the emitting service. It does not establish a parent relationship across the queue.
+    c: Batch timing affects export behavior, not context propagation between producer and consumer.
+sources:
+- url: https://opentelemetry.io/docs/specs/otel/context/
+  title: OpenTelemetry Context specification
+  checked: '2026-12-13'
+  expect:
+  - carries execution-scoped values across API boundaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

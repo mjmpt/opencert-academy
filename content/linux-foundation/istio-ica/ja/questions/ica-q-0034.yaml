@@ -1,0 +1,21 @@
+id: ica-q-0034
+exam: istio-ica
+lang: ja
+scenario: 'カナリア VirtualService はサブセット `preview` を参照していますが、DestinationRule には `stable` と `candidate` しか定義されていません。新しいバージョンの
+  Pod には `version: candidate` が付いています。'
+question: ルートをバージョン定義に合わせるには、どの変更が適切ですか？
+options:
+- id: a
+  text: 新しい Pod に一致するセレクターを持つ `preview` サブセットを追加するか、ルートで `candidate` を使用するように変更する。
+- id: b
+  text: ルートとルールはそのままで、Kubernetes Service の名前を `preview` に変更する。
+- id: c
+  text: '`preview` の重みを増やして、Istiod に不足しているサブセットを自動的に作成させる。'
+- id: d
+  text: どちらの Istio リソースも変更せずに、candidate Deployment のレプリカ数を増やす。
+explanation:
+  correct: ルートのサブセット参照は、セレクターで candidate Pod を識別する DestinationRule のサブセットと一致する必要があります。既存の名前を使うか、参照先の名前を正しく定義します。
+  wrong:
+    b: サブセットは DestinationRule 内で名前が付けられたエンドポイントグループです。Kubernetes Service の名前を変更しても、そのサブセットは定義されません。
+    c: 重みは宛先間のトラフィックの割合を制御します。サブセット定義を作成したり、ワークロードのラベルを選択したりするものではありません。
+    d: レプリカを増やしても、解決されていないサブセット参照は修正されません。ルートとエンドポイント選択では、引き続き名前とラベルを一致させる必要があります。

@@ -1,0 +1,22 @@
+id: az700-q-0029
+exam: az-700
+lang: pt-br
+scenario: Um varejista precisa de conectividade VPN para filiais, trânsito de VNet e políticas avançadas de roteamento
+  de hub entre regiões do Azure.
+question: Qual SKU do Virtual WAN o arquiteto deve selecionar?
+options:
+- id: a
+  text: Standard
+- id: b
+  text: Basic
+- id: c
+  text: Local
+- id: d
+  text: Premium
+explanation:
+  correct: Standard oferece os recursos mais amplos do Virtual WAN usados em projetos de trânsito de produção, incluindo
+    conectividade de VNet e roteamento avançado de hub.
+  wrong:
+    b: Basic destina-se a uma arquitetura limitada de VPN site a site.
+    c: Local é uma camada do ExpressRoute, não um SKU do Virtual WAN.
+    d: Premium é uma camada do ExpressRoute, não um SKU do Virtual WAN.

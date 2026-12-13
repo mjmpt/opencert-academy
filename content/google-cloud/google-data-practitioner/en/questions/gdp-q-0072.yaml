@@ -1,0 +1,42 @@
+id: gdp-q-0072
+exam: google-data-practitioner
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0
+objective_ids:
+- gdp-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduled client uploads an approved analytics extract to a Google Cloud service over the public internet.
+question: Which measure protects the request while it travels to the service?
+options:
+- id: a
+  text: Enable CMEK on the destination and rely on it to encrypt the network path
+- id: b
+  text: Use the HTTPS endpoint so the request is secured with TLS
+- id: c
+  text: Add a BigQuery policy tag to the source file before sending it
+- id: d
+  text: Grant the uploader BigQuery Data Owner so TLS is unnecessary
+answer:
+- b
+explanation:
+  correct: Google documents TLS protection for requests to services over HTTPS.
+  wrong:
+    a: CMEK protects supported stored resources, not the client network path.
+    c: Policy tags control BigQuery column access, not transport encryption.
+    d: A broad data role does not provide transport encryption.
+sources:
+- url: https://docs.cloud.google.com/docs/security/encryption-in-transit
+  title: Protect transfer to a service
+  checked: '2026-12-13'
+  expect:
+  - Requests that clients send to a Google Cloud service over HTTPS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

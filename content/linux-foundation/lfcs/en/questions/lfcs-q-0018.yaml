@@ -1,0 +1,44 @@
+exam: lfcs
+exam_version: No version identifier published on the current official pages checked
+objective_ids:
+- lfcs-operations-deployment-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A storage guest is running a write-heavy database. A host operator needs to stop it for planned maintenance,
+  and the guest operating system is responsive.
+question: Which lifecycle action should the operator request first?
+options:
+- id: a
+  text: Use virsh create with the same XML to stop the existing domain.
+- id: b
+  text: Use virsh destroy because it preserves all in-flight guest writes.
+- id: c
+  text: Use virsh undefine to ask the guest operating system to stop cleanly.
+- id: d
+  text: Use virsh shutdown and confirm the guest reaches a stopped state.
+answer:
+- d
+explanation:
+  correct: shutdown requests a graceful stop through the guest's supported mechanisms, which is the appropriate
+    first action when the guest is responsive.
+  wrong:
+    a: create starts a domain from XML. It does not stop the running guest.
+    b: destroy is an immediate stop comparable to removing power and can interrupt guest writes.
+    c: undefine removes a persistent definition; it is not a guest shutdown request.
+sources:
+- url: https://www.libvirt.org/manpages/virsh.html
+  title: virsh command reference (libvirt)
+  checked: '2026-12-13'
+  expect:
+  - virsh create domain.xml
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: lfcs-q-0018

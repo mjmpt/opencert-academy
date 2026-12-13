@@ -1,0 +1,20 @@
+id: lfcs-q-0023
+exam: lfcs
+lang: zh-hans
+scenario: SELinux 处于强制执行模式时，某服务无法读取一个新标记的目录。管理员有故障发生时的 AVC 记录，并希望先查明原因，再更改策略。
+question: 应先关联哪些证据？
+options:
+- id: a
+  text: 文件系统上的文件总数和主机运行时间。
+- id: b
+  text: 将 AVC 源上下文、目标上下文、请求的权限和时间戳与服务故障进行比对。
+- id: c
+  text: 仅查看服务的软件包版本，不检查其进程上下文。
+- id: d
+  text: 某个无关交互式用户 shell 当前的 umask。
+explanation:
+  correct: 这些 AVC 字段将被拒绝的操作与进程、对象、访问请求以及观察到的故障时间关联起来。
+  wrong:
+    a: 文件数量和运行时间无法确定是哪项 SELinux 决策阻止了服务操作。
+    c: 稍后可能需要考虑软件包版本，但它无法证明记录的拒绝是否与此进程和目标有关。
+    d: 无关 shell 的 umask 会影响该 shell 创建的新文件，无法解释此服务记录的 SELinux 拒绝。

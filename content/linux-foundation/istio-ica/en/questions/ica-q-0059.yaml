@@ -1,0 +1,46 @@
+id: ica-q-0059
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-security-3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'An operator created `api-edge` as a TLS Secret in the application namespace. The ingress Gateway in `istio-system`
+  references `credentialName: api-edge`, but the gateway logs show no delivered credential.'
+question: What should the operator check first?
+options:
+- id: a
+  text: Add a VirtualService route for every URL path because routes deliver certificate keys to Envoy.
+- id: b
+  text: Confirm the credential is in the namespace and supported Secret format expected by that ingress gateway,
+    then inspect gateway logs for SDS delivery.
+- id: c
+  text: Replace the TLS Secret with a DestinationRule because DestinationRules contain ingress private keys.
+- id: d
+  text: Restart every application pod because application sidecars distribute gateway Secrets.
+answer:
+- b
+explanation:
+  correct: The secret location, key format, reference, and SDS delivery path determine whether the ingress gateway
+    can load the credential.
+  wrong:
+    a: VirtualService defines request routing; it does not deliver TLS private key material.
+    c: DestinationRule configures traffic policies for destinations, not ingress certificate storage.
+    d: Application sidecars are not the mechanism used to provide the ingress gateway certificate.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/ingress/secure-ingress/
+  title: Secure Gateways
+  checked: '2026-12-13'
+  expect:
+  - The TLS mode should have the value of SIMPLE
+  - An HTTPS Gateway will perform SNI matching against its configured host
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

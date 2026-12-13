@@ -1,0 +1,42 @@
+id: jsec-q-0074
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-identity-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: JIMS cannot collect documented domain-controller event data. A proposed rule allows TCP 135 only.
+question: What should be added for the documented RPC path?
+options:
+- id: a
+  text: UDP 135 and UDP dynamic ports to all clients.
+- id: b
+  text: TCP 443 only because all sources use TLS.
+- id: c
+  text: TCP 514 because all events use syslog.
+- id: d
+  text: TCP 135 and dynamic TCP ports 49152 through 65535 between required hosts.
+answer:
+- d
+explanation:
+  correct: The guide describes RPC over TCP 135 and dynamic TCP ports 49152 through 65535 for this collection path.
+  wrong:
+    a: The guide specifies TCP and the rule should be scoped to required hosts.
+    b: HTTPS does not replace the RPC dependency.
+    c: Port 514 is a separate syslog source path.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/jims/JIMS/topics/topic-map/how-jims-works.html
+  title: Juniper JIMS User Guide
+  checked: '2026-12-13'
+  expect:
+  - dynamic ports 49152 through 65535
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

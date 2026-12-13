@@ -1,0 +1,22 @@
+id: awsscs-q-0011
+exam: aws-security-specialty
+lang: pt-br
+scenario: Uma trilha da organização entrega arquivos ao S3, mas uma conta membro não tem eventos. A Região inicial da trilha
+  é de adesão opcional, e essa conta não a habilitou.
+question: O que o administrador deve corrigir primeiro?
+options:
+- id: a
+  text: Anexar permissões do CloudWatch Logs à função da conta membro.
+- id: b
+  text: Conceder acesso de gravação mais amplo na política do bucket do S3.
+- id: c
+  text: Habilitar a Região inicial da trilha para a conta membro e, em seguida, verificar a nova atividade.
+- id: d
+  text: Substituir a trilha da organização por uma trilha de Região única.
+explanation:
+  correct: A documentação do CloudTrail informa que as contas membro precisam aderir à Região inicial quando uma trilha multirregional
+    da organização tem base nela. O sintoma diz respeito à cobertura da conta, não à autorização de entrega ao S3.
+  wrong:
+    a: Isso diz respeito à cobertura da trilha da organização no CloudTrail, não à entrega ao CloudWatch Logs.
+    b: Uma política de bucket não faz uma conta enviar atividades de uma Região que ela não habilitou.
+    d: Uma trilha de Região única reduziria a cobertura e não resolveria a falta de adesão à Região.

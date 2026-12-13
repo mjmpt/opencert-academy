@@ -1,0 +1,20 @@
+id: ckad-q-0017
+exam: ckad
+lang: zh-hans
+scenario: Deployment 更新后，新 Pod 的就绪检查失败。先前的 ReplicaSet 已缩容，但记录仍然存在。
+question: 如果已知之前的模板可正常工作，应采取什么恢复操作？
+options:
+- id: a
+  text: 删除 Deployment，并使用同一个有问题的镜像重新创建。
+- id: b
+  text: 删除失败的 Pod，让新的 ReplicaSet 从头创建副本。
+- id: c
+  text: 查看发布历史，回滚到之前的修订版本，然后验证状态和镜像。
+- id: d
+  text: 修改 Service 选择器，使其指向旧 ReplicaSet 的名称。
+explanation:
+  correct: rollout undo 会使 Deployment 恢复到之前的模板修订版本。请验证回滚后的发布状态和镜像。
+  wrong:
+    a: 使用同一个镜像重新创建会再次出现故障，并中断控制器的连续管理。
+    b: ReplicaSet 会根据同一个有问题的模板重新创建 Pod。
+    d: Service 根据 Pod 标签选择端点，不能通过 ReplicaSet 名称进行修订版本回滚。

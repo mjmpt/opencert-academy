@@ -1,0 +1,20 @@
+id: lfcs-q-0088
+exam: lfcs
+lang: ja
+scenario: 技術者は、ホームディレクトリを持ち、既存の`ops-read`グループに所属する、`mrivera`という名前の対話型ローカルアカウントを必要としています。アカウントには、ホストの通常のプライマリグループのデフォルトを維持する必要があります。
+question: ホームを明示的に作成し、要求された補助グループを追加するコマンドはどれですか？
+options:
+- id: a
+  text: '`useradd -m -G ops-read mrivera`'
+- id: b
+  text: '`groupadd -m -G ops-read mrivera`'
+- id: c
+  text: '`usermod -aG ops-read mrivera`'
+- id: d
+  text: '`useradd -g ops-read mrivera`'
+explanation:
+  correct: '`useradd -m`はホームの作成を要求し、`-G`は作成時の補助グループ所属を設定します。'
+  wrong:
+    b: '`groupadd`はグループアカウントを作成するもので、要求されたユーザーログインではありません。'
+    c: '`usermod`は既存のアカウントを変更するため、この新しいユーザーは作成しません。'
+    d: '`-g`はプライマリグループを選択し、このコマンドではホームの作成を明示的に要求していません。'

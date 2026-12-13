@@ -1,0 +1,44 @@
+id: kca-q-0061
+exam: kca
+exam_version: Current public KCA domains and competencies; no outline revision date stated
+objective_ids:
+- kca-5.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A rule adds the submitted Pod namespace to a diagnostic annotation.
+question: Which variable path refers to the namespace in the current admission request?
+options:
+- id: a
+  text: request.object.metadata.namespace
+- id: b
+  text: request.userInfo.groups
+- id: c
+  text: policy.metadata.namespace
+- id: d
+  text: context.namespace.name
+answer:
+- a
+explanation:
+  correct: request.object.metadata.namespace selects the namespace field from the submitted object.
+  wrong:
+    b: request.userInfo.groups contains caller group data, not the Pod field.
+    c: policy.metadata.namespace would refer to policy metadata if present and is not the incoming Pod namespace.
+    d: context.namespace.name is not the documented admission object path in this case.
+sources:
+- url: https://kyverno.io/docs/policy-types/cluster-policy/variables/
+  title: ClusterPolicy Variables
+  checked: '2026-12-13'
+  expect:
+  - Variables make policies smarter and reusable
+  - Variables are stored as JSON
+  - JMESPath
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

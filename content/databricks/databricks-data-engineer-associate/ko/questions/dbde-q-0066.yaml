@@ -1,0 +1,20 @@
+id: dbde-q-0066
+exam: databricks-data-engineer-associate
+lang: ko
+scenario: 프로덕션 배포에는 일회성 제어 검증을 위해 명시적인 웨어하우스 ID가 필요합니다. 대상 매핑에는 이미 warehouse_id가 설정되어 있습니다.
+question: 어떤 명령 값이 우선 적용됩니까?
+options:
+- id: a
+  text: databricks.yml의 최상위 기본값
+- id: b
+  text: 대상 변수 매핑
+- id: c
+  text: variable-overrides.json 값
+- id: d
+  text: 번들 명령에 제공된 --var 값
+explanation:
+  correct: 번들 명령에 명시적으로 제공된 --var 값은 환경 값, 재정의 파일, 대상 매핑 및 기본값보다 우선 적용됩니다.
+  wrong:
+    a: 더 높은 우선순위의 값이 제공되지 않으면 최상위 기본값이 대체 값으로 사용됩니다.
+    b: 대상 매핑은 명령에 명시적으로 제공된 --var보다 우선순위가 낮습니다.
+    c: 변수 재정의 파일은 명령줄의 --var 값보다 우선순위가 낮습니다.

@@ -1,0 +1,21 @@
+id: ghf-q-0024
+exam: github-foundations
+lang: ko
+scenario: 연구자가 아직 수정되지 않은 취약점을 발견했습니다. 관리자는 익스플로잇 세부 정보가 공개 이슈에 게시되지 않고 비공개로 보고되기를 원합니다.
+question: 보고 경로를 설명해야 하는 파일은 무엇인가요?
+options:
+- id: a
+  text: SECURITY.md
+- id: b
+  text: README.md만
+- id: c
+  text: CODEOWNERS
+- id: d
+  text: 라이선스 고지
+explanation:
+  correct: 보안 정책은 프로젝트 취약점을 보고하는 경로를 안내하며 비공개 채널로 안내할 수 있습니다. README에서 보안 정책에 연결할 수는 있지만, 명확한 정책을 대신하지는 않습니다. CODEOWNERS는
+    코드 검토 요청을 전달하고, 라이선스는 재사용 조건을 정합니다.
+  wrong:
+    b: README에서 보고 지침으로 연결할 수는 있지만, README만으로는 명확한 취약점 보고 정책을 마련할 수 없습니다.
+    c: CODEOWNERS는 코드 검토 요청을 전달하며 기밀 취약점 보고 방법을 설명하지 않습니다.
+    d: 라이선스는 재사용 조건을 정의할 뿐 취약점을 공개하는 방법을 제공하지 않습니다.

@@ -1,0 +1,23 @@
+id: dbde-q-0003
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: O caminho de armazenamento está acessível para a identidade da plataforma, e o log de transações Delta
+  está presente. Um usuário recebe um erro de autorização ao consultar uma tabela.
+question: Qual camada o operador deve investigar em seguida?
+options:
+- id: a
+  text: Revise as concessões do Unity Catalog para a identidade que faz a consulta no catálogo, no esquema e na
+    tabela.
+- id: b
+  text: Redimensione o recurso de computação antes de revisar as permissões.
+- id: c
+  text: Altere manualmente a versão do log de transações Delta.
+- id: d
+  text: Exclua arquivos de dados antigos para que a tabela seja recriada.
+explanation:
+  correct: Quando o armazenamento e o estado da tabela estão disponíveis, mas o erro é de autorização, inspecione
+    a identidade e as concessões do Unity Catalog.
+  wrong:
+    b: Redimensionar a computação não concede acesso à tabela.
+    c: Editar manualmente o histórico de transações é inseguro e não resolve uma verificação de privilégios.
+    d: Excluir arquivos de dados coloca a integridade da tabela em risco e não tem relação com a autorização ausente.

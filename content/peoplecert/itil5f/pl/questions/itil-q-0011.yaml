@@ -1,0 +1,16 @@
+id: itil-q-0011
+exam: itil5f
+lang: pl
+scenario: "Dostawca usług transportowych informuje, że 400 autobusów kursowało zgodnie z rozkładem. Pasażerowie zgłaszają, że autobusy przyjeżdżają, ale w godzinach szczytu są zbyt zatłoczone, by z nich skorzystać."
+question: "Które zestawienie pasuje do tych faktów?"
+options:
+  - { id: a, text: "400 autobusów zgodnych z rozkładem to outputs, a komfortowe dotarcie pasażerów do celu to ceniony przez nich outcome" }
+  - { id: b, text: "Wartość istnieje zawsze, gdy policzono outputs" }
+  - { id: c, text: "Output to outcome, więc dostawca zapewnił wartość" }
+  - { id: d, text: "Zatłoczenie jest kosztem niezwiązanym z wartością" }
+explanation:
+  correct: "Outputs są produktami działań. Outcomes to rezultaty doświadczane przez konsumentów, a wartość ocenia się na podstawie tych rezultatów."
+  wrong:
+    b: "Liczenie outputs bez uwzględniania outcomes może premiować działania, których konsumenci nie cenią."
+    c: "Autobusy kursujące zgodnie z rozkładem opisują produkcję. O tym, czy powstała wartość, decydują rezultaty pasażerów."
+    d: "Zatłoczenie pogarsza rezultat, a tym samym otrzymywaną wartość. Nie jest to kwestia poboczna."

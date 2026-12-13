@@ -1,0 +1,44 @@
+id: cca-q-0043
+exam: cilium-cca
+objective_ids:
+- cilium-cca-installation-configuration-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a generic Helm deployment review, an operator needs to identify the documented default combination
+  before comparing it with the cluster design.
+question: Which combination does the generic guide list?
+options:
+- id: a
+  text: Direct routing, Kubernetes PodCIDR IPAM, and etcd datastore
+- id: b
+  text: Native routing, multi-pool IPAM, and local files
+- id: c
+  text: Encapsulation, cluster-pool IPAM, and Kubernetes CRD datastore
+- id: d
+  text: Direct routing, cluster-pool IPAM, and an external SQL datastore
+answer:
+- c
+explanation:
+  correct: The guide's generic defaults are encapsulation routing, cluster-pool IPAM, and the Kubernetes CRD datastore.
+  wrong:
+    a: The generic Helm guide lists encapsulation, not direct routing, as the default routing mode.
+    b: Multi-pool IPAM and local files are not the guide's documented generic defaults.
+    d: Cluster-pool IPAM is documented, but the routing and external SQL datastore combination is not the listed
+      default.
+sources:
+- url: https://docs.cilium.io/en/stable/installation/k8s-install-helm/
+  title: Cilium documentation
+  checked: '2026-12-13'
+  expect:
+  - Cluster Pool
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Not stated on the current public exam page or exam-language guide

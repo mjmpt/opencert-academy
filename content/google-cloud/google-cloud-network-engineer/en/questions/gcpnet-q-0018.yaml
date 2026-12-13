@@ -1,0 +1,45 @@
+id: gcpnet-q-0018
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A private VM without an external IP must call a supported Google API. Its subnet currently has no private
+  API access setting.
+question: Which network change should the engineer make first?
+options:
+- id: a
+  text: Enable Private Google Access on the VM subnet, then verify API, DNS, route, firewall, and IAM requirements.
+- id: b
+  text: Add a default route to an internet gateway for every subnet.
+- id: c
+  text: Create VPC Network Peering to the public Google API address ranges.
+- id: d
+  text: Add the VM service account to the VPC firewall policy.
+answer:
+- a
+explanation:
+  correct: Private Google Access can let eligible interfaces without external IP addresses reach Google API addresses;
+    other access layers still need validation.
+  wrong:
+    b: A broad default route is not required for this feature and creates wider egress.
+    c: Peering is for VPC networks and is not the documented access mechanism for public API addresses.
+    d: Service accounts are identities, not firewall targets that create network reachability.
+sources:
+- url: https://cloud.google.com/vpc/docs/configure-private-google-access
+  title: Configure Private Google Access
+  checked: '2026-12-13'
+  expect:
+  - Private Google Access
+  - does not have an external IP address
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

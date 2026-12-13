@@ -1,0 +1,44 @@
+id: lpidev-q-0002
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-701.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A booking API times out after the server saves a reservation. The mobile client cannot tell whether the
+  write completed and is about to retry.
+question: What should the client include and the service enforce?
+options:
+- id: a
+  text: A session cookie that stores the reservation payload.
+- id: b
+  text: A longer connection timeout with unlimited retries.
+- id: c
+  text: A new API version for every retry attempt.
+- id: d
+  text: A unique idempotency key recorded with the original operation.
+answer:
+- d
+explanation:
+  correct: A stable idempotency key lets the service recognize that the retry represents the same operation and
+    return the prior result.
+  wrong:
+    a: A session cookie is not a reliable or appropriate record of write deduplication.
+    b: Longer waits do not resolve an ambiguous completed write, and unlimited retries can duplicate effects.
+    c: API versioning describes contract evolution, not duplicate request identity.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/architecture/microservices/design/api-design
+  title: API design (Microsoft)
+  checked: '2026-12-13'
+  expect:
+  - Most public APIs use REST over HTTP
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

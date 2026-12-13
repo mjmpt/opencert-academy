@@ -1,0 +1,20 @@
+id: awsdeng-q-0082
+exam: aws-data-engineer
+lang: zh-hans
+scenario: 某团队共享一个工作组，但用户无法在 Athena 控制台中选择它。
+question: 最直接的解释是什么？
+options:
+- id: a
+  text: 用户缺少使用该工作组的权限
+- id: b
+  text: S3 表尚未执行 vacuum
+- id: c
+  text: 必须由 Redshift 创建该工作组
+- id: d
+  text: SQL 语句包含的列过多
+explanation:
+  correct: 用户需要具有在其打算使用的工作组中运行查询的权限。
+  wrong:
+    b: Vacuum 是 Redshift 操作，无法授予 Athena 权限。
+    c: Athena 工作组不是由 Redshift 创建的。
+    d: SQL 列数无法解释为何不能选择工作组。

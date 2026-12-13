@@ -1,0 +1,20 @@
+id: gdp-q-0001
+exam: google-data-practitioner
+lang: ja
+scenario: 小売業者は毎朝、サポート対象の SaaS エクスポートを受け取ります。要件は、カスタム変換を最小限に抑えて BigQuery にスケジュール読み込みすることです。
+question: チームはどの方法を選ぶべきですか？
+options:
+- id: a
+  text: サポート対象のソースに設定した BigQuery Data Transfer Service
+- id: b
+  text: レコードを継続的に解析するカスタム Dataflow ストリーミングジョブ
+- id: c
+  text: SaaS データを現在のソースに置いたままにする外部テーブル
+- id: d
+  text: ソースデータが読み込まれる前に実行するスケジュールクエリ
+explanation:
+  correct: マネージド転送サービスは、サポート対象のソースからのスケジュール転送に対応しています。
+  wrong:
+    b: サポート対象のスケジュールコネクタで要件を満たせる場合、Dataflow パイプラインを使うと処理の仕組みが増えてしまいます。
+    c: 外部テーブルでは、要件である BigQuery ストレージへのスケジュール読み込みは実行されません。
+    d: スケジュールクエリは BigQuery が利用できるデータを対象とし、この SaaS ソースからデータを取得するものではありません。

@@ -1,0 +1,44 @@
+id: redis-q-0031
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An appointment service commits a provider phone update to its primary database. The cached provider key
+  may now contain the previous phone number.
+question: What should the service normally do next in a cache-aside design?
+options:
+- id: a
+  text: Replace the primary database row with the cached value
+- id: b
+  text: Leave the cache unchanged and wait for an operator to notice stale reads
+- id: c
+  text: Flush every key in the Redis database to ensure no stale values remain
+- id: d
+  text: Delete the provider cache key so a later read reloads the committed record
+answer:
+- d
+explanation:
+  correct: After the primary write commits, deleting its cache key makes the next cache miss load the updated authoritative
+    record.
+  wrong:
+    a: Redis is the cache, not the authority. Replacing the database from a potentially stale value reverses ownership.
+    b: Leaving the entry permits stale reads until it expires and does not implement an explicit invalidation path.
+    c: A full database flush affects unrelated data and is not an appropriate per-record invalidation method.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside
+  checked: '2026-12-13'
+  expect:
+  - On updates, the application writes the primary and invalidates the cache key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

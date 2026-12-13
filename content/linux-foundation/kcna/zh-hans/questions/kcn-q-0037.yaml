@@ -1,0 +1,20 @@
+id: kcn-q-0037
+exam: kcna
+lang: zh-hans
+scenario: 某个 Deployment 有两个副本。一个 Pod 处于 Pending 状态，另一个 Pod 正在运行但尚未 Ready。接下来采取什么步骤最有助于区分调度问题和应用健康状况？
+question: 操作员接下来应检查什么？
+options:
+- id: a
+  text: 在推出达到副本数之前禁用就绪检查
+- id: b
+  text: 删除两个 Pod，让 Deployment 同时重新创建它们
+- id: c
+  text: 检查任一 Pod 之前，先提高 Deployment 的内存限制
+- id: d
+  text: 分别查看 Pending Pod 的事件和 Running Pod 的条件
+explanation:
+  correct: Pending Pod 和正在运行但未就绪的 Pod 处于不同阶段。Pod 事件有助于解释调度情况，而条件可显示就绪状态。
+  wrong:
+    a: 禁用就绪检查可能会将流量发送到不健康的进程，并掩盖当前要调查的差异。
+    b: 删除两个 Pod 会丢失有用证据，也不能解决任一原因。
+    c: 这些症状并未表明内存限制有问题，而且提高限制无法解决所有调度或就绪问题。

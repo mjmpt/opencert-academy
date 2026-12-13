@@ -1,0 +1,45 @@
+id: ghactions-q-0086
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-enterprise-4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A workflow targeting a self-hosted Linux runner remains queued. In organization Settings, the runner is
+  listed as offline and its labels match the workflow.
+question: What should the administrator investigate first?
+options:
+- id: a
+  text: Whether the workflow's build command uses the correct compiler flag.
+- id: b
+  text: Whether the repository has a release tag for the workflow run.
+- id: c
+  text: Whether to add every organization repository to the runner group.
+- id: d
+  text: Whether the runner host and its application service can connect to GitHub.
+answer:
+- d
+explanation:
+  correct: Offline means the runner is not connected to GitHub. Host availability, service state, and network connectivity
+    are relevant first checks.
+  wrong:
+    a: A compiler error occurs after a job is assigned and a step runs. This job is queued and the runner is offline.
+    b: A release tag is unrelated to whether a self-hosted runner is connected.
+    c: Broader repository access does not bring an offline host back online. The stated repository policy should
+      be checked only if access is in doubt.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/manage-runners/self-hosted-runners/monitor-and-troubleshoot
+  title: Monitoring and troubleshooting self-hosted runners
+  checked: '2026-12-13'
+  expect:
+  - 'Offline: The runner is not connected to GitHub'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

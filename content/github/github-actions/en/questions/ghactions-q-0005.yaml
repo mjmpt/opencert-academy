@@ -1,0 +1,47 @@
+id: ghactions-q-0005
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-author-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central reusable workflow needs one signing credential. The caller repository stores that credential
+  as PACKAGE_KEY, and security reviewers want the call site to show exactly which secret is shared.
+question: Which caller configuration best meets the requirement?
+options:
+- id: a
+  text: 'Use secrets: inherit so all organization secrets reach the called workflow.'
+- id: b
+  text: Place PACKAGE_KEY in with and mark it hidden in the workflow summary.
+- id: c
+  text: Map PACKAGE_KEY to the declared secret name under the job's secrets key.
+- id: d
+  text: Add PACKAGE_KEY to workflow_dispatch inputs with type string.
+answer:
+- c
+explanation:
+  correct: Explicitly mapping the caller secret to the called workflow's declared secret exposes only the intended
+    credential and makes the interface reviewable.
+  wrong:
+    a: Inheritance passes a broader set of available secrets and conflicts with the reviewer's request for a narrow
+      named mapping.
+    b: with is for ordinary inputs, and hiding a value in a summary does not make input passing a secure secret
+      channel.
+    d: Dispatch inputs are supplied by the workflow invoker and are not the right mechanism for retrieving a stored
+      secret.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Use the secrets keyword to pass named secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

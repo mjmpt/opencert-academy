@@ -1,0 +1,43 @@
+id: awsdop-q-0045
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-3-1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service has two registered ALB targets, and both fail health checks in every enabled Availability Zone.
+question: What routing behavior should an operator expect?
+options:
+- id: a
+  text: The ALB blocks all requests until an operator replaces both targets
+- id: b
+  text: The ALB fails open and routes to all registered targets
+- id: c
+  text: The ALB promotes the database standby and retries the health checks
+- id: d
+  text: Route 53 automatically changes to another Region without a configured record
+answer:
+- b
+explanation:
+  correct: When all targets in a target group are unhealthy, the ALB fails open and routes to all targets.
+  wrong:
+    a: The documented behavior is fail-open, not automatic blocking.
+    c: ALB health checks do not promote RDS database instances.
+    d: Route 53 failover requires configured health checks and DNS failover records.
+sources:
+- url: https://docs.aws.amazon.com/elasticloadbalancing/latest/application/target-group-health-checks.html
+  title: AWS official documentation
+  checked: '2026-12-13'
+  expect:
+  - If a target group contains only unhealthy registered targets, the load balancer routes requests to all those
+    targets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

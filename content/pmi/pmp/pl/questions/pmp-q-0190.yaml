@@ -1,0 +1,15 @@
+id: pmp-q-0190
+exam: pmp
+lang: pl
+scenario: "Komitet programu przegląda rejestr przeszkód. Widnieje w nim dziewiętnaście otwartych pozycji bez ustalonych priorytetów."
+question: "Które dwie praktyki najlepiej wspierają zarządzanie przeszkodami? (Wybierz dwie odpowiedzi.)"
+options:
+- { id: a, text: "Zapisywać każdą niedogodność i nadawać wszystkim taką samą wagę" }
+- { id: b, text: "Udostępniać rejestr wyłącznie zespołowi realizującemu projekt" }
+- { id: c, text: "Oceniać wpływ i uwidaczniać kilka przeszkód zagrażających celom, przypisując do interwencji konkretne osoby" }
+- { id: d, text: "Ponownie oceniać otwarte przeszkody w ustalonych odstępach czasu i zamykać je dopiero po potwierdzonym usunięciu" }
+explanation:
+  correct: "Dyscyplina obejmuje wyróżnianie przeszkód według ich wpływu, przypisywanie odpowiedzialnych osób i ponowną ocenę w ustalonych odstępach. Równorzędne traktowanie wszystkich pozycji i prywatny rejestr ukrywają krytyczne blokady."
+  wrong:
+    a: "Nadanie wszystkim pozy­cjom takiej samej wagi ukrywa kilka najważniejszych przeszkód."
+    b: "Prywatny rejestr uniemożliwia interesariuszom współpracę nad rozwiązaniem."

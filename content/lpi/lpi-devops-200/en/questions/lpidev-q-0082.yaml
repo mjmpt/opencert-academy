@@ -1,0 +1,43 @@
+id: lpidev-q-0082
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-704.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has documented a 30-day log retention requirement and has configured a dashboard to show the last
+  30 days. An auditor asks whether records older than that are removed from storage.
+question: What should the administrator verify to establish that the retention requirement is enforced?
+options:
+- id: a
+  text: That the dashboard time picker defaults to a 30-day range.
+- id: b
+  text: That the collector attaches a 30-day label to each event.
+- id: c
+  text: That the storage system applies expiry and that replicas or backups follow the policy.
+- id: d
+  text: That operators can search records older than 30 days.
+answer:
+- c
+explanation:
+  correct: Retention must be configured and verified at the storage layer, including copies governed by the policy.
+  wrong:
+    a: A display range limits what users see but does not delete stored records.
+    b: A label describes or categorizes data and does not enforce storage expiry.
+    d: Searching older data demonstrates continued availability, not that the retention limit is enforced.
+sources:
+- url: https://docs.opensearch.org/latest/observing-your-data/
+  title: Observability (OpenSearch)
+  checked: '2026-12-13'
+  expect:
+  - ingest logs, traces, and metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

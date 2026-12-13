@@ -1,0 +1,42 @@
+id: psmi-q-0065
+exam: psm-i
+objective_ids:
+- psmi-people-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: In a retrospective, two groups talk over each other about an operational handoff.
+question: What can the Scrum Master do?
+options:
+- id: a
+  text: Ask the quieter group to send its position after the event.
+- id: b
+  text: Decide which group caused the delay and assign corrective actions.
+- id: c
+  text: Cancel the discussion and ask the Product Owner to choose a process.
+- id: d
+  text: Facilitate a turn-taking structure so each group can describe the handoff and listen.
+answer:
+- d
+explanation:
+  correct: Turn taking gives both groups space to explain the handoff and hear each other's perspective.
+  wrong:
+    a: Deferring one group's input excludes it from the shared retrospective discussion.
+    b: Assigning fault and corrective actions takes over the team's inspection and adaptation.
+    c: Canceling discussion blocks examination of the issue and misassigns the process decision to the Product Owner.
+sources:
+- url: https://www.scrum.org/professional-scrum-competencies
+  title: The Professional Scrum Competencies (Scrum.org)
+  checked: '2026-12-13'
+  expect:
+  - Coaching, Mentoring and Teaching
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

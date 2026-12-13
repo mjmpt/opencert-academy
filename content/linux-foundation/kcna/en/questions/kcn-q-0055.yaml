@@ -1,0 +1,44 @@
+id: kcn-q-0055
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-deliv-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Service has no ready endpoints. The Pods are Running, but each reports a failed readiness probe.
+question: What is the best next step?
+options:
+- id: a
+  text: Inspect the probe configuration and application readiness behavior
+- id: b
+  text: Change the Service to NodePort
+- id: c
+  text: Increase the Deployment replica count immediately
+- id: d
+  text: Delete the Service and recreate it
+answer:
+- a
+explanation:
+  correct: Running does not mean Ready. Compare the probe path, port, and response with the application behavior,
+    then correct the readiness definition or the underlying fault.
+  wrong:
+    b: NodePort changes exposure and does not make unready Pods ready.
+    c: More replicas with the same failing probe may still yield no ready endpoints.
+    d: Recreating the Service does not fix a Pod readiness failure.
+sources:
+- url: https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/
+  title: Kubernetes documentation
+  expect:
+  - readiness probe
+  - container states
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

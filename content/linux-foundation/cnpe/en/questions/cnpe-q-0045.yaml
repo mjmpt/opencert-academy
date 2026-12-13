@@ -1,0 +1,47 @@
+id: cnpe-q-0045
+exam: cnpe
+exam_version: Current CNCF CNPE curriculum, unversioned
+objective_ids:
+- cnpe-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cluster team grants a support group get and list on every current API resource by using wildcard resource
+  rules. The team later installs a new operator that adds a sensitive custom resource, and the same support group
+  can access it without an RBAC change.
+question: Which design change best prevents this permission set from expanding to future resource types?
+options:
+- id: a
+  text: Replace the group subject with an individual user subject.
+- id: b
+  text: Move the wildcard rule from a ClusterRole into a Role.
+- id: c
+  text: Add a namespace label selecting approved resource types.
+- id: d
+  text: Enumerate the required API groups and resources instead of using wildcards.
+answer:
+- d
+explanation:
+  correct: Explicit resource and API group lists limit the rule to known types, so later custom resources do not
+    inherit access through a wildcard.
+  wrong:
+    a: Changing the subject narrows who receives the grant but does not stop that grant from covering future resource
+      types.
+    b: A Role changes namespace scope but a wildcard rule can still include newly introduced resources in that namespace.
+    c: Namespace labels organize or select objects for other mechanisms, but they do not restrict the resource names
+      in an RBAC rule.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/rbac-good-practices/
+  title: Role Based Access Control Good Practices
+  checked: '2026-12-13'
+  expect:
+  - providing wildcard access gives rights not just to all object types that currently exist in the cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

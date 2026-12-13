@@ -1,0 +1,28 @@
+id: ghf-q-0027
+exam: github-foundations
+lang: pt-br
+scenario: Um administrador importa um repositório Git local com histórico existente. A página de criação do destino
+  oferece a opção de adicionar automaticamente um README e uma licença.
+question: O que o administrador deve fazer para evitar um conflito de histórico que poderia ser evitado?
+options:
+- id: a
+  text: Selecionar ambas as opções para que o destino tenha metadados completos
+- id: b
+  text: Alterar o algoritmo de hash do repositório de origem depois da importação
+- id: c
+  text: Criar primeiro um modelo e importar para o repositório gerado
+- id: d
+  text: Evitar preencher previamente arquivos duplicados durante a importação e adicionar os arquivos necessários
+    depois
+explanation:
+  correct: O GitHub avisa que a inicialização opcional durante a importação pode introduzir um conflito de mesclagem,
+    portanto evite adicionar arquivos que já existam no histórico de origem. As outras opções não evitam conflitos
+    causados por históricos duplicados, modelos são pontos de partida com históricos sem relação e o algoritmo de
+    hash não pode ser alterado no próprio repositório.
+  wrong:
+    a: Adicionar arquivos iniciais duplicados durante a importação pode criar um conflito de mesclagem com arquivos
+      já presentes no histórico importado.
+    b: Os algoritmos de hash de repositórios Git não podem ser alterados no próprio repositório após sua criação;
+      essa alteração não é uma medida para evitar conflitos.
+    c: Um modelo gera repositórios com históricos sem relação e não resolve a importação do histórico original do
+      repositório.

@@ -1,0 +1,44 @@
+id: jsec-q-0053
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-9
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: The ATP Cloud status output names a cloud hostname, but the SRX cannot establish its service connection.
+  General client browsing still works through another routing path.
+question: Which first investigation best follows Juniper’s troubleshooting guidance?
+options:
+- id: a
+  text: Increase the malware blocking action for every security policy
+- id: b
+  text: Disable the firewall’s application identification service
+- id: c
+  text: Check DNS resolution and routing for the cloud hostname
+- id: d
+  text: Move RG0 to the peer node to refresh the service process
+answer:
+- c
+explanation:
+  correct: Juniper’s troubleshooting path calls for checking DNS and routing when the SRX cannot communicate with
+    ATP Cloud.
+  wrong:
+    a: A broader blocking action does not restore service reachability and can disrupt unrelated traffic.
+    b: Disabling application identification does not address the cloud hostname’s resolution or route.
+    d: An RG0 failover is a high impact control-plane action and is not the first connectivity check.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-troubleshooting/topics/concept/atp-cloud-dns-routing-config.html
+  title: 'Troubleshooting Juniper ATP Cloud: Checking DNS and Routing Configurations'
+  checked: 2026-12-13
+  expect:
+  - show services advanced-anti-malware status
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

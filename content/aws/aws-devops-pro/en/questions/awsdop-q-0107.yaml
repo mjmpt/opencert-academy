@@ -1,0 +1,44 @@
+id: awsdop-q-0107
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A central security account needs a read-only view of AWS Config compliance data across organization accounts
+  and Regions. The team must also deploy rules into each source account.
+question: Which statement describes the aggregator role correctly?
+options:
+- id: a
+  text: It collects compliance data and deploys rules into all source accounts automatically
+- id: b
+  text: It provides write access to change source resource configuration
+- id: c
+  text: It replaces Config recording in each source account
+- id: d
+  text: It aggregates a read-only view; deploy rules through a separate organization deployment mechanism
+answer:
+- d
+explanation:
+  correct: The aggregator provides a read-only cross-account and cross-Region view; deploy rules separately, such
+    as through organization-level deployment.
+  wrong:
+    a: An aggregator collects data but does not deploy Config rules across source accounts.
+    b: The aggregator provides a read-only view and cannot change source resource configuration.
+    c: Each source account must continue recording configuration for data to be aggregated.
+sources:
+- url: https://docs.aws.amazon.com/config/latest/developerguide/config-concepts.html
+  title: AWS Config terminology and concepts
+  checked: '2026-12-13'
+  expect:
+  - Aggregators provide a read-only view
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

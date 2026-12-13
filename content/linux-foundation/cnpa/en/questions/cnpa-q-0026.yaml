@@ -1,0 +1,45 @@
+id: cnpa-q-0026
+exam: cnpa
+objective_ids:
+- cnpa-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A request passes through an API, an inventory service, and a payment service. Each service emits spans,
+  but the dashboard shows them as unrelated records.
+question: What should the platform team verify first to connect the operations into one request trace?
+options:
+- id: a
+  text: That every span is exported as a separate metric series
+- id: b
+  text: That sampling is disabled for all telemetry
+- id: c
+  text: That every log line has identical message text
+- id: d
+  text: That trace context propagates across service boundaries
+answer:
+- d
+explanation:
+  correct: Context propagation lets spans from different services be correlated and assembled into an end-to-end
+    trace.
+  wrong:
+    a: Metrics aggregate measurements and do not assemble span parentage into a trace.
+    b: Sampling policy can affect retained traces, but disabling it is not the first correction for broken context
+      propagation.
+    c: Message text consistency does not convey trace parent and identifier context.
+sources:
+- url: https://opentelemetry.io/docs/concepts/signals/traces/
+  title: OpenTelemetry traces
+  checked: '2026-12-13'
+  expect:
+  - Context Propagation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPA curriculum, unversioned

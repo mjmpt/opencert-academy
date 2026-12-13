@@ -1,0 +1,44 @@
+id: ckad-q-0051
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Pod has an application container requesting 300m CPU and a logging sidecar requesting 150m CPU. Both
+  run concurrently. A candidate node has 400m allocatable CPU remaining.
+question: Why can the scheduler reject placement on that node?
+options:
+- id: a
+  text: The scheduler compares recent CPU usage rather than declared requests
+- id: b
+  text: The Pod request is 300m because sidecar requests are excluded from scheduling
+- id: c
+  text: The sidecar limit must be added to the application request even though no limit is set
+- id: d
+  text: The combined regular-container request is 450m, which exceeds the node remainder
+answer:
+- d
+explanation:
+  correct: Concurrent regular containers contribute their requests to the Pod requirement. Their 450m total exceeds
+    the 400m remaining on this node.
+  wrong:
+    a: The scheduler uses declared requests for placement decisions, not recent usage alone.
+    b: A sidecar is a regular container and its request counts for placement.
+    c: No sidecar limit is given, and limits are not added to requests.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
+  title: Resource Management for Pods and Containers
+  checked: '2026-12-12'
+  expect:
+  - the kube-scheduler uses this information to decide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

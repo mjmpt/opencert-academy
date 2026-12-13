@@ -1,0 +1,38 @@
+id: cba-q-0059
+exam: cba
+objective_ids:
+- cba-3.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An automated provider reports an empty repository inventory during a source-control permission outage.
+  Its normal reconciliation would remove entities it no longer reports.
+question: What operational control should the team apply before treating the empty result as authoritative?
+options:
+- id: a
+  text: Distinguish an incomplete or failed scan from a complete authoritative empty inventory.
+- id: b
+  text: Increase the number of entity annotations on existing descriptors.
+- id: c
+  text: Convert the provider to a frontend plugin and keep the same deletion behavior.
+- id: d
+  text: Permanently disable all catalog refresh activity.
+answer:
+- a
+explanation:
+  correct: A failed or partial scan must not be interpreted as confirmed absence when provider reconciliation can
+    remove entities.
+  wrong:
+    b: Annotations do not correct the provider's understanding of source completeness.
+    c: A frontend plugin does not establish whether the source inventory is complete.
+    d: Disabling refresh avoids the decision but also prevents normal updates and is not a targeted safeguard.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/life-of-an-entity/
+  title: The Life of an Entity (Backstage)
+  checked: '2026-12-13'
+  expect:
+  - Entity providers
+  - errors during the ingestion and processing of entities
+status: draft
+exam_version: Current public CBA curriculum, unversioned

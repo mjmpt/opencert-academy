@@ -1,0 +1,25 @@
+id: itil-q-0047
+exam: itil5f
+lang: es
+scenario: Un nuevo analista describe la gobernanza como el departamento que aprueba
+  las compras. El responsable del servicio corrige la definición durante un taller.
+question: ¿Qué definición es correcta?
+options:
+- id: a
+  text: La gobernanza se aplica únicamente a los proveedores
+- id: b
+  text: La gobernanza es un departamento de compras
+- id: c
+  text: La gobernanza consiste en supervisar al detalle cada tarea
+- id: d
+  text: La gobernanza es el medio por el que una organización dirige y controla sus
+    actividades, y establece políticas, responsabilidades y umbrales dentro de los
+    cuales se realiza el trabajo
+explanation:
+  correct: La gobernanza dirige y controla mediante políticas, responsabilidades,
+    derechos de decisión y umbrales de escalado. Permite trabajar dentro de unos límites
+    en vez de ejecutar cada tarea.
+  wrong:
+    a: La gobernanza abarca toda la organización y sus socios.
+    b: Las compras son una actividad sujeta a gobernanza, pero no la definen.
+    c: El control por excepción es lo contrario de la microgestión.

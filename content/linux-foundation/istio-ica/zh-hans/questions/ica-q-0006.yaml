@@ -1,0 +1,20 @@
+id: ica-q-0006
+exam: istio-ica
+lang: zh-hans
+scenario: 某支付服务需要基于 HTTP 标头进行授权。平台团队正在将其接入 ambient 模式，并希望应用程序 Pod 不包含 sidecar 容器。
+question: 对于所需的第 7 层处理，团队应添加哪个 ambient 组件？
+options:
+- id: a
+  text: 部署在应用程序 Pod 外部的 waypoint 代理
+- id: b
+  text: 每个支付 Pod 中额外的 ztunnel 容器
+- id: c
+  text: 在应用程序命名空间中再发布一个 Istio base chart
+- id: d
+  text: 配置为解析 HTTP 标头的 CNI DaemonSet
+explanation:
+  correct: Waypoint 为 ambient 工作负载提供第 7 层功能，并在应用程序 Pod 外部运行，符合这两项要求。
+  wrong:
+    b: Ztunnel 是按节点部署的 ambient 代理，负责第 3 层和第 4 层功能。它不会作为一个容器部署在每个应用程序 Pod 中，也不会解析 HTTP 标头。
+    c: Base chart 提供 Istio CRD 和集群角色。它不会处理应用程序请求，也不会提供第 7 层策略。
+    d: CNI 节点代理为 ambient 工作负载配置流量重定向。它不会充当 HTTP 策略代理。

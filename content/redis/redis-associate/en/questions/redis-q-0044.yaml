@@ -1,0 +1,45 @@
+id: redis-q-0044
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reporting cache can be rebuilt from a warehouse, and the operations team wants a compact point-in-time
+  file for periodic backup retention.
+question: Which persistence option best matches this backup requirement?
+options:
+- id: a
+  text: Use RDB snapshots and copy completed files to protected storage.
+- id: b
+  text: Disable persistence and rely on an in-memory replica.
+- id: c
+  text: Use AOF with fsync on every query as the only backup.
+- id: d
+  text: Keep all keys indefinitely and export them with KEYS.
+answer:
+- a
+explanation:
+  correct: RDB creates a compact point-in-time dataset file suitable for backup retention. The copy should be protected
+    separately.
+  wrong:
+    b: A replica is not a retained point-in-time backup and the cache would still be lost on relevant failures.
+    c: AOF can support persistence, but the stated need emphasizes compact snapshots and does not require the highest
+      fsync frequency.
+    d: KEYS is not a backup strategy and can be disruptive on large production datasets.
+sources:
+- url: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
+  title: Redis persistence
+  checked: '2026-12-13'
+  expect:
+  - RDB files are perfect for backups
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

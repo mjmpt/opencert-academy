@@ -1,0 +1,43 @@
+id: cnpa-q-0013
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform operator sees a newly created Pod with no assigned node. The cluster has healthy nodes, and
+  the Pod request is accepted by the API server.
+question: Which Kubernetes component is responsible for selecting a suitable node?
+options:
+- id: a
+  text: The Kubernetes scheduler in the control plane.
+- id: b
+  text: The container runtime on the selected node.
+- id: c
+  text: The kubelet running on each worker node.
+- id: d
+  text: The application container's readiness probe.
+answer:
+- a
+explanation:
+  correct: The scheduler watches for Pods that have not been assigned and chooses an eligible node.
+  wrong:
+    b: The runtime starts containers after placement and does not choose the node.
+    c: The kubelet runs and maintains Pods assigned to its node; it does not make the cluster-wide placement decision.
+    d: A readiness probe reports application readiness and does not schedule Pods.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/
+  title: Cluster Architecture (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - newly created Pods with no assigned node
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

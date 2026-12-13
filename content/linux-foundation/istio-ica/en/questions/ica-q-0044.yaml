@@ -1,0 +1,47 @@
+id: ica-q-0044
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A test namespace uses a DestinationRule to cap concurrent connections to a fragile external service. During
+  load testing, excess concurrent requests fail quickly, but healthy requests within the configured limits continue.
+question: Which resilience mechanism is producing this behavior?
+options:
+- id: a
+  text: A route timeout ends requests only after they exceed a duration threshold.
+- id: b
+  text: Outlier detection ejects hosts only after observing configured failures.
+- id: c
+  text: A connection pool threshold limits connections or pending work from the client proxy.
+- id: d
+  text: Locality failover moves requests to endpoints in another locality.
+answer:
+- c
+explanation:
+  correct: Connection pool thresholds constrain client-side connections and outstanding work, so excess concurrency
+    can be rejected without waiting for a timeout.
+  wrong:
+    a: A timeout is based on elapsed time. The observed condition is an immediate concurrency limit, not a long
+      request deadline.
+    b: Outlier detection reacts to host failure signals and changes endpoint eligibility. It does not cap a caller's
+      connection count.
+    d: Locality failover redistributes eligible traffic geographically and does not itself impose a concurrent connection
+      ceiling.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/circuit-breaking/
+  title: Circuit Breaking
+  checked: '2026-12-13'
+  expect:
+  - maxConnections
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

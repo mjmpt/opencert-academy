@@ -1,0 +1,21 @@
+id: ghf-q-0053
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor quer que o Copilot explique uma função e sugira casos de teste, enquanto o desenvolvedor
+  controla as edições.
+question: Qual modo de chat é o mais adequado para fazer perguntas e receber sugestões?
+options:
+- id: a
+  text: Seletor de modelos
+- id: b
+  text: Modo Agent
+- id: c
+  text: Modo Plan
+- id: d
+  text: Modo Ask
+explanation:
+  correct: O modo Ask é otimizado para perguntas e sugestões de programação.
+  wrong:
+    a: O seletor de modelos altera um modelo disponível; não é um modo de chat.
+    b: O modo Agent pode trabalhar de forma autônoma em uma tarefa usando ferramentas.
+    c: O modo Plan se concentra em delinear as etapas de implementação.

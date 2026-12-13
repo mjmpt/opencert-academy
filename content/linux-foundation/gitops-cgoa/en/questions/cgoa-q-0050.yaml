@@ -1,0 +1,46 @@
+id: cgoa-q-0050
+exam: gitops-cgoa
+exam_version: Current public CGOA outline checked 2026-12-13
+objective_ids:
+- gitops-cgoa-patterns-2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital deploys a new scheduling service beside the current one. It wants staff to validate the candidate
+  privately, then move production traffic through one service switch while retaining a short rollback window.
+question: Which pattern most directly supports this operating sequence?
+options:
+- id: a
+  text: Rolling replacement, with old and new instances replaced in sequence.
+- id: b
+  text: Canary, with percentage steps chosen for the rollout.
+- id: c
+  text: Blue-green, with a preview environment and promotion of the active service.
+- id: d
+  text: CI push, with the build runner applying directly to the production API.
+answer:
+- c
+explanation:
+  correct: Blue-green uses active and preview environments and promotes the candidate by switching active service
+    selection.
+  wrong:
+    a: The scenario calls for parallel environment validation and a controlled switch, not sequential instance replacement.
+    b: Canary uses staged exposure, but the stated need is private validation followed by a clear service switch.
+      A ten percent first step is not a universal requirement.
+    d: CI push describes who initiates deployment and does not provide the requested blue-green exposure pattern.
+sources:
+- url: https://fluxcd.io/flagger/usage/deployment-strategies/
+  title: Deployment Strategies (Flagger, Flux)
+  checked: '2026-12-13'
+  expect:
+  - Blue/Green (traffic switching)
+  - Blue/Green Deployments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

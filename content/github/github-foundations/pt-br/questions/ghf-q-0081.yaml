@@ -1,0 +1,23 @@
+id: ghf-q-0081
+exam: github-foundations
+lang: pt-br
+scenario: Uma pequena organização de pesquisa quer garantir a continuidade caso seu único proprietário da organização
+  perca o acesso. Os demais membros precisam acessar os repositórios, mas não realizam tarefas de administração
+  da organização.
+question: Qual mudança de governança atende melhor a essa necessidade de continuidade?
+options:
+- id: a
+  text: Conceder a função Proprietário a todos os colaboradores dos repositórios
+- id: b
+  text: Manter pelo menos dois proprietários e limitar essa função às pessoas que precisam administrar a organização
+- id: c
+  text: Substituir todas as funções dos repositórios por Gravação
+- id: d
+  text: Usar uma chave de implantação como segundo proprietário da organização
+explanation:
+  correct: O GitHub recomenda limitar o número de proprietários, mas manter pelo menos dois para garantir a continuidade
+    da propriedade.
+  wrong:
+    a: Conceder amplamente a função de proprietário cria acesso administrativo desnecessário em toda a organização.
+    c: Gravação é uma função de repositório e não garante a continuidade da propriedade da organização.
+    d: Uma chave de implantação fornece acesso a repositórios para automação e não pode administrar uma organização.

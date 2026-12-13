@@ -1,0 +1,44 @@
+id: otca-q-0025
+exam: cncf-otca
+exam_version: Current public CNCF OTCA curriculum, checked 2026-12-13
+objective_ids:
+- cncf-otca-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A checkout deployment sets both OTEL_SERVICE_NAME=checkout-v2 and service.name=checkout in OTEL_RESOURCE_ATTRIBUTES.
+  The backend shows the wrong name.
+question: Which resource identity should the operator expect from a conforming SDK?
+options:
+- id: a
+  text: unknown_service
+- id: b
+  text: checkout
+- id: c
+  text: checkout-v2
+- id: d
+  text: The SDK combines both values
+answer:
+- c
+explanation:
+  correct: The dedicated service-name variable takes precedence when both sources set service.name.
+  wrong:
+    a: The documented default applies when no service name is supplied.
+    b: This value is supplied by the conflicting resource-attributes entry, which has lower precedence.
+    d: The two values are not concatenated; the documented precedence rule selects one value.
+sources:
+- url: https://opentelemetry.io/docs/languages/sdk-configuration/general/
+  title: General SDK Configuration
+  checked: '2026-12-13'
+  expect:
+  - OTEL_SERVICE_NAME takes precedence
+  - unknown_service
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

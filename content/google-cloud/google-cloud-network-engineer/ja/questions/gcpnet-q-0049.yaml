@@ -1,0 +1,20 @@
+id: gcpnet-q-0049
+exam: google-cloud-network-engineer
+lang: ja
+scenario: あるネットワークチームは、2つの HA VPN トンネルと1つの Interconnect VLAN アタッチメントを、単一の NCC ハイブリッドスポークに接続しようとしています。3つのリソースはすべて、同じ VPC とリージョンを使用しています。
+question: スポークを作成する前に、チームはどの変更を行うべきですか？
+options:
+- id: a
+  text: すべてのリソースをグローバルハブに配置し、ハイブリッドスポークを省略する
+- id: b
+  text: VPN リソースと Interconnect リソース用に、それぞれ別のハイブリッドスポークを作成する
+- id: c
+  text: Interconnect アタッチメントを VPC スポークに変換する
+- id: d
+  text: 各トンネルを異なるルーティング VPC に配置する
+explanation:
+  correct: ハイブリッドスポークには同じ種類の接続リソースをまとめるため、VPN トンネルと Interconnect アタッチメントには別々のスポークが必要です。
+  wrong:
+    a: ハイブリッド接続は、ハブに接続されたスポークで表されます。
+    c: VLAN アタッチメントはハイブリッド接続リソースであり、VPC ネットワークではありません。
+    d: 説明されている設計では共通の VPC を使用しており、VPC を分割してもリソースの種類が混在する問題は解決しません。

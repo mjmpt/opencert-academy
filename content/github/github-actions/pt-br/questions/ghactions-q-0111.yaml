@@ -1,0 +1,27 @@
+id: ghactions-q-0111
+exam: github-actions
+lang: pt-br
+scenario: Uma organização usa um ambiente protegido `production` e federação OIDC. A permissão do token do fluxo
+  de trabalho está habilitada, mas os engenheiros presumem que isso, por si só, impede uma implantação não aprovada
+  de obter acesso à nuvem.
+question: Qual configuração de controles separa corretamente as responsabilidades?
+options:
+- id: a
+  text: Colocar a lógica de aprovação no nome da função na nuvem e deixar ampla a política de confiança do provedor
+- id: b
+  text: Confiar apenas na aprovação do ambiente e conceder acesso de administrador à função na nuvem
+- id: c
+  text: 'Remover `id-token: write` e conceder administração do repositório `GITHUB_TOKEN`'
+- id: d
+  text: Manter as regras de aprovação do ambiente no GitHub, restringir as declarações de confiança da nuvem e limitar
+    as permissões da função na nuvem
+explanation:
+  correct: A proteção do ambiente controla a execução do trabalho do GitHub, as declarações do provedor determinam
+    se a identidade é confiável e as permissões da função limitam o acesso resultante à nuvem.
+  wrong:
+    a: O nome de uma função não impõe aprovação, e uma política de confiança ampla pode aceitar identidades de fluxo
+      de trabalho não pretendidas.
+    b: A aprovação é útil, mas não substitui as condições de identidade no provedor nem as permissões de nuvem com
+      privilégio mínimo.
+    c: A administração do repositório não tem relação com a solicitação de um token OIDC e concede acesso excessivo
+      ao GitHub.

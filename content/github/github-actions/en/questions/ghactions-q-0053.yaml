@@ -1,0 +1,45 @@
+id: ghactions-q-0053
+exam: github-actions
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12
+objective_ids:
+- gha-consume-6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shared workflow file declares workflow_call. In the caller, a team adds a reference to it but places
+  the reference inside a step next to actions/checkout.
+question: Where should the reusable workflow reference be moved?
+options:
+- id: a
+  text: To a job-level uses key under jobs
+- id: b
+  text: To the on.pull_request event list
+- id: c
+  text: To the env map of the checkout step
+- id: d
+  text: To the reusable workflow's secrets declaration
+answer:
+- a
+explanation:
+  correct: A reusable workflow is called directly within a job using jobs.<job_id>.uses, so the reference belongs
+    at job level.
+  wrong:
+    b: Event triggers determine when a workflow starts and do not call another workflow file.
+    c: Environment variables provide values to a step and are not an invocation point for workflows.
+    d: The secrets declaration defines data accepted by a called workflow; it does not call that workflow from the
+      caller.
+sources:
+- url: https://docs.github.com/en/actions/how-tos/reuse-automations/reuse-workflows
+  title: Reuse workflows (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - directly within a job
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

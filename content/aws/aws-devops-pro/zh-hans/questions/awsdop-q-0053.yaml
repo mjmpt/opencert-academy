@@ -1,0 +1,20 @@
+id: awsdop-q-0053
+exam: aws-devops-pro
+lang: zh-hans
+scenario: 公共 API 将工作发送到 SQS 并调用 Lambda 消费者。突发活动可能超出账户并发额度并使数据库过载。
+question: 哪种并发控制可以在保留排队工作量的同时保护数据库？
+options:
+- id: a
+  text: 设置与数据库容量匹配的并发上限，并保留重试处理
+- id: b
+  text: 提高 Lambda 并发量，但不调整下游容量
+- id: c
+  text: 数据库繁忙时删除旧的排队消息
+- id: d
+  text: 将所有处理移至同步 API 请求中
+explanation:
+  correct: 并发限制会将 Lambda 同时处理的任务数限制在数据库能够承受的水平，同时重试机制和队列可在发生限流或故障时保留工作。
+  wrong:
+    b: 增加并发量可能会加重数据库负载并超出其容量。
+    c: 删除排队消息会丢弃工作，而不是在保留工作的同时保护数据库。
+    d: 同步处理会移除队列缓冲，并可能在突发期间使数据库过载。

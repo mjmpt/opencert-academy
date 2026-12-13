@@ -1,0 +1,24 @@
+id: az700-q-0028
+exam: az-700
+lang: it
+scenario: Un’organizzazione vuole che il traffico tra i suoi due siti locali utilizzi
+  la rete Microsoft.
+question: Quali DUE elementi dovrebbe individuare il team di progettazione prima dell’implementazione?
+options:
+- id: a
+  text: Abilitare Global Reach nei circuiti ExpressRoute idonei
+- id: b
+  text: Configurare il peering privato di Azure per il percorso da sito a sito
+- id: c
+  text: Verificare che ogni circuito e ogni sede supportino la connettività prevista
+- id: d
+  text: Distribuire FastPath su entrambi i router edge del cliente
+explanation:
+  correct: Global Reach connette i siti locali tramite i rispettivi circuiti ExpressRoute.
+    La progettazione deve verificare che il circuito e la sede pertinenti supportino
+    la connettività scelta.
+  wrong:
+    b: Il peering privato connette le reti virtuali di Azure alle route locali tramite
+      un gateway. Non è la funzionalità che collega i siti del cliente.
+    d: FastPath non viene distribuito sui router edge del cliente e non collega i
+      siti del cliente.

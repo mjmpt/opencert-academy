@@ -1,0 +1,46 @@
+id: gdp-q-0031
+exam: google-data-practitioner
+objective_ids:
+- gdp-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A lender ranks applications for manual investigation. Missing a high-risk case costs more than reviewing
+  an extra low-risk case.
+question: Which evaluation discussion is most useful?
+options:
+- id: a
+  text: Choose the model with the highest overall accuracy without checking class balance.
+- id: b
+  text: Compare recall and precision at candidate thresholds against the team’s review capacity and missed-case
+    cost.
+- id: c
+  text: Set the threshold to 0.5 because it is always optimal.
+- id: d
+  text: Compare only training metrics because the ranking is internal.
+answer:
+- b
+explanation:
+  correct: Recall captures how many relevant high-risk cases are found, while precision reflects review burden.
+    Accuracy may hide minority-class failures; no threshold is universally optimal; training metrics do not estimate
+    generalization.
+  wrong:
+    a: Overall accuracy can hide missed cases when high-risk applications are a minority.
+    c: A threshold of 0.5 is not universally optimal; select an operating point from costs and review capacity.
+    d: Training metrics do not estimate performance on unseen applications.
+sources:
+- url: https://docs.cloud.google.com/bigquery/docs/evaluate-overview
+  title: Google Cloud BigQuery documentation
+  checked: '2026-12-13'
+  expect:
+  - evaluation metrics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Associate Data Practitioner Certification Exam Guide v1.0

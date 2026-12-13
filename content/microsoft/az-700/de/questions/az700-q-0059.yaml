@@ -1,0 +1,28 @@
+id: az700-q-0059
+exam: az-700
+lang: de
+scenario: Eine öffentliche Anwendung verwendet Front Door global und ein regionales
+  Application-Gateway-Backend. Das Backend verfügt außerdem über einen direkt erreichbaren
+  öffentlichen Listener.
+question: Welche Änderung schließt das Risiko einer WAF-Umgehung am besten?
+options:
+- id: a
+  text: Nur die Front-Door-WAF verwenden und das Backend öffentlich erreichbar lassen.
+- id: b
+  text: Die erforderliche Gateway-WAF-Richtlinie anwenden und unbeabsichtigten direkten
+    Zugriff auf das Backend einschränken.
+- id: c
+  text: Beide WAF-Richtlinien dauerhaft auf Detection setzen.
+- id: d
+  text: Eine NAT-Regel zur WAF-Richtlinie hinzufügen.
+explanation:
+  correct: Schützen Sie den erforderlichen Gateway-Durchsetzungspunkt und verhindern
+    Sie, dass Clients den vorgesehenen Pfad durch direkten Zugriff auf das Backend
+    umgehen.
+  wrong:
+    a: Das offengelegte Backend ermöglicht einen Pfad, der den vorgesehenen WAF-Durchsetzungspunkt
+      möglicherweise nicht durchläuft.
+    c: Eine Gateway-Richtlinie schützt ihren eigenen Datenverkehrspfad. Das Einschränken
+      von Umgehungspfaden ist Teil der Architektur.
+    d: Der Detection-Modus blockiert passende Daten nicht und ist keine dauerhafte
+      Maßnahme gegen eine Umgehung.

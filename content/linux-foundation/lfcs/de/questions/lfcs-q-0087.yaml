@@ -1,0 +1,23 @@
+id: lfcs-q-0087
+exam: lfcs
+lang: de
+scenario: Das Datum `notAfter` eines erneuerten Zertifikats liegt in 45 Tagen. Die Wartungsrichtlinie verlangt eine
+  Warnung, wenn weniger als 60 Tage verbleiben. Der Hostname und die Zertifikatskette werden jedoch separat geprüft.
+question: Welche Prüfung testet das Zertifikat anhand dieses Ablaufzeitraums von 60 Tagen?
+options:
+- id: a
+  text: '`openssl x509 -in edge.pem -noout -checkhost portal.example.net`'
+- id: b
+  text: '`openssl x509 -in edge.pem -noout -fingerprint -sha256`'
+- id: c
+  text: '`openssl verify -show_chain -CAfile roots.pem edge.pem`'
+- id: d
+  text: '`openssl x509 -in edge.pem -noout -checkend 5184000`'
+explanation:
+  correct: 60 Tage umfassen 5.184.000 Sekunden. Dieses Intervall wertet `-checkend` aus, um einen bevorstehenden
+    Ablauf zu erkennen.
+  wrong:
+    a: Die Hostprüfung validiert die Namensidentität und vergleicht den Ablauf nicht mit einem zukünftigen Zeitraum.
+    b: Ein Fingerabdruck identifiziert die Zertifikatbytes und kann nicht bestimmen, wie bald das Zertifikat abläuft.
+    c: Die Kettenprüfung testet das Vertrauen und die aktuelle Gültigkeit des Zertifikats. Sie löst nicht die angeforderte
+      Schwellenwertwarnung aus.

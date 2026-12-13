@@ -1,0 +1,44 @@
+id: kcsa-q-0017
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A batch parser needs to write temporary files but fails when its root filesystem becomes read-only. The
+  team wants to preserve that restriction and provide only the required write area.
+question: What is the best adjustment?
+options:
+- id: a
+  text: Set the whole container to privileged mode.
+- id: b
+  text: Remove the non-root identity from the Pod.
+- id: c
+  text: Make the image root filesystem writable again.
+- id: d
+  text: Mount a dedicated writable temporary volume at the path the parser uses.
+answer:
+- d
+explanation:
+  correct: A dedicated writable temporary volume provides the needed write area while keeping the root filesystem
+    read-only.
+  wrong:
+    a: Privileged mode grants broad host-level capabilities beyond the parser's temporary storage need.
+    b: Removing the non-root identity does not provide a suitably limited write area.
+    c: Making the root filesystem writable removes the restriction across the whole container.
+sources:
+- url: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
+  title: Kubernetes documentation
+  checked: '2026-12-13'
+  expect:
+  - Set the security context for a Pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,15 @@
+id: pmp-q-0066
+exam: pmp
+lang: pl
+scenario: "Rozproszony program potrzebuje odnowić komunikację po tym, jak pominięta zależność spowodowała dwutygodniowe opóźnienie."
+question: "Które dwa działania najlepiej odnowią komunikację? (Wybierz dwa.)"
+options:
+  - { id: a, text: "Wysyłać codziennie wiadomości e-mail do wszystkich" }
+  - { id: b, text: "Całkowicie zakazać nieformalnych kanałów" }
+  - { id: c, text: "Przypisać odbiorców do decyzji, za które odpowiadają, a następnie dobrać dla każdej decyzji kanał i częstotliwość komunikacji" }
+  - { id: d, text: "Utworzyć wspólny rejestr decyzji z osobami odpowiedzialnymi i datami, który wraz z krótkimi odprawami zastąpi nieformalny przepływ informacji na korytarzu" }
+explanation:
+  correct: "Przypisanie odbiorców do decyzji oraz wspólny rejestr decyzji tworzą ukierunkowaną komunikację dwustronną. Codzienna transmisja do wszystkich odtwarza szum, a zakaz nieformalnych kanałów usuwa przydatne sygnały, nie oferując niczego w zamian."
+  wrong:
+    a: "Codzienne wiadomości do wszystkich powodują przeciążenie informacjami."
+    b: "Zakazy przenoszą komunikację do podziemia zamiast nadać jej strukturę."

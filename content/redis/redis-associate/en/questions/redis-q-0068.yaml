@@ -1,0 +1,44 @@
+id: redis-q-0068
+exam: redis-associate
+objective_ids:
+- redis-associate-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service has 30 concurrent handlers and sometimes reports pool exhaustion while Redis remains reachable.
+  The operator proposes setting an unlimited pool size.
+question: What is the most responsible next step?
+options:
+- id: a
+  text: Measure concurrency and operation duration, then tune bounded capacity
+- id: b
+  text: Restart Redis because pool exhaustion proves server failure
+- id: c
+  text: Set unlimited capacity so no handler can observe pool pressure
+- id: d
+  text: Disable the connection pool and create a socket per command
+answer:
+- a
+explanation:
+  correct: Concurrency and operation duration help identify required capacity and whether connections are being
+    held too long, supporting a bounded pool setting.
+  wrong:
+    b: Pool exhaustion can result from client-side capacity or long-held connections even when Redis is reachable.
+    c: Unlimited capacity removes a useful bound without showing that unbounded connections are safe or needed.
+    d: Opening a socket per command increases connection setup and load rather than addressing pool sizing.
+sources:
+- url: https://redis.readthedocs.io/en/stable/connections.html
+  title: Connecting to Redis, redis-py documentation
+  checked: '2026-12-13'
+  expect:
+  - max_connections
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13

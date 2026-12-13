@@ -1,0 +1,25 @@
+id: pcet-q-0041
+exam: python-pcet
+lang: es
+scenario: Un analizador de Python 3 informa de una importación no utilizada en un módulo que registra un complemento
+  al importarlo para que produzca efectos secundarios.
+question: ¿Qué debería verificar la persona responsable del mantenimiento antes de eliminar la importación?
+options:
+- id: a
+  text: Eliminarla porque los hallazgos de importaciones no utilizadas siempre son seguros.
+- id: b
+  text: Desactivar las comprobaciones para todo el directorio del complemento.
+- id: c
+  text: Comprobar si la importación realiza un registro necesario y, en tal caso, conservarla de forma acotada con
+    una justificación o sustituir el mecanismo.
+- id: d
+  text: Cambiar el nombre de la importación para que la advertencia ya no coincida.
+explanation:
+  correct: Verificar primero el efecto secundario; si es necesario, conservar la importación con una explicación
+    acotada o sustituirla por un mecanismo de registro explícito.
+  wrong:
+    a: Una importación puede ejecutar el registro a nivel de módulo aunque el nombre importado no se utilice de
+      otro modo, por lo que eliminarla podría desactivar el complemento.
+    b: Desactivar las comprobaciones para el directorio oculta otras importaciones no utilizadas y otros problemas
+      no relacionados.
+    d: Cambiar el nombre de la importación solo elude la advertencia y no permite determinar si el registro es necesario.

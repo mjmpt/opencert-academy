@@ -1,0 +1,44 @@
+id: gcpnet-q-0046
+exam: google-cloud-network-engineer
+exam_version: Exam guide v2.6, effective October 17, 2026 for English exams
+objective_ids:
+- gcp-nw-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Two Cloud Router peers advertise overlapping private destination ranges. A change accidentally exposes
+  a development aggregate to a production partner.
+question: Which control should the network engineer use to constrain future route exchange?
+options:
+- id: a
+  text: Apply reviewed route filters or policies and explicitly limit advertised prefixes per peer.
+- id: b
+  text: Enable BFD on the HA VPN tunnels.
+- id: c
+  text: Switch every VPC route to a static route.
+- id: d
+  text: Raise the BGP hold timer so the route remains stable.
+answer:
+- a
+explanation:
+  correct: Route policies can filter prefixes or modify BGP attributes. Explicit per-peer prefix controls limit
+    reachability to approved ranges. BFD and hold timers affect failure detection, not which prefixes are accepted.
+  wrong:
+    b: Enable BFD on the HA VPN tunnels.
+    c: Switch every VPC route to a static route.
+    d: Raise the BGP hold timer so the route remains stable.
+sources:
+- url: https://cloud.google.com/network-connectivity/docs/router/concepts/overview
+  title: Cloud Router overview
+  checked: '2026-12-13'
+  expect:
+  - BGP route policies let you set rules to filter BGP routes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

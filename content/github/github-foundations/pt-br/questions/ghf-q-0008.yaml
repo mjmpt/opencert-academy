@@ -1,0 +1,22 @@
+id: ghf-q-0008
+exam: github-foundations
+lang: pt-br
+scenario: Um desenvolvedor prepara dois arquivos relacionados e os registra em uma única alteração salva antes de
+  compartilhar o trabalho.
+question: Qual conceito descreve esse instantâneo registrado no histórico do repositório?
+options:
+- id: a
+  text: Um remoto, que é o repositório armazenado no GitHub em vez de localmente.
+- id: b
+  text: Um clone, que é uma única edição salva sem histórico anterior.
+- id: c
+  text: Uma ramificação, que é a visualização de comparação de uma alteração proposta.
+- id: d
+  text: Um commit, que registra um instantâneo das alterações preparadas no projeto.
+explanation:
+  correct: Um commit registra um instantâneo das alterações preparadas no histórico do projeto.
+  wrong:
+    a: Um remoto é um repositório armazenado em outro lugar, geralmente no GitHub. Ele não é o próprio instantâneo.
+    b: Um clone é uma cópia local dos dados e do histórico do repositório, não uma única edição.
+    c: Uma ramificação é uma linha de desenvolvimento. Um pull request oferece uma visualização de comparação e
+      revisão.

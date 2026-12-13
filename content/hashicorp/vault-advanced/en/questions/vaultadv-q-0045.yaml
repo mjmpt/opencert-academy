@@ -1,0 +1,46 @@
+id: vaultadv-q-0045
+exam: vault-advanced
+exam_version: Vault 1.16
+objective_ids:
+- vault-advanced-4b
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A primary site's API network is intentionally blocked from the DR site, but a controlled cluster-port
+  route exists. Operators need to activate the secondary without allowing it to call the primary API to
+  unwrap a response-wrapped token.
+question: Which activation method fits this network constraint?
+options:
+- id: a
+  text: Use the secondary public key to encrypt the activation connection details.
+- id: b
+  text: Expose the primary API port through an internet-facing proxy.
+- id: c
+  text: Reuse the secondary's old root token as its activation token.
+- id: d
+  text: Disable mutual TLS on the cluster port during activation.
+answer:
+- a
+explanation:
+  correct: Public-key activation protects the connection details and avoids a secondary API call to the
+    primary during activation.
+  wrong:
+    b: Opening a blocked API path to the internet is unnecessary and expands exposure.
+    c: A local root token is not the secondary activation token and is replaced during replication setup.
+    d: The clusters use mutual TLS for cluster traffic; disabling it is not the documented activation
+      alternative.
+sources:
+- url: https://developer.hashicorp.com/vault/docs/enterprise/replication
+  title: Vault Enterprise replication
+  checked: '2026-12-13'
+  expect:
+  - Disaster recovery replication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

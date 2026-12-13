@@ -1,0 +1,20 @@
+id: lpiweb-q-0016
+exam: lpi-web
+lang: ja
+scenario: 幅広い仮想レイアウトを縮小表示した診療所のページがスマートフォンに表示されており、文字が読みにくくなっています。このページにはまだ固定幅のコンテンツはありません。
+question: レイアウトビューポートの幅をデバイスの幅に設定するメタデータ宣言はどれですか？
+options:
+- id: a
+  text: <meta name="viewport" content="initial-scale=1">
+- id: b
+  text: <meta name="mobile" content="width=device-width">
+- id: c
+  text: <meta name="screen" content="width=device-width">
+- id: d
+  text: <meta name="viewport" content="width=device-width, initial-scale=1">
+explanation:
+  correct: ビューポートのメタデータでは、viewport という名前と width=device-width の設定を使用し、初期倍率を1にします。
+  wrong:
+    a: これは初期倍率を設定しますが、ビューポートの幅をデバイスの幅には設定しません。
+    b: mobile はビューポートの設定に使用するメタデータ名ではありません。
+    c: screen はビューポートの設定に使用するメタデータ名ではありません。

@@ -1,0 +1,20 @@
+id: az700-q-0035
+exam: az-700
+lang: ja
+scenario: パブリック アプリケーションのインバウンドおよびアウトバウンド トラフィックを、ステートフルなサードパーティ製ファイアウォール スケール セット経由にする必要があります。ファイアウォール
+  チームによると、各フローの両方向が同じアプライアンス インスタンスに到達する必要があります。
+question: Gateway Load Balancer の適切な設計を示す記述を 2 つ選んでください。
+options:
+- id: a
+  text: サポート対象の利用側フロントエンドを Gateway Load Balancer にチェーンする。
+- id: b
+  text: DNS の優先度ルーティングを使用して、アプリケーション パケットをアプライアンス経由にする。
+- id: c
+  text: Gateway Load Balancer のアプライアンス経路を使用し、フローの対称性を検証する。
+- id: d
+  text: Gateway Load Balancer のフロントエンドを UDR の次ホップに設定する。
+explanation:
+  correct: Gateway Load Balancer はチェーン接続を使用して NVA を挿入し、フローのスティッキ性を維持して、対称なアプライアンス処理を実現します。
+  wrong:
+    b: Traffic Manager は DNS 応答を通じてエンドポイントを選択するもので、パケットをインラインで転送する経路ではありません。
+    d: Gateway Load Balancer のフロントエンド IP を UDR の次ホップとして直接設定することはできません。サポート対象の利用側ではチェーン接続を使用します。

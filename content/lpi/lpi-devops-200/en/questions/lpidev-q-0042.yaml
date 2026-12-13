@@ -1,0 +1,45 @@
+id: lpidev-q-0042
+exam: lpi-devops-200
+exam_version: 2.0 (objectives 2.0.0)
+objective_ids:
+- lpi-devops-200-702.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An API container is recreated after a configuration change. The new container has a different IP, and
+  existing database connections fail, although the database service is healthy and the API can resolve its configured
+  database name.
+question: Which application behavior should the team verify to handle this replacement correctly?
+options:
+- id: a
+  text: Store the former container IP in a persistent named volume.
+- id: b
+  text: Publish the database port and use the host port for every connection.
+- id: c
+  text: Pin both containers to the old addresses before the next deployment.
+- id: d
+  text: Retry failed connections and resolve the database service name again.
+answer:
+- d
+explanation:
+  correct: Compose keeps the service name as the stable discovery name, but clients must reconnect when sessions
+    to the replaced container's old address close.
+  wrong:
+    a: A volume stores files and does not provide network discovery or update a stale address.
+    b: Host port publishing is not required for project-internal communication and does not preserve existing sessions.
+    c: Pinning old addresses undermines dynamic service discovery and does not make old TCP sessions survive replacement.
+sources:
+- url: https://docs.docker.com/compose/how-tos/networking/
+  title: Networking in Compose (Docker)
+  checked: '2026-12-13'
+  expect:
+  - If any containers have connections open to the old container, they are closed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

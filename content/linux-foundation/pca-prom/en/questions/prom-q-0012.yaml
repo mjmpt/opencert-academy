@@ -1,0 +1,47 @@
+id: prom-q-0012
+exam: pca-prom
+exam_version: Current PCA outline on Linux Foundation certification page, checked 2026-12-13. Version number not
+  stated.
+objective_ids:
+- pca-prom-observability-push-pull
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team routes metrics from every long-lived API through Pushgateway because one subnet blocks Prometheus
+  scrapes. The gateway is accumulating old per-run series.
+question: What is the best operational correction?
+options:
+- id: a
+  text: Turn off Prometheus scraping because producers already push the metrics
+- id: b
+  text: Treat the gateway as durable event storage and retain every run indefinitely
+- id: c
+  text: Keep all APIs on the gateway and add a unique run identifier label to every sample
+- id: d
+  text: Restore direct scrape reachability for long-lived APIs and reserve the gateway for suitable short-lived
+    jobs
+answer:
+- d
+explanation:
+  correct: Long-lived services should normally be scraped directly; Pushgateway is intended for suitable short-lived
+    jobs.
+  wrong:
+    a: Disabling scraping would stop Prometheus from collecting metrics rather than fix stale gateway series.
+    b: Pushgateway is not durable event storage, and retaining every run leaves obsolete series behind.
+    c: Unique run labels increase cardinality and create more stale series.
+sources:
+- url: https://prometheus.io/docs/instrumenting/pushing/
+  title: Pushing metrics (Prometheus)
+  checked: '2026-12-13'
+  expect:
+  - short-lived service-level batch jobs
+  - Prometheus can scrape
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

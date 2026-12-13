@@ -1,0 +1,46 @@
+id: tfadv-q-0010
+exam: terraform-advanced
+exam_version: Terraform 1.6
+objective_ids:
+- terraform-advanced-1d
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A platform team has finished a disposable staging environment. Before cleanup, its reviewer wants to see
+  planned deletions without changing cloud resources.
+question: Which command previews Terraform destroy actions without executing them?
+options:
+- id: a
+  text: terraform apply -auto-approve
+- id: b
+  text: terraform destroy -auto-approve
+- id: c
+  text: terraform plan -destroy
+- id: d
+  text: terraform state list
+answer:
+- c
+explanation:
+  correct: The destroy planning mode shows proposed removals without carrying them out. The team can review the
+    scope before deciding whether to apply a plan.
+  wrong:
+    a: Apply executes planned operations. Auto-approval removes the interactive prompt and does not turn apply into
+      a preview.
+    b: Destroy executes a destroy-mode apply after planning. Auto-approval removes the confirmation prompt rather
+      than suppressing deletion.
+    d: State removal forgets Terraform tracking for an address. It does not preview or delete the remote object.
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/destroy
+  title: terraform destroy command reference (HashiCorp)
+  checked: '2026-12-13'
+  expect:
+  - run terraform plan in destroy mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

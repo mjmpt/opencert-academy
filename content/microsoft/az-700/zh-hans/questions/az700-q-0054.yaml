@@ -1,0 +1,20 @@
+id: az700-q-0054
+exam: az-700
+lang: zh-hans
+scenario: VNet Manager 安全管理员规则拒绝了一条管理流。管理员添加了 NSG 允许规则，但该流仍被拒绝。
+question: 什么原因可以解释此结果？
+options:
+- id: a
+  text: NSG 规则先于 VNet Manager 规则进行评估，因此允许规则具有更高优先级。
+- id: b
+  text: ASG 始终会覆盖安全管理员规则和 NSG 规则。
+- id: c
+  text: 附加 NSG 后，Bastion 会自动拒绝所有管理流量。
+- id: d
+  text: 安全管理员规则先于 NSG 规则进行评估。
+explanation:
+  correct: VNet Manager 安全管理员规则先于 NSG 规则进行评估，因此本地 NSG 允许规则无法推翻集中设置的拒绝规则。
+  wrong:
+    a: 规则评估顺序与此处所述相反。
+    b: ASG 是 NSG 规则中的引用对象，不会覆盖集中策略或 NSG 策略。
+    c: 关联 NSG 不会导致 Bastion 自动拒绝流量。

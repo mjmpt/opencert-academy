@@ -1,0 +1,44 @@
+id: cks-q-0065
+exam: cks
+exam_version: CKS Curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- cks-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Falco rule alerts on an unexpected process, but the event output contains only a generic message and
+  no container or process details.
+question: What improvement most directly helps the on-call analyst investigate the next alert?
+options:
+- id: a
+  text: Include relevant process and container fields in the rule output.
+- id: b
+  text: Remove the condition so every event produces the same alert.
+- id: c
+  text: Store the rule only on the node that raised this alert.
+- id: d
+  text: Change the rule source to an unrelated event plugin.
+answer:
+- a
+explanation:
+  correct: Process and container context lets responders identify what ran and where it ran.
+  wrong:
+    b: Removing filtering increases noise and still provides no useful attribution.
+    c: Node-local rules create inconsistent coverage and do not add event context.
+    d: An unrelated source may not provide the fields or events the detection needs.
+sources:
+- url: https://falco.org/docs/concepts/rules/basic-elements/
+  title: Basic Elements of Falco Rules
+  checked: '2026-12-13'
+  expect:
+  - output
+  - condition
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

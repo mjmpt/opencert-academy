@@ -1,0 +1,22 @@
+id: ckad-q-0045
+exam: ckad
+lang: zh-hans
+scenario: '`staging` 命名空间中的部署作业需要一个名为 `deploy-patcher` 的 Role。已批准的变更请求明确规定，对 Deployments 仅授予一个资源动词：`patch`。'
+question: 请在 `kubectl create role deploy-patcher ____ --resource=deployments -n staging` 中填入指定该动词的标志。
+options:
+- id: a
+  text: --verb=patch
+- id: b
+  text: --verb=get
+- id: c
+  text: --verb=*
+- id: d
+  text: --verb=update
+explanation:
+  correct: '`--verb=patch` 会在 `staging` 中为 Deployments 授予工单批准的动词权限。'
+  wrong:
+    b: '`--verb=get` 授予读取权限，而非工单批准的 patch 操作。'
+    c: '`--verb=*` 授予的权限范围超出获批的单一动词。'
+    d: '`--verb=update` 与 patch 是不同的权限。'
+accept:
+- --verb=patch

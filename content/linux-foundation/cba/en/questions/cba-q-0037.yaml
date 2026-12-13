@@ -1,0 +1,44 @@
+id: cba-q-0037
+exam: cba
+objective_ids:
+- cba-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: During an incident at a regional bank, the responder can find the billing repository but cannot identify
+  its support team. The platform lead wants a shared record to improve discovery.
+question: What is the primary catalog capability that addresses this gap?
+options:
+- id: a
+  text: Copy every runtime metric into the entity descriptor for historical analysis.
+- id: b
+  text: Replace the incident system with live alerts and automatic responder paging.
+- id: c
+  text: Store the source code and approve all repository changes inside Backstage.
+- id: d
+  text: Record software metadata and ownership so teams can discover what exists and who owns it.
+answer:
+- d
+explanation:
+  correct: The catalog organizes software metadata and ownership for discovery. Integrations can connect an entity
+    to operational tools.
+  wrong:
+    a: Descriptors describe entities and metadata. They are not a time-series metrics store.
+    b: A catalog can link to incident tooling, but it does not replace alerting and paging systems.
+    c: Repository systems remain responsible for source code and its review workflow.
+sources:
+- url: https://backstage.io/docs/features/software-catalog/
+  title: Backstage Software Catalog
+  checked: '2026-12-13'
+  expect:
+  - keeps track of ownership and metadata
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current public CBA curriculum, unversioned

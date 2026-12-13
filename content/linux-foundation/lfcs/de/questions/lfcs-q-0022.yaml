@@ -1,0 +1,26 @@
+id: lfcs-q-0022
+exam: lfcs
+lang: de
+scenario: Das Dokumentverzeichnis eines Webdienstes wurde an einen neuen Pfad verschoben. Seine Unix-Modusbits erlauben
+  dem Dienst, die Dateien zu lesen, aber nach dem Verschieben tritt eine SELinux-Verweigerung auf. Für den Pfad
+  ist eine dauerhafte Richtlinienzuordnung erforderlich.
+question: Wie sollte der Administrator für den neuen Pfad vorgehen?
+options:
+- id: a
+  text: Mit semanage fcontext eine dauerhafte Dateikontextregel hinzufügen und sie anschließend mit restorecon anwenden.
+- id: b
+  text: Einmalig chcon verwenden und darauf vertrauen, dass das aktuelle Label bei künftigen Neulabelungen erhalten
+    bleibt.
+- id: c
+  text: SELinux deaktivieren, damit der Dienst das Verzeichnis lesen kann.
+- id: d
+  text: chmod rekursiv ausführen und alle SELinux-Labels unverändert lassen.
+explanation:
+  correct: Eine Dateikontextregel speichert die vorgesehene Zuordnung für den Pfad. restorecon weist vorhandenen
+    Dateien das von der Richtlinie definierte Label zu.
+  wrong:
+    b: chcon ändert das aktuelle Label, fügt aber keine dauerhafte Pfadregel hinzu. Eine spätere Neulabelung kann
+      es daher ersetzen.
+    c: Das Deaktivieren der Erzwingung hebt die Kontrolle auf, statt das vorgesehene Label des Pfads zu korrigieren,
+      und kann andere Dienste beeinträchtigen.
+    d: Modusbits regeln den diskretionären Zugriff. Sie beheben keine Abweichung des SELinux-Typs.

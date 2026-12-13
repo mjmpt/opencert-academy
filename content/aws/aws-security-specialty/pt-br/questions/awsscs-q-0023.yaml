@@ -1,0 +1,24 @@
+id: awsscs-q-0023
+exam: aws-security-specialty
+lang: pt-br
+scenario: O GuardDuty relata uma chave de acesso do IAM que começa com ASIA em uma sessão de API não autorizada.
+  O CloudTrail identifica o emissor da sessão como uma função do IAM.
+question: Qual resposta trata melhor das credenciais da função atualmente emitidas?
+options:
+- id: a
+  text: Exclua a função do IAM porque não é possível investigar credenciais temporárias.
+- id: b
+  text: Revogue as sessões ativas da função implicada e investigue o emissor da sessão e a atividade.
+- id: c
+  text: Adicione o valor ASIA à lista de chaves de acesso de um usuário do IAM e desative-o nesse local.
+- id: d
+  text: Altere o nome de exibição da função para que as credenciais antigas deixem de corresponder a ela.
+explanation:
+  correct: Credenciais com prefixo ASIA são credenciais temporárias do STS. A função e o emissor da sessão indicam
+    o caminho da investigação, e revogar sessões ativas da função pode negar sessões antigas.
+  wrong:
+    a: Excluir a função é desnecessariamente destrutivo e remove um registro de identidade útil. A equipe pode investigar
+      a sessão e contê-la diretamente.
+    c: Credenciais temporárias de função não são gerenciadas como uma chave de acesso de longo prazo de um usuário
+      do IAM, portanto essa ação no console não revoga a sessão.
+    d: Alterar o nome da função não invalida credenciais já emitidas nem trata da atividade de API não autorizada.

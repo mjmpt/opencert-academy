@@ -1,0 +1,24 @@
+id: ckad-q-0068
+exam: ckad
+objective_ids:
+- ckad-5.2
+type: single
+difficulty_target: medium
+lang: ja
+scenario: クライアントは Service のポート 80 に接続します。アプリケーションは Pod のポート 8080 で待ち受けています。
+question: Service ではどのポートマッピングを設定しますか？
+options:
+- id: a
+  text: port を 8080、targetPort を 80 に設定する。
+- id: b
+  text: targetPort を Service の ClusterIP に設定し、port は省略する。
+- id: c
+  text: port と targetPort を両方 80 に設定する。containerPort が待ち受けポートを変更する。
+- id: d
+  text: port を 80、targetPort を 8080 に設定する。
+explanation:
+  correct: Service の port はクライアント側のポートです。targetPort はバックエンド Pod でトラフィックを送るポートです。
+  wrong:
+    a: ポートの対応が逆です。クライアントは Service port 80 に接続し、バックエンドアプリは targetPort 8080 で待ち受けます。
+    b: targetPort はバックエンドのポート名または番号であり、Service ClusterIP ではありません。Service port も指定します。
+    c: バックエンドの待受は 8080 なので targetPort はそこを指す必要があります。containerPort は説明用で、プロセスの待受を変更しません。

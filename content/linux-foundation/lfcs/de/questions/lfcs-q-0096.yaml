@@ -1,0 +1,25 @@
+id: lfcs-q-0096
+exam: lfcs
+lang: de
+scenario: Der Speicherverbrauch eines systemd-Dienstes steigt während eines Stapelverarbeitungslaufs stark an. Die Betreiber
+  möchten vor einem endgültigen Grenzwert Speicherdruck und Rückgewinnung erreichen und eine Obergrenze als letzte Maßnahme
+  gegen außer Kontrolle geratenen Verbrauch festlegen.
+question: Welche Unit-Richtlinie entspricht diesen beiden Zielen am besten?
+options:
+- id: a
+  text: MemoryMax als primäre Drosselung und MemoryHigh als unbegrenzten Ausweichmechanismus festlegen.
+- id: b
+  text: MemoryHigh als wichtigste Druckregelung und MemoryMax als endgültige absolute Grenze festlegen.
+- id: c
+  text: Ein PAM-Soft-Limit für nproc festlegen und mit Bash ulimit den Dienst nach seinem Start steuern.
+- id: d
+  text: TasksMax für Speicherdruck und CPUQuota als absolute Speicherobergrenze festlegen.
+explanation:
+  correct: systemd dokumentiert MemoryHigh als wichtigsten Mechanismus zur Speichersteuerung und MemoryMax als absolute Grenze
+    und letzte Verteidigungslinie.
+  wrong:
+    a: Damit werden die vorgesehenen Rollen vertauscht. MemoryMax kann den OOM-Killer aufrufen, wenn der Grenzwert den Verbrauch
+      nicht eindämmen kann.
+    c: PAM nproc zählt Prozesse in den betreffenden Anmeldesitzungen, während eine Bediener-Shell die Speicher-Richtlinie
+      der Cgroup eines Dienstes nicht nachträglich festlegen kann.
+    d: TasksMax steuert Tasks und CPUQuota die CPU-Zuteilung. Keines von beiden bildet eine Speichergrenze.

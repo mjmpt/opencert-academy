@@ -1,0 +1,16 @@
+id: pmp-q-0107
+exam: pmp
+lang: pl
+scenario: "Projekt potrzebuje laptopów dla czterdziestu pracowników za trzy tygodnie. Nie ma planu zamówień, a zakupy rozpoczynają się od zera w drugim tygodniu."
+question: "Którego czynnika wspierającego brakuje?"
+options:
+  - { id: a, text: "Ocenić wyniki dostawcy" }
+  - { id: b, text: "Zaplanować zamówienia" }
+  - { id: c, text: "Realizować plan zarządzania zamówieniami" }
+  - { id: d, text: "Wybrać rodzaje umów" }
+explanation:
+  correct: "Najpierw należy zaplanować zamówienia. Terminy realizacji, specyfikacje i ścieżki zatwierdzania muszą być znane przed rozpoczęciem realizacji."
+  wrong:
+    a: "Ocenę wyników przeprowadza się po dostawie."
+    c: "Realizacja nieistniejącego planu oznacza improwizację."
+    d: "Wybór rodzaju umowy jest częścią planu."

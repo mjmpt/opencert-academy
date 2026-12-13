@@ -1,0 +1,46 @@
+id: ckad-q-0027
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-3.1
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team-installed operator owns the `Widget` kind. A manifest is rejected, so the responder needs
+  to distinguish missing API discovery from an authorization problem.
+question: 'Complete `kubectl api-resources ____` with the option that filters discovery to API group
+  `apps.example.io`.'
+options:
+- id: a
+  text: --api-group=apps.example.io
+- id: b
+  text: --namespaced=apps.example.io
+- id: c
+  text: --verbs=apps.example.io
+- id: d
+  text: --api-version=apps.example.io
+answer:
+- a
+explanation:
+  correct: '`--api-group` filters API discovery to the named API group.'
+  wrong:
+    b: '`--namespaced` accepts a boolean scope setting, not an API group name.'
+    c: '`--verbs` filters by supported verbs, not by API group.'
+    d: '`--api-version` is not the api-resources group filter.'
+sources:
+- url: https://kubernetes.io/docs/reference/kubectl/generated/kubectl_api-resources/
+  title: kubectl api-resources (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - Print the supported API resources on the server
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- --api-group=apps.example.io

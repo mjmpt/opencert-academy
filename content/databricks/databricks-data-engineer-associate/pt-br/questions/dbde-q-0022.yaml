@@ -1,0 +1,25 @@
+id: dbde-q-0022
+exam: databricks-data-engineer-associate
+lang: pt-br
+scenario: Um fornecedor coloca alguns milhares de arquivos CSV no armazenamento de objetos na nuvem todos os meses.
+  A empresa precisa de uma carga incremental noturna e, às vezes, solicita à equipe que recarregue um grupo selecionado
+  de arquivos.
+question: Qual método é o melhor ponto de partida?
+options:
+- id: a
+  text: Usar uma conexão JDBC para consultar o caminho do armazenamento de objetos.
+- id: b
+  text: Executar um fluxo contínuo que examine repetidamente todo o local de origem.
+- id: c
+  text: Usar um cliente REST personalizado para baixar cada arquivo e controlar o estado em variáveis do notebook.
+- id: d
+  text: Usar COPY INTO em um trabalho acionado.
+explanation:
+  correct: COPY INTO carrega arquivos do armazenamento de objetos na nuvem para o Delta de forma incremental e idempotente,
+    sendo uma opção razoável para populações modestas de arquivos que exigem a repetição de cargas de arquivos selecionados.
+  wrong:
+    a: JDBC se conecta a sistemas de banco de dados e não lê caminhos do armazenamento de objetos.
+    b: Uma verificação contínua de todo o local é desnecessária para um padrão de chegada noturna e não é a maneira
+      recomendada de lidar com conjuntos de arquivos crescentes.
+    c: Um baixador personalizado acrescenta trabalho de controle de estado, novas tentativas e tratamento de arquivos
+      sem que o cenário indique essa necessidade.

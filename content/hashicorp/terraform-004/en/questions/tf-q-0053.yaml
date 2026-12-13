@@ -1,0 +1,47 @@
+id: tf-q-0053
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-4d
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A resource uses `count` and its instances are interchangeable fixed slots. The configuration needs the third instance.
+question: Which address form selects index 2?
+options:
+- id: a
+  text: aws_instance.worker[2].id
+- id: b
+  text: aws_instance.worker["2"].id
+- id: c
+  text: aws_instance.worker.id[2]
+- id: d
+  text: aws_instance.worker{2}.id
+answer:
+- a
+explanation:
+  correct: Count instances are selected by numeric index in brackets.
+  wrong:
+    b: A quoted string key is characteristic of keyed for_each instances.
+    c: The index is part of the resource instance address, before the attribute.
+    d: This is not Terraform address syntax.
+sources:
+- url: https://developer.hashicorp.com/terraform/language/expressions/type-constraints
+  title: Type Constraints
+  checked: '2026-12-12'
+  expect:
+  - Type Constraints
+- url: https://developer.hashicorp.com/terraform/language/expressions/references
+  title: References to Values
+  checked: '2026-12-12'
+  expect:
+  - resource reference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

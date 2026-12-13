@@ -1,0 +1,45 @@
+id: ghadmin-q-0078
+objective_ids:
+- gha-3.10
+type: single
+difficulty_target: easy
+scenario: A previously approved OAuth App is no longer required for organization work, but some employees still
+  use it for personal accounts.
+question: What organization-level action best removes its access to organization resources?
+options:
+- id: a
+  text: Delete every employee’s personal GitHub account.
+- id: b
+  text: Remove the app’s access through the organization OAuth app policy, then review related artifacts.
+- id: c
+  text: Disable the organization’s repository visibility.
+- id: d
+  text: Convert all user tokens into GitHub App installation tokens.
+answer:
+- b
+explanation:
+  correct: Organization owners can remove a previously approved OAuth App’s access to organization resources. Related
+    hooks and personal authorizations should be assessed separately.
+  wrong:
+    a: Removing organization approval does not require deleting users’ personal accounts.
+    c: Repository visibility changes are broader than revoking one app’s organization access.
+    d: OAuth tokens cannot be converted into installation tokens by an organization policy change.
+sources:
+- url: https://docs.github.com/en/organizations/managing-oauth-access-to-your-organizations-data
+  title: Managing OAuth access to your organization’s data
+  checked: '2026-12-13'
+  expect:
+  - If an organization no longer requires a previously authorized OAuth app
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+translations: {}

@@ -1,0 +1,49 @@
+id: kcn-q-0060
+exam: kcna
+exam_version: Updated KCNA domains and competencies, effective no earlier than 2025-11-24
+objective_ids:
+- kcn-arch-1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants to correlate a failed checkout with the exact request while
+  keeping its metrics store bounded. Where should it put the request identifier?
+question: Where can the team retain request-level correlation without unbounded metric cardinality?
+options:
+- id: a
+  text: As a label on every request counter series.
+- id: b
+  text: As part of the metric name for each checkout.
+- id: c
+  text: In controlled structured logs and propagated trace context, not as an unbounded
+    metric label.
+- id: d
+  text: In the Kubernetes namespace name so dashboards can filter individual requests.
+answer:
+- c
+explanation:
+  correct: Request identifiers are event-level context suited to logs and traces.
+    Unique metric labels create excessive time-series cardinality.
+  wrong:
+    a: A unique request label creates a new time series for each request and can cause
+      unbounded cardinality.
+    b: Encoding request IDs in metric names also creates unbounded series and makes
+      aggregation difficult.
+    d: A namespace is a workload boundary and is not designed to identify individual
+      requests.
+sources:
+- url: https://kubernetes.io/docs/concepts/cluster-administration/observability/
+  title: Kubernetes Observability
+  expect:
+  - metrics, logs, and traces
+  - observability
+  checked: '2026-12-12'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

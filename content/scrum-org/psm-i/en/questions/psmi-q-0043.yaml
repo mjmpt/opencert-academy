@@ -1,0 +1,46 @@
+id: psmi-q-0043
+exam: psm-i
+objective_ids:
+- psmi-framework-6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has a usable Increment that meets its Definition of Done on Thursday. The Sprint Review is Friday.
+question: Which statement is accurate?
+options:
+- id: a
+  text: It cannot be delivered until after the Sprint Review.
+- id: b
+  text: It may be delivered before the Sprint Review; the review is not a release gate.
+- id: c
+  text: It must wait until the Product Owner declares the Sprint Goal complete.
+- id: d
+  text: It may be delivered only if all backlog items selected for the Sprint are Done.
+answer:
+- b
+explanation:
+  correct: The Scrum Guide says an Increment may be delivered before Sprint Review and the review is not a gate
+    to release.
+  wrong:
+    a: The Guide explicitly allows delivery before the Sprint Review.
+    c: The statement adds a release condition not specified by Scrum.
+    d: Unfinished selected work does not make completed, conforming Increment work unusable.
+sources:
+- url: https://scrumguides.org/scrum-guide.html
+  title: The 2020 Scrum Guide (HTML)
+  checked: '2026-12-13'
+  expect:
+  - For the Product Backlog it is the Product Goal
+  - For the Sprint Backlog it is the Sprint Goal
+  - For the Increment it is the Definition of Done
+  - The Product Backlog is an emergent, ordered list
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current PSM I assessment, based on the most recent English Scrum Guide

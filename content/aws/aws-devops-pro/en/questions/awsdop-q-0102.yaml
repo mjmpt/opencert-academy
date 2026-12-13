@@ -1,0 +1,46 @@
+id: awsdop-q-0102
+exam: aws-devops-pro
+exam_version: DOP-C02
+objective_ids:
+- awsdop-6-2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A database secret is stored in Secrets Manager and encrypted with a customer managed KMS key. The application
+  role can call GetSecretValue, but secret retrieval fails after the key policy was tightened.
+question: What access should the operator verify?
+options:
+- id: a
+  text: Verify the required Secrets Manager access and KMS key permissions for the secret operation.
+- id: b
+  text: Grant the application role s3:GetObject on the secret's backing storage bucket.
+- id: c
+  text: Add kms:Decrypt to an SCP because SCPs grant the required cryptographic action.
+- id: d
+  text: Disable encryption for the secret so that IAM permissions alone can retrieve it.
+answer:
+- a
+explanation:
+  correct: Retrieval requires permission to access the secret and, for a customer managed key, authorization to
+    decrypt with that KMS key; verify both policies and applicable conditions.
+  wrong:
+    b: Secrets Manager does not require the application to read a backing S3 bucket to retrieve a secret.
+    c: An SCP sets maximum permissions and cannot grant kms:Decrypt to the role.
+    d: Disabling encryption is not required and would remove an important protection rather than fix the missing
+      authorization.
+sources:
+- url: https://docs.aws.amazon.com/secretsmanager/latest/userguide/security-encryption.html
+  title: Secret encryption and decryption in AWS Secrets Manager
+  checked: '2026-12-13'
+  expect:
+  - Secrets Manager uses envelope encryption with AWS KMS keys and data keys
+  - Permissions for the KMS key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

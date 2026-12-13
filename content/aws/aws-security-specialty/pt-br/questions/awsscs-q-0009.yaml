@@ -1,0 +1,28 @@
+id: awsscs-q-0009
+exam: aws-security-specialty
+lang: pt-br
+scenario: Um engenheiro de segurança não encontra registros correspondentes a uma consulta DNS suspeita no grupo de logs de
+  consultas do Resolver. A VPC da carga de trabalho permite que uma equipe de aplicação configure o encaminhamento de DNS
+  personalizado.
+question: Qual é a melhor conclusão inicial e ação de acompanhamento?
+options:
+- id: a
+  text: Conclua que o nome do host não foi consultado, pois os logs do Resolver são autoritativos para todos os caminhos de
+    DNS.
+- id: b
+  text: Aumente o período do Histórico de eventos do CloudTrail porque as consultas DNS são eventos de gerenciamento.
+- id: c
+  text: Desabilite o encaminhador personalizado para que o resultado de consulta existente se torne completo.
+- id: d
+  text: Verifique o caminho do resolvedor da carga de trabalho e a configuração de registro antes de tratar o resultado vazio
+    como evidência.
+explanation:
+  correct: Os logs de consultas do Resolver abrangem os caminhos configurados do Resolver. Um caminho de encaminhamento personalizado
+    pode usar outro resolvedor, portanto, é necessário estabelecer a cobertura antes de interpretar a ausência de registros.
+  wrong:
+    a: A existência de um grupo de logs do Resolver não comprova que todas as consultas da carga de trabalho passem pelo endpoint
+      do Resolver registrado.
+    b: Os registros de consultas DNS não são eventos de gerenciamento do CloudTrail, e ampliar o Histórico de eventos não
+      adicionaria esses dados de origem.
+    c: Desabilitar um caminho de resolvedor de produção causa interrupções e não estabelece se a consulta anterior ocorreu.
+      Primeiro, rastreie e instrumente o caminho existente.

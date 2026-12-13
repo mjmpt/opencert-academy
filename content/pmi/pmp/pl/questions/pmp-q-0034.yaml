@@ -1,0 +1,19 @@
+id: pmp-q-0034
+exam: pmp
+lang: pl
+scenario: Program musi odbudować zaangażowanie po tym, jak obawy związane z naruszeniem danych podważyły zaufanie grupy szpitali.
+question: Które dwa działania najlepiej odbudują zaangażowanie? (Wybierz dwie odpowiedzi.)
+options:
+- id: a
+  text: Włączyć klinicystów ze szpitali w przeprojektowanie przepływu danych, którego dotyczył problem
+- id: b
+  text: Ograniczyć całą komunikację wyłącznie do szablonów zatwierdzonych przez dział prawny
+- id: c
+  text: Uznać obawy, udostępnić dowody i plan naprawczy oraz widocznie dotrzymywać niewielkich, konkretnych obietnic w ustalonych terminach
+- id: d
+  text: Zwiększać częstotliwość wysyłania biuletynów, aż ustaną skargi
+explanation:
+  correct: Odbudowa zaufania łączy przejrzyste przedstawienie dowodów z rzeczywistym udziałem w przeprojektowaniu. Duża liczba komunikatów i korzystanie wyłącznie z szablonów nie zapewniają zaangażowania, które przywraca zaufanie.
+  wrong:
+    b: Same szablony nie odbudują zaufania do przepływu danych, który został podważony.
+    d: Więcej biuletynów bez konkretnych informacji wygląda jak unikanie problemu.

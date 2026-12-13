@@ -1,0 +1,44 @@
+id: ghactions-q-0019
+exam: github-actions
+objective_ids:
+- gha-author-7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A release job runs after a tag push and must record the triggering ref in its audit log. The operator
+  wants the value in its fully formed form.
+question: Which context property supplies that ref?
+options:
+- id: a
+  text: github.sha
+- id: b
+  text: github.run_attempt
+- id: c
+  text: github.ref
+- id: d
+  text: runner.os
+answer:
+- c
+explanation:
+  correct: github.ref provides the fully formed branch or tag reference, which is useful for distinguishing refs/tags
+    from refs/heads.
+  wrong:
+    a: github.sha identifies the triggering commit, not the fully formed tag reference.
+    b: github.run_attempt distinguishes rerun attempts and does not describe the ref.
+    d: runner.os describes the machine operating system, not the triggering event ref.
+sources:
+- url: https://docs.github.com/en/actions/reference/workflows-and-actions/contexts
+  title: Contexts reference (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - The fully-formed ref of the branch or tag that triggered the workflow run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current GitHub Learn exam outline, checked 2026-12-12

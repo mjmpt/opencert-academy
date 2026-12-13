@@ -1,0 +1,23 @@
+id: ghf-q-0098
+exam: github-foundations
+lang: es
+scenario: Un ingeniero de plataforma quiere conocer los repositorios y las discusiones públicas de una organización
+  ascendente.
+question: ¿Qué debería hacer el ingeniero si la cuenta tiene acceso a esta función?
+options:
+- id: a
+  text: Marque con una estrella la cuenta de la organización para recibir todos sus eventos de lanzamiento privados.
+- id: b
+  text: Siga a la organización y revise la actividad en el panel personal.
+- id: c
+  text: Cree una incidencia de equipo que cambie la configuración de notificaciones de la organización.
+- id: d
+  text: Bifurque el perfil de la organización para replicar sus anuncios.
+explanation:
+  correct: Seguir a una organización permite ver su actividad pública en el panel personal, sujeto a la disponibilidad
+    de la función.
+  wrong:
+    a: Marcar con una estrella no le suscribe a todos los eventos de la organización ni revela actividad privada
+      sin tener acceso.
+    c: Una incidencia de equipo no configura las notificaciones de actividad de la organización.
+    d: No se puede bifurcar un perfil de organización para replicar anuncios.

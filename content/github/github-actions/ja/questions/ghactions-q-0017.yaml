@@ -1,0 +1,21 @@
+id: ghactions-q-0017
+exam: github-actions
+lang: ja
+scenario: 'LinuxとWindowsのビルドマトリックスには、コンパイラーの値 `clang` と `msvc` があります。新しい include エントリでは `os: macos-latest` と `compiler:
+  clang` を指定していますが、元の OS 軸の値と競合します。'
+question: このエントリに対して、メンテナーは include がどのように動作すると想定すべきですか？
+options:
+- id: a
+  text: すべての Linux 構成を macOS に置き換え、コンパイラーの値は維持します。
+- id: b
+  text: include ではオペレーティングシステムを追加できないため、このエントリを無視します。
+- id: c
+  text: 元の軸の値を上書きせずにマージできないため、新しい macOS と clang の構成を追加します。
+- id: d
+  text: このエントリを Linux と Windows の exclude ルールに変換します。
+explanation:
+  correct: 既存のマトリックス値を上書きせずに元の組み合わせへ追加できない include オブジェクトは、追加の構成になります。
+  wrong:
+    a: include は元の軸を全体的に置き換えたり、該当するすべてのジョブを書き換えたりするものではありません。
+    b: include は、元の軸にない値も含め、マトリックス構成の追加に対応しています。
+    d: 除外は exclude の下で宣言し、一致する構成を削除します。競合があっても include の役割は変わりません。

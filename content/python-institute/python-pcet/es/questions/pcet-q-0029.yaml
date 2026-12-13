@@ -1,0 +1,24 @@
+id: pcet-q-0029
+exam: python-pcet
+lang: es
+scenario: En `reminders.py`, la función `deliver` llama a un nombre importado allí como `send_message`. Una persona
+  desarrolladora aplica un parche a `gateway.send_message`, pero inesperadamente una prueba envía un mensaje a través
+  de la pasarela de pruebas configurada.
+question: ¿Qué cambio resuelve mejor el problema del destino del parche?
+options:
+- id: a
+  text: Aplicar un parche a `reminders.send_message`, el nombre que consulta el módulo sometido a prueba.
+- id: b
+  text: Aplicar parches a todas las funciones del paquete de la pasarela durante toda la ejecución de la prueba.
+- id: c
+  text: Aumentar el valor de retorno del mock para que sustituya el nombre importado.
+- id: d
+  text: Mover la llamada al parche a después de que `deliver` ya se haya ejecutado.
+explanation:
+  correct: Aplicar el parche en el punto de consulta sustituye el símbolo al que `reminders` realmente hace referencia
+    durante la llamada.
+  wrong:
+    b: Aplicar parches de forma amplia es innecesariamente invasivo y puede que no sustituya la referencia importada
+      que el módulo ya conserva.
+    c: Un valor de retorno configurado no instala un mock en otro espacio de nombres.
+    d: Un parche aplicado después de la ejecución no puede interceptar la llamada ya completada.

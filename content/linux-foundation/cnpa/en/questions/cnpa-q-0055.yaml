@@ -1,0 +1,43 @@
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+type: single
+origin: ai-draft
+lang: en
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+id: cnpa-q-0055
+objective_ids:
+- cnpa-3.3
+difficulty_target: hard
+scenario: A team wants CI to build and test images while a cluster controller applies reviewed deployment state
+  from a repository.
+question: Which handoff best follows this design?
+options:
+- id: a
+  text: CI uses cluster-admin credentials to apply every manifest
+- id: b
+  text: The controller rebuilds source and runs unit tests in each cluster
+- id: c
+  text: CI updates desired state with the verified image digest; the controller reconciles the cluster
+- id: d
+  text: CI writes the image tag in a ticket for operators
+answer:
+- c
+explanation:
+  correct: CI supplies a verified artifact reference; the controller reconciles desired state.
+  wrong:
+    a: This expands pipeline credentials and blurs responsibilities.
+    b: Artifact building is distinct from reconciliation.
+    d: A ticket is not machine-reconciled desired state.
+sources:
+- url: https://opengitops.dev/
+  title: Official operational guidance
+  checked: '2026-12-13'
+  expect:
+  - continuous delivery

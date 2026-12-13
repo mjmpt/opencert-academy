@@ -1,0 +1,45 @@
+id: ica-q-0041
+exam: istio-ica
+exam_version: ICA curriculum released 2025-08-12; exam environment Istio v1.26
+objective_ids:
+- istio-ica-traffic-6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A catalog API has no mesh-level bound for waiting on a downstream inventory call. The service owner wants
+  the proxy to stop waiting after 700 ms.
+question: Which Istio setting should the administrator add to the matching HTTP route?
+options:
+- id: a
+  text: Set maxEjectionPercent to 700 in a DestinationRule.
+- id: b
+  text: Set consecutive5xxErrors to 700 in a DestinationRule.
+- id: c
+  text: Set maxConnections to 700 in the TCP connection pool.
+- id: d
+  text: Set the route timeout to 700ms in a VirtualService.
+answer:
+- d
+explanation:
+  correct: A VirtualService HTTP route timeout bounds how long the routed request waits. The match and destination
+    must identify the inventory traffic.
+  wrong:
+    a: maxEjectionPercent limits endpoint ejection proportion. A value of 700 is also outside the percentage's meaningful
+      range.
+    b: consecutive5xxErrors is an outlier detection threshold for host failures. It does not impose a request deadline.
+    c: maxConnections limits TCP connections to a destination. It does not define elapsed request time.
+sources:
+- url: https://istio.io/latest/docs/tasks/traffic-management/request-timeouts/
+  title: Request Timeouts
+  checked: '2026-12-13'
+  expect:
+  - timeout field in a route rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

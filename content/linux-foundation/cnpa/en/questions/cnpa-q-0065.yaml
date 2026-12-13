@@ -1,0 +1,44 @@
+id: cnpa-q-0065
+exam: cnpa
+exam_version: Current CNCF CNPA curriculum, unversioned
+objective_ids:
+- cnpa-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Deployment declares four replicas. One Pod is deleted manually, and the ReplicaSet later creates a replacement
+  Pod.
+question: Which Kubernetes behavior explains the replacement?
+options:
+- id: a
+  text: The API server copies the deleted Pod from its audit log into the namespace.
+- id: b
+  text: The controller compares observed state with the declared desired state and acts to close the gap.
+- id: c
+  text: The scheduler reads the Deployment template and independently creates missing Pods.
+- id: d
+  text: The kubelet on the deleted Pod's former node restores the object from local cache.
+answer:
+- b
+explanation:
+  correct: The ReplicaSet controller observes fewer matching Pods than requested and creates a replacement as part
+    of reconciliation.
+  wrong:
+    a: Audit records do not recreate workload objects.
+    c: The scheduler places Pods that already exist; it does not create them from a Deployment template.
+    d: Kubelets manage Pods assigned to their nodes and do not restore deleted API objects from a local cache.
+sources:
+- url: https://kubernetes.io/docs/concepts/architecture/controller/
+  title: Kubernetes Controllers
+  checked: '2026-12-13'
+  expect:
+  - control loop
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

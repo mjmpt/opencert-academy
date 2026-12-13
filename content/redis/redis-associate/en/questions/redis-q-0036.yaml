@@ -1,0 +1,46 @@
+id: redis-q-0036
+exam: redis-associate
+exam_version: Current Redis Associate Developer Exam Guide, checked 2026-12-13
+objective_ids:
+- redis-associate-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A catalog service updates a product in its primary database. Search results are cached in Redis with a
+  40-second TTL, and the service knows the update affects several cached result families.
+question: Which sequence best reduces stale results while retaining TTL as a recovery bound?
+options:
+- id: a
+  text: Rewrite every cached result with the product data before committing the primary update.
+- id: b
+  text: Delete cache entries first, then attempt the primary update.
+- id: c
+  text: Extend the existing result TTL after each successful primary write.
+- id: d
+  text: Commit the primary update, then invalidate affected cache entries.
+answer:
+- d
+explanation:
+  correct: Writing the authoritative change first and then invalidating means a later cache fill reads committed
+    primary data. TTL bounds stale data if invalidation is missed.
+  wrong:
+    a: Rewriting arbitrary search results before the authoritative commit risks exposing uncommitted data and creates
+      complex partial updates.
+    b: A failed primary update could be followed by a cache fill of the old value, and the cache deletion happened
+      without a committed change.
+    c: Extending expiry can preserve stale results for longer rather than invalidate them.
+sources:
+- url: https://redis.io/docs/latest/develop/use-cases/cache-aside/
+  title: Redis cache-aside (Redis)
+  checked: '2026-12-13'
+  expect:
+  - invalidates the cache key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

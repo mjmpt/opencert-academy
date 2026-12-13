@@ -1,0 +1,24 @@
+id: ghf-q-0068
+exam: github-foundations
+lang: es
+scenario: Un equipo de repositorio necesita hacer seguimiento de las incidencias y solicitudes de extracción abiertas
+  y cerradas que pertenecen a una etapa de migración específica, junto con una fecha límite y un porcentaje de finalización.
+question: ¿Qué función satisface esa necesidad?
+options:
+- id: a
+  text: Un campo de texto personalizado en una vista del proyecto
+- id: b
+  text: Un tablero del proyecto agrupado por responsable
+- id: c
+  text: Un hito del repositorio asociado con las incidencias y solicitudes de extracción pertinentes
+- id: d
+  text: Una respuesta guardada compartida por los mantenedores
+explanation:
+  correct: Un hito agrupa incidencias y solicitudes de extracción del repositorio, y su página muestra la fecha
+    límite y el porcentaje de finalización.
+  wrong:
+    a: Un campo de texto en una vista no agrupa el trabajo del repositorio ni proporciona el progreso del hito.
+    b: Un tablero agrupado por responsable organiza los elementos del proyecto por responsable, no el trabajo hacia
+      un objetivo del repositorio con detalles de finalización.
+    d: Las respuestas guardadas sirven para los comentarios y no tienen ninguna función de agrupación del trabajo
+      ni de seguimiento de la finalización.

@@ -1,0 +1,44 @@
+id: cnpe-q-0034
+exam: cnpe
+objective_ids:
+- cnpe-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform team reports that the orders service deployed more often this month, but several releases required
+  urgent rollback or hotfix work.
+question: Which additional indicator best measures the proportion of deployments that required immediate intervention?
+options:
+- id: a
+  text: Change fail rate for the orders service over the same period.
+- id: b
+  text: Change lead time from version control commit to production deployment.
+- id: c
+  text: Deployment frequency counted across every platform service.
+- id: d
+  text: Median request latency measured during the latest deployment.
+answer:
+- a
+explanation:
+  correct: Change fail rate measures the ratio of deployments that need immediate intervention, such as a rollback
+    or hotfix. Keep the scope on the orders service to preserve context.
+  wrong:
+    b: Change lead time measures elapsed delivery time, not the share of deployments requiring intervention.
+    c: Deployment frequency measures throughput and combining unrelated services obscures the service's instability.
+    d: Latency is a runtime signal and one deployment's median does not calculate the intervention ratio.
+sources:
+- url: https://dora.dev/guides/dora-metrics/
+  title: DORA software delivery performance metrics
+  checked: '2026-12-13'
+  expect:
+  - Change fail rate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+exam_version: Current CNCF CNPE curriculum, unversioned

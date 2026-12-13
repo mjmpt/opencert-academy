@@ -1,0 +1,47 @@
+---
+id: tf-q-0090
+exam: terraform-004
+exam_version: Terraform 1.12
+objective_ids:
+- tf-6d
+type: fill
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The team wants to preview reconciliation of Terraform state with remote objects after out-of-band changes.
+question: Which `terraform plan -____` option previews state reconciliation without changing remote objects?
+options:
+- id: a
+  text: refresh-only
+- id: b
+  text: destroy
+- id: c
+  text: replace
+- id: d
+  text: target
+answer:
+- a
+explanation:
+  correct: Refresh-only mode updates state observations without changing remote objects.
+  wrong:
+    b: Destroy mode proposes destruction rather than state-only reconciliation.
+    c: Replace requests replacement behavior and is not the state-only mode.
+    d: '`-target` limits resource selection but still uses normal planning mode; `-refresh-only` is the state-reconciliation mode.'
+sources:
+- url: https://developer.hashicorp.com/terraform/cli/commands/plan
+  title: terraform plan command reference
+  checked: '2026-12-12'
+  expect:
+  - Refresh-only mode
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
+accept:
+- refresh-only
+fold_case: true
+---

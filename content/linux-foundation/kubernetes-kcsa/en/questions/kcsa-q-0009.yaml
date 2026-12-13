@@ -1,0 +1,45 @@
+id: kcsa-q-0009
+exam: kubernetes-kcsa
+exam_version: Current public CNCF KCSA Curriculum (unversioned)
+objective_ids:
+- kubernetes-kcsa-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payment platform maps a control requiring restricted workload execution to a Kubernetes baseline. The
+  auditor asks for a repeatable control, its owner, and evidence that it is active.
+question: Which evidence package most directly demonstrates both intended policy and current enforcement?
+options:
+- id: a
+  text: A list of installed security tools with no configuration or test results.
+- id: b
+  text: A screenshot of one Pod specification without its namespace or admission result.
+- id: c
+  text: A reviewed policy manifest, a live admission test, the cluster identity and timestamp, and an owned exception
+    record.
+- id: d
+  text: A framework spreadsheet with the control marked complete and no implementation references.
+answer:
+- c
+explanation:
+  correct: The manifest records intended configuration, while a live admission test provides operational evidence.
+    Cluster identity, time, ownership, and exceptions make the evidence traceable.
+  wrong:
+    a: Tool inventory does not show how a control is configured or whether it works.
+    b: A Pod manifest alone does not establish which cluster evaluated it or whether policy rejected it.
+    d: A framework organizes control outcomes but does not show implementation or operation.
+sources:
+- url: https://kubernetes.io/docs/concepts/security/
+  title: Security (Kubernetes)
+  checked: '2026-12-13'
+  expect:
+  - Concepts for keeping your cloud-native workload secure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

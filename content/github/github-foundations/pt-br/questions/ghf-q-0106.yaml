@@ -1,0 +1,24 @@
+id: ghf-q-0106
+exam: github-foundations
+lang: pt-br
+scenario: Um departamento quer que cada novo repositório de serviço comece com a mesma estrutura de diretórios e
+  arquivos e, depois, seja desenvolvido de forma independente.
+question: Qual recurso é adequado?
+options:
+- id: a
+  text: Uma branch no repositório de produção compartilhado.
+- id: b
+  text: Um tópico aplicado à organização do departamento.
+- id: c
+  text: Um repositório de modelo usado para gerar um novo repositório.
+- id: d
+  text: Um fork do serviço de produção atual.
+explanation:
+  correct: Um repositório de modelo pode gerar novos repositórios com os mesmos arquivos e a mesma estrutura inicial
+    para desenvolvimento independente.
+  wrong:
+    a: Uma branch permanece no repositório de produção compartilhado, em vez de criar um repositório de serviço
+      independente.
+    b: Um tópico identifica repositórios para facilitar sua descoberta; ele não gera a estrutura inicial de um repositório.
+    d: Um fork copia um repositório existente e mantém a relação de fork, em vez de começar com uma estrutura inicial
+      reutilizável.

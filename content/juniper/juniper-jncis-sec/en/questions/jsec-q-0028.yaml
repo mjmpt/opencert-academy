@@ -1,0 +1,45 @@
+id: jsec-q-0028
+exam: juniper-jncis-sec
+exam_version: Junos OS 24.4
+objective_ids:
+- jsec-atp-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A firewall administrator reviews a profile for a team that distributes PowerShell tools and Java application
+  packages. The account uses a licensed ATP Cloud service that permits category selection.
+question: Which two categories directly cover these downloads?
+options:
+- id: a
+  text: Executable and Rich Application
+- id: b
+  text: Configuration and PDF
+- id: c
+  text: Archive and Mobile
+- id: d
+  text: Script and Java
+answer:
+- d
+explanation:
+  correct: Juniper lists `.ps1` in Script and `.jar` and related packages in Java.
+  wrong:
+    a: Executable and Rich Application are separate categories and do not match these examples as directly.
+    b: Configuration and PDF cover different listed file families.
+    c: Archive and Mobile do not directly identify PowerShell scripts or Java packages.
+sources:
+- url: https://www.juniper.net/documentation/us/en/software/atp-cloud/atp-cloud-user-guide/topics/concept/atp-cloud-device-profile-overview.html
+  title: File Inspection Profiles Overview (Juniper Networks)
+  checked: '2026-12-13'
+  expect:
+  - .jar
+  - .ps1
+  - Script
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

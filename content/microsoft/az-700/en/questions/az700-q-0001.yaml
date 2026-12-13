@@ -1,0 +1,44 @@
+id: az700-q-0001
+exam: az-700
+exam_version: Skills measured as of July 27, 2026
+objective_ids:
+- az700-core-1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A company will connect a new Azure VNet to an existing datacenter over VPN. IPAM shows the datacenter
+  uses 10.0.0.0/8, and a proposed VNet range is 10.42.0.0/16.
+question: What should the network engineer do before deploying the VNet?
+options:
+- id: a
+  text: Keep the range because VPN traffic uses encryption
+- id: b
+  text: Create separate subnets for each workload in the same range
+- id: c
+  text: Select a nonoverlapping range after checking connected networks
+- id: d
+  text: Use a public IP prefix for the VNet address space
+answer:
+- c
+explanation:
+  correct: A connected VNet and datacenter need nonoverlapping address spaces for unambiguous routing. Encryption
+    does not resolve an IP overlap.
+  wrong:
+    a: VPN encryption protects traffic but does not make overlapping private prefixes route unambiguously.
+    b: Subnet boundaries inside the VNet do not remove overlap with the datacenter.
+    d: A Public IP Prefix reserves public addresses; it does not define a VNet's private address space.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq
+  title: Virtual Network FAQ (Microsoft Learn)
+  checked: 2026-12-12
+  expect:
+  - A virtual network is a representation of your own network in the
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

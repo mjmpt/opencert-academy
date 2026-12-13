@@ -1,0 +1,44 @@
+id: ghadmin-q-0002
+exam: github-admin
+exam_version: GH-100 skills measured as of July 2026
+objective_ids:
+- gha-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An enterprise needs the IdP to create, profile, and suspend GitHub identities. Those identities must not
+  contribute outside company resources.
+question: Which choice matches?
+options:
+- id: a
+  text: Use personal accounts with organization-level SAML only.
+- id: b
+  text: Use Enterprise Managed Users with a supported IdP integration.
+- id: c
+  text: Create local GitHub accounts and invite each as an outside collaborator.
+- id: d
+  text: Enable organization 2FA and leave lifecycle management to each user.
+answer:
+- b
+explanation:
+  correct: EMU is designed for IdP-managed lifecycle and authentication, with an enterprise-scoped account boundary.
+  wrong:
+    a: SAML for personal accounts centralizes authentication to resources but does not make the personal account
+      IdP-provisioned.
+    c: Manual invitations do not give the IdP the requested account lifecycle and profile control.
+    d: 2FA is an authentication control and does not provision or manage profiles.
+sources:
+- url: https://docs.github.com/en/enterprise-cloud@latest/admin/concepts/identity-and-access-management/enterprise-managed-users
+  title: About Enterprise Managed Users (GitHub Docs)
+  checked: '2026-12-13'
+  expect:
+  - Managed user accounts cannot create public content or collaborate outside your enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

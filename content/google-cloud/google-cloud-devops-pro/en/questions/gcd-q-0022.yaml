@@ -1,0 +1,43 @@
+id: gcd-q-0022
+exam: google-cloud-devops-pro
+exam_version: Exam guide live November 23, 2026
+objective_ids:
+- gcd-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud Build job succeeds in testing but cannot publish its container image to a repository in a separate
+  Google Cloud project. The job uses a user-specified service account.
+question: What should the administrator check first?
+options:
+- id: a
+  text: Whether the service account has Artifact Registry Writer on the target repository project.
+- id: b
+  text: Whether the repository project grants Compute Network Viewer to the developer.
+- id: c
+  text: Whether the source trigger uses a Pub/Sub topic for image publication.
+- id: d
+  text: Whether the Cloud Build configuration stores its own service account key.
+answer:
+- a
+explanation:
+  correct: The build identity needs Artifact Registry Writer access in the project that contains the target repository.
+  wrong:
+    b: Network Viewer does not grant permission to upload artifacts.
+    c: A Pub/Sub trigger is not required for a build to publish its output.
+    d: Embedding a service account key is not the appropriate fix for a repository IAM grant.
+sources:
+- url: https://docs.cloud.google.com/build/docs/building/store-artifacts-in-artifact-registry
+  title: Store artifacts in Artifact Registry
+  checked: '2026-12-13'
+  expect:
+  - Artifact Registry Writer role
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

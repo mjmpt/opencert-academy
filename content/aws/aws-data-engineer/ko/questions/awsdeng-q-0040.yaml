@@ -1,0 +1,21 @@
+id: awsdeng-q-0040
+exam: aws-data-engineer
+lang: ko
+scenario: Glue 스트리밍 ETL 작업이 AWS Glue Schema Registry에 연결된 Data Catalog 테이블에서 데이터를 읽습니다. 레지스트리 스키마가 변경되었지만 실행 중인 작업은 로드된 구성을
+  계속 사용합니다.
+question: 스트리밍 작업에 스키마 변경 사항을 반영하기 위해 AWS 문서에서 지정한 운영 단계는 무엇입니까?
+options:
+- id: a
+  text: 스키마 변경 후 AWS Glue 스트리밍 작업을 다시 시작합니다.
+- id: b
+  text: Kinesis 스트림의 이름을 변경해 작업이 새 스키마를 자동으로 검색하게 합니다.
+- id: c
+  text: DynamoDB에서 테이블 스캔을 실행해 Glue 스키마 캐시를 새로 고칩니다.
+- id: d
+  text: 다음 배치 전에 Data Catalog 데이터베이스를 삭제하고 다시 생성합니다.
+explanation:
+  correct: AWS 문서에 따르면 레지스트리 스키마 변경을 반영하려면 Glue 스트리밍 작업을 다시 시작해야 합니다.
+  wrong:
+    b: 소스 스트림의 이름을 변경할 필요가 없으며 소스 구성이 중단될 위험이 있습니다.
+    c: DynamoDB는 이 Glue 스트리밍 작업에서 사용하는 스키마를 새로 고치는 것과 관련이 없습니다.
+    d: Data Catalog 데이터베이스 삭제는 파괴적인 작업이며 문서에 명시된 새로 고침 방법이 아닙니다.

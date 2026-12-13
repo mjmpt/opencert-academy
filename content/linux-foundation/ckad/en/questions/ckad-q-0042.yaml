@@ -1,0 +1,44 @@
+id: ckad-q-0042
+exam: ckad
+exam_version: CKAD curriculum v1.37; exam environment Kubernetes v1.37
+objective_ids:
+- ckad-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operator is preparing a custom resource in namespace `media`.
+question: What determines whether that namespace is valid for the resource?
+options:
+- id: a
+  text: The namespace where kubectl is currently configured.
+- id: b
+  text: The name of the controller Deployment.
+- id: c
+  text: The API group name alone.
+- id: d
+  text: The scope declared by its CustomResourceDefinition.
+answer:
+- d
+explanation:
+  correct: The CRD declares whether the custom type is Namespaced or Cluster scoped. Current context and group do
+    not establish scope, and controller naming is unrelated to object scope.
+  wrong:
+    a: The current namespace affects where a namespaced object is created when omitted, but it does not change the
+      CRD declared scope.
+    b: The controller Deployment name does not determine the custom resource scope declared by the CRD.
+    c: An API group identifies a family of resource types; it does not say whether a type is namespaced or cluster-scoped.
+sources:
+- url: https://kubernetes.io/docs/concepts/extend-kubernetes/api-extension/custom-resources/
+  title: Custom Resources (Kubernetes)
+  checked: '2026-12-12'
+  expect:
+  - resource types added to Kubernetes through API extensions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
