@@ -1,8 +1,8 @@
 # OpenCert Academy
 
-Free training for real IT certifications, in the languages people actually take the exams in. Study in your browser and save courses for offline use.
+[Study at OpenCert Academy](https://opencertacademy.org/) for free in your browser. Choose a certification and language, read lessons and take timed practice exams. No account or installation is required.
 
-**Start here: https://opencertacademy.org/**
+**For offline study**, save a course from its page while online. Your browser keeps the course and your progress on this device. Use the website for current courses. GitHub releases contain older versions.
 
 The catalog covers cloud, networking, security, AI, software development and business certifications. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
@@ -83,7 +83,7 @@ Each English lesson follows one depth standard (`docs/content-depth.md`): a real
 - **One question per screen** with keyboard controls, and answers kept if the tab closes.
 - **Progress tracking**: lessons done, a "pick up where you left off" link, simulation history with domain scores, a progress backup file.
 - **Certification paths** by level and role, with adjacent skills.
-- **Cobalt Studio interface**: product-first course catalog with live search (`/` shortcut) and vendor filter tabs, light and dark themes, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
+- **Course catalog** with live search (`/` shortcut) and vendor filter tabs, light and dark themes, one-click copy on lesson code blocks, mobile layout, and full right-to-left support.
 
 ![Lesson page](docs/screenshots/lesson.png)
 ![Course page](docs/screenshots/course.png)
@@ -103,17 +103,15 @@ Reviewers and native speakers are very welcome: see [CONTRIBUTING.md](CONTRIBUTI
 ## How it is built
 
 - **Go** renders HTML from templates without a client framework.
-- **Browser edition**: `oca static` renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages on push to `main`.
-- Strict security headers (CSP without `unsafe-inline`), CSRF tokens, rate limits, parameterized SQL only.
+- The `oca static` command renders every page through the same templates into plain files, with the question banks as JSON, a service worker for offline use and a small script (`static.js`) that keeps progress in the browser. The `pages` workflow builds it and publishes it to GitHub Pages on push to `main`.
 - `app/scan.sh` runs gofmt, vet, all tests, the style lint, the content rules, govulncheck and gosec. CI runs the same script.
 - Content lives as Markdown and YAML under `content/<vendor>/<exam>/<lang>/`, exam facts under `data/`. Exam facts (languages, question counts, time limits, passing scores) are recorded only after they are checked on the vendor's own page, with the URL and the date.
-- The same binary can also run as a hosted site (`oca serve`) with accounts, two-step sign-in, a consent ledger and retention jobs. Deploy files and runbooks are in `app/deploy/` and `docs/`. A hosted version is not the current focus.
 
 Build and check the site with Go 1.27.5 or newer.
 
 ```
 cd app
-go run ./cmd/oca static -out ../_site -base ""   # browser edition
+go run ./cmd/oca static -out ../_site -base ""   # build the website
 go run ./cmd/oca check          # content rules
 sh scan.sh                      # full check, same as CI
 ```
