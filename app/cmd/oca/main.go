@@ -236,11 +236,13 @@ func loadSecret(varDir string) ([]byte, error) {
 	return b, nil
 }
 
+const linkTimeout = time.Hour
+
 func check(args []string) error {
 	fs := flag.NewFlagSet("check", flag.ExitOnError)
 	links := fs.Bool("links", false, "also request every source URL and require HTTP 200")
 	exam := fs.String("exam", "", "only check content of this exam id (comma-separated list allowed)")
-	timeout := fs.Duration("timeout", 2*time.Minute, "time limit for the link checks")
+	timeout := fs.Duration("timeout", linkTimeout, "time limit for the link checks")
 	fs.Parse(args)
 	root, err := projectRoot()
 	if err != nil {
@@ -350,7 +352,9 @@ func freshness(args []string) error {
 	if err != nil {
 		return err
 	}
-	links := lib.CheckLinks(ctx, client)
+	linkCtx, stopLinks := context.WithTimeout(context.Background(), linkTimeout)
+	defer stopLinks()
+	links := lib.CheckLinks(linkCtx, client)
 	if err := os.MkdirAll(filepath.Join(dir, "reports"), 0o750); err != nil {
 		return err
 	}

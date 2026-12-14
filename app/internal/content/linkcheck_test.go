@@ -2,6 +2,8 @@ package content
 
 import (
 	"context"
+	"fmt"
+	"io"
 	"net/http"
 	"net/http/httptest"
 	"strings"
@@ -74,5 +76,104 @@ func TestCheckLinks404StaysError(t *testing.T) {
 	probs := lib.CheckLinks(context.Background(), srv.Client())
 	if len(probs) != 1 || probs[0].Warn {
 		t.Fatalf("want one error for 404, got %+v", probs)
+	}
+}
+
+func TestCheckLinksCancelled(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	cancel()
+	lib := &Library{Lessons: []*Lesson{{Path: "lesson", Sources: []Source{{URL: "https://example.org/a"}, {URL: "https://example.org/b"}}}}}
+	probs := lib.CheckLinks(ctx, http.DefaultClient)
+	if len(probs) != 1 || probs[0].Warn || !strings.Contains(probs[0].Msg, "0 of 2") {
+		t.Fatalf("expected one incomplete scan error: %+v", probs)
+	}
+}
+
+func TestCheckLinksAccessBlocks(t *testing.T) {
+	for _, tc := range []struct {
+		body string
+		warn bool
+	}{
+		{"Forbidden", false},
+		{"The request could not be satisfied. Request blocked.", true},
+		{"Access Denied You don't have permission to access this resource. https://errors.edgesuite.net/123", true},
+	} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			w.WriteHeader(http.StatusForbidden)
+			_, _ = w.Write([]byte(tc.body))
+		}))
+		src := []Source{{URL: srv.URL}}
+		lib := &Library{Lessons: []*Lesson{{Path: "a", Sources: src}, {Path: "b", Sources: src}}}
+		probs := lib.CheckLinks(context.Background(), srv.Client())
+		srv.Close()
+		want := 2
+		if tc.warn {
+			want = 1
+		}
+		if len(probs) != want || probs[0].Warn != tc.warn {
+			t.Fatalf("%s: %+v", tc.body, probs)
+		}
+	}
+}
+
+type linkTestTransport func(*http.Request) (*http.Response, error)
+
+func (f linkTestTransport) RoundTrip(req *http.Request) (*http.Response, error) { return f(req) }
+
+func TestCheckLinksServiceNow(t *testing.T) {
+	var maps, topics atomic.Int32
+	client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
+		if req.URL.Host != "www.servicenow.com" {
+			t.Errorf("unexpected host %s", req.URL.Host)
+		}
+		var body string
+		switch req.URL.Path {
+		case "/docs/r/version/guide/a", "/docs/r/version/guide/b", "/docs/r/version/guide/missing":
+			body = "Loading application... JavaScript required"
+		case "/docs/api/khub/maps":
+			maps.Add(1)
+			body = `[{"id":"map1","metadata":[{"key":"ft:locale","values":["en-US"]},{"key":"ft:prettyUrl","values":["version/guide"]}]}]`
+		case "/docs/api/khub/maps/map1/topics":
+			topics.Add(1)
+			body = `[{"readerUrl":"/r/version/guide/a","contentApiEndpoint":"/api/khub/maps/map1/topics/t1/content"},{"readerUrl":"/r/version/guide/b","contentApiEndpoint":"/api/khub/maps/map1/topics/t2/content"},{"readerUrl":"/r/version/guide/missing","contentApiEndpoint":"https://other.invalid/article"}]`
+		case "/docs/api/khub/maps/map1/topics/t1/content", "/docs/api/khub/maps/map1/topics/t2/content":
+			body = "<p>Real <b>article</b></p>"
+		default:
+			t.Errorf("unexpected URL %s", req.URL)
+		}
+		return &http.Response{StatusCode: 200, Body: io.NopCloser(strings.NewReader(body))}, nil
+	})}
+	base := serviceNowDocs + "/r/version/guide/"
+	lib := &Library{Lessons: []*Lesson{{Path: "lesson", Sources: []Source{
+		{URL: base + "a", Expect: []string{"real article"}},
+		{URL: base + "b", Expect: []string{"changed phrase"}},
+		{URL: base + "missing"},
+	}}}}
+	probs := lib.CheckLinks(context.Background(), client)
+	if len(probs) != 2 || maps.Load() != 1 || topics.Load() != 1 {
+		t.Fatalf("got %+v, maps %d, topics %d", probs, maps.Load(), topics.Load())
+	}
+	for _, p := range probs {
+		if p.Warn || !(strings.Contains(p.Msg, "/b does not contain") || strings.Contains(p.Msg, "/missing: reader path missing")) {
+			t.Errorf("unexpected finding: %v", p)
+		}
+	}
+}
+
+func TestCheckLinksCancelledDuringFetch(t *testing.T) {
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	client := &http.Client{Transport: linkTestTransport(func(req *http.Request) (*http.Response, error) {
+		cancel()
+		return nil, req.Context().Err()
+	})}
+	var sources []Source
+	for i := range 50 {
+		sources = append(sources, Source{URL: fmt.Sprintf("https://example.org/%d", i)})
+	}
+	lib := &Library{Lessons: []*Lesson{{Path: "lesson", Sources: sources}}}
+	probs := lib.CheckLinks(ctx, client)
+	if len(probs) != 1 || probs[0].Warn || !strings.Contains(probs[0].Msg, "0 of 50") {
+		t.Fatalf("expected one cancellation error: %+v", probs)
 	}
 }

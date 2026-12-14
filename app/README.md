@@ -27,6 +27,12 @@ sh loadtest.sh                    # 2-CPU server on :8092 plus cmd/loadtest; res
 
 On Windows with Smart App Control on, locally built unsigned binaries are blocked; run the commands inside WSL, for example `wsl -d Ubuntu -- sh app/dev-wsl.sh`.
 
+## Source link checks
+
+Run `go run ./cmd/oca check -links` for the full catalog or add `-exam snow-csa` for one course. The default time limit is one hour. Override it with `-timeout 10m` for a shorter check. If the time limit expires, the command fails and reports how many distinct URLs it checked.
+
+The checker requests up to 16 URLs at once, with at most three per source host. For ServiceNow reader pages that require JavaScript, it looks up the exact article through the public documentation API. Missing articles, missing phrases and broken links fail the check. Recognized access blocks, rate limits, server errors and individual request timeouts produce one warning per URL for manual review.
+
 ## Layout
 
 ```
