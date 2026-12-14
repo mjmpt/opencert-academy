@@ -9,7 +9,7 @@ Give us reasonable time to fix the problem before you disclose it. We will confi
 ## What is in scope
 
 - The browser edition published on GitHub Pages (static files, service worker, progress kept in the browser).
-- The offline desktop app (`oca local`) and the code in `app/`.
+- All code in `app/`, including the local and hosted modes.
 - The GitHub Actions workflows in `.github/workflows/`.
 
 Content errors (a wrong answer, an outdated fact) are not security problems: use the "Report a problem" link on the site, which opens a public issue.
