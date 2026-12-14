@@ -443,39 +443,71 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 		add(in.Path, in.Sources)
 	}
 	var (
-		mu  sync.Mutex
-		out []Problem
-		wg  sync.WaitGroup
-		sem = make(chan struct{}, 4)
+		mu        sync.Mutex
+		out       []Problem
+		wg        sync.WaitGroup
+		sem       = make(chan struct{}, 16)
+		hosts     = make(map[string]chan struct{})
+		completed int
 	)
+	// Acquire host capacity first so one slow vendor cannot occupy all slots.
+	portal := newServiceNowPortal(ctx, client)
 	for u, uses := range users {
+		parsed, err := url.Parse(u)
+		if err != nil {
+			mu.Lock()
+			completed++
+			out = append(out, Problem{Path: uses[0].path, Msg: err.Error()})
+			mu.Unlock()
+			continue
+		}
+		host := strings.ToLower(parsed.Hostname())
+		if hosts[host] == nil {
+			hosts[host] = make(chan struct{}, 3)
+		}
+		slots := hosts[host]
 		wg.Add(1)
 		go func(u string, uses []use) {
 			defer wg.Done()
-			sem <- struct{}{}
+			select {
+			case slots <- struct{}{}:
+			case <-ctx.Done():
+				return
+			}
+			defer func() { <-slots }()
+			select {
+			case sem <- struct{}{}:
+			case <-ctx.Done():
+				return
+			}
 			defer func() { <-sem }()
+			if ctx.Err() != nil {
+				return
+			}
 			status, text, challenge, err := fetchPageInfo(ctx, client, u)
+			if err == nil && status == http.StatusOK && strings.HasPrefix(u, serviceNowDocs+"/r/") && strings.Contains(text, "loading application") && strings.Contains(text, "javascript") {
+				status, text, challenge, err = portal(parsed.Path)
+			}
+			if ctx.Err() != nil {
+				return
+			}
 			var found []Problem
+			// A vendor block affects the whole URL. Keep file-level detail for
+			// content errors, but report a shared availability warning once.
+			warn := func(msg string) {
+				found = append(found, Problem{Path: uses[0].path, Msg: fmt.Sprintf("source %s %s (references: %d)", u, msg, len(uses)), Warn: true})
+			}
 			switch {
 			case challenge && status != http.StatusOK:
-				for _, x := range uses {
-					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d with a bot challenge page, so it could not be checked automatically; open it in a browser", u, status), Warn: true})
-				}
+				warn(fmt.Sprintf("answered %d with an access challenge, check in a browser", status))
 			case err != nil && isTimeout(err):
-				// The site did not answer in time after retries. That says nothing
-				// about the link itself, so it is a warning for a person to re-check.
-				for _, x := range uses {
-					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s timed out after retries, re-check later: %v", u, err), Warn: true})
-				}
+				warn(fmt.Sprintf("timed out after retries, re-check later: %v", err))
 			case err != nil:
 				for _, x := range uses {
 					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s: %v", u, err)})
 				}
-			case status >= 500:
-				// Server error after retries: transient upstream outage, not a broken link.
-				for _, x := range uses {
-					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d after retries, re-check later", u, status), Warn: true})
-				}
+			case status >= 500 || status == http.StatusTooManyRequests:
+				warn(fmt.Sprintf("answered %d after retries, re-check later", status))
 			case status != http.StatusOK:
 				for _, x := range uses {
 					found = append(found, Problem{Path: x.path, Msg: fmt.Sprintf("source %s answered %d", u, status)})
@@ -490,11 +522,15 @@ func (lib *Library) CheckLinks(ctx context.Context, client *http.Client) []Probl
 				}
 			}
 			mu.Lock()
+			completed++
 			out = append(out, found...)
 			mu.Unlock()
 		}(u, uses)
 	}
 	wg.Wait()
+	if ctx.Err() != nil && completed < len(users) {
+		out = append(out, Problem{Path: "links", Msg: fmt.Sprintf("incomplete check: %d of %d source URLs checked (%v)", completed, len(users), ctx.Err())})
+	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Path < out[j].Path })
 	return out
 }
@@ -534,6 +570,23 @@ var retryWait = 20 * time.Second
 // answered with a bot challenge page (Cloudflare marks these with the
 // cf-mitigated header), so the link could not be checked automatically.
 func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status int, text string, challenge bool, err error) {
+	status, body, challenge, err := fetchRaw(ctx, client, u)
+	if err != nil {
+		return status, "", challenge, err
+	}
+	t := reScript.ReplaceAllString(body, " ")
+	t = reTag.ReplaceAllString(t, " ")
+	text = normalize(t)
+	// CloudFront and Akamai can return an access block without cf-mitigated.
+	// Keep ordinary 403 responses as errors.
+	if status == http.StatusForbidden && (strings.Contains(text, "the request could not be satisfied. request blocked.") ||
+		(strings.Contains(text, "access denied") && strings.Contains(text, "you don't have permission to access") && strings.Contains(text, "errors.edgesuite.net"))) {
+		challenge = true
+	}
+	return status, text, challenge, nil
+}
+
+func fetchRaw(ctx context.Context, client *http.Client, u string) (int, string, bool, error) {
 	for attempt := 0; ; attempt++ {
 		req, err := http.NewRequestWithContext(ctx, http.MethodGet, u, nil)
 		if err != nil {
@@ -568,14 +621,12 @@ func fetchPageInfo(ctx context.Context, client *http.Client, u string) (status i
 			}
 			continue
 		}
-		challenge = strings.EqualFold(resp.Header.Get("cf-mitigated"), "challenge")
+		challenge := strings.EqualFold(resp.Header.Get("cf-mitigated"), "challenge")
 		body, err := io.ReadAll(io.LimitReader(resp.Body, 8<<20))
 		resp.Body.Close()
 		if err != nil {
 			return resp.StatusCode, "", challenge, err
 		}
-		t := reScript.ReplaceAllString(string(body), " ")
-		t = reTag.ReplaceAllString(t, " ")
-		return resp.StatusCode, normalize(t), challenge, nil
+		return resp.StatusCode, string(body), challenge, nil
 	}
 }

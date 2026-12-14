@@ -14,7 +14,8 @@ concurrency:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Scheduled runs also check the full source catalog (one hour plus setup and scans).
+    timeout-minutes: ${{ github.event_name == 'schedule' && 80 || 15 }}
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
