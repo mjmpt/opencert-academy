@@ -1,6 +1,12 @@
 ---
 exam: az-104
 lang: pt-br
+domain_names:
+  az104-1: "Identidades e governança do Azure"
+  az104-2: "Gerenciamento de armazenamento"
+  az104-3: "Recursos de computação do Azure"
+  az104-4: "Redes virtuais"
+  az104-5: "Monitoramento e manutenção de recursos do Azure"
 level: Intermediário
 summary: "Administração do Azure no dia a dia: identidades, governança, armazenamento, computação, redes e monitoramento."
 audience: "Para administradores que operam ambientes Azure, de preferência depois do AZ-900 e de alguma prática."

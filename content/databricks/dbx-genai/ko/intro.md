@@ -1,6 +1,13 @@
 ---
 exam: dbx-genai
 lang: ko
+domain_names:
+  gai-1: "애플리케이션 설계"
+  gai-2: "데이터 준비"
+  gai-3: "애플리케이션 개발"
+  gai-4: "애플리케이션 조립과 배포"
+  gai-5: "거버넌스"
+  gai-6: "평가와 모니터링"
 level: 어소시에이트
 summary: "Databricks Generative AI Engineer Associate: LLM 애플리케이션 설계, RAG 데이터 준비, Databricks 구축과 배포, 거버넌스, 평가와 모니터링을 다룹니다."
 audience: "Unity Catalog, AI Search, MLflow, Model Serving으로 Databricks 위 생성형 AI 애플리케이션을 구축하고 배포하며 운영하는 엔지니어와 데이터 실무자를 위한 과정입니다."

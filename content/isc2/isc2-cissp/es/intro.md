@@ -1,6 +1,15 @@
 ---
 exam: isc2-cissp
 lang: es
+domain_names:
+  cissp-1: "Gestión de seguridad y riesgos"
+  cissp-2: "Seguridad de los activos"
+  cissp-3: "Arquitectura e ingeniería de seguridad"
+  cissp-4: "Seguridad de las comunicaciones y redes"
+  cissp-5: "Gestión de identidades y accesos (IAM)"
+  cissp-6: "Evaluación y pruebas de seguridad"
+  cissp-7: "Operaciones de seguridad"
+  cissp-8: "Seguridad en el desarrollo de software"
 level: Experto
 summary: "Los ocho dominios del CISSP, de la gestión de seguridad y riesgos a la seguridad en el desarrollo de software, para profesionales con experiencia."
 audience: "Para profesionales de seguridad con varios años de trabajo remunerado en al menos dos dominios del CISSP."

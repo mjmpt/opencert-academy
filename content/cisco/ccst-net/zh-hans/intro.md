@@ -1,6 +1,13 @@
 ---
 exam: ccst-net
 lang: zh-hans
+domain_names:
+  ccst-1: "标准与概念"
+  ccst-2: "编址与子网格式"
+  ccst-3: "终端与传输介质类型"
+  ccst-4: "网络基础设施"
+  ccst-5: "故障诊断"
+  ccst-6: "网络安全"
 level: "入门"
 summary: "面向初级网络支持人员的标准与概念、编址与子网格式、终端与传输介质、基础设施、故障诊断以及网络安全知识。"
 audience: "面向准备参加 Cisco Certified Support Technician Networking 考试 (100-150) 并求职首个技术支持岗位的入门技术人员、转行人员和在校学生。"

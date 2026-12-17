@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: de
+domain_names:
+  az305-1: "Identität, Governance und Überwachung"
+  az305-2: "Datenspeicherung"
+  az305-3: "Geschäftskontinuität"
+  az305-4: "Infrastrukturentwurf"
 level: Fortgeschritten
 summary: "Entwerfen Sie Azure-Lösungen für Identität, Governance, Daten, Geschäftskontinuität, Compute, Anwendungen, Migration und Netzwerk."
 audience: "Für Architekten und erfahrene Administratoren, die Azure-Lösungen entwerfen. Microsoft verlangt für die Expertenzertifizierung die Zertifizierung Azure Administrator Associate (AZ-104)."

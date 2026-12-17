@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Standby frio" }
   - { id: d, text: "Ponto único de falha" }
 explanation:
-  correct: "Nós ativo-ativo tratam todo o tráfego, e cada um precisa ser dimensionado para a carga total."
+  correct: "Os dois firewalls processam tráfego durante a operação normal. Se um falhar, o outro precisa suportar a carga de pico do par com a inspeção ativa."
   wrong:
     a: "Somente um passa tráfego."
     c: "Não está em execução."

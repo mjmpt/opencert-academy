@@ -1,6 +1,15 @@
 ---
 exam: isc2-cissp
 lang: de
+domain_names:
+  cissp-1: "Sicherheits- und Risikomanagement"
+  cissp-2: "Schutz von Informationswerten"
+  cissp-3: "Sicherheitsarchitektur und Engineering"
+  cissp-4: "Kommunikations- und Netzwerksicherheit"
+  cissp-5: "Identitäts- und Zugriffsverwaltung (IAM)"
+  cissp-6: "Sicherheitsbewertung und Tests"
+  cissp-7: "Sicherheitsbetrieb"
+  cissp-8: "Sicherheit in der Softwareentwicklung"
 level: Fortgeschritten
 summary: "Die acht CISSP-Domänen, vom Sicherheits- und Risikomanagement bis zur Sicherheit in der Softwareentwicklung, für erfahrene Fachkräfte."
 audience: "Für Sicherheitsfachkräfte mit mehrjähriger bezahlter Berufserfahrung in mindestens zwei CISSP-Domänen."

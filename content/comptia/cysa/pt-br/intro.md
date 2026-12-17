@@ -1,6 +1,11 @@
 ---
 exam: cysa
 lang: pt-br
+domain_names:
+  cysa-1: "Operações de segurança"
+  cysa-2: "Gestão de vulnerabilidades"
+  cysa-3: "Resposta e gestão de incidentes"
+  cysa-4: "Relatórios e comunicação"
 level: Avançado
 summary: "Operações de segurança, gestão de vulnerabilidades, resposta a incidentes e relatórios para analistas de SOC. Preparação para a versão 4 do exame."
 audience: "Para analistas de segurança com alguns anos de experiência em um SOC ou em uma equipe de vulnerabilidades, muitas vezes após Security+."

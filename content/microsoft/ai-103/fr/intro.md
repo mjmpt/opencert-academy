@@ -1,6 +1,12 @@
 ---
 exam: ai-103
 lang: fr
+domain_names:
+  ai103-1: "Planification et gestion de l’IA dans Azure"
+  ai103-2: "IA générative et agents"
+  ai103-3: "Vision par ordinateur"
+  ai103-4: "Analyse de texte"
+  ai103-5: "Extraction d’informations"
 level: Intermédiaire
 summary: "Concevez, sécurisez et exploitez des applications et des agents d'IA générative sur Microsoft Foundry, des modèles et agents jusqu'à la parole, la vision et la recherche."
 audience: "Pour les développeurs qui créent des applications d'IA sur Azure et ont déjà écrit du code appelant des modèles, des agents ou des services Azure AI."

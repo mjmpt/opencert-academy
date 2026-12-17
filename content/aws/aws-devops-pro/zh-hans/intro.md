@@ -1,6 +1,13 @@
 ---
 exam: aws-devops-pro
 lang: zh-hans
+domain_names:
+  awsdop-1: "SDLC 自动化"
+  awsdop-2: "配置管理与 IaC"
+  awsdop-3: "弹性云解决方案"
+  awsdop-4: "监控与日志记录"
+  awsdop-5: "事件与事故响应"
+  awsdop-6: "安全与合规"
 level: 专业级
 summary: 准备好设计和运维安全、可靠且可观测的 AWS 交付系统，覆盖 DOP-C02 的全部考试范围。
 audience: 面向准备参加 AWS Certified DevOps Engineer Professional 认证考试的工程师和管理员，涵盖交付、基础设施、弹性、运维、事件响应和安全。

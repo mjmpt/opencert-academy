@@ -1,6 +1,12 @@
 ---
 exam: az-700
 lang: zh-hant
+domain_names:
+  az700-core: "核心網路基礎結構"
+  az700-connectivity: "連線服務"
+  az700-delivery: "應用程式傳遞"
+  az700-private: "Azure 服務的私人存取"
+  az700-security: "網路安全"
 level: 中級
 summary: 規劃、實作及疑難排解 Azure 網路基礎結構、混合式連線、應用程式傳遞、私人服務存取與網路安全。
 audience: 適合具備網路基礎知識，且有管理 Azure 計算與網路資源經驗的網路工程師和 Azure 管理員。

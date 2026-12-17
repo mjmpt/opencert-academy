@@ -27,7 +27,7 @@ func TestRepositoryContentIsClean(t *testing.T) {
 	if len(lib.Registry.Exams) < 7 {
 		t.Errorf("registry has %d exams, want at least 7", len(lib.Registry.Exams))
 	}
-	for _, p := range lib.Check() {
+	for _, p := range append(lib.Check(), lib.CheckCoverage()...) {
 		t.Errorf("%s", p)
 	}
 }
@@ -431,5 +431,13 @@ func TestPackagedContent(t *testing.T) {
 	}
 	if len(updated.Lessons) != 1 || len(updated.Questions) != 1 {
 		t.Fatal("loose content from a previous installation hid the packaged catalog")
+	}
+}
+
+func TestSourceURLAuthority(t *testing.T) {
+	for _, raw := range []string{"https://user@docs.aws.amazon.com/", "https://learn.microsoft.com:1234/"} {
+		if checkSourceURL(raw) == "" {
+			t.Errorf("unexpected source authority %q", raw)
+		}
 	}
 }

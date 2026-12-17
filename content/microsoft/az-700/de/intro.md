@@ -1,6 +1,12 @@
 ---
 exam: az-700
 lang: de
+domain_names:
+  az700-core: "Kerninfrastruktur für Netzwerke"
+  az700-connectivity: "Konnektivitätsdienste"
+  az700-delivery: "Anwendungsbereitstellung"
+  az700-private: "Privater Zugriff auf Azure-Dienste"
+  az700-security: "Netzwerksicherheit"
 level: Mittel
 summary: Planung, Implementierung und Fehlerbehebung der Azure-Netzwerkinfrastruktur,
   hybrider Konnektivität, Anwendungsbereitstellung, privatem Dienstzugriff und Netzwerksicherheit.

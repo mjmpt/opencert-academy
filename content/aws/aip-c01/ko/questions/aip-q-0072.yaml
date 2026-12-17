@@ -4,7 +4,7 @@ lang: ko
 scenario: "금융 규정 준수 팀은 Amazon Bedrock에서 자동 남용 검토 대상인 Anthropic 모델을 사용합니다. 정책상 플래그된 프롬프트와 출력은 AWS 사람 검토자가 아니라, 회사 자체 보안 팀만 자사의 KMS 암호화 S3 버킷에서 검토해야 합니다."
 question: "Anthropic 모델에 계속 접근하면서 이 요구 사항을 충족하는 구성은 무엇입니까?"
 options:
-  - { id: a, text: "`UpdateProject`로 `data_retention_mode`를 `none`으로 설정하고 `aws_review`를 거부하는 SCP를 연결합니다" }
+  - { id: a, text: "`UpdateProject`로 보존 모드를 `none`으로 설정하고 `aws_review`를 거부하는 SCP를 연결합니다" }
   - { id: b, text: "AWS 검토자는 사례 메타데이터만 받고 대화 내용은 받지 않으므로 기본 AWS 사람 검토를 유지합니다" }
   - { id: c, text: "계정을 OpenAI Private Safety Processing(PSP)에 등록하여 대화 내용이 검토 없이 S3 버킷에 남도록 합니다" }
   - { id: d, text: "계정을 Anthropic Enterprise Frontier Safeguards(EFS)에 등록하여 플래그된 사례가 자체 검토를 위해 KMS 암호화 S3 버킷에 직접 기록되도록 합니다" }

@@ -1,6 +1,11 @@
 ---
 exam: sc-500
 lang: pt-br
+domain_names:
+  sc500-1: "Identidade, acesso e governança"
+  sc500-2: "Proteção de armazenamento, bancos de dados e redes"
+  sc500-3: "Proteção da computação"
+  sc500-4: "Gestão e monitoramento da postura de segurança"
 level: Intermediário
 summary: "Implemente controles de segurança de ponta a ponta para infraestrutura em nuvem do Azure, identidade, armazenamento, bancos de dados, rede, cargas de trabalho de IA, Defender for Cloud, Microsoft Sentinel e Security Copilot."
 audience: "Para engenheiros de segurança em nuvem que protegem cargas de trabalho do Microsoft Azure, híbridas e multinuvem, o Microsoft Entra ID e aplicativos corporativos de IA."

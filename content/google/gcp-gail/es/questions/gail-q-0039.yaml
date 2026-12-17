@@ -1,15 +1,15 @@
 id: gail-q-0039
 exam: gcp-gail
 lang: es
-scenario: "Antes de escribir código de backend de producción, un equipo de ingeniería de producto quiere un único espacio de trabajo visual para comparar prompts lado a lado, activar o desactivar fuentes de grounding, ajustar filtros de seguridad y ver vistas previas de código en vivo."
+scenario: "Antes de implementar el backend, un equipo quiere comparar las respuestas de dos modelos, configurar fuentes de fundamentación y filtros de seguridad y exportar un fragmento de código."
 question: "¿Qué herramienta de Gemini Enterprise Agent Platform proporciona este entorno de prototipado?"
 options:
   - { id: a, text: "Agent Registry" }
   - { id: b, text: "Cloud Trace" }
-  - { id: c, text: "Agent Studio con su vista de lienzo interactivo" }
+  - { id: c, text: "Agent Studio" }
   - { id: d, text: "Fragmentación de índices de Vector Search" }
 explanation:
-  correct: "Agent Studio ofrece una vista de lienzo interactivo que combina el diseño visual de prompts con vistas previas de código en vivo, comparación lado a lado, minimapas de historial resumidos y controles directos de grounding."
+  correct: "Agent Studio permite comparar modelos y configurar la fundamentación y los filtros de seguridad. View Code ofrece un fragmento de código para la aplicación."
   wrong:
     a: "Agent Registry cataloga los agentes desplegados y las herramientas MCP, en lugar de ofrecer un lienzo de prototipado de prompts de doble panel."
     b: "Cloud Trace inspecciona los spans de latencia en tiempo de ejecución, en lugar de editar prompts lado a lado."

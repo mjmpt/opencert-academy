@@ -1,6 +1,12 @@
 ---
 exam: netplus
 lang: de
+domain_names:
+  netp-1: "Netzwerkgrundlagen"
+  netp-2: "Netzwerkimplementierung"
+  netp-3: "Netzwerkbetrieb"
+  netp-4: "Netzwerksicherheit"
+  netp-5: "Netzwerkfehler beheben"
 level: Einsteiger
 summary: "Kabelgebundene und drahtlose Netzwerke entwerfen, betreiben, absichern und Fehler beheben: von Verkabelung und Subnetting bis hin zu Überwachung und Wiederherstellung."
 audience: "Für Mitarbeiterinnen und Mitarbeiter im Helpdesk und Junior-Netzwerkpersonal sowie alle, die Netzwerke betreuen; CompTIA empfiehlt vorab etwas praktische Erfahrung."

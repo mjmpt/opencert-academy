@@ -1,6 +1,13 @@
 ---
 exam: gcp-pmle
 lang: ja
+domain_names:
+  pmle-1: "ローコード AI の設計"
+  pmle-2: "チーム間でのデータとモデルの共同管理"
+  pmle-3: "プロトタイプから ML モデルへの拡張"
+  pmle-4: "モデルの配信とスケーリング"
+  pmle-5: "ML パイプラインの自動化とオーケストレーション"
+  pmle-6: "AI ソリューションの監視"
 level: 上級
 summary: "Professional Machine Learning Engineer: BigQuery ML、AutoML、カスタム学習、パイプラインを用いて Google Cloud 上で ML ソリューションを構築、提供、自動化、監視します。"
 audience: "Google Cloud 上で本番 ML システムを設計し運用する機械学習エンジニア向けです。Google は、ML ソリューション構築の経験と、規模でのデータとモデル作業の経験を推奨しています。"

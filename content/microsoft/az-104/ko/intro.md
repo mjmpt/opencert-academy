@@ -1,6 +1,12 @@
 ---
 exam: az-104
 lang: ko
+domain_names:
+  az104-1: "Azure ID 및 거버넌스"
+  az104-2: "스토리지 관리"
+  az104-3: "Azure 컴퓨팅 리소스"
+  az104-4: "가상 네트워킹"
+  az104-5: "Azure 리소스 모니터링 및 유지 관리"
 level: 중급
 summary: "일상적인 Azure 관리: ID, 거버넌스, 스토리지, 컴퓨팅, 네트워킹 및 모니터링."
 audience: "AZ-900 취득 및 일부 실무 경험 이후 Azure 환경을 운영하는 관리자를 위한 과정입니다."

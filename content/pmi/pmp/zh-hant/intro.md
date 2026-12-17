@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: zh-hant
+domain_names:
+  pmp-ppl: "人員（People）"
+  pmp-prc: "流程（Process）"
+  pmp-bus: "商業環境（Business Environment）"
 level: 專業級
 summary: "涵蓋人員（People）、流程（Process）與商業環境（Business Environment）三大領域的專案領導能力，以因應 PMI 專案管理專業人士（Project Management Professional，PMP）考試。"
 audience: "具備實務經驗的專案領導者，需要透過情境式練習備考 PMP 考試。"

@@ -28,8 +28,8 @@ sources:
     expect: ["knowledge article"]
   - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
     title: "Provide feedback on knowledge articles (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+    checked: 2026-12-17
+    expect: ["view and contribute to feedback on knowledge articles", "provide a rating value for the article"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

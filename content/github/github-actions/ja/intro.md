@@ -1,6 +1,12 @@
 ---
 exam: github-actions
 lang: ja
+domain_names:
+  gha-author: "ワークフローの作成と管理"
+  gha-consume: "ワークフローの利用と障害対応"
+  gha-actions: "アクションの作成と保守"
+  gha-enterprise: "企業での GitHub Actions 管理"
+  gha-secure: "自動化の保護と最適化"
 level: アソシエイト
 summary: リポジトリ間で GitHub Actions のワークフローと再利用可能なアクションを構築、トラブルシューティング、保護します。
 audience: YAML を読み、リポジトリの変更をレビューでき、GitHub Actions Certification の取得を目指す管理者と開発者。

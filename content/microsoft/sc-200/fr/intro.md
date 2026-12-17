@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: fr
+domain_names:
+  sc200-1: "Gestion de l’environnement des opérations de sécurité"
+  sc200-2: "Réponse aux incidents de sécurité"
+  sc200-3: "Chasse aux menaces"
 level: Intermédiaire
 summary: "Assurez les opérations de sécurité avec Microsoft Defender XDR et Microsoft Sentinel : détecter, investiguer, répondre et chasser."
 audience: "Pour les analystes SOC et les intervenants en réponse aux incidents qui travaillent avec les outils de sécurité Microsoft, idéalement après SC-900."

@@ -1,6 +1,11 @@
 ---
 exam: clf-c02
 lang: es
+domain_names:
+  clf-1: "Conceptos de la nube"
+  clf-2: "Seguridad y cumplimiento"
+  clf-3: "Tecnología y servicios en la nube"
+  clf-4: "Facturación, precios y soporte"
 level: Inicial
 summary: "La propuesta de valor de la nube de AWS, seguridad y cumplimiento, servicios principales, facturación y precios."
 audience: "Para cualquier persona que empieza con AWS, en un rol técnico o de negocio."
@@ -13,4 +18,4 @@ sources:
     title: "Guía del examen AWS Certified Cloud Practitioner (CLF-C02) (AWS)"
     checked: 2026-11-23
 ---
-Al menos una lección por cada tarea de la guía del examen de AWS (IA, aprendizaje automático y analítica tienen cada uno su propia lección), en lenguaje sencillo y con ejemplos de una pequeña empresa que se muda a AWS. Cada módulo termina con una comprobación de conocimientos. El examen de práctica tiene 65 preguntas en 90 minutos, igual que el real, e informa una puntuación en la escala de AWS de 100 a 1000.
+Al menos una lección por cada tarea de la guía del examen de AWS (IA, aprendizaje automático y analítica tienen cada uno su propia lección), en lenguaje sencillo y con ejemplos de una pequeña empresa que se muda a AWS. En cada sección hay una prueba breve cada tres lecciones y otra al final si quedan una o dos lecciones. El examen de práctica tiene 65 preguntas en 90 minutos, igual que el real, e informa una puntuación en la escala de AWS de 100 a 1000.

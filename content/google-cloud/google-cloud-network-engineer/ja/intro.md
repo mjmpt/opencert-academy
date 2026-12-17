@@ -1,6 +1,13 @@
 ---
 exam: google-cloud-network-engineer
 lang: ja
+domain_names:
+  gcp-nw-1: "Google Cloud VPC の設計と計画"
+  gcp-nw-2: "VPC の実装"
+  gcp-nw-3: "マネージド ネットワーク サービスの構成"
+  gcp-nw-4: "ハイブリッド環境とマルチクラウドの相互接続"
+  gcp-nw-5: "ネットワークの運用管理、監視、障害対応"
+  gcp-nw-6: "クラウド ネットワークのセキュリティ構成と管理"
 level: プロフェッショナル
 summary: 高い耐障害性を備えたネットワークのために、Google Cloud の VPC、アドレス計画、相互接続パターンを設計します。
 audience: Professional Cloud Network Engineer 試験に備えるネットワークエンジニア。

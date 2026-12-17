@@ -1,6 +1,11 @@
 ---
 exam: sc-500
 lang: zh-hant
+domain_names:
+  sc500-1: "身分識別、存取與治理"
+  sc500-2: "儲存體、資料庫與網路安全"
+  sc500-3: "計算資源安全"
+  sc500-4: "管理與監視安全性態勢"
 level: 中級
 summary: "針對 Azure 雲端基礎架構、身分識別、儲存體、資料庫、網路、AI 工作負載、Defender for Cloud、Microsoft Sentinel 與 Security Copilot 實作端對端安全性控制。"
 audience: "適合負責保護 Microsoft Azure、混合雲與多雲工作負載、Microsoft Entra ID 以及企業 AI 應用程式的雲端安全工程師。"

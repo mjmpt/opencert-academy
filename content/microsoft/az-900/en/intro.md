@@ -14,4 +14,4 @@ sources:
     checked: 2026-11-23
     expect: ["skills measured"]
 ---
-Short lessons follow the three skill areas in Microsoft's study guide, each tied to a real admin task: sizing a virtual machine, choosing a storage tier, tagging resources for billing. Knowledge checks close each module. The practice exam uses the same domain weights as the study guide. No hands-on lab is required, but a free Azure account helps.
+Short lessons follow the three skill areas in Microsoft's study guide, each tied to a real admin task: sizing a virtual machine, choosing a storage tier, tagging resources for billing. Each section includes a knowledge check every three lessons and at the end of any shorter final block. The practice exam uses the same domain weights as the study guide. No hands-on lab is required, but a free Azure account helps.

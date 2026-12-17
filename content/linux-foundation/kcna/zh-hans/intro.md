@@ -1,6 +1,11 @@
 ---
 exam: kcna
 lang: zh-hans
+domain_names:
+  kcn-fund: "Kubernetes 基础"
+  kcn-orch: "容器编排"
+  kcn-deliv: "云原生应用交付"
+  kcn-arch: "云原生架构"
 level: 助理级
 summary: 通过对 Kubernetes 对象、架构、命名空间、kubectl 和集群资源控制的实践讲解，学习 Kubernetes 核心概念与管理。
 audience: 准备参加 Kubernetes and Cloud Native Associate 考试，并希望清晰了解 Kubernetes 对象、组件及管理边界的学习者。

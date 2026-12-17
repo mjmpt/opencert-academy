@@ -1,7 +1,15 @@
 ---
 exam: itil5f
 lang: pl
-level: Foundation
+domain_names:
+  itil-1: "Kluczowe pojęcia i definicje ITIL"
+  itil-2: "Cztery wymiary zarządzania produktami i usługami ITIL"
+  itil-3: "Cykl życia produktów i usług ITIL"
+  itil-4: "System wartości ITIL"
+  itil-5: "Identyfikacja, mapowanie i zarządzanie strumieniami wartości"
+  itil-6: "ITIL i AI"
+  itil-7: "ITIL i inne struktury"
+level: Poziom podstawowy
 summary: "Kluczowe pojęcia, cztery wymiary, cykl życia produktów i usług, system wartości ITIL, strumienie wartości, AI oraz inne struktury dla PeopleCert ITIL Foundation (Version 5)."
 audience: "Dla pracowników IT i usług cyfrowych, specjalistów service desk oraz osób rozpoczynających karierę w zarządzaniu usługami lub wdrażających ITIL (Version 5) w pracy."
 goal: "Zbudować wspólny język ITIL (Version 5): definiować wartość i wyniki, stosować zasady przewodnie, poruszać się po cyklu życia i systemie wartości oraz łączyć praktyki z ciągłym doskonaleniem."

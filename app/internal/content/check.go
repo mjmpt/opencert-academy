@@ -24,7 +24,7 @@ var AllowedSourceDomains = []string{
 	"aws.amazon.com", "docs.aws.amazon.com",
 	"cloud.google.com", "services.google.com", "support.google.com",
 	"safety.google", "ai.google", "gemma.ai",
-	"cisco.com",
+	"cisco.com", "docs.paloaltonetworks.com",
 	"juniper.net",
 	"hpe.com", "arubanetworks.com",
 	"comptia.org",
@@ -143,8 +143,8 @@ func (lib *Library) Check() []Problem {
 		} else if e != nil && len(e.ExamLanguages) > 0 && !e.OffersLang(lang) {
 			add(path, "lang %q is not offered for exam %q in the registry", lang, exam)
 		}
-		if dirLang := contentPathLang(path); dirLang != "" && e != nil && len(e.ExamLanguages) > 0 && dirLang != lang && !e.OffersLang(dirLang) {
-			add(path, "content language directory %q is not offered for exam %q in the registry", dirLang, exam)
+		if dirLang := contentPathLang(path); dirLang != "" && dirLang != lang {
+			add(path, "content language directory %q does not match lang %q", dirLang, lang)
 		}
 		if !validStatus[status] {
 			add(path, "status %q is not valid", status)
@@ -390,6 +390,9 @@ func checkSourceURL(raw string) string {
 	u, err := url.Parse(raw)
 	if err != nil || u.Host == "" {
 		return "not a valid URL"
+	}
+	if u.User != nil || (u.Port() != "" && u.Port() != "443") {
+		return "source must not include credentials or a nonstandard port"
 	}
 	if u.Scheme != "https" {
 		return "must use https"

@@ -1,6 +1,12 @@
 ---
 exam: ai-103
 lang: zh-hans
+domain_names:
+  ai103-1: "Azure AI 规划与管理"
+  ai103-2: "生成式 AI 与智能体"
+  ai103-3: "计算机视觉"
+  ai103-4: "文本分析"
+  ai103-5: "信息提取"
 level: 中级
 summary: "在 Microsoft Foundry 上构建、保护和运营生成式 AI 应用与代理，涵盖模型、代理、语音、视觉和搜索。"
 audience: "面向在 Azure 上构建 AI 应用、并编写过调用模型、代理或 Azure AI 服务代码的开发人员。"

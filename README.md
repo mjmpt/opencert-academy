@@ -17,7 +17,7 @@ OpenCert Academy aims to be the honest, free option:
 - **Free to learn.** Lessons, checkpoint quizzes and timed practice exams cost nothing.
 - **Private, no account.** Progress stays in your browser. No sign-in, no email, no cloud, no tracking.
 - **Works offline.** Save a course in the browser and study it without a connection.
-- **Vendor languages.** Each course is offered in the languages the vendor offers that exam in, so a learner studies in the same language they will sit the test in.
+- **Course languages.** Choose your language in the site menu. Where translations are available, use the catalog language filter to find them. Each course page lists study languages and vendor exam languages separately.
 - **Traceable content.** Every item names an exam objective ID and at least one official documentation URL. A link checker fetches those URLs and confirms the expected phrases are still there.
 
 ## Use it in your browser

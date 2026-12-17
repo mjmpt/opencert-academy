@@ -1,6 +1,11 @@
 ---
 exam: pl-300
 lang: ja
+domain_names:
+  pl300-1: "データの準備"
+  pl300-2: "データのモデリング"
+  pl300-3: "データの視覚化と分析"
+  pl300-4: "Power BI の管理とセキュリティ保護"
 level: アソシエイト
 summary: "データの準備、DAX を用いたモデリング、レポートの作成、Power BI の安全な管理を学びます。Microsoft 認定試験 PL-300: Power BI Data Analyst (2026 年 4 月 20 日時点の評価対象スキル) に対応しています。"
 audience: "Power BI Desktop でレポートを作成し、Power BI Service に公開するデータ アナリスト向けです。"

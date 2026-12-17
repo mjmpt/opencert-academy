@@ -1,6 +1,11 @@
 ---
 exam: saa-c03
 lang: zh-hans
+domain_names:
+  saa-1: "安全架构设计"
+  saa-2: "弹性架构设计"
+  saa-3: "高性能架构设计"
+  saa-4: "成本优化架构设计"
 level: 中级
 summary: "在 AWS 上设计安全、弹性、高性能且成本优化的架构。"
 audience: "面向在 AWS 上设计或构建解决方案的人员，最好具备一定的实践经验。"

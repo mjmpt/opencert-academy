@@ -1,7 +1,14 @@
 ---
 exam: aws-security-specialty
 lang: ko
-level: Specialty
+domain_names:
+  awsscs-detect: "탐지"
+  awsscs-incident: "인시던트 대응"
+  awsscs-infra: "인프라 보안"
+  awsscs-iam: "자격 증명 및 액세스 관리"
+  awsscs-data: "데이터 보호"
+  awsscs-governance: "보안 기초 및 거버넌스"
+level: 전문
 summary: 탐지, 인시던트 대응, 인프라, 자격 증명, 데이터 보호 및 거버넌스를 위한 AWS 보안 제어를 계획하고 운영합니다.
 audience: AWS Certified Security Specialty (SCS-C03) 시험을 준비하는 보안 엔지니어와 클라우드 관리자
 goal: 모니터링 및 대응부터 인프라, 자격 증명, 데이터 보호, 거버넌스까지 6개 시험 도메인 전반에서 AWS 보안 제어를 선택하고 구현하며 문제를 해결합니다.

@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: id
+domain_names:
+  ai901-1: "Konsep dan kemampuan AI"
+  ai901-2: "Penerapan solusi AI dengan Microsoft Foundry"
 level: Pemula
 summary: "Konsep AI dan AI yang bertanggung jawab, serta layanan Azure yang digunakan untuk membangun solusi AI."
 audience: "Untuk kalangan teknis maupun bisnis yang menginginkan sertifikasi pertama di bidang AI pada Azure."

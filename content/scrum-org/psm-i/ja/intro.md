@@ -1,6 +1,10 @@
 ---
 exam: psm-i
 lang: ja
+domain_names:
+  psmi-framework: "スクラムフレームワークの理解と適用"
+  psmi-people: "人材とチームの育成"
+  psmi-products: "アジャイルなプロダクト管理"
 level: 基礎
 summary: Scrumフレームワーク、チーム開発、プロダクト管理の重点分野を網羅して、PSM Iに備えます。
 audience: Scrumチームと協働する、またはその支援に携わる、Scrum.org Professional Scrum Master Iの受験準備をしている人。

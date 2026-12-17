@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: fr
+domain_names:
+  az305-1: "Identité, gouvernance et supervision"
+  az305-2: "Stockage des données"
+  az305-3: "Continuité d’activité"
+  az305-4: "Conception de l’infrastructure"
 level: Avancé
 summary: "Concevoir des solutions Azure pour l'identité, la gouvernance, les données, la continuité d'activité, le calcul, les applications, la migration et la mise en réseau."
 audience: "Pour les architectes et les administrateurs expérimentés qui conçoivent des solutions Azure. Microsoft exige la certification Azure Administrator Associate (AZ-104) pour obtenir la certification d'expert."

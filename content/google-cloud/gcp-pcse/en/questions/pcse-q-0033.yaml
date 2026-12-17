@@ -23,8 +23,8 @@ explanation:
 sources:
   - url: https://cloud.google.com/vpc-service-controls/docs/dry-run-mode
     title: "Dry run mode for service perimeters"
-    checked: 2026-12-08
-    expect: ["dry run mode", "not denied, only logged"]
+    checked: 2026-12-17
+    expect: ["dry run mode", "logged as dry run policy violations"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

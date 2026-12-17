@@ -1,6 +1,12 @@
 ---
 exam: az-104
 lang: zh-hant
+domain_names:
+  az104-1: "Azure 身分識別與治理"
+  az104-2: "儲存體管理"
+  az104-3: "Azure 計算資源"
+  az104-4: "虛擬網路"
+  az104-5: "Azure 資源監視與維護"
 level: 中級
 summary: "Azure 日常管理：身分識別、治理、儲存體、運算、網路與監控。"
 audience: "適合管理 Azure 環境的系統管理員，最好已完成 AZ-900，並有一些實作經驗。"

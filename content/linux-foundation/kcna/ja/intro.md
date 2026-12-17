@@ -1,7 +1,12 @@
 ---
 exam: kcna
 lang: ja
-level: Associate
+domain_names:
+  kcn-fund: "Kubernetes の基礎"
+  kcn-orch: "コンテナオーケストレーション"
+  kcn-deliv: "クラウドネイティブアプリの配信"
+  kcn-arch: "クラウドネイティブアーキテクチャ"
+level: 中級
 summary: オブジェクト、アーキテクチャ、名前空間、kubectl、クラスターリソース制御について実践的に学び、Kubernetesの中核概念と管理を習得します。
 audience: Kubernetesのオブジェクト、コンポーネント、管理境界の仕組みを明確に理解し、Kubernetes and Cloud Native Associate試験に備える学習者。
 goal: Kubernetesの望ましい状態と調整動作を説明し、コントロールプレーンとノードの主な役割を特定し、一般的なワークロードおよび構成リソースを選択し、クラスターのスコープを安全に確認し、クォータ、スケジューリング、実行時の制約を区別します。

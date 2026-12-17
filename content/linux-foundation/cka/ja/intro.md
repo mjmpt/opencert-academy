@@ -1,6 +1,12 @@
 ---
 exam: cka
 lang: ja
+domain_names:
+  cka-1: "クラスターのアーキテクチャ、インストール、構成"
+  cka-2: "ワークロードとスケジューリング"
+  cka-3: "サービスとネットワーキング"
+  cka-4: "ストレージ"
+  cka-5: "トラブルシューティング"
 level: アソシエイト
 summary: "kubeadmによるcluster構築、HAとライフサイクル、workloadとscheduling、Gateway APIを含むServiceとnetworking、storage、troubleshootingを学び、Kubernetes v1.37環境のperformance based CKA試験に備えます。"
 audience: "実際のclusterを使う感覚でkubectl taskを練習したいcluster administrator向けの学習コースです。選択式問題の理論だけでなく、実践的な操作を身に付けます。"

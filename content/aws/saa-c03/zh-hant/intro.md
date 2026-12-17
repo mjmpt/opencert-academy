@@ -1,6 +1,11 @@
 ---
 exam: saa-c03
 lang: zh-hant
+domain_names:
+  saa-1: "安全架構設計"
+  saa-2: "彈性架構設計"
+  saa-3: "高效能架構設計"
+  saa-4: "成本最佳化架構設計"
 level: 中級
 summary: "在 AWS 上設計安全、具備韌性、高效能且成本最佳化的架構。"
 audience: "適合負責在 AWS 上設計或建置解決方案的人員，最好具備部分實務操作經驗。"

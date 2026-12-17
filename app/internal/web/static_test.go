@@ -189,6 +189,10 @@ func TestStaticExport(t *testing.T) {
 			t.Errorf("%s missing CSP or trademark disclaimer", file)
 		}
 	}
+	security, err := os.ReadFile(filepath.Join(out, ".well-known/security.txt"))
+	if err != nil || !strings.Contains(string(security), "Policy: https://example.test/repo/blob/main/SECURITY.md") || strings.Contains(string(security), "Canonical:") {
+		t.Errorf("incorrect security reporting metadata: %s (%v)", security, err)
+	}
 	sw, _ := os.ReadFile(filepath.Join(out, "sw.js"))
 	if strings.Contains(string(sw), "__BASE__") {
 		t.Error("sw.js still has the base placeholder")

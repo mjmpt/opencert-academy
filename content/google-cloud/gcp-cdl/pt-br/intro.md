@@ -1,6 +1,13 @@
 ---
 exam: gcp-cdl
 lang: pt-br
+domain_names:
+  cdl-1: "Transformação digital com o Google Cloud"
+  cdl-2: "Transformação de dados"
+  cdl-3: "Inovação com IA"
+  cdl-4: "Modernização de infraestrutura e aplicativos"
+  cdl-5: "Confiança e segurança"
+  cdl-6: "Expansão das operações na nuvem"
 level: Iniciante
 summary: "Como o Google Cloud apoia a transformação digital: dados, IA, infraestrutura, segurança e operações explicados em termos de negócio."
 audience: "Para pessoas de negócio e de tecnologia que participam de decisões sobre nuvem."

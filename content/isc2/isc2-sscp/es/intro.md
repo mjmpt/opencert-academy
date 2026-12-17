@@ -1,6 +1,14 @@
 ---
 exam: isc2-sscp
 lang: es
+domain_names:
+  sscp-1: "Conceptos y prácticas de seguridad"
+  sscp-2: "Controles de acceso"
+  sscp-3: "Identificación, monitorización y análisis de riesgos"
+  sscp-4: "Respuesta a incidentes y recuperación"
+  sscp-5: "Criptografía"
+  sscp-6: "Seguridad de redes y comunicaciones"
+  sscp-7: "Seguridad de sistemas y aplicaciones"
 level: Asociado
 summary: "Práctica de seguridad de sistemas para administradoras en activo: conceptos de seguridad, control de acceso, riesgo, respuesta a incidentes, criptografía, redes, sistemas y aplicaciones."
 audience: "Para personas administradoras y profesionales con aproximadamente un año de trabajo práctico con sistemas que implementan controles de seguridad a diario."

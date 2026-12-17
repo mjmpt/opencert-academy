@@ -2,6 +2,7 @@ package web
 
 import (
 	"net/http"
+	"slices"
 	"strings"
 	"testing"
 
@@ -96,5 +97,49 @@ func TestExamFallbackInRTL(t *testing.T) {
 	}
 	if !strings.Contains(body, `class="lt" lang="en" dir="ltr"`) {
 		t.Error("English fallback syllabus lesson title is not marked lang=en dir=ltr")
+	}
+}
+
+func TestTranslatedCatalogAndCourse(t *testing.T) {
+	c := staticEnv(t).client()
+	_, home := c.get("/pt-br/")
+	if !strings.Contains(home, "data-native-filter") || !strings.Contains(home, "<b>PT</b>") || strings.Contains(home, "/exams/dva-c02/") || !strings.Contains(home, "/exams/dva-c03/") {
+		t.Error("catalog language or active course selection is wrong")
+	}
+	_, course := c.get("/pt-br/exams/az-900/")
+	for _, want := range []string{"Conceitos de nuvem", "Arquitetura e serviços do Azure", "1 lição ·", "<dd>2026-07-20</dd>", "<dd>700</dd>"} {
+		if !strings.Contains(course, want) {
+			t.Errorf("missing %q", want)
+		}
+	}
+	_, lesson := c.get("/pt-br/exams/az-900/lessons/az900-l-1.1/")
+	if !strings.Contains(lesson, "Conceitos de nuvem") || strings.Contains(lesson, "Describe cloud concepts") {
+		t.Error("wrong language in lesson outline")
+	}
+	_, en := c.get("/en/exams/az-900/")
+	if !strings.Contains(en, "Describe cloud concepts") || strings.Contains(en, "Conceitos de nuvem") {
+		t.Error("localized render changed the shared registry")
+	}
+}
+
+// A removed language directory leaves nothing for the per-file checks to
+// inspect. Compare the full catalog to the normalized vendor list as well.
+func TestVendorStudyLanguages(t *testing.T) {
+	lib, err := testLibrary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, e := range lib.Registry.Exams {
+		langs := lib.CourseLangs(e.ID)
+		for _, l := range e.NormalizedLanguages() {
+			// Italian SAA-C03 retires after 2026-12-31. The catalog intentionally
+			// lists the exam language without advertising an unfinished course.
+			if e.ID == "saa-c03" && l == "it" {
+				continue
+			}
+			if !slices.Contains(langs, l) || !i18n.IsSupported(l) {
+				t.Errorf("%s: vendor language %s missing from study languages or UI", e.ID, l)
+			}
+		}
 	}
 }

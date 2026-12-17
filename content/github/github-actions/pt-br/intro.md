@@ -1,6 +1,12 @@
 ---
 exam: github-actions
 lang: pt-br
+domain_names:
+  gha-author: "Criação e gestão de fluxos de trabalho"
+  gha-consume: "Uso e diagnóstico de fluxos de trabalho"
+  gha-actions: "Criação e manutenção de ações"
+  gha-enterprise: "Gestão empresarial do GitHub Actions"
+  gha-secure: "Segurança e otimização da automação"
 level: Associado
 summary: Crie, solucione problemas e proteja fluxos de trabalho do GitHub Actions e ações reutilizáveis entre repositórios.
 audience: Administradores e desenvolvedores que estão se preparando para a certificação GitHub Actions e sabem ler YAML e

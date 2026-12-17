@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Cold Standby" }
   - { id: d, text: "Single Point of Failure" }
 explanation:
-  correct: "Bei Aktiv-Aktiv-Knoten verarbeiten alle Systeme Datenverkehr und müssen jeweils für die volle Last dimensioniert sein."
+  correct: "Beide Firewalls verarbeiten im Normalbetrieb Datenverkehr. Bei Ausfall eines Geräts muss das andere die Spitzenlast des Paars mit aktivierter Inspektion bewältigen."
   wrong:
     a: "Nur ein Gerät leitet Datenverkehr weiter."
     c: "Nicht im Betrieb."

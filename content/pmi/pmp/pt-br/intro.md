@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: pt-br
+domain_names:
+  pmp-ppl: "Pessoas"
+  pmp-prc: "Processo"
+  pmp-bus: "Ambiente de Negócios"
 level: Profissional
 summary: "Liderança de projetos em Pessoas, Processo e Ambiente de Negócios para o exame Project Management Professional (PMP) do PMI."
 audience: "Líderes de projeto experientes que precisam se preparar para o exame PMP usando prática baseada em cenários."

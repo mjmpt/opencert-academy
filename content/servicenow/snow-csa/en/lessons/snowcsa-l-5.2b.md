@@ -14,8 +14,8 @@ sources:
     expect: ["restrict access to data by requiring users to pass a set of requirements"]
   - url: https://www.servicenow.com/docs/r/platform-security/access-control/exploring-access-control-list.html
     title: "Explore Access Control Lists (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["govern user access to objects such as tables, fields, records"]
+    checked: 2026-12-17
+    expect: ["the conditions required to access the object"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,7 +1,13 @@
 ---
 exam: ckad
 lang: zh-hans
-level: Associate
+domain_names:
+  ckad-1: "应用程序设计与构建"
+  ckad-2: "应用程序部署"
+  ckad-3: "应用程序可观测性与维护"
+  ckad-4: "应用程序环境、配置与安全"
+  ckad-5: "服务与网络"
+level: 中级
 summary: 涵盖 CKAD 五个领域的全部内容，从应用程序设计与部署到可观测性、安全、服务和网络。
 audience: 准备参加认证 Kubernetes 应用程序开发人员（CKAD）考试，并需要选择 Kubernetes 资源、分析应用程序运行时行为的开发人员。
 goal: 做好构建和部署应用程序、检查运行时行为、配置应用程序安全性与连接，并排查 Kubernetes 资源故障的准备。

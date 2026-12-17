@@ -1,6 +1,11 @@
 ---
 exam: gcp-gail
 lang: ja
+domain_names:
+  gail-1: "生成 AI の基礎"
+  gail-2: "Google Cloud の生成 AI サービス"
+  gail-3: "モデル出力の改善手法"
+  gail-4: "生成 AI 活用のビジネス戦略"
 level: 基礎
 summary: "生成 AI の概念、Google Cloud の AI サービス、プロンプトとエージェントのワークフロー、ビジネスリーダー向けの責任ある AI のガバナンスを学びます。"
 audience: "Google Cloud Certified Generative AI Leader 試験に備える、ビジネスリーダー、プロダクトオーナー、プロジェクトマネージャー、技術関係者向けです。"

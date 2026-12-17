@@ -1,6 +1,12 @@
 ---
 exam: sap-c03
 lang: pt-br
+domain_names:
+  sap-1: "Projeto e implementação de arquiteturas para a nuvem"
+  sap-2: "Segurança, conformidade e governança"
+  sap-3: "Arquiteturas com custos otimizados"
+  sap-4: "Resiliência, migração e continuidade dos negócios"
+  sap-5: "Excelência operacional e automação"
 level: Profissional
 summary: "Projete arquiteturas AWS seguras, resilientes, com custo otimizado e automatizáveis, em nível profissional, para o exame AWS Certified Solutions Architect Professional (SAP-C03)."
 audience: "Para arquitetos de nuvem experientes e engenheiros seniores que projetam ambientes AWS multi-conta, conectividade híbrida, cargas reguladas e grandes migrações."

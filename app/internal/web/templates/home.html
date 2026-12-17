@@ -117,6 +117,7 @@
         <button type="button" class="ltab" data-lfilter="intermediate" aria-pressed="false">{{.T "home.band_intermediate"}}</button>
         <button type="button" class="ltab" data-lfilter="advanced" aria-pressed="false">{{.T "home.band_advanced"}}</button>
       </span>
+      {{if and .D.nativeCount (lt .D.nativeCount .D.examCount)}}<button type="button" class="ltab" data-native-filter aria-pressed="false" hidden>{{template "icon" "globe"}} {{langname .Lang}} ({{.D.nativeCount}})</button>{{end}}
       <span class="showing" data-showing data-t-showing="{{.T "home.showing"}}" aria-live="polite">{{.T "home.showing" .D.examCount}}</span>
       <button type="button" class="dchip" data-dchip aria-label="{{.T "home.filter_clear"}}" hidden><span data-dchip-name></span><span class="dchip-x" aria-hidden="true">&times;</span></button>
     </div>
@@ -127,7 +128,7 @@
         <h3 class="vg-h" id="{{.Slug}}-h"><span>{{.Name}}</span><small>{{$.T "home.courses_n" (len .Items)}}</small></h3>
         <ol class="index card-grid">
         {{range .Items}}
-          <li data-level="{{.Info.LevelBand}}"{{if .Domains}} data-domains="{{range $i, $d := .Domains}}{{if $i}} {{end}}{{$d}}{{end}}"{{end}}>{{template "ixrow" (dict2 $ .)}}</li>
+          <li{{if has .Langs $.Lang}} data-native{{end}} data-level="{{.Info.LevelBand}}"{{if .Domains}} data-domains="{{range $i, $d := .Domains}}{{if $i}} {{end}}{{$d}}{{end}}"{{end}}>{{template "ixrow" (dict2 $ .)}}</li>
         {{end}}
         </ol>
       </section>
@@ -254,7 +255,7 @@
     <span>{{$p.TN "home.lessons" $x.Lessons}}</span>
     {{if $x.Questions}}<span>{{$p.T "home.questions" $x.Questions}}</span>{{end}}
     {{if $x.Exam.DurationMinutes.Int}}<span>{{$p.T "exam.minutes" $x.Exam.DurationMinutes.Int}}</span>{{end}}
-    {{if $x.Langs}}<span class="langpill" title="{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}{{langname $l}}{{end}}"><b>{{langshort (index $x.Langs 0)}}</b>{{if gt (len $x.Langs) 1}} +{{sub (len $x.Langs) 1}} {{$p.T "home.langs_word"}}{{end}}</span>{{end}}
+    {{if $x.Langs}}<span class="langpill" title="{{range $i, $l := $x.Langs}}{{if $i}}, {{end}}{{langname $l}}{{end}}"><b>{{if has $x.Langs $p.Lang}}{{langshort $p.Lang}}{{else}}{{langshort (index $x.Langs 0)}}{{end}}</b>{{if gt (len $x.Langs) 1}} +{{sub (len $x.Langs) 1}} {{$p.T "home.langs_word"}}{{end}}</span>{{end}}
   </div>
   {{if $p.Static}}<div class="inprog" data-cardprog="{{$x.Exam.ID}}" data-total="{{$x.Lessons}}" data-t-pct="{{$p.T "home.card_pct"}}" hidden><span class="pbar"><i></i></span><small></small></div>{{end}}
 </div>{{end}}

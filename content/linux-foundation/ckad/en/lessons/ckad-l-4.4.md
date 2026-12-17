@@ -12,9 +12,9 @@ origin: ai-draft
 sources:
 - url: https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/
   title: Resource Management for Pods and Containers
-  checked: '2026-12-12'
+  checked: '2026-12-17'
   expect:
-  - specify how much of each resource a container needs
+  - for each container, you can specify resource limits and requests
   - the kube-scheduler uses this information to decide
 - url: https://kubernetes.io/docs/concepts/policy/resource-quotas/
   title: Resource Quotas

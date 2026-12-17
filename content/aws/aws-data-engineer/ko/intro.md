@@ -1,6 +1,11 @@
 ---
 exam: aws-data-engineer
 lang: ko
+domain_names:
+  awsdeng-ingest: "데이터 수집 및 변환"
+  awsdeng-store: "데이터 스토어 관리"
+  awsdeng-ops: "데이터 운영 및 지원"
+  awsdeng-security: "데이터 보안 및 거버넌스"
 level: 어소시에이트
 summary: 수집, 변환, 데이터 저장소, 운영, 보안 및 거버넌스 전반에 걸쳐 DEA-C01 시험을 준비합니다.
 audience: 데이터 흐름 다이어그램을 읽고 AWS 서비스를 운영할 수 있는 DEA-C01 준비 데이터 엔지니어

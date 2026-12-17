@@ -1,6 +1,12 @@
 ---
 exam: az-700
 lang: zh-hans
+domain_names:
+  az700-core: "核心网络基础设施"
+  az700-connectivity: "连接服务"
+  az700-delivery: "应用程序交付"
+  az700-private: "对 Azure 服务的专用访问"
+  az700-security: "网络安全"
 level: 中级
 summary: 规划、实施和排查 Azure 网络基础设施、混合连接、应用程序交付、专用服务访问和网络安全。
 audience: 面向具备网络基础知识，并有管理 Azure 计算和网络资源经验的网络工程师及 Azure 管理员。

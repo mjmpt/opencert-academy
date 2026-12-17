@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: zh-hans
+domain_names:
+  az305-1: "身份、治理与监视"
+  az305-2: "数据存储"
+  az305-3: "业务连续性"
+  az305-4: "基础设施设计"
 level: 高级
 summary: "为身份、治理、数据、业务连续性、计算、应用、迁移和网络设计 Azure 解决方案。"
 audience: "面向设计 Azure 解决方案的架构师和资深管理员。微软要求获得 Azure Administrator Associate（AZ-104）认证，才能获得专家级证书。"

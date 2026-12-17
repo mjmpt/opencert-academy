@@ -1,6 +1,12 @@
 ---
 exam: aif-c01
 lang: zh-hans
+domain_names:
+  aif-1: "AI 与机器学习基础"
+  aif-2: "生成式 AI 基础"
+  aif-3: "基础模型的应用"
+  aif-4: "负责任的 AI 指南"
+  aif-5: "AI 安全、合规与治理"
 level: "入门"
 summary: "AWS 上的人工智能、机器学习与生成式 AI 概念，以及负责任 AI 与安全性。"
 audience: "面向在 AWS 上使用或决策 AI 解决方案、但无需自行构建模型的人员。"

@@ -60,7 +60,7 @@ Amazon Bedrock은 `InvokeModel`, `Converse`, Messages, Chat Completions, Respons
 `none < default < aws_review < provider_data_share`(할당되지 않은 기본값으로 `inherit`도 있습니다).
 
 - **`none`**: 데이터 보존 제로(ZDR)입니다. AWS는 요청이나 응답 데이터를 영구 저장소에 쓰지 않습니다. Responses API에서 `store`는 기본값이 `false`이며, `store=true`는 거부됩니다.
-- **`default`**: 각 모델의 표준 보존 동작을 적용합니다(AWS는 안전과 남용 방지를 위해 데이터를 보존할 수 있으며, 제공자와는 공유하지 않습니다). Responses API에서 `store=false`를 전달하는 것만으로는 데이터 보존 제로가 **보장되지 않으며**, `data_retention_mode`를 `none`으로 설정해야 한다는 점에 유의하세요.
+- **`default`**: 각 모델의 표준 보존 동작을 적용합니다(AWS는 안전과 남용 방지를 위해 데이터를 보존할 수 있으며, 제공자와는 공유하지 않습니다). Responses API에서 `store=false`를 전달하는 것만으로는 데이터 보존 제로가 **보장되지 않으며**, 보존 모드를 `none`으로 설정해야 한다는 점에 유의하세요.
 - **`aws_review`**: 접근 조건으로 인간 검토를 요구하는 제공자의 모델에 대해 AWS가 자동 또는 인간 검토를 수행할 수 있도록, 입력과 출력을 AWS 경계 안에서 최대 30일까지 보존합니다(Anthropic EFS/EDC나 OpenAI PSP 같은 신뢰된 접근 프로그램이 저장이나 검토자를 바꾸는 경우는 예외입니다). 콘텐츠는 제공자에게 전달되지 않고 AWS 안에 머뭅니다.
 - **`provider_data_share`(레거시)**: 하위 호환을 위해 유지되며, 제공자 공유가 오늘날 지원되지 않으므로 `aws_review`와 똑같이 동작합니다.
 
@@ -129,7 +129,7 @@ aws bedrock get-project \
 ## 흔한 실수
 
 - **Bedrock PII 마스킹이 CloudWatch 호출 로그나 도구 호출을 보호한다고 가정하는 것**: 호출 로그는 수정되지 않은 입력을 기록하고, 트레이스 `match` 필드에는 원래 PII가 들어 있으며, 도구 필드(`toolUse.input`, `toolResult`, `toolSpec`)는 민감 정보 필터가 평가하지 않습니다.
-- **데이터 보존 제로를 위해 Responses API의 `store=false`에 의존하는 것**: `data_retention_mode`를 명시적으로 `none`으로 설정하지 않으면, 일부 모델은 안전 검토를 위해 여전히 데이터를 보존합니다.
+- **데이터 보존 제로를 위해 Responses API의 `store=false`에 의존하는 것**: 보존 모드를 명시적으로 `none`으로 설정하지 않으면, 일부 모델은 안전 검토를 위해 여전히 데이터를 보존합니다.
 - **데이터 보존 SCP에서 `CreateProject`와 `UpdateProject`를 빼먹는 것**: 프로젝트 모드가 계정 모드를 재정의하므로, `PutAccountDataRetention`만 제한하면 프로젝트를 통한 우회로가 남습니다.
 - **`regexesConfig`에 정규식 lookaround 문법을 쓰는 것**: 가드레일 사용자 지정 정규식 필터는 lookaround 매칭을 지원하지 않으며, 검증에 실패합니다.
 - **단일 단어 입력으로 Bedrock PII 탐지를 테스트하는 것**: ML 탐지기는 문맥에 의존합니다. 주변 문장 없이 단일 단어나 숫자만 있으면 탐지 정확도가 떨어집니다.

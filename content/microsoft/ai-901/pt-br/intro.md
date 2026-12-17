@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: pt-br
+domain_names:
+  ai901-1: "Conceitos e recursos de IA"
+  ai901-2: "Implementação de soluções de IA com o Microsoft Foundry"
 level: Iniciante
 summary: "Conceitos de IA e IA responsável, e os serviços do Azure usados para criar soluções de IA."
 audience: "Para pessoas técnicas e de negócio que querem uma primeira certificação de IA no Azure."

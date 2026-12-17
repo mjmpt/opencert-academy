@@ -1,6 +1,12 @@
 ---
 exam: lpi-web
 lang: ja
+domain_names:
+  lpi-web-031: "ソフトウェア開発とウェブ技術"
+  lpi-web-032: "HTML 文書のマークアップ"
+  lpi-web-033: "CSS によるスタイル設定"
+  lpi-web-034: "JavaScript プログラミング"
+  lpi-web-035: "Node.js サーバープログラミング"
 level: 基礎
 summary: Web Development Essentials の各領域を幅広く学びます。開発ワークフローや HTML/CSS から、JavaScript、Node.js によるサーバー プログラミングまでを扱います。
 audience: 小規模なソフトウェア プロジェクトを読み、変更し、テストし、レビューする必要がある、Web 開発を始める人。

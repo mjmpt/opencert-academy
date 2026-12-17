@@ -1,6 +1,16 @@
 ---
 exam: aplus
 lang: de
+domain_names:
+  aplus-c1-1: "Core 1 · Mobilgeräte"
+  aplus-c1-2: "Core 1 · Netzwerke"
+  aplus-c1-3: "Core 1 · Hardware"
+  aplus-c1-4: "Core 1 · Virtualisierung und Cloud-Computing"
+  aplus-c1-5: "Core 1 · Hardware- und Netzwerkfehler beheben"
+  aplus-c2-1: "Core 2 · Betriebssysteme"
+  aplus-c2-2: "Core 2 · Sicherheit"
+  aplus-c2-3: "Core 2 · Softwarefehler beheben"
+  aplus-c2-4: "Core 2 · Betriebsabläufe"
 level: Einsteiger
 summary: "PCs, Mobilgeräte, Drucker, Netzwerke und Betriebssysteme installieren, konfigurieren, absichern und Fehler beheben: die Kernkompetenzen im IT-Support."
 audience: "Für neue Mitarbeiterinnen und Mitarbeiter im Helpdesk und Desktop-Support sowie alle, die eine Karriere in der IT beginnen; eine vorherige Zertifizierung ist nicht erforderlich."

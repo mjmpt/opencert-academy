@@ -1,6 +1,11 @@
 ---
 exam: aws-data-engineer
 lang: ja
+domain_names:
+  awsdeng-ingest: "データの取り込みと変換"
+  awsdeng-store: "データストア管理"
+  awsdeng-ops: "データ運用とサポート"
+  awsdeng-security: "データのセキュリティとガバナンス"
 level: アソシエイト
 summary: データ取り込み、変換、データストア、運用、セキュリティ、ガバナンスを網羅し、DEA-C01に備えます。
 audience: データフロー図を読み、AWSサービスを運用できる、DEA-C01に備えるデータエンジニア。

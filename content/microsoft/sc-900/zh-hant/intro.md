@@ -1,6 +1,11 @@
 ---
 exam: sc-900
 lang: zh-hant
+domain_names:
+  sc900-1: "安全性、合規性與身分識別概念"
+  sc900-2: "Microsoft Entra 功能"
+  sc900-3: "Microsoft 安全性解決方案"
+  sc900-4: "Microsoft 合規性解決方案"
 level: 入門
 summary: "安全性、法遵與身分概念，以及提供這些功能的 Microsoft 服務。"
 audience: "適合想初步了解 Microsoft 安全性、法遵與身分管理的商務人員與 IT 人員。"

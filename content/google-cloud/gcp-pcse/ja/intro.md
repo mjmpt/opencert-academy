@@ -1,6 +1,12 @@
 ---
 exam: gcp-pcse
 lang: ja
+domain_names:
+  pcse-1: "アクセスの設定"
+  pcse-2: "通信の保護と境界防御"
+  pcse-3: "データ保護"
+  pcse-4: "運用管理"
+  pcse-5: "コンプライアンス要件への対応"
 level: 上級
 summary: "Google Cloud上で安全なワークロード、ID、ネットワーク、データ制御、コンプライアンスのガードレールを設計、実装、管理します。"
 audience: "Google Cloudのセキュリティ制御を設計、管理するクラウドセキュリティエンジニアおよびアーキテクト向けです。Googleは、業界での3年以上の経験（うち1年以上はGoogle Cloudでのソリューションの設計と管理の経験）を推奨しています。"

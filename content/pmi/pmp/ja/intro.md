@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: ja
+domain_names:
+  pmp-ppl: "ピープル"
+  pmp-prc: "プロセス"
+  pmp-bus: "ビジネス環境"
 level: "プロフェッショナル"
 summary: "PMI Project Management Professional（PMP）試験に向けて、ピープル、プロセス、ビジネス環境の 3 領域にわたるプロジェクトのリーダーシップを学びます。"
 audience: "シナリオベースの演習で PMP 試験の準備を進める必要がある経験豊富なプロジェクト リーダー向けです。"

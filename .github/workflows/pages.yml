@@ -18,6 +18,10 @@ concurrency:
   group: pages
   cancel-in-progress: false
 jobs:
+  # Run the same checks for the exact revision being deployed, including
+  # manual builds. A failed scan must prevent publication.
+  verify:
+    uses: ./.github/workflows/ci.yml
   build:
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -29,9 +33,6 @@ jobs:
         with:
           go-version: "1.27.5"
           cache-dependency-path: app/go.sum
-      # No test step here: ci.yml runs the full suite on this same commit in
-      # parallel, and the static build below fails on any broken template or
-      # internal link. The release workflow still gates publishing on tests.
       - name: Build the site
         working-directory: app
         # Fails if any internal link has no page behind it.
@@ -45,7 +46,7 @@ jobs:
           # action excludes dot paths by default.
           include-hidden-files: true
   deploy:
-    needs: build
+    needs: [build, verify]
     runs-on: ubuntu-24.04
     permissions:
       pages: write

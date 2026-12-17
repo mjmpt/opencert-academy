@@ -1,6 +1,12 @@
 ---
 exam: az-700
 lang: ko
+domain_names:
+  az700-core: "핵심 네트워킹 인프라"
+  az700-connectivity: "연결 서비스"
+  az700-delivery: "애플리케이션 전송"
+  az700-private: "Azure 서비스에 대한 프라이빗 액세스"
+  az700-security: "네트워크 보안"
 level: 중급
 summary: Azure 네트워크 인프라, 하이브리드 연결, 애플리케이션 전송, 서비스에 대한 프라이빗 액세스 및 네트워크 보안을 계획하고 구현하며 문제를 해결합니다.
 audience: 네트워킹 기본 지식이 있고 Azure 컴퓨팅 및 네트워킹 리소스 관리 경험이 있는 네트워크 엔지니어와 Azure 관리자 대상입니다.

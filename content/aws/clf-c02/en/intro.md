@@ -14,4 +14,4 @@ sources:
     checked: 2026-11-23
     expect: ["cloud practitioner"]
 ---
-At least one lesson per task statement in the AWS exam guide (AI and machine learning and analytics each get their own lesson), in plain language with examples from a small company moving to AWS. Each module ends with a knowledge check. The practice exam has 65 questions in 90 minutes, as the real one does, and reports a score on the AWS 100 to 1000 scale.
+At least one lesson per task statement in the AWS exam guide (AI and machine learning and analytics each get their own lesson), in plain language with examples from a small company moving to AWS. Each section includes a knowledge check every three lessons and at the end of any shorter final block. The practice exam has 65 questions in 90 minutes, as the real one does, and reports a score on the AWS 100 to 1000 scale.

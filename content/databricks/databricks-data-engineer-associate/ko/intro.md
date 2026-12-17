@@ -1,7 +1,15 @@
 ---
 exam: databricks-data-engineer-associate
 lang: ko
-level: Associate
+domain_names:
+  dbde-plat: "Databricks Intelligence Platform"
+  dbde-ing: "데이터 수집 및 로드"
+  dbde-xform: "데이터 변환 및 모델링"
+  dbde-jobs: "Lakeflow Jobs 활용"
+  dbde-cicd: "CI/CD 구현"
+  dbde-opt: "문제 해결, 모니터링 및 최적화"
+  dbde-gov: "거버넌스 및 보안"
+level: 중급
 summary: Databricks 레이크하우스, 증분 수집 및 컴퓨팅 선택에 대한 실무적인 이해를 쌓습니다.
 audience: SQL과 기본 Python을 읽을 수 있으며 Databricks Certified Data Engineer Associate 시험을 준비하는 데이터 엔지니어
 goal: 일반적인 데이터 엔지니어링 작업에 적합한 플랫폼, 컴퓨팅 및 수집 패턴을 선택합니다.

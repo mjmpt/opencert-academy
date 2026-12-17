@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: ja
+domain_names:
+  az305-1: "ID、ガバナンス、監視"
+  az305-2: "データ ストレージ"
+  az305-3: "事業継続"
+  az305-4: "インフラストラクチャの設計"
 level: 上級
 summary: "ID、ガバナンス、データ、事業継続、コンピューティング、アプリケーション、移行、ネットワークのための Azure ソリューションを設計します。"
 audience: "Azure ソリューションを設計するアーキテクトと上級の管理者向けです。Microsoft は、エキスパート資格の取得に Azure Administrator Associate (AZ-104) 認定を求めています。"

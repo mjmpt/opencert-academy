@@ -1,6 +1,11 @@
 ---
 exam: istio-ica
 lang: ja
+domain_names:
+  istio-ica-domain-installation: "インストール、アップグレード、構成"
+  istio-ica-domain-traffic: "トラフィック管理"
+  istio-ica-domain-security: "ワークロードの保護"
+  istio-ica-domain-troubleshooting: "トラブルシューティング"
 level: アソシエイト
 summary: インストール、ワークロードの登録、トラフィック制御、セキュリティ、アップグレード、トラブルシューティングを通じて、Istioメッシュを準備し運用します。
 audience: Istioワークロードのデプロイ、セキュリティ保護、トラブルシューティングに備えるKubernetes管理者およびプラットフォームエンジニア。

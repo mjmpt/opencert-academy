@@ -1,6 +1,11 @@
 ---
 exam: pl-300
 lang: zh-hant
+domain_names:
+  pl300-1: "準備資料"
+  pl300-2: "資料建模"
+  pl300-3: "資料視覺化與分析"
+  pl300-4: "管理與保護 Power BI"
 level: "中級"
 summary: "準備資料、以 DAX 建模、建置報表，並安全地管理 Power BI。本課程專為 Microsoft Exam PL-300: Power BI Data Analyst（技能衡量截至 2026 年 4 月 20 日）而設計。"
 audience: "適用於在 Power BI Desktop 中建置報表，並將報表發佈至 Power BI 服務的資料分析人員。"

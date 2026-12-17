@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: pl
+domain_names:
+  pmp-ppl: "Ludzie"
+  pmp-prc: "Proces"
+  pmp-bus: "Środowisko biznesowe"
 level: Profesjonalny
 summary: Przywództwo projektowe w obszarach Ludzie, Proces i Środowisko biznesowe
   w ramach egzaminu PMI Project Management Professional (PMP).

@@ -1,6 +1,12 @@
 ---
 exam: isc2-cc
 lang: es
+domain_names:
+  cc-1: "Principios de seguridad"
+  cc-2: "Gobernanza de la seguridad"
+  cc-3: "Gestión de identidades y accesos (IAM)"
+  cc-4: "Redes y seguridad en la nube"
+  cc-5: "Operaciones de seguridad y respuesta a incidentes"
 level: Principiante
 summary: "Principios de seguridad, continuidad del negocio, control de acceso, seguridad de redes y operaciones de seguridad para quienes empiezan."
 audience: "Para estudiantes, personas que cambian de carrera y personal de TI que quiere una primera certificación de seguridad."

@@ -69,11 +69,11 @@ func (s *Server) levelBand(exam, level string, in *content.Intro) string {
 		en = level
 	}
 	switch strings.ToLower(strings.TrimSpace(en)) {
-	case "beginner", "fundamentals", "foundation":
+	case "beginner", "fundamentals", "foundation", "entry":
 		return "beginner"
 	case "intermediate", "associate", "specialist":
 		return "intermediate"
-	case "advanced", "professional", "expert":
+	case "advanced", "professional", "expert", "specialty":
 		return "advanced"
 	}
 	return ""
@@ -82,7 +82,7 @@ func (s *Server) levelBand(exam, level string, in *content.Intro) string {
 // hasCourse reports whether an exam has lessons (registered exams without a
 // written course stay out of the catalog, search and rankings).
 func (s *Server) hasCourse(e *content.Exam) bool {
-	return len(s.lib.LessonsFor(e.ID, "en")) > 0
+	return e.TargetForContent && len(s.lib.LessonsFor(e.ID, "en")) > 0
 }
 
 // ---- search ----

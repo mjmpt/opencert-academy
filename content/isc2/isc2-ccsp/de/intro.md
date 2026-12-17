@@ -1,6 +1,13 @@
 ---
 exam: isc2-ccsp
 lang: de
+domain_names:
+  ccsp-1: "Cloudkonzepte, Architektur und Design"
+  ccsp-2: "Datensicherheit in der Cloud"
+  ccsp-3: "Plattform- und Infrastruktursicherheit"
+  ccsp-4: "Anwendungssicherheit in der Cloud"
+  ccsp-5: "Cloud-Sicherheitsbetrieb"
+  ccsp-6: "Recht, Risiko und Compliance"
 level: Fortgeschritten
 summary: "Cloud-Architektur, Daten, Plattformen, Anwendungen und Betrieb absichern sowie Recht, Risiko und Compliance in der Cloud steuern."
 audience: "Für erfahrene Sicherheitsfachkräfte, die mit Cloud-Diensten arbeiten. ISC2 verlangt fünf Jahre IT-Erfahrung, davon drei in der Cybersicherheit und eines in einer CCSP-Domäne (ein aktiver CISSP deckt dies ab)."

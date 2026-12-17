@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: zh-hant
+domain_names:
+  sc200-1: "安全性作業環境管理"
+  sc200-2: "安全性事件回應"
+  sc200-3: "威脅搜捕"
 level: 中級
 summary: "使用 Microsoft Defender XDR 與 Microsoft Sentinel 執行資訊安全作業：偵測、調查、回應與搜捕。"
 audience: "適合使用 Microsoft 資訊安全工具的 SOC 分析師與事件回應人員，建議在取得 SC-900 後學習。"

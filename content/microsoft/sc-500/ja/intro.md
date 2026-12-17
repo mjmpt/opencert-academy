@@ -1,6 +1,11 @@
 ---
 exam: sc-500
 lang: ja
+domain_names:
+  sc500-1: "ID、アクセス、ガバナンス"
+  sc500-2: "ストレージ、データベース、ネットワークの保護"
+  sc500-3: "コンピューティングの保護"
+  sc500-4: "セキュリティ態勢の管理と監視"
 level: 中級
 summary: "Azure クラウド インフラストラクチャ、ID、ストレージ、データベース、ネットワーク、AI ワークロード、Defender for Cloud、Microsoft Sentinel、Security Copilot に対するエンドツーエンドのセキュリティ制御を実装します。"
 audience: "Microsoft Azure、ハイブリッド、マルチクラウドのワークロード、Microsoft Entra ID、およびエンタープライズ AI アプリケーションを保護するクラウド セキュリティ エンジニア向けです。"

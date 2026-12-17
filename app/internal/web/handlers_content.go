@@ -3,6 +3,7 @@ package web
 import (
 	"math/rand/v2"
 	"net/http"
+	"slices"
 	"strings"
 
 	"opencertacademy.com/oca/internal/content"
@@ -54,11 +55,11 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 	p := s.page(r, "")
 	p.Title = i18n.T(p.Lang, "home.title")
 	var cat []catalogEntry
-	lessons, questions := 0, 0
+	lessons, questions, native := 0, 0, 0
 	for i := range s.lib.Registry.Exams {
 		e := &s.lib.Registry.Exams[i]
 		c := s.lib.Course(e.ID, p.Lang)
-		if len(c.Lessons) == 0 {
+		if !e.TargetForContent || len(c.Lessons) == 0 {
 			continue // registered exam whose course is not written yet: not listed
 		}
 		x := catalogEntry{Exam: e, Lessons: len(c.Lessons), Modules: c.ModuleCount(), Minutes: c.Minutes,
@@ -69,11 +70,15 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 				x.Domains = pc.Domains
 			}
 		}
+		if slices.Contains(x.Langs, p.Lang) {
+			native++
+		}
 		lessons += x.Lessons
 		questions += x.Questions
 		cat = append(cat, x)
 	}
 	p.D["catalog"] = cat
+	p.D["nativeCount"] = native
 	// Most popular: the top six by distinct learners in the last 30 days.
 	byID := map[string]catalogEntry{}
 	for _, x := range cat {

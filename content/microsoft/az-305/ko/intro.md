@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: ko
+domain_names:
+  az305-1: "ID, 거버넌스 및 모니터링"
+  az305-2: "데이터 스토리지"
+  az305-3: "비즈니스 연속성"
+  az305-4: "인프라 설계"
 level: 고급
 summary: "ID, 거버넌스, 데이터, 비즈니스 연속성, 컴퓨팅, 애플리케이션, 마이그레이션, 네트워킹을 위한 Azure 솔루션을 설계합니다."
 audience: "Azure 솔루션을 설계하는 아키텍트와 시니어 관리자를 위한 과정입니다. Microsoft는 전문가 자격을 받으려면 Azure Administrator Associate(AZ-104) 자격증을 요구합니다."

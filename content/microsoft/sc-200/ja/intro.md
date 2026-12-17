@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: ja
+domain_names:
+  sc200-1: "セキュリティ運用環境の管理"
+  sc200-2: "セキュリティインシデントへの対応"
+  sc200-3: "脅威ハンティング"
 level: 中級
 summary: "Microsoft Defender XDR と Microsoft Sentinel を用いてセキュリティ運用を実施し、検出、調査、対応、ハンティングを行います。"
 audience: "Microsoft のセキュリティ ツールを扱う SOC アナリストおよびインシデント レスポンダー向け (SC-900 取得後が理想的です)。"

@@ -1,6 +1,12 @@
 ---
 exam: hpe6-a85
 lang: es
+domain_names:
+  a85-1: "Planificación de la solución"
+  a85-2: "Configuración de la solución"
+  a85-3: "Operación de la solución"
+  a85-4: "Resolución de problemas"
+  a85-5: "Optimización de la solución"
 level: Intermedio
 summary: "Acceso de campus con HPE Aruba Networking: switching, inalámbrico, seguridad y gestión."
 audience: "Para técnicos de red que instalan y operan redes de campus."

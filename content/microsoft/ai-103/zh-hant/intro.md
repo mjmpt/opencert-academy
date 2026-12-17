@@ -1,6 +1,12 @@
 ---
 exam: ai-103
 lang: zh-hant
+domain_names:
+  ai103-1: "Azure AI 規劃與管理"
+  ai103-2: "生成式 AI 與代理程式"
+  ai103-3: "電腦視覺"
+  ai103-4: "文字分析"
+  ai103-5: "資訊擷取"
 level: 中級
 summary: "在 Microsoft Foundry 及相關的 Azure AI 服務上，建置、保護並營運生成式 AI 應用程式與代理，涵蓋模型、代理、語音、視覺與搜尋。"
 audience: "適用於在 Azure 上建置 AI 應用程式，並且已寫過呼叫模型、代理或 Azure AI 服務程式碼的開發人員。"

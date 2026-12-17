@@ -1,6 +1,12 @@
 ---
 exam: aif-c01
 lang: zh-hant
+domain_names:
+  aif-1: "AI 與機器學習基礎"
+  aif-2: "生成式 AI 基礎"
+  aif-3: "基礎模型的應用"
+  aif-4: "負責任的 AI 指引"
+  aif-5: "AI 安全、合規與治理"
 level: 入門
 summary: "AWS 上的 AI、機器學習與生成式 AI 概念，包含負責任的 AI 與安全性。"
 audience: "適用於在 AWS 上使用或決定 AI 解決方案，但本身不建置模型的人。"

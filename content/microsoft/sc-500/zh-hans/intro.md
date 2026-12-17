@@ -1,6 +1,11 @@
 ---
 exam: sc-500
 lang: zh-hans
+domain_names:
+  sc500-1: "身份、访问与治理"
+  sc500-2: "存储、数据库与网络安全"
+  sc500-3: "计算资源安全"
+  sc500-4: "管理与监视安全态势"
 level: 中级
 summary: "为 Azure 云基础设施、身份、存储、数据库、网络、AI 工作负载、Defender for Cloud、Microsoft Sentinel 以及 Security Copilot 实施端到端安全控制。"
 audience: "面向负责保护 Microsoft Azure、混合云和多云工作负载、Microsoft Entra ID 以及企业 AI 应用的云安全工程师。"

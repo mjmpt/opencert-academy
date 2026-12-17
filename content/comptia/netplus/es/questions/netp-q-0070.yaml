@@ -9,7 +9,7 @@ options:
   - { id: c, text: "Respaldo en frío" }
   - { id: d, text: "Punto único de falla" }
 explanation:
-  correct: "En activo-activo, todos los nodos atienden tráfico y cada uno debe dimensionarse para la carga completa."
+  correct: "Ambos cortafuegos procesan tráfico en condiciones normales. Si uno falla, el otro debe soportar la carga máxima del par con la inspección activa."
   wrong:
     a: "Solo uno pasa tráfico."
     c: "No está funcionando."

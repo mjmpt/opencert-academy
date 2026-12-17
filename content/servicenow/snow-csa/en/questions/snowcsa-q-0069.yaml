@@ -24,12 +24,12 @@ explanation:
 sources:
   - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html
     title: "Overview of CMDB (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["The Configuration Management Database (CMDB) in ServiceNow creates and maintains logical configurations", "Configuration items (CIs) are entities stored in the CMDB"]
+    checked: 2026-12-17
+    expect: ["creates and maintains the logical configurations", "entities, called configuration items"]
   - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
     title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["standardized data model that ServiceNow administrators should use"]
+    checked: 2026-12-17
+    expect: ["the CSDM is the data model that admins should follow"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

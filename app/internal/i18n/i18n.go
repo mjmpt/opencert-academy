@@ -243,3 +243,31 @@ var countryLang = map[string]string{
 }
 
 func fromCountry(cc string) string { return countryLang[strings.ToUpper(strings.TrimSpace(cc))] }
+
+// Exam facts are keyed by the exact registry value so changing the source
+// invalidates old translations. "*" holds compact dates, codes and numbers
+// shared across locales. English retains the full source wording.
+//
+//go:embed exam_facts.json
+var examFactsJSON []byte
+
+var examFacts map[string]Catalog
+
+func init() {
+	if err := json.Unmarshal(examFactsJSON, &examFacts); err != nil {
+		panic(err)
+	}
+}
+
+func ExamFact(lang, value string) string {
+	if lang != "en" {
+		labels := examFacts[value]
+		if s := labels[lang]; s != "" {
+			return s
+		}
+		if s := labels["*"]; s != "" {
+			return s
+		}
+	}
+	return value
+}

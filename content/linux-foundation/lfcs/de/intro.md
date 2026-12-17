@@ -1,7 +1,13 @@
 ---
 exam: lfcs
 lang: de
-level: Associate
+domain_names:
+  lfcs-operations-deployment: "Betrieb und Bereitstellung"
+  lfcs-networking: "Netzwerke"
+  lfcs-storage: "Speicher"
+  lfcs-essential-commands: "Grundlegende Befehle"
+  lfcs-users-and-groups: "Benutzer und Gruppen"
+level: Mittelstufe
 summary: Linux-Dienste, Netzwerke, Speicher und Benutzerzugriff über die Befehlszeile verwalten.
 audience: Linux-Administratoren, die sich auf LFCS vorbereiten und eine Shell verwenden sowie ein laufendes System untersuchen
   können.

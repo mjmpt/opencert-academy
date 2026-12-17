@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: de
+domain_names:
+  ai901-1: "KI-Konzepte und Fähigkeiten"
+  ai901-2: "KI-Lösungen mit Microsoft Foundry umsetzen"
 level: Einsteiger
 summary: "KI-Konzepte und verantwortungsvolle KI sowie die Azure-Dienste zum Erstellen von KI-Lösungen."
 audience: "Für technische und geschäftliche Fachkräfte, die eine erste Zertifizierung für KI auf Azure anstreben."

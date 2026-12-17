@@ -1,6 +1,14 @@
 ---
 exam: itil5f
 lang: ja
+domain_names:
+  itil-1: "主要なITIL用語と定義"
+  itil-2: "プロダクトとサービスマネジメントのITIL 4つのディメンション"
+  itil-3: "ITILプロダクトとサービスのライフサイクル"
+  itil-4: "ITILバリューシステム"
+  itil-5: "価値ストリームの特定、マッピング、管理"
+  itil-6: "ITILとAI"
+  itil-7: "ITILと他のフレームワーク"
 level: "ファウンデーション"
 summary: "主要な用語、4つのディメンション、プロダクトとサービスのライフサイクル、ITILバリューシステム、価値ストリーム、AI、そして他のフレームワークを、PeopleCert ITIL Foundation (Version 5)向けに扱います。"
 audience: "ITおよびデジタルサービスのスタッフ、サービスデスク担当者、サービスマネジメントキャリアを開始する方、職場でITIL (Version 5)を採用する方。"

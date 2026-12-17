@@ -1,6 +1,11 @@
 ---
 exam: secaiplus
 lang: ja
+domain_names:
+  secai-1: "サイバーセキュリティに関連する AI の基本概念"
+  secai-2: "AI システムのセキュリティ保護"
+  secai-3: "AI を活用したセキュリティ"
+  secai-4: "AI ガバナンス、リスク、コンプライアンス"
 level: 上級
 summary: "AI の基本概念、AI システムのセキュリティ保護、AI を活用したセキュリティ運用、AI ガバナンス・リスク・コンプライアンスを扱います。CompTIA SecAI+ CY0-001 (V1) 対応です。"
 audience: "3 から 4 年の IT 経験と約 2 年間の実務でのセキュリティ経験を持つ IT およびサイバーセキュリティ担当者向けです。"

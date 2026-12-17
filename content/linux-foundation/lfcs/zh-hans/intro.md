@@ -1,6 +1,12 @@
 ---
 exam: lfcs
 lang: zh-hans
+domain_names:
+  lfcs-operations-deployment: "运维与部署"
+  lfcs-networking: "网络"
+  lfcs-storage: "存储"
+  lfcs-essential-commands: "基本命令"
+  lfcs-users-and-groups: "用户与组"
 level: 副学士
 summary: 通过命令行管理 Linux 服务、网络、存储和用户访问。
 audience: 准备参加 LFCS 考试、能够使用 shell 并检查运行中系统的 Linux 管理员。

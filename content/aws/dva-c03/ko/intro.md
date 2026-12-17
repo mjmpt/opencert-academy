@@ -1,6 +1,11 @@
 ---
 exam: dva-c03
 lang: ko
+domain_names:
+  dva3-1: "AWS 서비스를 사용한 개발"
+  dva3-2: "보안"
+  dva3-3: "테스트 및 배포"
+  dva3-4: "문제 해결 및 최적화"
 level: 중급
 summary: "AWS 애플리케이션을 개발하고 보호한 뒤 테스트, 배포, 문제 해결 및 최적화를 수행합니다."
 audience: "AWS 애플리케이션 실무 경험이 있고 AWS Certified Developer Associate (DVA-C03)를 준비하는 개발자를 위한 과정입니다."

@@ -1,6 +1,11 @@
 ---
 exam: saa-c03
 lang: fr
+domain_names:
+  saa-1: "Architectures sécurisées"
+  saa-2: "Architectures résilientes"
+  saa-3: "Architectures hautement performantes"
+  saa-4: "Architectures à coûts optimisés"
 level: Intermédiaire
 summary: "Concevez des architectures sécurisées, résilientes, performantes et optimisées en coûts sur AWS."
 audience: "Pour les personnes qui conçoivent ou bâtissent des solutions sur AWS, idéalement avec une expérience pratique."

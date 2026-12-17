@@ -1,6 +1,11 @@
 ---
 exam: dva-c03
 lang: zh-hans
+domain_names:
+  dva3-1: "使用 AWS 服务开发"
+  dva3-2: "安全"
+  dva3-3: "测试与部署"
+  dva3-4: "故障排除与优化"
 level: 中级
 summary: "开发并保护 AWS 应用程序，然后进行测试、部署、故障排查和优化。"
 audience: "面向具有 AWS 应用程序实践经验、正在准备 AWS Certified Developer Associate (DVA-C03) 的开发人员。"

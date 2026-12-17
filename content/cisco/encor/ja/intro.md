@@ -1,6 +1,13 @@
 ---
 exam: encor
 lang: ja
+domain_names:
+  encor-1: "アーキテクチャ"
+  encor-2: "仮想化"
+  encor-3: "インフラストラクチャ"
+  encor-4: "ネットワークの品質保証"
+  encor-5: "セキュリティ"
+  encor-6: "自動化と人工知能"
 level: プロフェッショナル
 summary: "ENCOR 350-401 の Cisco エンタープライズ コア技術: アーキテクチャ、仮想化、インフラストラクチャ、アシュアランス、セキュリティ、自動化と AI。"
 audience: "キャンパス ネットワークと WAN ネットワークをすでに運用しており、設計、アシュアランス、セキュリティ、自動化の深い知識が必要な、Cisco Certified CCNP Enterprise コア試験の受験者を対象としています。"

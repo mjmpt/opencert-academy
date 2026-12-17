@@ -1,6 +1,12 @@
 ---
 exam: az-104
 lang: zh-hans
+domain_names:
+  az104-1: "Azure 身份与治理"
+  az104-2: "存储管理"
+  az104-3: "Azure 计算资源"
+  az104-4: "虚拟网络"
+  az104-5: "Azure 资源监视与维护"
 level: 中级
 summary: "日常 Azure 管理：身份、治理、存储、计算、网络和监控。"
 audience: "面向负责运行 Azure 环境的管理员，最好已学完 AZ-900 并有一定的实际操作经验。"

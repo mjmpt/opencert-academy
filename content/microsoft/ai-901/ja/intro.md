@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: ja
+domain_names:
+  ai901-1: "AI の概念と機能"
+  ai901-2: "Microsoft Foundry を使った AI ソリューションの実装"
 level: 初級
 summary: "AI の概念と責任ある AI、および AI ソリューションの構築に使用される Azure サービスを学びます。"
 audience: "Azure 上の AI に関する最初の認定資格を取得したい技術担当者およびビジネス担当者向けです。"

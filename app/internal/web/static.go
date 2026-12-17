@@ -410,9 +410,9 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 	// also reachable at the well-known location.
 	if s.cfg.Repo != "" {
 		body := "Contact: " + s.cfg.Repo + "/security/advisories/new\n" +
-			"Expires: " + time.Now().UTC().AddDate(1, 0, 0).Format(time.RFC3339) + "\n" +
+			"Expires: " + time.Now().UTC().AddDate(0, 11, 0).Format(time.RFC3339) + "\n" +
 			"Preferred-Languages: en\n" +
-			"Canonical: " + s.cfg.Repo + "/blob/main/SECURITY.md\n"
+			"Policy: " + s.cfg.Repo + "/blob/main/SECURITY.md\n"
 		if err := write(".well-known/security.txt", []byte(body)); err != nil {
 			return res, err
 		}
@@ -428,15 +428,15 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		sc := sim.ScaleResult(e, 0, 0)
 		head := staticExam{ID: e.ID, Name: e.Name, Size: e.SimQuestions(), Minutes: e.SimMinutes(),
 			Min: sc.Min, Max: sc.Max, Pass: sc.Pass, Target: sc.Target, Percent: sc.Percent, PassEst: sc.PassEst}
-		for _, d := range e.Domains {
-			head.Domains = append(head.Domains, staticDomain{ID: d.ID, Name: d.Name, Weight: d.WeightValue()})
-		}
 		langs := s.lib.CourseLangs(e.ID)
 		if !native["en"][e.ID] {
 			langs = append(langs, "en")
 		}
 		for _, l := range langs {
 			f := staticQuestionFile{Exam: head}
+			for _, d := range e.Domains {
+				f.Exam.Domains = append(f.Exam.Domains, staticDomain{ID: d.ID, Name: s.lib.DomainName(e.ID, l, d.ID, d.Name), Weight: d.WeightValue()})
+			}
 			for _, q := range pool {
 				lq := s.lib.Question(q.ID, l)
 				if lq == nil {

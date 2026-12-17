@@ -1,6 +1,14 @@
 ---
 exam: itil5f
 lang: fr
+domain_names:
+  itil-1: "Termes et définitions clés d'ITIL"
+  itil-2: "Les quatre dimensions ITIL de la gestion des produits et des services"
+  itil-3: "Le cycle de vie des produits et des services ITIL"
+  itil-4: "Le système de valeur ITIL"
+  itil-5: "Identification, cartographie et gestion des flux de valeur"
+  itil-6: "ITIL et l'IA"
+  itil-7: "ITIL et les autres cadres"
 level: Fondation
 summary: "Termes clés, les quatre dimensions, le cycle de vie des produits et des services, le système de valeur ITIL, les flux de valeur, l'IA et les autres cadres pour l'examen PeopleCert ITIL Foundation (Version 5)."
 audience: "Pour le personnel informatique et des services numériques, les praticiens du service desk et toute personne qui commence une carrière dans la gestion de services ou qui adopte ITIL (Version 5) au travail."

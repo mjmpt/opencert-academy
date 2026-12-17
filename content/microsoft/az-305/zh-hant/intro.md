@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: zh-hant
+domain_names:
+  az305-1: "身分識別、治理與監視"
+  az305-2: "資料儲存"
+  az305-3: "業務持續性"
+  az305-4: "基礎結構設計"
 level: "高級"
 summary: "為身分、治理、資料、營運持續性、運算、應用程式、遷移與網路設計 Azure 解決方案。"
 audience: "適用於設計 Azure 解決方案的架構師與資深系統管理人員。Microsoft 要求取得 Azure Administrator Associate（AZ-104）認證，才能取得專家級認證。"

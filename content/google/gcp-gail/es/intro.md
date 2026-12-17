@@ -1,6 +1,11 @@
 ---
 exam: gcp-gail
 lang: es
+domain_names:
+  gail-1: "Fundamentos de IA generativa"
+  gail-2: "IA generativa en Google Cloud"
+  gail-3: "Mejora de las respuestas de los modelos"
+  gail-4: "Estrategias empresariales de IA generativa"
 level: Fundamentos
 summary: "Comprenda los conceptos de la IA generativa, las ofertas de IA de Google Cloud, la ingeniería de prompts, los flujos de trabajo con agentes y la gobernanza responsable de la IA para líderes de negocio."
 audience: "Para líderes de negocio, dueños de producto, jefes de proyecto y responsables técnicos que se preparan para el examen Google Cloud Certified Generative AI Leader."

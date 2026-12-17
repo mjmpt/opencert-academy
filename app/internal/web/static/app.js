@@ -454,17 +454,21 @@
       var h = Math.floor(left / 3600), m = Math.floor((left % 3600) / 60), s = left % 60;
       out.textContent = (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(s).padStart(2, "0");
       timer.classList.toggle("low", left <= 300);
-      if (left === 0 && !submitted) {
+      if (submitted) return;
+      if (left === 0) {
         submitted = true;
         clearStore(form);
         // requestSubmit fires the submit event (the static site scores the
         // attempt there); the handler above skips its confirm step.
-        if (form.requestSubmit) form.requestSubmit(); else form.submit();
+        if (form.requestSubmit) form.requestSubmit();
+        else if (form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true }))) form.submit();
         return;
       }
       window.setTimeout(tick, 1000);
     };
-    tick();
+    // Restored attempts can already be overdue. Let static.js attach its
+    // scoring handler before the first tick can submit the form.
+    window.setTimeout(tick, 0);
   };
   var simForm = document.getElementById("simform");
   if (simForm) initSim(simForm);
@@ -534,6 +538,8 @@
   if (vgroups) {
     var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
     var activeVendor = "all";
+    var nativeButton = document.querySelector("[data-native-filter]");
+    var nativeOnly = false;
     var activeLevel = "all";
     var activeDomain = "all";
     var showingEl = document.querySelector("[data-showing]");
@@ -554,6 +560,7 @@
           var band = row.getAttribute("data-level") || "intermediate";
           var hay = (row.textContent || "").toLowerCase();
           var ok = activeLevel === "all" || band === activeLevel;
+          if (nativeOnly && !row.hasAttribute("data-native")) ok = false;
           if (ok && activeDomain !== "all") {
             var doms = (row.getAttribute("data-domains") || "").split(/\s+/);
             if (doms.indexOf(activeDomain) < 0) ok = false;
@@ -572,6 +579,15 @@
         showingEl.textContent = fmt(tpl, totalShown);
       }
     };
+    if (nativeButton) {
+      nativeButton.hidden = false;
+      nativeButton.addEventListener("click", function () {
+        nativeOnly = !nativeOnly;
+        nativeButton.classList.toggle("is-active", nativeOnly);
+        nativeButton.setAttribute("aria-pressed", String(nativeOnly));
+        filterCatalog();
+      });
+    }
     if (catInput) {
       catInput.addEventListener("input", filterCatalog);
       if (catInput.value) filterCatalog();

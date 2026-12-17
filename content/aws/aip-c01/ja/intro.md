@@ -1,6 +1,12 @@
 ---
 exam: aip-c01
 lang: ja
+domain_names:
+  aip-1: "基盤モデルの統合、データ管理、コンプライアンス"
+  aip-2: "実装と統合"
+  aip-3: "AI の安全性、セキュリティ、ガバナンス"
+  aip-4: "生成 AI アプリの運用効率と最適化"
+  aip-5: "テスト、検証、トラブルシューティング"
 level: 上級
 summary: "Amazon Bedrock、Knowledge Bases、Agents、Guardrails、SageMaker AI、Step Functions を使い、AWS 上で本番環境の生成 AI システムを設計、構築、保護、最適化、トラブルシューティングします。"
 audience: "AWS Certified Generative AI Developer Professional (AIP-C01) 試験に備える、経験豊富な AWS 開発者、ML エンジニア、ソリューションアーキテクト向けです。"

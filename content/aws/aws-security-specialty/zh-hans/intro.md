@@ -1,6 +1,13 @@
 ---
 exam: aws-security-specialty
 lang: zh-hans
+domain_names:
+  awsscs-detect: "检测"
+  awsscs-incident: "事件响应"
+  awsscs-infra: "基础设施安全"
+  awsscs-iam: "身份与访问管理"
+  awsscs-data: "数据保护"
+  awsscs-governance: "安全基础与治理"
 level: 专业级
 summary: 规划并运行 AWS 安全控制，涵盖检测、事件响应、基础设施、身份、数据保护和治理。
 audience: 准备参加 AWS Certified Security Specialty (SCS-C03) 考试的安全工程师和云管理员。

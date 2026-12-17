@@ -260,3 +260,21 @@ func TestReadingMinutesCJK(t *testing.T) {
 		}
 	})
 }
+
+func TestCoverageRequiresCompleteTranslations(t *testing.T) {
+	lib := writeLibWithLangs(t, "en, es", map[string]string{
+		"v/ex-1/en/intro.md":         goodIntroEN,
+		"v/ex-1/en/lessons/first.md": goodLessonEN,
+		"v/ex-1/en/questions/q.yaml": goodQ,
+		"v/ex-1/es/intro.md":         strings.Replace(goodIntroEN, "lang: en", "lang: es", 1),
+	})
+	var msgs []string
+	for _, p := range lib.CheckCoverage() {
+		msgs = append(msgs, p.Msg)
+	}
+	for _, part := range []string{"untranslated English field", "domain name", "es lesson", "es question"} {
+		if !strings.Contains(strings.Join(msgs, "\n"), part) {
+			t.Errorf("missing %q in %v", part, msgs)
+		}
+	}
+}

@@ -1,6 +1,11 @@
 ---
 exam: istio-ica
 lang: zh-hans
+domain_names:
+  istio-ica-domain-installation: "安装、升级与配置"
+  istio-ica-domain-traffic: "流量管理"
+  istio-ica-domain-security: "工作负载安全"
+  istio-ica-domain-troubleshooting: "故障排除"
 level: 助理级
 summary: 准备并运行 Istio 网格，涵盖安装、工作负载接入、流量控制、安全、升级和故障排除。
 audience: 准备部署、保护和排查 Istio 工作负载的 Kubernetes 管理员和平台工程师。

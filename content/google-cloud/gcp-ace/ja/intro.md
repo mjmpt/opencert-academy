@@ -1,6 +1,11 @@
 ---
 exam: gcp-ace
 lang: ja
+domain_names:
+  ace-1: "クラウド環境の設定"
+  ace-2: "クラウドソリューションの計画と実装"
+  ace-3: "クラウドソリューションの運用"
+  ace-4: "アクセスとセキュリティの設定"
 level: 中級
 summary: "コンソールと gcloud CLI を使用して、Google Cloud 上でワークロードをデプロイ、実行、保護します。"
 audience: "Google Cloud プロジェクトを設定して運用するエンジニア向け。"

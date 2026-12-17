@@ -1,6 +1,11 @@
 ---
 exam: sc-900
 lang: pt-br
+domain_names:
+  sc900-1: "Conceitos de segurança, conformidade e identidade"
+  sc900-2: "Recursos do Microsoft Entra"
+  sc900-3: "Soluções de segurança da Microsoft"
+  sc900-4: "Soluções de conformidade da Microsoft"
 level: Iniciante
 summary: "Conceitos de segurança, conformidade e identidade, e os serviços da Microsoft que os entregam."
 audience: "Para pessoas de negócio e de TI que querem uma primeira visão de segurança, conformidade e identidade da Microsoft."

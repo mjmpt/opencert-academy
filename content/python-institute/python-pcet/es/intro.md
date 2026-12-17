@@ -1,6 +1,11 @@
 ---
 exam: python-pcet
 lang: es
+domain_names:
+  python-pcet-domain-1: "Conceptos fundamentales de pruebas de software"
+  python-pcet-domain-2: "Tipos, niveles y procesos de prueba"
+  python-pcet-domain-3: "Análisis estático, pruebas dinámicas y refactorización"
+  python-pcet-domain-4: "Depuración, aserciones y técnicas de prueba"
 level: Principiante
 summary: Aprenda los conceptos fundamentales de las pruebas de software, las prácticas de prueba en Python, la depuración
   y las técnicas para evaluar el comportamiento.
