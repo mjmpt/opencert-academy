@@ -1,6 +1,11 @@
 ---
 exam: pl-300
 lang: ko
+domain_names:
+  pl300-1: "데이터 준비"
+  pl300-2: "데이터 모델링"
+  pl300-3: "데이터 시각화 및 분석"
+  pl300-4: "Power BI 관리 및 보안"
 level: 중급
 summary: "데이터를 준비하고 DAX로 모델링하며 보고서를 만들고 Power BI를 안전하게 관리하는 방법을 다룹니다. Microsoft Exam PL-300: Power BI Data Analyst(2026년 4월 20일 기준 측정 기술)를 위해 제작되었습니다."
 audience: "Power BI Desktop에서 보고서를 만들고 Power BI 서비스에 게시하는 데이터 분석가를 위한 과정입니다."

@@ -16,9 +16,9 @@ sources:
   - HTTP request method
 - url: https://opentelemetry.io/docs/specs/semconv/
   title: Semantic conventions (OpenTelemetry)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - Semantic conventions 1.45.0
+  - semantic conventions define a common set
 review:
   expert:
     by: ''

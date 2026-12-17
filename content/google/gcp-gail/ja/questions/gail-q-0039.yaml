@@ -1,15 +1,15 @@
 id: gail-q-0039
 exam: gcp-gail
 lang: ja
-scenario: "本番のバックエンドコードを書く前に、プロダクトエンジニアリングチームは、プロンプトを並べて比較し、グラウンディングのソースを切り替え、安全フィルターを調整し、ライブのコードプレビューを確認できる、1つのビジュアルワークスペースを求めています。"
+scenario: "バックエンドを実装する前に、2 つのモデルの回答を比較し、グラウンディングの情報源と安全フィルタを設定して、コード スニペットを出力したいと考えています。"
 question: "Gemini Enterprise Agent Platform のどのツールが、このプロトタイピング環境を提供しますか。"
 options:
   - { id: a, text: "Agent Registry" }
   - { id: b, text: "Cloud Trace" }
-  - { id: c, text: "インタラクティブキャンバスビューを備えた Agent Studio" }
+  - { id: c, text: "Agent Studio" }
   - { id: d, text: "Vector Search のインデックスシャーディング" }
 explanation:
-  correct: "Agent Studio は、ビジュアルなプロンプト設計とライブのコードプレビュー、並べての比較、要約された履歴のミニマップ、グラウンディングの直接切り替えを組み合わせた、インタラクティブキャンバスビューを提供します。"
+  correct: "Agent Studio ではモデルを比較し、グラウンディングと安全フィルタを設定できます。View Code からアプリ用のコード スニペットを取得できます。"
   wrong:
     a: "Agent Registry は、2ペインのプロンプトのプロトタイピングキャンバスではなく、デプロイ済みのエージェントと MCP ツールを登録するものです。"
     b: "Cloud Trace は、プロンプトを並べて編集するのではなく、実行時のレイテンシーのスパンを調べるものです。"

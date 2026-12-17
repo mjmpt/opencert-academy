@@ -1,6 +1,11 @@
 ---
 exam: dva-c03
 lang: ja
+domain_names:
+  dva3-1: "AWS サービスを使った開発"
+  dva3-2: "セキュリティ"
+  dva3-3: "テストとデプロイ"
+  dva3-4: "トラブルシューティングと最適化"
 level: 中級
 summary: "AWS アプリケーションを開発して保護し、テスト、デプロイ、トラブルシューティング、最適化を行います。"
 audience: "AWS アプリケーションの実務経験があり、AWS Certified Developer Associate (DVA-C03) を準備する開発者向けです。"

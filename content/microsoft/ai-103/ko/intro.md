@@ -1,6 +1,12 @@
 ---
 exam: ai-103
 lang: ko
+domain_names:
+  ai103-1: "Azure AI 계획 및 관리"
+  ai103-2: "생성형 AI 및 에이전트"
+  ai103-3: "컴퓨터 비전"
+  ai103-4: "텍스트 분석"
+  ai103-5: "정보 추출"
 level: 중급
 summary: "모델과 에이전트부터 음성, 비전, 검색까지 Microsoft Foundry에서 생성형 AI 앱과 에이전트를 구축하고 보안을 유지하며 운영합니다."
 audience: "Azure에서 AI 애플리케이션을 구축하며 모델, 에이전트 또는 Azure AI 서비스를 호출하는 코드를 작성해 본 개발자를 위한 과정입니다."

@@ -1,6 +1,11 @@
 ---
 exam: sc-900
 lang: ja
+domain_names:
+  sc900-1: "セキュリティ、コンプライアンス、ID の概念"
+  sc900-2: "Microsoft Entra の機能"
+  sc900-3: "Microsoft のセキュリティ ソリューション"
+  sc900-4: "Microsoft のコンプライアンス ソリューション"
 level: 初級
 summary: "セキュリティ、コンプライアンス、ID の概念と、それらを提供する Microsoft サービスを学びます。"
 audience: "Microsoft のセキュリティ、コンプライアンス、ID の全体像を初めて学びたいビジネス担当者および IT 担当者向けです。"

@@ -114,9 +114,14 @@
     if (!data || data.app !== "opencert-academy" || data.kind !== "progress" || !data.progress || typeof data.progress !== "object") return null;
     // A backup file is untrusted input: keep only well-formed ids (never the
     // names that reach Object.prototype) and copy known fields only.
+    if (data.v !== 1 || data.progress.v !== 1 || !data.progress.done ||
+        typeof data.progress.done !== "object" || Array.isArray(data.progress.done) || !Array.isArray(data.progress.att)) return null;
+    // Merge into a private copy. A quota error must leave existing progress intact.
+    var original = P;
+    P = parse(JSON.stringify(original));
     var src = data.progress, n = 0, m = 0, ok = /^[A-Za-z0-9._-]{1,80}$/;
-    var good = function (s) { if (typeof s !== "string" && typeof s !== "number") return false; s = String(s); return ok.test(s) && ["__proto__", "constructor", "prototype"].indexOf(s) < 0; };
-    var num = function (x) { x = Number(x); return isFinite(x) && x > 0 ? x : 0; };
+    var good = function (s) { if (typeof s !== "string" && typeof s !== "number") return false; s = String(s); return ok.test(s) && s !== "prototype" && !Object.prototype.hasOwnProperty.call(Object.prototype, s); };
+    var num = function (x) { return Number.isSafeInteger(x) && x > 0 && x <= 8640000000000000 ? x : 0; };
     var ids = function (a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === "string" && good(x); }).slice(0, 500) : []; };
     var lists = function (o) {
       var r = {};
@@ -125,7 +130,7 @@
     };
     Object.keys(src.done || {}).forEach(function (e) {
       var d = src.done[e];
-      if (!good(e) || !d || typeof d !== "object") return;
+      if (!good(e) || !d || typeof d !== "object" || Array.isArray(d)) return;
       P.done[e] = P.done[e] || {};
       Object.keys(d).forEach(function (l) {
         if (!good(l) || P.done[e][l]) return;
@@ -137,16 +142,18 @@
     P.att.forEach(function (a) { have[a.id] = true; });
     (Array.isArray(src.att) ? src.att : []).forEach(function (a) {
       if (!a || typeof a !== "object" || !good(a.id) || !good(a.e) || !Array.isArray(a.ids) || have[a.id]) return;
+      var questions = ids(a.ids);
+      if (!questions.length || questions.length !== a.ids.length || new Set(questions).size !== questions.length) return;
       P.att.push({
         id: String(a.id), e: String(a.e), m: a.m === "learn" ? "learn" : "exam", ql: typeof a.ql === "string" && good(a.ql) ? a.ql : "en",
-        s: num(a.s), dl: num(a.dl), min: num(a.min), ids: ids(a.ids), ord: lists(a.ord), ans: lists(a.ans), c: num(a.c), fin: num(a.fin)
+        s: num(a.s), dl: num(a.dl), min: num(a.min), ids: questions, ord: lists(a.ord), ans: lists(a.ans), c: Math.min(num(a.c), questions.length), fin: num(a.fin), late: a.late === true
       });
       have[a.id] = true;
       m++;
     });
     trim();
     if (src.last && good(src.last.e) && (!P.last || num(src.last.ts) > (P.last.ts || 0))) P.last = { e: String(src.last.e), ts: num(src.last.ts) };
-    save();
+    if (!save()) { P = original; return null; }
     return [n, m];
   };
 
@@ -208,7 +215,7 @@
       pick = null;
       (navigator.languages || [navigator.language || "en"]).some(function (l) {
         l = String(l).toLowerCase();
-        var c = l === "zh-tw" || l === "zh-hk" || l.indexOf("zh-hant") === 0 ? "zh-hant" : l.indexOf("zh") === 0 ? "zh-hans" : l.indexOf("pt") === 0 ? "pt-br" : l.split("-")[0];
+        var c = l === "zh-tw" || l === "zh-hk" || l === "zh-mo" || l.indexOf("zh-hant") === 0 ? "zh-hant" : l.indexOf("zh") === 0 ? "zh-hans" : l.indexOf("pt") === 0 ? "pt-br" : l.split("-")[0];
         if (have.indexOf(c) >= 0) { pick = c; return true; }
         return false;
       });
@@ -277,7 +284,7 @@
         var assets = [];
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
         ["inter-var.woff2", "jbmono-var.woff2", "icon.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
-        assets.push(base + "/data/c/" + pageLang + ".json");
+        urls.push(base + "/data/c/" + pageLang + ".json");
         var done = 0, bad = 0;
         return Promise.all([caches.open("oca-pages"), caches.open("oca-assets")]).then(function (cs) {
           var next = function (i) {
@@ -440,7 +447,7 @@
       var dn = Object.keys(doneMap).length;
       var tot = parseInt(cp.getAttribute("data-total") || "0", 10);
       if (!dn || !tot) { return; }
-      var pcc = pct(dn, tot);
+      var pcc = pct(Math.min(dn, tot), tot);
       if (!pcc) { return; }
       var bar = cp.querySelector(".pbar i");
       if (bar) { bar.style.setProperty("--w", pcc + "%"); }
@@ -687,7 +694,7 @@
     if (picked.length < size) Object.keys(groups).sort().forEach(function (d) { take(d, size - picked.length); });
     shuffle(picked);
     if (!full) minutes = Math.max(5, Math.ceil(minutes * picked.length / ex.size));
-    var byId = {};
+    var byId = Object.create(null);
     pool.forEach(function (q) { byId[q.id] = q; });
     var ord = {};
     picked.forEach(function (id) { ord[id] = shuffle(byId[id].opts.map(function (o) { return o[0]; })); });
@@ -725,7 +732,7 @@
       if (!r.ok) throw new Error("questions");
       return r.json();
     }).then(function (F) {
-      var byId = {};
+      var byId = Object.create(null);
       F.questions.forEach(function (q) { byId[q.id] = q; });
       var A = null, aid = qs.get("a");
       if (aid) {
@@ -828,7 +835,10 @@
         fs.appendChild(tagLang(el("p", "stem", q.q), q.lang));
         fs.appendChild(el("p", "muted small pick", q.f ? t("quiz.fill_hint") : q.m ? fmt(t("sim.pick_many"), q.a.length) : t("sim.pick_one")));
         var opts = el("div", q.f ? "opts-in fillopts" : "opts-in");
-        (A.ord[id] || q.opts.map(function (o) { return o[0]; })).forEach(function (oid) {
+        // Backups and old attempts must not hide, duplicate or invent choices.
+        var validOptions = q.opts.map(function (o) { return o[0]; });
+        var order = sameSet(A.ord[id], validOptions) ? A.ord[id] : validOptions;
+        order.forEach(function (oid) {
           var lab = tagLang(el("label", "opt" + (learn && q.a.indexOf(oid) >= 0 ? " right" : "")), q.lang);
           var inp = el("input");
           inp.type = q.m ? "checkbox" : "radio";
@@ -856,7 +866,7 @@
           fin.setAttribute("aria-label", t("quiz.fill_label"));
           dl.id = "dl_" + id;
           fin.setAttribute("list", dl.id);
-          (A.ord[id] || q.opts.map(function (o) { return o[0]; })).forEach(function (oid) {
+          order.forEach(function (oid) {
             var op = el("option");
             op.value = optText(q, oid);
             dl.appendChild(op);
@@ -928,7 +938,7 @@
         A.c = c;
         A.fin = Date.now();
         A.late = !!(A.dl && A.fin > A.dl + 60e3);
-        P.last = P.last || { e: A.e, ts: A.fin };
+        P.last = { e: A.e, ts: A.fin };
         save();
         try { store.removeItem("oca:sim:" + A.id); } catch (e) { /* storage off */ }
         showResult(F, byId, A);

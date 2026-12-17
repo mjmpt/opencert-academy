@@ -1,6 +1,10 @@
 ---
 exam: az-900
 lang: id
+domain_names:
+  az900-1: "Konsep komputasi awan"
+  az900-2: "Arsitektur dan layanan Azure"
+  az900-3: "Manajemen dan tata kelola Azure"
 level: Pemula
 summary: "Konsep cloud, layanan inti Azure, serta cara pengelolaan dan tata kelola Azure. Langkah awal yang umum untuk mulai bekerja di cloud."
 audience: "Untuk teknisi dukungan, pelajar, pengembang, dan peran bisnis yang membutuhkan dasar yang kuat tentang Microsoft Azure. Tidak memerlukan pengalaman cloud sebelumnya."
@@ -14,4 +18,4 @@ sources:
     checked: 2026-11-23
     expect: ["skills measured"]
 ---
-Pelajaran singkat ini mengikuti tiga area keterampilan dalam panduan belajar Microsoft, masing-masing dikaitkan dengan tugas admin nyata: menentukan ukuran virtual machine, memilih tingkat penyimpanan, dan menandai sumber daya untuk penagihan. Pemeriksaan pengetahuan menutup setiap modul. Ujian praktik menggunakan bobot domain yang sama dengan panduan belajar. Tidak diperlukan lab langsung, tetapi akun Azure gratis akan membantu.
+Pelajaran singkat ini mengikuti tiga area keterampilan dalam panduan belajar Microsoft, masing-masing dikaitkan dengan tugas admin nyata: menentukan ukuran virtual machine, memilih tingkat penyimpanan, dan menandai sumber daya untuk penagihan. Setiap bagian memiliki kuis setelah tiga pelajaran dan di akhir bagian jika tersisa satu atau dua pelajaran. Ujian praktik menggunakan bobot domain yang sama dengan panduan belajar. Tidak diperlukan lab langsung, tetapi akun Azure gratis akan membantu.

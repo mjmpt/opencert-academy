@@ -1,6 +1,12 @@
 ---
 exam: netplus
 lang: es
+domain_names:
+  netp-1: "Conceptos de redes"
+  netp-2: "Implementación de redes"
+  netp-3: "Operaciones de red"
+  netp-4: "Seguridad de red"
+  netp-5: "Resolución de problemas de red"
 level: Inicial
 summary: "Diseña, opera, asegura y resuelve problemas de redes cableadas e inalámbricas, desde el cableado y el subnetting hasta el monitoreo y la recuperación."
 audience: "Para personal de mesa de ayuda y de redes junior, y para cualquiera que dé soporte a redes; CompTIA recomienda tener algo de experiencia práctica antes."

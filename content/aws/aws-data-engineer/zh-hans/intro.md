@@ -1,6 +1,11 @@
 ---
 exam: aws-data-engineer
 lang: zh-hans
+domain_names:
+  awsdeng-ingest: "数据摄取与转换"
+  awsdeng-store: "数据存储管理"
+  awsdeng-ops: "数据运营与支持"
+  awsdeng-security: "数据安全与治理"
 level: 副级
 summary: 围绕数据摄取、转换、数据存储、运维、安全和治理，为 DEA-C01 考试做准备。
 audience: 准备参加 DEA-C01 考试的数据工程师，能够阅读数据流图并操作 AWS 服务。

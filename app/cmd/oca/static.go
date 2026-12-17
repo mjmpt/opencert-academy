@@ -6,7 +6,9 @@ import (
 	"flag"
 	"fmt"
 	"log/slog"
+	"net/url"
 	"os"
+	"path"
 	"path/filepath"
 	"strings"
 	"time"
@@ -32,11 +34,8 @@ func runStatic(args []string) error {
 		return err
 	}
 	b := strings.TrimSuffix(*base, "/")
-	if b != "" && (!strings.HasPrefix(b, "/") || strings.ContainsAny(b, `"'<> ?#\`)) {
-		return errors.New(`-base must be empty or a path like "/opencert-academy"`)
-	}
-	if *repo != "" && !strings.HasPrefix(*repo, "https://") {
-		return errors.New("-repo must be an https URL")
+	if err := validateStaticURLs(b, *repo); err != nil {
+		return err
 	}
 	root, err := projectRoot()
 	if err != nil {
@@ -46,6 +45,9 @@ func runStatic(args []string) error {
 	lib, err := content.Load(root)
 	if err != nil {
 		return err
+	}
+	if problems := append(lib.Check(), lib.CheckCoverage()...); len(problems) > 0 {
+		return fmt.Errorf("content check failed (%d problems): %s", len(problems), problems[0])
 	}
 	// The pages are rendered through the normal handlers, which need a
 	// database; a throwaway one in a temporary folder is enough.
@@ -98,6 +100,22 @@ func runStatic(args []string) error {
 			fmt.Println("  missing:", m)
 		}
 		return fmt.Errorf("%d internal links lead nowhere", len(res.Missing))
+	}
+	return nil
+}
+
+// base is inserted into HTML, CSS and the worker script. Require one clean
+// local path. repo is also a line in security.txt, so reject credentials,
+// control characters and URL suffixes before building any public artifacts.
+func validateStaticURLs(base, repo string) error {
+	if base != "" && (!strings.HasPrefix(base, "/") || path.Clean(base) != base || strings.ContainsAny(base, "\"'<> ?#\\%&") || strings.ContainsFunc(base, func(r rune) bool { return r < 32 || r == 127 })) {
+		return errors.New(`-base must be empty or a path like "/opencert-academy"`)
+	}
+	if repo != "" {
+		u, err := url.Parse(repo)
+		if err != nil || u.Scheme != "https" || u.Hostname() == "" || u.User != nil || strings.ContainsAny(repo, " ?#\\") {
+			return errors.New("-repo must be an https URL without credentials, query or fragment")
+		}
 	}
 	return nil
 }

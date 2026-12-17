@@ -1,6 +1,13 @@
 ---
 exam: aws-security-specialty
 lang: es
+domain_names:
+  awsscs-detect: "Detección"
+  awsscs-incident: "Respuesta a incidentes"
+  awsscs-infra: "Seguridad de la infraestructura"
+  awsscs-iam: "Gestión de identidades y accesos"
+  awsscs-data: "Protección de datos"
+  awsscs-governance: "Fundamentos de seguridad y gobernanza"
 level: Especialidad
 summary: Planifique y opere los controles de seguridad de AWS para la detección, la respuesta a incidentes, la infraestructura,
   la identidad, la protección de datos y la gobernanza.

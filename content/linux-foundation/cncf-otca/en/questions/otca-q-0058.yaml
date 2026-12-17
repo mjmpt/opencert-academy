@@ -30,9 +30,9 @@ explanation:
 sources:
 - url: https://opentelemetry.io/docs/collector/transforming-telemetry/
   title: Transforming telemetry (OpenTelemetry)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - update, insert, delete, or replace existing attributes
+  - add, update, rename, or delete attributes
 review:
   expert:
     by: ''

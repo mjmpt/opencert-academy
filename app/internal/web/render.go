@@ -11,6 +11,7 @@ import (
 	"time"
 
 	"opencertacademy.com/oca/internal/auth"
+	"opencertacademy.com/oca/internal/content"
 	"opencertacademy.com/oca/internal/i18n"
 	"opencertacademy.com/oca/internal/store"
 )
@@ -87,18 +88,18 @@ func (p *Page) L(path string) string { return "/" + p.Lang + path }
 func (p *Page) Fact(v fmt.Stringer) string {
 	s := strings.TrimSpace(v.String())
 	switch {
-	case s == "", strings.HasPrefix(s, "not stated"):
+	case s == "", strings.HasPrefix(s, "not stated"), strings.HasPrefix(s, "not published"):
 		return p.T("exam.not_stated")
 	case strings.HasPrefix(s, "to confirm"):
 		return p.T("exam.to_confirm")
 	}
-	return s
+	return i18n.ExamFact(p.Lang, s)
 }
 
 // Known reports whether a registry value is a real value, not a placeholder.
 func Known(v fmt.Stringer) bool {
 	s := strings.TrimSpace(v.String())
-	return s != "" && !strings.HasPrefix(s, "not stated") && !strings.HasPrefix(s, "to confirm")
+	return s != "" && !strings.HasPrefix(s, "not stated") && !strings.HasPrefix(s, "to confirm") && !strings.HasPrefix(s, "not published")
 }
 
 func (s *Server) buildPalette() []paletteItem {
@@ -136,13 +137,14 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 
 func (s *Server) parseTemplates() error {
 	funcs := template.FuncMap{
-		"asset":   s.asset,
-		"objName": s.lib.ObjectiveName,
-		"add":     func(a, b int) int { return a + b },
-		"addf":    func(a, b float64) float64 { return a + b },
-		"sub":     func(a, b int) int { return a - b },
-		"mod":     func(a, b int) int { return a % b },
-		"lower":   strings.ToLower,
+		"asset":    s.asset,
+		"objName":  s.lib.ObjectiveName,
+		"examFact": i18n.ExamFact,
+		"add":      func(a, b int) int { return a + b },
+		"addf":     func(a, b float64) float64 { return a + b },
+		"sub":      func(a, b int) int { return a - b },
+		"mod":      func(a, b int) int { return a % b },
+		"lower":    strings.ToLower,
 		"pct": func(a, b int) int {
 			if b == 0 {
 				return 0
@@ -169,10 +171,11 @@ func (s *Server) parseTemplates() error {
 		// dict2 passes the page and one item to a sub-template.
 		"dict2": func(p *Page, x any) map[string]any { return map[string]any{"P": p, "X": x} },
 		// Language helpers: BCP 47 tag, native name and header label.
-		"htmllang":  i18n.HTMLLang,
-		"langname":  i18n.Name,
-		"langshort": i18n.Short,
-		"langdir":   i18n.Dir,
+		"htmllang":      i18n.HTMLLang,
+		"normalizeLang": content.NormalizeLang,
+		"langname":      i18n.Name,
+		"langshort":     i18n.Short,
+		"langdir":       i18n.Dir,
 	}
 	pages, err := fs.Glob(templateFS, "templates/*.html")
 	if err != nil {

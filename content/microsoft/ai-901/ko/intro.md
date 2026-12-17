@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: ko
+domain_names:
+  ai901-1: "AI 개념 및 기능"
+  ai901-2: "Microsoft Foundry를 사용한 AI 솔루션 구현"
 level: 입문
 summary: "AI 개념과 책임 있는 AI, 그리고 AI 솔루션을 구축하는 데 쓰이는 Azure 서비스를 다룹니다."
 audience: "Azure에서 AI 분야의 첫 자격증을 취득하려는 기술 및 비즈니스 담당자를 위한 과정입니다."

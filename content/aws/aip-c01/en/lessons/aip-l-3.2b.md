@@ -22,8 +22,8 @@ sources:
     expect: ["Automated sensitive data discovery", "custom data identifiers"]
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
     title: "Data retention"
-    checked: 2026-12-06
-    expect: ["zero data retention", "set data_retention_mode to none"]
+    checked: 2026-12-17
+    expect: ["zero data retention", "set your data retention mode to none"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -84,7 +84,7 @@ Amazon Bedrock gives you explicit Regional control over whether inference prompt
 `none < default < aws_review < provider_data_share` (plus `inherit` as the default unassigned value).
 
 - **`none`**: Zero data retention (ZDR). AWS writes no request or response data to durable storage. On the Responses API, `store` defaults to `false` and `store=true` is rejected.
-- **`default`**: Applies each model's standard retention behavior (AWS may retain data for safety and abuse prevention, never shared with providers). Note that passing `store=false` on the Responses API alone does **not** guarantee zero data retention; you must set `data_retention_mode` to `none`.
+- **`default`**: Applies each model's standard retention behavior (AWS may retain data for safety and abuse prevention, never shared with providers). Note that passing `store=false` on the Responses API alone does **not** guarantee zero data retention; you must set the retention mode to `none`.
 - **`aws_review`**: Retains inputs and outputs within the AWS boundary for up to 30 days so AWS can perform automated or human review for models whose provider requires human review as a condition of access (unless a trusted access program such as Anthropic EFS/EDC or OpenAI PSP changes storage or reviewers). Content never leaves AWS to the provider.
 - **`provider_data_share` (legacy)**: Retained for backward compatibility; behaves identically to `aws_review` because provider sharing is not supported today.
 
@@ -153,7 +153,7 @@ Combining this project-level `none` retention setting with an SCP denying `bedro
 ## Common pitfalls
 
 - **Assuming Bedrock PII masking protects CloudWatch invocation logs or tool calls**: Invocation logs capture the unmodified input, trace `match` fields contain original PII, and tool fields (`toolUse.input`, `toolResult`, `toolSpec`) are not evaluated by sensitive information filters.
-- **Relying on `store=false` in the Responses API for zero data retention**: Some models still retain data for safety review unless `data_retention_mode` is explicitly set to `none`.
+- **Relying on `store=false` in the Responses API for zero data retention**: Some models still retain data for safety review unless the retention mode is explicitly set to `none`.
 - **Omitting `CreateProject` and `UpdateProject` from data retention SCPs**: Because project mode overrides account mode, restricting only `PutAccountDataRetention` leaves a bypass through projects.
 - **Using regex lookaround syntax in `regexesConfig`**: Guardrail custom regex filters do not support lookaround matches and will fail validation.
 - **Testing Bedrock PII detection with single-word inputs**: The ML detector is context-dependent; single words or bare numbers without surrounding prose reduce detection accuracy.

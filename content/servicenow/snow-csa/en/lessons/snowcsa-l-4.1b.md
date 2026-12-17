@@ -10,8 +10,8 @@ origin: ai-draft
 sources:
   - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/r_KnowledgeFeedback.html
     title: "Provide feedback on knowledge articles (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["view and contribute feedback on knowledge articles", "flagging content, rating articles"]
+    checked: 2026-12-17
+    expect: ["view and contribute to feedback on knowledge articles", "provide a rating value for the article"]
   - url: https://www.servicenow.com/docs/r/servicenow-platform/knowledge-management/create-knowledge-article.html
     title: "Create a knowledge article (ServiceNow Docs)"
     checked: 2026-12-11

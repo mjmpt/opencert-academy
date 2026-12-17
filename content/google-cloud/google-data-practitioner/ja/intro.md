@@ -1,6 +1,11 @@
 ---
 exam: google-data-practitioner
 lang: ja
+domain_names:
+  gdp-1: "データの準備と取り込み"
+  gdp-2: "データの分析と提示"
+  gdp-3: "データ パイプラインのオーケストレーション"
+  gdp-4: "データ管理"
 level: アソシエイト
 summary: データを準備して分析し、パイプラインをオーケストレーションし、Google Cloud のデータを管理します。
 audience: Associate Data Practitioner の取得を目指す管理者やアナリスト向けです。テーブルと基本的な SQL を読める方を対象に、分析、パイプライン、ML、ガバナンスにまたがる例を扱います。

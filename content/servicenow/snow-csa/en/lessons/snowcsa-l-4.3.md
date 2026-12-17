@@ -10,12 +10,12 @@ origin: ai-draft
 sources:
   - url: https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flows.html
     title: "Building flows in Workflow Studio (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["default process automation builder"]
+    checked: 2026-12-17
+    expect: ["process automation builder used to create flows"]
   - url: https://www.servicenow.com/docs/r/application-development/flow-designer.html
     title: "Flow Designer (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["without coding", "using Flow Designer over legacy workflows"]
+    checked: 2026-12-17
+    expect: ["record operations without having to code", "using Flow Designer over the legacy workflow"]
   - url: https://www.servicenow.com/docs/r/build-workflows/workflow-studio/flow-triggers.html
     title: "Flow trigger types (ServiceNow Docs)"
     checked: 2026-12-11

@@ -18,9 +18,9 @@ sources:
   - cosign verify-blob
 - url: https://kubernetes.io/releases/download/
   title: Download Kubernetes (Kubernetes)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - checksum | signature | cert
+  - download Kubernetes components (and their checksums)
   - Download Kubernetes component binaries
 review:
   expert:

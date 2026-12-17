@@ -1,6 +1,11 @@
 ---
 exam: dva-c03
 lang: pt-br
+domain_names:
+  dva3-1: "Desenvolvimento com serviços da AWS"
+  dva3-2: "Segurança"
+  dva3-3: "Testes e implantação"
+  dva3-4: "Solução de problemas e otimização"
 level: Intermediário
 summary: "Desenvolva e proteja aplicações na AWS, depois teste, implante, diagnostique e otimize."
 audience: "Desenvolvedores com experiência prática em aplicações na AWS que estão se preparando para AWS Certified Developer Associate (DVA-C03)."

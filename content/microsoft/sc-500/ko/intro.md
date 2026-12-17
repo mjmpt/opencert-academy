@@ -1,6 +1,11 @@
 ---
 exam: sc-500
 lang: ko
+domain_names:
+  sc500-1: "ID, 액세스 및 거버넌스"
+  sc500-2: "스토리지, 데이터베이스 및 네트워크 보호"
+  sc500-3: "컴퓨팅 보호"
+  sc500-4: "보안 태세 관리 및 모니터링"
 level: 중급
 summary: "Azure 클라우드 인프라, ID, 스토리지, 데이터베이스, 네트워킹, AI 워크로드, Defender for Cloud, Microsoft Sentinel 및 Security Copilot에 대한 엔드투엔드 보안 제어를 구현합니다."
 audience: "Microsoft Azure, 하이브리드 및 멀티클라우드 워크로드, Microsoft Entra ID, 엔터프라이즈 AI 애플리케이션을 보호하는 클라우드 보안 엔지니어를 대상으로 합니다."

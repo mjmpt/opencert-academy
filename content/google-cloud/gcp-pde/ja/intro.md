@@ -1,6 +1,12 @@
 ---
 exam: gcp-pde
 lang: ja
+domain_names:
+  pde-1: "データ処理システムの設計"
+  pde-2: "データの取り込みと処理"
+  pde-3: "データの保存"
+  pde-4: "分析用データの準備と活用"
+  pde-5: "データワークロードの保守と自動化"
 level: 上級
 summary: "Professional Data Engineer: 安全で信頼できるデータシステムを設計し、規模でデータを取り込み処理し、ウェアハウスとレイクに保存し、分析とAI向けに準備し、費用対効果よく運用します。"
 audience: "Google Cloud上でパイプラインを設計し運用するデータエンジニアで、Professional Data Engineer試験ガイドに対してそのスキルを証明したい方です。"

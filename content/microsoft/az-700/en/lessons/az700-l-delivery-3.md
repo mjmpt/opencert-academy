@@ -33,10 +33,10 @@ sources:
   - Assign weights to your origins to determine how traffic gets distributed
 - url: https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/how-to-configure-https-custom-domain
   title: Configure HTTPS on a custom domain (Microsoft Learn)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - Azure Front Door supports Azure-managed certificates and customer-managed certificates
-  - configure both types of certificates for your Azure Front Door custom domains
+  - an Azure Front Door-managed certificate
+  - customer-managed certificate (BYOC)
 - url: https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching
   title: Caching with Azure Front Door (Microsoft Learn)
   checked: '2026-12-13'

@@ -25,9 +25,9 @@ sources:
   - Don't include personally identifiable or sensitive information
 - url: https://docs.cloud.google.com/infrastructure-manager/docs/preview-deployment-update?hl=en
   title: Preview an update to a deployment
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - A preview describes the actions to actuate a specific Terraform configuration
+  - a preview runs the Terraform plan command without applying the configuration
   - --git-source-repo
 review:
   expert:

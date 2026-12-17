@@ -1,6 +1,15 @@
 ---
 exam: isc2-cissp
 lang: zh-hans
+domain_names:
+  cissp-1: "安全与风险管理"
+  cissp-2: "资产安全"
+  cissp-3: "安全架构与工程"
+  cissp-4: "通信与网络安全"
+  cissp-5: "身份与访问管理 (IAM)"
+  cissp-6: "安全评估与测试"
+  cissp-7: "安全运营"
+  cissp-8: "软件开发安全"
 level: 高级
 summary: "CISSP 的八个领域，从安全与风险管理到软件开发安全，面向经验丰富的专业人员。"
 audience: "面向在至少两个 CISSP 领域中拥有数年有偿工作经验的安全专业人员。"

@@ -1,6 +1,12 @@
 ---
 exam: hpe6-a86
 lang: es
+domain_names:
+  a86-1: "Arquitecturas y tecnologías básicas de red"
+  a86-2: "Productos y funciones de HPE Aruba Networking"
+  a86-3: "Instalación, configuración y validación de redes cableadas"
+  a86-4: "Diagnóstico, operación y mantenimiento"
+  a86-5: "Gestión y supervisión de redes"
 level: Asociado
 summary: "Fundamentos de switching de HPE Aruba Networking: bases de capa 1 a capa 3, VLAN, spanning tree, agregación de enlaces, productos y herramientas CX, e instalación, validación y resolución de problemas de redes cableadas en switches AOS-CX."
 audience: "Para personal técnico de red que instala, configura y soporta switches de acceso cableado de HPE Aruba Networking en redes de sucursal y campus."

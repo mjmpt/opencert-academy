@@ -56,8 +56,10 @@ The browser edition has no server, no accounts, no database and no email: it is 
 | B6 | HTTPS enforced by GitHub Pages | PASS | 2026-12-05 | GitHub API `https_enforced: true` |
 | B7 | Private vulnerability reporting on; `SECURITY.md` explains how to report | PASS | 2026-12-05 | GitHub API, `SECURITY.md` |
 | B8 | Browser-edition Terms of Use and Privacy Notice in 16 languages, vendor disclaimer footer on every page (L1); lawyer review done | PASS | 2026-12-05 | `legal/<lang>/terms-browser.md`, `privacy-browser.md` |
-| B9 | Site built in CI with 0 missing internal links; deploy started by a person (workflow_dispatch only) | PASS | 2026-12-05 | `pages` workflow run |
+| B9 | Site built in CI with 0 missing internal links | PASS | 2026-12-05 | `pages` workflow run |
 | B10 | `security.txt` (RFC 9116) published at `/.well-known/security.txt`, naming the private vulnerability reporting page | PASS | 2026-12-12 | `TestStaticExport`; `evidence/2026-12-12-hardening.md` |
+
+The original browser release used manual deployment. Pages now builds on changes to site inputs on main and on manual runs. Both paths require the build and CI checks to pass before deployment. See [the December 17 review](evidence/2026-12-17-browser-audit.md).
 
 GitHub Pages cannot send HTTP headers (HSTS, X-Frame-Options), so V2 does not apply in full; the meta CSP covers scripts, styles and connections.
 

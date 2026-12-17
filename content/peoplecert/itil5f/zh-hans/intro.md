@@ -1,6 +1,14 @@
 ---
 exam: itil5f
 lang: zh-hans
+domain_names:
+  itil-1: "ITIL 核心术语与定义"
+  itil-2: "产品与服务管理的 ITIL 四个维度"
+  itil-3: "ITIL 产品与服务生命周期"
+  itil-4: "ITIL 价值体系"
+  itil-5: "价值流识别、映射与管理"
+  itil-6: "ITIL 与 AI"
+  itil-7: "ITIL 与其他框架"
 level: 基础级
 summary: "面向 PeopleCert ITIL 基础认证（第五版）的核心术语、四个维度、产品与服务生命周期、ITIL 价值体系、价值流、AI 及其他框架。"
 audience: "面向信息技术和数字服务员工、服务台从业人员，以及任何刚起步从事服务管理职业或在工作中采用 ITIL（第五版）的人。"

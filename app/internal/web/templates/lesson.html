@@ -1,5 +1,5 @@
 {{define "mainclass"}}full{{end}}
-{{define "content"}}{{$e := .D.exam}}{{$l := .D.lesson}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$m := .D.module}}
+{{define "content"}}{{$e := .D.exam}}{{$local := and (ne .Lang "en") (not .D.fallback)}}{{$l := .D.lesson}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$m := .D.module}}
 <div class="player-bar">
   <div class="wrap">
     <a class="course" href="{{.L (print "/exams/" $e.ID "/")}}">{{template "icon" "back"}}<span>{{$e.Name}}</span></a>
@@ -16,7 +16,7 @@
       <h3>{{$.T "course.section"}} {{.Number}} · {{.Domain.Name}}</h3>
       {{range .Modules}}{{if .Lessons}}
       <div class="omod">
-        <p><span>{{.Number}}</span>{{.Name}}</p>
+        <p><span>{{.Number}}</span>{{if $local}}{{$.T "course.module"}}{{else}}{{.Name}}{{end}}</p>
         <ol>
           {{range .Lessons}}
           <li class="{{if index $done .ID}}done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
@@ -34,7 +34,7 @@
 
   <article class="lesson">
     <header class="lhead">
-      {{if $m}}<p class="eyebrow">{{.T "course.module"}} {{$m.Number}} · {{$m.Name}}</p>{{end}}
+      {{if $m}}<p class="eyebrow">{{.T "course.module"}} {{$m.Number}} · {{if $local}}{{$.D.section.Domain.Name}}{{else}}{{$m.Name}}{{end}}</p>{{end}}
       <h1{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Title}}</h1>
       <div class="lmeta">
         <span>{{template "icon" "book"}}{{.T "lesson.pos" .D.pos $total}}</span>
@@ -46,7 +46,7 @@
       {{if $l.Summary}}<p class="lsum"{{if .D.fallback}} lang="en" dir="ltr"{{end}}>{{$l.Summary}}</p>{{end}}
     </header>
     {{if .D.fallback}}<p class="notice">{{.T "lesson.fallback"}}</p>{{end}}
-    <ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li><span class="oid">{{.}}</span>{{objName .}}</li>{{end}}</ul>
+    <ul class="objectives" aria-label="{{.T "lesson.objectives"}}">{{range $l.ObjectiveIDs}}<li>{{if and $local $m}}<a class="oid" href="{{$.L (print "/exams/" $e.ID "/")}}#obj-{{$m.ID}}">{{.}}</a>{{else}}<span class="oid">{{.}}</span>{{objName .}}{{end}}</li>{{end}}</ul>
     {{/* Filled by app.js from the lesson's section headings. */}}
     <nav class="ltoc" data-ltoc hidden aria-labelledby="ltoc-h"><p class="ltoc-h" id="ltoc-h">{{.T "lesson.toc"}}</p><ol></ol></nav>
 

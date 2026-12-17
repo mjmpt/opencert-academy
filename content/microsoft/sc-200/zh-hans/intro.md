@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: zh-hans
+domain_names:
+  sc200-1: "安全运营环境管理"
+  sc200-2: "安全事件响应"
+  sc200-3: "威胁搜寻"
 level: 中级
 summary: "使用 Microsoft Defender XDR 和 Microsoft Sentinel 运行安全运营：检测、调查、响应和狩猎。"
 audience: "面向使用 Microsoft 安全工具的 SOC 分析人员和事件响应人员，建议在通过 SC-900 后学习。"

@@ -21,10 +21,10 @@ explanation:
     b: "Makes recirculation worse."
     c: "Mixes hot and cold air."
 sources:
-  - url: https://csrc.nist.gov/glossary/term/availability
-    title: "Availability (NIST CSRC glossary)"
-    checked: 2026-11-24
-    expect: ["availability"]
+  - url: https://docs.oracle.com/cd/E19088-01/v445.srvr/819-5730-10/rackmount.html
+    title: "Site Planning Guide for Sun Servers (Oracle)"
+    checked: 2026-12-17
+    expect: ["hot and cold aisles", "install blanking panels"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

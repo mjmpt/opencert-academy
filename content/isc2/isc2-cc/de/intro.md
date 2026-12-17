@@ -1,6 +1,12 @@
 ---
 exam: isc2-cc
 lang: de
+domain_names:
+  cc-1: "Sicherheitsprinzipien"
+  cc-2: "Sicherheitsgovernance"
+  cc-3: "Identitäts- und Zugriffsverwaltung (IAM)"
+  cc-4: "Netzwerk- und Cloudsicherheit"
+  cc-5: "Sicherheitsbetrieb und Vorfallreaktion"
 level: Einsteiger
 summary: "Sicherheitsprinzipien, Business Continuity, Zugriffskontrolle, Netzwerksicherheit und Sicherheitsbetrieb für Einsteiger in das Fachgebiet."
 audience: "Für Studierende, Quereinsteiger und IT-Mitarbeiter, die eine erste Sicherheitszertifizierung anstreben."

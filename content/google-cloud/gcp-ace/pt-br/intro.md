@@ -1,6 +1,11 @@
 ---
 exam: gcp-ace
 lang: pt-br
+domain_names:
+  ace-1: "Configuração do ambiente de nuvem"
+  ace-2: "Planejamento e implementação da solução"
+  ace-3: "Operação da solução na nuvem"
+  ace-4: "Configuração de acesso e segurança"
 level: Intermediário
 summary: "Implante, opere e proteja cargas de trabalho no Google Cloud com o console e a CLI gcloud."
 audience: "Para engenheiros que configuram e operam projetos no Google Cloud."

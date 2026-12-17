@@ -1,6 +1,12 @@
 ---
 exam: aif-c01
 lang: es
+domain_names:
+  aif-1: "Fundamentos de IA y aprendizaje automático"
+  aif-2: "Fundamentos de IA generativa"
+  aif-3: "Aplicaciones de los modelos fundacionales"
+  aif-4: "Pautas para una IA responsable"
+  aif-5: "Seguridad, cumplimiento y gobernanza de IA"
 level: Inicial
 summary: "IA, aprendizaje automático e IA generativa en AWS, con IA responsable y seguridad."
 audience: "Para personas que usan o deciden sobre soluciones de IA en AWS sin construir modelos ellas mismas."

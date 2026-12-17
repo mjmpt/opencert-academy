@@ -1,6 +1,11 @@
 ---
 exam: az-305
 lang: pt-br
+domain_names:
+  az305-1: "Identidade, governança e monitoramento"
+  az305-2: "Armazenamento de dados"
+  az305-3: "Continuidade dos negócios"
+  az305-4: "Projeto de infraestrutura"
 level: Avançado
 summary: "Projete soluções do Azure para identidade, governança, dados, continuidade de negócios, computação, aplicações, migração e rede."
 audience: "Para arquitetos e administradores sênior que projetam soluções no Azure. A Microsoft exige a certificação Azure Administrator Associate (AZ-104) para obter a credencial de especialista."

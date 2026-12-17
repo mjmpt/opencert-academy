@@ -72,8 +72,10 @@ func (lib *Library) Course(examID, lang string) *Course {
 	}
 	c := &Course{Exam: e, at: map[string]int{}}
 	for di := range e.Domains {
-		d := &e.Domains[di]
-		sec := &Section{Number: strconv.Itoa(di + 1), Domain: d}
+		// Keep the shared registry immutable across simultaneous page requests.
+		d := e.Domains[di]
+		d.Name = lib.DomainName(e.ID, lang, d.ID, d.Name)
+		sec := &Section{Number: strconv.Itoa(di + 1), Domain: &d}
 		if len(d.Objectives) == 0 {
 			sec.Modules = append(sec.Modules, &Module{Number: sec.Number, ID: d.ID, Name: d.Name})
 		}

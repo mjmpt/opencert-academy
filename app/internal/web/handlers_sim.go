@@ -222,6 +222,9 @@ func (s *Server) simResult(w http.ResponseWriter, r *http.Request) {
 	}
 	var domains []sim.DomainScore
 	json.Unmarshal(a.DomainScores, &domains)
+	for i, d := range domains {
+		domains[i].Name = s.lib.DomainName(e.ID, lang, d.DomainID, d.Name)
+	}
 	var items []resultItem
 	for i, id := range a.QuestionIDs {
 		q := s.lib.Question(id, lang)

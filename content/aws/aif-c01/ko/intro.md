@@ -1,6 +1,12 @@
 ---
 exam: aif-c01
 lang: ko
+domain_names:
+  aif-1: "AI 및 기계 학습 기초"
+  aif-2: "생성형 AI 기초"
+  aif-3: "파운데이션 모델 활용"
+  aif-4: "책임 있는 AI 지침"
+  aif-5: "AI 보안, 규정 준수 및 거버넌스"
 level: 입문
 summary: "AWS의 AI, 머신러닝, 생성형 AI 개념과 책임 있는 AI 및 보안."
 audience: "AI 모델을 직접 만들지 않고 AWS의 AI 솔루션을 사용하거나 이에 대해 결정하는 사람을 위한 과정입니다."

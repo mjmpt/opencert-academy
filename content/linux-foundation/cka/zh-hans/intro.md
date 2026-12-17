@@ -1,6 +1,12 @@
 ---
 exam: cka
 lang: zh-hans
+domain_names:
+  cka-1: "集群架构、安装与配置"
+  cka-2: "工作负载与调度"
+  cka-3: "服务与网络"
+  cka-4: "存储"
+  cka-5: "故障排除"
 level: 中级
 summary: "涵盖 kubeadm 集群架构、高可用与生命周期、工作负载和调度、包括 Gateway API 在内的服务与网络、存储，以及 Kubernetes v1.37 CKA 实操考试所需的故障排除。"
 audience: "准备参加 CKA 实操考试的集群管理员。他们需要练习在真实集群环境中执行 kubectl 任务，而不只是学习选择题理论。"

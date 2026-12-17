@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: es
+domain_names:
+  pmp-ppl: "Personas"
+  pmp-prc: "Proceso"
+  pmp-bus: "Entorno de negocio"
 level: Profesional
 summary: "Liderazgo de proyectos en Personas, Proceso y Entorno de negocio para el examen Project Management Professional (PMP) de PMI."
 audience: "Líderes de proyectos experimentados que necesitan prepararse para el examen PMP mediante práctica basada en escenarios."

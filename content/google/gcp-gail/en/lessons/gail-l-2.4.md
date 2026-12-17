@@ -14,8 +14,8 @@ sources:
     expect: ["Agent Development Kit", "RAG Engine", "Vector Search"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/agent-studio
     title: "Agent Studio overview"
-    checked: 2026-12-06
-    expect: ["Interactive canvas view", "summarized history minimap"]
+    checked: 2026-12-17
+    expect: ["export snippets using View Code", "test responses across up to two models"]
   - url: https://docs.cloud.google.com/gemini-enterprise-agent-platform/build/adk
     title: "ADK"
     checked: 2026-12-06
@@ -49,7 +49,7 @@ After piloting a prebuilt internal assistant, an engineering organization needs 
 Every custom build on **Gemini Enterprise Agent Platform** starts with choosing a model and shaping its instructions:
 
 - **Model Garden** serves as the central catalog to discover, test, customize, and deploy models from Google, partners, and open-source communities. It groups models into **Foundation models** (customizable via Agent Studio, API, or SDK), **Fine-tunable models** (tuned via custom notebooks or pipelines), and **Task-specific solutions** (mostly ready-to-use prebuilt models). Teams can filter by task, collection, provider, or feature, review security scan indicators, and enforce organization policies to restrict deployments to vetted models.
-- **Agent Studio** is the centralized workspace for discovering models, refining system instructions, and optimizing prompts before scaling into production code. It features an **Interactive canvas view** (dual-pane visual design alongside live code preview), natural-language prompt refinement with side-by-side comparison, a **summarized history minimap** and slash commands for long prompts, adjustable thinking levels, structured output controls, customizable safety filters, and direct grounding toggles (**Google Search**, **Google Maps**, **RAG Engine**, **Agent Search**, or **Elasticsearch**). Teams can prototype with models such as **Gemini 3.7 Flash**, **Nano Banana 2** for low-latency image generation, and **Veo 3.1** for video.
+- **Agent Studio** provides a workspace for testing prompts before writing production code. In Configure, set the system prompt and choose the safety filters. Use Improve prompt to refine instructions. Compare models lets you run the same input against two models. Check whether each response uses the evidence you expect. Choose a grounding source such as Google Search or your own content in RAG Engine. Use View Code to export a snippet for the application.
 
 ### Grounding and RAG options: Agent Search, RAG Engine and component APIs
 
@@ -110,12 +110,12 @@ Both teams work on the same governed platform while using the exact level of abs
 - **Using raw model prompts when strict fact verification is required.** For high-stakes claims or policy answers, pair **RAG Engine** or **Agent Search** with the **Check grounding API** so statements are checked against retrieved chunks before users see them.
 - **Rebuilding agent infrastructure from scratch on raw VMs.** **Agent Runtime** handles scaling, container builds, **VPC-SC**, **IAM**, sessions, and memory banks out of the box, letting engineers focus on agent logic.
 - **Assuming ADK locks teams into one programming language or framework.** ADK supports Python, TypeScript, Go, and Java, while **Agent Runtime** also offers managed SDK templates for LangChain, LangGraph, AG2, and LlamaIndex plus custom containers for CrewAI or proprietary frameworks.
-- **Skipping Agent Studio before writing full orchestration code.** Using **Agent Studio**'s dual-pane canvas, prompt comparison, and grounding toggles catches instruction flaws and safety filter issues before investing in custom code.
+- **Skipping prompt tests.** Compare responses in Agent Studio with the same input and grounding source. Check whether safety filters block valid claims before building the full workflow.
 - **Overlooking production lifecycle tooling.** Deploying an agent is only step one; use the **Agents CLI** with Terraform, Cloud Build, Cloud Trace, and Agent Platform observability traces to keep production agents testable and auditable.
 
 ## Exam focus
 
-- Know the distinct role of each **Agent Platform** building tool: **Model Garden** (model discovery, scanning, org policies), **Agent Studio** (visual canvas, prompt refinement, grounding toggles), **Agent Search** (managed RAG search), **RAG Engine** (managed context framework with corpora and Top-K Similarity), **ADK** (multi-language open-source multi-agent framework), and **Agent Runtime** (managed containerized execution).
+- Know the distinct role of each **Agent Platform** building tool: **Model Garden** (model discovery, scanning, org policies), **Agent Studio** (model comparison, prompt refinement, grounding toggles), **Agent Search** (managed RAG search), **RAG Engine** (managed context framework with corpora and Top-K Similarity), **ADK** (multi-language open-source multi-agent framework), and **Agent Runtime** (managed containerized execution).
 - Understand the mix-and-match RAG component APIs: **Grounding generation API**, **Document layout parser**, **Vector Search**, and **Check grounding API**.
 - Recognize **Agent Runtime** framework support levels (**Full integration** for ADK, **SDK integration** for LangChain/LangGraph/AG2/LlamaIndex, **Custom template** for CrewAI/custom), **A2A** interoperability, and **Agents CLI** production automation (Terraform, Cloud Build, Cloud Trace).
 - Connect business requirements to build choices: choose **Agent Studio** and **Agent Search** or **RAG Engine** for faster low-code grounding, and **ADK** plus **Agent Runtime** for custom multi-agent workflows.

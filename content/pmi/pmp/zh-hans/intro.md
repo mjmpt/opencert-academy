@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: zh-hans
+domain_names:
+  pmp-ppl: "人员"
+  pmp-prc: "过程"
+  pmp-bus: "商业环境"
 level: 专业级
 summary: "面向 PMI 项目管理专业人士（PMP）考试的项目领导力，涵盖人员、过程和商业环境三大领域。"
 audience: "需要通过情境练习备考 PMP 考试的资深项目负责人。"

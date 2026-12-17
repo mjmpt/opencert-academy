@@ -1,7 +1,13 @@
 ---
 exam: github-actions
 lang: ko
-level: Associate
+domain_names:
+  gha-author: "워크플로 작성 및 관리"
+  gha-consume: "워크플로 사용 및 문제 해결"
+  gha-actions: "액션 작성 및 유지 관리"
+  gha-enterprise: "기업용 GitHub Actions 관리"
+  gha-secure: "자동화 보안 및 최적화"
+level: 중급
 summary: 여러 저장소에서 GitHub Actions 워크플로와 재사용 가능한 액션을 구축하고, 문제를 해결하며, 보안을 강화합니다.
 audience: YAML을 읽고 저장소 변경 사항을 검토할 수 있으며 GitHub Actions Certification을 준비하는 관리자와 개발자
 goal: 트리거부터 아티팩트까지 실행 과정을 추적하고 공유 러너, 자격 증명 및 릴리스를 보호하는 제어 방법을 선택합니다.

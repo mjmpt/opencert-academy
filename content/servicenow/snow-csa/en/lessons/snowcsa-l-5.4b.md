@@ -10,12 +10,12 @@ origin: ai-draft
 sources:
   - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-landing-page.html
     title: "Common Service Data Model (CSDM) (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["standardized data model that ServiceNow administrators should use"]
+    checked: 2026-12-17
+    expect: ["the CSDM is the data model that admins should follow"]
   - url: https://www.servicenow.com/docs/r/servicenow-platform/common-service-data-model-csdm/csdm-conceptual-model.html
     title: "CSDM data domains (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["structure configuration items (CIs) and their relationships"]
+    checked: 2026-12-17
+    expect: ["configuration items (CIs) and relationships between CIs"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

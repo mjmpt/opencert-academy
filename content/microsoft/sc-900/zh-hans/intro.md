@@ -1,6 +1,11 @@
 ---
 exam: sc-900
 lang: zh-hans
+domain_names:
+  sc900-1: "安全、合规与身份概念"
+  sc900-2: "Microsoft Entra 功能"
+  sc900-3: "Microsoft 安全解决方案"
+  sc900-4: "Microsoft 合规解决方案"
 level: "入门"
 summary: "安全、合规与身份概念，以及提供这些能力的 Microsoft 服务。"
 audience: "面向希望初步了解 Microsoft 安全、合规与身份能力的业务人员和 IT 人员。"

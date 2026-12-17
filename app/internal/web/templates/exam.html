@@ -1,8 +1,8 @@
 {{define "mainclass"}}full{{end}}
-{{define "content"}}{{$e := .D.exam}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$pct := pct .D.doneCount $total}}{{$curID := ""}}{{with .D.continue}}{{$curID = .ID}}{{end}}
+{{define "content"}}{{$e := .D.exam}}{{$local := and (ne .Lang "en") (has .D.courseLangs .Lang)}}{{$c := .D.course}}{{$done := .D.done}}{{$total := len $c.Lessons}}{{$pct := pct .D.doneCount $total}}{{$curID := ""}}{{with .D.continue}}{{$curID = .ID}}{{end}}
 <section class="feature course-hero">
   <div class="wrap">
-    <nav class="crumbs" aria-label="breadcrumb"><a href="{{.L "/"}}">{{.T "site.home"}}</a><span>/</span><a href="{{.L "/"}}#catalog">{{.T "nav.exams"}}</a><span>/</span><span>{{if known $e.Code}}{{$e.Code}}{{else}}{{$e.Name}}{{end}}</span></nav>
+    <nav class="crumbs" aria-label="{{.T "nav.exams"}}"><a href="{{.L "/"}}">{{.T "site.home"}}</a><span>/</span><a href="{{.L "/"}}#catalog">{{.T "nav.exams"}}</a><span>/</span><span>{{if known $e.Code}}{{$e.Code}}{{else}}{{$e.Name}}{{end}}</span></nav>
     <div class="course-top">
       <div>
         {{$info := .D.info}}
@@ -62,12 +62,12 @@
     {{end}}
     <section class="learn-box">
       <h2>{{.T "course.learn_h"}}</h2>
-      <ul class="learn-grid">{{range $e.Domains}}{{range .Objectives}}<li>{{template "icon" "check"}}<span>{{.Name}}</span></li>{{end}}{{end}}</ul>
-      {{$x := 0.0}}<svg class="segbar" data-segbar viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{range $i, $d := $e.Domains}}{{if $i}}, {{end}}{{$d.Name}}{{if known $d.Weight}} {{$d.Weight}}{{end}}{{end}}">
+      <ul class="learn-grid">{{range $c.Sections}}{{range .Modules}}<li>{{template "icon" "check"}}<span>{{if $local}}{{range $i,$l := .Lessons}}{{if $i}} · {{end}}{{$l.Title}}{{else}}{{.ID}}{{end}}{{else}}{{.Name}}{{end}}</span></li>{{end}}{{end}}</ul>
+      {{$x := 0.0}}<svg class="segbar" data-segbar viewBox="0 0 100 4" preserveAspectRatio="none" role="img" aria-label="{{range $i, $sec := $c.Sections}}{{$d := $sec.Domain}}{{if $i}}, {{end}}{{$d.Name}}{{if known $d.Weight}} {{$d.Weight}}{{end}}{{end}}">
         <rect class="segbg" width="100" height="4"></rect>
-        {{range $i, $d := $e.Domains}}{{if $d.WeightValue}}<rect class="segc{{add (mod $i 3) 1}}" x="{{printf "%.1f" $x}}" y="0" width="{{printf "%.1f" $d.WeightValue}}" height="4"></rect>{{$x = addf $x $d.WeightValue}}{{end}}{{end}}
+        {{range $i, $sec := $c.Sections}}{{$d := $sec.Domain}}{{if $d.WeightValue}}<rect class="segc{{add (mod $i 3) 1}}" x="{{printf "%.1f" $x}}" y="0" width="{{printf "%.1f" $d.WeightValue}}" height="4"></rect>{{$x = addf $x $d.WeightValue}}{{end}}{{end}}
       </svg>
-      <div class="seglegend">{{range $i, $d := $e.Domains}}<span><i class="segdot{{add (mod $i 3) 1}}"></i>{{$d.Name}}{{if known $d.Weight}} <b>{{$d.Weight}}</b>{{end}}</span>{{end}}</div>
+      <div class="seglegend">{{range $i, $sec := $c.Sections}}{{$d := $sec.Domain}}<span><i class="segdot{{add (mod $i 3) 1}}"></i>{{$d.Name}}{{if known $d.Weight}} <b>{{$d.Weight}}</b>{{end}}</span>{{end}}</div>
     </section>
 
     <div class="curr-head"><h2>{{.T "course.content"}}</h2><p>{{.T "course.content_meta" (len $c.Sections) $c.ModuleCount $total $c.Minutes}}</p></div>
@@ -78,7 +78,7 @@
       <details class="mod{{if not .Lessons}} empty{{end}}" {{if .Lessons}}open{{end}}>
         <summary>
           <span class="mnum">{{.Number}}</span>
-          <span class="mt"><b>{{.Name}}</b><span>{{if .Lessons}}{{$.TN "home.lessons" (len .Lessons)}} · {{$.T "course.min" .Minutes}}{{else}}{{$.T "course.module_soon"}}{{end}}</span></span>
+          <span class="mt"><b>{{if $local}}{{$.T "course.module"}} · <bdi>{{.ID}}</bdi>{{else}}{{.Name}}{{end}}</b><span>{{if .Lessons}}{{$.TN "home.lessons" (len .Lessons)}} · {{$.T "course.min" .Minutes}}{{else}}{{$.T "course.module_soon"}}{{end}}</span></span>
           <span class="chev">{{template "icon" "arrow"}}</span>
         </summary>
         {{if .Lessons}}
@@ -92,7 +92,7 @@
           {{end}}
         </ol>
         {{end}}
-        {{if .Skills}}<details class="skills"><summary>{{$.T "course.skills" (len .Skills)}}</summary><ul>{{range .Skills}}<li><span class="oid">{{.ID}}</span> {{.Name}}</li>{{end}}</ul></details>{{end}}
+        {{if or $local .Skills}}<details class="skills" id="obj-{{.ID}}"><summary>{{if $local}}{{$.T "exam.objectives"}} · <bdi>{{.ID}}</bdi> (<span lang="en" dir="ltr">English</span>){{else}}{{$.T "course.skills" (len .Skills)}}{{end}}</summary><ul lang="en" dir="ltr">{{if $local}}<li>{{.Name}}</li>{{end}}{{range .Skills}}<li><span class="oid">{{.ID}}</span> {{.Name}}</li>{{end}}</ul></details>{{end}}
       </details>
       {{end}}
     </section>
@@ -150,12 +150,15 @@
       <h2>{{.T "exam.facts"}}</h2>
       <dl class="facts">
         <dt>{{.T "exam.code"}}</dt><dd>{{.Fact $e.Code}}</dd>
-        <dt>{{.T "exam.version"}}</dt><dd>{{$e.Version}}</dd>
+        <dt>{{.T "exam.version"}}</dt><dd>{{examFact .Lang $e.Version}}</dd>
         {{if $e.DurationMinutes.Int}}<dt>{{.T "exam.duration"}}</dt><dd>{{.T "exam.minutes" $e.DurationMinutes.Int}}</dd>{{end}}
         <dt>{{.T "exam.questions"}}</dt><dd>{{.Fact $e.QuestionCount}}</dd>
         <dt>{{.T "exam.passing"}}</dt><dd>{{.Fact $e.PassingScore}}</dd>
-        <dt>{{.T "exam.languages"}}</dt><dd>{{range $i, $l := $e.ExamLanguages}}{{if $i}}, {{end}}{{$l}}{{end}}</dd>
+        <dt>{{.T "exam.languages"}}</dt><dd>{{range $i, $l := $e.ExamLanguages}}{{if $i}}, {{end}}<bdi>{{langname (normalizeLang $l)}} ({{$l}})</bdi>{{end}}</dd>
       </dl>
+      {{if $local}}<details class="skills"><summary>{{.T "exam.facts"}} (<span lang="en" dir="ltr">English</span>)</summary>
+        <dl class="facts" lang="en" dir="ltr"><dt>Version</dt><dd>{{$e.Version}}</dd><dt>Questions</dt><dd>{{$e.QuestionCount}}</dd><dt>Passing score</dt><dd>{{$e.PassingScore}}</dd></dl>
+      </details>{{end}}
       <p class="muted small">{{.T "exam.facts_note"}}</p>
       <h3>{{.T "exam.official"}}</h3>
       <ul class="sources">{{range $e.Sources}}<li><a href="{{.}}" rel="noopener noreferrer" target="_blank">{{.}}</a></li>{{end}}</ul>

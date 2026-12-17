@@ -1,6 +1,13 @@
 ---
 exam: ccst-net
 lang: ja
+domain_names:
+  ccst-1: "標準と概念"
+  ccst-2: "アドレスとサブネット形式"
+  ccst-3: "エンドポイントとメディアの種類"
+  ccst-4: "インフラストラクチャ"
+  ccst-5: "問題の診断"
+  ccst-6: "セキュリティ"
 level: 初級
 summary: "初級ネットワークサポート向けの標準と概念、アドレスとサブネット形式、エンドポイントとメディア、インフラストラクチャ、問題の診断、およびセキュリティ。"
 audience: "Cisco Certified Support Technician (CCST) Networking 試験 (100-150) の受験準備をしている新人技術者、キャリアチェンジを目指す方、学生、および初めてヘルプデスク業務に就く方向けです。"

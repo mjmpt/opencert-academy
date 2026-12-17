@@ -1,6 +1,11 @@
 ---
 exam: dva-c02
 lang: pt-br
+domain_names:
+  dva-1: "Desenvolvimento com serviços da AWS"
+  dva-2: "Segurança"
+  dva-3: "Implantação"
+  dva-4: "Solução de problemas e otimização"
 level: Intermediário
 summary: "Escreva, proteja, implante e diagnostique aplicações na AWS, com foco nos serviços serverless."
 audience: "Para desenvolvedores que criam aplicações na AWS e já escreveram código que chama serviços da AWS."

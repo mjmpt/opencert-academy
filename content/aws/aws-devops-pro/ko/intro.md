@@ -1,6 +1,13 @@
 ---
 exam: aws-devops-pro
 lang: ko
+domain_names:
+  awsdop-1: "SDLC 자동화"
+  awsdop-2: "구성 관리 및 IaC"
+  awsdop-3: "복원력 있는 클라우드 솔루션"
+  awsdop-4: "모니터링 및 로깅"
+  awsdop-5: "인시던트 및 이벤트 대응"
+  awsdop-6: "보안 및 규정 준수"
 level: 프로페셔널
 summary: DOP-C02 전체 범위에 걸쳐 안전하고 신뢰할 수 있으며 관찰 가능한 AWS 제공 시스템을 설계하고 운영할 준비를 하세요.
 audience: 제공, 인프라, 복원력, 운영, 인시던트 대응 및 보안 전반에서 AWS Certified DevOps Engineer Professional 자격을 준비하는 엔지니어와 관리자.

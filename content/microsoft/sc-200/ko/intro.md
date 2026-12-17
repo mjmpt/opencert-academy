@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: ko
+domain_names:
+  sc200-1: "보안 운영 환경 관리"
+  sc200-2: "보안 인시던트 대응"
+  sc200-3: "위협 헌팅"
 level: 중급
 summary: "Microsoft Defender XDR 및 Microsoft Sentinel로 보안 운영을 수행하여 위협을 탐지, 조사, 대응 및 헌팅합니다."
 audience: "SC-900 이후 Microsoft 보안 도구를 다루는 SOC 분석가 및 인시던트 대응 담당자를 대상으로 합니다."

@@ -1,6 +1,12 @@
 ---
 exam: az-104
 lang: de
+domain_names:
+  az104-1: "Azure-Identitäten und Governance"
+  az104-2: "Speicherverwaltung"
+  az104-3: "Azure-Computeressourcen"
+  az104-4: "Virtuelle Netzwerke"
+  az104-5: "Überwachung und Wartung von Azure-Ressourcen"
 level: Mittel
 summary: "Tägliche Azure-Administration: Identitäten, Governance, Speicher, Compute, Netzwerk und Überwachung."
 audience: "Für Administratoren, die Azure-Umgebungen betreiben, idealerweise nach AZ-900 und etwas Praxiserfahrung."

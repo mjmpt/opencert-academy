@@ -1,6 +1,11 @@
 ---
 exam: dva-c02
 lang: zh-hans
+domain_names:
+  dva-1: "使用 AWS 服务开发"
+  dva-2: "安全"
+  dva-3: "部署"
+  dva-4: "故障排除与优化"
 level: 中级
 summary: "在 AWS 上编写、保护、部署和排查应用程序，重点关注无服务器服务。"
 audience: "针对在 AWS 上构建应用程序且编写过调用 AWS 服务代码的开发人员。"

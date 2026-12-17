@@ -1,6 +1,11 @@
 ---
 exam: sc-900
 lang: id
+domain_names:
+  sc900-1: "Konsep keamanan, kepatuhan, dan identitas"
+  sc900-2: "Kemampuan Microsoft Entra"
+  sc900-3: "Solusi keamanan Microsoft"
+  sc900-4: "Solusi kepatuhan Microsoft"
 level: Pemula
 summary: "Konsep keamanan, kepatuhan, dan identitas, serta layanan Microsoft yang menyediakannya."
 audience: "Untuk kalangan bisnis dan TI yang menginginkan gambaran awal mengenai keamanan, kepatuhan, dan identitas Microsoft."

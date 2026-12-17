@@ -1,6 +1,9 @@
 ---
 exam: ai-901
 lang: zh-hant
+domain_names:
+  ai901-1: "AI 概念與功能"
+  ai901-2: "使用 Microsoft Foundry 實作 AI 解決方案"
 level: 入門
 summary: "AI 概念與負責任的 AI，以及用於建置 AI 解決方案的 Azure 服務。"
 audience: "適合想在 Azure 上取得第一張 AI 認證的技術人員與商業人員。"

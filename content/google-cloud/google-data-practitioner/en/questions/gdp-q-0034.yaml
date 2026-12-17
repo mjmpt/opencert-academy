@@ -33,9 +33,9 @@ explanation:
 sources:
 - url: https://docs.cloud.google.com/bigquery/docs/generate-text
   title: Google Cloud BigQuery documentation
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - same location as the connection
+  - connection must be in the same location as the dataset
 review:
   expert:
     by: ''

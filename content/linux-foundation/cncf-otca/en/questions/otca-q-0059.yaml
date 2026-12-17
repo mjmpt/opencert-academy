@@ -31,9 +31,9 @@ explanation:
 sources:
 - url: https://opentelemetry.io/docs/collector/transforming-telemetry/
   title: Transforming telemetry (OpenTelemetry)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - Telemetry that matches any condition is dropped
+  - filter processor drops any telemetry
 review:
   expert:
     by: ''

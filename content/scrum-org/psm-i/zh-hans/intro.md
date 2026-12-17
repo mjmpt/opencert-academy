@@ -1,6 +1,10 @@
 ---
 exam: psm-i
 lang: zh-hans
+domain_names:
+  psmi-framework: "理解和应用 Scrum 框架"
+  psmi-people: "培养个人与团队"
+  psmi-products: "敏捷产品管理"
 level: 基础
 summary: 围绕 Scrum 框架、团队发展和产品管理重点领域，备考 PSM I。
 audience: 备考 Scrum.org Professional Scrum Master I，且与 Scrum 团队协作或为其提供支持的人员。

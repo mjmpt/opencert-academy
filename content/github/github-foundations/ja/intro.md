@@ -1,6 +1,14 @@
 ---
 exam: github-foundations
 lang: ja
+domain_names:
+  ghf-1: "Git と GitHub の基礎"
+  ghf-2: "GitHub リポジトリの操作"
+  ghf-3: "GitHub での共同作業"
+  ghf-4: "最新の開発手法"
+  ghf-5: "プロジェクト管理"
+  ghf-6: "プライバシー、セキュリティ、管理"
+  ghf-7: "GitHub コミュニティ"
 level: 基礎
 summary: GitとGitHub、リポジトリの操作、コラボレーション、モダンな開発、プロジェクト管理、セキュリティ、管理、GitHubコミュニティに関する基礎スキルを身につけます。
 audience: GitHubでホストされているプロジェクトを閲覧または投稿する必要がある、新しい開発者、アナリスト、管理者。

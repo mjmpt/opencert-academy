@@ -1,6 +1,14 @@
 ---
 exam: github-foundations
 lang: pt-br
+domain_names:
+  ghf-1: "Fundamentos de Git e GitHub"
+  ghf-2: "Repositórios do GitHub"
+  ghf-3: "Colaboração no GitHub"
+  ghf-4: "Práticas modernas de desenvolvimento"
+  ghf-5: "Gestão de projetos"
+  ghf-6: "Privacidade, segurança e administração"
+  ghf-7: "Comunidade do GitHub"
 level: Fundamentos
 summary: Desenvolva habilidades fundamentais em Git e GitHub, trabalho com repositórios, colaboração, desenvolvimento moderno,
   gerenciamento de projetos, segurança, administração e comunidade do GitHub.

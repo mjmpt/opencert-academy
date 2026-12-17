@@ -15,16 +15,16 @@ options:
   - { id: d, text: "Single point of failure" }
 answer: [b]
 explanation:
-  correct: "Active-active nodes all handle traffic and must each be sized for the full load."
+  correct: "Both firewalls process traffic in normal operation. To survive either failure without overload, each must handle the peak traffic of this pair with inspection enabled."
   wrong:
     a: "Only one passes traffic."
     c: "Not running."
     d: "The opposite."
 sources:
-  - url: https://csrc.nist.gov/glossary/term/hot_site
-    title: "Hot site (NIST CSRC glossary)"
-    checked: 2026-11-24
-    expect: ["hot site"]
+  - url: https://docs.paloaltonetworks.com/ngfw/administration/high-availability/ha-modes
+    title: "HA Modes (Palo Alto Networks)"
+    checked: 2026-12-17
+    expect: ["both firewalls in the pair are active", "remaining firewall to process the maximum capacity"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

@@ -1,6 +1,15 @@
 ---
 exam: sf-admin
 lang: ja
+domain_names:
+  sf-1: "構成とセットアップ"
+  sf-2: "Object Manager と Lightning App Builder"
+  sf-3: "営業とマーケティング アプリケーション"
+  sf-4: "サービスとサポート アプリケーション"
+  sf-5: "生産性とコラボレーション"
+  sf-6: "データとアナリティクス管理"
+  sf-7: "自動化"
+  sf-8: "Agentforce"
 level: アソシエイト
 summary: "Salesforce Certified Platform Administrator 受験者向けに、会社設定、オブジェクトとページ、営業、サービス、コラボレーション、データとレポート、自動化、Agentforce を扱います。"
 audience: "Platform Administrator 試験の準備をしている、セットアップ、データ、アクセス、自動化、ユーザーの生産性を担当する Salesforce 管理者向けです。"

@@ -1,6 +1,13 @@
 ---
 exam: aws-security-specialty
 lang: ja
+domain_names:
+  awsscs-detect: "検出"
+  awsscs-incident: "インシデント対応"
+  awsscs-infra: "インフラストラクチャのセキュリティ"
+  awsscs-iam: "ID とアクセスの管理"
+  awsscs-data: "データ保護"
+  awsscs-governance: "セキュリティの基礎とガバナンス"
 level: 専門知識
 summary: 検知、インシデント対応、インフラストラクチャ、アイデンティティ、データ保護、ガバナンスに関する AWS セキュリティコントロールを計画し、運用します。
 audience: AWS Certified Security Specialty (SCS-C03) の取得を目指すセキュリティエンジニアおよびクラウド管理者。

@@ -1,6 +1,12 @@
 ---
 exam: ai-103
 lang: de
+domain_names:
+  ai103-1: "Azure-KI planen und verwalten"
+  ai103-2: "Generative KI und Agenten"
+  ai103-3: "Maschinelles Sehen"
+  ai103-4: "Textanalyse"
+  ai103-5: "Informationsextraktion"
 level: Fortgeschritten
 summary: "KI-Apps und Agenten für generative KI bauen, absichern und betreiben, von Modellen und Agenten bis zu Sprache, Vision und Suche in Microsoft Foundry."
 audience: "Für Entwicklerinnen und Entwickler, die KI-Anwendungen auf Azure bauen und Code geschrieben haben, der Modelle, Agenten oder Azure-KI-Dienste aufruft."

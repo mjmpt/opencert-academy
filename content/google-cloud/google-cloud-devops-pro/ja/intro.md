@@ -1,6 +1,12 @@
 ---
 exam: google-cloud-devops-pro
 lang: ja
+domain_names:
+  gcd-1: "インフラ基盤と組織のガバナンス"
+  gcd-2: "CI/CD パイプラインの構築と保守"
+  gcd-3: "サイト信頼性エンジニアリングの実践"
+  gcd-4: "可観測性の実装と障害対応"
+  gcd-5: "パフォーマンスと費用の最適化"
 level: プロフェッショナル
 summary: 統制の効いた Google Cloud 基盤、安全なデリバリーパイプライン、信頼性の高いサービス、可観測なシステム、コストを考慮した本番ワークロードの設計に備えます。
 audience: Professional Cloud DevOps Engineer の受験を目指し、Google Cloud プロジェクトを操作し、基本的な IAM ポリシー設定を読み取れる管理者。

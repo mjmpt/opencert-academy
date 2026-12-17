@@ -1,6 +1,12 @@
 ---
 exam: aip-c01
 lang: zh-hans
+domain_names:
+  aip-1: "基础模型集成、数据管理与合规"
+  aip-2: "实施与集成"
+  aip-3: "AI 安全性、防护与治理"
+  aip-4: "生成式 AI 应用的运营效率与优化"
+  aip-5: "测试、验证与故障排除"
 level: 专业级
 summary: "使用 Amazon Bedrock、Knowledge Bases、Agents、Guardrails、SageMaker AI 和 Step Functions，在 AWS 上设计、构建、保护、优化并排查生产级生成式 AI 系统。"
 audience: "面向准备 AWS Certified Generative AI Developer Professional（AIP-C01）考试的有经验的 AWS 开发人员、机器学习工程师和解决方案架构师。"

@@ -1,6 +1,10 @@
 ---
 exam: sc-200
 lang: de
+domain_names:
+  sc200-1: "Verwaltung der Sicherheitsumgebung"
+  sc200-2: "Reaktion auf Sicherheitsvorfälle"
+  sc200-3: "Bedrohungssuche"
 level: Mittel
 summary: "Sicherheitsbetrieb mit Microsoft Defender XDR und Microsoft Sentinel: erkennen, untersuchen, reagieren und suchen."
 audience: "Für SOC-Analysten und Incident-Responder, die mit den Microsoft-Sicherheitswerkzeugen arbeiten, idealerweise nach SC-900."

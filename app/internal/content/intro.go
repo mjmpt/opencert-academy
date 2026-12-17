@@ -15,16 +15,17 @@ import (
 // training page linked. It lives in content/<vendor>/<exam>/<lang>/intro.md.
 // Summary is the short version shown on catalog tiles.
 type Intro struct {
-	Exam     string   `yaml:"exam"`
-	Lang     string   `yaml:"lang"`
-	Level    string   `yaml:"level"`
-	Summary  string   `yaml:"summary"`
-	Audience string   `yaml:"audience"`
-	Goal     string   `yaml:"goal"`
-	Topics   []string `yaml:"topics"`
-	Origin   string   `yaml:"origin"`
-	Sources  []Source `yaml:"sources"`
-	Status   string   `yaml:"status"`
+	DomainNames map[string]string `yaml:"domain_names"`
+	Exam        string            `yaml:"exam"`
+	Lang        string            `yaml:"lang"`
+	Level       string            `yaml:"level"`
+	Summary     string            `yaml:"summary"`
+	Audience    string            `yaml:"audience"`
+	Goal        string            `yaml:"goal"`
+	Topics      []string          `yaml:"topics"`
+	Origin      string            `yaml:"origin"`
+	Sources     []Source          `yaml:"sources"`
+	Status      string            `yaml:"status"`
 
 	Path string        `yaml:"-"`
 	HTML template.HTML `yaml:"-"` // "what to expect" body
@@ -63,6 +64,14 @@ func (lib *Library) Intro(exam, lang string) *Intro {
 	return lib.intros[exam+"/en"]
 }
 
+// DomainName uses the stable registry ID, independent of domain order.
+func (lib *Library) DomainName(exam, lang, id, fallback string) string {
+	if in := lib.intros[exam+"/"+lang]; in != nil && in.DomainNames[id] != "" {
+		return in.DomainNames[id]
+	}
+	return fallback
+}
+
 // checkIntros applies the rules for introductions: a known exam and language,
 // a level and summary, and for English files at least one source.
 func (lib *Library) checkIntros(add func(path, format string, a ...any)) {
@@ -76,8 +85,8 @@ func (lib *Library) checkIntros(add func(path, format string, a ...any)) {
 		} else if e != nil && len(e.ExamLanguages) > 0 && !e.OffersLang(in.Lang) {
 			add(in.Path, "lang %q is not offered for exam %q in the registry", in.Lang, in.Exam)
 		}
-		if dirLang := contentPathLang(in.Path); dirLang != "" && e != nil && len(e.ExamLanguages) > 0 && dirLang != in.Lang && !e.OffersLang(dirLang) {
-			add(in.Path, "content language directory %q is not offered for exam %q in the registry", dirLang, in.Exam)
+		if dirLang := contentPathLang(in.Path); dirLang != "" && dirLang != in.Lang {
+			add(in.Path, "content language directory %q does not match lang %q", dirLang, in.Lang)
 		}
 		if strings.TrimSpace(in.Summary) == "" || strings.TrimSpace(in.Level) == "" {
 			add(in.Path, "intro needs a level and a summary")

@@ -1,6 +1,12 @@
 ---
 exam: sap-c03
 lang: zh-hans
+domain_names:
+  sap-1: "云架构设计与实施"
+  sap-2: "安全、合规与治理"
+  sap-3: "成本优化架构设计"
+  sap-4: "弹性、迁移与业务连续性"
+  sap-5: "卓越运营与自动化"
 level: 专业级
 summary: "为 AWS Certified Solutions Architect Professional（SAP-C03）考试在专业层级设计安全、弹性、成本优化且可自动化的 AWS 架构。"
 audience: "面向有经验的云架构师和高级工程师，他们设计多账户 AWS 环境、混合连接、受监管工作负载和大型迁移。"

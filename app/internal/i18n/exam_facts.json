@@ -1,0 +1,377 @@
+{
+  "1.0 (objectives version 1.0.0)": {
+    "*": "1.0 (1.0.0)"
+  },
+  "100 to 150 items": {
+    "*": "100-150"
+  },
+  "100-125 (computerized adaptive testing)": {
+    "*": "100-125 (CAT)"
+  },
+  "100-125 items (computerized adaptive testing)": {
+    "*": "100-125 (CAT)"
+  },
+  "15 to 20 performance based tasks": {
+    "de": "15-20 praktische Aufgaben",
+    "ja": "実技 15-20 問",
+    "zh-hans": "15-20 道实操题"
+  },
+  "15 to 20 performance-based tasks": {
+    "de": "15-20 praktische Aufgaben",
+    "ja": "実技 15-20 問",
+    "zh-hans": "15-20 道实操题"
+  },
+  "17-20 performance-based tasks": {
+    "de": "17-20 praktische Aufgaben",
+    "ja": "実技 17-20 問",
+    "zh-hans": "17-20 道实操题"
+  },
+  "40-50 (standard exam)": {
+    "ja": "40-50 問（通常試験）"
+  },
+  "45 scored (up to 10 unscored items may be added)": {
+    "ja": "採点対象 45 問、採点対象外は最大 10 問",
+    "ko": "채점 45개, 미채점 최대 10개",
+    "pt-br": "45 pontuadas e até 10 sem pontuação"
+  },
+  "45 scored questions plus up to 10 unscored items": {
+    "ja": "採点対象 45 問、採点対象外は最大 10 問",
+    "ko": "채점 45개, 미채점 최대 10개",
+    "pt-br": "45 pontuadas e até 10 sem pontuação"
+  },
+  "50 to 60 multiple choice questions": {
+    "ja": "50-60 問（選択式）"
+  },
+  "50-60 (renewal exam: 20)": {
+    "es": "50-60 (renovación 20)",
+    "fr": "50-60 (renouvellement 20)",
+    "ja": "50-60（更新試験 20 問）",
+    "pt-br": "50-60 (renovação 20)"
+  },
+  "50-60 multiple choice and multiple select": {
+    "ja": "50-60 問（単一選択・複数選択）"
+  },
+  "50-60 multiple choice and multiple select (renewal exam: 20)": {
+    "es": "50-60 (renovación 20)",
+    "fr": "50-60 (renouvellement 20)",
+    "ja": "50-60（更新試験 20 問）",
+    "pt-br": "50-60 (renovação 20)"
+  },
+  "60 scored, plus up to 5 unscored": {
+    "ja": "採点対象 60 問、採点対象外は最大 5 問"
+  },
+  "600 on a 100-900 scale": {
+    "*": "600 (100-900)"
+  },
+  "65 (50 scored, 15 unscored)": {
+    "ar": "65 (50 محتسبة، 15 غير محتسبة)",
+    "de": "65 (50 gewertet, 15 ungewertet)",
+    "es": "65 (50 puntuables, 15 sin puntuar)",
+    "fr": "65 (50 notées, 15 non notées)",
+    "it": "65 (50 con punteggio, 15 senza punteggio)",
+    "ja": "65 (採点対象 50 問、採点対象外 15 問)",
+    "ko": "65 (채점 50개, 미채점 15개)",
+    "pt-br": "65 (50 pontuadas, 15 sem pontuação)",
+    "zh-hans": "65 (50 道计分，15 道不计分)",
+    "zh-hant": "65 (50 題計分，15 題不計分)"
+  },
+  "65 total: 50 scored and 15 unscored": {
+    "ar": "65 (50 محتسبة، 15 غير محتسبة)",
+    "de": "65 (50 gewertet, 15 ungewertet)",
+    "es": "65 (50 puntuables, 15 sin puntuar)",
+    "fr": "65 (50 notées, 15 non notées)",
+    "it": "65 (50 con punteggio, 15 senza punteggio)",
+    "ja": "65 (採点対象 50 問、採点対象外 15 問)",
+    "ko": "65 (채점 50개, 미채점 15개)",
+    "pt-br": "65 (50 pontuadas, 15 sem pontuação)",
+    "zh-hans": "65 (50 道计分，15 道不计分)",
+    "zh-hant": "65 (50 題計分，15 題不計分)"
+  },
+  "65% (26 of 40)": {
+    "*": "65% (26/40)"
+  },
+  "68% (English and Japanese)": {
+    "ja": "68%（英語・日本語）"
+  },
+  "70% cumulative average across all exam blocks (each item worth max 10 points, raw score normalized to a percentage)": {
+    "es": "70% de media acumulada entre los bloques del examen"
+  },
+  "700 (Microsoft scaled score)": {
+    "*": "700"
+  },
+  "700 (scaled)": {
+    "*": "700"
+  },
+  "700 (study guide: 'A score of 700 or greater is required to pass'); scale to confirm": {
+    "*": "700"
+  },
+  "700 on a 100-1000 scale, compensatory": {
+    "*": "700 (100-1000)"
+  },
+  "700 on a scale of 1 to 1000": {
+    "*": "700 (1-1000)"
+  },
+  "700 out of 1000": {
+    "*": "700 / 1000"
+  },
+  "700 out of 1000 points": {
+    "*": "700 / 1000"
+  },
+  "720 (scale 100-900)": {
+    "*": "720 (100-900)"
+  },
+  "720 on a 100-1000 scale, compensatory": {
+    "*": "720 (100-1000)"
+  },
+  "720 scaled score on a 100 to 1,000 scale": {
+    "*": "720 (100-1000)"
+  },
+  "75 (65 scored, 10 unscored)": {
+    "ar": "75 (65 محتسبة، 10 غير محتسبة)",
+    "de": "75 (65 gewertet, 10 ungewertet)",
+    "es": "75 (65 puntuables, 10 sin puntuar)",
+    "fr": "75 (65 notées, 10 non notées)",
+    "it": "75 (65 con punteggio, 10 senza punteggio)",
+    "ja": "75 (採点対象 65 問、採点対象外 10 問)",
+    "ko": "75 (채점 65개, 미채점 10개)",
+    "pt-br": "75 (65 pontuadas, 10 sem pontuação)",
+    "zh-hans": "75 (65 道计分，10 道不计分)",
+    "zh-hant": "75 (65 題計分，10 題不計分)"
+  },
+  "75 total: 65 scored and 10 unscored": {
+    "ar": "75 (65 محتسبة، 10 غير محتسبة)",
+    "de": "75 (65 gewertet, 10 ungewertet)",
+    "es": "75 (65 puntuables, 10 sin puntuar)",
+    "fr": "75 (65 notées, 10 non notées)",
+    "it": "75 (65 con punteggio, 10 senza punteggio)",
+    "ja": "75 (採点対象 65 問、採点対象外 10 問)",
+    "ko": "75 (채점 65개, 미채점 10개)",
+    "pt-br": "75 (65 pontuadas, 10 sem pontuação)",
+    "zh-hans": "75 (65 道计分，10 道不计分)",
+    "zh-hant": "75 (65 題計分，10 題不計分)"
+  },
+  "750 on a 100-1000 scale, compensatory": {
+    "*": "750 (100-1000)"
+  },
+  "750 on a 100-900 scale": {
+    "*": "750 (100-900)"
+  },
+  "750 on a scale of 100-900": {
+    "*": "750 (100-900)"
+  },
+  "750 on a scaled score of 100 to 1,000": {
+    "*": "750 (100-1000)"
+  },
+  "750 scaled score (scale 100 to 1,000)": {
+    "*": "750 (100-1000)"
+  },
+  "Associate Data Practitioner Certification Exam Guide v1.0": {
+    "*": "v1.0"
+  },
+  "CKA Curriculum v1.37 competencies; exam environment Kubernetes v1.37": {
+    "*": "CKA · Kubernetes v1.37"
+  },
+  "CKAD curriculum v1.37; exam environment Kubernetes v1.37": {
+    "*": "CKAD · Kubernetes v1.37"
+  },
+  "CKS Curriculum v1.37; exam environment Kubernetes v1.37": {
+    "*": "CKS · Kubernetes v1.37"
+  },
+  "CSA Mainline Exam Blueprint KB0011554, updated January 2026": {
+    "*": "KB0011554 (2026-01)"
+  },
+  "Core 1: 675, Core 2: 700 (scale 100-900)": {
+    "*": "Core 1 · 675 / Core 2 · 700 (100-900)"
+  },
+  "Course based on Professional Cloud Network Engineer exam guide v2.6": {
+    "*": "v2.6"
+  },
+  "Current GitHub Learn exam outline, checked 2026-12-12": {
+    "*": "2026-12-12"
+  },
+  "Current PSM I assessment, based on the most recent English Scrum Guide": {
+    "ja": "現行の英語版スクラムガイド",
+    "zh-hans": "最新版英文 Scrum 指南"
+  },
+  "DEA-C01 Exam Guide, revision history through version 1.2 (2026-11-26)": {
+    "*": "DEA-C01 · v1.2 (2026-11-26)"
+  },
+  "DVA-C03, in use beginning 2026-12-01": {
+    "*": "DVA-C03 (2026-12-01)"
+  },
+  "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)": {
+    "ja": "AI ワークロード、Gemini Enterprise Agent Platform"
+  },
+  "English exam guide PDF, no version number or date printed (guide uses current names such as Gemini Enterprise and Agent Platform)": {
+    "*": "Gemini Enterprise · Agent Platform"
+  },
+  "Exam Content Outline, July 2026 update": {
+    "*": "2026-07"
+  },
+  "Exam Preparation Guide Revision 4, December 2024": {
+    "*": "v4 (2024-12)"
+  },
+  "Exam guide aligned to the Summer '25 release (read 2026-12-11)": {
+    "*": "Summer '25 (2026-12-11)"
+  },
+  "Exam guide live November 23, 2026": {
+    "*": "2026-11-23"
+  },
+  "Exam guide v1.2": {
+    "*": "v1.2"
+  },
+  "Exam outline effective 2024-04-15": {
+    "*": "2024-04-15"
+  },
+  "Exam outline effective 2026-08-01": {
+    "*": "2026-08-01"
+  },
+  "Exam published 2026-05-04, guide updated 2026-08-06": {
+    "*": "2026-05-04 · 2026-08-06"
+  },
+  "Exam published and guide updated 2026-03-18": {
+    "*": "2026-03-18"
+  },
+  "GitHub generally lists 60 scored questions plus about 10 to 15 pretest items. Counts vary by exam.": {
+    "es": "Por lo general, 60 puntuables y unas 10 a 15 de prueba. Puede variar.",
+    "ja": "通常、採点対象 60 問と試行問題約 10～15 問。試験により異なります。",
+    "ko": "일반적으로 채점 60문항과 예비 문항 약 10~15개이며 시험에 따라 다릅니다.",
+    "pt-br": "Em geral, 60 pontuadas e cerca de 10 a 15 em teste. O total pode variar."
+  },
+  "ICA curriculum released 2025-08-12": {
+    "*": "ICA (2025-08-12)"
+  },
+  "No version identifier published on the current official pages checked": {
+    "de": "Keine Versionsnummer veröffentlicht",
+    "ja": "バージョン番号の公表なし",
+    "zh-hans": "未公布版本号"
+  },
+  "Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform": {
+    "*": "Gemini Enterprise Agent Platform"
+  },
+  "SCS-C03, in use beginning 2025-12-02": {
+    "*": "SCS-C03 (2025-12-02)"
+  },
+  "Skills measured as of January 2026": {
+    "*": "2026-01"
+  },
+  "Skills measured as of July 27, 2026": {
+    "*": "2026-07-27"
+  },
+  "Updated KCNA domains and competencies, effective no earlier than 2025-11-24": {
+    "ja": "2025-11-24 以降",
+    "zh-hans": "不早于 2025-11-24"
+  },
+  "V15 (Core 1: 220-1201, Core 2: 220-1202), launched 2025-03-25": {
+    "*": "V15 (220-1201, 220-1202) · 2025-03-25"
+  },
+  "V4 (CS0-004), launched 2026-06-23": {
+    "*": "V4 (CS0-004) · 2026-06-23"
+  },
+  "V9 (N10-009), launched 2024-06-20": {
+    "*": "V9 (N10-009) · 2024-06-20"
+  },
+  "exam guide AIP-C01 (no version number or date shown on the guide pages read)": {
+    "*": "AIP-C01"
+  },
+  "exam guide current on 2026-11-22 (PDF carries no date)": {
+    "*": "2026-11-22"
+  },
+  "exam guide for SAP-C03 (no version number or date shown on the guide pages read)": {
+    "*": "SAP-C03"
+  },
+  "exam guide launched 2026-08-12": {
+    "*": "2026-08-12"
+  },
+  "exam guide revision 1.1 (2026-10-29)": {
+    "*": "v1.1 (2026-10-29)"
+  },
+  "exam guide revision 1.2 (2026-10-29)": {
+    "*": "v1.2 (2026-10-29)"
+  },
+  "exam guide revision 1.3 (2026-10-29), latest on the revisions page": {
+    "*": "v1.3 (2026-10-29)"
+  },
+  "exam guide revision history lists 1.0 (2025-09-30), 1.1 (2026-06-01), 1.2 (2026-10-29)": {
+    "*": "v1.2 (2026-10-29)"
+  },
+  "exam guide version 2.1 (2024-12-12)": {
+    "*": "v2.1 (2024-12-12)"
+  },
+  "exam objectives document version 4.0 (another copy on the same file host is version 1.1); exam launched February 17, 2026": {
+    "ja": "2026-02-17（資料は v4.0 と v1.1）"
+  },
+  "exam objectives document version 5.0; exam launched December 17, 2024": {
+    "*": "v5.0 (2024-12-17)"
+  },
+  "exam outline effective 2026-09-01": {
+    "*": "2026-09-01"
+  },
+  "exam outline effective October 1, 2025 (English PDF labeled MAR-EXAMS-SSCP-Exam_Outline-English---10012025---FINAL)": {
+    "*": "2025-10-01"
+  },
+  "maximum of 60": {
+    "*": "≤ 60"
+  },
+  "maximum of 85": {
+    "*": "≤ 85"
+  },
+  "maximum of 90": {
+    "*": "≤ 90"
+  },
+  "maximum of 90 (multiple choice and performance-based)": {
+    "*": "≤ 90"
+  },
+  "maximum of 90 per exam (multiple choice and performance-based)": {
+    "de": "Maximal 90 pro Prüfung",
+    "ja": "各試験で最大 90 問"
+  },
+  "objective domain PDF 'CCST Networking Objective Domain' (version and date not stated in the PDF)": {
+    "*": "CCST Networking"
+  },
+  "recommended course: Campus Access Fundamentals, Rev. 26.31": {
+    "*": "Campus Access Fundamentals · 26.31"
+  },
+  "skills measured as of 2026-04-15": {
+    "*": "2026-04-15"
+  },
+  "skills measured as of 2026-04-17": {
+    "*": "2026-04-17"
+  },
+  "skills measured as of 2026-07-20": {
+    "*": "2026-07-20"
+  },
+  "skills measured as of 2026-10-21": {
+    "*": "2026-10-21"
+  },
+  "skills measured as of April 16, 2026": {
+    "*": "2026-04-16"
+  },
+  "skills measured as of April 20, 2026": {
+    "*": "2026-04-20"
+  },
+  "standard exam guide current on 2026-11-24 (case studies: Altostrat Media, Cymbal Retail, EHR Healthcare, KnightMotives Automotive)": {
+    "*": "2026-11-24"
+  },
+  "standard exam guide v4.2 (version taken from the PDF title; no date printed)": {
+    "*": "v4.2"
+  },
+  "study guide page dated 2026-04-26 (ms.date); no 'skills measured as of' date stated": {
+    "*": "2026-04-26"
+  },
+  "syllabus last updated 2025-09-22, aligned with JSA-41-01 (status: Active)": {
+    "*": "JSA-41-01 (2025-09-22)"
+  },
+  "syllabus last updated 2025-09-22, aligned with JSE-40-01 (status: Active)": {
+    "*": "JSE-40-01 (2025-09-22)"
+  },
+  "syllabus version 5.0 (February 2026), exam launched 12 February 2026": {
+    "*": "v5.0 (2026-02-12)"
+  },
+  "v1.2 (blueprint PDF footer 2025 Cisco Systems, Inc.; the Cisco exam page still titles it 'Implementing Cisco Enterprise Network Core Technologies')": {
+    "*": "v1.2"
+  },
+  "v2.0, first test date 2027-02-03": {
+    "ja": "v2.0（試験開始日 2027-02-03）"
+  }
+}

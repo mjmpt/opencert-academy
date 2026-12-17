@@ -1,6 +1,13 @@
 ---
 exam: ccst-net
 lang: pt-br
+domain_names:
+  ccst-1: "Padrões e conceitos"
+  ccst-2: "Endereçamento e formatos de sub-rede"
+  ccst-3: "Endpoints e tipos de meio físico"
+  ccst-4: "Infraestrutura"
+  ccst-5: "Diagnóstico de problemas"
+  ccst-6: "Segurança"
 level: Fundamentos
 summary: "Padrões e conceitos, endereçamento e formatos de sub-rede, endpoints e meios físicos, infraestrutura, diagnóstico de problemas e segurança para suporte de redes em nível inicial."
 audience: "Para novos técnicos, profissionais em transição de carreira e estudantes que se preparam para o exame Cisco Certified Support Technician Networking (100-150) e para as primeiras funções em help desk."

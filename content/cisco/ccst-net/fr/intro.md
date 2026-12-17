@@ -1,6 +1,13 @@
 ---
 exam: ccst-net
 lang: fr
+domain_names:
+  ccst-1: "Normes et concepts"
+  ccst-2: "Formats d'adressage et de sous-réseaux"
+  ccst-3: "Terminaux et types de supports"
+  ccst-4: "Infrastructure"
+  ccst-5: "Diagnostic des pannes"
+  ccst-6: "Sécurité"
 level: Débutant
 summary: "Normes et concepts, formats d'adressage et de sous-réseaux, terminaux et supports, infrastructure, diagnostic des pannes et sécurité pour le support réseau de premier niveau."
 audience: "Pour les nouveaux techniciens, les personnes en reconversion et les étudiants qui préparent l'examen Cisco Certified Support Technician Networking (100-150) et leurs premiers postes au support informatique."

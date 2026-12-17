@@ -14,8 +14,8 @@ sources:
     expect: ["gpu", "mig", "memory", "kubernetes"]
   - url: https://docs.nvidia.com/vgpu/
     title: "NVIDIA Virtual GPU Documentation (NVIDIA Docs)"
-    checked: 2026-12-09
-    expect: ["gpu", "virtual", "hypervisor", "data center"]
+    checked: 2026-12-17
+    expect: ["gpu", "virtual", "hypervisor", "multiple virtual machines (VMs) to have simultaneous"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

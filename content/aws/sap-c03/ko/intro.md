@@ -1,6 +1,12 @@
 ---
 exam: sap-c03
 lang: ko
+domain_names:
+  sap-1: "클라우드 아키텍처 설계 및 구현"
+  sap-2: "보안, 규정 준수 및 거버넌스"
+  sap-3: "비용 최적화 설계"
+  sap-4: "복원력, 마이그레이션 및 비즈니스 연속성"
+  sap-5: "운영 우수성 및 자동화"
 level: 프로페셔널
 summary: "AWS Certified Solutions Architect Professional(SAP-C03) 시험을 위해 안전하고 복원력 있으며 비용 최적화되고 자동화 가능한 AWS 아키텍처를 프로페셔널 수준으로 설계합니다."
 audience: "다중 계정 AWS 환경, 하이브리드 연결, 규제 워크로드 및 대규모 마이그레이션을 설계하는 경험 많은 클라우드 아키텍트와 시니어 엔지니어를 대상으로 합니다."

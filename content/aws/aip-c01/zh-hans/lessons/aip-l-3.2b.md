@@ -60,7 +60,7 @@ Amazon Bedrock 允许您在区域级别明确控制，是否在 `InvokeModel`、
 `none < default < aws_review < provider_data_share`（另外，`inherit` 是默认的未分配值）。
 
 - **`none`**：零数据保留（ZDR）。AWS 不会将任何请求或响应数据写入持久存储。在 Responses API 上，`store` 默认为 `false`，且 `store=true` 会被拒绝。
-- **`default`**：应用每个模型的标准保留行为（AWS 可能出于安全和防滥用的目的保留数据，且绝不与提供商共享）。请注意，仅在 Responses API 上传递 `store=false` **不能**保证零数据保留；您必须将 `data_retention_mode` 设置为 `none`。
+- **`default`**：应用每个模型的标准保留行为（AWS 可能出于安全和防滥用的目的保留数据，且绝不与提供商共享）。请注意，仅在 Responses API 上传递 `store=false` **不能**保证零数据保留；您必须将 保留模式 设置为 `none`。
 - **`aws_review`**：在 AWS 边界内最多保留输入和输出 30 天，以便 AWS 对那些提供商要求人工审核作为访问条件的模型执行自动或人工审核（除非某些可信访问计划，例如 Anthropic EFS/EDC 或 OpenAI PSP，改变了存储或审核人员）。内容不会离开 AWS 交给提供商。
 - **`provider_data_share`（旧版）**：为向后兼容而保留；其行为与 `aws_review` 相同，因为目前不支持与提供商共享数据。
 
@@ -129,7 +129,7 @@ aws bedrock get-project \
 ## 常见误区
 
 - **假定 Bedrock 的 PII 遮蔽可以保护 CloudWatch 调用日志或工具调用**：调用日志会记录未经修改的输入，追踪中的 `match` 字段包含原始 PII，而工具字段（`toolUse.input`、`toolResult`、`toolSpec`）不会被敏感信息过滤器评估。
-- **依赖 Responses API 中的 `store=false` 来实现零数据保留**：除非明确将 `data_retention_mode` 设置为 `none`，否则某些模型仍会为安全审查而保留数据。
+- **依赖 Responses API 中的 `store=false` 来实现零数据保留**：除非明确将 保留模式 设置为 `none`，否则某些模型仍会为安全审查而保留数据。
 - **在数据保留 SCP 中遗漏 `CreateProject` 和 `UpdateProject`**：由于项目模式会覆盖账户模式，仅限制 `PutAccountDataRetention` 会留下通过项目绕过的漏洞。
 - **在 `regexesConfig` 中使用正则前后查找语法**：护栏自定义正则过滤器不支持前后查找匹配，并会验证失败。
 - **用单个词语测试 Bedrock 的 PII 检测**：机器学习检测器依赖上下文；没有周围文字的单个词或裸数字会降低检测准确率。

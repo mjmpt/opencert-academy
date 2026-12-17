@@ -1,6 +1,13 @@
 ---
 exam: cks
 lang: zh-hans
+domain_names:
+  cks-1: "集群设置"
+  cks-2: "集群加固"
+  cks-3: "系统加固"
+  cks-4: "减少微服务漏洞"
+  cks-5: "供应链安全"
+  cks-6: "监控、日志记录与运行时安全"
 level: 专家级
 summary: 学习如何保护 Kubernetes，涵盖集群设置和主机加固、工作负载保护、制品验证以及运行时调查。
 audience: 准备参加 CKS 考试的 Kubernetes 管理员，能够使用 kubectl 并了解 Pod 网络。

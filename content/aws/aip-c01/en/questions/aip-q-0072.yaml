@@ -9,7 +9,7 @@ lang: en
 scenario: "A financial compliance team uses Anthropic models subject to automated abuse review on Amazon Bedrock. Policy mandates that any flagged prompts and outputs be reviewed solely by the company's own security team inside its own KMS-encrypted S3 bucket, never by AWS human reviewers."
 question: "Which configuration meets this requirement while keeping those Anthropic models accessible?"
 options:
-  - { id: a, text: "Set `data_retention_mode` to `none` via `UpdateProject` and attach an SCP denying `aws_review`" }
+  - { id: a, text: "Set the retention mode to `none` via `UpdateProject` and attach an SCP denying `aws_review`" }
   - { id: b, text: "Keep default AWS human review active because AWS reviewers receive only case metadata without transcripts" }
   - { id: c, text: "Enroll the account in OpenAI Private Safety Processing (PSP) so transcripts remain in an S3 bucket without review" }
   - { id: d, text: "Enroll the account in Anthropic Enterprise Frontier Safeguards (EFS) so flagged cases write directly to your KMS-encrypted S3 bucket for self-review" }

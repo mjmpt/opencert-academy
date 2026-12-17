@@ -1,6 +1,12 @@
 ---
 exam: lfcs
 lang: ja
+domain_names:
+  lfcs-operations-deployment: "運用とデプロイ"
+  lfcs-networking: "ネットワーク"
+  lfcs-storage: "ストレージ"
+  lfcs-essential-commands: "基本コマンド"
+  lfcs-users-and-groups: "ユーザーとグループ"
 level: アソシエイト
 summary: コマンドラインから Linux のサービス、ネットワーク、ストレージ、ユーザーアクセスを管理します。
 audience: シェルを使用し、稼働中のシステムを調査できる、LFCS の準備をしている Linux 管理者。

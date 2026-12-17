@@ -256,7 +256,7 @@ func check(args []string) error {
 	if err != nil {
 		return err
 	}
-	probs := lib.Check()
+	probs := append(lib.Check(), lib.CheckCoverage()...)
 	if *links {
 		ctx, cancel := context.WithTimeout(context.Background(), *timeout)
 		defer cancel()

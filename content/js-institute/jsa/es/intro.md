@@ -1,6 +1,11 @@
 ---
 exam: jsa
 lang: es
+domain_names:
+  jsa-1: "Objetos sin clases"
+  jsa-2: "Clases y enfoque basado en clases"
+  jsa-3: "Objetos incorporados"
+  jsa-4: "Funciones avanzadas"
 level: Intermedio
 summary: "Objetos, clases, tipos incorporados y funciones avanzadas en JavaScript para candidatos a JSA-41-01."
 audience: "Para programadores de JavaScript que ya escriben scripts y funciones básicos y necesitan modelar datos con objetos y clases."

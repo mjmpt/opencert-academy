@@ -1,6 +1,14 @@
 ---
 exam: databricks-data-engineer-associate
 lang: pt-br
+domain_names:
+  dbde-plat: "Databricks Intelligence Platform"
+  dbde-ing: "Ingestão e carga de dados"
+  dbde-xform: "Transformação e modelagem de dados"
+  dbde-jobs: "Uso do Lakeflow Jobs"
+  dbde-cicd: "Implementação de CI/CD"
+  dbde-opt: "Diagnóstico, monitoramento e otimização"
+  dbde-gov: "Governança e segurança"
 level: Associado
 summary: Desenvolva uma compreensão prática do lakehouse da Databricks, da ingestão incremental e da seleção de recursos computacionais.
 audience: Engenheiros de dados que estão se preparando para o exame Databricks Certified Data Engineer Associate e sabem ler

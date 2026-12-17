@@ -1,6 +1,11 @@
 ---
 exam: pl-300
 lang: de
+domain_names:
+  pl300-1: "Die Daten vorbereiten"
+  pl300-2: "Die Daten modellieren"
+  pl300-3: "Die Daten visualisieren und analysieren"
+  pl300-4: "Power BI verwalten und sichern"
 level: Mittel
 summary: "Bereiten Sie Daten vor, modellieren Sie sie mit DAX, erstellen Sie Berichte und verwalten Sie Power BI sicher. Erstellt für die Microsoft-Prüfung PL-300: Power BI Data Analyst (gemessene Fähigkeiten mit Stand vom 20. April 2026)."
 audience: "Für Datenanalystinnen und Datenanalysten, die Berichte in Power BI Desktop erstellen und im Power BI-Dienst veröffentlichen."

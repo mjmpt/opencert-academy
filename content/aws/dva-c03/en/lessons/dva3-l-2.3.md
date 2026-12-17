@@ -36,8 +36,8 @@ sources:
     expect: ["Model invocation logging is disabled by default", "model input data, and model output data"]
   - url: https://docs.aws.amazon.com/bedrock/latest/userguide/data-retention.html
     title: "Data retention (Amazon Bedrock)"
-    checked: 2026-12-13
-    expect: ["user prompts and completions are retained within the AWS boundary for up to 30 days"]
+    checked: 2026-12-17
+    expect: ["retains your inputs and outputs within the AWS boundary for up to 30 days"]
   - url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/resource-based-policies.html
     title: "Resource-based policies for Amazon Bedrock AgentCore"
     checked: 2026-12-13

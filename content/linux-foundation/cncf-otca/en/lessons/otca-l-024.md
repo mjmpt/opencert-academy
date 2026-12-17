@@ -11,10 +11,10 @@ origin: ai-draft
 sources:
 - url: https://opentelemetry.io/docs/collector/transforming-telemetry/
   title: Transforming telemetry (OpenTelemetry)
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
   - convenient place to transform data before sending it to a vendor or other systems
-  - The filter processor allows users to filter telemetry using OTTL
+  - matches one of its OTTL conditions
 - url: https://opentelemetry.io/docs/collector/configuration/
   title: Collector configuration (OpenTelemetry)
   checked: '2026-12-13'

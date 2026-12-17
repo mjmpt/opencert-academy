@@ -26,7 +26,7 @@
     <a class="brand" href="{{.L "/"}}" aria-label="{{.T "site.name"}}">{{template "logo"}}<span class="wordmark"><b>OpenCert</b><span>Academy</span></span></a>
     <input type="checkbox" id="navtoggle" class="navtoggle" aria-hidden="true" tabindex="-1">
     <label for="navtoggle" class="navbtn" aria-label="{{.T "nav.menu"}}">{{template "icon" "menu"}}</label>
-    <nav class="nav" aria-label="main">
+    <nav class="nav" aria-label="{{.T "nav.menu"}}">
       <a href="{{.L "/"}}#catalog">{{.T "nav.catalog"}}</a>
       <a href="{{.L "/paths/"}}">{{.T "nav.paths"}}</a>
       {{if or .User .Static}}<a href="{{.L "/my/"}}">{{.T "nav.my"}}</a>{{else}}<a href="{{.L "/about/"}}">{{.T "footer.about"}}</a>{{end}}

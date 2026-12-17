@@ -1,6 +1,12 @@
 ---
 exam: ckad
 lang: ja
+domain_names:
+  ckad-1: "アプリケーションの設計と構築"
+  ckad-2: "アプリケーションのデプロイ"
+  ckad-3: "アプリケーションの可観測性と保守"
+  ckad-4: "アプリケーション環境、構成、セキュリティ"
+  ckad-5: "サービスとネットワーキング"
 level: アソシエイト
 summary: アプリケーション設計とデプロイから、可観測性、セキュリティ、サービス、ネットワーキングまで、CKADの5つの領域を練習します。
 audience: Kubernetesリソースを選択し、アプリケーションの実行時の動作を考察する必要がある、Certified Kubernetes Application

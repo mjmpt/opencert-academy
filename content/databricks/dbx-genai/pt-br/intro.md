@@ -1,6 +1,13 @@
 ---
 exam: dbx-genai
 lang: pt-br
+domain_names:
+  gai-1: "Projetar aplicações"
+  gai-2: "Preparação de dados"
+  gai-3: "Desenvolvimento de aplicações"
+  gai-4: "Montagem e implantação de aplicações"
+  gai-5: "Governança"
+  gai-6: "Avaliação e monitoramento"
 level: Associado
 summary: "Databricks Generative AI Engineer Associate: projetar aplicações LLM, preparar dados para RAG, construir e implantar no Databricks, governança, avaliação e monitoramento."
 audience: "Para engenheiros e profissionais de dados que constroem, implantam e operam aplicações de IA generativa no Databricks com Unity Catalog, AI Search, MLflow e Model Serving."

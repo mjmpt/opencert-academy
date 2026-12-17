@@ -12,11 +12,10 @@ origin: ai-draft
 sources:
 - url: https://docs.cloud.google.com/bigtable/quotas
   title: Quotas and limits for Bigtable
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - A quota restricts how much of a Google Cloud resource your Google Cloud project
-    can use
-  - System limits can't be changed
+  - quotas and system limits restrict how much of a resource
+  - system limits are fixed values
 - url: https://docs.cloud.google.com/sql/docs/troubleshooting
   title: Troubleshooting Cloud SQL
   checked: '2026-12-13'

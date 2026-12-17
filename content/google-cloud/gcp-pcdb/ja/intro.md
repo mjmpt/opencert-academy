@@ -1,6 +1,11 @@
 ---
 exam: gcp-pcdb
 lang: ja
+domain_names:
+  gcp-pcdb-1: "スケーラブルな高可用性データベースの設計"
+  gcp-pcdb-2: "複数のデータベース技術を使う構成の管理"
+  gcp-pcdb-3: "データソリューションの移行"
+  gcp-pcdb-4: "Google Cloud での高可用性データベースのデプロイと拡張"
 level: プロフェッショナル
 summary: データベースの設計と管理から移行、高可用性デプロイまで、Professional Cloud Database Engineer の4つの専門領域を通して学習します。
 audience: Google Cloud Professional Cloud Database Engineer の認定取得を目指すデータベースエンジニアとクラウド管理者。

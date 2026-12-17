@@ -1,6 +1,13 @@
 ---
 exam: jse
 lang: es
+domain_names:
+  jse-1: "Fundamentos de JavaScript y programación"
+  jse-2: "Variables, tipos de datos y conversiones"
+  jse-3: "Operadores e interacción con el usuario"
+  jse-4: "Flujo de control, condiciones y bucles"
+  jse-5: "Funciones"
+  jse-6: "Errores, excepciones y depuración"
 level: Principiante
 summary: "Leer, seguir y escribir programas cortos en JavaScript: variables y tipos, conversiones, operadores, diálogos con el usuario, control de flujo, funciones, errores y depuración."
 audience: "Para personas que empiezan a programar o que son nuevas en JavaScript y quieren una primera credencial reconocida en JavaScript."

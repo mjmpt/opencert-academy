@@ -1,6 +1,10 @@
 ---
 exam: pmp
 lang: fr
+domain_names:
+  pmp-ppl: "Personnes"
+  pmp-prc: "Processus"
+  pmp-bus: "Environnement d'affaires"
 level: Professionnel
 summary: "Le leadership de projet à travers les Personnes, le Processus et l'Environnement d'affaires pour l'examen PMP (Project Management Professional) du PMI."
 audience: "Des chefs de projet expérimentés qui doivent préparer l'examen PMP à l'aide d'exercices fondés sur des scénarios."

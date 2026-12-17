@@ -1,6 +1,14 @@
 ---
 exam: databricks-data-engineer-associate
 lang: ja
+domain_names:
+  dbde-plat: "Databricks Intelligence Platform"
+  dbde-ing: "データの取り込みと読み込み"
+  dbde-xform: "データ変換とモデリング"
+  dbde-jobs: "Lakeflow Jobs の活用"
+  dbde-cicd: "CI/CD の実装"
+  dbde-opt: "障害対応、監視、最適化"
+  dbde-gov: "ガバナンスとセキュリティ"
 level: アソシエイト
 summary: Databricksレイクハウス、増分取り込み、コンピュートの選択について実践的な理解を深めます。
 audience: Databricks Certified Data Engineer Associate試験に向けて準備している、SQLと基本的なPythonを読めるデータエンジニア。

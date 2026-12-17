@@ -35,10 +35,9 @@ explanation:
 sources:
 - url: https://docs.cloud.google.com/bigtable/quotas
   title: Quotas and limits for Bigtable
-  checked: '2026-12-13'
+  checked: '2026-12-17'
   expect:
-  - When you send multiple operations in a single batch, each operation in the batch counts towards the quota or
-    limit
+  - each operation in the batch counts toward the quota or system limit
 review:
   expert:
     by: ''

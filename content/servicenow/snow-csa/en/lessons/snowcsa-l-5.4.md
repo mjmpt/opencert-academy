@@ -10,8 +10,8 @@ origin: ai-draft
 sources:
   - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/cnfig-mgmt-and-cmdb.html
     title: "Overview of CMDB (ServiceNow Docs)"
-    checked: 2026-12-11
-    expect: ["The Configuration Management Database (CMDB) in ServiceNow creates and maintains logical configurations", "Configuration items (CIs) are entities stored in the CMDB"]
+    checked: 2026-12-17
+    expect: ["creates and maintains the logical configurations", "entities, called configuration items"]
   - url: https://www.servicenow.com/docs/r/servicenow-platform/configuration-management-database-cmdb/manage-cmdb.html
     title: "Manage the CMDB (ServiceNow Docs)"
     checked: 2026-12-11

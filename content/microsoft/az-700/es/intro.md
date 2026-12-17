@@ -1,6 +1,12 @@
 ---
 exam: az-700
 lang: es
+domain_names:
+  az700-core: "Infraestructura de red básica"
+  az700-connectivity: "Servicios de conectividad"
+  az700-delivery: "Distribución de aplicaciones"
+  az700-private: "Acceso privado a servicios de Azure"
+  az700-security: "Seguridad de red"
 level: Intermedio
 summary: Planifique, implemente y solucione problemas de infraestructura de red de
   Azure, conectividad híbrida, distribución de aplicaciones, acceso privado a servicios

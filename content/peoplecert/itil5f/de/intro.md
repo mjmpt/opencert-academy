@@ -1,6 +1,14 @@
 ---
 exam: itil5f
 lang: de
+domain_names:
+  itil-1: "Schlüsselbegriffe und Definitionen in ITIL"
+  itil-2: "Die vier ITIL Dimensionen des Produkt- und Servicemanagements"
+  itil-3: "Der ITIL Produkt- und Servicelebenszyklus"
+  itil-4: "Das ITIL Wertsystem"
+  itil-5: "Identifikation, Abbildung und Management von Wertströmen"
+  itil-6: "ITIL und KI"
+  itil-7: "ITIL und andere Frameworks"
 level: Grundlagen
 summary: "Schlüsselbegriffe, die vier Dimensionen, der Produkt- und Servicelebenszyklus, das ITIL Wertsystem, Wertströme, KI und andere Frameworks für PeopleCert ITIL Foundation (Version 5)."
 audience: "Für Mitarbeitende in IT und digitalen Services, Praktikerinnen und Praktiker am Service Desk und alle, die eine Karriere im Servicemanagement beginnen oder ITIL (Version 5) am Arbeitsplatz einführen."

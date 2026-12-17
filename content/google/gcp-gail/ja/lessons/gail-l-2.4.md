@@ -17,7 +17,7 @@ summary: "開発者とチームが、Gemini Enterprise Agent Platform 上の Mod
 **Gemini Enterprise Agent Platform** 上のすべてのカスタムの構築は、モデルの選択と、その指示の形成から始まります。
 
 - **Model Garden** は、Google、パートナー、オープンソースのコミュニティからモデルを発見、テスト、カスタマイズ、デプロイするための中央のカタログとして機能します。モデルは、**Foundation models**（Agent Studio、API、または SDK を通じてカスタマイズ可能）、**Fine-tunable models**（カスタムのノートブックやパイプラインを通じてチューニング）、**Task-specific solutions**（ほとんどがすぐに使える事前構築されたモデル）に分類されます。チームは、タスク、コレクション、プロバイダー、機能で絞り込みができ、セキュリティスキャンの指標を確認し、審査済みのモデルだけにデプロイを制限するために組織ポリシーを適用できます。
-- **Agent Studio** は、本番のコードに拡張する前に、モデルを発見し、システム指示を洗練させ、プロンプトを最適化するための、一元化されたワークスペースです。**Interactive canvas view**（ライブのコードプレビューと並んだ、2 ペインのビジュアルデザイン）、並べて比較できる自然言語によるプロンプトの改良、長いプロンプト向けの **summarized history minimap** とスラッシュコマンド、調整可能な思考レベル、構造化された出力の制御、カスタマイズ可能なセーフティフィルター、そして直接のグラウンディングの切り替え（**Google Search**、**Google Maps**、**RAG Engine**、**Agent Search**、または **Elasticsearch**）を備えています。チームは、**Gemini 3.7 Flash**、低レイテンシーの画像生成のための **Nano Banana 2**、動画のための **Veo 3.1** などのモデルでプロトタイプを作成できます。
+- **Agent Studio** では、本番コードを書く前にプロンプトを試せます。Configure でシステム指示と安全フィルタを設定し、Improve prompt で指示を調整します。Compare models で同じ入力を 2 つのモデルに送信し、回答が期待した根拠に基づくかを確認します。グラウンディングの情報源には Google Search や RAG Engine の社内資料を指定できます。View Code でコード スニペットを取得します。
 
 ### グラウンディングと RAG のオプション：Agent Search、RAG Engine、コンポーネント API
 
@@ -78,12 +78,12 @@ Project B: Multi-Agent Underwriting System (Custom Code + Managed Scale)
 - **厳格な事実確認が必要なときに、生のモデルプロンプトを使うこと。** 影響の大きい保険金請求や、ポリシーに関する回答では、**RAG Engine** または **Agent Search** を **Check grounding API** と組み合わせ、ユーザーが見る前に、記述が取得されたチャンクに照らして確認されるようにしてください。
 - **生の VM の上で、エージェントのインフラストラクチャを一から作り直すこと。** **Agent Runtime** は、スケーリング、コンテナのビルド、**VPC-SC**、**IAM**、セッション、メモリバンクを初めから扱うため、エンジニアはエージェントのロジックに集中できます。
 - **ADK によってチームが 1 つのプログラミング言語やフレームワークに縛られると考えること。** ADK は Python、TypeScript、Go、Java をサポートし、**Agent Runtime** は LangChain、LangGraph、AG2、LlamaIndex のマネージドの SDK テンプレートと、CrewAI や独自のフレームワーク向けのカスタムコンテナも提供します。
-- **完全なオーケストレーションのコードを書く前に、Agent Studio を飛ばすこと。** **Agent Studio** の 2 ペインのキャンバス、プロンプトの比較、グラウンディングの切り替えを使うと、カスタムのコードに投資する前に、指示の欠陥やセーフティフィルターの問題を見つけられます。
+- **プロンプトのテストを省く。** Agent Studio で入力とグラウンディングの情報源をそろえて回答を比較します。ワークフローを組む前に、安全フィルタが正当な保険金請求を遮断しないか確認します。
 - **本番のライフサイクルのツールを見落とすこと。** エージェントのデプロイは最初のステップにすぎません。**Agents CLI** を Terraform、Cloud Build、Cloud Trace、Agent Platform のオブザーバビリティのトレースと組み合わせて使い、本番のエージェントをテスト可能で監査可能な状態に保ちましょう。
 
 ## 試験のポイント
 
-- **Agent Platform** の各構築ツールの明確な役割を知る。**Model Garden**（モデルの発見、スキャン、組織ポリシー）、**Agent Studio**（ビジュアルなキャンバス、プロンプトの改良、グラウンディングの切り替え）、**Agent Search**（マネージドの RAG 検索）、**RAG Engine**（コーパスと Top-K Similarity を備えたマネージドのコンテキストフレームワーク）、**ADK**（多言語のオープンソースのマルチエージェントフレームワーク）、**Agent Runtime**（マネージドのコンテナ化された実行）。
+- **Agent Platform** の各構築ツールの明確な役割を知る。**Model Garden**（モデルの発見、スキャン、組織ポリシー）、**Agent Studio**（モデルの比較、プロンプトの改良、グラウンディングの切り替え）、**Agent Search**（マネージドの RAG 検索）、**RAG Engine**（コーパスと Top-K Similarity を備えたマネージドのコンテキストフレームワーク）、**ADK**（多言語のオープンソースのマルチエージェントフレームワーク）、**Agent Runtime**（マネージドのコンテナ化された実行）。
 - RAG のコンポーネント API を自由に組み合わせる仕組みを理解する。**Grounding generation API**、**Document layout parser**、**Vector Search**、**Check grounding API**。
 - **Agent Runtime** のフレームワークのサポートレベル（ADK の **フルインテグレーション**、LangChain/LangGraph/AG2/LlamaIndex の **SDK 統合**、CrewAI/カスタムの **カスタムテンプレート**）、**A2A** の相互運用性、**Agents CLI** による本番の自動化（Terraform、Cloud Build、Cloud Trace）を認識する。
 - ビジネス要件をビルドの選択に結び付ける。より速いローコードのグラウンディングには **Agent Studio** と **Agent Search** または **RAG Engine** を、カスタムのマルチエージェントのワークフローには **ADK** と **Agent Runtime** を選ぶ。
