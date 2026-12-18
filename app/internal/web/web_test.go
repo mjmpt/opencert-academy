@@ -296,6 +296,9 @@ func TestSearchPopularIntro(t *testing.T) {
 	if !regexp.MustCompile(`data-aliases="[^"]*HyperV[^"]*"`).MatchString(body) {
 		t.Error("catalog filter lacks the Windows Server course aliases")
 	}
+	if !regexp.MustCompile(`data-pal-text="[^"]*HyperV[^"]*"`).MatchString(body) {
+		t.Error("server-rendered palette lacks the Windows Server aliases")
+	}
 	if !strings.Contains(body, `data-domains="cloud"`) || !strings.Contains(body, `data-domains="business"`) || !strings.Contains(body, `data-dchip`) {
 		t.Error("catalog rows lack area data or the clear chip")
 	}

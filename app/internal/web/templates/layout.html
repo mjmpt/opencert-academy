@@ -125,7 +125,7 @@
       <input class="palette-input" id="palette-input" type="search" name="q" maxlength="80" placeholder="{{.T "palette.placeholder"}}" autocomplete="off" data-palette-input>
       <span class="kbd" aria-hidden="true">esc</span>
     </form>
-    <ul class="palette-results" data-palette-results{{if .Static}} data-course-root="{{.L "/exams/"}}"{{end}}>{{if not .Static}}{{range .Palette}}<li><button type="button" data-pal-item data-href="{{$.L (print "/exams/" .ID "/")}}" data-pal-text="{{lower .Code}} {{lower .Name}} {{lower .Vendor}}" aria-selected="false"><span class="pc-code">{{.Code}}</span><span class="pc-name">{{.Name}}</span><span class="pc-vendor">{{.Vendor}}</span></button></li>{{end}}{{end}}</ul>
+    <ul class="palette-results" data-palette-results{{if .Static}} data-course-root="{{.L "/exams/"}}"{{end}}>{{if not .Static}}{{range .Palette}}<li><button type="button" data-pal-item data-href="{{$.L (print "/exams/" .ID "/")}}" data-pal-text="{{.Code}} {{.Name}} {{.Vendor}} {{.Aliases}}" aria-selected="false"><span class="pc-code">{{.Code}}</span><span class="pc-name">{{.Name}}</span><span class="pc-vendor">{{.Vendor}}</span></button></li>{{end}}{{end}}</ul>
     <p class="palette-empty" data-palette-empty hidden>{{.T "palette.empty"}}</p>
     <div class="palette-foot"><span><span class="kbd" aria-hidden="true">&#8593;&#8595;</span> {{.T "palette.move"}}</span><span><span class="kbd" aria-hidden="true">Enter</span> {{.T "palette.open"}}</span><span><span class="kbd" aria-hidden="true">/</span> <span class="kbd" aria-hidden="true">Ctrl K</span> {{.T "palette.anywhere"}}</span></div>
   </div>

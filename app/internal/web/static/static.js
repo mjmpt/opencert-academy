@@ -579,15 +579,14 @@
   var sform = doc.querySelector("form[data-static-search]");
   if (sform) {
     var sinput = sform.querySelector("input[name=q]"), slist = doc.querySelector("[data-search-list]"), snone = doc.querySelector("[data-search-none]");
-    var norm = function (s) { return String(s).normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase(); };
     var filter = function () {
-      var words = norm(sinput.value).split(/\s+/).filter(Boolean), shown = 0;
+      var matches = window.OCA.courseMatcher(sinput.value), shown = 0;
       slist.querySelectorAll(":scope > li").forEach(function (li) {
-        var txt = norm(li.textContent), on = words.every(function (w) { return txt.indexOf(w) >= 0; });
+        var on = matches(li);
         li.hidden = !on;
         if (on) shown++;
       });
-      snone.hidden = shown > 0 || !words.length;
+      snone.hidden = shown > 0 || !sinput.value.trim();
       snone.textContent = fmt(tr(null, "search.none"), sinput.value.trim());
     };
     sform.addEventListener("submit", function (ev) { ev.preventDefault(); filter(); });
