@@ -1,0 +1,31 @@
+id: sc300-q-0015
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security requires Microsoft Entra ID Protection to detect leaked employee credentials against dark-web breach dumps while keeping cloud logins working even if on-premises domain controllers go offline."
+question: "Which hybrid authentication method must be enabled?"
+options:
+  - { id: a, text: "AD FS federation only" }
+  - { id: b, text: "Pass-through Authentication (PTA) only" }
+  - { id: c, text: "Password Hash Synchronization (PHS)" }
+  - { id: d, text: "Direct SAML federation" }
+answer: [c]
+explanation:
+  correct: "Password Hash Synchronization stores a hash-of-the-hash in Entra ID, enabling both outage survival and ID Protection leaked-credential detection."
+  wrong:
+    a: "AD FS fails during on-premises outages and does not provide leaked-credential detection unless PHS is also enabled."
+    b: "PTA requires live connectivity to on-premises domain controllers and does not enable leaked-credential detection by itself."
+    d: "Direct SAML federation applies to external B2B partners, not internal hybrid AD authentication."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-phs
+    title: "What is password hash synchronization with Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["password hash synchronization", "leaked credentials"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

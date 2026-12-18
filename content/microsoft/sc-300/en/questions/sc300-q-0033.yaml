@@ -1,0 +1,31 @@
+id: sc300-q-0033
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A fleet of five Azure Virtual Machine Scale Sets needs identical read-only permissions to a single Azure Key Vault without creating five separate RBAC assignments or managing secrets."
+question: "Which identity type should you configure?"
+options:
+  - { id: a, text: "A single user-assigned managed identity attached to all five scale sets" }
+  - { id: b, text: "Five system-assigned managed identities" }
+  - { id: c, text: "A shared human user account excluded from MFA" }
+  - { id: d, text: "An on-premises Group Managed Service Account (gMSA)" }
+answer: [a]
+explanation:
+  correct: "A user-assigned managed identity is a standalone Azure resource that can be authorized once on Key Vault and shared across multiple compute resources."
+  wrong:
+    b: "System-assigned identities are 1-to-1 with each resource, requiring five separate RBAC assignments."
+    c: "Human user accounts should never be used as shared workload service accounts."
+    d: "gMSAs apply to on-premises AD DS Windows servers, not Azure Key Vault RBAC across scale sets."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+    title: "Managed identities for Azure resources (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["system-assigned", "user-assigned"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

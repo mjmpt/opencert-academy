@@ -1,0 +1,31 @@
+id: ghc-q-0024
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise administrator sets 'Copilot in the cloud' to Disabled at the enterprise level, while an organization owner inside that enterprise sets 'Copilot in GitHub Mobile' to Enabled."
+question: "What happens when members of that organization try to use Copilot in GitHub Mobile?"
+options:
+  - { id: a, text: "They can use Copilot in GitHub Mobile because the child policy overrides the parent cloud policy" }
+  - { id: b, text: "Enterprise settings take effect only after each user resets their local IDE" }
+  - { id: c, text: "They can use Copilot in GitHub Mobile only on Copilot Free accounts" }
+  - { id: d, text: "They cannot use Copilot in GitHub Mobile because both 'Copilot in the cloud' and 'Copilot in GitHub Mobile' must be enabled" }
+answer: [d]
+explanation:
+  correct: "`Copilot in GitHub Mobile` is a child policy under `Copilot in the cloud`; users can access mobile features only when both policies allow it, and enterprise Disabled settings cannot be overridden by orgs."
+  wrong:
+    a: "Organization settings cannot override an enterprise Disabled policy, and child policies require the parent policy to be enabled."
+    b: "Enterprise policies on GitHub.com and Mobile take effect via GitHub policy evaluation rather than local IDE restarts."
+    c: "Enterprise-assigned Business/Enterprise users are governed by enterprise policies, not Copilot Free."
+sources:
+  - url: https://docs.github.com/en/copilot/reference/supported-surfaces-for-policies
+    title: "Supported surfaces for GitHub Copilot policies (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["child policy", "copilot in github mobile", "both policies allow it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

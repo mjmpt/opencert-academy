@@ -1,0 +1,31 @@
+id: ai300-q-0016
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer runs a distributed PyTorch DDP command job across 2 nodes with 4 GPUs per node (process_count_per_instance set to 4). After training completes, MLflow shows eight identical metric points logged at every epoch step with conflicting timestamps."
+question: "How should the engineer fix the training script to produce clean MLflow metric charts?"
+options:
+  - { id: a, text: "Call mlflow.autolog() inside every worker process at each epoch" }
+  - { id: b, text: "Set process_count_per_instance to 1 while keeping instance_count at 2" }
+  - { id: c, text: "Change distribution.type from pytorch to mpi in the command job YAML" }
+  - { id: d, text: "Guard mlflow.log_metric() calls so only global rank 0 logs metrics" }
+answer: [d]
+explanation:
+  correct: "In distributed DDP training, all 8 worker processes execute the training loop simultaneously, so checking os.environ.get('RANK') == '0' ensures only one worker logs each step metric."
+  wrong:
+    a: "Calling autolog on every worker process still records duplicate entries from all 8 ranks."
+    b: "Reducing process_count_per_instance to 1 uses only one GPU per node and wastes three quarters of the cluster GPUs."
+    c: "Switching the launcher to MPI still runs 8 processes and produces the same duplicate logging."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-train-distributed-gpu
+    title: "Distributed GPU training guide (SDK v2) (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["distributed", "gpu"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

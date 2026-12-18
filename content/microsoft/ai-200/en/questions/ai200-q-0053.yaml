@@ -1,0 +1,43 @@
+id: ai200-q-0053
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service uses Azure App Configuration with a Key Vault reference (OpenAI:ApiKey) under the prod label. The app's managed identity has App Configuration Data Reader, yet loading configuration fails when resolving OpenAI:ApiKey.
+question: Why did Key Vault reference resolution fail?
+options:
+- id: a
+  text: The app's managed identity also needs Key Vault Secrets User on the target Key Vault
+- id: b
+  text: App Configuration must be given Key Vault Administrator to copy secret values internally
+- id: c
+  text: Key Vault references cannot be used alongside environment labels such as prod
+- id: d
+  text: The Sentinel key must be deleted before Key Vault references resolve
+answer:
+- a
+explanation:
+  correct: App Configuration stores only the secret URI pointer; the Python provider resolves the secret directly from Key Vault using the app's own credential, requiring Key Vault Secrets User.
+  wrong:
+    b: App Configuration never proxies or copies plaintext secrets from Key Vault.
+    c: Key Vault references work with labels such as prod just like regular settings.
+    d: The Sentinel key drives dynamic refresh and does not block Key Vault reference resolution.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-app-configuration/use-key-vault-references-python-provider
+  title: Tutorial for using Azure App Configuration Key Vault references in a Python app (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - key vault
+  - app configuration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

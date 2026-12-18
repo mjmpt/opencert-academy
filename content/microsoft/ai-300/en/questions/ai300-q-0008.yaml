@@ -1,0 +1,31 @@
+id: ai300-q-0008
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A global retailer develops models in an East US 2 workspace and deploys production batch pipelines in a West Europe workspace. Engineers want to publish validated custom environments, components, and models once, pull them locally in West Europe without cross-region egress latency, and grant downstream production data scientists read-only consumption rights."
+question: "Which combination of configuration and RBAC should you implement?"
+options:
+  - { id: a, text: "Register assets in the East US 2 workspace and grant Contributor on it to West Europe engineers" }
+  - { id: b, text: "Create a shared ADLS Gen2 datastore in East US 2 and assign Storage Blob Data Contributor across workspaces" }
+  - { id: c, text: "Export component YAML files to Blob Storage and enable anonymous container access across regions" }
+  - { id: d, text: "Create an Azure Machine Learning registry with replication_locations for both regions and assign AzureML Registry User" }
+answer: [d]
+explanation:
+  correct: "An Azure Machine Learning registry shares models, components, environments, and data across workspaces, replicates storage and ACR artifacts to configured replication_locations, and uses AzureML Registry User for least-privilege read consumption."
+  wrong:
+    a: "Workspace-local assets do not replicate to another workspace's storage or ACR in a different region, and Contributor grants excessive write and delete rights."
+    b: "A shared ADLS Gen2 datastore shares raw files but does not replicate environment container images or provide versioned component and model catalog governance."
+    c: "Exporting YAML files to anonymous storage breaks container image distribution, governance, and RBAC auditing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-share-models-pipelines-across-workspaces-with-registries
+    title: "Share models, components, and environments across workspaces with registries (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["registry", "workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

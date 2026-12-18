@@ -1,0 +1,31 @@
+id: sc300-q-0010
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An external B2B partner whose account was already invited and granted SharePoint and Teams permissions changed companies and now uses a new corporate email address. You must keep all existing permissions and Teams history intact."
+question: "What should you do in the Microsoft Entra admin center?"
+options:
+  - { id: a, text: "Delete the guest account and send a new B2B invitation" }
+  - { id: b, text: "Update the guest's email and select Reset redemption status" }
+  - { id: c, text: "Convert the guest account UserType from Guest to Member" }
+  - { id: d, text: "Enable B2B direct connect in Default cross-tenant settings" }
+answer: [b]
+explanation:
+  correct: "Resetting redemption status preserves the existing guest object ID, group memberships, and permissions while sending a fresh invitation link to the updated email."
+  wrong:
+    a: "Deleting and recreating the guest generates a new object ID and destroys existing permissions and chat history."
+    c: "Changing UserType does not update the external authentication email or re-link the partner identity."
+    d: "B2B direct connect applies to Teams shared channels without guest objects and does not fix an existing guest's email."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/external-id/user-properties
+    title: "Manage external user properties (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["redemption", "guest"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

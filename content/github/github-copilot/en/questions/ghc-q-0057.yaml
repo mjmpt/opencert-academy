@@ -1,0 +1,31 @@
+id: ghc-q-0057
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization enables `Suggestions matching public code = Allow` in an open-source sandbox and a developer accepts a suggested sorting helper in IntelliJ IDEA. Later, legal review asks which public repository and license matched that suggestion."
+question: "Where can the developer locate the matching URL and license tag?"
+options:
+  - { id: a, text: "Search the JetBrains IDE log file (`idea.log`) for `[Public Code References]`" }
+  - { id: b, text: "Query the enterprise audit log with `action:copilot.public_code_snippet`" }
+  - { id: c, text: "Check `~/.copilot/session-state/` for a `.license` sidecar file" }
+  - { id: d, text: "Run `copilot workflow run license-check`" }
+answer: [a]
+explanation:
+  correct: "When matching public code is allowed (or `Block` mode is unsupported), supported IDEs such as JetBrains IDEs log `[Public Code References]` entries in `idea.log` containing the file location, matching GitHub URLs, and license tags."
+  wrong:
+    b: "Enterprise audit logs do not record individual IDE code suggestions or public code reference matches."
+    c: "`~/.copilot/session-state/` stores local CLI/app session records rather than JetBrains IDE public-code log entries."
+    d: "There is no built-in `copilot workflow run license-check` command for IDE inline acceptances."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/find-matching-code
+    title: "Finding public code that matches GitHub Copilot suggestions (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["[public code references]", "idea.log", "license type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

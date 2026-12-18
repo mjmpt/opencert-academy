@@ -1,0 +1,43 @@
+id: ai200-q-0050
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A high-throughput Python API calls SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') inside every incoming HTTP route handler, resulting in 429 throttling responses from Key Vault.
+question: How should you modify secret retrieval in the application?
+options:
+- id: a
+  text: Switch from DefaultAzureCredential to a hardcoded SAS token
+- id: b
+  text: Reuse a singleton SecretClient, cache the secret value in memory with a TTL, and omit the version argument so rotations are picked up on refresh
+- id: c
+  text: Pass an explicit secret version GUID on every request
+- id: d
+  text: Disable soft-delete on the Key Vault
+answer:
+- b
+explanation:
+  correct: Caching the secret in memory with a TTL (plus forced refresh on auth errors) and reusing SecretClient eliminates per-request Key Vault calls and 429 throttling.
+  wrong:
+    a: Key Vault uses Entra ID tokens rather than SAS tokens, and authentication type does not remove request-rate throttling.
+    c: Calling get_secret on every request still triggers 429 throttling and pinning a version blocks rotation updates.
+    d: Soft-delete is mandatory and unrelated to API rate limits.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/secrets/quick-create-python
+  title: 'Quickstart : Azure Key Vault Python client library : manage secrets (Microsoft Learn)'
+  checked: '2026-12-18'
+  expect:
+  - secretclient
+  - defaultazurecredential
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

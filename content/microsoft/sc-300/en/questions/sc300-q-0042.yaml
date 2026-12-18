@@ -1,0 +1,31 @@
+id: sc300-q-0042
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer builds an unattended nightly synchronization service that reads all users from Microsoft Graph using the client_credentials flow with no interactive user signed in."
+question: "Which Microsoft Graph permission type must you configure and consent to on the App registration?"
+options:
+  - { id: a, text: "Delegated permissions with user consent" }
+  - { id: b, text: "Application permissions with admin consent granted" }
+  - { id: c, text: "Delegated permissions with Permission classification set to Low" }
+  - { id: d, text: "App roles with Allowed member types set to Users/Groups only" }
+answer: [b]
+explanation:
+  correct: "Background daemons running without a signed-in user require Application permissions, which always require administrator consent."
+  wrong:
+    a: "Delegated permissions require a signed-in user context and fail in unattended client_credentials flows."
+    c: "Permission classifications only affect delegated user consent, not headless daemons."
+    d: "App roles for Users/Groups emit claims for human logins rather than authorizing an unattended app against Microsoft Graph."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-configure-app-access-web-apis
+    title: "Configure a client application to access a web API (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["delegated permissions", "application permissions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

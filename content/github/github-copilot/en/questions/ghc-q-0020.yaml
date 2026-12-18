@@ -1,0 +1,31 @@
+id: ghc-q-0020
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization using Copilot Business wants developers in VS Code to connect Copilot Chat to an internal issue tracker via Model Context Protocol (MCP). A developer adds the server to `mcp.json`, but Copilot cannot use it."
+question: "What is the most likely administrative reason MCP is blocked?"
+options:
+  - { id: a, text: "MCP is available only on Copilot Free and Copilot Pro individual accounts" }
+  - { id: b, text: "VS Code requires Neovim to host mcp.json configurations" }
+  - { id: c, text: "MCP servers only run on GitHub Actions runners, not inside VS Code" }
+  - { id: d, text: "The organization or enterprise 'MCP servers in Copilot' policy is disabled by default" }
+answer: [d]
+explanation:
+  correct: "In Copilot Business and Enterprise, the `MCP servers in Copilot` policy defaults to disabled until an enterprise or organization administrator enables it."
+  wrong:
+    a: "MCP works across plans including Business and Enterprise once policy permits it."
+    b: "VS Code supports MCP natively (v1.99+) without Neovim."
+    c: "MCP works in VS Code and cloud sandboxes (verified connectors), while GitHub Actions sessions do not support connectors."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/customizations/mcp
+    title: "Model Context Protocol (MCP) (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["mcp servers in copilot", "disabled by default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

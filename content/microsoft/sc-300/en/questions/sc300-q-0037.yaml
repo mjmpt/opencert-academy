@@ -1,0 +1,31 @@
+id: sc300-q-0037
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Remote employees need browser access to an internal IIS web application that uses Integrated Windows Authentication (IWA) without opening inbound firewall ports or deploying a VPN client."
+question: "Which Microsoft Entra feature should you deploy?"
+options:
+  - { id: a, text: "Microsoft Entra Application Proxy with Kerberos Constrained Delegation (KCD)" }
+  - { id: b, text: "Microsoft Entra Cloud Sync" }
+  - { id: c, text: "Password-based SSO" }
+  - { id: d, text: "Cross-tenant synchronization" }
+answer: [a]
+explanation:
+  correct: "Microsoft Entra Application Proxy uses outbound-only Private network connectors and KCD to provide Entra pre-authentication and IWA SSO to internal HTTP/HTTPS apps with zero inbound firewall ports."
+  wrong:
+    b: "Cloud Sync synchronizes AD users and groups to Entra ID; it does not proxy web applications."
+    c: "Password-based SSO replays form passwords on SaaS login pages and does not publish internal IIS apps through firewalls."
+    d: "Cross-tenant synchronization provisions B2B users across Entra tenants."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/app-proxy/overview-what-is-app-proxy
+    title: "Publish on-premises apps with Microsoft Entra application proxy (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["application proxy", "private network connector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

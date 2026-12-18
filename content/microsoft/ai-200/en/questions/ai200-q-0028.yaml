@@ -1,0 +1,43 @@
+id: ai200-q-0028
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An API connects to PostgreSQL Flexible Server through PgBouncer in transaction pooling mode and sets hnsw.ef_search = 100 before vector queries. Engineers notice other tenants occasionally inherit the altered ef_search setting.
+question: How should the application apply query-tuning parameters safely under transaction pooling?
+options:
+- id: a
+  text: Set pgbouncer.default_pool_size higher than max_connections
+- id: b
+  text: Run SET GLOBAL hnsw.ef_search = 100 on each HTTP request
+- id: c
+  text: Switch PgBouncer to statement pooling mode
+- id: d
+  text: Wrap the tuning command and query in a transaction and use SET LOCAL hnsw.ef_search = 100
+answer:
+- d
+explanation:
+  correct: SET LOCAL applies the parameter only for the duration of the current transaction and automatically resets before PgBouncer returns the backend connection to the pool.
+  wrong:
+    a: Setting default_pool_size above max_connections causes backend connection failures rather than isolating session settings.
+    b: Session-level SET persists on the pooled backend connection across clients; SET GLOBAL is invalid here.
+    c: Statement pooling breaks multi-statement transactions entirely.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-connection-pooling-best-practices
+  title: Connection Pooling Strategy Using PgBouncer in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - connection pooling
+  - pgbouncer
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

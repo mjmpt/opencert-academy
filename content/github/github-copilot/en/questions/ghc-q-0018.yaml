@@ -1,0 +1,31 @@
+id: ghc-q-0018
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automated script runs `echo 'List open PRs' | copilot -p 'Summarize git log' --allow-tool='shell(git log)'`."
+question: "What does Copilot CLI execute in this command?"
+options:
+  - { id: a, text: "It merges both prompts and runs open PR lookup first" }
+  - { id: b, text: "It runs the prompt from -p ('Summarize git log') and ignores the piped stdin" }
+  - { id: c, text: "It exits immediately with an error because -p and pipes cannot coexist" }
+  - { id: d, text: "It opens an interactive session and asks the user to pick one prompt" }
+answer: [b]
+explanation:
+  correct: "GitHub Docs explicitly notes that piped standard input is ignored when `-p` or `--prompt` is also provided on the command line."
+  wrong:
+    a: "Piped input is not concatenated with `-p`; `-p` takes precedence and ignores stdin."
+    c: "Copilot CLI does not error on both; it ignores piped input."
+    d: "Providing `-p` runs Copilot CLI in non-interactive programmatic mode."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
+    title: "Running GitHub Copilot CLI programmatically (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["piped input is ignored", "--prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

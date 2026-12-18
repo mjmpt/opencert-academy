@@ -1,0 +1,43 @@
+id: ai200-q-0012
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You apply an AKS Deployment and a ClusterIP Service manifest with kubectl apply. All Pods show Running and Ready, yet requests through the Service fail and kubectl get endpoints shows <none>.
+question: What should you inspect first in the manifests?
+options:
+- id: a
+  text: Whether ConfigMap values are base64-encoded
+- id: b
+  text: Whether the ACR retention policy is set to 7 days
+- id: c
+  text: Whether az aks get-credentials used --admin
+- id: d
+  text: Whether Service.spec.selector matches the Pod template labels in Deployment
+answer:
+- d
+explanation:
+  correct: A Kubernetes Service populates endpoints only for Ready Pods whose labels match Service.spec.selector; empty endpoints on Ready Pods point to a selector mismatch.
+  wrong:
+    a: ConfigMaps store plain text keys and do not control Service-to-Pod label selection.
+    b: ACR retention policies do not affect Kubernetes Service endpoint discovery for already-running Pods.
+    c: kubectl credentials control client API access, not in-cluster kube-proxy endpoint matching.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/aks/concepts-network
+  title: Concepts, Networking in Azure Kubernetes Service (AKS), Azure Kubernetes Service (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - service
+  - ingress
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

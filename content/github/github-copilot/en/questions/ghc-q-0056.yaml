@@ -1,0 +1,31 @@
+id: ghc-q-0056
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A repository administrator opens **Repository Settings > Copilot > Content exclusion** in an organization-owned repository and sees a gray box listing `\"*.pem\"` that has no edit or delete button."
+question: "Why is that rule read-only in repository settings?"
+options:
+  - { id: a, text: "The repository belongs to a personal account rather than an organization" }
+  - { id: b, text: "GitHub only supports editing `.pem` patterns through `.copilotignore` files" }
+  - { id: c, text: "Content exclusions lock permanently 24 hours after first creation" }
+  - { id: d, text: "It is inherited from the parent organization or enterprise content exclusion settings, which repository admins cannot override" }
+answer: [d]
+explanation:
+  correct: "Rules inherited from a parent organization or enterprise appear in read-only gray boxes on the repository's Content exclusion page so repository administrators cannot weaken higher-level exclusions."
+  wrong:
+    a: "Personal repositories do not have repository-level content exclusion settings at all."
+    b: "GitHub does not use `.copilotignore`; organization owners edit org-level rules in Organization Settings."
+    c: "Organization owners can update org exclusions at any time."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+    title: "Excluding content from GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["gray boxes", "cannot edit these settings", "parent organization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

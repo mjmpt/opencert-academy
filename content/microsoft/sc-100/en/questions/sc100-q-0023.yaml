@@ -1,0 +1,31 @@
+id: sc100-q-0023
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization wants to eliminate standing Global Administrator and Azure Subscription Owner assignments while still retaining emergency access if Conditional Access or MFA experiences an outage."
+question: "What should the architect design?"
+options:
+  - { id: a, text: "Assign permanent Global Administrator to every IT helpdesk member" }
+  - { id: b, text: "Place all accounts including break-glass accounts behind PIM approval and Conditional Access" }
+  - { id: c, text: "Convert admin assignments to Microsoft Entra PIM Eligible with JIT activation and maintain two monitored cloud-only break-glass accounts excluded from CA and PIM" }
+  - { id: d, text: "Delete all Global Administrator accounts after setup" }
+answer: [c]
+explanation:
+  correct: "Entra PIM eliminates standing privileges via JIT Eligible assignments, while two cloud-only emergency break-glass accounts excluded from Conditional Access and PIM guarantee tenant recovery during identity outages."
+  wrong:
+    a: "Standing Global Admin for helpdesk violates least privilege and Enterprise Access Model isolation."
+    b: "Subjecting break-glass accounts to CA or PIM risks locking out all administrators during a policy or MFA outage."
+    d: "Deleting all Global Admins leaves the tenant unmanageable for Control Plane recovery."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    title: "What is Privileged Identity Management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["privileged identity management", "just-in-time"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

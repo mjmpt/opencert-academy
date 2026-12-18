@@ -1,0 +1,31 @@
+id: ai300-q-0027
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A lending model predicts loan defaults in real time, and verified repayment outcomes take 90 days to arrive. The MLOps team wants to detect shifts in borrower feature distributions and broken input schemas every day without waiting 90 days for ground-truth labels."
+question: "Which Azure Machine Learning model monitoring signals can evaluate production traffic without ground truth?"
+options:
+  - { id: a, text: "Model performance and feature attribution drift only" }
+  - { id: b, text: "Model performance and endpoint CPU utilization only" }
+  - { id: c, text: "Data drift, data quality, prediction drift, and feature attribution drift" }
+  - { id: d, text: "Data quality and ground-truth confusion matrix metrics only" }
+answer: [c]
+explanation:
+  correct: "Data drift, data quality, prediction drift, and feature attribution drift operate solely on collected production inputs, predictions, and baseline data, without needing delayed ground-truth labels."
+  wrong:
+    a: "Model performance requires delayed ground-truth labels joined by correlation ID."
+    b: "Model performance requires ground truth, and CPU utilization does not detect feature distribution or schema shifts."
+    d: "Confusion matrix metrics require ground-truth labels."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring
+    title: "Monitor models in production (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["data drift", "model monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

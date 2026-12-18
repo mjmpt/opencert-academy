@@ -1,0 +1,31 @@
+id: sc100-q-0005
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Following two corporate acquisitions, a CISO needs a visual reference model showing how Zero Trust identity, SecOps, cloud posture, OT, and third-party firewalls connect across the hybrid estate."
+question: "Which Microsoft resource should you use as the primary architectural blueprint?"
+options:
+  - { id: a, text: "Microsoft Cybersecurity Reference Architectures (MCRA)" }
+  - { id: b, text: "Microsoft Entra Verified ID Issuer Schema" }
+  - { id: c, text: "Azure Pricing Calculator" }
+  - { id: d, text: "Windows LAPS Group Policy Administrative Template" }
+answer: [a]
+explanation:
+  correct: "MCRA provides end-to-end visual reference architectures aligned to Zero Trust across hybrid, multicloud, SaaS, OT, and AI capabilities."
+  wrong:
+    b: "Verified ID defines decentralized credential issuance rather than enterprise-wide reference architectures."
+    c: "The Pricing Calculator estimates cloud spend without architectural capability mapping."
+    d: "Windows LAPS manages local administrator passwords on Windows endpoints."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/cybersecurity-reference-architecture/mcra
+    title: "Microsoft Cybersecurity Reference Architectures (MCRA) (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["reference architecture", "zero trust"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

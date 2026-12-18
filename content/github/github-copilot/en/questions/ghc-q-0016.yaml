@@ -1,0 +1,31 @@
+id: ghc-q-0016
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A CI pipeline needs to run GitHub Copilot CLI non-interactively to summarize commits, capture clean stdout text without session banner metadata, and ensure the run never hangs waiting for clarifying questions."
+question: "Which set of flags should the pipeline pass to `copilot`?"
+options:
+  - { id: a, text: "--allow-all-urls only, omitting -p so piped banner stats stay visible" }
+  - { id: b, text: "--interactive, --yolo, and --host without -p" }
+  - { id: c, text: "Shift + Tab followed by /rewind in stdin" }
+  - { id: d, text: "-p, -s, --no-ask-user, and scoped --allow-tool flags" }
+answer: [d]
+explanation:
+  correct: "Programmatic CLI runs use `-p` (or piped stdin) with `-s` to suppress banners/stats, `--no-ask-user` to prevent interactive clarifying prompts, and narrow `--allow-tool` grants."
+  wrong:
+    a: "Without `-s`, session metadata pollutes stdout, and `--allow-all-urls` opens arbitrary URLs unnecessarily."
+    b: "Omitting `-p` without stdin launches interactive mode, and `--yolo` grants unrestricted permissions."
+    c: "`Shift + Tab` and `/rewind` are interactive UI actions, not non-interactive CI flags."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-cli/automate-copilot-cli/run-cli-programmatically
+    title: "Running GitHub Copilot CLI programmatically (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["--no-ask-user", "--allow-tool", "use -s"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

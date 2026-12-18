@@ -1,0 +1,35 @@
+id: ai300-q-0011
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A workspace uses a managed virtual network with isolationMode set to AllowOnlyApprovedOutbound. Training jobs must read parquet files from an external ADLS Gen2 account over a private connection and install Python packages from pypi.org, while blocking all other internet destinations."
+question: "Which outbound rules must be configured on the workspace managed virtual network?"
+options:
+  - { id: a, text: "A PrivateEndpoint rule targeting the workspace ACR and switching isolationMode to AllowInternetOutbound" }
+  - { id: b, text: "A ServiceTag rule targeting Storage.WestUS and an FQDN wildcard rule for *.azure.com" }
+  - { id: c, text: "A PrivateEndpoint rule targeting the ADLS Gen2 dfs subresource and an FQDN rule for pypi.org" }
+  - { id: d, text: "An FQDN rule for the storage account URL without approving any private endpoint connection" }
+answer: [c]
+explanation:
+  correct: "Under AllowOnlyApprovedOutbound, a PrivateEndpoint outbound rule (targeting the dfs subresource for ADLS Gen2) creates a managed private connection to storage, and an FQDN rule explicitly allows HTTPS egress to pypi.org (plus files.pythonhosted.org as needed) while denying other internet traffic."
+  wrong:
+    a: "Switching to AllowInternetOutbound allows unrestricted outbound internet access from compute nodes."
+    b: "A broad Storage ServiceTag rule allows traffic over public Azure IP ranges rather than a private endpoint, and wildcarding *.azure.com violates least-privilege egress control."
+    d: "An FQDN rule alone does not create a private endpoint into ADLS Gen2 and fails if the storage account disables public network access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-network-security-overview
+    title: "Network security overview for Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["virtual network", "private endpoint"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-workspace-template
+    title: "Create workspace resources with Bicep and Azure Resource Manager templates (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["template", "workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

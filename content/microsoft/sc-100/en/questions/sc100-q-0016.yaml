@@ -1,0 +1,31 @@
+id: sc100-q-0016
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect wants every newly created high-severity Sentinel incident to automatically be tagged, assigned to the on-call Tier 2 analyst, and enriched with Threat Intelligence before posting a Teams card requesting analyst approval to block the IP on the perimeter firewall."
+question: "Which combination of Microsoft Sentinel SOAR features should be used?"
+options:
+  - { id: a, text: "A manual KQL hunting query run every Friday" }
+  - { id: b, text: "An Azure Policy Deny rule inside the Management subscription" }
+  - { id: c, text: "Azure Update Manager Maintenance Configurations" }
+  - { id: d, text: "A Sentinel Automation Rule for synchronous triage/assignment and a Logic Apps Playbook using Managed Identity for enrichment and Teams approval" }
+answer: [d]
+explanation:
+  correct: "Sentinel Automation Rules execute fast triage actions (tagging, assignment) and invoke Logic Apps Playbooks (authenticated via Managed Identity) for external enrichment and human-in-the-loop Teams approvals."
+  wrong:
+    a: "Weekly manual queries miss real-time incident enrichment and response SLAs."
+    b: "Azure Policy governs ARM resource deployments, not SOC incident enrichment or firewall blocks."
+    c: "Update Manager orchestrates OS patching, not SOAR incident response."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/automate-incident-handling-with-automation-rules
+    title: "Automate threat response in Microsoft Sentinel with automation rules (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["automation rules", "playbook"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

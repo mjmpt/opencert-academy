@@ -1,0 +1,31 @@
+id: sc300-q-0043
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization owns an application registration in Tenant A and grants consent for users in Tenant B to use that application."
+question: "Which statement accurately describes where the Application object and Service principal object exist?"
+options:
+  - { id: a, text: "Both the Application object and Service principal exist only in Tenant B" }
+  - { id: b, text: "Two separate Application objects are cloned automatically across Tenant A and Tenant B" }
+  - { id: c, text: "The Application object resides only in Tenant A, while a Service principal exists in both Tenant A and Tenant B" }
+  - { id: d, text: "Tenant B holds the Application object, and Tenant A holds only a Service principal" }
+answer: [c]
+explanation:
+  correct: "The Application object is the global blueprint residing only in its home tenant (Tenant A), while a local Service principal instance is created in every tenant where the app is used."
+  wrong:
+    a: "Tenant A retains the global Application object."
+    b: "Application objects are never automatically duplicated across external tenants."
+    d: "Tenant A is the home tenant owning the Application object."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity-platform/app-objects-and-service-principals
+    title: "App and service principal objects in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["application object", "service principal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0019
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer wants to make a quick, tightly controlled update across three specific TypeScript files she selects manually, reviewing each diff without Copilot autonomously searching other folders or running terminal commands."
+question: "Which Copilot IDE workflow is best suited for this task?"
+options:
+  - { id: a, text: "Copilot code review on a draft pull request" }
+  - { id: b, text: "Copilot cloud agent triggered from an issue" }
+  - { id: c, text: "Edit mode (Copilot Edits) with a curated working set" }
+  - { id: d, text: "Autopilot mode in Copilot CLI" }
+answer: [c]
+explanation:
+  correct: "Edit mode (Copilot Edits) lets you specify a working set of files, submit a prompt, and accept or discard proposed diffs per file with strict control."
+  wrong:
+    a: "Copilot code review inspects existing diffs rather than applying multi-file edits in your editor."
+    b: "Cloud agent runs asynchronously in a cloud environment to create branches and PRs."
+    d: "Autopilot mode runs autonomous multi-step terminal workflows."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+    title: "Using agent mode in your IDE (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["agent mode", "working set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai300-q-0003
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An MLOps lead needs to grant a team of twelve data scientists permission to submit training jobs, register models, and create data assets in a production Azure Machine Learning workspace. The team must be prevented from creating, resizing, or deleting compute clusters and datastores."
+question: "Which built-in Azure RBAC role should you assign to the data science group at the workspace scope?"
+options:
+  - { id: a, text: "Contributor" }
+  - { id: b, text: "AzureML Compute Operator" }
+  - { id: c, text: "AzureML Data Scientist" }
+  - { id: d, text: "AzureML Registry User" }
+answer: [c]
+explanation:
+  correct: "The AzureML Data Scientist role allows submitting jobs and managing models, data assets, environments, and endpoints while explicitly blocking creation, modification, or deletion of compute targets and datastores."
+  wrong:
+    a: "Contributor grants full rights to create, modify, and delete compute clusters, datastores, and the workspace itself."
+    b: "AzureML Compute Operator is intended for managing compute targets rather than running experiments and registering models."
+    d: "AzureML Registry User only grants read access to assets inside an Azure Machine Learning registry."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-assign-roles
+    title: "Manage access to an Azure Machine Learning workspace (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["role", "workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

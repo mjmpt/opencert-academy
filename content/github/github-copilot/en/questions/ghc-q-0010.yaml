@@ -1,0 +1,31 @@
+id: ghc-q-0010
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer opens Copilot Chat in VS Code and wants Copilot to research requirements across the codebase and draft a step-by-step implementation strategy without editing any files yet."
+question: "Which chat mode should the developer select from the agents dropdown?"
+options:
+  - { id: a, text: "Next Edit Suggestions" }
+  - { id: b, text: "Plan mode" }
+  - { id: c, text: "Inline completion mode" }
+  - { id: d, text: "Autopilot CLI mode" }
+answer: [b]
+explanation:
+  correct: "Plan mode in IDE Copilot Chat uses read-only analysis to inspect the codebase, clarify requirements, and present a structured plan without modifying files until approved."
+  wrong:
+    a: "Next Edit Suggestions predicts follow-up edits inside editor files as you code."
+    c: "Inline completions provide ghost text directly at the cursor rather than a structured multi-file implementation plan."
+    d: "Autopilot mode executes tasks autonomously in Copilot CLI rather than drafting read-only plans in the IDE Chat dropdown."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-plan-mode
+    title: "Using plan mode in your IDE (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["plan mode", "read-only tools", "does not make any code changes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

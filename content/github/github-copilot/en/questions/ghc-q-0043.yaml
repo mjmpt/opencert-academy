@@ -1,0 +1,31 @@
+id: ghc-q-0043
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "While iterating on a tricky SQL deadlock fix across three follow-up prompts, a developer wonders whether to keep replying in the same Chat thread or open a fresh thread on every follow-up."
+question: "When should you continue the same Copilot Chat conversation?"
+options:
+  - { id: a, text: "Never, because Copilot Chat ignores all previous messages inside a thread" }
+  - { id: b, text: "Only when switching to an unrelated documentation or release-notes task" }
+  - { id: c, text: "When the next prompt depends on earlier messages, such as refining generated code or debugging the same error" }
+  - { id: d, text: "Only after the context window hits 100% capacity" }
+answer: [c]
+explanation:
+  correct: "Continuing the same conversation is ideal when your next prompt depends on earlier context, such as refining generated code or iteratively debugging the same issue."
+  wrong:
+    a: "Copilot Chat includes prior conversation history in each follow-up prompt."
+    b: "Switching to an unrelated task is when you should start a *new* conversation."
+    d: "A full context window degrades retention; you should check `/context` or reset before exhaustion."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/optimize-chat-usage
+    title: "Optimize GitHub Copilot Chat context to reduce AI credit usage (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["continue a conversation", "debugging the same error", "reduces repetition"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

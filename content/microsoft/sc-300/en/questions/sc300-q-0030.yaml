@@ -1,0 +1,31 @@
+id: sc300-q-0030
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You deploy Microsoft Entra Private Access with Quick Access covering *.corp.internal for all employees, and also create a dedicated Global Secure Access enterprise app for sap.corp.internal assigned only to Finance with Phishing-resistant MFA."
+question: "What happens when a non-Finance employee tries to reach sap.corp.internal?"
+options:
+  - { id: a, text: "Access is allowed because Quick Access covers *.corp.internal" }
+  - { id: b, text: "Access is denied because the more specific per-app Global Secure Access app policy overrides Quick Access" }
+  - { id: c, text: "The traffic falls back to Microsoft Entra Internet Access automatically" }
+  - { id: d, text: "Quick Access deletes the per-app Enterprise application" }
+answer: [b]
+explanation:
+  correct: "When an FQDN or IP segment matches both Quick Access and a specific Global Secure Access app, the more specific per-app enterprise application and its Conditional Access policy take precedence."
+  wrong:
+    a: "Broad wildcard Quick Access rules do not bypass tighter per-app Private Access assignments."
+    c: "Private internal FQDNs routed by Private Access do not fall back to Internet Access."
+    d: "Quick Access never deletes other Global Secure Access enterprise apps."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access
+    title: "Learn about Microsoft Entra Private Access (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["quick access", "enterprise application"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

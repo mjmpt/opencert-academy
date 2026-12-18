@@ -1,0 +1,35 @@
+id: ai300-q-0050
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise RAG service sends a 3,500-token system prompt and tool schema on every user request. Developers notice that prompt caching never activates in Azure OpenAI metrics because they inject the current UTC timestamp and `user_id` at the very top of the system message."
+question: "How should you restructure the prompt to reduce latency and input token cost through prompt caching?"
+options:
+  - { id: a, text: "Disable streaming on all client requests so the backend caches full completions" }
+  - { id: b, text: "Move the static instructions and tool definitions to the beginning of the prompt and place dynamic values at the end" }
+  - { id: c, text: "Increase `temperature` to `1.0` so repeated prefixes share KV cache slots" }
+  - { id: d, text: "Switch every user query to a separate Azure OpenAI deployment per user" }
+answer: [b]
+explanation:
+  correct: "Prompt caching matches identical leading prefixes across requests, so placing static system instructions and schemas first and dynamic per-request metadata last enables cache hits."
+  wrong:
+    a: "Disabling streaming does not enable prefix-based prompt caching and worsens perceived responsiveness."
+    c: "Temperature affects output token sampling and has no effect on prompt prefix cache matching."
+    d: "Splitting traffic across per-user deployments isolates load unnecessarily and does not fix dynamic leading prefixes."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/monitor-applications
+    title: "Monitor your generative AI applications in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["monitoring", "token"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/observability
+    title: "Observability in generative AI (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["observability", "tracing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

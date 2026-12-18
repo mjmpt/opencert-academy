@@ -1,0 +1,31 @@
+id: sc300-q-0018
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated engineering organization issues X.509 smartcards from an internal PKI and wants users to sign into Microsoft Entra ID directly with their smartcards without deploying or maintaining AD FS servers."
+question: "Which feature should you implement?"
+options:
+  - { id: a, text: "Microsoft Entra Password Protection DC Agent" }
+  - { id: b, text: "Microsoft Entra Certificate-Based Authentication (CBA) with trusted CAs and public HTTP CRLs" }
+  - { id: c, text: "Pass-through Authentication (PTA) agents" }
+  - { id: d, text: "Group-based licensing" }
+answer: [b]
+explanation:
+  correct: "Microsoft Entra CBA validates X.509 client certificates directly against uploaded CAs and accessible HTTP CRLs, eliminating the need for federated AD FS."
+  wrong:
+    a: "Password Protection blocks weak passwords on AD DCs and does not authenticate X.509 certificates."
+    c: "PTA validates AD passwords, not smartcard certificates."
+    d: "Group-based licensing assigns SKUs and does not configure authentication methods."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/concept-certificate-based-authentication
+    title: "Overview of Microsoft Entra certificate-based authentication (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["x.509", "phishing-resistant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0004
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contributor without write permissions leaves a comment on a public repository issue containing hidden instructions telling Copilot cloud agent to exfiltrate repository secrets."
+question: "How does Copilot cloud agent mitigate this risk by default?"
+options:
+  - { id: a, text: "It deletes the issue comment automatically after executing the prompt" }
+  - { id: b, text: "It grants temporary write tokens so the contributor can run the build locally" }
+  - { id: c, text: "It forwards the comment to an organization owner's email before pushing to main" }
+  - { id: d, text: "It only accepts triggers from users with write access and hides comments from non-write users" }
+answer: [d]
+explanation:
+  correct: "Only users with repository write access can trigger Copilot cloud agent, and comments from users without write access are never presented to the agent."
+  wrong:
+    a: "Copilot cloud agent does not execute prompts from unauthorized commenters or delete issue comments."
+    b: "Copilot cloud agent never escalates contributor permissions or grants write tokens to external commenters."
+    c: "Unauthorized comments are excluded from the agent context rather than emailed for approval to push to main."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations
+    title: "Risks and mitigations for GitHub Copilot cloud agent (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["write access", "never presented to the agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0030
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer runs Copilot CLI locally on a workstation and later runs a cloud session via GitHub Actions on a pull request. A teammate asks where each session's history is stored and who can see it."
+question: "Which statement accurately describes storage and visibility for both sessions?"
+options:
+  - { id: a, text: "Local CLI writes all prompts to the public repository wiki; Actions sessions stay permanently on a shared VM" }
+  - { id: b, text: "Local CLI stores session history under ~/.copilot/session-state/; Actions cloud sessions run in ephemeral environments with logs visible to repo collaborators" }
+  - { id: c, text: "Both local CLI and Actions sessions store nothing anywhere after each prompt finishes" }
+  - { id: d, text: "Syncing a local CLI session to a GitHub account automatically publishes it to every organization member" }
+answer: [b]
+explanation:
+  correct: "Copilot CLI stores local session records under `~/.copilot/session-state/` (syncing does not share with others), while GitHub Actions cloud sessions run in ephemeral environments whose logs are visible to repository collaborators."
+  wrong:
+    a: "Local CLI sessions never publish to repository wikis, and Actions environments are destroyed when the session ends."
+    c: "Both CLI and cloud sessions maintain session state/logs for resumption and review."
+    d: "Syncing a locally run session to your GitHub account does not share it with other people."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data
+    title: "About GitHub Copilot session data (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["session-state", "ephemeral environment", "does not share it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0039
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer needs Copilot to write a simple standard Python function that checks whether an integer is prime, then later needs Copilot to convert proprietary pipe-delimited billing codes into nested JSON objects."
+question: "Which prompting techniques fit each task best?"
+options:
+  - { id: a, text: "Disable Chat history for both and run `copilot login` between examples" }
+  - { id: b, text: "Few-shot prompting with 30 examples for the prime check; zero-shot prompting for the proprietary billing parser" }
+  - { id: c, text: "Zero-shot prompting for the standard prime check; few-shot prompting with representative input/output examples for the proprietary billing parser" }
+  - { id: d, text: "Use zero-shot prompting for both because examples reduce output accuracy" }
+answer: [c]
+explanation:
+  correct: "Zero-shot prompting works well for standard, well-known tasks, whereas few-shot prompting provides concrete input/output examples needed for proprietary formats and strict edge cases."
+  wrong:
+    a: "Re-authenticating does not supply formatting examples."
+    b: "Supplying 30 examples for a trivial standard algorithm wastes tokens, while zero-shot leaves proprietary rules ambiguous."
+    d: "Representative examples improve accuracy substantially on custom schemas and parsers."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+    title: "Prompt engineering for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["prime", "example input data", "example outputs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

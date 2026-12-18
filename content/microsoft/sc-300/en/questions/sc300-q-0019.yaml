@@ -1,0 +1,31 @@
+id: sc300-q-0019
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users on Microsoft Entra joined Windows 11 laptops authenticate with Windows Hello for Business and need single sign-on to on-premises SMB file shares and Azure Files without deploying an internal enterprise PKI."
+question: "Which Windows Hello for Business trust model should you deploy?"
+options:
+  - { id: a, text: "Legacy NTLM pass-through" }
+  - { id: b, text: "Certificate trust with an on-premises Enterprise Root CA" }
+  - { id: c, text: "Cloud Kerberos trust using Microsoft Entra Kerberos" }
+  - { id: d, text: "SMS OTP with SSPR" }
+answer: [c]
+explanation:
+  correct: "Cloud Kerberos trust uses Microsoft Entra Kerberos as a cloud KDC to issue partial Kerberos TGTs for on-premises SMB shares and Azure Files without requiring an internal PKI."
+  wrong:
+    a: "NTLM does not provide Windows Hello for Business Kerberos SSO."
+    b: "Certificate trust requires deploying and maintaining an enterprise PKI for user and DC certificates."
+    d: "SMS OTP and SSPR do not issue Kerberos tickets for SMB file shares."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/kerberos
+    title: "Introduction to Microsoft Entra Kerberos (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["microsoft entra kerberos", "key distribution center"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

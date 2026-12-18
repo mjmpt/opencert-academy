@@ -1,0 +1,31 @@
+id: sc100-q-0026
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An incident response team suspects an attacker briefly obtained Domain Admin privileges in on-premises AD DS and forged a Kerberos Golden Ticket before the account was disabled."
+question: "Which action invalidates forged Golden Tickets across the Active Directory domain?"
+options:
+  - { id: a, text: "Clear the DNS resolver cache on client workstations" }
+  - { id: b, text: "Reset the krbtgt account password twice, waiting at least 10 hours between rotations" }
+  - { id: c, text: "Rotate the Azure Storage Account key once" }
+  - { id: d, text: "Enable Soft Delete on Azure Key Vault" }
+answer: [b]
+explanation:
+  correct: "Active Directory retains the current and previous krbtgt keys; resetting krbtgt twice (separated by ticket lifetime, over 10 hours) clears both keys and invalidates forged Golden Tickets."
+  wrong:
+    a: "DNS caches do not store or validate Kerberos Ticket Granting Tickets."
+    c: "Azure Storage keys have no relationship to on-premises AD Kerberos ticket encryption."
+    d: "Key Vault Soft Delete does not affect on-premises AD krbtgt secrets."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/security-best-practices/appendix-b--privileged-accounts-and-groups-in-active-directory
+    title: "Privileged accounts and groups in Active Directory (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["active directory", "privileged"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

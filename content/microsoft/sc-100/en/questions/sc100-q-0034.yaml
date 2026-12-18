@@ -1,0 +1,31 @@
+id: sc100-q-0034
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After acquiring a subsidiary, a CISO suspects forgotten public marketing websites, dangling DNS CNAME records pointing to decommissioned cloud apps, and expired TLS certificates exist outside internal CMDB records."
+question: "Which Microsoft solution discovers these unknown internet-facing exposures without requiring agents or internal credentials?"
+options:
+  - { id: a, text: "Microsoft Entra Private Access" }
+  - { id: b, text: "Microsoft Defender External Attack Surface Management (Defender EASM)" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Purview Exact Data Match" }
+answer: [b]
+explanation:
+  correct: "Defender EASM continuously crawls public DNS, WHOIS, and SSL/TLS metadata from initial seeds to discover unknown external shadow assets, dangling DNS, and edge exposures from the outside in."
+  wrong:
+    a: "Entra Private Access provides ZTNA connectivity to known internal private apps."
+    c: "Azure Bastion secures interactive RDP/SSH inside Azure VNets."
+    d: "Exact Data Match classifies structured sensitive records inside Purview Data Map."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/external-attack-surface-management/overview
+    title: "Defender EASM Overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["attack surface", "discovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

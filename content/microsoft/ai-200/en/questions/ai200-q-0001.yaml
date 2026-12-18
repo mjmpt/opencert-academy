@@ -1,0 +1,43 @@
+id: ai200-q-0001
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An AI platform team needs private container storage with Azure Private Link connectivity and geo-replication across East US 2 and West Europe.
+question: Which Azure Container Registry service tier should you provision?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+answer:
+- a
+explanation:
+  correct: The Premium tier of Azure Container Registry adds Private Link private endpoints, geo-replication, content trust, and untagged manifest retention policies.
+  wrong:
+    b: Standard supports single-region production workloads but does not include Private Link or geo-replication.
+    c: Basic targets small dev/test workloads and lacks Private Link and geo-replication.
+    d: Consumption is a serverless plan for Azure Functions and Container Apps, not an ACR SKU.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-intro
+  title: Introduction to Azure Container Registry, Azure Container Registry (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - container registry
+  - managed registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

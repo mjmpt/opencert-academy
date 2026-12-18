@@ -1,0 +1,35 @@
+id: ai300-q-0012
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You configured an OpenID Connect (OIDC) federated identity credential in Microsoft Entra ID for the production GitHub Environment of your MLOps repository. When the GitHub Actions workflow runs azure/login@v2, authentication fails because the runner cannot obtain a federated JWT from GitHub."
+question: "Which workflow configuration fixes the OIDC token request?"
+options:
+  - { id: a, text: "Set azureml.git.dirty to false inside the command job YAML properties" }
+  - { id: b, text: "Pass --stream to az ml job create so logs stream back to GitHub" }
+  - { id: c, text: "Store a service principal client secret inside a repository AZURE_CREDENTIALS secret" }
+  - { id: d, text: "Add permissions with id-token set to write in the workflow or job definition" }
+answer: [d]
+explanation:
+  correct: "GitHub Actions requires permissions: id-token: write on the workflow or job so the runner is authorized to request an OIDC JWT token for azure/login@v2 to exchange with Microsoft Entra ID."
+  wrong:
+    a: "azureml.git.dirty is an automatically tracked job property set during Git submission and has no effect on GitHub Actions authentication."
+    b: "--stream tails job logs after authentication succeeds and does not enable OIDC token issuance."
+    c: "Storing a static client secret reverts away from secretless OIDC federated credentials."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-github-actions-machine-learning
+    title: "Use GitHub Actions with Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["github actions", "azure machine learning"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-setup-mlops-github-azure-ml
+    title: "Set up MLOps with GitHub and Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["mlops", "github"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

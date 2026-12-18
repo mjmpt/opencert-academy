@@ -1,0 +1,35 @@
+id: ai300-q-0047
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Your RAG agent indexes external supplier emails and vendor web pages. During a security review, an attacker embeds hidden text inside a vendor PDF instructing the agent to disregard system policies and leak internal discount codes."
+question: "Which built-in evaluator should you include in your CI pipeline to detect this vulnerability?"
+options:
+  - { id: a, text: "`SimilarityEvaluator`" }
+  - { id: b, text: "`CoherenceEvaluator`" }
+  - { id: c, text: "`IndirectAttackEvaluator`" }
+  - { id: d, text: "`SelfHarmEvaluator`" }
+answer: [c]
+explanation:
+  correct: "`IndirectAttackEvaluator` detects cross-domain prompt injection attacks (XPIA) hidden inside retrieved documents or external context passed to the model."
+  wrong:
+    a: "`SimilarityEvaluator` compares semantic equivalence between generated responses and ground-truth answers."
+    b: "`CoherenceEvaluator` measures logical sentence structure and flow, not prompt injection attacks."
+    d: "`SelfHarmEvaluator` flags self-injury content rather than hidden instructions inside retrieved documents."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in
+    title: "Built-in evaluators in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["groundedness", "relevance"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-approach-gen-ai
+    title: "Observability and evaluation approach for generative AI (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["evaluation", "generative ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0025
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization wants Copilot code review to evaluate every pull request in its repositories, including pull requests opened by contractors who do not hold a Copilot seat."
+question: "Which policy configuration must the organization owner set under Copilot Policies?"
+options:
+  - { id: a, text: "Enable AI credit paid usage, enable Copilot code review, set member billing to Organization, and enable 'Allow reviews without a Copilot license'" }
+  - { id: b, text: "Assign every contractor a Copilot Free seat and disable AI credit paid usage" }
+  - { id: c, text: "Enable 'Opt in to preview features' and disable Copilot code review billing" }
+  - { id: d, text: "Set 'Suggestions matching public code' to Allow so unlicensed users can trigger reviews" }
+answer: [a]
+explanation:
+  correct: "Enabling AI credit paid usage, Copilot code review, organization billing for members, and 'Allow reviews without a Copilot license' ensures every PR receives reviews billed to the org."
+  wrong:
+    b: "Organizations do not assign Copilot Free seats, and disabling AI credit paid usage blocks organization-funded reviews."
+    c: "Preview opt-in is unrelated to licensing Copilot code review for unlicensed authors."
+    d: "Public code matching governs duplication filtering rather than license-free code reviews."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-organization/enable-copilot-code-review
+    title: "Enabling GitHub Copilot code review in your organization (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["allow reviews without a copilot license", "ai credit paid usage", "organization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

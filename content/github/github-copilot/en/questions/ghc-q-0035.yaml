@@ -1,0 +1,31 @@
+id: ghc-q-0035
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a long debugging chat session, a developer pastes several 400-line build logs and reads multiple files. Eventually Copilot stops following an architecture constraint specified in the very first message."
+question: "What architectural limitation explains why Copilot lost track of the initial constraint?"
+options:
+  - { id: a, text: "HTTPS connections close permanently after 28 days of uptime" }
+  - { id: b, text: "Copilot automatically deletes `.github/copilot-instructions.md` after 10 messages" }
+  - { id: c, text: "Messages, responses, and large tool outputs share a fixed token context window that filled up" }
+  - { id: d, text: "Content exclusions block conversation history after five turns" }
+answer: [c]
+explanation:
+  correct: "Every model has a fixed token context window holding system instructions, prompts, responses, and tool outputs; large logs and long threads exhaust that window so older turns drop out."
+  wrong:
+    a: "28 days is the web/mobile chat retention setting, unrelated to in-session token context limits."
+    b: "Copilot Chat never deletes repository custom instruction files automatically."
+    d: "Content exclusions filter specific file paths rather than truncating chat turn counts."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+    title: "Managing context for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["context window", "measured in tokens", "accumulates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

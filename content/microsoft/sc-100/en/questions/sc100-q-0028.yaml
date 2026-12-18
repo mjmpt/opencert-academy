@@ -1,0 +1,31 @@
+id: sc100-q-0028
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A European fintech company must ensure developers cannot provision Azure resources outside EU regions and that every newly created Key Vault automatically deploys diagnostic settings sending AuditEvent logs to the central Management Log Analytics workspace."
+question: "Which Azure Policy effects should be configured in the compliance initiative?"
+options:
+  - { id: a, text: "Azure RBAC Contributor assigned at the Tenant Root Group" }
+  - { id: b, text: "Audit on both policies without remediation" }
+  - { id: c, text: "Disabled on Allowed locations and Deny on diagnostic settings" }
+  - { id: d, text: "Deny on the Allowed locations policy and DeployIfNotExists on the diagnostic settings policy" }
+answer: [d]
+explanation:
+  correct: "Deny blocks non-EU deployments at admission time, while DeployIfNotExists automatically provisions missing diagnostic settings via a Managed Identity."
+  wrong:
+    a: "RBAC Contributor controls who can deploy, not regional resource restrictions or automated log routing."
+    b: "Audit logs non-compliance without preventing non-EU deployments or deploying missing diagnostic settings."
+    c: "Disabling location checks fails data residency, and Deny on diagnostic settings does not auto-deploy them."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/policy/overview
+    title: "Overview of Azure Policy (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["azure policy", "compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

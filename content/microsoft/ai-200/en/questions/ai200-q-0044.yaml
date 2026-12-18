@@ -1,0 +1,43 @@
+id: ai200-q-0044
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python Function App needs serverless scale-to-zero billing, private virtual network integration to Azure Database for PostgreSQL, 2048 MB per instance, and always-ready instances for its HTTP group.
+question: Which Azure Functions hosting plan meets all of these requirements?
+options:
+- id: a
+  text: Classic Consumption plan
+- id: b
+  text: Static Web Apps managed functions
+- id: c
+  text: Basic App Service Dedicated plan without autoscale
+- id: d
+  text: Flex Consumption plan
+answer:
+- d
+explanation:
+  correct: Flex Consumption supports serverless scale-to-zero, VNet integration, selectable memory sizes (512, 2048, or 4096 MB), and per-group always-ready instances.
+  wrong:
+    a: Classic Consumption lacks VNet integration, selectable 2048 MB memory, and always-ready instances.
+    b: Static Web Apps managed functions do not support custom VNet PostgreSQL integration or 2048 MB Flex always-ready controls.
+    c: Dedicated App Service plans do not scale to zero.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/flex-consumption-plan
+  title: Azure Functions Flex Consumption plan hosting (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - flex consumption
+  - always-ready
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0017
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During an interactive Copilot CLI session in a directory that is not initialized as a Git repository, Copilot edits two configuration files incorrectly. The session is now idle."
+question: "How can the developer restore the files Copilot changed while staying in Copilot CLI?"
+options:
+  - { id: a, text: "Run /undo or /rewind (or press Esc twice) and choose to restore both conversation and changed files" }
+  - { id: b, text: "It is impossible because Copilot CLI rollback only works inside initialized Git repositories" }
+  - { id: c, text: "Run copilot init --reset to overwrite the folder with default templates" }
+  - { id: d, text: "Press Ctrl + C twice to revert all completed file edits on disk" }
+answer: [a]
+explanation:
+  correct: "When Copilot CLI is idle, `/undo` (alias `/rewind`) or pressing `Esc` twice lets you rewind conversation history and restore files Copilot changed, even outside Git repositories."
+  wrong:
+    b: "Copilot CLI rewind works in any directory, including non-Git folders, for files modified by Copilot."
+    c: "`copilot init` initializes custom instructions rather than reverting arbitrary edited files."
+    d: "`Ctrl + C` cancels an in-progress operation; it does not undo completed file changes."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-cli/use-copilot-cli/roll-back-changes
+    title: "Rolling back changes in GitHub Copilot CLI (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["/undo", "/rewind", "aren't git repositories"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

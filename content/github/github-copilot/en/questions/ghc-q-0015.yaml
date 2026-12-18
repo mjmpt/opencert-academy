@@ -1,0 +1,31 @@
+id: ghc-q-0015
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer starts an interactive `copilot` session in a repository and wants to initialize repository-wide custom instructions from the terminal before starting work."
+question: "Which CLI subcommand initializes Copilot custom instructions for the repository?"
+options:
+  - { id: a, text: "copilot workflow run" }
+  - { id: b, text: "copilot completion bash" }
+  - { id: c, text: "copilot init" }
+  - { id: d, text: "copilot sandbox ca" }
+answer: [c]
+explanation:
+  correct: "The `copilot init` command initializes Copilot custom instructions for the current repository."
+  wrong:
+    a: "`copilot workflow run` executes an existing dynamic workflow directly."
+    b: "`copilot completion` prints shell tab-completion scripts for bash, zsh, or fish."
+    d: "`copilot sandbox ca` manages the sandbox proxy certificate authority."
+sources:
+  - url: https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-command-reference
+    title: "GitHub Copilot CLI command reference (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["copilot init", "initialize copilot custom instructions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

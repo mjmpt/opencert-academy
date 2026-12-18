@@ -1,0 +1,31 @@
+id: sc300-q-0008
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An IT team is decommissioning 200 Windows 11 Microsoft Entra joined laptops that have not signed in for 120 days. The security policy requires preserving BitLocker recovery keys in Microsoft Entra ID for a 30-day audit grace period before permanently removing the objects."
+question: "What should the Cloud Device Administrator do first?"
+options:
+  - { id: a, text: "Delete the 200 device objects immediately from All devices" }
+  - { id: b, text: "Clear the UsageLocation property on each device owner" }
+  - { id: c, text: "Remove the devices from dynamic device groups only" }
+  - { id: d, text: "Disable the 200 device objects first, wait 30 days, and then delete them" }
+answer: [d]
+explanation:
+  correct: "Disabling stale devices blocks authentication immediately while retaining BitLocker recovery keys during the grace period; deleting a device permanently removes its BitLocker keys."
+  wrong:
+    a: "Deleting a device immediately purges its BitLocker recovery keys from Microsoft Entra ID."
+    b: "UsageLocation governs user licensing, not device identity lifecycle."
+    c: "Removing a device from a group does not disable its device identity or PRT issuance."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/devices/manage-device-identities
+    title: "Manage device identities by using the Microsoft Entra admin center (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cloud device administrator", "stale"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

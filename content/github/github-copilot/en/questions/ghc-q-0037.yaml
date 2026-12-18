@@ -1,0 +1,31 @@
+id: ghc-q-0037
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer writes a function inside `services/invoice.ts` that consumes an `InvoiceConfig` interface defined in `services/types.ts`, which is currently closed. Copilot keeps guessing wrong property names in inline completions."
+question: "What quick editor action immediately improves inline suggestion context?"
+options:
+  - { id: a, text: "Open `services/types.ts` in an adjacent editor tab so Copilot reads its definitions" }
+  - { id: b, text: "Rename `services/types.ts` to `.copilotignore`" }
+  - { id: c, text: "Disable Next Edit Suggestions in VS Code settings" }
+  - { id: d, text: "Run `copilot update` in the system terminal" }
+answer: [a]
+explanation:
+  correct: "Copilot gathers context from neighboring open tabs in the IDE; opening relevant interface or type files gives inline completions accurate field names and signatures."
+  wrong:
+    b: "Renaming the file breaks TypeScript imports and `.copilotignore` has no effect."
+    c: "Disabling Next Edit Suggestions reduces edit prediction without supplying closed-file type context."
+    d: "Updating Copilot CLI does not expose closed editor files to IDE inline completions."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+    title: "GitHub Copilot user prompt process flow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["adjacent open tabs", "filename and type"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0024
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud security team discovers that hundreds of AWS IAM roles, GCP service accounts, and Azure Managed Identities hold wildcard permissions that are never exercised in practice, creating hidden cross-cloud privilege escalation paths."
+question: "Which capability discovers unused permissions across Azure, AWS, and GCP and synthesizes least-privilege custom policies?"
+options:
+  - { id: a, text: "Windows LAPS" }
+  - { id: b, text: "Azure Bastion Standard SKU" }
+  - { id: c, text: "Microsoft Defender for Office 365 Safe Links" }
+  - { id: d, text: "Cloud Infrastructure Entitlement Management (CIEM) via Defender for Cloud Permissions Management / Entra Permissions Management" }
+answer: [d]
+explanation:
+  correct: "CIEM (Microsoft Entra Permissions Management and Defender for Cloud Permissions Management) calculates the Permission Creep Index across Azure, AWS, and GCP and generates least-privilege policies from 90-day usage data."
+  wrong:
+    a: "Windows LAPS rotates local administrator passwords on Windows OS endpoints."
+    b: "Azure Bastion secures browser-based RDP/SSH connections to VMs."
+    c: "Safe Links protects email and Teams URLs from phishing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/permissions-management
+    title: "Cloud infrastructure entitlement management in Defender for Cloud (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["permissions management", "ciem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

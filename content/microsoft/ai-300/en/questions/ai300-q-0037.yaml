@@ -1,0 +1,35 @@
+id: ai300-q-0037
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automotive manufacturer fine-tuned an open-weight multimodal model on proprietary defect imagery and packaged it with a custom vLLM inference container. Security policy mandates running the model on dedicated single-tenant GPU compute inside the company's private virtual network."
+question: "Which deployment approach in Microsoft Foundry meets these requirements?"
+options:
+  - { id: a, text: "Deploy a managed compute online endpoint using a dedicated GPU VM SKU" }
+  - { id: b, text: "Deploy a Global Standard Azure OpenAI model endpoint" }
+  - { id: c, text: "Deploy a serverless API endpoint and accept Marketplace terms" }
+  - { id: d, text: "Deploy a Data Zone Standard endpoint with dynamic throttling enabled" }
+answer: [a]
+explanation:
+  correct: "Managed compute online deployments run on dedicated GPU VM SKUs in your subscription, support custom fine-tuned open-weight models and custom inference containers, and support single-tenant VNet isolation."
+  wrong:
+    b: "Global Standard applies to hosted Foundry/OpenAI models rather than custom fine-tuned open-weight containers."
+    c: "Serverless APIs run on shared Microsoft-managed infrastructure and only support curated catalog models without custom scoring containers."
+    d: "Data Zone Standard is a shared multi-tenant pay-as-you-go deployment type and does not host custom vLLM containers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/deploy-models-managed
+    title: "Deploy models to managed compute (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["managed compute", "deploy"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deployment options in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["serverless", "managed compute"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

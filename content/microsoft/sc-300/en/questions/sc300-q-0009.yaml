@@ -1,0 +1,31 @@
+id: sc300-q-0009
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance team wants to ensure external B2B guests can only view their own user profile and cannot enumerate other users, groups, or directory memberships in Microsoft Entra ID."
+question: "Which External collaboration setting should you configure?"
+options:
+  - { id: a, text: "Set Guest user access to restricted to properties and memberships of their own directory objects" }
+  - { id: b, text: "Set Guest invite settings to allow anyone in the organization to invite guests" }
+  - { id: c, text: "Add the guest domain to Collaboration restrictions allowlist" }
+  - { id: d, text: "Enable Email one-time passcode for guests" }
+answer: [a]
+explanation:
+  correct: "Restricting guest user access to properties and memberships of their own directory objects is the most restrictive setting and blocks directory enumeration."
+  wrong:
+    b: "Guest invite settings control who can send invitations, not what directory objects guests can read."
+    c: "Domain allowlists filter who can be invited, not guest read permissions."
+    d: "Email OTP governs guest authentication fallback, not directory object visibility."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/external-id/external-collaboration-settings-configure
+    title: "Configure external collaboration settings (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["external collaboration settings", "guest invite settings"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

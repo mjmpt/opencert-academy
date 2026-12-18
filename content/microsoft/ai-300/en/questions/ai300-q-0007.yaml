@@ -1,0 +1,31 @@
+id: ai300-q-0007
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to score 500,000 customer document files every night across a four-node GPU compute cluster. Each worker process should load the model once during startup, process slices of ten files at a time, and tolerate up to five failed mini-batches without aborting the entire job."
+question: "Which Azure Machine Learning component type should you author?"
+options:
+  - { id: a, text: "A command component with a single shell loop over input files" }
+  - { id: b, text: "A pipeline component wrapping an inline compute instance notebook" }
+  - { id: c, text: "A parallel component configured with mini_batch_size and mini_batch_error_threshold" }
+  - { id: d, text: "An MLTable data asset combined with a curated PyTorch environment" }
+answer: [c]
+explanation:
+  correct: "A parallel component distributes slices of data across nodes and worker processes, invokes init() once per worker, and supports mini_batch_size, retry_settings, and mini_batch_error_threshold."
+  wrong:
+    a: "A command component runs a single process per node unless you build custom sharding, retry, and error-threshold logic."
+    b: "A pipeline component groups existing sub-components into a nested graph and does not perform mini-batch worker scheduling on its own."
+    d: "An MLTable and curated environment define data loading and runtime dependencies, not distributed batch execution."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-component
+    title: "What is an Azure Machine Learning component? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["component", "pipeline"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

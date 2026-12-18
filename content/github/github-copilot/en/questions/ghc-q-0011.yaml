@@ -1,0 +1,31 @@
+id: ghc-q-0011
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer updates a function signature in Visual Studio Code and wants Copilot to automatically predict where the next related edits are needed inside the file and propose those insertions or deletions."
+question: "Which Copilot IDE capability provides this behavior?"
+options:
+  - { id: a, text: "Enterprise Audit Log Streaming" }
+  - { id: b, text: "Copilot Pull Request Summaries" }
+  - { id: c, text: "Next Edit Suggestions" }
+  - { id: d, text: "Copilot Space Sync" }
+answer: [c]
+explanation:
+  correct: "Next Edit Suggestions predicts both the location of the next edit you may want to make and the edit itself, including insertions, modifications, or deletions."
+  wrong:
+    a: "Audit log streaming exports governance events to a SIEM."
+    b: "Pull Request Summaries generate prose descriptions for PRs on GitHub.com."
+    d: "Copilot Spaces organize shared repository and document context on GitHub.com."
+sources:
+  - url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+    title: "Application card: GitHub Copilot inline suggestions (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["location of the next edit", "deletions, modifications, or insertions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

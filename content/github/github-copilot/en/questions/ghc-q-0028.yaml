@@ -1,0 +1,31 @@
+id: ghc-q-0028
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations script needs to assign Copilot Business seats to the `platform-eng` team using the GitHub REST API with a fine-grained token."
+question: "Which endpoint and token permission should the script use?"
+options:
+  - { id: a, text: "DELETE /orgs/{org}/copilot/billing with user email permissions" }
+  - { id: b, text: "GET /orgs/{org}/copilot/billing/seats with only public_repo scope" }
+  - { id: c, text: "POST /orgs/{org}/copilot/billing/selected_users with team slugs and read:org scope" }
+  - { id: d, text: "POST /orgs/{org}/copilot/billing/selected_teams with GitHub Copilot Business organization write permission" }
+answer: [d]
+explanation:
+  correct: "`POST /orgs/{org}/copilot/billing/selected_teams` adds teams to an organization's Copilot subscription and requires write access under `GitHub Copilot Business` org permissions (or `manage_billing:copilot` on classic tokens)."
+  wrong:
+    a: "`DELETE /orgs/{org}/copilot/billing` is not the seat-assignment endpoint for teams."
+    b: "`GET .../billing/seats` only lists seat assignments and `public_repo` cannot manage Copilot billing."
+    c: "`selected_users` targets usernames rather than teams, and `read:org` is read-only."
+sources:
+  - url: https://docs.github.com/en/rest/copilot/copilot-user-management
+    title: "REST API endpoints for Copilot user management (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["get copilot seat information and settings for an organization", "selected_teams", "github copilot business"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

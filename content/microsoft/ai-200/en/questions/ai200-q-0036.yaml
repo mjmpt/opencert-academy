@@ -1,0 +1,43 @@
+id: ai200-q-0036
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Service Bus worker pulls a message containing malformed JSON that fails schema validation. Retrying the same payload 10 times wastes compute before it hits the dead-letter queue.
+question: How should the worker handle permanently malformed messages immediately?
+options:
+- id: a
+  text: Let LockDuration expire naturally
+- id: b
+  text: Call receiver.abandon_message(msg) inside a tight loop
+- id: c
+  text: Call receiver.complete_message(msg) and ignore the error
+- id: d
+  text: Call receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+answer:
+- d
+explanation:
+  correct: Calling dead_letter_message moves an unprocessable poison message directly to $DeadLetterQueue with diagnostic metadata without wasting MaxDeliveryCount retries.
+  wrong:
+    a: Waiting for lock expiry slows down processing and triggers full retry cycles.
+    b: Abandoning retries the same broken message repeatedly up to MaxDeliveryCount.
+    c: Completing the message silently deletes it with no record in the dead-letter queue for audit or replay.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-dead-letter-queues
+  title: Service Bus Dead-Letter Queues, Azure Service Bus (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - dead-letter queue
+  - maxdeliverycount
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

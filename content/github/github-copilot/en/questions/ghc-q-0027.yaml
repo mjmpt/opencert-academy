@@ -1,0 +1,31 @@
+id: ghc-q-0027
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security auditor asks to inspect every Copilot policy change and GitHub.com agent action from the past 90 days, plus verify whether a developer pasted proprietary code into a local VS Code Copilot Chat prompt yesterday."
+question: "What can the enterprise administrator retrieve from the GitHub Enterprise audit log?"
+options:
+  - { id: a, text: "Only seat assignment deletions, because agent actions are never logged" }
+  - { id: b, text: "All local VS Code chat prompts and inline completions for the past 365 days" }
+  - { id: c, text: "Policy changes (`action:copilot`) and GitHub.com agent actions (`actor:Copilot`), but not local IDE chat prompts" }
+  - { id: d, text: "Local Copilot CLI prompts, provided the user enabled bash tab completion" }
+answer: [c]
+explanation:
+  correct: "The audit log retains 180 days of Copilot plan/policy/seat events (`action:copilot`) and GitHub.com agent activity (`actor:Copilot`), while explicitly excluding local client session prompts."
+  wrong:
+    a: "Agent activity on GitHub.com is logged and searchable via `actor:Copilot`."
+    b: "Audit logs retain 180 days and never store local IDE prompts or inline completions."
+    d: "Shell completion does not write local CLI prompts into the GitHub Enterprise audit log."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs
+    title: "Reviewing audit logs for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["action:copilot", "actor:copilot", "does not include client session data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0039
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An ingestion producer publishes document metadata to a Service Bus topic. One subscription needs messages where priority = 'high' OR doc_type = 'contract', and network retries occasionally resend the same upload.
+question: Which combination handles both routing and deduplication?
+options:
+- id: a
+  text: Use a TrueFilter and enable duplicate detection after creating the topic
+- id: b
+  text: Put priority and doc_type inside the JSON body only and attach a Correlation filter
+- id: c
+  text: Put priority and doc_type in application_properties, attach a SQL filter, set deterministic message_id, and enable duplicate detection at topic creation
+- id: d
+  text: Use Event Grid with a Service Bus Basic tier topic
+answer:
+- c
+explanation:
+  correct: SQL filters support OR expressions over application_properties, and broker duplicate detection (enabled at topic creation) deduplicates matching message_id values.
+  wrong:
+    a: TrueFilter accepts every message, and RequiresDuplicateDetection cannot be enabled after topic creation.
+    b: Service Bus filters cannot read the JSON body, and Correlation filters combine conditions with AND rather than OR.
+    d: Service Bus Basic tier does not support topics or subscriptions.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/topic-filters
+  title: Azure Service Bus Topic Filters Overview, Azure Service Bus (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - sql filter
+  - correlation filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0028
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company acquires Microsoft Entra Workload ID Premium licenses to protect automated application identities from credential leaks and unauthorized datacenter logins."
+question: "Which workload identities are covered by ID Protection risk detections and Conditional Access workload identity policies?"
+options:
+  - { id: a, text: "Dynamic security groups and administrative units" }
+  - { id: b, text: "System-assigned and user-assigned Azure managed identities only" }
+  - { id: c, text: "On-premises Group Managed Service Accounts (gMSAs) only" }
+  - { id: d, text: "Single-tenant and multi-tenant application service principals, excluding managed identities" }
+answer: [d]
+explanation:
+  correct: "Microsoft Entra ID Protection workload identity detections and Conditional Access apply to application service principals; Azure managed identities are not in scope."
+  wrong:
+    a: "Groups and administrative units are directory containers, not authenticating workload identities."
+    b: "Managed identities have Azure-managed credentials and are currently excluded from ID Protection workload risk detections."
+    c: "gMSAs authenticate against on-premises AD DS, not Entra ID Protection workload policies."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-protection/concept-workload-identity-risk
+    title: "Securing workload identities with Microsoft Entra ID Protection (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["workload identities", "service principals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

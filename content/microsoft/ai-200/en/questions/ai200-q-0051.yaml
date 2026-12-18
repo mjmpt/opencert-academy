@@ -1,0 +1,43 @@
+id: ai200-q-0051
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You want an automated Azure Function to rotate a credential stored in Key Vault 30 days before its expires_on date without polling Key Vault on a timer.
+question: Which Event Grid event type and Key Vault RBAC role does the rotation Function need?
+options:
+- id: a
+  text: Microsoft.Storage.BlobCreated event and Contributor role
+- id: b
+  text: Microsoft.KeyVault.SecretExpired event and Key Vault Secrets User role
+- id: c
+  text: Microsoft.KeyVault.SecretNearExpiry event and Key Vault Secrets Officer role
+- id: d
+  text: Microsoft.KeyVault.SecretNearExpiry event and Reader role
+answer:
+- c
+explanation:
+  correct: Key Vault emits SecretNearExpiry 30 days before expires_on, and the rotation Function needs Key Vault Secrets Officer (plus target operator permissions) to write the new secret version.
+  wrong:
+    a: Storage BlobCreated does not watch Key Vault expiration metadata, and Contributor cannot write data-plane secrets.
+    b: SecretExpired fires only after expiry, and Key Vault Secrets User is read-only and cannot call set_secret.
+    d: Reader cannot read or write Key Vault secret values.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation
+  title: Rotation tutorial for resources with one set of authentication credentials stored in Azure Key Vault (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - rotation
+  - secretnearexpiry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

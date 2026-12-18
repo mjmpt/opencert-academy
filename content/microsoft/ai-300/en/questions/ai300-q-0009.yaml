@@ -1,0 +1,31 @@
+id: ai300-q-0009
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform engineer is writing a Bicep template to provision standardized staging and production Azure Machine Learning workspaces. Before applying changes to production, the engineer wants to preview which Azure resources will be created, modified, or deleted."
+question: "Which Azure CLI command previews changes for the Bicep deployment?"
+options:
+  - { id: a, text: "az deployment group what-if --resource-group rg-ml-prod --template-file main.bicep" }
+  - { id: b, text: "az ml workspace show --name mlw-prod --resource-group rg-ml-prod" }
+  - { id: c, text: "az ml workspace provision-network --name mlw-prod --resource-group rg-ml-prod" }
+  - { id: d, text: "az bicep build --file main.bicep --outfile main.json" }
+answer: [a]
+explanation:
+  correct: "az deployment group what-if evaluates the Bicep template against the target resource group and outputs predicted resource creations, updates, and deletions without modifying infrastructure."
+  wrong:
+    b: "az ml workspace show inspects an already provisioned workspace and does not evaluate a Bicep template."
+    c: "az ml workspace provision-network triggers provisioning of a workspace's managed virtual network rather than previewing Bicep changes."
+    d: "az bicep build compiles Bicep into ARM JSON locally without comparing against live Azure resource state."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-workspace-template
+    title: "Create workspace resources with Bicep and Azure Resource Manager templates (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["template", "workspace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

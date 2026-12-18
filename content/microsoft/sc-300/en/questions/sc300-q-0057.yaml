@@ -1,0 +1,31 @@
+id: sc300-q-0057
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator configures PIM for Global Administrator with Require approval to activate enabled. An eligible user submits an activation request at 9:00 AM on Monday, and both designated approvers are unavailable until Tuesday at 11:00 AM."
+question: "What happens to the pending PIM activation request?"
+options:
+  - { id: a, text: "The request expires after the non-configurable 24-hour approval window, and the user must resubmit" }
+  - { id: b, text: "The request auto-approves after 24 hours" }
+  - { id: c, text: "The request remains pending for 7 days until an approver signs in" }
+  - { id: d, text: "PIM automatically switches the user to Permanent Active" }
+answer: [a]
+explanation:
+  correct: "Pending PIM activation approval requests expire automatically after a non-configurable 24-hour window, requiring the eligible user to submit a new request."
+  wrong:
+    b: "PIM never auto-approves expired requests."
+    c: "PIM approval requests do not stay open for 7 days."
+    d: "PIM never promotes an unapproved request to Permanent Active."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-approval-workflow
+    title: "Approve or deny requests for Microsoft Entra roles in PIM (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["approve requests", "24-hour"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

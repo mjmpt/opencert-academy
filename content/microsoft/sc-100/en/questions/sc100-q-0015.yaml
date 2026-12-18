@@ -1,0 +1,31 @@
+id: sc100-q-0015
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC needs to ingest AWS CloudTrail and GuardDuty logs into Microsoft Sentinel without storing long-lived AWS IAM user access keys in Azure."
+question: "How should the Sentinel AWS connector authenticate?"
+options:
+  - { id: a, text: "Make the CloudTrail S3 bucket publicly readable over HTTPS" }
+  - { id: b, text: "Create an AWS root account access key and paste it into a Sentinel workbook" }
+  - { id: c, text: "Use an AWS IAM role configured with cross-account OIDC/STS AssumeRole trust and an SQS/S3 ingestion pipeline" }
+  - { id: d, text: "Deploy an Azure Bastion host inside the AWS VPC to scrape logs via RDP" }
+answer: [c]
+explanation:
+  correct: "The Microsoft Sentinel AWS connector uses an IAM Role with STS AssumeRole trust (and External ID) reading encrypted CloudTrail/GuardDuty logs from S3 via SQS without static IAM user keys."
+  wrong:
+    a: "Public S3 buckets expose sensitive cloud audit trails to the open internet."
+    b: "Root access keys violate least privilege and pose catastrophic blast-radius risk."
+    d: "Azure Bastion provides interactive RDP/SSH to Azure VMs and does not ingest AWS logs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/connect-aws
+    title: "Connect Microsoft Sentinel to Amazon Web Services (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cloudtrail", "iam"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

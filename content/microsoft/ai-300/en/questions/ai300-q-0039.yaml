@@ -1,0 +1,35 @@
+id: ai300-q-0039
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contact-center AI platform handles a predictable baseline of 120,000 TPM during business hours, with occasional end-of-quarter surges reaching 260,000 TPM. Management wants reserved latency and cost savings for the baseline without paying hourly for idle peak PTU capacity or dropping surge requests with HTTP 429 errors."
+question: "How should you configure the deployment architecture in Microsoft Foundry?"
+options:
+  - { id: a, text: "Purchase an Azure OpenAI Provisioned Throughput Reservation without creating any deployment" }
+  - { id: b, text: "Size PTUs for the 260,000 TPM peak and disable dynamic throttling" }
+  - { id: c, text: "Deploy PTUs sized for the 120,000 TPM baseline, match them with an Azure Reservation, and configure spilloverDeploymentName to a pay-as-you-go Standard or Data Zone Standard deployment in the same Foundry resource" }
+  - { id: d, text: "Purchase a Global Provisioned Managed reservation and apply it to a Standard pay-as-you-go deployment" }
+answer: [c]
+explanation:
+  correct: "Sizing PTUs with a matching Azure Reservation covers the steady 120,000 TPM baseline at a discounted fixed rate, while configuring spill-over routes burst traffic above the PTU limit to a pay-as-you-go deployment instead of returning 429 errors."
+  wrong:
+    a: "An Azure Reservation is a billing discount only and does not create an endpoint or allocate runtime quota on its own."
+    b: "Sizing PTUs for the rare 260,000 TPM peak forces the team to pay hourly for unused capacity during normal hours."
+    d: "Provisioned Throughput Reservations discount only matching Provisioned Managed deployments, not pay-as-you-go Standard deployments."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/provisioned-throughput
+    title: "Provisioned throughput concepts (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["provisioned throughput", "ptu"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/provisioned-throughput-onboarding
+    title: "Provisioned throughput onboarding and reservations (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["provisioned", "reservation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

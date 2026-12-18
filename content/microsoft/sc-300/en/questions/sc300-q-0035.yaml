@@ -1,0 +1,31 @@
+id: sc300-q-0035
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Azure engineer already holds Contributor on an Azure VM, and needs the least-privilege Azure RBAC role to attach an existing user-assigned managed identity to that VM without being able to create or delete managed identities."
+question: "Which Azure RBAC role should you assign?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Managed Identity Contributor" }
+  - { id: c, text: "Managed Identity Operator" }
+  - { id: d, text: "User Access Administrator" }
+answer: [c]
+explanation:
+  correct: "Managed Identity Operator grants permission to read and assign existing user-assigned managed identities to compute resources without creating or deleting identities."
+  wrong:
+    a: "Owner grants full subscription/resource control and violates least privilege."
+    b: "Managed Identity Contributor allows creating and deleting user-assigned managed identities."
+    d: "User Access Administrator manages Azure RBAC role assignments rather than assigning managed identities to VMs."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/how-manage-user-assigned-managed-identities
+    title: "Manage user-assigned managed identities (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["user-assigned managed identity", "managed identity contributor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

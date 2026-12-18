@@ -1,0 +1,43 @@
+id: ai200-q-0006
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You deploy a FastAPI custom container listening on port 8000 to Azure App Service on Linux. Requests fail with HTTP 502 Bad Gateway because container startup probes fail.
+question: Which App Service application setting fixes the port mismatch?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+answer:
+- b
+explanation:
+  correct: Setting WEBSITES_PORT=8000 instructs App Service to route incoming HTTP traffic and startup health probes to port 8000 inside the custom container.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT controls boot timeout in seconds (max 1800), not the listening TCP port.
+    c: DOCKER_CUSTOM_PORT is not a valid App Service custom container configuration setting.
+    d: FUNCTIONS_WORKER_PORT does not exist as the App Service custom container port setting.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/app-service/configure-custom-container
+  title: Configure a Custom Container, Azure App Service (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - websites_port
+  - container
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

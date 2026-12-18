@@ -1,0 +1,31 @@
+id: ai300-q-0010
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You deployed a private Azure Machine Learning workspace with publicNetworkAccess set to Disabled on the workspace, Storage Account, Key Vault, and Premium Azure Container Registry. When an engineer submits a new custom Conda environment, the Docker image build fails because ACR cannot be reached from the default cloud build service."
+question: "Which workspace setting resolves custom environment builds inside the private network?"
+options:
+  - { id: a, text: "Switch the Azure Container Registry SKU from Premium to Standard with adminUserEnabled set to true" }
+  - { id: b, text: "Configure imageBuildCompute to reference an AmlCompute cluster inside the workspace managed virtual network" }
+  - { id: c, text: "Change the workspace managedNetwork isolationMode from AllowOnlyApprovedOutbound to AllowInternetOutbound" }
+  - { id: d, text: "Register a new azure_file datastore using a shared access signature token in Key Vault" }
+answer: [b]
+explanation:
+  correct: "Setting imageBuildCompute delegates Docker environment builds to an AmlCompute cluster inside the workspace's private network so it can push built images to the private ACR."
+  wrong:
+    a: "Standard ACR does not support private endpoints or disabled public network access, and enabling admin user does not restore private build connectivity."
+    c: "AllowInternetOutbound opens outbound internet from compute nodes, but default multi-tenant ACR cloud tasks still cannot access a private ACR with publicNetworkAccess disabled."
+    d: "Adding an azure_file datastore does not change how Docker environment images are built or pushed to ACR."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-network-security-overview
+    title: "Network security overview for Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["virtual network", "private endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

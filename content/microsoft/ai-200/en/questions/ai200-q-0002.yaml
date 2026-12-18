@@ -1,0 +1,43 @@
+id: ai200-q-0002
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An Azure Container App needs to pull private inference images from Azure Container Registry without storing registry passwords in environment variables or secrets.
+question: Which authentication configuration should you apply?
+options:
+- id: a
+  text: Enable the ACR admin user and store the password in a Container Apps secret
+- id: b
+  text: Assign the AcrPull role to the Container App managed identity on the registry
+- id: c
+  text: Grant the Container App Contributor role on the resource group without registry configuration
+- id: d
+  text: Use az acr login inside the container entrypoint script at startup
+answer:
+- b
+explanation:
+  correct: Assigning the AcrPull RBAC role to the workload managed identity enables passwordless image pulls from ACR using Microsoft Entra ID.
+  wrong:
+    a: The ACR admin account uses shared static credentials without per-caller auditing and is intended only for testing.
+    c: Control-plane Contributor alone does not configure the container pull identity on the app or follow least privilege.
+    d: Containers cannot run interactive az acr login against the Docker daemon during platform image pull before the container even starts.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-authentication
+  title: Azure Container Registry Authentication Options Explained, Azure Container Registry (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - managed identity
+  - role-based access control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

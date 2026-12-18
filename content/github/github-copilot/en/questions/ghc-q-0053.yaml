@@ -1,0 +1,31 @@
+id: ghc-q-0053
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer previously used Copilot Pro on a personal GitHub account with `Suggestions matching public code` set to `Allow`. Today, her company assigns her a Copilot Business seat through an Enterprise Cloud organization that sets `Suggestions matching public code` to `Block`."
+question: "Which setting now governs her suggestions?"
+options:
+  - { id: a, text: "The organization's `Block` policy overrides and locks her personal setting" }
+  - { id: b, text: "Her personal `Allow` setting takes precedence in her local IDE" }
+  - { id: c, text: "Both settings run on alternating days of the billing cycle" }
+  - { id: d, text: "Copilot asks her on every completion whether to allow or block" }
+answer: [a]
+explanation:
+  correct: "When a developer receives a Copilot seat through an Enterprise Cloud organization, organizational/enterprise policies override and lock the personal setting for suggestions matching public code."
+  wrong:
+    b: "Personal preferences cannot override organization-enforced Copilot Business or Enterprise policies."
+    c: "Policies are enforced deterministically rather than alternating."
+    d: "Public code blocking runs automatically in post-processing without per-suggestion prompts."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies
+    title: "Managing GitHub Copilot policies as an individual subscriber (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["will not be able to configure", "inherited from your organization or enterprise"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0042
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer finishes debugging a Kubernetes ingress issue in Copilot Chat and now needs to write unit tests for a Python billing service in the same IDE window."
+question: "What should the developer do with the Copilot Chat thread, and why?"
+options:
+  - { id: a, text: "Continue in the same thread so Copilot merges Kubernetes YAML context into Python pytest fixtures" }
+  - { id: b, text: "Start a new conversation with /new or /clear because keeping unrelated Kubernetes history degrades focus and increases AI credit usage" }
+  - { id: c, text: "Run /undo to revert the Kubernetes cluster state from Chat" }
+  - { id: d, text: "Switch to Edit mode with no files selected and repeat the prompt five times" }
+answer: [b]
+explanation:
+  correct: "GitHub recommends starting a new conversation when switching tasks because longer threads re-process irrelevant history, increasing token and AI credit usage while polluting context."
+  wrong:
+    a: "Unrelated Kubernetes history pollutes Python test generation and wastes tokens on every turn."
+    c: "`/undo` reverts local CLI-edited files, not remote cluster state or IDE chat topics."
+    d: "Repeating prompts in an empty working set does not clear stale chat history."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/optimize-chat-usage
+    title: "Optimize GitHub Copilot Chat context to reduce AI credit usage (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["start a new conversation", "ai credits usage", "token usage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

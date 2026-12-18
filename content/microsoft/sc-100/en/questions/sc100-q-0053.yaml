@@ -1,0 +1,31 @@
+id: sc100-q-0053
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During the design phase of a new customer financial portal, an architect wants to identify design-level authorization flaws and trust-boundary risks before engineering teams write application code."
+question: "Which practice should be mandated at the design gate?"
+options:
+  - { id: a, text: "STRIDE threat modeling over Data Flow Diagrams covering every trust boundary" }
+  - { id: b, text: "Running an external network port scan after production launch" }
+  - { id: c, text: "Deploying Azure Update Manager on the build server" }
+  - { id: d, text: "Increasing Azure SQL DTU capacity" }
+answer: [a]
+explanation:
+  correct: "STRIDE threat modeling across Data Flow Diagrams uncovers Spoofing, Tampering, Repudiation, Information Disclosure, DoS, and Elevation of Privilege design flaws before implementation begins."
+  wrong:
+    b: "Post-launch port scans do not detect application business-logic or authorization architecture flaws."
+    c: "Update Manager patches OS packages rather than reviewing software architecture trust boundaries."
+    d: "Scaling SQL compute does not address architectural security threats."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool
+    title: "Microsoft threat modeling tools (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["threat modeling", "stride"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

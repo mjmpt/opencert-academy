@@ -1,0 +1,31 @@
+id: ai300-q-0024
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A newly deployed custom_model online deployment repeatedly enters a crash loop during provisioning. Container logs show the 2.5 GB transformer weights take 45 seconds to load inside init(), while the liveness probe fails after 30 seconds."
+question: "Which deployment YAML adjustment resolves the crash loop?"
+options:
+  - { id: a, text: "Move the model loading logic from init() into run()" }
+  - { id: b, text: "Lower max_concurrent_requests_per_instance to 1" }
+  - { id: c, text: "Switch auth_mode from aml_token to key on the endpoint" }
+  - { id: d, text: "Increase initial_delay on liveness_probe and readiness_probe" }
+answer: [d]
+explanation:
+  correct: "Extending initial_delay on liveness_probe and readiness_probe gives init() enough startup time to load the 2.5 GB model before health checks begin restarting the container."
+  wrong:
+    a: "Moving model loading into run() reloads 2.5 GB on every HTTP request, causing timeouts and memory exhaustion."
+    b: "max_concurrent_requests_per_instance controls runtime request concurrency after the container is already ready."
+    c: "Endpoint auth_mode governs caller authentication and does not affect container startup probes."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-troubleshoot-online-endpoints
+    title: "Troubleshoot online endpoints deployment and scoring (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["troubleshoot", "online endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

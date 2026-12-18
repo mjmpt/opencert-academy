@@ -1,0 +1,31 @@
+id: ai300-q-0051
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare triage agent built with the Azure AI Inference SDK must export OpenTelemetry latency, token counts, and tool-call span hierarchies to Application Insights in production. Compliance policy strictly prohibits storing raw patient symptoms or generated medical advice in Log Analytics."
+question: "Which configuration satisfies both operational tracing and privacy compliance?"
+options:
+  - { id: a, text: "Skip OpenTelemetry instrumentation and log only HTTP status codes at the API gateway" }
+  - { id: b, text: "Set `AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED` to `true` and disable Application Insights export" }
+  - { id: c, text: "Enable `configure_azure_monitor()` and `AIInferenceInstrumentor().instrument()` with `AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED` set to `false`" }
+  - { id: d, text: "Attach raw patient prompt strings directly to `span.set_attribute()` on custom tool spans" }
+answer: [c]
+explanation:
+  correct: "With `AZURE_TRACING_GEN_AI_CONTENT_RECORDING_ENABLED=false`, OpenTelemetry exports span structure, timings, status codes, and token usage to Application Insights while omitting prompt and completion payloads."
+  wrong:
+    a: "Gateway HTTP status logs miss nested tool spans, retrieval timings, and per-model token usage."
+    b: "Disabling Application Insights export removes centralized production visibility in Microsoft Foundry and Log Analytics."
+    d: "Manually writing raw patient text into span attributes violates the compliance rule against storing PHI in Log Analytics."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-application
+    title: "Trace your generative AI application with OpenTelemetry and Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["trace", "opentelemetry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

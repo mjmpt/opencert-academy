@@ -1,0 +1,31 @@
+id: ai300-q-0029
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In a production monitoring report, numerical features like borrower_income show zero data drift and zero missing values, yet the feature attribution drift signal triggers an alert because the top-ranked SHAP features driving predictions have changed sharply since training."
+question: "Which metric does Azure Machine Learning model monitoring use to quantify feature attribution drift?"
+options:
+  - { id: a, text: "Normalized Discounted Cumulative Gain (NDCG)" }
+  - { id: b, text: "Two-sample Kolmogorov-Smirnov p-value" }
+  - { id: c, text: "Population Stability Index (PSI)" }
+  - { id: d, text: "Pearson's Chi-squared statistic" }
+answer: [a]
+explanation:
+  correct: "Feature attribution drift compares the ranking of baseline vs production feature importance attributions using Normalized Discounted Cumulative Gain (NDCG)."
+  wrong:
+    b: "The two-sample Kolmogorov-Smirnov test measures numerical distribution shift for data drift, not feature attribution ranking."
+    c: "PSI measures binned distribution shifts for data or prediction drift, not explanation ranking changes."
+    d: "Pearson's Chi-squared test evaluates categorical feature distribution shifts in data drift."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-model-monitoring
+    title: "Monitor models in production (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["data drift", "model monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

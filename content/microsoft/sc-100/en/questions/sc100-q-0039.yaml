@@ -1,0 +1,31 @@
+id: sc100-q-0039
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A manufacturing plant operates legacy PLCs and SCADA HMIs communicating over Modbus and S7comm. Plant engineering forbids installing endpoint agents or running active vulnerability probes inside Level 1 and Level 2 OT networks."
+question: "How should you design OT/ICS asset discovery and threat monitoring?"
+options:
+  - { id: a, text: "Install Microsoft Defender for Endpoint Windows agents directly onto PLCs" }
+  - { id: b, text: "Schedule nightly Nmap and Nessus active port scans across the PLC subnet" }
+  - { id: c, text: "Deploy passive Microsoft Defender for IoT OT sensors connected to receive-only SPAN ports or network TAPs routing telemetry via a Level 3.5 DMZ proxy" }
+  - { id: d, text: "Connect Level 1 PLC management ports directly to public Azure IPs" }
+answer: [c]
+explanation:
+  correct: "Defender for IoT OT sensors perform 100% passive Deep Packet Inspection via SPAN/TAP ports without sending active packets or installing agents on fragile PLCs, reporting via a Level 3.5 DMZ proxy."
+  wrong:
+    a: "PLCs run proprietary firmware and cannot host Windows/Linux EDR agents."
+    b: "Active port scanning frequently crashes legacy PLCs and interrupts physical plant operations."
+    d: "Exposing Level 1 OT controllers directly to the internet violates Purdue Model segmentation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-iot/organizations/overview
+    title: "Enhance your OT security with Defender for IoT (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender for iot", "ot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0009
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technical writer edits Markdown documentation inside the same VS Code workspace where she writes TypeScript code. She wants inline suggestions enabled for TypeScript while disabling completions for Markdown files."
+question: "How should she configure GitHub Copilot in the IDE?"
+options:
+  - { id: a, text: "Use the Copilot status bar icon or IDE settings to disable completions only for the markdown language" }
+  - { id: b, text: "Sign out of GitHub Copilot whenever opening a Markdown file" }
+  - { id: c, text: "Ask an organization owner to revoke her Copilot Business seat" }
+  - { id: d, text: "Delete the GitHub Copilot extension and reinstall it without Markdown support" }
+answer: [a]
+explanation:
+  correct: "Both the IDE Copilot status icon and editor settings (such as github.copilot.enable) let users disable completions for a specific language while keeping other languages active."
+  wrong:
+    b: "Signing out disables Copilot across all languages unnecessarily."
+    c: "Revoking the seat removes Copilot access everywhere across the organization."
+    d: "The extension manages per-language behavior through settings rather than separate language installers."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/set-up-copilot/configure-in-ide
+    title: "Configuring GitHub Copilot in your environment (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["status icon", "disable completions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

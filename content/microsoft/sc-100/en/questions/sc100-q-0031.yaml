@@ -1,0 +1,31 @@
+id: sc100-q-0031
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud security team wants agentless disk vulnerability scanning, secret scanning across VM snapshots, data-aware security posture, and multi-hop attack path analysis in Azure without installing agents inside every VM."
+question: "Which Microsoft Defender for Cloud offering provides these capabilities?"
+options:
+  - { id: a, text: "Azure Network Watcher Connection Monitor" }
+  - { id: b, text: "Foundational CSPM (Free tier)" }
+  - { id: c, text: "Defender Cloud Security Posture Management (Defender CSPM)" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+answer: [c]
+explanation:
+  correct: "Defender CSPM adds agentless VM/secret scanning, Cloud Security Graph attack paths, Data-Aware posture, AI-SPM, and Governance Rules on top of Foundational CSPM."
+  wrong:
+    a: "Network Watcher monitors network latency and packet flows rather than disk vulnerabilities or cloud attack graphs."
+    b: "Foundational CSPM provides free MCSB posture checks and Secure Score but omits attack paths and agentless snapshot scanning."
+    d: "Communication Compliance monitors M365 messages and AI prompts for conduct/compliance violations."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-cloud-security-posture-management
+    title: "What is Cloud Security Posture Management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cspm", "attack path"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

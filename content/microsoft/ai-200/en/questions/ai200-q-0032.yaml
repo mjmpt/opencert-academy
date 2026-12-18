@@ -1,0 +1,43 @@
+id: ai200-q-0032
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You deploy an Azure Managed Redis cluster for an AI product search API, and then try to run FT.CREATE to define a vector index, receiving an unknown command error.
+question: Why did FT.CREATE fail?
+options:
+- id: a
+  text: RDB persistence must be disabled before running FT.CREATE
+- id: b
+  text: FT.CREATE only works over unencrypted port 6379
+- id: c
+  text: RediSearch only indexes Redis Strings, not Hashes or JSON
+- id: d
+  text: Vector search requires the RediSearch module, which must be enabled when creating the Azure Managed Redis instance
+answer:
+- d
+explanation:
+  correct: RediSearch (and RedisJSON if storing JSON) must be enabled during Azure Managed Redis provisioning because modules cannot be added to an existing running cluster.
+  wrong:
+    a: RDB persistence is compatible with RediSearch and does not block FT.CREATE.
+    b: Azure Managed Redis uses TLS port 10000 for all commands including FT.CREATE.
+    c: RediSearch indexes Redis Hashes (ON HASH) and Redis JSON documents (ON JSON).
+sources:
+- url: https://learn.microsoft.com/en-us/azure/redis/overview-vector-similarity
+  title: About Vector Embeddings and Vector Search in Azure Managed Redis, Azure Managed Redis (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - vector similarity search
+  - redisearch
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

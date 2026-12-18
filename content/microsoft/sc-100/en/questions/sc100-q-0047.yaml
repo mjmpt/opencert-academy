@@ -1,0 +1,31 @@
+id: sc100-q-0047
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An attacker uses adversary-in-the-middle (AiTM) phishing to steal a user's valid Microsoft 365 session token and attempts to replay it from an external cloud VPS."
+question: "Which Global Secure Access and Conditional Access control blocks the stolen session token immediately because the attacker is outside the corporate Global Secure Access client tunnel?"
+options:
+  - { id: a, text: "Increasing token lifetime to 90 days" }
+  - { id: b, text: "Assigning the user a User-Assigned Managed Identity" }
+  - { id: c, text: "Microsoft Entra Internet Access Microsoft Traffic Profile paired with a Conditional Access policy requiring All Compliant Network locations" }
+  - { id: d, text: "Disabling Continuous Access Evaluation" }
+answer: [c]
+explanation:
+  correct: "Requiring Compliant Network in Conditional Access ensures requests to Microsoft 365/Entra are rejected immediately unless they traverse the authenticated Global Secure Access channel."
+  wrong:
+    a: "Longer token lifetimes increase replay windows rather than stopping external token reuse."
+    b: "Managed Identities apply to Azure compute resources, not human browser sessions."
+    d: "Disabling CAE slows revocation of compromised sessions."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-microsoft-traffic-profile
+    title: "Learn about the Microsoft Traffic Profile (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["microsoft", "traffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,44 @@
+id: ai200-q-0020
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer writes a Cosmos DB SQL query using VectorDistance(c.contentVector, @queryVec) to find matching chunks, but notices high RU consumption and slow responses.
+question: What critical SQL clause is needed in the VectorDistance query to bound RU cost and latency?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N alongside ORDER BY VectorDistance(c.contentVector, @queryVec)
+answer:
+- d
+explanation:
+  correct: Microsoft Learn explicitly requires pairing ORDER BY VectorDistance(...) with a TOP N clause so the vector search stops after the top N nearest matches instead of scanning excessive results.
+  wrong:
+    a: GROUP BY does not limit nearest-neighbor candidate scans.
+    b: SELECT DISTINCT * adds deduplication overhead without bounding nearest-neighbor results.
+    c: Returning 10,000 results defeats top-k retrieval and increases RU cost.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/how-to-python-vector-index-query
+  title: Index and Query Vector Data in Python, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - vector
+  - python
+  - cosmos db
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

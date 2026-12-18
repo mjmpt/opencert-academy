@@ -1,0 +1,31 @@
+id: ghc-q-0048
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer maintains an old Perl file-processing script that very few teammates understand and wants Copilot to translate it into TypeScript."
+question: "What key constraint should the prompt include to prevent subtle behavioral drift during translation?"
+options:
+  - { id: a, text: "Skip testing the translated script if TypeScript compiles without warnings" }
+  - { id: b, text: "Tell Copilot to invent new CLI flags and omit binary-file validation checks" }
+  - { id: c, text: "Translate only comments and keep Perl syntax inside TypeScript files" }
+  - { id: d, text: "Instruct Copilot that functionality, path-validation checks, error handling, and output must match the existing Perl script identically" }
+answer: [d]
+explanation:
+  correct: "When translating standalone legacy scripts, specify that functionality, defensive validation checks, and outputs must match identically, then test both versions side by side."
+  wrong:
+    a: "Clean compilation does not prove behavioral parity across edge cases."
+    b: "Dropping defensive checks such as binary detection or path validation introduces security and reliability regressions."
+    c: "Translating comments alone does not migrate the executable code."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/translate-code
+    title: "Translating code to a different programming language (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["functionality and output", "exactly the same", "perl"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

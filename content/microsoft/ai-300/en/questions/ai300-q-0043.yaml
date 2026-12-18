@@ -1,0 +1,35 @@
+id: ai300-q-0043
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team stores its Prompt Flow DAGs, .jinja2 templates, and golden evaluation datasets in GitHub. Last week, a prompt change merged to main caused groundedness scores to fall from 4.4 to 3.1 in production because reviewers only read the diff visually."
+question: "Which CI gate should you add to GitHub Actions?"
+options:
+  - { id: a, text: "Disable branch protection on main so hotfixes can be pushed directly" }
+  - { id: b, text: "Allow engineers to edit prompts directly in the production Foundry portal instead of using pull requests" }
+  - { id: c, text: "Trigger a workflow on pull_request that runs the flow and evaluation flow on the golden dataset and fails the job if groundedness or relevance falls below defined thresholds" }
+  - { id: d, text: "Run a syntax check only on flow.dag.yaml without invoking the evaluation flow" }
+answer: [c]
+explanation:
+  correct: "Running automated batch execution and evaluation against the golden dataset on every pull request with strict threshold assertions prevents quality regressions from merging into main."
+  wrong:
+    a: "Disabling branch protection removes review and quality controls completely."
+    b: "Editing prompts directly in the portal creates drift and bypasses peer review and automated evaluation."
+    d: "YAML syntax validation verifies file formatting but cannot detect degraded groundedness or semantic regressions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/how-to-end-to-end-llmops-with-prompt-flow
+    title: "End-to-end LLMOps with Prompt Flow and GitHub (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["github", "prompt flow"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/how-to-integrate-with-llm-app-devops
+    title: "Integrate Prompt Flow with DevOps pipelines (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["prompt", "evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0045
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer inherits a Python module full of long sequential `if/elif/else` chains and single-letter parameter names (`a`, `b`, `c`), making maintenance error-prone."
+question: "How can Copilot Chat improve readability without changing behavior?"
+options:
+  - { id: a, text: "Rename parameters descriptively and replace sequential `if/elif` chains with a dictionary mapping while retaining exact return values" }
+  - { id: b, text: "Delete every error-handling branch so functions fit on three lines" }
+  - { id: c, text: "Convert the Python module into compiled machine code inside Chat" }
+  - { id: d, text: "Replace function names with numeric hashes" }
+answer: [a]
+explanation:
+  correct: "GitHub's readability cookbook shows prompting Copilot to suggest descriptive variable/parameter names and simplify sequential `if/elif` chains into dictionary lookups while preserving all return values."
+  wrong:
+    b: "Removing error branches breaks functional parity and introduces silent bugs."
+    c: "Copilot assists with source code and documentation rather than emitting raw compiled binaries in Chat."
+    d: "Numeric hashes reduce readability rather than improving maintainability."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/improve-code-readability
+    title: "Improving code readability and maintainability (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["descriptive variable names", "dictionary", "retain all function return values"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

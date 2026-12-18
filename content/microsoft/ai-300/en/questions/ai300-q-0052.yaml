@@ -1,0 +1,35 @@
+id: ai300-q-0052
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A production customer agent shows P95 latency jumping from 1.9 seconds to 6.4 seconds during morning peaks. In the Microsoft Foundry Tracing waterfall, a single `trace_id` shows the vector retrieval span taking 180 ms, followed by four consecutive `tool.lookup_invoice` spans taking 1.1 seconds each before a final LLM completion span."
+question: "What is the most accurate root-cause diagnosis from the trace waterfall?"
+options:
+  - { id: a, text: "The Azure OpenAI deployment has exhausted its TPM quota and is returning HTTP 429 retries" }
+  - { id: b, text: "Azure AI Search vector indexing failed and fell back to a full table scan" }
+  - { id: c, text: "Prompt completion length exceeded `max_tokens` and forced four model restarts" }
+  - { id: d, text: "The agent is invoking the external invoice lookup tool four times sequentially inside one turn" }
+answer: [d]
+explanation:
+  correct: "Four sequential `tool.lookup_invoice` spans at 1.1 seconds each account for 4.4 seconds of the turn, pointing to repeated or poorly scoped tool invocations rather than retrieval or LLM speed."
+  wrong:
+    a: "HTTP 429 throttling would appear on LLM inference spans rather than four successful external invoice tool calls."
+    b: "The retrieval span completed in 180 ms, proving vector search is not the latency bottleneck."
+    c: "Truncating at `max_tokens` stops generation rather than re-invoking an external invoice tool four times."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/observability
+    title: "Observability in generative AI (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["observability", "tracing"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/trace-application
+    title: "Trace your generative AI application with OpenTelemetry and Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["trace", "opentelemetry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

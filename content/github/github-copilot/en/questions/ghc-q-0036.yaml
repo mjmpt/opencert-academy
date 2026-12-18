@@ -1,0 +1,31 @@
+id: ghc-q-0036
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer uses GitHub Copilot Chat to ask general non-coding legal questions in a language other than English and receives weak or off-target answers."
+question: "Which documented scope limitation of GitHub Copilot Chat applies here?"
+options:
+  - { id: a, text: "Copilot Chat disables all LLM inference unless an MCP server is installed" }
+  - { id: b, text: "Copilot Chat supports only SQL queries and rejects natural-language prose" }
+  - { id: c, text: "Copilot Chat works only inside Neovim and ignores web browsers" }
+  - { id: d, text: "Copilot Chat is designed for coding-related questions, with English as its primary supported language" }
+answer: [d]
+explanation:
+  correct: "GitHub's Application Card specifies that Copilot Chat is not designed to answer non-coding questions and that its primary supported language is English."
+  wrong:
+    a: "MCP servers extend Chat optionally; they are not required for standard Chat prompts."
+    b: "Copilot Chat accepts natural-language coding questions across many programming languages."
+    c: "Neovim focuses on completions; Chat runs in VS Code, Visual Studio, JetBrains, Eclipse, GitHub.com, Mobile, and Windows Terminal."
+sources:
+  - url: https://docs.github.com/en/copilot/responsible-use/chat
+    title: "Application card: GitHub Copilot Chat (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["not designed to answer non-coding questions", "primary supported language", "english"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

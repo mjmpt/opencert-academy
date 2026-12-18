@@ -1,0 +1,31 @@
+id: sc300-q-0058
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud platform team wants engineers to activate both the Application Administrator Microsoft Entra role and the Key Vault Secrets Officer Azure RBAC role in a single PIM request."
+question: "Which configuration meets this requirement?"
+options:
+  - { id: a, text: "Create a dynamic security group and onboard it to PIM for Groups" }
+  - { id: b, text: "Create a cloud-only role-assignable security group (isAssignableToRole = true), assign both roles to it, and onboard it to PIM for Groups" }
+  - { id: c, text: "Create an on-premises AD synced security group and onboard it to PIM for Groups" }
+  - { id: d, text: "Assign both roles permanently active in Roles & admins" }
+answer: [b]
+explanation:
+  correct: "PIM for Groups lets one group activation grant bundled Entra roles and Azure RBAC roles, provided the group is cloud-only, assigned (not dynamic), and created with isAssignableToRole = true for Entra roles."
+  wrong:
+    a: "Dynamic groups are not supported in PIM for Groups or for Entra role assignments."
+    c: "On-premises synced groups are not supported in PIM for Groups."
+    d: "Permanent active assignments violate just-in-time least privilege."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/concept-pim-for-groups
+    title: "Privileged Identity Management (PIM) for Groups (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["pim for groups", "role-assignable"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

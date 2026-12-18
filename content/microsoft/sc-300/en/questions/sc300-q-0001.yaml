@@ -1,0 +1,31 @@
+id: sc300-q-0001
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants its communications lead to customize the Microsoft Entra sign-in background image, banner logo, and self-service password reset help text using the least-privilege role."
+question: "Which Microsoft Entra role should you assign to the communications lead?"
+options:
+  - { id: a, text: "Organizational Branding Administrator" }
+  - { id: b, text: "Global Administrator" }
+  - { id: c, text: "Domain Name Administrator" }
+  - { id: d, text: "User Administrator" }
+answer: [a]
+explanation:
+  correct: "Organizational Branding Administrator is the least-privilege role required to configure Company branding settings in Microsoft Entra ID."
+  wrong:
+    b: "Global Administrator grants full tenant-wide permissions and violates least privilege."
+    c: "Domain Name Administrator manages custom DNS domains, not sign-in page branding."
+    d: "User Administrator manages users and groups, not tenant branding."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-customize-branding
+    title: "Add company branding to your organization's sign-in page (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["organizational branding administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

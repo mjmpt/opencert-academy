@@ -1,0 +1,31 @@
+id: sc100-q-0029
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank operates 300 hybrid Windows and Linux servers connected via Azure Arc. Compliance auditors require continuous validation of OS-level CIS settings (such as SSH root login disabled and Windows password complexity) inside the guest operating systems from Azure Policy."
+question: "Which capability enables Azure Policy to audit and enforce settings inside guest VMs?"
+options:
+  - { id: a, text: "Azure Machine Configuration (Guest Configuration) via Azure Arc" }
+  - { id: b, text: "Azure Network Security Group flow logs" }
+  - { id: c, text: "Microsoft Entra ID Protection" }
+  - { id: d, text: "Azure DDoS Network Protection" }
+answer: [a]
+explanation:
+  correct: "Azure Machine Configuration extends Azure Policy inside Windows and Linux guest operating systems across Azure VMs and Azure Arc servers to audit and enforce OS baselines."
+  wrong:
+    b: "NSG flow logs record VNet network tuple metadata, not in-guest OS registry or SSH daemon settings."
+    c: "Entra ID Protection evaluates user and sign-in risk in Microsoft Entra ID."
+    d: "DDoS Protection mitigates volumetric network traffic attacks."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/governance/machine-configuration/overview
+    title: "Overview of Azure Machine Configuration (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["machine configuration", "azure arc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,66 @@
+# GitHub Copilot, exam GH-300.
+# Facts verified on Microsoft Learn on 2026-12-18 from the certification page and GH-300 study guide.
+# Study guide notes skills measured as of August 7, 2026.
+checked: 2026-12-18
+
+exams:
+  - id: github-copilot
+    vendor: GitHub
+    name: "GitHub Copilot"
+    code: GH-300
+    version: "skills measured as of August 7, 2026"
+    target_for_content: true
+    exam_languages: [en, es, pt-BR, ko, ja]
+    language_notes: "Languages as listed on the certification page on 2026-12-18."
+    question_count: not stated
+    question_types: [multiple choice, interactive components may be included]
+    duration_minutes: 100
+    passing_score: "700 (scaled)"
+    aliases: ["GH-300", "GH300", "GitHub Copilot Certification"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; OCA uses 50 practice questions as an estimate." }
+    price_usd: "to confirm (depends on country or region)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    level: associate
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/github-copilot/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/gh-300
+    domains:
+      - id: ghc-1
+        name: Use GitHub Copilot responsibly
+        weight: "15-20%"
+        objectives:
+          - { id: ghc-1.1, name: Understand responsible AI principles }
+          - { id: ghc-1.2, name: Validate and operate AI tools }
+      - id: ghc-2
+        name: Use GitHub Copilot features
+        weight: "25-30%"
+        objectives:
+          - { id: ghc-2.1, name: Use GitHub Copilot in the IDE }
+          - { id: ghc-2.2, name: Use GitHub Copilot CLI }
+          - { id: ghc-2.3, name: Use GitHub Copilot features and capabilities }
+          - { id: ghc-2.4, name: Manage organization-wide settings and policies }
+      - id: ghc-3
+        name: Understand GitHub Copilot data and architecture
+        weight: "10-15%"
+        objectives:
+          - { id: ghc-3.1, name: Describe data handling and flow }
+          - { id: ghc-3.2, name: Understand lifecycle and limitations }
+      - id: ghc-4
+        name: Apply prompt engineering and context crafting
+        weight: "10-15%"
+        objectives:
+          - { id: ghc-4.1, name: Craft effective prompts }
+          - { id: ghc-4.2, name: Engineer prompts for performance }
+      - id: ghc-5
+        name: Improve developer productivity with GitHub Copilot
+        weight: "10-15%"
+        objectives:
+          - { id: ghc-5.1, name: Enhance productivity and code quality }
+          - { id: ghc-5.2, name: Support testing and security }
+      - id: ghc-6
+        name: Configure privacy, content exclusions, and safeguards
+        weight: "10-15%"
+        objectives:
+          - { id: ghc-6.1, name: Manage privacy settings and exclusions }
+          - { id: ghc-6.2, name: Apply safeguards and troubleshoot }

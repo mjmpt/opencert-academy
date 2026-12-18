@@ -1,0 +1,31 @@
+id: ai300-q-0025
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A blue deployment currently handles 100% of live traffic on a managed online endpoint. Before routing any real user responses to a new green deployment, the team wants to observe how green performs on 15% of real production requests with zero impact on caller responses."
+question: "Which command configures this validation step?"
+options:
+  - { id: a, text: "az ml online-endpoint update --name my-ep --mirror-traffic \"green=15\"" }
+  - { id: b, text: "az ml online-endpoint invoke --name my-ep --deployment green -f test.json" }
+  - { id: c, text: "az ml online-endpoint update --name my-ep --traffic \"blue=85 green=15\"" }
+  - { id: d, text: "az ml online-deployment delete --name blue --endpoint-name my-ep" }
+answer: [a]
+explanation:
+  correct: "--mirror-traffic sends an asynchronous copy of 15% of live requests to green while blue continues serving 100% of responses back to callers."
+  wrong:
+    b: "invoke sends a single synthetic test request from a file rather than replaying 15% of live production traffic."
+    c: "--traffic \"blue=85 green=15\" returns green's predictions directly to 15% of live callers, impacting users if green fails."
+    d: "Deleting blue removes the production deployment rather than shadowing traffic onto green."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints
+    title: "Safely roll out a new model with blue/green deployment (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["traffic", "rollout"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

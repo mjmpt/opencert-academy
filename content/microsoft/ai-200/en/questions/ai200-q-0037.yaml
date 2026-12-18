@@ -1,0 +1,43 @@
+id: ai200-q-0037
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Chat document updates for the same document_id arrive on a Service Bus queue and must be processed strictly in FIFO order, while updates for different document_ids can run in parallel.
+question: Which Service Bus feature satisfies this requirement?
+options:
+- id: a
+  text: Enable sessions (RequiresSession) when creating the queue and set session_id to document_id
+- id: b
+  text: Enable duplicate detection on an existing queue without changing messages
+- id: c
+  text: Set receive mode to ReceiveAndDelete across multiple workers
+- id: d
+  text: Create an Event Grid system topic with subject filters
+answer:
+- a
+explanation:
+  correct: Service Bus sessions guarantee strict FIFO ordering per session_id while allowing independent session_ids to be processed concurrently across workers.
+  wrong:
+    b: Duplicate detection drops matching MessageIds but does not enforce FIFO processing order across workers.
+    c: ReceiveAndDelete allows concurrent workers to process messages out of order.
+    d: Event Grid does not guarantee strict FIFO message ordering.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-queues-topics-subscriptions
+  title: Azure Service Bus Queues, Topics, and Subscriptions, Azure Service Bus (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - topics
+  - subscriptions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

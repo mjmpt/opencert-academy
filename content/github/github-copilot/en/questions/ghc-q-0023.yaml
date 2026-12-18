@@ -1,0 +1,31 @@
+id: ghc-q-0023
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team wants an evergreen knowledge base combining two architecture repositories, incident notes, and design docs so new hires can ask grounded questions that stay in sync as files evolve."
+question: "Which GitHub Copilot feature is designed for this workflow?"
+options:
+  - { id: a, text: "Next Edit Suggestions" }
+  - { id: b, text: "Copilot CLI `/undo`" }
+  - { id: c, text: "Copilot Spaces" }
+  - { id: d, text: "Copilot REST API `/billing/seats`" }
+answer: [c]
+explanation:
+  correct: "Copilot Spaces let teams organize repositories, code, PRs, issues, notes, and uploads into synced, shareable context for grounded answers."
+  wrong:
+    a: "Next Edit Suggestions predicts follow-up edits inside an active code file."
+    b: "`/undo` rolls back local CLI edits and conversation turns."
+    d: "`/billing/seats` is an organization REST API endpoint for inspecting seat assignments."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces
+    title: "About GitHub Copilot Spaces (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["copilot spaces", "automatically updated", "evergreen expert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,61 @@
+# Microsoft Certified: Machine Learning Operations Engineer Associate, exam AI-300.
+# Facts verified on Microsoft Learn on 2026-12-18 from the exam page and AI-300 study guide.
+checked: 2026-12-18
+
+exams:
+  - id: ai-300
+    vendor: Microsoft
+    name: "Microsoft Certified: Machine Learning Operations Engineer Associate"
+    code: AI-300
+    version: "skills measured as of 2026-12-18"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "English only as listed on the AI-300 exam page on 2026-12-18."
+    question_count: not stated
+    question_types: [multiple choice, "interactive components: case studies, labs or drag and drop may appear"]
+    duration_minutes: 120
+    passing_score: "700 (scaled)"
+    aliases: ["AI300", "MLOps Engineer Associate", "Operationalizing Machine Learning and Generative AI Solutions", "successor of DP-100"]
+    practice: { questions: 50, minutes: 120, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
+    price_usd: "to confirm (depends on country or region)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    level: associate
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/exams/ai-300/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-300
+    domains:
+      - id: ai300-1
+        name: Design and implement an MLOps infrastructure
+        weight: "15-20%"
+        objectives:
+          - { id: ai300-1.1, name: Create and manage resources in a Machine Learning workspace }
+          - { id: ai300-1.2, name: Create and manage assets in a Machine Learning workspace }
+          - { id: ai300-1.3, name: Implement IaC for Machine Learning }
+      - id: ai300-2
+        name: Implement machine learning model lifecycle and operations
+        weight: "25-30%"
+        objectives:
+          - { id: ai300-2.1, name: Orchestrate model training }
+          - { id: ai300-2.2, name: Implement model registration and versioning }
+          - { id: ai300-2.3, name: Deploy machine learning models for production environments }
+          - { id: ai300-2.4, name: Monitor and maintain machine learning models in production }
+      - id: ai300-3
+        name: Design and implement a GenAIOps infrastructure
+        weight: "20-25%"
+        objectives:
+          - { id: ai300-3.1, name: Implement Foundry environments and platform configuration }
+          - { id: ai300-3.2, name: Deploy and manage foundation models for production workloads }
+          - { id: ai300-3.3, name: Implement prompt versioning and management with source control }
+      - id: ai300-4
+        name: Implement generative AI quality assurance and observability
+        weight: "10-15%"
+        objectives:
+          - { id: ai300-4.1, name: Configure evaluation and validation for generative AI applications and agents }
+          - { id: ai300-4.2, name: Implement observability for generative AI applications and agents }
+      - id: ai300-5
+        name: Optimize generative AI systems and model performance
+        weight: "10-15%"
+        objectives:
+          - { id: ai300-5.1, name: Optimize retrieval-augmented generation (RAG) performance and accuracy }
+          - { id: ai300-5.2, name: Implement advanced fine-tuning and model customization }

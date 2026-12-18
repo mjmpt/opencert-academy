@@ -1,0 +1,31 @@
+id: ghc-q-0041
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer asks Copilot Chat to review a C++ module and receives generic, surface-level advice instead of rigorous memory-safety and readability feedback."
+question: "Which prompt engineering technique from GitHub's best practices focuses Copilot on expert-level review criteria?"
+options:
+  - { id: a, text: "Assigning a specific persona, such as a Senior C++ Developer focused on code quality and efficiency" }
+  - { id: b, text: "Setting `Suggestions matching public code` to Allow" }
+  - { id: c, text: "Pasting the compiled binary executable into Chat" }
+  - { id: d, text: "Disabling repository indexing" }
+answer: [a]
+explanation:
+  correct: "GitHub's best practices recommend instructing Copilot Chat to act as a specific persona (for example, a Senior C++ Developer who cares about quality, readability, and efficiency)."
+  wrong:
+    b: "Public code matching controls duplication checks, not code-review depth."
+    c: "Binary executables are not readable source context for Chat."
+    d: "Disabling indexing removes helpful workspace context rather than improving review quality."
+sources:
+  - url: https://docs.github.com/en/copilot/get-started/best-practices
+    title: "Best practices for using GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["specific persona", "senior c++ developer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

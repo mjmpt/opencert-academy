@@ -1,0 +1,31 @@
+id: ai300-q-0013
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data scientist runs scikit-learn experiments in a local Jupyter notebook on a laptop and wants all parameters, metrics, and models logged directly to an Azure Machine Learning workspace."
+question: "What must the data scientist configure before calling mlflow.start_run()?"
+options:
+  - { id: a, text: "Pass the workspace MLflow tracking URI to mlflow.set_tracking_uri()" }
+  - { id: b, text: "Register a managed online endpoint for the local notebook" }
+  - { id: c, text: "Convert the local training dataframe into an MLTable asset" }
+  - { id: d, text: "Create a PyTorch distributed command job in Azure ML studio" }
+answer: [a]
+explanation:
+  correct: "External environments do not automatically populate MLFLOW_TRACKING_URI, so you retrieve mlflow_tracking_uri from MLClient and pass it to mlflow.set_tracking_uri()."
+  wrong:
+    b: "Online endpoints host inference deployments rather than experiment tracking logs."
+    c: "MLTable assets are required for tabular AutoML jobs, not for local MLflow tracking configuration."
+    d: "Distributed command jobs run remote training on clusters rather than connecting a local notebook to MLflow."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-mlflow-cli-runs
+    title: "Track ML experiments and models with MLflow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["mlflow", "tracking"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

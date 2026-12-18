@@ -1,0 +1,31 @@
+id: sc100-q-0046
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote employees carry corporate laptops that bypass on-premises SSL proxies whenever they work from home. An employee recently signed in to an external company's Microsoft 365 tenant and uploaded confidential design documents to an external OneDrive."
+question: "Which Security Service Edge (SSE) configuration blocks sign-ins to personal or unauthorized external Microsoft 365 tenants across all networks without requiring legacy proxy TLS interception?"
+options:
+  - { id: a, text: "Deploying an internal Azure Load Balancer in a private VNet" }
+  - { id: b, text: "Microsoft Entra Internet Access (Microsoft Traffic Profile) with Universal Tenant Restrictions v2 enabled" }
+  - { id: c, text: "Enabling Azure Backup Immutable Vault" }
+  - { id: d, text: "Disabling Microsoft Entra desktop SSO" }
+answer: [b]
+explanation:
+  correct: "Microsoft Entra Internet Access enforces Universal Tenant Restrictions v2 natively at the cloud SSE edge across remote and corporate networks without requiring client SSL-decrypting proxies."
+  wrong:
+    a: "An internal Azure Load Balancer does not inspect outbound SaaS authentication."
+    c: "Immutable Backup Vault protects backup recovery points rather than outbound M365 tenant access."
+    d: "Disabling desktop SSO degrades login experience without blocking external tenant sign-ins."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/external-id/tenant-restrictions-v2
+    title: "Tenant Restrictions v2 (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["tenant restrictions", "cross-tenant"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

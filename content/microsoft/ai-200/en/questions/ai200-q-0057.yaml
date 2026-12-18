@@ -1,0 +1,43 @@
+id: ai200-q-0057
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You need a KQL query over AppRequests in Log Analytics to measure 95th-percentile latency and failure counts in 5-minute intervals for the rag-gateway service over the last 6 hours.
+question: Which KQL snippet follows best practices for performance and accuracy?
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+answer:
+- a
+explanation:
+  correct: Filtering TimeGenerated and exact AppRoleName first maximizes query speed, while percentile(DurationMs, 95), countif(Success == false), and bin(TimeGenerated, 5m) capture tail latency and errors accurately.
+  wrong:
+    b: summarize drops TimeGenerated before the trailing where filter can run, and avg() hides p95 tail spikes.
+    c: contains scans substrings slower than == or has, and min() ignores tail latency.
+    d: AppTraces stores log messages rather than HTTP request DurationMs and Success fields.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/logs/get-started-queries
+  title: Get started with log queries in Azure Monitor Logs, Azure Monitor (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - kusto
+  - summarize
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0048
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Container App managed identity needs to call SecretClient.get_secret on an RBAC-enabled Azure Key Vault. Currently it holds the Contributor role on the vault, but get_secret returns 403 Forbidden.
+question: Which role assignment fixes the 403 error with least privilege?
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: Owner on the resource group
+- id: d
+  text: Key Vault Secrets User
+answer:
+- d
+explanation:
+  correct: ARM Contributor only manages vault properties; Key Vault Secrets User grants least-privilege data-plane permission to read secret values.
+  wrong:
+    a: Storage Blob Data Contributor grants access to Azure Storage, not Key Vault.
+    b: Key Vault Administrator grants full control over keys, secrets, and certificates, violating least privilege for a read-only app.
+    c: Owner is an ARM control-plane role and still does not grant data-plane secret reads under Azure RBAC.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/general/rbac-guide
+  title: Grant permission to applications to access an Azure key vault using Azure RBAC (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - key vault secrets user
+  - role-based access control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

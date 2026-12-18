@@ -1,0 +1,43 @@
+id: ai200-q-0015
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A chat API frequently fetches a single 1 KB message document from Azure Cosmos DB for NoSQL when both the document id and partition key sessionId are known.
+question: Which Python azure-cosmos method minimizes RU consumption and latency?
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+answer:
+- c
+explanation:
+  correct: read_item performs a direct point read by id and partition_key, costing roughly 1 RU for a 1 KB item and bypassing the SQL query engine.
+  wrong:
+    a: Cross-partition SQL queries fan out to every physical partition and consume significantly more RUs.
+    b: query_items_change_feed reads the chronological modification stream rather than looking up one item.
+    d: read_all_items scans every item in the container.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/sdk-python
+  title: SQL Python API, SDK and Resources, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - python
+  - cosmos db
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0047
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "QA engineers need realistic JSON and SQL seed datasets covering boundary dates and empty optional fields for a customer orders service, without exposing production customer records."
+question: "What is the safest way to generate this sample data with Copilot?"
+options:
+  - { id: a, text: "Disable TLS verification and connect Copilot Chat directly to the production database" }
+  - { id: b, text: "Paste 50 real production customer rows into Copilot Chat and ask for 500 variations" }
+  - { id: c, text: "Provide the SQL/TypeScript schema and explicit boundary requirements, asking Copilot to synthesize fictional sample records" }
+  - { id: d, text: "Turn off content exclusions on secret key files so Copilot guesses realistic tokens" }
+answer: [c]
+explanation:
+  correct: "Supplying schemas and boundary specifications lets Copilot synthesize realistic sample datasets safely without exposing real PII or production records."
+  wrong:
+    a: "Disabling TLS and connecting directly to production databases violates security best practices."
+    b: "Pasting production customer PII into prompts introduces unnecessary privacy and compliance exposure."
+    d: "Disabling content exclusions exposes real secrets instead of generating synthetic fixtures."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/communicate-effectively/creating-templates
+    title: "Creating templates with GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["templates", "consistency", "requirements"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0017
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cosmos DB container stores 5 KB document chunks and runs the query SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. You want to cut write RUs on large unqueried text fields while fixing the multi-property ORDER BY failure.
+question: Which indexing policy changes should you make?
+options:
+- id: a
+  text: Exclude /* by default, include only queried metadata paths, and add a matching composite index on /docType ASC and /createdAt DESC
+- id: b
+  text: Set indexingMode to none across the entire container
+- id: c
+  text: Keep /* in includedPaths and change account consistency to Strong
+- id: d
+  text: Create two separate single-property spatial indexes on /docType and /createdAt
+answer:
+- a
+explanation:
+  correct: Excluding /* while explicitly including queried scalar paths slashes write RUs on large text fields, and multi-property ORDER BY requires a matching composite index.
+  wrong:
+    b: Setting indexingMode to none disables SQL indexing completely so WHERE and ORDER BY queries cannot run.
+    c: Keeping /* wastes write RUs indexing large text blobs, and Strong consistency doubles read RUs without providing composite sorting.
+    d: Spatial indexes serve GeoJSON coordinates, not multi-property ORDER BY sorting.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/index-policy
+  title: Indexing policies, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - indexing policy
+  - composite index
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0014
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After acquiring a subsidiary, an organization needs to synchronize 1,200 users from the subsidiary's Active Directory forest into the existing corporate Microsoft Entra tenant. There is no network routing or trust between the two AD forests, and no hybrid device sync is needed for the subsidiary."
+question: "Which synchronization solution should you deploy in the subsidiary forest?"
+options:
+  - { id: a, text: "A second active Microsoft Entra Connect Sync server targeting the same tenant" }
+  - { id: b, text: "Microsoft Entra Cloud Sync with lightweight provisioning agents" }
+  - { id: c, text: "Pass-through Authentication agents without directory synchronization" }
+  - { id: d, text: "AD FS federation without user provisioning" }
+answer: [b]
+explanation:
+  correct: "Microsoft Entra Cloud Sync natively supports disconnected Active Directory forests without trusts or network connectivity between forests, using lightweight cloud-managed provisioning agents."
+  wrong:
+    a: "Microsoft Entra Connect Sync allows only one active sync server per tenant and requires network line-of-sight to forests."
+    c: "PTA validates passwords only and does not synchronize user objects or attributes into Entra ID."
+    d: "AD FS handles authentication, not disconnected-forest user provisioning."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/cloud-sync/what-is-cloud-sync
+    title: "What is Microsoft Entra Cloud Sync? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["provisioning agent", "cloud sync"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

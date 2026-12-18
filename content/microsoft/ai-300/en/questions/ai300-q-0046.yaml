@@ -1,0 +1,31 @@
+id: ai300-q-0046
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A legal compliance assistant scores 4.8 out of 5 on `GroundednessEvaluator` during an automated test run, yet reviewers complain that the assistant ignores what the user asked and simply summarizes an unrelated paragraph from the retrieved policy context."
+question: "Which built-in quality evaluator directly detects this defect?"
+options:
+  - { id: a, text: "`FluencyEvaluator`" }
+  - { id: b, text: "`RelevanceEvaluator`" }
+  - { id: c, text: "`ProtectedMaterialEvaluator`" }
+  - { id: d, text: "`F1ScoreEvaluator` without a reference answer" }
+answer: [b]
+explanation:
+  correct: "`RelevanceEvaluator` measures how directly and completely the generated `response` answers the user's `query`, catching faithful summaries that miss the user's actual question."
+  wrong:
+    a: "`FluencyEvaluator` evaluates grammar and natural language flow rather than whether the query was answered."
+    c: "`ProtectedMaterialEvaluator` checks for copyrighted material reproduction rather than query alignment."
+    d: "`F1ScoreEvaluator` requires a `ground_truth` reference string and cannot run without one."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in
+    title: "Built-in evaluators in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["groundedness", "relevance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

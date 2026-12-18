@@ -1,0 +1,35 @@
+id: ai300-q-0048
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A release pipeline runs `evaluate()` in GitHub Actions against 200 golden prompts on every pull request. You must verify two new rules: every response must parse cleanly against a strict JSON schema, and every response must maintain an empathetic, non-diagnostic tone for patients. You also want minimal judge token cost and deterministic execution where possible."
+question: "How should you implement the two custom evaluators in the CI workflow?"
+options:
+  - { id: a, text: "Build two prompt-based evaluators using your flagship reasoning model for both checks" }
+  - { id: b, text: "Use `F1ScoreEvaluator` for JSON schema validation and `BleuScoreEvaluator` for empathetic tone" }
+  - { id: c, text: "Replace both custom checks with `ContentSafetyEvaluator` because it checks schema and tone automatically" }
+  - { id: d, text: "Build a Python code-based evaluator for JSON schema validation and a prompt-based evaluator for empathetic tone" }
+answer: [d]
+explanation:
+  correct: "A code-based Python evaluator validates JSON syntax deterministically with zero token cost, while a prompt-based evaluator handles semantic rubric judgment like empathetic, non-diagnostic tone."
+  wrong:
+    a: "Using an LLM judge for deterministic JSON parsing wastes tokens, adds latency, and introduces unnecessary nondeterminism."
+    b: "F1 and BLEU measure n-gram token overlap against a reference string and cannot validate arbitrary JSON schemas or clinical empathy."
+    c: "`ContentSafetyEvaluator` scores harm severity categories and does not enforce application schemas or domain-specific tone guidelines."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/evaluate-sdk
+    title: "Evaluate locally with the Azure AI Evaluation SDK (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["evaluate", "sdk"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/evaluate-generative-ai-app
+    title: "Evaluate your generative AI application with the Azure AI Evaluation SDK or Microsoft Foundry portal (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["evaluation", "dataset"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

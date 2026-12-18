@@ -1,0 +1,43 @@
+id: ai200-q-0045
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You replace the AzureWebJobsStorage connection string on a Flex Consumption Function App with AzureWebJobsStorage__accountName using a system-assigned managed identity, and the host fails to acquire trigger locks.
+question: Which RBAC role is missing on the host storage account?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+answer:
+- a
+explanation:
+  correct: Identity-based host storage requires Storage Blob Data Owner (plus Queue/Table data roles if using those triggers) so the Functions host can manage container leases and state.
+  wrong:
+    b: Reader is control-plane read-only and cannot create blobs or lease locks.
+    c: Key Vault Secrets User applies to Key Vault rather than Azure Storage blobs.
+    d: AcrPull applies to Azure Container Registry image pulls.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-app-settings
+  title: App settings reference for Azure Functions (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - app settings
+  - functions_worker_runtime
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

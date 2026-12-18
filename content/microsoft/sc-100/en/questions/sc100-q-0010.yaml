@@ -1,0 +1,31 @@
+id: sc100-q-0010
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company migrating 50 workloads to Azure currently runs everything in one subscription where application teams hold Contributor rights over the central firewall and Log Analytics workspace. You are designing an Azure landing zone topology."
+question: "Where should the central Azure Firewall, DDoS Protection Plan, and Log Analytics workspace reside?"
+options:
+  - { id: a, text: "Inside each application landing zone resource group so product teams control them" }
+  - { id: b, text: "Inside dedicated Platform subscriptions (Connectivity and Management) under the Platform management group" }
+  - { id: c, text: "Inside the Sandbox management group to save on licensing" }
+  - { id: d, text: "Inside the Identity subscription alongside domain controllers" }
+answer: [b]
+explanation:
+  correct: "Azure landing zones isolate shared hub networking (Azure Firewall, DDoS Plan) in the Platform Connectivity subscription and central telemetry (Log Analytics, Sentinel) in the Platform Management subscription."
+  wrong:
+    a: "Placing shared security controls in app subscriptions allows workload Contributors to alter firewalls or delete logs."
+    c: "Sandbox subscriptions are isolated non-production environments with zero corporate connectivity."
+    d: "The Platform Identity subscription is reserved strictly for core directory services such as AD DS domain controllers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/
+    title: "What is an Azure landing zone (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["landing zone", "management group"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

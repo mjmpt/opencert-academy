@@ -1,0 +1,31 @@
+id: sc300-q-0017
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A new remote employee needs to onboard a FIDO2 hardware security key and Microsoft Authenticator without ever receiving a permanent password."
+question: "Which credential should an Authentication Administrator issue for day-one registration?"
+options:
+  - { id: a, text: "A single-use Temporary Access Pass (TAP)" }
+  - { id: b, text: "An SMS one-time passcode via legacy per-user MFA" }
+  - { id: c, text: "A security question set in SSPR" }
+  - { id: d, text: "A permanent client secret on an App registration" }
+answer: [a]
+explanation:
+  correct: "A Temporary Access Pass (TAP) is a time-limited passcode (single-use or multi-use) that satisfies strong authentication so users can bootstrap passwordless methods like FIDO2."
+  wrong:
+    b: "SMS does not bootstrap passwordless onboarding cleanly and is a phishable legacy method."
+    c: "Security questions work only for SSPR, not strong sign-in authentication or FIDO2 registration."
+    d: "Client secrets authenticate applications, not human users."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/howto-authentication-temporary-access-pass
+    title: "Configure a Temporary Access Pass in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["temporary access pass", "single use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

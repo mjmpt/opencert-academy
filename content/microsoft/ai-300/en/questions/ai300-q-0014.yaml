@@ -1,0 +1,31 @@
+id: ai300-q-0014
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ML engineer is configuring an Automated ML tabular classification job to establish a baseline within a strict 60-minute budget and prevent slow individual trials from blocking the cluster."
+question: "Which two Automated ML limit settings should the engineer configure together?"
+options:
+  - { id: a, text: "max_concurrent_trials and sampling_algorithm" }
+  - { id: b, text: "timeout_minutes and trial_timeout_minutes" }
+  - { id: c, text: "slack_factor and delay_evaluation" }
+  - { id: d, text: "n_cross_validations and enable_model_explainability" }
+answer: [b]
+explanation:
+  correct: "timeout_minutes caps the overall AutoML job duration at 60 minutes, while trial_timeout_minutes caps how long any single child trial may run."
+  wrong:
+    a: "sampling_algorithm belongs to sweep jobs rather than Automated ML exit criteria."
+    c: "slack_factor and delay_evaluation belong to the Bandit early termination policy on sweep jobs."
+    d: "n_cross_validations and enable_model_explainability control validation folds and interpretability rather than runtime limits."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-automated-ml
+    title: "What is automated machine learning (AutoML) in Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["automated ml", "machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

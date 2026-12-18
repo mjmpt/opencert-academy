@@ -1,0 +1,31 @@
+id: ai300-q-0001
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security audit finds that an existing Azure Machine Learning datastore authenticates to Azure Data Lake Storage Gen2 using an account key stored in Key Vault. The team must switch to credential-less access so Azure Storage audit logs record each user and compute identity without storing secrets."
+question: "Which configuration should you use for the datastore?"
+options:
+  - { id: a, text: "Identity-based authentication with Microsoft Entra ID RBAC assignments on the storage account" }
+  - { id: b, text: "A shared access signature token generated with read and list permissions in Key Vault" }
+  - { id: c, text: "A service principal client secret stored in the datastore YAML specification file" }
+  - { id: d, text: "Anonymous public container access enabled at the Azure Storage account level" }
+answer: [a]
+explanation:
+  correct: "Identity-based (credential-less) datastores pass the user's Entra ID identity or the compute target's managed identity to Azure Storage without storing secrets in Key Vault, enabling per-identity auditing via Storage RBAC."
+  wrong:
+    b: "SAS tokens are still credential-based secrets stored in Key Vault and do not audit individual Entra ID identities."
+    c: "Service principal secrets are credential-based and cannot provide secretless per-user or managed-identity access."
+    d: "Public container access removes authentication completely and violates enterprise security controls."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-datastore
+    title: "Create datastores (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["datastore", "storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai300-q-0028
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer writes a custom score.py for a managed online endpoint using azureml.ai.monitoring.Collector to log production requests and predictions so they can later be joined with delayed ground-truth outcomes."
+question: "What must the engineer pass to outputs_collector.collect() so inputs, outputs, and ground truth remain joinable?"
+options:
+  - { id: a, text: "The sampling_percentage integer configured in the endpoint YAML" }
+  - { id: b, text: "The MLflow tracking URI from MLClient" }
+  - { id: c, text: "The model signature dictionary inferred during training" }
+  - { id: d, text: "The correlation context object returned by inputs_collector.collect()" }
+answer: [d]
+explanation:
+  correct: "inputs_collector.collect(input_df) returns a correlation context that must be passed to outputs_collector.collect(output_df, context) so every input and prediction shares a matching correlation ID."
+  wrong:
+    a: "sampling_percentage controls what fraction of requests are logged, not row-level correlation between inputs and outputs."
+    b: "MLflow tracking URIs are used during training experiment logging rather than inference payload correlation."
+    c: "Model signatures describe expected schemas and do not generate per-request correlation IDs."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-monitor-model-performance
+    title: "Collect data from models in production and monitor model performance (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["model monitoring", "monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

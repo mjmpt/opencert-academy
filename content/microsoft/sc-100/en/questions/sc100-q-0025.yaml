@@ -1,0 +1,31 @@
+id: sc100-q-0025
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote Tier 0 identity engineers currently administer Microsoft Entra ID and Azure subscriptions from an isolated VM running inside their standard corporate Windows laptops where they also read Outlook email and browse the web."
+question: "Why does this design fail Microsoft's Privileged Access Workstation (PAW) requirements, and what should replace it?"
+options:
+  - { id: a, text: "Compromising the dirty standard host OS exposes keystrokes and memory in the admin VM; deploy dedicated hardened Entra-joined PAW hardware restricted via Conditional Access device filters" }
+  - { id: b, text: "It fails only because VMs cannot connect to Wi-Fi; switching to Ethernet solves the risk" }
+  - { id: c, text: "Standard corporate laptops are acceptable for Tier 0 as long as users clear browser cookies weekly" }
+  - { id: d, text: "Replace PAWs by allowing Global Admin access from personal BYOD smartphones" }
+answer: [a]
+explanation:
+  correct: "Clean-source principles forbid running a higher-privilege admin VM on a lower-privilege dirty host; remote Tier 0 admins require dedicated hardened PAW hardware with WDAC and Conditional Access device filters."
+  wrong:
+    b: "Network medium (Ethernet vs. Wi-Fi) does not isolate host memory or keyloggers from an admin VM."
+    c: "Clearing cookies does not protect privileged tokens against endpoint malware or credential dumping."
+    d: "BYOD smartphones violate Tier 0 clean-source hardware isolation."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/privileged-access-workstations/privileged-access-deployment
+    title: "Deploying a privileged access solution (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["privileged access", "workstation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

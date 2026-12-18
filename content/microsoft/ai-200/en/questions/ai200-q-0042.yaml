@@ -1,0 +1,43 @@
+id: ai200-q-0042
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: You are building a Python v2 Azure Function HTTP endpoint in function_app.py that validates a JSON document request, enqueues a message onto Service Bus, and returns HTTP 202 Accepted.
+question: How should you declare the Service Bus write in the Python v2 decorator model?
+options:
+- id: a
+  text: Add both @app.route and @app.service_bus_queue_trigger on the same function
+- id: b
+  text: Add @app.service_bus_queue_output alongside @app.route and call out_msg.set(...) before returning func.HttpResponse
+- id: c
+  text: Create a function.json file inside a separate directory for v2 decorators
+- id: d
+  text: Pass the raw Service Bus connection string directly into the queue_name parameter
+answer:
+- b
+explanation:
+  correct: In the Python v2 model, a function has one trigger (@app.route) and can pair it with an output binding (@app.service_bus_queue_output) using func.Out[str].set(...) while returning func.HttpResponse.
+  wrong:
+    a: A single Azure Function can have only one trigger.
+    c: The Python v2 decorator model replaces per-folder function.json files with decorators in function_app.py.
+    d: queue_name holds the queue name, while connection holds the app setting name (not a raw secret string).
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-reference-python
+  title: Python developer reference for Azure Functions (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - function_app.py
+  - python
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

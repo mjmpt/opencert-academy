@@ -1,0 +1,31 @@
+id: sc300-q-0006
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security wants to store each employee's confidential clearance tier on their Microsoft Entra user object so standard User Administrators and Global Administrators cannot view it, and later reference it in Azure Storage ABAC conditions."
+question: "Which feature should you implement?"
+options:
+  - { id: a, text: "Directory extension attributes emitted in SAML tokens" }
+  - { id: b, text: "Custom security attributes with Attribute Assignment Reader and Administrator roles" }
+  - { id: c, text: "Microsoft 365 group naming policy prefixes" }
+  - { id: d, text: "Dynamic device membership rules" }
+answer: [b]
+explanation:
+  correct: "Custom security attributes are hidden by default even from Global Administrators unless assigned attribute roles, and support Azure ABAC on Azure Storage blobs."
+  wrong:
+    a: "Directory extensions are readable by standard directory admins and do not provide attribute-level role isolation or Azure Storage ABAC."
+    c: "Group naming policies format group display names, not confidential user metadata."
+    d: "Dynamic device rules evaluate device properties for group membership, not user clearance storage."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/custom-security-attributes-overview
+    title: "What are custom security attributes in Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["custom security attributes", "attribute assignment administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

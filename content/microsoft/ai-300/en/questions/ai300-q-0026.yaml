@@ -1,0 +1,35 @@
+id: ai300-q-0026
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team runs a canary rollout with traffic split as blue=70 green=30 on a managed online endpoint. Suddenly, HTTP 500 error rates spike on green. The team needs to restore full service to blue immediately while preserving green's container logs for root-cause analysis."
+question: "Which action should the team take first?"
+options:
+  - { id: a, text: "Delete the green deployment immediately so Azure ML auto-routes 100% of traffic to blue" }
+  - { id: b, text: "Update the endpoint traffic to blue=100 green=0, then run az ml online-deployment get-logs for green" }
+  - { id: c, text: "Deploy a new local endpoint with --local to capture green's production HTTP 500 stack traces" }
+  - { id: d, text: "Enable mirror traffic at green=30 before updating blue to 100%" }
+answer: [b]
+explanation:
+  correct: "Shifting traffic to blue=100 green=0 restores healthy production responses in seconds without destroying green's containers, letting the team pull green's logs via get-logs."
+  wrong:
+    a: "Deleting green destroys its running containers and prevents inspecting live deployment logs; additionally, traffic allocations must be updated cleanly."
+    c: "A local endpoint runs in local Docker and cannot read logs from the failing cloud green instances."
+    d: "Mirror traffic cannot be enabled while live traffic still hits green, and keeping green at 30% live traffic prolongs user errors."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-safely-rollout-online-endpoints
+    title: "Safely roll out a new model with blue/green deployment (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["traffic", "rollout"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-troubleshoot-online-endpoints
+    title: "Troubleshoot online endpoints deployment and scoring (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["troubleshoot", "online endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

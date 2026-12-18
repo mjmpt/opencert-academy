@@ -1,0 +1,31 @@
+id: sc100-q-0004
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise operates Windows and Linux servers across Azure, on-premises VMware clusters, and AWS EC2. They want one native Azure service to orchestrate periodic OS update assessments and scheduled patch maintenance windows without maintaining legacy Log Analytics Automation accounts."
+question: "Which solution should you evaluate and recommend?"
+options:
+  - { id: a, text: "Microsoft Purview Data Lifecycle Management" }
+  - { id: b, text: "Azure Site Recovery recovery plans" }
+  - { id: c, text: "Microsoft Defender External Attack Surface Management" }
+  - { id: d, text: "Azure Update Manager with Azure Arc-enabled servers" }
+answer: [d]
+explanation:
+  correct: "Azure Update Manager provides agentless native OS update assessment and scheduled patching across Azure VMs and Azure Arc-enabled hybrid and multicloud servers."
+  wrong:
+    a: "Purview Data Lifecycle Management governs document retention and deletion in Microsoft 365."
+    b: "Azure Site Recovery orchestrates VM replication and disaster failover, not OS patch scheduling."
+    c: "Defender EASM discovers external internet-facing assets from the outside in."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/update-manager/overview
+    title: "Azure Update Manager Overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["update manager", "azure arc"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

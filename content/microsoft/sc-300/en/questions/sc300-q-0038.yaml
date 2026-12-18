@@ -1,0 +1,31 @@
+id: sc300-q-0038
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise application has Assignment required? set to Yes and is assigned to the parent group SG-All-Engineering. Members of nested security group SG-QA-Team inside SG-All-Engineering report they receive an error stating they are not assigned to the application."
+question: "Why are SG-QA-Team members blocked, and how should you fix it?"
+options:
+  - { id: a, text: "SAML certificates expired; upload a new signing certificate" }
+  - { id: b, text: "Nested group memberships are not evaluated for enterprise app assignments; assign SG-QA-Team directly or use a Dynamic User group" }
+  - { id: c, text: "Set Visible to users? to No in Properties" }
+  - { id: d, text: "Add the app to a My Apps application collection" }
+answer: [b]
+explanation:
+  correct: "Microsoft Entra enterprise application assignments do not cascade to nested groups; you must assign child groups directly or populate a Dynamic User group."
+  wrong:
+    a: "Certificate expiration produces a signature error for all users, not a missing assignment error for nested group members only."
+    c: "Visible to users? only hides the tile in My Apps and does not resolve nested group evaluation."
+    d: "Application collections organize My Apps tabs and do not grant permissions."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal
+    title: "Assign users and groups to an application (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["require user assignment", "nested groups"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

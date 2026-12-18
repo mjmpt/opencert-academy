@@ -1,0 +1,31 @@
+id: sc300-q-0041
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An internal web portal registered in your Microsoft Entra tenant will be used by your own employees and by B2B guest contractors who already hold guest accounts in your directory."
+question: "Which Supported account types option should you select when registering the app?"
+options:
+  - { id: a, text: "Accounts in this organizational directory only (Single tenant)" }
+  - { id: b, text: "Accounts in any organizational directory (Multitenant)" }
+  - { id: c, text: "Accounts in any organizational directory and personal Microsoft accounts" }
+  - { id: d, text: "Personal Microsoft accounts only" }
+answer: [a]
+explanation:
+  correct: "B2B guests authenticate through guest accounts inside your tenant, so internal apps used by employees and B2B guests should use Single-tenant registration."
+  wrong:
+    b: "Multitenant is intended for SaaS products serving external Entra organizations without guest accounts in your tenant."
+    c: "Adding external directories and personal Microsoft accounts widens the authentication surface unnecessarily."
+    d: "Personal Microsoft accounts only blocks corporate Entra employees."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity-platform/quickstart-register-app
+    title: "Register an application in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["app registration", "redirect uri"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

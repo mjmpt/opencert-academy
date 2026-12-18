@@ -1,0 +1,43 @@
+id: ai200-q-0059
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A worker Function throws an exception while processing a Service Bus message, and you need to trace back to the exact API request in rag-gateway and also inspect Cosmos DB 429 throttling logs in Log Analytics.
+question: Which two mechanisms enable end-to-end correlation and PaaS throttling visibility?
+options:
+- id: a
+  text: Query AzureActivity for every individual Cosmos DB item read
+- id: b
+  text: Correlate rows by HTTP Port 80, and wait for Cosmos DB logs to stream to AppDependencies automatically
+- id: c
+  text: Filter and union Application Insights tables by OperationId, and configure Azure Diagnostic Settings on Cosmos DB targeting the Log Analytics workspace
+- id: d
+  text: Disable OpenTelemetry context propagation so each service generates a unique OperationId
+answer:
+- c
+explanation:
+  correct: OperationId links every service hop across AppRequests, AppDependencies, and AppExceptions, while Diagnostic Settings must be configured on PaaS resources like Cosmos DB to send data-plane/429 logs to Log Analytics.
+  wrong:
+    a: AzureActivity tracks ARM control-plane operations, not data-plane RU throttling.
+    b: Cosmos DB internal 429 diagnostic details require Diagnostic Settings and are not exposed purely by AppDependencies.
+    d: Unique OperationIds per service break distributed correlation completely.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/distributed-tracing-telemetry-correlation
+  title: Application map in Azure Application Insights, Azure Monitor (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - application map
+  - operation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

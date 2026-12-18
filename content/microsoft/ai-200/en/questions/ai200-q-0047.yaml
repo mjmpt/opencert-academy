@@ -1,0 +1,43 @@
+id: ai200-q-0047
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An HTTP-triggered Azure Function calls an LLM workflow that takes 5 minutes to finish. Even after setting functionTimeout to 00:10:00 in host.json, clients still receive HTTP 502/504 timeouts around 230 seconds.
+question: Why does the HTTP request still time out, and what is the correct design?
+options:
+- id: a
+  text: Set maxConcurrentCalls to 100 in host.json to extend the HTTP socket limit
+- id: b
+  text: host.json only supports functionTimeout values up to 00:03:00 on all plans
+- id: c
+  text: Azure's front-end HTTP load balancer enforces a 230-second idle timeout; return HTTP 202 Accepted immediately and process the job via Service Bus or Durable Functions
+- id: d
+  text: Add a deployment slot on the Consumption plan to bypass HTTP limits
+answer:
+- c
+explanation:
+  correct: Regardless of functionTimeout, Azure HTTP ingress times out idle HTTP requests after 230 seconds; long workflows must hand off to Service Bus or Durable Functions and return 202 Accepted.
+  wrong:
+    a: maxConcurrentCalls controls Service Bus message concurrency, not the 230-second HTTP load balancer timeout.
+    b: Consumption supports up to 00:10:00 and Premium/Dedicated support longer timeouts for background triggers, not synchronous HTTP waits past 230 s.
+    d: Consumption does not support deployment slots, and slots do not extend the 230-second HTTP timeout.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-host-json
+  title: host.json reference for Azure Functions 2.x (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - host.json
+  - functiontimeout
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

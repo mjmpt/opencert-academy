@@ -1,0 +1,31 @@
+id: ai300-q-0005
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A machine learning engineer needs to register a dataset stored as 400 partitioned Parquet files across date folders in ADLS Gen2 so an Automated ML tabular job can load columns, types, and filters directly."
+question: "Which Azure Machine Learning data asset type should the engineer create?"
+options:
+  - { id: a, text: "mltable referencing an MLTable YAML definition file" }
+  - { id: b, text: "uri_folder referencing the top-level Parquet directory" }
+  - { id: c, text: "uri_file pointing to the root ADLS Gen2 container" }
+  - { id: d, text: "azure_file datastore mounted over SMB protocol" }
+answer: [a]
+explanation:
+  correct: "An mltable data asset pairs a folder with an MLTable YAML file defining how to parse Parquet or CSV files into structured tables with column types and filters for AutoML and tabular jobs."
+  wrong:
+    b: "uri_folder exposes raw file paths in a directory without schema parsing or AutoML tabular materialization instructions."
+    c: "uri_file references a single file path rather than a multi-file partitioned Parquet dataset."
+    d: "azure_file is a datastore type for Azure Files SMB shares, not a tabular data asset type."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-create-data-assets
+    title: "Create data assets (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["data asset", "uri_file"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

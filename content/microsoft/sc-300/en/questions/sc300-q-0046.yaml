@@ -1,0 +1,31 @@
+id: sc300-q-0046
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An OAuth app policy in Microsoft Defender for Cloud Apps alerts on an unverified third-party app holding high-privilege Mail.ReadWrite permissions across 60 mailboxes. The SOC analyst clicks Ban app."
+question: "What happens in Microsoft Entra ID when you ban the OAuth app?"
+options:
+  - { id: a, text: "The user accounts that consented are deleted permanently" }
+  - { id: b, text: "The associated Enterprise application (service principal) is disabled for user sign-ins in Microsoft Entra ID" }
+  - { id: c, text: "Only Cloud Discovery logs are purged for that app" }
+  - { id: d, text: "All conditional access policies in the tenant are reset" }
+answer: [b]
+explanation:
+  correct: "Banning an OAuth app in Defender for Cloud Apps disables the corresponding Enterprise application (service principal) in Microsoft Entra ID, blocking further access."
+  wrong:
+    a: "User accounts remain intact; only the malicious or unapproved OAuth app is disabled."
+    c: "Banning disables app execution rather than erasing discovery logs."
+    d: "Banning an OAuth app never resets Conditional Access policies."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/app-permission-policy
+    title: "Create policies to control OAuth apps (Microsoft Defender for Cloud Apps)"
+    checked: 2026-12-18
+    expect: ["oauth", "banned"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

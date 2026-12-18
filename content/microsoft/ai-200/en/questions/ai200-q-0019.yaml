@@ -1,0 +1,43 @@
+id: ai200-q-0019
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You are configuring a Cosmos DB for NoSQL container to store 3 million 1536-dimensional embeddings at /contentVector for low-RU semantic RAG retrieval.
+question: Which vector index configuration and standard indexing policy pairing should you apply?
+options:
+- id: a
+  text: Use diskANN in vectorIndexes and set indexingMode to none
+- id: b
+  text: Use flat in vectorIndexes and keep /contentVector/* in includedPaths
+- id: c
+  text: Use diskANN in vectorIndexes and add /contentVector/* to excludedPaths
+- id: d
+  text: Use compositeIndexes on /contentVector without a vectorEmbeddingPolicy
+answer:
+- c
+explanation:
+  correct: diskANN provides scalable approximate vector search for millions of vectors, and excluding /contentVector/* from the inverted index avoids wasting write RUs.
+  wrong:
+    a: indexingMode none disables indexing, whereas vector search relies on consistent indexing with vectorIndexes.
+    b: flat performs brute-force scanning unsuitable for 3 million vectors, and indexing the vector array in includedPaths wastes write RUs.
+    d: compositeIndexes handle multi-property SQL sorting, not vector similarity search.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/vector-search
+  title: Integrated Vector Store, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - vectordistance
+  - diskann
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0010
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Container App revision has an azure-servicebus KEDA rule with messageCount set to 10, minReplicas 0, and maxReplicas 15. Exactly 80 active messages arrive in the queue while no CPU or HTTP rules exist.
+question: How many replicas does KEDA target before hitting any cooldown period?
+options:
+- id: a
+  text: 1 replica
+- id: b
+  text: 8 replicas
+- id: c
+  text: 10 replicas
+- id: d
+  text: 15 replicas
+answer:
+- b
+explanation:
+  correct: In the azure-servicebus KEDA scaler, messageCount specifies target messages per replica, so 80 messages divided by 10 per replica targets 8 replicas (within maxReplicas 15).
+  wrong:
+    a: KEDA scales directly toward the desired ratio rather than stepping by only 1 replica total.
+    c: 10 is the messageCount threshold per replica, not the computed replica count.
+    d: 15 is the maxReplicas cap, which is only reached at 150 or more messages.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-apps/scale-app
+  title: Scaling in Azure Container Apps (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - keda
+  - scale rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

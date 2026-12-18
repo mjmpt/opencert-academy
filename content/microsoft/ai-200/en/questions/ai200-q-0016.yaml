@@ -1,0 +1,43 @@
+id: ai200-q-0016
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service uses DefaultAzureCredential with CosmosClient against Azure Cosmos DB for NoSQL. Its managed identity holds the Azure Resource Manager Contributor role on the Cosmos DB account, yet upsert_item fails with HTTP 403 Forbidden.
+question: What must you assign to resolve the 403 error?
+options:
+- id: a
+  text: Strong consistency mode at the account level
+- id: b
+  text: The Azure Resource Manager Owner role on the resource group
+- id: c
+  text: The Key Vault Secrets User role on the Cosmos DB account
+- id: d
+  text: The Cosmos DB Built-in Data Contributor SQL RBAC role on the account or database scope
+answer:
+- d
+explanation:
+  correct: ARM Contributor manages the Cosmos DB control plane only; data-plane operations require a Cosmos DB SQL RBAC role such as Cosmos DB Built-in Data Contributor.
+  wrong:
+    a: Consistency levels govern read replication guarantees, not authorization.
+    b: ARM Owner is also a control-plane role and does not authorize SQL API item writes.
+    c: Key Vault Secrets User applies to Azure Key Vault, not Cosmos DB data-plane RBAC.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/nosql/sdk-python
+  title: SQL Python API, SDK and Resources, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - python
+  - cosmos db
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

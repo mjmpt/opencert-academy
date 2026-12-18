@@ -1,0 +1,31 @@
+id: sc300-q-0044
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A custom web API needs to authorize both interactive users and calling daemon services using clean role names in the JWT roles claim, avoiding the 200-group token overage limit."
+question: "What should you configure on the API's App registration?"
+options:
+  - { id: a, text: "Emit all security groups in optional claims" }
+  - { id: b, text: "Custom security attributes on user objects" }
+  - { id: c, text: "Company branding localized strings" }
+  - { id: d, text: "App roles with Allowed member types set to Both (Users/Groups and Applications)" }
+answer: [d]
+explanation:
+  correct: "Defining App roles with Allowed member types set to Both allows assigning roles to users/groups in Enterprise applications and granting them as Application permissions to calling daemons, emitting clean roles claims."
+  wrong:
+    a: "Emitting all security groups triggers token overage when users belong to more than 200 groups."
+    b: "Custom security attributes are never emitted in JWT or SAML token claims."
+    c: "Company branding customizes sign-in UI and does not affect JWT authorization claims."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity-platform/howto-add-app-roles-in-apps
+    title: "Add app roles to your application and receive them in the token (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["app roles", "roles claim"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

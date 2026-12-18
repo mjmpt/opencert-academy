@@ -1,0 +1,31 @@
+id: sc300-q-0061
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization running Microsoft Entra ID P2 must retain all Sign-in and Audit logs for 3 years in the lowest-cost immutable archive for regulatory compliance, while also querying the last 90 days interactively with KQL."
+question: "Which two Diagnostic settings destinations should you configure?"
+options:
+  - { id: a, text: "Archive to an Azure Storage account (for 3-year low-cost compliance) and Send to Log Analytics workspace (for 90-day KQL queries)" }
+  - { id: b, text: "Azure Event Hubs only" }
+  - { id: c, text: "Log Analytics workspace only with 7-day retention" }
+  - { id: d, text: "Rely on default Microsoft Entra portal retention" }
+answer: [a]
+explanation:
+  correct: "Azure Storage provides the lowest-cost long-term compliance archive, while Log Analytics enables interactive KQL queries and Azure Monitor alerts/workbooks."
+  wrong:
+    b: "Event Hubs streams logs in real time to external SIEMs and does not provide 3-year storage or native KQL."
+    c: "7-day Log Analytics retention fails the 3-year and 90-day requirements."
+    d: "Default retention in Microsoft Entra ID P2 is only 30 days."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-integrate-activity-logs-with-azure-monitor-logs
+    title: "Integrate Microsoft Entra logs with Azure Monitor logs (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["diagnostic settings", "log analytics"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

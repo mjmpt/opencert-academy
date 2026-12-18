@@ -1,0 +1,43 @@
+id: ai200-q-0008
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: You need to test a new Container App image revision in production with 15% of live HTTP traffic while keeping 85% on the stable revision and providing QA a dedicated URL for direct testing.
+question: How should you configure the Container App?
+options:
+- id: a
+  text: Use single revision mode and attach two labels to the active revision
+- id: b
+  text: Use an HTTP scale rule with concurrentRequests set to 15
+- id: c
+  text: Deploy two separate Container Apps environments inside the same virtual network
+- id: d
+  text: Enable multiple revision mode, assign 85/15 traffic weights, and add a label to the canary revision
+answer:
+- d
+explanation:
+  correct: Multiple revision mode keeps both revisions active concurrently so you can split traffic weights summing to 100% and assign a label URL for direct QA testing.
+  wrong:
+    a: Single revision mode runs only one active revision at a time and cannot split traffic across two revisions.
+    b: Scale rules control replica counts per revision, not percentage traffic routing between revisions.
+    c: Separate environments isolate apps entirely rather than splitting ingress traffic between revisions of one app.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-apps/revisions
+  title: Update and deploy changes in Azure Container Apps (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - revision
+  - traffic
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

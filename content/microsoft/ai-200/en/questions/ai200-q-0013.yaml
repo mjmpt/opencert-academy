@@ -1,0 +1,43 @@
+id: ai200-q-0013
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A newly deployed Azure Container Apps revision remains stuck in the Activating state, and application console logs return zero lines.
+question: Which command shows the platform image pull, secret binding, or probe failure reason?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+answer:
+- a
+explanation:
+  correct: Container Apps system logs (--type system / ContainerAppSystemLogs_CL) record platform lifecycle events such as ACR pull failures, Key Vault reference errors, and probe failures.
+  wrong:
+    b: Console logs (--type console) only capture stdout/stderr once the container starts running.
+    c: Listing ACR repositories does not show Container Apps activation errors.
+    d: kubectl targets AKS clusters rather than managed Azure Container Apps.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-apps/log-streaming
+  title: View log streams in Azure Container Apps (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - log stream
+  - console
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

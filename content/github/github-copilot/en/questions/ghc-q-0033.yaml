@@ -1,0 +1,31 @@
+id: ghc-q-0033
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer uses Copilot Chat across surfaces and asks how Copilot picks an AI model when she leaves the selector on `Auto` instead of choosing a specific reasoning or low-latency model manually."
+question: "How does Copilot handle model choice under Auto model selection and Copilot Fusion?"
+options:
+  - { id: a, text: "Copilot selects or routes among allowed models for the task based on surface, plan, and administrator policies" }
+  - { id: b, text: "Copilot always runs the largest reasoning model regardless of organization model policies" }
+  - { id: c, text: "Copilot downloads the full foundation model weights onto the laptop CPU for offline inference" }
+  - { id: d, text: "Copilot bypasses all enterprise model allowlists and selects experimental preview models first" }
+answer: [a]
+explanation:
+  correct: "Auto model selection and Copilot Fusion choose models and execution patterns suited to the task while respecting plan eligibility, surface support, and administrator policies."
+  wrong:
+    b: "Administrator policies govern which models both users and auto model selection may use."
+    c: "Copilot runs inference through hosted endpoints rather than downloading foundation model weights onto laptops."
+    d: "Disabled models in enterprise/org policy are excluded from auto model selection."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/models/overview
+    title: "Models in GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["auto model selection", "copilot fusion", "administrator policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

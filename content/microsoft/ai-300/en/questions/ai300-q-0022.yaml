@@ -1,0 +1,35 @@
+id: ai300-q-0022
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail team needs to score 15 million product records once every night at 01:00 UTC and write predictions to Azure Blob Storage without paying for continuously running inference VMs during the day."
+question: "Which Azure Machine Learning endpoint type should the team deploy?"
+options:
+  - { id: a, text: "A managed online endpoint with a single static instance" }
+  - { id: b, text: "A batch endpoint targeting an autoscaling compute cluster" }
+  - { id: c, text: "A local endpoint running on a developer compute instance" }
+  - { id: d, text: "A managed online endpoint using mirror traffic routing" }
+answer: [b]
+explanation:
+  correct: "Batch endpoints run asynchronous scoring jobs over large datasets on Azure ML compute clusters that scale up from zero nodes on demand and scale back to zero after completion."
+  wrong:
+    a: "Managed online endpoints keep VMs running continuously for synchronous real-time HTTP scoring and are constrained by per-request timeouts."
+    c: "Local endpoints run on local Docker for development testing, not scheduled 15-million-row production scoring."
+    d: "Mirror traffic duplicates live online endpoint requests and does not perform scheduled bulk dataset scoring."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-endpoints
+    title: "Endpoints in Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["online endpoints", "batch endpoints"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-batch-endpoints
+    title: "Use batch endpoints for batch scoring (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["batch endpoint", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0044
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During an extended Copilot CLI session, responses begin omitting details discussed early in the conversation. You want to inspect how much context window capacity remains before deciding whether to summarize and reset."
+question: "Which slash command checks token context usage in Copilot CLI and the GitHub Copilot app?"
+options:
+  - { id: a, text: "/rewind" }
+  - { id: b, text: "/rename" }
+  - { id: c, text: "/login" }
+  - { id: d, text: "/context" }
+answer: [d]
+explanation:
+  correct: "In Copilot CLI and the GitHub Copilot app, `/context` displays context window usage for the current session (while supported IDEs show a context indicator icon)."
+  wrong:
+    a: "`/rewind` (alias `/undo`) rolls back conversation turns and Copilot-edited files."
+    b: "`/rename` renames a saved chat conversation."
+    c: "`/login` initiates OAuth authentication."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management
+    title: "Managing context for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["/context", "check usage for the current session"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

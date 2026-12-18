@@ -1,0 +1,31 @@
+id: ghc-q-0002
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is drafting internal AI governance guidelines aligned with Microsoft and GitHub's responsible AI framework. They want a rule stating that human engineers remain responsible for code shipped to production even when Copilot writes the first draft."
+question: "Which responsible AI principle does this requirement directly address?"
+options:
+  - { id: a, text: "Inclusiveness" }
+  - { id: b, text: "Accountability" }
+  - { id: c, text: "Fairness" }
+  - { id: d, text: "Reliability and safety" }
+answer: [b]
+explanation:
+  correct: "Accountability establishes that people remain responsible for how AI systems are used and for the code merged into production."
+  wrong:
+    a: "Inclusiveness focuses on supporting diverse users and accessibility needs."
+    c: "Fairness focuses on treating people equitably and preventing algorithmic bias."
+    d: "Reliability and safety focuses on system dependability, accuracy, and safe failure behavior."
+sources:
+  - url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+    title: "Application card: GitHub Copilot inline suggestions (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["accountability", "responsible ai"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

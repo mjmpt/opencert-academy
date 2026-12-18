@@ -1,0 +1,31 @@
+id: sc100-q-0021
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to require that even an active Global Administrator or Conditional Access Administrator must pass a fresh phishing-resistant FIDO2 check from a compliant PAW specifically before modifying any Conditional Access policy."
+question: "Which Microsoft Entra control enforces this step-up requirement at the exact permission level?"
+options:
+  - { id: a, text: "Microsoft Entra Protected Actions bound to a Conditional Access Authentication Context" }
+  - { id: b, text: "B2B Direct Connect for Teams shared channels" }
+  - { id: c, text: "Azure Policy AuditIfNotExists on storage accounts" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+answer: [a]
+explanation:
+  correct: "Protected Actions attach a Conditional Access Authentication Context directly to sensitive Entra directory permissions (such as creating or updating Conditional Access policies), forcing step-up controls before execution."
+  wrong:
+    b: "B2B Direct Connect enables mutual cross-tenant Teams shared channels."
+    c: "Azure Policy evaluates Azure ARM resources, not Entra Conditional Access modifications."
+    d: "Communication Compliance inspects messaging and Copilot text for policy violations."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/protected-actions-overview
+    title: "What are protected actions in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["protected actions", "conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0026
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You want users flagged with High user risk in Microsoft Entra ID Protection to automatically self-remediate at sign-in without opening an IT ticket."
+question: "How should you configure the Conditional Access policy?"
+options:
+  - { id: a, text: "Target Office 365 only, condition Sign-in risk = Low, Grant = Block access" }
+  - { id: b, text: "Target All cloud apps, condition User risk = High, Grant = Require MFA and Require password change" }
+  - { id: c, text: "Target All cloud apps, condition User risk = High, Grant = Require compliant device only" }
+  - { id: d, text: "Enable a Registration campaign targeting Voice calls" }
+answer: [b]
+explanation:
+  correct: "Requiring both MFA and a secure password change across All cloud apps for High user risk triggers automatic risk remediation once the user completes the password change."
+  wrong:
+    a: "Blocking Low sign-in risk disrupts normal users and does not remediate User risk."
+    c: "Device compliance alone does not remediate compromised user credentials."
+    d: "Registration campaigns migrate users to Authenticator or FIDO2 passkeys; they do not remediate leaked passwords."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-protection/concept-identity-protection-policies
+    title: "Microsoft Entra ID Protection risk-based access policies (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["sign-in risk", "automatic risk remediation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

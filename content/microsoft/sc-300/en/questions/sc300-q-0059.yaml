@@ -1,0 +1,31 @@
+id: sc300-q-0059
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You are designing two emergency access (break-glass) accounts so administrators can still recover the tenant if AD FS fails, MFA services experience an outage, or a Conditional Access misconfiguration locks everyone out."
+question: "Which configuration follows Microsoft emergency access best practices?"
+options:
+  - { id: a, text: "Create two hybrid AD-synced accounts with PIM Eligible Global Administrator" }
+  - { id: b, text: "Create one cloud-only account using the primary custom domain and include it in all Conditional Access policies" }
+  - { id: c, text: "Create at least two cloud-only .onmicrosoft.com accounts with Permanent Active Global Administrator, excluded from all Conditional Access policies, and monitored with sign-in alerts" }
+  - { id: d, text: "Register both accounts to the CIO's personal mobile phone for SMS MFA" }
+answer: [c]
+explanation:
+  correct: "Emergency access requires at least two cloud-only .onmicrosoft.com accounts with Permanent Active Global Administrator, excluded from all Conditional Access policies, using physically secured credentials without single-person phone dependencies and alerted on sign-in."
+  wrong:
+    a: "Synced accounts fail during AD/federation outages, and PIM Eligible fails if PIM/MFA is unreachable."
+    b: "One account creates a single point of failure, and custom federated domains fail during IdP outages."
+    d: "Tying emergency access to one employee's mobile phone fails if that person or carrier is unavailable."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access
+    title: "Manage emergency access admin accounts (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["emergency access", "global administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

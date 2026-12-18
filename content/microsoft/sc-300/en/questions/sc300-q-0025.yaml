@@ -1,0 +1,31 @@
+id: sc300-q-0025
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC analyst needs the least-privilege Microsoft Entra role that allows viewing ID Protection reports and dismissing false-positive user risk without being able to edit Conditional Access policies."
+question: "Which role should you assign?"
+options:
+  - { id: a, text: "Security Operator" }
+  - { id: b, text: "Security Reader" }
+  - { id: c, text: "Conditional Access Administrator" }
+  - { id: d, text: "Global Administrator" }
+answer: [a]
+explanation:
+  correct: "Security Operator is the least-privilege role required to dismiss user risk or confirm users compromised in Microsoft Entra ID Protection."
+  wrong:
+    b: "Security Reader can view risk reports but cannot dismiss risk or confirm compromise."
+    c: "Conditional Access Administrator manages Conditional Access policies rather than risk triage."
+    d: "Global Administrator grants full tenant control and violates least privilege."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-protection/howto-identity-protection-remediate-unblock
+    title: "Remediate risks and unblock users (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["security operator", "dismiss user risk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0002
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare tenant places executive accounts and break-glass accounts inside a container so that even tenant-wide User Administrators and Global Administrators cannot modify those accounts unless explicitly assigned inside that container."
+question: "What should you configure?"
+options:
+  - { id: a, text: "A dynamic administrative unit" }
+  - { id: b, text: "A restricted management administrative unit" }
+  - { id: c, text: "A custom Microsoft Entra role at directory scope" }
+  - { id: d, text: "A role-assignable security group" }
+answer: [b]
+explanation:
+  correct: "Restricted management administrative units block directory-wide administrators, including Global Administrators without an explicit role on that AU, from modifying protected objects."
+  wrong:
+    a: "Standard dynamic administrative units delegate permissions but do not block tenant-wide administrators from modifying objects."
+    c: "Custom roles grant permissions; they do not block existing tenant-wide Global Administrators."
+    d: "Role-assignable groups allow assigning roles to a group, not protecting member objects from tenant admins."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/admin-units-restricted-management
+    title: "Restricted management administrative units in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["restricted management administrative units", "global administrators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

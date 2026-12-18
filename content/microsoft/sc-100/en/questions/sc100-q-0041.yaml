@@ -1,0 +1,31 @@
+id: sc100-q-0041
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization runs microservices on Azure Kubernetes Service (AKS) and Azure Container Registry (ACR). Auditors flag three risks: admins still download local admin kubeconfigs bypassing Entra MFA, pods pull public Docker Hub images, and secrets sit base64-encoded in etcd."
+question: "Which combination of AKS and ACR controls remediates all three findings?"
+options:
+  - { id: a, text: "Enable Entra ID + Kubernetes RBAC with --disable-local-accounts, enforce Azure Policy allowed registries pointing to private ACR, and mount secrets via Key Vault CSI Driver + Entra Workload ID" }
+  - { id: b, text: "Enable the ACR Admin user account and share its password inside pod environment variables" }
+  - { id: c, text: "Run all containers with privileged: true and hostNetwork: true" }
+  - { id: d, text: "Allow anonymous Docker Hub pulls and rotate local kubeconfigs weekly" }
+answer: [a]
+explanation:
+  correct: "Disabling local accounts enforces Entra MFA/PIM on kubectl, Azure Policy for AKS blocks untrusted registries outside private ACR, and Entra Workload ID + Key Vault CSI Driver eliminate etcd plaintext secrets."
+  wrong:
+    b: "Enabling ACR Admin users and injecting credentials into environment variables exposes static secrets."
+    c: "Privileged containers with host networking permit immediate node escape."
+    d: "Allowing arbitrary public pulls and local kubeconfigs leaves supply chain and MFA bypass gaps open."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/aks/concepts-security
+    title: "Security concepts in Azure Kubernetes Service (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["aks", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

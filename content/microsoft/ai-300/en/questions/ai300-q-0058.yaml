@@ -1,0 +1,31 @@
+id: ai300-q-0058
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You have already applied Supervised Fine-Tuning (SFT) so a customer assistant formats responses properly, but reviewers still prefer concise, direct answers over equally valid verbose drafts. You have 1,500 pairs showing the same prompt alongside both a preferred concise answer and a non-preferred wordy answer."
+question: "Which fine-tuning method uses these paired preference examples directly without training a separate reward model?"
+options:
+  - { id: a, text: "Full pretraining from scratch" }
+  - { id: b, text: "Direct Preference Optimization (DPO)" }
+  - { id: c, text: "Matryoshka embedding truncation" }
+  - { id: d, text: "Fixed-size document chunking" }
+answer: [b]
+explanation:
+  correct: "DPO trains directly on `input`, `preferred_output`, and `non_preferred_output` triples to steer model style and preference trade-offs without a separate reward model."
+  wrong:
+    a: "Pretraining from scratch requires massive unlabeled corpora and compute rather than 1,500 preference pairs."
+    c: "Matryoshka truncation reduces embedding vector dimensions for search and does not align chat generation style."
+    d: "Document chunking prepares text for RAG retrieval rather than fine-tuning model weights."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/fine-tuning-overview
+    title: "Fine-tuning overview in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["fine-tun", "model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

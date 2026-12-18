@@ -1,0 +1,43 @@
+id: ai200-q-0043
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An HTTP-triggered Azure Function calls an expensive Azure OpenAI embedding pipeline. You want callers to supply an x-functions-key header without sharing the host master key.
+question: Which authorization level should you configure on @app.route?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: No auth_level parameter is supported on HTTP triggers
+answer:
+- c
+explanation:
+  correct: AuthLevel.FUNCTION requires a function-specific key or host key without exposing the privileged _master admin key.
+  wrong:
+    a: ANONYMOUS allows unauthenticated public requests with no key check.
+    b: ADMIN requires the host _master key, which is reserved for administrative runtime APIs.
+    d: auth_level is a standard parameter on @app.route in the Python v2 model.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-triggers-bindings
+  title: Triggers and Bindings in Azure Functions (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - trigger
+  - binding
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0008
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise platform team wants to operate GitHub Copilot responsibly across 40 microservices by enforcing consistent coding standards, human accountability in pull requests, and long-term audit visibility beyond 180 days."
+question: "Which combination of practices achieves all three operational goals?"
+options:
+  - { id: a, text: "Turn off CodeQL in cloud agent workflows and measure team success strictly by accepted inline lines" }
+  - { id: b, text: "Create a local .copilotignore file, enable --allow-all in CI, and query local IDE logs from the enterprise audit log" }
+  - { id: c, text: "Rely on Copilot pull request summaries as legal sign-off and extend GitHub audit log retention to five years in UI settings" }
+  - { id: d, text: "Store rules in .github/copilot-instructions.md, require human PR approvals via rulesets, and stream audit logs to a SIEM" }
+answer: [d]
+explanation:
+  correct: "Version-controlled custom instructions standardize guidance, branch rulesets enforce human review, and streaming audit logs to a SIEM preserves events beyond GitHub's 180-day retention."
+  wrong:
+    a: "Disabling CodeQL weakens validation, and raw accepted line counts do not measure code quality or safety."
+    b: "GitHub content exclusions are not driven by .copilotignore, --allow-all weakens least privilege, and local IDE prompts are absent from audit logs."
+    c: "PR summaries do not replace human sign-off, and GitHub retains audit logs for 180 days unless streamed externally."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/administer-copilot/manage-for-enterprise/review-audit-logs
+    title: "Reviewing audit logs for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["180 days", "siem"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

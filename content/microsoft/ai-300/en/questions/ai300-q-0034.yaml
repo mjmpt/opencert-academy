@@ -1,0 +1,35 @@
+id: ai300-q-0034
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You deploy a Microsoft Foundry resource using Bicep with publicNetworkAccess set to Disabled and create an inbound private endpoint inside subnet snet-pe of vnet-prod. When an application VM in vnet-prod calls the Foundry project endpoint, requests fail with a connection timeout. Running nslookup against fnd-prod.services.ai.azure.com from the VM returns a public IP address instead of a 10.x private IP, even though privatelink.openai.azure.com is already linked to vnet-prod."
+question: "What is the root cause of the failure?"
+options:
+  - { id: a, text: "The private endpoint needs a second network interface in a separate subscription" }
+  - { id: b, text: "The Private DNS zone privatelink.services.ai.azure.com is missing or not linked to vnet-prod in the privateDnsZoneGroup" }
+  - { id: c, text: "Azure AI User role was assigned at the project scope instead of subscription Owner" }
+  - { id: d, text: "Managed virtual network outbound isolation is set to Allow Internet Outbound" }
+answer: [b]
+explanation:
+  correct: "Foundry AIServices endpoints use multiple hostnames; if privatelink.services.ai.azure.com is not created, linked to vnet-prod, and included in the privateDnsZoneGroup, queries for *.services.ai.azure.com resolve to public IPs and get blocked by publicNetworkAccess Disabled."
+  wrong:
+    a: "A single private endpoint in the VNet handles traffic when all required Private DNS zones are linked."
+    c: "RBAC errors return HTTP 403 authorization failures after TCP/DNS succeeds, not public IP resolution."
+    d: "Managed VNet outbound mode affects egress from Foundry-managed compute, not inbound DNS resolution from a client VM."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/create-resource-template
+    title: "Create a Microsoft Foundry resource using Bicep (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["bicep", "foundry"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/configure-managed-network
+    title: "Configure a managed network for Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["managed network", "outbound"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai300-q-0006
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A training script requires a proprietary C++ shared library compiled with apt-installed build tools alongside specific pinned Python wheels. None of the Microsoft curated environments contain the native OS packages."
+question: "How should you configure the Azure Machine Learning environment?"
+options:
+  - { id: a, text: "Reference a curated environment using the @latest version tag and install packages in train.py" }
+  - { id: b, text: "Create a custom environment using a build context directory and a custom Dockerfile" }
+  - { id: c, text: "Register a uri_folder data asset containing the compiled shared library binaries" }
+  - { id: d, text: "Modify the curated environment in place using az ml environment update" }
+answer: [b]
+explanation:
+  correct: "A custom environment pointing to a build context and Dockerfile lets you install OS-level packages via apt-get, compile native binaries, and bundle Python dependencies into a cached ACR image."
+  wrong:
+    a: "Installing OS packages inside train.py on every run slows startup, requires root privileges not granted in standard containers, and hurts reproducibility."
+    c: "A data asset stores data inputs rather than managing container OS layers and runtime dependencies."
+    d: "Curated environments and registered environment versions are immutable and cannot be modified in place."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-environments
+    title: "What are Azure Machine Learning environments? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["curated environments", "docker"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

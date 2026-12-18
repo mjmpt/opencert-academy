@@ -1,0 +1,31 @@
+id: sc300-q-0050
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A catalog owner wants to delegate access package creation to a team lead for resources already inside the Marketing catalog, without allowing the team lead to add arbitrary tenant groups or SharePoint sites into that catalog."
+question: "Which entitlement management role should you assign to the team lead?"
+options:
+  - { id: a, text: "Identity Governance Administrator" }
+  - { id: b, text: "Access package manager" }
+  - { id: c, text: "Catalog owner" }
+  - { id: d, text: "User Administrator" }
+answer: [b]
+explanation:
+  correct: "Access package managers can create and configure access packages and policies using only resources already placed in that catalog, without adding new resources."
+  wrong:
+    a: "Identity Governance Administrator has tenant-wide permissions across all catalogs and resources."
+    c: "Catalog owners can add and remove arbitrary resources inside the catalog."
+    d: "User Administrator is not a delegated catalog package role and cannot manage entitlement catalogs."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-catalog-create
+    title: "Create and manage a catalog of resources in entitlement management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["identity governance administrator", "catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

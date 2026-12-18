@@ -1,0 +1,31 @@
+id: ai300-q-0054
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You update an Azure AI Search index to use `text-embedding-3-large` at 3072 dimensions for incoming documents, while the query client continues calling `text-embedding-3-small` at 1536 dimensions to encode user questions."
+question: "How does configuring `AzureOpenAIVectorizer` with `VectorizableTextQuery` prevent this failure pattern?"
+options:
+  - { id: a, text: "It forces the LLM generator to ignore vector scores during answer synthesis" }
+  - { id: b, text: "It keeps document ingestion and query-time text vectorization bound to the same embedding deployment" }
+  - { id: c, text: "It automatically converts BM25 scores into cosine similarity values" }
+  - { id: d, text: "It disables HNSW indexing and runs exact keyword scans on every query" }
+answer: [b]
+explanation:
+  correct: "Integrated vectorization binds the index field's vectorizer to a single embedding deployment and dimension setting, ensuring documents and queries share the same vector space."
+  wrong:
+    a: "Integrated vectorization aligns embedding generation and does not alter how the downstream LLM reads retrieved chunks."
+    c: "BM25 keyword scoring remains separate from vector similarity and is fused via RRF."
+    d: "HNSW remains active for approximate nearest-neighbor lookup when integrated vectorization is enabled."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-configure-vectorizer
+    title: "Configure integrated vectorization in Azure AI Search (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["embedding", "vectorizer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

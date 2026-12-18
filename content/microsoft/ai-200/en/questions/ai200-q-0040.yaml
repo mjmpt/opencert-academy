@@ -1,0 +1,43 @@
+id: ai200-q-0040
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An Azure Function should run only when .pdf blobs are created inside the raw-uploads container of an Azure Storage account, ignoring .tmp files and deletions.
+question: Which Event Grid subscription settings filter out unwanted events before invoking the Function?
+options:
+- id: a
+  text: Using Event Grid input schema change on an existing system topic
+- id: b
+  text: A Service Bus SQL filter inspecting the PDF binary body
+- id: c
+  text: Dead-lettering set to the raw-uploads container without any subject filter
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/, and subject-ends-with .pdf
+answer:
+- d
+explanation:
+  correct: Event Grid subscription event-type filters plus subject prefix and suffix filters drop non-PDF and non-BlobCreated events before invoking the Azure Function.
+  wrong:
+    a: Input schemas are fixed at topic creation and do not filter BlobCreated PDFs.
+    b: Service Bus filters cannot inspect PDF binary payloads or Storage system topics directly.
+    c: Writing dead-letters back to the watched raw-uploads container without filters can trigger infinite invocation loops.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/event-grid/event-filtering
+  title: Event Filtering in Azure Event Grid, Azure Event Grid (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - subject
+  - advanced filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

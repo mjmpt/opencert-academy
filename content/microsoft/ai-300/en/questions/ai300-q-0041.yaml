@@ -1,0 +1,31 @@
+id: ai300-q-0041
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering team stores prompts as concatenated f-strings in Python and asks the model in plain text to output JSON. Downstream microservices frequently crash when the model wraps output in markdown code blocks or omits required keys, and prompt reviewers struggle to see model parameters alongside the prompt template."
+question: "Which change best resolves both issues?"
+options:
+  - { id: a, text: "Switch to a Prompty (.prompty) or Jinja2 template with model parameters and enforce response_format json_schema" }
+  - { id: b, text: "Increase temperature to 1.0 so the model produces more varied JSON keys" }
+  - { id: c, text: "Remove the system message and move all formatting instructions into user input" }
+  - { id: d, text: "Switch from chat models to an embedding model" }
+answer: [a]
+explanation:
+  correct: "Prompty (.prompty) files bundle YAML model configuration and Jinja2 prompt templates in one portable artifact, while response_format json_schema enforces strict adherence to required keys and types without markdown wrappers."
+  wrong:
+    b: "Higher temperature increases output randomness and worsens formatting reliability."
+    c: "Moving rules into user input weakens instruction hierarchy and increases susceptibility to prompt injection."
+    d: "Embedding models generate dense numerical vectors rather than structured JSON completions."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/flow-develop
+    title: "Develop flows in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["prompt flow", "flow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

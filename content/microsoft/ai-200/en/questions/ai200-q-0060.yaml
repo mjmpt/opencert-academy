@@ -1,0 +1,43 @@
+id: ai200-q-0060
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An operations team wants immediate 1-minute notifications to an on-call email distribution list and a webhook whenever Service Bus DeadletteredMessages rises above zero, plus a separate alert when custom RAG p95 latency exceeds 3 seconds.
+question: Which Azure Monitor alert setup fits best?
+options:
+- id: a
+  text: A manual KQL query executed once per week by an engineer
+- id: b
+  text: An Activity Log Alert for Service Bus dead-letter counts without an Action Group
+- id: c
+  text: Two Log Search Alerts polling AzureActivity every 60 minutes
+- id: d
+  text: A Metric Alert on Service Bus DeadletteredMessages and a Log Search Alert (KQL) on AppRequests, both wired to an Action Group
+answer:
+- d
+explanation:
+  correct: Metric alerts evaluate numeric platform counters like DeadletteredMessages quickly at 1-minute frequency, Log Search Alerts evaluate KQL percentile queries on AppRequests, and Action Groups deliver notifications/webhooks.
+  wrong:
+    a: Manual weekly queries miss production incidents.
+    b: Activity Log Alerts monitor ARM management operations rather than message counts, and alerts without Action Groups send no notifications.
+    c: AzureActivity does not contain Service Bus queue counts or AppRequests latency.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/alerts/alerts-overview
+  title: Overview of Azure Monitor alerts, Azure Monitor (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - alert rule
+  - action group
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

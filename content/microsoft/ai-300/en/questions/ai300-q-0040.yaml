@@ -1,0 +1,31 @@
+id: ai300-q-0040
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated medical-coding pipeline relies on a pinned gpt-4o model snapshot validated against clinical accuracy benchmarks. Auditors require that the production deployment never change its underlying model weights or snapshot automatically until a formal re-validation suite passes in staging."
+question: "Which versionUpgradeOption setting should you configure on the deployment?"
+options:
+  - { id: a, text: "OnceNewDefaultVersionAvailable" }
+  - { id: b, text: "OnceCurrentVersionExpired" }
+  - { id: c, text: "dynamicThrottlingEnabled" }
+  - { id: d, text: "NoAutoUpgrade" }
+answer: [d]
+explanation:
+  correct: "NoAutoUpgrade prevents Microsoft Foundry from automatically upgrading the deployment to a newer model snapshot, ensuring model behavior remains pinned until engineers manually promote a validated version."
+  wrong:
+    a: "OnceNewDefaultVersionAvailable upgrades the deployment automatically whenever Microsoft marks a newer snapshot as default."
+    b: "OnceCurrentVersionExpired automatically upgrades the deployment when the pinned snapshot reaches its retirement date without waiting for staging validation."
+    c: "dynamicThrottlingEnabled governs temporary TPM quota bursting rather than model version upgrades."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/deploy-models-openai
+    title: "Deploy Azure OpenAI models in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["deploy", "foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

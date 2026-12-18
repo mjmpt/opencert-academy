@@ -1,0 +1,31 @@
+id: ai300-q-0031
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data scientist joins a team building an agent inside a Microsoft Foundry project. She needs to upload evaluation datasets, run prompt evaluations, and invoke deployed models inside that project, but she must not be able to create new projects, alter private networking, or assign RBAC roles."
+question: "Which built-in role should you assign to her Microsoft Entra ID group at the project scope?"
+options:
+  - { id: a, text: "Azure AI Account Owner" }
+  - { id: b, text: "Azure AI Project Manager" }
+  - { id: c, text: "Azure AI User" }
+  - { id: d, text: "Contributor" }
+answer: [c]
+explanation:
+  correct: "Azure AI User grants developers and data scientists permission to build agents, run evaluations, and invoke models within the assigned project scope without granting project creation or account administration rights."
+  wrong:
+    a: "Azure AI Account Owner grants full administrative control over the Foundry resource, networking, and RBAC."
+    b: "Azure AI Project Manager can create and delete projects and assign Azure AI User within project scope, exceeding least privilege."
+    d: "Contributor grants broad Azure Resource Manager control-plane permissions and can modify or delete resources."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/rbac-azure-ai-foundry
+    title: "Role-based access control in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["role-based access control", "foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

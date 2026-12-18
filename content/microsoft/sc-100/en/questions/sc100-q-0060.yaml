@@ -1,0 +1,31 @@
+id: sc100-q-0060
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise analytics team builds a data warehouse in Azure Synapse Analytics and also operates globally distributed microservices on Azure Cosmos DB. Architects must prevent compromised Synapse Spark notebooks from exporting tables to external Azure tenants and eliminate master read-write keys on Cosmos DB."
+question: "Which pair of controls satisfies both database requirements?"
+options:
+  - { id: a, text: "Disable Private Endpoints on both services to simplify Spark egress" }
+  - { id: b, text: "Use Synapse public endpoints with SQL local logins and rotate Cosmos DB Primary Keys quarterly" }
+  - { id: c, text: "Enable Dynamic Data Masking in Synapse and assign DocumentDB Account Contributor in Cosmos DB without disabling local auth" }
+  - { id: d, text: "Provision Synapse with a Managed VNet and Data Exfiltration Protection enabled, and set disableLocalAuth: true on Cosmos DB with Data-Plane RBAC assigned to Managed Identities" }
+answer: [d]
+explanation:
+  correct: "Synapse Managed VNet with Data Exfiltration Protection blocks outbound Managed Private Endpoints to unapproved external Entra tenants, while Cosmos DB disableLocalAuth: true enforces Entra Data-Plane RBAC instead of master keys."
+  wrong:
+    a: "Disabling Private Endpoints exposes database services publicly."
+    b: "Public endpoints and rotated Cosmos master keys still allow external data exfiltration and master-key bypass."
+    c: "DDM does not stop Spark outbound exports, and ARM control-plane RBAC does not eliminate Cosmos master keys unless disableLocalAuth is true."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/benchmark/azure/baselines/synapse-analytics-security-baseline
+    title: "Azure security baseline for Azure Synapse Analytics (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["synapse", "exfiltration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

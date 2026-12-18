@@ -1,0 +1,31 @@
+id: sc100-q-0012
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineering organization is adopting generative AI agents across customer service workflows while building microservices through CI/CD pipelines. Threat models currently consider only STRIDE web threats."
+question: "Which additional threat taxonomies and CAF DevSecOps practices should you integrate into the secure AI adoption strategy?"
+options:
+  - { id: a, text: "Share one static client secret across Dev, Staging, and Production CI/CD runners" }
+  - { id: b, text: "Disable code reviews in GitHub to accelerate model deployment speed" }
+  - { id: c, text: "Store prompt templates and RAG grounding datasets in public anonymous Blob containers" }
+  - { id: d, text: "MITRE ATLAS and OWASP Top 10 for LLM Applications during threat modeling, plus automated IaC scanning and AI red-teaming prior to release" }
+answer: [d]
+explanation:
+  correct: "CAF secure AI adoption augments STRIDE with MITRE ATLAS and OWASP Top 10 for LLMs, automated IaC/pipeline gates, Prompt Shields, and adversarial AI red-teaming prior to production promotion."
+  wrong:
+    a: "Sharing static secrets across environments allows Dev workflows to compromise Production."
+    b: "Removing peer and automated code reviews increases supply chain and logic defects."
+    c: "Public containers expose proprietary grounding data and enable indirect data poisoning."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ai/strategy
+    title: "AI adoption strategy in Cloud Adoption Framework (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["ai", "governance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0033
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization needs to onboard 180 on-premises VMware virtual machines into Microsoft Defender for Cloud so they receive Azure Update Manager patching, Azure Machine Configuration policies, and Defender for Endpoint EDR from one Azure control plane."
+question: "Which service should be deployed on those on-premises VMs using a least-privilege onboarding principal?"
+options:
+  - { id: a, text: "Azure Arc-enabled servers using a service principal assigned the Azure Connected Machine Onboarding role" }
+  - { id: b, text: "An Azure Application Gateway WAF v2 inside the VMware VLAN" }
+  - { id: c, text: "An Azure Front Door Premium profile" }
+  - { id: d, text: "Service principals holding Subscription Owner assigned to every VM user" }
+answer: [a]
+explanation:
+  correct: "Azure Arc-enabled servers project non-Azure VMs into ARM for Update Manager, Machine Configuration, AMA logging, and Defender for Servers; bulk onboarding uses the minimal Azure Connected Machine Onboarding role."
+  wrong:
+    b: "Application Gateway is a Layer 7 web load balancer/WAF, not a hybrid server management plane."
+    c: "Azure Front Door is a global HTTP/S edge routing service."
+    d: "Assigning Subscription Owner to onboarding principals violates least privilege."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-arc/overview
+    title: "Azure Arc overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["azure arc", "servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

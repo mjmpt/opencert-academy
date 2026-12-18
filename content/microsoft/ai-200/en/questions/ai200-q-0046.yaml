@@ -1,0 +1,43 @@
+id: ai200-q-0046
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer packages a macOS local .venv folder containing numpy and pydantic-core into a zip file and pushes it to a Linux Python Function App without remote build, causing startup import errors.
+question: How should the team deploy Python dependencies cleanly?
+options:
+- id: a
+  text: Copy local.settings.json into the root of the zip package
+- id: b
+  text: Include requirements.txt without local macOS binaries and deploy with remote build (--build-remote true or func azure functionapp publish)
+- id: c
+  text: Rename host.json to requirements.txt
+- id: d
+  text: Switch FUNCTIONS_WORKER_RUNTIME to dotnet-isolated
+answer:
+- b
+explanation:
+  correct: Remote build (Oryx) compiles and resolves Linux-compatible wheels from requirements.txt in Azure instead of shipping incompatible macOS or Windows native binaries.
+  wrong:
+    a: local.settings.json is for local development only and does not build Linux Python packages.
+    c: host.json configures runtime extension behavior and cannot replace requirements.txt.
+    d: Switching worker runtime to dotnet-isolated breaks Python execution.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-deployment-technologies
+  title: Deployment technologies in Azure Functions (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - zip deploy
+  - remote build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

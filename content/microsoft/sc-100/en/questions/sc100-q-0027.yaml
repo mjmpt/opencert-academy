@@ -1,0 +1,31 @@
+id: sc100-q-0027
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Legal compliance officers need to map GDPR, HIPAA, and ISO 27001 regulatory clauses to Microsoft 365 technical controls, inherit Microsoft's third-party datacenter audit attestations, and track internal remediation progress."
+question: "Which Microsoft service directly provides this capability?"
+options:
+  - { id: a, text: "Azure Application Gateway WAF" }
+  - { id: b, text: "Microsoft Entra Private Access" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Azure Update Manager" }
+answer: [c]
+explanation:
+  correct: "Microsoft Purview Compliance Manager provides pre-built assessment templates, tracks Microsoft-managed inherited controls alongside customer improvement actions, and automates control testing."
+  wrong:
+    a: "Azure WAF inspects Layer 7 HTTP traffic for web exploits."
+    b: "Entra Private Access provides ZTNA connectivity to private applications."
+    d: "Azure Update Manager automates OS patching across VMs and Arc servers."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/compliance-manager
+    title: "Microsoft Purview Compliance Manager (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["compliance manager", "improvement actions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

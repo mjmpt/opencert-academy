@@ -1,0 +1,43 @@
+id: ai200-q-0041
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An Event Grid subscription delivers custom CloudEvents to a partner webhook that occasionally goes offline for maintenance, or returns HTTP 400 when its schema changes.
+question: How does Event Grid handle delivery failures by default, and how do you avoid losing undeliverable events?
+options:
+- id: a
+  text: Event Grid retries transient errors with exponential backoff up to 24 hours, dead-letters 400 errors immediately, and requires configuring a Blob Storage deadletter-endpoint to keep them
+- id: b
+  text: Event Grid stores failed events automatically in a built-in $DeadLetterQueue sub-queue for 14 days
+- id: c
+  text: Event Grid retries 400 Bad Request errors every 10 seconds forever until manually canceled
+- id: d
+  text: Event Grid falls back to Service Bus queues automatically without configuration
+answer:
+- a
+explanation:
+  correct: Event Grid retries transient failures with exponential backoff up to 24 hours (max 30 attempts), skips retries on 400/404 configuration errors, and drops dead-letters unless a Blob Storage deadletter-endpoint is set.
+  wrong:
+    b: $DeadLetterQueue is a Service Bus feature; Event Grid drops dead-letters unless a Blob container endpoint is configured.
+    c: Configuration errors such as 400 and 404 are not retried.
+    d: Event Grid does not fail over to an unconfigured Service Bus queue automatically.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/event-grid/delivery-and-retry
+  title: Azure Event Grid Delivery and Retry Explained, Azure Event Grid (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - exponential backoff
+  - dead-letter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

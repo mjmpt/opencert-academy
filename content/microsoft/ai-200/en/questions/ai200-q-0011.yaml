@@ -1,0 +1,43 @@
+id: ai200-q-0011
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An embedding microservice on Azure Kubernetes Service (AKS) takes 45 seconds to load model weights into memory at startup. After deployment, Kubernetes restarts the Pod repeatedly in CrashLoopBackOff before initialization completes.
+question: Which probe change in the Deployment manifest fixes the premature restarts?
+options:
+- id: a
+  text: Remove all probes and set ClusterIP to LoadBalancer
+- id: b
+  text: Lower resources.limits.memory so the Pod boots faster
+- id: c
+  text: Add a startupProbe covering the 45-second model load window before livenessProbe runs
+- id: d
+  text: Move environment variables from a ConfigMap into an Ingress manifest
+answer:
+- c
+explanation:
+  correct: A startupProbe disables liveness and readiness probe checks until the slow-loading container reports healthy, preventing premature liveness restarts.
+  wrong:
+    a: Removing probes sends user traffic to unready Pods and leaves hung processes undetected.
+    b: Lowering memory limits risks OOMKilled (exit code 137) crashes rather than speeding model loading.
+    d: Ingress handles Layer 7 HTTP routing and does not supply Pod environment variables or affect probe restarts.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/aks/concepts-clusters-workloads
+  title: Azure Kubernetes Service (AKS) Core Concepts, Azure Kubernetes Service (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - deployment
+  - pod
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

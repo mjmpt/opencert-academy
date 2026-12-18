@@ -1,0 +1,31 @@
+id: sc100-q-0056
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer deletes an Azure App Service hosting a seasonal promotion site (promo.contoso.com) while forgetting to remove the CNAME DNS record pointing to the old azurewebsites.net hostname."
+question: "Which application lifecycle security risk does this mistake create, and which Microsoft Defender service flags it?"
+options:
+  - { id: a, text: "BGP route hijacking inside ExpressRoute, detected by Purview DLP" }
+  - { id: b, text: "Kerberos Golden Ticket forgery, detected by Windows LAPS" }
+  - { id: c, text: "SQL Server Always Encrypted enclave overflow, detected by Azure Backup" }
+  - { id: d, text: "Dangling DNS subdomain takeover, detected by Microsoft Defender for App Service and Defender EASM" }
+answer: [d]
+explanation:
+  correct: "Leaving a DNS CNAME pointing to a deleted App Service allows an attacker to register the same azurewebsites.net name and hijack promo.contoso.com; Defender for App Service and Defender EASM detect dangling DNS records."
+  wrong:
+    a: "BGP routing does not relate to orphaned CNAME hostnames."
+    b: "Golden Tickets affect on-premises Kerberos authentication, not public web CNAME records."
+    c: "Always Encrypted enclaves protect SQL memory, unrelated to deleted App Service DNS."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview
+    title: "What is Azure Web Application Firewall on Azure Front Door (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["front door", "bot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

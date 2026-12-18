@@ -1,0 +1,31 @@
+id: ghc-q-0059
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Behind a corporate VPN and HTTP proxy, inline code completions fail in VS Code. Running `curl --verbose -x http://proxy.corp:8080 -i -L https://copilot-proxy.githubusercontent.com/_ping` fails with a certificate revocation error, and only succeeds when adding `--insecure`."
+question: "What is the root cause and proper remediation?"
+options:
+  - { id: a, text: "Leave `--insecure` permanently enabled in production because Copilot endpoints use self-signed untrusted certs" }
+  - { id: b, text: "GitHub Copilot completions require port 80 HTTP traffic; disable HTTPS in VS Code" }
+  - { id: c, text: "The workstation lacks the corporate proxy's root/intermediate CA certificate in its trust store; install the corporate CA certificate properly rather than leaving TLS checks disabled" }
+  - { id: d, text: "Test `api.githubcopilot.com/_ping` instead and delete the proxy URL from OS settings" }
+answer: [c]
+explanation:
+  correct: "When a `curl` test fails on certificate validation or revocation and succeeds only with `--insecure`, a TLS-inspecting proxy CA is untrusted by the client; install the corporate CA certificate properly instead of bypassing SSL checks."
+  wrong:
+    a: "Bypassing certificate verification permanently exposes tokens and code to man-in-the-middle risk."
+    b: "Copilot requires HTTPS (port 443), never plaintext HTTP."
+    d: "`api.githubcopilot.com/_ping` tests Chat connectivity, while `copilot-proxy.githubusercontent.com/_ping` tests completions; neither solves an untrusted proxy CA."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-network-errors
+    title: "Troubleshooting network errors for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["copilot-proxy.githubusercontent.com/_ping", "revocation for the certificate", "--insecure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

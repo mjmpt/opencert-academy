@@ -1,0 +1,31 @@
+id: ghc-q-0026
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer holds Copilot Business seats from two different organizations (`org-alpha` and `org-beta`) that belong to the same GitHub Enterprise. `org-alpha` enables a feature policy while `org-beta` disables it."
+question: "How does GitHub resolve this conflicting policy within the same enterprise?"
+options:
+  - { id: a, text: "The most restrictive policy always applies across organizations in the same enterprise" }
+  - { id: b, text: "The least restrictive policy usually applies across organizations in the same enterprise" }
+  - { id: c, text: "Copilot disables all seats for the developer until an admin deletes one organization" }
+  - { id: d, text: "The developer's personal Copilot Pro settings override both organizations" }
+answer: [b]
+explanation:
+  correct: "When a user receives seats from multiple organizations inside the same enterprise, the least restrictive policy usually applies (whereas across different enterprises, the most restrictive policy almost always applies)."
+  wrong:
+    a: "Most restrictive across the board is the rule for multiple *different enterprises*, not multiple organizations in one enterprise."
+    c: "GitHub resolves policy precedence automatically rather than disabling seats."
+    d: "Individual plans are cancelled when added to a Business or Enterprise plan."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/enterprise/policies
+    title: "GitHub Copilot policies for enterprises and organizations (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["least restrictive policy usually applies", "most restrictive policy across enterprises"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0053
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You configure an Access review across all Microsoft 365 groups with guest users, assigning Group owners as reviewers. Several groups have no assigned owners."
+question: "Which setting ensures ownerless groups still get reviewed cleanly?"
+options:
+  - { id: a, text: "Specify Fallback reviewers when creating the access review" }
+  - { id: b, text: "Disable Auto apply results to resource" }
+  - { id: c, text: "Set If reviewers don't respond to Approve access" }
+  - { id: d, text: "Convert the groups to dynamic membership" }
+answer: [a]
+explanation:
+  correct: "Configuring Fallback reviewers guarantees that any group lacking an owner is routed automatically to designated security or governance reviewers."
+  wrong:
+    b: "Disabling Auto apply prevents cleanup and does not assign anyone to review ownerless groups."
+    c: "Auto-approving non-responses defeats guest attestation when a group has no owner."
+    d: "Dynamic groups cannot hold manually reviewed access review removals."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/create-access-review
+    title: "Create an access review of groups and applications (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["auto apply results", "fallback reviewers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

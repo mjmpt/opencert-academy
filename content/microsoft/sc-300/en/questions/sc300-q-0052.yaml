@@ -1,0 +1,31 @@
+id: sc300-q-0052
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Legal requires external consultants to read and accept an updated PDF Non-Disclosure Agreement before accessing any corporate cloud application, and to re-accept the agreement every 90 days on every device they use."
+question: "What should you configure?"
+options:
+  - { id: a, text: "Upload the PDF in Company branding footer links" }
+  - { id: b, text: "Enable Security Defaults" }
+  - { id: c, text: "Attach the PDF to an Access package requestor question without Conditional Access" }
+  - { id: d, text: "Create a Terms of Use policy with the PDF, enable Require users to expand, Require consent on every device, and Expire consents, then enforce it in Conditional Access" }
+answer: [d]
+explanation:
+  correct: "Microsoft Entra Terms of Use supports PDF uploads, forced expansion, per-device consent, and periodic expiration enforced through Conditional Access Grant controls."
+  wrong:
+    a: "Company branding footer links are informational and do not enforce tracked acceptance or 90-day expiration."
+    b: "Security Defaults cannot enforce custom PDF Terms of Use."
+    c: "Requestor questions run only during package request submission, not across every sign-in or per device."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/terms-of-use
+    title: "Set Up Microsoft Entra Terms of Use with Conditional Access (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["terms of use", "conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

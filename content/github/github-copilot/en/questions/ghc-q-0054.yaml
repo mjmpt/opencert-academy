@@ -1,0 +1,31 @@
+id: ghc-q-0054
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Legal counsel asks who owns the source code produced when developers accept GitHub Copilot inline suggestions and chat blocks, and who is liable if a subtle bug slips into production."
+question: "How do GitHub's terms and documentation define ownership and responsibility?"
+options:
+  - { id: a, text: "GitHub co-owns 50% of any file containing more than 150 characters of Copilot output" }
+  - { id: b, text: "The customer retains ownership of accepted suggestions as part of their code and retains full responsibility for validating and shipping it" }
+  - { id: c, text: "GitHub assumes legal liability for all functional runtime bugs in Copilot-assisted code" }
+  - { id: d, text: "Generated code automatically enters the public domain under CC0" }
+answer: [b]
+explanation:
+  correct: "GitHub does not claim ownership over Copilot outputs; developers and organizations retain ownership of their code and full responsibility for reviewing, testing, and shipping it."
+  wrong:
+    a: "GitHub never takes co-ownership of customer repositories or generated suggestions."
+    c: "Human developers and organizations remain accountable for functional correctness and operational safety."
+    d: "Generated suggestions are not automatically placed into the public domain."
+sources:
+  - url: https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features
+    title: "GitHub Terms for Additional Products and Features (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["github generative ai services terms", "microsoft's product terms"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0022
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants every Copilot interaction in a repository to follow strict error-handling conventions automatically, and also wants an on-demand reusable checklist template that engineers manually invoke when reviewing REST endpoints."
+question: "Which pair of files should the team commit to the repository?"
+options:
+  - { id: a, text: ".github/prompts/*.prompt.md for automatic standards, and .copilotignore for the on-demand template" }
+  - { id: b, text: ".github/copilot-instructions.md for automatic standards, and .github/prompts/*.prompt.md for the on-demand template" }
+  - { id: c, text: "README.md for automatic IDE enforcement, and audit.log for review checklists" }
+  - { id: d, text: "Only personal instructions on each developer's profile, because repo files cannot hold prompt templates" }
+answer: [b]
+explanation:
+  correct: "`.github/copilot-instructions.md` provides always-on repository custom instructions automatically, while `.github/prompts/*.prompt.md` defines standalone prompt files invoked manually for specific tasks."
+  wrong:
+    a: "Prompt files are manually invoked rather than always-on, and `.copilotignore` is not a prompt or exclusion mechanism."
+    c: "README.md is not an automatic Copilot instruction file, and audit logs track governance events."
+    d: "Repositories natively support both `.github/copilot-instructions.md` and `.github/prompts/*.prompt.md`."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files
+    title: "Prompt files for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: [".prompt.md", ".github/prompts/", "unlike custom instructions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

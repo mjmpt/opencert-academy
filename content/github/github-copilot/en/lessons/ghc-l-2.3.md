@@ -1,0 +1,131 @@
+---
+id: ghc-l-2.3
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+lang: en
+title: "Agent mode, Copilot Edits, MCP, and sub-agent delegation"
+summary: Compare Copilot Edits and Agent mode, integrate external tools via MCP, manage agent sessions, and delegate subtasks to subagents for clean context windows.
+origin: ai-draft
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-agent-mode
+    title: "Using agent mode in your IDE (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["agent mode", "working set", "terminal commands"]
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents
+    title: "Using subagents in your IDE (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["isolated agent", "context window", "runsubagent"]
+  - url: https://docs.github.com/en/copilot/concepts/customizations/mcp
+    title: "Model Context Protocol (MCP) (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["model context protocol", "mcp servers in copilot", "disabled by default"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
+---
+
+## Scenario
+
+A backend engineer needs to migrate an internal billing service from legacy callbacks to async/await, pull ticket requirements directly from Jira without copy-pasting, and verify all integration tests. In a single chat session, reading fifteen schema and log files overflows the context window and slows Copilot down. You need to choose cleanly between Edit mode, Agent mode, Model Context Protocol (MCP) integrations, Agent Sessions, and Sub-Agents.
+
+## What you need to know
+
+### Copilot Edits (Edit mode) vs Agent mode
+
+GitHub Copilot provides two distinct multi-file editing workflows inside supported IDEs (note in the Copilot feature matrix that Edit mode is available in VS Code and JetBrains IDEs, whereas Agent mode spans VS Code, Visual Studio, JetBrains IDEs, Eclipse, and Xcode):
+
+- **Edit mode (Copilot Edits)**: Designed for granular, controlled multi-file updates. You explicitly assemble a **working set** of files (for example, adding open editors or specific modules), submit a natural-language prompt, and review proposed diffs per file to **Accept** or **Discard** each edit. Edit mode does not autonomously explore arbitrary files or run terminal commands on your behalf.
+- **Agent mode**: Designed for complex, multi-step tasks with iteration and error recovery. Given a high-level goal, Copilot autonomously discovers relevant files, updates the working set, streams edits, proposes terminal commands (requiring user confirmation unless auto-approved by settings or admin policy), reads test or compiler failures, and iterates until the task succeeds. Each prompt in Agent mode consumes GitHub AI Credits.
+
+### Extending Copilot with Model Context Protocol (MCP)
+
+Model Context Protocol (MCP) is an open standard defining how applications expose external data sources and tools to LLMs. Instead of manually pasting database schemas, issue descriptions, or observability logs into chat, MCP lets Copilot call external servers across IDEs, Copilot CLI, the GitHub Copilot app, and Copilot in the cloud (cloud sandboxes support verified GitHub MCP connectors, though GitHub Actions runners do not).
+
+Key operational facts for GH-300:
+
+- **Policy gating**: In Copilot Business and Copilot Enterprise, the **MCP servers in Copilot** organization/enterprise policy is **disabled by default**. Individual plans (Free, Pro, Pro+, Max) are not governed by that enterprise policy.
+- **Configuration paths**: Developers add MCP servers through the **GitHub MCP Registry** (in VS Code Extensions, search `@mcp`) or manually in an `mcp.json` configuration file. Enterprises can also enforce a private MCP registry allowlist.
+- **Connectors vs custom instructions**: MCP supplies live tools and external data connections; it complements rather than replaces `.github/copilot-instructions.md` guidance on coding standards.
+
+### Managing Agent Sessions and delegating to Sub-Agents
+
+An **agent session** is a persistent conversation and execution record spanning prompts, file changes, and tool calls. In VS Code's Agents window, Copilot CLI, the GitHub Copilot app, and Copilot in the cloud, you can pause, resume, fork, rewind, or run multiple isolated sessions in parallel (each on its own worktree or branch), or hand off a cloud session between web, mobile, CLI, and IDE.
+
+Long research or multi-module tasks quickly saturate a single context window with tool outputs. **Subagents** solve this by letting the main orchestrator agent spawn an isolated agent with its own dedicated context window:
+
+- **How subagents work**: A subagent runs independently without pausing for user feedback, uses the same tools and AI model as the main session (cannot spawn nested subagents), and returns only its concise final result to the parent chat session.
+- **Availability and enabling**: Subagents work in VS Code, JetBrains IDEs, Xcode, and Eclipse (not currently in Visual Studio). In VS Code Copilot Chat, enable the `runSubagent` tool via the tools icon (or include `runSubagent` in the `tools` frontmatter of custom prompt files or custom agents).
+- **Invocation patterns**: Subagents trigger via **automatic delegation** (matching a custom agent's description), **direct natural-language invocation** ("Use the testing subagent to write unit tests..."), explicit `#runSubagent` calls, or the **`/fleet`** command in Copilot CLI and the GitHub Copilot app to parallelize independent subtasks across subagents.
+
+| Capability | Edit mode (Copilot Edits) | Agent mode | Subagent (`#runSubagent` / `/fleet`) |
+| --- | --- | --- | --- |
+| Working set control | Explicit user-curated working set | Agent discovers and modifies files autonomously | Inherited tools; isolated context window |
+| Runs terminal commands | No | Yes (with user approval or allowlist) | Uses parent-allowed tools; no user pauses |
+| Context window isolation | Shared in current chat thread | Shared in current agent session | Dedicated isolated window; returns summary only |
+| Best suited for | Fast, predictable updates to known files | Multi-step builds, test-fix loops, MCP tasks | Heavy codebase research or parallel independent subtasks |
+
+## How it works in practice
+
+Work through the billing migration scenario using Agent mode, MCP, and subagents together.
+
+First, configure an MCP server in `.vscode/mcp.json` (provided your organization owner enabled **MCP servers in Copilot**):
+
+```json
+{
+  "servers": {
+    "github": {
+      "type": "http",
+      "url": "https://api.githubcopilot.com/mcp/"
+    },
+    "jira-internal": {
+      "command": "npx",
+      "args": ["-y", "@example/jira-mcp-server"],
+      "env": {
+        "JIRA_BASE_URL": "https://jira.internal.example.com"
+      }
+    }
+  }
+}
+```
+
+Second, verify that `runSubagent` is enabled in the Chat tools picker, switch the Chat view mode selector from `Ask` to `Agent`, and send a prompt that keeps your main context window clean by delegating heavy schema inspection:
+
+```text
+Fetch acceptance criteria from Jira ticket PAY-412 via MCP.
+Use #runSubagent to audit all callback-based handlers under #file:src/billing/ and return a summary of affected callers.
+Then convert the handlers to async/await, update unit tests, and run `npm test`.
+```
+
+Watch the agent workflow step by step:
+
+1. The main agent queries Jira via the MCP tool for `PAY-412`.
+2. It launches an isolated subagent to read all legacy billing files and return a compact caller inventory without filling the main session with raw file dumps.
+3. The main agent proposes edits across the affected modules and asks permission before running `npm test`.
+4. If tests fail, it reads the error output, patches the failing async edge case, and re-runs tests until green.
+5. You inspect the diff in Source Control and accept or undo individual hunks.
+
+For smaller, purely deterministic edits (such as renaming a configuration interface across three known files), switch to **Edit mode**, add those three files to the working set, and accept the diffs directly without invoking terminal commands.
+
+## Common pitfalls
+
+- **Trying to use MCP in a Business/Enterprise org without enabling policy**: The `MCP servers in Copilot` policy defaults to disabled for Business and Enterprise organizations; local `mcp.json` entries fail until an admin enables it.
+- **Stuffing large logs and multi-file searches into the main agent session**: Failing to delegate research to `#runSubagent` or `/fleet` exhausts the main context window and degrades reasoning accuracy.
+- **Expecting subagents to spawn nested subagents or ask interactive questions**: Subagents run autonomously without pausing for user confirmation and cannot create child subagents.
+- **Using Agent mode when Edit mode fits better**: Agent mode costs more AI credits and may modify extra files or run commands when you only wanted controlled edits to a two-file working set.
+- **Assuming Edit mode works in Visual Studio**: Per the GitHub Copilot feature matrix, Edit mode is supported in VS Code and JetBrains IDEs, not Visual Studio, where users use Agent mode or Chat.
+
+## Exam focus
+
+- Contrast **Copilot Edits (Edit mode)** (user-defined working set, no autonomous terminal execution) with **Agent mode** (autonomous file discovery, terminal execution, iterative self-correction).
+- Know what **MCP** does, that the enterprise/org **MCP servers in Copilot** policy is disabled by default, and how `mcp.json` or the GitHub MCP Registry integrates external tools.
+- Explain how **Agent Sessions** persist, pause, resume, or run in parallel across local and cloud surfaces.
+- Understand why **Sub-Agents** (`#runSubagent`, `/fleet`) use isolated context windows and return only final results to optimize main-session context.
+
+## Summary
+
+- Edit mode applies controlled diffs across a user-curated working set, while Agent mode autonomously plans, edits, runs commands, and iterates on errors.
+- Model Context Protocol (MCP) connects Copilot to external tools and data sources across IDE, CLI, desktop app, and cloud sandboxes, gated by default-off org/enterprise policy.
+- Agent sessions track persistent multi-step work that can be steered, resumed, or parallelized.
+- Subagents isolate heavy research or parallel subtasks in separate context windows and cannot spawn further subagents.

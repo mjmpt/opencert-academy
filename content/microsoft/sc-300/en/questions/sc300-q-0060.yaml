@@ -1,0 +1,31 @@
+id: sc300-q-0060
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization wants Global Administrator activation in PIM to enforce Phishing-resistant MFA and require administrators to sign in from a Compliant Privileged Access Workstation (PAW) at activation time."
+question: "What should you configure in PIM Global Administrator role settings?"
+options:
+  - { id: a, text: "Set On activation, require to None and rely on SSPR" }
+  - { id: b, text: "Use Azure MFA only in PIM role settings" }
+  - { id: c, text: "Set Maximum activation duration to 24 hours with Approval disabled" }
+  - { id: d, text: "Set On activation, require to Microsoft Entra Conditional Access authentication context linked to a Conditional Access policy requiring Phishing-resistant MFA and compliant PAW device filter" }
+answer: [d]
+explanation:
+  correct: "Linking PIM activation to a Conditional Access authentication context enforces granular Conditional Access requirements like Phishing-resistant MFA and device filters right when activating the role."
+  wrong:
+    a: "Setting On activation, require to None enforces no step-up verification at activation."
+    b: "Built-in Azure MFA prompt in PIM accepts any registered MFA method (including push or SMS) rather than enforcing phishing-resistant MFA and device compliance."
+    c: "24-hour duration without approval weakens privilege controls and does not enforce FIDO2 or PAW devices."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/privileged-identity-management/pim-configure
+    title: "Configure Microsoft Entra role settings in PIM (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["privileged identity management", "eligible"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

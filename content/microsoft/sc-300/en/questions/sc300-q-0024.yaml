@@ -1,0 +1,31 @@
+id: sc300-q-0024
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An employee leaves the corporate office with an active SharePoint Online access token and connects from an untrusted coffee-shop IP address. A Conditional Access policy blocks access outside trusted Named locations across All cloud apps."
+question: "Which capability rejects the cached access token in near real time when the client IP changes?"
+options:
+  - { id: a, text: "My Apps application collections" }
+  - { id: b, text: "Group expiration policy" }
+  - { id: c, text: "Password writeback" }
+  - { id: d, text: "Continuous Access Evaluation (CAE) strict location enforcement" }
+answer: [d]
+explanation:
+  correct: "CAE-enlightened services like SharePoint Online evaluate location changes immediately against Named locations when targeting All cloud apps, rejecting cached tokens off trusted networks."
+  wrong:
+    a: "Application collections organize My Apps portal tabs."
+    b: "Group expiration manages Microsoft 365 group lifecycle, not token location checks."
+    c: "Password writeback syncs SSPR resets to AD DS."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation
+    title: "Continuous access evaluation in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["continuous access evaluation", "critical event"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0037
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Employees work remotely on cloud-native Microsoft Entra-joined Windows 11 laptops with no line-of-sight to on-premises Active Directory. IT needs each laptop's local administrator account to have a unique, complex password rotated automatically after every support use."
+question: "Which solution should you specify?"
+options:
+  - { id: a, text: "Windows LAPS backed up to Microsoft Entra ID and managed via Intune policy with post-authentication reset" }
+  - { id: b, text: "Legacy 2015 Microsoft LAPS storing plaintext passwords in on-premises AD DS" }
+  - { id: c, text: "A shared hardcoded password configured inside the Windows Autopilot image" }
+  - { id: d, text: "Removing all local accounts and disabling Entra ID sign-in" }
+answer: [a]
+explanation:
+  correct: "Modern Windows LAPS supports backing up unique local administrator passwords directly to Microsoft Entra ID via Intune policies and automatically rotating passwords after authentication."
+  wrong:
+    b: "Legacy LAPS requires on-premises AD DS line-of-sight and cannot back up to Entra ID."
+    c: "Shared hardcoded passwords allow trivial Pass-the-Hash lateral movement across the fleet."
+    d: "Removing offline recovery accounts prevents local troubleshooting when network connectivity fails."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+    title: "Windows LAPS Overview: Manage Admin Passwords (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["laps", "microsoft entra id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0045
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team wants continuous shadow IT Cloud Discovery across remote Windows and macOS laptops and wants to block unsanctioned cloud storage sites on those endpoints without deploying firewall log collectors."
+question: "Which integration should you enable in Microsoft Defender for Cloud Apps?"
+options:
+  - { id: a, text: "Microsoft Defender for Endpoint integration with Enforce app access" }
+  - { id: b, text: "Manual firewall Snapshot reports only" }
+  - { id: c, text: "Microsoft Entra Connect Health" }
+  - { id: d, text: "Linked enterprise applications in My Apps" }
+answer: [a]
+explanation:
+  correct: "Integrating Defender for Cloud Apps with Microsoft Defender for Endpoint streams continuous endpoint discovery telemetry and enforces Unsanctioned app blocks natively."
+  wrong:
+    b: "Snapshot reports require manual log uploads and cannot block endpoint traffic continuously."
+    c: "Connect Health monitors on-premises AD DS, AD FS, and Connect Sync, not endpoint shadow IT."
+    d: "Linked tiles in My Apps do not discover or block shadow IT web traffic."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/set-up-cloud-discovery
+    title: "Cloud app discovery overview (Microsoft Defender for Cloud Apps)"
+    checked: 2026-12-18
+    expect: ["cloud discovery", "shadow it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

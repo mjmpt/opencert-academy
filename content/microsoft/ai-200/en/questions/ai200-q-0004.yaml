@@ -1,0 +1,43 @@
+id: ai200-q-0004
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer working on a laptop without a local Docker daemon needs to build a Linux container image from a local Dockerfile and push it directly to Azure Container Registry.
+question: Which command accomplishes this in one step?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+answer:
+- d
+explanation:
+  correct: az acr build runs a quick task in ACR Tasks that uploads the build context, builds the image in Azure, and pushes it to the registry without a local Docker daemon.
+  wrong:
+    a: az acr login --expose-token prints an Entra access token for registry login but does not build or push a Dockerfile.
+    b: az acr config retention update configures untagged manifest cleanup policies.
+    c: az acr manifest list-metadata inspects existing image manifests rather than building new images.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview
+  title: Automate Container Builds with Azure Container Registry Tasks, Azure Container Registry (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - az acr build
+  - container registry tasks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

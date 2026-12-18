@@ -1,0 +1,52 @@
+# Microsoft Certified: Azure AI Cloud Developer Associate, exam AI-200.
+# Facts verified on Microsoft Learn on 2026-12-18 from the certification page and AI-200 study guide.
+checked: 2026-12-18
+
+exams:
+  - id: ai-200
+    vendor: Microsoft
+    name: "Microsoft Certified: Azure AI Cloud Developer Associate"
+    code: AI-200
+    version: "skills measured as of 2026-12-18"
+    target_for_content: true
+    exam_languages: [en, ar-SA, zh-Hans, zh-Hant, fr, de, id, it, ja, ko, pt-BR, ru, es]
+    language_notes: "Languages as listed on the certification page on 2026-12-18."
+    question_count: not stated
+    question_types: [multiple choice, "interactive components: case studies, labs or drag and drop may appear"]
+    duration_minutes: 120
+    passing_score: "700 (scaled)"
+    aliases: ["AI200", "Azure AI Cloud Developer", "Developing AI Cloud Solutions on Azure", "successor of AZ-204"]
+    practice: { questions: 50, minutes: 120, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; associate exams usually have 40 to 60 questions." }
+    price_usd: "to confirm (depends on country or region)"
+    retirement: not stated
+    renewal: "Annual, by a free online assessment on Microsoft Learn"
+    level: associate
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/azure-ai-cloud-developer-associate/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ai-200
+    domains:
+      - id: ai200-1
+        name: Develop containerized solutions on Azure
+        weight: "20-25%"
+        objectives:
+          - { id: ai200-1.1, name: Implement container application hosting }
+          - { id: ai200-1.2, name: Implement container-orchestrated solutions }
+      - id: ai200-2
+        name: Develop AI solutions by using Azure data management services
+        weight: "25-30%"
+        objectives:
+          - { id: ai200-2.1, name: Develop AI solutions by using Azure Cosmos DB for NoSQL }
+          - { id: ai200-2.2, name: Develop AI solutions by using Azure Database for PostgreSQL }
+          - { id: ai200-2.3, name: Integrate Azure Managed Redis in AI solutions }
+      - id: ai200-3
+        name: Connect to and consume Azure services
+        weight: "20-25%"
+        objectives:
+          - { id: ai200-3.1, name: Develop event- and message-based AI solutions }
+          - { id: ai200-3.2, name: Develop and implement Azure Functions }
+      - id: ai200-4
+        name: Secure, monitor, and troubleshoot Azure solutions
+        weight: "20-25%"
+        objectives:
+          - { id: ai200-4.1, name: Implement secure Azure solutions }
+          - { id: ai200-4.2, name: Monitor and troubleshoot Azure solutions }

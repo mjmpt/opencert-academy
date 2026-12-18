@@ -1,0 +1,31 @@
+id: sc100-q-0042
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company builds an Azure IoT Hub deployment connecting 100,000 smart field gateways. Security requirements prohibit baking shared symmetric SAS keys into device firmware."
+question: "How should devices securely authenticate and provision at scale?"
+options:
+  - { id: a, text: "Share one IoT Hub iothubowner connection string across all 100,000 devices" }
+  - { id: b, text: "Use Azure IoT Hub Device Provisioning Service (DPS) with per-device X.509 certificates or TPM 2.0 attestation" }
+  - { id: c, text: "Connect all devices over unencrypted HTTP port 80 without TLS" }
+  - { id: d, text: "Configure devices to authenticate via interactive browser MFA" }
+answer: [b]
+explanation:
+  correct: "IoT Hub DPS automates zero-touch fleet provisioning using unique hardware-rooted TPM 2.0 or X.509 certificates rather than shared symmetric keys."
+  wrong:
+    a: "Sharing an iothubowner string allows one compromised device to control the entire IoT Hub."
+    c: "Unencrypted HTTP exposes device telemetry and credentials to interception."
+    d: "Headless field IoT devices cannot complete interactive user browser MFA."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/iot-hub/iot-hub-security-ground-up
+    title: "Azure IoT Hub security overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["iot hub", "security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

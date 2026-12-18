@@ -1,0 +1,31 @@
+id: ghc-q-0006
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization enforces a branch protection rule requiring one approving review before merging to main. A developer requests a Copilot code review on a pull request and expects it to satisfy the approval requirement automatically."
+question: "Why does the pull request still remain blocked from merging by default?"
+options:
+  - { id: a, text: "Copilot code review runs only after a pull request has already been merged" }
+  - { id: b, text: "Copilot code review posts a Comment review rather than an Approve review by default" }
+  - { id: c, text: "Copilot code review deletes failing lines instead of submitting a formal review status" }
+  - { id: d, text: "Required approvals only apply when Copilot code review is turned off" }
+answer: [b]
+explanation:
+  correct: "By default, Copilot code review submits a Comment review rather than Approve or Request changes, so it does not count toward required pull request approvals."
+  wrong:
+    a: "Copilot code review runs on open pull requests before merge, typically within 30 seconds."
+    c: "Copilot leaves feedback comments and suggested fixes rather than deleting code silently."
+    d: "Required approvals are governed by repository branch rulesets regardless of whether Copilot reviews the PR."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/use-code-review
+    title: "Using GitHub Copilot code review (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["comment", "required approvals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

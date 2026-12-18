@@ -1,0 +1,31 @@
+id: ghc-q-0005
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer uses Copilot Chat to generate a new authentication helper and immediately asks the same chat thread whether the code contains any security bugs, skipping automated CI tools."
+question: "What should the team do first when validating AI-generated code?"
+options:
+  - { id: a, text: "Run automated tests, compilation, and static analysis tools such as CodeQL and Dependabot" }
+  - { id: b, text: "Trust the code if the chat response includes detailed inline comments" }
+  - { id: c, text: "Disable branch rulesets so AI-assisted pull requests merge faster" }
+  - { id: d, text: "Rely solely on Copilot Chat's confirmation inside the same session" }
+answer: [a]
+explanation:
+  correct: "GitHub recommends starting validation with deterministic functional checks: compiling, running automated tests, and running static analysis and dependency tools like CodeQL and Dependabot."
+  wrong:
+    b: "Plausible comments do not guarantee runtime correctness or security."
+    c: "Branch rulesets enforce required checks and human approvals and should not be disabled."
+    d: "GitHub warns not to rely solely on Copilot Chat for comprehensive security analysis."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/review-ai-generated-code
+    title: "Review AI-generated code (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["start with functional checks", "codeql", "dependabot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

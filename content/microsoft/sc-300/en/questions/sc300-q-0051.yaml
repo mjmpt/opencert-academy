@@ -1,0 +1,31 @@
+id: sc300-q-0051
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization collaborates with a vendor partner via entitlement management access packages. Policy requires that as soon as a vendor employee's last access package assignment expires, their B2B guest account is immediately blocked from signing in and deleted 30 days later."
+question: "Where do you configure this automated cleanup behavior?"
+options:
+  - { id: a, text: "Under Identity > Protection > Authentication methods > Registration campaign" }
+  - { id: b, text: "Under Identity > External Identities > External collaboration settings" }
+  - { id: c, text: "Under Identity governance > Entitlement management > Settings > Manage the lifecycle of external users" }
+  - { id: d, text: "Under Enterprise applications > Admin consent settings" }
+answer: [c]
+explanation:
+  correct: "Entitlement management's external user lifecycle settings automatically block sign-in when the last access package expires and remove the external user after the configured number of days."
+  wrong:
+    a: "Registration campaigns nudge MFA/passkey setup, not guest deprovisioning."
+    b: "External collaboration settings govern invitations and guest read permissions, not automatic post-expiration deletion."
+    d: "Admin consent settings govern OAuth approval requests."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-external-users
+    title: "Govern access for external users in entitlement management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["external users", "days before removing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
