@@ -1,0 +1,31 @@
+id: ncpus-q-0033
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application bug accidentally overwrites a critical JSON manifest stored in a Nutanix Objects bucket."
+question: "Which bucket feature enables recovering the prior copy without restoring from tape?"
+options:
+  - { id: a, text: "Object versioning" }
+  - { id: b, text: "Disabling IAM keys" }
+  - { id: c, text: "Changing the DNS domain name" }
+  - { id: d, text: "Enabling jumbo frames" }
+answer: [a]
+explanation:
+  correct: "Object versioning preserves prior copies whenever an object is overwritten or deleted, enabling rapid rollback from accidental changes."
+  wrong:
+    b: "Disabling IAM keys stops access rather than preserving old copies."
+    c: "DNS changes do not recover overwritten objects."
+    d: "Jumbo frames affect Ethernet MTU, not version history."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["object versioning for deeper storage protection", "geo-distributed redundancy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

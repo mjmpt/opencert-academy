@@ -1,0 +1,31 @@
+id: vcfarch-q-0041
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center team plans to move its existing VCF 5.2 rack hardware to VCF 9.0 during a quarterly maintenance window. Two older server models have network adapter firmware from three years ago."
+question: "Which physical design verification step is mandatory before locking the upgrade bill of materials?"
+options:
+  - { id: a, text: "Check hardware and firmware compatibility with VCF 9.0 across all hosts and adapters" }
+  - { id: b, text: "Assume compatibility because any server running VCF 5.2 is guaranteed to support VCF 9.0 unchanged" }
+  - { id: c, text: "Skip firmware validation and rely solely on post-upgrade ESXi driver fallback" }
+  - { id: d, text: "Replace only the vCenter appliance sizing while keeping server firmware frozen indefinitely" }
+answer: [a]
+explanation:
+  correct: "Upgrading from VCF 5.2 to 9.0 requires checking hardware and firmware compatibility with 9.0 first so unsupported components or firmware gaps are resolved before the change window."
+  wrong:
+    b: "Running VCF 5.2 does not guarantee that older servers or firmware versions meet VCF 9.0 compatibility requirements."
+    c: "Relying on post-upgrade fallback risks host failures or unsupported states during the maintenance window."
+    d: "Adjusting vCenter sizing alone does not address host hardware or NIC firmware compatibility."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0067
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team wants to validate a multi-tier Recovery Plan during normal business hours without causing IP conflicts with live production VMs."
+question: "How should they execute this validation safely?"
+options:
+  - { id: a, text: "Trigger an Unplanned Failover on the production VLAN" }
+  - { id: b, text: "Power off the primary cluster first" }
+  - { id: c, text: "Run a Test Failover mapped to an isolated Test network in the Recovery Plan" }
+  - { id: d, text: "Delete the Protection Policy temporarily" }
+answer: [c]
+explanation:
+  correct: "Mapping Test networks to an isolated subnet allows non-disruptive Test Failovers during business hours with zero collision against live production."
+  wrong:
+    a: "Unplanned Failover on the production VLAN disrupts live workloads."
+    b: "Powering off primary causes an actual outage."
+    d: "Deleting the Protection Policy risks losing replication protection."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

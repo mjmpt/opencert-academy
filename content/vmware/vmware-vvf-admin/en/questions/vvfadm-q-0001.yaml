@@ -1,0 +1,31 @@
+id: vvfadm-q-0001
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations team plans to deploy vCenter 9.0 to manage an existing fleet of ESX hosts during a weekend upgrade window."
+question: "What is the minimum ESX version that vCenter 9.0 can manage?"
+options:
+  - { id: a, text: "ESX 8.0" }
+  - { id: b, text: "ESX 7.0 Update 3" }
+  - { id: c, text: "ESX 6.7 Update 3" }
+  - { id: d, text: "ESX 9.0 only" }
+answer: [a]
+explanation:
+  correct: "vCenter 9.0 supports managing ESX 8.0 as the minimum hypervisor version."
+  wrong:
+    b: "ESX 7.x hosts are below the minimum supported version for vCenter 9.0."
+    c: "ESX 6.7 is no longer supported for management by vCenter 9.0."
+    d: "vCenter 9.0 can still manage ESX 8.0 hosts in addition to ESX 9.0."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

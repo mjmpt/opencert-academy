@@ -1,0 +1,31 @@
+id: vcfarch-q-0052
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A performance review examines a bursty analytics workload moving to a VCF 9.0 vSAN ESA cluster with global deduplication enabled. The team wants predictable ingestion latency and sufficient write headroom during peak load."
+question: "How should the architect factor global deduplication into the performance design?"
+options:
+  - { id: a, text: "Assume deduplication runs synchronously on every write and eliminates the need for flash endurance sizing" }
+  - { id: b, text: "Plan deduplication savings on a per-VM basis only, ignoring cluster-wide data sharing" }
+  - { id: c, text: "Treat deduplication as a zero-overhead operation that never uses background cluster resources" }
+  - { id: d, text: "Account for post-processing deduplication activity so background processing and burst write capacity are sized appropriately" }
+answer: [d]
+explanation:
+  correct: "Deduplication in vSAN ESA is a post-processing, cluster-wide activity. Sizing must leave headroom for both incoming write bursts and background deduplication work so foreground performance stays predictable."
+  wrong:
+    a: "It is post-processing rather than inline synchronous deduplication, so incoming writes still consume raw capacity before reduction."
+    b: "Global deduplication operates cluster-wide, not merely inside a single VM."
+    c: "Background post-processing consumes cluster resources and must be considered during performance sizing."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/19/global-deduplication-in-vsan-esa-for-vmware-cloud-foundation-9-0/
+    title: "Global Deduplication in vSAN ESA for VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["deduplication in esa is a post processing activity", "cluster-wide deduplication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vvfadm-q-0058
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations engineer investigates packet drops and degraded throughput across a virtual network segment."
+question: "Which telemetry should the engineer inspect in network operations views?"
+options:
+  - { id: a, text: "Guest desktop wallpaper settings" }
+  - { id: b, text: "Transport node status, uplink errors, and network metrics and properties" }
+  - { id: c, text: "Datacenter folder sort order" }
+  - { id: d, text: "vCenter theme color" }
+answer: [b]
+explanation:
+  correct: "Network operations views correlate transport node health, uplink errors, and network metrics and properties on one timeline."
+  wrong:
+    a: "Wallpaper settings are unrelated to network forwarding."
+    c: "UI folder order has no effect on packet drops."
+    d: "Theme settings are cosmetic."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network operations", "transport nodes", "network metrics and properties"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

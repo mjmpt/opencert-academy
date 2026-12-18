@@ -1,0 +1,31 @@
+id: vcfarch-q-0056
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A bank is planning an upgrade from VCF 5.2 to VCF 9.0 during a strict 12-hour regulatory change window. Leadership wants to minimize the risk of an unrecoverable mid-upgrade host failure."
+question: "Which pre-upgrade recoverability safeguard should be completed first?"
+options:
+  - { id: a, text: "Start upgrading production management hosts directly and test driver compatibility afterward" }
+  - { id: b, text: "Remove existing backup schedules to free bandwidth during the upgrade window" }
+  - { id: c, text: "Skip BIOS and NIC firmware verification if the servers are still under warranty" }
+  - { id: d, text: "Check hardware and firmware compatibility with VCF 9.0 and remediate any gaps before starting the upgrade" }
+answer: [d]
+explanation:
+  correct: "Checking hardware and firmware compatibility with VCF 9.0 before the change window reduces the likelihood of encountering unsupported states or boot failures that force an emergency recovery."
+  wrong:
+    a: "Testing compatibility after starting the upgrade risks leaving management hosts stranded mid-change."
+    b: "Disabling backups before a major upgrade removes the primary recovery net."
+    c: "Warranty status does not guarantee that current BIOS or NIC firmware matches VCF 9.0 compatibility requirements."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

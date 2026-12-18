@@ -1,0 +1,16 @@
+id: ncpus-q-0002
+exam: nutanix-ncp-us
+lang: ja
+scenario: "変更チケットで、AOS 上の Nutanix Files が SMB および NFS 共有で単一障害点を排除する仕組みを問われています。"
+question: "Nutanix Files の高可用性を支えるアーキテクチャはどれですか。"
+options:
+  - { id: a, text: "全共有を 1 台の Windows VM に集約" }
+  - { id: b, text: "複数ノードに share-nothing 設計で配置した複数の File Server VM" }
+  - { id: c, text: "Fibre Channel 接続の外部ハードウェア NAS コントローラー" }
+  - { id: d, text: "Prism Central 内のみで動作する SMB デーモン" }
+explanation:
+  correct: "Nutanix Files は複数ノードに自己完結型の share-nothing 設計で FSVM を配置するため、1 台が停止しても他の FSVM が提供を継続します。"
+  wrong:
+    a: "単一 VM 構成は単一障害点になります。"
+    c: "Nutanix Files は AOS 上のソフトウェア定義であり外部 FC NAS コントローラーは不要です。"
+    d: "Prism Central は管理プレーンでありデータプレーンではありません。"

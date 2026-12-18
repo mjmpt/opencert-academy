@@ -1,0 +1,31 @@
+id: vvfadm-q-0035
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A development team wants to deploy a legacy database VM alongside containerized microservices using Kubernetes-native YAML manifests inside a vSphere Namespace."
+question: "Which service supports this workflow?"
+options:
+  - { id: a, text: "Manual BIOS configuration" }
+  - { id: b, text: "Standalone DVD cloning" }
+  - { id: c, text: "VM Service" }
+  - { id: d, text: "SNMP trap forwarding" }
+answer: [c]
+explanation:
+  correct: "VM Service provides a Kubernetes-native method to provision and manage full virtual machines inside a vSphere Namespace."
+  wrong:
+    a: "BIOS configuration does not provision VMs declaratively."
+    b: "DVD cloning is manual and not Kubernetes-native."
+    d: "SNMP traps send monitoring notifications only."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+    title: "VMware Cloud Foundation 9.0: Purpose-Built for App Modernization"
+    checked: 2026-12-18
+    expect: ["vm service in vcf 9.0 provides a kubernetes-native method", "content libraries", "full lifecycle operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

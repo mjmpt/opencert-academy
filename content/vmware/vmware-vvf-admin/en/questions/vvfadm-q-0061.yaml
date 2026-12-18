@@ -1,0 +1,31 @@
+id: vvfadm-q-0061
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team wants to forecast when a cluster will run out of memory headroom before next year's hardware budget closes."
+question: "Which operations capability supports this planning decision?"
+options:
+  - { id: a, text: "Trend-based capacity planning accounting for N-1 failover buffers and rightsizing" }
+  - { id: b, text: "Checking one host uptime counter manually" }
+  - { id: c, text: "Reading only last night's login log" }
+  - { id: d, text: "Restarting vCenter twice a week" }
+answer: [a]
+explanation:
+  correct: "Capacity forecasting combines demand growth trends, failover headroom, and rightsizing insights to plan hardware purchases accurately."
+  wrong:
+    b: "Host uptime shows stability duration, not memory exhaustion dates."
+    c: "Login logs record authentication events, not capacity trends."
+    d: "Restarting vCenter does not forecast cluster memory headroom."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

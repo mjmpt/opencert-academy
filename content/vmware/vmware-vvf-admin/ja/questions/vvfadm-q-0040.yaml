@@ -1,0 +1,16 @@
+id: vvfadm-q-0040
+exam: vmware-vvf-admin
+lang: ja
+scenario: "セキュリティ監査担当者が、Kubernetes ワークロードを動かす VVF クラスターへの開発者アクセスを審査しています。"
+question: "開発チームに対して最小権限の原則に最も適合するアクセスモデルはどれですか。"
+options:
+  - { id: a, text: "全開発者をグローバルの vCenter Administrators グループに追加する" }
+  - { id: b, text: "ESX root パスワードをチームチャットで共有する" }
+  - { id: c, text: "Supervisor API の認証を無効化する" }
+  - { id: d, text: "kubeconfig を用いて開発者権限を担当 vSphere Namespace 内に限定する" }
+explanation:
+  correct: "権限を専用 vSphere Namespace に限定すれば、開発者は vCenter 管理に触れずに自チームのワークロードを管理できます。"
+  wrong:
+    a: "グローバル管理者権限の付与は最小権限に反します。"
+    b: "root 資格情報の共有はセキュリティと監査統制に違反します。"
+    c: "API 認証の無効化は制御プレーン全体を危険に晒します。"

@@ -1,0 +1,54 @@
+# Facts checked on 2026-12-18 against Nutanix's NCP-US certification page.
+exams:
+  - id: nutanix-ncp-us
+    vendor: Nutanix
+    name: "Nutanix Certified Professional: Unified Storage (NCP-US)"
+    code: "NCP-US 7.5"
+    version: "NCP-US 7.5"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Nutanix lists English and Japanese on the certification page. Checked 2026-12-18."
+    question_count: 75
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "not stated"
+    aliases: ["Nutanix Unified Storage", "NCP-US", "Nutanix Files", "Nutanix Objects", "Nutanix Volumes", "Data Lens"]
+    practice: { questions: 75, minutes: 120, percent: true, pass: 70, estimated: [pass], note: "The 70% practice target is an editorial estimate. Nutanix does not publish a percentage conversion on the certification page." }
+    price_usd: "$200 USD per attempt"
+    retirement: "not stated"
+    level: professional
+    checked: 2026-12-18
+    sources:
+      - https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-unified-storage
+    domains:
+      - id: ncpus-1
+        name: Deploy and Upgrade Nutanix Unified Storage
+        weight: "not stated"
+        objectives:
+          - { id: ncpus-1.1, name: "Identify the steps to deploy Nutanix Files" }
+          - { id: ncpus-1.2, name: "Identify the steps to deploy Nutanix Objects" }
+          - { id: ncpus-1.3, name: "Perform upgrades/maintenance for Files/Objects implementations" }
+      - id: ncpus-2
+        name: Configure and Utilize Nutanix Unified Storage
+        weight: "not stated"
+        objectives:
+          - { id: ncpus-2.1, name: "Configure Nutanix Files with advanced features" }
+          - { id: ncpus-2.2, name: "Configure Nutanix Volumes" }
+          - { id: ncpus-2.3, name: "Configure Nutanix Objects" }
+          - { id: ncpus-2.4, name: "Determine the appropriate method to ensure data availability/recoverability" }
+          - { id: ncpus-2.5, name: "Explain Data Management capabilities for Files, Volumes, and Objects" }
+      - id: ncpus-3
+        name: Analyze and Monitor Nutanix Unified Storage
+        weight: "not stated"
+        objectives:
+          - { id: ncpus-3.1, name: "Utilize File Analytics/Data Lens for data security" }
+          - { id: ncpus-3.2, name: "Describe how to monitor performance and usage" }
+          - { id: ncpus-3.3, name: "Use Data Lens for analytics and monitoring" }
+      - id: ncpus-4
+        name: Troubleshoot Nutanix Unified Storage
+        weight: "not stated"
+        objectives:
+          - { id: ncpus-4.1, name: "Troubleshoot issues related to Files" }
+          - { id: ncpus-4.2, name: "Troubleshoot issues related to Objects" }
+          - { id: ncpus-4.3, name: "Troubleshoot issues related to Volumes" }
+          - { id: ncpus-4.4, name: "Troubleshoot upgrade issues" }

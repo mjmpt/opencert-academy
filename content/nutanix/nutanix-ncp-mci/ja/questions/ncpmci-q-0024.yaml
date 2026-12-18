@@ -1,0 +1,16 @@
+id: ncpmci-q-0024
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "財務担当者が仕様書の物理搭載ディスク容量を見て、100% すべてデータベースで使えると想定しています。"
+question: "利用可能容量が常に物理ディスク容量より少なくなる理由は何ですか。"
+options:
+  - { id: a, text: "AHV が BIOS イメージ用に 80% を予約するから" }
+  - { id: b, text: "Prism Central が古いデータを自動削除するから" }
+  - { id: c, text: "NTP サーバーがプールの半分を使うから" }
+  - { id: d, text: "Redundancy Factor のレプリカとリビルド予約領域が物理領域を消費するから" }
+explanation:
+  correct: "RF2/RF3 のレプリカコピーとリビルド用空き領域が必要なため、利用可能容量は常に物理容量より小さくなります。"
+  wrong:
+    a: "BIOS イメージの容量はごくわずかです。"
+    b: "Prism Central が業務データを自動削除することはありません。"
+    c: "NTP は軽量プロトコルでありストレージを消費しません。"

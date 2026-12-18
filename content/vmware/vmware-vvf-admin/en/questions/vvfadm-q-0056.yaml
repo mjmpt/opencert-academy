@@ -1,0 +1,31 @@
+id: vvfadm-q-0056
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance lead compares annual spreadsheet audits against automated continuous enforcement in VVF 9.0."
+question: "Why is continuous compliance enforcement preferred over annual point-in-time spreadsheet audits?"
+options:
+  - { id: a, text: "It removes the need for encryption" }
+  - { id: b, text: "It eliminates all network VLANs" }
+  - { id: c, text: "It stops VM backups from running" }
+  - { id: d, text: "It catches and remediates configuration drift soon after changes occur instead of months later" }
+answer: [d]
+explanation:
+  correct: "Continuous enforcement detects unauthorized changes and drift immediately rather than waiting for an annual audit cycle."
+  wrong:
+    a: "Compliance tooling complements rather than replaces encryption."
+    b: "Network segmentation remains essential."
+    c: "Compliance checks do not halt VM backups."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["automated infrastructure hardening", "unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

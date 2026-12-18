@@ -1,0 +1,16 @@
+id: ncpus-q-0084
+exam: nutanix-ncp-us
+lang: ja
+scenario: "トラブル対応中、ある担当者が「どのホストでも繋げるよう本番 Volume Group の IQN ホワイトリストを恒久無効化しよう」と提案しました。"
+question: "この提案を却下すべき理由はどれですか。"
+options:
+  - { id: a, text: "無効化すると MPIO が自動高速化するから" }
+  - { id: b, text: "IQN 一覧は SMB 共有専用だから" }
+  - { id: c, text: "ワイルドカード許可で DB 遅延が下がるから" }
+  - { id: d, text: "未許可ホストからのブロック接続を許すと情報漏えいやファイルシステム破損リスクが生じるから" }
+explanation:
+  correct: "本番ブロック Volume Group を未許可ホストへ開放すると、重大な侵害および同時書込破損リスクを生みます。"
+  wrong:
+    a: "ホワイトリストは MPIO 速度を下げません。"
+    b: "IQN は iSCSI Volumes 向けです。"
+    c: "遅延改善効果はありません。"

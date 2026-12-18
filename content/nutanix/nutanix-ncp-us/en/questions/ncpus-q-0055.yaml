@@ -1,0 +1,31 @@
+id: ncpus-q-0055
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "VDI users report slow logons between 8:00 AM and 9:00 AM, and an administrator inspects Nutanix Files performance."
+question: "Which metric combination should be correlated across FSVMs and AOS?"
+options:
+  - { id: a, text: "Monitor brightness and room humidity" }
+  - { id: b, text: "Only total raw disk count installed in racks" }
+  - { id: c, text: "Latency, IOPS, throughput, CPU/memory, and active client connections" }
+  - { id: d, text: "Number of retired printer drivers" }
+answer: [c]
+explanation:
+  correct: "Correlating latency, IOPS, throughput, CPU/memory pressure, and active client connections separates protocol-layer FSVM bottlenecks from underlying AOS storage issues."
+  wrong:
+    a: "Room humidity and screen settings do not measure storage performance."
+    b: "Raw disk count does not reveal peak-hour contention."
+    d: "Printer drivers are unrelated to Files share latency."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["visibility for capacity utilization", "identify growth patterns and trends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

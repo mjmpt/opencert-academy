@@ -1,0 +1,31 @@
+id: vvfadm-q-0064
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations engineer opens separate dashboards for compute, vSAN storage, and networking while investigating a slowdown."
+question: "When troubleshooting an intermittent slowdown across compute, storage, and network layers, why must the engineer align all charts to the same time window?"
+options:
+  - { id: a, text: "Charts fail to render unless set to 24 hours" }
+  - { id: b, text: "Different time zones disable vMotion" }
+  - { id: c, text: "NTP stops automatically otherwise" }
+  - { id: d, text: "Aligned timestamps reveal exact correlation between a workload symptom and its underlying resource spike" }
+answer: [d]
+explanation:
+  correct: "Comparing layers on identical time windows proves whether storage, network, or CPU spikes coincide with the user-visible slowdown."
+  wrong:
+    a: "Charts render across arbitrary ranges."
+    b: "Chart UI time windows do not affect vMotion."
+    c: "NTP synchronization runs independently of dashboard filters."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

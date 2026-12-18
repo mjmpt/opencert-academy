@@ -1,0 +1,31 @@
+id: ncpmci-q-0030
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An incident responder notices that administrative audit logs are kept only on the local cluster and wants stronger tamper resistance."
+question: "Which security control preserves audit logs off-cluster for SIEM correlation?"
+options:
+  - { id: a, text: "Disabling RBAC" }
+  - { id: b, text: "Configuring remote syslog forwarding" }
+  - { id: c, text: "Turning off NTP synchronization" }
+  - { id: d, text: "Using shared local admin logins" }
+answer: [b]
+explanation:
+  correct: "Forwarding logs via remote syslog preserves authentication and administrative events off-cluster in a centralized SIEM."
+  wrong:
+    a: "Disabling RBAC eliminates least-privilege accountability."
+    c: "Turning off NTP breaks timestamp correlation across systems."
+    d: "Shared logins destroy individual audit attribution."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

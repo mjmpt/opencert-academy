@@ -1,0 +1,16 @@
+id: vvfadm-q-0033
+exam: vmware-vvf-admin
+lang: ja
+scenario: "管理者は既存 VVF クラスター上で vSphere Supervisor と VKS Quickstart を有効化する準備をしています。"
+question: "対象クラスターで事前に両方とも有効化しておく必要がある 2 つのクラスターサービスはどれですか。"
+options:
+  - { id: a, text: "vSphere DRS と vSphere HA" }
+  - { id: b, text: "FTP と Telnet" }
+  - { id: c, text: "vVols とハイブリッド vSAN OSA" }
+  - { id: d, text: "従来のベースライン更新グループと EVC 無効化" }
+explanation:
+  correct: "Supervisor を有効化する前に、対象クラスター上で vSphere DRS と vSphere HA の両方を有効にしておく必要があります。"
+  wrong:
+    b: "FTP と Telnet は Supervisor と無関係な古い非暗号化プロトコルです。"
+    c: "vVols とハイブリッド vSAN OSA は 9.0 で非推奨です。"
+    d: "従来のベースラインは Supervisor の前提条件ではありません。"

@@ -1,0 +1,16 @@
+id: ncpmci-q-0074
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Protection Domain が 15 分間隔で複製するよう設定されていますが、毎回の差分転送に 35 分かかっています。"
+question: "この状態で起きる運用問題はどれですか。"
+options:
+  - { id: a, text: "ストレージ圧縮が自動停止する" }
+  - { id: b, text: "複製が滞留し実 RPO が目標 15 分 SLA を超過する" }
+  - { id: c, text: "Prism Element が自動で追加帯域を購入する" }
+  - { id: d, text: "クラスターが RF3 へアップグレードされる" }
+explanation:
+  correct: "転送所要時間が間隔を超えると未処理複製が積み上がり、実 RPO が目標 SLA を大きく超えます。"
+  wrong:
+    a: "WAN 遅延で圧縮が止まることはありません。"
+    c: "Prism Element が帯域を増設することはできません。"
+    d: "複製設定で RF は変わりません。"

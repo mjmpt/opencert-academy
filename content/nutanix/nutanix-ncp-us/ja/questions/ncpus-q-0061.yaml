@@ -1,0 +1,16 @@
+id: ncpus-q-0061
+exam: nutanix-ncp-us
+lang: ja
+scenario: "CIO から、非構造化の「ダークデータ」に対して Nutanix Data Lens がどの課題を解決するか質問されました。"
+question: "Data Lens はどのようにダークデータを可視化しますか。"
+options:
+  - { id: a, text: "アクセスパターン、ファイル分布、容量消費の包括的な分析を提供する" }
+  - { id: b, text: "全ファイルを読めないバイナリへ圧縮する" }
+  - { id: c, text: "管理者からフォルダ所有権を隠す" }
+  - { id: d, text: "S3 と SMB を FTP に置き換える" }
+explanation:
+  correct: "Data Lens はアクセスパターン、ファイル分布、容量消費・成長追跡の分析でダークデータを照らし出します。"
+  wrong:
+    b: "ファイルを不可読化するわけではありません。"
+    c: "所有権や権限を隠すのではなく可視化します。"
+    d: "FTP へ置き換える機能ではありません。"

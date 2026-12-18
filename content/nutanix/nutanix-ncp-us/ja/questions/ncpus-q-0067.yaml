@@ -1,0 +1,16 @@
+id: ncpus-q-0067
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ネットワーク変更後、Windows ユーザーが SMB 共有マップ時に認証ループとアクセス拒否を受けるようになりました。"
+question: "Kerberos 認証失敗を診断する最初のチェックとして最も適切なのはどれですか。"
+options:
+  - { id: a, text: "全 FSVM を同時再起動する" }
+  - { id: b, text: "共有を削除して再作成する" }
+  - { id: c, text: "NTP 時刻同期、FQDN の DNS 解決、Active Directory オブジェクト健全性を確認する" }
+  - { id: d, text: "SMB 共有を iSCSI Volume Group へ変換する" }
+explanation:
+  correct: "時刻ずれ、IP 接続、DNS 不良、AD 接続障害が SMB の Kerberos 失敗の主な原因です。"
+  wrong:
+    a: "健全な FSVM の同時再起動は障害を拡大させます。"
+    b: "共有削除は認証修正にならずデータ影響があります。"
+    d: "SMB 共有は Volumes へ変換できません。"

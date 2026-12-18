@@ -1,0 +1,16 @@
+id: ncpmci-q-0060
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Flow 保護下アプリに新しい Web VM を追加する際、IP リストを編集せずにセキュリティルールを自動適用したいと考えています。"
+question: "新しい VM に付与すべきものはどれですか。"
+options:
+  - { id: a, text: "静的 MAC アドレス上書き" }
+  - { id: b, text: "ローカル管理者パスワードのみ" }
+  - { id: c, text: "IDE コントローラー" }
+  - { id: d, text: "一致する Prism Central Categories" }
+explanation:
+  correct: "一致する Categories（`AppType`、`AppTier` など）を付与すれば、既存の Flow ポリシーが自動適用されます。"
+  wrong:
+    a: "MAC 上書きでは Category ベースルールは適用されません。"
+    b: "パスワードはネットワークポリシー適用に関係しません。"
+    c: "ディスクバス種別は Flow と無関係です。"

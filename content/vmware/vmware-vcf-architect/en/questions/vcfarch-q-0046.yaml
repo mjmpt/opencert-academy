@@ -1,0 +1,31 @@
+id: vcfarch-q-0046
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A database team deploys a clustered application that already maintains three synchronous application-level replicas across separate VMs. They also request maximum vSAN infrastructure-level mirroring inside the same fault domain layout, tripling storage consumption."
+question: "Which availability design approach should the architect recommend?"
+options:
+  - { id: a, text: "Always stack the highest application-level and infrastructure-level replication policies together with zero capacity review" }
+  - { id: b, text: "Evaluate application-level versus infrastructure-level availability together and align fault domain placement with the required failure tolerance" }
+  - { id: c, text: "Remove all vSAN fault domain definitions so application replicas are guaranteed to land on the same host" }
+  - { id: d, text: "Turn off application clustering entirely without testing whether the database supports infrastructure-only failover" }
+answer: [b]
+explanation:
+  correct: "An architect must balance application-level and infrastructure-level high availability together. Aligning placement with vSAN fault domains avoids unnecessary duplicate protection while still preserving the target failure tolerance."
+  wrong:
+    a: "Blindly stacking maximum replication layers multiplies capacity and write overhead without necessarily improving availability."
+    c: "Placing all application replicas on the same host defeats application-level redundancy during a host outage."
+    d: "Removing application clustering without validating database failover requirements can break application-level consistency or RTO."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

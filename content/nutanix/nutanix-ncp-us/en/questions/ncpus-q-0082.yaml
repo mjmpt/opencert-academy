@@ -1,0 +1,31 @@
+id: ncpus-q-0082
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Small ICMP pings succeed between a physical database server and the cluster DSIP, yet large block writes stall unpredictably."
+question: "Which network misconfiguration produces this exact symptom?"
+options:
+  - { id: a, text: "Disabled Active Directory recycle bin" }
+  - { id: b, text: "Partial jumbo-frame MTU mismatch along the iSCSI path" }
+  - { id: c, text: "Missing S3 lifecycle rule" }
+  - { id: d, text: "Out-of-date Data Lens report template" }
+answer: [b]
+explanation:
+  correct: "When jumbo frames are enabled on one interface or switch port but not end-to-end, small packets pass while large packets fragment or drop silently."
+  wrong:
+    a: "AD recycle bin is unrelated to Ethernet packet sizes."
+    c: "S3 lifecycle rules affect Objects only."
+    d: "Data Lens reports do not affect iSCSI MTU."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

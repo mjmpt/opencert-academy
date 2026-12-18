@@ -1,0 +1,31 @@
+id: ncpus-q-0002
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change ticket asks how Nutanix Files avoids single points of failure when running SMB and NFS shares on AOS."
+question: "Which architectural design provides high availability for Nutanix Files?"
+options:
+  - { id: a, text: "A single active Windows VM hosting all shares" }
+  - { id: b, text: "Multiple File Server VMs deployed across nodes in a share-nothing design" }
+  - { id: c, text: "External hardware NAS controllers attached over Fibre Channel" }
+  - { id: d, text: "Standalone SMB daemons running only inside Prism Central" }
+answer: [b]
+explanation:
+  correct: "Nutanix Files deploys virtual file server controllers (FSVMs) across nodes in a self-contained, share-nothing architecture so peer FSVMs continue serving clients if one fails."
+  wrong:
+    a: "A single VM would create a single point of failure."
+    c: "Nutanix Files runs software-defined on AOS without external FC NAS controllers."
+    d: "Prism Central is the management plane, not the SMB/NFS data plane."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

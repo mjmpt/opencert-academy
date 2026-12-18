@@ -1,0 +1,31 @@
+id: vvfadm-q-0057
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users report intermittent application slowness on a vSAN-backed cluster every Tuesday morning, while host power status remains green."
+question: "Which centralized operations view helps correlate VM slowness with backend vSAN activity?"
+options:
+  - { id: a, text: "Holistic vSAN storage views and performance dashboards" }
+  - { id: b, text: "BIOS boot order screen" }
+  - { id: c, text: "DHCP lease export file" }
+  - { id: d, text: "SSL certificate signing request" }
+answer: [a]
+explanation:
+  correct: "Holistic views and dashboards for vSAN clusters give unified performance viewing capabilities to monitor vSAN storage end to end."
+  wrong:
+    b: "BIOS boot order does not show live storage latency."
+    c: "DHCP leases track IP assignments, not vSAN latency."
+    d: "CSRs manage TLS certificates, not storage telemetry."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["monitor vsan storage", "new views and dashboards", "performance viewing capabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

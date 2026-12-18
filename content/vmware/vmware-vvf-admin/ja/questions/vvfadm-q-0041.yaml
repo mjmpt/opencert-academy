@@ -1,0 +1,16 @@
+id: vvfadm-q-0041
+exam: vmware-vvf-admin
+lang: ja
+scenario: "インフラチームが既存の外部ストレージアレイを使って新規支社クラスターを構築しています。"
+question: "9.0 の展開経路でサポートされる外部ストレージ形式はどれですか。"
+options:
+  - { id: a, text: "NFS、FC 上の VMFS、および iSCSI" }
+  - { id: b, text: "ホスト背面の USB フラッシュドライブ" }
+  - { id: c, text: "SMB 経由で共有したデスクトップ用 SATA ドライブ" }
+  - { id: d, text: "非暗号化 FTP 共有" }
+explanation:
+  correct: "バージョン 9.0 の展開経路では、NFS、FC 上の VMFS、iSCSI を用いた外部ストレージ構成のクラスターがサポートされます。"
+  wrong:
+    b: "USB フラッシュドライブはクラスターデータストアとしてサポートされません。"
+    c: "デスクトップの SMB 共有は ESX クラスターでは非サポートです。"
+    d: "FTP は有効な VMware データストアプロトコルではありません。"

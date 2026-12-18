@@ -1,0 +1,31 @@
+id: vcfarch-q-0013
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An architect is mapping technical design elements to the AMPRS quality framework (Availability, Manageability, Performance, Recoverability, Security) for a VCF 9.0 cluster."
+question: "Designing vSAN fault domains so workloads keep running without outage when one rack loses power primarily addresses which AMPRS quality?"
+options:
+  - { id: a, text: "Availability" }
+  - { id: b, text: "Manageability" }
+  - { id: c, text: "Performance" }
+  - { id: d, text: "Security" }
+answer: [a]
+explanation:
+  correct: "Availability focuses on keeping services accessible and preventing downtime when components fail. Separating vSAN fault domains across racks directly sustains service access during a single rack power outage."
+  wrong:
+    b: "Manageability addresses how easily administrators deploy, monitor, update, and operate the platform."
+    c: "Performance covers throughput, latency, IOPS, and response time."
+    d: "Security covers confidentiality, integrity, authentication, and least-privilege access."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

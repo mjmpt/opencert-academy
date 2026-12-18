@@ -1,0 +1,16 @@
+id: vvfadm-q-0072
+exam: vmware-vvf-admin
+lang: ja
+scenario: "プラットフォームチームは、Web フォームを好む QA テスターと、Git CI/CD パイプラインでインフラを管理する DevOps エンジニアの両方を支援しています。"
+question: "両方の利用者層を安全に支援するための最適な消費設計はどれですか。"
+options:
+  - { id: a, text: "QA テスターに生の ESX CLI コマンド実行を強制する" }
+  - { id: b, text: "DevOps エンジニアの API アクセスを禁止し ZIP ファイルをメール送信する" }
+  - { id: c, text: "UI 利用者と API 利用者で完全に別の不整合なポリシーを作る" }
+  - { id: d, text: "同じブループリント、クォータ、Policy as Code ガードレールを基盤とするセルフサービス UI と宣言的 API の両方を提供する" }
+explanation:
+  correct: "同一のポリシーでセルフサービス UI と宣言的 API の両方を支えることで、速度と一貫したガバナンスを両立できます。"
+  wrong:
+    a: "生の ESX CLI アクセスは最小権限に反します。"
+    b: "API 禁止は再現可能な CI/CD 自動化を妨げます。"
+    c: "不整合な別ポリシーはガバナンスの隙間を生みます。"

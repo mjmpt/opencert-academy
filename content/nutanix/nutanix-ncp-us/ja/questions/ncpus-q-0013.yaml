@@ -1,0 +1,16 @@
+id: ncpus-q-0013
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ストレージ管理者が四半期の Nutanix Files 更新を計画しており、経営層から停止時間の有無を質問されました。"
+question: "Nutanix Files はソフトウェアアップグレードをどのように実行しますか。"
+options:
+  - { id: a, text: "シングルクリックで FSVM を 1 台ずつ更新する無停止ローリング更新" }
+  - { id: b, text: "パッチ完了まで全 FSVM を同時停止" }
+  - { id: c, text: "全ホストサーバーの手動 OS 再構築" }
+  - { id: d, text: "全 SMB/NFS 共有のエクスポートと再インポート" }
+explanation:
+  correct: "Nutanix Files は他の FSVM が通信処理を継続したまま 1 台ずつ更新するシングルクリック無停止アップグレードに対応しています。"
+  wrong:
+    b: "通常ローリング更新では全 FSVM を同時停止しません。"
+    c: "ホスト OS 再構築は不要です。"
+    d: "共有データの再インポートは不要です。"

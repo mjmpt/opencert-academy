@@ -1,0 +1,31 @@
+id: ncpus-q-0034
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two departments share one Nutanix Objects store: Legal requires 7-year locked retention while DevOps runs nightly temporary exports expiring in 30 days."
+question: "How should the administrator organize these workloads?"
+options:
+  - { id: a, text: "Place both workloads inside one shared bucket with anonymous access" }
+  - { id: b, text: "Create separate buckets with distinct IAM policies, WORM settings, and lifecycle rules" }
+  - { id: c, text: "Store DevOps exports inside the Legal WORM bucket" }
+  - { id: d, text: "Share one administrator access key between both teams" }
+answer: [b]
+explanation:
+  correct: "Isolating workloads into separate buckets keeps least-privilege IAM policies, retention timers, WORM locks, and lifecycle expiration rules clear and safe."
+  wrong:
+    a: "Anonymous shared buckets break security and cause conflicting retention rules."
+    c: "Temporary exports inside a 7-year WORM bucket cannot be expired after 30 days."
+    d: "Sharing admin keys eliminates attribution and violates least privilege."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

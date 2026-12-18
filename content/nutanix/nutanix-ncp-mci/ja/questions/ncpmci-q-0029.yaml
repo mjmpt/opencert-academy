@@ -1,0 +1,16 @@
+id: ncpmci-q-0029
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "デフォルト証明書を置き換えた後、自動 API スクリプトが Prism Central VIP 接続時に TLS 証明書検証エラーを起こしています。"
+question: "最も不足している可能性が高い証明書属性はどれですか。"
+options:
+  - { id: a, text: "Prism Central VIP と FQDN に一致する Subject Alternative Name（SAN）" }
+  - { id: b, text: "証明書内のローカル SSH 公開鍵" }
+  - { id: c, text: "RF3 冗長化フラグ" }
+  - { id: d, text: "iSCSI IQN 識別子" }
+explanation:
+  correct: "現代のブラウザや API クライアントは接続先の VIP や FQDN に一致する SAN エントリを要求します。"
+  wrong:
+    b: "SSH 鍵は TLS 証明書とは別に管理されます。"
+    c: "TLS 証明書にストレージ冗長化フラグはありません。"
+    d: "IQN は iSCSI イニシエーター識別子です。"

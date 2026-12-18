@@ -1,0 +1,16 @@
+id: ncpus-q-0001
+exam: nutanix-ncp-us
+lang: ja
+scenario: "アーキテクトが専用 NUS モードのみでライセンスされたクラスターを設計し、各ノードで稼働できるユーザー/アプリ VM 数を確認しています。"
+question: "専用 NUS モードでノードあたり許可されるユーザーまたはアプリ VM の最大台数はいくつですか。"
+options:
+  - { id: a, text: "ノードあたり最大 1 台" }
+  - { id: b, text: "ノードあたり 0 台" }
+  - { id: c, text: "ノードあたり最大 4 台" }
+  - { id: d, text: "無制限" }
+explanation:
+  correct: "Nutanix は専用 NUS モードでノードあたり最大 1 台のユーザーまたはアプリ VM を許可しています。CVM や FSVM などのシステム VM は上限に含まれません。"
+  wrong:
+    b: "専用 NUS モードでもノードあたり 1 台まで許可されます。"
+    c: "4 台は専用 NUS モードの上限ではありません。"
+    d: "制限なしで混在稼働するには NCI と NUS の両方を使う NCI モードが必要です。"

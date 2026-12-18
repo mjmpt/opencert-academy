@@ -1,0 +1,40 @@
+# Facts checked against the VMware Certification page and VVF 9.0 Administrator exam guide PDF on 2026-12-18.
+exams:
+  - id: vmware-vvf-admin
+    vendor: VMware
+    name: "VMware Certified Professional: VMware vSphere Foundation Administrator"
+    code: 2V0-16.25
+    version: "2V0-16.25 Exam Guide, November 2026"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "The Broadcom certification program offers VCP VVF exams in English and Japanese."
+    question_count: "60 items"
+    question_types: [multiple choice, multiple selection]
+    duration_minutes: 135
+    passing_score: "300 (scaled)"
+    aliases: ["VCP-VVF Administrator", "VVF Admin", "vSphere Foundation", "VVF 9", "2V0-16.25"]
+    practice: { questions: 60, minutes: 135, percent: true, pass: 70, estimated: [pass], note: "The 70% practice target is an editorial estimate. Broadcom reports a scaled passing score of 300 and does not provide a percentage conversion in the exam guide." }
+    price_usd: "to confirm"
+    retirement: not stated
+    level: professional
+    checked: 2026-12-18
+    version_notes: "The exam guide lists no testable objectives in Sections 1, 3, or 5. Tested sections are Sections 2 and 4."
+    sources:
+      - https://www.broadcom.com/support/education/vmware/certification/vcp-vvf-administrator
+      - https://docs.broadcom.com/doc/vmware-vsphere-foundation-administrator-exam-guide
+    domains:
+      - id: vmware-vvf-admin-2
+        name: VMware vSphere Foundation (VVF) Fundamentals
+        objectives:
+          - { id: vmware-vvf-admin-2.1, name: "Virtualization Fundamentals" }
+          - { id: vmware-vvf-admin-2.2, name: "VMware Compute Fundamentals" }
+          - { id: vmware-vvf-admin-2.3, name: "VMware Storage Fundamentals" }
+          - { id: vmware-vvf-admin-2.4, name: "VMware Network Fundamentals" }
+          - { id: vmware-vvf-admin-2.5, name: "VMware vSphere Kubernetes Service (VKS)" }
+      - id: vmware-vvf-admin-4
+        name: Deploy, Configure, Operate VMware vSphere Foundation (VVF)
+        objectives:
+          - { id: vmware-vvf-admin-4.1, name: "VVF: Deploy and Configure" }
+          - { id: vmware-vvf-admin-4.2, name: "VVF: Manage" }
+          - { id: vmware-vvf-admin-4.3, name: "VVF: Operate" }
+          - { id: vmware-vvf-admin-4.4, name: "VVF: Consume and Automate" }

@@ -1,0 +1,31 @@
+id: ncpus-q-0058
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A research share stores only 2 TB of total capacity, yet FSVM metadata latency climbs sharply after a script generates 15 million tiny text files."
+question: "Why did performance degrade even though total TB stayed small?"
+options:
+  - { id: a, text: "Small files automatically disable Ethernet NICs" }
+  - { id: b, text: "High file counts stress FSVM metadata handling far more than equivalent large sequential files" }
+  - { id: c, text: "Compression slows down when total TB is below 10 TB" }
+  - { id: d, text: "NFS and SMB cannot read text files" }
+answer: [b]
+explanation:
+  correct: "File count and file size distribution directly impact metadata operations; millions of small files create heavy FSVM load compared to equal gigabytes of large files."
+  wrong:
+    a: "Small files do not disable NICs."
+    c: "Capacity size thresholds do not trigger that slowdown."
+    d: "Both SMB and NFS handle text files natively."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["intelligent tiering, erasure coding and compression", "per-user file storage quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

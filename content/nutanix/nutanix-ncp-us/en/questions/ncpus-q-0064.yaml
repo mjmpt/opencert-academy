@@ -1,0 +1,31 @@
+id: ncpus-q-0064
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security operations team wants Data Lens reports and alerts integrated with their SIEM tooling for centralized monitoring."
+question: "Which reporting capability does Data Lens offer?"
+options:
+  - { id: a, text: "Paper printouts mailed quarterly" }
+  - { id: b, text: "Unencrypted SMS broadcasts to all staff" }
+  - { id: c, text: "Manual screenshots taken every morning" }
+  - { id: d, text: "Automated and customizable reporting including SOC tool integration such as CrowdStrike Falcon NGSIEM" }
+answer: [d]
+explanation:
+  correct: "Data Lens delivers automated, customizable reporting on a defined schedule, including integration with SOC tools such as CrowdStrike Falcon NGSIEM."
+  wrong:
+    a: "Mailed printouts lack real-time SOC visibility."
+    b: "Broadcasting alerts by unencrypted SMS leaks sensitive metadata."
+    c: "Manual screenshots do not scale or automate."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["instant data restore with 1-click recovery", "actionable audit trails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0087
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An Objects upgrade pre-check warns of insufficient disk space for staging the new software bundle."
+question: "What is the proper remediation?"
+options:
+  - { id: a, text: "Ignore the warning and force installation" }
+  - { id: b, text: "Disable WORM and delete production buckets" }
+  - { id: c, text: "Clean up approved obsolete staged bundles or temporary logs and confirm headroom" }
+  - { id: d, text: "Remove the internal storage network VLAN" }
+answer: [c]
+explanation:
+  correct: "Freeing approved obsolete staging bundles or stale log files ensures enough capacity for safe rollback and rolling updates without touching production data."
+  wrong:
+    a: "Forcing an upgrade on a full disk risks corrupted service restarts."
+    b: "Never touch production WORM buckets for upgrade staging space."
+    d: "Removing the storage VLAN disconnects Objects from AOS."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

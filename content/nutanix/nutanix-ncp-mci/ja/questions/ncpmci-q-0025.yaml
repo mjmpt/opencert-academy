@@ -1,0 +1,16 @@
+id: ncpmci-q-0025
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "セキュリティ監査で全 AHV ホストと CVM のパスワードベース SSH ログイン無効化が求められました。"
+question: "鍵ベース SSH 認証を強制しパスワード SSH を無効化する Nutanix 機能はどれですか。"
+options:
+  - { id: a, text: "クラスターロックダウンモード" }
+  - { id: b, text: "イレイジャーコーディング（EC-X）" }
+  - { id: c, text: "Balance-SLB ボンディング" }
+  - { id: d, text: "Advertised Capacity" }
+explanation:
+  correct: "クラスターロックダウンモードはパスワード SSH を無効化し、Prism 登録の承認済み公開鍵による認証を必須にします。"
+  wrong:
+    b: "EC-X はストレージ容量削減機能です。"
+    c: "Balance-SLB はネットワークアップリンクのボンドモードです。"
+    d: "Advertised Capacity はコンテナの論理容量上限です。"

@@ -1,0 +1,31 @@
+id: ncpmci-q-0073
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two datacenters deploy Metro Availability with synchronous storage container stretching across a low-latency link."
+question: "Where should the Metro Availability Witness service be placed to prevent split-brain scenarios?"
+options:
+  - { id: a, text: "In a third independent failure domain outside both data sites" }
+  - { id: b, text: "Inside the primary cluster only" }
+  - { id: c, text: "Inside the secondary cluster only" }
+  - { id: d, text: "On a guest VM protected by the same stretched container" }
+answer: [a]
+explanation:
+  correct: "Placing the Witness in a third independent failure domain lets it break ties cleanly during an inter-site link failure and prevent split-brain."
+  wrong:
+    b: "Putting the Witness in the primary site defeats failure isolation."
+    c: "Putting the Witness in the secondary site defeats failure isolation."
+    d: "A Witness must not depend on the container it arbitrates."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

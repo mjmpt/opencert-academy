@@ -1,0 +1,16 @@
+id: vvfadm-q-0028
+exam: vmware-vvf-admin
+lang: ja
+scenario: "アーキテクトはバージョン 9.0 の Virtual Private Cloud (VPC) ネットワーキング構成要素を確認しています。"
+question: "複数の VPC 間の相互運用性を支援する VPC コンポーネントはどれですか。"
+options:
+  - { id: a, text: "単体の標準スイッチ" }
+  - { id: b, text: "ローカル VM スナップショット" }
+  - { id: c, text: "単一ホストの管理 VMkernel ポート" }
+  - { id: d, text: "共有ゲートウェイ" }
+explanation:
+  correct: "9.0 の VPC ネットワーキングでは、共有ゲートウェイが複数 VPC 間の相互運用性を支援します。"
+  wrong:
+    a: "標準スイッチは個別ホスト上でローカルに動作します。"
+    b: "スナップショットはディスク状態を保存し、VPC トラフィックをルーティングしません。"
+    c: "管理 VMkernel ポートはホスト管理用であり、VPC 間接続用ではありません。"

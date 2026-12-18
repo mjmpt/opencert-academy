@@ -1,0 +1,16 @@
+id: ncpmci-q-0072
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "計画停電中に、Protection Domain をデータ損失ゼロで安全にリモートサイトへ移動したいと考えています。"
+question: "実行すべき Protection Domain 操作はどれですか。"
+options:
+  - { id: a, text: "Remote Site 削除" }
+  - { id: b, text: "NTP 無効化" }
+  - { id: c, text: "非計画 Activate" }
+  - { id: d, text: "計画 Migrate" }
+explanation:
+  correct: "Migrate は稼働中ワークロードを正常停止し、最終差分同期を実行してゼロ損失で所有権を移します。"
+  wrong:
+    a: "Remote Site 削除は複製を壊します。"
+    b: "NTP は維持すべきです。"
+    c: "Activate は送信元到達不能な非計画障害向けです。"

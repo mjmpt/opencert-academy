@@ -1,0 +1,31 @@
+id: ncpmci-q-0071
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch cluster replicates inventory VMs directly to a headquarters cluster without Prism Central Recovery Plans."
+question: "Which two Prism Element constructs must be configured to enable direct Async DR?"
+options:
+  - { id: a, text: "Flow VPCs and Security Policies" }
+  - { id: b, text: "What-If Scenarios and SCMA" }
+  - { id: c, text: "Remote Site pairing and Async DR Protection Domains" }
+  - { id: d, text: "Image Service and Foundation" }
+answer: [c]
+explanation:
+  correct: "Prism Element-based DR pairs clusters directly via Remote Sites and groups protected VMs/Volume Groups inside Protection Domains."
+  wrong:
+    a: "Flow VPCs and Security Policies handle networking and microsegmentation."
+    b: "What-If and SCMA handle capacity and security baselines."
+    d: "Image Service and Foundation handle VM images and initial deployment."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

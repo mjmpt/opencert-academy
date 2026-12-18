@@ -1,0 +1,31 @@
+id: ncpus-q-0077
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A monitoring alert warns that an Objects bucket uses twice the space shown by a standard live-object listing."
+question: "Which two hidden contributors should be inspected inside the bucket?"
+options:
+  - { id: a, text: "Non-current object versions and incomplete multipart uploads" }
+  - { id: b, text: "FSVM home directories and iSCSI LUNs" }
+  - { id: c, text: "Active Directory GPOs and DNS reverse zones" }
+  - { id: d, text: "Local browser history files" }
+answer: [a]
+explanation:
+  correct: "Standard bucket listings show current objects only; non-current versions and interrupted multipart uploads consume significant hidden capacity."
+  wrong:
+    b: "Those belong to Files and Volumes, not Objects buckets."
+    c: "AD and DNS records are not stored as hidden S3 bucket bloat."
+    d: "Browser history is unrelated to Objects capacity."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["object versioning for deeper storage protection", "geo-distributed redundancy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

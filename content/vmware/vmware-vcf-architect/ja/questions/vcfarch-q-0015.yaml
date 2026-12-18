@@ -1,0 +1,16 @@
+id: vcfarch-q-0015
+exam: vmware-vcf-architect
+lang: ja
+scenario: "分析ワークロードを新規構築した vSAN クラスタへ移行する前に、ストレージチームが VCF Operations のベンチマーク機能を使い、目標 SLA に対して IOPS と書き込みレイテンシを確認しています。"
+question: "ここで検証している AMPRS の品質特性はどれですか。"
+options:
+  - { id: a, text: "復旧性 (Recoverability)" }
+  - { id: b, text: "パフォーマンス (Performance)" }
+  - { id: c, text: "セキュリティ (Security)" }
+  - { id: d, text: "管理性 (Manageability)" }
+explanation:
+  correct: "本番移行前の IOPS とレイテンシのベンチマーク測定は、ストレージクラスタが求める応答性とスループットを満たすかを確認する作業であり、パフォーマンスに該当します。"
+  wrong:
+    a: "復旧性は、データ損失や災害後のバックアップ、リストア、RPO、RTO を評価します。"
+    c: "セキュリティは、暗号化、アクセス制御、コンプライアンス状態を検証します。"
+    d: "管理性は、運用のしやすさやライフサイクル管理の効率を評価します。"

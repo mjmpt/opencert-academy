@@ -1,0 +1,16 @@
+id: ncpmci-q-0075
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "既存の Async DR Protection Domain で保護している拠点クラスターに、新しい重要 DB VM を展開しました。"
+question: "その Protection Domain は新しい VM を自動保護しますか。"
+options:
+  - { id: a, text: "はい、すべての新規 VM はデフォルトで自動追加される" }
+  - { id: b, text: "はい、名前が `db` で始まれば自動追加される" }
+  - { id: c, text: "いいえ、Protection Domain には新規 VM や Volume Group の明示的な手動追加が必要" }
+  - { id: d, text: "IDE ディスク使用時のみ自動追加される" }
+explanation:
+  correct: "Category ベースの Protection Policy と異なり、Prism Element の Protection Domain は手動で対象追加が必要です。"
+  wrong:
+    a: "新規 VM は自動追加されません。"
+    b: "命名プレフィックスで自動保護されることはありません。"
+    d: "ディスクバス種別は保護対象追加と無関係です。"

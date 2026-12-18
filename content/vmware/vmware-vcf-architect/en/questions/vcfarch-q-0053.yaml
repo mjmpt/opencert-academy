@@ -1,0 +1,31 @@
+id: vcfarch-q-0053
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A high-throughput database platform uses a dedicated VCF 9.0 vSAN storage cluster. Under heavy batch replication, competing management and host traffic occasionally spikes storage latency."
+question: "Which performance design change is supported for this storage cluster?"
+options:
+  - { id: a, text: "Enable vSAN network traffic separation on the dedicated vSAN storage cluster to isolate storage traffic flows" }
+  - { id: b, text: "Convert the storage cluster to a standard vSAN HCI cluster so traffic separation becomes active" }
+  - { id: c, text: "Force all vSAN, management, and vMotion traffic onto one shared NIC queue without QoS" }
+  - { id: d, text: "Disable link aggregation and cap all storage uplinks at 1 GbE to flatten traffic bursts" }
+answer: [a]
+explanation:
+  correct: "In VCF 9.0, the network traffic separation feature is supported specifically for dedicated vSAN storage clusters (not vSAN HCI), allowing storage traffic flows to be isolated from competing traffic to stabilize latency."
+  wrong:
+    b: "Traffic separation is unavailable when a vSAN HCI deployment option is selected."
+    c: "Sharing a single unprioritized NIC queue increases contention and worsens latency spikes."
+    d: "Capping storage uplinks at 1 GbE severely throttles throughput and degrades storage performance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+    title: "Network Traffic Separation in vSAN Storage Clusters for VCF 9.0"
+    checked: 2026-12-18
+    expect: ["the network traffic separation feature is only available", "it is not available when a vsan hci deployment option has been selected"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

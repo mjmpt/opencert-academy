@@ -1,0 +1,31 @@
+id: ncpmci-q-0070
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Recovery Plan specifies booting databases in Stage 1, middleware in Stage 2, and web servers in Stage 3 after failover."
+question: "Which metric is this orchestration primarily designed to optimize and keep predictable?"
+options:
+  - { id: a, text: "Raw disk compression ratio" }
+  - { id: b, text: "RTO (Recovery Time Objective)" }
+  - { id: c, text: "Physical switch MTU size" }
+  - { id: d, text: "LDAP bind timeout" }
+answer: [b]
+explanation:
+  correct: "Recovery Plans automate ordered startup, delays, IP remapping, and scripting to minimize and standardize RTO."
+  wrong:
+    a: "Compression ratio is controlled at the storage container level."
+    c: "MTU is configured on network infrastructure."
+    d: "LDAP timeout is an authentication setting."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

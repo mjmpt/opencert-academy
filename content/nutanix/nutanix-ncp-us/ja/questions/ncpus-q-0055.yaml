@@ -1,0 +1,16 @@
+id: ncpus-q-0055
+exam: nutanix-ncp-us
+lang: ja
+scenario: "午前 8 時〜 9 時に VDI ログオン遅延が発生し、管理者が Nutanix Files の性能を調査しています。"
+question: "FSVM と AOS の両方で照合すべき指標の組み合わせはどれですか。"
+options:
+  - { id: a, text: "モニター輝度と室温湿度" }
+  - { id: b, text: "ラック搭載の生ディスク総数のみ" }
+  - { id: c, text: "遅延、IOPS、スループット、CPU/メモリ、アクティブ接続数" }
+  - { id: d, text: "廃止プリンタードライバー数" }
+explanation:
+  correct: "遅延、IOPS、スループット、CPU/メモリ負荷、アクティブ接続数を照合することで、FSVM 層と基盤 AOS 層のボトルネックを切り分けられます。"
+  wrong:
+    a: "ストレージ性能指標ではありません。"
+    b: "生ディスク数ではピーク時競合が分かりません。"
+    d: "プリンタードライバーは無関係です。"

@@ -1,0 +1,31 @@
+id: vvfadm-q-0033
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator prepares to enable vSphere Supervisor and VKS Quickstart on an existing VVF cluster."
+question: "Which two cluster services must both be enabled on the target cluster first?"
+options:
+  - { id: a, text: "vSphere DRS and vSphere HA" }
+  - { id: b, text: "FTP and Telnet" }
+  - { id: c, text: "vVols and hybrid vSAN OSA" }
+  - { id: d, text: "Legacy baseline update groups and EVC disabled" }
+answer: [a]
+explanation:
+  correct: "Both vSphere DRS and vSphere HA must be enabled on the target cluster before enabling Supervisor."
+  wrong:
+    b: "FTP and Telnet are insecure legacy protocols unrelated to Supervisor."
+    c: "vVols and hybrid vSAN OSA are deprecated in 9.0."
+    d: "Legacy baselines are not a prerequisite for Supervisor."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+    title: "Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart"
+    checked: 2026-12-18
+    expect: ["both must be enabled on the target cluster", "a storage policy", "management and workload networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

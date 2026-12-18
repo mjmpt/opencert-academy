@@ -1,0 +1,31 @@
+id: ncpus-q-0031
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A financial institution must store seven years of regulatory audit logs in Nutanix Objects so neither users nor admins can delete or overwrite them early."
+question: "Which Nutanix Objects feature enforces this immutability requirement?"
+options:
+  - { id: a, text: "Standard NFS root squash" }
+  - { id: b, text: "Per-user soft quotas" }
+  - { id: c, text: "Write-Once Read-Many (WORM) policies" }
+  - { id: d, text: "Thin provisioning" }
+answer: [c]
+explanation:
+  correct: "WORM policies lock objects for a configured retention period so they cannot be overwritten or deleted until the retention timer expires."
+  wrong:
+    a: "NFS root squash applies to file exports, not S3 immutability."
+    b: "Soft quotas send capacity warnings on Files."
+    d: "Thin provisioning optimizes space allocation, not immutability."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["write-once read-many (worm) policies", "fips 140-2 compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

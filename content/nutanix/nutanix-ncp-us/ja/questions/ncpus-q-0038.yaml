@@ -1,0 +1,16 @@
+id: ncpus-q-0038
+exam: nutanix-ncp-us
+lang: ja
+scenario: "小売チェーンが 40 店舗のエッジデータをサードパーティ製品なしでコアデータセンターへ簡単に同期したいと考えています。"
+question: "このエッジからコアへの同期向けに設計された NUS 機能はどれですか。"
+options:
+  - { id: a, text: "排他 iSCSI Volume Group" }
+  - { id: b, text: "Smart Sync" }
+  - { id: c, text: "手動 USB 輸送" }
+  - { id: d, text: "ローカルブラウザ Cookie" }
+explanation:
+  correct: "Nutanix は Smart Sync を、管理複雑性や追加サードパーティツールなしでエッジデータをコアへ簡潔に同期する機能と説明しています。"
+  wrong:
+    a: "iSCSI Volume Group はブロック接続機能です。"
+    c: "手動 USB 輸送は非効率でエラーが出やすいです。"
+    d: "ブラウザ Cookie は無関係です。"

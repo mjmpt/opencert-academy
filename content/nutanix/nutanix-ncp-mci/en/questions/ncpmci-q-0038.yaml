@@ -1,0 +1,31 @@
+id: ncpmci-q-0038
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A six-node production cluster is configured with cluster-level Redundancy Factor 3 (RF3). A storage admin creates a container for non-critical lab VMs."
+question: "Which replication factor option is available for that lab container?"
+options:
+  - { id: a, text: "RF1 with no redundancy" }
+  - { id: b, text: "Either RF2 or RF3 can be selected at the container level" }
+  - { id: c, text: "Only RF3 is allowed once enabled" }
+  - { id: d, text: "RF4 across four hosts" }
+answer: [b]
+explanation:
+  correct: "On an RF3 cluster, administrators can choose either RF2 or RF3 per container to balance resiliency against usable capacity."
+  wrong:
+    a: "RF1 is not a standard production redundancy factor for containers."
+    c: "RF3 clusters explicitly allow RF2 containers for lower-tier workloads."
+    d: "RF4 is not a supported container replication factor."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

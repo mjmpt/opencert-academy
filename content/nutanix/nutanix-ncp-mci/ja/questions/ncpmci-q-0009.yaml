@@ -1,0 +1,16 @@
+id: ncpmci-q-0009
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "既存の 3 つの AOS クラスターを登録するため、新しい Prism Central を展開する前に登録エラーを防ぎたいと考えています。"
+question: "最初に確認すべき事項はどれですか。"
+options:
+  - { id: a, text: "Prism Central と AOS バージョンの Nutanix 互換性マトリックス" }
+  - { id: b, text: "全ローカル緊急管理者アカウントの削除" }
+  - { id: c, text: "管理 VLAN での DNS 無効化" }
+  - { id: d, text: "デフォルトコンテナでの EC-X 有効化" }
+explanation:
+  correct: "Prism Central と AOS のバージョン不一致は登録失敗を招くため、事前に互換性確認が必要です。"
+  wrong:
+    b: "外部認証障害に備え緊急用ローカル管理者アカウントはボルトに保持します。"
+    c: "DNS は Prism Central 登録と外部連携に必須です。"
+    d: "コンテナの EC-X 設定は登録とは無関係です。"

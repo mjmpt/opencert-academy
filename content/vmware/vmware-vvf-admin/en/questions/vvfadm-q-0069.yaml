@@ -1,0 +1,31 @@
+id: vvfadm-q-0069
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After launching self-service VM provisioning, finance asks who is consuming the most memory and storage across development teams."
+question: "Which governance control gives the org admin visibility into consumption by team?"
+options:
+  - { id: a, text: "Resource tracking dashboards and quotas per project/organization" }
+  - { id: b, text: "Removing all project tags" }
+  - { id: c, text: "Deleting expired tickets immediately" }
+  - { id: d, text: "Hiding VM counts from administrators" }
+answer: [a]
+explanation:
+  correct: "Usage tracking dashboards allow the org admin to track resource allocation, active leases, and consumption trends by team."
+  wrong:
+    b: "Removing tags destroys cost and ownership attribution."
+    c: "Deleting tickets erases audit history."
+    d: "Hiding VM counts removes capacity governance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["the org admin can track", "content hub is used to manage content", "policy as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

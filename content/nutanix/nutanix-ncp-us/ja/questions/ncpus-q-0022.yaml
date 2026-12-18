@@ -1,0 +1,16 @@
+id: ncpus-q-0022
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Windows 技術者が SMB で CAD 図面を作成し、Linux 計算ノードが NFS で同じ図面を一貫した権限で読み取る必要があります。"
+question: "Nutanix Files でマルチプロトコルアクセスを構成する際の必須要件はどれですか。"
+options:
+  - { id: a, text: "SMB と NFS 両方の認証を無効化する" }
+  - { id: b, text: "ネイティブプロトコルを選択し AD SID と UNIX UID/GID の一貫したマッピングを設定する" }
+  - { id: c, text: "同一共有を iSCSI Volume Group として二重マウントする" }
+  - { id: d, text: "Windows クライアントへ NFSv2 のみ強制する" }
+explanation:
+  correct: "マルチプロトコルアクセスでは、権限評価のネイティブプロトコル選択と AD SID および UNIX UID/GID の一貫したユーザーマッピングが必須です。"
+  wrong:
+    a: "認証無効化は重大なセキュリティリスクです。"
+    c: "Volumes ブロックストレージとは別仕組みです。"
+    d: "各クライアントは標準の SMB/NFS を使います。"

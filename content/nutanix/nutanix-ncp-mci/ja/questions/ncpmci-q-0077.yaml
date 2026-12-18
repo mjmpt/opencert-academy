@@ -1,0 +1,16 @@
+id: ncpmci-q-0077
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "来四半期に新規 VM 25 台を収容する予定があり、発注前に必要な追加ノード数を把握したいと考えています。"
+question: "実テレメトリに対して将来負荷増をシミュレーションできる Prism Central 機能はどれですか。"
+options:
+  - { id: a, text: "What-If キャパシティ計画シナリオ" }
+  - { id: b, text: "クラスターロックダウンモード" }
+  - { id: c, text: "SSH 鍵ローテーション" }
+  - { id: d, text: "IDE エミュレーション" }
+explanation:
+  correct: "What-If シナリオは予定 VM 追加（vCPU、RAM、ストレージ）を実データへ重ねて試算し、推奨ノード拡張数を算出します。"
+  wrong:
+    b: "ロックダウンは SSH 制限機能です。"
+    c: "鍵ローテーションは管理アクセス保護です。"
+    d: "IDE エミュレーションは旧ディスクバスです。"

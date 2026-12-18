@@ -1,0 +1,31 @@
+id: vcfarch-q-0045
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An availability design must protect a production vSAN cluster against a single top-of-rack switch failure or rack PDU outage without interrupting running VMs."
+question: "Which architectural control directly meets this availability requirement?"
+options:
+  - { id: a, text: "Configure vSAN fault domains aligned to physical racks so data replicas are distributed across separate racks" }
+  - { id: b, text: "Place all nodes in a single rack with dual power cords connected to the same PDU" }
+  - { id: c, text: "Disable rack awareness so vSAN stores all object components on whichever hosts have the most free capacity" }
+  - { id: d, text: "Use local VM snapshots inside the same datastore to survive a rack outage" }
+answer: [a]
+explanation:
+  correct: "Aligning vSAN fault domains to physical racks ensures that data copies and witnesses are placed in different failure boundaries, keeping storage available if an entire rack or top-of-rack switch fails."
+  wrong:
+    b: "Connecting both power cords to the same PDU leaves a single point of failure for the entire rack."
+    c: "Without rack awareness, multiple replicas can land in the same rack and fail together."
+    d: "Local snapshots share the same underlying storage objects and do not protect against a rack outage."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

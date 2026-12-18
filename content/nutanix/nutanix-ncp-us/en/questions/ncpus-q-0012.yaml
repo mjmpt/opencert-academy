@@ -1,0 +1,31 @@
+id: ncpus-q-0012
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After Objects deployment completes, a backup tool fails to connect using HTTPS because it rejects the default self-signed certificate."
+question: "What should the administrator plan or apply for production client trust?"
+options:
+  - { id: a, text: "Switch the backup job to unencrypted plain text permanently" }
+  - { id: b, text: "Disable S3 access keys for anonymous writes" }
+  - { id: c, text: "Recreate the AOS cluster from scratch" }
+  - { id: d, text: "Install a trusted CA-signed TLS certificate matching the endpoint FQDN" }
+answer: [d]
+explanation:
+  correct: "Production backup software and SDKs commonly reject self-signed certificates by default; installing a CA-signed TLS certificate matching the FQDN ensures trusted HTTPS access."
+  wrong:
+    a: "Removing encryption exposes credentials and backup payloads."
+    b: "Anonymous writes bypass authentication and do not fix TLS trust errors."
+    c: "Rebuilding AOS is completely unnecessary to update an endpoint certificate."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

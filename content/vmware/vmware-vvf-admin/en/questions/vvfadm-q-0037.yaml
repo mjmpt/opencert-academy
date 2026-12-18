@@ -1,0 +1,31 @@
+id: vvfadm-q-0037
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A stateful database running inside a VKS cluster requests a PersistentVolumeClaim (PVC)."
+question: "How does vSphere Supervisor determine the fault tolerance and placement of the backing virtual disk?"
+options:
+  - { id: a, text: "By mapping the assigned vCenter storage policy (SPBM) to a Kubernetes StorageClass" }
+  - { id: b, text: "By asking developers to log into the storage array CLI" }
+  - { id: c, text: "By storing database files inside DNS TXT records" }
+  - { id: d, text: "By placing all volumes on the host boot USB drive" }
+answer: [a]
+explanation:
+  correct: "vCenter SPBM policies map to Kubernetes StorageClasses so PVCs automatically receive compliant backing storage."
+  wrong:
+    b: "Developers consume StorageClasses via Kubernetes APIs without array CLI access."
+    c: "DNS records cannot store database volumes."
+    d: "Host boot media cannot host resilient persistent container volumes."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["control plan, referred to as the vsphere supervisor", "vsphere namespaces", "resource boundaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0031
+exam: nutanix-ncp-us
+lang: ja
+scenario: "金融機関が規制監査ログを 7 年間、ユーザーや管理者でも早期削除・上書きできない状態で Nutanix Objects に保存する必要があります。"
+question: "この不変性要件を実現する Nutanix Objects の機能はどれですか。"
+options:
+  - { id: a, text: "標準 NFS root squash" }
+  - { id: b, text: "ユーザー単位ソフトクォータ" }
+  - { id: c, text: "Write-Once Read-Many（WORM）ポリシー" }
+  - { id: d, text: "シンプロビジョニング" }
+explanation:
+  correct: "WORM ポリシーは設定した保持期間が満了するまでオブジェクトの上書きや削除をロックします。"
+  wrong:
+    a: "NFS root squash はファイルエクスポート向けです。"
+    b: "ソフトクォータは Files の容量警告です。"
+    d: "シンプロビジョニングは容量割当最適化であり不変性ではありません。"

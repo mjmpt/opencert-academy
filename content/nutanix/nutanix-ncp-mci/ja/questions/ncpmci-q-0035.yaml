@@ -1,0 +1,16 @@
+id: ncpmci-q-0035
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "AHV 上で Windows Server VM を新規構築中、インストーラーが仮想ハードディスクを認識しません。"
+question: "不足している可能性が最も高い前提要素はどれですか。"
+options:
+  - { id: a, text: "Flow マイクロセグメンテーションポリシー" }
+  - { id: b, text: "S3 バケット認証情報" }
+  - { id: c, text: "Nutanix VirtIO ドライバー" }
+  - { id: d, text: "リモートサイトペアリング" }
+explanation:
+  correct: "Windows ゲストはセットアップ時に AHV の仮想 SCSI ストレージを認識するため Nutanix VirtIO ドライバーが必要です。"
+  wrong:
+    a: "Flow ポリシーは通信制御用でありディスク認識には無関係です。"
+    b: "S3 認証情報はオブジェクトストア用です。"
+    d: "リモートサイトは DR 複製設定です。"

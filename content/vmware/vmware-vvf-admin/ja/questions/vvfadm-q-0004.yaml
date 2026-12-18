@@ -1,0 +1,16 @@
+id: vvfadm-q-0004
+exam: vmware-vvf-admin
+lang: ja
+scenario: "中堅企業が複数の vSphere クラスターを運用しており、フルプライベートクラウド自動化スタックを導入せずに統合運用、キャパシティ計画、コンテナ対応を実現したいと考えています。"
+question: "これらの要件に最も適したプラットフォームはどれですか。"
+options:
+  - { id: a, text: "単体の非管理 ESX ホスト" }
+  - { id: b, text: "デスクトップ仮想化ソフトウェア" }
+  - { id: c, text: "パブリッククラウドのオブジェクトストレージのみ" }
+  - { id: d, text: "VMware vSphere Foundation (VVF)" }
+explanation:
+  correct: "VVF はコア vSphere 仮想化に統合運用、ストレージの柔軟性、Kubernetes 対応をまとめて提供します。"
+  wrong:
+    a: "単体 ESX ホストには一元運用、キャパシティ分析、マルチクラスター管理がありません。"
+    b: "デスクトップ仮想化は企業クラスター運用の要件を満たしません。"
+    c: "オブジェクトストレージだけでは vSphere クラスターやワークロードを実行できません。"

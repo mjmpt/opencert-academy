@@ -1,0 +1,31 @@
+id: ncpus-q-0048
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In a data lifecycle review, an operations lead asks why primary flash performance suffers over time even without new applications."
+question: "How does data age analytics in Data Lens help solve this?"
+options:
+  - { id: a, text: "By disabling read caching on all disks" }
+  - { id: b, text: "By blocking all user logins every Friday" }
+  - { id: c, text: "By deleting random folders until free space reaches 50%" }
+  - { id: d, text: "By tracking hot, warm, and cold data usage to drive smart tiering decisions" }
+answer: [d]
+explanation:
+  correct: "Data age analytics illuminates hot, warm, and cold data so teams can tier inactive files off primary flash and optimize both cost and performance."
+  wrong:
+    a: "Disabling caching degrades performance."
+    b: "Blocking users disrupts business operations."
+    c: "Random deletion causes catastrophic data loss."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["data age analytics", "tier off warm and cold data into compatible nutanix objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

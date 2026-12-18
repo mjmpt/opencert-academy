@@ -1,0 +1,31 @@
+id: ncpus-q-0081
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a routine rolling CVM restart, a Windows Server Failover Cluster reports a brief disk disconnect on its Nutanix Volumes LUN."
+question: "What configuration gap most commonly causes disks to drop during single-CVM maintenance?"
+options:
+  - { id: a, text: "Missing or misconfigured MPIO (or overly aggressive OS disk timeout values)" }
+  - { id: b, text: "Enabled FIPS 140-2 encryption" }
+  - { id: c, text: "Using a distributed Files share" }
+  - { id: d, text: "Too many object tags on S3 buckets" }
+answer: [a]
+explanation:
+  correct: "Without properly configured MPIO redundant sessions and recommended OS disk timeouts, restarting the serving CVM drops the single active path."
+  wrong:
+    b: "FIPS encryption on Objects does not drop iSCSI sessions."
+    c: "Files shares are separate from Volumes iSCSI paths."
+    d: "Object tags do not affect iSCSI multipathing."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

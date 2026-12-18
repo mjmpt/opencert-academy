@@ -1,0 +1,31 @@
+id: ncpmci-q-0048
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer is asked to shrink a 500 GB vDisk containing 200 GB of data down to 250 GB directly inside Prism."
+question: "What should the engineer do?"
+options:
+  - { id: a, text: "Force-shrink the vDisk in Prism immediately" }
+  - { id: b, text: "Reboot the CVM twice" }
+  - { id: c, text: "Change the bus to IDE to shrink it" }
+  - { id: d, text: "Do not shrink in place; attach a new 250 GB disk and migrate the data safely" }
+answer: [d]
+explanation:
+  correct: "In-place shrinking of an attached vDisk risks truncating guest filesystem data; migrate data to a new smaller disk instead."
+  wrong:
+    a: "Shrinking in place is unsupported and risks data corruption."
+    b: "Rebooting CVMs does not change vDisk size."
+    c: "Changing bus types does not support safe shrinking."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

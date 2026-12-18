@@ -1,0 +1,31 @@
+id: vcfarch-q-0063
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization runs a mature standalone vSphere environment managed by a dedicated vCenter and wants to onboard it into VCF 9.0 without rebuilding every VM from scratch."
+question: "How does VCF 9.0 convergence represent that existing vCenter after import?"
+options:
+  - { id: a, text: "It deletes the existing vCenter and discards all VM inventory metadata" }
+  - { id: b, text: "It converts the vCenter into a standalone ESXi host inside the management cluster" }
+  - { id: c, text: "The existing vCenter is added as a workload domain in VCF 9.0" }
+  - { id: d, text: "It forces every VM to be exported to OVF and manually re-imported into a new domain" }
+answer: [c]
+explanation:
+  correct: "When converging a VMware vSphere environment to VCF 9.0, the existing vCenter will be added as a workload domain, bringing current clusters under VCF lifecycle and operations management."
+  wrong:
+    a: "Convergence imports rather than destroys existing vCenter inventory."
+    b: "vCenter remains a management appliance for the domain, not an ESXi host."
+    d: "Full OVF export and re-import is unnecessary for converging the existing vCenter."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/05/how-to-converge-a-vmware-vsphere-environment-to-vmware-cloud-foundation-9-0/
+    title: "How to Converge a VMware vSphere Environment to VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["the vcenter will be added as a workload domain", "configuration changes to support the import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

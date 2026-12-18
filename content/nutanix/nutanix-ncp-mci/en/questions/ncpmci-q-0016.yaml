@@ -1,0 +1,31 @@
+id: ncpmci-q-0016
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After creating a new AHV VLAN subnet, VMs work on Host 1 but lose connectivity immediately after live migration to Host 3."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Prism Central is out of license capacity" }
+  - { id: b, text: "Host 3 has a different NTP server" }
+  - { id: c, text: "The VM is missing NGT" }
+  - { id: d, text: "The new VLAN ID is not trunked on Host 3's physical switch ports" }
+answer: [d]
+explanation:
+  correct: "Every host in the cluster must have the same VM VLAN IDs trunked on its uplinks so live-migrated VMs keep network connectivity."
+  wrong:
+    a: "Licensing does not drop VLAN traffic selectively on a single host."
+    b: "NTP skew does not block Layer 2 VLAN switching on a host."
+    c: "NGT is not required for basic VLAN Layer 2 forwarding."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

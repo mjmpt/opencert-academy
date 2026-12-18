@@ -1,0 +1,16 @@
+id: ncpus-q-0073
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Nutanix Objects 向け夜間バックアップが S3 エラー `RequestTimeTooSkewed` で失敗しました。"
+question: "根本原因と適切な修正方法はどれですか。"
+options:
+  - { id: a, text: "S3 クライアントと Objects クラスター間の時刻ずれ。NTP 同期を修正する" }
+  - { id: b, text: "WORM 保持期限切れ。バケットを削除する" }
+  - { id: c, text: "NFS エクスポート不足。Linux IP を追加する" }
+  - { id: d, text: "iSCSI IQN 誤り。MPIO を有効化する" }
+explanation:
+  correct: "S3 Signature V4 は大きな時刻ずれを拒否します。クライアントと Objects/AOS クラスター間の NTP 同期を修正してください。"
+  wrong:
+    b: "WORM はこのエラー原因ではありません。"
+    c: "NFS エクスポートは Files の設定です。"
+    d: "IQN と MPIO は Volumes の設定です。"

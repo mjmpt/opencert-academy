@@ -1,0 +1,16 @@
+id: ncpmci-q-0049
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ある組織がアプリ改修なしで、VMware vSphere と Microsoft Hyper-V 上の本番 VM 50 台を Nutanix AHV へ移行したいと考えています。"
+question: "このような異種ハイパーバイザー移行を統合管理する Nutanix ツールはどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Nutanix Data Lens" }
+  - { id: c, text: "Nutanix Objects" }
+  - { id: d, text: "Life Cycle Manager" }
+explanation:
+  correct: "Nutanix Move はリファクタリングなしで vSphere、Hyper-V、AWS などから AHV への移行を自動化します。"
+  wrong:
+    b: "Data Lens はランサムウェア/データ保護監視製品です。"
+    c: "Objects は S3 互換オブジェクトストレージです。"
+    d: "LCM はソフトウェア/ファームウェア更新ツールです。"

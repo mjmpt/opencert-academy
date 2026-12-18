@@ -1,0 +1,16 @@
+id: ncpmci-q-0023
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "チームが同一ゴールデンイメージから作成した数百台の永続 VDI デスクトップを展開します。"
+question: "類似性の高いクローンデータで大きな追加容量削減をもたらす最適化機能はどれですか。"
+options:
+  - { id: a, text: "インライン圧縮の無効化" }
+  - { id: b, text: "全ディスクの IDE 化" }
+  - { id: c, text: "重複排除（Deduplication）" }
+  - { id: d, text: "CHAP 認証の有効化" }
+explanation:
+  correct: "重複排除は VDI プールや繰り返しテンプレートのようなクローン間の同一ブロックを取り除きます。"
+  wrong:
+    a: "圧縮を無効化すると物理容量を無駄に消費します。"
+    b: "IDE バス選択はブロック重複を減らしません。"
+    d: "CHAP は iSCSI アクセス保護機能です。"

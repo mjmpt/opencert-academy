@@ -1,0 +1,31 @@
+id: ncpus-q-0011
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An analytics team plans a modest 20 TB initial dataset on Nutanix Objects, but expects very high concurrent S3 PUT/GET request rates."
+question: "How should the administrator select the Objects sizing profile?"
+options:
+  - { id: a, text: "Always select the minimum worker profile when initial TB is low" }
+  - { id: b, text: "Disable TLS to reduce worker VM overhead" }
+  - { id: c, text: "Choose a sizing profile with enough worker VMs, CPU, and memory for request concurrency" }
+  - { id: d, text: "Deploy only one Objects VM without redundancy" }
+answer: [c]
+explanation:
+  correct: "Object storage performance depends on metadata and request processing as well as disk capacity, so high concurrency requires adequate worker VMs, CPU, and memory."
+  wrong:
+    a: "Choosing the smallest profile ignores high concurrency metadata overhead."
+    b: "Disabling TLS weakens security and is unacceptable in production."
+    d: "Deploying a single non-redundant VM violates high-availability design."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

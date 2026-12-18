@@ -1,0 +1,31 @@
+id: vcfarch-q-0035
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization classifies its applications into Tier-1 revenue systems (no tolerance for single-rack outage) and Tier-2 internal tools (brief restarts acceptable). You are drafting the conceptual resilience view."
+question: "Which representation belongs in the Conceptual Model?"
+options:
+  - { id: a, text: "NVMe drive serial numbers assigned to each ESXi disk group." }
+  - { id: b, text: "Specific vSAN RAID-5/6 stripe width parameters for every VM disk." }
+  - { id: c, text: "Exact BGP AS numbers used between top-of-rack switches." }
+  - { id: d, text: "Service tiers mapping Tier-1 and Tier-2 workloads to their respective fault-isolation and availability expectations." }
+answer: [d]
+explanation:
+  correct: "Mapping business application tiers to conceptual fault-isolation and availability expectations communicates resilience intent clearly without prematurely locking in disk serials, stripe widths, or BGP AS numbers."
+  wrong:
+    a: "NVMe serial numbers are physical asset inventory items."
+    b: "Storage policy stripe parameters belong in logical/physical storage design."
+    c: "BGP AS numbers are physical/network implementation parameters."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

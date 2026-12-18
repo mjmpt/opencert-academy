@@ -1,0 +1,31 @@
+id: ncpus-q-0023
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IT team is consolidating legacy Linux NFS exports and Windows SMB shares onto Nutanix Files."
+question: "Which capability accelerates onboarding those existing shares onto Files?"
+options:
+  - { id: a, text: "Manually burning files to optical media" }
+  - { id: b, text: "Formatting target disks with FAT32" }
+  - { id: c, text: "Native migration for both NFS and SMB shares (plus API automation)" }
+  - { id: d, text: "Converting all shares into S3 WORM buckets first" }
+answer: [c]
+explanation:
+  correct: "Nutanix Unified Storage includes native migration tooling for both NFS and SMB shares, along with API access for scripting automation."
+  wrong:
+    a: "Optical media transfer is impractical for enterprise shares."
+    b: "FAT32 is not used for Nutanix Files shares."
+    d: "Converting file shares to WORM buckets first breaks normal share migration."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["metro file sync and file server near-sync", "native migration of data from both nfs and smb shares"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

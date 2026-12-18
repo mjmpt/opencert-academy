@@ -1,0 +1,31 @@
+id: ncpus-q-0038
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A retail chain collects edge camera and telemetry data at 40 branch stores and needs simple synchronization back to the core datacenter without extra third-party tools."
+question: "Which Nutanix Unified Storage capability is designed for this edge-to-core workflow?"
+options:
+  - { id: a, text: "Exclusive iSCSI Volume Groups" }
+  - { id: b, text: "Smart Sync" }
+  - { id: c, text: "Manual USB shipping" }
+  - { id: d, text: "Local browser cookies" }
+answer: [b]
+explanation:
+  correct: "Nutanix describes Smart Sync as simplifying the synchronization of edge data into the core without management complexity and additional third-party tools."
+  wrong:
+    a: "iSCSI Volume Groups serve block storage, not edge-to-core file sync."
+    c: "Manual USB shipping is slow and error-prone."
+    d: "Browser cookies are unrelated to storage replication."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["geo-federated global namespaces", "smart sync simplifies the sync of edge data into the core"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

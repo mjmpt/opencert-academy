@@ -1,0 +1,31 @@
+id: ncpus-q-0076
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An S3 client returns `SignatureDoesNotMatch` when calling Nutanix Objects through an enterprise web proxy."
+question: "Which diagnostic check best isolates this error?"
+options:
+  - { id: a, text: "Increase WORM retention to 10 years" }
+  - { id: b, text: "Delete all non-current versions" }
+  - { id: c, text: "Restart every AD domain controller" }
+  - { id: d, text: "Verify secret key accuracy, endpoint URL, and whether the proxy modifies signed HTTP headers" }
+answer: [d]
+explanation:
+  correct: "`SignatureDoesNotMatch` commonly arises from a mistyped secret key, mismatched endpoint configuration, or an intermediary proxy rewriting signed request headers."
+  wrong:
+    a: "Changing WORM retention does not fix signature mismatches."
+    b: "Deleting versions destroys history without fixing authentication."
+    c: "AD restarts are unrelated to S3 header signing."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

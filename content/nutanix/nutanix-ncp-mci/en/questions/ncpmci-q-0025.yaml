@@ -1,0 +1,31 @@
+id: ncpmci-q-0025
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security audit requires disabling password-based SSH logins on all AHV hosts and CVMs."
+question: "Which Nutanix feature enforces key-based SSH authentication and disables password SSH?"
+options:
+  - { id: a, text: "Cluster lockdown mode" }
+  - { id: b, text: "Erasure coding (EC-X)" }
+  - { id: c, text: "Balance-SLB bonding" }
+  - { id: d, text: "Advertised container capacity" }
+answer: [a]
+explanation:
+  correct: "Cluster lockdown mode disables password-based SSH login and requires approved SSH public keys uploaded through Prism."
+  wrong:
+    b: "EC-X is a storage space-reduction feature."
+    c: "Balance-SLB is a network uplink bonding mode."
+    d: "Advertised capacity caps logical storage container size."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfarch-q-0068
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.11]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform architect is designing self-service consumption in VCF Automation using the All Apps organization model. Business units want autonomy to consume resources once platform foundations are ready."
+question: "How should the consumption strategy divide responsibilities?"
+options:
+  - { id: a, text: "Have business units build physical switches and provider gateways before requesting VMs" }
+  - { id: b, text: "Require the central platform team to manually click through every single developer VM request" }
+  - { id: c, text: "Give every developer Org Admin rights across all other business units simultaneously" }
+  - { id: d, text: "Ensure provider networking plumbing is in place first, then let each organization's Org Admin manage self-service within its scope" }
+answer: [d]
+explanation:
+  correct: "An All Apps organization configuration works cleanly when platform teams establish the required networking plumbing first and delegate scoped self-service administration to each Org Admin."
+  wrong:
+    a: "Physical switches and provider gateways remain platform team responsibilities."
+    b: "Manually fulfilling every VM request defeats automated self-service consumption."
+    c: "Granting cross-organization Org Admin rights breaks tenant isolation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+    title: "VMware Cloud Foundation Automation: All Apps Organization Configurations"
+    checked: 2026-12-18
+    expect: ["org admin", "networking plumbing is in place"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

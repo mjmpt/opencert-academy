@@ -1,0 +1,31 @@
+id: vcfarch-q-0050
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an incident bridge for intermittent packet drops, compute admins inspect one tool while network admins inspect another. Neither team shares a single view of correlated VM and network behavior."
+question: "Which VCF 9.0 manageability design decision addresses this operational gap?"
+options:
+  - { id: a, text: "Keep separate tools and require teams to email CSV exports to each other during every outage" }
+  - { id: b, text: "Centralize network metrics and properties into VCF Operations to unify network operations with compute and storage visibility" }
+  - { id: c, text: "Remove network metrics from monitoring dashboards to keep alert volume lower" }
+  - { id: d, text: "Grant every administrator direct CLI access to every top-of-rack switch as the primary diagnostic workflow" }
+answer: [b]
+explanation:
+  correct: "VCF 9.0 brings network metrics and properties directly into VCF Operations, supporting unified network operations alongside compute and storage telemetry to reduce mean time to resolution."
+  wrong:
+    a: "Emailing CSV exports slows incident triage and prevents live correlation across layers."
+    c: "Hiding network metrics removes the exact evidence needed to isolate packet drops."
+    d: "Relying on ad-hoc CLI access does not provide a shared operational view and increases error risk during outages."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

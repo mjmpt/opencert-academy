@@ -1,0 +1,31 @@
+id: vvfadm-q-0005
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an incident review, a guest operating system crashed because of an application memory leak, while other VMs on the same physical server kept running normally."
+question: "Which virtualization property prevented the crash from affecting neighboring workloads?"
+options:
+  - { id: a, text: "VM execution isolation provided by the hypervisor" }
+  - { id: b, text: "Shared datastore locking" }
+  - { id: c, text: "DNS round-robin load balancing" }
+  - { id: d, text: "Manual ticket escalation" }
+answer: [a]
+explanation:
+  correct: "The hypervisor isolates each VM inside its own execution boundary so a guest OS crash stays contained."
+  wrong:
+    b: "Shared datastore locking coordinates storage access, not guest OS memory isolation."
+    c: "DNS load balancing routes client requests and does not isolate guest crashes."
+    d: "Ticketing processes do not contain hypervisor runtime failures."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

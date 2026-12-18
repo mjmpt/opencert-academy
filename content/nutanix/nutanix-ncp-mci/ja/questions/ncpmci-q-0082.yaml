@@ -1,0 +1,16 @@
+id: ncpmci-q-0082
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ERP VM が毎日午後に遅くなり、Prism 分析チャートでゲスト CPU 使用率は中程度なのに CPU Ready 時間が高くなっています。"
+question: "高い CPU Ready は何を示していますか。"
+options:
+  - { id: a, text: "VM ディスクが完全満杯である" }
+  - { id: b, text: "VM が命令実行のために物理ホストの CPU コア割り当てを待っている" }
+  - { id: c, text: "クラスターライセンスが失効している" }
+  - { id: d, text: "Flow Isolation ポリシーが vNIC を削除した" }
+explanation:
+  correct: "高い CPU Ready はホスト上の CPU スケジューリング競合（隣接負荷や過剰 vCPU 割り当て）を示します。"
+  wrong:
+    a: "ディスク満杯はストレージエラーとして表れます。"
+    c: "ライセンス失効は CPU Ready を起こしません。"
+    d: "Flow Isolation は通信遮断であり CPU 待ちではありません。"

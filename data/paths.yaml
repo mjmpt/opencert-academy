@@ -244,9 +244,10 @@ certs:
   - { id: scrum-psmi, vendor: "Scrum.org", code: "PSM I", name: "Professional Scrum Master I (PSM I)", level: 1, domains: [business, development], exam: psm-i, url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification" }
 
   # Infrastructure paths checked 2026-12-18. Both VMware administrator VCPs
-  # are professional credentials. Arrows suggest a study sequence.
-  - { id: vm-vvf, vendor: VMware, code: 2V0-16.25, name: "VMware Certified Professional: VMware vSphere Foundation Administrator", level: 3, domains: [cloud], next: [vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vvf-administrator" }
-  - { id: vm-vcf, vendor: VMware, code: 2V0-17.25, name: "VMware Certified Professional: VMware Cloud Foundation Administrator", level: 3, domains: [cloud], exam: vmware-vcf-admin, next: [vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-administrator" }
+  # and the VCF architect VCP are professional credentials. Arrows suggest a study sequence.
+  - { id: vm-vvf, vendor: VMware, code: 2V0-16.25, name: "VMware Certified Professional: VMware vSphere Foundation Administrator", level: 3, domains: [cloud], exam: vmware-vvf-admin, next: [vm-vcf, vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vvf-administrator" }
+  - { id: vm-vcf, vendor: VMware, code: 2V0-17.25, name: "VMware Certified Professional: VMware Cloud Foundation Administrator", level: 3, domains: [cloud], exam: vmware-vcf-admin, next: [vm-vcf-arch, vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-administrator" }
+  - { id: vm-vcf-arch, vendor: VMware, code: 2V0-13.25, name: "VMware Certified Professional: VMware Cloud Foundation Architect", level: 3, domains: [cloud], exam: vmware-vcf-architect, next: [vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-architect" }
   - { id: vm-vcap-admin, vendor: VMware, code: 3V0-11.26, name: "VMware Certified Advanced Professional: VMware Cloud Foundation Administrator", level: 4, domains: [cloud], url: "https://www.broadcom.com/support/education/vmware/certification/vcap-vcf-administrator9" }
 
   # Citrix publishes tracks and levels. These labels describe the study path.
@@ -260,8 +261,9 @@ certs:
   - { id: ctx-security3, vendor: Citrix, name: "Security Professional", level: 3, domains: [security], next: [ctx-security4], url: "https://www.citrix.com/training-and-certifications" }
   - { id: ctx-security4, vendor: Citrix, name: "Security Expert", level: 4, domains: [security], url: "https://www.citrix.com/training-and-certifications" }
 
-  - { id: ntx-nca, vendor: Nutanix, code: NCA, name: "Nutanix Certified Associate", level: 2, domains: [cloud], exam: nutanix-nca, next: [ntx-ncp], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-associate" }
-  - { id: ntx-ncp, vendor: Nutanix, code: NCP-MCI, name: "Nutanix Certified Professional: Multicloud Infrastructure", level: 3, domains: [cloud], next: [ntx-ncm], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-multicloud-infrastructure" }
+  - { id: ntx-nca, vendor: Nutanix, code: NCA, name: "Nutanix Certified Associate", level: 2, domains: [cloud], exam: nutanix-nca, next: [ntx-ncp, ntx-ncp-us], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-associate" }
+  - { id: ntx-ncp, vendor: Nutanix, code: NCP-MCI, name: "Nutanix Certified Professional: Multicloud Infrastructure", level: 3, domains: [cloud], exam: nutanix-ncp-mci, next: [ntx-ncm], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-multicloud-infrastructure" }
+  - { id: ntx-ncp-us, vendor: Nutanix, code: NCP-US, name: "Nutanix Certified Professional: Unified Storage", level: 3, domains: [cloud], exam: nutanix-ncp-us, next: [ntx-ncm], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-unified-storage" }
   - { id: ntx-ncm, vendor: Nutanix, code: NCM-MCI, name: "Nutanix Certified Master: Multicloud Infrastructure", level: 4, domains: [cloud], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-ncm-mci" }
 
   # Veeam Data Platform training and certification requirements, 2026-12-18.

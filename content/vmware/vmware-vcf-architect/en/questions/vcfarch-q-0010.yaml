@@ -1,0 +1,31 @@
+id: vcfarch-q-0010
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "While planning a VCF 9.0 deployment, the project lead writes: 'All existing application teams already use consistent vSphere tag names that map cleanly to cost centers.' Nobody has audited the live environment yet."
+question: "How should this statement be recorded in the architecture document?"
+options:
+  - { id: a, text: "Assumption, because it is currently unverified and must be validated during discovery." }
+  - { id: b, text: "Constraint, because it restricts which automation tools can be used." }
+  - { id: c, text: "Requirement, because stakeholders expect clean cost-center reporting." }
+  - { id: d, text: "Design decision, because the architecture team chose a tagging standard." }
+answer: [a]
+explanation:
+  correct: "An assumption is a statement accepted as true for planning purposes without proof yet. Because no one has audited the existing vSphere tags, it must be tracked as an assumption and verified before deployment."
+  wrong:
+    b: "A constraint limits options; an unverified claim about current tag quality is not a restriction."
+    c: "A requirement defines a needed capability or outcome, whereas this statement asserts a current condition that has not been checked."
+    d: "A design decision records a deliberate choice among alternatives with rationale, not an unchecked claim about legacy data."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

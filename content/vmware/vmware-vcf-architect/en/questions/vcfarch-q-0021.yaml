@@ -1,0 +1,31 @@
+id: vcfarch-q-0021
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The architecture team chose infrastructure-level vSAN fault domain HA over application-level replication for a legacy database cluster that lacks native active-active clustering."
+question: "Which implication should be recorded in the design decision table?"
+options:
+  - { id: a, text: "Application teams must rewrite the legacy database into microservices before go-live." }
+  - { id: b, text: "Additional physical racks or nodes are needed to satisfy fault domain placement, while legacy workloads gain rack-failure protection without code changes." }
+  - { id: c, text: "vSAN eliminates all need for off-cluster backups and disaster recovery planning." }
+  - { id: d, text: "Zero network links are required between fault domains for data synchronization." }
+answer: [b]
+explanation:
+  correct: "Documenting design implications captures both benefits and trade-offs: infrastructure-level fault domain HA protects the legacy database without application rewrites, but requires sufficient hosts and rack separation to maintain fault domain placement."
+  wrong:
+    a: "Infrastructure-level HA was specifically selected to avoid rewriting the legacy database."
+    c: "High availability protects against hardware failures, not logical corruption or site loss, so backups and DR remain necessary."
+    d: "Nodes across fault domains still require reliable, low-latency network connectivity to replicate vSAN data."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

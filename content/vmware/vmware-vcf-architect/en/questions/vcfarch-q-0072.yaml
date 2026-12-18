@@ -1,0 +1,31 @@
+id: vcfarch-q-0072
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.12]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A NOC team supporting 12 VCF workload domains manages separate alert queues for compute, storage, and network teams. During P1 incidents, duplicated tickets mask the true root cause across shared infrastructure."
+question: "Which monitoring architecture best reduces alert noise and improves triage speed?"
+options:
+  - { id: a, text: "Forward every raw host and switch warning to all three teams simultaneously without grouping" }
+  - { id: b, text: "Disable network alerts permanently because compute admins already watch VM CPU usage" }
+  - { id: c, text: "Ask each workload domain owner to build an isolated local monitoring server with custom alert rules" }
+  - { id: d, text: "Consolidate network metrics and properties into unified VCF Operations dashboards and workflows supporting integrated network operations" }
+answer: [d]
+explanation:
+  correct: "Bringing network metrics and properties into VCF Operations gives the NOC a single correlated view for network operations alongside compute and storage, reducing siloed alert queues and speeding root-cause isolation."
+  wrong:
+    a: "Broadcasting ungrouped warnings worsens alert fatigue and obscures the actual root cause."
+    b: "CPU metrics cannot detect packet drops, link flapping, or network path saturation."
+    c: "Isolated per-domain monitoring servers fragment visibility and increase operational overhead."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

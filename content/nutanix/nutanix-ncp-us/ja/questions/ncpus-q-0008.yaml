@@ -1,0 +1,16 @@
+id: ncpus-q-0008
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Nutanix Objects の設計レビューで、同僚がオブジェクトメタデータ管理用に外部 SQL データベースを用意しようと提案しました。"
+question: "Nutanix Objects で外部メタデータデータベースが不要な理由はどれですか。"
+options:
+  - { id: a, text: "メタデータ機能をサポートしていないため" }
+  - { id: b, text: "メタデータはクライアント端末のみに保存されるため" }
+  - { id: c, text: "Nutanix Volumes の LUN ヘッダーへ全タグを格納するため" }
+  - { id: d, text: "メタデータが各オブジェクト本体と一緒に保持されるため" }
+explanation:
+  correct: "Nutanix Objects ではメタデータがオブジェクトに直接付随して保持されるため、外部データベース不要で水平拡張できます。"
+  wrong:
+    a: "Objects はカスタムメタデータとタグを標準サポートします。"
+    b: "メタデータはサーバー側のオブジェクトと一体管理されます。"
+    c: "Volumes LUN ヘッダーには保存されません。"

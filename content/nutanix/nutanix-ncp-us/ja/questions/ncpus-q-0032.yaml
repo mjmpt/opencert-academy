@@ -1,0 +1,16 @@
+id: ncpus-q-0032
+exam: nutanix-ncp-us
+lang: ja
+scenario: "医療分野のコンプライアンス担当者が、Nutanix Objects 内データの暗号化準拠基準を確認しています。"
+question: "Nutanix Objects の製品ページで強調されている暗号化準拠基準はどれですか。"
+options:
+  - { id: a, text: "WEP 64 ビット" }
+  - { id: b, text: "平文 Base64 エンコード" }
+  - { id: c, text: "TLS 1.0 のみ" }
+  - { id: d, text: "FIPS 140-2 準拠" }
+explanation:
+  correct: "Nutanix Objects は規制データ保護向けに FIPS 140-2 準拠レベルの統合暗号化を提供します。"
+  wrong:
+    a: "WEP は旧式の無線規格です。"
+    b: "Base64 は符号化であり暗号化ではありません。"
+    c: "TLS 1.0 は非推奨の古いプロトコルです。"

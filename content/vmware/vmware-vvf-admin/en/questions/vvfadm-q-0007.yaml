@@ -1,0 +1,31 @@
+id: vvfadm-q-0007
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company runs three standalone vCenter servers. During a Saturday batch run, a datastore filled up because an alert appeared only inside one vCenter web client."
+question: "Which operational change most directly prevents this blind spot?"
+options:
+  - { id: a, text: "Add more CPU cores to each ESX host" }
+  - { id: b, text: "Keep alerts local but check each vCenter once a month" }
+  - { id: c, text: "Connect all clusters to centralized operations dashboards with routed on-call alerting" }
+  - { id: d, text: "Disable datastore alarms during weekend jobs" }
+answer: [c]
+explanation:
+  correct: "Centralized operations visibility combined with routed alerting ensures warnings reach on-call staff before outages occur."
+  wrong:
+    a: "Extra CPU cores do not solve datastore capacity visibility or alerting."
+    b: "Monthly manual checks cannot catch rapid weekend capacity exhaustion."
+    d: "Disabling alarms increases the chance of an undetected outage."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

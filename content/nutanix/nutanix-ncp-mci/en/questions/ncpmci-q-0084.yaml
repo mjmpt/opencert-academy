@@ -1,0 +1,31 @@
+id: ncpmci-q-0084
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users report slowness every day strictly between 14:00 and 15:00. An operator checks only live 'right now' CPU gauges at 10:00 and finds nothing wrong."
+question: "Which Prism troubleshooting approach correctly isolates the afternoon spike?"
+options:
+  - { id: a, text: "Immediately add 8 vCPUs to the VM" }
+  - { id: b, text: "Ignore the ticket until a hard outage happens" }
+  - { id: c, text: "Reboot all hosts during lunch" }
+  - { id: d, text: "Correlate Alerts, Events, Tasks, and Analysis Charts specifically across the 14:00 to 15:00 window" }
+answer: [d]
+explanation:
+  correct: "Aligning historical analysis charts, Tasks, Events, and Alerts to the exact incident window reveals recurring batch jobs, backups, or host contention."
+  wrong:
+    a: "Blindly adding vCPUs can worsen CPU Ready contention."
+    b: "Ignoring recurring latency escalations risks a broader outage."
+    c: "Unnecessary host reboots disrupt production without proving root cause."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

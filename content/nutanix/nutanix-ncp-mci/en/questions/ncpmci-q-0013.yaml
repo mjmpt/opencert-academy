@@ -1,0 +1,31 @@
+id: ncpmci-q-0013
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer changes an AHV virtual switch bond mode to Balance-TCP without updating the upstream physical switch ports."
+question: "What is the most likely result?"
+options:
+  - { id: a, text: "Packet drops or unreachable hosts due to missing LACP aggregation" }
+  - { id: b, text: "Automatic switch port LACP creation" }
+  - { id: c, text: "Higher single-flow throughput immediately" }
+  - { id: d, text: "Automatic migration to Active-Backup" }
+answer: [a]
+explanation:
+  correct: "Balance-TCP requires matching 802.3ad LACP port channels on upstream physical switches; mismatched settings cause drops and connectivity loss."
+  wrong:
+    b: "AHV does not automatically reconfigure physical switch port channels."
+    c: "Misconfigured LACP degrades or breaks connectivity instead of improving speed."
+    d: "Balance-TCP does not silently turn into Active-Backup without proper switch alignment."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

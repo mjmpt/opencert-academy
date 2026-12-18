@@ -1,0 +1,16 @@
+id: ncpmci-q-0028
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "コンプライアンスチームが Nutanix Unified Storage 上の非構造化データ向けにランサムウェア検知、異常監視、持ち出し防止を求めています。"
+question: "この要件に対応する Nutanix 製品はどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Prism Element リモートサイト" }
+  - { id: d, text: "Nutanix Data Lens" }
+explanation:
+  correct: "Nutanix Data Lens は非構造化データのアクセス挙動を監視し、ランサムウェアや持ち出し脅威の検知・遮断・復旧を支援します。"
+  wrong:
+    a: "Nutanix Move は AHV への VM 移行ツールです。"
+    b: "Foundation Central は初期展開自動化ツールです。"
+    c: "リモートサイトはクラスター間 DR 複製機能です。"

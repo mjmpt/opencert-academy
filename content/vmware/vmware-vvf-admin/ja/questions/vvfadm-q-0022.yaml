@@ -1,0 +1,16 @@
+id: vvfadm-q-0022
+exam: vmware-vvf-admin
+lang: ja
+scenario: "企業は既存の Fibre Channel SAN アレイを新しい vSphere Foundation クラスターでも継続利用したいと考えています。"
+question: "FC LUN 上で複数 ESX ホストから同時アクセスできるクラスター型ブロックストレージを提供するデータストア形式はどれですか。"
+options:
+  - { id: a, text: "NFS" }
+  - { id: b, text: "VMFS" }
+  - { id: c, text: "ローカル FAT32" }
+  - { id: d, text: "Content Hub" }
+explanation:
+  correct: "VMFS は Fibre Channel、iSCSI、NVMe-oF LUN 上にフォーマットされるクラスター型ブロックファイルシステムです。"
+  wrong:
+    a: "NFS は FC ブロック LUN ではなく IP ネットワーク上のファイルストレージです。"
+    c: "FAT32 は ESX のクラスターデータストア形式ではありません。"
+    d: "Content Hub はテンプレートやブループリントを管理します。"

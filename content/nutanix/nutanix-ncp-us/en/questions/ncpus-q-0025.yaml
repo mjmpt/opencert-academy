@@ -1,0 +1,31 @@
+id: ncpus-q-0025
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database team asks for block storage that can serve both AHV virtual machines and physical bare-metal servers from the same AOS cluster."
+question: "Which Nutanix Unified Storage service meets this requirement?"
+options:
+  - { id: a, text: "Nutanix Volumes" }
+  - { id: b, text: "Nutanix Data Lens" }
+  - { id: c, text: "Nutanix Files standard share" }
+  - { id: d, text: "Nutanix Objects WORM bucket" }
+answer: [a]
+explanation:
+  correct: "Nutanix Volumes delivers scale-out block storage built on AOS that can be accessed simultaneously by VMs and external iSCSI clients."
+  wrong:
+    b: "Data Lens provides analytics and ransomware defense, not block storage."
+    c: "Files serves SMB/NFS file shares, not raw block LUNs."
+    d: "Objects serves S3 object storage, not block devices."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

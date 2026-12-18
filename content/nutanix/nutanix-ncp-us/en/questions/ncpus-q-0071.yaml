@@ -1,0 +1,31 @@
+id: ncpus-q-0071
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Linux server times out when trying to mount an NFS export hosted on Nutanix Files."
+question: "Which first diagnostic step isolates the block cleanly?"
+options:
+  - { id: a, text: "Delete all FSVM snapshots" }
+  - { id: b, text: "Disable Active Directory worldwide" }
+  - { id: c, text: "Verify network routing/firewall reachability and the NFS export client allowlist" }
+  - { id: d, text: "Format the Linux root disk" }
+answer: [c]
+explanation:
+  correct: "NFS mount timeouts typically trace to blocked ports, routing/VLAN issues, or the Linux client IP missing from the export allowlist."
+  wrong:
+    a: "Deleting snapshots does not fix NFS network timeouts."
+    b: "Disabling AD causes widespread enterprise outages."
+    d: "Formatting the client disk destroys the server."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

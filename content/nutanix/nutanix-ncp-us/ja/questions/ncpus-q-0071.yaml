@@ -1,0 +1,16 @@
+id: ncpus-q-0071
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Linux サーバーが Nutanix Files 上の NFS エクスポートをマウントしようとしてタイムアウトします。"
+question: "原因を適切に切り分ける最初の診断手順はどれですか。"
+options:
+  - { id: a, text: "全 FSVM スナップショットを削除する" }
+  - { id: b, text: "Active Directory を全社停止する" }
+  - { id: c, text: "ネットワーク経路/ファイアウォール到達性と NFS エクスポート許可リストを確認する" }
+  - { id: d, text: "Linux のルートディスクをフォーマットする" }
+explanation:
+  correct: "NFS マウントタイムアウトの多くはポート遮断、ルーティング/VLAN 問題、またはエクスポート許可リスト漏れに起因します。"
+  wrong:
+    a: "スナップショット削除はタイムアウト修正になりません。"
+    b: "AD 停止は全社障害を引き起こします。"
+    d: "ルートディスク初期化はサーバー破壊です。"

@@ -1,0 +1,31 @@
+id: ncpmci-q-0011
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A scale-out Prism Central deployment runs three VMs on a five-node AHV cluster."
+question: "How should those three Prism Central VMs be placed across physical hosts?"
+options:
+  - { id: a, text: "Pinned onto the same single host to minimize latency" }
+  - { id: b, text: "Deployed without network access" }
+  - { id: c, text: "Separated onto distinct physical hosts using anti-affinity" }
+  - { id: d, text: "Placed inside the same guest OS" }
+answer: [c]
+explanation:
+  correct: "Separating scale-out Prism Central VMs onto distinct hosts prevents one hardware failure from taking down the entire management plane."
+  wrong:
+    a: "Co-locating all three VMs creates a single point of failure."
+    b: "Prism Central VMs require network connectivity to manage clusters."
+    d: "Each scale-out node is a separate VM."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

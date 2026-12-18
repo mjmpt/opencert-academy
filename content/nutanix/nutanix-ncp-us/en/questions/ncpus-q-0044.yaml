@@ -1,0 +1,31 @@
+id: ncpus-q-0044
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company wants to identify warm and cold files on primary flash and tier them off to lower-cost storage targets."
+question: "Which targets does Nutanix Data Lens highlight for smart tiering?"
+options:
+  - { id: a, text: "DVD-R burners only" }
+  - { id: b, text: "USB flash drives attached to user laptops" }
+  - { id: c, text: "Unformatted swap partitions" }
+  - { id: d, text: "Compatible Nutanix Objects, AWS S3, Wasabi, and Azure Blob storage" }
+answer: [d]
+explanation:
+  correct: "Data Lens highlights smart tiering of warm and cold data into compatible Nutanix Objects, AWS S3, Wasabi, and Azure Blob storage to optimize primary performance and cost."
+  wrong:
+    a: "Optical media is not a smart tiering target."
+    b: "Laptop USB drives are not enterprise tiering targets."
+    c: "Swap partitions do not store tiered unstructured data."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["data age analytics", "tier off warm and cold data into compatible nutanix objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

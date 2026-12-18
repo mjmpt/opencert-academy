@@ -1,0 +1,16 @@
+id: vcfarch-q-0005
+exam: vmware-vcf-architect
+lang: ja
+scenario: "アーキテクトが、VMware Cloud Foundation 9.0 を導入するグローバル製造業向けに 3 つの標準設計成果物を準備しています。"
+question: "概念設計 (Conceptual Model) に含めるべき記述はどれですか。"
+options:
+  - { id: a, text: "ラック A1 から A4 の vSAN VMkernel インターフェースに MTU 9000 の VLAN 240 を割り当てる。" }
+  - { id: b, text: "複数の VCF インスタンスを統合されたプライベートクラウドフリートとして運用し、開発部門と ERP 部門に標準サービスを提供する。" }
+  - { id: c, text: "64 コア CPU、1 TB RAM、デュアル 100 GbE NIC を搭載した ESXi ホストを導入する。" }
+  - { id: d, text: "管理ワークロードドメイン内で NTP サーバー ntp1.corp.internal と ntp2.corp.internal を設定する。" }
+explanation:
+  correct: "概念設計では、ハードウェア型番、IP アドレス、VLAN 番号などを固定せずに、上位のビジネス機能、相互関係、サービス境界を表現します。"
+  wrong:
+    a: "具体的な VLAN ID、MTU 値、ラック番号は物理設計に含めます。"
+    c: "CPU コア数、メモリ容量、NIC 速度は物理設計の仕様です。"
+    d: "具体的な NTP サーバーの FQDN は物理実装の詳細です。"

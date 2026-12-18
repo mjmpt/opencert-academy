@@ -1,0 +1,31 @@
+id: ncpmci-q-0009
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before deploying a new Prism Central instance to register three existing AOS clusters, the engineer wants to prevent registration errors."
+question: "What should be verified first?"
+options:
+  - { id: a, text: "The Nutanix compatibility matrix between Prism Central and AOS versions" }
+  - { id: b, text: "Removing all local break-glass admin accounts" }
+  - { id: c, text: "Disabling DNS on the management VLAN" }
+  - { id: d, text: "Enabling EC-X on the default container" }
+answer: [a]
+explanation:
+  correct: "Mismatched Prism Central and AOS versions can block cluster registration or break lifecycle workflows, so verify compatibility first."
+  wrong:
+    b: "Keep a break-glass local admin account vaulted in case external auth fails."
+    c: "DNS is required for Prism Central registration and integrations."
+    d: "Container EC-X settings are unrelated to Prism Central registration."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

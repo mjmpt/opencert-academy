@@ -1,0 +1,31 @@
+id: vvfadm-q-0054
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An infrastructure team wants to update both ESX and server BIOS/NIC firmware in a single coordinated cluster maintenance pass."
+question: "Which optional component of a cluster image enables this integration?"
+options:
+  - { id: a, text: "Legacy baseline script" }
+  - { id: b, text: "Firmware and drivers add-on integrated with a hardware support manager (HSM)" }
+  - { id: c, text: "Static guest OS customization file" }
+  - { id: d, text: "Local SSH crontab job" }
+answer: [b]
+explanation:
+  correct: "Integrating a hardware support manager (HSM) adds a firmware and drivers add-on to the declarative cluster image."
+  wrong:
+    a: "Legacy baselines are replaced by image-based management in 9.0."
+    c: "Guest customization configures VM OS settings, not server BIOS."
+    d: "SSH cron jobs are unmanaged and risk inconsistent firmware states."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

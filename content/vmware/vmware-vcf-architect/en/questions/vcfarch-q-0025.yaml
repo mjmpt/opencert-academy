@@ -1,0 +1,31 @@
+id: vcfarch-q-0025
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF 9.0 design promises faster network operations by collecting network metrics and properties inside VCF Operations. Before handover to the 24x7 NOC, the architect must finalize the validation strategy."
+question: "Which set of criteria makes the validation plan complete and actionable?"
+options:
+  - { id: a, text: "Verify end-to-end ingestion of expected network metrics and properties, trigger a simulated link/congestion event to confirm alerts fire within SLA, and have a NOC operator complete triage using the new runbook." }
+  - { id: b, text: "Confirm that VCF Operations finishes booting and display its login screen during the handover meeting." }
+  - { id: c, text: "Export a list of hostnames to CSV and email it to the network team lead." }
+  - { id: d, text: "Mark validation complete as soon as the installation script exits with code zero." }
+answer: [a]
+explanation:
+  correct: "Effective operational validation tests data collection, alert generation, and human workflow together. Confirming metric ingestion, alert timing on a simulated event, and NOC runbook execution ensures the design truly improves network operations."
+  wrong:
+    b: "Viewing a login screen only proves the web UI is reachable, not that network telemetry or operations workflows work."
+    c: "A static hostname CSV does not validate dynamic network metrics collection or alerting."
+    d: "An exit code of zero confirms installation completed, not that operational requirements are satisfied."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

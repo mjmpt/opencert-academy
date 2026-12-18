@@ -1,0 +1,16 @@
+id: vvfadm-q-0034
+exam: vmware-vvf-admin
+lang: ja
+scenario: "プラットフォーム管理者は、3 つのソフトウェアチームが同じ Supervisor クラスター上で互いのリソースを見たり CPU 上限を超えたりせずに Kubernetes ワークロードを展開できるようにしたいと考えています。"
+question: "リソース境界と RBAC 分離を提供する構成要素はどれですか。"
+options:
+  - { id: a, text: "共有の vCenter root ログイン" }
+  - { id: b, text: "専用の vSphere Namespace" }
+  - { id: c, text: "ローカル ESX SSH アカウント" }
+  - { id: d, text: "未分割の単一 VM フォルダー" }
+explanation:
+  correct: "vSphere Namespace は専用の権限、クォータ、ストレージポリシーを備えたガバナンスとリソースの境界を作ります。"
+  wrong:
+    a: "root ログイン共有は分離と監査性を失わせます。"
+    c: "開発者ワークロードに ESX SSH アカウントを使うべきではありません。"
+    d: "単なる VM フォルダーは Kubernetes クォータや Namespace API 分離を強制しません。"

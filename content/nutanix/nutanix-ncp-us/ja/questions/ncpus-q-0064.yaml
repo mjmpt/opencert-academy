@@ -1,0 +1,16 @@
+id: ncpus-q-0064
+exam: nutanix-ncp-us
+lang: ja
+scenario: "SOC チームが、集中監視のため Data Lens のレポートとアラートを SIEM ツールへ連携したいと考えています。"
+question: "Data Lens が提供するレポート機能はどれですか。"
+options:
+  - { id: a, text: "四半期ごとの紙印刷郵送" }
+  - { id: b, text: "全社員への平文 SMS 一斉送信" }
+  - { id: c, text: "毎朝の手動スクリーンショット" }
+  - { id: d, text: "CrowdStrike Falcon NGSIEM 等の SOC 連携を含む自動・カスタマイズ可能なレポート" }
+explanation:
+  correct: "Data Lens は CrowdStrike Falcon NGSIEM などの SOC ツール連携を含む自動カスタマイズレポートを提供します。"
+  wrong:
+    a: "紙郵送はリアルタイム監視になりません。"
+    b: "平文 SMS 一斉送信は情報漏えいになります。"
+    c: "手動キャプチャは自動化できません。"

@@ -1,0 +1,16 @@
+id: ncpus-q-0076
+exam: nutanix-ncp-us
+lang: ja
+scenario: "企業プロキシ経由で Nutanix Objects を呼び出す S3 クライアントが `SignatureDoesNotMatch` を返します。"
+question: "このエラーを切り分ける最適な診断チェックはどれですか。"
+options:
+  - { id: a, text: "WORM 保持期間を 10 年へ延ばす" }
+  - { id: b, text: "全非現行バージョンを削除する" }
+  - { id: c, text: "全 AD ドメインコントローラーを再起動する" }
+  - { id: d, text: "シークレットキーの正確性、エンドポイント URL、プロキシによる署名ヘッダー改変有無を確認する" }
+explanation:
+  correct: "`SignatureDoesNotMatch` はシークレットキー誤記、エンドポイント不一致、またはプロキシによる署名ヘッダー改変が主因です。"
+  wrong:
+    a: "WORM 変更では解決しません。"
+    b: "旧版削除は認証修正になりません。"
+    c: "AD 再起動は無関係です。"

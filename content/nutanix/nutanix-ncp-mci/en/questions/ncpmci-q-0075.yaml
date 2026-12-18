@@ -1,0 +1,31 @@
+id: ncpmci-q-0075
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team deploys a new critical database VM inside a branch cluster protected by an existing Async DR Protection Domain."
+question: "Will the Protection Domain protect the new VM automatically?"
+options:
+  - { id: a, text: "Yes, every new VM is always auto-added by default" }
+  - { id: b, text: "Yes, if its name starts with `db`" }
+  - { id: c, text: "No, Protection Domains require explicit manual addition of new VMs or Volume Groups" }
+  - { id: d, text: "Only if the VM uses IDE disks" }
+answer: [c]
+explanation:
+  correct: "Unlike category-based Prism Central Protection Policies, Prism Element Protection Domains require manually adding new VMs and Volume Groups."
+  wrong:
+    a: "Protection Domains do not auto-protect arbitrary new VMs."
+    b: "VM naming prefixes do not trigger Protection Domain membership."
+    d: "Disk bus type does not affect Protection Domain enrollment."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

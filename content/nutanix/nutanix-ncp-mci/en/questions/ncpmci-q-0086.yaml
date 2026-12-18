@@ -1,0 +1,31 @@
+id: ncpmci-q-0086
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer must apply coordinated AOS, AHV, BIOS, and NIC firmware updates across a production cluster with minimal risk."
+question: "Which Nutanix tool automates inventory, dependency checks, pre-upgrade validation, and rolling updates?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Life Cycle Manager (LCM)" }
+  - { id: c, text: "Flow Virtual Networking" }
+  - { id: d, text: "Nutanix Data Lens" }
+answer: [b]
+explanation:
+  correct: "Life Cycle Manager (LCM) automates full-stack discovery, dependency ordering, pre-upgrade health checks, and non-disruptive rolling updates."
+  wrong:
+    a: "Nutanix Move migrates VMs between hypervisors."
+    c: "Flow Virtual Networking provides overlay VPC networking."
+    d: "Data Lens monitors unstructured data security."
+sources:
+  - url: https://www.nutanix.com/products/life-cycle-manager
+    title: "Nutanix Life Cycle Manager"
+    checked: 2026-12-18
+    expect: ["automated dependency management", "automates pre-upgrade health checks", "preserve availability during the upgrade process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

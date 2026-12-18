@@ -1,0 +1,31 @@
+id: vvfadm-q-0042
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team plans to upgrade an existing environment to 9.0 and asks what must be checked before purchasing hardware or scheduling maintenance."
+question: "Which pre-deployment check is essential before starting a 9.0 rollout?"
+options:
+  - { id: a, text: "Disable NTP across all hosts to simplify setup" }
+  - { id: b, text: "Check hardware and firmware compatibility with 9.0" }
+  - { id: c, text: "Skip BIOS review because all older drivers work automatically" }
+  - { id: d, text: "Remove DNS reverse lookup records" }
+answer: [b]
+explanation:
+  correct: "Checking hardware and firmware compatibility with 9.0 prevents driver gaps and unsupported server components mid-window."
+  wrong:
+    a: "Disabling NTP breaks certificate validation and SSO authentication."
+    c: "Older drivers and firmware may be incompatible with version 9.0."
+    d: "Reverse DNS lookup is required for reliable vCenter and host deployment."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["hardware requirements for the vsan express storage architecture (esa) are significantly different", "check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0009
+exam: nutanix-ncp-us
+lang: ja
+scenario: "管理者が Prism Central での新規 Nutanix Objects 導入に向け IP 予約を準備しています。"
+question: "Objects 導入時に静的 IP プールが必要な二つのネットワークはどれですか。"
+options:
+  - { id: a, text: "クライアント向けパブリックネットワークと内部ストレージネットワーク" }
+  - { id: b, text: "iSCSI CHAP ネットワークとテープ SAN ファブリック" }
+  - { id: c, text: "アウトオブバンド IPMI ネットワークのみ" }
+  - { id: d, text: "単一のデスクトップ向け DHCP サブネット" }
+explanation:
+  correct: "Objects 導入には S3 クライアント/LB 向けのパブリックネットワークと、Objects VM と AOS を接続する内部ストレージネットワークの静的 IP が必要です。"
+  wrong:
+    b: "テープ SAN や iSCSI CHAP は Objects 導入に不要です。"
+    c: "IPMI のみでは S3 や内部ストレージ通信を運べません。"
+    d: "デスクトップ向け DHCP サブネットは本番 S3 基盤に不適切です。"

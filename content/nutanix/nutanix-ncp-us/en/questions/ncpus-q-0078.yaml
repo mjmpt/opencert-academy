@@ -1,0 +1,31 @@
+id: ncpus-q-0078
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Geo-distributed replication between two Nutanix Objects sites falls steadily behind during large nightly ingest jobs."
+question: "Which metrics should the administrator compare first?"
+options:
+  - { id: a, text: "Monitor resolution and keyboard layout" }
+  - { id: b, text: "Objects worker VM CPU/memory, AOS cluster load, and inter-site WAN bandwidth/latency" }
+  - { id: c, text: "NFS root squash settings" }
+  - { id: d, text: "SMB per-user soft quotas" }
+answer: [b]
+explanation:
+  correct: "Replication lag typically points to worker VM saturation, underlying AOS contention, or insufficient WAN bandwidth/latency between primary and secondary sites."
+  wrong:
+    a: "Workstation display settings do not affect replication."
+    c: "NFS root squash is a Files setting."
+    d: "SMB soft quotas are a Files setting."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["object versioning for deeper storage protection", "geo-distributed redundancy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

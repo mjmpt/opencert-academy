@@ -1,0 +1,31 @@
+id: vcfarch-q-0042
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An architect is producing the physical network design for two new VCF 9.0 clusters: one disaggregated vSAN storage cluster that requires isolated storage traffic paths, and one general-purpose vSAN HCI cluster."
+question: "How should the physical design represent VCF 9.0 vSAN network traffic separation across these two clusters?"
+options:
+  - { id: a, text: "Apply the same dedicated traffic separation profile to both clusters to keep physical uplink designs identical" }
+  - { id: b, text: "Configure vSAN network traffic separation only on the dedicated vSAN storage cluster, and plan standard HCI uplinks separately" }
+  - { id: c, text: "Enable vSAN network traffic separation on the HCI cluster only by connecting all hosts to a single 10 GbE uplink" }
+  - { id: d, text: "Avoid planning physical uplinks for the storage cluster because traffic separation eliminates physical NIC requirements" }
+answer: [b]
+explanation:
+  correct: "Because VCF 9.0 limits vSAN network traffic separation to dedicated vSAN storage clusters and does not offer it for vSAN HCI deployments, the physical design must apply the feature only where supported."
+  wrong:
+    a: "The feature is unavailable for vSAN HCI deployments, so applying the same profile to both clusters creates an unbuildable design."
+    c: "A single 10 GbE uplink neither enables the unsupported HCI feature nor provides physical redundancy."
+    d: "Traffic separation still relies on redundant physical NICs and switch uplinks to carry each separated traffic type."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+    title: "Network Traffic Separation in vSAN Storage Clusters for VCF 9.0"
+    checked: 2026-12-18
+    expect: ["the network traffic separation feature is only available", "it is not available when a vsan hci deployment option has been selected"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

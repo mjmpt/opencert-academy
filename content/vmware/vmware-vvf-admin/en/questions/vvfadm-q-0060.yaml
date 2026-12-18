@@ -1,0 +1,31 @@
+id: vvfadm-q-0060
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a live performance outage bridge, an engineer suggests changing CPU limits, network MTU, and storage policies all at the same time."
+question: "Why does a structured troubleshooting workflow advise against this?"
+options:
+  - { id: a, text: "ESX forbids changing more than one setting per year" }
+  - { id: b, text: "Centralized dashboards shut down automatically" }
+  - { id: c, text: "vMotion deletes VMs when settings change" }
+  - { id: d, text: "Changing multiple layers simultaneously hides which change fixed the root cause or introduced new issues" }
+answer: [d]
+explanation:
+  correct: "Testing one hypothesis at a time preserves diagnostic clarity and avoids introducing unrelated regressions during an outage."
+  wrong:
+    a: "ESX has no annual setting-change limit."
+    b: "Dashboards stay active during changes."
+    c: "vMotion does not delete VMs on policy changes."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

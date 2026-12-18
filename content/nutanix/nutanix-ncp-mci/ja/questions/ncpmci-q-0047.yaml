@@ -1,0 +1,16 @@
+id: ncpmci-q-0047
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "20 台の独立した Linux Web サーバーが、アップロード画像の共有ディレクトリへ同時読み書きする必要があります。"
+question: "この要件に安全に対応する Nutanix Unified Storage サービスはどれですか。"
+options:
+  - { id: a, text: "クラスタファイルシステムなしの共有生 iSCSI ブロックディスク" }
+  - { id: b, text: "単一 VM ローカル vDisk" }
+  - { id: c, text: "Nutanix Files（NFS/SMB）" }
+  - { id: d, text: "IPMI 仮想メディア" }
+explanation:
+  correct: "Nutanix Files は複数クライアントからの安全な同時アクセス向けに SMB と NFS ファイル共有を提供します。"
+  wrong:
+    a: "クラスタ対応ファイルシステムなしの生ブロック同時書込はデータ破損を起こします。"
+    b: "ローカル vDisk は単一 VM 専用です。"
+    d: "IPMI 仮想メディアは OS インストール用 ISO 向けです。"

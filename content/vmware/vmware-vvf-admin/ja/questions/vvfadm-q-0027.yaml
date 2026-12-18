@@ -1,0 +1,16 @@
+id: vvfadm-q-0027
+exam: vmware-vvf-admin
+lang: ja
+scenario: "ネットワーク管理者は、新しいホストの VMkernel インターフェース (`vmk1`) からフラグメント禁止でエンドツーエンドのジャンボフレーム疎通を検証したいと考えています。"
+question: "ESX から直接 MTU 到達性をテストするコマンドはどれですか。"
+options:
+  - { id: a, text: "esxcli license list" }
+  - { id: b, text: "ping -c 1 localhost" }
+  - { id: c, text: "vmkping -I vmk1 -d -s 8972 <target-ip>" }
+  - { id: d, text: "nslookup <target-ip>" }
+explanation:
+  correct: "vmkping に -I (インターフェース)、-d (フラグメント禁止)、-s 8972 を指定すると、指定 VMkernel 上で 9000 バイトのエンドツーエンド MTU を検証できます。"
+  wrong:
+    a: "esxcli license list はライセンス確認であり MTU 検証ではありません。"
+    b: "localhost への ping はホスト外へ出ず MTU を検証しません。"
+    d: "nslookup は DNS 名前解決のテストであり MTU 検証ではありません。"

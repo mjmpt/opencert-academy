@@ -1,0 +1,31 @@
+id: ncpus-q-0024
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A critical hospital share on an NUS PRO deployment requires near-zero RPO across two closely located datacenter buildings."
+question: "Which advanced replication feature targets this Files requirement?"
+options:
+  - { id: a, text: "Per-user soft quota notifications" }
+  - { id: b, text: "Object tagging only" }
+  - { id: c, text: "Disabling compression on FSVMs" }
+  - { id: d, text: "Metro File Sync (with the required advanced replication entitlement)" }
+answer: [d]
+explanation:
+  correct: "NUS PRO includes access to advanced replication capabilities such as Metro File Sync and File Server Near-Sync when licensed appropriately for strict RPO requirements."
+  wrong:
+    a: "Quotas manage capacity, not site-level replication."
+    b: "Object tagging organizes metadata inside Objects."
+    c: "Disabling compression does not provide disaster recovery replication."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["metro file sync and file server near-sync", "native migration of data from both nfs and smb shares"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0063
+exam: nutanix-ncp-us
+lang: ja
+scenario: "コンプライアンスチームが、過去四半期の規制対象ファイルへのアクセスと権限変化を示す定期証跡を求めています。"
+question: "Nutanix Data Lens が監査・ガバナンス支援対象として明記している規制はどれですか。"
+options:
+  - { id: a, text: "FCC 無線免許のみ" }
+  - { id: b, text: "DOT 道路交通法のみ" }
+  - { id: c, text: "GDPR、HIPAA、SOX" }
+  - { id: d, text: "海上輸送マニフェストのみ" }
+explanation:
+  correct: "Nutanix Data Lens は監査証跡、アクセスパターン監視、データ経過期間/権限可視化で GDPR、HIPAA、SOX などの準拠支援を明記しています。"
+  wrong:
+    a: "FCC 無線規則とは無関係です。"
+    b: "道路交通法は IT 監査規制ではありません。"
+    d: "海上輸送規約ではありません。"

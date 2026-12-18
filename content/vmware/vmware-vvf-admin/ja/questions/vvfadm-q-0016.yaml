@@ -1,0 +1,16 @@
+id: vvfadm-q-0016
+exam: vmware-vvf-admin
+lang: ja
+scenario: "パッチ適用作業中にホストをメンテナンスモードへ移行しようとしたところ停止しました。"
+question: "自動 DRS 退避を妨げる典型的な VM 構成はどれですか。"
+options:
+  - { id: a, text: "割り当てられた標準の VM ネットワークポートグループ" }
+  - { id: b, text: "通常の CPU シェア" }
+  - { id: c, text: "インストール済み VMware Tools" }
+  - { id: d, text: "マウントされたローカル CD/DVD ISO またはローカルデータストア接続" }
+explanation:
+  correct: "マウントされたローカル ISO メディアやローカル専用ストレージは VM を特定ホストに縛り付け、vMotion 退避を阻害します。"
+  wrong:
+    a: "クラスター共通のポートグループは退避を妨げません。"
+    b: "通常の CPU シェアはライブ移行を妨げません。"
+    c: "VMware Tools はゲスト運用を支援し、vMotion を妨げません。"

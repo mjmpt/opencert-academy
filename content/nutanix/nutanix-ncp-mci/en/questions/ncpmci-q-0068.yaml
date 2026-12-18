@@ -1,0 +1,31 @@
+id: ncpmci-q-0068
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A business requires a 10-minute RPO between two datacenters whose WAN latency exceeds the limit for Synchronous Replication."
+question: "Which replication tier fits this requirement?"
+options:
+  - { id: a, text: "Manual annual tape export" }
+  - { id: b, text: "Asynchronous hourly replication only" }
+  - { id: c, text: "Disabling remote replication" }
+  - { id: d, text: "NearSync Replication (1 to 15-minute RPO)" }
+answer: [d]
+explanation:
+  correct: "NearSync Replication provides 1 to 15-minute RPO using frequent lightweight snapshots without requiring Synchronous Replication latency limits."
+  wrong:
+    a: "Annual exports miss a 10-minute RPO completely."
+    b: "Hourly async replication cannot meet a 10-minute RPO target."
+    c: "Disabling replication leaves zero DR protection."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

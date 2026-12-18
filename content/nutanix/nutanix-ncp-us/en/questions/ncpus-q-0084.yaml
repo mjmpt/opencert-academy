@@ -1,0 +1,31 @@
+id: ncpus-q-0084
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During troubleshooting, an engineer suggests disabling the IQN whitelist on a production Volume Group permanently so 'any host can connect.'"
+question: "Why should this suggestion be rejected?"
+options:
+  - { id: a, text: "Disabling whitelisting speeds up MPIO automatically" }
+  - { id: b, text: "IQN lists are required only for SMB shares" }
+  - { id: c, text: "Wildcard access improves database latency" }
+  - { id: d, text: "Opening a block volume to unauthorized hosts risks security exposure and file-system corruption" }
+answer: [d]
+explanation:
+  correct: "Allowing any unauthenticated host to attach to a production block Volume Group creates severe data breach and simultaneous-write corruption risks."
+  wrong:
+    a: "Whitelisting does not slow MPIO."
+    b: "IQN lists secure iSCSI Volumes, not SMB."
+    c: "Wildcard access has no latency benefit."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

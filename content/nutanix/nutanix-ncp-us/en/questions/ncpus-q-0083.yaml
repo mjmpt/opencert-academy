@@ -1,0 +1,31 @@
+id: ncpus-q-0083
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DBA reports sudden database pauses and read-only behavior on a thin-provisioned Volume Group."
+question: "What should the administrator check first in Prism?"
+options:
+  - { id: a, text: "Email spam filter logs" }
+  - { id: b, text: "Files per-user quota notifications" }
+  - { id: c, text: "Cluster physical usable TiB headroom and snapshot retention" }
+  - { id: d, text: "Browser cookie storage" }
+answer: [c]
+explanation:
+  correct: "When thin-provisioned disks and retained snapshots consume all physical usable pool capacity, writes pause to protect cluster integrity."
+  wrong:
+    a: "Spam filters do not affect AOS block pools."
+    b: "Files quotas do not control Volumes block pools."
+    d: "Browser cookies are unrelated to storage."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["deduplication, compression, erasure coding, and thin provisioning", "performance scales in parallel with nutanix clusters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

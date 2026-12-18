@@ -1,0 +1,31 @@
+id: ncpus-q-0032
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare compliance officer asks about encryption standards available for data stored inside Nutanix Objects."
+question: "Which encryption compliance standard does Nutanix Objects highlight on its product page?"
+options:
+  - { id: a, text: "WEP 64-bit" }
+  - { id: b, text: "Plaintext Base64 encoding" }
+  - { id: c, text: "TLS 1.0 only" }
+  - { id: d, text: "FIPS 140-2 compliance" }
+answer: [d]
+explanation:
+  correct: "Nutanix Objects provides integrated encryption designed to meet FIPS 140-2 compliance requirements for regulated data protection."
+  wrong:
+    a: "WEP is an obsolete wireless standard."
+    b: "Base64 is encoding, not encryption."
+    c: "TLS 1.0 is deprecated and insecure."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["write-once read-many (worm) policies", "fips 140-2 compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

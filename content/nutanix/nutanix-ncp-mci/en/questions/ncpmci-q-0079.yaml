@@ -1,0 +1,31 @@
+id: ncpmci-q-0079
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A planner compares raw hardware RAM and disk totals against effective usable capacity on a single cluster."
+question: "Why should capacity plans always use effective capacity instead of raw totals?"
+options:
+  - { id: a, text: "Raw totals ignore Ethernet link speed" }
+  - { id: b, text: "Prism Central only supports GB units" }
+  - { id: c, text: "Effective capacity accounts for RF2/RF3 replicas, rebuild reserve, and HA failover headroom" }
+  - { id: d, text: "Raw totals include remote DR clusters" }
+answer: [c]
+explanation:
+  correct: "Effective capacity ensures the cluster retains space for data replicas, self-healing rebuilds, and N+1 host failover capacity."
+  wrong:
+    a: "Link speed is separate from compute/storage capacity totals."
+    b: "Unit conversion does not change physical headroom."
+    d: "Cluster capacity views focus on the target cluster."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

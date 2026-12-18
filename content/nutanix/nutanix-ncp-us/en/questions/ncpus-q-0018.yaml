@@ -1,0 +1,31 @@
+id: ncpus-q-0018
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The rolling upgrade progress bar in Prism shows 100% complete for both Files and Objects."
+question: "What must the administrator do before closing the change ticket?"
+options:
+  - { id: a, text: "Immediately remove all monitoring alerts for 7 days" }
+  - { id: b, text: "Run real SMB, NFS, and S3 smoke tests and confirm replication resumed" }
+  - { id: c, text: "Skip validation because green task bars guarantee client health" }
+  - { id: d, text: "Reset all FSVM and worker VM passwords to defaults" }
+answer: [b]
+explanation:
+  correct: "Always validate real protocol operations (mount SMB/NFS share, run S3 list/PUT/GET, confirm replication schedules) and record final running versions before closing the ticket."
+  wrong:
+    a: "Monitoring should stay active, especially right after maintenance."
+    c: "Task completion alone does not confirm authentication, TLS trust, or client mounts."
+    d: "Resetting credentials to defaults creates security risk."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

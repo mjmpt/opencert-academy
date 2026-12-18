@@ -1,0 +1,16 @@
+id: ncpmci-q-0078
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ある VM は 16 vCPU と 64 GB RAM を割り当てられていますが、月末処理でも CPU 10%、RAM 12 GB を超えません。"
+question: "この VM に当てはまる非効率分類はどれですか。"
+options:
+  - { id: a, text: "Constrained VM" }
+  - { id: b, text: "Overprovisioned VM（過剰割り当て）" }
+  - { id: c, text: "Bully VM" }
+  - { id: d, text: "Witness VM" }
+explanation:
+  correct: "Overprovisioned VM は過去ピークを大きく超えるリソースを保持しており、ライトサイジングで実容量を回収できます。"
+  wrong:
+    a: "Constrained VM は常にリソース上限へ張り付いています。"
+    c: "Bully VM は過剰負荷で隣接 VM を圧迫します。"
+    d: "Witness VM は Metro 調停用です。"

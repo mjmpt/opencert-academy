@@ -1,0 +1,16 @@
+id: vvfadm-q-0030
+exam: vmware-vvf-admin
+lang: ja
+scenario: "管理者が上流の物理スイッチポートを変更せず、vDS ポートグループに「IP ハッシュに基づくルート」を設定しました。"
+question: "そのポートグループのトラフィックはどうなりますか。"
+options:
+  - { id: a, text: "スイッチ設定なしでスループットが自動的に 2 倍になる" }
+  - { id: b, text: "上流のアグリゲーション設定が一致しないため断続的なパケットロスや接続障害が起きる" }
+  - { id: c, text: "vCenter が物理スイッチの BIOS を自動再構成する" }
+  - { id: d, text: "ESX がアップリンクを Fibre Channel へ自動切替する" }
+explanation:
+  correct: "IP ハッシュでは上流物理スイッチ側にも一致するリンクアグリゲーション設定が必要であり、不一致はパケットロスを招きます。"
+  wrong:
+    a: "独立したトランクポートでは一致するアグリゲーションなしに IP ハッシュ分散できません。"
+    c: "vCenter は物理スイッチ設定を自動書き換えしません。"
+    d: "Ethernet NIC は Fibre Channel へ切り替わりません。"

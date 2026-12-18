@@ -1,0 +1,16 @@
+id: vvfadm-q-0043
+exam: vmware-vvf-admin
+lang: ja
+scenario: "展開エンジニアが 4 台の ESX ホストから成る新規クラスターを準備し、vCenter Server 9.0 の初期展開を終えたところです。"
+question: "制御プレーンを保護するために vCenter 初期設定の直後に行うべき手順はどれですか。"
+options:
+  - { id: a, text: "全エンジニアが root を共有するよう RBAC を無効化する" }
+  - { id: b, text: "管理ネットワークの VMkernel アダプターを削除する" }
+  - { id: c, text: "外部保存先へのスケジュールされたファイルベース vCenter バックアップを構成する" }
+  - { id: d, text: "DRS と HA を恒久的に無効化する" }
+explanation:
+  correct: "外部保存先 (SFTP、HTTPS、または NFS) へのスケジュール済みファイルベースバックアップを構成することで、初日から vCenter を保護できます。"
+  wrong:
+    a: "RBAC 無効化はセキュリティと監査性を低下させます。"
+    b: "管理 VMkernel 削除はホストと vCenter の接続を断ちます。"
+    d: "DRS と HA の無効化はクラスター分散と冗長性を損ないます。"

@@ -1,0 +1,16 @@
+id: ncpus-q-0049
+exam: nutanix-ncp-us
+lang: ja
+scenario: "SOC アナリストが、Nutanix Data Lens が既知のランサムウェア攻撃による Files 共有への書き込みをどう防ぐか質問しています。"
+question: "Data Lens が提供するシグネチャベース防御はどれですか。"
+options:
+  - { id: a, text: "65,000 件超の既知ランサムウェアシグネチャで不審活動をブロック" }
+  - { id: b, text: "1 MB 超の ZIP ファイルのみを遮断" }
+  - { id: c, text: "管理者が全ファイル読取を手動審査" }
+  - { id: d, text: "USB ハードウェアドングルのみに依存" }
+explanation:
+  correct: "Nutanix Data Lens はアクセスパターンおよび 65,000 件超の既知ランサムウェアシグネチャを用いて不審活動をブロックします。"
+  wrong:
+    b: "通常の ZIP ファイル遮断は業務を阻害します。"
+    c: "全読取の手動審査は非現実的です。"
+    d: "USB ドングルは検知機構ではありません。"

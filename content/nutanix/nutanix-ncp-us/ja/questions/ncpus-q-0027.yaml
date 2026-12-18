@@ -1,0 +1,16 @@
+id: ncpus-q-0027
+exam: nutanix-ncp-us
+lang: ja
+scenario: "アーキテクトが Nutanix Volumes の Volume Group で標準利用できる容量効率機能を評価しています。"
+question: "Nutanix Volumes に含まれる効率機能の組み合わせはどれですか。"
+options:
+  - { id: a, text: "テープ圧縮のみ" }
+  - { id: b, text: "手動ディスクデフラグのみ" }
+  - { id: c, text: "重複排除、圧縮、イレイジャーコーディング、シンプロビジョニング" }
+  - { id: d, text: "オブジェクトバージョニングと WORM ロック" }
+explanation:
+  correct: "Nutanix Volumes は AOS を通じて重複排除、圧縮、イレイジャーコーディング、シンプロビジョニングを備えています。"
+  wrong:
+    a: "テープではなく AOS のディスクベース効率化です。"
+    b: "手動デフラグではありません。"
+    d: "バージョニングと WORM は Objects の機能です。"

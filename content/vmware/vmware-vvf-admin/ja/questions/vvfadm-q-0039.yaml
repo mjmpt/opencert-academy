@@ -1,0 +1,16 @@
+id: vvfadm-q-0039
+exam: vmware-vvf-admin
+lang: ja
+scenario: "プラットフォームエンジニアは、vSphere Namespace 内の開発者へ承認済み OS イメージと Kubernetes ノードイメージを提供したいと考えています。"
+question: "整備されたイメージを保管・配布するリポジトリ機能はどれですか。"
+options:
+  - { id: a, text: "ホストスワップファイル" }
+  - { id: b, text: "vMotion VMkernel ポート" }
+  - { id: c, text: "コンテンツライブラリ" }
+  - { id: d, text: "HA ハートビートデータストア" }
+explanation:
+  correct: "コンテンツライブラリは、vSphere Namespace に接続して利用する承認済み VM テンプレートや Kubernetes ノードイメージを保管・配布します。"
+  wrong:
+    a: "スワップファイルは退避 RAM ページ用であり OS イメージ用ではありません。"
+    b: "vMotion ポートはライブ移行通信用です。"
+    d: "HA ハートビートデータストアはホスト生存確認用です。"

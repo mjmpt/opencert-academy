@@ -1,0 +1,16 @@
+id: ncpmci-q-0056
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "エンジニアが、未文書化のバックアップ通信ポートが残る本番決済アプリ向けに新規 Flow Application Security Policy を作成しました。"
+question: "最初に選択すべき運用モードはどれですか。"
+options:
+  - { id: a, text: "即座に Enforce モード" }
+  - { id: b, text: "全 VM への Quarantine モード" }
+  - { id: c, text: "アプリ Category の削除" }
+  - { id: d, text: "通信を遮断せずにフローを観察する Monitor モード" }
+explanation:
+  correct: "Monitor モードはパケットを破棄せず実通信を可視化するため、Enforce 前に安全にルール調整できます。"
+  wrong:
+    a: "最初から Enforce にすると未文書化のバックアップや監視通信が止まる恐れがあります。"
+    b: "Quarantine は即隔離するため停止を起こします。"
+    c: "Category 削除ではポリシー管理ができません。"

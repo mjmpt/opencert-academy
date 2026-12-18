@@ -1,0 +1,31 @@
+id: ncpus-q-0013
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A storage administrator schedules a quarterly Nutanix Files update during business hours and leadership asks about downtime."
+question: "How does Nutanix Files perform software upgrades?"
+options:
+  - { id: a, text: "Non-disruptive rolling updates one FSVM at a time via single-click upgrade" }
+  - { id: b, text: "Simultaneous shutdown of all FSVMs until patching finishes" }
+  - { id: c, text: "Manual OS rebuild of every host server in the cluster" }
+  - { id: d, text: "Complete export and re-import of all SMB/NFS shares" }
+answer: [a]
+explanation:
+  correct: "Nutanix Files supports single-click non-disruptive upgrades that update FSVMs in a rolling fashion while peer FSVMs continue serving client traffic."
+  wrong:
+    b: "All FSVMs are not shut down simultaneously during a standard rolling upgrade."
+    c: "A full host OS rebuild is not how Files software upgrades run."
+    d: "Exporting and re-importing shares is unnecessary for software updates."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfarch-q-0069
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.11]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A global company runs three VCF workload domains across regions and wants every region to consume the exact same approved Kubernetes and VM templates without maintaining divergent copies."
+question: "Which consumption architecture decision enforces consistent catalog governance?"
+options:
+  - { id: a, text: "Publish approved artifacts centrally through Content Hub backed by governed content libraries" }
+  - { id: b, text: "Ask each regional team to maintain its own disconnected template repository via email change notes" }
+  - { id: c, text: "Disable template versioning so consumers always overwrite the same unnamed file in place" }
+  - { id: d, text: "Keep templates only inside a single developer's desktop backup directory" }
+answer: [a]
+explanation:
+  correct: "Using Content Hub with governed content libraries gives consuming teams a single unified source for approved images and templates across environments, preventing catalog drift."
+  wrong:
+    b: "Disconnected regional repositories coordinated by email quickly diverge and create inconsistent deployments."
+    c: "Disabling versioning breaks traceability and rollback when a bad template update ships."
+    d: "Storing templates on a developer desktop creates a severe availability and governance risk."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["content hub", "content libraries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

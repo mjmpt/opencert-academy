@@ -1,0 +1,31 @@
+id: ncpus-q-0063
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Compliance teams request scheduled evidence showing who accessed regulated files and how permissions evolved over the past quarter."
+question: "Which regulations does Nutanix Data Lens explicitly cite supporting with auditing and governance?"
+options:
+  - { id: a, text: "Only FCC radio licensing" }
+  - { id: b, text: "Only DOT highway codes" }
+  - { id: c, text: "GDPR, HIPAA, and SOX" }
+  - { id: d, text: "Only maritime shipping manifests" }
+answer: [c]
+explanation:
+  correct: "Nutanix Data Lens highlights auditing, access pattern monitoring, and data age/permissions insights to help meet GDPR, HIPAA, and SOX compliance requirements."
+  wrong:
+    a: "FCC radio rules are unrelated to unstructured data governance."
+    b: "DOT highway codes do not govern IT file auditing."
+    d: "Maritime manifests are not cited compliance frameworks."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["dark sites", "gdpr, hipaa, and sox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

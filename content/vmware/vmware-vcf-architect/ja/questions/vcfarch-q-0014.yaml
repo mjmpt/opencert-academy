@@ -1,0 +1,16 @@
+id: vcfarch-q-0014
+exam: vmware-vcf-architect
+lang: ja
+scenario: "運用部長から、担当者が 4 つの別々のコンソールを行き来しなくて済むよう、VCF Operations 内に network metrics and properties を集約して日々の障害切り分けを簡素化したいという要望がありました。"
+question: "この要件が主に目指している AMPRS の品質特性はどれですか。"
+options:
+  - { id: a, text: "可用性 (Availability)" }
+  - { id: b, text: "復旧性 (Recoverability)" }
+  - { id: c, text: "管理性 (Manageability)" }
+  - { id: d, text: "パフォーマンス (Performance)" }
+explanation:
+  correct: "管理性は、管理者が環境を監視、トラブルシューティング、保守、運用する際の効率性を表します。ネットワークのメトリクスとプロパティを 1 つのコンソールへ集約することは、運用の複雑さを直接低減します。"
+  wrong:
+    a: "可用性は、障害時の稼働継続や耐障害性に関する品質です。"
+    b: "復旧性は、災害や障害の後にデータやワークロードを復元する能力に関する品質です。"
+    d: "パフォーマンスは、運用手順の効率ではなくワークロードの速度、スループット、レイテンシを測ります。"

@@ -1,0 +1,16 @@
+id: ncpmci-q-0044
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が Prism で Linux VM のデータ vDisk を 100 GB から 200 GB に拡張しましたが、ゲスト内の `df -h` は 100 GB のままです。"
+question: "完了に必要な残りの手順はどれですか。"
+options:
+  - { id: a, text: "AHV クラスター全体を再起動する" }
+  - { id: b, text: "コンテナで EC-X を有効化する" }
+  - { id: c, text: "ゲストで NTP を無効化する" }
+  - { id: d, text: "ゲスト OS 内でディスク再スキャンしパーティションとファイルシステムを拡張する" }
+explanation:
+  correct: "Prism での拡張は仮想ブロックデバイスを大きくするだけで、利用するにはゲスト OS 側での再スキャンと拡張作業が必要です。"
+  wrong:
+    a: "オンライン vDisk 拡張にクラスター再起動は不要です。"
+    b: "EC-X はゲストファイルシステムを拡張しません。"
+    c: "NTP はパーティションと無関係です。"

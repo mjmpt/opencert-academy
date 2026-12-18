@@ -1,0 +1,16 @@
+id: ncpus-q-0015
+exam: nutanix-ncp-us
+lang: ja
+scenario: "保守ウィンドウで本番クラスターの Prism Central、AOS、Nutanix Objects を更新します。"
+question: "リリースノートでバージョン整合が求められる場合、最も安全な順序はどれですか。"
+options:
+  - { id: a, text: "Objects → AOS → Prism Central" }
+  - { id: b, text: "三つを同時に並列実行" }
+  - { id: c, text: "必要に応じ Prism Central → AOS → Objects 等のストレージサービス" }
+  - { id: d, text: "完了まで DNS と NTP を無効化" }
+explanation:
+  correct: "通常はリリースノートに従い、必要な場合は Prism Central を先に更新し、次に AOS、最後に Objects 等のストレージサービスを更新します。"
+  wrong:
+    a: "前提層より先に Objects を更新すると非互換リスクがあります。"
+    b: "複数層を同時並列更新すると障害時の切り分けが困難になります。"
+    d: "更新中も DNS と NTP は稼働必須です。"

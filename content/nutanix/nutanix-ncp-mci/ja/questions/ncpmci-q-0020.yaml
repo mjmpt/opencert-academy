@@ -1,0 +1,16 @@
+id: ncpmci-q-0020
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が外部 iSCSI イニシエーターから Volume Group をマウントできるよう Nutanix Volumes を有効化しようとしています。"
+question: "外部 iSCSI クライアント用に構成すべきクラスターレベルのアドレスはどれですか。"
+options:
+  - { id: a, text: "Node 1 の IPMI アドレスのみ" }
+  - { id: b, text: "外部 NTP サーバー IP" }
+  - { id: c, text: "Prism Central の Syslog 転送先 IP" }
+  - { id: d, text: "クラスターの Data Services IP（DSIP）" }
+explanation:
+  correct: "外部 iSCSI イニシエーターはクラスターの Data Services IP（DSIP）を通じて Nutanix Volumes に接続します。"
+  wrong:
+    a: "IPMI は帯域外サーバー管理専用です。"
+    b: "NTP は時刻同期用でありストレージ接続用ではありません。"
+    c: "Syslog はログ収集先であり iSCSI ターゲットではありません。"

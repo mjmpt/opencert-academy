@@ -1,0 +1,31 @@
+id: ncpmci-q-0056
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer writes a new Flow Application Security Policy for a live production payments app with undocumented backup agent ports."
+question: "Which operational mode should be selected first?"
+options:
+  - { id: a, text: "Enforce mode immediately" }
+  - { id: b, text: "Quarantine mode for all VMs" }
+  - { id: c, text: "Delete the app category" }
+  - { id: d, text: "Monitor mode to observe flows without dropping traffic" }
+answer: [d]
+explanation:
+  correct: "Monitor mode logs and visualizes real flows without dropping packets so operators can refine rules safely before switching to Enforce mode."
+  wrong:
+    a: "Switching straight to Enforce risks breaking undocumented backup or monitoring traffic."
+    b: "Quarantine immediately isolates VMs and causes an outage."
+    c: "Deleting categories disables policy grouping."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

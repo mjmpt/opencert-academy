@@ -1,0 +1,31 @@
+id: ncpus-q-0090
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Once a stalled Objects upgrade is safely cleared and reports healthy, what final step confirms production readiness?"
+question: "Select the required post-recovery verification."
+options:
+  - { id: a, text: "Disable health monitoring alerts" }
+  - { id: b, text: "Run real S3 list/PUT/GET smoke tests and verify zero lingering upgrade alerts" }
+  - { id: c, text: "Force-reboot every cluster host simultaneously" }
+  - { id: d, text: "Delete all snapshots older than one hour" }
+answer: [b]
+explanation:
+  correct: "Always confirm all worker VMs report healthy, verify zero lingering upgrade alerts, and execute real S3 operations before closing the maintenance window."
+  wrong:
+    a: "Monitoring should remain enabled."
+    c: "Simultaneous host reboots cause an unnecessary outage."
+    d: "Keep recent snapshots intact until post-upgrade stability is verified."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

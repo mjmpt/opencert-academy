@@ -1,0 +1,31 @@
+id: vvfadm-q-0008
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator prepares a declarative cluster image for a VVF 9.0 production cluster."
+question: "Which advantage does a single declarative image provide over manual per-host patching?"
+options:
+  - { id: a, text: "It eliminates the need for hardware compatibility checks" }
+  - { id: b, text: "It allows ESX hosts to stay on older versions than vCenter is configured to support" }
+  - { id: c, text: "It removes the need for Maintenance Mode during updates" }
+  - { id: d, text: "It keeps every host aligned to one consistent ESX, driver, and firmware specification" }
+answer: [d]
+explanation:
+  correct: "A declarative cluster image applies one unified software specification across every host, preventing drift."
+  wrong:
+    a: "Hardware compatibility checks remain mandatory before updating."
+    b: "Minimum supported ESX compatibility rules still apply strictly."
+    c: "Rolling remediation still places hosts into Maintenance Mode safely."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

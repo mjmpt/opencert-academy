@@ -1,0 +1,31 @@
+id: ncpus-q-0054
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization configured its ransomware policy in alert-only mode. An attack occurs at 3:00 AM on Sunday when no administrator is logged in."
+question: "Why does converting critical policies to automated blocking improve resilience?"
+options:
+  - { id: a, text: "Alert-only mode automatically encrypts backups for safety" }
+  - { id: b, text: "Automated blocking stops malicious writes immediately without waiting for manual responder login" }
+  - { id: c, text: "Blocking disables all snapshot schedules" }
+  - { id: d, text: "Blocking removes the need for endpoint security or WORM" }
+answer: [b]
+explanation:
+  correct: "While real-time alerting notifies responders (within a 20-minute window), automated threat blocking halts malicious activity right away even during nights and weekends."
+  wrong:
+    a: "Alert-only mode does not encrypt backups."
+    c: "Snapshots remain essential alongside blocking."
+    d: "Defense in depth still requires endpoint protection and WORM archives."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["over 65,000 known ransomware signatures", "real-time threat monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

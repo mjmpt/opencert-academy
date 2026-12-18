@@ -1,0 +1,31 @@
+id: vcfarch-q-0066
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During workload onboarding to VCF 9.0, several legacy ERP VMs have hard-coded IP addresses tied to existing vSphere VDS VLAN segments. Application owners cannot refactor IP addressing within this year's budget."
+question: "Which onboarding strategy best balances schedule and risk?"
+options:
+  - { id: a, text: "Refuse to onboard the ERP VMs until every hard-coded IP address is rewritten" }
+  - { id: b, text: "Use VCF 9.0 compatibility with existing vSphere VDS VLAN-based networking to onboard workloads first, then modernize selectively later" }
+  - { id: c, text: "Assign random DHCP addresses on an unrouted segment and ask application owners to update clients manually" }
+  - { id: d, text: "Move the ERP VMs onto unmanaged physical desktops outside the data center" }
+answer: [b]
+explanation:
+  correct: "Because VCF 9.0 offers full compatibility with existing vSphere VDS VLAN-based networking architectures, teams can onboard legacy workloads without forcing immediate IP refactoring and adopt isolated policy-driven virtual networks on a manageable timeline."
+  wrong:
+    a: "Blocking onboarding indefinitely stalls migration progress even though the platform supports existing VLAN segments."
+    c: "Random DHCP on an unrouted segment breaks hard-coded ERP clients immediately."
+    d: "Moving enterprise ERP VMs to unmanaged desktops destroys availability and security."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+    title: "VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds"
+    checked: 2026-12-18
+    expect: ["full compatibility with existing vsphere vds vlan-based networking architectures", "isolated, policy-driven virtual networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

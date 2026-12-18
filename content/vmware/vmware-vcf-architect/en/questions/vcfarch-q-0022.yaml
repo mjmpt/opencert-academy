@@ -1,0 +1,31 @@
+id: vcfarch-q-0022
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "At a Change Advisory Board review, a department manager challenges why the VCF 9.0 design enforces centralized tag management instead of letting each team define free-form labels. The architect checks the decision record and realizes it cannot answer the challenge."
+question: "Which missing component in the design decision record caused this gap?"
+options:
+  - { id: a, text: "Documented comparison of alternatives considered (centralized taxonomy vs. free-form labels) tied directly to automation and reporting requirements." }
+  - { id: b, text: "A color-coded rack elevation diagram showing server bezel labels." }
+  - { id: c, text: "Screenshots of the VCF installer wizard progress bar." }
+  - { id: d, text: "A copy of the vendor's marketing brochure for private cloud." }
+answer: [a]
+explanation:
+  correct: "When stakeholders question a design choice during CAB review, a clear record of the evaluated alternatives and why rejected options failed to satisfy automation, governance, or reporting requirements provides an objective, auditable defense."
+  wrong:
+    b: "Rack elevation diagrams address physical layout, not metadata governance trade-offs."
+    c: "Installer progress screenshots show execution status rather than decision rationale."
+    d: "Marketing brochures do not substantiate project-specific requirements or rejected alternatives."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

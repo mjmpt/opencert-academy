@@ -1,0 +1,16 @@
+id: ncpmci-q-0058
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "セキュリティ方針により、`Environment:Development` タグの VM と `Environment:Production` タグの VM 間の通信を全面禁止する必要があります。"
+question: "この厳格な境界を強制する Flow ポリシー種別はどれですか。"
+options:
+  - { id: a, text: "DHCP リース予約" }
+  - { id: b, text: "Isolation ポリシー" }
+  - { id: c, text: "イレイジャーコーディングポリシー" }
+  - { id: d, text: "スナップショットスケジュール" }
+explanation:
+  correct: "Isolation ポリシーは Development と Production のように指定した 2 つの Category グループ間通信を遮断します。"
+  wrong:
+    a: "DHCP 予約は IP 割り当て用で遮断機能ではありません。"
+    c: "イレイジャーコーディングはストレージ機能です。"
+    d: "スナップショットはディスク保護用です。"

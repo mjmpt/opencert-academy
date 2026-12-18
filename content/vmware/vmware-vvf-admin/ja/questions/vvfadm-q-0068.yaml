@@ -1,0 +1,16 @@
+id: vvfadm-q-0068
+exam: vmware-vvf-admin
+lang: ja
+scenario: "組織は、命名規則、必須タグ、配置ルール、セキュリティガードレールを、すべての展開時に評価されるバージョン管理された宣言として表現したいと考えています。"
+question: "この要件に適合するガバナンス手法はどれですか。"
+options:
+  - { id: a, text: "アドホックな Slack 承認" }
+  - { id: b, text: "10 年に 1 度の共有 root パスワード変更" }
+  - { id: c, text: "Word 文書内の手動チェックリスト" }
+  - { id: d, text: "Policy as Code" }
+explanation:
+  correct: "Policy as Code はガバナンスルールをバージョン管理された宣言として記述し、ワークロード展開前に一貫して自動評価します。"
+  wrong:
+    a: "チャットのアドホック承認では一貫した自動強制ができません。"
+    b: "共有パスワードは基本セキュリティ違反です。"
+    c: "Word 文書は非準拠な展開を自動ブロックできません。"

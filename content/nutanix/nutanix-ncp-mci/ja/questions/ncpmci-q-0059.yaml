@@ -1,0 +1,16 @@
+id: ncpmci-q-0059
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "保守ウィンドウ中に Flow 保護下の VM が Host 1 から Host 4 へライブマイグレーションされました。"
+question: "マイクロセグメンテーションファイアウォールポリシーはどうなりますか。"
+options:
+  - { id: a, text: "削除されるため手動で再作成が必要" }
+  - { id: b, text: "恒久的に Monitor モードへ戻る" }
+  - { id: c, text: "保護の空白なく分散ファイアウォールポリシーが自動追従する" }
+  - { id: d, text: "通信が Host 1 経由へヘアピンされる" }
+explanation:
+  correct: "Flow ルールは Category に紐付き各 AHV ホスト vNIC で適用されるため、ライブマイグレーション後も自動追従します。"
+  wrong:
+    a: "移行でポリシーが削除されることはありません。"
+    b: "移行によって Enforce モードが外れることはありません。"
+    d: "分散適用のため Host 1 へのヘアピンは起きません。"

@@ -1,0 +1,16 @@
+id: ncpmci-q-0081
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が保守ウィンドウ後に NCC ベースのマルチクラスターヘルスチェックを素早く実行したいと考えています。"
+question: "Prism Central 7.5 ではどの画面から直接実行できますか。"
+options:
+  - { id: a, text: "Alerts 画面" }
+  - { id: b, text: "BIOS 設定メニュー" }
+  - { id: c, text: "ゲスト VM のごみ箱" }
+  - { id: d, text: "DHCP リーステーブル" }
+explanation:
+  correct: "Prism Central 7.5 では Alerts 画面から直接 NCC ベースのマルチクラスターヘルスチェックを実行できます。"
+  wrong:
+    b: "BIOS からマルチクラスター NCC は実行できません。"
+    c: "ゲスト OS は NCC を保持しません。"
+    d: "DHCP テーブルに診断機能はありません。"

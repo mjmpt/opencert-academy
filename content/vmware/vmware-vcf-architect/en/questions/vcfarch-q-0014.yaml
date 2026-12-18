@@ -1,0 +1,31 @@
+id: vcfarch-q-0014
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations director asks the architect to simplify daily troubleshooting by consolidating network metrics and properties inside VCF Operations so engineers stop switching between four separate consoles."
+question: "Which AMPRS quality attribute does this requirement primarily target?"
+options:
+  - { id: a, text: "Availability" }
+  - { id: b, text: "Recoverability" }
+  - { id: c, text: "Manageability" }
+  - { id: d, text: "Performance" }
+answer: [c]
+explanation:
+  correct: "Manageability describes how efficiently administrators can monitor, troubleshoot, maintain, and operate the environment. Consolidating network metrics and properties in one console directly reduces operational complexity."
+  wrong:
+    a: "Availability concerns uptime and fault tolerance during component failures."
+    b: "Recoverability concerns restoring data and workloads after a disruption or disaster."
+    d: "Performance measures workload speed, throughput, and latency rather than operator workflow efficiency."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0042
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer proposes creating 120 separate storage containers for 120 standard application VMs on the same cluster."
+question: "Why should this design be simplified into a handful of workload-profile containers?"
+options:
+  - { id: a, text: "AOS limits clusters to exactly one container" }
+  - { id: b, text: "Container sprawl adds management overhead without improving performance" }
+  - { id: c, text: "Every container requires its own dedicated physical NIC" }
+  - { id: d, text: "Multiple containers prevent live migration" }
+answer: [b]
+explanation:
+  correct: "Grouping VMs into a few containers by workload profile (databases, general VMs, VDI, archives) simplifies policy management without sacrificing performance."
+  wrong:
+    a: "AOS supports multiple containers per cluster."
+    c: "Containers share the cluster storage fabric and do not require separate NICs."
+    d: "Live migration works across VMs in different containers."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0007
+exam: nutanix-ncp-us
+lang: ja
+scenario: "データエンジニアリングチームが、新規導入する Nutanix Objects ストアへのアプリからの読み書き方法を確認しています。"
+question: "Nutanix Objects がクライアントアプリケーションへ公開する API プロトコルはどれですか。"
+options:
+  - { id: a, text: "SMB 3.1.1 ファイル共有マウント" }
+  - { id: b, text: "Fibre Channel ブロック LUN" }
+  - { id: c, text: "HTTP/HTTPS 経由の Amazon S3 REST API" }
+  - { id: d, text: "NFSv4.1 POSIX マウント" }
+explanation:
+  correct: "Nutanix Objects は AOS 上の S3 互換ストレージ層であり、アプリケーションは Amazon S3 REST API を使用します。"
+  wrong:
+    a: "SMB は Nutanix Files のプロトコルです。"
+    b: "Fibre Channel は Objects の API ではありません。"
+    d: "NFS は Nutanix Files のプロトコルです。"

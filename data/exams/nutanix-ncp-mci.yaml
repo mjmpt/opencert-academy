@@ -1,0 +1,55 @@
+# Facts checked on 2026-12-18 against Nutanix's NCP-MCI certification page.
+exams:
+  - id: nutanix-ncp-mci
+    vendor: Nutanix
+    name: "Nutanix Certified Professional: Multicloud Infrastructure (NCP-MCI)"
+    code: "NCP-MCI 7.5"
+    version: "NCP-MCI 7.5"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Nutanix lists English and Japanese on the certification page. Checked 2026-12-18."
+    question_count: 75
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "not stated"
+    aliases: ["Nutanix Certified Professional", "NCP-MCI", "Multicloud Infrastructure", "Prism Central", "AHV"]
+    practice: { questions: 75, minutes: 120, percent: true, pass: 70, estimated: [pass], note: "The 70% practice target is an editorial estimate. Nutanix does not publish a percentage conversion on the certification page." }
+    price_usd: "$200 per attempt"
+    retirement: "not stated"
+    level: professional
+    checked: 2026-12-18
+    sources:
+      - https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-multicloud-infrastructure
+    domains:
+      - id: ncpmci-1
+        name: Manage Clusters in a Multicloud Environment
+        weight: "not stated"
+        objectives:
+          - { id: ncpmci-1.1, name: "Deploy and configure clusters" }
+          - { id: ncpmci-1.2, name: "Deploy and configure Prism Central" }
+          - { id: ncpmci-1.3, name: "Perform network management" }
+          - { id: ncpmci-1.4, name: "Configure cluster storage" }
+          - { id: ncpmci-1.5, name: "Manage cluster security" }
+      - id: ncpmci-2
+        name: Manage Workloads in a Multicloud Environment
+        weight: "not stated"
+        objectives:
+          - { id: ncpmci-2.1, name: "Perform VM management" }
+          - { id: ncpmci-2.2, name: "Perform storage container management" }
+          - { id: ncpmci-2.3, name: "Manage workload storage" }
+          - { id: ncpmci-2.4, name: "Convert VM workloads" }
+          - { id: ncpmci-2.5, name: "Secure workloads" }
+      - id: ncpmci-3
+        name: Perform DR and Data Protection in a Multicloud Environment
+        weight: "not stated"
+        objectives:
+          - { id: ncpmci-3.1, name: "Protect and recover Prism Central" }
+          - { id: ncpmci-3.2, name: "Configure Prism Central-based DR for VMs and Volumes" }
+          - { id: ncpmci-3.3, name: "Configure Prism element-based DR" }
+      - id: ncpmci-4
+        name: Perform Operations and Monitoring in a Multicloud Environment
+        weight: "not stated"
+        objectives:
+          - { id: ncpmci-4.1, name: "Manage capacity" }
+          - { id: ncpmci-4.2, name: "Manage platform and performance" }
+          - { id: ncpmci-4.3, name: "Perform cluster maintenance tasks" }

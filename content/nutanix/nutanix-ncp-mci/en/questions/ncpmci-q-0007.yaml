@@ -1,0 +1,31 @@
+id: ncpmci-q-0007
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization manages three Nutanix clusters and wants categories, Flow security policies, and multi-cluster inventory from one console."
+question: "Which management plane provides these capabilities?"
+options:
+  - { id: a, text: "Prism Element on one cluster" }
+  - { id: b, text: "IPMI web console" }
+  - { id: c, text: "Prism Central" }
+  - { id: d, text: "Nutanix Move appliance" }
+answer: [c]
+explanation:
+  correct: "Prism Central provides multi-cluster management, categories, Flow policies, and centralized governance from one console."
+  wrong:
+    a: "Prism Element handles single-cluster operations rather than multi-cluster policy planes."
+    b: "IPMI manages hardware power and console access per server."
+    d: "Nutanix Move handles VM migration workflows only."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

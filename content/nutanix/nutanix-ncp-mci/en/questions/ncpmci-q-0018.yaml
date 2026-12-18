@@ -1,0 +1,31 @@
+id: ncpmci-q-0018
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a virtual switch update, an engineer considers removing the only remaining active uplink on the bridge carrying CVM traffic."
+question: "Why must this action be stopped immediately?"
+options:
+  - { id: a, text: "It resets all RBAC roles in Prism Central" }
+  - { id: b, text: "It isolates the node's CVM from the distributed storage fabric" }
+  - { id: c, text: "It upgrades the AHV kernel automatically" }
+  - { id: d, text: "It converts the cluster from RF2 to RF3" }
+answer: [b]
+explanation:
+  correct: "Removing the last active uplink carrying CVM traffic disconnects the node from the storage fabric and impacts cluster stability."
+  wrong:
+    a: "Virtual switch uplinks do not clear Prism Central RBAC roles."
+    c: "Removing uplinks never triggers kernel upgrades."
+    d: "Network changes cannot alter cluster redundancy factor."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

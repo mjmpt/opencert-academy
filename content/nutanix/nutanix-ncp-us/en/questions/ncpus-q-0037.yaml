@@ -1,0 +1,31 @@
+id: ncpus-q-0037
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise replicates its S3 bucket to a second site but worries that ransomware could delete or overwrite active archives and replicate those deletions."
+question: "Which feature must be paired with replication to keep archives immutable?"
+options:
+  - { id: a, text: "WORM retention policies" }
+  - { id: b, text: "Disable DNS at the DR site" }
+  - { id: c, text: "Use unencrypted HTTP instead of HTTPS" }
+  - { id: d, text: "Remove all access keys after upload" }
+answer: [a]
+explanation:
+  correct: "Replication alone copies deletions and malicious overwrites; pairing it with WORM immutability ensures locked objects cannot be altered or deleted until retention expires."
+  wrong:
+    b: "Disabling DNS breaks access without preventing overwrites."
+    c: "HTTP exposes traffic and offers no immutability."
+    d: "Removing keys does not protect against an attacker who creates or reuses privileged access."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["write-once read-many (worm) policies", "fips 140-2 compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

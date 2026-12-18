@@ -1,0 +1,16 @@
+id: vvfadm-q-0037
+exam: vmware-vvf-admin
+lang: ja
+scenario: "VKS クラスター上で稼働するステートフルデータベースが PersistentVolumeClaim (PVC) を要求しています。"
+question: "vSphere Supervisor は背後にある仮想ディスクの耐障害性と配置をどのように決定しますか。"
+options:
+  - { id: a, text: "割り当てられた vCenter ストレージポリシー (SPBM) を Kubernetes StorageClass へマッピングする" }
+  - { id: b, text: "開発者にストレージアレイの CLI へログインさせる" }
+  - { id: c, text: "データベースファイルを DNS TXT レコードへ保存する" }
+  - { id: d, text: "全ボリュームをホスト起動用 USB ドライブへ配置する" }
+explanation:
+  correct: "vCenter の SPBM ポリシーが Kubernetes StorageClass に対応付くため、PVC は自動的に準拠したバッキングストレージを受け取ります。"
+  wrong:
+    b: "開発者はアレイ CLI に触れず Kubernetes API 経由で StorageClass を利用します。"
+    c: "DNS レコードにはデータベースボリュームを保存できません。"
+    d: "ホスト起動メディアは耐障害性のある永続コンテナボリュームには使えません。"

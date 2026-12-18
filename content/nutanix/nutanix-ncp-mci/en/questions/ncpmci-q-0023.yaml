@@ -1,0 +1,31 @@
+id: ncpmci-q-0023
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team deploys hundreds of persistent VDI desktops created from the same golden base image."
+question: "Which data optimization feature typically delivers the strongest additional space savings for highly similar cloned data?"
+options:
+  - { id: a, text: "Disabling inline compression" }
+  - { id: b, text: "Converting all disks to IDE" }
+  - { id: c, text: "Deduplication" }
+  - { id: d, text: "Enabling CHAP authentication" }
+answer: [c]
+explanation:
+  correct: "Deduplication eliminates identical data blocks across cloned workloads such as VDI pools or repeated templates."
+  wrong:
+    a: "Disabling compression wastes physical storage capacity."
+    b: "IDE bus selection does not reduce disk block duplication."
+    d: "CHAP secures iSCSI access rather than reducing space."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

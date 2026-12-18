@@ -1,0 +1,31 @@
+id: vvfadm-q-0010
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator sets a hard CPU limit on a production analytics VM to keep it from consuming spare cycles. Afterward, the VM runs slowly even when the host is mostly idle."
+question: "Why is the VM throttled during low cluster load?"
+options:
+  - { id: a, text: "Shares always cap workloads even when spare capacity exists" }
+  - { id: b, text: "Hard limits are enforced even when the host has abundant spare capacity" }
+  - { id: c, text: "Reservations force a VM to run at its minimum allocated value" }
+  - { id: d, text: "vSphere HA disables half the vCPUs on idle hosts" }
+answer: [b]
+explanation:
+  correct: "A hard limit places a strict ceiling on resource consumption regardless of whether the host has free capacity."
+  wrong:
+    a: "Shares only take effect during contention and allow bursting when idle."
+    c: "Reservations guarantee a minimum floor and do not cap maximum usage."
+    d: "vSphere HA does not disable vCPUs on idle hosts."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

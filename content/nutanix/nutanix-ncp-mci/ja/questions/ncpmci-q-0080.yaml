@@ -1,0 +1,16 @@
+id: ncpmci-q-0080
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ある企業が高使用率の本番クラスター 1 台と、ほぼ未使用の DR クラスター 1 台を持っています。"
+question: "本番キャパシティ計画で両クラスターの使用率を平均化すると誤判断になる理由は何ですか。"
+options:
+  - { id: a, text: "DR クラスターは別 NTP を使うから" }
+  - { id: b, text: "本番クラスターは HA 非対応だから" }
+  - { id: c, text: "Prism Central が DR 指標を隠すから" }
+  - { id: d, text: "DR 側が空いていても本番クラスター単体が枯渇して停止するから" }
+explanation:
+  correct: "他クラスターの空き容量で高負荷クラスターが隠れないよう、必ずクラスター単位で容量評価します。"
+  wrong:
+    a: "NTP は使用率平均に影響しません。"
+    b: "本番クラスターは HA に完全対応しています。"
+    c: "Prism Central は全登録クラスターの指標を表示します。"

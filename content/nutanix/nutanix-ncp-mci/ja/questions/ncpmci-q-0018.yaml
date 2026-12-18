@@ -1,0 +1,16 @@
+id: ncpmci-q-0018
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "仮想スイッチ更新中、エンジニアが CVM 通信を運ぶブリッジ上の最後のアクティブアップリンクを外そうとしています。"
+question: "この操作を直ちに中止すべき理由は何ですか。"
+options:
+  - { id: a, text: "Prism Central の RBAC ロールが初期化されるから" }
+  - { id: b, text: "ノードの CVM が分散ストレージファブリックから孤立するから" }
+  - { id: c, text: "AHV カーネルが自動アップグレードされるから" }
+  - { id: d, text: "クラスターが RF2 から RF3 へ変換されるから" }
+explanation:
+  correct: "CVM 通信を担う最後のアクティブアップリンクを削除すると、ノードがストレージファブリックから孤立し安定性を損ないます。"
+  wrong:
+    a: "アップリンク削除で RBAC ロールは消えません。"
+    c: "カーネルアップグレードが自動実行されることはありません。"
+    d: "ネットワーク変更で Redundancy Factor は変わりません。"

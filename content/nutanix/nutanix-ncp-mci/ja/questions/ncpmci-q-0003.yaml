@@ -1,0 +1,16 @@
+id: ncpmci-q-0003
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "新規クラスター形成直後、運用チームがノード間で認証エラーとイベント時刻のずれを確認しました。"
+question: "管理者が全ホストと CVM で最初に確認すべき基本サービスはどれですか。"
+options:
+  - { id: a, text: "SMTP リレー構成" }
+  - { id: b, text: "コンテナの Advertised Capacity" }
+  - { id: c, text: "NTP 時刻同期サーバー" }
+  - { id: d, text: "リモート Syslog 転送" }
+explanation:
+  correct: "分散ストレージ、認証、イベントログは全ホストと CVM の正確な NTP 時刻同期に依存します。"
+  wrong:
+    a: "SMTP はメール通知用であり時刻精度や認証には関係しません。"
+    b: "Advertised Capacity は論理容量上限であり時刻には影響しません。"
+    d: "リモート Syslog はログ転送機能であり時刻同期は行いません。"

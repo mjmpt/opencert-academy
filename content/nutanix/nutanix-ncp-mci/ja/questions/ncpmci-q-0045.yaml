@@ -1,0 +1,16 @@
+id: ncpmci-q-0045
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "セキュリティ担当者が、現在匿名アクセスを許可している新規 Nutanix Volumes iSCSI Volume Group をレビューしています。"
+question: "クライアントアクセスを制限するために適用すべき制御はどれですか。"
+options:
+  - { id: a, text: "明示的なクライアント IQN 承認と必要に応じた CHAP 認証" }
+  - { id: b, text: "Data Services IP の無効化" }
+  - { id: c, text: "外部サーバーへの IDE バス割り当て" }
+  - { id: d, text: "Flow Network Security の無効化" }
+explanation:
+  correct: "iSCSI Volume Group は承認済みクライアント IQN（または接続許可リスト）と必要に応じた CHAP 認証で制限します。"
+  wrong:
+    b: "DSIP 無効化は正当な外部 iSCSI 接続まですべて遮断します。"
+    c: "外部サーバーは AHV の IDE バスを使いません。"
+    d: "Flow 無効化はセキュリティ低下を招きます。"

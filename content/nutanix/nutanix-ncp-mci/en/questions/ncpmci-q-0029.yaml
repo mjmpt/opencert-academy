@@ -1,0 +1,31 @@
+id: ncpmci-q-0029
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Automated API scripts fail TLS certificate verification when connecting to the Prism Central VIP after replacing default certificates."
+question: "What certificate attribute is most likely missing?"
+options:
+  - { id: a, text: "Subject Alternative Name (SAN) entries matching the Prism Central VIP and FQDN" }
+  - { id: b, text: "A local SSH public key inside the certificate" }
+  - { id: c, text: "An RF3 redundancy flag" }
+  - { id: d, text: "An iSCSI IQN identifier" }
+answer: [a]
+explanation:
+  correct: "Modern browsers and API clients require Subject Alternative Name (SAN) entries matching the exact VIP or FQDN used to reach Prism."
+  wrong:
+    b: "SSH keys are stored separately from TLS X.509 web certificates."
+    c: "Storage redundancy flags do not exist in TLS certificates."
+    d: "IQNs identify iSCSI initiators, not web endpoints."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

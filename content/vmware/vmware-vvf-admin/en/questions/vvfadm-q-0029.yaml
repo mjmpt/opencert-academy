@@ -1,0 +1,31 @@
+id: vvfadm-q-0029
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team transitions from creating manual VLAN port groups per application ticket to offering self-service isolated subnets."
+question: "Which networking model provides isolated, policy-driven virtual networks with a dedicated logical router?"
+options:
+  - { id: a, text: "Virtual Private Cloud (VPC) networking" }
+  - { id: b, text: "Unsegmented flat broadcast VLAN" }
+  - { id: c, text: "Manual host-local loopback ports" }
+  - { id: d, text: "Static hosts file entries" }
+answer: [a]
+explanation:
+  correct: "A VPC delivers a simplified, self-service networking model using isolated policy-driven networks and a dedicated logical router."
+  wrong:
+    b: "Flat broadcast VLANs lack tenant isolation and dedicated logical routing."
+    c: "Loopback ports do not connect workloads across hosts."
+    d: "Hosts files resolve names and do not isolate virtual networks."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["a vpc delivers a simplified, self-service networking model", "a dedicated logical router for the vpc", "a shared gateway that facilitates interoperability between multiple vpcs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

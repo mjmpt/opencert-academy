@@ -1,0 +1,16 @@
+id: ncpmci-q-0050
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Nutanix Move で 2 TB の DB VM を移行する際、業務担当者が許可できる停止時間は 10 分以内です。"
+question: "Nutanix Move はどのようにしてカットオーバー停止時間を最小化しますか。"
+options:
+  - { id: a, text: "最終ディスク転送をスキップする" }
+  - { id: b, text: "移行元 VM が稼働中のまま初回シーディングと差分同期を済ませておく" }
+  - { id: c, text: "VM ディスクを 10 GB に縮小する" }
+  - { id: d, text: "NIC を恒久的に無効化する" }
+explanation:
+  correct: "Move は稼働中に一括シーディングと差分同期を行うため、切替時は少量の最終差分転送だけで完了します。"
+  wrong:
+    a: "最終転送を省略するとデータ損失が起きます。"
+    c: "Move はディスクを任意に縮小しません。"
+    d: "移行先 VM には正常なネットワークが必要です。"

@@ -1,0 +1,31 @@
+id: ncpus-q-0080
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An iSCSI target appears during discovery on a physical host, but login is rejected immediately."
+question: "Which two Volume Group settings are the top suspects?"
+options:
+  - { id: a, text: "Object tagging and lifecycle expiration" }
+  - { id: b, text: "Smart Sync interval and Data Lens region" }
+  - { id: c, text: "NFS export squash and SMB share ACL" }
+  - { id: d, text: "IQN whitelist spelling mismatch and CHAP authentication secret mismatch" }
+answer: [d]
+explanation:
+  correct: "When discovery succeeds but login fails, a typo in the whitelisted initiator IQN or mismatched CHAP secret is the primary cause."
+  wrong:
+    a: "Those are Objects settings."
+    b: "Those relate to edge sync and Data Lens."
+    c: "Those are Files settings."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

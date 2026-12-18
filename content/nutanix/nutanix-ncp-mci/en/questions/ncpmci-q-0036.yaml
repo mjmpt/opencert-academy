@@ -1,0 +1,31 @@
+id: ncpmci-q-0036
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team treats local AHV VM snapshots as their only long-term backup strategy for critical finance servers."
+question: "Why does this practice fail to provide true disaster protection?"
+options:
+  - { id: a, text: "Snapshots delete themselves every hour" }
+  - { id: b, text: "Snapshots consume no storage space" }
+  - { id: c, text: "Snapshots only protect IDE disks" }
+  - { id: d, text: "Local snapshots share the fate of the same cluster if the cluster fails" }
+answer: [d]
+explanation:
+  correct: "Local VM snapshots reside on the same cluster and cannot replace off-cluster replication or independent backups."
+  wrong:
+    a: "Retention depends on policy; snapshots do not automatically erase hourly by default."
+    b: "Snapshots consume delta storage space as data changes."
+    c: "Snapshots support modern SCSI disks."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

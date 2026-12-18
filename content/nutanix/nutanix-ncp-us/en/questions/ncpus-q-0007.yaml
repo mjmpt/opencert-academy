@@ -1,0 +1,31 @@
+id: ncpus-q-0007
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A data engineering team asks how client applications will read and write data on a newly deployed Nutanix Objects store."
+question: "Which API protocol does Nutanix Objects expose to client applications?"
+options:
+  - { id: a, text: "SMB 3.1.1 file share mounts" }
+  - { id: b, text: "Fibre Channel block LUNs" }
+  - { id: c, text: "Amazon S3 REST API over HTTP/HTTPS" }
+  - { id: d, text: "NFSv4.1 POSIX mounts" }
+answer: [c]
+explanation:
+  correct: "Nutanix Objects delivers an S3-compatible storage tier on top of AOS that applications access using the Amazon S3 REST API."
+  wrong:
+    a: "SMB is served by Nutanix Files, not Objects."
+    b: "Fibre Channel is not the Nutanix Objects client API."
+    d: "NFS is served by Nutanix Files, not Objects."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

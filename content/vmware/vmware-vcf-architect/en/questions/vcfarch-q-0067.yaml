@@ -1,0 +1,31 @@
+id: vcfarch-q-0067
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.11]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Four development teams keep uploading slightly different OS templates and blueprints to separate local folders, leading to inconsistent VM builds and frequent security patch tickets."
+question: "Which VCF 9.0 consumption capability solves this template sprawl?"
+options:
+  - { id: a, text: "Allow each developer to import unverified ISOs directly from personal laptops" }
+  - { id: b, text: "Disable self-service consumption entirely and force every VM build through email tickets" }
+  - { id: c, text: "Standardize template distribution using Content Hub and curated content libraries" }
+  - { id: d, text: "Copy golden VM templates onto public file shares accessible without authentication" }
+answer: [c]
+explanation:
+  correct: "VCF 9.0 unifies cloud consumption by using Content Hub and content libraries to distribute approved, version-controlled templates and images consistently across consuming teams."
+  wrong:
+    a: "Personal ISO uploads introduce unpatched and unverified software into the private cloud."
+    b: "Removing self-service eliminates the speed advantage of a private cloud consumption model."
+    d: "Unauthenticated public shares expose internal images and violate security controls."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["content hub", "content libraries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

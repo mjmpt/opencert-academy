@@ -1,0 +1,31 @@
+id: vcfarch-q-0001
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A retail company is issuing an RFP for a new VMware Cloud Foundation 9.0 private cloud. Stakeholders submit four statements during the intake workshop."
+question: "Which statement is a business requirement?"
+options:
+  - { id: a, text: "Reduce new application environment delivery time from three weeks to one day to launch seasonal promotions faster." }
+  - { id: b, text: "Deploy a VCF Automation catalog blueprint backed by pre-approved network segments and resource quotas." }
+  - { id: c, text: "Configure three-node minimum clusters with dual 25 GbE uplinks per ESXi host for redundancy." }
+  - { id: d, text: "Enable automated log forwarding from all vCenter Server instances to a central syslog collector." }
+answer: [a]
+explanation:
+  correct: "A business requirement expresses a measurable organizational outcome tied to business value. Shortening environment delivery from three weeks to one day directly supports faster seasonal promotion launches without prescribing a specific product feature or hardware layout."
+  wrong:
+    b: "Specifying a VCF Automation catalog blueprint and resource quotas describes a technical implementation choice that satisfies the business goal."
+    c: "Cluster node counts and uplink speeds are technical or physical specifications rather than business outcomes."
+    d: "Automated log forwarding is a technical operational requirement supporting monitoring and auditing."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

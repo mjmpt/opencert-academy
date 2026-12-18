@@ -1,0 +1,16 @@
+id: ncpmci-q-0027
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "規制対象企業が外部 Key Management Server（KMS）を使って保存データ暗号化を有効化します。"
+question: "本番データ暗号化前に KMS 冗長性と鍵バックアップを確認すべき理由は何ですか。"
+options:
+  - { id: a, text: "KMS が VM の DNS 解決を代替するから" }
+  - { id: b, text: "KMS がないとライブマイグレーションが IDE になるから" }
+  - { id: c, text: "暗号化鍵を失うと再起動やドライブ交換後に暗号化データが復旧不能になるから" }
+  - { id: d, text: "KMS が物理スイッチの VLAN トランクを制御するから" }
+explanation:
+  correct: "暗号化データは鍵へのアクセスに依存するため、KMS と鍵バックアップを失うとデータ復旧が不能になります。"
+  wrong:
+    a: "KMS は暗号鍵管理用であり DNS ではありません。"
+    b: "ライブマイグレーションでディスクバスは変わりません。"
+    d: "物理スイッチ VLAN トランクは KMS と無関係です。"

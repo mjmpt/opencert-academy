@@ -1,0 +1,31 @@
+id: vvfadm-q-0062
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In centralized operations, checkout VM latency spikes align strictly from 10:00 to 11:00 AM every Tuesday with a sharp jump in backend vSAN resynchronization traffic."
+question: "What is the most effective next diagnostic step?"
+options:
+  - { id: a, text: "Immediately double vCPU counts on all web VMs" }
+  - { id: b, text: "Check recent schedules and jobs running on the cluster at 10:00 AM (such as integrity scans or snapshot consolidation)" }
+  - { id: c, text: "Disable vSAN health monitoring" }
+  - { id: d, text: "Replace all host NICs without testing" }
+answer: [b]
+explanation:
+  correct: "Correlating the exact spike timestamp to scheduled maintenance jobs isolates the root trigger before changing hardware or compute sizing."
+  wrong:
+    a: "Adding vCPUs will not relieve backend storage resynchronization contention."
+    c: "Disabling health monitoring hides the problem instead of resolving it."
+    d: "Replacing NICs blindly wastes downtime when the trigger is scheduled traffic."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["monitor vsan storage", "new views and dashboards", "performance viewing capabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

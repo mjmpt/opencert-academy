@@ -1,0 +1,16 @@
+id: ncpmci-q-0034
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "運用担当が故障ファン交換の前に、Host 2 上の稼働中 VM を無停止で退避させる必要があります。"
+question: "稼働中 VM を正常な他ホストへ安全に移動する機能はどれですか。"
+options:
+  - { id: a, text: "コールドブートスナップショット" }
+  - { id: b, text: "ライブマイグレーション" }
+  - { id: c, text: "Protection Domain Activate" }
+  - { id: d, text: "ストレージ重複排除" }
+explanation:
+  correct: "ライブマイグレーションはネットワークとストレージ状態を維持したまま無停止で VM を移動します。"
+  wrong:
+    a: "スナップショットはディスク状態の保存であり移行機能ではありません。"
+    c: "Activate は非計画障害時にリモート DR スナップショットを起動する操作です。"
+    d: "重複排除は重複ブロックを削減する機能です。"

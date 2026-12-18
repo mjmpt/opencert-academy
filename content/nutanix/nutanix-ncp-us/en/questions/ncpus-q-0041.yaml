@@ -1,0 +1,31 @@
+id: ncpus-q-0041
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DBA wants crash-proof point-in-time snapshots of a busy transactional SQL database running on Nutanix Volumes."
+question: "What extra consideration improves recovery reliability for database snapshots?"
+options:
+  - { id: a, text: "Coordinate application-consistent snapshots (such as VSS or freeze scripts)" }
+  - { id: b, text: "Turn off MPIO before taking snapshots" }
+  - { id: c, text: "Delete transaction logs before backup" }
+  - { id: d, text: "Use an unencrypted HTTP endpoint" }
+answer: [a]
+explanation:
+  correct: "Coordinating snapshots with OS or database agents helps ensure transactional consistency so recovered Volume Group disks start cleanly with minimal recovery delay."
+  wrong:
+    b: "Keep MPIO active to preserve redundant paths."
+    c: "Deleting transaction logs breaks database recoverability."
+    d: "HTTP endpoints are unrelated to Volumes snapshots."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0010
+exam: nutanix-ncp-us
+lang: ja
+scenario: "グローバル企業が複数サイトの複数クラスターにまたがる単一の S3 互換名前空間を必要としています。"
+question: "この要件に対応する Nutanix Objects / NUS の機能はどれですか。"
+options:
+  - { id: a, text: "単一の標準 SMB 共有" }
+  - { id: b, text: "マルチクラスター名前空間 / Geo-Federated Global Namespace" }
+  - { id: c, text: "排他 iSCSI Volume Group" }
+  - { id: d, text: "ローカルデスクトップキャッシュ" }
+explanation:
+  correct: "Nutanix Objects は複数クラスターにまたがる単一名前空間を構成でき、NUS はサイト横断の Geo-Federated Global Namespace を提供します。"
+  wrong:
+    a: "標準 SMB 共有は Nutanix Files の機能です。"
+    c: "排他 Volume Group は 1 ホスト向けブロックストレージです。"
+    d: "ローカルキャッシュでは企業向けマルチサイト S3 名前空間になりません。"

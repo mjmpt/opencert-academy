@@ -1,0 +1,16 @@
+id: ncpmci-q-0019
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "プラットフォームチームが 1 つの Nutanix プラットフォームからブロック（iSCSI）、ファイル（SMB/NFS）、S3 互換オブジェクトストレージを提供する必要があります。"
+question: "これら 3 つのプロトコルを統合する Nutanix 製品はどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Life Cycle Manager" }
+  - { id: c, text: "Nutanix Unified Storage（NUS）" }
+  - { id: d, text: "Flow Virtual Networking" }
+explanation:
+  correct: "Nutanix Unified Storage（NUS）は 1 つのプラットフォーム上でブロック、ファイル、S3 互換オブジェクトストレージを提供します。"
+  wrong:
+    a: "Nutanix Move はハイパーバイザー間 VM 移行ツールです。"
+    b: "Life Cycle Manager はソフトウェアとファームウェア更新を管理します。"
+    d: "Flow Virtual Networking はオーバーレイ VPC を提供します。"

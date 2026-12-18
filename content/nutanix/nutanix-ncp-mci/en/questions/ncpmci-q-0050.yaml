@@ -1,0 +1,31 @@
+id: ncpmci-q-0050
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Application owners can approve only a 10-minute cutover window for migrating a 2 TB database VM with Nutanix Move."
+question: "How does Nutanix Move keep cutover downtime minimal?"
+options:
+  - { id: a, text: "By skipping the final disk transfer" }
+  - { id: b, text: "By performing initial seeding and delta syncs while the source VM stays online before cutover" }
+  - { id: c, text: "By shrinking the VM disk to 10 GB" }
+  - { id: d, text: "By disabling network cards permanently" }
+answer: [b]
+explanation:
+  correct: "Move copies bulk data during online seeding and tracks ongoing changes with delta syncs, leaving only a small final sync for the cutover window."
+  wrong:
+    a: "Skipping the final transfer would cause data loss."
+    c: "Move transfers actual disk data rather than shrinking it arbitrarily."
+    d: "Target VMs require active networking after cutover."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

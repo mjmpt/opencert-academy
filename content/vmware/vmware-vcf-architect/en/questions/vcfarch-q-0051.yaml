@@ -1,0 +1,31 @@
+id: vcfarch-q-0051
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An audit ticket finds that configuration drift across hundreds of VCF workloads is only discovered once per quarter during manual spreadsheet reviews, creating lengthy remediation backlogs."
+question: "Which manageability capability should the architect include for continuous enforcement?"
+options:
+  - { id: a, text: "Increase manual audit frequency to monthly spreadsheets without changing detection tooling" }
+  - { id: b, text: "Disable configuration change tracking on non-production workloads to shorten audit spreadsheets" }
+  - { id: c, text: "Adopt VMware Compliance and Configuration Management to detect unauthorized file changes and auto-remediate drift continuously" }
+  - { id: d, text: "Rebuild every drifted workload from golden templates on the same day a ticket arrives" }
+answer: [c]
+explanation:
+  correct: "VMware Compliance and Configuration Management replaces periodic manual checks with continuous detection of unauthorized file changes and auto-remediation, keeping fleet configurations consistent at scale."
+  wrong:
+    a: "Monthly spreadsheets still leave multi-week exposure windows and high manual effort."
+    b: "Excluding non-production workloads weakens overall hygiene and leaves drift unchecked."
+    d: "Rebuilding live workloads from scratch for minor drift causes unnecessary downtime."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: vvfadm-q-0031
+exam: vmware-vvf-admin
+lang: ja
+scenario: "大規模な vSAN オブジェクト再構築中に、同じ物理アップリンクを共有するホスト管理接続が vCenter から一時切断されました。"
+question: "アップリンク輻輳時に管理トラフィックを優先保護できる vDS 機能はどれですか。"
+options:
+  - { id: a, text: "VM スナップショット" }
+  - { id: b, text: "コンテンツライブラリ複製" }
+  - { id: c, text: "Network I/O Control (NIOC)" }
+  - { id: d, text: "EVC モード" }
+explanation:
+  correct: "NIOC は vDS 上で帯域幅のシェアと予約を配分し、輻輳時でも重要な管理通信の応答性を守ります。"
+  wrong:
+    a: "スナップショットはディスク状態管理でありアップリンク帯域制御ではありません。"
+    b: "コンテンツライブラリ複製は QoS キュー制御ではありません。"
+    d: "EVC は CPU 命令セットのマスク機能です。"

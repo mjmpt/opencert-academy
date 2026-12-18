@@ -1,0 +1,31 @@
+id: ncpmci-q-0081
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator wants to execute NCC-based multi-cluster health checks quickly after a maintenance window."
+question: "Where in Prism Central 7.5 can operators launch these health checks directly?"
+options:
+  - { id: a, text: "From the Alerts page" }
+  - { id: b, text: "Inside the BIOS setup menu" }
+  - { id: c, text: "Inside a guest VM's recycle bin" }
+  - { id: d, text: "From the DHCP lease table" }
+answer: [a]
+explanation:
+  correct: "Prism Central 7.5 lets operators run NCC-based multi-cluster health checks directly from the Alerts page."
+  wrong:
+    b: "BIOS setup does not launch multi-cluster NCC checks."
+    c: "Guest operating systems do not host NCC."
+    d: "DHCP tables do not run platform diagnostics."
+sources:
+  - url: https://www.nutanix.com/blog/what-is-new-in-nutanix-prism-7-5
+    title: "What is New in Nutanix Prism Central 7.5"
+    checked: 2026-12-18
+    expect: ["cpu, memory, and disk resources", "multi-cluster health checks from the alerts page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

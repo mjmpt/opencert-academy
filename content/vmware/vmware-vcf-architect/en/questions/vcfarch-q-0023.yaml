@@ -1,0 +1,31 @@
+id: vcfarch-q-0023
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An architect is writing a design validation strategy to confirm that newly built vSAN clusters meet storage performance requirements before customer onboarding."
+question: "Which test procedure belongs in this validation strategy?"
+options:
+  - { id: a, text: "Survey application managers after go-live to ask whether storage feels fast enough." }
+  - { id: b, text: "Check only that ESXi hosts power on without amber LEDs on the chassis." }
+  - { id: c, text: "Run repeatable benchmarking on the new clusters prior to moving into production and compare measured latency and throughput against documented thresholds." }
+  - { id: d, text: "Assume performance is compliant because the vendor datasheet lists high maximum IOPS." }
+answer: [c]
+explanation:
+  correct: "A strong validation strategy defines objective, repeatable tests before production cutover. Benchmarking new vSAN clusters prior to moving into production directly measures real performance against acceptance thresholds."
+  wrong:
+    a: "Post-launch subjective surveys happen too late and lack quantitative pass/fail criteria."
+    b: "Checking chassis LEDs verifies basic hardware health, not storage throughput or latency."
+    d: "Datasheet maximums represent idealized lab specs, not your actual cluster workload profile."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

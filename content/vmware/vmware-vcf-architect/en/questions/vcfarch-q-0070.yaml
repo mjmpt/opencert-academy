@@ -1,0 +1,31 @@
+id: vcfarch-q-0070
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.12]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before handing a newly built vSAN cluster over to the production support team, a VCF architect wants monitoring acceptance criteria that confirm storage health and performance under synthetic load."
+question: "Which monitoring step best validates readiness prior to production cutover?"
+options:
+  - { id: a, text: "Mark the cluster production-ready as soon as all servers power on without checking metrics" }
+  - { id: b, text: "Use VCF Operations holistic vSAN views to benchmark the new cluster prior to moving it into production" }
+  - { id: c, text: "Disable alerts for the first 30 days after cutover so no false positives interrupt onboarding" }
+  - { id: d, text: "Wait until end users report slow application response times before collecting baseline metrics" }
+answer: [b]
+explanation:
+  correct: "VCF Operations holistic views for vSAN clusters allow teams to benchmark new clusters prior to moving into production, establishing verified baselines before live workloads arrive."
+  wrong:
+    a: "Power-on status alone does not catch storage latency, throughput, or configuration issues."
+    c: "Disabling alerts during the initial launch hides real early-life faults."
+    d: "Waiting for user complaints delays detection and leaves teams without a healthy baseline for comparison."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

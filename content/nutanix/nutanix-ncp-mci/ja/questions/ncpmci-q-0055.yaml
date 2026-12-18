@@ -1,0 +1,16 @@
+id: ncpmci-q-0055
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "セキュリティチームが、ゲスト内エージェントを入れずに AHV ホスト上で直接不正な東西 VM 間移動を遮断したいと考えています。"
+question: "この分散ステートフルファイアウォールを提供する Nutanix 機能はどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "ストレージコンテナ" }
+  - { id: c, text: "Flow Network Security" }
+  - { id: d, text: "Life Cycle Manager" }
+explanation:
+  correct: "Flow Network Security は各 AHV ホストの vNIC 層で分散ステートフルなマイクロセグメンテーションルールを適用します。"
+  wrong:
+    a: "Nutanix Move は VM 移行用です。"
+    b: "ストレージコンテナはディスクポリシー管理用です。"
+    d: "LCM は更新管理ツールです。"

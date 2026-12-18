@@ -1,0 +1,31 @@
+id: vvfadm-q-0032
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A host has dedicated VMkernel adapters for Management, vMotion, and Storage."
+question: "Why is separating these traffic types onto dedicated VMkernel adapters recommended?"
+options:
+  - { id: a, text: "It removes the need for any physical network cables" }
+  - { id: b, text: "It allows VMs to bypass hypervisor CPU scheduling" }
+  - { id: c, text: "It eliminates IP addressing completely" }
+  - { id: d, text: "It isolates control traffic so heavy migration or storage bursts do not disrupt host management" }
+answer: [d]
+explanation:
+  correct: "Dedicated VMkernel adapters isolate management, vMotion, and storage flows with tailored VLANs, MTUs, and security controls."
+  wrong:
+    a: "Physical cabling is still required for host connectivity."
+    b: "VMkernel separation does not bypass CPU scheduling."
+    c: "Each VMkernel adapter still uses IP addressing."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+    title: "VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds"
+    checked: 2026-12-18
+    expect: ["virtual private cloud (vpc)-ready out of the box", "isolated, policy-driven virtual networks", "transit gateways simplify the integration with the physical fabric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

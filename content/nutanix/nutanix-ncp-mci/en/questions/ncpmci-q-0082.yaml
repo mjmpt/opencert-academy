@@ -1,0 +1,31 @@
+id: ncpmci-q-0082
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An ERP VM exhibits slow response times every afternoon. Prism analysis charts show high CPU Ready time while guest CPU utilization is moderate."
+question: "What does high CPU Ready indicate?"
+options:
+  - { id: a, text: "The VM's disk is completely full" }
+  - { id: b, text: "The VM is waiting for physical host CPU cores to schedule its instructions" }
+  - { id: c, text: "The cluster license expired" }
+  - { id: d, text: "A Flow Isolation policy deleted its vNIC" }
+answer: [b]
+explanation:
+  correct: "High CPU Ready indicates host CPU scheduling contention, often caused by noisy neighbors or oversized vCPU allocations on the same host."
+  wrong:
+    a: "Disk space exhaustion presents as storage errors, not CPU Ready."
+    c: "Licensing does not generate CPU Ready wait time."
+    d: "Flow Isolation drops traffic rather than causing CPU scheduling waits."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

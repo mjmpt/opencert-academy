@@ -1,0 +1,31 @@
+id: ncpmci-q-0065
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team prepares the datacenter DR runbook for restoring a scale-out Prism Central instance after a catastrophic primary cluster failure."
+question: "Which prerequisites must be verified on the target recovery cluster before launching the restore?"
+options:
+  - { id: a, text: "Sufficient CPU/memory/storage headroom, reachable backup target, and planned IP/VIP/DNS readiness" }
+  - { id: b, text: "Only an IDE optical drive" }
+  - { id: c, text: "Disabling NTP on the target cluster" }
+  - { id: d, text: "Deleting all registered cluster records" }
+answer: [a]
+explanation:
+  correct: "Restoring Prism Central onto a healthy target cluster requires compute/storage headroom, access to the backup target, and ready IP/VIP/DNS configuration."
+  wrong:
+    b: "IDE drives are unrelated to Prism Central restoration."
+    c: "NTP must stay synchronized for authentication and service health."
+    d: "Do not delete records needed for post-restore validation."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

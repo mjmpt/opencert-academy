@@ -1,0 +1,31 @@
+id: vvfadm-q-0051
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator updates a cluster's desired image in vSphere Lifecycle Manager to deploy a new ESX patch and vendor add-on."
+question: "Which action reduces downtime during the approved maintenance window?"
+options:
+  - { id: a, text: "Shut down every VM in the cluster before downloading patches" }
+  - { id: b, text: "Remove all hosts from the vCenter inventory" }
+  - { id: c, text: "Stage the updated image to hosts ahead of the change window" }
+  - { id: d, text: "Delete the vendor add-on from the image" }
+answer: [c]
+explanation:
+  correct: "Staging downloads update payloads onto hosts before the window starts, keeping rolling remediation fast and short."
+  wrong:
+    a: "Shutting down all VMs causes unnecessary full cluster outage."
+    b: "Removing hosts breaks DRS and HA protection."
+    d: "Deleting the vendor add-on removes validated vendor drivers."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

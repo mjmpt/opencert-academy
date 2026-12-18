@@ -1,0 +1,16 @@
+id: ncpmci-q-0039
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が即時削減を期待して、書込の激しいトランザクション DB コンテナで EC-X を有効化しました。"
+question: "この設定が該当ワークロードに適さない理由は何ですか。"
+options:
+  - { id: a, text: "EC-X が VM ネットワークを無効化するから" }
+  - { id: b, text: "EC-X が Prism Central ログインを妨げるから" }
+  - { id: c, text: "EC-X はコールドデータ向けであり、ホットランダム書込ではパリティ負荷が増えるから" }
+  - { id: d, text: "EC-X は IDE ディスク専用だから" }
+explanation:
+  correct: "EC-X はめったに上書きされないコールドデータにパリティを計算するため、高頻度更新 DB には不向きです。"
+  wrong:
+    a: "EC-X は VM ネットワークに影響しません。"
+    b: "コンテナ最適化設定は Prism ログインを止めません。"
+    d: "EC-X は IDE バス限定機能ではありません。"

@@ -1,0 +1,31 @@
+id: ncpmci-q-0033
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator must enable application-consistent VSS snapshots, Self-Service Restore (SSR), and automated DR IP scripts inside guest VMs."
+question: "Which software package should be installed inside the guest operating systems?"
+options:
+  - { id: a, text: "Nutanix Guest Tools (NGT)" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Life Cycle Manager" }
+  - { id: d, text: "Nutanix Data Lens" }
+answer: [a]
+explanation:
+  correct: "Nutanix Guest Tools (NGT) enables VSS quiescing, Self-Service Restore, and guest OS customization/scripting during DR failovers."
+  wrong:
+    b: "Foundation Central deploys new clusters rather than running inside guest VMs."
+    c: "LCM updates Nutanix platform software and hardware firmware."
+    d: "Data Lens protects unstructured file/object shares."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["high availability (ha)", "live migration", "managed entirely through nutanix prism"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

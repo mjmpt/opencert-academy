@@ -1,0 +1,16 @@
+id: ncpmci-q-0043
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "2 ノードの Microsoft SQL Server フェイルオーバークラスタが両ノードから同時アクセス可能な共有ブロックストレージを必要としています。"
+question: "この用途向けに設計された Nutanix ストレージ機能はどれですか。"
+options:
+  - { id: a, text: "IDE CD-ROM ドライブ" }
+  - { id: b, text: "単一ローカル VM スナップショット" }
+  - { id: c, text: "Nutanix Volumes の Volume Group" }
+  - { id: d, text: "S3 互換バケット" }
+explanation:
+  correct: "Nutanix Volumes は Volume Group としてクラスタ化 DB 向けの直接接続または共有 iSCSI ブロックストレージを提供します。"
+  wrong:
+    a: "IDE CD-ROM は読み取り専用メディアです。"
+    b: "スナップショットは時点保存用であり共有ブロックターゲットではありません。"
+    d: "S3 バケットはオブジェクトストレージでありブロック LUN ではありません。"

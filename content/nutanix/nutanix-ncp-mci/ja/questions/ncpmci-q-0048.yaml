@@ -1,0 +1,16 @@
+id: ncpmci-q-0048
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "エンジニアが 200 GB のデータが入った 500 GB の vDisk を Prism で直接 250 GB へ縮小するよう依頼されました。"
+question: "エンジニアはどう対応すべきですか。"
+options:
+  - { id: a, text: "Prism で即座に強制縮小する" }
+  - { id: b, text: "CVM を 2 回再起動する" }
+  - { id: c, text: "縮小のためバスを IDE に変更する" }
+  - { id: d, text: "その場縮小はせず、新規 250 GB ディスクを接続して安全にデータ移行する" }
+explanation:
+  correct: "接続済み vDisk のその場縮小はゲストデータ破損リスクがあるため、新しい小さいディスクへ移行します。"
+  wrong:
+    a: "その場縮小は非サポートで破損リスクがあります。"
+    b: "CVM 再起動で vDisk サイズは変わりません。"
+    c: "バス種別変更でも安全に縮小はできません。"

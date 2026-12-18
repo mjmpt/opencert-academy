@@ -1,0 +1,16 @@
+id: ncpus-q-0023
+exam: nutanix-ncp-us
+lang: ja
+scenario: "IT チームが既存の Linux NFS エクスポートと Windows SMB 共有を Nutanix Files へ統合しています。"
+question: "既存共有のオンボーディングを加速する機能はどれですか。"
+options:
+  - { id: a, text: "光学メディアへの手動書き込み" }
+  - { id: b, text: "対象ディスクの FAT32 フォーマット" }
+  - { id: c, text: "NFS と SMB 両対応のネイティブ移行（および API 自動化）" }
+  - { id: d, text: "全共有を先に S3 WORM バケットへ変換" }
+explanation:
+  correct: "Nutanix Unified Storage には NFS および SMB 共有のネイティブ移行機能と、自動化スクリプト用 API が含まれています。"
+  wrong:
+    a: "光学メディアは企業規模の移行に適しません。"
+    b: "FAT32 は使用しません。"
+    d: "先に WORM バケット化すると通常の共有移行になりません。"

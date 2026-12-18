@@ -1,0 +1,31 @@
+id: vcfarch-q-0058
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Following a motherboard failure on an ESXi host in a production workload domain, operations must remove the damaged server and bring a spare host online cleanly so cluster recovery capacity is restored."
+question: "Which VCF 9.0 recoverability workflow streamlines this hardware replacement?"
+options:
+  - { id: a, text: "Rebuild the entire workload domain from scratch using a new vCenter instance" }
+  - { id: b, text: "Use VCF 9.0 host decommissioning and commissioning workflows to replace the failed host in the existing workload domain" }
+  - { id: c, text: "Leave the failed host object in inventory forever and run the spare outside VCF management" }
+  - { id: d, text: "Copy VM disk files manually over SSH to an unmanaged standalone ESXi server" }
+answer: [b]
+explanation:
+  correct: "VCF 9.0 simplifies host commissioning and decommissioning for existing or new workload domains, allowing clean, repeatable replacement of failed hosts to restore cluster headroom."
+  wrong:
+    a: "Rebuilding an entire domain for one failed host introduces unnecessary outage and effort."
+    c: "Running the spare outside VCF management breaks lifecycle consistency and inventory accuracy."
+    d: "Manual SSH copies bypass VCF governance and risk data inconsistency."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["host commissioning and decommissioning for existing or new workload domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

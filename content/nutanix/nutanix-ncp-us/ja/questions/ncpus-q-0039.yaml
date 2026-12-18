@@ -1,0 +1,16 @@
+id: ncpus-q-0039
+exam: nutanix-ncp-us
+lang: ja
+scenario: "高遅延の広域 WAN で結ばれた 2 拠点間で、RPO 1 時間が許容される Nutanix Files 共有の DR を設計しています。"
+question: "この回線条件と RPO に最も合う復旧方式はどれですか。"
+options:
+  - { id: a, text: "Metro File Sync 同期レプリケーション" }
+  - { id: b, text: "バックアップなしの RAID-0 運用" }
+  - { id: c, text: "非同期スナップショットベースレプリケーション" }
+  - { id: d, text: "セカンダリクラスターの完全撤去" }
+explanation:
+  correct: "非同期レプリケーションは高遅延 WAN を許容し分〜時間単位の RPO に適合します。同期/Metro 方式は低遅延回線が必須です。"
+  wrong:
+    a: "Metro File Sync は厳格な低遅延回線を要します。"
+    b: "RAID-0 には冗長性も DR 保護もありません。"
+    d: "サイト障害復旧には別拠点が必要です。"

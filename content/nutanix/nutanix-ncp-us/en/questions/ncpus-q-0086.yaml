@@ -1,0 +1,31 @@
+id: ncpus-q-0086
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a rolling Files upgrade, one FSVM stalls while restarting and fails to rejoin the domain cleanly."
+question: "What should the administrator check first before escalating?"
+options:
+  - { id: a, text: "Delete the FSVM VM permanently from Prism" }
+  - { id: b, text: "Verify peer FSVMs still serve clients, inspect task details, and check NTP, DNS, and AD reachability" }
+  - { id: c, text: "Revert a snapshot of that single FSVM inside the live cluster" }
+  - { id: d, text: "Click Retry ten times rapidly" }
+answer: [b]
+explanation:
+  correct: "Confirming client continuity, reading the exact task error, and checking NTP, DNS, and AD reachability safely isolates the blocker without risking cluster metadata."
+  wrong:
+    a: "Deleting a live FSVM risks data disruption."
+    c: "Reverting a single FSVM snapshot in a live clustered service risks metadata divergence."
+    d: "Blind retries can compound task locks."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

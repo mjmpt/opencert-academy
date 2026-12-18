@@ -1,0 +1,31 @@
+id: ncpmci-q-0080
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization owns one heavily utilized production cluster and one nearly idle DR cluster."
+question: "Why is averaging utilization across both clusters misleading for production capacity planning?"
+options:
+  - { id: a, text: "DR clusters use different NTP servers" }
+  - { id: b, text: "Production clusters do not support HA" }
+  - { id: c, text: "Prism Central hides DR cluster metrics" }
+  - { id: d, text: "The production cluster will still hit exhaustion even if the separate DR cluster sits mostly idle" }
+answer: [d]
+explanation:
+  correct: "Capacity constraints must be evaluated per cluster so an overloaded production cluster is not masked by unused capacity elsewhere."
+  wrong:
+    a: "NTP servers do not affect utilization averages."
+    b: "Production clusters fully support HA."
+    c: "Prism Central shows metrics for all registered clusters."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

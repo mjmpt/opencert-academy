@@ -1,0 +1,31 @@
+id: ncpus-q-0042
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Which Nutanix Objects capability ensures off-site disaster recovery for object data across separate clusters or regions?"
+question: "Select the matching Objects availability feature."
+options:
+  - { id: a, text: "Local user quotas only" }
+  - { id: b, text: "Geo-distributed redundancy / replication" }
+  - { id: c, text: "Per-host IPMI serial logging" }
+  - { id: d, text: "Single-node RAM disk caching" }
+answer: [b]
+explanation:
+  correct: "Nutanix Objects provides geo-distributed redundancy so object data can be replicated off-site across clusters or regions for disaster recovery."
+  wrong:
+    a: "Quotas limit consumption rather than replicating off-site."
+    c: "IPMI serial logs are hardware diagnostics."
+    d: "RAM disk caching is volatile and single-node."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["object versioning for deeper storage protection", "geo-distributed redundancy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

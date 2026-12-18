@@ -1,0 +1,16 @@
+id: ncpmci-q-0062
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ホスト側クラスターの保守中に Prism Central が予期せずオフラインになりました。"
+question: "Prism Central 停止中、登録済み AHV クラスター上の本番ゲスト VM はどうなりますか。"
+options:
+  - { id: a, text: "全ゲスト VM が即座に電源オフになる" }
+  - { id: b, text: "稼働中 VM と AOS ストレージは継続稼働し、ローカル操作は Prism Element で実行可能" }
+  - { id: c, text: "全 Flow ファイアウォールルールが削除される" }
+  - { id: d, text: "全 iSCSI ディスクが即座にアンマウントされる" }
+explanation:
+  correct: "Prism Central 停止中も AHV VM、AOS CVM、適用済み Flow ルールは継続稼働し、中央操作のみ復旧まで待機します。"
+  wrong:
+    a: "Prism Central 停止でゲスト VM が止まることはありません。"
+    c: "既存の適用済み Flow ルールは各ホストで維持されます。"
+    d: "AOS ストレージと Volumes は Prism Central 非依存で稼働を続けます。"

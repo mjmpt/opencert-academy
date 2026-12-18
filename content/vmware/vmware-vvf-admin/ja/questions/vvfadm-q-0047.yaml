@@ -1,0 +1,16 @@
+id: vvfadm-q-0047
+exam: vmware-vvf-admin
+lang: ja
+scenario: "ある組織は従来の ESX 7.0 Update 3 ホストを稼働させており、ホストには触れず vCenter 9.0 を今すぐ展開したいと考えています。"
+question: "この展開計画がブロックされる理由はどれですか。"
+options:
+  - { id: a, text: "vCenter 9.0 は他社ハイパーバイザーのみ管理するため" }
+  - { id: b, text: "vCenter 9.0 は全管理タスクで vVols を必須とするため" }
+  - { id: c, text: "vCenter 9.0 が管理できる最小サポート ESX バージョンは ESX 8.0 であるため" }
+  - { id: d, text: "ESX 7.0 ホストは DNS を使用できないため" }
+explanation:
+  correct: "vCenter 9.0 は ESX 7.x ホストを直接管理できず、ホスト側が少なくとも ESX 8.0 以上である必要があります。"
+  wrong:
+    a: "vCenter 9.0 は VMware ESX ホストを管理します。"
+    b: "vVols は VVF/VCF 9.0 から非推奨となります。"
+    d: "ESX 7.0 は DNS に対応しており、問題はバージョン互換性マトリクスです。"

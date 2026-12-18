@@ -1,0 +1,31 @@
+id: ncpmci-q-0008
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect is designing a scale-out three-VM Prism Central deployment for a large production estate."
+question: "How many static IP addresses must be reserved in IPAM for the scale-out Prism Central deployment?"
+options:
+  - { id: a, text: "One IP address only" }
+  - { id: b, text: "Two IP addresses total" }
+  - { id: c, text: "One IP address per managed cluster" }
+  - { id: d, text: "Four IP addresses: three VM IPs plus one virtual IP" }
+answer: [d]
+explanation:
+  correct: "A three-VM scale-out Prism Central deployment requires one static IP per VM plus one virtual IP (VIP) for unified access."
+  wrong:
+    a: "A single static IP applies only to a single-VM Prism Central deployment."
+    b: "Two IPs are insufficient for three scale-out VMs plus a VIP."
+    c: "Prism Central addressing does not scale one-for-one with managed cluster count."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

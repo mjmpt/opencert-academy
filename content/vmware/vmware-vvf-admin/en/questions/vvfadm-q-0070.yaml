@@ -1,0 +1,31 @@
+id: vvfadm-q-0070
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Test VMs requested through a new self-service catalog remain powered on months after projects end, wasting expensive cluster capacity."
+question: "Which catalog guardrail most directly prevents orphaned non-production VMs?"
+options:
+  - { id: a, text: "Removing RBAC entirely" }
+  - { id: b, text: "Attaching expiration dates (leases) with automated notifications and reclamation" }
+  - { id: c, text: "Adding larger memory sizes to the catalog form" }
+  - { id: d, text: "Disabling vMotion across the cluster" }
+answer: [b]
+explanation:
+  correct: "Lease expiration policies reclaim forgotten test VMs automatically after their approved duration ends."
+  wrong:
+    a: "Removing RBAC worsens governance and sprawl."
+    c: "Larger sizes consume even more capacity."
+    d: "Disabling vMotion impairs cluster balancing without reclaiming idle VMs."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+    title: "VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog"
+    checked: 2026-12-18
+    expect: ["extensibility via workflows and scripts", "self-service catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

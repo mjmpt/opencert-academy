@@ -1,0 +1,31 @@
+id: ncpmci-q-0063
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator backs up Prism Central exclusively to a snapshot on the same single cluster that hosts the Prism Central VM."
+question: "Why does this design fail site-loss protection requirements?"
+options:
+  - { id: a, text: "Snapshots delete RBAC groups nightly" }
+  - { id: b, text: "Prism Central cannot take local snapshots" }
+  - { id: c, text: "If that hosting cluster fails, the backup is unavailable inside the same failure domain" }
+  - { id: d, text: "Snapshots disable DNS resolution" }
+answer: [c]
+explanation:
+  correct: "Off-cluster backups to a separate PE cluster or S3 object store are mandatory so a single cluster failure does not take out both Prism Central and its backup."
+  wrong:
+    a: "Snapshots do not erase RBAC groups nightly."
+    b: "A backup still belongs outside the primary failure domain."
+    d: "Snapshots do not modify DNS settings."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0001
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A deployment team must image four unconfigured server nodes and form a new AOS and AHV cluster in a secondary datacenter."
+question: "Which Nutanix tool is designed to automate initial imaging and cluster formation?"
+options:
+  - { id: a, text: "Foundation" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Flow Network Security" }
+  - { id: d, text: "Nutanix Data Lens" }
+answer: [a]
+explanation:
+  correct: "Foundation discovers unconfigured nodes, installs the hypervisor and AOS software, and builds the initial cluster using the supplied IP plan."
+  wrong:
+    b: "Nutanix Move migrates existing VMs from source hypervisors to AHV."
+    c: "Flow Network Security enforces microsegmentation policies after a cluster is running."
+    d: "Nutanix Data Lens protects unstructured data from ransomware and exfiltration."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

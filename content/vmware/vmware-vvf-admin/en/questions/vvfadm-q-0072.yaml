@@ -1,0 +1,31 @@
+id: vvfadm-q-0072
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team serves both QA testers who prefer web forms and DevOps engineers who manage infrastructure through Git CI/CD pipelines."
+question: "What is the best consumption design to support both audiences safely?"
+options:
+  - { id: a, text: "Force QA testers to write raw ESX CLI commands" }
+  - { id: b, text: "Give DevOps engineers no API access and email ZIP files" }
+  - { id: c, text: "Create completely separate unaligned policies for UI and API users" }
+  - { id: d, text: "Expose both a self-service UI and declarative APIs backed by the same blueprints, quotas, and policy-as-code guardrails" }
+answer: [d]
+explanation:
+  correct: "Backing both self-service UI forms and declarative APIs with identical policies keeps speed high and governance consistent."
+  wrong:
+    a: "Raw ESX CLI access violates least privilege for QA testers."
+    b: "Blocking APIs prevents repeatable CI/CD automation."
+    c: "Separate unaligned policies create inconsistent governance gaps."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/21/modern-vm-provisioning-on-vmware-cloud-foundation-9-0/
+    title: "Modern VM Provisioning on VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["templates have a tendency of proliferating", "there is no life-cycle management included with the template method", "self-service ui"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

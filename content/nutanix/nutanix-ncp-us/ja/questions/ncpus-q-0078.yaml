@@ -1,0 +1,16 @@
+id: ncpus-q-0078
+exam: nutanix-ncp-us
+lang: ja
+scenario: "2 拠点間の Nutanix Objects geo 分散レプリケーションが、夜間の大容量取り込み中に徐々に遅延しています。"
+question: "管理者が最初に比較すべき指標はどれですか。"
+options:
+  - { id: a, text: "モニター解像度とキーボード配列" }
+  - { id: b, text: "Objects ワーカー VM の CPU/メモリ、AOS クラスター負荷、拠点間 WAN 帯域と遅延" }
+  - { id: c, text: "NFS root squash 設定" }
+  - { id: d, text: "SMB ユーザー単位ソフトクォータ" }
+explanation:
+  correct: "レプリケーション遅延は、ワーカー VM 飽和、基盤 AOS 競合、または拠点間 WAN 帯域・遅延の不足が主な確認対象です。"
+  wrong:
+    a: "端末表示設定は無関係です。"
+    c: "NFS root squash は Files の設定です。"
+    d: "SMB クォータは Files の設定です。"

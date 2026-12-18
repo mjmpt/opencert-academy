@@ -1,0 +1,16 @@
+id: ncpus-q-0026
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ハイブリッドクラスターで NUS STARTER のみを持つ顧客が、Nutanix Volumes の iSCSI ターゲット作成を依頼しました。"
+question: "管理者は何を説明すべきですか。"
+options:
+  - { id: a, text: "STARTER にオールフラッシュ無制限の Volumes が含まれる" }
+  - { id: b, text: "Volumes には NUS PRO が必要（STARTER は Files と Objects のみ）" }
+  - { id: c, text: "Volumes はパブリッククラウド S3 バケット上のみで動く" }
+  - { id: d, text: "Volumes には AOS 圧縮の無効化が必要" }
+explanation:
+  correct: "NUS データシートでは、STARTER はハイブリッド向けの Files と Objects のみを提供し、PRO が Files、Objects、Volumes を提供します。"
+  wrong:
+    a: "STARTER はハイブリッド専用で Volumes を含みません。"
+    c: "Volumes は AOS ブロックストレージ上で動作します。"
+    d: "圧縮は利用可能でライセンス条件ではありません。"

@@ -1,0 +1,31 @@
+id: ncpus-q-0027
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect evaluates storage efficiency features available natively with Nutanix Volumes Volume Groups."
+question: "Which set of efficiency features does Nutanix Volumes include?"
+options:
+  - { id: a, text: "Tape compression only" }
+  - { id: b, text: "Manual disk defragmentation only" }
+  - { id: c, text: "Deduplication, compression, erasure coding, and thin provisioning" }
+  - { id: d, text: "Object versioning and WORM locking" }
+answer: [c]
+explanation:
+  correct: "Nutanix Volumes resources include deduplication, compression, erasure coding, and thin provisioning directly through AOS."
+  wrong:
+    a: "Volumes uses AOS disk-based efficiency, not tape."
+    b: "Manual defragmentation is not the platform's storage efficiency set."
+    d: "Versioning and WORM locking are Nutanix Objects features."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["deduplication, compression, erasure coding, and thin provisioning", "performance scales in parallel with nutanix clusters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

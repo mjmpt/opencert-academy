@@ -1,0 +1,31 @@
+id: vcfarch-q-0048
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During planned capacity expansion and server retirement in a VCF 9.0 workload domain, management requires zero downtime for resident production VMs while hosts are cycled out."
+question: "Which availability practice should govern the host replacement design?"
+options:
+  - { id: a, text: "Power off all VMs on the cluster before removing a single server from the domain" }
+  - { id: b, text: "Decommission half of the cluster hosts simultaneously without checking remaining failover capacity" }
+  - { id: c, text: "Force-disconnect target hosts from vCenter while VMs remain registered on them" }
+  - { id: d, text: "Sequence host commissioning before decommissioning so the workload domain retains target capacity throughout the workflow" }
+answer: [d]
+explanation:
+  correct: "Using VCF 9.0 host commissioning and decommissioning workflows in a commission-first sequence ensures new capacity is online before older hosts leave, maintaining availability and failover headroom."
+  wrong:
+    a: "Powering off the entire cluster introduces avoidable production downtime."
+    b: "Removing half the hosts at once can breach N+1 or storage rebuild headroom and degrade availability."
+    c: "Force-disconnecting hosts with registered VMs leaves workloads inaccessible or orphaned."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["host commissioning and decommissioning for existing or new workload domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

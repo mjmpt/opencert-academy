@@ -1,0 +1,16 @@
+id: ncpmci-q-0012
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Prism Central で `Env` と `Environment` のような重複 Category キーが作られ、DR や Flow ルールの適用漏れが発生しました。"
+question: "このガバナンス崩壊を防ぐベストプラクティスはどれですか。"
+options:
+  - { id: a, text: "全クラスターで Categories を完全に無効化する" }
+  - { id: b, text: "静的 IP アドレスだけでポリシーを割り当てる" }
+  - { id: c, text: "全ユーザーにクラスター管理者権限を付与する" }
+  - { id: d, text: "簡潔で標準化された Category 体系を定義し徹底する" }
+explanation:
+  correct: "標準化された Category 体系により、Flow セキュリティ、DR 保護、監査レポートの適用漏れを防げます。"
+  wrong:
+    a: "Categories を無効化するとポリシー自動化が使えません。"
+    b: "静的 IP ルールは拡張やサブネット変更で壊れやすくなります。"
+    c: "過剰な管理者権限は設定ドリフトを悪化させます。"

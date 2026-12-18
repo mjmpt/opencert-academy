@@ -1,0 +1,31 @@
+id: vvfadm-q-0065
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IT team clones VMs manually from dozens of local templates scattered across datastores with names like `server-final-v3`."
+question: "Which limitation of the traditional template method makes this approach hard to govern at scale?"
+options:
+  - { id: a, text: "Templates proliferate easily and lack built-in lifecycle management" }
+  - { id: b, text: "Templates cannot be converted back into VMs" }
+  - { id: c, text: "Templates disable all host networking" }
+  - { id: d, text: "Templates only work on single-core CPUs" }
+answer: [a]
+explanation:
+  correct: "Traditional templates have a tendency to proliferate and include no built-in lifecycle management after deployment."
+  wrong:
+    b: "Templates are explicitly designed to deploy VMs."
+    c: "Templates do not disable host networking."
+    d: "Templates work on modern multi-core hosts."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/21/modern-vm-provisioning-on-vmware-cloud-foundation-9-0/
+    title: "Modern VM Provisioning on VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["templates have a tendency of proliferating", "there is no life-cycle management included with the template method", "self-service ui"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

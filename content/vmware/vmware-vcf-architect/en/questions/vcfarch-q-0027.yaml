@@ -1,0 +1,31 @@
+id: vcfarch-q-0027
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A systems architect evaluates deployment pathways for an existing vCenter Server containing three production clusters and one staging cluster. Management asks whether only one of those clusters can be imported while leaving the other three untouched inside that same vCenter Server."
+question: "Which statement accurately reflects the VCF 9.0 vCenter Server import pathway?"
+options:
+  - { id: a, text: "Only the first alphabetical cluster is imported; the rest remain unmanaged." }
+  - { id: b, text: "The importer automatically deletes the staging cluster during conversion." }
+  - { id: c, text: "All clusters within the vCenter Server are imported and configured as part of a workload domain." }
+  - { id: d, text: "vCenter Server import is unsupported in VCF 9.0; only greenfield installs exist." }
+answer: [c]
+explanation:
+  correct: "Under the VCF 9.0 deployment pathway for importing an existing vCenter Server, all clusters within the vCenter Server are imported and configured as part of a workload domain. Architects must plan cluster scope accordingly."
+  wrong:
+    a: "Import does not selectively pick clusters alphabetically."
+    b: "The import pathway does not delete existing clusters automatically."
+    d: "VCF 9.0 explicitly supports brownfield import pathways in addition to greenfield deployments."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["all clusters within the vcenter server are imported and configured as part of a workload domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

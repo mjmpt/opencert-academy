@@ -1,0 +1,31 @@
+id: ncpus-q-0028
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two physical Windows Server Failover Cluster nodes must mount the same Nutanix Volumes disks concurrently."
+question: "Which security and attachment configuration is appropriate?"
+options:
+  - { id: a, text: "Exclusive mode with wildcard client access" }
+  - { id: b, text: "Disable MPIO and expose DSIP to the internet" }
+  - { id: c, text: "Use SMB sharing over TCP 445" }
+  - { id: d, text: "Shared Volume Group attachment with strict IQN whitelisting, optional CHAP, and MPIO" }
+answer: [d]
+explanation:
+  correct: "Clustered physical hosts require shared attachment mode with cluster-aware software, explicit IQN whitelisting (plus CHAP if required), and MPIO for redundant paths."
+  wrong:
+    a: "Wildcard access exposes block disks to unauthorized hosts, and exclusive mode blocks clustering."
+    b: "Never expose iSCSI DSIP to the internet or omit MPIO."
+    c: "WSFC shared block volumes use iSCSI, not SMB 445."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

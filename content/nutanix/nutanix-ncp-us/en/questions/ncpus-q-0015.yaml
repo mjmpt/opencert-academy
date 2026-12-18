@@ -1,0 +1,31 @@
+id: ncpus-q-0015
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A maintenance window covers upgrading Prism Central, AOS, and Nutanix Objects on a production cluster."
+question: "Which general upgrade sequence is safest when release notes require aligned versions?"
+options:
+  - { id: a, text: "Objects first, then AOS, then Prism Central" }
+  - { id: b, text: "Simultaneously start all three upgrades in parallel" }
+  - { id: c, text: "Prism Central first (when required), then AOS, then storage services like Objects" }
+  - { id: d, text: "Disable DNS and NTP until all upgrades finish" }
+answer: [c]
+explanation:
+  correct: "Following release note ordering generally upgrades Prism Central first when required, followed by AOS, and then storage services like Files and Objects, validating health between layers."
+  wrong:
+    a: "Upgrading Objects before required PC or AOS updates risks incompatibility."
+    b: "Parallel major upgrades across layers increase failure and recovery complexity."
+    d: "DNS and NTP must remain operational throughout upgrades."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0040
+exam: nutanix-ncp-us
+lang: ja
+scenario: "アーキテクトが専用 NUS モードではなく NCI モードで稼働するクラスター上の Files に高度レプリケーションを構成しています。"
+question: "NCI モードでの高度レプリケーションに適用されるライセンス要件はどれですか。"
+options:
+  - { id: a, text: "NCI モードでは一切ライセンス不要" }
+  - { id: b, text: "NUS STARTER に Metro File Sync が標準付属" }
+  - { id: c, text: "Windows Server CAL のみで足りる" }
+  - { id: d, text: "NCI Ultimate または NUS Pro + NCI Advanced Replication アドオンが必要" }
+explanation:
+  correct: "NUS データシートは、NCI モードでの高度レプリケーションには NCI Ultimate または NUS Pro と NCI Advanced Replication アドオンが必要と記載しています。"
+  wrong:
+    a: "NCI モードでも適切なライセンスが必要です。"
+    b: "STARTER には高度レプリケーションは含まれません。"
+    c: "Windows CAL では Nutanix 機能をライセンスできません。"

@@ -1,0 +1,31 @@
+id: vcfarch-q-0003
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a resilience review for a hospital billing platform running on VCF 9.0, the architecture team reviews requirements collected from clinical leadership and storage engineers."
+question: "Which statement is a technical requirement rather than a business requirement?"
+options:
+  - { id: a, text: "Patient billing must remain accessible during scheduled daytime business hours to avoid revenue delays." }
+  - { id: b, text: "The hospital must meet regional healthcare uptime commitments reported to the board each quarter." }
+  - { id: c, text: "Configure vSAN fault domains across separate racks so a single rack failure does not interrupt datastore access." }
+  - { id: d, text: "Unexpected billing downtime cannot exceed 15 minutes per quarter under the vendor service agreement." }
+answer: [c]
+explanation:
+  correct: "Configuring vSAN fault domains across separate racks specifies how the storage platform must be built to survive a hardware failure. That makes it a technical requirement derived from higher-level uptime goals."
+  wrong:
+    a: "Maintaining billing access during business hours to prevent revenue delays states a business continuity requirement."
+    b: "Meeting quarterly board-reported healthcare uptime commitments is a business and compliance objective."
+    d: "Limiting downtime to 15 minutes per quarter under a service agreement is a business SLA requirement."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

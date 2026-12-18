@@ -1,0 +1,16 @@
+id: vvfadm-q-0035
+exam: vmware-vvf-admin
+lang: ja
+scenario: "開発チームは vSphere Namespace 内で Kubernetes ネイティブな YAML マニフェストを使い、コンテナ化マイクロサービスと並行してレガシー DB VM を展開したいと考えています。"
+question: "このワークフローを支援するサービスはどれですか。"
+options:
+  - { id: a, text: "手動 BIOS 設定" }
+  - { id: b, text: "単体 DVD クローン" }
+  - { id: c, text: "VM Service" }
+  - { id: d, text: "SNMP トラップ転送" }
+explanation:
+  correct: "VM Service は vSphere Namespace 内で完全な仮想マシンをプロビジョニング・管理するための Kubernetes ネイティブな手法を提供します。"
+  wrong:
+    a: "BIOS 設定は VM を宣言的にプロビジョニングしません。"
+    b: "DVD クローンは手動であり Kubernetes ネイティブではありません。"
+    d: "SNMP トラップは監視通知を送るだけです。"

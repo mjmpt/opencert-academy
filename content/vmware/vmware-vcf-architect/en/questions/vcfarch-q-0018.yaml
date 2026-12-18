@@ -1,0 +1,31 @@
+id: vcfarch-q-0018
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A planning review identifies a risk that inconsistent tag management across business units could break automated placement policies, backup grouping, and chargeback reports after VCF 9.0 launches."
+question: "Which documented mitigation strategy should the architect include in the design?"
+options:
+  - { id: a, text: "Define a standardized tag management taxonomy, assign ownership for enforcement, and validate required tags during onboarding workflows before production go-live." }
+  - { id: b, text: "Disable tagging entirely so teams cannot create conflicting labels." }
+  - { id: c, text: "Allow each team to invent custom tag formats and fix reports manually at quarter-end." }
+  - { id: d, text: "Defer tagging decisions until six months after all workloads have migrated." }
+answer: [a]
+explanation:
+  correct: "Documenting a standardized tag taxonomy, clear governance ownership, and pre-onboarding validation controls prevents inconsistent labels from disrupting automation, backups, or chargeback."
+  wrong:
+    b: "Disabling tagging breaks the very automation, backup, and chargeback capabilities that depend on structured metadata."
+    c: "Manual quarter-end reconciliation scales poorly and leaves automation and backup policies exposed."
+    d: "Deferring tagging for six months guarantees rework and policy gaps during initial migrations."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

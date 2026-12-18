@@ -1,0 +1,31 @@
+id: vcfarch-q-0026
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A global bank operates two regional data centers, each running its own instance of VMware Cloud Foundation 9.0. Leadership wants a unified operational model spanning both sites."
+question: "Which VCF 9.0 architecture construct directly addresses operating multiple VCF instances together?"
+options:
+  - { id: a, text: "Single isolated vCenter Server managing both regions manually" }
+  - { id: b, text: "A VCF Fleet combining multiple VCF instances under unified operations" }
+  - { id: c, text: "Standalone ESXi hosts managed individually via local host clients" }
+  - { id: d, text: "Separate spreadsheets tracking resource consumption per cluster" }
+answer: [b]
+explanation:
+  correct: "In VCF 9.0, a VCF Fleet is the construct designed to unify operations and management when multiple instances of VCF are deployed across sites or environments."
+  wrong:
+    a: "A single isolated vCenter Server does not replace multi-instance VCF Fleet operations and creates a single administrative bottleneck."
+    c: "Standalone ESXi host management abandons the centralized VCF private cloud platform."
+    d: "Manual spreadsheets do not deliver integrated platform operations or governance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

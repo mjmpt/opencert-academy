@@ -1,0 +1,16 @@
+id: ncpmci-q-0007
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ある組織が 3 台の Nutanix クラスターを管理しており、単一コンソールから Categories、Flow ポリシー、マルチクラスター管理を求めています。"
+question: "これらの機能を提供する管理プレーンはどれですか。"
+options:
+  - { id: a, text: "1 台のクラスター上の Prism Element" }
+  - { id: b, text: "IPMI Web コンソール" }
+  - { id: c, text: "Prism Central" }
+  - { id: d, text: "Nutanix Move アプライアンス" }
+explanation:
+  correct: "Prism Central は単一コンソールからマルチクラスター管理、Categories、Flow ポリシー、集中ガバナンスを提供します。"
+  wrong:
+    a: "Prism Element は単一クラスター運用向けでありマルチクラスター管理プレーンではありません。"
+    b: "IPMI はサーバー単位のハードウェア管理用です。"
+    d: "Nutanix Move は VM 移行専用ツールです。"

@@ -1,0 +1,16 @@
+id: ncpus-q-0075
+exam: nutanix-ncp-us
+lang: ja
+scenario: "週末にバックアップサーバーを再構築した後、Nutanix Objects への HTTPS アップロードが証明書検証警告で失敗しました。"
+question: "本番通信の安全性を維持する修正方法はどれですか。"
+options:
+  - { id: a, text: "バックアップスクリプトで SSL/TLS 検証を恒久無効化する" }
+  - { id: b, text: "S3 エンドポイントを恒久的に平文 HTTP へ切り替える" }
+  - { id: c, text: "Objects 証明書の期限・SAN を確認し、再構築ホストへ信頼済み CA バンドルを導入する" }
+  - { id: d, text: "全バケットのアクセスキーを即時再発行する" }
+explanation:
+  correct: "証明書の有効性と SAN 一致を確認したうえで、再構築ホストへ組織の信頼済み CA バンドルを導入して TLS 信頼を回復します。"
+  wrong:
+    a: "検証無効化は通信傍受や期限切れ見逃しの原因になります。"
+    b: "平文 HTTP は経路暗号化を失います。"
+    d: "アクセスキーは CA 信頼チェーンとは別問題です。"

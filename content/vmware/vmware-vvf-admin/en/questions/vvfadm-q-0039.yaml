@@ -1,0 +1,31 @@
+id: vvfadm-q-0039
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Platform engineers want to provide approved OS images and Kubernetes node images to developers inside a vSphere Namespace."
+question: "Which repository feature stores and distributes those curated images?"
+options:
+  - { id: a, text: "Host swap file" }
+  - { id: b, text: "vMotion VMkernel port" }
+  - { id: c, text: "Content libraries" }
+  - { id: d, text: "HA heartbeat datastore" }
+answer: [c]
+explanation:
+  correct: "Content libraries store curated VM templates and Kubernetes node images attached to vSphere Namespaces."
+  wrong:
+    a: "Swap files store overflow RAM pages, not OS images."
+    b: "vMotion ports carry live migration traffic."
+    d: "HA heartbeat datastores verify host availability."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+    title: "VMware Cloud Foundation 9.0: Purpose-Built for App Modernization"
+    checked: 2026-12-18
+    expect: ["vm service in vcf 9.0 provides a kubernetes-native method", "content libraries", "full lifecycle operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0059
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Flow-protected VM live-migrates from Host 1 to Host 4 during a maintenance window."
+question: "What happens to its microsegmentation firewall policies?"
+options:
+  - { id: a, text: "They are deleted and must be re-entered manually" }
+  - { id: b, text: "The VM switches to Monitor mode permanently" }
+  - { id: c, text: "The distributed firewall policies follow the VM automatically with no protection gap" }
+  - { id: d, text: "Traffic hairpins back through Host 1" }
+answer: [c]
+explanation:
+  correct: "Because Flow rules attach to workload categories and execute at each AHV host vNIC, policies follow the VM automatically across live migrations."
+  wrong:
+    a: "Policies stay attached dynamically and are never deleted by migration."
+    b: "Live migration does not downgrade Enforce mode."
+    d: "Distributed enforcement eliminates host-to-host hairpinning."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

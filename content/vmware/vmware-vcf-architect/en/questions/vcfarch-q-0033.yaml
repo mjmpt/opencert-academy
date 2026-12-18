@@ -1,0 +1,31 @@
+id: vcfarch-q-0033
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An executive committee sets a business objective to unify infrastructure governance across three regional data centers while keeping local fault isolation per site."
+question: "Which element should appear in the Conceptual Model created from this objective?"
+options:
+  - { id: a, text: "A high-level relationship showing multiple regional VCF instances governed as one VCF Fleet with site-level boundaries." }
+  - { id: b, text: "A spreadsheet listing every switch port number and patch cable color across all three sites." }
+  - { id: c, text: "BIOS firmware version strings for each individual host chassis." }
+  - { id: d, text: "Exact IPv4 CIDR blocks and DNS forwarder addresses." }
+answer: [a]
+explanation:
+  correct: "A Conceptual Model translates business objectives into high-level service and management boundaries. Showing multiple regional VCF instances governed within a VCF Fleet communicates unification and site isolation clearly to executives."
+  wrong:
+    b: "Switch ports and cable colors belong in the physical design."
+    c: "Host BIOS versions are physical implementation details."
+    d: "CIDR blocks and DNS forwarder IPs belong in the physical design."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

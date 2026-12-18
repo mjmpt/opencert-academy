@@ -1,0 +1,31 @@
+id: vvfadm-q-0019
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch site purchases SATA SSDs and wants to deploy vSAN Express Storage Architecture (ESA) for hyperconverged storage."
+question: "Why will this hardware bill of materials fail the vSAN ESA requirement?"
+options:
+  - { id: a, text: "vSAN ESA requires Fibre Channel SAN LUNs" }
+  - { id: b, text: "vSAN ESA only supports spinning magnetic hard drives" }
+  - { id: c, text: "vSAN ESA only supports NVMe solid-state storage devices" }
+  - { id: d, text: "vSAN ESA requires NFS export servers on every host" }
+answer: [c]
+explanation:
+  correct: "vSAN ESA is designed around a single-tier pool that strictly requires NVMe solid-state devices."
+  wrong:
+    a: "vSAN ESA is hyperconverged local storage, not Fibre Channel SAN."
+    b: "Spinning magnetic drives are unsupported in vSAN ESA."
+    d: "NFS exports are external NAS storage, not vSAN ESA."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/10/16/why-vsan-esa-only-supports-nvme-solid-state-storage-devices/
+    title: "Why vSAN ESA Only Supports NVMe Solid State Storage Devices"
+    checked: 2026-12-18
+    expect: ["support of vsan osa on all-flash configurations continues", "deprecation of hybrid clusters in vsan osa was announced in the vcf 9.0 release notes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

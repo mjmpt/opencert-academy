@@ -1,0 +1,31 @@
+id: vvfadm-q-0071
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retirement workflow deletes an expired test VM cleanly from vCenter, but stale DNS records and active backup jobs remain behind."
+question: "How should the platform team fix this lifecycle gap?"
+options:
+  - { id: a, text: "Stop deleting expired VMs" }
+  - { id: b, text: "Ask developers to memorize DNS IP addresses" }
+  - { id: c, text: "Add matching retirement extensibility workflows to clean up DNS, IPAM, CMDB, and backup entries" }
+  - { id: d, text: "Disable DNS across the data center" }
+answer: [c]
+explanation:
+  correct: "Pairing provisioning workflows with matching retirement hooks keeps external systems synchronized through end-of-life."
+  wrong:
+    a: "Keeping expired VMs wastes capacity."
+    b: "Memorizing IPs does not clean up stale records."
+    d: "Disabling DNS breaks infrastructure operations."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+    title: "VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog"
+    checked: 2026-12-18
+    expect: ["extensibility via workflows and scripts", "self-service catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

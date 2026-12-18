@@ -1,0 +1,16 @@
+id: ncpmci-q-0070
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Recovery Plan でフェイルオーバー後に Stage 1 で DB、Stage 2 でミドルウェア、Stage 3 で Web を起動するよう設定しました。"
+question: "このオーケストレーションが主に最適化・予測可能化を図る指標はどれですか。"
+options:
+  - { id: a, text: "生ディスク圧縮率" }
+  - { id: b, text: "RTO（Recovery Time Objective）" }
+  - { id: c, text: "物理スイッチ MTU サイズ" }
+  - { id: d, text: "LDAP バインドタイムアウト" }
+explanation:
+  correct: "Recovery Plan は起動順序、遅延、IP リマップ、スクリプトを自動化し、RTO の短縮と予測可能性向上を図ります。"
+  wrong:
+    a: "圧縮率はコンテナ設定で制御されます。"
+    c: "MTU はネットワーク設定です。"
+    d: "LDAP タイムアウトは認証設定です。"

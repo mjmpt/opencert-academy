@@ -1,0 +1,16 @@
+id: ncpus-q-0004
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Prism でファイルサーバー作成ウィザードを開始する前に、SMB 共有向けのネットワークおよびディレクトリ前提条件を確認しています。"
+question: "ドメイン参加時の Kerberos 認証失敗を防ぐため不可欠な前提条件はどれですか。"
+options:
+  - { id: a, text: "逆引き DNS レコードを無効化する" }
+  - { id: b, text: "全 FSVM に同じ静的 IP を割り当てる" }
+  - { id: c, text: "内部ストレージネットワークなしで FSVM を動かす" }
+  - { id: d, text: "FSVM、CVM、Active Directory 間で NTP 時刻を同期する" }
+explanation:
+  correct: "ドメイン参加および SMB の Kerberos 認証を成功させるには、CVM、FSVM、Active Directory 間で正確な NTP 同期が不可欠です。"
+  wrong:
+    a: "逆引き DNS は無効化ではなく正しく登録すべきです。"
+    b: "各 FSVM には一意の静的 IP が必要です。"
+    c: "FSVM から AOS ストレージへ到達するため内部ストレージネットワークが必要です。"

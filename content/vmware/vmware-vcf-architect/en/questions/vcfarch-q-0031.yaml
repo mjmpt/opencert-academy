@@ -1,0 +1,31 @@
+id: vcfarch-q-0031
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During discovery for a VCF 9.0 deployment, finance requires exact departmental chargeback reports, while developers demand zero manual fields during VM requests. Both requirements depend on how tag management is handled."
+question: "How should the architect analyze and resolve this conflict?"
+options:
+  - { id: a, text: "Discard finance's chargeback requirement without informing the CFO." }
+  - { id: b, text: "Facilitate a joint stakeholder review to align requirements into an agreed tag management approach, such as automated default tags mapped from user projects, and document formal sign-off." }
+  - { id: c, text: "Build two separate VCF deployments so finance and developers never interact." }
+  - { id: d, text: "Hide the conflict from the design document and let operations fix it after go-live." }
+answer: [b]
+explanation:
+  correct: "When stakeholder requirements pull in different directions, architects must analyze the conflict openly, propose a balanced option such as automated tag inheritance at provisioning, and record formal stakeholder agreement before design proceeds."
+  wrong:
+    a: "Unilaterally dropping a documented finance requirement violates stakeholder governance."
+    c: "Duplicating the entire platform wastes budget and creates unnecessary operational silos."
+    d: "Hiding unresolved conflicts guarantees deployment delays and post-launch friction."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpmci-q-0089
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ハードウェア保守前に Host 3 をメンテナンスモードにしましたが、ライセンス済み DB VM 1 台だけが退避されません。"
+question: "自動退避をブロックしている可能性が最も高い設定はどれですか。"
+options:
+  - { id: a, text: "その VM を Host 3 のみに固定する厳格な VM-Host Affinity ルール" }
+  - { id: b, text: "インラインストレージ圧縮" }
+  - { id: c, text: "リモート Syslog 転送" }
+  - { id: d, text: "Flow Monitor モードポリシー" }
+explanation:
+  correct: "特定ホストのみに固定された厳格な VM-Host Affinity ルールは、変更または停止承認までライブマイグレーションを妨げます。"
+  wrong:
+    b: "インライン圧縮は移行を阻害しません。"
+    c: "Syslog 転送は VM 配置を制限しません。"
+    d: "Flow ポリシーはライブマイグレーションに自動追従します。"

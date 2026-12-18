@@ -1,0 +1,16 @@
+id: ncpmci-q-0067
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "運用チームが本番 VM との IP 競合を起こさずに、業務時間中に多層 Recovery Plan を検証したいと考えています。"
+question: "安全に検証を実行する方法はどれですか。"
+options:
+  - { id: a, text: "本番 VLAN 上で Unplanned Failover を実行する" }
+  - { id: b, text: "先にプライマリクラスターの電源を切る" }
+  - { id: c, text: "Recovery Plan で分離テストネットワークに割り当てた Test Failover を実行する" }
+  - { id: d, text: "一時的に Protection Policy を削除する" }
+explanation:
+  correct: "分離テストネットワークへマッピングした Test Failover なら、本番無影響で安全に復旧手順を検証できます。"
+  wrong:
+    a: "本番 VLAN での Unplanned Failover は障害を起こします。"
+    b: "プライマリ停止は実停止になります。"
+    d: "Protection Policy 削除は保護を失うため危険です。"

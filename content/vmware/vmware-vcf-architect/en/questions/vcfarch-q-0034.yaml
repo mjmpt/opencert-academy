@@ -1,0 +1,31 @@
+id: vcfarch-q-0034
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Business leaders want developers to consume private cloud resources through self-service catalogs while security and finance enforce automated policy checks and usage visibility."
+question: "Which set of conceptual blocks accurately models these business objectives?"
+options:
+  - { id: a, text: "Developer laptops connected directly to root ESXi consoles with no governance layer." }
+  - { id: b, text: "Manual email approval queues feeding standalone spreadsheets." }
+  - { id: c, text: "Service consumers, self-service automation intake, policy/governance controls, shared private cloud resource pools, and operations feedback loops." }
+  - { id: d, text: "Exact fiber transceiver part numbers, power distribution unit phases, and rack cooling metrics." }
+answer: [c]
+explanation:
+  correct: "Those five conceptual blocks capture every stated business goal: developer self-service consumption, automated policy enforcement, pooled private cloud capacity, and continuous visibility through operations."
+  wrong:
+    a: "Direct root console access violates both security governance and self-service automation principles."
+    b: "Manual email queues and spreadsheets contradict the objective of automated self-service."
+    d: "Transceiver parts, PDU phases, and cooling metrics are physical data center details outside a Conceptual Model."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

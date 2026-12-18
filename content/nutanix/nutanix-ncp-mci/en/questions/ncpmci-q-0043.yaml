@@ -1,0 +1,31 @@
+id: ncpmci-q-0043
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A two-node Microsoft SQL Server Failover Cluster Instance requires shared block storage accessible simultaneously from both nodes."
+question: "Which Nutanix storage construct is designed for this use case?"
+options:
+  - { id: a, text: "An IDE CD-ROM drive" }
+  - { id: b, text: "A single local VM snapshot" }
+  - { id: c, text: "A Nutanix Volumes Volume Group" }
+  - { id: d, text: "An S3-compatible bucket" }
+answer: [c]
+explanation:
+  correct: "Nutanix Volumes exposes scale-out block storage via Volume Groups supporting direct attach or shared iSCSI access for clustered databases."
+  wrong:
+    a: "IDE CD-ROMs are read-only boot/media devices."
+    b: "Snapshots capture point-in-time state, not shared live block targets."
+    d: "S3 buckets serve object storage rather than shared block LUNs."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

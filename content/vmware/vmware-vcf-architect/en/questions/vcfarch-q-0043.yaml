@@ -1,0 +1,31 @@
+id: vcfarch-q-0043
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A storage sizing worksheet for a new VCF 9.0 vSAN ESA cluster assumes that global deduplication frees space inline before data is ever written to raw flash capacity."
+question: "Which fact must the architect use to correct the physical capacity design?"
+options:
+  - { id: a, text: "vSAN ESA deduplication operates only on a single VM disk and cannot span hosts in a cluster" }
+  - { id: b, text: "vSAN ESA global deduplication requires external hardware deduplication appliances in every rack" }
+  - { id: c, text: "Deduplication in vSAN ESA is a post-processing activity operating cluster-wide, so raw capacity must absorb incoming writes first" }
+  - { id: d, text: "vSAN ESA disables cluster-wide deduplication whenever compression is enabled on a storage policy" }
+answer: [c]
+explanation:
+  correct: "Global deduplication in vSAN ESA is a post-processing, cluster-wide activity. Physical sizing must include enough buffer to accept incoming writes before deduplication reclaims space."
+  wrong:
+    a: "Global deduplication specifically provides cluster-wide deduplication across hosts rather than only within a single VM disk."
+    b: "It is built into vSAN ESA and does not require external hardware deduplication appliances."
+    d: "The sizing correction centers on post-processing write absorption rather than disabling deduplication with compression."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/19/global-deduplication-in-vsan-esa-for-vmware-cloud-foundation-9-0/
+    title: "Global Deduplication in vSAN ESA for VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["deduplication in esa is a post processing activity", "cluster-wide deduplication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

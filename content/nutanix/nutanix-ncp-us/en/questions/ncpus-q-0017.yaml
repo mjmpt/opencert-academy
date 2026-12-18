@@ -1,0 +1,31 @@
+id: ncpus-q-0017
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Outside of version upgrades, which recurring maintenance task prevents sudden S3 backup outages on Nutanix Objects?"
+question: "Which item belongs in routine Objects maintenance?"
+options:
+  - { id: a, text: "Tracking and rotating S3 endpoint TLS certificates before expiry" }
+  - { id: b, text: "Deleting all WORM policies each quarter" }
+  - { id: c, text: "Recreating production buckets monthly" }
+  - { id: d, text: "Disabling versioning after every backup job" }
+answer: [a]
+explanation:
+  correct: "Tracking TLS certificate expiration dates and rotating certificates proactively prevents sudden connection failures for backup and analytics clients."
+  wrong:
+    b: "Deleting WORM policies violates compliance and retention protection."
+    c: "Recreating buckets monthly would disrupt production applications."
+    d: "Versioning should remain enabled where overwrite/delete protection is needed."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
