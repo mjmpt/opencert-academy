@@ -1,0 +1,31 @@
+id: vcfadm-q-0042
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization is deploying a new production VCF instance and can choose between a Simple Model and a High Availability Model."
+question: "Which consideration best supports selecting the High Availability Model?"
+options:
+  - { id: a, text: "It removes the need to plan backups for management components" }
+  - { id: b, text: "The cited VCF 9 deployment guidance recommends it for production environments" }
+  - { id: c, text: "It requires no additional compute or storage capacity" }
+  - { id: d, text: "It converts workload domains into the management domain" }
+answer: [b]
+explanation:
+  correct: "The article recommends the High Availability Model for production. The team must still plan capacity, backups, and recovery."
+  wrong:
+    a: "High availability does not replace backup and recovery planning."
+    c: "Additional appliances increase planned resource use."
+    d: "The appliance model does not merge workload domains into the management domain."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["a high availability model is recommended for production environments"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

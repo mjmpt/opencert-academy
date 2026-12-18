@@ -1,0 +1,30 @@
+id: vcfadm-q-0059
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF Operations instance reports license use after an expansion that added host cores and 64 TiB of vSAN capacity. The team also enabled an advanced service."
+question: "Which two checks are appropriate for the reconciliation? Select two."
+options:
+  - { id: a, text: "Compare core and vSAN TiB metrics with the applicable entitlement records" }
+  - { id: b, text: "Assume every advanced service and add-on uses the same license file" }
+  - { id: c, text: "Confirm whether the service is tracked in the VCF license file or uses a separate key" }
+  - { id: d, text: "Replace entitlement evidence with the cluster's production tag" }
+answer: [a, c]
+explanation:
+  correct: "The article identifies cores and vSAN TiBs among tracked license metrics and notes that some add-ons continue to use traditional keys. Reconcile each service against the appropriate entitlement."
+  wrong:
+    b: "The article distinguishes certain services tracked in the VCF license file from other add-ons that use traditional keys."
+    d: "Tags classify inventory and do not prove commercial entitlement."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["cores and vsan tibs", "the other add-ons are still traditional licensing keys"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

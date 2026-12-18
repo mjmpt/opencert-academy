@@ -1,0 +1,45 @@
+id: vcfadm-q-0023
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A vSAN cluster reports substantial deduplication savings. Its free capacity is low, a storage policy change is starting
+  resynchronization, and the operations team asks to place new production VMs immediately.
+question: What should the administrator verify before approving the new workload placement?
+options:
+- id: a
+  text: Approve placement because deduplication savings guarantee enough usable capacity
+- id: b
+  text: Review free capacity, policy overhead, health, and resynchronization before approving placement
+- id: c
+  text: Disable resilience settings to reclaim space before the VMs arrive
+- id: d
+  text: Use the logical data size as the available free capacity
+answer:
+- b
+explanation:
+  correct: Deduplication does not remove policy overhead or operational capacity needs. Low free space and active resynchronization
+    should be reviewed before adding production workloads.
+  wrong:
+    a: Observed savings do not guarantee that the current free space can satisfy a new policy.
+    c: Reducing resilience without service approval can violate the workload's protection objective.
+    d: Logical data size is not the same measure as free physical capacity.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/19/global-deduplication-in-vsan-esa-for-vmware-cloud-foundation-9-0/
+  title: Global Deduplication in vSAN ESA for VMware Cloud Foundation 9.0
+  checked: 2026-12-18
+  expect:
+  - deduplication in esa is a post processing activity
+  - cluster-wide deduplication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

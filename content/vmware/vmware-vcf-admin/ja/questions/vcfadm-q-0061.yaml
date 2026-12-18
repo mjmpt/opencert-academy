@@ -1,0 +1,20 @@
+id: vcfadm-q-0061
+exam: vmware-vcf-admin
+lang: ja
+scenario: Dashboard には過去1時間の Host CPU 平均が低く表示されています。Application 所有者は10:15に2分間の遅延があったと報告しましたが、Dashboard の表示は10:00で終わっています。
+question: 次にどの対応をすれば、最も強い証拠を得られますか。
+options:
+- id: a
+  text: 同じ Object Scope と障害時間を指定し、VM、Host、Datastore、Network の Metric を比較する
+- id: b
+  text: CPU 平均が低いので Infrastructure は正常だと結論づける
+- id: c
+  text: Dashboard を緑色にするため CPU Alert の Threshold を上げる
+- id: d
+  text: 時間範囲を変えずに Dashboard を Export し、インシデントに添付する
+explanation:
+  correct: 現在の Dashboard は事象の時間帯を含みません。関連 Metric の時間範囲と Scope をそろえ、単位と収集の新しさも確認します。
+  wrong:
+    b: 報告された時間帯外の平均値では、短時間の事象や別のリソース制約を否定できません。
+    c: Threshold の変更はインシデント調査にならず、有用なシグナルを隠すおそれがあります。
+    d: 報告された遅延時間を含まない証拠を Export しても、調査には不十分です。

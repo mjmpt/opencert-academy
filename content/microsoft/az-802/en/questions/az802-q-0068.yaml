@@ -1,0 +1,45 @@
+id: az802-q-0068
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-6.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service administrator added a legacy application account to Protected Users. The application now fails because
+  it relies on a legacy authentication path.
+question: What should the AD team do?
+options:
+- id: a
+  text: Disable Kerberos domain-wide so the service uses NTLM
+- id: b
+  text: Make the service account a member of Domain Admins
+- id: c
+  text: Reset every user password and keep the service account in the group
+- id: d
+  text: Remove the service account from Protected Users and review its authentication path
+answer:
+- d
+explanation:
+  correct: Microsoft excludes service and computer accounts from its Protected Users guidance because their credentials remain
+    available on the host. Reverse the group change and review the protocol dependency separately.
+  wrong:
+    a: Disabling Kerberos broadly undermines domain authentication and does not solve group compatibility.
+    b: Domain Admin membership grants excessive privileges and does not repair authentication compatibility.
+    c: Changing user passwords does not alter the service account protocol dependency.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/security/credentials-protection-and-management/protected-users-security-group
+  title: Protected Users security group (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Never add accounts for services and computers
+  - Protected Users
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

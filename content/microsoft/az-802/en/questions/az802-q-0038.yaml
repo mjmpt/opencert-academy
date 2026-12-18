@@ -1,0 +1,31 @@
+id: az802-q-0038
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.3, az802-1.3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A supported Windows service runs on three domain-joined web servers and currently uses a shared account whose password administrators rotate manually."
+question: "Which identity should the administrator evaluate first?"
+options:
+  - { id: a, text: "A group Managed Service Account authorized for the three service hosts" }
+  - { id: b, text: "A Domain Admin user account shared by all services" }
+  - { id: c, text: "An RODC computer account" }
+  - { id: d, text: "A guest user account recreated on each server" }
+answer: [a]
+explanation:
+  correct: "A gMSA is designed for supported services on multiple servers and provides automatic password management."
+  wrong:
+    b: "A shared Domain Admin identity is excessive privilege and creates credential risk."
+    c: "An RODC is a domain controller type, not a service identity for an application farm."
+    d: "Local guest accounts do not provide managed domain service identity across the servers."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-managed-service-accounts/group-managed-service-accounts/getting-started-with-group-managed-service-accounts
+    title: Getting started with group Managed Service Accounts (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["automatic password management", "multiple servers"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

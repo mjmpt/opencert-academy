@@ -1,0 +1,31 @@
+id: nca-q-0001
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform review ticket asks an administrator to identify which software layer provides storage across nodes in a Nutanix Cloud Infrastructure deployment."
+question: "Which component should the administrator identify?"
+options:
+  - { id: a, text: "AOS, the scale-out storage technology" }
+  - { id: b, text: "AHV, the hypervisor that runs virtual machines" }
+  - { id: c, text: "Prism, the management interface" }
+  - { id: d, text: "Insights, the source of health alerts and support information" }
+answer: [a]
+explanation:
+  correct: "Nutanix describes AOS as the scale-out storage technology that makes HCI possible. It provides the software storage layer for the platform."
+  wrong:
+    b: "AHV is the virtualization layer. It runs VMs, while AOS provides the software storage layer."
+    c: "Prism is the management interface. It lets administrators inspect and manage platform resources."
+    d: "Insights provides alerts and support information. It is not the storage layer."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["Nutanix AOS: scale-out storage technology", "Nutanix AHV: lightweight cloud hypervisor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

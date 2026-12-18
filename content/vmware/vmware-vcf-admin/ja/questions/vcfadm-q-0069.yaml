@@ -1,0 +1,20 @@
+id: vcfadm-q-0069
+exam: vmware-vcf-admin
+lang: ja
+scenario: 新規構築した vSAN ESA Cluster に本番 Workload を配置する予定です。運用チームは Application 配置前に Performance Issue を検出したいと考えています。
+question: 本番前の確認に適した VCF Operations Diagnostic Goal はどれですか。
+options:
+- id: a
+  text: 本番投入前の新規 Cluster 向け Benchmarking
+- id: b
+  text: 無関係な本番 Cluster 向け Troubleshooting
+- id: c
+  text: Tenant Quota の増加
+- id: d
+  text: Cluster Health Check の無効化
+explanation:
+  correct: vSAN Performance Diagnostics の説明では、本番投入前の新規 Cluster に Benchmarking を使います。
+  wrong:
+    b: シナリオは本番障害ではなく、本番前の Cluster です。
+    c: Quota は vSAN Performance を診断しません。
+    d: Check を無効にすると準備状況を評価せず根拠を失います。

@@ -1,0 +1,43 @@
+id: nca-q-0042
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: One database VM is slow while peer VMs on the same host are normal.
+question: What is a useful first investigation?
+options:
+- id: a
+  text: Change the shared host bond to address the affected VM.
+- id: b
+  text: Declare a cluster-wide outage based on one slow database VM.
+- id: c
+  text: Add nodes before checking cluster-wide capacity evidence.
+- id: d
+  text: Check the affected guest, app, VM, and dependencies.
+answer:
+- d
+explanation:
+  correct: A single workload symptom makes guest, application, VM configuration, or specific dependencies useful first checks.
+  wrong:
+    a: Changing host bonds affects shared networking even though peer VMs work, and does not test the VM-specific symptom.
+    b: One VM symptom does not establish a cluster-wide outage when comparable peers remain healthy.
+    c: Adding nodes is a capacity change without evidence that cluster-wide capacity is the constraint.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - infrastructure health, performance, and capacity
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

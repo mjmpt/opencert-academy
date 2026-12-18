@@ -1,0 +1,31 @@
+id: az802-q-0042
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team installs Windows Admin Center on a management server. Operators need browser access to configure services, inspect logs, and manage Windows Server nodes over the existing WinRM path."
+question: "Which Windows Admin Center mode is designed for general server administration through a stateless gateway?"
+options:
+  - { id: a, text: "Windows Admin Center in Administration Mode" }
+  - { id: b, text: "Windows Admin Center in Virtualization Mode" }
+  - { id: c, text: "Direct WinRM from each operator workstation" }
+  - { id: d, text: "Azure Bastion" }
+answer: [a]
+explanation:
+  correct: "Administration Mode is the stateless gateway for general Windows Server administration."
+  wrong:
+    b: "Virtualization Mode is for stateful management of Hyper-V, clusters, and storage at scale, beyond the stated general server task."
+    c: "WinRM is the transport used by the gateway to reach nodes, but it does not provide the central browser interface."
+    d: "Bastion provides remote VM RDP or SSH access, not Windows Admin Center server management."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/manage/windows-admin-center/deploy/install
+    title: Install Windows Admin Center (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Administration Mode"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

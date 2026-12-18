@@ -1,0 +1,20 @@
+id: vcfadm-q-0034
+exam: vmware-vcf-admin
+lang: ja
+scenario: 対応vSphereクラスタとVKSノードイメージが必要なワークフローでSupervisor有効化を準備します。
+question: 有効化前に確認する前提条件の組み合わせはどれですか。
+options:
+- id: a
+  text: KubernetesワークロードnamespaceとPodセキュリティラベル
+- id: b
+  text: 対象クラスタのHAとDRS、およびノードイメージ入りのサブスクライブContent Library
+- id: c
+  text: VMテンプレートとアプリケーションHelmチャートのみ
+- id: d
+  text: 外部ルーターのBGPセッションとVKSアプリケーションService
+explanation:
+  correct: 引用したワークフローではHA/DRSなどのクラスタサービスとKubernetesノードイメージ用Content Libraryが必要です。
+  wrong:
+    a: ワークロードnamespaceの構成はサービス利用時の作業であり、クラスタやイメージの前提条件の代わりにはなりません。
+    c: VMテンプレートとHelmチャートではvSphereクラスタ前提条件やVKSノードイメージを提供しません。
+    d: BGPセッションとアプリケーションServiceは記載された有効化前提条件ではありません。

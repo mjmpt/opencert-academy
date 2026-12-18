@@ -1,0 +1,44 @@
+id: nca-q-0032
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A health check task fails before returning findings.
+question: How should the operator record readiness?
+options:
+- id: a
+  text: Record the check as clean because it returned no findings.
+- id: b
+  text: Use a successful result from another cluster as a substitute.
+- id: c
+  text: Proceed based on the green dashboard summary.
+- id: d
+  text: Record the failed check and investigate or rerun it.
+answer:
+- d
+explanation:
+  correct: A failed task is not a clean health result. Investigate the task or rerun the appropriate check before making a
+    readiness decision.
+  wrong:
+    a: A failed check did not establish that there were no findings. Missing output is not a clean result.
+    b: A different cluster has different current state, so its earlier result cannot validate this target.
+    c: A green dashboard does not replace the failed check output required for this decision.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - customizable health checks
+  - Task and Event Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

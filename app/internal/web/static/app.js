@@ -558,7 +558,7 @@
         for (var i = 0; i < rows.length; i++) {
           var row = rows[i];
           var band = row.getAttribute("data-level") || "intermediate";
-          var hay = (row.textContent || "").toLowerCase();
+          var hay = ((row.textContent || "") + " " + (row.getAttribute("data-aliases") || "")).toLowerCase();
           var ok = activeLevel === "all" || band === activeLevel;
           if (nativeOnly && !row.hasAttribute("data-native")) ok = false;
           if (ok && activeDomain !== "all") {

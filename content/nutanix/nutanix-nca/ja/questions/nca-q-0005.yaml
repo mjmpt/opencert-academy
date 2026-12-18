@@ -1,0 +1,16 @@
+id: nca-q-0005
+exam: nutanix-nca
+lang: ja
+scenario: "あるアプリケーションはストレージサービスを必要とし、設計要件では複数のクライアントによる共有ファイルアクセスを指定しています。"
+question: "管理者はどの Nutanix ソリューションのストレージ機能を調べるべきですか。"
+options:
+  - { id: a, text: "Nutanix Unified Storage" }
+  - { id: b, text: "Nutanix Database Service" }
+  - { id: c, text: "Nutanix Kubernetes Platform" }
+  - { id: d, text: "Nutanix Move" }
+explanation:
+  correct: "Nutanix Unified Storage はファイル、オブジェクト、ブロックのストレージサービスを提供します。共有ファイルアクセスという要件はファイル用途に該当します。"
+  wrong:
+    b: "Nutanix Database Service はデータベースのライフサイクル運用を支援します。一般的な共有ファイルストレージではありません。"
+    c: "Nutanix Kubernetes Platform は Kubernetes 運用を支援します。ここで必要なストレージサービスではありません。"
+    d: "Nutanix Move はワークロード移行を支援します。ファイル共有は提供しません。"

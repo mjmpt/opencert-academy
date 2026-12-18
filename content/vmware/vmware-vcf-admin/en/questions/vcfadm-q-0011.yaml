@@ -1,0 +1,31 @@
+id: vcfadm-q-0011
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cluster wizard completes and the cluster appears under the expected vCenter datacenter. Before deploying production VMs, the administrator has not checked host network paths, image compliance, or storage access."
+question: "Which next action best confirms the cluster is ready?"
+options:
+  - { id: a, text: "Deploy the production VMs and use their failures to identify missing prerequisites" }
+  - { id: b, text: "Validate host membership, network and storage paths, image compliance, and the required availability settings" }
+  - { id: c, text: "Assume the completed wizard confirms that all physical switch ports are correct" }
+  - { id: d, text: "Disable cluster checks so the VMs can be deployed before the change window ends" }
+answer: [b]
+explanation:
+  correct: "A completed wizard does not establish operational readiness. The administrator should verify the intended configuration and its dependencies before deploying workloads."
+  wrong:
+    a: "Production VMs should not be used to discover missing network or storage prerequisites."
+    c: "The wizard cannot prove the physical switch configuration matches the network design."
+    d: "Disabling checks hides readiness problems instead of resolving them."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["in vcf 9.0 creation and expansion of clusters is performed through vcenter", "new sddc cluster"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

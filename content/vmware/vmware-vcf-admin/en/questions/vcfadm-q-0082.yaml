@@ -1,0 +1,31 @@
+id: vcfadm-q-0082
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An application team wants Kubernetes clusters as a self-service capability on the platform. Administrators also need a post-provisioning step to register each cluster in an external inventory."
+question: "Which design separates the platform service from the external integration appropriately?"
+options:
+  - { id: a, text: "Use the supported Supervisor-based Kubernetes service for cluster lifecycle, then use an event subscription and scoped workflow for inventory registration." }
+  - { id: b, text: "Build Kubernetes clusters entirely through a generic VM image catalog item and skip lifecycle integration." }
+  - { id: c, text: "Give consumers provider administrator access so they can install any Kubernetes software." }
+  - { id: d, text: "Use a content library as the cluster control plane and store inventory credentials in its description." }
+answer: [a]
+explanation:
+  correct: "A supported Supervisor service owns the platform-integrated cluster lifecycle. Event-driven extensibility can handle the separate external registration with scoped permissions."
+  wrong:
+    b: "A generic VM item does not provide the intended Supervisor service lifecycle and omits the required registration step."
+    c: "Provider administrator access is excessive and bypasses governed self-service."
+    d: "A content library is not a Kubernetes control plane, and credentials must not be stored in descriptions."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/01/modern-applications-on-vmware-cloud-foundation-9-0/
+    title: "Modern Applications on VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["vSphere Supervisor", "self-service for catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

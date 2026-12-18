@@ -1,0 +1,19 @@
+id: vcfadm-q-0045
+exam: vmware-vcf-admin
+lang: ja
+scenario: VCF 9担当者はWorkload Domainへのホスト追加とネットワークプール拡張が必要です。そのWorkload DomainではVCF SSOとvCenter Server Linkingを構成済みです。
+question: 引用したVCF 9ガイダンスに合う作業とインターフェイスの組み合わせを2つ選択してください。
+options:
+- id: a
+  text: Workload Domainホストの登録/解除はvCenterで行う
+- id: b
+  text: 各ESXホストのDCUIから新規Workload Domainをデプロイする
+- id: c
+  text: ネットワークプール作業はvCenterで行う
+- id: d
+  text: すべてのホスト/ネットワーク作業をVCF Operationsのライセンス画面から行う
+explanation:
+  correct: VCF 9 Day 2記事はホスト登録とネットワークプール作業をvCenterに配置します。Workload DomainデプロイはVCF Operationsから開始します。
+  wrong:
+    b: ESXホストDCUIから個別にWorkload Domainをデプロイしません。
+    d: ライセンス画面はホスト登録やネットワークプール作業のインターフェイスではありません。

@@ -1,0 +1,30 @@
+id: vcfadm-q-0041
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF deployment window is approaching. Two host records do not resolve from the installer network, and the storage team has not confirmed the shared datastore path."
+question: "Which two actions best reduce deployment risk before opening the installer workflow? Select two."
+options:
+  - { id: a, text: "Validate forward and reverse DNS from the deployment network, and verify NTP reachability" }
+  - { id: b, text: "Start deployment and use temporary hostnames until DNS is fixed" }
+  - { id: c, text: "Confirm the datastore path, permissions, capacity, and compatibility with the chosen design" }
+  - { id: d, text: "Disable host certificate checks to avoid name-resolution errors" }
+answer: [a, c]
+explanation:
+  correct: "Name services and storage are deployment prerequisites. Verify DNS and time from the deployment network and confirm storage readiness before the workflow begins."
+  wrong:
+    b: "Temporary production identities create unmanaged dependencies and do not resolve the deployment prerequisite."
+    d: "Disabling certificate checks does not correct DNS and weakens trust validation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["planning and preparation workbook", "configuration, compatibility and connectivity checks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

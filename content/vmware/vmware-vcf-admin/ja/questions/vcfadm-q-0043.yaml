@@ -1,0 +1,19 @@
+id: vcfadm-q-0043
+exam: vmware-vcf-admin
+lang: ja
+scenario: VCF InstallerはManagement Domainデプロイ完了を報告しますが、VCF Operationsに想定インスタンスインベントリが表示されません。
+question: Workload Domain追加前に適切な確認を2つ選択してください。
+options:
+- id: a
+  text: 管理コンポーネントの健全性と登録を確認する
+- id: b
+  text: Workload Domainを作成し、後からインベントリが登録されることを期待する
+- id: c
+  text: 管理接続とVCF OperationsのFleetビューを確認する
+- id: d
+  text: 不足コンポーネントを隠すためインベントリ収集を無効にする
+explanation:
+  correct: インスタンスを拡張する前に管理コンポーネントと登録を検証します。接続性とOperationsインベントリを確認します。
+  wrong:
+    b: 登録が部分的なプラットフォームを拡張すると管理障害を切り分けにくくなります。
+    d: インベントリを隠しても登録や管理接続は修復されません。

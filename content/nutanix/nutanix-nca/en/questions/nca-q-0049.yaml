@@ -1,0 +1,43 @@
+id: nca-q-0049
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The operator ran a health check on staging, but the change targets production.
+question: Which check will establish readiness for the production change?
+options:
+- id: a
+  text: Use staging results because both clusters share Prism Central.
+- id: b
+  text: Run the check on production and review its results.
+- id: c
+  text: Attach the staging output to the production change ticket.
+- id: d
+  text: Proceed because the same health check was selected.
+answer:
+- b
+explanation:
+  correct: Health results are scoped to the checked cluster. Assess the actual production target.
+  wrong:
+    a: Shared Prism Central does not make staging health representative of production.
+    c: Staging output does not assess the production cluster state.
+    d: The same check name does not confirm that the correct cluster was selected.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

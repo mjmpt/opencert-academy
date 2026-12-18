@@ -1,0 +1,31 @@
+id: az802-q-0035
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.2, az802-1.2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A GPO's settings appear in Active Directory, but clients at one site receive stale policy files. Directory replication reports errors between the site's domain controller and its hub partner."
+question: "Which components should the administrator validate?"
+options:
+  - { id: a, text: "Only the GPO link order" }
+  - { id: b, text: "Both AD DS replication and SYSVOL replication, along with DNS and partner connectivity" }
+  - { id: c, text: "Only the clients' screen resolution" }
+  - { id: d, text: "The forest trust direction" }
+answer: [b]
+explanation:
+  correct: "GPO metadata and files depend on AD DS and SYSVOL replication. Diagnose partner connectivity and DNS before changing policy scope."
+  wrong:
+    a: "Link order does not explain stale GPO files when replication is failing."
+    c: "Screen resolution is unrelated to directory or SYSVOL replication."
+    d: "Trust direction does not repair replication between controllers in the same domain."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/site-functions
+    title: Site functions (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["replication that occurs between sites"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: nca-q-0038
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A diagnostic collection task remains in progress.
+question: What should the operator tell support?
+options:
+- id: a
+  text: Tell support the bundle is ready as soon as collection starts.
+- id: b
+  text: Report the task ID. Share results after collection ends.
+- id: c
+  text: Report success because the collection task started normally.
+- id: d
+  text: Wait until the case closes before sending a status update.
+answer:
+- b
+explanation:
+  correct: Task start does not mean collection completed. Track the task and provide its result when available.
+  wrong:
+    a: The task has not completed, so the operator cannot truthfully say the bundle is ready.
+    c: Starting a task proves only that it began, not that log collection succeeded.
+    d: The open support case needs an accurate collection status before closure.
+sources:
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: '2026-12-18'
+  expect:
+  - Log Collector
+  - Collect Logs starting now
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

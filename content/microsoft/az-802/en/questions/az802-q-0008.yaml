@@ -1,0 +1,31 @@
+id: az802-q-0008
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM uses a VHDX connected through its SCSI chain. During an approved window, the administrator must increase virtual disk capacity while the VM remains online."
+question: "Which operation is supported according to the Resize-VHD reference?"
+options:
+  - { id: a, text: "Run Resize-VHD on the SCSI-connected disk while the VM is online, then extend the guest volume separately." }
+  - { id: b, text: "Run Resize-VHD only after converting the VHDX to VHD." }
+  - { id: c, text: "Resize the VHDX online and expect the guest partition to grow automatically." }
+  - { id: d, text: "Use Convert-VHD because it performs online expansion." }
+answer: [a]
+explanation:
+  correct: "The cmdlet documentation permits online resize for a disk connected through a SCSI chain. Guest partition or volume work remains a separate step after virtual capacity changes."
+  wrong:
+    b: "Conversion is not required for resizing, and VHD cannot be shrunk according to the reference."
+    c: "Resizing the virtual disk does not itself enlarge the guest partition or volume."
+    d: "Convert-VHD is an offline format conversion operation, not an online expansion command."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/module/hyper-v/resize-vhd
+    title: Resize-VHD (Hyper-V) (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["If the virtual disk file connects to a virtual machine's SCSI chain, you can resize the virtual disk while the virtual machine is online."]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

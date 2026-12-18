@@ -1,0 +1,20 @@
+id: vcfadm-q-0032
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者がSupervisorと開発チームのVKSクラスタの関係を開発者へ説明します。
+question: 2つの制御プレーンを正しく区別した説明はどれですか。
+options:
+- id: a
+  text: Supervisorはアプリケーションクラスタで、VKSはその名前空間である
+- id: b
+  text: VKSはvCenterを置き換え、ESXホストを直接所有する
+- id: c
+  text: Supervisorはプラットフォームサービスを提供し、VKSクラスタは独自のKubernetes制御プレーンとワーカーノードを持つ
+- id: d
+  text: SupervisorはKubernetesイメージを配布するContent Libraryである
+explanation:
+  correct: SupervisorはvSphere統合プラットフォーム制御プレーンです。VKSはそのプラットフォームを通じて作成され、独自のKubernetes制御プレーンとワーカーを持つワークロードクラスタです。
+  wrong:
+    a: SupervisorとVKSクラスタは別の制御プレーン層であり、クラスタとそのnamespaceの関係ではありません。
+    b: VKSはvCenterを置き換えず、ESXホストを直接所有しません。
+    d: Content Libraryはクラスタ作成の前提としてイメージを配布しますが、Supervisorではありません。

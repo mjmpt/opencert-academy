@@ -1,0 +1,31 @@
+id: nca-q-0007
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator is preparing an existing cluster for a planned firmware and software maintenance window. The change plan calls for inventory, dependency checks, and an update plan."
+question: "Which Nutanix tool should the administrator use for the update workflow?"
+options:
+  - { id: a, text: "Life Cycle Manager" }
+  - { id: b, text: "Foundation" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Nutanix Unified Storage" }
+answer: [a]
+explanation:
+  correct: "Life Cycle Manager inventories components and coordinates supported software and firmware updates, including dependency validation and upgrade planning."
+  wrong:
+    b: "Foundation supports initial deployment tasks, not routine lifecycle updates for an existing cluster."
+    c: "Nutanix Move supports workload migration."
+    d: "Nutanix Unified Storage provides storage services."
+sources:
+  - url: https://www.nutanix.com/products/life-cycle-manager
+    title: "Nutanix Life Cycle Manager"
+    checked: 2026-12-18
+    expect: ["automatically identifies available updates", "automated dependency management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

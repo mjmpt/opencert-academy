@@ -1,0 +1,16 @@
+id: nca-q-0006
+exam: nutanix-nca
+lang: ja
+scenario: "プラットフォームチームは、対応するソース環境から Nutanix へ VM を移行する計画です。準備と検証を含む調整済みのワークフローを必要としています。"
+question: "この移行作業に最も適したツールはどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "NCM Cost Governance" }
+  - { id: c, text: "Nutanix Database Service" }
+  - { id: d, text: "Nutanix Cluster Check" }
+explanation:
+  correct: "Nutanix Move はワークロードを準備、検証し、Nutanix の移行先へ移す調整済みのワークフローを提供します。"
+  wrong:
+    b: "NCM Cost Governance は財務可視化とコスト配賦を扱い、VM 移行を行いません。"
+    c: "Nutanix Database Service はデータベースのライフサイクル運用を扱い、一般的な VM 移行ではありません。"
+    d: "Nutanix Cluster Check は健全性チェックを実行します。移行ツールではありません。"

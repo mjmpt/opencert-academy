@@ -1,0 +1,20 @@
+id: vcfadm-q-0065
+exam: vmware-vcf-admin
+lang: ja
+scenario: Host の復旧後に Health 所見は解消しましたが、Payroll Application は承認済み Transaction Check に失敗し続けています。
+question: 運用者はいつ Incident を閉じるべきですか。
+options:
+- id: a
+  text: Service Owner または承認済み Check で Application の結果を確認してから閉じる。追加調査が必要なら継続する
+- id: b
+  text: Infrastructure Health Indicator が解消した時点で閉じる
+- id: c
+  text: Application VM を Restart した直後に閉じる
+- id: d
+  text: Transaction の動作を確認せず、Dashboard の赤い Widget が消えた時点で閉じる
+explanation:
+  correct: Infrastructure の復旧と Service の復旧は異なります。担当を維持してユーザー向け結果を確認します。失敗が続く場合は解決を宣言せず調査します。
+  wrong:
+    b: Infrastructure 所見の解消は Application が復旧した証拠ではありません。
+    c: Restart は操作であり、Transaction 成功の証拠ではありません。
+    d: Dashboard の表示は承認済み Application Check の代わりになりません。

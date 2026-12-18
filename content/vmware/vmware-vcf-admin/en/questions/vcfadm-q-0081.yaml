@@ -1,0 +1,31 @@
+id: vcfadm-q-0081
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a VM deployment completes, the platform must register the resource in an external inventory. The registration should run automatically and use a scoped service identity."
+question: "Which VCF Automation capability best fits this post-deployment reaction?"
+options:
+  - { id: a, text: "An event subscription that invokes an Orchestrator workflow" }
+  - { id: b, text: "A larger organization quota" }
+  - { id: c, text: "A content library allocation" }
+  - { id: d, text: "A Supervisor network service" }
+answer: [a]
+explanation:
+  correct: "An event subscription can react to a lifecycle event and invoke a workflow that performs the external registration."
+  wrong:
+    b: "Quota controls capacity and does not react to deployment events."
+    c: "A content library distributes artifacts and does not perform registration."
+    d: "A Supervisor network service is not the lifecycle integration mechanism for this task."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+    title: "VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog"
+    checked: 2026-12-18
+    expect: ["posts deployment", "extensibility via workflows and scripts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

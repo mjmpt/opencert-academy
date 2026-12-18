@@ -1,0 +1,21 @@
+id: vcfadm-q-0074
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization には本番 Project と Sandbox Project があります。Provider は Region と Organization Quota を割り当てています。テスト中に Engineering User が Finance の本番 Network を選択できました。Quota
+  は上限に達していません。
+question: 管理者はまずどの制御を調べるべきですか。
+options:
+- id: a
+  text: Project メンバーシップと Network Entitlement または Policy
+- id: b
+  text: Organization Resource Quota
+- id: c
+  text: Region 名
+- id: d
+  text: Organization Catalog Item の説明
+explanation:
+  correct: Quota は容量を管理し、Network 認可は管理しません。Project メンバーシップ、Network Entitlement、Policy により Consumer が選択できる Network を決めます。
+  wrong:
+    b: シナリオでは容量に余裕があります。Quota は通信を分離せず、Network を認可しません。
+    c: Region は Provider の供給を示しますが、Project レベルの Entitlement は修正しません。
+    d: 説明文では Network アクセスを強制できません。

@@ -1,0 +1,31 @@
+id: nca-q-0018
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VM disk is almost full, but the application team has not confirmed whether the alert refers to the guest disk, database tablespace, or a remote file share."
+question: "What should the administrator do before expanding storage?"
+options:
+  - { id: a, text: "Identify which storage layer is constrained and confirm the application's access requirement" }
+  - { id: b, text: "Expand every disk attached to the VM by the same amount" }
+  - { id: c, text: "Add an object bucket because all storage alerts indicate object capacity" }
+  - { id: d, text: "Create a snapshot and close the capacity request" }
+answer: [a]
+explanation:
+  correct: "The administrator should first determine which layer is full and whether the workload needs block, file, or object access. Expanding another layer may not resolve the actual issue."
+  wrong:
+    b: "Increasing every VM disk without identifying the constrained layer can waste capacity and may not fix the alert."
+    c: "The alert does not establish that object storage is involved. Confirm the application interface and affected service."
+    d: "A snapshot does not add usable capacity or resolve the underlying condition."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["Nutanix AOS: scale-out storage technology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

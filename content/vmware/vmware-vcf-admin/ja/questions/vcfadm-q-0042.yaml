@@ -1,0 +1,20 @@
+id: vcfadm-q-0042
+exam: vmware-vcf-admin
+lang: ja
+scenario: 組織は新しい本番VCFインスタンスでSimple ModelとHigh Availability Modelから選択できます。
+question: High Availability Modelの選択を最も支持する検討事項はどれですか。
+options:
+- id: a
+  text: 管理コンポーネントのバックアップ計画が不要になる
+- id: b
+  text: 引用したVCF 9デプロイガイダンスが本番環境に推奨する
+- id: c
+  text: 追加のコンピュートやストレージ容量が不要である
+- id: d
+  text: Workload DomainをManagement Domainへ変換する
+explanation:
+  correct: 記事は本番環境にHigh Availability Modelを推奨します。容量、バックアップ、復旧計画も引き続き必要です。
+  wrong:
+    a: 高可用性はバックアップと復旧計画の代わりになりません。
+    c: アプライアンス追加によって計画リソースも増えます。
+    d: アプライアンスモデルはWorkload DomainをManagement Domainへ統合しません。

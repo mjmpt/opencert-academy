@@ -1,0 +1,44 @@
+id: nca-q-0041
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The only baseline is a low demand weekend, while the incident occurred during weekday peak.
+question: What should the analyst do?
+options:
+- id: a
+  text: Treat weekend measurements as equivalent to weekday peak load.
+- id: b
+  text: State baseline limits and seek a similar demand period.
+- id: c
+  text: Discard weekend monitoring because demand was lower.
+- id: d
+  text: Add capacity before comparing workload and performance data.
+answer:
+- b
+explanation:
+  correct: A baseline should reflect comparable conditions. A quiet weekend may help with context but is not an equivalent
+    peak period.
+  wrong:
+    a: A low-demand weekend does not represent weekday peak conditions, so treating it as equivalent distorts comparison.
+    c: The weekend values can still provide context. The correct response is to state their limits and seek a closer baseline.
+    d: Increasing capacity before comparing demand and performance skips the analysis needed to choose a change.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - infrastructure health, performance, and capacity
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

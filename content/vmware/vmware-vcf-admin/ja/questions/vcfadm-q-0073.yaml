@@ -1,0 +1,20 @@
+id: vcfadm-q-0073
+exam: vmware-vcf-admin
+lang: ja
+scenario: Provider は1つの Region から2つの Organization に容量を提供しています。Finance は本番 Project、Engineering は Sandbox を要求しています。Provider は共有インフラの所有権を維持したまま、各テナントのリソース使用に上限を設ける必要があります。
+question: 各 Organization に割り当てたリソース使用量を制限するには、どの構成要素を使いますか。
+options:
+- id: a
+  text: Organization Quota
+- id: b
+  text: Project 名
+- id: c
+  text: Catalog の説明
+- id: d
+  text: Provider Administrator 権限を付与する User Role
+explanation:
+  correct: Quota は Organization の容量割り当てまたは上限を表します。共有インフラの Provider 所有権とは別です。
+  wrong:
+    b: Project は作業を整理しますが、それ自体でテナント容量の上限を強制しません。
+    c: 説明は Consumer に情報を伝えますが、リソース割り当てを強制しません。
+    d: Provider Administrator 権限は広範な操作権限であり、容量上限ではありません。

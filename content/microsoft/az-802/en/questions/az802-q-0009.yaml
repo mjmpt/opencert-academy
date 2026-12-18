@@ -1,0 +1,31 @@
+id: az802-q-0009
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VM administrator must convert a VHD file to VHDX. The source disk is currently attached to the VM, and the change plan requires retaining the original until the converted guest has passed validation."
+question: "What is the correct approach?"
+options:
+  - { id: a, text: "Detach the source disk, run Convert-VHD to a separate destination path, and retain the source during validation." }
+  - { id: b, text: "Run Convert-VHD against the attached disk with -DeleteSource so the conversion is atomic." }
+  - { id: c, text: "Run Resize-VHD to change the .vhd extension to .vhdx while the VM remains online." }
+  - { id: d, text: "Rename the file extension while it remains attached, then delete the source path." }
+answer: [a]
+explanation:
+  correct: "Convert-VHD is an offline operation and requires the virtual disk not to be attached. It writes a new destination file, so retaining the source until validation satisfies the rollback requirement."
+  wrong:
+    b: "The source cannot be attached during conversion, and deleting the source conflicts with the stated validation retention requirement."
+    c: "Resize-VHD changes disk capacity, not its format. The VM's online state does not make it an online conversion tool."
+    d: "Changing a filename extension does not convert the disk format, and removing the source before validating the destination removes the rollback copy."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/module/hyper-v/convert-vhd
+    title: Convert-VHD (Hyper-V) (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Conversion is an offline operation", "must not be attached"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

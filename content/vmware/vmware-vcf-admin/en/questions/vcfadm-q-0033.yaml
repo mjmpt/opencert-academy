@@ -1,0 +1,30 @@
+id: vcfadm-q-0033
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform administrator is preparing a self-service namespace for a development group that will consume VKS and VM Service."
+question: "Which two controls belong at the vSphere Namespace boundary? Select two."
+options:
+  - { id: a, text: "Assign the development group's access roles" }
+  - { id: b, text: "Set Kubernetes pod labels for every application deployment" }
+  - { id: c, text: "Assign storage policies and resource quotas" }
+  - { id: d, text: "Approve every container image pull inside each pod" }
+answer: [a, c]
+explanation:
+  correct: "The vSphere Namespace is where the administrator assigns consumer access, storage policies, and resource boundaries such as CPU, memory, and storage quotas."
+  wrong:
+    b: "Pod labels are Kubernetes workload metadata managed within a workload cluster."
+    d: "Image pull behavior is configured for Kubernetes workloads and is not the namespace's vSphere resource boundary."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["admins define resource boundaries", "assign role-based access control (rbac)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

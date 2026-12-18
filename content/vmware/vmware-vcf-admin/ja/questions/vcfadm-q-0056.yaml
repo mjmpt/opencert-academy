@@ -1,0 +1,20 @@
+id: vcfadm-q-0056
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者はFleet拡張後にVCF 9ライセンス状態を確認しています。
+question: 引用したVCF 9ライセンスモデルに一致する説明はどれですか。
+options:
+- id: a
+  text: VCF OperationsはVCFスタックのLicense Managerだが、一部アドオンは従来キーを使う場合がある
+- id: b
+  text: すべてのワークロードVMに専用VCF Operationsライセンスファイルが必要
+- id: c
+  text: ライセンス使用量はvCenterインスタンス数だけで計測する
+- id: d
+  text: クラスタタグがライセンス使用権の証拠になる
+explanation:
+  correct: 記事はVCF OperationsをVCFスタックのLicense Managerと説明し、その他のアドオンは従来ライセンスキーを使い続ける場合があると述べます。
+  wrong:
+    b: 説明されるライセンスファイルは個々のワークロードVMではなくVCF Operationsインスタンスに対応します。
+    c: 記事はコアとvSAN TiBを追跡メトリックに挙げ、vCenter数だけとはしていません。
+    d: タグはインベントリを分類し、使用権の証拠ではありません。

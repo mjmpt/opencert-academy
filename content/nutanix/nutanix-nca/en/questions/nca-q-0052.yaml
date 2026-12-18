@@ -1,0 +1,43 @@
+id: nca-q-0052
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application error and a Prism alert appear one hour apart.
+question: What should be checked first?
+options:
+- id: a
+  text: Treat the events as unrelated because their displayed times differ.
+- id: b
+  text: Align clocks and time zones, then compare scope and interval.
+- id: c
+  text: Change application settings before checking the event timeline.
+- id: d
+  text: Clear the alert to synchronize the application and Prism timelines.
+answer:
+- b
+explanation:
+  correct: Time zone and clock differences can explain apparent offsets. Normalize time and compare scope before concluding.
+  wrong:
+    a: Different displayed times may reflect clock or time-zone offsets rather than unrelated events.
+    c: Changing application settings does not resolve uncertainty in the incident timeline.
+    d: Clearing an alert does not synchronize clocks or establish a timeline.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

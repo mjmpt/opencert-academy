@@ -1,0 +1,31 @@
+id: vcfadm-q-0052
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An operator is preparing to rotate a VCF component certificate signed by an external CA."
+question: "Which check is most important before applying the replacement certificate?"
+options:
+  - { id: a, text: "Confirm the certificate SAN matches the service FQDN and the consuming peers trust its CA chain" }
+  - { id: b, text: "Confirm every workload VM has a public IP address" }
+  - { id: c, text: "Disable certificate validation on all VCF components" }
+  - { id: d, text: "Rotate all component passwords in the same step" }
+answer: [a]
+explanation:
+  correct: "A valid replacement must match the service identity and be trusted by clients and peer components that consume it."
+  wrong:
+    b: "Workload public IPs do not validate a management component certificate."
+    c: "Disabling validation weakens trust and does not correct a name or CA chain mismatch."
+    d: "Password changes are separate and should not be combined without a documented dependency."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["import externally signed certificates", "automatic renewals with multiple certificate authorities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0027
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two application teams need private subnets with overlapping IP space. They must remain isolated, but one team needs access to a shared service in another VPC within the project."
+question: "Which configuration best matches the requirements?"
+options:
+  - { id: a, text: "Use separate VPC routing domains, then use an approved Transit Gateway path and policy for the shared service" }
+  - { id: b, text: "Put both teams in one subnet and rely on overlapping addresses to provide isolation" }
+  - { id: c, text: "Create a public subnet for each team so the addresses remain private" }
+  - { id: d, text: "Use a vDS VLAN port group as the shared Transit Gateway" }
+answer: [a]
+explanation:
+  correct: "Separate VPC routing domains retain isolation. Transit Gateway connectivity can provide a scoped path between VPCs, with route and security policy controlling access."
+  wrong:
+    b: "Address overlap does not isolate workloads in a shared subnet."
+    c: "Public subnet mode advertises addresses externally. It does not mean the addresses remain private."
+    d: "A VLAN-backed vDS port group is not a Transit Gateway."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["private-transit gateway", "accessible via other vpcs", "route tables"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

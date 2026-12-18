@@ -1,0 +1,31 @@
+id: vcfadm-q-0009
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A change ticket identifies a compatible ESX host and target vCenter, but the host's network and datastore access have not been checked. The cluster uses an image, and the host's hardware model is not listed in the implementation notes."
+question: "What is the best next step before assigning production workloads?"
+options:
+  - { id: a, text: "Add the host and check only whether it appears in the vCenter inventory" }
+  - { id: b, text: "Check the host network, storage reachability, hardware support, and image compliance" }
+  - { id: c, text: "Apply the cluster image and ignore hardware support if remediation completes" }
+  - { id: d, text: "Assign workloads first, then confirm whether their datastore paths work" }
+answer: [b]
+explanation:
+  correct: "A host's appearance in inventory is not enough. Validate required connectivity, supported hardware and components, and compliance with the cluster image before production use."
+  wrong:
+    a: "Inventory visibility does not prove that the host can reach required networks or storage."
+    c: "Image remediation does not establish hardware support for the server and its components."
+    d: "Workloads should not be assigned before their network and storage requirements are verified."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["clusters and hosts must use image-based lifecycle management", "target esx image is compatible and supported with the current environment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

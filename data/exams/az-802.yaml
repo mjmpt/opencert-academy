@@ -1,0 +1,221 @@
+# Skill names adapted from the Microsoft Learn study guide (CC BY 4.0).
+# Facts read from the Microsoft AZ-802 exam page and study guide on 2026-12-18.
+checked: 2026-12-18
+
+exams:
+  - id: az-802
+    vendor: Microsoft
+    name: "Microsoft Certified: Windows Server Administrator Associate"
+    code: AZ-802
+    version: "Study guide updated 2026-10-19"
+    target_for_content: true
+    exam_languages: [en]
+    question_count: not stated
+    duration_minutes: not stated
+    passing_score: "700 or greater"
+    aliases: ["Administering Windows Server", "Windows Server Administrator", "Hyper-V", "HyperV"]
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions, minutes], note: "Microsoft does not state the question count or duration on the exam page." }
+    price_usd: "not stated (varies by country or region)"
+    retirement: "none"
+    sources:
+      - https://learn.microsoft.com/en-us/credentials/certifications/exams/az-802/
+      - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+    skills_checked: 2026-12-18
+    domains:
+      - id: az802-1
+        name: Deploy and manage AD DS
+        weight: "20-25%"
+        objectives:
+          - id: az802-1.1
+            name: Deploy and manage AD DS domain controllers
+            skills:
+              - { id: az802-1.1.1, name: "Deploy and manage domain controllers locally" }
+              - { id: az802-1.1.2, name: "Deploy and manage domain controllers in Azure" }
+              - { id: az802-1.1.3, name: "Deploy Read-Only Domain Controllers (RODCs)" }
+              - { id: az802-1.1.4, name: "Manage account security on an RODC" }
+              - { id: az802-1.1.5, name: "Manage and troubleshoot Flexible Single-Master Operations (FSMO) roles" }
+          - id: az802-1.2
+            name: Configure and manage multi-site, multi-domain, and multi-forest environments
+            skills:
+              - { id: az802-1.2.1, name: "Configure domain and forest trust relationships" }
+              - { id: az802-1.2.2, name: "Configure and manage AD DS sites" }
+              - { id: az802-1.2.3, name: "Configure and manage AD DS replication" }
+          - id: az802-1.3
+            name: Create and manage AD DS security principals
+            skills:
+              - { id: az802-1.3.1, name: "Create and manage AD DS users and groups" }
+              - { id: az802-1.3.2, name: "Manage users and groups in multi-domain or multi-forest environments" }
+              - { id: az802-1.3.3, name: "Select and manage service accounts" }
+          - id: az802-1.4
+            name: Manage Windows Server by using domain-based Group Policies
+            skills:
+              - { id: az802-1.4.1, name: "Implement Group Policy" }
+              - { id: az802-1.4.2, name: "Implement Group Policy preferences" }
+      - id: az802-2
+        name: Manage Windows Server instances and workloads in a hybrid environment
+        weight: "10-15%"
+        objectives:
+          - id: az802-2.1
+            name: Configure remote management for Windows Server instances in a hybrid environment
+            skills:
+              - { id: az802-2.1.1, name: "Deploy and manage Windows Admin Center on-premises and in the Azure portal" }
+              - { id: az802-2.1.2, name: "Configure remote management by using PowerShell, including double-hop and Just Enough Administration (JEA)" }
+              - { id: az802-2.1.3, name: "Configure and manage remote Secure Shell (SSH)" }
+              - { id: az802-2.1.4, name: "Configure and manage remote desktop access" }
+          - id: az802-2.2
+            name: Manage Windows Server instances and workloads by using Azure services in a hybrid environment
+            skills:
+              - { id: az802-2.2.1, name: "Implement Azure Arc-enabled Windows Server instances" }
+              - { id: az802-2.2.2, name: "Implement device configuration by using Azure Arc" }
+              - { id: az802-2.2.3, name: "Deploy Azure services with VM extensions on non-Azure machines" }
+              - { id: az802-2.2.4, name: "Manage updates by using Azure Update Manager" }
+              - { id: az802-2.2.5, name: "Create and run Azure Automation runbooks" }
+      - id: az802-3
+        name: Manage virtual machines
+        weight: "10-15%"
+        objectives:
+          - id: az802-3.1
+            name: Manage Hyper-V and guest VMs
+            skills:
+              - { id: az802-3.1.1, name: "Enable Enhanced Session Mode" }
+              - { id: az802-3.1.2, name: "Manage VMs remotely by using PowerShell, PowerShell Direct, and SSH Direct for Linux guests" }
+              - { id: az802-3.1.3, name: "Enable nested virtualization" }
+              - { id: az802-3.1.4, name: "Configure VM memory settings" }
+              - { id: az802-3.1.5, name: "Configure integration services" }
+              - { id: az802-3.1.6, name: "Configure device assignment" }
+              - { id: az802-3.1.7, name: "Configure GPU partitioning" }
+              - { id: az802-3.1.8, name: "Manage VM checkpoints" }
+              - { id: az802-3.1.9, name: "Implement high availability for Hyper-V VMs" }
+              - { id: az802-3.1.10, name: "Manage Hyper-V virtual hard disks" }
+              - { id: az802-3.1.11, name: "Configure Hyper-V network adapter" }
+              - { id: az802-3.1.12, name: "Configure NIC teaming on the Hyper-V host and VM" }
+              - { id: az802-3.1.13, name: "Configure Hyper-V Virtual Switch" }
+              - { id: az802-3.1.14, name: "Configure Hyper-V Replica" }
+          - id: az802-3.2
+            name: Manage Windows Server VMs in Azure
+            skills:
+              - { id: az802-3.2.1, name: "Manage storage for Windows Server VMs in Azure" }
+              - { id: az802-3.2.2, name: "Manage capacity, including resizing and VM scale sets" }
+              - { id: az802-3.2.3, name: "Manage availability sets and zones" }
+              - { id: az802-3.2.4, name: "Manage just-in-time VM access and Azure Bastion" }
+              - { id: az802-3.2.5, name: "Manage Azure Virtual Machines network configuration" }
+      - id: az802-4
+        name: Implement and manage an on-premises and hybrid networking infrastructure
+        weight: "10-15%"
+        objectives:
+          - id: az802-4.1
+            name: Implement on-premises and hybrid name resolution
+            skills:
+              - { id: az802-4.1.1, name: "Integrate DNS with AD DS" }
+              - { id: az802-4.1.2, name: "Create and manage DNS zones and records" }
+              - { id: az802-4.1.3, name: "Configure DNS forwarding and conditional forwarding" }
+              - { id: az802-4.1.4, name: "Configure DNS name resolution in a hybrid environment" }
+              - { id: az802-4.1.5, name: "Implement DNS policies" }
+              - { id: az802-4.1.6, name: "Implement DNSSEC" }
+          - id: az802-4.2
+            name: Manage IP addressing in on-premises and hybrid scenarios
+            skills:
+              - { id: az802-4.2.1, name: "Implement and configure the DHCP server role" }
+              - { id: az802-4.2.2, name: "Troubleshoot IP addressing in hybrid environments" }
+              - { id: az802-4.2.3, name: "Create and manage DHCP scopes" }
+              - { id: az802-4.2.4, name: "Create IP reservations" }
+              - { id: az802-4.2.5, name: "Implement high availability for DHCP" }
+      - id: az802-5
+        name: Manage storage and file services
+        weight: "15-20%"
+        objectives:
+          - id: az802-5.1
+            name: Configure and manage Azure Files
+            skills:
+              - { id: az802-5.1.1, name: "Create and manage Azure file shares" }
+              - { id: az802-5.1.2, name: "Manage permissions for Azure file shares" }
+              - { id: az802-5.1.3, name: "Configure and manage Azure File Sync" }
+              - { id: az802-5.1.4, name: "Monitor Azure File Sync" }
+              - { id: az802-5.1.5, name: "Migrate DFS to Azure File Sync" }
+              - { id: az802-5.1.6, name: "Migrate from file shares to Azure Files" }
+          - id: az802-5.2
+            name: Configure and manage Windows Server file shares
+            skills:
+              - { id: az802-5.2.1, name: "Configure access to Windows Server file shares" }
+              - { id: az802-5.2.2, name: "Configure File Server Resource Manager (FSRM)" }
+              - { id: az802-5.2.3, name: "Implement and configure DFS" }
+              - { id: az802-5.2.4, name: "Configure SMB over QUIC" }
+              - { id: az802-5.2.5, name: "Configure SMB settings and management" }
+          - id: az802-5.3
+            name: Configure Windows Server storage
+            skills:
+              - { id: az802-5.3.1, name: "Configure disks and volumes" }
+              - { id: az802-5.3.2, name: "Configure and manage Storage Spaces" }
+              - { id: az802-5.3.3, name: "Implement and manage Storage Spaces Direct" }
+              - { id: az802-5.3.4, name: "Configure and manage Storage Replica" }
+              - { id: az802-5.3.5, name: "Configure Data Deduplication" }
+              - { id: az802-5.3.6, name: "Configure SMB Direct (SMB over RDMA)" }
+              - { id: az802-5.3.7, name: "Configure Storage QoS" }
+              - { id: az802-5.3.8, name: "Select and configure NTFS and ReFS" }
+              - { id: az802-5.3.9, name: "Configure and manage iSCSI" }
+              - { id: az802-5.3.10, name: "Manage BitLocker Drive Encryption" }
+              - { id: az802-5.3.11, name: "Manage and recover encrypted volumes" }
+      - id: az802-6
+        name: Secure Windows Server infrastructure
+        weight: "10-15%"
+        objectives:
+          - id: az802-6.1
+            name: Secure Windows Server operating system
+            skills:
+              - { id: az802-6.1.1, name: "Configure and manage exploit protection" }
+              - { id: az802-6.1.2, name: "Configure and manage Application Control for Windows" }
+              - { id: az802-6.1.3, name: "Configure and manage Credential Guard" }
+              - { id: az802-6.1.4, name: "Configure Microsoft Defender SmartScreen" }
+              - { id: az802-6.1.5, name: "Implement operating system security by using Group Policies" }
+              - { id: az802-6.1.6, name: "Manage Windows Server security baseline by using OSConfig" }
+              - { id: az802-6.1.7, name: "Implement Windows LAPS" }
+              - { id: az802-6.1.8, name: "Configure and manage Defender for Servers" }
+              - { id: az802-6.1.9, name: "Manage Windows Firewall, including connection security rules" }
+          - id: az802-6.2
+            name: Secure AD DS
+            skills:
+              - { id: az802-6.2.1, name: "Configure password policies" }
+              - { id: az802-6.2.2, name: "Implement Microsoft Entra Password Protection for AD DS" }
+              - { id: az802-6.2.3, name: "Manage protected users" }
+              - { id: az802-6.2.4, name: "Harden domain controllers" }
+              - { id: az802-6.2.5, name: "Restrict access to domain controllers" }
+              - { id: az802-6.2.6, name: "Configure security options for user accounts" }
+              - { id: az802-6.2.7, name: "Configure security options for built-in administrative groups" }
+              - { id: az802-6.2.8, name: "Manage AD delegation" }
+              - { id: az802-6.2.9, name: "Manage authentication protocols and methods for AD DS" }
+      - id: az802-7
+        name: Monitor and troubleshoot Windows Server environments
+        weight: "15-20%"
+        objectives:
+          - id: az802-7.1
+            name: Monitor by using Windows Server tools and Azure services
+            skills:
+              - { id: az802-7.1.1, name: "Monitor by using Performance Monitor" }
+              - { id: az802-7.1.2, name: "Create and configure data collector sets" }
+              - { id: az802-7.1.3, name: "Monitor servers and configure alerts by using Windows Admin Center" }
+              - { id: az802-7.1.4, name: "Analyze by using System Insights" }
+              - { id: az802-7.1.5, name: "Manage event logs" }
+              - { id: az802-7.1.6, name: "Configure data collection rules for Azure Monitor" }
+              - { id: az802-7.1.7, name: "Create alerts" }
+              - { id: az802-7.1.8, name: "Monitor Azure VM performance by using VM Insights" }
+          - id: az802-7.2
+            name: Troubleshoot Windows Server issues
+            skills:
+              - { id: az802-7.2.1, name: "Troubleshoot connectivity issues" }
+              - { id: az802-7.2.2, name: "Troubleshoot name resolution" }
+              - { id: az802-7.2.3, name: "Troubleshoot Windows Update" }
+              - { id: az802-7.2.4, name: "Troubleshoot Time service" }
+              - { id: az802-7.2.5, name: "Troubleshoot performance issues" }
+              - { id: az802-7.2.6, name: "Troubleshoot VM and Azure Arc extension issues" }
+              - { id: az802-7.2.7, name: "Troubleshoot disk encryption issues" }
+              - { id: az802-7.2.8, name: "Troubleshoot storage issues" }
+          - id: az802-7.3
+            name: Troubleshoot Active Directory
+            skills:
+              - { id: az802-7.3.1, name: "Restore objects from AD Recycle Bin" }
+              - { id: az802-7.3.2, name: "Recover AD database by using Directory Services Restore Mode" }
+              - { id: az802-7.3.3, name: "Recover SYSVOL" }
+              - { id: az802-7.3.4, name: "Troubleshoot AD replication" }
+              - { id: az802-7.3.5, name: "Troubleshoot on-premises AD" }
+              - { id: az802-7.3.6, name: "Troubleshoot Kerberos and authentication issues" }
+              - { id: az802-7.3.7, name: "Troubleshoot secure channel and computer account trust issues" }

@@ -1,0 +1,31 @@
+id: nca-q-0009
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before an upgrade, an operator needs to run cluster checks from Prism Element and review the resulting warnings and failures."
+question: "Which tool provides these cluster health checks?"
+options:
+  - { id: a, text: "Nutanix Cluster Check" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Nutanix Database Service" }
+answer: [a]
+explanation:
+  correct: "Nutanix Cluster Check provides checks that help diagnose cluster health. Its output must be reviewed before deciding whether to proceed with a change."
+  wrong:
+    b: "Foundation Central supports initial deployment, not cluster health checks."
+    c: "Nutanix Move supports migration workflows."
+    d: "Nutanix Database Service supports database lifecycle operations."
+sources:
+  - url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+    title: "Running Nutanix Cluster Check and Log Collector using Prism Web Console"
+    checked: 2026-12-18
+    expect: ["NCC (Nutanix Cluster Check) is a framework of scripts that can help diagnose cluster health", "Actions > Run Checks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

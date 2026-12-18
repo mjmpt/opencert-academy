@@ -1,0 +1,31 @@
+id: az802-q-0024
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator needs to determine whether Hyper-V has enabled the time synchronization integration service for a Linux VM."
+question: "Which host-side command should the operator use to inspect the VM's integration service state?"
+options:
+  - { id: a, text: "Get-VMNetworkAdapterVlan -VMName 'Linux-01'" }
+  - { id: b, text: "Get-VMIntegrationService -VMName 'Linux-01'" }
+  - { id: c, text: "Get-VMSwitch -Name 'Linux-01'" }
+  - { id: d, text: "Get-VMGpuPartitionAdapter -VMName 'Linux-01'" }
+answer: [b]
+explanation:
+  correct: "Get-VMIntegrationService lists the integration services and their enabled state for a VM."
+  wrong:
+    a: "Get-VMNetworkAdapterVlan reports VLAN configuration, not integration service state."
+    c: "Get-VMSwitch reports virtual switch configuration, not the VM's integration services."
+    d: "Get-VMGpuPartitionAdapter reports GPU partition assignment, not integration services."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/manage/manage-hyper-v-integration-services
+    title: Manage Hyper-V Integration Services (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Get-VMIntegrationService"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

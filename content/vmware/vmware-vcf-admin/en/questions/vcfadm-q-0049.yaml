@@ -1,0 +1,30 @@
+id: vcfadm-q-0049
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two regional VCF instances are being joined under one fleet. The change owner wants to avoid applying a fleet-wide action to the wrong instance."
+question: "Which two items should the operator verify before the change? Select two."
+options:
+  - { id: a, text: "The selected fleet and the VCF instances in scope" }
+  - { id: b, text: "The application pod labels in every Kubernetes namespace" }
+  - { id: c, text: "The region-to-instance and domain ownership map" }
+  - { id: d, text: "The guest OS hostname of every workload VM" }
+answer: [a, c]
+explanation:
+  correct: "Fleet-level actions require confirmation of the target fleet, instances, regions, and ownership boundaries."
+  wrong:
+    b: "Pod labels are not the primary scope control for fleet administration."
+    d: "A guest hostname inventory does not identify which VCF instances a fleet operation affects."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["a vcf fleet can be comprised of one or more vcf instances", "a vcf instance can comprise of multiple domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

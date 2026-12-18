@@ -1,0 +1,44 @@
+id: nca-q-0036
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Prism shows an alert as cleared, but users still report errors.
+question: How should the operator verify recovery before closing the incident?
+options:
+- id: a
+  text: Close the incident because Prism shows the alert as cleared.
+- id: b
+  text: Disable the alert while the application team investigates.
+- id: c
+  text: Verify service behavior with the owner and current evidence.
+- id: d
+  text: Recreate the alert manually so it remains visible.
+answer:
+- c
+explanation:
+  correct: A cleared alert does not prove service recovery. Check current impact with the service owner and review relevant
+    evidence.
+  wrong:
+    a: A cleared infrastructure alert does not confirm that users can complete the affected application workflow.
+    b: Disabling the alert hides future evidence and does not address the errors users still see.
+    d: Manually recreating an alert does not diagnose the ongoing application failure.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Task and Event Logging
+  - event logs across all managed clusters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

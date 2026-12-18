@@ -1,0 +1,47 @@
+id: vcfadm-q-0047
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-4.1
+- vmware-vcf-admin-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An existing vCenter passes the import pre-check for a VCF workload domain. The environment does not currently have
+  NSX deployed for the domain.
+question: What should the change plan include for NSX during this VCF 9.0 import?
+options:
+- id: a
+  text: Deploy NSX as part of the import workflow.
+- id: b
+  text: Convert the cluster to vSAN to avoid deploying NSX.
+- id: c
+  text: Register vCenter and defer NSX until the first VM is created.
+- id: d
+  text: Create a new management domain before deploying NSX.
+answer:
+- a
+explanation:
+  correct: The VCF Operations import workflow deploys NSX when it is absent. Reserve the required networking resources in
+    the change plan.
+  wrong:
+    b: The workflow supports clusters with or without vSAN. Storage selection does not remove the NSX deployment step.
+    c: The import handles missing NSX during conversion. Waiting for VM creation would leave that step out of the plan.
+    d: The destination is a workload domain in an existing VCF instance. This import does not require a separate management
+      domain.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - NSX is deployed as part of the conversion process if it is not already present
+  - workload domain
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: vcfadm-q-0080
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization は共有 VM Image を3つの Project に公開しています。Security Review で1つの Project が古い Image を使っていると判明しましたが、担当チームが決まっておらず、Catalog Item に廃止手順もありません。
+question: Organization が最初に行うべき Governance Action はどれですか。
+options:
+- id: a
+  text: 責任を持つ Content Owner を割り当て、Image のレビュー、更新、廃止 Lifecycle を定義する。
+- id: b
+  text: 古い Image を利用し続けられるよう Organization Quota を増やす。
+- id: c
+  text: Security Review 済みと分かるよう Image 名を変更する。
+- id: d
+  text: すべての共有 Library の編集権限を Project User に付与する。
+explanation:
+  correct: 管理された Artifact には明確な Owner と Lifecycle が必要です。担当者は影響する Project を確認し、古い Version を置き換え、管理された手順で廃止できます。
+  wrong:
+    b: Quota は Image Governance や Lifecycle を解決しません。
+    c: 名前だけではレビュー状態や更新責任を確立できません。
+    d: 広範な編集権限は構成の差異を増やし、責任者の割り当てにもなりません。

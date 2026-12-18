@@ -1,0 +1,43 @@
+id: nca-q-0030
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: LCM identifies a prerequisite component before the target update.
+question: What is the appropriate response?
+options:
+- id: a
+  text: Remove the prerequisite so the ticket covers one component.
+- id: b
+  text: Install the target first and handle dependency warnings later.
+- id: c
+  text: Review dependencies and follow the approved update order.
+- id: d
+  text: Set component versions manually to match the target release.
+answer:
+- c
+explanation:
+  correct: LCM dependency management helps establish a compatible update sequence. Review the plan and use the supported order.
+  wrong:
+    a: Removing a prerequisite can leave the target update outside its supported dependency sequence.
+    b: Applying the target first ignores the dependency LCM identified and can create an incompatible state.
+    d: Manual version changes bypass the plan dependency and compatibility checks.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

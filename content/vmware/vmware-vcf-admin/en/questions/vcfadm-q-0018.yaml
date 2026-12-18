@@ -1,0 +1,31 @@
+id: vcfadm-q-0018
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator is deploying vSAN for a cluster that will provide shared storage to separate vSphere compute clusters. The design also requires vSAN traffic to use a distinct network."
+question: "Which deployment role should the administrator select before configuring traffic separation?"
+options:
+  - { id: a, text: "vSAN storage cluster" }
+  - { id: b, text: "vSAN HCI cluster, then copy the storage-cluster network settings" }
+  - { id: c, text: "External NFS datastore with the vSAN traffic option enabled" }
+  - { id: d, text: "A compute-only cluster that claims the storage devices later" }
+answer: [a]
+explanation:
+  correct: "The VCF 9.0 article states that the traffic separation feature is available only with the vSAN storage cluster deployment option."
+  wrong:
+    b: "The article says the network traffic separation feature is not available with the vSAN HCI deployment option."
+    c: "An external NFS datastore does not use the vSAN storage cluster traffic option."
+    d: "A compute-only cluster is not the selected vSAN storage cluster deployment role."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/19/network-traffic-separation-in-vsan-storage-clusters-for-vcf-9-0/
+    title: "Network Traffic Separation in vSAN Storage Clusters for VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["the network traffic separation feature is only available", "it is not available when a vsan hci deployment option has been selected"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

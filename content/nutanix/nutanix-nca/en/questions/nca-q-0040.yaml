@@ -1,0 +1,43 @@
+id: nca-q-0040
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Cluster CPU use rose, but database latency aligns more closely with a storage alert.
+question: Which comparison can help isolate the cause of the database slowdown?
+options:
+- id: a
+  text: Add vCPUs to every database VM before measuring again.
+- id: b
+  text: Ignore the storage alert because CPU use is also high.
+- id: c
+  text: Compare storage alerts and objects across affected and healthy VMs.
+- id: d
+  text: Restart the cluster before reviewing the workload metrics.
+answer:
+- c
+explanation:
+  correct: Correlate the strongest time and object evidence before changing resources. High CPU alone does not establish cause.
+  wrong:
+    a: Adding vCPU does not test the storage alert that aligns with the measured latency.
+    b: High CPU does not make the correlated storage finding irrelevant. Both need comparison.
+    d: Restarting the cluster is disruptive and provides no targeted test of the storage path.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - infrastructure health, performance, and capacity
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

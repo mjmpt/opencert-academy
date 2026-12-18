@@ -1,0 +1,43 @@
+id: nca-q-0055
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Support requests a time-bounded log collection.
+question: What context should accompany the bundle?
+options:
+- id: a
+  text: Include cluster, node, time zone, symptom, and task status.
+- id: b
+  text: Send only the archive filename with no incident context.
+- id: c
+  text: Send a suspected cause without describing the observed symptoms.
+- id: d
+  text: Include a password so support staff can open the bundle.
+answer:
+- a
+explanation:
+  correct: Scope and symptom context let support correlate the collection with the incident. Include task status.
+  wrong:
+    b: A filename alone gives support no cluster, symptom, or time-window context.
+    c: A cause hypothesis without observed symptoms can misdirect diagnosis.
+    d: Do not send credentials with a diagnostic bundle or case narrative.
+sources:
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: '2026-12-18'
+  expect:
+  - Log Collector
+  - Collect Logs starting now
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

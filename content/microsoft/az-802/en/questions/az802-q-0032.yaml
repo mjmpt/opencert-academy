@@ -1,0 +1,31 @@
+id: az802-q-0032
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.1, az802-1.1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "The current RID Master is reachable, and the directory team has approved moving the role to another healthy writable domain controller during maintenance."
+question: "Which operation should the team perform?"
+options:
+  - { id: a, text: "Seize the role and permanently isolate the current holder" }
+  - { id: b, text: "Transfer the role to the planned domain controller" }
+  - { id: c, text: "Assign the role to an RODC" }
+  - { id: d, text: "Delete the domain and recreate all security principals" }
+answer: [b]
+explanation:
+  correct: "When the current role holder is available and the change is planned, transfer the FSMO role."
+  wrong:
+    a: "Seizure is reserved for recovery when the holder is permanently unavailable."
+    c: "RODCs cannot hold FSMO roles because their directory database is read-only."
+    d: "Deleting a domain is unnecessary and destructive for a planned role move."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/planning-operations-master-role-placement
+    title: Planning Operations Master Role Placement (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["relative ID (RID) operations master", "RODCs cannot act as operations master role holders"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

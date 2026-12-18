@@ -1,0 +1,20 @@
+id: vcfadm-q-0050
+exam: vmware-vcf-admin
+lang: ja
+scenario: リージョン運用者はFleet IDプロバイダーでサインインできますが、Workload Domainを開くとAccess Deniedになります。
+question: 管理者は最初に何を確認すべきですか。
+options:
+- id: a
+  text: 認証成功後も新しいパスワードが必要か
+- id: b
+  text: DomainにパブリックIPアドレスがないか
+- id: c
+  text: 利用者のグループ所属、対応ロール、継承権限、選択中のDomain範囲
+- id: d
+  text: すべてのVCFインスタンスを単一vCenterへ移すべきか
+explanation:
+  correct: サインイン成功は認証完了を示します。アクセス拒否は認可、グループ対応、継承権限、対象範囲の問題を示します。
+  wrong:
+    a: 認証成功後のWorkload Domainロール対応は、パスワード変更では修正されません。
+    b: パブリックIPはDomainインベントリを開くアクセス制御上の前提条件ではありません。
+    d: ロール割当問題を解決するためにVCFインスタンスを1つのvCenterに統合しません。

@@ -293,6 +293,9 @@ func TestSearchPopularIntro(t *testing.T) {
 			t.Errorf("start tile for %s missing", dom)
 		}
 	}
+	if !regexp.MustCompile(`data-aliases="[^"]*HyperV[^"]*"`).MatchString(body) {
+		t.Error("catalog filter lacks the Windows Server course aliases")
+	}
 	if !strings.Contains(body, `data-domains="cloud"`) || !strings.Contains(body, `data-domains="business"`) || !strings.Contains(body, `data-dchip`) {
 		t.Error("catalog rows lack area data or the clear chip")
 	}

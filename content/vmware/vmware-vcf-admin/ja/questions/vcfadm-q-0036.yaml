@@ -1,0 +1,20 @@
+id: vcfadm-q-0036
+exam: vmware-vcf-admin
+lang: ja
+scenario: VKSクラスタ作成時にContent Libraryを選択できますが、承認済みKubernetesバージョンがイメージ一覧にありません。
+question: 最初に何を確認しますか。
+options:
+- id: a
+  text: 名前空間にパブリックサブネットがあるか
+- id: b
+  text: サブスクライブContent Libraryに対象リリースのノードイメージが同期済みか
+- id: c
+  text: ワークロードにLoadBalancerタイプのKubernetes Serviceがあるか
+- id: d
+  text: クラスタにVM Serviceマニフェストがあるか
+explanation:
+  correct: VKSクラスタ作成はContent Libraryで利用できるKubernetesノードイメージを使用します。購読とイメージ同期状態を確認します。
+  wrong:
+    a: サブネットアクセスモードによってライブラリにないリリースイメージが表示されることはありません。
+    c: アプリケーションServiceはワークロードクラスタ内で構成し、ノードイメージを提供しません。
+    d: VM Serviceマニフェストは仮想マシンを定義し、VKSノードイメージではありません。

@@ -1,0 +1,45 @@
+id: vcfadm-q-0020
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A database team asks for a storage policy that survives a host failure. A separate service requirement says the
+  database must also remain protected if the primary site becomes unavailable.
+question: Which design addresses both host failure and loss of the primary site?
+options:
+- id: a
+  text: Use a single-site host policy and assume it also protects against site loss
+- id: b
+  text: Clarify both failure scopes and design supported host-level and site-level protection
+- id: c
+  text: Rely only on vSphere HA because it replicates VM data between sites
+- id: d
+  text: Set the same policy name on both sites without checking the cluster topology
+answer:
+- b
+explanation:
+  correct: A host failure and a site outage are different scopes. The administrator must confirm the topology and select supported
+    local and site resilience for the workload.
+  wrong:
+    a: Host-level protection does not automatically provide site-level resilience.
+    c: vSphere HA restarts VMs after supported infrastructure failures. It does not replace vSAN data placement or site protection.
+    d: A policy name does not prove that the underlying rules or topology provide site resilience.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+  title: Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation
+  checked: 2026-12-18
+  expect:
+  - vSAN ensures data reliability and availability
+  - sites or zones
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: nca-q-0050
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A health check reports a warning and an informational item.
+question: How should the operator decide what to do?
+options:
+- id: a
+  text: Treat both results as blockers before reading their details.
+- id: b
+  text: Review each object and guidance against the planned change.
+- id: c
+  text: Ignore the warning because an informational item also appeared.
+- id: d
+  text: Repeat the check until only informational results remain.
+answer:
+- b
+explanation:
+  correct: Interpret each result using its object and guidance, then compare it with change requirements.
+  wrong:
+    a: A warning and an informational result need separate review. Neither label alone decides readiness.
+    c: An informational result does not cancel a distinct warning.
+    d: Repeated checks do not remediate the condition behind a warning.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

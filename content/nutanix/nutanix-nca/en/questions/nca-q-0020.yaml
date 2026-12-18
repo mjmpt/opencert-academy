@@ -1,0 +1,30 @@
+id: nca-q-0020
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.4]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cluster is scheduled for destruction after its workloads move elsewhere. Select TWO licensing actions that belong in the decommission plan."
+question: "Which two actions should the administrator take?"
+options:
+  - { id: a, text: "Reclaim applicable cluster licenses before destroying the cluster" }
+  - { id: b, text: "Confirm the returned entitlement appears in license inventory" }
+  - { id: c, text: "Delete the cluster first, then assume the licenses return automatically" }
+  - { id: d, text: "Apply an unrelated add-on to the cluster before removing it" }
+answer: [a, b]
+explanation:
+  correct: "Nutanix says to unlicense or reclaim the cluster to return applicable licenses to inventory before destroying it. Verify the resulting inventory after the operation."
+  wrong:
+    c: "Applicable licenses should be reclaimed before destruction. Do not assume they return automatically after the cluster is deleted."
+    d: "An unrelated add-on does not support license reclamation and can complicate the change."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["Licenses must be renewed for continued access to software and support"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

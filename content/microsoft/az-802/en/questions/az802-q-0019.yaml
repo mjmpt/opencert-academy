@@ -1,0 +1,31 @@
+id: az802-q-0019
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A rendering workload requires a compatible physical GPU and needs the device's full functionality. The VM can reserve the card exclusively."
+question: "Which GPU assignment model best matches this requirement?"
+options:
+  - { id: a, text: "GPU partitioning, because it gives the VM the entire GPU" }
+  - { id: b, text: "Discrete Device Assignment, because it dedicates an entire PCIe device to the VM" }
+  - { id: c, text: "A standard checkpoint, because it exposes GPU features" }
+  - { id: d, text: "Dynamic Memory, because it assigns GPU memory based on workload" }
+answer: [b]
+explanation:
+  correct: "DDA passes an entire supported PCIe device to a VM, which fits the exclusive device requirement."
+  wrong:
+    a: "GPU partitioning shares one supported physical GPU by assigning hardware-backed portions to VMs."
+    c: "A checkpoint records VM state and does not assign physical devices."
+    d: "Dynamic Memory manages VM system memory, not GPU assignment."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/plan/plan-for-gpu-acceleration-in-windows-server
+    title: Plan for GPU acceleration in Windows Server (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["GPU acceleration"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

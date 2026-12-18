@@ -1,0 +1,20 @@
+id: vcfadm-q-0063
+exam: vmware-vcf-admin
+lang: ja
+scenario: Operations Policy が新しくオンボーディングした Workload Domain の構成不一致を示しています。Discovery は継続中で、Domain の Inventory は不完全です。
+question: 所見を修復する前に管理者が行うべきことは何ですか。
+options:
+- id: a
+  text: Policy Scope、Inventory の新しさ、対象 Object に対する期待 Baseline を確認する
+- id: b
+  text: 警告を消すため Fleet 全体で Policy を無効にする
+- id: c
+  text: 記録済み例外を含む全 Domain に Policy 値を適用する
+- id: d
+  text: 所見を Domain が障害を起こした証拠とみなす
+explanation:
+  correct: 所見は古い、または不完全な Discovery、誤った Scope、正当な例外を反映する場合があります。本番構成を変更する前に評価対象を確認します。
+  wrong:
+    b: 全体の抑制は有効な所見を隠し、根本状態も解決しません。
+    c: 承認済みの環境差異は意図した Baseline に照らして評価し、無条件で上書きしません。
+    d: Policy との差異だけでは Service 影響や因果関係は証明されません。

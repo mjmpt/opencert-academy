@@ -1,0 +1,31 @@
+id: vcfadm-q-0029
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise administrator is reserving addresses for VPC connectivity. Some external ranges will be advertised by Tier-0, while other addresses are used only inside a project's Transit Gateway."
+question: "Which statement about these IP blocks is correct?"
+options:
+  - { id: a, text: "VPC external IP blocks should not overlap the physical network and can be advertised through BGP" }
+  - { id: b, text: "Private Transit Gateway blocks are always advertised to external routers" }
+  - { id: c, text: "External IP blocks are allocated by the application VM's DHCP lease" }
+  - { id: d, text: "The project Transit Gateway block must use the same range as every VPC subnet" }
+answer: [a]
+explanation:
+  correct: "VCF external IP blocks must not overlap other physical ranges, and the Tier-0 can advertise them to external routers through BGP. Private Transit Gateway blocks are scoped to the project and are not externally advertised."
+  wrong:
+    b: "Private Transit Gateway IPs are scoped to the Transit Gateway's project and are not advertised externally."
+    c: "The external IP block is pre-provisioned for VPC networking. It is not the VM's DHCP lease pool."
+    d: "The blocks serve different scopes and purposes and should not be assumed identical."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/25/vpc-centralized-network-connectivity-with-guided-edge-deployment/
+    title: "VCF 9.0 Networking: VPC Centralized Network Connectivity with Guided Edge Deployment"
+    checked: 2026-12-18
+    expect: ["the tier-0 gateway will advertise them to external routers via bgp", "these ips are not advertised externally"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

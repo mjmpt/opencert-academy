@@ -1,0 +1,31 @@
+id: az802-q-0016
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator must let a supported Windows VM run Hyper-V and child VMs. The first-level VM is currently running."
+question: "What should the administrator do before enabling nested virtualization?"
+options:
+  - { id: a, text: "Shut down the VM, then expose virtualization extensions with Set-VMProcessor." }
+  - { id: b, text: "Enable Dynamic Memory and restart the physical host." }
+  - { id: c, text: "Create a private virtual switch inside the guest." }
+  - { id: d, text: "Convert every virtual disk to fixed VHDX format." }
+answer: [a]
+explanation:
+  correct: "Nested virtualization is enabled while the VM is off by exposing virtualization extensions with Set-VMProcessor."
+  wrong:
+    b: "Dynamic Memory does not expose processor virtualization extensions."
+    c: "A switch does not enable nested hypervisor support, and networking is configured separately."
+    d: "Disk format and provisioning do not enable nested virtualization."
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/enable-nested-virtualization
+    title: Run Hyper-V in a Virtual Machine with Nested Virtualization (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["While the virtual machine is in the OFF state", "Set-VMProcessor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

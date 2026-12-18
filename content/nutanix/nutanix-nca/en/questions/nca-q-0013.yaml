@@ -1,0 +1,31 @@
+id: nca-q-0013
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A production VM must reach an approved application network. The VM's virtual NIC is currently attached to the test network."
+question: "What should the administrator verify before changing the VM's network attachment?"
+options:
+  - { id: a, text: "The approved target network and the VM's required connectivity" }
+  - { id: b, text: "The largest available CPU allocation in the cluster" }
+  - { id: c, text: "Whether the VM has a recent snapshot, then change any network" }
+  - { id: d, text: "Whether the display name contains the word production" }
+answer: [a]
+explanation:
+  correct: "Confirm the intended network and required communication before changing the attachment. The target must match the approved design."
+  wrong:
+    b: "CPU capacity does not identify the correct network or validate connectivity requirements."
+    c: "A snapshot may support recovery, but it does not identify the correct network or authorize an arbitrary attachment."
+    d: "A display name is not sufficient evidence of the VM's role or approved network."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["virtual networking capabilities"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

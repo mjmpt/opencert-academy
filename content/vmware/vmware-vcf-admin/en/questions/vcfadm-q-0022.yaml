@@ -1,0 +1,31 @@
+id: vcfadm-q-0022
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A vSAN report shows a 2x data reduction ratio for the current workload. A team wants to add new encrypted database files and asks capacity planners to assume the same ratio."
+question: "How should the administrator use the reported ratio?"
+options:
+  - { id: a, text: "Use it as a guaranteed multiplier because the cluster already measured it" }
+  - { id: b, text: "Treat it as an observation of current data and estimate the new workload separately" }
+  - { id: c, text: "Double the reported savings because the new data is encrypted" }
+  - { id: d, text: "Ignore the storage policy because data reduction replaces resilience overhead" }
+answer: [b]
+explanation:
+  correct: "A reduction ratio describes observed data and depends on data similarity and workload characteristics. New encrypted data may produce a different result, so estimate it separately."
+  wrong:
+    a: "An observed ratio does not guarantee the same result for a different workload."
+    c: "Encryption may reduce matching data. It does not guarantee greater data reduction."
+    d: "Data reduction does not replace the capacity needed for policy resilience or operations."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/20/save-costs-and-scale-efficiently-with-vsan-deduplication-in-vmware-cloud-foundation-9-0/
+    title: "Save Costs and Scale Efficiently with vSAN Deduplication in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["deduplication effectiveness is typically expressed as a ratio", "likeness of data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

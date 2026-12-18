@@ -1,0 +1,31 @@
+id: nca-q-0003
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application team asks where its virtual machines will run in an NCI environment. An operator must explain the role of the native virtualization component."
+question: "Which component provides the virtualization layer for running those VMs?"
+options:
+  - { id: a, text: "AOS" }
+  - { id: b, text: "Insights" }
+  - { id: c, text: "AHV" }
+  - { id: d, text: "Life Cycle Manager" }
+answer: [c]
+explanation:
+  correct: "AHV is Nutanix's hypervisor. Nutanix describes it as built into NCI and integrated with the platform's storage, networking, and management services."
+  wrong:
+    a: "AOS provides the software storage technology, not the virtualization layer."
+    b: "Insights provides proactive alerts and support information about managed infrastructure."
+    d: "Life Cycle Manager coordinates lifecycle updates. It does not run guest VMs."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["Nutanix AHV: lightweight cloud hypervisor built into NCI"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

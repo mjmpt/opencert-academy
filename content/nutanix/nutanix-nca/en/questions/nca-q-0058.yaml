@@ -1,0 +1,43 @@
+id: nca-q-0058
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: One VM reports storage latency while other cluster VMs remain normal.
+question: What is a useful next comparison?
+options:
+- id: a
+  text: Review only the cluster-wide average CPU measurement.
+- id: b
+  text: Compare VM storage and app evidence with a healthy peer.
+- id: c
+  text: Check the license edition before collecting workload metrics.
+- id: d
+  text: Use the cluster node count as the main performance measure.
+answer:
+- b
+explanation:
+  correct: Compare workload-specific storage and guest evidence with a suitable peer.
+  wrong:
+    a: Cluster CPU averages do not isolate one VM’s storage latency.
+    c: License edition alone does not explain the VM-specific performance symptom.
+    d: Node count is not a direct measurement of this workload’s performance.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

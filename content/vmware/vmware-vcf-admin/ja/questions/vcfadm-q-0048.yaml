@@ -1,0 +1,20 @@
+id: vcfadm-q-0048
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者は共有ID設定を変更する前にVCF Fleetの範囲を特定する必要があります。
+question: VCF 9 Fleet階層を最も適切に説明するものはどれですか。
+options:
+- id: a
+  text: Workload Domainに複数のVCF Fleetを含められる
+- id: b
+  text: すべてのVCFインスタンスが個別のVCF Operationsを使う必要がある
+- id: c
+  text: Fleetは共通Fleet管理コンポーネントの下で1つ以上のVCFインスタンスを含められる
+- id: d
+  text: クラスタが最大のVCF管理範囲である
+explanation:
+  correct: VCF Fleetは1つ以上のVCFインスタンスをまとめ、共通のVCF OperationsとVCF Automationコンポーネントを利用できます。
+  wrong:
+    a: Workload DomainはVCFインスタンス内にあり、より広いFleetがインスタンスを含みます。
+    b: 引用した計画モデルではFleetにVCF OperationsとVCF Automationをそれぞれ1つ使います。
+    d: FleetまたはPrivate Cloudはクラスタより広い範囲です。

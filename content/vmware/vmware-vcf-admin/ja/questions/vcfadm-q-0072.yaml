@@ -1,0 +1,21 @@
+id: vcfadm-q-0072
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization Administrator は規制対象アプリケーション用 Project と、別の Sandbox Project を用意しました。承認済みの本番 Network は規制対象 Project だけで使えるようにしたいと考えています。Provider はすでに Organization
+  に Region Quota を割り当てています。
+question: Provider とテナントの境界を維持しながら、要求された範囲を適用する設計はどれですか。
+options:
+- id: a
+  text: 本番 Network を規制対象 Project の承認済み選択肢として構成し、該当する Project Policy を適用して、テストユーザーでアクセスを検証する。
+- id: b
+  text: 各 Project に専用 Region が必要なので、2つ目の Provider Region を作成する。
+- id: c
+  text: Organization Quota を増やし、Quota によって Sandbox の Network アクセスを拒否する。
+- id: d
+  text: Sandbox User 全員に Provider Administrator 権限を与えて Network を選択させる。
+explanation:
+  correct: Project の範囲と Policy により、アプリケーションの Consumer が利用できる Network を制御できます。スコープを限定したユーザーでテストすると、実際のアクセスを確認できます。
+  wrong:
+    b: Project は Organization 内の利用範囲です。専用の Provider Region は必要ありません。
+    c: Quota はリソース使用量を制限します。Network の認可は定義しません。
+    d: Provider Administrator 権限は過剰で、意図した責任境界を崩します。

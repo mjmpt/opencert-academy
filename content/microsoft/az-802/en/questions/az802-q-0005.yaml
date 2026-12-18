@@ -1,0 +1,31 @@
+id: az802-q-0005
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.13]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host has one physical adapter connected to the office LAN. Two VMs and the management operating system must use that uplink. The administrator confirms the adapter is named ProdNIC and has an approved maintenance window."
+question: "Which command creates the required external switch while allowing the management operating system access to the adapter?"
+options:
+  - { id: a, text: "New-VMSwitch -Name Prod -NetAdapterName ProdNIC -AllowManagementOS $true" }
+  - { id: b, text: "New-VMSwitch -Name Prod -SwitchType Private -AllowManagementOS $true" }
+  - { id: c, text: "New-VMSwitch -Name Prod -SwitchType Internal -NetAdapterName ProdNIC" }
+  - { id: d, text: "New-VMSwitch -Name Prod -SwitchType External -AllowManagementOS $false" }
+answer: [a]
+explanation:
+  correct: "Supplying NetAdapterName binds the switch to a physical adapter and implicitly creates an external switch. AllowManagementOS true keeps the parent partition connected through the bound adapter."
+  wrong:
+    b: "A private switch does not bind to a physical network adapter."
+    c: "The adapter parameter implies an external switch, so combining it with an internal switch type does not express a valid internal design."
+    d: "This explicitly denies management operating system access, contrary to the requirement, and External is not an allowed SwitchType value for that parameter set."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/module/hyper-v/new-vmswitch
+    title: New-VMSwitch (Hyper-V) (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["-AllowManagementOS", "To create an External virtual switch, specify either the NetAdapterInterfaceDescription or the NetAdapterName parameter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

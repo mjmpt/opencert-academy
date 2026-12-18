@@ -1,0 +1,31 @@
+id: az802-q-0039
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.4, az802-1.4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A domain GPO and a child OU GPO configure the same policy setting. The child OU has no inheritance block or enforced link."
+question: "Which setting normally has precedence?"
+options:
+  - { id: a, text: "The child OU setting, because OU policies are processed after domain policies" }
+  - { id: b, text: "The domain setting, because domain GPOs always override OUs" }
+  - { id: c, text: "The local setting, because it is processed last" }
+  - { id: d, text: "Neither setting can apply to computer accounts" }
+answer: [a]
+explanation:
+  correct: "Group Policy generally processes Local, Site, Domain, then OU. Later applicable child OU settings can override earlier settings."
+  wrong:
+    b: "The domain is processed before the OU in the default order."
+    c: "Local policy is processed before domain-based policy."
+    d: "GPOs can include computer configuration."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing
+    title: Group Policy processing for Windows (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["GPOs linked to organizational units"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

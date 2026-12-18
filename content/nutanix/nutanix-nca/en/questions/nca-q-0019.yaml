@@ -1,0 +1,31 @@
+id: nca-q-0019
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator needs to license an Acropolis cluster and a separate Prism Central add-on."
+question: "Which management scopes should the administrator use, respectively?"
+options:
+  - { id: a, text: "Prism Element for the cluster, then Prism Central for its add-on" }
+  - { id: b, text: "Prism Central for the cluster, then a VM guest console for the add-on" }
+  - { id: c, text: "Nutanix Move for both license operations" }
+  - { id: d, text: "Foundation for the cluster, then Prism Element for the add-on" }
+answer: [a]
+explanation:
+  correct: "Nutanix's customer checklist directs operators to Prism Element for an Acropolis cluster license and Prism Central for Prism Central add-ons."
+  wrong:
+    b: "The documented scopes are Prism Element for the cluster and Prism Central for its add-on. A guest console is not the add-on license manager."
+    c: "Nutanix Move is a migration tool, not a license management interface."
+    d: "Foundation supports initial deployment. The add-on license belongs in Prism Central."
+sources:
+  - url: https://www.nutanix.com/go/customer-checklist
+    title: "Nutanix Customer Checklist"
+    checked: 2026-12-18
+    expect: ["To license an Acropolis cluster", "To license Prism Central add-ons"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

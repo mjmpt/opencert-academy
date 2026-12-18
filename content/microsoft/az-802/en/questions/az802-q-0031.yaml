@@ -1,0 +1,31 @@
+id: az802-q-0031
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.1, az802-1.1.3, az802-1.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A branch office has limited physical security. Its staff need local authentication during WAN outages, but domain administrator passwords must not be cached at the branch."
+question: "Which deployment and control best fit the requirement?"
+options:
+  - { id: a, text: "Deploy a writable DC and allow all passwords to cache." }
+  - { id: b, text: "Deploy an RODC and configure its Password Replication Policy to allow branch users while denying privileged accounts." }
+  - { id: c, text: "Deploy an RODC and make it the first DC in a new domain." }
+  - { id: d, text: "Deploy a member server and disable DNS." }
+answer: [b]
+explanation:
+  correct: "An RODC is designed for less secure branch environments, and its Password Replication Policy controls which credentials can be cached."
+  wrong:
+    a: "A writable DC and unrestricted caching do not meet the branch security requirement."
+    c: "An RODC cannot be the first domain controller in a new domain."
+    d: "A member server does not provide local AD DS authentication, and disabling DNS would impair discovery."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/AD-DS-Installation-and-Removal-Wizard-Page-Descriptions
+    title: AD DS Configuration Wizard Page Descriptions (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Password Replication Policy", "Delegated administrator account"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

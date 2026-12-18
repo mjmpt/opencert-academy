@@ -1,0 +1,20 @@
+id: vcfadm-q-0046
+exam: vmware-vcf-admin
+lang: ja
+scenario: 既存vCenterは本番と開発クラスタを管理しています。チームはこのvCenterを既存VCFインスタンスのWorkload DomainとしてImportしたいと考えています。
+question: 文書化されたImportワークフローの範囲に何を含めますか。
+options:
+- id: a
+  text: 選択したvCenterが管理するすべてのクラスタ
+- id: b
+  text: 最もメモリ空き容量が多いクラスタだけ
+- id: c
+  text: 実行中VMがないESXホストだけ
+- id: d
+  text: 既存Fleetにかかわらず新規VCFインスタンスのManagement Domain
+explanation:
+  correct: VCF 9の記事はvCenter内の全クラスタをWorkload Domainの一部としてImportすると説明します。全クラスタの対象範囲を確認し、各所有者の承認を得ます。
+  wrong:
+    b: 文書化されたImport範囲はvCenterインベントリであり、空きメモリ最多のクラスタだけではありません。
+    c: Import対象は実行VMのないホストだけに限定されません。
+    d: Importは確立済みVCFインスタンスに既存vCenterをWorkload Domainとして追加します。Management Domain経路は別のConvergeです。

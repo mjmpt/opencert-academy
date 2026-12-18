@@ -1,0 +1,20 @@
+id: vcfadm-q-0064
+exam: vmware-vcf-admin
+lang: ja
+scenario: 本番 Host Alert と Workload Domain の Policy 所見が4分差で届きました。Log には02:10の Host 接続状態変更があります。Policy 評価で使われた Inventory は01:00に収集されたものでした。
+question: 利用可能な証拠を最も適切に使う対応はどれですか。
+options:
+- id: a
+  text: Host Event を速やかに調査し、Policy 所見を評価する前に Inventory を更新または検証して、共通 Timeline を保存する
+- id: b
+  text: Policy 所見の方が後に届いたため、Host 接続変更の原因とみなす
+- id: c
+  text: 重複作業を防ぐため両 Alert を Acknowledge して Incident を閉じる
+- id: d
+  text: Policy Threshold を変更し、直ちに Host Management Service を Restart する
+explanation:
+  correct: Host Event は時刻が明確な運用証拠です。Policy は古い Inventory を使っているため、Scope と新しさを検証します。時刻をそろえた Timeline は原因を決めつけず相関の確認に役立ちます。
+  wrong:
+    b: Policy 所見は後に届き、古いデータを使っています。先に発生した Event の原因を証明できません。
+    c: Acknowledge は担当を割り当てる操作であり、状態解決や Incident 終了の根拠ではありません。
+    d: 影響と原因を理解する前の Threshold 変更や Service 再起動は、証拠に基づく対応ではありません。

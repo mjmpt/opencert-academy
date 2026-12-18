@@ -1,0 +1,45 @@
+id: az802-q-0073
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Azure VM extension remains in a failed provisioning state after a deployment. The guest agent is installed."
+question: "What should the operator examine before retrying deployment?"
+options:
+- id: a
+  text: The extension instance view, VM Agent health, and extension-specific guest logs and prerequisites
+- id: b
+  text: The AD Recycle Bin deleted objects container
+- id: c
+  text: The local Windows LAPS password expiry date
+- id: d
+  text: The Azure Activity Log only, then redeploy without reading guest logs
+answer:
+- a
+explanation:
+  correct: Extension provisioning details and guest logs expose the extension error, while agent health and prerequisites
+    clarify whether retry can succeed.
+  wrong:
+    b: Recycle Bin restores AD objects and has no extension diagnostics.
+    c: LAPS password rotation is unrelated to VM extension provisioning.
+    d: Activity Log shows control-plane operations but omits important guest extension diagnostics. Blind retries repeat the
+      same failure.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/virtual-machines/extensions/features-windows
+  title: Azure VM extensions and features for Windows (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Check the Azure VM Agent Log
+  - Check the extension logs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0078
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer's VM is attached to the approved sandbox network, but it can reach a restricted production endpoint. Organization membership and project assignment appear correct."
+question: "Which next step best validates the intended network boundary?"
+options:
+  - { id: a, text: "Review the effective routing and firewall policy from the deployed workload, then test both required and prohibited flows." }
+  - { id: b, text: "Rename the sandbox network so it no longer resembles production." }
+  - { id: c, text: "Increase the development project's quota." }
+  - { id: d, text: "Publish the production network to the development project so the path is explicit." }
+answer: [a]
+explanation:
+  correct: "A network label and attachment do not establish which traffic is permitted. Validate the real route and firewall behavior with allowed and denied flow tests."
+  wrong:
+    b: "Renaming changes a label, not routing or traffic controls."
+    c: "Quota manages resource capacity, not network reachability."
+    d: "Publishing the restricted network expands access and does not correct the policy defect."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["virtual private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

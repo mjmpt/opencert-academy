@@ -1,0 +1,31 @@
+id: az802-q-0029
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.2, az802-3.2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM has the expected private IP address, but the application is unreachable from an approved subnet. The team changed an NSG rule and needs to validate the effective network policy."
+question: "Which investigation is most useful next?"
+options:
+  - { id: a, text: "Check only the VM's operating system edition." }
+  - { id: b, text: "Review effective NSG rules at the NIC and subnet, then trace routes and guest firewall/service state." }
+  - { id: c, text: "Resize the VM without reviewing network policy." }
+  - { id: d, text: "Disable all NSGs and leave them disabled." }
+answer: [b]
+explanation:
+  correct: "Connectivity troubleshooting should verify effective network rules and the complete route and guest service path."
+  wrong:
+    a: "The OS edition alone does not establish whether traffic is filtered or routed correctly."
+    c: "Resizing does not diagnose an NSG or route problem."
+    d: "Disabling all NSGs is an unsafe broad change and does not identify the rule causing the issue."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview
+    title: Network security groups overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["allow or deny inbound network traffic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

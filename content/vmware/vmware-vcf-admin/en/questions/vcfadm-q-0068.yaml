@@ -1,0 +1,31 @@
+id: vcfadm-q-0068
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator wants a VCF-wide storage overview that includes vSAN and VMFS or NFS datastores, plus a timeline of storage alerts and changes."
+question: "Where should the operator begin?"
+options:
+  - { id: a, text: "The Storage Operations view in VCF Operations" }
+  - { id: b, text: "A single VM's guest operating system" }
+  - { id: c, text: "The content library synchronization page" }
+  - { id: d, text: "The VCF Automation project quota page" }
+answer: [a]
+explanation:
+  correct: "VCF Operations Storage Operations provides an overview of storage resources and related alerts and changes."
+  wrong:
+    b: "A guest operating system does not provide the requested VCF-wide infrastructure view."
+    c: "Content library synchronization does not present storage operations."
+    d: "Project quotas do not provide the storage health and inventory overview."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["storage operations view", "storage alerts"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

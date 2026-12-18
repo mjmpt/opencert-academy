@@ -1,0 +1,31 @@
+id: nca-q-0011
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A build VM is slow. The application owner asks for twice as many vCPUs, but cluster metrics show high storage latency and no sustained CPU pressure."
+question: "What is the best next action?"
+options:
+  - { id: a, text: "Increase vCPU because every performance problem is improved by more compute" }
+  - { id: b, text: "Investigate the storage path and compare the workload with its performance baseline" }
+  - { id: c, text: "Live-migrate the VM repeatedly until the storage latency disappears" }
+  - { id: d, text: "Restart the VM and close the ticket if it powers on" }
+answer: [b]
+explanation:
+  correct: "The observed evidence points to storage latency rather than CPU pressure. Investigate the storage path and compare metrics before changing VM resources."
+  wrong:
+    a: "More vCPU is not supported by the evidence and can consume capacity without correcting the storage condition."
+    c: "Live migration is a supported VM operation, but repeating it without evidence does not diagnose a storage bottleneck."
+    d: "A powered-on VM does not prove that the application is healthy, and a restart does not address the measured storage latency."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["Live Migration", "High Availability (HA)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

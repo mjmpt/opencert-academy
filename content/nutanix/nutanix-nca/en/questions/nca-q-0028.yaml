@@ -1,0 +1,44 @@
+id: nca-q-0028
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: LCM proposes a firmware component that is not in the approved patch scope.
+question: How should the administrator handle the extra firmware in the update plan?
+options:
+- id: a
+  text: Select every offered update to include all dependencies.
+- id: b
+  text: Skip inventory and update only the requested firmware.
+- id: c
+  text: Apply the firmware because LCM included it in its plan.
+- id: d
+  text: Confirm approval for the added firmware.
+answer:
+- d
+explanation:
+  correct: Review the plan against the approved objective. An out of scope firmware change can have a different impact and
+    needs authorization.
+  wrong:
+    a: Selecting all updates exceeds the ticket scope and can include components with separate impact.
+    b: Skipping inventory removes the current version and compatibility evidence needed to make a safe selection.
+    c: Being present in a generated plan does not grant authorization for a firmware change outside the request.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

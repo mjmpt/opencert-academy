@@ -1,0 +1,31 @@
+id: az802-q-0022
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.11, az802-3.1.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator needs the Hyper-V host virtual switch to use two physical Ethernet adapters for uplink resilience. The guests should not manage this physical teaming configuration themselves."
+question: "Which design matches the requirement?"
+options:
+  - { id: a, text: "Configure a guest NIC team inside each VM." }
+  - { id: b, text: "Use Switch Embedded Teaming as part of the Hyper-V Virtual Switch configuration." }
+  - { id: c, text: "Set each VM adapter to trunk mode." }
+  - { id: d, text: "Enable MAC address spoofing on every VM adapter." }
+answer: [b]
+explanation:
+  correct: "SET integrates NIC Teaming functionality into the Hyper-V Virtual Switch and groups physical adapters on the host."
+  wrong:
+    a: "Guest NIC teaming combines interfaces inside a guest and does not configure the host's physical uplinks."
+    c: "Trunk mode configures VLAN handling for a VM adapter. It does not team physical uplinks."
+    d: "MAC spoofing allows alternate source MAC addresses and does not provide physical adapter failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/sdn/technologies/Software-Defined-Networking-Technologies
+    title: SDN Technologies (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["SET integrates some of the NIC Teaming functionality into the Hyper-V Virtual Switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

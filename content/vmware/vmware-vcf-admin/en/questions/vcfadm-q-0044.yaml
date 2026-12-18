@@ -1,0 +1,31 @@
+id: vcfadm-q-0044
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator is adding a new workload domain to a VCF 9 instance."
+question: "Which interface initiates new workload domain deployment in the cited VCF 9 workflow?"
+options:
+  - { id: a, text: "VCF Operations" }
+  - { id: b, text: "The ESX host DCUI" }
+  - { id: c, text: "A Kubernetes namespace manifest" }
+  - { id: d, text: "The guest operating system console" }
+answer: [a]
+explanation:
+  correct: "The VCF 9 Day 2 guidance places new workload domain deployment in VCF Operations."
+  wrong:
+    b: "The host DCUI is not the workload domain deployment workflow."
+    c: "A Kubernetes namespace manifest provisions workload objects, not a VCF workload domain."
+    d: "The guest operating system is not the VCF infrastructure deployment interface."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["in vcf 9.0, new workload domains are deployed through vcf operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

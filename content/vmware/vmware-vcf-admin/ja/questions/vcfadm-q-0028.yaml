@@ -1,0 +1,20 @@
+id: vcfadm-q-0028
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者はVPC用に集中型外部接続を選びました。ネットワークチームはBGPピア情報と外部IPブロックを提供しています。
+question: この設計でTransit Gatewayのトラフィックを物理ルーターへ転送するコンポーネントはどれですか。
+options:
+- id: a
+  text: NSX Edge VM上のTier-0ゲートウェイ
+- id: b
+  text: パブリックアクセスモードのVPCサブネット
+- id: c
+  text: vSphere DRSクラスタ
+- id: d
+  text: DHCPリレー
+explanation:
+  correct: 集中型外部接続はTransit GatewayのトラフィックをNSX Edge VM上のTier-0へ転送し、Tier-0が物理ネットワークへ接続します。
+  wrong:
+    b: この集中型設計ではサブネットアクセスモードがTier-0外部接続経路の代わりにはなりません。
+    c: DRSはVM配置を管理し、ネットワーク転送は行いません。
+    d: DHCPリレーはアドレスサービス要求を処理し、上位ルーティングは行いません。

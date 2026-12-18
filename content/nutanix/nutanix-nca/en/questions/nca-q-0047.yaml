@@ -1,0 +1,43 @@
+id: nca-q-0047
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Another administrator changed a component after the LCM inventory was collected.
+question: What should happen before using the earlier plan?
+options:
+- id: a
+  text: Use the existing plan because the target version is unchanged.
+- id: b
+  text: Refresh inventory and check compatibility against current state.
+- id: c
+  text: Reboot the cluster to make its state match the earlier inventory.
+- id: d
+  text: Skip pre-checks so the existing plan remains unchanged.
+answer:
+- b
+explanation:
+  correct: The plan was built from an earlier state. Refresh inventory and validate the current target before applying it.
+  wrong:
+    a: A target version alone does not show that current component state matches the old plan.
+    c: A reboot does not refresh inventory or establish current compatibility.
+    d: Skipping pre-checks removes readiness evidence for the current state.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

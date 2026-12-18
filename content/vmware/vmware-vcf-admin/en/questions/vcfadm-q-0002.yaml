@@ -1,0 +1,31 @@
+id: vcfadm-q-0002
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare provider offers a self-service test VM. Developers can choose a standard image, one of two VM sizes, and a restricted network. A review finds that some test VMs run long after the project ends."
+question: "What should the service owner change first?"
+options:
+  - { id: a, text: "Add more VM sizes so users can request a replacement when needed" }
+  - { id: b, text: "Remove the restricted network choice to make requests simpler" }
+  - { id: c, text: "Define an expiration and retirement process, then measure its effect" }
+  - { id: d, text: "Require an administrator to approve every request manually" }
+answer: [c]
+explanation:
+  correct: "A service needs an explicit lifecycle owner and retirement rule. Measuring expired resources shows whether the rule reduces idle capacity without interrupting valid work."
+  wrong:
+    a: "More sizes do not address systems left running after their owners finish testing."
+    b: "The network boundary is a governance control and does not solve resource retirement."
+    d: "Manual approval restores the request delay without resolving the missing lifecycle rule."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

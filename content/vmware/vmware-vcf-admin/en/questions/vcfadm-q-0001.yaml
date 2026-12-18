@@ -1,0 +1,31 @@
+id: vcfadm-q-0001
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An infrastructure team has virtualized its data center. Every request for a test VM still requires an administrator to assemble compute, storage, and network settings by hand. The team wants to claim it now provides a private cloud."
+question: "Which change most directly supports that operating model?"
+options:
+  - { id: a, text: "Publish a governed service with approved choices, quotas, and lifecycle ownership" }
+  - { id: b, text: "Add more clusters and let each administrator define request settings" }
+  - { id: c, text: "Move the existing tickets into a shared queue for the virtualization team" }
+  - { id: d, text: "Allow users to request any network and storage policy without review" }
+answer: [a]
+explanation:
+  correct: "A private cloud service model gives users a repeatable request path while the platform team controls the permitted resources and policies."
+  wrong:
+    b: "Additional clusters add capacity but do not create a consistent service or policy boundary."
+    c: "A shared ticket queue still requires administrators to fulfill each request by hand."
+    d: "Unrestricted choices remove the governance the team needs to keep the service controlled."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "centralized"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

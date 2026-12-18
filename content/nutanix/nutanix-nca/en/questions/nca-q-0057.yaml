@@ -1,0 +1,43 @@
+id: nca-q-0057
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The Prism log collection succeeded, but the approved upload failed.
+question: What should the operator report?
+options:
+- id: a
+  text: Tell support the logs arrived because collection succeeded locally.
+- id: b
+  text: Report collection, transfer, task ID, and next-step status.
+- id: c
+  text: Mark the whole support case failed because the upload did not work.
+- id: d
+  text: Send no update because the bundle remains on the local system.
+answer:
+- b
+explanation:
+  correct: Separate collection status from transfer status and give support the task identifier.
+  wrong:
+    a: Local collection success does not show that support received the bundle.
+    c: A transfer failure does not invalidate the rest of the support case.
+    d: Support needs an accurate status update and a permitted transfer plan.
+sources:
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: '2026-12-18'
+  expect:
+  - Log Collector
+  - Collect Logs starting now
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

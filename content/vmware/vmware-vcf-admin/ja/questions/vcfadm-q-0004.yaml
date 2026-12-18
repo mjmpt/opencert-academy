@@ -1,0 +1,16 @@
+id: vcfadm-q-0004
+exam: vmware-vcf-admin
+lang: ja
+scenario: "運用担当者は vCenter が管理する、サポート対象の vSphere 環境を持っています。組織は既存 VCF インスタンスに、そのクラスターをワークロード容量として追加したいと考えています。"
+question: "要望に合う経路はどれですか。"
+options:
+  - { id: a, text: "vCenter の環境を VCF インスタンスに Import し、Workload Domain として追加する" }
+  - { id: b, text: "既存 vCenter の環境を VCF Management Domain に Converge する" }
+  - { id: c, text: "新しい VCF インスタンスを展開し、既存インベントリを関連付けない" }
+  - { id: d, text: "同じクラスター用に別の VCF インスタンスを作り、フリートを拡張する" }
+explanation:
+  correct: "既存の vCenter 環境を VCF インスタンスに Import すると、選択したインベントリが Workload Domain として追加されます。これは要望に合います。"
+  wrong:
+    b: "Converge は既存 vCenter 環境を VCF Management Domain として再利用するため、役割が異なります。"
+    c: "新しいインスタンスでは、この環境を既存 VCF インスタンスに追加できません。"
+    d: "別のインスタンスを作成しても、既存インスタンスへのワークロード容量追加という要望には合いません。"

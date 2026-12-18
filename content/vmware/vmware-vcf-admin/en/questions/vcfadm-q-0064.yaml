@@ -1,0 +1,31 @@
+id: vcfadm-q-0064
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A production host alert and a workload-domain policy finding arrive four minutes apart. Logs show a host connection state change at 02:10. The policy evaluation used inventory last collected at 01:00."
+question: "Which response best uses the available evidence?"
+options:
+  - { id: a, text: "Investigate the host event promptly, refresh or verify inventory before judging the policy finding, and preserve a common timeline" }
+  - { id: b, text: "Assume the policy finding caused the host connection change because it appeared later" }
+  - { id: c, text: "Acknowledge both alerts and close the incident to prevent duplicate work" }
+  - { id: d, text: "Change the policy threshold and restart the host management service immediately" }
+answer: [a]
+explanation:
+  correct: "The host event is time-specific operational evidence. The policy used stale inventory, so validate its scope and freshness. A normalized timeline supports correlation without assuming cause."
+  wrong:
+    b: "The policy finding arrived later and used old data, so it cannot establish that it caused the earlier event."
+    c: "Acknowledgment assigns ownership. It does not resolve either condition or justify closing the incident."
+    d: "Changing a threshold and restarting a service are unsupported actions before impact and cause are understood."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

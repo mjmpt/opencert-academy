@@ -1,0 +1,31 @@
+id: az802-q-0006
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.13]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security review finds that one VM on a Hyper-V host could provide unauthorized DHCP service to other virtual machines. The security team wants a virtual switch feature that protects against this behavior."
+question: "Which built-in Hyper-V Virtual Switch feature addresses this risk?"
+options:
+  - { id: a, text: "DHCP Guard" }
+  - { id: b, text: "Port ACLs" }
+  - { id: c, text: "Traffic monitoring" }
+  - { id: d, text: "Bandwidth minimum" }
+answer: [a]
+explanation:
+  correct: "DHCP Guard protects against a malicious VM representing itself as a DHCP server."
+  wrong:
+    b: "Port ACLs filter traffic based on MAC or IP addresses and ranges, but DHCP Guard specifically addresses rogue DHCP server behavior."
+    c: "Monitoring helps review traffic traversing the switch. It does not itself block the unauthorized DHCP behavior."
+    d: "Bandwidth minimum is a resource allocation feature and does not provide DHCP server protection."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch
+    title: Hyper-V Virtual Switch (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["DHCP Guard protection", "Port ACLs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: vcfadm-q-0077
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization Administrator は決済 Project と開発 Project を持っています。本番 Network を選択できるのは決済運用担当者だけです。現在、開発者に Catalog でこの Network が表示されています。
+question: Organization Administrator はまず何を調べるべきですか。
+options:
+- id: a
+  text: Project Membership、Network Entitlement、Policy の適用範囲
+- id: b
+  text: Project の表示名
+- id: c
+  text: Provider Region の説明用ラベル
+- id: d
+  text: Content Library 内の Image 数
+explanation:
+  correct: Membership、Entitlement、Policy が Consumer に利用可能な Network 選択肢を決めます。開発者アカウントで実際のアクセスもテストします。
+  wrong:
+    b: 名前は運用者の識別に役立ちますが、Access Control は強制しません。
+    c: Region のラベルでは Project レベルの Network 認可は設定できません。
+    d: Image 数は Network の可視性やアクセスを決めません。

@@ -1,0 +1,43 @@
+id: nca-q-0059
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A brief CPU spike aligns with a scheduled report and no service impact.
+question: What is the best interpretation?
+options:
+- id: a
+  text: Treat every short peak as proof that capacity has been exhausted.
+- id: b
+  text: Compare duration, workload, service metrics, and actual impact.
+- id: c
+  text: Add vCPU to all VMs before reviewing the performance data.
+- id: d
+  text: Delete the scheduled report job to reduce CPU utilization.
+answer:
+- b
+explanation:
+  correct: A brief peak needs workload and duration context. Compare related metrics and actual impact.
+  wrong:
+    a: A brief peak alone does not prove that capacity has been exhausted.
+    c: Adding resources to every VM is not supported by this single observation.
+    d: Deleting a scheduled report is not a useful first diagnostic for a brief peak.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

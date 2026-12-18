@@ -1,0 +1,16 @@
+id: nca-q-0009
+exam: nutanix-nca
+lang: ja
+scenario: "アップグレード前に、運用担当者は Prism Element からクラスターのチェックを実行し、警告と失敗を確認する必要があります。"
+question: "このクラスター健全性チェックを提供するツールはどれですか。"
+options:
+  - { id: a, text: "Nutanix Cluster Check" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Nutanix Database Service" }
+explanation:
+  correct: "Nutanix Cluster Check はクラスター健全性の診断に役立つチェックを提供します。続行判断の前に出力を確認します。"
+  wrong:
+    b: "Foundation Central は初期展開を支援し、健全性チェックは行いません。"
+    c: "Nutanix Move は移行ワークフローを支援します。"
+    d: "Nutanix Database Service はデータベースのライフサイクル運用を支援します。"

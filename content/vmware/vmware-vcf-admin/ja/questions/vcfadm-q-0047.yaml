@@ -1,0 +1,20 @@
+id: vcfadm-q-0047
+exam: vmware-vcf-admin
+lang: ja
+scenario: 既存vCenterはVCF Workload DomainのImport事前確認に合格しました。この環境には現在ドメイン用NSXがありません。
+question: この VCF 9.0 のインポートでは、NSX についてどの作業を変更計画に含めますか。
+options:
+- id: a
+  text: インポート処理の一環として NSX を展開する
+- id: b
+  text: NSX の展開を省くためにクラスターを vSAN に移行する
+- id: c
+  text: vCenter を登録し、最初の VM を作成するまで NSX の展開を延期する
+- id: d
+  text: NSX の展開前に新しい管理ドメインを作成する
+explanation:
+  correct: VCF Operations のインポート処理では、NSX が存在しない場合に NSX を展開します。変更計画で必要なネットワークリソースを確保します。
+  wrong:
+    b: vSAN の有無にかかわらずインポートできます。ストレージの選択で NSX の展開を省略することはできません。
+    c: NSX がない場合は変換処理中に展開します。VM 作成時まで延期すると、この手順が計画から漏れます。
+    d: インポート先は既存の VCF インスタンスのワークロードドメインです。新しい管理ドメインは不要です。

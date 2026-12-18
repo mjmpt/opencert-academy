@@ -1,0 +1,31 @@
+id: nca-q-0002
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change ticket calls for an operator to review a VM's health and its cluster resources through Nutanix's web management experience."
+question: "Which description correctly identifies Prism's role?"
+options:
+  - { id: a, text: "It is the hypervisor that schedules guest operating systems on hosts" }
+  - { id: b, text: "It is the management interface used to manage compute, storage, and networking" }
+  - { id: c, text: "It is the distributed storage software that serves VM disks" }
+  - { id: d, text: "It is the migration utility that moves VMs between platforms" }
+answer: [b]
+explanation:
+  correct: "Prism is the management interface for the Nutanix platform. Nutanix describes AHV as managed through Prism, which also provides visibility and controls for infrastructure resources."
+  wrong:
+    a: "AHV is the hypervisor. Prism provides management functions for the platform."
+    c: "AOS provides the software storage technology. Prism is the management interface."
+    d: "Nutanix Move is the migration tool. It is separate from Prism's management role."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["managed entirely through Nutanix Prism", "fully integrated with the platform's storage, networking, and management services"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

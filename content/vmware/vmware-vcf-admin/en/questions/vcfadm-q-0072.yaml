@@ -1,0 +1,31 @@
+id: vcfadm-q-0072
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization administrator has a project for a regulated application and a separate sandbox project. The team wants only the regulated project to use an approved production network. The provider has already assigned the organization a region quota."
+question: "Which design best enforces the requested scope while retaining the provider and tenant boundaries?"
+options:
+  - { id: a, text: "Configure the production network as an approved option for the regulated project, apply the relevant project policy, and validate access with test users." }
+  - { id: b, text: "Create a second provider region because each project must have its own region." }
+  - { id: c, text: "Increase the organization quota and rely on the quota to block sandbox network access." }
+  - { id: d, text: "Give every sandbox user provider administrator privileges so they can select a network." }
+answer: [a]
+explanation:
+  correct: "Project scope and policy can govern which network option the application's consumers may use. Testing with scoped users verifies the effective access."
+  wrong:
+    b: "A project is an organizational consumption scope. It does not require a separate provider region."
+    c: "A quota limits resource consumption. It does not define network authorization."
+    d: "Provider administrator access is excessive and breaks the intended responsibility boundary."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+    title: "VMware Cloud Foundation Automation: All Apps Organization Configurations"
+    checked: 2026-12-18
+    expect: ["region quota has been allocated", "networking plumbing is in place"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

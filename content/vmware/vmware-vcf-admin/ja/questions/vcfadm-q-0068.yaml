@@ -1,0 +1,20 @@
+id: vcfadm-q-0068
+exam: vmware-vcf-admin
+lang: ja
+scenario: Operator は vSAN と VMFS または NFS Datastore を含む VCF 全体の Storage 概要と、Storage Alert および Change の Timeline を確認したいと考えています。
+question: どこから確認を始めるべきですか。
+options:
+- id: a
+  text: VCF Operations の Storage Operations View
+- id: b
+  text: 単一 VM の Guest Operating System
+- id: c
+  text: Content Library 同期画面
+- id: d
+  text: VCF Automation の Project Quota 画面
+explanation:
+  correct: VCF Operations の Storage Operations は Storage Resource と関連 Alert、Change の概要を表示します。
+  wrong:
+    b: Guest Operating System は要求された VCF 全体の Infrastructure View を提供しません。
+    c: Content Library 同期では Storage Operation を表示しません。
+    d: Project Quota では Storage Health と Inventory の概要を表示しません。

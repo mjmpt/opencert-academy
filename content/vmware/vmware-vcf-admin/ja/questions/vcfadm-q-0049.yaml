@@ -1,0 +1,19 @@
+id: vcfadm-q-0049
+exam: vmware-vcf-admin
+lang: ja
+scenario: 2つのリージョン別VCFインスタンスを単一Fleetにまとめます。変更責任者はFleet全体操作を誤ったインスタンスへ適用しないようにします。
+question: 変更前に確認する項目を2つ選択してください。
+options:
+- id: a
+  text: 選択したFleetと対象範囲のVCFインスタンス
+- id: b
+  text: すべてのKubernetes namespace内のアプリケーションPodラベル
+- id: c
+  text: リージョン、インスタンス、ドメイン所有者の対応表
+- id: d
+  text: すべてのワークロードVMのゲストOSホスト名
+explanation:
+  correct: Fleetレベル操作の前に対象Fleet、インスタンス、リージョン、所有境界を確認します。
+  wrong:
+    b: PodラベルはFleet管理の主要な範囲制御ではありません。
+    d: ゲストホスト名一覧ではFleet操作の対象VCFインスタンスを特定できません。

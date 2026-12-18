@@ -1,0 +1,31 @@
+id: vcfadm-q-0013
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer team already uses Kubernetes YAML to request services. It wants VMs alongside container workloads. The platform team has approved vSphere Supervisor and stores curated VM templates in Content Libraries."
+question: "Which VCF capability best fits this request?"
+options:
+  - { id: a, text: "VM Service, using the VirtualMachine resource and Content Library templates" }
+  - { id: b, text: "An unmanaged vSphere template copied to each ESX host" }
+  - { id: c, text: "A host image applied as a VM provisioning request" }
+  - { id: d, text: "A cluster baseline that creates a VM whenever a host is remediated" }
+answer: [a]
+explanation:
+  correct: "VM Service in VCF 9 provides a Kubernetes-native method to provision and manage VMs through vSphere Supervisor, using VirtualMachine resources and templates in Content Libraries."
+  wrong:
+    b: "Copying unmanaged templates to hosts does not provide the requested Kubernetes workflow or governed lifecycle."
+    c: "A host image defines software for ESX hosts, not a VM provisioning request."
+    d: "Cluster lifecycle baselines do not create VMs for application consumers."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+    title: "VMware Cloud Foundation 9.0: Purpose-Built for App Modernization"
+    checked: 2026-12-18
+    expect: ["vm service in vcf 9.0 provides a kubernetes-native method", "content libraries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

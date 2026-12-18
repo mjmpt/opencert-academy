@@ -1,0 +1,44 @@
+id: nca-q-0034
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A user reports latency five minutes after a VM migration.
+question: What is the appropriate conclusion?
+options:
+- id: a
+  text: Attribute the latency to the migration that preceded it.
+- id: b
+  text: Correlate timing with workload, host, and event evidence.
+- id: c
+  text: Rule out the migration because its task completed successfully.
+- id: d
+  text: Treat task success as evidence that the cluster is healthy.
+answer:
+- b
+explanation:
+  correct: Timing correlation provides a lead, not proof. Compare relevant objects and other event evidence before attributing
+    cause.
+  wrong:
+    a: The timing alone does not demonstrate causation. The host, workload, and related event evidence still need correlation.
+    c: Completion of a migration task does not show that the move was unrelated to the later symptom.
+    d: A successful task reports the operation result, not overall cluster or application health.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Task and Event Logging
+  - event logs across all managed clusters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

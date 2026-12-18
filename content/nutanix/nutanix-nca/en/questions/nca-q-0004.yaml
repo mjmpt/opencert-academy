@@ -1,0 +1,31 @@
+id: nca-q-0004
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance team needs visibility into infrastructure costs so it can prepare budgets and allocate costs to business units."
+question: "Which Nutanix solution area best fits this request?"
+options:
+  - { id: a, text: "NCM Cost Governance" }
+  - { id: b, text: "AHV" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "NUS" }
+answer: [a]
+explanation:
+  correct: "NCM Cost Governance provides cost visibility and financial accountability for Nutanix environments, including budgeting and chargeback use cases."
+  wrong:
+    b: "AHV is a hypervisor for running VMs. It does not provide cost governance."
+    c: "Nutanix Move supports workload migration. It is not the cost governance solution."
+    d: "NUS provides storage services. It does not address cost reporting and chargeback."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/ncm
+    title: "Nutanix Cloud Manager (NCM)"
+    checked: 2026-12-18
+    expect: ["Cost Governance", "chargeback visibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,45 @@
+id: nca-q-0027
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Prism reports that the host returned to service.
+question: What additional validation is most useful before closing the change?
+options:
+- id: a
+  text: Check sample VMs, alerts, network paths, and services.
+- id: b
+  text: Treat the host state as proof that all applications recovered.
+- id: c
+  text: Delete the maintenance task after the host returns to service.
+- id: d
+  text: Reboot the other hosts to make their states consistent.
+answer:
+- a
+explanation:
+  correct: A normal host state is not application validation. Check representative workloads, alerts, network paths, and service
+    owner confirmation.
+  wrong:
+    b: Host scheduling state confirms platform availability, but an application can still fail due to its network, storage,
+      or guest state.
+    c: Deleting the task removes useful change evidence and does not verify the repaired hardware or workloads.
+    d: Rebooting every host adds disruption and does not validate the affected adapter or application.
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: '2026-12-18'
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - If a physical host fails, its VMs are automatically restarted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

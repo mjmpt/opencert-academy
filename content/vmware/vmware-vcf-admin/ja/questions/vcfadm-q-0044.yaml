@@ -1,0 +1,20 @@
+id: vcfadm-q-0044
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者はVCF 9インスタンスに新しいWorkload Domainを追加します。
+question: 引用したVCF 9ワークフローでは、どのインターフェイスからWorkload Domainのデプロイを開始しますか。
+options:
+- id: a
+  text: VCF Operations
+- id: b
+  text: ESXホストのDCUI
+- id: c
+  text: Kubernetes namespaceマニフェスト
+- id: d
+  text: ゲストOSコンソール
+explanation:
+  correct: VCF 9 Day 2ガイダンスでは新規Workload DomainのデプロイをVCF Operationsから行います。
+  wrong:
+    b: ホストDCUIはWorkload Domainデプロイワークフローではありません。
+    c: Kubernetes namespaceマニフェストはワークロードオブジェクトを作成し、VCF Workload Domainを作りません。
+    d: ゲストOSはVCFインフラデプロイのインターフェイスではありません。

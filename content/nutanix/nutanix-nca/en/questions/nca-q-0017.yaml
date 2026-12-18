@@ -1,0 +1,30 @@
+id: nca-q-0017
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.3]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service owner asks for storage for two applications. One writes files to a shared directory. The other sends objects through an S3-compatible API. Select TWO access models that match these requirements."
+question: "Which two storage access models should the administrator plan for?"
+options:
+  - { id: a, text: "File storage accessed through a supported file protocol" }
+  - { id: b, text: "Object storage accessed through an S3-compatible interface" }
+  - { id: c, text: "A VM snapshot mounted as a shared file system for all clients" }
+  - { id: d, text: "A block device used as an object API endpoint" }
+answer: [a, b]
+explanation:
+  correct: "The shared directory requires file storage, while the application's S3-compatible workflow requires object storage."
+  wrong:
+    c: "A snapshot is not a shared file service for all clients."
+    d: "Block storage and an object API are different access models."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS)"
+    checked: 2026-12-18
+    expect: ["S3-compatible, SMB, or NFS and iSCSI protocols"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

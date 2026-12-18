@@ -1,0 +1,44 @@
+id: nca-q-0039
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A collected bundle may include sensitive configuration details.
+question: Where should it be transferred?
+options:
+- id: a
+  text: Use the organization-approved vendor support channel.
+- id: b
+  text: Post the bundle publicly to get help from the community.
+- id: c
+  text: Send the bundle from a personal email account.
+- id: d
+  text: Store the bundle in an unrestricted shared folder.
+answer:
+- a
+explanation:
+  correct: Use the authenticated support workflow and organizational data handling controls. Do not expose diagnostic data
+    publicly.
+  wrong:
+    b: A public post exposes diagnostic details beyond the support team and is not an approved transfer path.
+    c: Personal email bypasses organizational access and retention controls.
+    d: An unrestricted folder gives access to people who do not need the diagnostic data.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Log Collection
+  - Aggregate and download log bundles for diagnostics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

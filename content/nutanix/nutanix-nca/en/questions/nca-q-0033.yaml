@@ -1,0 +1,44 @@
+id: nca-q-0033
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A warning remains after remediation.
+question: What is the best evidence to review before deciding whether to proceed?
+options:
+- id: a
+  text: Use the earlier screenshot as proof that remediation worked.
+- id: b
+  text: Review a fresh target check and assess residual risk.
+- id: c
+  text: Proceed based on the operator’s prior experience with this warning.
+- id: d
+  text: Use the cleared alert as the only evidence after remediation.
+answer:
+- b
+explanation:
+  correct: A fresh, correctly scoped check and reviewed output show current state. Any remaining risk needs an explicit owner
+    decision.
+  wrong:
+    a: An old screenshot cannot show whether the warning remains after the recent remediation.
+    c: Memory is not current evidence and cannot show the warning current scope or risk.
+    d: A cleared alert without a fresh check does not verify the remediated condition.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - customizable health checks
+  - Task and Event Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

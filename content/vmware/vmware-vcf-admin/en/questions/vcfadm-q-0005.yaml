@@ -1,0 +1,31 @@
+id: vcfadm-q-0005
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1, vmware-vcf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A change ticket requests convergence of an existing vCenter environment into VCF. It lists the host names but does not state whether the source environment will become the management domain or a workload domain."
+question: "What should the administrator do before starting the workflow?"
+options:
+  - { id: a, text: "Start the import and choose a target domain after the hosts appear" }
+  - { id: b, text: "Confirm the intended role, source vCenter, target VCF instance, and current prerequisites" }
+  - { id: c, text: "Create a second vCenter so both environments can own the same hosts" }
+  - { id: d, text: "Assume convergence and import are equivalent if the cluster is healthy" }
+answer: [b]
+explanation:
+  correct: "The team must resolve the intended VCF role and confirm the source, target, and prerequisites before running a deployment workflow."
+  wrong:
+    a: "Starting before confirming the target role risks incorrect placement and does not resolve the missing design information."
+    c: "A host cannot be managed as shared inventory by two vCenter instances in this way."
+    d: "Convergence and import have different outcomes, even when the source cluster is healthy."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["deployment pathways", "each workload domain is built with its own vcenter server"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

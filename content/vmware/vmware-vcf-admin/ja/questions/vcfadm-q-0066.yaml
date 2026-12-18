@@ -1,0 +1,20 @@
+id: vcfadm-q-0066
+exam: vmware-vcf-admin
+lang: ja
+scenario: Application VM が内部 API への接続で Timeout になります。VCF Operations では NSX Transport Node が正常ですが、Application Owner は Source Port と宛先の詳細を提示していません。
+question: Network Policy を変更する前に、管理者が収集すべき情報はどれですか。
+options:
+- id: a
+  text: Source、Destination、Protocol、Port、時間帯、期待する Application Response
+- id: b
+  text: Organization 内の Content Library の総数
+- id: c
+  text: Organization の Storage Quota
+- id: d
+  text: テナントに関係なく VCF Fleet 内の全 VM 一覧
+explanation:
+  correct: 具体的な Flow 情報があれば経路を追跡し、関連する Route と Firewall Scope を調べられます。Transport Node が正常でも Application Flow の許可は証明されません。
+  wrong:
+    b: Content Library では失敗した Network Flow を特定できません。
+    c: Storage Quota は Network 到達性を説明しません。
+    d: 広範な Inventory は不要です。Incident に必要な承認済み根拠だけを収集します。

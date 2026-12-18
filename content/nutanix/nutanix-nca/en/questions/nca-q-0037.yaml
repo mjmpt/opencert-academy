@@ -1,0 +1,45 @@
+id: nca-q-0037
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The on-call engineer has documented a storage incident, the affected VMs and the business impact. A colleague opens
+  the Nutanix support portal to create the case.
+question: Which identifiers and versions does Nutanix recommend having ready for the case form?
+options:
+- id: a
+  text: Cluster name, Prism Central version and browser version
+- id: b
+  text: Host IP address, guest OS version and application build
+- id: c
+  text: VM UUID, virtual hardware version and guest tools version
+- id: d
+  text: Serial number, hypervisor version and AOS version
+answer:
+- d
+explanation:
+  correct: Nutanix lists the serial number and the versions of the hypervisor and AOS in its instructions for opening a support
+    case.
+  wrong:
+    a: The name and browser details may help investigate a console issue but omit the serial number and platform versions.
+    b: These details describe a host address and the guest workload. They omit the hypervisor and AOS versions.
+    c: The UUID and guest details identify one VM. They omit the requested infrastructure information.
+sources:
+- url: https://www.nutanix.com/support-services/getting-started-with-support
+  title: Getting Started with Nutanix Support
+  checked: '2026-12-18'
+  expect:
+  - Opening a Support Case
+  - serial number, hypervisor version and AOS version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

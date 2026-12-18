@@ -1,0 +1,31 @@
+id: az802-q-0018
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A host has several lightly used utility VMs. The administrator wants to improve consolidation while setting an upper memory bound for each VM."
+question: "Which configuration best matches the requirement?"
+options:
+  - { id: a, text: "Disable Dynamic Memory and raise every VM's static allocation to its maximum possible value." }
+  - { id: b, text: "Enable Dynamic Memory and set appropriate startup, minimum, and maximum values." }
+  - { id: c, text: "Use Smart Paging as the primary source of VM memory." }
+  - { id: d, text: "Set minimum memory higher than maximum memory to force reclamation." }
+answer: [b]
+explanation:
+  correct: "Dynamic Memory can improve consolidation for idle or low-load VMs, with startup, minimum, and maximum values defining guest memory behavior and bounds."
+  wrong:
+    a: "Static assignment does not provide the requested dynamic consolidation behavior."
+    c: "Smart Paging is temporary disk-backed assistance for certain restart conditions, not primary memory."
+    d: "The minimum must not exceed the configured maximum. This does not express a valid bounded allocation plan."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/dynamic-memory
+    title: Hyper-V Dynamic Memory Overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["increase consolidation", "Startup RAM", "Maximum RAM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

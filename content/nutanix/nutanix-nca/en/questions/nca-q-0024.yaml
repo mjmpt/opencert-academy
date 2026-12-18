@@ -1,0 +1,31 @@
+id: nca-q-0024
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A proposed node is listed as the same server family as the cluster, but it has a different component firmware and the cluster has an unresolved critical alert."
+question: "What is the best action before scheduling the expansion?"
+options:
+  - { id: a, text: "Check the supported component and release combination and resolve or assess the health alert" }
+  - { id: b, text: "Add the node because the server family matches" }
+  - { id: c, text: "Disable cluster alerts until the expansion completes" }
+  - { id: d, text: "Use Prism Central's multi-cluster view as proof that the hardware is compatible" }
+answer: [a]
+explanation:
+  correct: "A matching server family alone does not establish component compatibility. Review the supported configuration and current cluster health before scheduling a change."
+  wrong:
+    b: "The different firmware and unresolved critical alert require review before expansion."
+    c: "Disabling alerts hides evidence without resolving the underlying condition."
+    d: "A multi-cluster management view does not certify hardware compatibility."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["hardware platforms", "NCI editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

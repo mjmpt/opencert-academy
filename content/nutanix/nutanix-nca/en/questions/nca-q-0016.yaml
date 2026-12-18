@@ -1,0 +1,31 @@
+id: nca-q-0016
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Linux application needs a shared directory that multiple clients can access through a file protocol."
+question: "Which storage type should the administrator evaluate first?"
+options:
+  - { id: a, text: "File storage using a supported protocol such as NFS" }
+  - { id: b, text: "Block storage presented as a local VM disk" }
+  - { id: c, text: "Object storage accessed only through an S3-compatible API" }
+  - { id: d, text: "A VM snapshot without a shared storage service" }
+answer: [a]
+explanation:
+  correct: "A shared directory is a file access pattern. Evaluate file storage and confirm the protocol and client requirements."
+  wrong:
+    b: "A VM disk is block-style storage for a guest and does not by itself provide a shared directory to multiple clients."
+    c: "Object storage is accessed as objects through an API, not as a shared file directory."
+    d: "A snapshot is a point-in-time protection mechanism, not a shared storage service."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS)"
+    checked: 2026-12-18
+    expect: ["file, object, and block storage", "SMB, or NFS"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

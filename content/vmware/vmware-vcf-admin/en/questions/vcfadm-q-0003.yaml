@@ -1,0 +1,31 @@
+id: vcfadm-q-0003
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An infrastructure team wants to replace a slow ticket process with self-service for test systems. Security requires central identity and network restrictions. The team also wants to show that the change improves delivery without increasing idle resources."
+question: "Which plan best meets both requirements?"
+options:
+  - { id: a, text: "Create one unrestricted VM template and compare cluster capacity each quarter" }
+  - { id: b, text: "Publish a governed service, assign lifecycle owners, and track wait time, exceptions, and utilization" }
+  - { id: c, text: "Keep the ticket process, add a second queue, and track the number of submitted requests" }
+  - { id: d, text: "Give developers administrative access and track the time spent by the platform team" }
+answer: [b]
+explanation:
+  correct: "A governed service keeps identity and network policy controls in the request path. Ownership and measures for wait time, exceptions, and utilization test both service quality and resource outcomes."
+  wrong:
+    a: "An unrestricted template conflicts with the required network controls, and a quarterly capacity check misses service exceptions and idle-resource trends."
+    c: "Request volume does not show whether delivery became faster or whether controls remained effective."
+    d: "Administrative access weakens the required controls, and staff time alone does not measure resource use."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "centralized"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

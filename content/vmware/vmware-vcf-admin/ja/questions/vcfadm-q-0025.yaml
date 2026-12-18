@@ -1,0 +1,15 @@
+id: vcfadm-q-0025
+exam: vmware-vcf-admin
+lang: ja
+scenario: "VCF 9 プロジェクトでは、VPC トラフィックを外部へ中央集約型で接続する必要があります。設計では NSX Edge VM を通じて物理ルーターに接続します。"
+question: "この設計を説明する記述を 2 つ選んでください。"
+options:
+  - { id: a, text: "Tier-0 Gateway が Transit Gateway から物理ネットワークへの接続を提供する" }
+  - { id: b, text: "Transit Gateway は Edge VM を使わず ESX ホスト間で共有する VLAN に直接対応する" }
+  - { id: c, text: "物理ネットワークチームがアップリンク、VLAN、ルーティングパラメーターを調整する必要がある" }
+  - { id: d, text: "NSX Edge がすべてのアドレスを自動割り当てするため、VPC サブネットに IP ブロックは不要" }
+explanation:
+  correct: "中央集約型接続では Transit Gateway が NSX Edge VM 上の Tier-0 Gateway にトラフィックを転送します。物理アップリンクやルーティングの調整も必要です。"
+  wrong:
+    b: "Edge VM なしで共有 VLAN に直接対応するのは、分散型外部接続モデルです。"
+    d: "VPC ネットワークには IP ブロックを事前割り当てする必要があります。すべてのアドレスを Edge が自動供給するとは資料にありません。"

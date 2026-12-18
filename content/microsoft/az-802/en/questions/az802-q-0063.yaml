@@ -1,0 +1,44 @@
+id: az802-q-0063
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows Server 2025 member server pilot must receive the Microsoft role-aware security baseline."
+question: "Which OSConfig scenario should the change use?"
+options:
+- id: a
+  text: SecurityBaseline/WindowsServer/2025/DomainController
+- id: b
+  text: SecurityBaseline/WindowsServer/2025/WorkgroupMember
+- id: c
+  text: SecurityBaseline/WindowsServer/2025/MemberServer
+- id: d
+  text: LAPS/WindowsServer/2025/MemberServer
+answer:
+- c
+explanation:
+  correct: The server is domain joined and has the member server role, so its matching security baseline is the MemberServer
+    scenario.
+  wrong:
+    a: The DomainController baseline is intended for domain controllers and may apply different role settings.
+    b: WorkgroupMember targets a server that is not domain joined.
+    d: The LAPS scenario manages Windows LAPS configuration and is not the complete member server security baseline.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/security/osconfig/osconfig-how-to-configure-security-baselines
+  title: Configure Security Baselines for Windows Server 2025 (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - SecurityBaseline/WindowsServer/2025/MemberServer
+  - Get-OSConfigDesiredConfiguration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

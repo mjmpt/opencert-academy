@@ -1,0 +1,31 @@
+id: vcfadm-q-0026
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application group requires isolated, self-service subnets. Another workload in the same VCF environment must remain attached to an existing physical VLAN."
+question: "Which design statement is accurate?"
+options:
+  - { id: a, text: "VCF 9 supports VPC consumption alongside existing vSphere VDS VLAN-based networking" }
+  - { id: b, text: "Every existing VLAN workload must be migrated to a VPC before VCF 9 networking works" }
+  - { id: c, text: "A VPC subnet is a physical VLAN and needs the same switch configuration" }
+  - { id: d, text: "VPC isolation automatically advertises all subnet addresses to physical routers" }
+answer: [a]
+explanation:
+  correct: "VCF 9 supports VPC networking while retaining compatibility with vSphere VDS VLAN-based designs. Choose based on isolation and connectivity needs."
+  wrong:
+    b: "The source describes compatibility with existing VLAN-based networking, not a mandatory migration."
+    c: "A VPC subnet is a logical network construct and is not the same as a physical VLAN."
+    d: "External reachability depends on access mode and external connectivity configuration."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+    title: "VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds"
+    checked: 2026-12-18
+    expect: ["full compatibility with existing vsphere vds vlan-based networking architectures", "isolated, policy-driven virtual networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

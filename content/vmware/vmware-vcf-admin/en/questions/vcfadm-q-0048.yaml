@@ -1,0 +1,31 @@
+id: vcfadm-q-0048
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator must identify the scope of a VCF fleet before changing a shared identity setting."
+question: "Which statement best describes the VCF 9 fleet hierarchy?"
+options:
+  - { id: a, text: "A workload domain can contain multiple VCF fleets" }
+  - { id: b, text: "Every VCF instance must use a separate VCF Operations instance" }
+  - { id: c, text: "A fleet can contain one or more VCF instances managed by shared fleet-level components" }
+  - { id: d, text: "A cluster is the largest VCF management scope" }
+answer: [c]
+explanation:
+  correct: "A VCF Fleet can group one or more VCF instances and use shared fleet-level VCF Operations and VCF Automation components."
+  wrong:
+    a: "A workload domain is inside a VCF instance. The broader fleet contains instances."
+    b: "The cited planning model uses a single VCF Operations and VCF Automation instance for the fleet."
+    d: "A fleet or private cloud is a broader scope than a cluster."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["a vcf fleet can be comprised of one or more vcf instances", "a single instance of vcf operations and a single instance of vcf automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az802-q-0004
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.13]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator is building an isolated lab segment for three test VMs. The VMs must communicate with one another, but neither the Hyper-V host nor the physical LAN should connect through this segment."
+question: "Which virtual switch type meets the requirement?"
+options:
+  - { id: a, text: "External" }
+  - { id: b, text: "Internal" }
+  - { id: c, text: "Private" }
+  - { id: d, text: "A team-enabled external switch" }
+answer: [c]
+explanation:
+  correct: "A private switch connects attached VMs to one another without providing a management operating system or physical adapter connection through that switch."
+  wrong:
+    a: "An external switch binds to a physical adapter and provides a path to the physical network."
+    b: "An internal switch also connects the management operating system, which the requirement excludes."
+    d: "Teaming is an external uplink design and does not provide the requested private-only scope."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/virtual-switch
+    title: Hyper-V Virtual Switch (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["connect VMs to both virtual networks and the physical network", "Hyper-V Virtual Switch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

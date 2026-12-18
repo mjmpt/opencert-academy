@@ -1,0 +1,31 @@
+id: az802-q-0034
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.2, az802-1.2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users in a partner forest must authenticate to selected resources in the company's forest. The company should not grant reciprocal authentication paths."
+question: "Which trust direction should be configured?"
+options:
+  - { id: a, text: "A one-way trust that lets the required partner accounts authenticate to company resources" }
+  - { id: b, text: "A two-way trust because all trusts must be bidirectional" }
+  - { id: c, text: "No trust. An availability set provides cross-forest authentication" }
+  - { id: d, text: "A site link, because sites create forest trust" }
+answer: [a]
+explanation:
+  correct: "Trust direction should follow which side's accounts need authentication to access resources on the other side."
+  wrong:
+    b: "A two-way trust grants a reciprocal authentication path that the requirement excludes."
+    c: "An availability set is an Azure VM placement feature, not an AD DS trust."
+    d: "A site link models replication connectivity and does not create a trust."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model
+    title: Understanding the Active Directory Logical Model (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Domains in the same forest are automatically linked with two-way, transitive trust relationships"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

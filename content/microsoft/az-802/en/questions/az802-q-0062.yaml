@@ -1,0 +1,31 @@
+id: az802-q-0062
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Several VMs share a storage pool. One VM generates sustained high I/O and degrades the response time of other VMs. The administrator wants to cap its storage consumption without changing file-system resiliency."
+question: "Which feature should be configured?"
+options:
+  - { id: a, text: "Storage QoS maximum IOPS policy for the noisy VM" }
+  - { id: b, text: "Storage Replica asynchronous mode" }
+  - { id: c, text: "ReFS integrity streams on every volume" }
+  - { id: d, text: "Data Deduplication on the VM's OS disk" }
+answer: [a]
+explanation:
+  correct: "Storage QoS can set maximum per-VM or per-virtual-disk IOPS limits to keep a busy workload from monopolizing shared storage."
+  wrong:
+    b: "Storage Replica controls volume replication timing and recovery, not per-VM storage I/O consumption."
+    c: "ReFS integrity features address data integrity, not the noisy VM's IOPS allocation."
+    d: "Deduplication reduces redundant storage content and does not cap a VM's I/O rate."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/storage-qos/storage-qos-overview
+    title: Storage Spaces Direct overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Storage Quality of Service", "maximum performance goals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

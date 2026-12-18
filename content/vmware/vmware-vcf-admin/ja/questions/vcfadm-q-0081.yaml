@@ -1,0 +1,20 @@
+id: vcfadm-q-0081
+exam: vmware-vcf-admin
+lang: ja
+scenario: VM デプロイ完了後、プラットフォームは外部 Inventory に Resource を登録する必要があります。登録を自動実行し、Scope を限定した Service Identity を使いたいと考えています。
+question: デプロイ後の処理に最も適した VCF Automation 機能はどれですか。
+options:
+- id: a
+  text: Orchestrator Workflow を呼び出す Event Subscription
+- id: b
+  text: Organization Quota の増加
+- id: c
+  text: Content Library の割り当て
+- id: d
+  text: Supervisor Network Service
+explanation:
+  correct: Event Subscription は Lifecycle Event に応答し、外部登録を行う Workflow を呼び出せます。
+  wrong:
+    b: Quota は容量を管理し、デプロイ Event には応答しません。
+    c: Content Library は Artifact を配布するもので、登録処理はしません。
+    d: Supervisor Network Service はこのタスクの Lifecycle Integration 機能ではありません。

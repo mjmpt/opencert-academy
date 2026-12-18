@@ -1,0 +1,31 @@
+id: az802-q-0030
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.1, az802-1.1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator is adding a writable domain controller to an existing domain."
+question: "Which account has the required domain privileges for this promotion?"
+options:
+  - { id: a, text: "A member of Domain Admins" }
+  - { id: b, text: "Any authenticated user" }
+  - { id: c, text: "A member of Server Operators only" }
+  - { id: d, text: "A local standard user" }
+answer: [a]
+explanation:
+  correct: "Microsoft's AD DS installation prerequisites require Domain Admins membership to add an additional domain controller to an existing domain."
+  wrong:
+    b: "Authenticated user access is not sufficient for domain controller promotion."
+    c: "Server Operators membership alone does not meet the documented promotion credential requirement."
+    d: "A local standard user cannot promote the server into the existing domain."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/deploy/install-active-directory-domain-services--level-100-
+    title: Install Active Directory Domain Services (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["additional domain controller", "Domain Admins"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

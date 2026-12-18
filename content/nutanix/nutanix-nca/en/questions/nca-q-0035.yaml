@@ -1,0 +1,43 @@
+id: nca-q-0035
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Several child alerts appear after a host event.
+question: How should the operator start triage?
+options:
+- id: a
+  text: Group by object and time. Inspect the earliest event.
+- id: b
+  text: Clear alerts in display order to remove resolved items first.
+- id: c
+  text: Investigate every alert as a separate service outage.
+- id: d
+  text: Resolve the highest severity alert without checking its object.
+answer:
+- a
+explanation:
+  correct: Grouping by object and timeline helps identify a parent condition and related alerts.
+  wrong:
+    b: Clearing alerts in display order may remove evidence before the operator identifies a shared parent condition.
+    c: Treating related child alerts as separate outages can duplicate work and fragment the timeline.
+    d: Severity helps prioritize review but does not prove an alert is the root cause.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Task and Event Logging
+  - event logs across all managed clusters
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0069
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A newly built vSAN ESA cluster is scheduled to receive production workloads. The operations team wants to identify performance issues before placing applications on it."
+question: "Which VCF Operations diagnostic goal is appropriate for this pre-production check?"
+options:
+  - { id: a, text: "Benchmarking for a new cluster before it enters production" }
+  - { id: b, text: "Troubleshooting for an unrelated production cluster" }
+  - { id: c, text: "Increasing a tenant quota" }
+  - { id: d, text: "Disabling cluster health checks" }
+answer: [a]
+explanation:
+  correct: "The vSAN performance diagnostics guidance describes Benchmarking for new clusters before production use."
+  wrong:
+    b: "The scenario is a pre-production cluster, not a production troubleshooting case."
+    c: "A quota does not diagnose vSAN performance."
+    d: "Disabling checks removes evidence instead of assessing readiness."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

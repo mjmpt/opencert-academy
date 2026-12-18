@@ -1,0 +1,20 @@
+id: vcfadm-q-0027
+exam: vmware-vcf-admin
+lang: ja
+scenario: 2つのアプリケーションチームは、重複するIP範囲のプライベートサブネットを必要としています。相互に分離しつつ、一方はプロジェクト内の別VPCにある共有サービスへ接続する必要があります。
+question: 要件に最も適合する構成はどれですか。
+options:
+- id: a
+  text: VPCの経路ドメインを分け、承認済みのTransit Gateway経路とポリシーで共有サービスへ接続する
+- id: b
+  text: 両チームを1つのサブネットへ配置し、IPの重複によって分離する
+- id: c
+  text: アドレスをプライベートに保つため、各チームにパブリックサブネットを作成する
+- id: d
+  text: vDS VLANポートグループを共有Transit Gatewayとして使う
+explanation:
+  correct: VPCの経路ドメインを分けることで分離を保てます。Transit Gateway接続を経路とセキュリティポリシーで制御し、限定的なVPC間経路を提供します。
+  wrong:
+    b: アドレス重複は共有サブネット内のワークロードを分離しません。
+    c: パブリックサブネットモードはアドレスを外部へ広告します。アドレスがプライベートのままという意味ではありません。
+    d: VLAN接続のvDSポートグループはTransit Gatewayではありません。

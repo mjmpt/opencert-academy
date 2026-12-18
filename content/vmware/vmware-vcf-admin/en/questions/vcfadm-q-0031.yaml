@@ -1,0 +1,31 @@
+id: vcfadm-q-0031
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator is designing VPC connectivity for vCenter Supervisor. The team also wants to select the service router mode that supports the deployment."
+question: "Which centralized service mode is required by the cited VCF networking guidance?"
+options:
+  - { id: a, text: "Centralized Active/Standby" }
+  - { id: b, text: "Centralized Active/Active only" }
+  - { id: c, text: "Distributed external connectivity with no Edge VMs" }
+  - { id: d, text: "Any mode, because the service matrix is identical" }
+answer: [a]
+explanation:
+  correct: "The VCF connectivity article states that vCenter Supervisor requires Centralized Active/Standby."
+  wrong:
+    b: "Active/Active is not the documented requirement for vCenter Supervisor."
+    c: "The requirement is for Centralized Active/Standby, not a distributed edge-less design."
+    d: "The article lists different service support by centralized mode."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/25/vpc-centralized-network-connectivity-with-guided-edge-deployment/
+    title: "VCF 9.0 Networking: VPC Centralized Network Connectivity with Guided Edge Deployment"
+    checked: 2026-12-18
+    expect: ["vcenter supervisor require centralized active/standby"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

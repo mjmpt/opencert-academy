@@ -1,0 +1,43 @@
+id: az802-q-0076
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A recovered DC is the selected source for restoring DFSR-replicated SYSVOL after a forest recovery."
+question: "What action verifies authoritative initialization according to the recovery procedure?"
+options:
+- id: a
+  text: Set every DC msDFSR-Options to 1 and force all replicas to become authoritative
+- id: b
+  text: Check only the Directory Service event log for successful AD database mounting
+- id: c
+  text: Rejoin the DC to the domain and delete its SYSVOL folder
+- id: d
+  text: Restart DFSR at the documented step and check for Event ID 4602 before verifying SYSVOL and NETLOGON shares
+answer:
+- d
+explanation:
+  correct: Microsoft documents restarting DFSR and verifying Event ID 4602 for authoritative SYSVOL synchronization.
+  wrong:
+    a: Making every DC authoritative can create replication conflicts and propagate the wrong copy.
+    b: AD database mounting does not verify DFSR SYSVOL initialization or share publication.
+    c: Deleting SYSVOL and rejoining is not the documented authoritative recovery procedure.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/ad-forest-recovery-authoritative-recovery-sysvol
+  title: Authoritative synchronization of DFSR-replicated SYSVOL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Event ID 4602
+  - msDFSR-Options
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
