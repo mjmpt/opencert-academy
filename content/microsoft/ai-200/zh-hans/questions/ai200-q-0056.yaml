@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: zh-hans
+scenario: 三个 Python 微服务将 OpenTelemetry spans 导出到同一个 Application Insights 资源。在 Application Map 中，三个服务合并为一个匿名节点，sampling 也会导致跨服务的 trace 中断。
+question: 哪两项修复可以解决 Application Map 服务区分问题并保持分布式 sampling 完整？
+options:
+- id: a
+  text: 将所有内容以 Debug 级别记录到 ContainerAppSystemLogs_CL
+- id: b
+  text: 为所有服务设置相同的 APPINSIGHTS_INSTRUMENTATIONKEY 并禁用 traceparent headers
+- id: c
+  text: 每个服务都使用独立的随机 head sampling，且不传播 parent
+- id: d
+  text: 为每个微服务设置不同的 OTEL_SERVICE_NAME，并通过 sampling_ratio 使用 parent-based sampling
+explanation:
+  correct: OTEL_SERVICE_NAME 会设置 cloud_RoleName（AppRoleName），使每个服务在 Application Map 中显示为独立节点；parent-based sampling 会通过 traceparent 遵循上游的 sampling 决定。
+  wrong:
+    a: System logs 不会填充 Application Map 的服务节点，也无法修复损坏的 OTel sampling。
+    b: 禁用 traceparent 会破坏跨服务的分布式 trace 关联。
+    c: 彼此独立且未协调的 sampling 会丢弃那些 parent 被保留的 child spans，造成不完整的 trace。

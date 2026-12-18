@@ -1,0 +1,20 @@
+id: sc300-q-0010
+exam: sc-300
+lang: zh-hant
+scenario: 某外部 B2B 合作夥伴的帳戶已受邀，並獲授予 SharePoint 和 Teams 權限；該合作夥伴轉換公司後，現在使用新的公司電子郵件地址。您必須保留所有現有權限和 Teams 歷程記錄。
+question: 您應在 Microsoft Entra 系統管理中心採取什麼動作？
+options:
+- id: a
+  text: 刪除來賓帳戶並傳送新的 B2B 邀請
+- id: b
+  text: 更新來賓的電子郵件，並選取 Reset redemption status
+- id: c
+  text: 將來賓帳戶的 UserType 從 Guest 轉換為 Member
+- id: d
+  text: 在 Default cross-tenant settings 中啟用 B2B direct connect
+explanation:
+  correct: 重設兌換狀態會保留現有來賓的物件 ID、群組成員資格和權限，同時向更新後的電子郵件地址傳送新的邀請連結。
+  wrong:
+    a: 刪除並重新建立來賓會產生新的物件 ID，並使現有權限和聊天歷程記錄失效。
+    c: 變更 UserType 不會更新外部驗證電子郵件，也不會重新連結合作夥伴身分識別。
+    d: B2B direct connect 適用於沒有來賓物件的 Teams 共用頻道，無法修正現有來賓的電子郵件地址。

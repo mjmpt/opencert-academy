@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: ja
+scenario: Azure Managed Redis instance に、再生成に 3 時間かかる計算済み product catalog embedding を保存しています。primary node と replica node の両方に障害が起きても、cache を自動的に復旧させたいと考えています。
+question: これらの embedding を意図しない eviction やデータ損失から保護するには、どの構成を使用しますか？
+options:
+- id: a
+  text: maxmemory-policy を allkeys-lru に設定し、persistence を無効にする
+- id: b
+  text: RDB または AOF persistence を有効にし、maxmemory-policy を noeviction に設定する
+- id: c
+  text: volatile-lru と 60 秒の TTL を使い、persistence は有効にしない
+- id: d
+  text: high availability のない非 cluster 構成の dev cache に移行する
+explanation:
+  correct: RDB snapshot または AOF persistence により、重大な障害後に cache data を復元できます。また、noeviction により memory が逼迫したときに Redis が catalog vector を暗黙に破棄することを防げます。
+  wrong:
+    a: allkeys-lru は memory がいっぱいになると保存済みの vector を暗黙に eviction し、persistence を無効にすると障害時にすべて失われます。
+    c: 60 秒の TTL を設定すると embedding は 1 分ごとに期限切れになり、backup からの復旧もできません。
+    d: HA を無効にすると可用性が低下し、data が disk に persistence されることもありません。

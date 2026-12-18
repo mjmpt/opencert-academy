@@ -1,0 +1,20 @@
+id: sc100-q-0026
+exam: sc-100
+lang: ja
+scenario: インシデント対応チームは、攻撃者がオンプレミスの AD DS で一時的に Domain Admin 特権を得て、アカウントが無効化される前に Kerberos Golden Ticket を偽造した疑いを持っています。
+question: Active Directory ドメイン全体で、偽造された Golden Ticket を無効にする操作はどれですか？
+options:
+- id: a
+  text: クライアント ワークステーションの DNS リゾルバー キャッシュを消去する
+- id: b
+  text: krbtgt アカウントのパスワードを 2 回リセットし、各ローテーションの間を少なくとも 10 時間空ける
+- id: c
+  text: Azure Storage Account キーを 1 回ローテーションする
+- id: d
+  text: Azure Key Vault で Soft Delete を有効にする
+explanation:
+  correct: Active Directory は現在の krbtgt キーと以前の krbtgt キーを保持します。チケットの有効期間に相当する間隔を空けて krbtgt を 2 回リセットすると、両方のキーが置き換わり、偽造された Golden Ticket が無効になります。間隔は 10 時間を超える必要があります。
+  wrong:
+    a: DNS キャッシュは Kerberos Ticket Granting Ticket を保存も検証もしません。
+    c: Azure Storage キーは、オンプレミス AD の Kerberos チケット暗号化とは関係ありません。
+    d: Key Vault Soft Delete は、オンプレミス AD の krbtgt シークレットに影響しません。

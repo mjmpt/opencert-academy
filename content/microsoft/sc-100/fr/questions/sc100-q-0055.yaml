@@ -1,0 +1,16 @@
+id: sc100-q-0055
+exam: sc-100
+lang: fr
+scenario: "Une plateforme d'API fintech exécute Azure API Management (APIM) en mode Internal VNet devant des microservices AKS. Les clients publics appellent les API en HTTPS, et la sécurité exige une vérification centralisée des revendications OAuth JWT, une limitation de débit par utilisateur, le blocage des exploits OWASP de couche 7 et la surveillance des anomalies d'API."
+question: "Quelle architecture satisfait toutes ces exigences ?"
+options:
+  - { id: a, text: "Supprimer APIM et exposer directement les ports de nœuds AKS via des Public IPs" }
+  - { id: b, text: "Exposer APIM en mode public External avec un WAF en mode Detection uniquement et s'appuyer uniquement sur les en-têtes Ocp-Apim-Subscription-Key" }
+  - { id: c, text: "Placer Azure Application Gateway WAF v2 en mode Prevention devant Internal APIM, appliquer les stratégies validate-azure-ad-token et rate-limit-by-key dans APIM et activer Defender for APIs" }
+  - { id: d, text: "Désactiver la validation JWT dans APIM et stocker les secrets clients dans le JavaScript du navigateur" }
+explanation:
+  correct: "Application Gateway WAF v2 (mode Prevention) assure le blocage OWASP L7 devant Internal VNet APIM, les stratégies APIM appliquent la vérification JWT Entra et les limites de débit, et Defender for APIs détecte les menaces API Top 10."
+  wrong:
+    a: "Exposer publiquement les ports de nœuds AKS supprime à la fois le WAF L7 et la médiation API."
+    b: "Un WAF en mode Detection seule ne bloque pas les attaques, et des clés d'abonnement statiques ne remplacent pas la validation d'identité OAuth JWT."
+    d: "Désactiver les vérifications JWT et placer des secrets dans le JavaScript client casse totalement l'authentification."

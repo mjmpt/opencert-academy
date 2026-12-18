@@ -1,0 +1,20 @@
+id: sc100-q-0031
+exam: sc-100
+lang: zh-hans
+scenario: 某云安全团队希望在 Azure 中进行无代理磁盘漏洞扫描、跨 VM 快照的机密扫描、数据感知安全态势评估和多跳攻击路径分析，同时无需在每台 VM 内安装代理。
+question: Microsoft Defender for Cloud 的哪项产品/服务可提供这些功能？
+options:
+- id: a
+  text: Azure Network Watcher Connection Monitor
+- id: b
+  text: Foundational CSPM（免费层）
+- id: c
+  text: Defender Cloud Security Posture Management（Defender CSPM）
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Defender CSPM 在 Foundational CSPM 的基础上增加了无代理 VM 和机密扫描、Cloud Security Graph 攻击路径、Data-Aware 态势评估、AI-SPM 以及 Governance Rules。
+  wrong:
+    a: Network Watcher 用于监控网络延迟和数据包流，而不是扫描磁盘漏洞或分析云攻击图。
+    b: Foundational CSPM 提供免费的 MCSB 态势检查和 Secure Score，但不包含攻击路径分析和无代理快照扫描。
+    d: Communication Compliance 会监控 M365 消息和 AI 提示，以发现行为或合规违规。

@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: zh-hans
+scenario: 由 HTTP 触发的 Azure Function 会调用一个开销较高的 Azure OpenAI 嵌入处理管道。你希望调用方通过 x-functions-key 标头提供密钥，而无需共享主机主密钥。
+question: 应该为 @app.route 配置哪个授权级别？
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: HTTP 触发器不支持 auth_level 参数
+explanation:
+  correct: AuthLevel.FUNCTION 要求使用函数专用密钥或主机密钥，无需暴露权限更高的 _master 管理密钥。
+  wrong:
+    a: ANONYMOUS 允许未经身份验证且无需密钥检查的公开请求。
+    b: ADMIN 要求使用主机 _master 密钥，该密钥专用于运行时管理 API。
+    d: auth_level 是 Python v2 模型中 @app.route 支持的标准参数。

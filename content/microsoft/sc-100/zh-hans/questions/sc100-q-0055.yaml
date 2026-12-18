@@ -1,0 +1,20 @@
+id: sc100-q-0055
+exam: sc-100
+lang: zh-hans
+scenario: 某金融科技 API 平台通过 Internal VNet 模式的 Azure API Management (APIM) 为 AKS 微服务提供服务。公共客户通过 HTTPS 调用 API，安全要求包括集中验证 JWT OAuth 声明、按用户限制请求速率、阻止 OWASP Layer 7 攻击，以及监控 API 异常。
+question: 哪种架构可以满足所有要求？
+options:
+- id: a
+  text: 移除 APIM，改为通过公共 IP 直接公开 AKS 节点端口
+- id: b
+  text: 以 External 公共模式公开 APIM，使用 Detection-only WAF，并仅依赖 Ocp-Apim-Subscription-Key 标头
+- id: c
+  text: 在 Internal APIM 前部署处于 Prevention 模式的 Azure Application Gateway WAF v2，在 APIM 中强制执行 validate-azure-ad-token 和 rate-limit-by-key 策略，并启用 Defender for APIs
+- id: d
+  text: 在 APIM 中禁用 JWT 验证，并将客户端机密存储在浏览器 JavaScript 中
+explanation:
+  correct: Application Gateway WAF v2（Prevention 模式）可在 Internal VNet APIM 前阻止 L7 OWASP 攻击；APIM 策略可强制执行 Entra JWT 验证和速率限制；Defender for APIs 可检测 API Top 10 威胁。
+  wrong:
+    a: 公开 AKS 节点端口会同时取消 L7 WAF 防护和 API 中介层。
+    b: Detection-only WAF 不会阻止攻击，静态订阅密钥也不能替代 OAuth JWT 身份验证。
+    d: 禁用 JWT 检查并将机密放入客户端 JavaScript 会彻底破坏身份验证。

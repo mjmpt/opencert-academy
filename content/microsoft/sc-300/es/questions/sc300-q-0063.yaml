@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: es
+scenario: Quiere implementar el libro integrado Conditional Access Insights and Reporting y el libro Sign-ins using legacy authentication en el centro de administración de Microsoft Entra.
+question: ¿Qué se necesita para que los libros de Microsoft Entra muestren telemetría?
+options:
+- id: a
+  text: Habilitar Security Defaults
+- id: b
+  text: Instalar el agente de Microsoft Entra Connect Health en cada estación de trabajo
+- id: c
+  text: Configurar Diagnostic settings para enviar SignInLogs de Microsoft Entra a un área de trabajo de Azure Monitor Log Analytics (con Entra ID P1 o P2)
+- id: d
+  text: Publicar un conector de Application Proxy
+explanation:
+  correct: Los libros de Microsoft Entra son paneles de Azure Monitor que consultan un área de trabajo de Log Analytics que se llena mediante Diagnostic settings (se requiere P1 o P2).
+  wrong:
+    a: Security Defaults no envía datos a los libros de Log Analytics.
+    b: Connect Health supervisa servidores de AD DS, AD FS y Connect Sync, no los inicios de sesión en estaciones de trabajo para los libros.
+    d: Los conectores de Application Proxy publican aplicaciones web locales y no llenan los libros de Entra.

@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: ko
+scenario: 동일한 document_id에 대한 채팅 문서 업데이트가 Service Bus 큐에 도착합니다. 업데이트는 FIFO 순서대로 엄격하게 처리되어야 하며, document_id가 다른 업데이트는 병렬로 처리할 수 있습니다.
+question: 이 요구 사항을 충족하는 Service Bus 기능은 무엇인가요?
+options:
+- id: a
+  text: 큐를 만들 때 sessions(RequiresSession)를 활성화하고 session_id를 document_id로 설정합니다
+- id: b
+  text: 메시지를 변경하지 않고 기존 큐에서 중복 검색을 활성화합니다
+- id: c
+  text: 여러 작업자에서 수신 모드를 ReceiveAndDelete로 설정합니다
+- id: d
+  text: subject 필터를 사용해 Event Grid 시스템 토픽을 만듭니다
+explanation:
+  correct: Service Bus sessions는 session_id별로 엄격한 FIFO 순서를 보장하며, 서로 독립된 session_id는 여러 작업자가 동시에 처리할 수 있습니다.
+  wrong:
+    b: 중복 검색은 일치하는 MessageId를 가진 메시지를 제거하지만 작업자 간 FIFO 처리 순서를 보장하지 않습니다.
+    c: ReceiveAndDelete를 사용하면 여러 작업자가 동시에 처리할 때 메시지 순서가 뒤바뀔 수 있습니다.
+    d: Event Grid는 엄격한 FIFO 메시지 순서를 보장하지 않습니다.

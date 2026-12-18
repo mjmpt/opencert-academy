@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: es
+scenario: Tres microservicios de Python exportan spans de OpenTelemetry al mismo recurso de Application Insights. En Application Map, los tres servicios aparecen agrupados en un único nodo anónimo, y el muestreo interrumpe los seguimientos entre servicios.
+question: ¿Qué dos cambios solucionan la separación en Application Map y mantienen intacto el muestreo distribuido?
+options:
+- id: a
+  text: Registrar todo en nivel Debug en ContainerAppSystemLogs_CL
+- id: b
+  text: Establecer el mismo APPINSIGHTS_INSTRUMENTATIONKEY y deshabilitar los encabezados traceparent
+- id: c
+  text: Usar muestreo head aleatorio e independiente en cada servicio, sin propagación del padre
+- id: d
+  text: Establecer un OTEL_SERVICE_NAME distinto para cada microservicio y usar muestreo basado en el padre mediante sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME establece cloud_RoleName (AppRoleName), lo que permite que cada servicio aparezca como un nodo propio en Application Map; el muestreo basado en el padre respeta la decisión de muestreo ascendente propagada mediante traceparent.
+  wrong:
+    a: Los registros del sistema no crean nodos de servicio en Application Map ni corrigen el muestreo OTel interrumpido.
+    b: Deshabilitar traceparent interrumpe la correlación del seguimiento distribuido entre servicios.
+    c: El muestreo independiente y descoordinado descarta spans secundarios cuyos padres se conservaron, lo que deja trazas incompletas.

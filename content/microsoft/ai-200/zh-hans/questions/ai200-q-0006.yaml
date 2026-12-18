@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: zh-hans
+scenario: 你将一个监听端口 8000 的 FastAPI 自定义容器部署到 Linux 上的 Azure App Service。由于容器启动探测失败，请求返回 HTTP 502 Bad Gateway。
+question: 哪个 App Service 应用程序设置可以修复端口不匹配？
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: 设置 WEBSITES_PORT=8000 会指示 App Service 将传入 HTTP 流量和启动运行状况探测路由到自定义容器内的端口 8000。
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT 控制启动超时，单位为秒，最大值为 1800，不用于设置监听 TCP 端口。
+    c: DOCKER_CUSTOM_PORT 不是有效的 App Service 自定义容器配置设置。
+    d: FUNCTIONS_WORKER_PORT 不是 App Service 自定义容器的端口设置。

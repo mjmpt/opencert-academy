@@ -1,0 +1,16 @@
+id: sc300-q-0024
+exam: sc-300
+lang: de
+scenario: "Ein Mitarbeiter verlässt das Firmenbüro mit einem aktiven SharePoint Online-Zugriffstoken und verbindet sich über eine nicht vertrauenswürdige IP-Adresse eines Cafés. Eine Richtlinie für bedingten Zugriff blockiert den Zugriff außerhalb vertrauenswürdiger Benannter Standorte für Alle Cloud-Apps."
+question: "Welche Funktion lehnt das zwischengespeicherte Zugriffstoken nahezu in Echtzeit ab, wenn sich die Client-IP ändert?"
+options:
+  - { id: a, text: "Anwendungssammlungen in Meine Apps" }
+  - { id: b, text: "Gruppenablaufrichtlinie" }
+  - { id: c, text: "Kennwortrückschreiben" }
+  - { id: d, text: "Strikte Standorterzwingung durch Continuous Access Evaluation (CAE)" }
+explanation:
+  correct: "CAE-fähige Dienste wie SharePoint Online werten Standortänderungen sofort anhand von Benannten Standorten aus, wenn Alle Cloud-Apps ausgewählt sind, und lehnen zwischengespeicherte Token außerhalb vertrauenswürdiger Netzwerke ab."
+  wrong:
+    a: "Anwendungssammlungen organisieren Registerkarten im Portal Meine Apps."
+    b: "Gruppenablauf verwaltet den Lebenszyklus von Microsoft 365-Gruppen, nicht Standortprüfungen für Token."
+    c: "Kennwortrückschreiben synchronisiert SSPR-Zurücksetzungen mit AD DS."

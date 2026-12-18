@@ -1,0 +1,20 @@
+id: ghc-q-0019
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora quer fazer uma atualização rápida e rigorosamente controlada em três arquivos TypeScript específicos que ela seleciona manualmente, revisando cada diff sem que o Copilot pesquise outras pastas de forma autônoma nem execute comandos de terminal.
+question: Qual workflow do Copilot IDE é mais adequado para essa tarefa?
+options:
+- id: a
+  text: Revisão de código do Copilot em um pull request de rascunho
+- id: b
+  text: Cloud agent do Copilot acionado por uma issue
+- id: c
+  text: Edit mode (Copilot Edits) com um conjunto de arquivos selecionado
+- id: d
+  text: Autopilot mode no Copilot CLI
+explanation:
+  correct: Edit mode (Copilot Edits) permite especificar um conjunto de arquivos, enviar um prompt e aceitar ou descartar os diffs propostos por arquivo, com controle rigoroso.
+  wrong:
+    a: A revisão de código do Copilot inspeciona diffs existentes em vez de aplicar edições em vários arquivos no editor.
+    b: O cloud agent é executado de forma assíncrona em um ambiente na nuvem para criar branches e PRs.
+    d: Autopilot mode executa workflows autônomos de terminal com várias etapas.

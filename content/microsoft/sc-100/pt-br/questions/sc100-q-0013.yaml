@@ -1,0 +1,20 @@
+id: sc100-q-0013
+exam: sc-100
+lang: pt-br
+scenario: Um SOC faz a triagem de alertas de endpoint e e-mail no Microsoft Defender XDR e investiga alertas do firewall Palo Alto e do AWS CloudTrail no Microsoft Sentinel. Os analistas perdem tempo alternando entre dois portais separados e lidam com incidentes duplicados.
+question: Que mudança de arquitetura unifica o gerenciamento de incidentes, o Advanced Hunting e a investigação entre domínios em um único console?
+options:
+- id: a
+  text: Integrar o workspace do Microsoft Sentinel à plataforma unificada de operações de segurança no portal do Microsoft Defender
+- id: b
+  text: Desativar o Microsoft Defender XDR e ingerir apenas logs syslog brutos do firewall no Azure Storage
+- id: c
+  text: Exportar alertas do Sentinel para uma lista do SharePoint todas as manhãs
+- id: d
+  text: Implantar um workspace separado do Log Analytics por departamento, sem acesso a consultas entre workspaces
+explanation:
+  correct: Conectar o Microsoft Sentinel ao portal do Microsoft Defender oferece uma única fila unificada de incidentes, cronologias de entidades combinadas e Advanced Hunting unificado com KQL em telemetria de SIEM e XDR.
+  wrong:
+    b: Desativar o Defender XDR remove a detecção aprofundada de endpoint, identidade e e-mail, além da interrupção automatizada de ataques.
+    c: Listas manuais do SharePoint prejudicam a correlação em tempo real e os SLAs de resposta.
+    d: Dividir os workspaces aumenta a fragmentação e impede a correlação unificada.

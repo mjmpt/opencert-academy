@@ -1,0 +1,20 @@
+id: sc300-q-0037
+exam: sc-300
+lang: ko
+scenario: 원격 직원이 인바운드 방화벽 포트를 열거나 VPN client를 배포하지 않고 Integrated Windows Authentication (IWA)을 사용하는 내부 IIS 웹 애플리케이션에 브라우저로 액세스해야 합니다.
+question: 어떤 Microsoft Entra 기능을 배포해야 하나요?
+options:
+- id: a
+  text: Kerberos Constrained Delegation (KCD)을 사용하는 Microsoft Entra Application Proxy
+- id: b
+  text: Microsoft Entra Cloud Sync
+- id: c
+  text: 암호 기반 SSO
+- id: d
+  text: Cross-tenant synchronization
+explanation:
+  correct: Microsoft Entra Application Proxy는 아웃바운드 전용 Private network connector와 KCD를 사용하여 인바운드 방화벽 포트를 열지 않고도 내부 HTTP/HTTPS 앱에 Entra 사전 인증 및 IWA SSO를 제공합니다.
+  wrong:
+    b: Cloud Sync는 AD 사용자와 그룹을 Entra ID에 동기화하며 웹 애플리케이션을 proxy하지 않습니다.
+    c: 암호 기반 SSO는 SaaS 로그인 페이지에 양식 암호를 입력하는 방식이며 방화벽을 통해 내부 IIS 앱을 게시하지 않습니다.
+    d: Cross-tenant synchronization은 Entra 테넌트 간에 B2B 사용자를 프로비저닝합니다.

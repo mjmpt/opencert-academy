@@ -1,0 +1,20 @@
+id: sc300-q-0008
+exam: sc-300
+lang: zh-hant
+scenario: IT 團隊正在汰除 200 台已 120 天未登入的 Windows 11 Microsoft Entra joined 筆記型電腦。安全性原則要求在永久移除物件之前，將 BitLocker 復原金鑰保留在 Microsoft Entra ID 中，作為 30 天的稽核寬限期。
+question: Cloud Device Administrator 應先做什麼？
+options:
+- id: a
+  text: 立即從 All devices 刪除這 200 個裝置物件
+- id: b
+  text: 清除每位裝置擁有者的 UsageLocation 屬性
+- id: c
+  text: 只將裝置從動態裝置群組中移除
+- id: d
+  text: 先停用這 200 個裝置物件，等待 30 天後再刪除
+explanation:
+  correct: 停用過期裝置會立即封鎖驗證，同時在寬限期內保留 BitLocker 復原金鑰；刪除裝置則會永久移除其 BitLocker 金鑰。
+  wrong:
+    a: 刪除裝置會立即從 Microsoft Entra ID 永久清除其 BitLocker 復原金鑰。
+    b: UsageLocation 用於使用者授權，不用於裝置身分識別生命週期。
+    c: 將裝置從群組中移除，不會停用其裝置身分識別或 PRT 核發。

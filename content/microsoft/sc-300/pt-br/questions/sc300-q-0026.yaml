@@ -1,0 +1,20 @@
+id: sc300-q-0026
+exam: sc-300
+lang: pt-br
+scenario: Você quer que usuários sinalizados com High user risk no Microsoft Entra ID Protection façam a autorremediação automaticamente no sign-in, sem abrir um chamado de TI.
+question: Como você deve configurar a política de Conditional Access?
+options:
+- id: a
+  text: Defina Office 365 como alvo, condição Sign-in risk = Low e Grant = Block access
+- id: b
+  text: Defina All cloud apps como alvo, condição User risk = High e Grant = Require MFA e Require password change
+- id: c
+  text: Defina All cloud apps como alvo, condição User risk = High e Grant = Require compliant device only
+- id: d
+  text: Habilite uma Registration campaign direcionada a Voice calls
+explanation:
+  correct: Exigir MFA e uma mudança segura de senha em All cloud apps para High user risk aciona a remediação automática de risco assim que o usuário conclui a mudança de senha.
+  wrong:
+    a: Bloquear Low sign-in risk interrompe usuários comuns e não remedia User risk.
+    c: A conformidade do dispositivo, por si só, não remedia credenciais de usuário comprometidas.
+    d: Registration campaigns migram usuários para o Authenticator ou chaves de acesso FIDO2; não remediam senhas vazadas.

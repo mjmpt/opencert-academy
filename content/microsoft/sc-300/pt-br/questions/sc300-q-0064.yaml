@@ -1,0 +1,20 @@
+id: sc300-q-0064
+exam: sc-300
+lang: pt-br
+scenario: No Identity Secure Score, uma ação de melhoria recomenda habilitar um controle do Microsoft Entra ID Protection que sua organização já aplica por meio de um fabricante terceirizado de identidade aprovado. O CISO quer que a porcentagem do Identity Secure Score reflita com precisão esse controle compensatório.
+question: O que um Security Administrator deve fazer nessa ação de melhoria?
+options:
+- id: a
+  text: Excluir a ação de melhoria do tenant
+- id: b
+  text: Atribuir Service Support Administrator, que marca automaticamente todas as ações como Completed
+- id: c
+  text: Aguardar 7 dias para que o Identity Secure Score inspecione automaticamente os dispositivos do fabricante terceirizado
+- id: d
+  text: Alterar o status da ação de melhoria para Resolved through third party (ou Resolved through alternate mitigation)
+explanation:
+  correct: Security Administrators (ou SharePoint/Global Administrators) podem definir o status de uma ação de melhoria como Resolved through third party ou Resolved through alternate mitigation para que o Identity Secure Score conceda crédito preciso pela postura de segurança.
+  wrong:
+    a: As ações de melhoria internas não podem ser excluídas do Identity Secure Score.
+    b: Service Support Administrator tem acesso somente leitura ao Identity Secure Score e não pode atualizar o status das ações de melhoria.
+    c: O Microsoft Entra não consegue inspecionar automaticamente as configurações de fabricantes terceirizados externos.

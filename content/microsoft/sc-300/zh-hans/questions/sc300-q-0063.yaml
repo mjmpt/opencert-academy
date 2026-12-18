@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: zh-hans
+scenario: 你要在 Microsoft Entra 管理中心部署内置的 Conditional Access Insights and Reporting 工作簿和 Sign-ins using legacy authentication 工作簿。
+question: 在 Microsoft Entra 工作簿显示任何遥测数据之前，需要满足什么条件？
+options:
+- id: a
+  text: 启用 Security Defaults
+- id: b
+  text: 在每台工作站上安装 Microsoft Entra Connect Health agent
+- id: c
+  text: 配置 Diagnostic settings，将 Microsoft Entra SignInLogs 发送到 Azure Monitor Log Analytics 工作区（需要 Entra ID P1/P2）
+- id: d
+  text: 发布 Application Proxy connector
+explanation:
+  correct: Microsoft Entra Workbooks 是 Azure Monitor 仪表板，会查询通过 Diagnostic settings 填充的 Log Analytics 工作区（需要 P1 或 P2）。
+  wrong:
+    a: Security Defaults 不会向 Log Analytics 工作簿提供数据。
+    b: Connect Health 用于监视 AD DS/AD FS/Connect Sync 服务器，不会监视工作簿所需的工作站登录活动。
+    d: Application Proxy connectors 用于发布本地 Web 应用，不会填充 Entra Workbooks。

@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: es
+scenario: Un productor de ingesta publica metadatos de documentos en un tema de Service Bus. Una suscripción necesita mensajes donde priority = 'high' OR doc_type = 'contract', y a veces los reintentos de red vuelven a enviar la misma carga.
+question: ¿Qué combinación gestiona tanto el enrutamiento como la deduplicación?
+options:
+- id: a
+  text: Use un TrueFilter y habilite la detección de duplicados después de crear el tema
+- id: b
+  text: Coloque priority y doc_type solo dentro del cuerpo JSON y adjunte un filtro Correlation
+- id: c
+  text: Coloque priority y doc_type en application_properties, adjunte un filtro SQL, establezca un message_id determinista y habilite la detección de duplicados al crear el tema
+- id: d
+  text: Use Event Grid con un tema de Service Bus del nivel Basic
+explanation:
+  correct: Los filtros SQL admiten expresiones OR para application_properties, y la detección de duplicados del broker (habilitada al crear el tema) deduplica valores de message_id coincidentes.
+  wrong:
+    a: TrueFilter acepta todos los mensajes, y RequiresDuplicateDetection no se puede habilitar después de crear el tema.
+    b: Los filtros de Service Bus no pueden leer el cuerpo JSON, y los filtros Correlation combinan condiciones con AND en vez de OR.
+    d: El nivel Basic de Service Bus no admite temas ni suscripciones.

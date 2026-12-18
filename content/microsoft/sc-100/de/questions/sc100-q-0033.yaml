@@ -1,0 +1,16 @@
+id: sc100-q-0033
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen muss 180 lokale virtuelle VMware-Maschinen in Microsoft Defender for Cloud einbinden, damit sie über eine zentrale Azure-Steuerungsebene Patching durch Azure Update Manager, Richtlinien durch Azure Machine Configuration und EDR durch Defender for Endpoint erhalten."
+question: "Welcher Dienst sollte mithilfe eines Least-Privilege-Onboarding-Principals auf diesen lokalen VMs bereitgestellt werden?"
+options:
+  - { id: a, text: "Azure Arc-enabled Servers unter Verwendung eines Service Principals mit der Rolle Azure Connected Machine Onboarding" }
+  - { id: b, text: "Ein Azure Application Gateway WAF v2 im VMware-VLAN" }
+  - { id: c, text: "Ein Azure Front Door Premium Profil" }
+  - { id: d, text: "Service Principals mit Subscription Owner, die jedem VM-Benutzer zugewiesen werden" }
+explanation:
+  correct: "Azure Arc-enabled Servers projizieren Nicht-Azure-VMs in ARM für Update Manager, Machine Configuration, AMA-Protokollierung und Defender for Servers; das Massen-Onboarding nutzt die minimale Rolle Azure Connected Machine Onboarding."
+  wrong:
+    b: "Application Gateway ist ein Layer-7-Web-Load-Balancer mit WAF und keine hybride Server-Verwaltungsebene."
+    c: "Azure Front Door ist ein globaler HTTP/S-Edge-Routing-Dienst."
+    d: "Die Zuweisung von Subscription Owner an Onboarding-Principals verstößt gegen Least Privilege."

@@ -1,0 +1,20 @@
+id: ghc-q-0016
+exam: github-copilot
+lang: es
+scenario: Una canalización de CI necesita ejecutar GitHub Copilot CLI sin interacción para resumir commits, capturar texto limpio en stdout sin metadatos de banner de sesión y garantizar que la ejecución nunca se quede esperando preguntas de aclaración.
+question: ¿Qué conjunto de flags debe pasar la canalización a `copilot`?
+options:
+- id: a
+  text: Solo --allow-all-urls, sin -p para que las estadísticas del banner canalizadas sigan visibles
+- id: b
+  text: --interactive, --yolo y --host sin -p
+- id: c
+  text: Shift + Tab seguido de /rewind en stdin
+- id: d
+  text: -p, -s, --no-ask-user y flags --allow-tool específicos
+explanation:
+  correct: Las ejecuciones programáticas de CLI usan `-p` (o stdin canalizado) con `-s` para suprimir banners y estadísticas, `--no-ask-user` para evitar preguntas de aclaración interactivas y permisos específicos mediante `--allow-tool`.
+  wrong:
+    a: Sin `-s`, los metadatos de la sesión contaminan stdout, y `--allow-all-urls` permite innecesariamente el acceso a URL arbitrarias.
+    b: Si se omite `-p` y no se proporciona stdin, se inicia el modo interactivo, y `--yolo` concede permisos sin restricciones.
+    c: '`Shift + Tab` y `/rewind` son acciones de la interfaz interactiva, no flags para CI sin interacción.'

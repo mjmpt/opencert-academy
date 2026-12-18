@@ -1,0 +1,20 @@
+id: sc300-q-0010
+exam: sc-300
+lang: pt-br
+scenario: Um parceiro externo B2B cuja conta já foi convidada e recebeu permissões do SharePoint e do Teams mudou de empresa e agora usa um novo endereço de email corporativo. Você precisa manter intactas todas as permissões existentes e o histórico do Teams.
+question: O que você deve fazer no centro de administração do Microsoft Entra?
+options:
+- id: a
+  text: Excluir a conta de convidado e enviar um novo convite B2B
+- id: b
+  text: Atualizar o email do convidado e selecionar Reset redemption status
+- id: c
+  text: Converter UserType da conta de convidado de Guest para Member
+- id: d
+  text: Habilitar B2B direct connect em Default cross-tenant settings
+explanation:
+  correct: Redefinir o status de resgate preserva o ID do objeto de convidado existente, as associações a grupos e as permissões, além de enviar um novo link de convite para o email atualizado.
+  wrong:
+    a: Excluir e recriar o convidado gera um novo ID de objeto e elimina as permissões existentes e o histórico de chat.
+    c: Alterar UserType não atualiza o email de autenticação externa nem vincula novamente a identidade do parceiro.
+    d: B2B direct connect aplica-se a canais compartilhados do Teams sem objetos de convidado e não corrige o email de um convidado existente.

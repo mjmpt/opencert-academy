@@ -1,0 +1,20 @@
+id: sc300-q-0001
+exam: sc-300
+lang: zh-hant
+scenario: 某公司希望其通訊主管使用最低權限角色，自訂 Microsoft Entra 登入背景圖片、橫幅標誌及自助式密碼重設說明文字。
+question: 應指派哪個 Microsoft Entra 角色給通訊主管？
+options:
+- id: a
+  text: Organizational Branding Administrator
+- id: b
+  text: Global Administrator
+- id: c
+  text: Domain Name Administrator
+- id: d
+  text: User Administrator
+explanation:
+  correct: Organizational Branding Administrator 是在 Microsoft Entra ID 中設定 Company branding 設定所需的最低權限角色。
+  wrong:
+    b: Global Administrator 授予全租用戶範圍的完整權限，違反最低權限原則。
+    c: Domain Name Administrator 管理自訂 DNS 網域，不管理登入頁面品牌設定。
+    d: User Administrator 管理使用者和群組，不管理租用戶品牌設定。

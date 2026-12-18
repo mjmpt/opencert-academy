@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: fr
+scenario: Le Dockerfile d’un service d’IA commence par FROM myacr.azurecr.io/base/python-ml:3.11. Les exigences de sécurité imposent de reconstruire l’image de l’application et d’exécuter automatiquement pytest dès que l’image de base reçoit des correctifs de sécurité du système d’exploitation.
+question: Que devez-vous configurer dans Azure Container Registry ?
+options:
+- id: a
+  text: Une tâche ACR à plusieurs étapes avec le déclencheur de mise à jour de l’image de base activé
+- id: b
+  text: Une stratégie de rétention Premium pour les manifestes sans balise
+- id: c
+  text: Un slot de déploiement App Service avec permutation automatique activée
+- id: d
+  text: Une commande az acr build ponctuelle dans un script shell local
+explanation:
+  correct: Une tâche ACR persistante à plusieurs étapes avec des déclencheurs d’image de base activés surveille la mise à jour de l’image FROM, reconstruit l’image, exécute l’étape de conteneur de test et pousse l’image uniquement si les tests réussissent.
+  wrong:
+    b: Les stratégies de rétention nettoient les anciens manifestes sans balise et ne déclenchent pas la reconstruction des images.
+    c: Les slots de déploiement App Service gèrent les permutations d’applications web en cours d’exécution, et non la reconstruction des images de conteneur après l’application de correctifs à une image de base en amont.
+    d: az acr build est une tâche rapide manuelle qui ne conserve pas de déclencheur surveillant les images de base en amont.

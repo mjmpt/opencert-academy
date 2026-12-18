@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: id
+scenario: Azure Function hanya boleh berjalan saat blob .pdf dibuat di dalam container raw-uploads pada akun Azure Storage, serta mengabaikan file .tmp dan penghapusan.
+question: Pengaturan subscription Event Grid mana yang memfilter peristiwa yang tidak diinginkan sebelum memanggil Function?
+options:
+- id: a
+  text: Mengubah skema input Event Grid pada system topic yang sudah ada
+- id: b
+  text: SQL filter Service Bus yang memeriksa isi biner PDF
+- id: c
+  text: Mengatur dead-letter ke container raw-uploads tanpa filter subject
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/, dan subject-ends-with .pdf
+explanation:
+  correct: Filter jenis peristiwa subscription Event Grid beserta filter awalan dan akhiran subject membuang peristiwa selain BlobCreated untuk PDF sebelum memanggil Azure Function.
+  wrong:
+    a: Skema input ditetapkan saat pembuatan topic dan tidak memfilter PDF BlobCreated.
+    b: Filter Service Bus tidak dapat memeriksa payload biner PDF atau mengakses langsung system topic Storage.
+    c: Menulis dead-letter kembali ke container raw-uploads yang dipantau tanpa filter dapat memicu loop pemanggilan tanpa akhir.

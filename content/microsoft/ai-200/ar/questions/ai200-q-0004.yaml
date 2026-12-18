@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: ar
+scenario: يحتاج مطور يعمل على حاسوب محمول لا يحتوي على Docker daemon محلي إلى إنشاء صورة حاوية Linux من Dockerfile محلي ودفعها مباشرةً إلى Azure Container Registry.
+question: أي أمر ينجز ذلك في خطوة واحدة؟
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: يشغّل az acr build مهمة سريعة في ACR Tasks، فترفع سياق البناء، وتنشئ الصورة في Azure، ثم تدفعها إلى السجل من دون الحاجة إلى Docker daemon محلي.
+  wrong:
+    a: يطبع az acr login --expose-token رمز وصول Entra لتسجيل الدخول إلى السجل، لكنه لا ينشئ Dockerfile ولا يدفعه.
+    b: يضبط az acr config retention update سياسات تنظيف البيانات التعريفية غير الموسومة.
+    c: يفحص az acr manifest list-metadata بيانات تعريفية لصور موجودة، ولا ينشئ صورًا جديدة.

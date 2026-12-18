@@ -1,0 +1,20 @@
+id: sc300-q-0026
+exam: sc-300
+lang: ja
+scenario: Microsoft Entra ID Protection で High user risk と判定されたユーザーに、IT チケットを起票させず、サインイン時に自動で自己修復させたいと考えています。
+question: Conditional Access ポリシーをどのように構成すべきですか？
+options:
+- id: a
+  text: Office 365 のみを対象にし、条件を Sign-in risk = Low、Grant を Block access に設定する
+- id: b
+  text: All cloud apps を対象にし、条件を User risk = High、Grant を Require MFA と Require password change に設定する
+- id: c
+  text: All cloud apps を対象にし、条件を User risk = High、Grant を Require compliant device only に設定する
+- id: d
+  text: Voice calls を対象とする Registration campaign を有効にする
+explanation:
+  correct: High user risk の場合に All cloud apps で MFA と安全なパスワード変更の両方を要求すると、ユーザーがパスワードを変更した時点でリスクの自動修復が開始されます。
+  wrong:
+    a: Low sign-in risk をブロックすると通常のユーザーに影響し、User risk は修復されません。
+    c: デバイスの準拠状態だけでは、侵害されたユーザーの資格情報は修復されません。
+    d: Registration campaign はユーザーを Authenticator または FIDO2 パスキーに登録するよう促すもので、漏えいしたパスワードは修復しません。

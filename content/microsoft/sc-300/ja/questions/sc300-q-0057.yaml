@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: ja
+scenario: 管理者は、Require approval to activate を有効にして、Global Administrator の PIM を構成しました。対象ユーザーが月曜日の午前9時にアクティブ化要求を送信しましたが、指定された承認者2人は火曜日の午前11時まで対応できません。
+question: 保留中の PIM アクティブ化要求はどうなりますか？
+options:
+- id: a
+  text: 構成不可の24時間の承認期間が過ぎると要求は期限切れになり、ユーザーは再申請する必要がある
+- id: b
+  text: 24時間後に要求が自動承認される
+- id: c
+  text: 承認者がサインインするまで、要求は7日間保留される
+- id: d
+  text: PIM によりユーザーが Permanent Active に自動的に切り替わる
+explanation:
+  correct: 保留中の PIM アクティブ化承認要求は、構成不可の24時間が過ぎると自動的に期限切れになります。対象ユーザーは新しい要求を送信する必要があります。
+  wrong:
+    b: PIM は期限切れの要求を自動承認しません。
+    c: PIM の承認要求が7日間保留されることはありません。
+    d: PIM が未承認の要求を Permanent Active に変更することはありません。

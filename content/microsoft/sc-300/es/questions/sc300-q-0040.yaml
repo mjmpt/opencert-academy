@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: es
+scenario: Un administrador crea una nueva colección de aplicaciones llamada Finance Apps en el portal My Apps y agrega Salesforce a la colección, aunque los usuarios de marketing no tienen asignada Salesforce.
+question: ¿Qué verá un usuario de marketing en el portal My Apps?
+options:
+- id: a
+  text: El usuario de marketing obtiene acceso a Salesforce automáticamente a través de la colección
+- id: b
+  text: El usuario de marketing ve Salesforce solo si Assignment required? está configurado en Yes
+- id: c
+  text: El usuario de marketing puede explorar todas las colecciones del tenant y anular las asignaciones de aplicaciones
+- id: d
+  text: La colección solo filtra las aplicaciones que ya tiene autorizadas el usuario, por lo que Salesforce no concede acceso ni aparece para los usuarios de marketing que no tienen la aplicación asignada
+explanation:
+  correct: Las colecciones de aplicaciones organizan y filtran los iconos en My Apps para las aplicaciones a las que el usuario ya tiene autorización de acceso; agregar una aplicación a una colección nunca concede nuevos permisos.
+  wrong:
+    a: Las colecciones no conceden permisos ni asignaciones de roles de aplicaciones.
+    b: Assignment required? = Yes impide que usuarios sin asignación accedan a Salesforce.
+    c: Las colecciones nunca anulan las asignaciones de usuarios o grupos de Enterprise applications.

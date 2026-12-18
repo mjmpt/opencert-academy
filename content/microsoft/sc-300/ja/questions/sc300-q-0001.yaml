@@ -1,0 +1,20 @@
+id: sc300-q-0001
+exam: sc-300
+lang: ja
+scenario: ある会社では、最小特権のロールを使って、Microsoft Entra のサインイン背景画像、バナー ロゴ、セルフサービス パスワード リセットのヘルプ テキストを広報責任者にカスタマイズさせたいと考えています。
+question: 広報責任者に割り当てるべき Microsoft Entra ロールはどれですか？
+options:
+- id: a
+  text: Organizational Branding Administrator
+- id: b
+  text: Global Administrator
+- id: c
+  text: Domain Name Administrator
+- id: d
+  text: User Administrator
+explanation:
+  correct: Organizational Branding Administrator は、Microsoft Entra ID で Company branding の設定を構成するために必要な最小特権のロールです。
+  wrong:
+    b: Global Administrator はテナント全体への完全なアクセス許可を付与するため、最小特権の原則に反します。
+    c: Domain Name Administrator はカスタム DNS ドメインを管理するロールであり、サインイン ページのブランディングは管理しません。
+    d: User Administrator はユーザーとグループを管理するロールであり、テナントのブランディングは管理しません。

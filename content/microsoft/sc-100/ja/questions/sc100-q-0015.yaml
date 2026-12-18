@@ -1,0 +1,20 @@
+id: sc100-q-0015
+exam: sc-100
+lang: ja
+scenario: SOC では、Azure に長期有効な AWS IAM ユーザーアクセスキーを保存せずに、AWS CloudTrail と GuardDuty のログを Microsoft Sentinel に取り込む必要があります。
+question: Sentinel の AWS コネクタでは、どのように認証すべきですか？
+options:
+- id: a
+  text: CloudTrail S3 バケットを HTTPS 経由で一般公開する
+- id: b
+  text: AWS root アカウントのアクセスキーを作成し、Sentinel workbook に貼り付ける
+- id: c
+  text: クロスアカウントの OIDC/STS AssumeRole 信頼を構成した AWS IAM ロールと、SQS/S3 取り込みパイプラインを使用する
+- id: d
+  text: AWS VPC 内に Azure Bastion ホストをデプロイし、RDP 経由でログを収集する
+explanation:
+  correct: Microsoft Sentinel の AWS コネクタは、STS AssumeRole 信頼と External ID を設定した IAM Role を使用し、静的な IAM ユーザーキーを使わずに SQS 経由で S3 の暗号化済み CloudTrail/GuardDuty ログを読み取ります。
+  wrong:
+    a: S3 バケットを一般公開すると、機密性の高いクラウド監査証跡がインターネットに公開されます。
+    b: root アクセスキーは最小特権の原則に反し、壊滅的な影響範囲のリスクを招きます。
+    d: Azure Bastion は Azure VM への対話型 RDP/SSH 接続を提供するもので、AWS ログは取り込みません。

@@ -1,0 +1,16 @@
+id: sc100-q-0016
+exam: sc-100
+lang: it
+scenario: "Un architetto della sicurezza vuole che ogni nuovo incidente ad alta gravità in Sentinel venga automaticamente contrassegnato con tag, assegnato all'analista Tier 2 di turno e arricchito con Threat Intelligence prima di pubblicare una scheda Teams che richieda l'approvazione dell'analista per bloccare l'IP sul firewall perimetrale."
+question: "Quale combinazione di funzionalità SOAR di Microsoft Sentinel dovrebbe essere utilizzata?"
+options:
+  - { id: a, text: "Una query KQL di hunting manuale eseguita ogni venerdì" }
+  - { id: b, text: "Una regola Deny di Azure Policy nella sottoscrizione Management" }
+  - { id: c, text: "Configurazioni di manutenzione di Azure Update Manager" }
+  - { id: d, text: "Una Sentinel Automation Rule per il triage e l'assegnazione sincroni e un Playbook di Logic Apps con Managed Identity per l'arricchimento e l'approvazione su Teams" }
+explanation:
+  correct: "Le Sentinel Automation Rule eseguono azioni rapide di triage (tagging, assegnazione) e richiamano Playbook di Logic Apps (autenticati tramite Managed Identity) per l'arricchimento esterno e le approvazioni human-in-the-loop su Teams."
+  wrong:
+    a: "Le query manuali settimanali non soddisfano l'arricchimento in tempo reale degli incidenti né gli SLA di risposta."
+    b: "Azure Policy governa le distribuzioni di risorse ARM, non l'arricchimento degli incidenti SOC o i blocchi firewall."
+    c: "Update Manager orchestra l'applicazione delle patch del sistema operativo, non la risposta agli incidenti SOAR."

@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: ko
+scenario: FastAPI 사용자 지정 컨테이너가 포트 8000에서 수신하도록 구성되어 있고 Azure App Service on Linux에 배포되어 있습니다. 컨테이너 시작 프로브가 실패하여 HTTP 502 Bad Gateway 오류가 발생합니다.
+question: 포트 불일치를 해결하는 App Service 애플리케이션 설정은 무엇입니까?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: WEBSITES_PORT=8000으로 설정하면 App Service가 사용자 지정 컨테이너 내부의 포트 8000으로 수신 HTTP 트래픽과 시작 상태 프로브를 전달합니다.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT은 부팅 제한 시간(초)을 제어하며 최댓값은 1800입니다. 수신 대기 TCP 포트는 설정하지 않습니다.
+    c: DOCKER_CUSTOM_PORT는 App Service 사용자 지정 컨테이너의 유효한 구성 설정이 아닙니다.
+    d: FUNCTIONS_WORKER_PORT는 App Service 사용자 지정 컨테이너의 포트 설정으로 존재하지 않습니다.

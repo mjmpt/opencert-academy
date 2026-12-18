@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: fr
+scenario: Vous implémentez un cache sémantique LLM dans Azure Managed Redis. Un ingénieur utilise d’abord KNN 1 sans vérifier les scores de similarité, ce qui fait que des questions totalement différentes renvoient des réponses mises en cache provenant d’utilisateurs précédents.
+question: Quel modèle de requête évite les faux résultats du cache et garantit l’isolation des locataires ?
+options:
+- id: a
+  text: Utilisez VECTOR_RANGE avec un seuil de distance strict et un préfiltre @tenant TAG avec DIALECT 2
+- id: b
+  text: Augmentez KNN 1 à KNN 10 et sélectionnez le dernier élément renvoyé
+- id: c
+  text: Exécutez KEYS * avant chaque recherche dans le cache sémantique
+- id: d
+  text: Remplacez la métrique de distance COSINE par L2 avec DIALECT 1
+explanation:
+  correct: VECTOR_RANGE renvoie uniquement les correspondances dans un rayon de distance strict. En le combinant avec un filtre @tenant TAG et DIALECT 2, les requêtes sans rapport et les réponses des autres locataires ne sont jamais renvoyées.
+  wrong:
+    b: KNN 10 renvoie toujours des entrées éloignées et sans rapport s’il n’existe aucune requête similaire dans le cache.
+    c: KEYS * bloque la boucle de commandes Redis et ne calcule pas la distance vectorielle.
+    d: DIALECT 1 rejette la syntaxe de requête vectorielle avec paramètres et le changement de métrique sans seuil autorise toujours les faux positifs.

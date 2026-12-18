@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: it
+scenario: Sostituisci la stringa di connessione AzureWebJobsStorage di un'app Function Flex Consumption con AzureWebJobsStorage__accountName usando un'identità gestita assegnata dal sistema, ma l'host non riesce ad acquisire i lock dei trigger.
+question: Quale ruolo RBAC manca nell'account di archiviazione dell'host?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: L'archiviazione dell'host basata su identità richiede Storage Blob Data Owner (oltre ai ruoli dati Queue/Table se si usano questi trigger) affinché l'host Functions possa gestire le lease dei container e lo stato.
+  wrong:
+    b: Reader è un ruolo di sola lettura del piano di controllo e non può creare blob né acquisire lock tramite lease.
+    c: Key Vault Secrets User si applica a Key Vault, non ai blob di Azure Storage.
+    d: AcrPull si applica al download di immagini da Azure Container Registry.

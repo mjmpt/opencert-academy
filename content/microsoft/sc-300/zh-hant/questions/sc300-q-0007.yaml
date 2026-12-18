@@ -1,0 +1,20 @@
+id: sc300-q-0007
+exam: sc-300
+lang: zh-hant
+scenario: 某組織將 40 名新進員工加入一個設定為使用群組型 Microsoft 365 E5 授權的安全性群組，但其中 15 位使用者在群組的 Licenses 窗格中出現授權錯誤。
+question: 新使用者的群組型授權最常因哪兩個問題而失敗？
+options:
+- id: a
+  text: 使用者尚未註冊 FIDO2 passkey
+- id: b
+  text: 缺少 Company branding 標誌或未驗證的自訂網域
+- id: c
+  text: 使用者缺少 UsageLocation 屬性，或現有直接授權中的服務方案發生衝突
+- id: d
+  text: 安全性群組使用動態使用者成員資格，而非指派的成員資格
+explanation:
+  correct: 群組型授權要求每位使用者都必須填入 UsageLocation；如果授權組合中的服務方案與另一個已指派的授權衝突，也會失敗。
+  wrong:
+    a: 驗證方法註冊與授權指派無關。
+    b: 品牌設定和自訂網域不會妨礙 Microsoft 365 授權指派。
+    d: 群組型授權完全支援動態使用者安全性群組。

@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: fr
+scenario: Un worker Service Bus récupère un message contenant un JSON mal formé qui échoue à la validation du schéma. Réessayer 10 fois avec la même charge utile gaspille des ressources de calcul avant que le message ne soit envoyé dans la file de lettres mortes.
+question: Comment le worker doit-il traiter immédiatement les messages définitivement mal formés ?
+options:
+- id: a
+  text: Laissez LockDuration expirer naturellement
+- id: b
+  text: Appelez receiver.abandon_message(msg) dans une boucle serrée
+- id: c
+  text: Appelez receiver.complete_message(msg) et ignorez l’erreur
+- id: d
+  text: Appelez receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: L’appel de dead_letter_message déplace directement un message poison impossible à traiter vers $DeadLetterQueue, avec des métadonnées de diagnostic, sans gaspiller les nouvelles tentatives de MaxDeliveryCount.
+  wrong:
+    a: Attendre l’expiration du verrou ralentit le traitement et déclenche des cycles complets de nouvelles tentatives.
+    b: L’abandon entraîne de nouvelles tentatives du même message défectueux jusqu’à MaxDeliveryCount.
+    c: La complétion supprime silencieusement le message sans laisser de trace dans la file de lettres mortes pour l’audit ou la relecture.

@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: ar
+scenario: ينشر منتِج إدخال البيانات بيانات وصفية للمستندات إلى موضوع Service Bus. يحتاج أحد الاشتراكات إلى الرسائل التي تحقق priority = 'high' OR doc_type = 'contract'، وقد تؤدي محاولات الشبكة أحيانًا إلى إعادة إرسال عملية التحميل نفسها.
+question: ما المزيج الذي يعالج التوجيه وإزالة التكرارات معًا؟
+options:
+- id: a
+  text: استخدم TrueFilter ومكّن كشف التكرارات بعد إنشاء الموضوع
+- id: b
+  text: ضع priority وdoc_type في متن JSON فقط وأرفق Correlation filter
+- id: c
+  text: ضع priority وdoc_type في application_properties، وأرفق SQL filter، وعيّن message_id حتميًا، ومكّن كشف التكرارات عند إنشاء الموضوع
+- id: d
+  text: استخدم Event Grid مع موضوع Service Bus من المستوى Basic
+explanation:
+  correct: تدعم SQL filters تعبيرات OR على application_properties، ويزيل وسيط الرسائل التكرارات من خلال كشف القيم المتطابقة لـ message_id، عند تمكين الميزة وقت إنشاء الموضوع.
+  wrong:
+    a: يقبل TrueFilter كل الرسائل، ولا يمكن تمكين RequiresDuplicateDetection بعد إنشاء الموضوع.
+    b: لا تستطيع مرشحات Service Bus قراءة متن JSON، كما تجمع Correlation filters الشروط باستخدام AND لا OR.
+    d: لا يدعم المستوى Basic في Service Bus الموضوعات أو الاشتراكات.

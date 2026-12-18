@@ -1,0 +1,16 @@
+id: sc100-q-0024
+exam: sc-100
+lang: de
+scenario: "Ein Cloud-Sicherheitsteam entdeckt, dass Hunderte von AWS-IAM-Rollen, GCP-Dienstkonten und Azure Managed Identities Platzhalterberechtigungen besitzen, die in der Praxis nie genutzt werden und verdeckte cloudübergreifende Eskalationspfade schaffen."
+question: "Welche Funktion erkennt ungenutzte Berechtigungen in Azure, AWS und GCP und erzeugt maßgeschneiderte Least-Privilege-Richtlinien?"
+options:
+  - { id: a, text: "Windows LAPS" }
+  - { id: b, text: "Azure Bastion Standard SKU" }
+  - { id: c, text: "Microsoft Defender for Office 365 Safe Links" }
+  - { id: d, text: "Cloud Infrastructure Entitlement Management (CIEM) über Defender for Cloud Permissions Management / Entra Permissions Management" }
+explanation:
+  correct: "CIEM (Microsoft Entra Permissions Management und Defender for Cloud Permissions Management) berechnet den Permission Creep Index über Azure, AWS und GCP hinweg und erstellt Least-Privilege-Richtlinien aus 90-Tage-Nutzungsdaten."
+  wrong:
+    a: "Windows LAPS rotiert lokale Administratorkennwörter auf Windows-Endpunkten."
+    b: "Azure Bastion sichert browserbasierte RDP- und SSH-Verbindungen zu VMs."
+    c: "Safe Links schützt URLs in E-Mails und Teams vor Phishing."

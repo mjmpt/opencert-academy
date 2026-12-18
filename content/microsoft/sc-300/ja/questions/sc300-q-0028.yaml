@@ -1,0 +1,20 @@
+id: sc300-q-0028
+exam: sc-300
+lang: ja
+scenario: 企業が、資格情報の漏えいや許可されていないデータセンターからのログインから自動化されたアプリケーション ID を保護するため、Microsoft Entra Workload ID Premium ライセンスを取得しました。
+question: ID Protection のリスク検出と Conditional Access のワークロード ID ポリシーの対象となるワークロード ID はどれですか？
+options:
+- id: a
+  text: 動的セキュリティ グループと管理単位
+- id: b
+  text: システム割り当ておよびユーザー割り当ての Azure マネージド ID のみ
+- id: c
+  text: オンプレミスの Group Managed Service Accounts (gMSAs) のみ
+- id: d
+  text: マネージド ID を除く、シングルテナントおよびマルチテナントのアプリケーション サービス プリンシパル
+explanation:
+  correct: Microsoft Entra ID Protection のワークロード ID 検出と Conditional Access はアプリケーション サービス プリンシパルに適用されます。Azure マネージド ID は対象外です。
+  wrong:
+    a: グループと管理単位はディレクトリ コンテナーであり、認証を行うワークロード ID ではありません。
+    b: マネージド ID の資格情報は Azure によって管理されており、現在、ID Protection のワークロード リスク検出の対象外です。
+    c: gMSA はオンプレミスの AD DS に対して認証を行うものであり、Entra ID Protection のワークロード ポリシーの対象ではありません。

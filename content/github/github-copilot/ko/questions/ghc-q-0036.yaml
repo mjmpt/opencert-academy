@@ -1,0 +1,20 @@
+id: ghc-q-0036
+exam: github-copilot
+lang: ko
+scenario: 개발자가 GitHub Copilot Chat에 영어가 아닌 언어로 일반적인 비코딩 법률 질문을 하고 답변이 부정확하거나 질문에서 벗어납니다.
+question: 여기에 해당하는 GitHub Copilot Chat의 문서화된 범위 제한은 무엇인가요?
+options:
+- id: a
+  text: MCP 서버를 설치하지 않으면 Copilot Chat이 모든 LLM 추론을 비활성화합니다
+- id: b
+  text: Copilot Chat은 SQL 쿼리만 지원하고 자연어 문장을 거부합니다
+- id: c
+  text: Copilot Chat은 Neovim에서만 작동하고 웹 브라우저는 무시합니다
+- id: d
+  text: Copilot Chat은 코딩 관련 질문을 위해 설계되었으며 기본 지원 언어는 영어입니다
+explanation:
+  correct: GitHub의 Application Card에는 Copilot Chat이 비코딩 질문에 답하도록 설계되지 않았으며 기본 지원 언어는 영어라고 명시되어 있습니다.
+  wrong:
+    a: MCP 서버는 선택적으로 Chat 기능을 확장하며 기본 Chat 프롬프트에 필수는 아닙니다.
+    b: Copilot Chat은 여러 프로그래밍 언어에 관한 자연어 코딩 질문을 처리합니다.
+    c: Neovim은 자동 완성에 중점을 둡니다. Chat은 VS Code, Visual Studio, JetBrains, Eclipse, GitHub.com, Mobile, Windows Terminal에서 실행됩니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: de
+scenario: Eine verwaltete Identität in Container Apps muss SecretClient.get_secret in einem Azure Key Vault mit RBAC aufrufen. Sie hat derzeit die Rolle Contributor für den Vault, aber get_secret gibt 403 Forbidden zurück.
+question: Welche Rollenzuweisung behebt den 403-Fehler mit den geringsten Berechtigungen?
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: Owner für die Ressourcengruppe
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor verwaltet nur Vault-Eigenschaften. Key Vault Secrets User gewährt die Datenebenenberechtigung, geheime Werte mit den geringsten erforderlichen Berechtigungen zu lesen.
+  wrong:
+    a: Storage Blob Data Contributor gewährt Zugriff auf Azure Storage und nicht auf Key Vault.
+    b: Key Vault Administrator gewährt vollständige Kontrolle über Schlüssel, Geheimnisse und Zertifikate und verletzt damit das Prinzip der geringsten Berechtigungen für eine schreibgeschützte Anwendung.
+    c: Owner ist eine ARM-Steuerungsebenenrolle und gewährt unter Azure RBAC weiterhin keinen Datenebenenzugriff zum Lesen von Geheimnissen.

@@ -1,0 +1,20 @@
+id: sc100-q-0040
+exam: sc-100
+lang: ko
+scenario: Azure App Service에서 실행되는 웹 애플리케이션 앞에 Azure WAF가 활성화된 Azure Front Door가 배치되어 있습니다. 보안 검토 중 호출자가 *.azurewebsites.net 호스트 이름에 직접 연결해 WAF 보호를 우회할 수 있다는 사실이 확인됐습니다.
+question: Azure Front Door WAF 우회를 방지하려면 어떤 App Service 제어를 적용해야 하나요?
+options:
+- id: a
+  text: App Service를 Sandbox 구독으로 이동합니다.
+- id: b
+  text: 모든 공용 IP에서 포트 21을 통한 FTPS 배포를 활성화합니다.
+- id: c
+  text: App Service에서 HTTPS 전용 리디렉션을 사용하지 않도록 설정합니다.
+- id: d
+  text: App Service 인바운드 액세스를 AzureFrontDoor.Backend와 정확히 일치하는 X-Azure-FDID 헤더로 제한하거나 Private Link 원본을 사용하고 FTP/SCM 기본 인증을 사용하지 않도록 설정합니다.
+explanation:
+  correct: AzureFrontDoor.Backend 서비스 태그와 테넌트 고유의 X-Azure-FDID 헤더를 모두 사용해 인바운드 트래픽을 필터링하거나, Front Door Premium에서 Private Link 원본을 사용하면 공격자가 WAF를 우회해 직접 접속하거나 다른 테넌트의 Front Door를 통해 접속하는 것을 막을 수 있습니다.
+  wrong:
+    a: Sandbox 구독을 사용해도 공용 원본에 직접 접근하는 우회 방법은 차단되지 않습니다.
+    b: FTP/FTPS를 열어 두면 WAF 외부에 레거시 자격 증명 공격 경로가 생깁니다.
+    c: HTTPS를 사용하지 않도록 설정하면 세션 쿠키와 트래픽이 평문으로 노출됩니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0050
+exam: sc-100
+lang: ja
+scenario: SOC は、ユーザーが Microsoft Teams のメッセージやメールに含まれる悪意のある URL をクリックするのを防ぎ、配信後に判明したフィッシングメールをすべての受信トレイから自動的に削除し、フィッシングシミュレーションキャンペーンを実施する必要があります。
+question: これらすべての機能を提供する Microsoft Defender for Office 365 のプランはどれですか？
+options:
+- id: a
+  text: Exchange Online Protection (EOP) のみ
+- id: b
+  text: Microsoft Defender for Office 365 Plan 2
+- id: c
+  text: Microsoft Defender for Storage
+- id: d
+  text: Azure Web Application Firewall
+explanation:
+  correct: Defender for Office 365 Plan 2 は、Plan 1 の Safe Links/Safe Attachments (メールと Teams に対応) に加え、Automated Investigation and Response (AIR)、ZAP、Threat Explorer、Attack Simulation Training を組み合わせて提供します。
+  wrong:
+    a: EOP は基本的なスパム対策とマルウェア対策を提供しますが、Safe Links、Safe Attachments、AIR、Attack Simulation Training はありません。
+    c: Defender for Storage は Azure Blob と Files のストレージアカウントを保護します。
+    d: Azure WAF が保護するのは HTTP/HTTPS Web アプリケーションであり、Teams やメールのフィッシングキャンペーンではありません。

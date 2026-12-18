@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: pt-br
+scenario: Um serviço Python usa o Azure App Configuration com uma referência do Key Vault (OpenAI:ApiKey) sob o rótulo prod. A identidade gerenciada do aplicativo tem App Configuration Data Reader, mas o carregamento da configuração falha ao resolver OpenAI:ApiKey.
+question: Por que a resolução da referência do Key Vault falhou?
+options:
+- id: a
+  text: A identidade gerenciada do aplicativo também precisa de Key Vault Secrets User no Key Vault de destino
+- id: b
+  text: É necessário conceder Key Vault Administrator ao App Configuration para que ele copie internamente os valores dos segredos
+- id: c
+  text: Não é possível usar referências do Key Vault com rótulos de ambiente como prod
+- id: d
+  text: A chave Sentinel precisa ser excluída para que as referências do Key Vault sejam resolvidas
+explanation:
+  correct: O App Configuration armazena somente o ponteiro do URI do segredo; o provedor Python resolve o segredo diretamente no Key Vault usando a credencial do próprio aplicativo, que precisa de Key Vault Secrets User.
+  wrong:
+    b: O App Configuration nunca atua como proxy nem copia segredos em texto sem formatação do Key Vault.
+    c: As referências do Key Vault funcionam com rótulos como prod, assim como as configurações regulares.
+    d: A chave Sentinel controla a atualização dinâmica e não impede a resolução das referências do Key Vault.

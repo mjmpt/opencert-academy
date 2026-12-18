@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: fr
+scenario: Vous souhaitez déployer le classeur intégré Conditional Access Insights and Reporting et le classeur Sign-ins using legacy authentication dans le centre d’administration Microsoft Entra.
+question: Que faut-il faire avant que les classeurs Microsoft Entra affichent des données de télémétrie ?
+options:
+- id: a
+  text: Activer Security Defaults
+- id: b
+  text: Installer l’agent Microsoft Entra Connect Health sur chaque poste de travail
+- id: c
+  text: Configurer les paramètres Diagnostic pour envoyer Microsoft Entra SignInLogs vers un espace de travail Azure Monitor Log Analytics (avec Entra ID P1 ou P2)
+- id: d
+  text: Publier un connecteur Application Proxy
+explanation:
+  correct: Les classeurs Microsoft Entra sont des tableaux de bord Azure Monitor qui interrogent un espace de travail Log Analytics alimenté par les paramètres Diagnostic (et nécessitent P1 ou P2).
+  wrong:
+    a: Security Defaults n’alimente pas les classeurs Log Analytics.
+    b: Connect Health surveille les serveurs AD DS, AD FS et Connect Sync, et non les connexions des postes de travail utilisées par les classeurs.
+    d: Les connecteurs Application Proxy publient des applications web locales et n’alimentent pas les classeurs Entra.

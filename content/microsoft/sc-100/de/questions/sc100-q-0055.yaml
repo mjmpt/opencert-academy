@@ -1,0 +1,16 @@
+id: sc100-q-0055
+exam: sc-100
+lang: de
+scenario: "Eine Fintech-API-Plattform betreibt Azure API Management (APIM) im Internal-VNet-Modus vor AKS-Microservices. Öffentliche Kunden rufen APIs über HTTPS auf, und die Sicherheit erfordert zentrale Prüfung von JWT-OAuth-Claims, nutzerbezogene Ratenbegrenzung, Layer-7-OWASP-Exploit-Blockierung und API-Anomalieüberwachung."
+question: "Welche Architektur erfüllt alle Anforderungen?"
+options:
+  - { id: a, text: "APIM entfernen und AKS-Node-Ports direkt über öffentliche IPs freigeben" }
+  - { id: b, text: "APIM im öffentlichen External-Modus mit WAF im Detection-Modus betreiben und allein auf Ocp-Apim-Subscription-Key-Header vertrauen" }
+  - { id: c, text: "Vor Internal APIM ein Azure Application Gateway WAF v2 im Prevention-Modus schalten, in APIM die Richtlinien validate-azure-ad-token und rate-limit-by-key durchsetzen und Defender for APIs aktivieren" }
+  - { id: d, text: "Die JWT-Validierung in APIM deaktivieren und Client-Geheimnisse im Browser-JavaScript speichern" }
+explanation:
+  correct: "Application Gateway WAF v2 (Prevention-Modus) bietet Layer-7-OWASP-Blockierung vor Internal-VNet-APIM, APIM-Richtlinien erzwingen Entra-JWT-Prüfung und Ratenbegrenzungen, und Defender for APIs erkennt API-Top-10-Bedrohungen."
+  wrong:
+    a: "Das öffentliche Freigeben von AKS-Node-Ports entfernt sowohl L7-WAF als auch API-Vermittlung."
+    b: "Eine WAF im Detection-Modus blockiert keine Angriffe, und statische Subscription Keys ersetzen keine OAuth-JWT-Identitätsprüfung."
+    d: "Das Deaktivieren von JWT-Prüfungen und das Ablegen von Geheimnissen in Client-JavaScript zerstört die Authentifizierung vollständig."

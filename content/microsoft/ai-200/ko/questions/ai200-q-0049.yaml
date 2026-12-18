@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: ko
+scenario: 규정 준수 요구 사항에 따라 관리자 계정이 침해되더라도 운영 환경 Azure Key Vault에서 삭제된 secret을 90일 soft-delete 보존 기간이 끝나기 전에 영구 삭제할 수 없어야 합니다.
+question: 이 요구 사항을 보장하는 Key Vault 기능은 무엇인가요?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: RBAC가 없는 vault access policies
+- id: c
+  text: SecretClient에서 secret version IDs 고정
+- id: d
+  text: retention-days를 7로 설정
+explanation:
+  correct: Purge protection은 보존 기간이 끝날 때까지 soft-deleted vault와 secret을 영구 삭제하지 못하게 하며, 활성화한 뒤에는 비활성화할 수 없습니다.
+  wrong:
+    b: Legacy access policies는 권한이 높은 사용자가 soft-deleted 항목을 purge하는 것을 막지 않습니다.
+    c: 클라이언트 코드에서 version을 고정해도 vault 객체가 purge되는 것을 막을 수 없습니다.
+    d: retention days를 7로 줄이면 복구 가능 기간이 단축될 뿐, 조기 purge를 막을 수 없습니다.

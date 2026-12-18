@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: it
+scenario: Una revisione di Container App ha una regola KEDA azure-servicebus con messageCount impostato su 10, minReplicas su 0 e maxReplicas su 15. Arrivano esattamente 80 messaggi attivi in coda, senza altre regole per CPU o HTTP.
+question: A quante repliche punta KEDA prima che si applichi un qualsiasi periodo di cooldown?
+options:
+- id: a
+  text: 1 replica
+- id: b
+  text: 8 repliche
+- id: c
+  text: 10 repliche
+- id: d
+  text: 15 repliche
+explanation:
+  correct: Nello scaler KEDA azure-servicebus, messageCount specifica il numero di messaggi obiettivo per replica, quindi 80 messaggi divisi per 10 per replica puntano a 8 repliche, entro il limite di maxReplicas pari a 15.
+  wrong:
+    a: KEDA scala direttamente verso il rapporto desiderato, anziché aumentare il numero totale di repliche di una sola unità per volta.
+    c: 10 è la soglia messageCount per replica, non il numero di repliche calcolato.
+    d: 15 è il limite maxReplicas, che viene raggiunto solo con almeno 150 messaggi.

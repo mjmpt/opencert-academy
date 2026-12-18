@@ -1,0 +1,20 @@
+id: ghc-q-0055
+exam: github-copilot
+lang: pt-br
+scenario: Uma empresa compra o GitHub Copilot Business e quer preservar a elegibilidade para o Copilot Copyright Commitment da Microsoft e do GitHub, que oferece indenização contratual por propriedade intelectual.
+question: Que condição técnica de política a empresa precisa manter?
+options:
+- id: a
+  text: Atribuir aos desenvolvedores licenças pessoais do Copilot Free em vez de licenças Business
+- id: b
+  text: Mudar `Suggestions matching public code` para `Allow` em todas as organizações
+- id: c
+  text: Manter ativados os filtros de segurança e as mitigações integrados, incluindo o bloqueio de sugestões que correspondam a código público, e evitar infrações intencionais
+- id: d
+  text: Desativar o CodeQL e a verificação de segredos em todos os repositórios
+explanation:
+  correct: As proteções contratuais de propriedade intelectual do Copilot Copyright Commitment se aplicam aos planos comerciais Business e Enterprise somente quando os clientes mantêm as mitigações integradas, como a filtragem de código público, ativadas e não geram intencionalmente material que infrinja direitos.
+  wrong:
+    a: O Copilot Free não está coberto pelos termos comerciais de indenização de propriedade intelectual para empresas.
+    b: Desativar o bloqueio de código público desativa uma mitigação necessária para a indenização de propriedade intelectual.
+    d: Desativar a verificação de segurança enfraquece os controles de segurança, em vez de satisfazer as mitigações contratuais.

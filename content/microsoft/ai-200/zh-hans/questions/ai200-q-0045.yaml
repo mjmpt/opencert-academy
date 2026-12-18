@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: zh-hans
+scenario: 你将 Flex Consumption Function App 上的 AzureWebJobsStorage 连接字符串替换为 AzureWebJobsStorage__accountName，并使用系统分配的托管标识后，主机无法获取触发器锁。
+question: 主机存储帐户缺少哪个 RBAC 角色？
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: 基于标识的主机存储需要 Storage Blob Data Owner（如果使用这些触发器，还需要 Queue/Table 数据角色），以便 Functions 主机管理容器租约和状态。
+  wrong:
+    b: Reader 只有控制平面读取权限，无法创建 blob 或租用锁。
+    c: Key Vault Secrets User 适用于 Key Vault，而不是 Azure Storage blob。
+    d: AcrPull 用于从 Azure Container Registry 拉取映像。

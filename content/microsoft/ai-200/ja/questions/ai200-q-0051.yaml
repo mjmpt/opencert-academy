@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: ja
+scenario: Key Vault に保存された認証情報を、expires_on 日の30日前に、タイマーで Key Vault をポーリングせずにローテーションする Azure Function を自動化したいと考えています。
+question: ローテーション Function に必要な Event Grid イベントの種類と Key Vault RBAC ロールはどれですか？
+options:
+- id: a
+  text: Microsoft.Storage.BlobCreated イベントと Contributor ロール
+- id: b
+  text: Microsoft.KeyVault.SecretExpired イベントと Key Vault Secrets User ロール
+- id: c
+  text: Microsoft.KeyVault.SecretNearExpiry イベントと Key Vault Secrets Officer ロール
+- id: d
+  text: Microsoft.KeyVault.SecretNearExpiry イベントと Reader ロール
+explanation:
+  correct: Key Vault は expires_on の30日前に SecretNearExpiry を発行します。新しいシークレットバージョンを書き込むには、ローテーション Function に Key Vault Secrets Officer が必要です（さらに対象リソースの操作権限も必要です）。
+  wrong:
+    a: Storage BlobCreated は Key Vault の有効期限メタデータを監視しません。また、Contributor ではデータプレーンのシークレットを書き込めません。
+    b: SecretExpired は有効期限が切れた後にのみ発生します。また、Key Vault Secrets User は読み取り専用で、set_secret を呼び出せません。
+    d: Reader では Key Vault のシークレット値を読み取ることも書き込むこともできません。

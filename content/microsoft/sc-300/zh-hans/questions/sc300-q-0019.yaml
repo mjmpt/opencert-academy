@@ -1,0 +1,16 @@
+id: sc300-q-0019
+exam: sc-300
+lang: zh-hans
+scenario: "使用 Microsoft Entra 已加入的 Windows 11 笔记本电脑的用户通过 Windows Hello 企业版进行身份验证，并且需要在不部署内部企业 PKI 的情况下单点登录到本地 SMB 文件共享和 Azure Files。"
+question: "您应部署哪种 Windows Hello 企业版信任模型？"
+options:
+  - { id: a, text: "旧版 NTLM 直通" }
+  - { id: b, text: "使用本地企业根 CA 的证书信任" }
+  - { id: c, text: "使用 Microsoft Entra Kerberos 的云 Kerberos 信任 (Cloud Kerberos trust)" }
+  - { id: d, text: "短信一次性密码配合 SSPR" }
+explanation:
+  correct: "云 Kerberos 信任使用 Microsoft Entra Kerberos 作为云 KDC，为本地 SMB 共享和 Azure Files 颁发部分 Kerberos TGT，无需部署内部 PKI。"
+  wrong:
+    a: "NTLM 不提供 Windows Hello 企业版 Kerberos SSO。"
+    b: "证书信任需要为用户和 DC 证书部署并维护企业 PKI。"
+    d: "短信一次性密码和 SSPR 不会为 SMB 文件共享颁发 Kerberos 票证。"

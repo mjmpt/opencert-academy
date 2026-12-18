@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: fr
+scenario: Une Azure Function doit s’exécuter uniquement lorsque des blobs .pdf sont créés dans le conteneur raw-uploads d’un compte Azure Storage, en ignorant les fichiers .tmp et les suppressions.
+question: Quels paramètres d’abonnement Event Grid filtrent les événements indésirables avant l’appel de la Function ?
+options:
+- id: a
+  text: Utilisez la modification du schéma d’entrée Event Grid sur une rubrique système existante
+- id: b
+  text: Un filtre SQL Service Bus qui inspecte le corps binaire du PDF
+- id: c
+  text: Configurez la mise en file de lettres mortes vers le conteneur raw-uploads sans aucun filtre de sujet
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/, et subject-ends-with .pdf
+explanation:
+  correct: Les filtres de type d’événement d’un abonnement Event Grid, associés aux filtres de préfixe et de suffixe du sujet, écartent les événements qui ne concernent pas les blobs PDF créés avant l’appel de l’Azure Function.
+  wrong:
+    a: Les schémas d’entrée sont fixes lors de la création de la rubrique et ne filtrent pas les fichiers PDF BlobCreated.
+    b: Les filtres Service Bus ne peuvent pas inspecter les charges utiles binaires PDF ni les rubriques système Storage directement.
+    c: Écrire les messages de lettres mortes dans le conteneur raw-uploads surveillé sans filtres peut déclencher une boucle infinie d’appels.

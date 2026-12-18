@@ -1,0 +1,20 @@
+id: sc300-q-0022
+exam: sc-300
+lang: pt-br
+scenario: Uma política de Conditional Access deve bloquear clientes de autenticação herdada, como IMAP, POP3 e SMTP AUTH, em todo o tenant, permitindo navegadores modernos e clientes Outlook para dispositivos móveis.
+question: Qual condição você deve definir como alvo na política de Conditional Access com Grant definido como Block access?
+options:
+- id: a
+  text: 'Device platforms: Android and iOS'
+- id: b
+  text: 'Client apps: Exchange ActiveSync clients and Other clients'
+- id: c
+  text: 'Locations: Any location'
+- id: d
+  text: 'Filter for devices: device.isCompliant -eq False'
+explanation:
+  correct: Em Client apps, Exchange ActiveSync clients e Other clients correspondem a protocolos de autenticação herdada que não dão suporte a MFA.
+  wrong:
+    a: Device platforms tem como alvo os sistemas operacionais, o que também bloquearia os aplicativos modernos Outlook para dispositivos móveis.
+    c: Bloquear Any location sem filtros de client app também bloqueia logins em navegadores modernos.
+    d: Os filtros de dispositivo avaliam a conformidade do dispositivo, e não o tipo de protocolo de autenticação.

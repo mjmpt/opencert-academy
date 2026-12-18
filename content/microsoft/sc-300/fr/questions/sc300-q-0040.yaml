@@ -1,0 +1,16 @@
+id: sc300-q-0040
+exam: sc-300
+lang: fr
+scenario: "Un administrateur crée une nouvelle collection d'applications nommée Finance Apps dans le portail Mes applications (My Apps) et y ajoute Salesforce, même si les utilisateurs du marketing ne sont pas attribués à Salesforce."
+question: "Que verra un utilisateur du marketing dans le portail Mes applications (My Apps) ?"
+options:
+  - { id: a, text: "L'utilisateur du marketing obtient automatiquement l'accès à Salesforce via la collection" }
+  - { id: b, text: "L'utilisateur du marketing voit Salesforce uniquement si Affectation requise ? (Assignment required?) est défini sur Oui" }
+  - { id: c, text: "L'utilisateur du marketing peut parcourir toutes les collections du locataire et contourner les attributions d'applications" }
+  - { id: d, text: "La collection filtre uniquement les applications auxquelles l'utilisateur est déjà attribué ; Salesforce n'accorde donc aucun accès et n'apparaît pas pour les utilisateurs du marketing non attribués" }
+explanation:
+  correct: "Les collections d'applications organisent et filtrent les vignettes dans My Apps pour les applications auxquelles un utilisateur est déjà autorisé à accéder ; l'ajout d'une application à une collection n'accorde jamais de nouvelles autorisations."
+  wrong:
+    a: "Les collections n'accordent pas d'autorisations d'application ni d'attributions de rôles."
+    b: "Assignment required? = Yes bloque l'accès à Salesforce pour les utilisateurs non attribués."
+    c: "Les collections ne contournent jamais les attributions d'utilisateurs ou de groupes des applications d'entreprise."

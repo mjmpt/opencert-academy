@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: ja
+scenario: 運用チームは、Service Bus の DeadletteredMessages がゼロを超えたとき、オンコール用メール配布リストと webhook に1分間隔ですぐに通知したいと考えています。また、RAG のカスタム p95 遅延が3秒を超えた場合には、別のアラートを出したいと考えています。
+question: 最適な Azure Monitor アラート構成はどれですか？
+options:
+- id: a
+  text: エンジニアが週に1度、手動で KQL クエリを実行する
+- id: b
+  text: Action Group を設定せず、Service Bus の dead-letter 数を対象に Activity Log Alert を作成する
+- id: c
+  text: AzureActivity を60分ごとにポーリングする Log Search Alert を2つ作成する
+- id: d
+  text: Service Bus の DeadletteredMessages を対象にした Metric Alert と、AppRequests に対する KQL の Log Search Alert を作成し、両方を Action Group に接続する
+explanation:
+  correct: Metric Alert は DeadletteredMessages などの数値のプラットフォームカウンターを1分間隔で迅速に評価できます。Log Search Alert は AppRequests に対する KQL のパーセンタイルクエリを評価し、Action Group は通知や webhook を送信します。
+  wrong:
+    a: 週に1度の手動クエリでは、本番環境のインシデントを見逃します。
+    b: Activity Log Alert が監視するのは ARM の管理操作であり、メッセージ数ではありません。また、Action Group を設定しないアラートは通知を送信しません。
+    c: AzureActivity には Service Bus キューの件数や AppRequests の遅延は含まれません。

@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: ar
+scenario: استبدلت سلسلة الاتصال AzureWebJobsStorage في تطبيق Function App ضمن Flex Consumption بالإعداد AzureWebJobsStorage__accountName باستخدام هوية مُدارة معيّنة من النظام، لكن المضيف تعذّر عليه الحصول على أقفال المشغّلات.
+question: ما دور RBAC المفقود على حساب تخزين المضيف؟
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: يتطلب تخزين المضيف القائم على الهوية دور Storage Blob Data Owner (إضافةً إلى أدوار بيانات Queue/Table عند استخدام تلك المشغّلات) ليتمكن مضيف Functions من إدارة تأجيرات الحاويات والحالة.
+  wrong:
+    b: يتيح Reader القراءة فقط على مستوى التحكم، ولا يمكنه إنشاء blobs أو تأجير الأقفال.
+    c: ينطبق Key Vault Secrets User على Key Vault، وليس على blobs في Azure Storage.
+    d: ينطبق AcrPull على سحب الصور من Azure Container Registry.

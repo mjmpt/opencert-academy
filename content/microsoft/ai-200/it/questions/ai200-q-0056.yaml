@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: it
+scenario: Tre microservizi Python esportano span OpenTelemetry nella stessa risorsa Application Insights. In Application Map, tutti e tre i servizi confluiscono in un unico nodo anonimo e il sampling interrompe le tracce tra i servizi.
+question: Quali due correzioni risolvono la separazione in Application Map e mantengono integro il sampling distribuito?
+options:
+- id: a
+  text: Registrare tutto a livello Debug in ContainerAppSystemLogs_CL
+- id: b
+  text: Impostare lo stesso APPINSIGHTS_INSTRUMENTATIONKEY e disabilitare le intestazioni traceparent
+- id: c
+  text: Usare un head sampling casuale indipendente per ogni servizio, senza propagazione del parent
+- id: d
+  text: Impostare un OTEL_SERVICE_NAME distinto per ogni microservizio e usare il parent-based sampling tramite sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME imposta cloud_RoleName (AppRoleName), così ogni servizio appare come nodo distinto in Application Map, mentre il parent-based sampling rispetta la decisione di sampling ricevuta a monte tramite traceparent.
+  wrong:
+    a: I log di sistema non popolano i nodi dei servizi di Application Map né correggono il sampling OTel interrotto.
+    b: Disabilitare traceparent interrompe la correlazione delle tracce distribuite tra i servizi.
+    c: Un sampling indipendente e non coordinato scarta gli span figlio dei cui span padre è stata mantenuta la traccia, creando tracce incomplete.

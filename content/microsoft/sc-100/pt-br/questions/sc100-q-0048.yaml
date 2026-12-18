@@ -1,0 +1,20 @@
+id: sc100-q-0048
+exam: sc-100
+lang: pt-br
+scenario: Uma empresa quer desativar seus concentradores de SSL VPN expostos à internet. Funcionários remotos gerenciados precisam acessar compartilhamentos SMB internos, portas TCP ERP personalizadas e hosts de salto RDP. Um administrador também quer que um acesso amplo por IP sobreposto seja substituído por regras de MFA mais rígidas nos hosts de salto RDP.
+question: Como você deve projetar a arquitetura ZTNA?
+options:
+- id: a
+  text: Atribuir Global Administrator a todos os funcionários remotos para que possam gerenciar o Quick Access
+- id: b
+  text: Implantar Microsoft Entra Application Proxy para SMB e portas ERP TCP sem camada de aplicação
+- id: c
+  text: Abrir a porta TCP 3389 de entrada diretamente nos firewalls do datacenter para todos os IPs residenciais
+- id: d
+  text: Implantar conectores Entra Private Network redundantes somente de saída, configurar Quick Access para os serviços internos básicos e configurar Per-App Access com Conditional Access mais rígido nos hosts de salto RDP
+explanation:
+  correct: Entra Private Access oferece suporte a qualquer protocolo TCP/UDP por meio de conectores somente de saída; quando há sobreposição de intervalos de IP/porta, Per-App Access tem precedência sobre Quick Access para aplicar Conditional Access mais rígido com MFA/PAW.
+  wrong:
+    a: Conceder Global Admin viola completamente o princípio do menor privilégio.
+    b: Entra Application Proxy oferece suporte apenas a aplicativos Web HTTP/HTTPS, não a SMB nem a portas TCP/RDP arbitrárias.
+    c: Expor a porta RDP 3389 publicamente facilita ataques imediatos de força bruta e comprometimentos por ransomware.

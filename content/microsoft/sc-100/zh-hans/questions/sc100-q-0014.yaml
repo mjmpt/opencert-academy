@@ -1,0 +1,20 @@
+id: sc100-q-0014
+exam: sc-100
+lang: zh-hans
+scenario: 在一起商务电子邮件入侵调查中，法律顾问要求提供加密和取证证据，以证明攻击者是否确实通过 Graph API 或 IMAP 读取了特定机密电子邮件，并要求 Microsoft 365 审核日志保留 2 年。
+question: 安全运营架构必须包含哪项审核功能？
+options:
+- id: a
+  text: Microsoft Purview Audit (Standard)，默认保留 180 天
+- id: b
+  text: Microsoft Purview Audit (Premium)，包含 MailItemsAccessed 取证事件和扩展审核保留策略
+- id: c
+  text: 仅使用 Azure Activity Log 诊断设置
+- id: d
+  text: Windows LAPS 密码检索日志
+explanation:
+  correct: Purview Audit (Premium) 提供 MailItemsAccessed 取证遥测数据，可用于确定哪些邮件被读取或同步，并支持默认保留 1 年，也可通过附加功能延长至最多 10 年。
+  wrong:
+    a: Audit (Standard) 保留日志 180 天，且不包含智能 MailItemsAccessed 取证日志记录。
+    c: Azure Activity Logs 记录 ARM 控制平面操作，不记录 Exchange 邮箱项目访问。
+    d: Windows LAPS 日志追踪 Windows 设备上的本地管理员密码读取情况。

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: ko
+scenario: Azure Function이 Azure Storage 계정의 raw-uploads 컨테이너에 .pdf Blob이 생성될 때만 실행되어야 하며, .tmp 파일과 삭제 이벤트는 무시해야 합니다.
+question: Function을 호출하기 전에 불필요한 이벤트를 걸러내는 Event Grid 구독 설정은 무엇인가요?
+options:
+- id: a
+  text: 기존 시스템 토픽에서 Event Grid 입력 스키마를 변경합니다
+- id: b
+  text: PDF 바이너리 본문을 검사하는 Service Bus SQL filter를 사용합니다
+- id: c
+  text: subject 필터 없이 raw-uploads 컨테이너로 배달 못한 편지 처리를 설정합니다
+- id: d
+  text: included-event-types를 Microsoft.Storage.BlobCreated로 설정하고, subject-begins-with를 /blobServices/default/containers/raw-uploads/blobs/로, subject-ends-with를 .pdf로 설정합니다
+explanation:
+  correct: Event Grid 구독의 이벤트 유형 필터에 subject 접두사 및 접미사 필터를 추가하면 BlobCreated가 아닌 이벤트와 PDF가 아닌 이벤트가 Azure Function 호출 전에 제외됩니다.
+  wrong:
+    a: 입력 스키마는 토픽 생성 시 고정되며 BlobCreated PDF 이벤트를 필터링하지 않습니다.
+    b: Service Bus 필터는 PDF 바이너리 페이로드나 Storage 시스템 토픽을 직접 검사할 수 없습니다.
+    c: 필터 없이 배달 못한 메시지를 감시 중인 raw-uploads 컨테이너에 다시 쓰면 무한 호출 루프가 발생할 수 있습니다.

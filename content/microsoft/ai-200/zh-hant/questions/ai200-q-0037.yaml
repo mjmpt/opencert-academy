@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: zh-hant
+scenario: 聊天文件更新會以相同的 document_id 傳送至 Service Bus 佇列，必須嚴格依照 FIFO 順序處理；不同 document_id 的更新則可以平行處理。
+question: 哪項 Service Bus 功能符合這項需求？
+options:
+- id: a
+  text: 建立佇列時啟用工作階段（RequiresSession），並將 session_id 設為 document_id
+- id: b
+  text: 在現有佇列上啟用重複偵測，但不變更訊息
+- id: c
+  text: 在多個工作人員間將接收模式設為 ReceiveAndDelete
+- id: d
+  text: 建立具有 subject 篩選條件的 Event Grid 系統主題
+explanation:
+  correct: Service Bus 工作階段可確保每個 session_id 內嚴格依 FIFO 順序處理，同時允許不同 session_id 由不同工作人員並行處理。
+  wrong:
+    b: 重複偵測會丟棄具有相同 MessageId 的訊息，但不會確保不同工作人員間的 FIFO 處理順序。
+    c: ReceiveAndDelete 會讓多個工作人員並行處理訊息，導致順序錯亂。
+    d: Event Grid 不保證嚴格的 FIFO 訊息順序。

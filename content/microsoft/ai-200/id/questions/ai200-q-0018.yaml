@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: id
+scenario: Aplikasi chat AI multiwilayah menggunakan Azure Cosmos DB for NoSQL. Pengguna harus selalu langsung melihat pesan yang baru mereka kirim saat melakukan pembacaan berikutnya, dengan biaya RU pembacaan tetap 1x.
+question: Tingkat konsistensi mana yang memenuhi kedua persyaratan tersebut?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Konsistensi Session (default) menjamin pembacaan atas penulisan sendiri dalam sesi klien dengan biaya RU pembacaan 1x.
+  wrong:
+    a: Konsistensi Strong memerlukan biaya RU pembacaan 2x dan melarang penulisan multiwilayah.
+    c: Konsistensi Bounded Staleness juga memerlukan biaya RU pembacaan 2x karena pembacaan kuorum beberapa replika.
+    d: Konsistensi Eventual memerlukan biaya RU pembacaan 1x, tetapi tidak menjamin pengguna langsung dapat membaca penulisannya sendiri.

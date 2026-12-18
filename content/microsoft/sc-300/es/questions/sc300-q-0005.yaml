@@ -1,0 +1,20 @@
+id: sc300-q-0005
+exam: sc-300
+lang: es
+scenario: Un administrador eliminó accidentalmente una cuenta de usuario solo en la nube en el centro de administración de Microsoft Entra hace 12 días y no la purgó de Deleted users.
+question: ¿Qué ocurre cuando el administrador restaura hoy al usuario?
+options:
+- id: a
+  text: El usuario se restaura con el Object ID original y las pertenencias a grupos dentro del período de 30 días
+- id: b
+  text: El usuario recibe un Object ID completamente nuevo y debe volver a agregarse a todos los grupos de seguridad
+- id: c
+  text: La cuenta no se puede restaurar porque la eliminación temporal dura solo 7 días
+- id: d
+  text: Solo se puede recuperar un usuario en la nube mediante una restauración de la papelera de reciclaje de Active Directory local
+explanation:
+  correct: Los usuarios eliminados temporalmente de Microsoft Entra se pueden recuperar durante 30 días. Se conserva su Object ID original y la mayoría de sus pertenencias a grupos.
+  wrong:
+    b: La restauración dentro de los 30 días conserva el Object ID original en lugar de asignar uno nuevo.
+    c: El período de retención de la eliminación temporal en Microsoft Entra ID es de 30 días, no de 7.
+    d: Los usuarios solo en la nube se administran y restauran directamente en Microsoft Entra ID, no en AD DS local.

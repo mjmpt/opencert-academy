@@ -1,0 +1,20 @@
+id: ghc-q-0028
+exam: github-copilot
+lang: pt-br
+scenario: Um script de operações precisa atribuir licenças Copilot Business à equipe `platform-eng` usando a GitHub REST API com um fine-grained token.
+question: Qual endpoint e permissão do token o script deve usar?
+options:
+- id: a
+  text: '`DELETE /orgs/{org}/copilot/billing` com permissões para endereços de e-mail de usuários'
+- id: b
+  text: '`GET /orgs/{org}/copilot/billing/seats` com apenas o escopo `public_repo`'
+- id: c
+  text: '`POST /orgs/{org}/copilot/billing/selected_users` com slugs de equipes e o escopo `read:org`'
+- id: d
+  text: '`POST /orgs/{org}/copilot/billing/selected_teams` com permissão de gravação de organização para GitHub Copilot Business'
+explanation:
+  correct: '`POST /orgs/{org}/copilot/billing/selected_teams` adiciona equipes à assinatura Copilot de uma organização e exige acesso de gravação nas permissões de organização de `GitHub Copilot Business` (ou `manage_billing:copilot` em tokens clássicos).'
+  wrong:
+    a: '`DELETE /orgs/{org}/copilot/billing` não é o endpoint para atribuir licenças a equipes.'
+    b: '`GET .../billing/seats` apenas lista as atribuições de licenças, e `public_repo` não permite gerenciar o faturamento do Copilot.'
+    c: '`selected_users` tem como alvo nomes de usuário, não equipes, e `read:org` é somente leitura.'

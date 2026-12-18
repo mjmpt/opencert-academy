@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: es
+scenario: Quieres que una Azure Function automatizada rote una credencial almacenada en Key Vault 30 días antes de la fecha expires_on, sin consultar Key Vault periódicamente mediante un temporizador.
+question: ¿Qué tipo de evento de Event Grid y qué rol RBAC de Key Vault necesita la Function de rotación?
+options:
+- id: a
+  text: Evento Microsoft.Storage.BlobCreated y rol Contributor
+- id: b
+  text: Evento Microsoft.KeyVault.SecretExpired y rol Key Vault Secrets User
+- id: c
+  text: Evento Microsoft.KeyVault.SecretNearExpiry y rol Key Vault Secrets Officer
+- id: d
+  text: Evento Microsoft.KeyVault.SecretNearExpiry y rol Reader
+explanation:
+  correct: Key Vault emite SecretNearExpiry 30 días antes de expires_on, y la Function de rotación necesita Key Vault Secrets Officer (además de los permisos de operador en el recurso de destino) para escribir la nueva versión del secreto.
+  wrong:
+    a: BlobCreated de Storage no supervisa los metadatos de expiración de Key Vault, y Contributor no puede escribir secretos en el plano de datos.
+    b: SecretExpired se activa solo después de la expiración, y Key Vault Secrets User es de solo lectura y no puede llamar a set_secret.
+    d: Reader no puede leer ni escribir los valores de los secretos de Key Vault.

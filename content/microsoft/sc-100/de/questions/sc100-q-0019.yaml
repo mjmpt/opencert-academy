@@ -1,0 +1,16 @@
+id: sc100-q-0019
+exam: sc-100
+lang: de
+scenario: "Eine hybride Organisation verwendet AD FS für die Cloud-Authentifizierung. Bei einer Überprüfung der Ausfallsicherheit stellt der Architekt fest, dass sich Benutzer nicht mehr bei Microsoft 365 oder Azure-Portalen anmelden können, wenn Ransomware das lokale Rechenzentrum lahmlegt."
+question: "Welche Änderung an der hybriden Identität beseitigt die lokale Verfügbarkeitsabhängigkeit und ergänzt die Erkennung geleakter Anmeldeinformationen?"
+options:
+  - { id: a, text: "Microsoft Entra ID Protection deaktivieren und auf lokales Windows NTLM setzen" }
+  - { id: b, text: "Von AD FS auf Pass-through Authentication (PTA) mit einem einzigen lokalen Agenten wechseln" }
+  - { id: c, text: "Die Authentifizierung von AD FS auf Microsoft Entra Password Hash Synchronization (PHS) mit Desktop-SSO migrieren und zwei reine Cloud-Notfallkonten vorhalten" }
+  - { id: d, text: "Alle AD-FS-Tokensignaturzertifikate zur Wiederherstellung in ein öffentliches GitHub-Repository verschieben" }
+explanation:
+  correct: "Password Hash Synchronization authentifiziert Cloud-Benutzer direkt in Entra ID, selbst wenn lokale Domänencontroller offline sind, und aktiviert die Erkennung geleakter Anmeldeinformationen durch Entra ID Protection."
+  wrong:
+    a: "Das Deaktivieren von ID Protection und der Einsatz von NTLM schwächen die Authentifizierungssicherheit und verhindern Cloud-Ausfallsicherheit."
+    b: "PTA validiert Kennwörter live gegen lokale DCs und behält die Abhängigkeit von lokalen Ausfällen bei."
+    d: "Die Offenlegung von AD-FS-Tokensignaturzertifikaten ermöglicht Angreifern das Fälschen von Golden-SAML-Token."

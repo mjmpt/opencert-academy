@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: id
+scenario: Anda menambahkan distributed tracing ke microservice Python FastAPI baru yang menggunakan Azure Application Insights melalui OpenTelemetry.
+question: Paket dan pemanggilan inisialisasi mana yang mewakili jalur instrumentasi OpenTelemetry yang direkomendasikan Microsoft?
+options:
+- id: a
+  text: Tulis log HTTP mentah ke stdout tanpa header konteks trace
+- id: b
+  text: Instal opencensus-ext-azure dan berikan Instrumentation Key saja
+- id: c
+  text: Instal azure-monitor-opentelemetry dan panggil configure_azure_monitor() saat startup dengan APPLICATIONINSIGHTS_CONNECTION_STRING
+- id: d
+  text: Gunakan diagnostic settings di ACR sebagai pengganti instrumentasi aplikasi
+explanation:
+  correct: Azure Monitor OpenTelemetry Distro (azure-monitor-opentelemetry) yang dikonfigurasi melalui configure_azure_monitor() dan connection string adalah integrasi OTel standar untuk Python.
+  wrong:
+    a: Log stdout biasa tidak memiliki korelasi traceparent W3C di seluruh lompatan HTTP dan Service Bus.
+    b: OpenCensus sudah dihentikan atau bersifat legacy, dan Instrumentation Key saja sudah deprecated serta digantikan connection string.
+    d: Diagnostic settings ACR merekam event registry, bukan span dan dependency kode FastAPI.

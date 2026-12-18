@@ -1,0 +1,20 @@
+id: ghc-q-0015
+exam: github-copilot
+lang: pt-br
+scenario: Um engenheiro inicia uma sessão interativa de `copilot` em um repositório e quer inicializar instruções personalizadas para todo o repositório pelo terminal antes de começar a trabalhar.
+question: Qual subcomando da CLI inicializa as instruções personalizadas do Copilot para o repositório?
+options:
+- id: a
+  text: copilot workflow run
+- id: b
+  text: copilot completion bash
+- id: c
+  text: copilot init
+- id: d
+  text: copilot sandbox ca
+explanation:
+  correct: O comando `copilot init` inicializa as instruções personalizadas do Copilot para o repositório atual.
+  wrong:
+    a: '`copilot workflow run` executa diretamente um workflow dinâmico existente.'
+    b: '`copilot completion` exibe scripts de conclusão de comandos do shell para bash, zsh ou fish.'
+    d: '`copilot sandbox ca` gerencia a autoridade certificadora do certificado do proxy do sandbox.'

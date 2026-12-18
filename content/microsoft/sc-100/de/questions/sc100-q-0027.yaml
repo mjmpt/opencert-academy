@@ -1,0 +1,16 @@
+id: sc100-q-0027
+exam: sc-100
+lang: de
+scenario: "Compliance-Beauftragte müssen gesetzliche Anforderungen aus DSGVO, HIPAA und ISO 27001 technischen Microsoft-365-Kontrollen zuordnen, Microsofts externe Rechenzentrums-Prüfungsnachweise übernehmen und den internen Behebungsfortschritt verfolgen."
+question: "Welcher Microsoft-Dienst stellt diese Funktion direkt bereit?"
+options:
+  - { id: a, text: "Azure Application Gateway WAF" }
+  - { id: b, text: "Microsoft Entra Private Access" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Azure Update Manager" }
+explanation:
+  correct: "Microsoft Purview Compliance Manager liefert vorgefertigte Bewertungsvorlagen, bildet von Microsoft verwaltete vererbte Kontrollen zusammen mit Verbesserungsaktionen des Kunden ab und automatisiert Kontrolltests."
+  wrong:
+    a: "Azure WAF prüft Layer-7-HTTP-Datenverkehr auf Web-Exploits."
+    b: "Entra Private Access bietet ZTNA-Konnektivität zu privaten Anwendungen."
+    d: "Azure Update Manager automatisiert Betriebssystempatches auf VMs und Arc-Servern."

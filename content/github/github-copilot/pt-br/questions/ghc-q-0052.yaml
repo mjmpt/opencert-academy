@@ -1,0 +1,20 @@
+id: ghc-q-0052
+exam: github-copilot
+lang: pt-br
+scenario: Um job de geração de relatórios em Python leva 12 segundos porque verifica candidatos a números primos usando divisão por tentativa em loops aninhados. Você pede ao Copilot Chat que otimize o trecho mais lento.
+question: Que estratégia de otimização e etapa de verificação você deve aplicar?
+options:
+- id: a
+  text: Mudar de Python para Perl sem executar testes de paridade
+- id: b
+  text: Aceitar qualquer código aparentemente mais curto que o Copilot retornar, sem medir o tempo de execução nem verificar casos extremos
+- id: c
+  text: Substituir a saída do cronômetro por uma linha de log fixa com `0.01s`
+- id: d
+  text: Pedir ao Copilot que refatore o código usando um algoritmo ou uma estrutura de dados mais rápidos, como uma peneira ou uma busca em hashmap, e depois comparar o tempo de execução e verificar se a saída é idêntica
+explanation:
+  correct: O Copilot otimiza gargalos com algoritmos e estruturas de dados melhores, como peneiras ou hashmaps em vez de varreduras lineares. Valide o resultado comparando o tempo de execução e verificando a equivalência das saídas.
+  wrong:
+    a: Mudar de linguagem sem testar a paridade aumenta a sobrecarga de manutenção sem corrigir a complexidade do algoritmo.
+    b: Um código mais curto não é necessariamente mais rápido, e refatorações podem alterar os resultados em casos extremos se não forem verificadas.
+    c: Fixar a saída do tempo oculta a latência real sem otimizar a execução.

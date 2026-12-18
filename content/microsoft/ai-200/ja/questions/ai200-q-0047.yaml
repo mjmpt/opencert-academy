@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: ja
+scenario: HTTP-triggered Azure Function が完了に 5 分かかる LLM workflow を呼び出します。host.json で functionTimeout を 00:10:00 に設定しても、クライアントは約 230 秒で HTTP 502/504 のタイムアウトを受け取ります。
+question: HTTP リクエストがタイムアウトする理由と、適切な設計は何ですか？
+options:
+- id: a
+  text: host.json で maxConcurrentCalls を 100 に設定し、HTTP socket の制限時間を延ばす
+- id: b
+  text: host.json はすべてのプランで functionTimeout を最大 00:03:00 に制限している
+- id: c
+  text: Azure のフロントエンド HTTP load balancer には 230 秒の idle timeout があるため、直ちに HTTP 202 Accepted を返し、Service Bus または Durable Functions でジョブを処理する
+- id: d
+  text: Consumption plan に deployment slot を追加して HTTP 制限を回避する
+explanation:
+  correct: functionTimeout の設定にかかわらず、Azure の HTTP ingress は idle 状態の HTTP リクエストを 230 秒でタイムアウトします。長時間の workflow は Service Bus または Durable Functions に引き渡し、202 Accepted を返す必要があります。
+  wrong:
+    a: maxConcurrentCalls は Service Bus メッセージの同時実行数を制御する設定で、230 秒の HTTP load balancer timeout には影響しません。
+    b: Consumption は最大 00:10:00 をサポートし、Premium/Dedicated はバックグラウンド trigger のより長い timeout をサポートしますが、同期 HTTP リクエストを 230 秒以上待たせることはできません。
+    d: Consumption は deployment slot をサポートしておらず、slot を使っても 230 秒の HTTP timeout は延長されません。

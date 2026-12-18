@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: ko
+scenario: 개발자가 numpy와 pydantic-core가 들어 있는 macOS 로컬 .venv 폴더를 zip 파일에 패키징한 뒤, remote build 없이 Linux Python Function App에 배포하자 시작 시 import 오류가 발생합니다.
+question: 팀은 Python 종속성을 어떻게 배포해야 하나요?
+options:
+- id: a
+  text: zip 패키지의 루트에 local.settings.json을 포함합니다.
+- id: b
+  text: 로컬 macOS 바이너리가 없는 requirements.txt를 포함하고 remote build(--build-remote true 또는 func azure functionapp publish)로 배포합니다.
+- id: c
+  text: host.json의 이름을 requirements.txt로 바꿉니다.
+- id: d
+  text: FUNCTIONS_WORKER_RUNTIME을 dotnet-isolated로 변경합니다.
+explanation:
+  correct: Remote build(Oryx)는 호환되지 않는 macOS 또는 Windows native binaries를 함께 배포하는 대신 Azure에서 requirements.txt를 바탕으로 Linux 호환 wheel을 컴파일하고 해결합니다.
+  wrong:
+    a: local.settings.json은 로컬 개발용이며 Linux Python 패키지를 빌드하지 않습니다.
+    c: host.json은 runtime extension 동작을 구성하므로 requirements.txt를 대신할 수 없습니다.
+    d: worker runtime을 dotnet-isolated로 바꾸면 Python 실행이 중단됩니다.

@@ -1,0 +1,20 @@
+id: ghc-q-0011
+exam: github-copilot
+lang: pt-br
+scenario: Um engenheiro atualiza a assinatura de uma função no Visual Studio Code e quer que o Copilot preveja automaticamente onde serão necessárias as próximas edições relacionadas dentro do arquivo e proponha essas inserções ou exclusões.
+question: Qual recurso do Copilot IDE oferece esse comportamento?
+options:
+- id: a
+  text: Enterprise Audit Log Streaming
+- id: b
+  text: Copilot Pull Request Summaries
+- id: c
+  text: Next Edit Suggestions
+- id: d
+  text: Copilot Space Sync
+explanation:
+  correct: Next Edit Suggestions prevê tanto o local da próxima edição que você talvez queira fazer quanto a própria edição, incluindo inserções, modificações ou exclusões.
+  wrong:
+    a: O streaming do audit log exporta eventos de governança para um SIEM.
+    b: Pull Request Summaries gera descrições em prosa para PRs no GitHub.com.
+    d: Copilot Spaces organiza contexto compartilhado de repositórios e documentos no GitHub.com.

@@ -1,0 +1,20 @@
+id: sc300-q-0049
+exam: sc-300
+lang: es
+scenario: Una empresa quiere impedir que cualquier empleado que ya tenga el paquete de acceso Finance-Auditor solicite el paquete de acceso Engineering-Prod-Deploy en Microsoft Entra entitlement management.
+question: ¿Qué característica debe configurar?
+options:
+- id: a
+  text: Incompatible access packages (separation of duties)
+- id: b
+  text: Group expiration policy
+- id: c
+  text: Dynamic user membership rules
+- id: d
+  text: Connected organizations external sponsors
+explanation:
+  correct: Definir Incompatible access packages aplica la separación de funciones al impedir que los usuarios tengan o soliciten paquetes mutuamente excluyentes.
+  wrong:
+    b: Group expiration elimina los grupos de Microsoft 365 inactivos y no bloquea solicitudes incompatibles.
+    c: La pertenencia dinámica no se puede usar como recurso de entitlement management ni aplicar exclusiones entre paquetes.
+    d: Los patrocinadores externos aprueban solicitudes de acceso de partners, en lugar de bloquear solicitudes incompatibles de paquetes internos.

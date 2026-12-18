@@ -1,0 +1,16 @@
+id: sc300-q-0009
+exam: sc-300
+lang: fr
+scenario: "Une équipe de conformité souhaite garantir que les invités B2B externes ne peuvent consulter que leur propre profil utilisateur et ne peuvent pas énumérer les autres utilisateurs, groupes ou appartenances du répertoire dans Microsoft Entra ID."
+question: "Quel paramètre de collaboration externe (External collaboration) devez-vous configurer ?"
+options:
+  - { id: a, text: "Définir Guest user access sur l'accès limité aux propriétés et appartenances de leurs propres objets de répertoire" }
+  - { id: b, text: "Définir Guest invite settings pour autoriser toute personne de l'organisation à inviter des invités" }
+  - { id: c, text: "Ajouter le domaine de l'invité à la liste d'autorisation de Collaboration restrictions" }
+  - { id: d, text: "Activer Email one-time passcode pour les invités" }
+explanation:
+  correct: "Restreindre Guest user access aux propriétés et appartenances de leurs propres objets de répertoire constitue le paramètre le plus restrictif et bloque l'énumération du répertoire."
+  wrong:
+    b: "Guest invite settings contrôle qui peut envoyer des invitations, pas les objets de répertoire que les invités peuvent lire."
+    c: "Les listes d'autorisation de domaines filtrent qui peut être invité, pas les autorisations de lecture des invités."
+    d: "Email OTP régit la méthode de secours d'authentification des invités, pas la visibilité des objets du répertoire."

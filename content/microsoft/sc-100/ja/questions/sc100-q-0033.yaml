@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: ja
+scenario: ある組織は、オンプレミスの VMware 仮想マシン 180 台を Microsoft Defender for Cloud にオンボードし、Azure の単一のコントロールプレーンから Azure Update Manager によるパッチ適用、Azure Machine Configuration ポリシー、Defender for Endpoint の EDR を利用したいと考えています。
+question: 最小特権のオンボード用プリンシパルを使用して、これらのオンプレミス VM にデプロイするサービスはどれですか？
+options:
+- id: a
+  text: Azure Arc 対応サーバーをデプロイし、サービス プリンシパルに Azure Connected Machine Onboarding ロールを割り当てる
+- id: b
+  text: VMware VLAN 内に Azure Application Gateway WAF v2 を配置する
+- id: c
+  text: Azure Front Door Premium プロファイルを配置する
+- id: d
+  text: すべての VM ユーザーに Subscription Owner を割り当てたサービス プリンシパルを使用する
+explanation:
+  correct: Azure Arc 対応サーバーは Azure 以外の VM を ARM に接続し、Update Manager、Machine Configuration、AMA ログ収集、Defender for Servers を利用できるようにします。一括オンボードには、最小限の Azure Connected Machine Onboarding ロールを使用します。
+  wrong:
+    b: Application Gateway はレイヤー 7 の Web ロードバランサーおよび WAF であり、ハイブリッドサーバー管理プレーンではありません。
+    c: Azure Front Door はグローバルな HTTP/S エッジルーティングサービスです。
+    d: オンボード用プリンシパルに Subscription Owner を割り当てると、最小特権の原則に反します。

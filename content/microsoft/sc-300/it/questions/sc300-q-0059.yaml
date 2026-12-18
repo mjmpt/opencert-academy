@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: it
+scenario: Stai progettando due account di accesso di emergenza (break-glass) affinché gli amministratori possano ripristinare il tenant se AD FS smette di funzionare, se si verifica un'interruzione dei servizi MFA o se una configurazione errata di Conditional Access impedisce a tutti di accedere.
+question: Quale configurazione segue le procedure consigliate di Microsoft per gli account di accesso di emergenza?
+options:
+- id: a
+  text: Creare due account sincronizzati da AD ibrido con il ruolo Global Administrator idoneo in PIM
+- id: b
+  text: Creare un account solo cloud usando il dominio personalizzato principale e includerlo in tutte le policy di Conditional Access
+- id: c
+  text: Creare almeno due account solo cloud .onmicrosoft.com con il ruolo Global Administrator Permanent Active, esclusi da tutte le policy di Conditional Access e monitorati con avvisi di accesso
+- id: d
+  text: Registrare entrambi gli account sul telefono cellulare personale del CIO per l'MFA tramite SMS
+explanation:
+  correct: Per l'accesso di emergenza servono almeno due account solo cloud .onmicrosoft.com con il ruolo Global Administrator Permanent Active, esclusi da tutte le policy di Conditional Access. Le credenziali devono essere custodite fisicamente, senza dipendere dal telefono di una sola persona, e gli accessi devono generare avvisi.
+  wrong:
+    a: Gli account sincronizzati non funzionano durante le interruzioni di Active Directory o della federazione, e il ruolo PIM Eligible non funziona se PIM o MFA non sono raggiungibili.
+    b: Un solo account crea un singolo punto di errore e i domini federati personalizzati non funzionano durante le interruzioni dell'IdP.
+    d: Vincolare l'accesso di emergenza al cellulare di un solo dipendente è un problema se la persona o l'operatore telefonico non sono disponibili.

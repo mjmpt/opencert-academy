@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: de
+scenario: Ein Event Grid-Abonnement stellt benutzerdefinierte CloudEvents an einen Partner-Webhook zu, der wegen Wartungsarbeiten gelegentlich offline ist oder bei Änderungen an seinem Schema HTTP 400 zurückgibt.
+question: Wie behandelt Event Grid standardmäßig Zustellungsfehler, und wie vermeiden Sie den Verlust nicht zustellbarer Ereignisse?
+options:
+- id: a
+  text: Event Grid wiederholt vorübergehende Fehler mit exponentiellem Backoff bis zu 24 Stunden lang, verschiebt 400-Fehler sofort in die Dead-Letter-Ablage und erfordert die Konfiguration eines Blob Storage deadletter-endpoint, damit diese gespeichert werden
+- id: b
+  text: Event Grid speichert fehlgeschlagene Ereignisse automatisch 14 Tage lang in einer integrierten $DeadLetterQueue-Unterwarteschlange
+- id: c
+  text: Event Grid wiederholt 400 Bad Request-Fehler alle 10 Sekunden unbegrenzt, bis sie manuell abgebrochen werden
+- id: d
+  text: Event Grid wechselt ohne Konfiguration automatisch zu Service Bus-Warteschlangen
+explanation:
+  correct: Event Grid wiederholt vorübergehende Fehler mit exponentiellem Backoff bis zu 24 Stunden lang (maximal 30 Versuche), überspringt Wiederholungen bei Konfigurationsfehlern wie 400/404 und verwirft Ereignisse, sofern kein Blob Storage deadletter-endpoint festgelegt ist.
+  wrong:
+    b: $DeadLetterQueue ist eine Service Bus-Funktion. Event Grid verwirft Ereignisse, die in die Dead-Letter-Ablage gehören, sofern kein Blob-Container-Endpunkt konfiguriert ist.
+    c: Konfigurationsfehler wie 400 und 404 werden nicht erneut versucht.
+    d: Event Grid wechselt nicht automatisch zu einer nicht konfigurierten Service Bus-Warteschlange.

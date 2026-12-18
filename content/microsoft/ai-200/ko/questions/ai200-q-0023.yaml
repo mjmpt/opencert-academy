@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: ko
+scenario: RAG 애플리케이션이 department, region, tags 같은 유연한 문서 속성을 PostgreSQL에 저장하고 containment predicate를 사용해 쿼리를 자주 필터링합니다.
+question: 메타데이터 필터링 속도를 가장 높여 주는 열 유형과 인덱스 조합은 무엇인가요?
+options:
+- id: a
+  text: B-tree 인덱스가 있는 TEXT 열과 LIKE '%department%'
+- id: b
+  text: HNSW 인덱스가 있는 JSON 열
+- id: c
+  text: GIN 인덱스와 @> containment operator를 사용하는 JSONB 열
+- id: d
+  text: partial hash index가 있는 BYTEA 열
+explanation:
+  correct: JSONB는 GIN 인덱싱을 지원하는 파싱된 바이너리 JSON을 저장하고 @> containment 쿼리를 가속화하므로, 앞부분 와일드카드 LIKE로 인한 전체 테이블 스캔을 피할 수 있습니다.
+  wrong:
+    a: 앞부분 와일드카드가 있는 LIKE '%...%'는 일반 B-tree 인덱스를 사용할 수 없습니다.
+    b: 일반 JSON은 GIN 인덱스를 지원하지 않으며, HNSW는 JSON 속성이 아니라 벡터 유사도 검색에 사용됩니다.
+    d: 불투명한 BYTEA 열에는 JSON 키-값 containment를 인덱싱할 수 없습니다.

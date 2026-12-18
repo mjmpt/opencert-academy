@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: it
+scenario: Un utente malintenzionato usa il phishing adversary-in-the-middle (AiTM) per rubare un token di sessione Microsoft 365 valido e tenta di riprodurlo da un VPS cloud esterno.
+question: Quale controllo Global Secure Access e Conditional Access blocca immediatamente il token di sessione rubato, poiché l’utente malintenzionato si trova al di fuori del tunnel client Global Secure Access aziendale?
+options:
+- id: a
+  text: Aumentare la durata del token a 90 giorni
+- id: b
+  text: Assegnare all’utente un User-Assigned Managed Identity
+- id: c
+  text: Microsoft Entra Internet Access Microsoft Traffic Profile abbinato a una policy Conditional Access che richiede le posizioni All Compliant Network
+- id: d
+  text: Disabilitare Continuous Access Evaluation
+explanation:
+  correct: Richiedere Compliant Network in Conditional Access garantisce che le richieste a Microsoft 365/Entra vengano rifiutate immediatamente, a meno che non transitino attraverso il canale Global Secure Access autenticato.
+  wrong:
+    a: Una durata maggiore dei token estende la finestra utile per la riproduzione, anziché impedire il riutilizzo esterno dei token.
+    b: Le Managed Identities si applicano alle risorse di calcolo Azure, non alle sessioni browser degli utenti.
+    d: Disabilitare CAE rallenta la revoca delle sessioni compromesse.

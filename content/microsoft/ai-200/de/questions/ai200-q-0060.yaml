@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: de
+scenario: Ein Betriebsteam möchte sofortige Benachrichtigungen im Minutentakt an einen E-Mail-Verteiler für den Bereitschaftsdienst und an einen Webhook erhalten, sobald DeadletteredMessages in Service Bus über null steigt. Zusätzlich soll ein separater Alarm ausgelöst werden, wenn die benutzerdefinierte RAG-p95-Latenz 3 Sekunden überschreitet.
+question: Welche Azure Monitor-Alarmkonfiguration eignet sich am besten?
+options:
+- id: a
+  text: Eine manuelle KQL-Abfrage, die ein Techniker einmal pro Woche ausführt
+- id: b
+  text: Ein Activity Log Alert für Dead-Letter-Zähler von Service Bus ohne Action Group
+- id: c
+  text: Zwei Log Search Alerts, die AzureActivity alle 60 Minuten abfragen
+- id: d
+  text: Ein Metric Alert für Service Bus DeadletteredMessages und ein Log Search Alert (KQL) für AppRequests, beide mit einer Action Group verbunden
+explanation:
+  correct: Metric Alerts werten numerische Plattformzähler wie DeadletteredMessages schnell im Minutentakt aus. Log Search Alerts führen KQL-Perzentilabfragen auf AppRequests aus, und Action Groups senden Benachrichtigungen und Webhooks.
+  wrong:
+    a: Manuelle wöchentliche Abfragen erkennen Produktionsvorfälle nicht rechtzeitig.
+    b: Activity Log Alerts überwachen ARM-Verwaltungsvorgänge statt Nachrichtenanzahlen, und Alarme ohne Action Groups senden keine Benachrichtigungen.
+    c: AzureActivity enthält weder Service Bus-Warteschlangenzähler noch AppRequests-Latenzen.

@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: it
+scenario: Uno sviluppatore scrive una query SQL di Cosmos DB usando VectorDistance(c.contentVector, @queryVec) per trovare chunk corrispondenti, ma nota un consumo elevato di RU e risposte lente.
+question: Quale clausola SQL essenziale serve nella query VectorDistance per limitare il costo in RU e la latenza?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N insieme a ORDER BY VectorDistance(c.contentVector, @queryVec)
+explanation:
+  correct: Microsoft Learn richiede esplicitamente di abbinare ORDER BY VectorDistance(...) a una clausola TOP N, affinché la ricerca vettoriale si fermi dopo i primi N risultati più vicini invece di esaminare un numero eccessivo di risultati.
+  wrong:
+    a: GROUP BY non limita la scansione dei candidati più vicini.
+    b: SELECT DISTINCT * aggiunge il costo della deduplicazione senza limitare i risultati dei vicini più prossimi.
+    c: Restituire 10.000 risultati annulla l'effetto del recupero top-k e aumenta il costo in RU.

@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: pt-br
+scenario: Uma Azure Function acionada por HTTP chama um fluxo de trabalho LLM que leva 5 minutos para ser concluído. Mesmo depois de definir functionTimeout como 00:10:00 em host.json, os clientes ainda recebem timeouts HTTP 502/504 após cerca de 230 segundos.
+question: Por que a solicitação HTTP ainda expira e qual é o design correto?
+options:
+- id: a
+  text: Defina maxConcurrentCalls como 100 em host.json para aumentar o limite do socket HTTP
+- id: b
+  text: host.json só aceita valores de functionTimeout de até 00:03:00 em todos os planos
+- id: c
+  text: O balanceador de carga HTTP de front-end do Azure aplica um timeout de inatividade de 230 segundos; retorne HTTP 202 Accepted imediatamente e processe o trabalho via Service Bus ou Durable Functions
+- id: d
+  text: Adicione um slot de implantação no plano Consumption para contornar os limites HTTP
+explanation:
+  correct: Independentemente de functionTimeout, a entrada HTTP do Azure encerra solicitações HTTP inativas após 230 segundos; fluxos de trabalho longos precisam ser encaminhados ao Service Bus ou Durable Functions, com retorno de 202 Accepted.
+  wrong:
+    a: maxConcurrentCalls controla a concorrência de mensagens do Service Bus, não o timeout de 230 segundos do balanceador de carga HTTP.
+    b: O Consumption aceita até 00:10:00, e os planos Premium/Dedicated aceitam timeouts maiores para triggers em segundo plano, mas não esperas síncronas HTTP acima de 230 s.
+    d: O Consumption não oferece suporte a slots de implantação, e os slots não ampliam o timeout HTTP de 230 segundos.

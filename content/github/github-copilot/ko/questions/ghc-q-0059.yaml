@@ -1,0 +1,20 @@
+id: ghc-q-0059
+exam: github-copilot
+lang: ko
+scenario: 회사 VPN과 HTTP proxy 뒤에서 VS Code의 인라인 코드 완성이 실패합니다. `curl --verbose -x http://proxy.corp:8080 -i -L https://copilot-proxy.githubusercontent.com/_ping`을 실행하면 인증서 폐기 오류가 발생하고, `--insecure`를 추가할 때만 성공합니다.
+question: 근본 원인과 올바른 해결 방법은 무엇인가요?
+options:
+- id: a
+  text: Copilot endpoint는 신뢰할 수 없는 자체 서명 인증서를 사용하므로 프로덕션에서 `--insecure`를 계속 활성화합니다
+- id: b
+  text: GitHub Copilot 코드 완성에는 포트 80의 HTTP 트래픽이 필요하므로 VS Code에서 HTTPS를 비활성화합니다
+- id: c
+  text: 워크스테이션의 trust store에 회사 proxy의 루트 또는 중간 CA 인증서가 없습니다. TLS 검사를 계속 비활성화하지 말고 회사 CA 인증서를 올바르게 설치합니다
+- id: d
+  text: '`api.githubcopilot.com/_ping`을 대신 테스트하고 OS 설정에서 proxy URL을 삭제합니다'
+explanation:
+  correct: '`curl` 테스트에서 인증서 검증 또는 폐기 확인 오류가 발생하고 `--insecure`를 추가할 때만 성공한다면, TLS를 검사하는 proxy의 CA를 클라이언트가 신뢰하지 않는 것입니다. SSL 검사를 우회하는 대신 회사 CA 인증서를 올바르게 설치하세요.'
+  wrong:
+    a: 인증서 검증을 계속 우회하면 토큰과 코드가 중간자 공격에 노출될 위험이 있습니다.
+    b: Copilot에는 HTTPS(포트 443)가 필요하며 평문 HTTP는 사용하지 않습니다.
+    d: '`api.githubcopilot.com/_ping`은 Chat 연결을 테스트하고 `copilot-proxy.githubusercontent.com/_ping`은 코드 완성을 테스트합니다. 어느 쪽도 신뢰할 수 없는 proxy CA 문제를 해결하지는 않습니다.'

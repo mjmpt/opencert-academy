@@ -1,0 +1,20 @@
+id: ghc-q-0036
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora usa o GitHub Copilot Chat para fazer perguntas gerais não relacionadas a programação sobre questões jurídicas em um idioma diferente do inglês e recebe respostas fracas ou fora do assunto.
+question: Qual limitação de escopo documentada do GitHub Copilot Chat se aplica nesse caso?
+options:
+- id: a
+  text: O Copilot Chat desativa toda inferência de LLM a menos que um servidor MCP esteja instalado
+- id: b
+  text: O Copilot Chat oferece suporte apenas a consultas SQL e rejeita prosa em linguagem natural
+- id: c
+  text: O Copilot Chat funciona apenas no Neovim e ignora navegadores da Web
+- id: d
+  text: O Copilot Chat foi projetado para perguntas relacionadas a programação, e o inglês é o principal idioma com suporte
+explanation:
+  correct: O Application Card do GitHub especifica que o Copilot Chat não foi projetado para responder a perguntas não relacionadas a programação e que o inglês é seu principal idioma com suporte.
+  wrong:
+    a: Os servidores MCP ampliam o Chat de forma opcional; não são necessários para prompts padrão do Chat.
+    b: O Copilot Chat aceita perguntas em linguagem natural sobre programação em muitas linguagens de programação.
+    c: O Neovim se concentra em conclusões; o Chat está disponível no VS Code, Visual Studio, JetBrains, Eclipse, GitHub.com, dispositivos móveis e Windows Terminal.

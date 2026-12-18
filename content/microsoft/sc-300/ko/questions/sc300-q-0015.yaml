@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: ko
+scenario: 보안팀은 온-프레미스 도메인 컨트롤러가 오프라인이어도 클라우드 로그인이 계속 작동하면서 Microsoft Entra ID Protection이 유출된 직원 자격 증명을 다크 웹 유출 데이터에서 탐지하도록 해야 합니다.
+question: 어떤 하이브리드 인증 방법을 사용하도록 설정해야 합니까?
+options:
+- id: a
+  text: AD FS 페더레이션만
+- id: b
+  text: Pass-through Authentication(PTA)만
+- id: c
+  text: Password Hash Synchronization(PHS)
+- id: d
+  text: Direct SAML federation
+explanation:
+  correct: Password Hash Synchronization은 해시의 해시를 Entra ID에 저장하므로 서비스 중단에도 로그인이 가능하고 ID Protection이 유출된 자격 증명을 탐지할 수 있습니다.
+  wrong:
+    a: AD FS는 온-프레미스 서비스가 중단되면 작동하지 않으며, PHS도 사용하도록 설정하지 않는 한 유출된 자격 증명을 탐지하지 못합니다.
+    b: PTA는 온-프레미스 도메인 컨트롤러와 실시간 연결이 필요하며, 그 자체로는 유출된 자격 증명 탐지 기능을 제공하지 않습니다.
+    d: Direct SAML federation은 외부 B2B 파트너에 적용되며 내부 하이브리드 AD 인증에는 사용되지 않습니다.

@@ -1,0 +1,16 @@
+id: sc300-q-0004
+exam: sc-300
+lang: zh-hans
+scenario: "某管理员同时持有作用域限定为 North 管理单元 (AU) 的 Helpdesk Administrator 角色和租户目录作用域的 User Administrator 角色。目标用户属于一个已作为成员添加到 North AU 的安全组，但该用户对象本身并非该 AU 的直接成员。"
+question: "该管理员对该目标用户拥有哪些有效权限？"
+options:
+  - { id: a, text: "该管理员只能管理该安全组，不能管理租户中的任何用户" }
+  - { id: b, text: "该管理员只能通过 North AU 中的 Helpdesk Administrator 分配来管理该用户" }
+  - { id: c, text: "该管理员对该目标用户没有任何权限，因为 AU 作用域会覆盖目录作用域" }
+  - { id: d, text: "由于拥有目录作用域的 User Administrator 角色，该管理员可以重置该目标用户的密码" }
+explanation:
+  correct: "有效权限是所有活动角色分配的并集；目录作用域的 User Administrator 分配覆盖租户中所有非受限管理单元 (RMAU) 的用户。"
+  wrong:
+    a: "目录作用域的 User Administrator 仍然保留租户范围的用户管理权限。"
+    b: "将组添加到 AU 并不会使该组的成员用户受限于 AU 作用域的用户管理，除非用户对象本身直接位于该 AU 中。"
+    c: "标准 AU 与目录级角色是叠加关系，永远不会削减目录范围的权限。"

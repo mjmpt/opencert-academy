@@ -1,0 +1,20 @@
+id: sc100-q-0050
+exam: sc-100
+lang: zh-hans
+scenario: SOC 需要阻止用户点击 Microsoft Teams 消息和电子邮件中的恶意 URL，自动清除投递后在所有邮箱中发现的网络钓鱼邮件，并运行模拟网络钓鱼活动。
+question: 哪个 Microsoft Defender for Office 365 层级提供所有这些功能？
+options:
+- id: a
+  text: 仅使用 Exchange Online Protection (EOP)
+- id: b
+  text: Microsoft Defender for Office 365 Plan 2
+- id: c
+  text: Microsoft Defender for Storage
+- id: d
+  text: Azure Web Application Firewall
+explanation:
+  correct: Defender for Office 365 Plan 2 将 Plan 1 的 Safe Links/Safe Attachments (适用于电子邮件和 Teams) 与 Automated Investigation and Response (AIR)、ZAP、Threat Explorer 和 Attack Simulation Training 相结合。
+  wrong:
+    a: EOP 提供基础的反垃圾邮件和反恶意软件保护，但不具备 Safe Links、Safe Attachments、AIR 或 Attack Simulation Training。
+    c: Defender for Storage 用于保护 Azure Blob 和 Files 存储帐户。
+    d: Azure WAF 保护 HTTP/HTTPS Web 应用，不处理 Teams 或电子邮件网络钓鱼活动。

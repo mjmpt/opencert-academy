@@ -1,0 +1,20 @@
+id: sc100-q-0010
+exam: sc-100
+lang: zh-hant
+scenario: 某公司正將 50 個工作負載移轉至 Azure，目前所有資源都在一個訂用帳戶中執行，應用程式團隊擁有中央防火牆和 Log Analytics 工作區的 Contributor 權限。你正在設計 Azure landing zone 拓撲。
+question: 中央 Azure Firewall、DDoS Protection Plan 和 Log Analytics 工作區應放在哪裡？
+options:
+- id: a
+  text: 放在各應用程式 landing zone 的資源群組中，由產品團隊管理
+- id: b
+  text: 放在 Platform 管理群組下專用的 Platform 訂用帳戶（Connectivity 和 Management）中
+- id: c
+  text: 放在 Sandbox 管理群組中以節省授權費用
+- id: d
+  text: 放在 Identity 訂用帳戶中，與網域控制站一起
+explanation:
+  correct: Azure landing zone 會將共用的中樞網路（Azure Firewall、DDoS Plan）隔離在 Platform Connectivity 訂用帳戶中，並將中央遙測（Log Analytics、Sentinel）放在 Platform Management 訂用帳戶中。
+  wrong:
+    a: 將共用安全性控制措施放在應用程式訂用帳戶中，會讓工作負載 Contributor 能夠修改防火牆或刪除記錄。
+    c: Sandbox 訂用帳戶是隔離的非正式環境，沒有企業網路連線。
+    d: Platform Identity 訂用帳戶僅供 AD DS 網域控制站等核心目錄服務使用。

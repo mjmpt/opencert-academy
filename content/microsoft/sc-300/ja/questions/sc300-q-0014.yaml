@@ -1,0 +1,20 @@
+id: sc300-q-0014
+exam: sc-300
+lang: ja
+scenario: 子会社の買収後、組織は子会社の Active Directory フォレストから既存の企業 Microsoft Entra テナントに 1,200 人のユーザーを同期する必要があります。2 つの AD フォレスト間にはネットワーク ルーティングも信頼関係もなく、子会社のハイブリッド デバイス同期は必要ありません。
+question: 子会社のフォレストには、どの同期ソリューションを導入すべきですか？
+options:
+- id: a
+  text: 同じテナントを対象とする 2 台目のアクティブな Microsoft Entra Connect Sync サーバー
+- id: b
+  text: 軽量プロビジョニング エージェントを使用する Microsoft Entra Cloud Sync
+- id: c
+  text: ディレクトリ同期を行わない Pass-through Authentication エージェント
+- id: d
+  text: ユーザー プロビジョニングを行わない AD FS フェデレーション
+explanation:
+  correct: Microsoft Entra Cloud Sync は、信頼関係やフォレスト間のネットワーク接続がない、分離された Active Directory フォレストをネイティブにサポートします。軽量のクラウド管理型プロビジョニング エージェントを使用します。
+  wrong:
+    a: Microsoft Entra Connect Sync では、テナントごとにアクティブな同期サーバーは 1 台のみで、フォレストへのネットワーク接続が必要です。
+    c: PTA はパスワードを検証するだけであり、ユーザー オブジェクトや属性を Entra ID に同期しません。
+    d: AD FS は認証を処理するものであり、分離されたフォレストからのユーザー プロビジョニングは行いません。

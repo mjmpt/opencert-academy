@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: zh-hant
+scenario: 您要使用 OpenTelemetry，為新的 Python FastAPI 微服務加入分散式追蹤，並以 Azure Application Insights 為目標。
+question: 哪個套件和初始化呼叫代表 Microsoft 建議的 OpenTelemetry 儀器設定方式？
+options:
+- id: a
+  text: 將原始 HTTP 記錄寫入 stdout，不帶任何追蹤內容標頭
+- id: b
+  text: 安裝 opencensus-ext-azure，且只傳入 Instrumentation Key
+- id: c
+  text: 安裝 azure-monitor-opentelemetry，並在啟動時使用 APPLICATIONINSIGHTS_CONNECTION_STRING 呼叫 configure_azure_monitor()
+- id: d
+  text: 使用 ACR 的診斷設定取代應用程式儀器設定
+explanation:
+  correct: 透過 configure_azure_monitor() 和連接字串設定的 Azure Monitor OpenTelemetry Distro（azure-monitor-opentelemetry），是 Python 的標準 OTel 整合方式。
+  wrong:
+    a: 純 stdout 記錄缺少 W3C traceparent 關聯資訊，無法跨 HTTP 和 Service Bus 跳接進行關聯。
+    b: OpenCensus 已退役，屬於舊版技術；Instrumentation Key 也已棄用，建議改用連接字串。
+    d: ACR 診斷設定會擷取登錄事件，不會擷取 FastAPI 程式碼中的 span 和相依性。

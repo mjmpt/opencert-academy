@@ -1,0 +1,20 @@
+id: sc300-q-0005
+exam: sc-300
+lang: ko
+scenario: 관리자가 12일 전에 Microsoft Entra 관리 센터에서 클라우드 전용 사용자 계정을 실수로 삭제했으며, Deleted users에서 영구 삭제하지 않았습니다.
+question: 오늘 사용자를 복원하면 어떻게 되나요?
+options:
+- id: a
+  text: The user is restored with the original Object ID and group memberships within the 30-day window
+- id: b
+  text: The user receives a brand-new Object ID and must be re-added to all security groups
+- id: c
+  text: The account cannot be restored because soft deletion lasts only 7 days
+- id: d
+  text: Only an on-premises Active Directory Recycle Bin restore can recover a cloud user
+explanation:
+  correct: Microsoft Entra에서 soft-delete된 사용자는 30일 동안 복구할 수 있으며, 원래 Object ID와 대부분의 멤버십이 보존됩니다.
+  wrong:
+    b: 30일 이내에 복원하면 새 Object ID가 발급되지 않고 원래 Object ID가 보존됩니다.
+    c: Microsoft Entra ID의 soft-delete 보존 기간은 7일이 아니라 30일입니다.
+    d: 클라우드 전용 사용자는 온-프레미스 AD DS가 아니라 Microsoft Entra ID에서 직접 관리하고 복원합니다.

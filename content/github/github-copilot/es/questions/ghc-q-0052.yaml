@@ -1,0 +1,20 @@
+id: ghc-q-0052
+exam: github-copilot
+lang: es
+scenario: Un trabajo de informes en Python tarda 12 segundos porque comprueba candidatos a números primos mediante división de prueba en bucles anidados. Le pides a Copilot Chat que optimice el cuello de botella.
+question: ¿Qué estrategia de optimización y paso de verificación debes aplicar?
+options:
+- id: a
+  text: Cambiar de Python a Perl sin ejecutar pruebas de equivalencia
+- id: b
+  text: Aceptar cualquier código aparentemente más corto que devuelva Copilot sin medir el tiempo de ejecución ni comprobar los casos límite
+- id: c
+  text: Reemplazar la salida del temporizador por una línea de registro fija `0.01s`
+- id: d
+  text: Pedirle a Copilot que refactorice para usar un algoritmo o una estructura de datos más rápida, como una criba o una búsqueda con hashmap; después, medir el tiempo y verificar que la salida sea idéntica
+explanation:
+  correct: Copilot optimiza los cuellos de botella mediante mejores algoritmos y estructuras de datos, como cribas o hashmaps en lugar de búsquedas lineales; luego, debes validar el tiempo de ejecución y comprobar que la salida sea equivalente.
+  wrong:
+    a: Cambiar de lenguaje sin probar la equivalencia añade carga de mantenimiento sin resolver la complejidad algorítmica.
+    b: Un código más corto no es necesariamente más rápido y las refactorizaciones pueden alterar los resultados de los casos límite si no se verifican.
+    c: Fijar la salida del tiempo oculta la latencia real sin optimizar la ejecución.

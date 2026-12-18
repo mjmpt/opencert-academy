@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: fr
+scenario: Les exigences de conformité imposent que, même si le compte d’un administrateur est compromis, les secrets supprimés dans un Azure Key Vault de production ne puissent pas être détruits définitivement avant l’expiration de la période de conservation de 90 jours de la suppression réversible.
+question: Quelle fonctionnalité de Key Vault garantit cela ?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Stratégies d’accès au coffre sans RBAC
+- id: c
+  text: Épingler les ID de version des secrets dans SecretClient
+- id: d
+  text: Définir retention-days à 7
+explanation:
+  correct: Purge protection empêche la suppression définitive des coffres et secrets supprimés de façon réversible avant la fin de la période de conservation, et ne peut pas être désactivée une fois activée.
+  wrong:
+    b: Les anciennes stratégies d’accès n’empêchent pas un utilisateur privilégié de purger les éléments supprimés de façon réversible.
+    c: L’épinglage des versions dans le code client ne protège pas les objets du coffre contre la purge.
+    d: Réduire la période de conservation à 7 jours raccourcit le délai de récupération au lieu d’empêcher les purges prématurées.

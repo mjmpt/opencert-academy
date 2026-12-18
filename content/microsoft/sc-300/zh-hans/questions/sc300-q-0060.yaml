@@ -1,0 +1,20 @@
+id: sc300-q-0060
+exam: sc-300
+lang: zh-hans
+scenario: 某组织希望在 PIM 中激活 Global Administrator 角色时，强制执行 Phishing-resistant MFA，并要求管理员在激活时从合规的 Privileged Access Workstation (PAW) 登录。
+question: 你应该如何配置 PIM Global Administrator 角色设置？
+options:
+- id: a
+  text: 将 On activation, require 设置为 None，并依赖 SSPR
+- id: b
+  text: 仅在 PIM 角色设置中使用 Azure MFA
+- id: c
+  text: 将 Maximum activation duration 设置为 24 hours，并禁用 Approval
+- id: d
+  text: 将 On activation, require 设置为与 Conditional Access 策略关联的 Microsoft Entra Conditional Access authentication context，该策略要求 Phishing-resistant MFA，并通过设备筛选器要求使用合规的 PAW
+explanation:
+  correct: 将 PIM 激活关联到 Conditional Access authentication context，可在激活角色时强制执行精细的 Conditional Access 要求，例如 Phishing-resistant MFA 和设备筛选器。
+  wrong:
+    a: 将 On activation, require 设置为 None 不会在激活时强制执行额外验证。
+    b: PIM 内置的 Azure MFA 提示接受任何已注册的 MFA 方法，包括推送通知或 SMS，无法强制执行抗钓鱼 MFA 和设备合规性要求。
+    c: 将时长设为 24 小时并禁用审批会削弱特权控制，也无法强制要求使用 FIDO2 或 PAW 设备。

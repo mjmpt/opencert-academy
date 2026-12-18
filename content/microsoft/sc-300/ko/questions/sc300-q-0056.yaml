@@ -1,0 +1,20 @@
+id: sc300-q-0056
+exam: sc-300
+lang: ko
+scenario: 관리자가 Workday 엔터프라이즈 애플리케이션에 자동 분기별 access review를 만들고 Auto apply results를 사용하도록 설정했습니다. 검토자는 계약직 직원 12명을 거부했고 감사 로그에는 해당 직원이 앱의 Users and groups 목록에서 제거된 것으로 확인되지만, 해당 직원은 여전히 Workday에 로그인할 수 있습니다.
+question: 가능성이 가장 높은 원인은 무엇인가요?
+options:
+- id: a
+  text: Fallback reviewers를 사용하도록 설정하지 않음
+- id: b
+  text: Workday가 OIDC 대신 SAML 2.0을 사용함
+- id: c
+  text: 계약직 직원이 PIM for Groups를 통해 할당됨
+- id: d
+  text: Workday 엔터프라이즈 애플리케이션의 Properties 창에서 Assignment required?가 No로 설정됨
+explanation:
+  correct: Assignment required?가 No이면 Microsoft Entra ID는 사용자가 엔터프라이즈 애플리케이션의 Users and groups 목록에 남아 있는지와 관계없이 모든 테넌트 사용자에게 토큰을 발급합니다.
+  wrong:
+    a: 검토가 완료되고 사용자가 목록에서 제거되었으므로 검토자가 응답했다는 점은 확인되었습니다.
+    b: 구성된 경우 SAML 2.0과 OIDC 모두 Assignment required? = Yes를 적용합니다.
+    c: Users and groups에서 사용자를 제거한 후에도 액세스가 열려 있는 경우는 Assignment required?가 No로 설정된 경우입니다.

@@ -1,0 +1,20 @@
+id: sc300-q-0030
+exam: sc-300
+lang: ja
+scenario: Microsoft Entra Private Access を導入し、全従業員を対象に *.corp.internal を含む Quick Access を構成しました。また、sap.corp.internal 用の専用 Global Secure Access エンタープライズ アプリを作成し、Phishing-resistant MFA を設定して Finance のみに割り当てました。
+question: Finance 以外の従業員が sap.corp.internal にアクセスしようとすると、どうなりますか？
+options:
+- id: a
+  text: Quick Access が *.corp.internal を対象としているため、アクセスが許可される
+- id: b
+  text: より具体的な per-app Global Secure Access アプリのポリシーが Quick Access を上書きするため、アクセスが拒否される
+- id: c
+  text: トラフィックは自動的に Microsoft Entra Internet Access にフォールバックする
+- id: d
+  text: Quick Access が per-app Enterprise application を削除する
+explanation:
+  correct: FQDN または IP セグメントが Quick Access と特定の Global Secure Access アプリの両方に一致する場合は、より具体的な per-app エンタープライズ アプリとその Conditional Access ポリシーが優先されます。
+  wrong:
+    a: 広範なワイルドカードを指定した Quick Access ルールによって、より厳格な per-app Private Access の割り当てが回避されることはありません。
+    c: Private Access によってルーティングされる社内プライベート FQDN は、Internet Access にフォールバックしません。
+    d: Quick Access が他の Global Secure Access エンタープライズ アプリを削除することはありません。

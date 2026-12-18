@@ -1,0 +1,20 @@
+id: sc300-q-0058
+exam: sc-300
+lang: es
+scenario: Un equipo de plataforma en la nube quiere que los ingenieros puedan activar tanto el rol de Microsoft Entra Application Administrator como el rol de Azure RBAC Key Vault Secrets Officer en una sola solicitud de PIM.
+question: ¿Qué configuración cumple este requisito?
+options:
+- id: a
+  text: Crear un grupo de seguridad dinámico e incorporarlo a PIM for Groups
+- id: b
+  text: Crear un grupo de seguridad asignable a roles solo en la nube (isAssignableToRole = true), asignarle ambos roles e incorporarlo a PIM for Groups
+- id: c
+  text: Crear un grupo de seguridad sincronizado desde AD local e incorporarlo a PIM for Groups
+- id: d
+  text: Asignar ambos roles como permanentemente activos en Roles & admins
+explanation:
+  correct: PIM for Groups permite que la activación de un solo grupo conceda roles de Entra y roles de Azure RBAC agrupados, siempre que el grupo exista solo en la nube, tenga asignaciones (no sea dinámico) y se haya creado con isAssignableToRole = true para los roles de Entra.
+  wrong:
+    a: Los grupos dinámicos no son compatibles con PIM for Groups ni con las asignaciones de roles de Entra.
+    c: Los grupos sincronizados desde AD local no son compatibles con PIM for Groups.
+    d: Las asignaciones permanentemente activas incumplen el principio de privilegios mínimos just-in-time.

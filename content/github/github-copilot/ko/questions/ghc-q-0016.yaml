@@ -1,0 +1,20 @@
+id: ghc-q-0016
+exam: github-copilot
+lang: ko
+scenario: CI 파이프라인에서 GitHub Copilot CLI를 비대화형으로 실행해 커밋을 요약하고, 세션 배너 메타데이터가 없는 깔끔한 stdout 텍스트를 캡처하며, 추가 질문을 기다리느라 실행이 멈추지 않도록 하려 합니다.
+question: '`copilot`에 어떤 플래그 조합을 전달해야 하나요?'
+options:
+- id: a
+  text: '`--allow-all-urls`만 사용하고 `-p`는 생략해 파이프로 전달된 배너 통계가 표시되게 합니다.'
+- id: b
+  text: '`--interactive`, `--yolo`, `--host`를 사용하고 `-p`는 생략합니다.'
+- id: c
+  text: stdin에서 Shift + Tab을 누른 다음 `/rewind`를 실행합니다.
+- id: d
+  text: '`-p`, `-s`, `--no-ask-user` 및 범위를 제한한 `--allow-tool` 플래그를 사용합니다.'
+explanation:
+  correct: 프로그래밍 방식으로 CLI를 실행하려면 `-p`(또는 파이프로 전달된 stdin)를 `-s`와 함께 사용해 배너 및 통계를 숨기고, 대화형 확인 질문을 막기 위해 `--no-ask-user`를 사용하며, 범위를 좁힌 `--allow-tool` 권한을 지정합니다.
+  wrong:
+    a: '`-s`가 없으면 세션 메타데이터가 stdout에 섞이며, `--allow-all-urls`는 불필요하게 임의의 URL에 대한 접근을 허용합니다.'
+    b: '`-p`를 생략하고 stdin도 제공하지 않으면 대화형 모드가 시작되며, `--yolo`는 제한 없는 권한을 부여합니다.'
+    c: '`Shift + Tab`과 `/rewind`는 대화형 UI 동작이며 비대화형 CI 플래그가 아닙니다.'

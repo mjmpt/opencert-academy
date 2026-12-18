@@ -1,0 +1,20 @@
+id: ghc-q-0030
+exam: github-copilot
+lang: ko
+scenario: 개발자가 workstation에서 로컬로 Copilot CLI를 실행한 다음 pull request에서 GitHub Actions를 통해 cloud 세션을 실행합니다. 동료가 각 세션의 기록이 어디에 저장되고 누가 볼 수 있는지 묻습니다.
+question: 두 세션의 저장 위치와 공개 범위를 정확하게 설명한 내용은 무엇인가요?
+options:
+- id: a
+  text: 로컬 CLI는 모든 prompt를 공개 저장소 wiki에 기록하고, Actions 세션은 공유 VM에 영구 보관합니다
+- id: b
+  text: 로컬 CLI는 `~/.copilot/session-state/`에 세션 기록을 저장합니다. Actions cloud 세션은 임시 환경에서 실행되며 로그는 저장소 공동 작업자가 볼 수 있습니다
+- id: c
+  text: 로컬 CLI와 Actions 세션 모두 각 prompt가 끝나면 어디에도 아무것도 저장하지 않습니다
+- id: d
+  text: 로컬 CLI 세션을 GitHub 계정에 동기화하면 모든 조직 구성원에게 자동으로 공개됩니다
+explanation:
+  correct: Copilot CLI는 로컬 세션 기록을 `~/.copilot/session-state/`에 저장합니다. 동기화해도 다른 사용자와 공유되지 않습니다. GitHub Actions cloud 세션은 임시 환경에서 실행되며 로그는 저장소 공동 작업자가 볼 수 있습니다.
+  wrong:
+    a: 로컬 CLI 세션은 저장소 wiki에 공개되지 않으며 Actions 환경은 세션이 끝나면 제거됩니다.
+    c: CLI와 cloud 세션 모두 재개 및 검토를 위해 세션 상태와 로그를 유지합니다.
+    d: 로컬에서 실행한 세션을 GitHub 계정에 동기화해도 다른 사용자와 공유되지 않습니다.

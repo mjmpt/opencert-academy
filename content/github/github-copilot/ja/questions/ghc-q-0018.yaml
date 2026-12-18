@@ -1,0 +1,20 @@
+id: ghc-q-0018
+exam: github-copilot
+lang: ja
+scenario: 自動化スクリプトが `echo 'List open PRs' | copilot -p 'Summarize git log' --allow-tool='shell(git log)'` を実行します。
+question: このコマンドで Copilot CLI が実行する内容は何ですか？
+options:
+- id: a
+  text: 両方のプロンプトを結合し、最初にオープン PR を検索する
+- id: b
+  text: '`-p` のプロンプト（`Summarize git log`）を実行し、パイプで渡された標準入力は無視する'
+- id: c
+  text: '`-p` とパイプは併用できないため、エラーで直ちに終了する'
+- id: d
+  text: 対話型セッションを開き、どちらのプロンプトを使うかユーザーに尋ねる
+explanation:
+  correct: GitHub Docs には、コマンドラインで `-p` または `--prompt` を指定すると、パイプで渡された標準入力は無視されると明記されています。
+  wrong:
+    a: パイプ入力は `-p` に連結されません。`-p` が優先され、標準入力は無視されます。
+    c: Copilot CLI は両方が指定されてもエラーにはならず、パイプ入力を無視します。
+    d: '`-p` を指定すると、Copilot CLI はプログラム実行向けの非対話モードで動作します。'

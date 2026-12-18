@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: ar
+scenario: تنشر حاوية FastAPI مخصصة تستمع على المنفذ 8000 إلى Azure App Service على Linux. وتفشل الطلبات مع HTTP 502 Bad Gateway بسبب إخفاق فحوصات بدء تشغيل الحاوية.
+question: أي إعداد تطبيق في App Service يعالج عدم تطابق المنفذ؟
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: يطلب تعيين WEBSITES_PORT=8000 من App Service توجيه حركة مرور HTTP الواردة وفحوصات صحة بدء التشغيل إلى المنفذ 8000 داخل الحاوية المخصصة.
+  wrong:
+    a: يتحكم WEBSITES_CONTAINER_START_TIME_LIMIT بمهلة بدء التشغيل بالثواني، بحد أقصى 1800، وليس بمنفذ الاستماع TCP.
+    c: DOCKER_CUSTOM_PORT ليس إعدادًا صالحًا لتكوين الحاويات المخصصة في App Service.
+    d: لا يوجد إعداد FUNCTIONS_WORKER_PORT بوصفه إعداد منفذ الحاويات المخصصة في App Service.

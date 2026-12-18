@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: de
+scenario: Sie möchten Fehleranzahlen in AppTraces nach einem benutzerdefinierten OpenTelemetry-Attribut tenant.id gruppieren, das in der dynamischen JSON-Spalte Properties gespeichert ist.
+question: Warum schlägt summarize count() by Properties['tenant.id'] fehl, und wie beheben Sie das?
+options:
+- id: a
+  text: AppTraces kann keine benutzerdefinierten Span- oder Protokollattribute speichern
+- id: b
+  text: Properties['tenant.id'] gibt einen dynamischen Typ zurück. Wandeln Sie ihn mit tostring(Properties['tenant.id']) um, bevor Sie zusammenfassen
+- id: c
+  text: Sie müssen render timechart vor extend verwenden
+- id: d
+  text: Ersetzen Sie Properties durch ContainerLogV2
+explanation:
+  correct: Die Gruppierung mit summarize in KQL erfordert skalare Typen statt dynamischer Werte. Durch die Umwandlung mit tostring(Properties['tenant.id']) kann der Wert gruppiert werden.
+  wrong:
+    a: AppTraces zeichnet benutzerdefinierte Attribute automatisch in der JSON-Spalte Properties auf.
+    c: render timechart muss am Ende der Pipeline stehen, nicht vor extend.
+    d: ContainerLogV2 speichert rohe stdout-Zeilen von Containern statt strukturierter AppTraces aus Application Insights.

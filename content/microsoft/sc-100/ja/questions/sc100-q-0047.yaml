@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: ja
+scenario: 攻撃者が adversary-in-the-middle (AiTM) フィッシングでユーザーの有効な Microsoft 365 セッショントークンを盗み、外部クラウド VPS から再利用しようとしています。
+question: 攻撃者が企業の Global Secure Access クライアントトンネルの外部にいるため、盗まれたセッショントークンを直ちにブロックする Global Secure Access と Conditional Access のコントロールはどれですか？
+options:
+- id: a
+  text: トークンの有効期間を 90 日に延長する
+- id: b
+  text: ユーザーに User-Assigned Managed Identity を割り当てる
+- id: c
+  text: Microsoft Entra Internet Access Microsoft Traffic Profile と、All Compliant Network locations を要求する Conditional Access ポリシーを組み合わせる
+- id: d
+  text: Continuous Access Evaluation を無効にする
+explanation:
+  correct: Conditional Access で Compliant Network を要求すると、認証済みの Global Secure Access チャネルを経由しない限り、Microsoft 365/Entra への要求は直ちに拒否されます。
+  wrong:
+    a: トークンの有効期間を延ばすと、外部でのトークン再利用を防ぐどころか、再利用できる期間が長くなります。
+    b: Managed Identities は Azure コンピューティングリソースに適用されるもので、人間のブラウザーセッションには適用されません。
+    d: CAE を無効にすると、侵害されたセッションの失効が遅れます。

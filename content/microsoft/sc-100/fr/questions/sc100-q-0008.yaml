@@ -1,0 +1,16 @@
+id: sc100-q-0008
+exam: sc-100
+lang: fr
+scenario: "Une entreprise SaaS souhaite renforcer sa chaîne logistique logicielle après qu'un développeur a accidentellement commité un secret de service principal dans un dépôt GitHub utilisé pour déployer des ressources Azure de production."
+question: "Quels deux changements d'architecture éliminent les identifiants Azure stockés dans GitHub Actions et bloquent les futurs commits contenant des secrets ?"
+options:
+  - { id: a, text: "Déplacer le secret dans un GitHub Gist public et désactiver la protection des branches" }
+  - { id: b, text: "Activer Azure Bastion sur le routeur domestique du développeur" }
+  - { id: c, text: "Convertir le secret du service principal en jeton SAS partagé de Storage Account" }
+  - { id: d, text: "Configurer Workload Identity Federation (OIDC) pour GitHub Actions et activer Secret Scanning Push Protection" }
+explanation:
+  correct: "Workload Identity Federation (OIDC) supprime totalement les secrets Azure statiques des pipelines CI, et GitHub Advanced Security Push Protection bloque les commits contenant des secrets avant qu'ils n'entrent dans l'historique du dépôt."
+  wrong:
+    a: "Déplacer des secrets dans un Gist expose publiquement les identifiants."
+    b: "Azure Bastion sécurise les accès RDP et SSH vers les VNet Azure, et non l'hygiène des commits Git."
+    c: "Les jetons SAS sont également des identifiants statiques qui peuvent fuiter et contourner l'audit Entra."

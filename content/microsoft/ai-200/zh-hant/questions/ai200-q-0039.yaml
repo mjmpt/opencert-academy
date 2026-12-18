@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: zh-hant
+scenario: 資料擷取產生器會將文件中繼資料發佈至 Service Bus 主題。其中一個訂閱需要 priority = 'high' OR doc_type = 'contract' 的訊息，而網路重試偶爾會重複傳送相同的上傳內容。
+question: 哪種組合可以同時處理路由和重複訊息？
+options:
+- id: a
+  text: 使用 TrueFilter，並在建立主題後啟用重複偵測
+- id: b
+  text: 只將 priority 和 doc_type 放在 JSON 本文中，並附加 Correlation filter
+- id: c
+  text: 將 priority 和 doc_type 放在 application_properties，附加 SQL filter，設定確定性的 message_id，並在建立主題時啟用重複偵測
+- id: d
+  text: 使用 Event Grid 搭配 Service Bus Basic 層級主題
+explanation:
+  correct: SQL filters 支援對 application_properties 使用 OR 運算式；在建立主題時啟用的訊息代理程式重複偵測功能，會依 message_id 值去除重複訊息。
+  wrong:
+    a: TrueFilter 會接受所有訊息；而且建立主題後無法啟用 RequiresDuplicateDetection。
+    b: Service Bus 篩選器無法讀取 JSON 本文；Correlation filters 會以 AND 組合條件，而非 OR。
+    d: Service Bus Basic 層級不支援主題或訂閱。

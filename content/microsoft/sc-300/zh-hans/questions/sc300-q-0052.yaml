@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: zh-hans
+scenario: 法律部门要求外部顾问在访问任何公司云应用之前，阅读并接受更新后的 PDF Non-Disclosure Agreement，并要求他们每 90 天在所用的每台设备上重新接受该协议。
+question: 应该配置什么？
+options:
+- id: a
+  text: 在 Company branding 页脚链接中上传 PDF
+- id: b
+  text: 启用 Security Defaults
+- id: c
+  text: 在 Access package 的申请者问题中附加 PDF，但不配置 Conditional Access
+- id: d
+  text: 创建 Terms of Use 策略并上传 PDF，启用 Require users to expand、Require consent on every device 和 Expire consents，然后通过 Conditional Access 强制执行该策略
+explanation:
+  correct: Microsoft Entra Terms of Use 支持上传 PDF、强制用户展开内容、要求每台设备分别同意，以及设置定期过期；并可通过 Conditional Access Grant 控件强制执行。
+  wrong:
+    a: Company branding 页脚链接仅提供信息，无法强制记录用户是否接受，也无法设置 90 天过期时间。
+    b: Security Defaults 无法强制执行自定义 PDF Terms of Use。
+    c: 申请者问题仅在提交访问包申请时显示，不会在每次登录或每台设备上要求用户接受。

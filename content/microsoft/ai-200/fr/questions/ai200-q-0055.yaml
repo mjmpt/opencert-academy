@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: fr
+scenario: Vous ajoutez le traçage distribué à un nouveau microservice Python FastAPI qui cible Azure Application Insights avec OpenTelemetry.
+question: Quel package et quel appel d’initialisation correspondent au parcours d’instrumentation OpenTelemetry recommandé par Microsoft ?
+options:
+- id: a
+  text: Écrire des journaux HTTP bruts sur stdout sans en-têtes de contexte de trace
+- id: b
+  text: Installer opencensus-ext-azure et fournir uniquement une Instrumentation Key
+- id: c
+  text: Installer azure-monitor-opentelemetry et appeler configure_azure_monitor() au démarrage avec APPLICATIONINSIGHTS_CONNECTION_STRING
+- id: d
+  text: Utiliser les paramètres de diagnostic sur ACR au lieu de l’instrumentation de l’application
+explanation:
+  correct: Azure Monitor OpenTelemetry Distro, configuré avec configure_azure_monitor() et une chaîne de connexion, est l’intégration OTel standard pour Python.
+  wrong:
+    a: Les journaux stdout bruts ne permettent pas la corrélation W3C des traces entre les étapes HTTP et Service Bus.
+    b: OpenCensus est obsolète et hérité. Les Instrumentation Keys seules sont déconseillées au profit des chaînes de connexion.
+    d: Les paramètres de diagnostic ACR capturent les événements du registre, pas les spans et dépendances du code FastAPI.

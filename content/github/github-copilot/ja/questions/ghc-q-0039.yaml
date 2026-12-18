@@ -1,0 +1,20 @@
+id: ghc-q-0039
+exam: github-copilot
+lang: ja
+scenario: 開発者が、整数が素数かどうかを調べる標準的な簡単なPython関数をCopilotに書かせたいと考えています。その後、独自のパイプ区切り請求コードをネストされたJSONオブジェクトに変換させる必要があります。
+question: それぞれのタスクに最適なプロンプト手法はどれですか？
+options:
+- id: a
+  text: 両方でChat履歴を無効にし、例の間に`copilot login`を実行する
+- id: b
+  text: 素数判定に30個の例を使うfew-shot promptingを使い、独自請求パーサーにzero-shot promptingを使う
+- id: c
+  text: 標準的な素数判定にはzero-shot promptingを使い、独自請求パーサーには代表的な入出力例を含むfew-shot promptingを使う
+- id: d
+  text: 例を使うと出力精度が下がるため、両方にzero-shot promptingを使う
+explanation:
+  correct: zero-shot promptingは標準的でよく知られたタスクに適しています。一方、few-shot promptingでは具体的な入出力例を示せるため、独自形式や厳密なエッジケースに対応しやすくなります。
+  wrong:
+    a: 再認証しても、書式の例は提示されません。
+    b: 単純で標準的なアルゴリズムに30個の例を示すのはtokenの無駄です。一方、独自のルールはzero-shotでは曖昧なままです。
+    d: 代表的な例を示すことで、独自のスキーマやパーサーの精度が大きく向上します。

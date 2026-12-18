@@ -1,0 +1,16 @@
+id: sc300-q-0034
+exam: sc-300
+lang: de
+scenario: "Ein GitHub Actions-CI/CD-Workflow muss Azure-Ressourcen in Ihrem Abonnement bereitstellen, ohne langlebige geheime Clientschlüssel oder X.509-Zertifikate in GitHub-Repository-Secrets zu speichern."
+question: "Welche Microsoft Entra-Funktion sollten Sie für die Bereitstellungs-App-Registrierung konfigurieren?"
+options:
+  - { id: a, text: "Geheimer Clientschlüssel mit 24 Monaten Gültigkeit" }
+  - { id: b, text: "Workload Identity Federation (Verbundidentitätsanmeldeinformationen für GitHub Actions OIDC)" }
+  - { id: c, text: "Temporärer Zugriffspass (TAP)" }
+  - { id: d, text: "Kennwortbasiertes SSO" }
+explanation:
+  correct: "Workload Identity Federation ermöglicht es externen OIDC-Anbietern wie GitHub Actions, kurzlebige signierte OIDC-Token gegen Microsoft Entra-Zugriffstoken auszutauschen, ganz ohne gespeicherte Geheimnisse."
+  wrong:
+    a: "Geheime Clientschlüssel erfordern weiterhin Speicherung und Rotation von Geheimnissen in GitHub."
+    c: "Ein Temporärer Zugriffspass dient dem Onboarding und der Wiederherstellung menschlicher Benutzer, nicht der CI/CD-Automatisierung."
+    d: "Kennwortbasiertes SSO gibt Browser-Formularanmeldungen erneut ein und gilt nicht für CI/CD."

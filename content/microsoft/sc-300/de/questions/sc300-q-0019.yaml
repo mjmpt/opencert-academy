@@ -1,0 +1,16 @@
+id: sc300-q-0019
+exam: sc-300
+lang: de
+scenario: "Benutzer auf mit Microsoft Entra verbundenen Windows 11-Laptops authentifizieren sich mit Windows Hello for Business und benötigen Single Sign-On für lokale SMB-Dateifreigaben und Azure Files, ohne eine interne Unternehmens-PKI bereitzustellen."
+question: "Welches Windows Hello for Business-Vertrauensmodell sollten Sie bereitstellen?"
+options:
+  - { id: a, text: "Veraltetes NTLM-Pass-through" }
+  - { id: b, text: "Zertifikatvertrauen mit einer lokalen Enterprise Root CA" }
+  - { id: c, text: "Cloud-Kerberos-Vertrauen mit Microsoft Entra Kerberos" }
+  - { id: d, text: "SMS-OTP mit SSPR" }
+explanation:
+  correct: "Cloud-Kerberos-Vertrauen (Cloud Kerberos trust) nutzt Microsoft Entra Kerberos als Cloud-KDC, um partielle Kerberos-TGTs für lokale SMB-Freigaben und Azure Files auszustellen, ohne dass eine interne PKI erforderlich ist."
+  wrong:
+    a: "NTLM bietet kein Kerberos-SSO für Windows Hello for Business."
+    b: "Zertifikatvertrauen erfordert die Bereitstellung und Wartung einer Unternehmens-PKI für Benutzer- und DC-Zertifikate."
+    d: "SMS-OTP und SSPR stellen keine Kerberos-Tickets für SMB-Dateifreigaben aus."

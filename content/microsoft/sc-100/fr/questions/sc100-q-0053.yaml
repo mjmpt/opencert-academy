@@ -1,0 +1,16 @@
+id: sc100-q-0053
+exam: sc-100
+lang: fr
+scenario: "Pendant la phase de conception d'un nouveau portail financier client, un architecte souhaite identifier les failles d'autorisation au niveau de la conception et les risques aux frontières de confiance avant que les équipes d'ingénierie n'écrivent le code applicatif."
+question: "Quelle pratique doit être imposée au jalon de conception ?"
+options:
+  - { id: a, text: "La modélisation des menaces STRIDE sur des Data Flow Diagrams couvrant chaque frontière de confiance" }
+  - { id: b, text: "L'exécution d'un scan de ports réseau externe après le lancement en production" }
+  - { id: c, text: "Le déploiement d'Azure Update Manager sur le serveur de build" }
+  - { id: d, text: "L'augmentation de la capacité DTU d'Azure SQL" }
+explanation:
+  correct: "La modélisation des menaces STRIDE sur des Data Flow Diagrams révèle les défauts de conception Spoofing, Tampering, Repudiation, Information Disclosure, DoS et Elevation of Privilege avant le début de l'implémentation."
+  wrong:
+    b: "Les scans de ports après lancement ne détectent pas les failles d'architecture d'autorisation ou de logique métier applicative."
+    c: "Update Manager met à jour les paquets OS plutôt que d'examiner les frontières de confiance de l'architecture logicielle."
+    d: "Augmenter la capacité de calcul SQL ne traite pas les menaces de sécurité architecturales."

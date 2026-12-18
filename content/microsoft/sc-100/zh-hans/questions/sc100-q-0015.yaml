@@ -1,0 +1,20 @@
+id: sc100-q-0015
+exam: sc-100
+lang: zh-hans
+scenario: 某 SOC 需要将 AWS CloudTrail 和 GuardDuty 日志引入 Microsoft Sentinel，同时避免在 Azure 中存储长期有效的 AWS IAM 用户访问密钥。
+question: Sentinel AWS 连接器应如何进行身份验证？
+options:
+- id: a
+  text: 通过 HTTPS 公开 CloudTrail S3 存储桶，允许任何人读取
+- id: b
+  text: 创建 AWS 根账户访问密钥，并将其粘贴到 Sentinel 工作簿中
+- id: c
+  text: 使用配置了跨账户 OIDC/STS AssumeRole 信任关系的 AWS IAM 角色，并通过 SQS/S3 管道引入日志
+- id: d
+  text: 在 AWS VPC 中部署 Azure Bastion 主机，通过 RDP 抓取日志
+explanation:
+  correct: Microsoft Sentinel AWS 连接器使用具有 STS AssumeRole 信任关系（以及 External ID）的 IAM 角色，通过 SQS 从 S3 读取经过加密的 CloudTrail/GuardDuty 日志，无需使用静态 IAM 用户密钥。
+  wrong:
+    a: 公开 S3 存储桶会将敏感云审核记录暴露给整个互联网。
+    b: 根账户访问密钥违反最低权限原则，并带来灾难性的影响范围风险。
+    d: Azure Bastion 提供对 Azure VM 的交互式 RDP/SSH 访问，不会引入 AWS 日志。

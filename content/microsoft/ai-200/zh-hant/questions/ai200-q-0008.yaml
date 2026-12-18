@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: zh-hant
+scenario: 您需要在正式環境測試新的 Container App 映像修訂版本，讓 15% 的即時 HTTP 流量流向該版本，同時讓 85% 流量維持在穩定修訂版本，並提供 QA 專用 URL 以直接測試。
+question: 您應如何設定 Container App？
+options:
+- id: a
+  text: 使用單一修訂版本模式，並將兩個標籤附加至使用中的修訂版本
+- id: b
+  text: 使用 concurrentRequests 設為 15 的 HTTP 擴縮規則
+- id: c
+  text: 在同一個虛擬網路中部署兩個不同的 Container Apps 環境
+- id: d
+  text: 啟用多個修訂版本模式、指派 85/15 流量權重，並將標籤新增至 canary 修訂版本
+explanation:
+  correct: 多個修訂版本模式可讓兩個修訂版本同時保持使用中，讓您分配總和為 100% 的流量權重，並為 QA 測試提供標籤 URL。
+  wrong:
+    a: 單一修訂版本模式一次只會執行一個使用中的修訂版本，無法在兩個修訂版本之間分配流量。
+    b: 擴縮規則會控制每個修訂版本的複本數量，不會在修訂版本之間設定流量百分比路由。
+    c: 不同環境會完全隔離應用程式，不會在同一個應用程式的修訂版本之間分配輸入流量。

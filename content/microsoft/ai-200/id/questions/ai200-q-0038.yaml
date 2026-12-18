@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: id
+scenario: Anda menambahkan subscription baru ke topic Azure Service Bus dan membuat CorrelationFilter yang cocok dengan region='eu'. Namun, pesan dengan region='us' tetap tiba di subscription tersebut.
+question: Mengapa pesan yang tidak cocok tetap dikirim ke subscription?
+options:
+- id: a
+  text: Correlation filter melakukan pencocokan substring, bukan kesetaraan persis
+- id: b
+  text: Aturan $Default TrueFilter bawaan tidak dihapus dari subscription
+- id: c
+  text: Properti region ditempatkan di application_properties, bukan di isi JSON
+- id: d
+  text: Deteksi duplikat harus diaktifkan sebelum correlation filter dievaluasi
+explanation:
+  correct: Subscription baru menyertakan aturan $Default (TrueFilter 1=1) yang cocok dengan semua pesan. Karena aturan digabungkan dengan OR, Anda harus menghapus $Default saat menambahkan filter khusus.
+  wrong:
+    a: Correlation filter melakukan pencocokan kesetaraan persis dengan cepat, bukan pencocokan substring.
+    c: Filter Service Bus mengevaluasi properti sistem dan application_properties, bukan isi pesan JSON.
+    d: Deteksi duplikat tidak bergantung pada aturan filter subscription.

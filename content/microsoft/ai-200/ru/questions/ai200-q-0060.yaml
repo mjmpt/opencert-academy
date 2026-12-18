@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: ru
+scenario: Команде эксплуатации нужны немедленные уведомления с интервалом 1 минута на дежурный список рассылки по электронной почте и webhook, когда значение DeadletteredMessages в Service Bus превышает ноль. Кроме того, нужно отдельное оповещение, когда пользовательский p95 latency RAG превышает 3 секунды.
+question: Какая настройка оповещений Azure Monitor подойдет лучше всего?
+options:
+- id: a
+  text: Вручную выполнять KQL-запрос раз в неделю
+- id: b
+  text: Создать Activity Log Alert для количества сообщений Service Bus в очереди dead-letter без Action Group
+- id: c
+  text: Создать два Log Search Alert, опрашивающих AzureActivity каждые 60 минут
+- id: d
+  text: Создать Metric Alert для Service Bus DeadletteredMessages и Log Search Alert с KQL-запросом к AppRequests, подключив оба оповещения к Action Group
+explanation:
+  correct: Metric alerts быстро проверяют числовые метрики платформы, например DeadletteredMessages, с частотой 1 минута. Log Search Alerts выполняют KQL-запросы для вычисления перцентиля по AppRequests, а Action Groups отправляют уведомления и вызывают webhook.
+  wrong:
+    a: Еженедельные запросы вручную не позволяют своевременно обнаруживать инциденты в рабочей среде.
+    b: Activity Log Alerts отслеживают операции управления ARM, а не количество сообщений. Оповещения без Action Groups не отправляют уведомления.
+    c: AzureActivity не содержит данных о количестве сообщений в очередях Service Bus и задержке AppRequests.

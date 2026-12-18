@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: zh-hant
+scenario: SOC 分析師開啟 Log Analytics，調查 Azure DevOps service principal 為何在夜間驗證失敗，但查詢 SigninLogs 資料表時，找不到該 service principal 的任何資料列。
+question: 分析師應在 Log Analytics 查詢哪個資料表，並啟用哪個診斷類別？
+options:
+- id: a
+  text: AuditLogs 資料表 / AuditLogs 類別
+- id: b
+  text: AADServicePrincipalSignInLogs 資料表 / ServicePrincipalSignInLogs 類別
+- id: c
+  text: AADNonInteractiveUserSignInLogs 資料表 / NonInteractiveUserSignInLogs 類別
+- id: d
+  text: AADProvisioningLogs 資料表 / ProvisioningLogs 類別
+explanation:
+  correct: Service principal 驗證記錄會與互動式使用者 SigninLogs 分開記錄在 ServicePrincipalSignInLogs 類別和 AADServicePrincipalSignInLogs Log Analytics 資料表中。
+  wrong:
+    a: AuditLogs 記錄的是目錄物件變更，而非 token 登入嘗試。
+    c: AADNonInteractiveUserSignInLogs 追蹤的是人類使用者帳戶的背景 token 更新，而非 service principal。
+    d: AADProvisioningLogs 記錄 SCIM 和 HR 使用者或群組佈建事件。

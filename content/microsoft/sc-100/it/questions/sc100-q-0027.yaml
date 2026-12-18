@@ -1,0 +1,20 @@
+id: sc100-q-0027
+exam: sc-100
+lang: it
+scenario: I responsabili della conformità legale devono associare le clausole normative di GDPR, HIPAA e ISO 27001 ai controlli tecnici di Microsoft 365, ereditare le attestazioni di audit dei datacenter di terze parti di Microsoft e monitorare i progressi delle attività di correzione interne.
+question: Quale servizio Microsoft offre direttamente questa funzionalità?
+options:
+- id: a
+  text: Azure Application Gateway WAF
+- id: b
+  text: Microsoft Entra Private Access
+- id: c
+  text: Microsoft Purview Compliance Manager
+- id: d
+  text: Azure Update Manager
+explanation:
+  correct: Microsoft Purview Compliance Manager offre modelli di valutazione predefiniti, monitora i controlli ereditati gestiti da Microsoft insieme alle azioni di miglioramento del cliente e automatizza i test dei controlli.
+  wrong:
+    a: Azure WAF esamina il traffico HTTP di Layer 7 alla ricerca di exploit Web.
+    b: Entra Private Access offre connettività ZTNA alle applicazioni private.
+    d: Azure Update Manager automatizza l'applicazione delle patch del sistema operativo su VM e server Arc.

@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: ru
+scenario: Вы применяете манифесты Deployment и ClusterIP Service в AKS с помощью kubectl apply. Все Pods имеют состояние Running и Ready, но запросы через Service завершаются ошибкой, а kubectl get endpoints показывает <none>.
+question: Что следует проверить в манифестах в первую очередь?
+options:
+- id: a
+  text: Закодированы ли значения ConfigMap в Base64
+- id: b
+  text: Установлена ли для ACR retention policy на 7 дней
+- id: c
+  text: Использовалась ли опция --admin в az aks get-credentials
+- id: d
+  text: Соответствует ли Service.spec.selector меткам шаблона Pod в Deployment
+explanation:
+  correct: Kubernetes Service добавляет в endpoints только готовые Pods, метки которых соответствуют Service.spec.selector. Если Ready Pods есть, а endpoints пусты, вероятно, селектор не совпадает.
+  wrong:
+    a: ConfigMaps хранят текстовые ключи и не управляют выбором Pods по меткам для Service.
+    b: Retention policies в ACR не влияют на обнаружение endpoints Kubernetes Service для уже работающих Pods.
+    c: Учетные данные kubectl управляют доступом клиента к API, а не сопоставлением endpoints для kube-proxy внутри кластера.

@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: de
+scenario: Sie müssen in der Produktion eine neue Container App-Revision mit 15 % des Live-HTTP-Datenverkehrs testen, während 85 % auf der stabilen Revision bleiben. Außerdem soll QA eine eigene URL für direkte Tests erhalten.
+question: Wie sollten Sie die Container App konfigurieren?
+options:
+- id: a
+  text: Verwenden Sie den Single Revision-Modus und weisen Sie der aktiven Revision zwei Labels zu
+- id: b
+  text: Verwenden Sie eine HTTP-Skalierungsregel mit concurrentRequests auf 15
+- id: c
+  text: Stellen Sie zwei separate Container Apps-Umgebungen im selben virtuellen Netzwerk bereit
+- id: d
+  text: Aktivieren Sie den Multiple Revision-Modus, legen Sie die Traffic-Gewichte auf 85/15 fest und fügen Sie der Canary-Revision ein Label hinzu
+explanation:
+  correct: Im Multiple Revision-Modus bleiben beide Revisionen gleichzeitig aktiv. So können Sie Traffic-Gewichte festlegen, deren Summe 100 % beträgt, und eine Label-URL für direkte QA-Tests zuweisen.
+  wrong:
+    a: Im Single Revision-Modus ist jeweils nur eine Revision aktiv; der Datenverkehr kann nicht zwischen zwei Revisionen aufgeteilt werden.
+    b: Skalierungsregeln steuern die Anzahl der Replikate pro Revision, nicht die prozentuale Verkehrsverteilung zwischen Revisionen.
+    c: Separate Umgebungen isolieren die Apps vollständig, anstatt den Ingress-Datenverkehr zwischen Revisionen einer App aufzuteilen.

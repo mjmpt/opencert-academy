@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: es
+scenario: Una organización quiere eliminar las asignaciones permanentes de Global Administrator y Azure Subscription Owner, pero conservar el acceso de emergencia en caso de que Conditional Access o MFA sufran una interrupción.
+question: ¿Qué debería diseñar el arquitecto?
+options:
+- id: a
+  text: Asignar Global Administrator permanente a todos los miembros del servicio de asistencia de TI
+- id: b
+  text: Someter todas las cuentas, incluidas las cuentas de emergencia, a la aprobación de PIM y a Conditional Access
+- id: c
+  text: Convertir las asignaciones de administrador en asignaciones Eligible de Microsoft Entra PIM con activación JIT y mantener dos cuentas de emergencia cloud-only supervisadas, excluidas de CA y PIM
+- id: d
+  text: Eliminar todas las cuentas de Global Administrator después de la configuración
+explanation:
+  correct: Entra PIM elimina los privilegios permanentes mediante asignaciones Eligible JIT, mientras que dos cuentas de emergencia cloud-only excluidas de Conditional Access y PIM garantizan la recuperación del tenant durante interrupciones de identidad.
+  wrong:
+    a: Tener Global Administrator permanente para el servicio de asistencia infringe el principio de privilegios mínimos y el aislamiento de Enterprise Access Model.
+    b: Someter las cuentas de emergencia a CA o PIM puede impedir el acceso de todos los administradores durante una interrupción de las políticas o de MFA.
+    d: Eliminar todas las cuentas de Global Administrator deja el tenant sin posibilidad de administración para la recuperación del Control Plane.

@@ -1,0 +1,20 @@
+id: sc100-q-0052
+exam: sc-100
+lang: ko
+scenario: 규정 준수 팀은 회사 Windows 11 노트북에서 Confidential 민감도 레이블이 지정된 파일을 USB 플래시 드라이브로 복사하거나 승인되지 않은 웹사이트에 업로드하지 못하게 하려 합니다.
+question: 어떤 Microsoft Purview 기능이 엔드포인트에서 이러한 제한을 직접 적용합니까?
+options:
+- id: a
+  text: Azure Private Link
+- id: b
+  text: Azure Site Recovery
+- id: c
+  text: Microsoft Entra B2B Direct Connect
+- id: d
+  text: Sensitivity Labels와 통합된 Microsoft Purview Endpoint DLP
+explanation:
+  correct: Purview Endpoint DLP는 민감도 레이블과 SIT를 기준으로 Windows 및 macOS 디바이스에서 승인되지 않은 파일 작업(USB 복사, 인쇄, 승인되지 않은 브라우저 업로드, RDP 클립보드)을 모니터링하고 차단합니다.
+  wrong:
+    a: Azure Private Link는 Azure PaaS 서비스에 대한 프라이빗 VNet 액세스를 보호합니다.
+    b: Azure Site Recovery는 VM 재해 복제를 처리합니다.
+    c: B2B Direct Connect는 조직 간 Teams 공유 채널을 구성합니다.

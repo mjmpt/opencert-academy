@@ -1,0 +1,20 @@
+id: sc300-q-0012
+exam: sc-300
+lang: es
+scenario: Una sociedad matriz posee dos tenants de Microsoft Entra (SourceCorp y TargetCorp). Los usuarios de SourceCorp deben aprovisionarse automáticamente en TargetCorp, con los cargos actualizados, eliminarse cuando dejen SourceCorp y no ver nunca una solicitud de consentimiento de invitación al abrir aplicaciones de TargetCorp.
+question: ¿Qué dos configuraciones debes establecer?
+options:
+- id: a
+  text: Configurar B2B direct connect solo en Default settings
+- id: b
+  text: Configurar el aprovisionamiento SCIM en una aplicación empresarial de SourceCorp que apunte a Google Workspace
+- id: c
+  text: Habilitar Email one-time passcode en TargetCorp y deshabilitar la configuración de acceso entre tenants
+- id: d
+  text: Configurar Cross-tenant synchronization en SourceCorp y habilitar Automatically redeem invitations en la configuración de acceso entre tenants de ambos tenants
+explanation:
+  correct: Cross-tenant synchronization automatiza el ciclo de vida de los usuarios entre tenants de Entra que pertenecen a una misma empresa, y habilitar Automatically redeem invitations en la configuración entrante y saliente suprime las solicitudes de consentimiento.
+  wrong:
+    a: B2B direct connect no crea ni sincroniza objetos de usuario para aplicaciones empresariales generales.
+    b: SCIM hacia una aplicación SaaS de terceros no aprovisiona usuarios B2B entre tenants de Microsoft Entra.
+    c: Email OTP es una alternativa para invitados que no usan Entra y no automatiza el ciclo de vida multitenant ni suprime las solicitudes.

@@ -1,0 +1,20 @@
+id: ghc-q-0053
+exam: github-copilot
+lang: ja
+scenario: 開発者は以前、個人のGitHubアカウントでCopilot Proを使い、`Suggestions matching public code`を`Allow`に設定していました。今日、会社からEnterprise Cloud組織を通じてCopilot Businessのシートが割り当てられ、その組織では`Suggestions matching public code`が`Block`に設定されています。
+question: 現在、開発者の提案に適用される設定はどれですか？
+options:
+- id: a
+  text: 組織の`Block`ポリシーが個人設定に優先し、個人設定をロックする
+- id: b
+  text: ローカルIDEでは個人の`Allow`設定が優先される
+- id: c
+  text: 課金サイクルの間、2つの設定が交互に適用される
+- id: d
+  text: Copilotが補完のたびに、許可するかブロックするかを尋ねる
+explanation:
+  correct: 開発者にEnterprise Cloud組織を通じてCopilotのシートが割り当てられると、組織またはEnterpriseのポリシーが、public codeと一致する提案に関する個人設定に優先し、その設定をロックします。
+  wrong:
+    b: 個人設定で、組織が適用するCopilot BusinessまたはEnterpriseのポリシーを上書きすることはできません。
+    c: ポリシーは決まった形で適用され、交互に切り替わることはありません。
+    d: public codeのブロックは後処理で自動的に適用され、提案ごとの確認は求められません。

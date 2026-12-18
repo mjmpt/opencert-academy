@@ -1,0 +1,20 @@
+id: ghc-q-0017
+exam: github-copilot
+lang: ja
+scenario: Git リポジトリとして初期化されていないディレクトリで、開発者が対話型 Copilot CLI セッションを実行しました。Copilot が設定ファイルを 2 つ誤って編集し、現在セッションは待機状態です。
+question: Copilot CLI を終了せずに、Copilot が変更したファイルを元に戻すにはどうすればよいですか？
+options:
+- id: a
+  text: '`/undo` または `/rewind` を実行する（または Esc を 2 回押す）と、会話と変更済みファイルの両方を復元する選択肢が表示される'
+- id: b
+  text: 初期化済みの Git リポジトリ内でしか Copilot CLI のロールバックは機能しないため、不可能である
+- id: c
+  text: '`copilot init --reset` を実行して、フォルダーをデフォルトのテンプレートで上書きする'
+- id: d
+  text: Ctrl + C を 2 回押すと、ディスク上の完了済みのファイル編集がすべて取り消される
+explanation:
+  correct: Copilot CLI が待機状態のとき、`/undo`（別名 `/rewind`）を実行するか `Esc` を 2 回押すと、会話履歴を巻き戻して Copilot が変更したファイルを復元できます。Git リポジトリ以外でも使えます。
+  wrong:
+    b: Copilot CLI の巻き戻しは、Copilot が変更したファイルであれば、Git 以外のフォルダーを含む任意のディレクトリで機能します。
+    c: '`copilot init` はカスタムインストラクションを初期化するコマンドであり、任意の編集済みファイルを元に戻すコマンドではありません。'
+    d: '`Ctrl + C` は進行中の操作をキャンセルしますが、完了済みのファイル変更を取り消すものではありません。'

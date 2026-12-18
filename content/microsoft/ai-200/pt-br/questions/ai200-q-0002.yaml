@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: pt-br
+scenario: Um Azure Container App precisa baixar imagens privadas de inferência do Azure Container Registry sem armazenar senhas do registry em variáveis de ambiente ou secrets.
+question: Qual configuração de autenticação você deve aplicar?
+options:
+- id: a
+  text: Habilitar o usuário admin do ACR e armazenar a senha em um secret do Container Apps
+- id: b
+  text: Atribuir a função AcrPull à managed identity do Container App no registry
+- id: c
+  text: Conceder a função Contributor do Container App no grupo de recursos sem configurar o registry
+- id: d
+  text: Usar az acr login dentro do script de entrada do contêiner na inicialização
+explanation:
+  correct: A atribuição da função RBAC AcrPull à managed identity da carga de trabalho permite baixar imagens do ACR sem senha, usando Microsoft Entra ID.
+  wrong:
+    a: A conta admin do ACR usa credenciais estáticas compartilhadas, sem auditoria por chamador, e destina-se apenas a testes.
+    c: A função Contributor no plano de controle, por si só, não configura a identidade usada para baixar imagens no app nem segue o princípio do menor privilégio.
+    d: Os contêineres não podem executar az acr login interativo no Docker daemon durante o download da imagem pela plataforma, antes mesmo de o contêiner iniciar.

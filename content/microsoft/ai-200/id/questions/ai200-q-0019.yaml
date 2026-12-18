@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: id
+scenario: Anda mengonfigurasi container Cosmos DB for NoSQL untuk menyimpan 3 juta embedding berdimensi 1536 di /contentVector untuk pengambilan semantik RAG dengan RU rendah.
+question: Pasangan konfigurasi indeks vektor dan kebijakan pengindeksan standar mana yang harus diterapkan?
+options:
+- id: a
+  text: Gunakan diskANN di vectorIndexes dan tetapkan indexingMode ke none
+- id: b
+  text: Gunakan flat di vectorIndexes dan biarkan /contentVector/* di includedPaths
+- id: c
+  text: Gunakan diskANN di vectorIndexes dan tambahkan /contentVector/* ke excludedPaths
+- id: d
+  text: Gunakan compositeIndexes pada /contentVector tanpa vectorEmbeddingPolicy
+explanation:
+  correct: diskANN menyediakan pencarian vektor aproksimasi yang dapat diskalakan untuk jutaan vektor, dan mengecualikan /contentVector/* dari inverted index mencegah pemborosan RU penulisan.
+  wrong:
+    a: indexingMode none menonaktifkan pengindeksan, sedangkan pencarian vektor bergantung pada pengindeksan yang konsisten dengan vectorIndexes.
+    b: flat melakukan pemindaian brute-force yang tidak cocok untuk 3 juta vektor, dan mengindeks array vektor di includedPaths membuang RU penulisan.
+    d: compositeIndexes menangani pengurutan SQL multi-properti, bukan pencarian kemiripan vektor.

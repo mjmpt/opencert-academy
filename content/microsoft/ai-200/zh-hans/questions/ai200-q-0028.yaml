@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: zh-hans
+scenario: 某个 API 通过 PgBouncer transaction pooling mode 连接 PostgreSQL Flexible Server，并在向量查询前设置 hnsw.ef_search = 100。工程师发现其他租户有时会继承这个被更改的 ef_search 设置。
+question: 在 transaction pooling mode 下，应用应如何安全地应用查询调优参数？
+options:
+- id: a
+  text: 将 pgbouncer.default_pool_size 设置为高于 max_connections
+- id: b
+  text: 在每个 HTTP 请求上运行 SET GLOBAL hnsw.ef_search = 100
+- id: c
+  text: 将 PgBouncer 切换为 statement pooling mode
+- id: d
+  text: 将调优命令和查询放在同一事务中，并使用 SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL 只会在当前事务期间应用该参数，并会在 PgBouncer 将后端连接归还连接池前自动重置。
+  wrong:
+    a: 将 default_pool_size 设置为高于 max_connections 会导致后端连接失败，无法隔离会话设置。
+    b: 会话级 SET 会在客户端之间持续保留在池化后端连接上；此处 SET GLOBAL 无效。
+    c: statement pooling 会完全破坏多语句事务。

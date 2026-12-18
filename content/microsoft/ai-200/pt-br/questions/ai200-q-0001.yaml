@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: pt-br
+scenario: Uma equipe de plataforma de IA precisa de armazenamento privado de contêineres com conectividade Azure Private Link e replicação geográfica entre East US 2 e West Europe.
+question: Qual camada de serviço do Azure Container Registry você deve provisionar?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: A camada Premium do Azure Container Registry adiciona endpoints privados do Private Link, replicação geográfica, content trust e políticas de retenção de manifestos sem tags.
+  wrong:
+    b: Standard oferece suporte a cargas de trabalho de produção em uma única região, mas não inclui Private Link nem replicação geográfica.
+    c: Basic é voltada a pequenas cargas de trabalho de dev/test e não inclui Private Link nem replicação geográfica.
+    d: Consumption é um plano serverless para Azure Functions e Container Apps, não um SKU do ACR.

@@ -1,0 +1,20 @@
+id: ai200-q-0022
+exam: ai-200
+lang: zh-hans
+scenario: 使用 psycopg 的 Python 服务通过 DefaultAzureCredential 连接到 Azure Database for PostgreSQL Flexible Server。服务启动时连接正常，但大约 70 分钟后开始出现身份验证错误。
+question: 是什么导致了延迟出现的故障？如何修复？
+options:
+- id: a
+  text: PostgreSQL 在 60 分钟后自动禁用了 TLS；设置 sslmode=disable
+- id: b
+  text: Entra ID 访问令牌大约一小时后过期；创建新连接时，针对 https://ossrdbms-aad.database.windows.net/.default 获取新令牌
+- id: c
+  text: pgvector 索引会在一小时后使客户端会话失效
+- id: d
+  text: DefaultAzureCredential 要求从 psycopg 切换到原始 HTTP REST 调用
+explanation:
+  correct: Microsoft Entra ID 令牌大约一小时后过期，因此连接池每次打开或回收连接时，都必须通过 DefaultAzureCredential 获取新令牌。
+  wrong:
+    a: Azure Database for PostgreSQL 要求使用 TLS，并会拒绝 sslmode=disable 连接。
+    c: pgvector 索引不会使数据库连接过期。
+    d: PostgreSQL 通过 psycopg 使用 wire protocol 连接，而不是 HTTP REST 端点。

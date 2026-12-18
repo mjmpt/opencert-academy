@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: de
+scenario: Eine Embedding-Pipeline verwendet den Cosmos DB change feed, um einen Suchindex synchron zu halten, wenn Quellartikel über delete_item oder durch TTL-Ablauf eingefügt, aktualisiert oder gelöscht werden.
+question: Warum gingen bei der anfänglichen Pipeline im standardmäßigen Latest version-Modus endgültige Löschungen verloren, und wie lassen sie sich erfassen?
+options:
+- id: a
+  text: Der Latest version-Modus lässt Löschungen und TTL-Abläufe aus. Wechseln Sie zu All versions and deletes oder verwenden Sie Soft-Delete-Flags vor dem Entfernen.
+- id: b
+  text: Der Lease-Container war nach /id statt nach /tenantId partitioniert.
+- id: c
+  text: Der change feed ist in Cosmos DB-Konten standardmäßig deaktiviert und muss erst für den Lease-Container aktiviert werden.
+- id: d
+  text: Der Latest version-Modus gibt Löschungen nur aus, wenn Strong consistency aktiviert ist.
+explanation:
+  correct: Der standardmäßige Latest version-Modus des change feed gibt nur Einfügungen und Aktualisierungen aus. All versions and deletes erfasst endgültige Löschungen und TTL-Abläufe direkt. Alternativ können Sie zuerst eine Aktualisierung mit Soft-Delete ausführen.
+  wrong:
+    b: Die Partitionierung des Lease-Containers nach /id ist das erforderliche Standarddesign für den Change Feed Processor.
+    c: Der change feed ist standardmäßig für alle Cosmos DB-Konten aktiviert.
+    d: Die Konsistenzstufe des Kontos fügt dem Latest version-Modus keine Löschereignisse hinzu.

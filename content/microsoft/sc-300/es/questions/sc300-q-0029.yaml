@@ -1,0 +1,20 @@
+id: sc300-q-0029
+exam: sc-300
+lang: es
+scenario: Un equipo de ingeniería remoto necesita acceder sin VPN a servidores locales internos mediante SMB (puerto 445), RDP (puerto 3389) y SSH (puerto 22), usando Conditional Access.
+question: ¿Qué solución de Microsoft Entra debería implementar?
+options:
+- id: a
+  text: Microsoft Entra Private Access con el cliente Global Secure Access y conectores de red privada
+- id: b
+  text: Microsoft Entra Application Proxy
+- id: c
+  text: Solo el filtrado de contenido web de Microsoft Entra Internet Access
+- id: d
+  text: Inicio de sesión único basado en contraseña en Enterprise applications
+explanation:
+  correct: Microsoft Entra Private Access proporciona ZTNA para cualquier protocolo TCP o UDP, incluidos SMB, RDP y SSH, mediante el cliente Global Secure Access y conectores de red privada con conexiones salientes.
+  wrong:
+    b: Application Proxy solo admite aplicaciones web HTTP y HTTPS, no SMB, RDP ni SSH.
+    c: Internet Access controla el tráfico saliente hacia la web pública y SaaS, no los segmentos de red privada internos.
+    d: El inicio de sesión único basado en contraseña vuelve a introducir las credenciales de formularios web en un navegador y no crea túneles para SMB ni SSH.

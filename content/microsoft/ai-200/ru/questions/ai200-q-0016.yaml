@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: ru
+scenario: Служба Python использует DefaultAzureCredential с CosmosClient для Azure Cosmos DB for NoSQL. У ее managed identity есть роль Azure Resource Manager Contributor для учетной записи Cosmos DB, но вызов upsert_item завершается ошибкой HTTP 403 Forbidden.
+question: Какую роль необходимо назначить, чтобы устранить ошибку 403?
+options:
+- id: a
+  text: Режим согласованности Strong на уровне учетной записи
+- id: b
+  text: Роль Azure Resource Manager Owner для группы ресурсов
+- id: c
+  text: Роль Key Vault Secrets User для учетной записи Cosmos DB
+- id: d
+  text: Роль Cosmos DB Built-in Data Contributor SQL RBAC на уровне учетной записи или базы данных
+explanation:
+  correct: ARM Contributor управляет только control plane Cosmos DB. Для операций data plane требуется роль Cosmos DB SQL RBAC, например Cosmos DB Built-in Data Contributor.
+  wrong:
+    a: Уровни согласованности определяют гарантии репликации чтения, а не авторизацию.
+    b: ARM Owner также относится к control plane и не разрешает запись элементов через SQL API.
+    c: Key Vault Secrets User применяется к Azure Key Vault, а не к RBAC data plane Cosmos DB.

@@ -1,0 +1,20 @@
+id: sc100-q-0018
+exam: sc-100
+lang: zh-hant
+scenario: 某企業正透過 Copilot Studio 和自訂 Azure 應用程式部署 40 個自主 AI agents。目前所有 agents 共用同一個標準 Entra App Registration 密碼，沒有負責人 sponsor，也沒有針對個別 agent 的 Conditional Access。
+question: 應設計哪種 Microsoft Entra 架構來治理這些 AI agents？
+options:
+- id: a
+  text: 建立 40 個已同步的內部部署 Active Directory 使用者帳戶，並設定永不過期的密碼
+- id: b
+  text: 採用 Microsoft Entra Agent ID，搭配 Agent Identity Blueprints、指定的人類 sponsors、OAuth OBO 範圍限制，以及針對 Agent Identities 的 Conditional Access
+- id: c
+  text: 在每個 agent prompt 中嵌入一組 Global Administrator 使用者名稱和密碼
+- id: d
+  text: 停用整個租用戶的 Conditional Access，避免 agents 遇到 token 錯誤
+explanation:
+  correct: Microsoft Entra Agent ID 會提供由 blueprint 衍生的專屬 agent 身分識別，並支援人類 sponsors、委派式 OBO 範圍限制、非作用中原則，以及以高風險 agents 為目標的 Conditional Access。
+  wrong:
+    a: 內部部署 AD 使用者帳戶缺少 agent blueprint 脈絡、OBO／MCP 語意和 agent 風險評分。
+    c: 在 prompt 中嵌入 Global Admin 認證會立即造成整個租用戶遭入侵的風險。
+    d: 停用 Conditional Access 會移除整個租用戶的 Zero Trust 原則評估。

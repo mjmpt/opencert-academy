@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: ja
+scenario: Azure エンジニアは Azure VM の Contributor をすでに持っています。既存の user-assigned managed identity をその VM にアタッチするため、最小特権の Azure RBAC ロールが必要です。managed identity の作成や削除はできないようにするには、どの Azure RBAC ロールを割り当てるべきですか？
+question: どの Azure RBAC ロールを割り当てるべきですか？
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: Managed Identity Operator は、既存の user-assigned managed identity の読み取りとコンピューティング リソースへの割り当てを許可し、ID の作成や削除は許可しません。
+  wrong:
+    a: Owner はサブスクリプションやリソースを完全に制御できるため、最小特権の原則に反します。
+    b: Managed Identity Contributor は、user-assigned managed identity の作成と削除を許可します。
+    d: User Access Administrator は Azure RBAC ロールの割り当てを管理するロールであり、VM への managed identity の割り当てを管理するロールではありません。

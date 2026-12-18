@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: it
+scenario: Una società fintech europea deve impedire agli sviluppatori di distribuire risorse Azure al di fuori delle aree geografiche dell'UE e garantire che ogni nuovo Key Vault creato distribuisca automaticamente le impostazioni di diagnostica che inviano i log AuditEvent all'area di lavoro centrale Management Log Analytics.
+question: Quali effetti di Azure Policy dovrebbero essere configurati nell'iniziativa di conformità?
+options:
+- id: a
+  text: Azure RBAC Contributor assegnato al Tenant Root Group
+- id: b
+  text: Audit per entrambi i criteri senza correzione
+- id: c
+  text: Disabled per Allowed locations e Deny per le impostazioni di diagnostica
+- id: d
+  text: Deny per il criterio Allowed locations e DeployIfNotExists per il criterio delle impostazioni di diagnostica
+explanation:
+  correct: Deny blocca le distribuzioni al di fuori dell'UE al momento dell'ammissione, mentre DeployIfNotExists configura automaticamente le impostazioni di diagnostica mancanti tramite una Managed Identity.
+  wrong:
+    a: RBAC Contributor controlla chi può distribuire risorse, non le restrizioni geografiche né l'instradamento automatico dei log.
+    b: Audit registra la non conformità senza impedire le distribuzioni al di fuori dell'UE o distribuire le impostazioni di diagnostica mancanti.
+    c: Disabilitare i controlli geografici compromette la residenza dei dati e Deny per le impostazioni di diagnostica non le distribuisce automaticamente.

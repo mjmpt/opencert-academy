@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: de
+scenario: Eine automatisierte Rotation Function aktualisiert ein Anmeldegeheimnis für eine Azure-Ressource, die zwei aktive Anmeldeinformationen unterstützt (key1 und key2). Die derzeit ausgeführten AI-Worker speichern das Secret 15 Minuten lang im Cache.
+question: Welche Rotationsreihenfolge ermöglicht eine Rotation ohne Ausfallzeit?
+options:
+- id: a
+  text: Zuerst den aktuell aktiven Schlüssel key1 auf dem Ziel neu generieren und danach Key Vault aktualisieren
+- id: b
+  text: key1 und key2 während eines geplanten Neustarts deaktivieren
+- id: c
+  text: Alle vorherigen Secret-Versionen in Key Vault löschen, bevor key2 geschrieben wird
+- id: d
+  text: Den inaktiven Schlüssel key2 auf dem Ziel neu generieren, key2 als neue Key Vault-Secret-Version speichern und das Tag für den aktiven Slot auf key2 aktualisieren
+explanation:
+  correct: Wenn der inaktive Slot neu generiert wird, bleibt der aktive Slot gültig, während laufende Worker bei der nächsten Aktualisierung ihres Key Vault-Caches reibungslos wechseln. So werden 401/403-Fehler verhindert.
+  wrong:
+    a: Wird der aktuell aktive Schlüssel key1 neu generiert, funktionieren alle Worker mit zwischengespeicherten Anmeldeinformationen erst wieder, wenn ihr Cache abläuft.
+    b: Das Deaktivieren beider Schlüssel führt zu einem sofortigen Dienstausfall.
+    c: Das Löschen von Secret-Versionen oder das Rotieren des aktiven Schlüssels führt zu Ausfallzeiten.

@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: id
+scenario: Kepatuhan mengharuskan secret yang dihapus di Azure Key Vault produksi tidak dapat dihapus permanen sebelum masa retensi soft-delete 90 hari berakhir, bahkan jika akun administrator disusupi.
+question: Fitur Key Vault mana yang menegakkan jaminan ini?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Vault access policies tanpa RBAC
+- id: c
+  text: Menetapkan ID versi secret di SecretClient
+- id: d
+  text: Mengatur retention-days ke 7
+explanation:
+  correct: Purge protection mencegah penghapusan permanen vault dan secret yang telah di-soft-delete sampai masa retensi berakhir, dan tidak dapat dinonaktifkan setelah diaktifkan.
+  wrong:
+    b: Access policy lama tidak mencegah pengguna berhak istimewa melakukan purge pada item yang telah di-soft-delete.
+    c: Penetapan versi di kode klien tidak melindungi objek vault dari purge.
+    d: Menurunkan retention days menjadi 7 memperpendek waktu pemulihan, bukan mencegah purge dini.

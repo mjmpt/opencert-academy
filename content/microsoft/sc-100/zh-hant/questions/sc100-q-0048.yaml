@@ -1,0 +1,20 @@
+id: sc100-q-0048
+exam: sc-100
+lang: zh-hant
+scenario: 某企業想淘汰對網際網路開放的 SSL VPN 集中器。受管理的遠端員工需要存取內部 SMB 共用、ERP 自訂 TCP 連接埠和 RDP 跳板主機；此外，管理員希望在 RDP 跳板主機上套用更嚴格的 MFA 規則，使其優先於範圍較廣的重疊 IP 存取。
+question: 應如何設計 ZTNA 架構？
+options:
+- id: a
+  text: 指派 Global Administrator 給所有遠端員工，讓他們管理 Quick Access
+- id: b
+  text: 為 SMB 和原始 TCP ERP 連接埠部署 Microsoft Entra Application Proxy
+- id: c
+  text: 在資料中心防火牆上直接向所有居家 IP 位址開放輸入 TCP 3389
+- id: d
+  text: 部署備援的純輸出 Entra Private Network Connectors，設定 Quick Access 供基礎內部服務使用，並為 RDP 跳板主機設定 Per-App Access，搭配更嚴格的 Conditional Access
+explanation:
+  correct: Entra Private Access 可透過純輸出 Connector 支援任意 TCP/UDP 通訊協定；當 IP/連接埠範圍重疊時，Per-App Access 的優先順序高於 Quick Access，可強制套用更嚴格的 MFA/PAW Conditional Access。
+  wrong:
+    a: 授予 Global Admin 違反最小權限原則。
+    b: Entra Application Proxy 僅支援 HTTP/HTTPS Web 應用程式，不支援 SMB 或任意 TCP/RDP 連接埠。
+    c: 將 RDP 3389 暴露至公用網路，會立即招致暴力破解和勒索軟體攻擊。

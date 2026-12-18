@@ -1,0 +1,20 @@
+id: sc100-q-0059
+exam: sc-100
+lang: pt-br
+scenario: Um Azure SQL Database armazena números de Social Security de funcionários. A política de conformidade proíbe administradores de banco de dados (DBAs) e operadores da plataforma de nuvem de visualizar SSNs em texto não criptografado, mesmo ao executar consultas SELECT privilegiadas, enquanto o aplicativo ainda precisa executar consultas de padrão WHERE e LIKE na coluna de SSN.
+question: Qual recurso do Azure SQL atende aos dois requisitos?
+options:
+- id: a
+  text: Dynamic Data Masking (DDM)
+- id: b
+  text: Transparent Data Encryption (TDE) com Customer-Managed Keys
+- id: c
+  text: Always Encrypted com Secure Enclaves
+- id: d
+  text: Azure SQL Geo-Replication
+explanation:
+  correct: Always Encrypted criptografa os dados da coluna no cliente para que DBAs nunca vejam texto não criptografado, e Secure Enclaves permitem consultas avançadas de intervalo, igualdade e LIKE dentro de memória isolada de hardware/VBS.
+  wrong:
+    a: Dynamic Data Masking ofusca a saída apenas para usuários sem privilégios; DBAs e titulares da permissão UNMASK ainda podem ler os dados em texto não criptografado.
+    b: TDE criptografa arquivos de armazenamento e backups em repouso, mas DBAs que consultam tabelas ativas ainda recebem os dados descriptografados em texto não criptografado.
+    d: Geo-Replication replica bancos de dados entre regiões para garantir disponibilidade, não para isolar colunas de DBAs.

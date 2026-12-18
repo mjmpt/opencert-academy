@@ -1,0 +1,20 @@
+id: sc100-q-0029
+exam: sc-100
+lang: pt-br
+scenario: Um banco opera 300 servidores Windows e Linux híbridos conectados pelo Azure Arc. Os auditores de conformidade exigem validação contínua de configurações CIS no nível do sistema operacional, como login root via SSH desabilitado e complexidade de senha do Windows, dentro dos sistemas operacionais guest, usando Azure Policy.
+question: Qual recurso permite que Azure Policy audite e imponha configurações dentro das VMs guest?
+options:
+- id: a
+  text: Azure Machine Configuration (Guest Configuration) via Azure Arc
+- id: b
+  text: Azure Network Security Group flow logs
+- id: c
+  text: Microsoft Entra ID Protection
+- id: d
+  text: Azure DDoS Network Protection
+explanation:
+  correct: Azure Machine Configuration estende Azure Policy para dentro dos sistemas operacionais guest Windows e Linux em VMs do Azure e servidores Azure Arc, permitindo auditar e impor linhas de base do sistema operacional.
+  wrong:
+    b: NSG flow logs registram metadados de tuplas de rede da VNet, não configurações de registro do sistema operacional guest ou do daemon SSH.
+    c: Entra ID Protection avalia o risco de usuários e logins no Microsoft Entra ID.
+    d: DDoS Protection mitiga ataques de tráfego de rede volumétrico.

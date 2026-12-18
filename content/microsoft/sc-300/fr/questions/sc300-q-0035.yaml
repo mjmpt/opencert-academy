@@ -1,0 +1,16 @@
+id: sc300-q-0035
+exam: sc-300
+lang: fr
+scenario: "Un ingénieur Azure détient déjà le rôle Contributor sur une machine virtuelle Azure et a besoin du rôle RBAC Azure à moindre privilège permettant d'attacher une identité managée affectée par l'utilisateur existante à cette machine virtuelle, sans pouvoir créer ni supprimer d'identités managées."
+question: "Quel rôle RBAC Azure devez-vous lui attribuer ?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Managed Identity Contributor" }
+  - { id: c, text: "Managed Identity Operator" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Le rôle Managed Identity Operator accorde l'autorisation de lire et d'affecter des identités managées affectées par l'utilisateur existantes aux ressources de calcul, sans permettre de créer ou de supprimer des identités."
+  wrong:
+    a: "Owner accorde un contrôle complet sur l'abonnement ou la ressource et ne respecte pas le principe du moindre privilège."
+    b: "Managed Identity Contributor permet de créer et de supprimer des identités managées affectées par l'utilisateur."
+    d: "User Access Administrator gère les attributions de rôles RBAC Azure et non l'affectation d'identités managées aux machines virtuelles."

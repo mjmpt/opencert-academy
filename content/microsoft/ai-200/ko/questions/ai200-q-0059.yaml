@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: ko
+scenario: worker Function이 Service Bus 메시지를 처리하다 예외를 발생시켰습니다. rag-gateway의 정확한 API 요청까지 추적하고 Log Analytics에서 Cosmos DB의 429 throttling 로그도 확인해야 합니다.
+question: 엔드 투 엔드 상관관계와 PaaS throttling 가시성을 확보하는 두 가지 방법은 무엇인가요?
+options:
+- id: a
+  text: 개별 Cosmos DB 항목 읽기마다 AzureActivity를 쿼리합니다
+- id: b
+  text: HTTP Port 80으로 행을 상호 연관시키고 Cosmos DB 로그가 AppDependencies로 자동 스트리밍될 때까지 기다립니다
+- id: c
+  text: Application Insights 테이블을 OperationId로 필터링하고 union하며, Log Analytics workspace를 대상으로 하는 Azure Diagnostic Settings를 Cosmos DB에 구성합니다
+- id: d
+  text: OpenTelemetry context 전파를 비활성화하여 각 서비스가 고유한 OperationId를 생성하게 합니다
+explanation:
+  correct: OperationId는 AppRequests, AppDependencies, AppExceptions에서 모든 서비스 구간을 연결합니다. Cosmos DB 같은 PaaS 리소스의 데이터 평면 및 429 로그를 Log Analytics로 보내려면 Diagnostic Settings를 구성해야 합니다.
+  wrong:
+    a: AzureActivity는 ARM 제어 평면 작업을 추적하며 데이터 평면의 RU throttling은 추적하지 않습니다.
+    b: Cosmos DB 내부의 429 진단 세부 정보에는 Diagnostic Settings가 필요하며 AppDependencies만으로 확인할 수 없습니다.
+    d: 서비스마다 OperationId를 다르게 생성하면 분산 상관관계가 완전히 끊깁니다.

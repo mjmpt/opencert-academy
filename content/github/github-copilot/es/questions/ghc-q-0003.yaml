@@ -1,0 +1,20 @@
+id: ghc-q-0003
+exam: github-copilot
+lang: es
+scenario: Un gerente de ingeniería evalúa Copilot cloud agent antes de habilitarlo en un repositorio de producción y quiere contar con protección integrada contra claves de API expuestas y paquetes nuevos vulnerables antes de que se revisen los pull requests.
+question: ¿Qué protección predeterminada ejecuta Copilot cloud agent antes de completar un pull request?
+options:
+- id: a
+  text: Implementa automáticamente la rama en staging y ejecuta pruebas de penetración externas
+- id: b
+  text: Integra los cambios directamente en main solo después de eliminar los archivos de prueba sin modificar
+- id: c
+  text: Ejecuta CodeQL, comprobaciones de dependencias con GitHub Advisory Database y análisis de secretos
+- id: d
+  text: Exige que cada colaborador sin acceso de escritura apruebe el flujo de trabajo del agente
+explanation:
+  correct: De forma predeterminada, Copilot cloud agent valida sus cambios con CodeQL, comprueba las nuevas dependencias con GitHub Advisory Database, ejecuta análisis de secretos y obtiene una segunda opinión de Copilot code review.
+  wrong:
+    a: Cloud agent valida el código en un entorno efímero con análisis estático y comprobaciones de avisos; no ejecuta pruebas de penetración externas en producción.
+    b: Cloud agent envía los cambios a una rama copilot/ o a la rama del PR para que se revisen, y no elude las protecciones de rama para integrar los cambios directamente en main.
+    d: Los usuarios sin acceso de escritura no pueden activar Copilot cloud agent ni aprobar integraciones protegidas.

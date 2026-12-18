@@ -1,0 +1,20 @@
+id: sc300-q-0025
+exam: sc-300
+lang: zh-hant
+scenario: SOC 分析師需要符合最低權限原則的 Microsoft Entra 角色，該角色可以檢視 ID Protection 報告並解除誤判的使用者風險，但不能編輯 Conditional Access 政策。
+question: 應指派哪個角色？
+options:
+- id: a
+  text: Security Operator
+- id: b
+  text: Security Reader
+- id: c
+  text: Conditional Access Administrator
+- id: d
+  text: Global Administrator
+explanation:
+  correct: Security Operator 是解除使用者風險或確認使用者遭到入侵所需的最低權限角色，適用於 Microsoft Entra ID Protection。
+  wrong:
+    b: Security Reader 可以檢視風險報告，但無法解除風險或確認使用者遭到入侵。
+    c: Conditional Access Administrator 負責管理 Conditional Access 政策，而不是處理風險。
+    d: Global Administrator 可完整控制租用戶，不符合最低權限原則。

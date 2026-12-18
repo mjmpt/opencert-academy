@@ -1,0 +1,20 @@
+id: sc300-q-0054
+exam: sc-300
+lang: zh-hant
+scenario: 某公司在與內部部署 Active Directory 同步的 security group 上設定季度 Access review，並啟用 Auto apply results。審查者拒絕 10 位使用者的存取，但審查完成後，這 10 位使用者仍是群組成員。
+question: 為什麼系統沒有自動移除這 10 位使用者？
+options:
+- id: a
+  text: Access reviews support Microsoft 365 groups only, not security groups
+- id: b
+  text: Auto apply cannot modify memberships of groups synchronized from on-premises Active Directory
+- id: c
+  text: Auto apply removes users only after 60 days
+- id: d
+  text: The reviewers lacked Global Administrator permissions
+explanation:
+  correct: 內部部署 AD DS 是同步 security groups 的權威來源，因此 Microsoft Entra access reviews 無法自動將成員資格移除寫回這些群組。
+  wrong:
+    a: 由雲端管理的 Microsoft Entra security groups 可正常支援 Auto apply。
+    c: Auto apply 會在審查完成時立即執行，不會等到 60 天後。
+    d: 審查者不需要 Global Administrator 權限即可觸發 Auto apply。

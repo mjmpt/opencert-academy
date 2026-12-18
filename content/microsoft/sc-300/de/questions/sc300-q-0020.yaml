@@ -1,0 +1,16 @@
+id: sc300-q-0020
+exam: sc-300
+lang: de
+scenario: "Ein Angreifer hat das Browser-Sitzungscookie und das Kennwort eines Benutzers kompromittiert. Ein Administrator deaktiviert das Benutzerkonto in Microsoft Entra ID, möchte aber sicherstellen, dass alle vorhandenen Aktualisierungstoken sofort in allen Apps ungültig gemacht werden."
+question: "Welches PowerShell-Cmdlet sollte der Administrator zusätzlich zum Deaktivieren des Kontos ausführen?"
+options:
+  - { id: a, text: "Start-ADSyncSyncCycle -PolicyType Delta" }
+  - { id: b, text: "Reset-MgUserAuthenticationMethod" }
+  - { id: c, text: "Remove-MgDirectoryRoleMemberByRef" }
+  - { id: d, text: "Revoke-MgUserSignInSession" }
+explanation:
+  correct: "Das Deaktivieren eines Kontos verhindert neue Anmeldungen, während Revoke-MgUserSignInSession signInSessionsValidFromDateTime zurücksetzt und alle vorhandenen Aktualisierungstoken ungültig macht."
+  wrong:
+    a: "Eine Delta-Synchronisierung gleicht AD-Attribute ab und macht Cloud-Aktualisierungstoken für sich allein nicht ungültig."
+    b: "Das Entfernen einer Authentifizierungsmethode macht bestehende Aktualisierungstoken in den Händen eines Angreifers nicht sofort ungültig."
+    c: "Das Entfernen von Verzeichnisrollen entzieht Administratorrechte, lässt aktive Benutzersitzungen jedoch gültig."

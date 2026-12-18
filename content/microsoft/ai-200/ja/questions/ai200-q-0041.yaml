@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: ja
+scenario: Event Grid subscription が custom CloudEvents を partner webhook に配信します。この webhook はメンテナンスで時折停止するか、スキーマの変更時に HTTP 400 を返します。
+question: 既定では Event Grid は配信失敗をどのように処理しますか。また、配信できないイベントの消失を防ぐにはどうすればよいですか？
+options:
+- id: a
+  text: Event Grid は一時的なエラーを最大 24 時間、指数バックオフで再試行し、400 エラーは直ちに dead-letter に移します。保持するには Blob Storage の deadletter-endpoint を設定する必要があります
+- id: b
+  text: Event Grid は失敗したイベントを組み込みの $DeadLetterQueue サブキューに自動的に 14 日間保存します
+- id: c
+  text: Event Grid は 400 Bad Request エラーを、手動でキャンセルされるまで 10 秒ごとに無期限で再試行します
+- id: d
+  text: Event Grid は設定なしで Service Bus キューに自動的にフォールバックします
+explanation:
+  correct: Event Grid は一時的な障害を最大 24 時間（最大 30 回）、指数バックオフで再試行します。400/404 の構成エラーは再試行せず、Blob Storage の deadletter-endpoint が設定されていない場合、dead-letter を破棄します。
+  wrong:
+    b: $DeadLetterQueue は Service Bus の機能です。Blob コンテナーの endpoint が構成されていない場合、Event Grid は dead-letter を破棄します。
+    c: 400 や 404 などの構成エラーは再試行されません。
+    d: Event Grid は、構成されていない Service Bus キューに自動的にフェールオーバーしません。

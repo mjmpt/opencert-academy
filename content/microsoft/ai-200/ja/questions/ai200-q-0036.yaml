@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: ja
+scenario: Service Bus worker が、不正な JSON を含む message を取得しました。この message は schema validation に失敗します。同じ payload を 10 回 retry してから dead-letter queue に送ると、compute が無駄になります。
+question: 恒久的に不正な message をすぐに処理するには、worker はどうすべきですか？
+options:
+- id: a
+  text: LockDuration が自然に期限切れになるまで待つ
+- id: b
+  text: receiver.abandon_message(msg) を短い間隔で繰り返し呼び出す
+- id: c
+  text: receiver.complete_message(msg) を呼び出し、error を無視する
+- id: d
+  text: receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...) を呼び出す
+explanation:
+  correct: dead_letter_message を呼び出すと、処理できない poison message が診断用 metadata とともに直接 $DeadLetterQueue に移され、MaxDeliveryCount に達するまでの retry を無駄にせずに済みます。
+  wrong:
+    a: lock の期限切れを待つと処理が遅れ、retry cycle が一巡します。
+    b: abandon すると同じ壊れた message が MaxDeliveryCount に達するまで繰り返し retry されます。
+    c: message を complete すると、dead-letter queue に監査や再処理用の記録を残さず、message が削除されます。

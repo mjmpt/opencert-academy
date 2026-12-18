@@ -1,0 +1,16 @@
+id: sc300-q-0006
+exam: sc-300
+lang: de
+scenario: "Das Sicherheitsteam möchte die vertrauliche Sicherheitsstufe jedes Mitarbeiters am Microsoft Entra-Benutzerobjekt speichern, sodass Standard-User Administrators und Global Administrators sie nicht einsehen können, und sie später in Azure Storage-ABAC-Bedingungen referenzieren."
+question: "Welche Funktion sollten Sie implementieren?"
+options:
+  - { id: a, text: "Verzeichniserweiterungsattribute, die in SAML-Token ausgegeben werden" }
+  - { id: b, text: "Benutzerdefinierte Sicherheitsattribute mit den Rollen Attribute Assignment Reader und Administrator" }
+  - { id: c, text: "Präfixe der Namensrichtlinie für Microsoft 365-Gruppen" }
+  - { id: d, text: "Dynamische Gerätemitgliedschaftsregeln" }
+explanation:
+  correct: "Benutzerdefinierte Sicherheitsattribute (Custom security attributes) sind standardmäßig selbst für Global Administrators verborgen, sofern keine Attributrollen zugewiesen sind, und unterstützen Azure ABAC für Azure Storage-Blobs."
+  wrong:
+    a: "Verzeichniserweiterungen sind für Standard-Verzeichnisadministratoren lesbar und bieten weder eine Rollenisolation auf Attributebene noch Azure Storage ABAC."
+    c: "Gruppennamensrichtlinien formatieren Anzeigenamen von Gruppen, keine vertraulichen Benutzermetadaten."
+    d: "Dynamische Geräteregeln werten Geräteeigenschaften für die Gruppenmitgliedschaft aus, nicht das Speichern von Benutzer-Sicherheitsstufen."

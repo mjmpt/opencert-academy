@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: id
+scenario: Layanan Python menggunakan Azure App Configuration dengan referensi Key Vault (OpenAI:ApiKey) berlabel prod. Managed identity aplikasi memiliki App Configuration Data Reader, tetapi pemuatan konfigurasi gagal saat menyelesaikan OpenAI:ApiKey.
+question: Mengapa penyelesaian referensi Key Vault gagal?
+options:
+- id: a
+  text: Managed identity aplikasi juga memerlukan Key Vault Secrets User pada Key Vault target
+- id: b
+  text: App Configuration harus diberi Key Vault Administrator untuk menyalin nilai secret secara internal
+- id: c
+  text: Referensi Key Vault tidak dapat digunakan bersama label lingkungan seperti prod
+- id: d
+  text: Sentinel key harus dihapus agar referensi Key Vault dapat diselesaikan
+explanation:
+  correct: App Configuration hanya menyimpan pointer URI secret; provider Python menyelesaikan secret langsung dari Key Vault menggunakan kredensial aplikasi sendiri, sehingga memerlukan Key Vault Secrets User.
+  wrong:
+    b: App Configuration tidak pernah memproksikan atau menyalin secret plaintext dari Key Vault.
+    c: Referensi Key Vault dapat digunakan dengan label seperti prod, sama seperti pengaturan biasa.
+    d: Sentinel key mengatur dynamic refresh dan tidak menghalangi penyelesaian referensi Key Vault.

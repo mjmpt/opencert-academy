@@ -1,0 +1,16 @@
+id: sc300-q-0006
+exam: sc-300
+lang: fr
+scenario: "L'équipe de sécurité souhaite stocker le niveau d'habilitation confidentiel de chaque employé sur son objet utilisateur Microsoft Entra afin que les User Administrators standard et les Global Administrators ne puissent pas le consulter, puis le référencer ultérieurement dans des conditions ABAC Azure Storage."
+question: "Quelle fonctionnalité devez-vous implémenter ?"
+options:
+  - { id: a, text: "Des attributs d'extension de répertoire émis dans des jetons SAML" }
+  - { id: b, text: "Des attributs de sécurité personnalisés (Custom security attributes) avec les rôles Attribute Assignment Reader et Administrator" }
+  - { id: c, text: "Des préfixes de stratégie de nommage de groupes Microsoft 365" }
+  - { id: d, text: "Des règles d'appartenance dynamique aux appareils" }
+explanation:
+  correct: "Les attributs de sécurité personnalisés sont masqués par défaut, même aux Global Administrators sans rôle d'attribut attribué, et prennent en charge Azure ABAC sur les objets blob Azure Storage."
+  wrong:
+    a: "Les extensions de répertoire sont lisibles par les administrateurs de répertoire standard et ne fournissent ni isolation par rôle au niveau des attributs, ni ABAC Azure Storage."
+    c: "Les stratégies de nommage de groupes mettent en forme les noms d'affichage des groupes, pas des métadonnées utilisateur confidentielles."
+    d: "Les règles dynamiques d'appareils évaluent les propriétés des appareils pour l'appartenance aux groupes, pas le stockage des habilitations utilisateur."

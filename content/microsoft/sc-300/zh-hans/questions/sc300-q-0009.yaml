@@ -1,0 +1,16 @@
+id: sc300-q-0009
+exam: sc-300
+lang: zh-hans
+scenario: "合规团队希望确保外部 B2B 来宾只能查看自己的用户配置文件，而不能在 Microsoft Entra ID 中枚举其他用户、组或目录成员身份。"
+question: "您应配置哪项外部协作设置？"
+options:
+  - { id: a, text: "将“来宾用户访问权限”(Guest user access) 设置为“仅限于其自己目录对象的属性和成员身份”" }
+  - { id: b, text: "将“来宾邀请设置”(Guest invite settings) 设置为允许组织中的任何人邀请来宾" }
+  - { id: c, text: "将来宾域添加到“协作限制”(Collaboration restrictions) 允许列表" }
+  - { id: d, text: "为来宾启用“电子邮件一次性密码”(Email one-time passcode)" }
+explanation:
+  correct: "将来宾用户访问权限限制为其自己目录对象的属性和成员身份是最严格的设置，可阻止目录枚举。"
+  wrong:
+    b: "来宾邀请设置控制谁可以发送邀请，不控制来宾可以读取哪些目录对象。"
+    c: "域允许列表筛选允许邀请的对象，不控制来宾读取权限。"
+    d: "电子邮件一次性密码控制来宾身份验证回退机制，不控制目录对象可见性。"

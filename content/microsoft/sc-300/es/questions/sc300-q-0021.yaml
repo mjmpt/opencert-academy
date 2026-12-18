@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: es
+scenario: Un administrador crea una nueva directiva de Conditional Access que requiere dispositivos compatibles para Microsoft 365 y quiere medir cuántos inicios de sesión de producción se bloquearían durante 7 días antes de afectar a algún usuario.
+question: ¿Qué estado de directiva y herramienta de informes debería usar?
+options:
+- id: a
+  text: Establecer la directiva en modo Report-only y revisar el libro Conditional Access Insights and Reporting
+- id: b
+  text: Establecer la directiva en On y pedir a los usuarios que informen de los errores al servicio de asistencia
+- id: c
+  text: Habilitar Security Defaults simultáneamente con la directiva
+- id: d
+  text: Establecer la directiva en Off e inspeccionar los registros de auditoría
+explanation:
+  correct: El modo Report-only evalúa los inicios de sesión de producción reales sin bloquear a los usuarios y registra el impacto en Sign-in logs y en el libro Conditional Access Insights and Reporting.
+  wrong:
+    b: Activar directamente una nueva directiva con On puede bloquear el acceso a usuarios de producción antes de validarla.
+    c: Security Defaults no puede ejecutarse simultáneamente con las directivas de Conditional Access.
+    d: Una directiva en Off no se evalúa durante los inicios de sesión y no genera telemetría de impacto.

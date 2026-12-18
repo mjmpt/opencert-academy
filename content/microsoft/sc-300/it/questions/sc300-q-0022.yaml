@@ -1,0 +1,20 @@
+id: sc300-q-0022
+exam: sc-300
+lang: it
+scenario: Un criterio di accesso condizionale deve bloccare nel tenant i client di autenticazione legacy, come IMAP, POP3 e SMTP AUTH, consentendo al contempo l’accesso tramite browser moderni e client Outlook per dispositivi mobili.
+question: Quale condizione devi impostare nel criterio di accesso condizionale con Concedi configurato su Blocca l’accesso?
+options:
+- id: a
+  text: 'Piattaforme del dispositivo: Android e iOS'
+- id: b
+  text: 'App client: client Exchange ActiveSync e Altri client'
+- id: c
+  text: 'Località: Qualsiasi località'
+- id: d
+  text: 'Filtro per dispositivi: device.isCompliant -eq False'
+explanation:
+  correct: In App client, client Exchange ActiveSync e Altri client corrispondono ai protocolli di autenticazione legacy che non supportano MFA.
+  wrong:
+    a: Le piattaforme del dispositivo individuano i sistemi operativi e bloccherebbero anche le app Outlook moderne per dispositivi mobili.
+    c: Bloccare Qualsiasi località senza filtri per le app client blocca anche gli accessi dai browser moderni.
+    d: I filtri per dispositivi valutano la conformità del dispositivo, non il tipo di protocollo di autenticazione.

@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: pt-br
+scenario: Um serviço de IA precisa de um cache Azure Managed Redis com mais de 1 TB para armazenar vetores de atributos de usuário. 15% das chaves são acessadas constantemente e 85% são chaves históricas pouco acessadas. Uma pequena variação na latência de cauda é aceitável para reduzir custos.
+question: Qual nível do Azure Managed Redis é adequado para esse padrão de acesso?
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: Flash Optimized armazena aproximadamente 20% dos dados na RAM e 80% no armazenamento flash NVMe, atendendo a grandes conjuntos de dados com valores quentes e frios a um custo menor por GB.
+  wrong:
+    a: Balanced mantém todos os dados na RAM com uma proporção de memória para vCPU de 4:1 e custo mais alto para conjuntos de vários terabytes com dados frios.
+    c: Compute Optimized maximiza vCPUs e shards por GB na RAM para throughput extremo, em vez de oferecer capacidade de armazenamento NVMe.
+    d: Memory Optimized mantém todos os dados na RAM, com menos vCPUs por GB, em vez de armazenar valores frios em camadas no flash NVMe.

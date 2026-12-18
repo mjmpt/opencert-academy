@@ -1,0 +1,20 @@
+id: sc300-q-0020
+exam: sc-300
+lang: pt-br
+scenario: Um invasor comprometeu o cookie de sessão do navegador e a senha de um usuário. Um administrador desabilita a conta no Microsoft Entra ID, mas quer garantir que todos os tokens de atualização existentes sejam invalidados imediatamente em todos os aplicativos.
+question: Qual cmdlet do PowerShell o administrador deve executar além de desabilitar a conta?
+options:
+- id: a
+  text: Start-ADSyncSyncCycle -PolicyType Delta
+- id: b
+  text: Reset-MgUserAuthenticationMethod
+- id: c
+  text: Remove-MgDirectoryRoleMemberByRef
+- id: d
+  text: Revoke-MgUserSignInSession
+explanation:
+  correct: Desabilitar uma conta impede novas entradas, enquanto Revoke-MgUserSignInSession redefine signInSessionsValidFromDateTime e invalida todos os tokens de atualização existentes.
+  wrong:
+    a: Executar uma sincronização delta sincroniza atributos do AD e, por si só, não invalida tokens de atualização da nuvem.
+    b: Remover um método de autenticação não invalida imediatamente os tokens de atualização existentes que estão com um invasor.
+    c: Remover funções de diretório retira privilégios de administrador, mas mantém válidas as sessões de usuário ativas.

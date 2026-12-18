@@ -1,0 +1,20 @@
+id: sc100-q-0054
+exam: sc-100
+lang: zh-hant
+scenario: 某組織想要統一檢視 GitHub 和 Azure DevOps 存放庫中暴露的 Git secrets、有漏洞的開放原始碼相依項目，以及 IaC 設定錯誤，並將其直接對應至 Azure 中受影響的雲端資源。
+question: 哪項功能可提供這種從程式碼到雲端的安全性整合？
+options:
+- id: a
+  text: Microsoft Purview Records Management
+- id: b
+  text: 搭配 GitHub 和 Azure DevOps connectors 的 Microsoft Defender for Cloud DevOps Security
+- id: c
+  text: Azure Bastion Standard
+- id: d
+  text: Microsoft Entra Verified ID
+explanation:
+  correct: Defender for Cloud DevOps Security 可連線 GitHub、Azure DevOps 和 GitLab，呈現存放庫安全態勢、啟用 PR 註解，並將程式碼調查結果直接對應至雲端攻擊路徑。
+  wrong:
+    a: Purview Records Management 用於管理文件的法律保留與處置。
+    c: Azure Bastion 可保護 VM 的互動式主控台存取。
+    d: Entra Verified ID 可簽發去中心化的可驗證憑證。

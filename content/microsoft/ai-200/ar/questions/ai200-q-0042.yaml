@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: ar
+scenario: أنت تنشئ نقطة نهاية HTTP في Azure Function باستخدام Python v2 داخل function_app.py، للتحقق من مستند JSON وإضافة رسالة إلى Service Bus وإرجاع HTTP 202 Accepted.
+question: كيف ينبغي أن تعرّف الكتابة إلى Service Bus باستخدام نموذج decorators في Python v2؟
+options:
+- id: a
+  text: أضف @app.route و@app.service_bus_queue_trigger إلى الدالة نفسها
+- id: b
+  text: أضف @app.service_bus_queue_output إلى جانب @app.route واستدعِ out_msg.set(...) قبل إرجاع func.HttpResponse
+- id: c
+  text: أنشئ ملف function.json داخل مجلد منفصل لاستخدام decorators في v2
+- id: d
+  text: مرّر سلسلة اتصال Service Bus الخام مباشرةً إلى المعامل queue_name
+explanation:
+  correct: في نموذج Python v2، للدالة مشغّل واحد (@app.route)، ويمكن ربطها بـ output binding (@app.service_bus_queue_output) باستخدام func.Out[str].set(...) مع إرجاع func.HttpResponse.
+  wrong:
+    a: يمكن أن يكون لـ Azure Function مشغّل واحد فقط.
+    c: يستبدل نموذج decorators في Python v2 ملفات function.json المنفصلة لكل مجلد بـ decorators في function_app.py.
+    d: يحتوي queue_name على اسم قائمة الانتظار، بينما يحتوي connection على اسم إعداد التطبيق، وليس سلسلة سرية خام.

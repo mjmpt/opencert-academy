@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: pt-br
+scenario: Um aplicativo de chat com várias regiões baseado em IA usa o Azure Cosmos DB for NoSQL. Os usuários precisam sempre ver imediatamente as próprias mensagens recém-enviadas em leituras subsequentes, mantendo o custo de RU de leitura em 1x.
+question: Qual nível de consistência atende aos dois requisitos?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: A consistência Session, que é o padrão, garante que as próprias gravações sejam lidas dentro de uma sessão do cliente, com custo de RU de leitura de 1x.
+  wrong:
+    a: A consistência Strong custa 2x as RUs de leitura e impede gravações em várias regiões.
+    c: A consistência Bounded Staleness também custa 2x as RUs de leitura devido às leituras por quorum em várias réplicas.
+    d: A consistência Eventual custa 1x as RUs de leitura, mas não garante que os usuários leiam imediatamente as próprias gravações.

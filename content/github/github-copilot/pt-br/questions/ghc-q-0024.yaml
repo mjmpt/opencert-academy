@@ -1,0 +1,20 @@
+id: ghc-q-0024
+exam: github-copilot
+lang: pt-br
+scenario: Um administrador corporativo define `Copilot in the cloud` como Disabled no nível corporativo, enquanto o proprietário de uma organização dentro dessa empresa define `Copilot in GitHub Mobile` como Enabled.
+question: O que acontece quando os membros dessa organização tentam usar Copilot no GitHub Mobile?
+options:
+- id: a
+  text: Eles podem usar Copilot no GitHub Mobile porque a política subordinada substitui a política de nuvem principal
+- id: b
+  text: As configurações corporativas só entram em vigor depois que cada usuário redefine sua IDE local
+- id: c
+  text: Eles podem usar Copilot no GitHub Mobile somente com contas Copilot Free
+- id: d
+  text: Eles não podem usar Copilot no GitHub Mobile porque tanto `Copilot in the cloud` quanto `Copilot in GitHub Mobile` precisam estar habilitados
+explanation:
+  correct: '`Copilot in GitHub Mobile` é uma política subordinada a `Copilot in the cloud`; os usuários só podem acessar os recursos móveis quando ambas as políticas permitem o acesso, e as configurações Disabled do nível corporativo não podem ser substituídas pelas organizações.'
+  wrong:
+    a: As configurações da organização não podem substituir uma política Disabled do nível corporativo, e as políticas subordinadas exigem que a política principal esteja habilitada.
+    b: As políticas corporativas no GitHub.com e no Mobile entram em vigor por meio da avaliação de políticas do GitHub, sem exigir a reinicialização da IDE local.
+    c: Usuários com planos Business ou Enterprise atribuídos pela empresa são regidos pelas políticas corporativas, não por Copilot Free.

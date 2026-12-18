@@ -1,0 +1,20 @@
+id: sc300-q-0009
+exam: sc-300
+lang: ja
+scenario: コンプライアンス チームは、外部 B2B ゲストが自分自身のユーザー プロファイルのみを表示でき、Microsoft Entra ID 内の他のユーザー、グループ、ディレクトリ メンバーシップを列挙できないようにしたいと考えています。
+question: どの External collaboration 設定を構成する必要がありますか？
+options:
+- id: a
+  text: Guest user access を、自分のディレクトリ オブジェクトのプロパティとメンバーシップに制限する
+- id: b
+  text: Guest invite settings で、組織内の全員にゲストの招待を許可する
+- id: c
+  text: ゲストのドメインを Collaboration restrictions の許可リストに追加する
+- id: d
+  text: ゲストに対して Email one-time passcode を有効にする
+explanation:
+  correct: Guest user access を自分のディレクトリ オブジェクトのプロパティとメンバーシップに制限する設定が最も制限の厳しい設定であり、ディレクトリの列挙を防ぎます。
+  wrong:
+    b: Guest invite settings は招待を送信できるユーザーを制御するものであり、ゲストがどのディレクトリ オブジェクトを読み取れるかは制御しません。
+    c: ドメインの許可リストは招待可能な相手を制限するものであり、ゲストの読み取りアクセス許可は制御しません。
+    d: Email OTP はゲスト認証の代替手段を制御するものであり、ディレクトリ オブジェクトの可視性は制御しません。

@@ -1,0 +1,20 @@
+id: sc100-q-0050
+exam: sc-100
+lang: pt-br
+scenario: Um SOC precisa impedir que usuários cliquem em URLs maliciosas em mensagens do Microsoft Teams e emails, remover automaticamente emails de phishing descobertos após a entrega em todas as caixas de entrada e executar campanhas simuladas de phishing.
+question: Qual plano do Microsoft Defender for Office 365 oferece todos esses recursos?
+options:
+- id: a
+  text: Exchange Online Protection (EOP) apenas
+- id: b
+  text: Microsoft Defender for Office 365 Plan 2
+- id: c
+  text: Microsoft Defender for Storage
+- id: d
+  text: Azure Web Application Firewall
+explanation:
+  correct: Defender for Office 365 Plan 2 combina Safe Links/Safe Attachments do Plan 1 (em email e Teams) com Automated Investigation and Response (AIR), ZAP, Threat Explorer e Attack Simulation Training.
+  wrong:
+    a: EOP oferece proteção básica contra spam e malware, mas não inclui Safe Links, Safe Attachments, AIR nem Attack Simulation Training.
+    c: Defender for Storage protege contas de armazenamento Azure Blob e Files.
+    d: Azure WAF protege aplicativos Web HTTP/HTTPS, não campanhas de phishing por Teams ou email.

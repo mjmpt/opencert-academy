@@ -1,0 +1,20 @@
+id: sc100-q-0012
+exam: sc-100
+lang: ko
+scenario: 엔지니어링 조직이 고객 서비스 워크플로에 생성형 AI 에이전트를 도입하고 CI/CD 파이프라인으로 마이크로서비스를 구축하고 있습니다. 현재 위협 모델은 STRIDE 웹 위협만 고려합니다.
+question: 보안 AI 도입 전략에 어떤 추가 위협 분류 체계와 CAF DevSecOps 관행을 통합해야 하나요?
+options:
+- id: a
+  text: Dev, Staging, Production CI/CD runner 전체에서 정적 클라이언트 암호 하나를 공유합니다.
+- id: b
+  text: 모델 배포 속도를 높이기 위해 GitHub에서 코드 검토를 사용하지 않습니다.
+- id: c
+  text: 프롬프트 템플릿과 RAG grounding 데이터 세트를 공개 익명 Blob 컨테이너에 저장합니다.
+- id: d
+  text: 위협 모델링 중 MITRE ATLAS와 OWASP Top 10 for LLM Applications를 적용하고, 릴리스 전에 자동화된 IaC 검사와 AI red-teaming을 수행합니다.
+explanation:
+  correct: CAF 보안 AI 도입은 MITRE ATLAS와 OWASP Top 10 for LLMs를 통해 STRIDE를 보완하고, 자동화된 IaC 및 파이프라인 게이트, Prompt Shields, 프로덕션 승격 전 adversarial AI red-teaming을 적용합니다.
+  wrong:
+    a: 환경 간 정적 암호를 공유하면 Dev 워크플로에서 Production을 침해할 수 있습니다.
+    b: 동료 검토와 자동 코드 검토를 제거하면 공급망 및 로직 결함이 늘어납니다.
+    c: 공개 컨테이너는 독점 grounding 데이터를 노출하고 간접 데이터 오염을 가능하게 합니다.

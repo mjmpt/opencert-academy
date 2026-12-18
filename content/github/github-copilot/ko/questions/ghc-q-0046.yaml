@@ -1,0 +1,20 @@
+id: ghc-q-0046
+exam: github-copilot
+lang: ko
+scenario: 팀이 대규모 레거시 애플리케이션을 한 언어에서 다른 언어로 마이그레이션하면서 `main`의 기능 릴리스를 지연시키지 않아야 합니다.
+question: GitHub가 권장하는 점진적 현대화 패턴은 무엇인가요?
+options:
+- id: a
+  text: 6개월 동안 모든 기능 개발을 중단하고 전체 repository를 하나의 pull request에서 재작성하기
+- id: b
+  text: 계획 파일(`REWRITE_PLAN.md`)을 사용해 얇은 wrapper 뒤에서 한 번에 작은 부분씩 변환하고 CI test와 사람의 검토를 거치기('먼저 변환하고 나중에 재설계')
+- id: c
+  text: 통합 test를 실행하지 않은 채 모든 구문 변환 commit에 주요 아키텍처 재설계를 섞기
+- id: d
+  text: 자동 재작성 결과가 검토 없이 main에 병합되도록 branch ruleset 비활성화하기
+explanation:
+  correct: GitHub의 현대화 가이드는 `REWRITE_PLAN.md`에서 점진적 작업을 추적하고, 얇은 wrapper 뒤에서 '먼저 변환하고 나중에 재설계' 원칙을 따르며, 모든 PR에 CI test와 사람의 검토를 요구하도록 권장합니다.
+  wrong:
+    a: 대규모 일괄 재작성은 기능 제공을 늦추고 검토하기 어려운 pull request를 만듭니다.
+    c: 재설계와 언어 변환을 섞으면 동작의 동등성이 깨지고 디버깅이 복잡해집니다.
+    d: 자동 마이그레이션 중에는 branch ruleset과 사람의 PR 검토가 필수적인 보호 장치입니다.

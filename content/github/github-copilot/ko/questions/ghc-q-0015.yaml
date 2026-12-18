@@ -1,0 +1,20 @@
+id: ghc-q-0015
+exam: github-copilot
+lang: ko
+scenario: 엔지니어가 저장소에서 대화형 `copilot` 세션을 시작했으며, 작업을 시작하기 전에 터미널에서 저장소 전반에 적용할 사용자 지정 지침을 초기화하려 합니다.
+question: 저장소의 Copilot 사용자 지정 지침을 초기화하는 CLI 하위 명령은 무엇인가요?
+options:
+- id: a
+  text: copilot workflow run
+- id: b
+  text: copilot completion bash
+- id: c
+  text: copilot init
+- id: d
+  text: copilot sandbox ca
+explanation:
+  correct: '`copilot init` 명령은 현재 저장소의 Copilot 사용자 지정 지침을 초기화합니다.'
+  wrong:
+    a: '`copilot workflow run`은 기존 동적 워크플로를 직접 실행합니다.'
+    b: '`copilot completion`은 bash, zsh 또는 fish용 셸 탭 완성 스크립트를 출력합니다.'
+    d: '`copilot sandbox ca`는 샌드박스 프록시 인증 기관을 관리합니다.'

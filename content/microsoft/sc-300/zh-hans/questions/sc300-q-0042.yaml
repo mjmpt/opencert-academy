@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: zh-hans
+scenario: 开发人员构建了一个无人值守的夜间同步服务，该服务使用 client_credentials 流从 Microsoft Graph 读取所有用户，且没有任何交互式登录用户。
+question: 必须在 App registration 上配置并同意哪种 Microsoft Graph 权限类型？
+options:
+- id: a
+  text: 委派权限并由用户同意
+- id: b
+  text: 应用程序权限并授予管理员同意
+- id: c
+  text: 委派权限并将 Permission classification 设置为 Low
+- id: d
+  text: App roles 的 Allowed member types 仅设置为 Users/Groups
+explanation:
+  correct: 没有已登录用户的后台守护程序需要应用程序权限，而这类权限始终需要管理员同意。
+  wrong:
+    a: 委派权限需要已登录用户上下文，因此无法用于无人值守的 client_credentials 流。
+    c: 权限分类只影响委派用户同意，不影响无头守护程序。
+    d: 针对 Users/Groups 的 App roles 会为人工用户登录生成声明，不会授权无人值守的应用访问 Microsoft Graph。

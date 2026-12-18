@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: ja
+scenario: セキュリティ要件として、オンプレミスのドメイン コントローラーが停止してもクラウドへのログインを継続できるようにしながら、Microsoft Entra ID Protection で漏えいした従業員の認証情報をダークウェブの侵害データで検出する必要があります。
+question: どのハイブリッド認証方式を有効にする必要がありますか？
+options:
+- id: a
+  text: AD FS フェデレーションのみ
+- id: b
+  text: Pass-through Authentication (PTA) のみ
+- id: c
+  text: Password Hash Synchronization (PHS)
+- id: d
+  text: 直接 SAML フェデレーション
+explanation:
+  correct: Password Hash Synchronization はハッシュのハッシュを Entra ID に保存するため、オンプレミスの障害時にも認証を継続でき、ID Protection による漏えい認証情報の検出も可能になります。
+  wrong:
+    a: AD FS はオンプレミスの障害時に利用できず、PHS も有効にしない限り漏えい認証情報の検出もできません。
+    b: PTA はオンプレミスのドメイン コントローラーへの常時接続を必要とし、単独では漏えい認証情報の検出を有効にしません。
+    d: 直接 SAML フェデレーションは外部 B2B パートナー向けであり、社内のハイブリッド AD 認証には使用しません。

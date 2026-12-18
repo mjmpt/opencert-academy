@@ -1,0 +1,16 @@
+id: sc300-q-0011
+exam: sc-300
+lang: de
+scenario: "Zwei getrennte Unternehmen, die Microsoft Entra ID nutzen, möchten, dass Mitarbeitende in freigegebenen Microsoft Teams-Kanälen zusammenarbeiten, ohne Gastbenutzerobjekte in den Verzeichnissen des jeweils anderen zu erstellen."
+question: "Welche Konfiguration ist erforderlich?"
+options:
+  - { id: a, text: "Mandantenübergreifende Synchronisierung für beide Mandanten aktivieren" }
+  - { id: b, text: "Direkten SAML 2.0-Verbund zwischen den beiden Entra-Mandanten konfigurieren" }
+  - { id: c, text: "B2B Direct Connect in den Organisationseinstellungen für mandantenübergreifenden Zugriff auf beiden Mandanten aktivieren" }
+  - { id: d, text: "Alle Partnerbenutzer per Masseneinladung mit UserType gleich Member einladen" }
+explanation:
+  correct: "B2B Direct Connect stellt gegenseitiges Vertrauen für freigegebene Teams-Kanäle ohne Erstellung von Gastobjekten her und muss sowohl in den eingehenden als auch in den ausgehenden Einstellungen für mandantenübergreifenden Zugriff aktiviert werden."
+  wrong:
+    a: "Die mandantenübergreifende Synchronisierung stellt Benutzerobjekte im Zielmandanten bereit und richtet sich an Mehrmandantenorganisationen eines einzelnen Unternehmens."
+    b: "Direkter Verbund ist für Nicht-Entra-SAML/WS-Fed-Identitätsanbieter gedacht, nicht für freigegebene Teams-Kanäle zwischen Entra-Mandanten."
+    d: "Das massenhafte Einladen von Benutzern erstellt externe Benutzerobjekte im Verzeichnis."

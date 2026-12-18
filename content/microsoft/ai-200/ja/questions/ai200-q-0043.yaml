@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: ja
+scenario: HTTP-triggered Azure Function が高コストの Azure OpenAI embedding pipeline を呼び出します。呼び出し元に host master key を共有せず、x-functions-key header を指定させたいと考えています。
+question: '@app.route にはどの認証レベルを設定すべきですか？'
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: HTTP trigger では auth_level パラメーターはサポートされていません
+explanation:
+  correct: AuthLevel.FUNCTION では、特権を持つ _master admin key を公開せずに、関数固有のキーまたは host key を要求できます。
+  wrong:
+    a: ANONYMOUS ではキーによるチェックが行われず、認証なしの公開リクエストが許可されます。
+    b: ADMIN では host _master key が必要です。このキーは管理用の runtime API 専用です。
+    d: auth_level は Python v2 モデルの @app.route で標準的に使用できるパラメーターです。

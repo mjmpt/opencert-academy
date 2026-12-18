@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: zh-hant
+scenario: Serverless Azure Functions 和 Container Apps 在資料擷取期間擴展至 80 個 replicas，導致 General Purpose PostgreSQL Flexible Server 的 max_connections 耗盡。
+question: 應啟用哪項內建功能？應用程式應連線至哪個 TCP port？
+options:
+- id: a
+  text: 切換至 Burstable tier 以提高 max_connections
+- id: b
+  text: 啟用內建 PgBouncer，並繼續使用 port 5432 連線
+- id: c
+  text: 啟用內建 PgBouncer，並使用 port 6432 連線
+- id: d
+  text: 在 port 5432 上停用 TLS encryption
+explanation:
+  correct: 啟用內建 PgBouncer（General Purpose 和 Memory Optimized tiers 均提供），可透過 port 6432 將用戶端連線多工至較小的 PostgreSQL backends pool。
+  wrong:
+    a: Burstable tier 的連線限制較低，且不支援內建 PgBouncer。
+    b: 連線至 port 5432 會直接連到 PostgreSQL，略過 PgBouncer pooling。
+    d: 停用 TLS 無法解決連線耗盡問題，且預設會遭拒絕。

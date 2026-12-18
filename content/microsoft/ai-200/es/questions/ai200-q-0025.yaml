@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: es
+scenario: Tu tabla de vectores de PostgreSQL ha crecido hasta 30 millones de embeddings de 1536 dimensiones, muy por encima de la RAM disponible en el servidor, y las consultas HNSW ahora sufren una latencia elevada por la E/S de disco.
+question: ¿Qué extensión de indexación de Azure Database for PostgreSQL está diseñada para cargas de trabajo vectoriales a gran escala que superan la RAM?
+options:
+- id: a
+  text: pg_diskann con un índice DiskANN
+- id: b
+  text: GIN con jsonb_path_ops
+- id: c
+  text: IVFFlat creado en una tabla vacía con probes establecido en 1
+- id: d
+  text: Escaneo secuencial de coseno sin índice
+explanation:
+  correct: La extensión pg_diskann de Microsoft usa indexación de grafos cuantizados optimizada para SSD (DiskANN) para mantener una recuperación alta y una latencia baja cuando los conjuntos de datos vectoriales superan la RAM.
+  wrong:
+    b: Los índices GIN sirven para JSONB y tokens de búsqueda de texto, no para vectores float de alta dimensionalidad.
+    c: Crear IVFFlat en una tabla vacía rompe la agrupación en clústeres, y probes=1 ofrece una recuperación deficiente.
+    d: Los escaneos secuenciales leen todas las filas del disco y se vuelven prohibitivamente lentos con 30 millones de filas.

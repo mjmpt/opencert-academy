@@ -1,0 +1,20 @@
+id: ai200-q-0022
+exam: ai-200
+lang: ar
+scenario: تتصل خدمة Python تستخدم psycopg بـ Azure Database for PostgreSQL Flexible Server باستخدام DefaultAzureCredential. تعمل الاتصالات عند بدء التشغيل، لكنها تبدأ بالفشل مع أخطاء مصادقة بعد 70 دقيقة.
+question: ما سبب الفشل المتأخر، وكيف يمكن إصلاحه؟
+options:
+- id: a
+  text: عطّل PostgreSQL بروتوكول TLS تلقائيًا بعد 60 دقيقة؛ اضبط sslmode=disable
+- id: b
+  text: انتهت صلاحية رمز الوصول إلى Entra ID بعد نحو ساعة؛ احصل على رمز جديد لـ https://ossrdbms-aad.database.windows.net/.default عند إنشاء اتصالات جديدة
+- id: c
+  text: تُبطل فهارس pgvector جلسات العميل بعد ساعة
+- id: d
+  text: يتطلب DefaultAzureCredential الانتقال من psycopg إلى استدعاءات REST مباشرة
+explanation:
+  correct: تنتهي صلاحية رموز Microsoft Entra ID بعد نحو ساعة، لذا يجب أن تحصل مجمّعات الاتصالات على رمز جديد عبر DefaultAzureCredential عند فتح الاتصالات أو إعادة تدويرها.
+  wrong:
+    a: يتطلب Azure Database for PostgreSQL استخدام TLS ويرفض الاتصالات التي تضبط sslmode=disable.
+    c: لا تنتهي صلاحية اتصالات قاعدة البيانات بسبب فهارس pgvector.
+    d: يستخدم PostgreSQL اتصالات بروتوكول wire عبر psycopg، وليس نقطة نهاية HTTP REST.

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: pt-br
+scenario: Uma Azure Function deve ser executada somente quando blobs .pdf são criados no container raw-uploads de uma conta Azure Storage, ignorando arquivos .tmp e exclusões.
+question: Quais configurações de subscription do Event Grid filtram eventos indesejados antes de chamar a Function?
+options:
+- id: a
+  text: Altere o schema de entrada do Event Grid em um tópico de sistema existente
+- id: b
+  text: Um filtro SQL do Service Bus que inspeciona o corpo binário do PDF
+- id: c
+  text: Configure dead-lettering para o container raw-uploads sem nenhum filtro de subject
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/ e subject-ends-with .pdf
+explanation:
+  correct: Os filtros de tipo de evento da subscription do Event Grid, junto com os filtros de prefixo e sufixo de subject, descartam eventos que não sejam de arquivos PDF ou BlobCreated antes de chamar a Azure Function.
+  wrong:
+    a: Os schemas de entrada são definidos na criação do tópico e não filtram arquivos PDF BlobCreated.
+    b: Os filtros do Service Bus não podem inspecionar payloads binários de PDF nem tópicos de sistema do Storage diretamente.
+    c: Gravar mensagens dead-letter de volta no container raw-uploads monitorado sem filtros pode acionar loops infinitos de invocação.

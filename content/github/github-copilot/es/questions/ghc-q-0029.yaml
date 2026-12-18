@@ -1,0 +1,20 @@
+id: ghc-q-0029
+exam: github-copilot
+lang: es
+scenario: Un responsable de cumplimiento pregunta durante cuánto tiempo GitHub conserva los prompts y las sugerencias de los desarrolladores que usan Copilot Business en las finalizaciones en línea de VS Code y en Copilot Chat en GitHub.com.
+question: ¿Cuál es el comportamiento de retención predeterminado de Copilot Business?
+options:
+- id: a
+  text: Las sugerencias en línea del IDE se descartan inmediatamente después de entregarse; el chat de GitHub.com conserva los prompts y las sugerencias hasta 28 días
+- id: b
+  text: Tanto las sugerencias en línea del IDE como el chat de GitHub.com se conservan permanentemente para entrenar modelos fundacionales
+- id: c
+  text: Las sugerencias en línea del IDE se conservan durante 180 días en el registro de auditoría; el chat de GitHub.com se descarta inmediatamente
+- id: d
+  text: Ninguna de las dos interfaces transmite prompts por la red porque los modelos se ejecutan sin conexión en el navegador
+explanation:
+  correct: Con Copilot Business y Enterprise, los prompts de sugerencias de código del IDE se descartan cuando se devuelve la sugerencia y no se usan para entrenar modelos; Copilot en GitHub.com y Mobile conserva los prompts y las sugerencias hasta 28 días de forma predeterminada.
+  wrong:
+    b: Los prompts de Business y Enterprise no se utilizan para entrenar los modelos fundacionales de GitHub.
+    c: Los registros de auditoría no almacenan prompts del IDE, y el chat web conserva el historial hasta 28 días en lugar de descartarlo de inmediato.
+    d: Copilot transmite los prompts mediante HTTPS a los endpoints de Copilot alojados.

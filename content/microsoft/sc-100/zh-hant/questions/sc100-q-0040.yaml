@@ -1,0 +1,20 @@
+id: sc100-q-0040
+exam: sc-100
+lang: zh-hant
+scenario: Azure App Service 上執行的 Web 應用程式，前方設有 Azure Front Door 並啟用 Azure WAF。安全性審查人員發現，呼叫端可以直接連線至 *.azurewebsites.net 主機名稱，繞過 WAF 防護。
+question: 哪些 App Service 控制項可防止攻擊者繞過 Azure Front Door WAF？
+options:
+- id: a
+  text: 將 App Service 移至 Sandbox 訂用帳戶
+- id: b
+  text: 在所有公用 IP 上啟用連接埠 21 的 FTPS 部署
+- id: c
+  text: 停用 App Service 的僅限 HTTPS 重新導向
+- id: d
+  text: 將 App Service 的輸入存取限制為 AzureFrontDoor.Backend，並比對完全相符的 X-Azure-FDID 標頭（或使用 Private Link origin），同時停用 FTP／SCM 基本驗證
+explanation:
+  correct: 同時依據 AzureFrontDoor.Backend 服務標籤和租用戶專屬的 X-Azure-FDID 標頭篩選輸入流量（或在 Front Door Premium 中使用 Private Link origin），可防止攻擊者直接繞過 WAF，或透過其他租用戶的 Front Door 繞過防護。
+  wrong:
+    a: Sandbox 訂用帳戶無法防止直接繞過公用來源。
+    b: 保持 FTP／FTPS 開啟會產生不受 WAF 保護的舊式認證攻擊途徑。
+    c: 停用 HTTPS 會讓工作階段 Cookie 和流量以純文字傳輸。

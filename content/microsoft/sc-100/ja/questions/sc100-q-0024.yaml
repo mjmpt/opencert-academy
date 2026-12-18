@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: ja
+scenario: クラウド セキュリティ チームは、AWS IAM ロール、GCP サービス アカウント、Azure Managed Identities の数百件に、実際には一度も使われていないワイルドカード権限が付与されていることを発見しました。これらの権限は、クラウドをまたぐ潜在的な特権昇格経路を生み出しています。
+question: Azure、AWS、GCP 全体で未使用の権限を検出し、最小特権のカスタム ポリシーを生成する機能はどれですか？
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: Defender for Cloud Permissions Management / Entra Permissions Management による Cloud Infrastructure Entitlement Management (CIEM)
+explanation:
+  correct: CIEM (Microsoft Entra Permissions Management と Defender for Cloud Permissions Management) は、Azure、AWS、GCP 全体の Permission Creep Index を算出し、90 日間の使用状況データから最小特権ポリシーを生成します。
+  wrong:
+    a: Windows LAPS は、Windows OS エンドポイントのローカル管理者パスワードをローテーションします。
+    b: Azure Bastion は、VM へのブラウザー経由の RDP/SSH 接続を保護します。
+    c: Safe Links は、メールや Teams 内の URL をフィッシングから保護します。

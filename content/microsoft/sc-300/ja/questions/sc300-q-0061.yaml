@@ -1,0 +1,20 @@
+id: sc300-q-0061
+exam: sc-300
+lang: ja
+scenario: Microsoft Entra ID P2を運用する組織では、規制遵守のためにすべてのSign-inログとAuditログを最も低コストのイミュータブルアーカイブに3年間保持し、直近90日分はKQLで対話的にクエリできるようにする必要があります。
+question: どの2つのDiagnostic settingsの送信先を構成する必要がありますか？
+options:
+- id: a
+  text: Azure Storageアカウントにアーカイブする（3年間の低コストなコンプライアンス保持用）と、Log Analyticsワークスペースに送信する（90日間のKQLクエリ用）
+- id: b
+  text: Azure Event Hubsのみ
+- id: c
+  text: Log Analyticsワークスペースのみで、保持期間は7日間
+- id: d
+  text: 既定のMicrosoft Entraポータルの保持期間を利用する
+explanation:
+  correct: Azure Storageは長期的なコンプライアンスアーカイブに最も低コストで、Log Analyticsは対話的なKQLクエリとAzure Monitorのアラートやブックを利用できます。
+  wrong:
+    b: Event Hubsはログを外部SIEMにリアルタイムでストリーミングしますが、3年間のストレージやネイティブのKQLは提供しません。
+    c: Log Analyticsの7日間の保持では、3年間と90日間という要件を満たせません。
+    d: Microsoft Entra ID P2の既定の保持期間は30日間のみです。

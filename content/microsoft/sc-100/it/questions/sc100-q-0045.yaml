@@ -1,0 +1,20 @@
+id: sc100-q-0045
+exam: sc-100
+lang: it
+scenario: I server locali connessi tramite ExpressRoute devono accedere a un account Azure Storage tramite indirizzi IP privati RFC 1918, impedendo al contempo alle VM Azure di esfiltrare dati verso un account Storage di un tenant esterno non autorizzato.
+question: Quale funzionalità di rete Azure dovresti scegliere al posto di Service Endpoints?
+options:
+- id: a
+  text: Azure Private Link (Private Endpoints) con publicNetworkAccess disabilitato e zone DNS privatelink centralizzate
+- id: b
+  text: VNet Service Endpoints con Allow all networks abilitato
+- id: c
+  text: Indirizzi IP pubblici protetti solo da DNS di base
+- id: d
+  text: Peering Internet diretto senza DNS privato
+explanation:
+  correct: I Private Endpoints associano un IP privato nella VNet direttamente alla risorsa Storage di destinazione specifica, rendendola raggiungibile tramite ExpressRoute/VPN e bloccando l’esfiltrazione verso account Storage esterni.
+  wrong:
+    b: I Service Endpoints mantengono le risorse PaaS su IP pubblici e non sono raggiungibili dai client locali tramite ExpressRoute/VPN.
+    c: Gli IP pubblici lasciano gli endpoint esposti all’esterno.
+    d: Senza Private Link e risoluzione DNS privatelink, il traffico viene instradato tramite endpoint pubblici.

@@ -1,0 +1,20 @@
+id: ghc-q-0060
+exam: github-copilot
+lang: ja
+scenario: 開発者が組織所有のリポジトリを自分の個人用GitHubアカウントにフォークして試してみたところ、元の組織リポジトリではリポジトリレベルのcontent exclusionに`secrets.json`が指定されていたにもかかわらず、フォーク内の`secrets.json`でCopilotがインライン補完を提示し続けることにセキュリティ担当者が気づきました。
+question: なぜリポジトリレベルのcontent exclusionは、個人用フォークでの補完をブロックしなかったのですか？
+options:
+- id: a
+  text: 個人用フォークには、28日後に組織のルールが自動的にコピーされる
+- id: b
+  text: content exclusionは、`secrets.json`などのワイルドカードやファイル名パターンをサポートしていない
+- id: c
+  text: content exclusionはCopilot code reviewにだけ適用され、IDEのインライン補完には適用されない
+- id: d
+  text: リポジトリレベルのcontent exclusionは、Copilotが有効な組織に属するリポジトリにだけ適用され、個人用リポジトリには適用されない
+explanation:
+  correct: リポジトリレベルのcontent exclusionは、Copilotが有効な組織が所有するリポジトリにだけ適用され、個人用リポジトリには適用されません（ただし、組織レベルの除外が、組織から割り当てられたCopilotシートに適用される場合を除きます）。
+  wrong:
+    a: 個人用フォークは、元の組織リポジトリからリポジトリレベルのCopilot設定を継承しません。
+    b: '`secrets.json`は、GitHubのcontent exclusionで有効なfnmatchファイル名パターンです。'
+    c: 対応クライアントでは、content exclusionはIDEのインライン補完、チャットのコンテキスト、Copilot code reviewを含めて抑制します。

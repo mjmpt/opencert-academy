@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: es
+scenario: Un atacante usa phishing de intermediario (AiTM) para robar un token de sesión válido de Microsoft 365 de un usuario e intenta reutilizarlo desde un VPS en la nube externo.
+question: ¿Qué control de Global Secure Access y Conditional Access bloquea de inmediato el token de sesión robado porque el atacante está fuera del túnel del cliente de Global Secure Access corporativo?
+options:
+- id: a
+  text: Aumentar la duración del token a 90 días
+- id: b
+  text: Asignar al usuario una identidad administrada asignada por el usuario
+- id: c
+  text: Microsoft Entra Internet Access Microsoft Traffic Profile junto con una directiva de Conditional Access que exija todas las ubicaciones de red conformes
+- id: d
+  text: Deshabilitar Continuous Access Evaluation
+explanation:
+  correct: Exigir una red conforme en Conditional Access garantiza que las solicitudes a Microsoft 365/Entra se rechacen de inmediato, salvo que pasen por el canal autenticado de Global Secure Access.
+  wrong:
+    a: Una mayor duración de los tokens amplía el periodo para reutilizarlos, en lugar de impedir su uso externo.
+    b: Las identidades administradas se aplican a los recursos de proceso de Azure, no a las sesiones humanas del navegador.
+    d: Deshabilitar CAE ralentiza la revocación de sesiones comprometidas.

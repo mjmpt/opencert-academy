@@ -1,0 +1,20 @@
+id: sc100-q-0020
+exam: sc-100
+lang: zh-hans
+scenario: 攻击者通过网络钓鱼窃取员工的 OAuth 访问令牌，并试图在 10 分钟后从外部云 VPS 重放该令牌。此时 SOC 刚刚禁用了该用户账户并重置了密码。
+question: 哪项 Microsoft Entra 功能可以确保支持 CAE 的服务近乎实时地拒绝被盗令牌，无需等待令牌过期（最长 60 分钟）？
+options:
+- id: a
+  text: 启用 Azure Storage Soft Delete
+- id: b
+  text: 将 Conditional Access Sign-in Frequency 设为 30 天
+- id: c
+  text: 使用旧版 Active Directory 组策略设置密码历史记录
+- id: d
+  text: 启用 Continuous Access Evaluation (CAE)，并严格执行位置限制
+explanation:
+  correct: Continuous Access Evaluation (CAE) 会推送关键撤销事件（禁用账户、重置密码、用户风险较高），并近乎实时地评估严格的 IP 位置变更，而无需等待标准 JWT 过期。
+  wrong:
+    a: Storage Soft Delete 可保护 Blob 免遭删除，不会处理云身份承载令牌。
+    b: 将登录频率延长至 30 天会延长会话时长，也不会触发令牌过期前的撤销。
+    c: 本地 GPO 密码历史记录不会撤销已颁发的云 OAuth 承载令牌。

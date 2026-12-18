@@ -1,0 +1,20 @@
+id: sc100-q-0004
+exam: sc-100
+lang: ko
+scenario: 기업에서 Azure, 온-프레미스 VMware 클러스터, AWS EC2 전반에 Windows 및 Linux 서버를 운영하고 있습니다. 레거시 Log Analytics Automation 계정을 유지하지 않고 정기적인 OS 업데이트 평가와 예약된 패치 유지 관리 기간을 조정할 수 있는 Azure 기본 서비스를 하나 원합니다.
+question: 어떤 솔루션을 평가하고 권장해야 합니까?
+options:
+- id: a
+  text: Microsoft Purview Data Lifecycle Management
+- id: b
+  text: Azure Site Recovery 복구 계획
+- id: c
+  text: Microsoft Defender External Attack Surface Management
+- id: d
+  text: Azure Arc 지원 서버와 함께 사용하는 Azure Update Manager
+explanation:
+  correct: Azure Update Manager는 Azure VM과 Azure Arc 지원 하이브리드 및 멀티클라우드 서버 전반에서 에이전트 없는 기본 OS 업데이트 평가와 예약된 패치 적용을 제공합니다.
+  wrong:
+    a: Purview Data Lifecycle Management는 Microsoft 365에서 문서 보존 및 삭제를 관리합니다.
+    b: Azure Site Recovery는 VM 복제와 재해 복구 장애 조치를 조정하며, OS 패치 일정을 관리하지 않습니다.
+    c: Defender EASM은 외부에서 인터넷에 노출된 자산을 검색합니다.

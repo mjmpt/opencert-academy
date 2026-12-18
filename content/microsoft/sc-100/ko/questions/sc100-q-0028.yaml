@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: ko
+scenario: 유럽의 핀테크 기업은 개발자가 EU 지역 외부에 Azure 리소스를 배포하지 못하도록 해야 합니다. 또한 새로 생성되는 모든 Key Vault가 AuditEvent 로그를 중앙 Management Log Analytics workspace로 보내는 진단 설정을 자동으로 배포해야 합니다.
+question: 준수 이니셔티브에서 어떤 Azure Policy 효과를 구성해야 하나요?
+options:
+- id: a
+  text: Tenant Root Group에 Azure RBAC Contributor를 할당합니다.
+- id: b
+  text: 두 정책 모두 수정 조치 없이 Audit으로 설정합니다.
+- id: c
+  text: Allowed locations는 Disabled로, 진단 설정은 Deny로 설정합니다.
+- id: d
+  text: Allowed locations 정책은 Deny로, 진단 설정 정책은 DeployIfNotExists로 설정합니다.
+explanation:
+  correct: Deny는 리소스 생성 시점에 비 EU 지역 배포를 차단하고, DeployIfNotExists는 Managed Identity를 통해 누락된 진단 설정을 자동으로 배포합니다.
+  wrong:
+    a: RBAC Contributor는 배포할 수 있는 사용자를 제어하지만 지역 제한이나 자동 로그 라우팅은 설정하지 않습니다.
+    b: Audit은 비준수 항목을 기록할 뿐 비 EU 지역 배포를 차단하거나 누락된 진단 설정을 배포하지 않습니다.
+    c: 지역 검사를 비활성화하면 데이터 상주 요구 사항을 충족하지 못하며, 진단 설정에 Deny를 적용해도 설정이 자동 배포되지 않습니다.

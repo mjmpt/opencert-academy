@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: fr
+scenario: Une équipe d’ingénierie déploie un processus d’arrière-plan d’incorporation de PDF vers Azure Container Apps avec minReplicas défini sur 0 pour réduire les coûts pendant la nuit.
+question: Quelle configuration de règle de mise à l’échelle permet au processus de descendre à zéro réplica lorsqu’il est inactif et de redémarrer à l’arrivée de tâches ?
+options:
+- id: a
+  text: Une règle de mise à l’échelle KEDA personnalisée azure-servicebus qui surveille la profondeur de la file d’attente
+- id: b
+  text: Une règle de mise à l’échelle basée sur l’utilisation de la mémoire, définie sur 80 %
+- id: c
+  text: Une règle de mise à l’échelle basée sur l’utilisation du processeur, définie sur 70 %
+- id: d
+  text: Aucune règle de mise à l’échelle configurée sur la révision
+explanation:
+  correct: Les scalers KEDA personnalisés, comme azure-servicebus, ainsi que les règles HTTP et TCP, peuvent descendre à zéro et redémarrer à partir de zéro lorsque des événements arrivent.
+  wrong:
+    b: Les règles de mise à l’échelle basées sur la mémoire ne peuvent pas non plus faire passer le nombre de réplicas à zéro ni redémarrer à partir de zéro.
+    c: Les règles de mise à l’échelle basées sur le processeur ne peuvent pas faire passer le nombre de réplicas à zéro ni redémarrer à partir de zéro, car les données de télémétrie du processeur n’existent pas lorsqu’il n’y a aucun réplica.
+    d: Sans règle de mise à l’échelle sur un processus d’arrière-plan, Container Apps n’augmente pas automatiquement le nombre de réplicas depuis zéro à l’arrivée de messages dans la file d’attente.

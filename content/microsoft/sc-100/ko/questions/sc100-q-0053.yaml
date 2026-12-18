@@ -1,0 +1,20 @@
+id: sc100-q-0053
+exam: sc-100
+lang: ko
+scenario: 새 고객 금융 포털의 설계 단계에서 한 아키텍트는 개발팀이 애플리케이션 코드를 작성하기 전에 설계 수준의 권한 부여 결함과 신뢰 경계 위험을 파악하려 합니다.
+question: 설계 승인 단계에서 어떤 방식을 의무화해야 합니까?
+options:
+- id: a
+  text: 모든 신뢰 경계를 다루는 Data Flow Diagrams에 STRIDE 위협 모델링을 적용합니다
+- id: b
+  text: 프로덕션 출시 후 외부 네트워크 포트 스캔을 실행합니다
+- id: c
+  text: 빌드 서버에 Azure Update Manager를 배포합니다
+- id: d
+  text: Azure SQL DTU 용량을 늘립니다
+explanation:
+  correct: Data Flow Diagrams 전반에 STRIDE 위협 모델링을 적용하면 구현을 시작하기 전에 Spoofing, Tampering, Repudiation, Information Disclosure, DoS 및 Elevation of Privilege 설계 결함을 발견할 수 있습니다.
+  wrong:
+    b: 출시 후 포트 스캔으로는 애플리케이션의 비즈니스 로직이나 권한 부여 아키텍처 결함을 탐지할 수 없습니다.
+    c: Update Manager는 소프트웨어 아키텍처의 신뢰 경계를 검토하는 대신 OS 패키지에 패치를 적용합니다.
+    d: SQL 컴퓨팅 규모를 늘려도 아키텍처 보안 위협은 해결되지 않습니다.

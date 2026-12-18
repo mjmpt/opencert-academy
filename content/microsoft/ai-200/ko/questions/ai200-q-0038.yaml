@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: ko
+scenario: Azure Service Bus 토픽에 새 구독을 추가하고 region='eu'와 일치하는 CorrelationFilter를 만들었습니다. 하지만 region='us'인 메시지도 구독에 계속 도착합니다.
+question: 일치하지 않는 메시지도 구독에 전달되는 이유는 무엇인가요?
+options:
+- id: a
+  text: Correlation filters는 정확히 일치하는 대신 부분 문자열을 검색합니다
+- id: b
+  text: 구독에서 기본 $Default TrueFilter 규칙을 삭제하지 않았습니다
+- id: c
+  text: region 속성을 JSON 본문에 넣고 application_properties에는 넣지 않았습니다
+- id: d
+  text: CorrelationFilter가 평가되기 전에 중복 검색을 활성화해야 합니다
+explanation:
+  correct: 새 구독에는 모든 메시지와 일치하는 $Default 규칙(TrueFilter 1=1)이 포함됩니다. 규칙은 OR로 결합되므로 사용자 지정 필터를 추가할 때 $Default를 삭제해야 합니다.
+  wrong:
+    a: Correlation filters는 부분 문자열이 아닌 빠른 정확 일치 검색을 수행합니다.
+    c: Service Bus 필터는 시스템 속성과 application_properties를 평가하며 JSON 메시지 본문은 평가하지 않습니다.
+    d: 중복 검색은 구독 필터 규칙과 별개로 작동합니다.

@@ -1,0 +1,20 @@
+id: ghc-q-0042
+exam: github-copilot
+lang: es
+scenario: Un desarrollador termina de depurar un problema de Kubernetes ingress en Copilot Chat y ahora necesita escribir pruebas unitarias para un servicio de facturación en Python en la misma ventana del IDE.
+question: ¿Qué debería hacer el desarrollador con el hilo de Copilot Chat y por qué?
+options:
+- id: a
+  text: Continuar en el mismo hilo para que Copilot combine el contexto de Kubernetes YAML con los fixtures de Python pytest
+- id: b
+  text: Iniciar una conversación nueva con /new o /clear porque mantener el historial no relacionado de Kubernetes reduce la concentración y aumenta el consumo de créditos de IA
+- id: c
+  text: Ejecutar /undo para revertir el estado del clúster de Kubernetes desde Chat
+- id: d
+  text: Cambiar al modo Edit sin seleccionar archivos y repetir el prompt cinco veces
+explanation:
+  correct: GitHub recomienda iniciar una conversación nueva al cambiar de tarea, ya que los hilos más largos vuelven a procesar el historial irrelevante, lo que aumenta el uso de tokens y créditos de IA y contamina el contexto.
+  wrong:
+    a: El historial no relacionado de Kubernetes contamina la generación de pruebas de Python y desperdicia tokens en cada turno.
+    c: '`/undo` revierte archivos editados localmente por CLI, no el estado de un clúster remoto ni los temas del chat del IDE.'
+    d: Repetir prompts con un conjunto de trabajo vacío no elimina el historial obsoleto del chat.

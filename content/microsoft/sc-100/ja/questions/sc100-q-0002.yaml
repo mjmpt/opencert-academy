@@ -1,0 +1,20 @@
+id: sc100-q-0002
+exam: sc-100
+lang: ja
+scenario: ある組織は、Recovery Services コンテナー内の Azure Backup を使用して、本番環境の Azure VM と SQL データベースを保護しています。経営陣は、攻撃者が Subscription Owner アカウントを侵害した場合でも、バックアップの保持期間を短縮したり、ソフト削除を無効にしたりできないことを確認したいと考えています。
+question: 侵害された Subscription Owner による復旧ポイントの改ざんを防ぐには、どのアーキテクチャ設計を採用すべきですか？
+options:
+- id: a
+  text: Azure Site Recovery の継続的レプリケーションを、ペアになったセカンダリ リージョンに対して有効にする
+- id: b
+  text: Always-on Soft Delete と、別のサブスクリプションにある Resource Guard を使用した Multi-user authorization を備えた Locked Immutable Vault を構成する
+- id: c
+  text: Recovery Services コンテナーを本番 VM と同じリソース グループに移動し、RBAC Reader を割り当てる
+- id: d
+  text: Recovery Services コンテナーで Microsoft 管理の暗号化キーを有効にする
+explanation:
+  correct: ロックされた Immutable Vault は保持期間の短縮や復旧ポイントの削除を防ぎ、Always-on Soft Delete は無効化できません。また、別の特権境界にある Resource Guard によって Multi-user authorization が適用されます。
+  wrong:
+    a: Site Recovery は削除やランサムウェアによる暗号化も即座にレプリケートするため、バックアップ保持ポリシーを保護できません。
+    c: 別の特権境界にある Resource Guard で分離しない限り、Subscription Owner はリソース グループのアクセス許可を上書きできます。
+    d: 既定の暗号化キーは保存データを保護しますが、コントロール プレーンでの保持期間変更や削除操作は阻止しません。

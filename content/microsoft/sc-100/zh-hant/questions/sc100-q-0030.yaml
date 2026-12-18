@@ -1,0 +1,20 @@
+id: sc100-q-0030
+exam: sc-100
+lang: zh-hant
+scenario: 某組織在 Azure、AWS 和 GCP 執行工作負載，需要透過單一儀表板，持續自動評估三家雲端服務提供者中的 PCI DSS v4 和 ISO 27001 合規情況，並追蹤補救負責人及 SLA。
+question: 哪項 Defender for Cloud 設定符合此需求？
+options:
+- id: a
+  text: 只使用免費的 Foundational CSPM 層級，且不連接 AWS 或 GCP
+- id: b
+  text: 啟用 Defender CSPM，連接 AWS 和 GCP Organization 連接器，新增 PCI DSS 和 ISO 27001 標準，並設定 Governance Rules
+- id: c
+  text: 在 AWS S3 儲存貯體上安裝 Microsoft Intune
+- id: d
+  text: 使用 Sentinel Automation Rules 自動刪除不合規資源
+explanation:
+  correct: Defender CSPM 可透過 Azure、AWS 和 GCP 連接器套用產業法規標準（PCI DSS、ISO 27001）；Governance Rules 則可指派負責人並設定補救 SLA。
+  wrong:
+    a: Foundational CSPM 只會評估 MCSB，且不具備 PCI DSS 等產業法規合規標準或 Governance Rules。
+    c: Microsoft Intune 用於管理端點和行動應用程式，不用於管理雲端物件儲存貯體。
+    d: 自動刪除正式環境資源會造成服務中斷，無法提供有組織的合規治理。

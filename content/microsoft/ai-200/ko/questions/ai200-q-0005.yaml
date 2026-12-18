@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: ko
+scenario: AI 서비스의 Dockerfile은 FROM myacr.azurecr.io/base/python-ml:3.11로 시작합니다. 보안 요구 사항에 따라 기본 이미지에 OS 보안 패치가 적용될 때마다 애플리케이션 이미지를 자동으로 다시 빌드하고 pytest를 실행해야 합니다.
+question: Azure Container Registry에서 무엇을 구성해야 합니까?
+options:
+- id: a
+  text: 기본 이미지 업데이트 트리거를 활성화한 다단계 ACR Task
+- id: b
+  text: 태그 없는 매니페스트를 위한 Premium 보존 정책
+- id: c
+  text: 자동 전환이 활성화된 App Service 배포 슬롯
+- id: d
+  text: 로컬 셸 스크립트의 일회성 az acr build 명령
+explanation:
+  correct: 기본 이미지 트리거가 활성화된 지속형 다단계 ACR Task는 FROM 이미지의 업데이트를 감시하고, 이미지를 다시 빌드하며, 테스트 컨테이너 단계를 실행합니다. 테스트가 성공한 경우에만 이미지를 푸시합니다.
+  wrong:
+    b: 보존 정책은 오래된 태그 없는 매니페스트를 정리하며 이미지 재빌드를 트리거하지 않습니다.
+    c: App Service 배포 슬롯은 실행 중인 웹 앱의 전환을 관리하며, 업스트림 기본 이미지 패치에 따라 컨테이너 이미지를 다시 빌드하지 않습니다.
+    d: az acr build는 수동으로 실행하는 빠른 작업이며 업스트림 기본 이미지를 감시하는 트리거를 지속적으로 유지하지 않습니다.

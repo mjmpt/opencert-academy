@@ -1,0 +1,20 @@
+id: sc100-q-0001
+exam: sc-100
+lang: ja
+scenario: ある医療事業者は、2,000 台のサーバーと 40 個のクラウド サブスクリプションにわたる事業中断リスクを低減するため、Microsoft Security Exposure Management を使用しています。現在、セキュリティ エンジニアは CVSS スコアだけを基準に脆弱性へパッチを適用しています。
+question: エンジニアリング チームが、患者向け中核システムに最大の運用リスクをもたらす脆弱性を優先できるようにするには、何を推奨すべきですか？
+options:
+- id: a
+  text: Critical Asset Management で中核となる臨床システムを分類し、攻撃経路上のチョークポイントの修復を優先する
+- id: b
+  text: Azure Update Manager を構成し、すべての低重大度更新プログラムを重大な更新プログラムより先に展開する
+- id: c
+  text: すべての開発者に、脆弱性 CSV ファイルを毎週手動でエクスポートして、取締役会で確認するよう求める
+- id: d
+  text: すべての Log Analytics ワークスペースで Microsoft Purview Retention Locks を有効にする
+explanation:
+  correct: Critical Asset Management は、高価値の臨床ワークロードにタグを付けるため、Security Exposure Management はそれらにつながる攻撃経路とチョークポイントを優先できます。
+  wrong:
+    b: 低重大度の更新プログラムを先にインストールすると、悪用可能な重大な経路が残ります。
+    c: 手動の CSV スプレッドシートでは、複数ホップの攻撃経路や動的な露出をモデル化できません。
+    d: Purview Retention Locks はコンプライアンス記録を保護するものであり、運用上の脆弱性の優先順位付けには使いません。

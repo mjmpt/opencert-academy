@@ -1,0 +1,20 @@
+id: sc300-q-0003
+exam: sc-300
+lang: es
+scenario: Necesita un rol personalizado de Microsoft Entra que permita a un ingeniero de DevOps actualizar las credenciales de un único registro de aplicación sin concederle permisos para editar otros registros de aplicación.
+question: ¿Qué combinación de requisitos previos y pasos satisface este requisito?
+options:
+- id: a
+  text: Clonar el rol integrado Application Administrator y asignarle ámbito de directorio
+- id: b
+  text: Agregar al ingeniero a una unidad administrativa estándar que contenga el registro de aplicación
+- id: c
+  text: Crear desde cero un rol personalizado con permiso para actualizar credenciales y asignarle ámbito al registro de aplicación individual
+- id: d
+  text: Establecer en Yes la opción Users can register applications en User settings
+explanation:
+  correct: Los roles personalizados (que requieren P1 o P2 y Privileged Role Administrator) no pueden clonar roles integrados; crear uno desde cero con permiso para actualizar credenciales permite asignarle ámbito a un único registro de aplicación.
+  wrong:
+    a: Los roles integrados no se pueden clonar para crear roles personalizados en Microsoft Entra ID.
+    b: Las unidades administrativas admiten usuarios, grupos y dispositivos, pero no registros de aplicación.
+    d: Permitir que todos los usuarios registren aplicaciones no concede acceso para actualizar las credenciales de una aplicación corporativa existente.

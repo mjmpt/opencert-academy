@@ -1,0 +1,16 @@
+id: sc300-q-0032
+exam: sc-300
+lang: fr
+scenario: "Un ingénieur sécurité souhaite bloquer les catégories web Gambling et Malware pour tous les ordinateurs portables Windows 11 distants joints à Microsoft Entra à l'aide de Microsoft Entra Internet Access, tout en appliquant un blocage supplémentaire de la catégorie Social Networking uniquement pour les prestataires via Conditional Access."
+question: "Comment l'ingénieur doit-il structurer la configuration Global Secure Access ?"
+options:
+  - { id: a, text: "Déployer le client Global Secure Access sur des appareils Windows inscrits à Microsoft Entra (Microsoft Entra registered) pour Internet Access" }
+  - { id: b, text: "Configurer des groupes de connecteurs Application Proxy avec Kerberos Constrained Delegation" }
+  - { id: c, text: "Ajouter les catégories web à la liste personnalisée d'interdiction Microsoft Entra Password Protection" }
+  - { id: d, text: "Créer des stratégies Web content filtering, les associer à des Security profiles de base (Baseline) et liés à Conditional Access, et activer le profil de transfert de trafic Internet access" }
+explanation:
+  correct: "Microsoft Entra Internet Access utilise des stratégies Web content filtering regroupées dans des Security profiles (attribués comme profil Baseline ou liés dynamiquement dans les contrôles Session de Conditional Access)."
+  wrong:
+    a: "Sur les appareils Windows inscrits à Microsoft Entra (Microsoft Entra registered), seul Private Access est pris en charge ; Internet Access nécessite des appareils Windows joints à Entra ou hybrides joints."
+    b: "Application Proxy publie des applications web internes entrantes et ne filtre pas les catégories Internet sortantes."
+    c: "Password Protection bloque les mots de passe utilisateur faibles, pas les catégories web sortantes."

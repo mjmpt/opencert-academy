@@ -1,0 +1,16 @@
+id: sc300-q-0053
+exam: sc-300
+lang: de
+scenario: "Sie konfigurieren eine Zugriffsüberprüfung für alle Microsoft 365-Gruppen mit Gastbenutzern und weisen Gruppenbesitzer als Prüfer zu. Mehrere Gruppen haben keine zugewiesenen Besitzer."
+question: "Welche Einstellung stellt sicher, dass besitzerlose Gruppen dennoch sauber überprüft werden?"
+options:
+  - { id: a, text: "Beim Erstellen der Zugriffsüberprüfung Fallbackprüfer angeben" }
+  - { id: b, text: "Ergebnisse automatisch auf Ressource anwenden deaktivieren" }
+  - { id: c, text: "Wenn Prüfer nicht antworten auf Zugriff genehmigen festlegen" }
+  - { id: d, text: "Die Gruppen in dynamische Mitgliedschaft umwandeln" }
+explanation:
+  correct: "Das Konfigurieren von Fallbackprüfern (Fallback reviewers) stellt sicher, dass jede Gruppe ohne Besitzer automatisch an benannte Sicherheits- oder Governance-Prüfer weitergeleitet wird."
+  wrong:
+    b: "Das Deaktivieren von Ergebnisse automatisch anwenden verhindert die Bereinigung und weist niemandem die Überprüfung besitzerloser Gruppen zu."
+    c: "Die automatische Genehmigung bei ausbleibenden Antworten untergräbt die Gastüberprüfung, wenn eine Gruppe keinen Besitzer hat."
+    d: "Dynamische Gruppen können keine manuell überprüften Entfernungen aus Zugriffsüberprüfungen aufnehmen."

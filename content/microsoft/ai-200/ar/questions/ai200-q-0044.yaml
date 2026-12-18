@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: ar
+scenario: يحتاج تطبيق Python Function App إلى فوترة بلا خوادم مع التوسع إلى الصفر، وتكامل خاص مع الشبكة الظاهرية للاتصال بـ Azure Database for PostgreSQL، وذاكرة بسعة 2048 MB لكل مثيل، ومثيلات جاهزة دائمًا لمجموعة HTTP.
+question: أي خطة استضافة لـ Azure Functions تفي بكل هذه المتطلبات؟
+options:
+- id: a
+  text: خطة Consumption التقليدية
+- id: b
+  text: الدوال المُدارة في Static Web Apps
+- id: c
+  text: خطة App Service Dedicated الأساسية من دون التوسع التلقائي
+- id: d
+  text: خطة Flex Consumption
+explanation:
+  correct: تدعم Flex Consumption التشغيل بلا خوادم مع التوسع إلى الصفر، وتكامل VNet، واختيار أحجام الذاكرة (512 أو 2048 أو 4096 MB)، وتوفير مثيلات جاهزة دائمًا لكل مجموعة.
+  wrong:
+    a: لا تدعم خطة Consumption التقليدية تكامل VNet أو اختيار ذاكرة بسعة 2048 MB أو المثيلات الجاهزة دائمًا.
+    b: لا تدعم الدوال المُدارة في Static Web Apps تكامل VNet مخصصًا مع PostgreSQL أو عناصر التحكم الخاصة بذاكرة 2048 MB والمثيلات الجاهزة دائمًا في Flex.
+    c: لا تتوسع خطط App Service Dedicated إلى الصفر.

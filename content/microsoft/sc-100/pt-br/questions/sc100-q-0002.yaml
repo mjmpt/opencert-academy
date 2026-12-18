@@ -1,0 +1,20 @@
+id: sc100-q-0002
+exam: sc-100
+lang: pt-br
+scenario: Uma organização protege VMs de produção do Azure e bancos de dados SQL com o Azure Backup em um Recovery Services vault. A liderança quer ter a garantia de que, mesmo se um invasor comprometer uma conta de Subscription Owner, ele não poderá reduzir a retenção de backups nem desabilitar a exclusão reversível.
+question: Qual projeto de arquitetura impede que um Subscription Owner comprometido adultere os pontos de recuperação?
+options:
+- id: a
+  text: Habilitar a replicação contínua do Azure Site Recovery para uma região secundária emparelhada
+- id: b
+  text: Configurar um Locked Immutable Vault com Always-on Soft Delete e autorização multiusuário usando um Resource Guard em uma assinatura separada
+- id: c
+  text: Mover o Recovery Services vault para o mesmo grupo de recursos das VMs de produção e atribuir a função RBAC Reader
+- id: d
+  text: Habilitar chaves de criptografia gerenciadas pela Microsoft no Recovery Services vault
+explanation:
+  correct: Um Immutable Vault bloqueado impede a redução do período de retenção ou a exclusão de pontos de recuperação, a exclusão reversível Always-on não pode ser desabilitada e um Resource Guard em um limite de privilégios separado impõe a autorização multiusuário.
+  wrong:
+    a: O Site Recovery replica exclusões e a criptografia por ransomware imediatamente e não protege as políticas de retenção de backup.
+    c: Um Subscription Owner pode substituir as permissões do grupo de recursos, a menos que haja separação por meio de um Resource Guard em outro limite de privilégios.
+    d: As chaves de criptografia padrão protegem os dados armazenados, mas não bloqueiam operações de retenção ou exclusão no plano de controle.

@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: ru
+scenario: Разработчик создает SQL-запрос Cosmos DB с использованием VectorDistance(c.contentVector, @queryVec) для поиска подходящих фрагментов, но замечает высокий расход RU и медленные ответы.
+question: Какой важный SQL-клауза нужно добавить в запрос VectorDistance, чтобы ограничить расход RU и задержку?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N вместе с ORDER BY VectorDistance(c.contentVector, @queryVec)
+explanation:
+  correct: Согласно Microsoft Learn, ORDER BY VectorDistance(...) необходимо сочетать с клаузой TOP N, чтобы поиск векторов завершался после нахождения N ближайших результатов, а не обрабатывал избыточное количество результатов.
+  wrong:
+    a: GROUP BY не ограничивает число кандидатов, рассматриваемых при поиске ближайших соседей.
+    b: SELECT DISTINCT * добавляет затраты на устранение дубликатов, но не ограничивает количество результатов поиска ближайших соседей.
+    c: Возврат 10 000 результатов противоречит поиску top-k и увеличивает расход RU.

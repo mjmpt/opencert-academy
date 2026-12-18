@@ -1,0 +1,20 @@
+id: ghc-q-0051
+exam: github-copilot
+lang: ja
+scenario: JavaScriptコードをレビューしていると、Copilot Chatが`nameElement.innerHTML = 'Showing results for ' + name`はクロスサイトスクリプティング（XSS）のリスクを生じさせると警告し、`textContent`を提案します。開発者は、すべてのファイルでCopilot Chatを実行すればGitHub code scanningが不要になるのか疑問に思っています。
+question: セキュリティ分析についてGitHubが推奨していることは何ですか？
+options:
+- id: a
+  text: ブラウザーの実行時に外部への後処理でユーザー入力がサニタイズされるため、`innerHTML`を使い続ける
+- id: b
+  text: Copilot Chatがファイルをレビューしたら、GitHub ActionsのCodeQLを無効にする
+- id: c
+  text: Copilot Chatを使って一般的な脆弱性の発見と修正を支援しつつ、徹底したセキュリティ分析のためにCodeQL code scanningを併用する
+- id: d
+  text: 脆弱性が実行されないように、content exclusionでJavaScriptファイルをすべて除外する
+explanation:
+  correct: GitHubは、包括的なセキュリティ分析をCopilot Chatだけに頼らないよう明確に注意を促しています。Copilotによる修正提案と併せて、専用のcode scanning（CodeQL）を使用してください。
+  wrong:
+    a: Copilotの後処理はコーディング時のAI提案に対して実行されるもので、ブラウザーでの実行時に入力を処理するものではありません。
+    b: Copilot Chatはアシスタントであり、CodeQLのような決定論的なSASTツールに取って代わるものではありません。
+    d: Content exclusionはCopilotによるファイルの読み取りを制限しますが、ソースコード内のXSSバグを修正したり無害化したりするものではありません。

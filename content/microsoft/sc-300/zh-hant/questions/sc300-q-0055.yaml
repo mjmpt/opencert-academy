@@ -1,0 +1,20 @@
+id: sc300-q-0055
+exam: sc-300
+lang: zh-hant
+scenario: 某組織希望在季度 Enterprise application access review 中，對過去 30 天未登入租用戶的任何使用者，向審查者顯示自動產生的 Deny 建議。
+question: 應在 Access review 設定中啟用什麼？
+options:
+- id: a
+  text: User-to-group affiliation helper only
+- id: b
+  text: Company branding localized text
+- id: c
+  text: 'Decision helpers: No sign-in within 30 days'
+- id: d
+  text: Entra Password Protection smart lockout
+explanation:
+  correct: 啟用 No sign-in within 30 days 決策輔助功能後，系統會根據使用者的登入閒置情況，顯示自動產生的 Approve 或 Deny 建議。
+  wrong:
+    a: User-to-group affiliation 會標示同儕群組中的異常成員，不會判斷 30 天內是否登入。
+    b: Company branding 會影響登入畫面，不會影響 Access review 建議。
+    d: Smart lockout 可防止暴力登入攻擊，不會提供 Access review 建議。

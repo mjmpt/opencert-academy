@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: id
+scenario: Langganan Event Grid mengirimkan CloudEvents kustom ke webhook partner yang terkadang offline untuk pemeliharaan, atau mengembalikan HTTP 400 saat skemanya berubah.
+question: Bagaimana Event Grid menangani kegagalan pengiriman secara default, dan bagaimana Anda mencegah hilangnya event yang tidak dapat dikirim?
+options:
+- id: a
+  text: Event Grid mencoba ulang error sementara dengan exponential backoff hingga 24 jam, mengirim error 400 ke dead-letter segera, dan mengharuskan konfigurasi deadletter-endpoint Blob Storage agar event tetap tersimpan
+- id: b
+  text: Event Grid otomatis menyimpan event yang gagal di sub-antrean bawaan $DeadLetterQueue selama 14 hari
+- id: c
+  text: Event Grid mencoba ulang error 400 Bad Request setiap 10 detik selamanya hingga dibatalkan secara manual
+- id: d
+  text: Event Grid otomatis beralih ke antrean Service Bus tanpa konfigurasi
+explanation:
+  correct: Event Grid mencoba ulang kegagalan sementara dengan exponential backoff hingga 24 jam (maksimal 30 percobaan), melewati percobaan ulang untuk error konfigurasi 400/404, dan membuang event dead-letter kecuali jika deadletter-endpoint Blob Storage telah dikonfigurasi.
+  wrong:
+    b: $DeadLetterQueue adalah fitur Service Bus; Event Grid membuang event dead-letter kecuali jika endpoint container Blob dikonfigurasi.
+    c: Error konfigurasi seperti 400 dan 404 tidak dicoba ulang.
+    d: Event Grid tidak otomatis beralih ke antrean Service Bus yang belum dikonfigurasi.

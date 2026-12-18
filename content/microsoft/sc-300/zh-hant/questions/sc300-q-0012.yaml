@@ -1,0 +1,20 @@
+id: sc300-q-0012
+exam: sc-300
+lang: zh-hant
+scenario: 一家控股公司擁有兩個 Microsoft Entra 租用戶（SourceCorp 和 TargetCorp）。SourceCorp 的使用者必須自動佈建到 TargetCorp、在職稱更新時同步更新、離開 SourceCorp 時移除，而且開啟 TargetCorp 應用程式時永遠不會看到邀請同意提示。
+question: 應設定哪兩項設定？
+options:
+- id: a
+  text: 僅在 Default settings 中設定 B2B direct connect
+- id: b
+  text: 在 SourceCorp 的 Enterprise app 上設定 SCIM provisioning，並指向 Google Workspace
+- id: c
+  text: 在 TargetCorp 中啟用 Email one-time passcode，並停用 Cross-tenant access settings
+- id: d
+  text: 在 SourceCorp 中設定 Cross-tenant synchronization，並在兩個租用戶的 Cross-tenant access settings 中啟用 Automatically redeem invitations
+explanation:
+  correct: Cross-tenant synchronization 可自動管理公司擁有的 Entra 租用戶之間的使用者生命週期；在輸入與輸出設定中啟用 Automatically redeem invitations，可抑制同意提示。
+  wrong:
+    a: B2B direct connect 不會為一般企業應用程式建立或同步使用者物件。
+    b: 對第三方 SaaS 應用程式使用 SCIM，不會在 Microsoft Entra 租用戶之間佈建 B2B 使用者。
+    c: Email OTP 是供非 Entra 來賓使用的備援方式，不會自動管理多租用戶生命週期或抑制提示。

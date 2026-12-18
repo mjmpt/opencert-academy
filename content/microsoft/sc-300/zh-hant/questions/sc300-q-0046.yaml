@@ -1,0 +1,20 @@
+id: sc300-q-0046
+exam: sc-300
+lang: zh-hant
+scenario: Microsoft Defender for Cloud Apps 中的 OAuth app 原則會針對未經驗證的第三方應用程式發出警示。該應用程式在 60 個信箱中持有高權限的 Mail.ReadWrite 權限。SOC 分析師按下 Ban app。
+question: 在 Microsoft Entra ID 中封鎖 OAuth app 後會發生什麼事？
+options:
+- id: a
+  text: 永久刪除已授予同意的使用者帳戶
+- id: b
+  text: 在 Microsoft Entra ID 中停用相關的 Enterprise application (service principal)，使使用者無法登入
+- id: c
+  text: 只會清除該應用程式的 Cloud Discovery 記錄
+- id: d
+  text: 重設租用戶中的所有條件式存取原則
+explanation:
+  correct: 在 Defender for Cloud Apps 中封鎖 OAuth app，會停用 Microsoft Entra ID 中對應的 Enterprise application (service principal)，以阻止後續存取。
+  wrong:
+    a: 使用者帳戶會保持完整，只有惡意或未核准的 OAuth app 會遭到停用。
+    c: 封鎖會停用應用程式執行，不會刪除探索記錄。
+    d: 封鎖 OAuth app 絕不會重設條件式存取原則。

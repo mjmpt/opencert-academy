@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: id
+scenario: API terhubung ke PostgreSQL Flexible Server melalui PgBouncer dalam mode transaction pooling dan mengatur hnsw.ef_search = 100 sebelum menjalankan kueri vektor. Engineer melihat tenant lain sesekali mewarisi pengaturan ef_search yang telah diubah.
+question: Bagaimana aplikasi sebaiknya menerapkan parameter penyetelan kueri dengan aman dalam transaction pooling?
+options:
+- id: a
+  text: Atur pgbouncer.default_pool_size lebih tinggi daripada max_connections
+- id: b
+  text: Jalankan SET GLOBAL hnsw.ef_search = 100 pada setiap permintaan HTTP
+- id: c
+  text: Beralih ke mode statement pooling PgBouncer
+- id: d
+  text: Bungkus perintah penyetelan dan kueri dalam sebuah transaksi, lalu gunakan SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL menerapkan parameter hanya selama transaksi saat ini dan otomatis meresetnya sebelum PgBouncer mengembalikan koneksi backend ke pool.
+  wrong:
+    a: Mengatur default_pool_size melebihi max_connections menyebabkan kegagalan koneksi backend, bukan mengisolasi pengaturan sesi.
+    b: SET tingkat sesi tetap berlaku pada koneksi backend yang dipakai bersama lintas klien; SET GLOBAL tidak valid dalam konteks ini.
+    c: Statement pooling sepenuhnya merusak transaksi yang terdiri dari beberapa pernyataan.

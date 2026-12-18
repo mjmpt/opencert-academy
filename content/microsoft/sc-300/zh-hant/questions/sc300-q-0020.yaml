@@ -1,0 +1,20 @@
+id: sc300-q-0020
+exam: sc-300
+lang: zh-hant
+scenario: 攻擊者取得使用者的瀏覽器工作階段 Cookie 和密碼。管理員在 Microsoft Entra ID 中停用該使用者帳戶，但希望確保所有應用程式中的現有 refresh token 都立即失效。
+question: 除了停用帳戶之外，管理員還應執行哪個 PowerShell Cmdlet？
+options:
+- id: a
+  text: Start-ADSyncSyncCycle -PolicyType Delta
+- id: b
+  text: Reset-MgUserAuthenticationMethod
+- id: c
+  text: Remove-MgDirectoryRoleMemberByRef
+- id: d
+  text: Revoke-MgUserSignInSession
+explanation:
+  correct: 停用帳戶會阻止新的登入；Revoke-MgUserSignInSession 則會重設 signInSessionsValidFromDateTime，並使所有現有 refresh token 失效。
+  wrong:
+    a: 執行 delta sync 會同步 AD 屬性，本身不會使雲端 refresh token 失效。
+    b: 移除驗證方法不會立即使攻擊者持有的現有 refresh token 失效。
+    c: 移除目錄角色會撤銷管理員權限，但使用者的作用中工作階段仍然有效。

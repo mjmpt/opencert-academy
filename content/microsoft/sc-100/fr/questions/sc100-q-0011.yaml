@@ -1,0 +1,16 @@
+id: sc100-q-0011
+exam: sc-100
+lang: fr
+scenario: "Dans une architecture Azure landing zone, les applications métier internes résident dans des abonnements Corp et les portails web clients dans des abonnements Online. La politique de sécurité impose que les charges de travail Corp internes n'obtiennent jamais d'adresses IP publiques."
+question: "Quel mécanisme de gouvernance applique cette exigence de manière cohérente lorsque les équipes déploient de nouveaux abonnements Corp ?"
+options:
+  - { id: a, text: "Attribuer Azure RBAC Reader à tous les développeurs dans les abonnements Corp" }
+  - { id: b, text: "Envoyer un e-mail trimestriel aux propriétaires d'abonnements pour leur rappeler de ne pas créer d'IP publiques" }
+  - { id: c, text: "Attribuer une Azure Policy avec l'effet Deny ciblant Microsoft.Network/publicIPAddresses au groupe d'administration Corp" }
+  - { id: d, text: "Activer Microsoft Defender for Storage sur l'abonnement Management" }
+explanation:
+  correct: "L'attribution d'une Azure Policy Deny sur le groupe d'administration Corp s'hérite automatiquement sur chaque abonnement Corp actuel et futur, bloquant la création d'IP publiques lors du déploiement ARM."
+  wrong:
+    a: "Attribuer Reader globalement empêche les équipes de déployer des charges de travail internes légitimes."
+    b: "Les e-mails manuels n'empêchent pas les erreurs de configuration dans les pipelines CI/CD automatisés."
+    d: "Defender for Storage ne régit pas le provisionnement d'IP publiques sur les Virtual Networks."

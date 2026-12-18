@@ -1,0 +1,20 @@
+id: ghc-q-0011
+exam: github-copilot
+lang: ko
+scenario: 엔지니어가 Visual Studio Code에서 함수 시그니처를 업데이트하고, 파일 내에서 다음으로 관련 편집이 필요한 위치를 Copilot이 자동으로 예측해 삽입 또는 삭제를 제안하도록 하려 합니다.
+question: 이 동작을 제공하는 Copilot IDE 기능은 무엇인가요?
+options:
+- id: a
+  text: Enterprise Audit Log Streaming
+- id: b
+  text: Copilot Pull Request Summaries
+- id: c
+  text: Next Edit Suggestions
+- id: d
+  text: Copilot Space Sync
+explanation:
+  correct: Next Edit Suggestions는 삽입, 수정 또는 삭제를 포함해 다음 편집이 필요할 수 있는 위치와 편집 내용 자체를 모두 예측합니다.
+  wrong:
+    a: Audit log streaming은 거버넌스 이벤트를 SIEM으로 내보냅니다.
+    b: Pull Request Summaries는 GitHub.com의 PR에 대한 설명문을 생성합니다.
+    d: Copilot Spaces는 GitHub.com에서 공유 저장소와 문서의 컨텍스트를 정리합니다.

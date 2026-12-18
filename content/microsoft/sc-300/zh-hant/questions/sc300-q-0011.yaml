@@ -1,0 +1,20 @@
+id: sc300-q-0011
+exam: sc-300
+lang: zh-hant
+scenario: 兩家分別執行 Microsoft Entra ID 的公司，希望員工能在 Microsoft Teams 共用頻道中協作，而不必在彼此的目錄中建立來賓使用者物件。
+question: 需要哪項設定？
+options:
+- id: a
+  text: 在兩個租用戶中啟用 Cross-tenant synchronization
+- id: b
+  text: 在兩個 Entra 租用戶之間設定 SAML 2.0 direct federation
+- id: c
+  text: 在兩個租用戶的 Cross-tenant access 組織設定中啟用 B2B direct connect
+- id: d
+  text: 大量邀請所有合作夥伴使用者，並將 UserType 設為 Member
+explanation:
+  correct: B2B direct connect 可為 Teams 共用頻道建立雙向信任，而不建立來賓物件，且必須在 Cross-tenant access 設定中的輸入與輸出設定都啟用。
+  wrong:
+    a: Cross-tenant synchronization 會在目標租用戶中佈建使用者物件，適用於由同一家公司擁有的多租用戶組織。
+    b: Direct federation 適用於非 Entra 的 SAML/WS-Fed 身分識別提供者，不適用於 Entra 對 Entra 的 Teams 共用頻道。
+    d: 大量邀請使用者會在目錄中建立外部使用者物件。

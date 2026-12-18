@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: ko
+scenario: AI 제품 검색 API용 Azure Managed Redis 클러스터를 배포한 뒤 벡터 인덱스를 정의하려고 FT.CREATE를 실행했지만 unknown command 오류가 발생합니다.
+question: FT.CREATE가 실패한 이유는 무엇인가요?
+options:
+- id: a
+  text: FT.CREATE를 실행하기 전에 RDB persistence를 비활성화해야 합니다
+- id: b
+  text: FT.CREATE는 암호화되지 않은 6379 포트에서만 작동합니다
+- id: c
+  text: RediSearch는 Redis Strings만 인덱싱하며 Hashes나 JSON은 인덱싱하지 않습니다
+- id: d
+  text: 벡터 검색에는 RediSearch 모듈이 필요하며, Azure Managed Redis 인스턴스를 만들 때 이 모듈을 활성화해야 합니다
+explanation:
+  correct: RediSearch와 JSON을 저장하는 경우 RedisJSON은 Azure Managed Redis를 프로비저닝할 때 활성화해야 합니다. 실행 중인 기존 클러스터에는 모듈을 추가할 수 없습니다.
+  wrong:
+    a: RDB persistence는 RediSearch와 호환되며 FT.CREATE 실행을 막지 않습니다.
+    b: Azure Managed Redis는 FT.CREATE를 포함한 모든 명령에 TLS 포트 10000을 사용합니다.
+    c: RediSearch는 Redis Hashes(ON HASH)와 Redis JSON 문서(ON JSON)를 인덱싱합니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0002
+exam: sc-100
+lang: ko
+scenario: 조직은 Recovery Services 자격 증명 모음의 Azure Backup을 사용해 프로덕션 Azure VM과 SQL 데이터베이스를 보호합니다. 경영진은 공격자가 Subscription Owner 계정을 침해하더라도 백업 보존 기간을 단축하거나 soft delete를 사용하지 않도록 설정할 수 없다는 확신을 원합니다.
+question: 침해된 Subscription Owner가 복구 지점을 변조하지 못하게 하려면 어떤 아키텍처 설계를 적용해야 합니까?
+options:
+- id: a
+  text: Azure Site Recovery의 연속 복제를 페어링된 보조 지역에 사용하도록 설정합니다
+- id: b
+  text: 별도 구독의 Resource Guard를 사용해 Locked Immutable Vault, Always-on Soft Delete, Multi-user authorization을 구성합니다
+- id: c
+  text: Recovery Services 자격 증명 모음을 프로덕션 VM과 동일한 리소스 그룹으로 옮기고 RBAC Reader를 할당합니다
+- id: d
+  text: Recovery Services 자격 증명 모음에서 Microsoft 관리형 암호화 키를 사용하도록 설정합니다
+explanation:
+  correct: 잠금된 Immutable Vault는 보존 기간 단축과 복구 지점 삭제를 방지하고, Always-on soft delete는 사용하지 않도록 설정할 수 없습니다. 별도의 권한 경계에 있는 Resource Guard는 다중 사용자 권한 부여를 적용합니다.
+  wrong:
+    a: Site Recovery는 삭제와 랜섬웨어 암호화를 즉시 복제하므로 백업 보존 정책을 보호하지 못합니다.
+    c: 별도의 권한 경계에 있는 Resource Guard로 분리하지 않으면 Subscription Owner가 리소스 그룹 권한을 무시할 수 있습니다.
+    d: 기본 암호화 키는 저장 데이터를 보호하지만 제어 평면의 보존 또는 삭제 작업을 차단하지 않습니다.

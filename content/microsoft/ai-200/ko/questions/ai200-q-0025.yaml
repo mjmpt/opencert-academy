@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: ko
+scenario: PostgreSQL 벡터 테이블이 1536차원 임베딩 3천만 개로 증가해 사용 가능한 서버 RAM을 크게 초과했고, HNSW 쿼리에서 심한 디스크 I/O 지연이 발생합니다.
+question: RAM을 초과하는 대규모 벡터 워크로드를 위해 설계된 Azure Database for PostgreSQL 인덱싱 확장은 무엇인가요?
+options:
+- id: a
+  text: DiskANN 인덱스를 사용하는 pg_diskann
+- id: b
+  text: jsonb_path_ops를 사용하는 GIN
+- id: c
+  text: 빈 테이블에 만들고 probes를 1로 설정한 IVFFlat
+- id: d
+  text: 인덱스 없는 순차 cosine scan
+explanation:
+  correct: Microsoft의 pg_diskann 확장은 SSD에 최적화된 양자화 그래프 인덱싱인 DiskANN을 사용해 벡터 데이터 세트가 RAM을 초과해도 높은 recall과 낮은 지연 시간을 유지합니다.
+  wrong:
+    b: GIN 인덱스는 JSONB와 전문 검색 토큰용이며 고차원 부동 소수점 벡터용이 아닙니다.
+    c: 빈 테이블에 IVFFlat을 만들면 클러스터링이 제대로 이루어지지 않으며 probes=1은 recall이 낮습니다.
+    d: 순차 스캔은 디스크의 모든 행을 읽으므로 행이 3천만 개일 때 속도가 매우 느려집니다.

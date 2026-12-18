@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: zh-hant
+scenario: 採用 volatile-lru eviction policy 設定的 Azure Managed Redis 快取，在 SET 呼叫時開始回傳 OOM command not allowed 錯誤，即使舊索引鍵很少被讀取。
+question: OOM 錯誤的原因是什麼？要如何修正？
+options:
+- id: a
+  text: RediSearch 模組在 volatile-lru 模式下只允許 100 個索引鍵
+- id: b
+  text: AOF persistence 在主要分區上執行並耗盡記憶體；請停用 TLS
+- id: c
+  text: 寫入索引鍵時沒有設定 TTL，因此 volatile-lru 無法將其逐出；請設定 EX 到期時間，或切換為 allkeys-lru
+- id: d
+  text: 用戶端使用了連接埠 10000，而不是 6379
+explanation:
+  correct: volatile-lru 只會逐出已設定到期時間（TTL）的索引鍵；索引鍵沒有 TTL 時，記憶體會耗盡，寫入也會失敗。請設定 TTL，或切換為 allkeys-lru。
+  wrong:
+    a: RediSearch 不會將快取限制為 100 個索引鍵。
+    b: AOF persistence 會在複本分區上將記錄寫入磁碟，不會因 TLS 而阻止逐出。
+    d: 連接埠 10000 是 Azure Managed Redis 正確的 TLS 連接埠，不會觸發 OOM 錯誤。

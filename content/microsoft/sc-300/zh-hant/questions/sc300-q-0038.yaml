@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: zh-hant
+scenario: 某企業應用程式的 Assignment required? 設為 Yes，並指派給父群組 SG-All-Engineering。位於 SG-All-Engineering 內部的巢狀安全性群組 SG-QA-Team 成員回報，系統顯示他們未獲指派此應用程式。
+question: 為什麼 SG-QA-Team 成員會遭到封鎖，應如何修正？
+options:
+- id: a
+  text: SAML 憑證已過期；請上傳新的簽署憑證
+- id: b
+  text: 企業應用程式指派不會評估巢狀群組成員資格；請直接指派 SG-QA-Team，或使用 Dynamic User 群組
+- id: c
+  text: 在 Properties 中將 Visible to users? 設為 No
+- id: d
+  text: 將應用程式新增至 My Apps application collection
+explanation:
+  correct: Microsoft Entra 企業應用程式指派不會延伸至巢狀群組；必須直接指派子群組，或使用 Dynamic User 群組來填入成員。
+  wrong:
+    a: 憑證過期會使所有使用者遇到簽章錯誤，不會只讓巢狀群組成員遇到未獲指派的錯誤。
+    c: Visible to users? 只會在 My Apps 中隱藏應用程式圖示，無法解決巢狀群組評估問題。
+    d: Application collections 用於整理 My Apps 索引標籤，不會授予權限。

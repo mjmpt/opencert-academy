@@ -1,0 +1,20 @@
+id: sc300-q-0045
+exam: sc-300
+lang: zh-hans
+scenario: 某安全团队希望持续对远程 Windows 和 macOS 笔记本电脑进行 Shadow IT Cloud Discovery，并在这些终端上阻止未经批准的云存储站点，同时不部署防火墙日志收集器。
+question: 你应该在 Microsoft Defender for Cloud Apps 中启用哪种集成？
+options:
+- id: a
+  text: Microsoft Defender for Endpoint 集成，并启用 Enforce app access
+- id: b
+  text: 仅使用手动上传防火墙日志的 Snapshot reports
+- id: c
+  text: Microsoft Entra Connect Health
+- id: d
+  text: My Apps 中关联的 Enterprise applications
+explanation:
+  correct: 将 Defender for Cloud Apps 与 Microsoft Defender for Endpoint 集成，可持续传输终端发现遥测数据，并以原生方式强制阻止 Unsanctioned app。
+  wrong:
+    b: Snapshot reports 需要手动上传日志，无法持续阻止终端流量。
+    c: Connect Health 监视本地 AD DS、AD FS 和 Connect Sync，不用于发现终端上的 Shadow IT。
+    d: My Apps 中的关联磁贴无法发现或阻止 Shadow IT Web 流量。

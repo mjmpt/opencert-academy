@@ -1,0 +1,16 @@
+id: sc300-q-0020
+exam: sc-300
+lang: fr
+scenario: "Un attaquant a compromis le cookie de session du navigateur et le mot de passe d'un utilisateur. Un administrateur désactive le compte utilisateur dans Microsoft Entra ID, mais souhaite s'assurer que tous les jetons d'actualisation existants sont invalidés immédiatement dans toutes les applications."
+question: "Quelle applet de commande PowerShell l'administrateur doit-il exécuter en plus de désactiver le compte ?"
+options:
+  - { id: a, text: "Start-ADSyncSyncCycle -PolicyType Delta" }
+  - { id: b, text: "Reset-MgUserAuthenticationMethod" }
+  - { id: c, text: "Remove-MgDirectoryRoleMemberByRef" }
+  - { id: d, text: "Revoke-MgUserSignInSession" }
+explanation:
+  correct: "La désactivation d'un compte bloque les nouvelles connexions, tandis que Revoke-MgUserSignInSession réinitialise signInSessionsValidFromDateTime et invalide tous les jetons d'actualisation existants."
+  wrong:
+    a: "L'exécution d'une synchronisation delta synchronise les attributs AD et n'invalide pas à elle seule les jetons d'actualisation cloud."
+    b: "La suppression d'une méthode d'authentification n'invalide pas immédiatement les jetons d'actualisation existants détenus par un attaquant."
+    c: "La suppression des rôles de répertoire retire les droits d'administrateur, mais laisse les sessions utilisateur actives valides."

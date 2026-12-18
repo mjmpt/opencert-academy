@@ -1,0 +1,16 @@
+id: sc100-q-0012
+exam: sc-100
+lang: fr
+scenario: "Une organisation d'ingénierie adopte des agents d'IA générative dans ses flux de service client tout en construisant des microservices via des pipelines CI/CD. Les modèles de menaces ne prennent actuellement en compte que les menaces web STRIDE."
+question: "Quelles taxonomies de menaces supplémentaires et pratiques CAF DevSecOps devez-vous intégrer dans la stratégie d'adoption sécurisée de l'IA ?"
+options:
+  - { id: a, text: "Partager un secret client statique unique entre les exécuteurs CI/CD Dev, Staging et Production" }
+  - { id: b, text: "Désactiver les revues de code dans GitHub pour accélérer le déploiement des modèles" }
+  - { id: c, text: "Stocker les modèles de prompt et les jeux de données de référence RAG dans des conteneurs Blob publics anonymes" }
+  - { id: d, text: "MITRE ATLAS et OWASP Top 10 for LLM Applications lors de la modélisation des menaces, ainsi que l'analyse automatisée de l'IaC et le red-teaming IA avant la mise en production" }
+explanation:
+  correct: "L'adoption sécurisée de l'IA selon CAF complète STRIDE par MITRE ATLAS et OWASP Top 10 for LLMs, des contrôles automatisés IaC/pipeline, Prompt Shields et un red-teaming IA adversarial avant le passage en production."
+  wrong:
+    a: "Partager des secrets statiques entre environnements permet aux flux Dev de compromettre la Production."
+    b: "Supprimer les revues de code par les pairs et automatisées augmente les défauts logiques et de chaîne logistique."
+    c: "Les conteneurs publics exposent les données propriétaires de référence et permettent l'empoisonnement indirect des données."

@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: es
+scenario: Por motivos de seguridad, Microsoft Entra ID Protection debe detectar credenciales filtradas de empleados en bases de datos de filtraciones de la web oscura y permitir que los inicios de sesión en la nube sigan funcionando aunque los controladores de dominio locales queden sin conexión.
+question: ¿Qué método de autenticación híbrida se debe habilitar?
+options:
+- id: a
+  text: Solo la federación de AD FS
+- id: b
+  text: Solo Pass-through Authentication (PTA)
+- id: c
+  text: Password Hash Synchronization (PHS)
+- id: d
+  text: Federación SAML directa
+explanation:
+  correct: Password Hash Synchronization almacena en Entra ID un hash del hash, lo que permite tanto mantener el acceso durante interrupciones como detectar credenciales filtradas con ID Protection.
+  wrong:
+    a: AD FS deja de funcionar durante las interrupciones del entorno local y no detecta credenciales filtradas a menos que también se habilite PHS.
+    b: PTA requiere una conexión activa con los controladores de dominio locales y, por sí solo, no habilita la detección de credenciales filtradas.
+    d: La federación SAML directa se aplica a asociados B2B externos, no a la autenticación híbrida de AD interna.

@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: id
+scenario: Anda memerlukan kueri KQL atas AppRequests di Log Analytics untuk mengukur latensi persentil ke-95 dan jumlah kegagalan dalam interval 5 menit untuk layanan rag-gateway selama 6 jam terakhir.
+question: Cuplikan KQL mana yang mengikuti praktik terbaik dalam hal performa dan akurasi?
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: Memfilter TimeGenerated dan AppRoleName yang persis terlebih dahulu memaksimalkan kecepatan kueri, sementara percentile(DurationMs, 95), countif(Success == false), dan bin(TimeGenerated, 5m) menangkap latensi ekor dan error secara akurat.
+  wrong:
+    b: summarize menghilangkan TimeGenerated sebelum filter where di bagian akhir dapat dijalankan, dan avg() menyamarkan lonjakan latensi ekor p95.
+    c: contains memindai substring lebih lambat daripada == atau has, dan min() mengabaikan latensi ekor.
+    d: AppTraces menyimpan pesan log, bukan field DurationMs dan Success dari permintaan HTTP.

@@ -1,0 +1,20 @@
+id: sc300-q-0025
+exam: sc-300
+lang: pt-br
+scenario: Um analista do SOC precisa da função do Microsoft Entra com menos privilégios que permita visualizar relatórios do ID Protection e dispensar riscos de usuário identificados como falsos positivos, sem poder editar políticas de Conditional Access.
+question: Qual função você deve atribuir?
+options:
+- id: a
+  text: Security Operator
+- id: b
+  text: Security Reader
+- id: c
+  text: Conditional Access Administrator
+- id: d
+  text: Global Administrator
+explanation:
+  correct: Security Operator é a função de menor privilégio necessária para dispensar riscos de usuário ou confirmar que usuários foram comprometidos no Microsoft Entra ID Protection.
+  wrong:
+    b: Security Reader pode visualizar relatórios de risco, mas não pode dispensar riscos nem confirmar comprometimentos.
+    c: Conditional Access Administrator gerencia políticas de Conditional Access, em vez de fazer a triagem de riscos.
+    d: Global Administrator concede controle total do tenant e viola o princípio do menor privilégio.

@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: it
+scenario: Un'organizzazione possiede una registrazione dell'applicazione nel Tenant A e concede agli utenti del Tenant B il consenso per usare tale applicazione.
+question: Quale affermazione descrive correttamente dove si trovano l'oggetto Application e l'oggetto Service principal?
+options:
+- id: a
+  text: Sia l'oggetto Application sia il Service principal esistono solo nel Tenant B
+- id: b
+  text: Due oggetti Application separati vengono clonati automaticamente tra Tenant A e Tenant B
+- id: c
+  text: L'oggetto Application risiede solo nel Tenant A, mentre un Service principal esiste sia nel Tenant A sia nel Tenant B
+- id: d
+  text: Il Tenant B contiene l'oggetto Application, mentre il Tenant A contiene solo un Service principal
+explanation:
+  correct: L'oggetto Application è il modello globale, che risiede solo nel tenant di origine (Tenant A), mentre viene creata un'istanza locale di Service principal in ogni tenant in cui si usa l'app.
+  wrong:
+    a: Il Tenant A conserva l'oggetto Application globale.
+    b: Gli oggetti Application non vengono mai duplicati automaticamente nei tenant esterni.
+    d: Il Tenant A è il tenant di origine che possiede l'oggetto Application.

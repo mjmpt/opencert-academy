@@ -1,0 +1,20 @@
+id: sc100-q-0058
+exam: sc-100
+lang: it
+scenario: Un'applicazione sanitaria riceve caricamenti di PDF dei pazienti in Azure Blob Storage, prima che una pipeline automatizzata di indicizzazione legga i file in un indice di ricerca AI RAG. È necessario bloccare i PDF infetti da malware prima che avvenga l'importazione nei sistemi a valle.
+question: Quale architettura di sicurezza di Azure Storage soddisfa questo requisito?
+options:
+- id: a
+  text: Abilitare Blob Soft Delete per 7 giorni e consentire l'accesso anonimo in lettura
+- id: b
+  text: Abilitare On-Upload Malware Scanning di Defender for Storage e attivare una Function di Event Grid per mettere in quarantena o eliminare i blob che non hanno il tag No threats found prima dell'indicizzazione
+- id: c
+  text: Affidarsi esclusivamente alle Customer-Managed Keys a riposo per neutralizzare il malware nei PDF
+- id: d
+  text: Disabilitare allowSharedKeyAccess senza analizzare i contenuti dei file caricati
+explanation:
+  correct: On-Upload Malware Scanning di Defender for Storage esamina i blob caricati quasi in tempo reale con Microsoft Defender Antivirus e l'automazione di Event Grid mette in quarantena i file dannosi prima che vengano usati dalle pipeline AI a valle.
+  wrong:
+    a: Soft Delete conserva i blob eliminati e l'accesso anonimo espone pubblicamente i caricamenti senza eseguire scansioni antimalware.
+    c: La crittografia a riposo protegge i supporti di archiviazione dai furti, ma non esamina né blocca i payload malware caricati.
+    d: Disabilitare le chiavi condivise protegge l'autenticazione, ma non esamina i contenuti dei file per rilevare malware.

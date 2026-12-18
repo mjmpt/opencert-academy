@@ -1,0 +1,20 @@
+id: sc300-q-0023
+exam: sc-300
+lang: ja
+scenario: 管理者が Entra 管理センターに Microsoft Authenticator のプッシュ MFA ですでにサインインしていても、Conditional Access ポリシーを編集または削除する前に、FIDO2 パスキー、Windows Hello for Business、または Certificate-Based Authentication による確認を必須にする必要があります。
+question: このジャストインタイム確認を適用する機能の組み合わせはどれですか？
+options:
+- id: a
+  text: Persistent browser session を Always persistent に設定する
+- id: b
+  text: SharePoint Online で App-enforced restrictions を使用する
+- id: c
+  text: Authentication context を Protected actions と組み合わせ、Phishing-resistant MFA を要求する Conditional Access ポリシーを設定する
+- id: d
+  text: SMS を対象に Registration campaign を実施する
+explanation:
+  correct: Protected actions は、特定の Entra 管理権限（Conditional Access ポリシーの変更など）を、Phishing-resistant MFA を要求する Conditional Access ポリシーで保護された Authentication context に紐付けます。
+  wrong:
+    a: Persistent browser session はブラウザー Cookie の保持を制御するもので、管理者権限の追加確認には使用しません。
+    b: App-enforced restrictions は、管理対象外デバイスでの SharePoint と Exchange のダウンロードを制限します。
+    d: Registration campaign はユーザーに Authenticator や FIDO2 の登録を促すもので、管理者による書き込み操作を制限しません。

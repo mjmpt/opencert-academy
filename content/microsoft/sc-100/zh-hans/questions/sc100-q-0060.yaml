@@ -1,0 +1,20 @@
+id: sc100-q-0060
+exam: sc-100
+lang: zh-hans
+scenario: 某企业分析团队在 Azure Synapse Analytics 中构建数据仓库，同时在 Azure Cosmos DB 上运行全球分布式微服务。架构师必须防止遭入侵的 Synapse Spark notebook 将表导出到外部 Azure 租户，并消除 Cosmos DB 上的主读写密钥。
+question: 哪一对控制措施可以满足这两项数据库要求？
+options:
+- id: a
+  text: 在两项服务上禁用 Private Endpoints，以简化 Spark 出站流量
+- id: b
+  text: 使用 Synapse 公共终结点和 SQL 本地登录，并每季度轮换 Cosmos DB Primary Keys
+- id: c
+  text: 在 Synapse 中启用 Dynamic Data Masking，并在 Cosmos DB 中分配 DocumentDB Account Contributor，但不禁用本地身份验证
+- id: d
+  text: '使用已启用 Data Exfiltration Protection 的 Managed VNet 部署 Synapse，并在 Cosmos DB 上设置 disableLocalAuth: true，同时为 Managed Identities 分配 Data-Plane RBAC'
+explanation:
+  correct: '启用 Data Exfiltration Protection 的 Synapse Managed VNet 可阻止向未经批准的外部 Entra 租户使用 Managed Private Endpoints 出站；Cosmos DB 的 disableLocalAuth: true 则会强制使用 Entra Data-Plane RBAC，而不是主密钥。'
+  wrong:
+    a: 禁用 Private Endpoints 会使数据库服务暴露于公共网络。
+    b: 公共终结点和轮换后的 Cosmos 主密钥仍无法阻止外部数据外泄或绕过主密钥访问。
+    c: 'DDM 无法阻止 Spark 出站导出；除非设置 disableLocalAuth: true，否则 ARM 控制平面 RBAC 不会消除 Cosmos 主密钥。'

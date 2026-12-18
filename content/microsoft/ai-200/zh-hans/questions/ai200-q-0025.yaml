@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: zh-hans
+scenario: 你的 PostgreSQL 向量表已增长到 3000 万个 1536 维嵌入，远超服务器 RAM 容量，HNSW 查询现在因大量磁盘 I/O 而延迟严重。
+question: 哪种 Azure Database for PostgreSQL 索引扩展专为超出 RAM 容量的大规模向量工作负载设计？
+options:
+- id: a
+  text: 使用 pg_diskann 创建 DiskANN 索引
+- id: b
+  text: 使用 jsonb_path_ops 的 GIN
+- id: c
+  text: 在空表上创建 IVFFlat，并将 probes 设置为 1
+- id: d
+  text: 未建立索引的顺序余弦距离扫描
+explanation:
+  correct: Microsoft 的 pg_diskann 扩展使用针对 SSD 优化的量化图索引（DiskANN），在向量数据集超出 RAM 容量时仍能保持较高召回率和较低延迟。
+  wrong:
+    b: GIN 索引用于 JSONB 和全文搜索词元，而非高维浮点向量。
+    c: 在空表上构建 IVFFlat 会破坏聚类效果，而 probes=1 会导致召回率较低。
+    d: 顺序扫描需要读取磁盘上的每一行，对于 3000 万行数据而言速度会慢到难以接受。

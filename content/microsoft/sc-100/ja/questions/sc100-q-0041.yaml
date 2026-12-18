@@ -1,0 +1,20 @@
+id: sc100-q-0041
+exam: sc-100
+lang: ja
+scenario: ある組織は、Azure Kubernetes Service (AKS) と Azure Container Registry (ACR) 上でマイクロサービスを実行しています。監査担当者は3つのリスクを指摘しました。管理者が引き続き Entra MFA を回避してローカル管理者 kubeconfig をダウンロードしていること、Pod が Docker Hub の公開イメージをプルしていること、シークレットが etcd に base64 エンコードで保存されていることです。
+question: 3つすべての指摘に対処する AKS と ACR のコントロールの組み合わせはどれですか？
+options:
+- id: a
+  text: Entra ID + Kubernetes RBAC を有効にして --disable-local-accounts を指定し、Azure Policy でプライベート ACR を指す許可レジストリを強制し、Key Vault CSI Driver + Entra Workload ID 経由でシークレットをマウントする
+- id: b
+  text: ACR Admin ユーザーアカウントを有効にし、そのパスワードを Pod の環境変数に設定して共有する
+- id: c
+  text: 'すべてのコンテナーを privileged: true と hostNetwork: true で実行する'
+- id: d
+  text: 匿名の Docker Hub プルを許可し、ローカル kubeconfig を毎週ローテーションする
+explanation:
+  correct: ローカルアカウントを無効にすると、kubectl での Entra MFA/PIM が強制されます。AKS 用 Azure Policy はプライベート ACR 外部の信頼されていないレジストリをブロックし、Entra Workload ID + Key Vault CSI Driver は etcd に保存される平文シークレットをなくします。
+  wrong:
+    b: ACR Admin ユーザーを有効にし、認証情報を環境変数に設定すると、固定シークレットが漏えいするおそれがあります。
+    c: 特権コンテナーとホストネットワークを使うと、ノードへの即時エスケープが可能になります。
+    d: 任意の公開イメージのプルとローカル kubeconfig を許可すると、サプライチェーンと MFA 回避のリスクが残ります。

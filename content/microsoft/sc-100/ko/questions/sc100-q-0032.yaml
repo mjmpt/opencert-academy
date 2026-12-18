@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: ko
+scenario: 보안 리더십 팀은 Cloud Secure Score 개선 상황을 가장 효율적으로 추적하려고 합니다. 현재 Control A는 리소스 100개 중 98개가 규정을 준수하며 최대 4점의 가치가 있고, Control B는 리소스 10개 중 규정을 준수하는 리소스가 없으며 최대 8점의 가치가 있습니다.
+question: Control B의 나머지 비정상 리소스를 모두 수정하면 Control A의 리소스 1개를 수정하는 것과 비교해 Cloud Secure Score는 어떻게 달라지나요?
+options:
+- id: a
+  text: Secure Score는 M365 Exchange Online 스팸 설정만 측정합니다.
+- id: b
+  text: Secure Score는 제어 항목 완료 여부와 관계없이 개별 VM마다 고정 10점을 부여합니다.
+- id: c
+  text: Control B 리소스를 수정하면 Secure Score가 낮아집니다.
+- id: d
+  text: Control B의 비정상 리소스를 모두 수정하면 8점을 전부 얻지만, Control A를 일부만 수정하면 점수 상승 폭이 매우 작습니다.
+explanation:
+  correct: Defender for Cloud Secure Score는 각 Security Control의 가중치를 적용 대상 리소스 중 정상 리소스의 비율에 따라 계산하므로, 가중치가 높은 제어 항목을 완전히 수정할 때 더 큰 점수를 얻습니다.
+  wrong:
+    a: Cloud Secure Score는 Azure, AWS, GCP 인프라 제어 항목을 MCSB 기준으로 평가합니다.
+    b: 점수는 개별 VM마다 고정으로 부여되는 것이 아니라 각 Security Control에 비례해 부여됩니다.
+    c: 비정상 리소스를 수정하면 Secure Score가 낮아지는 것이 아니라 높아집니다.

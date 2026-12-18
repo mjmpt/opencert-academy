@@ -1,0 +1,20 @@
+id: sc300-q-0027
+exam: sc-300
+lang: zh-hant
+scenario: 超過 300 名員工仍使用 SMS 驗證碼登入。您希望在一般登入期間提示這些使用者設定 Passkeys (FIDO2)，並允許他們最多延後提示 3 次。
+question: 應設定哪項功能？
+options:
+- id: a
+  text: Cross-tenant synchronization
+- id: b
+  text: Entra Password Protection custom banned password list
+- id: c
+  text: Authentication methods Registration campaign
+- id: d
+  text: PIM approval workflow
+explanation:
+  correct: Authentication methods 中的 Registration campaign 可提示指定的使用者註冊 Passkey (FIDO2) 或 Microsoft Authenticator，並可設定延後提示的次數上限。
+  wrong:
+    a: Cross-tenant synchronization 會在多租用戶組織中佈建使用者。
+    b: Password Protection 會封鎖弱密碼，不會提示使用者註冊 FIDO2。
+    d: PIM 核准流程會控管特權角色啟用作業。

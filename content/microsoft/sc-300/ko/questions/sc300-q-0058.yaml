@@ -1,0 +1,20 @@
+id: sc300-q-0058
+exam: sc-300
+lang: ko
+scenario: 클라우드 플랫폼 팀은 엔지니어가 Application Administrator Microsoft Entra 역할과 Key Vault Secrets Officer Azure RBAC 역할을 하나의 PIM 요청으로 활성화하도록 하려고 합니다.
+question: 이 요구 사항을 충족하는 구성은 무엇인가요?
+options:
+- id: a
+  text: dynamic security group을 만들고 PIM for Groups에 등록
+- id: b
+  text: 클라우드 전용 role-assignable security group(isAssignableToRole = true)을 만들고 두 역할을 할당한 다음 PIM for Groups에 등록
+- id: c
+  text: 온-프레미스 AD 동기화 security group을 만들고 PIM for Groups에 등록
+- id: d
+  text: Roles & admins에서 두 역할을 모두 영구 활성 상태로 할당
+explanation:
+  correct: PIM for Groups를 사용하면 하나의 그룹 활성화로 Entra 역할과 Azure RBAC 역할을 함께 부여할 수 있습니다. 단, 그룹은 클라우드 전용이고 할당된 그룹이어야 하며(dynamic 그룹이 아니어야 함), Entra 역할을 위해 isAssignableToRole = true로 만들어야 합니다.
+  wrong:
+    a: Dynamic group은 PIM for Groups 또는 Entra 역할 할당에서 지원되지 않습니다.
+    c: 온-프레미스에서 동기화된 그룹은 PIM for Groups에서 지원되지 않습니다.
+    d: 영구 활성 할당은 just-in-time 최소 권한 원칙에 어긋납니다.

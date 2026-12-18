@@ -1,0 +1,20 @@
+id: ghc-q-0006
+exam: github-copilot
+lang: ja
+scenario: ある組織では、mainへのマージ前に1件の承認レビューを必須とするブランチ保護ルールを適用しています。開発者はプルリクエストでCopilot code reviewを依頼し、それによって承認要件が自動的に満たされると期待しています。
+question: デフォルトでは、なぜプルリクエストは依然としてマージできない状態なのですか？
+options:
+- id: a
+  text: Copilot code reviewは、プルリクエストのマージ後にしか実行されない
+- id: b
+  text: Copilot code reviewは、デフォルトでApproveレビューではなくCommentレビューを投稿する
+- id: c
+  text: Copilot code reviewは、正式なレビュー状態を送信する代わりに、失敗した行を削除する
+- id: d
+  text: 必須の承認は、Copilot code reviewがオフの場合にのみ適用される
+explanation:
+  correct: デフォルトでは、Copilot code reviewはApproveやRequest changesではなくCommentレビューを送信するため、必須のプルリクエスト承認としてカウントされません。
+  wrong:
+    a: Copilot code reviewは、マージ前のオープンなプルリクエストに対して実行され、通常30秒以内に完了します。
+    c: Copilotはフィードバックコメントや修正候補を提示します。コードを黙って削除することはありません。
+    d: 必須の承認は、Copilotがプルリクエストをレビューするかどうかにかかわらず、リポジトリのブランチルールセットによって適用されます。

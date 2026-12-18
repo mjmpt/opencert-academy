@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: it
+scenario: Il team di sicurezza vuole consentire ai dipendenti di concedere autonomamente il consenso solo alle app OAuth di partner Microsoft verificati che richiedono le autorizzazioni di base del profilo (openid, User.Read), indirizzando invece qualsiasi altra richiesta di un’app OAuth a una coda di revisione verificabile.
+question: Quali due impostazioni devi configurare in Applicazioni aziendali > Consenso e autorizzazioni?
+options:
+- id: a
+  text: Consenti il consenso utente per tutte le app e disabilita le impostazioni del consenso amministratore
+- id: b
+  text: Aggiungi Mail.Read e Files.ReadWrite.All alle classificazioni delle autorizzazioni Basse
+- id: c
+  text: Seleziona Consenti il consenso utente per le app di editori verificati, per le autorizzazioni selezionate, classifica gli ambiti a basso impatto e abilita il flusso di lavoro per il consenso amministratore
+- id: d
+  text: Assegna Sviluppatore di applicazioni a tutti i dipendenti
+explanation:
+  correct: Limitare il consenso utente agli editori verificati e alle autorizzazioni classificate Basse dall’amministratore, abilitando al contempo il flusso di lavoro per il consenso amministratore, blocca il phishing volto a ottenere consensi illeciti e indirizza le richieste non approvate ai revisori.
+  wrong:
+    a: Consentire il consenso utente per tutte le app permette alle app non verificate di richiedere l’accesso a posta e file.
+    b: Classificare Mail.Read o Files.ReadWrite.All come Basse consente agli utenti di esporre dati sensibili ad app esterne.
+    d: Sviluppatore di applicazioni concede i diritti di registrazione delle app, non gestisce il consenso OAuth.

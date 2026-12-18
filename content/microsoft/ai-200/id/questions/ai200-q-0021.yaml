@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: id
+scenario: Pipeline embedding menggunakan change feed Cosmos DB untuk menjaga sinkronisasi indeks pencarian saat artikel sumber disisipkan, diperbarui, atau dihapus melalui delete_item atau TTL expiration.
+question: Mengapa pipeline awal yang dibangun dengan mode Latest version default melewatkan hard deletes, dan bagaimana cara menangkapnya?
+options:
+- id: a
+  text: Mode Latest version tidak menyertakan penghapusan dan TTL expiration; beralihlah ke mode All versions and deletes atau gunakan soft-delete flags sebelum penghapusan
+- id: b
+  text: Lease container dipartisi dengan /id, bukan /tenantId
+- id: c
+  text: Change feed dinonaktifkan secara default pada akun Cosmos DB sampai diaktifkan pada lease container
+- id: d
+  text: Mode Latest version hanya mengirim penghapusan jika Strong consistency diaktifkan
+explanation:
+  correct: Mode change feed Latest version default hanya mengirim penyisipan dan pembaruan; mode All versions and deletes menangkap hard deletes dan TTL expiration secara langsung (atau Anda menulis pembaruan soft-delete terlebih dahulu).
+  wrong:
+    b: Mempartisi lease container dengan /id adalah desain standar yang diwajibkan untuk Change Feed Processor.
+    c: Change feed diaktifkan secara default pada semua akun Cosmos DB.
+    d: Tingkat konsistensi akun tidak menambahkan peristiwa penghapusan ke mode Latest version.

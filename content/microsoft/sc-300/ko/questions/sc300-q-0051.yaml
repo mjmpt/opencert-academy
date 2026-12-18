@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: ko
+scenario: 조직이 entitlement management access packages를 통해 공급업체 파트너와 협업합니다. 정책에 따라 공급업체 직원의 마지막 access package 할당이 만료되는 즉시 해당 직원의 B2B guest account를 로그인 차단하고, 30일 후 삭제해야 합니다.
+question: 이 자동 정리 동작은 어디에서 구성하나요?
+options:
+- id: a
+  text: Identity > Protection > Authentication methods > Registration campaign에서
+- id: b
+  text: Identity > External Identities > External collaboration settings에서
+- id: c
+  text: Identity governance > Entitlement management > Settings > Manage the lifecycle of external users에서
+- id: d
+  text: Enterprise applications > Admin consent settings에서
+explanation:
+  correct: Entitlement management의 외부 사용자 수명 주기 설정은 마지막 access package가 만료될 때 자동으로 로그인을 차단하고, 구성된 기간이 지나면 외부 사용자를 제거합니다.
+  wrong:
+    a: Registration campaigns는 MFA/passkey 설정을 안내하는 기능이며 guest 계정을 프로비저닝 해제하지 않습니다.
+    b: External collaboration settings는 초대 및 guest 읽기 권한을 관리하며, 만료 후 자동 삭제를 관리하지 않습니다.
+    d: Admin consent settings는 OAuth 승인 요청을 관리합니다.

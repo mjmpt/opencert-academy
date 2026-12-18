@@ -1,0 +1,16 @@
+id: sc300-q-0001
+exam: sc-300
+lang: zh-hans
+scenario: "一家公司希望其传播负责人使用最小特权角色自定义 Microsoft Entra 登录背景图像、横幅徽标以及自助密码重置帮助文本。"
+question: "您应向该传播负责人分配哪个 Microsoft Entra 角色？"
+options:
+  - { id: a, text: "Organizational Branding Administrator" }
+  - { id: b, text: "Global Administrator" }
+  - { id: c, text: "Domain Name Administrator" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Organizational Branding Administrator 是在 Microsoft Entra ID 中配置“公司品牌”(Company branding) 设置所需的最小特权角色。"
+  wrong:
+    b: "Global Administrator 授予完整的租户范围权限，违反了最小特权原则。"
+    c: "Domain Name Administrator 管理自定义 DNS 域，不负责登录页品牌设置。"
+    d: "User Administrator 管理用户和组，不负责租户品牌设置。"

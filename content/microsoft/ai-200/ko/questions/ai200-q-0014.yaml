@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: ko
+scenario: AKS Pod가 비정상 종료되어 2시간 전에 새 ReplicaSet Pod로 교체되었습니다. 따라서 kubectl logs로는 종료된 컨테이너에 더 이상 접근할 수 없습니다. 클러스터에서 Container Insights가 활성화되어 있습니다.
+question: 이전 컨테이너 출력과 Kubernetes 경고 이벤트를 확인하려면 KQL로 어떤 Log Analytics 테이블을 조회해야 하나요?
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL 및 AppRequests
+- id: b
+  text: ContainerLogV2 및 KubeEvents
+- id: c
+  text: AzureActivity 및 AppDependencies
+- id: d
+  text: Perf 및 Usage만
+explanation:
+  correct: Azure Monitor Container Insights는 AKS 컨테이너의 stdout/stderr를 ContainerLogV2에 저장하고, Kubernetes 클러스터의 경고 및 일반 이벤트를 KubeEvents에 저장합니다.
+  wrong:
+    a: ContainerAppConsoleLogs_CL은 AKS가 아니라 Azure Container Apps 전용입니다.
+    c: AzureActivity는 ARM 제어 평면 작업을 추적하며 Pod stdout이나 kubelet 이벤트를 기록하지 않습니다.
+    d: Perf에는 호스트 성능 카운터가 기록되며 컨테이너 stdout 로그나 Pod 제거 사유는 저장되지 않습니다.

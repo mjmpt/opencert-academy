@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: pt-br
+scenario: Uma Function de rotação automatizada atualiza uma credencial de um recurso do Azure que aceita duas credenciais ativas (key1 e key2). Os workers de IA em execução armazenam o segredo em cache por 15 minutos.
+question: Qual ordem de rotação garante zero tempo de inatividade durante a rotação?
+options:
+- id: a
+  text: Regenerar primeiro a key1 ativa no destino e, em seguida, atualizar o Key Vault
+- id: b
+  text: Desabilitar key1 e key2 durante uma reinicialização programada
+- id: c
+  text: Excluir todas as versões anteriores do segredo no Key Vault antes de gravar key2
+- id: d
+  text: Regenerar a key2 inativa no destino, salvar key2 como a nova versão do segredo no Key Vault e atualizar a tag do slot ativo para key2
+explanation:
+  correct: Regenerar o slot inativo mantém o slot ativo válido enquanto os workers em execução fazem a transição na próxima atualização do cache do Key Vault, evitando falhas 401/403.
+  wrong:
+    a: Regenerar a key1 ativa interrompe todos os workers que usam credenciais em cache até que o cache expire.
+    b: Desabilitar as duas chaves causa uma interrupção imediata do serviço.
+    c: Excluir versões do segredo ou deixar o slot ativo com a chave regenerada fora de uso causa uma interrupção.

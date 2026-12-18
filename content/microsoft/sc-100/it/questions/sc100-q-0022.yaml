@@ -1,0 +1,20 @@
+id: sc100-q-0022
+exam: sc-100
+lang: it
+scenario: Una banca soggetta a normative deve disporre in Azure di un modulo di sicurezza hardware (HSM) dedicato, a tenant singolo e certificato FIPS 140-3 Level 3, con un Security Domain crittografico isolato affinché le chiavi Customer-Managed Keys radice non condividano mai partizioni HSM multi-tenant.
+question: Quale servizio Azure soddisfa questo requisito di isolamento crittografico?
+options:
+- id: a
+  text: Azure Key Vault Standard tier con Vault Access Policies
+- id: b
+  text: Azure Key Vault Managed HSM
+- id: c
+  text: Azure App Configuration Store
+- id: d
+  text: Secrets predefiniti di Kubernetes in formato base64 in etcd
+explanation:
+  correct: Azure Key Vault Managed HSM offre cluster HSM dedicati a tenant singolo, con certificazione FIPS 140-3 Level 3, RBAC locale e Security Domain protetti da quorum.
+  wrong:
+    a: Key Vault Standard usa chiavi protette da software su infrastruttura multi-tenant.
+    c: App Configuration gestisce impostazioni applicative non segrete e feature flag.
+    d: I Secrets standard di Kubernetes archiviano stringhe codificate in base64, non chiavi hardware FIPS 140-3 Level 3.

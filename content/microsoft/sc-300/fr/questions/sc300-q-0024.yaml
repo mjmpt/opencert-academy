@@ -1,0 +1,16 @@
+id: sc300-q-0024
+exam: sc-300
+lang: fr
+scenario: "Un employé quitte le bureau de l'entreprise avec un jeton d'accès SharePoint Online actif et se connecte depuis une adresse IP non approuvée dans un café. Une stratégie Conditional Access bloque l'accès en dehors des Named locations approuvés sur All cloud apps."
+question: "Quelle capacité rejette le jeton d'accès mis en cache en temps quasi réel lorsque l'adresse IP du client change ?"
+options:
+  - { id: a, text: "Les collections d'applications My Apps" }
+  - { id: b, text: "La stratégie d'expiration des groupes" }
+  - { id: c, text: "Password writeback" }
+  - { id: d, text: "L'application stricte de l'emplacement par Continuous Access Evaluation (CAE)" }
+explanation:
+  correct: "Les services compatibles CAE tels que SharePoint Online évaluent immédiatement les changements d'emplacement par rapport aux Named locations lors du ciblage de All cloud apps, rejetant les jetons mis en cache hors des réseaux approuvés."
+  wrong:
+    a: "Les collections d'applications organisent les onglets du portail My Apps."
+    b: "L'expiration des groupes gère le cycle de vie des groupes Microsoft 365, pas les vérifications d'emplacement des jetons."
+    c: "Password writeback synchronise les réinitialisations SSPR vers AD DS."

@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: de
+scenario: Sie fügen einem Azure Service Bus-Thema ein neues Abonnement hinzu und erstellen einen CorrelationFilter, der region='eu' entspricht. Dennoch treffen im Abonnement weiterhin Nachrichten mit region='us' ein.
+question: Warum werden nicht übereinstimmende Nachrichten weiterhin an das Abonnement zugestellt?
+options:
+- id: a
+  text: Correlation-Filter verwenden eine Teilzeichenfolgensuche statt eines exakten Gleichheitsvergleichs
+- id: b
+  text: Die Standardregel $Default vom Typ TrueFilter wurde nicht aus dem Abonnement gelöscht
+- id: c
+  text: Die Eigenschaft region wurde in application_properties statt im JSON-Body abgelegt
+- id: d
+  text: Vor der Auswertung von Correlation-Filtern muss die Duplikaterkennung aktiviert werden
+explanation:
+  correct: Neue Abonnements enthalten eine Regel namens $Default (TrueFilter 1=1), die allen Nachrichten entspricht. Da Regeln mit OR verknüpft werden, müssen Sie $Default löschen, wenn Sie benutzerdefinierte Filter hinzufügen.
+  wrong:
+    a: Correlation-Filter führen schnelle Vergleiche auf exakte Gleichheit aus und keine Teilzeichenfolgensuche.
+    c: Service-Bus-Filter werten Systemeigenschaften und application_properties aus, niemals den JSON-Nachrichten-Body.
+    d: Die Duplikaterkennung ist unabhängig von den Abonnementfilterregeln.

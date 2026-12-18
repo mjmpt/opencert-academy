@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: ko
+scenario: Microsoft Entra 관리 센터에서 기본 제공 Conditional Access Insights and Reporting 통합 문서와 Sign-ins using legacy authentication 통합 문서를 배포하려고 합니다.
+question: Microsoft Entra 통합 문서에 원격 분석 데이터가 표시되려면 먼저 무엇이 필요합니까?
+options:
+- id: a
+  text: Security Defaults 사용
+- id: b
+  text: 모든 워크스테이션에 Microsoft Entra Connect Health 에이전트 설치
+- id: c
+  text: Microsoft Entra SignInLogs를 Azure Monitor Log Analytics workspace로 보내도록 Diagnostic settings 구성(Entra ID P1 또는 P2 필요)
+- id: d
+  text: Application Proxy 커넥터 게시
+explanation:
+  correct: Microsoft Entra Workbooks는 Diagnostic settings를 통해 채워진 Log Analytics workspace를 쿼리하는 Azure Monitor 대시보드입니다(P1 또는 P2 필요).
+  wrong:
+    a: Security Defaults는 Log Analytics 통합 문서에 데이터를 제공하지 않습니다.
+    b: Connect Health는 AD DS, AD FS, Connect Sync 서버를 모니터링하며, 통합 문서용 워크스테이션 로그인을 모니터링하지 않습니다.
+    d: Application Proxy 커넥터는 온-프레미스 웹 앱을 게시하며 Entra Workbooks에 데이터를 채우지 않습니다.

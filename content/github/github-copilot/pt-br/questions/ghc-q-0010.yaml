@@ -1,0 +1,20 @@
+id: ghc-q-0010
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora abre o Copilot Chat no VS Code e quer que o Copilot pesquise os requisitos em toda a base de código e prepare uma estratégia de implementação passo a passo, sem editar nenhum arquivo ainda.
+question: Qual modo de chat a desenvolvedora deve selecionar no menu suspenso de agentes?
+options:
+- id: a
+  text: Next Edit Suggestions
+- id: b
+  text: Plan mode
+- id: c
+  text: Modo de conclusão inline
+- id: d
+  text: Modo Autopilot CLI
+explanation:
+  correct: O Plan mode no Copilot Chat do IDE usa análise somente de leitura para inspecionar a base de código, esclarecer requisitos e apresentar um plano estruturado sem modificar arquivos até que seja aprovado.
+  wrong:
+    a: O Next Edit Suggestions prevê edições subsequentes nos arquivos do editor enquanto você programa.
+    c: As conclusões inline fornecem texto sugerido diretamente no cursor, em vez de um plano estruturado de implementação em vários arquivos.
+    d: O modo Autopilot executa tarefas de forma autônoma no Copilot CLI, em vez de preparar planos somente de leitura no menu suspenso do Copilot Chat no IDE.

@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: pt-br
+scenario: Um produtor de ingestão publica metadados de documentos em um tópico Service Bus. Uma subscription precisa receber mensagens em que priority = 'high' OR doc_type = 'contract', e as tentativas de rede às vezes reenviam o mesmo upload.
+question: Qual combinação trata tanto do roteamento quanto da deduplicação?
+options:
+- id: a
+  text: Use um TrueFilter e habilite a detecção de duplicatas depois de criar o tópico
+- id: b
+  text: Coloque priority e doc_type somente no corpo JSON e associe um Correlation filter
+- id: c
+  text: Coloque priority e doc_type em application_properties, associe um filtro SQL, defina um message_id determinístico e habilite a detecção de duplicatas ao criar o tópico
+- id: d
+  text: Use Event Grid com um tópico de camada Service Bus Basic
+explanation:
+  correct: Os filtros SQL permitem expressões OR sobre application_properties, e a detecção de duplicatas do broker, habilitada na criação do tópico, deduplica valores correspondentes de message_id.
+  wrong:
+    a: TrueFilter aceita todas as mensagens, e RequiresDuplicateDetection não pode ser habilitado depois da criação do tópico.
+    b: Os filtros do Service Bus não podem ler o corpo JSON, e os filtros Correlation combinam condições com AND, não OR.
+    d: A camada Service Bus Basic não oferece suporte a tópicos nem a subscriptions.

@@ -1,0 +1,16 @@
+id: sc300-q-0056
+exam: sc-300
+lang: de
+scenario: "Ein Administrator erstellt eine automatisierte vierteljährliche Zugriffsüberprüfung für die Unternehmensanwendung Workday mit aktivierter automatischer Anwendung der Ergebnisse. Prüfer lehnen 12 Auftragnehmer ab, und das Überwachungsprotokoll bestätigt, dass diese 12 Benutzer aus der Liste Benutzer und Gruppen der App entfernt wurden, dennoch können sich die Auftragnehmer weiterhin bei Workday anmelden."
+question: "Was ist die wahrscheinlichste Ursache?"
+options:
+  - { id: a, text: "Fallbackprüfer waren nicht aktiviert" }
+  - { id: b, text: "Workday verwendet SAML 2.0 statt OIDC" }
+  - { id: c, text: "Die Auftragnehmer waren über PIM für Gruppen zugewiesen" }
+  - { id: d, text: "Auf dem Blatt Eigenschaften der Unternehmensanwendung Workday ist Zuweisung erforderlich? auf Nein festgelegt" }
+explanation:
+  correct: "Wenn Zuweisung erforderlich? auf Nein steht, stellt Microsoft Entra ID jedem Mandantenbenutzer Token aus, unabhängig davon, ob er weiterhin in der Liste Benutzer und Gruppen der Unternehmensanwendung steht."
+  wrong:
+    a: "Die Überprüfung wurde bereits abgeschlossen und hat die Benutzer aus der Liste entfernt, was zeigt, dass Prüfer reagiert haben."
+    b: "Sowohl SAML 2.0 als auch OIDC beachten Zuweisung erforderlich? = Ja, wenn dies konfiguriert ist."
+    c: "Das direkte Entfernen eines Benutzers aus Benutzer und Gruppen lässt den Zugriff nur dann offen, wenn Zuweisung erforderlich? auf Nein steht."

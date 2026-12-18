@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: ru
+scenario: Вы заменяете строку подключения AzureWebJobsStorage в Function App на Flex Consumption параметром AzureWebJobsStorage__accountName и системным назначенным managed identity, после чего узлу не удаётся получить блокировки trigger.
+question: Какой RBAC role отсутствует для учетной записи хранения узла?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: Для host storage на основе identity требуется Storage Blob Data Owner (а также роли доступа к данным Queue/Table, если используются соответствующие triggers), чтобы узел Functions мог управлять leases контейнеров и состоянием.
+  wrong:
+    b: Reader предоставляет только чтение на уровне control plane и не позволяет создавать blobs или блокировки lease.
+    c: Key Vault Secrets User предназначена для Key Vault, а не для blobs Azure Storage.
+    d: AcrPull используется для получения образов из Azure Container Registry.

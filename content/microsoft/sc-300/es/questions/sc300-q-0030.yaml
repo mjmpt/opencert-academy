@@ -1,0 +1,20 @@
+id: sc300-q-0030
+exam: sc-300
+lang: es
+scenario: Implementa Microsoft Entra Private Access con Quick Access para *.corp.internal para todos los empleados y también crea una aplicación empresarial dedicada de Global Secure Access para sap.corp.internal, asignada solo a Finance y con Phishing-resistant MFA.
+question: ¿Qué ocurre cuando un empleado que no pertenece a Finance intenta acceder a sap.corp.internal?
+options:
+- id: a
+  text: Se permite el acceso porque Quick Access incluye *.corp.internal
+- id: b
+  text: Se deniega el acceso porque la directiva más específica de la aplicación Global Secure Access tiene prioridad sobre Quick Access
+- id: c
+  text: El tráfico recurre automáticamente a Microsoft Entra Internet Access
+- id: d
+  text: Quick Access elimina la aplicación empresarial por aplicación
+explanation:
+  correct: Cuando un FQDN o segmento IP coincide tanto con Quick Access como con una aplicación específica de Global Secure Access, prevalecen la aplicación empresarial más específica y su directiva de Conditional Access.
+  wrong:
+    a: Las reglas generales de Quick Access con comodines no omiten las asignaciones más restrictivas de Private Access para aplicaciones específicas.
+    c: Los FQDN internos privados enrutados por Private Access no recurren a Internet Access.
+    d: Quick Access nunca elimina otras aplicaciones empresariales de Global Secure Access.

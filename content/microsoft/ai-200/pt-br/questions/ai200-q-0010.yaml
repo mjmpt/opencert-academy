@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: pt-br
+scenario: Uma revisão do Container App tem uma regra KEDA azure-servicebus com messageCount definido como 10, minReplicas como 0 e maxReplicas como 15. Exatamente 80 mensagens ativas chegam à fila, sem regras de CPU ou HTTP.
+question: Quantas réplicas o KEDA define como alvo antes de qualquer período de cooldown?
+options:
+- id: a
+  text: 1 réplica
+- id: b
+  text: 8 réplicas
+- id: c
+  text: 10 réplicas
+- id: d
+  text: 15 réplicas
+explanation:
+  correct: No scaler azure-servicebus do KEDA, messageCount especifica o número-alvo de mensagens por réplica. Portanto, 80 mensagens divididas por 10 por réplica definem como alvo 8 réplicas, dentro do limite de maxReplicas 15.
+  wrong:
+    a: O KEDA escala diretamente na direção da proporção desejada, em vez de aumentar apenas 1 réplica no total.
+    c: 10 é o limite de messageCount por réplica, não o número calculado de réplicas.
+    d: 15 é o limite de maxReplicas, que só é atingido com 150 mensagens ou mais.

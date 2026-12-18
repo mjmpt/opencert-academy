@@ -1,0 +1,20 @@
+id: ai200-q-0029
+exam: ai-200
+lang: ko
+scenario: Python RAG 게이트웨이가 기존 Azure Cache for Redis에서 Microsoft Entra ID 인증을 활성화하고 access key를 비활성화한 Azure Managed Redis로 마이그레이션합니다.
+question: Python redis client는 어떤 포트와 인증 설정을 사용해야 하나요?
+options:
+- id: a
+  text: 포트 10000, ssl=True, redis-entraid DefaultAzureCredential provider
+- id: b
+  text: 포트 6380, 정적 기본 access key
+- id: c
+  text: 포트 6379, TLS 없이 managed identity 사용
+- id: d
+  text: 포트 6432, PgBouncer 자격 증명 사용
+explanation:
+  correct: Azure Managed Redis는 기본적으로 TLS 포트 10000에서 수신하며, Python에서는 ssl=True와 redis-entraid를 사용해 Entra ID ID로 인증합니다.
+  wrong:
+    b: 포트 6380은 기존 Azure Cache for Redis의 TLS 포트이며 정적 access key는 비활성화되어 있습니다.
+    c: 포트 6379는 TLS를 사용하지 않는 Redis 포트이므로 안전하지 않으며 Azure Managed Redis 엔드포인트 포트가 아닙니다.
+    d: 포트 6432는 Azure Database for PostgreSQL의 PgBouncer 포트입니다.

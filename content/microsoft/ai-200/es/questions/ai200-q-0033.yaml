@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: es
+scenario: Está implementando una caché semántica de LLM en Azure Managed Redis. Al principio, un ingeniero usa KNN 1 sin comprobar las puntuaciones de similitud, lo que hace que preguntas completamente distintas reciban respuestas almacenadas en caché de otros usuarios.
+question: ¿Qué patrón de consulta evita falsos aciertos y garantiza el aislamiento entre tenants?
+options:
+- id: a
+  text: Use VECTOR_RANGE con un umbral de distancia estricto y un filtro previo @tenant TAG con DIALECT 2
+- id: b
+  text: Aumente KNN 1 a KNN 10 y elija el último elemento devuelto
+- id: c
+  text: Ejecute KEYS * antes de cada búsqueda en la caché semántica
+- id: d
+  text: Cambie la métrica de distancia de COSINE a L2 con DIALECT 1
+explanation:
+  correct: VECTOR_RANGE devuelve coincidencias solo dentro de un radio de distancia estricto. Al combinarlo con un filtro @tenant TAG y DIALECT 2, evita que se devuelvan consultas no relacionadas y respuestas de otros tenants.
+  wrong:
+    b: KNN 10 sigue devolviendo entradas lejanas y no relacionadas si no hay ninguna consulta similar en la caché.
+    c: KEYS * bloquea el bucle de comandos de Redis y no calcula la distancia vectorial.
+    d: DIALECT 1 rechaza la sintaxis de consulta vectorial con parámetros, y cambiar las métricas sin establecer un umbral sigue permitiendo falsos positivos.

@@ -1,0 +1,20 @@
+id: sc300-q-0008
+exam: sc-300
+lang: ja
+scenario: IT チームは、120 日間サインインしていない Windows 11 の Microsoft Entra 参加済みノート PC 200 台を廃止しようとしています。セキュリティ ポリシーでは、オブジェクトを完全に削除する前に、監査用の 30 日間の猶予期間中、BitLocker 回復キーを Microsoft Entra ID に保持する必要があります。
+question: Cloud Device Administrator はまず何をすべきですか？
+options:
+- id: a
+  text: All devices から 200 台のデバイス オブジェクトを直ちに削除する
+- id: b
+  text: 各デバイス所有者の UsageLocation プロパティを消去する
+- id: c
+  text: デバイスを動的デバイス グループからのみ削除する
+- id: d
+  text: まず 200 台のデバイス オブジェクトを無効にし、30 日間待ってから削除する
+explanation:
+  correct: 古いデバイスを無効にすると認証を直ちにブロックでき、猶予期間中は BitLocker 回復キーも保持できます。デバイスを削除すると、BitLocker キーは完全に削除されます。
+  wrong:
+    a: デバイスを削除すると、Microsoft Entra ID から BitLocker 回復キーが直ちに消去されます。
+    b: UsageLocation はユーザー ライセンスに関するプロパティであり、デバイス ID のライフサイクルには関係しません。
+    c: デバイスをグループから削除しても、デバイス ID や PRT の発行は無効になりません。

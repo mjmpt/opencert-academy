@@ -1,0 +1,20 @@
+id: sc100-q-0038
+exam: sc-100
+lang: ko
+scenario: 컨설턴트는 개인 소유(BYOD) iOS 및 Android 스마트폰으로 회사 Outlook과 Microsoft Teams를 확인합니다. 직원들은 개인 휴대전화에 대한 전체 MDM 초기화 권한을 허용하지 않지만, 보안 정책은 앱 수준 암호화, 개인 앱으로의 복사 및 붙여넣기 차단, 회사 데이터의 선택적 초기화를 요구합니다.
+question: 어떤 아키텍처를 권장해야 하나요?
+options:
+- id: a
+  text: 자동 공장 초기화를 활성화한 상태로 Intune MDM에 전체 등록
+- id: b
+  text: MDM 등록 없이 Conditional Access를 통해 적용하는 Microsoft Intune App Protection Policies (MAM)
+- id: c
+  text: 모든 모바일 기기를 차단하고 Azure Site Recovery를 배포
+- id: d
+  text: 인증 없이 Outlook Web Access 공개
+explanation:
+  correct: Intune App Protection Policies (MAM)는 전체 MDM 등록 없이도 승인된 모바일 앱 내 회사 데이터를 보호하며 암호화, 복사 및 붙여넣기 제한, 선택적 초기화를 제공합니다.
+  wrong:
+    a: 전체 MDM 등록은 BYOD 환경에서 사용자 개인정보 보호에 대한 기대를 위반하고 도입 요구 사항을 충족하지 못합니다.
+    c: Site Recovery는 VM 재해 복구를 위한 기능이며 모바일 데이터 컨테이너를 보호하지 않습니다.
+    d: 인증 없는 액세스는 인터넷상의 누구나 회사 이메일을 볼 수 있게 합니다.

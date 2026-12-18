@@ -1,0 +1,20 @@
+id: sc100-q-0054
+exam: sc-100
+lang: ko
+scenario: 조직은 GitHub 및 Azure DevOps 리포지토리 전반에 노출된 Git 비밀 정보, 취약한 오픈 소스 종속성, IaC 구성 오류를 통합적으로 파악하고 이를 Azure의 영향을 받는 클라우드 리소스에 직접 매핑하려 합니다.
+question: 어떤 기능이 이러한 코드에서 클라우드까지의 보안 통합을 제공합니까?
+options:
+- id: a
+  text: Microsoft Purview Records Management
+- id: b
+  text: GitHub 및 Azure DevOps 커넥터를 사용하는 Microsoft Defender for Cloud DevOps Security
+- id: c
+  text: Azure Bastion Standard
+- id: d
+  text: Microsoft Entra Verified ID
+explanation:
+  correct: Defender for Cloud DevOps Security는 GitHub, Azure DevOps 및 GitLab에 연결해 리포지토리 보안 상태를 표시하고, PR 주석을 사용하며, 코드에서 발견한 항목을 클라우드 공격 경로에 직접 매핑합니다.
+  wrong:
+    a: Purview Records Management는 문서의 법적 보존 및 폐기를 관리합니다.
+    c: Azure Bastion은 VM 콘솔에 대한 대화형 액세스를 보호합니다.
+    d: Entra Verified ID는 분산형 검증 가능한 자격 증명을 발급합니다.

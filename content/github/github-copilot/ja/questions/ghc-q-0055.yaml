@@ -1,0 +1,20 @@
+id: ghc-q-0055
+exam: github-copilot
+lang: ja
+scenario: あるEnterpriseがGitHub Copilot Businessを購入し、MicrosoftとGitHubのCopilot Copyright Commitment（契約上のIP補償）の適用対象であり続けたいと考えています。
+question: 適用対象であるために、Enterpriseが維持する必要のある技術的なポリシー条件はどれですか？
+options:
+- id: a
+  text: 開発者にBusinessではなく個人用のCopilot Freeシートを割り当てる
+- id: b
+  text: すべての組織で`Suggestions matching public code`を`Allow`に変更する
+- id: c
+  text: public codeと一致する提案のブロックを含め、組み込みの安全フィルターと緩和策を有効に保ち、意図的な侵害を避ける
+- id: d
+  text: すべてのリポジトリでCodeQLとsecret scanningを無効にする
+explanation:
+  correct: Copilot Copyright Commitmentに基づく契約上のIP保護は、商用のBusinessおよびEnterpriseプランで、public codeフィルタリングなどの組み込みの緩和策を有効に保ち、侵害を意図したコンテンツを生成しない場合に適用されます。
+  wrong:
+    a: Copilot Freeは、Enterprise向けの商用IP補償の規約対象ではありません。
+    b: public codeのブロックをオフにすると、IP補償に必要な緩和策が無効になります。
+    d: セキュリティスキャンを無効にすると、安全対策が損なわれ、契約上の緩和策を満たせません。

@@ -1,0 +1,20 @@
+id: ghc-q-0018
+exam: github-copilot
+lang: pt-br
+scenario: Um script automatizado executa `echo 'List open PRs' | copilot -p 'Summarize git log' --allow-tool='shell(git log)'`.
+question: O que o Copilot CLI executa nesse comando?
+options:
+- id: a
+  text: Combina os dois prompts e primeiro consulta os PRs abertos
+- id: b
+  text: Executa o prompt de -p ('Summarize git log') e ignora o stdin enviado por pipe
+- id: c
+  text: Encerra imediatamente com um erro porque -p e pipes não podem ser usados juntos
+- id: d
+  text: Abre uma sessão interativa e pede ao usuário que escolha um dos prompts
+explanation:
+  correct: A documentação do GitHub observa explicitamente que a entrada padrão enviada por pipe é ignorada quando `-p` ou `--prompt` também é fornecido na linha de comando.
+  wrong:
+    a: A entrada enviada por pipe não é concatenada com `-p`; `-p` tem precedência e ignora stdin.
+    c: O Copilot CLI não gera um erro quando ambos são usados; ele ignora a entrada enviada por pipe.
+    d: O uso de `-p` executa o Copilot CLI no modo programático não interativo.

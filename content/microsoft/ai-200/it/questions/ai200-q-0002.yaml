@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: it
+scenario: Un Azure Container App deve recuperare immagini di inferenza private da Azure Container Registry senza memorizzare password del registry in variabili di ambiente o segreti.
+question: Quale configurazione di autenticazione dovresti applicare?
+options:
+- id: a
+  text: Abilitare l'utente amministratore di ACR e memorizzarne la password in un segreto di Container Apps
+- id: b
+  text: Assegnare il ruolo AcrPull all'identità gestita di Container App sul registry
+- id: c
+  text: Concedere il ruolo Contributor di Container App sul gruppo di risorse senza configurare il registry
+- id: d
+  text: Usare az acr login nello script entrypoint del container all'avvio
+explanation:
+  correct: L'assegnazione del ruolo RBAC AcrPull all'identità gestita del carico di lavoro consente di recuperare immagini da ACR senza password, usando Microsoft Entra ID.
+  wrong:
+    a: L'account amministratore di ACR usa credenziali statiche condivise, senza controllo per singolo chiamante, ed è destinato solo ai test.
+    c: Il ruolo Contributor del piano di controllo da solo non configura l'identità di pull del container nell'app e non rispetta il principio del privilegio minimo.
+    d: I container non possono eseguire un comando interattivo az acr login sul Docker daemon durante il pull dell'immagine da parte della piattaforma, prima ancora che il container venga avviato.

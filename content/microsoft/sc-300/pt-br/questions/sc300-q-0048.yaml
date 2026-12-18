@@ -1,0 +1,20 @@
+id: sc300-q-0048
+exam: sc-300
+lang: pt-br
+scenario: Um administrador cria uma política de Session do Defender for Cloud Apps que bloqueia downloads de arquivos no Microsoft Teams em dispositivos não gerenciados e percebe que os usuários ainda conseguem baixar arquivos ao abrir diretamente a biblioteca de documentos vinculada do SharePoint Online.
+question: Por que o download ainda foi concluído e como você deve resolver o problema?
+options:
+- id: a
+  text: Os conectores de aplicativos devem ser alterados do modo API para o modo Snapshot
+- id: b
+  text: As políticas de Session funcionam somente no Google Chrome, não no Microsoft Edge
+- id: c
+  text: O usuário tem permissões de Global Reader
+- id: d
+  text: As políticas de Session de um aplicativo host não se estendem a aplicativos de recursos vinculados. Inclua o SharePoint Online e o OneDrive na política de Session e no escopo de Conditional Access
+explanation:
+  correct: As políticas de Access e Session configuradas para um aplicativo host, como Teams ou Exchange, não abrangem automaticamente aplicativos de recursos separados, como SharePoint ou OneDrive. Você precisa direcionar explicitamente essas aplicações de recursos.
+  wrong:
+    a: O modo Snapshot é usado para logs de descoberta offline e não afeta políticas de Session em tempo real.
+    b: Na verdade, o Microsoft Edge oferece proteção nativa no navegador para Conditional Access App Control.
+    c: Global Reader não ignora os controles de sessão de proxy reverso do Defender for Cloud Apps.

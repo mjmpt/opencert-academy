@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: id
+scenario: Sebuah container Cosmos DB menyimpan potongan dokumen berukuran 5 KB dan menjalankan kueri SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. Anda ingin mengurangi RU penulisan untuk bidang teks besar yang tidak dikueri sekaligus memperbaiki kegagalan ORDER BY multi-properti.
+question: Perubahan kebijakan pengindeksan apa yang harus Anda lakukan?
+options:
+- id: a
+  text: Kecualikan /* secara default, sertakan hanya jalur metadata yang dikueri, dan tambahkan indeks komposit yang cocok pada /docType ASC dan /createdAt DESC
+- id: b
+  text: Tetapkan indexingMode ke none untuk seluruh container
+- id: c
+  text: Biarkan /* di includedPaths dan ubah konsistensi akun menjadi Strong
+- id: d
+  text: Buat dua indeks spasial properti tunggal yang terpisah pada /docType dan /createdAt
+explanation:
+  correct: Mengecualikan /* sambil menyertakan jalur skalar yang dikueri secara eksplisit sangat mengurangi RU penulisan pada bidang teks besar, dan ORDER BY multi-properti memerlukan indeks komposit yang cocok.
+  wrong:
+    b: Menetapkan indexingMode ke none menonaktifkan pengindeksan SQL sepenuhnya sehingga kueri WHERE dan ORDER BY tidak dapat dijalankan.
+    c: Membiarkan /* membuang RU penulisan untuk mengindeks blob teks besar, dan konsistensi Strong menggandakan RU pembacaan tanpa menyediakan pengurutan komposit.
+    d: Indeks spasial digunakan untuk koordinat GeoJSON, bukan pengurutan ORDER BY multi-properti.

@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: zh-hans
+scenario: 一家欧洲金融科技公司必须确保开发人员无法在 EU 区域以外预配 Azure 资源，并确保每个新建的 Key Vault 都会自动部署诊断设置，将 AuditEvent 日志发送到中央 Management Log Analytics workspace。
+question: 合规计划中应配置哪些 Azure Policy 效果？
+options:
+- id: a
+  text: 在 Tenant Root Group 分配 Azure RBAC Contributor
+- id: b
+  text: 对两项策略都使用 Audit，且不进行修正
+- id: c
+  text: 对 Allowed locations 使用 Disabled，对诊断设置使用 Deny
+- id: d
+  text: 对 Allowed locations 策略使用 Deny，对诊断设置策略使用 DeployIfNotExists
+explanation:
+  correct: Deny 会在准入时阻止向非 EU 区域部署资源，而 DeployIfNotExists 会通过 Managed Identity 自动配置缺少的诊断设置。
+  wrong:
+    a: RBAC Contributor 控制谁可以部署资源，无法限制资源区域，也无法自动路由日志。
+    b: Audit 会记录不合规情况，但不会阻止向非 EU 区域部署资源，也不会部署缺少的诊断设置。
+    c: 禁用区域检查无法满足数据驻留要求，而对诊断设置使用 Deny 也不会自动部署设置。

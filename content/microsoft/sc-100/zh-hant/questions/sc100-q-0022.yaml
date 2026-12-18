@@ -1,0 +1,20 @@
+id: sc100-q-0022
+exam: sc-100
+lang: zh-hant
+scenario: 某受監管銀行需要在 Azure 中使用專用的單一租用戶 FIPS 140-3 Level 3 硬體安全模組，並具備隔離的密碼編譯 Security Domain，確保其根 Customer-Managed Keys 不會與其他租用戶共用 HSM 分割區。
+question: 哪項 Azure 服務符合此密碼編譯隔離需求？
+options:
+- id: a
+  text: 具有 Vault Access Policies 的 Azure Key Vault Standard 層級
+- id: b
+  text: Azure Key Vault Managed HSM
+- id: c
+  text: Azure App Configuration Store
+- id: d
+  text: Kubernetes 在 etcd 中預設使用的 base64 Secrets
+explanation:
+  correct: Azure Key Vault Managed HSM 提供單一租用戶專用 HSM 叢集，通過 FIPS 140-3 Level 3 驗證，並具備本機 RBAC 和受法定人數保護的 Security Domains。
+  wrong:
+    a: Key Vault Standard 使用軟體保護金鑰，並建置於多租用戶基礎結構上。
+    c: App Configuration 用於管理非機密的應用程式設定和功能旗標。
+    d: 標準 Kubernetes Secrets 儲存的是 base64 編碼字串，而不是由 FIPS 140-3 Level 3 硬體保護的金鑰。

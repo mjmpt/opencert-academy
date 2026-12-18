@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: ja
+scenario: 埋め込みパイプラインは Cosmos DB change feed を使って、delete_item または TTL expiration によってソース記事が挿入、更新、削除されたときに検索インデックスを同期します。
+question: 既定の Latest version mode で構築した初期パイプラインがハード削除を取りこぼしたのはなぜですか。また、どのように取得できますか？
+options:
+- id: a
+  text: Latest version mode は削除と TTL expiration を含みません。All versions and deletes mode に切り替えるか、削除前に soft-delete フラグを設定します
+- id: b
+  text: lease container が /tenantId ではなく /id でパーティション分割されていました
+- id: c
+  text: lease container で有効にするまでは、Cosmos DB アカウントで change feed は既定で無効です
+- id: d
+  text: Latest version mode で削除イベントが出力されるのは Strong consistency が有効な場合だけです
+explanation:
+  correct: 既定の Latest version change feed mode が出力するのは挿入と更新だけです。All versions and deletes mode ならハード削除と TTL expiration を直接取得できます（または、先に soft-delete 更新を行います）。
+  wrong:
+    b: lease container を /id でパーティション分割するのが、Change Feed Processor の必須の標準設計です。
+    c: すべての Cosmos DB アカウントで change feed は既定で有効です。
+    d: アカウントの整合性レベルを変更しても、Latest version mode に削除イベントが追加されることはありません。

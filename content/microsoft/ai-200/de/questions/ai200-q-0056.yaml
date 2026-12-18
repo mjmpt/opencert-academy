@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: de
+scenario: Drei Python-Microservices exportieren OpenTelemetry-Spans in dieselbe Application Insights-Ressource. In der Application Map werden alle drei Dienste zu einem anonymen Knoten zusammengeführt, und Sampling unterbricht Traces zwischen den Diensten.
+question: Welche zwei Maßnahmen sorgen für eine getrennte Darstellung in der Application Map und intaktes Distributed Sampling?
+options:
+- id: a
+  text: Alles mit Debug-Level in ContainerAppSystemLogs_CL protokollieren
+- id: b
+  text: Für alle denselben APPINSIGHTS_INSTRUMENTATIONKEY festlegen und Traceparent-Header deaktivieren
+- id: c
+  text: Unabhängiges zufälliges Head Sampling pro Dienst ohne Parent-Propagation verwenden
+- id: d
+  text: Für jeden Microservice ein eigenes OTEL_SERVICE_NAME festlegen und Parent-based Sampling über sampling_ratio verwenden
+explanation:
+  correct: OTEL_SERVICE_NAME legt cloud_RoleName (AppRoleName) fest, sodass jeder Dienst als eigener Knoten in der Application Map dargestellt wird. Parent-based Sampling übernimmt die Sampling-Entscheidung des übergeordneten Spans über traceparent.
+  wrong:
+    a: Systemprotokolle füllen keine Dienstknoten in der Application Map und beheben kein fehlerhaftes OTel-Sampling.
+    b: Das Deaktivieren von traceparent unterbricht die Distributed-Trace-Korrelation zwischen den Diensten.
+    c: Unabhängiges, unkoordiniertes Sampling verwirft untergeordnete Spans, deren übergeordnete Spans beibehalten wurden. Dadurch entstehen unvollständige Traces.

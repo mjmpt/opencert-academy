@@ -1,0 +1,20 @@
+id: sc300-q-0037
+exam: sc-300
+lang: zh-hans
+scenario: 远程员工需要通过浏览器访问使用 Integrated Windows Authentication (IWA) 的内部 IIS Web 应用，同时不开放入站防火墙端口，也不部署 VPN 客户端。
+question: 应部署哪项 Microsoft Entra 功能？
+options:
+- id: a
+  text: Microsoft Entra Application Proxy 和 Kerberos Constrained Delegation (KCD)
+- id: b
+  text: Microsoft Entra Cloud Sync
+- id: c
+  text: 基于密码的 SSO
+- id: d
+  text: 跨租户同步
+explanation:
+  correct: Microsoft Entra Application Proxy 使用仅出站的 Private network connectors 和 KCD，为内部 HTTP/HTTPS 应用提供 Entra 预身份验证和 IWA SSO，无需开放任何入站防火墙端口。
+  wrong:
+    b: Cloud Sync 会将 AD 用户和组同步到 Entra ID，不会代理 Web 应用。
+    c: 基于密码的 SSO 会在 SaaS 登录页面上重放表单密码，不能通过防火墙发布内部 IIS 应用。
+    d: 跨租户同步会在 Entra 租户之间预配 B2B 用户。

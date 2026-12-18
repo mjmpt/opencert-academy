@@ -1,0 +1,20 @@
+id: sc100-q-0040
+exam: sc-100
+lang: it
+scenario: Un'applicazione Web in esecuzione su Azure App Service è protetta da Azure Front Door con Azure WAF abilitato. I revisori della sicurezza scoprono che i chiamanti possono aggirare le protezioni WAF accedendo direttamente all'hostname *.azurewebsites.net.
+question: Quali controlli di App Service impediscono agli aggressori di aggirare Azure Front Door WAF?
+options:
+- id: a
+  text: Spostare App Service in una sottoscrizione Sandbox
+- id: b
+  text: Abilitare le distribuzioni FTPS sulla porta 21 per tutti gli IP pubblici
+- id: c
+  text: Disabilitare il reindirizzamento HTTPS-only in App Service
+- id: d
+  text: Limitare l'accesso in ingresso a App Service al tag di servizio AzureFrontDoor.Backend e verificare la corrispondenza esatta dell'intestazione X-Azure-FDID, oppure usare Private Link per l'origine, e disabilitare l'autenticazione di base per FTP/SCM
+explanation:
+  correct: Filtrare il traffico in ingresso in base sia al tag di servizio AzureFrontDoor.Backend sia all'intestazione X-Azure-FDID univoca del tenant, oppure usare Private Link per l'origine con Front Door Premium, impedisce agli aggressori di aggirare direttamente WAF o di farlo tramite il Front Door di un altro tenant.
+  wrong:
+    a: Le sottoscrizioni Sandbox non impediscono di aggirare direttamente l'origine pubblica.
+    b: Lasciare FTP/FTPS aperto crea una vulnerabilità agli attacchi alle credenziali legacy, al di fuori della protezione WAF.
+    c: Disabilitare HTTPS espone i cookie di sessione e il traffico in testo non crittografato.

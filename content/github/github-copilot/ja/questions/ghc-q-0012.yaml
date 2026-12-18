@@ -1,0 +1,20 @@
+id: ghc-q-0012
+exam: github-copilot
+lang: ja
+scenario: 開発者が、管理者によって `/secrets/**` のコンテンツ除外が設定された組織所有のリポジトリで Copilot Business を使用しています。除外された TypeScript ファイルを編集していないにもかかわらず、Copilot Chat がそのファイルからパラメーターの型を推測していることに気付きました。
+question: なぜこのようなことが起こる可能性があり、コンテンツ除外について何が示されていますか？
+options:
+- id: a
+  text: コンテンツ除外は Copilot Free プランにのみ適用され、Copilot Business には適用されない
+- id: b
+  text: 開発者が Neovim を使用している場合に限り、除外によってインライン補完が無効になる
+- id: c
+  text: 除外は JavaScript ファイルのみをブロックし、TypeScript のインターフェースは無視する
+- id: d
+  text: IDE の言語サーバーが、除外されたファイルからシンボルの型やホバーメタデータを間接的に提供することがある
+explanation:
+  correct: GitHub のドキュメントによると、コンテンツ除外はファイルシステムのセキュリティ境界ではありません。また、IDE が除外されたファイルの型定義やホバーメタデータなどの意味情報を間接的に渡すことがあります。
+  wrong:
+    a: コンテンツ除外は Copilot Business と Copilot Enterprise の機能であり、Copilot Free の機能ではありません。
+    b: Neovim はコンテンツ除外をサポートしていませんが、VS Code、Visual Studio、JetBrains IDE はサポートしています。
+    c: コンテンツ除外は、サポート対象の言語全体に適用され、大文字と小文字を区別しない fnmatch パスパターンを使用します。

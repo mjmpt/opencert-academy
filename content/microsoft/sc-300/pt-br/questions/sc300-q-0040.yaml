@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: pt-br
+scenario: Um administrador cria uma nova coleção de aplicativos chamada Finance Apps no portal My Apps e adiciona o Salesforce à coleção, embora os usuários de marketing não estejam atribuídos ao Salesforce.
+question: O que um usuário de marketing verá no portal My Apps?
+options:
+- id: a
+  text: O usuário de marketing obtém acesso automático ao Salesforce pela coleção
+- id: b
+  text: O usuário de marketing vê o Salesforce somente se Assignment required? estiver definido como Yes
+- id: c
+  text: O usuário de marketing pode navegar por todas as coleções do tenant e substituir as atribuições de aplicativos
+- id: d
+  text: A coleção apenas filtra aplicativos aos quais o usuário já está atribuído, portanto, o Salesforce não concede acesso nem aparece para usuários de marketing não atribuídos
+explanation:
+  correct: As coleções de aplicativos organizam e filtram blocos no My Apps para aplicativos que o usuário já está autorizado a acessar; adicionar um aplicativo a uma coleção nunca concede novas permissões.
+  wrong:
+    a: As coleções não concedem permissões de aplicativo nem atribuições de função.
+    b: Assignment required? = Yes impede que usuários não atribuídos acessem o Salesforce.
+    c: As coleções nunca substituem as atribuições de usuário ou grupo do aplicativo empresarial.

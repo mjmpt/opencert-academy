@@ -1,0 +1,16 @@
+id: sc300-q-0046
+exam: sc-300
+lang: de
+scenario: "Eine OAuth-App-Richtlinie in Microsoft Defender for Cloud Apps warnt vor einer nicht verifizierten Drittanbieter-App, die über weitreichende Mail.ReadWrite-Berechtigungen für 60 Postfächer verfügt. Der SOC-Analyst klickt auf App sperren (Ban app)."
+question: "Was geschieht in Microsoft Entra ID, wenn Sie die OAuth-App sperren?"
+options:
+  - { id: a, text: "Die Benutzerkonten, die eingewilligt haben, werden dauerhaft gelöscht" }
+  - { id: b, text: "Die zugehörige Unternehmensanwendung (Dienstprinzipal) wird in Microsoft Entra ID für Benutzeranmeldungen deaktiviert" }
+  - { id: c, text: "Nur die Cloud Discovery-Protokolle werden für diese App bereinigt" }
+  - { id: d, text: "Alle Richtlinien für bedingten Zugriff im Mandanten werden zurückgesetzt" }
+explanation:
+  correct: "Das Sperren einer OAuth-App in Defender for Cloud Apps deaktiviert die entsprechende Unternehmensanwendung (den Dienstprinzipal) in Microsoft Entra ID und blockiert weiteren Zugriff."
+  wrong:
+    a: "Benutzerkonten bleiben unverändert; nur die schädliche oder nicht genehmigte OAuth-App wird deaktiviert."
+    c: "Das Sperren deaktiviert die App-Ausführung, statt Ermittlungsprotokolle zu löschen."
+    d: "Das Sperren einer OAuth-App setzt niemals Richtlinien für bedingten Zugriff zurück."

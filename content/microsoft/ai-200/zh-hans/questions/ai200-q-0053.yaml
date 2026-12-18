@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: zh-hans
+scenario: 一个 Python 服务在 prod label 下使用 Azure App Configuration 的 Key Vault 引用（OpenAI:ApiKey）。应用的 managed identity 具有 App Configuration Data Reader 角色，但加载配置时解析 OpenAI:ApiKey 失败。
+question: 为什么 Key Vault 引用解析失败？
+options:
+- id: a
+  text: 应用的 managed identity 还需要对目标 Key Vault 具有 Key Vault Secrets User 角色
+- id: b
+  text: 必须授予 App Configuration Key Vault Administrator 权限，以便将 secret 值复制到内部
+- id: c
+  text: Key Vault 引用不能与 prod 这样的环境 label 一起使用
+- id: d
+  text: 必须先删除 Sentinel key，Key Vault 引用才能解析
+explanation:
+  correct: App Configuration 只存储 secret URI 指针；Python provider 会使用应用自身的凭据直接从 Key Vault 解析 secret，因此需要 Key Vault Secrets User 角色。
+  wrong:
+    b: App Configuration 不会代理或复制 Key Vault 中的明文 secret。
+    c: Key Vault 引用和普通设置一样支持 prod 这样的 label。
+    d: Sentinel key 用于动态刷新，不会阻止 Key Vault 引用解析。

@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: zh-hans
+scenario: 员工在外远程办公，使用云原生、已加入 Microsoft Entra 的 Windows 11 笔记本电脑，无法直接连接本地 Active Directory。IT 需要确保每台笔记本电脑的本地管理员账户都使用唯一的复杂密码，并在每次支持人员使用后自动轮换密码。
+question: 应指定哪项解决方案？
+options:
+- id: a
+  text: 通过 Intune 策略将 Windows LAPS 密码备份到 Microsoft Entra ID，并配置身份验证后的重置
+- id: b
+  text: 使用旧版 2015 Microsoft LAPS，将明文密码存储在本地 AD DS 中
+- id: c
+  text: 在 Windows Autopilot 映像中配置一个共享的硬编码密码
+- id: d
+  text: 删除所有本地账户并禁用 Entra ID 登录
+explanation:
+  correct: 现代 Windows LAPS 支持通过 Intune 策略将唯一的本地管理员密码直接备份到 Microsoft Entra ID，并在身份验证后自动轮换密码。
+  wrong:
+    b: 旧版 LAPS 需要连接到本地 AD DS，无法将密码备份到 Entra ID。
+    c: 共享硬编码密码会让攻击者轻易利用 Pass-the-Hash 在整个设备群中横向移动。
+    d: 删除离线恢复账户会导致网络连接失败时无法进行本地故障排除。

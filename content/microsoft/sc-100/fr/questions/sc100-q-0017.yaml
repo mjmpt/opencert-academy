@@ -1,0 +1,16 @@
+id: sc100-q-0017
+exam: sc-100
+lang: fr
+scenario: "Un fournisseur d'énergie évalue sa couverture de détection Microsoft Sentinel via le panneau MITRE ATT&CK et constate une couverture nulle dans les matrices ICS et Mobile malgré une forte couverture Enterprise Windows."
+question: "Quelles sources de télémétrie et solutions devez-vous intégrer pour établir une couverture de détection Mobile et ICS ?"
+options:
+  - { id: a, text: "Microsoft Defender for Endpoint Mobile (via Intune) pour les techniques Mobile et les capteurs OT Microsoft Defender for IoT pour les techniques ICS" }
+  - { id: b, text: "Les journaux Azure DDoS Protection et les métriques Azure Storage uniquement" }
+  - { id: c, text: "Les événements d'audit Windows LAPS et les journaux du coffre Azure Backup" }
+  - { id: d, text: "Les exports PDF de Purview Compliance Manager" }
+explanation:
+  correct: "La couverture MITRE ATT&CK Mobile nécessite la télémétrie des terminaux mobiles (Defender for Endpoint sur iOS/Android et Intune), tandis que la couverture ICS nécessite la visibilité passive OT/SCADA issue des capteurs Microsoft Defender for IoT et des règles analytiques ICS."
+  wrong:
+    b: "Les journaux DDoS et Storage ne détectent ni les menaces sur appareils mobiles ni les anomalies de protocoles automates industriels PLC."
+    c: "Les journaux LAPS et Backup couvrent les mots de passe d'administration Windows et la restauration de coffres, et non les tactiques mobiles ou ICS."
+    d: "Les rapports Compliance Manager ne fournissent pas de télémétrie de sécurité en temps réel pour les détections MITRE ATT&CK."

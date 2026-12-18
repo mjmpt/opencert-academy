@@ -7,7 +7,7 @@ exams:
     vendor: Microsoft
     name: "Microsoft Certified: Machine Learning Operations Engineer Associate"
     code: AI-300
-    version: "skills measured as of 2026-12-18"
+    version: "study guide last updated 2026-11-23"
     target_for_content: true
     exam_languages: [en]
     language_notes: "English only as listed on the AI-300 exam page on 2026-12-18."

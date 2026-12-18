@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: zh-hant
+scenario: 基於安全性要求，Microsoft Entra ID Protection 必須能偵測暗網資料外洩事件中的員工憑證，同時確保即使內部部署網域控制站離線，雲端登入仍可正常運作。
+question: 必須啟用哪種混合式驗證方法？
+options:
+- id: a
+  text: 僅使用 AD FS federation
+- id: b
+  text: 僅使用 Pass-through Authentication (PTA)
+- id: c
+  text: Password Hash Synchronization (PHS)
+- id: d
+  text: Direct SAML federation
+explanation:
+  correct: Password Hash Synchronization 會將雜湊的雜湊儲存在 Entra ID，讓服務在內部部署發生中斷時仍可運作，也能偵測 ID Protection 所識別的外洩憑證。
+  wrong:
+    a: AD FS 會在內部部署服務中斷時失效；除非同時啟用 PHS，否則也無法偵測外洩憑證。
+    b: PTA 需要與內部部署網域控制站保持即時連線，而且本身無法啟用外洩憑證偵測。
+    d: Direct SAML federation 適用於外部 B2B 合作夥伴，不適用於內部混合式 AD 驗證。

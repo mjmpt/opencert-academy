@@ -1,0 +1,20 @@
+id: ghc-q-0007
+exam: github-copilot
+lang: ko
+scenario: 개발자가 Copilot에 세금 계산 함수를 구현하고 단위 테스트도 한 번에 생성해 달라고 요청했습니다. 테스트는 통과했지만 QA에서 프로덕션의 세율 구간 경계가 잘못된 것을 발견했습니다.
+question: 이 검증 실패의 원인은 무엇이며, 개발자는 이를 어떻게 방지해야 하나요?
+options:
+- id: a
+  text: Copilot은 Python 테스트 파일이 리포지토리 루트에 있지 않으면 무시합니다
+- id: b
+  text: Copilot이 생성한 단위 테스트는 GitHub Actions에서 실행하면 항상 실패합니다
+- id: c
+  text: AI가 생성한 테스트는 코드와 동일한 잘못된 가정을 포함할 수 있으므로, 사람이 요구 사항에 비춰 assertion을 검증해야 합니다
+- id: d
+  text: Public code filtering을 활성화하면 단위 테스트 assertion에서 수학 연산자가 제거됩니다
+explanation:
+  correct: Copilot이 모호한 사양을 바탕으로 구현과 테스트를 모두 생성하면 테스트가 잘못된 동작을 기대하도록 작성될 수 있습니다. 개발자는 실제 비즈니스 요구 사항에 비춰 테스트 assertion을 검증해야 합니다.
+  wrong:
+    a: 테스트 검색 여부는 Copilot이 하위 디렉터리를 무시하는지와 관계없이 테스트 러너 설정에 따라 결정됩니다.
+    b: 프로젝트의 테스트 러너에 맞게 설정하면 Copilot이 생성한 테스트도 CI에서 정상 실행됩니다.
+    d: Public code matching은 공개 리포지토리와 코드가 상당 부분 일치하는지 확인하며, 산술 연산자를 제거하지 않습니다.

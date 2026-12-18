@@ -1,0 +1,20 @@
+id: sc100-q-0051
+exam: sc-100
+lang: ja
+scenario: Microsoft 365 Copilot ライセンスを割り当てる前に、アーキテクトは、機密性の高い M&A SharePoint サイトが誤って Everyone except external users (EEEU) と共有されていることを発見しました。ユーザーは、M&A 文書が Copilot の回答にただちに露出することなく、安全に Copilot の展開を開始する必要があります。
+question: 過剰共有を修正し、封じ込めるためにどの制御を推奨すべきですか？
+options:
+- id: a
+  text: すべての SharePoint サイト所有者に Global Administrator を付与し、サイトを手動で確認させる
+- id: b
+  text: Microsoft 365 テナント全体のすべてのファイルで Double Key Encryption (DKE) を有効にする
+- id: c
+  text: Purview Sensitivity Labels および Purview DLP for Copilot と併せて、SharePoint Advanced Management (DAG reports、Restricted Access Control、Restricted Content Discovery) を使用する
+- id: d
+  text: Microsoft Purview Audit を無効にして、Copilot のプロンプトが記録されないようにする
+explanation:
+  correct: SharePoint Advanced Management は EEEU による過剰共有を検出し (DAG)、特定の Entra グループに機密サイトへのアクセスを制限し (RAC)、または未審査のアーカイブを Copilot の検索対象から除外します (RCD)。一方、Purview DLP for Copilot は、ラベル付けされた M&A ファイルが Copilot のグラウンディングに使われるのをブロックします。
+  wrong:
+    a: サイト所有者に Global Administrator を付与すると、最小特権の原則に反します。
+    b: テナント全体に DKE を適用すると、検索、Web 共同編集、eDiscovery、通常の Copilot の生産性が損なわれます。
+    d: Purview Audit を無効にすると、Copilot の操作に関するコンプライアンスおよびフォレンジック上の説明責任が失われます。

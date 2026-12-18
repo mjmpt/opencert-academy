@@ -1,0 +1,16 @@
+id: sc100-q-0058
+exam: sc-100
+lang: de
+scenario: "Eine Gesundheitsanwendung nimmt hochgeladene Patienten-PDFs in Azure Blob Storage entgegen, bevor eine automatisierte Indizierungspipeline die Dateien in einen KI-RAG-Suchindex einliest. Malware-infizierte PDFs müssen vor der weiteren Verarbeitung blockiert werden."
+question: "Welche Azure-Storage-Sicherheitsarchitektur erfüllt diese Anforderung?"
+options:
+  - { id: a, text: "Blob Soft Delete für 7 Tage aktivieren und anonymen Lesezugriff erlauben" }
+  - { id: b, text: "Defender for Storage mit On-Upload Malware Scanning aktivieren und über Event Grid eine Function auslösen, um Blobs ohne den Tag \"No threats found\" vor der Indizierung in Quarantäne zu verschieben oder zu löschen" }
+  - { id: c, text: "Sich allein auf Customer-Managed Keys im Ruhezustand verlassen, um PDF-Malware zu neutralisieren" }
+  - { id: d, text: "allowSharedKeyAccess deaktivieren, ohne hochgeladene Dateiinhalte zu prüfen" }
+explanation:
+  correct: "On-Upload Malware Scanning von Defender for Storage prüft hochgeladene Blobs nahezu in Echtzeit mit Microsoft Defender Antivirus, und die Automatisierung über Event Grid isoliert bösartige Dateien, bevor nachgelagerte KI-Pipelines sie verarbeiten."
+  wrong:
+    a: "Soft Delete bewahrt gelöschte Blobs auf, und anonymer Zugriff legt Uploads ohne Malware-Prüfung öffentlich offen."
+    c: "Verschlüsselung im Ruhezustand schützt Speichermedien vor Diebstahl, prüft oder blockiert aber keine hochgeladenen Schadcode-Payloads."
+    d: "Das Deaktivieren gemeinsam genutzter Schlüssel sichert die Authentifizierung, ohne Dateiinhalte auf Malware zu untersuchen."

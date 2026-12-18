@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: fr
+scenario: Vous configurez un conteneur Cosmos DB for NoSQL pour stocker 3 millions d’embeddings de 1536 dimensions dans /contentVector, afin d’effectuer une recherche sémantique RAG avec peu de RU.
+question: Quelle configuration d’index vectoriel et quelle stratégie d’indexation standard faut-il associer ?
+options:
+- id: a
+  text: Utiliser diskANN dans vectorIndexes et définir indexingMode sur none
+- id: b
+  text: Utiliser flat dans vectorIndexes et conserver /contentVector/* dans includedPaths
+- id: c
+  text: Utiliser diskANN dans vectorIndexes et ajouter /contentVector/* à excludedPaths
+- id: d
+  text: Utiliser compositeIndexes sur /contentVector sans vectorEmbeddingPolicy
+explanation:
+  correct: diskANN permet une recherche vectorielle approximative évolutive sur des millions de vecteurs, et exclure /contentVector/* de l’index inversé évite de gaspiller des RU d’écriture.
+  wrong:
+    a: indexingMode none désactive l’indexation, alors que la recherche vectorielle repose sur une indexation cohérente avec vectorIndexes.
+    b: flat effectue un balayage par force brute, inadapté à 3 millions de vecteurs, et indexer le tableau de vecteurs dans includedPaths gaspille des RU d’écriture.
+    d: compositeIndexes gère le tri SQL sur plusieurs propriétés, pas la recherche par similarité vectorielle.

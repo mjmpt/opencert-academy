@@ -1,0 +1,20 @@
+id: sc100-q-0014
+exam: sc-100
+lang: pt-br
+scenario: Durante uma investigação de comprometimento de e-mail corporativo, a assessoria jurídica exige evidências criptográficas e forenses que indiquem se um invasor realmente leu e-mails confidenciais específicos pela Graph API ou por IMAP, além de retenção de 2 anos dos logs de auditoria do Microsoft 365.
+question: Qual recurso de auditoria deve ser incluído na arquitetura de operações de segurança?
+options:
+- id: a
+  text: Microsoft Purview Audit (Standard) com retenção padrão de 180 dias
+- id: b
+  text: Microsoft Purview Audit (Premium) com eventos forenses MailItemsAccessed e políticas estendidas de retenção de auditoria
+- id: c
+  text: Somente configurações de diagnóstico do Azure Activity Log
+- id: d
+  text: Logs de recuperação de senha do Windows LAPS
+explanation:
+  correct: Purview Audit (Premium) habilita a telemetria forense MailItemsAccessed para determinar quais mensagens foram lidas ou sincronizadas e oferece retenção padrão de 1 ano, com complemento disponível para até 10 anos.
+  wrong:
+    a: Audit (Standard) retém logs por 180 dias e não inclui o registro forense inteligente MailItemsAccessed.
+    c: Azure Activity Logs registram operações do plano de controle do ARM, não o acesso a itens de caixas de correio do Exchange.
+    d: Os logs do Windows LAPS acompanham leituras de senhas de administrador local em dispositivos Windows.

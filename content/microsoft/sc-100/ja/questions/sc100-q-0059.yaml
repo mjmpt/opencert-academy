@@ -1,0 +1,20 @@
+id: sc100-q-0059
+exam: sc-100
+lang: ja
+scenario: Azure SQL Database に従業員の Social Security Number が保存されています。コンプライアンスポリシーにより、データベース管理者 (DBA) とクラウドプラットフォームのオペレーターは、特権付きの SELECT クエリを実行する場合でも、平文の SSN を閲覧できてはなりません。一方、アプリケーションでは SSN 列に対する WHERE および LIKE パターン検索が必要です。
+question: 両方の要件を満たす Azure SQL の機能はどれですか？
+options:
+- id: a
+  text: Dynamic Data Masking (DDM)
+- id: b
+  text: Customer-Managed Keys を使用した Transparent Data Encryption (TDE)
+- id: c
+  text: Secure Enclaves を使用した Always Encrypted
+- id: d
+  text: Azure SQL Geo-Replication
+explanation:
+  correct: Always Encrypted は列データをクライアント側で暗号化するため、DBA に平文は表示されません。Secure Enclaves を使うと、分離されたハードウェアまたは VBS メモリ内で範囲、等価性、LIKE の各検索を実行できます。
+  wrong:
+    a: Dynamic Data Masking は、権限のないユーザーに対する出力のみを難読化します。DBA と UNMASK 保有者は平文を読み取れます。
+    b: TDE は保存データのファイルとバックアップを暗号化しますが、DBA が稼働中のテーブルをクエリすると、復号された平文を受け取ります。
+    d: Geo-Replication は可用性のためにデータベースをリージョン間で複製する機能であり、DBA から列データを隔離するものではありません。

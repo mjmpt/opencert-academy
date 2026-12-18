@@ -1,0 +1,16 @@
+id: sc100-q-0016
+exam: sc-100
+lang: de
+scenario: "Ein Sicherheitsarchitekt möchte, dass jeder neu erstellte Sentinel-Vorfall mit hohem Schweregrad automatisch mit einem Tag versehen, dem diensthabenden Tier-2-Analysten zugewiesen und mit Threat Intelligence angereichert wird, bevor eine Teams-Karte eine Analystengenehmigung zum Blockieren der IP auf der Perimeter-Firewall anfordert."
+question: "Welche Kombination aus SOAR-Funktionen von Microsoft Sentinel sollte verwendet werden?"
+options:
+  - { id: a, text: "Eine manuelle KQL-Hunting-Abfrage, die jeden Freitag ausgeführt wird" }
+  - { id: b, text: "Eine Azure Policy mit Deny-Regel im Management-Abonnement" }
+  - { id: c, text: "Wartungskonfigurationen von Azure Update Manager" }
+  - { id: d, text: "Eine Sentinel-Automatisierungsregel für synchrone Triage und Zuweisung sowie ein Logic-Apps-Playbook mit Managed Identity für Anreicherung und Teams-Genehmigung" }
+explanation:
+  correct: "Sentinel-Automatisierungsregeln führen schnelle Triage-Aktionen (Tagging, Zuweisung) aus und rufen Logic-Apps-Playbooks (authentifiziert über Managed Identity) für externe Anreicherung und Teams-Genehmigungen mit menschlicher Beteiligung auf."
+  wrong:
+    a: "Wöchentliche manuelle Abfragen verfehlen Echtzeit-Anreicherung und Reaktions-SLAs."
+    b: "Azure Policy steuert ARM-Ressourcenbereitstellungen und keine SOC-Vorfallsanreicherung oder Firewall-Sperren."
+    c: "Update Manager orchestriert Betriebssystempatches und keine SOAR-Vorfallsreaktion."

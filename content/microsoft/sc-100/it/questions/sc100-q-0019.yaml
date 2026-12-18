@@ -1,0 +1,16 @@
+id: sc100-q-0019
+exam: sc-100
+lang: it
+scenario: "Un'organizzazione ibrida utilizza AD FS per l'autenticazione cloud. Durante una revisione della resilienza esecutiva, l'architetto rileva che se un ransomware mette fuori uso il datacenter on-premises, gli utenti non possono accedere a Microsoft 365 o ai portali Azure."
+question: "Quale modifica all'identità ibrida elimina la dipendenza dalla disponibilità on-premises e aggiunge il rilevamento delle credenziali compromesse?"
+options:
+  - { id: a, text: "Disabilitare Microsoft Entra ID Protection e fare affidamento su Windows NTLM locale" }
+  - { id: b, text: "Passare da AD FS a Pass-through Authentication (PTA) con un singolo agente on-premises" }
+  - { id: c, text: "Migrare l'autenticazione da AD FS a Microsoft Entra Password Hash Synchronization (PHS) con desktop SSO e mantenere due account break-glass solo cloud" }
+  - { id: d, text: "Spostare tutti i certificati di firma dei token AD FS in un repository GitHub pubblico per il ripristino" }
+explanation:
+  correct: "Password Hash Synchronization autentica gli utenti cloud direttamente in Entra ID anche quando i controller di dominio on-premises sono offline e abilita il rilevamento delle credenziali compromesse di Entra ID Protection."
+  wrong:
+    a: "Disabilitare ID Protection e usare NTLM indebolisce la sicurezza dell'autenticazione e impedisce la resilienza cloud."
+    b: "PTA convalida le password in tempo reale rispetto ai DC on-premises, mantenendo la dipendenza dalle interruzioni on-premises."
+    d: "Esporre i certificati di firma dei token AD FS consente agli attaccanti di falsificare token Golden SAML."

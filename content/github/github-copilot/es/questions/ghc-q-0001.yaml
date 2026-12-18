@@ -1,0 +1,20 @@
+id: ghc-q-0001
+exam: github-copilot
+lang: es
+scenario: Durante una revisión de código, una desarrolladora descubre que una sugerencia en línea de GitHub Copilot importó un paquete auxiliar de Python que no existe en PyPI.
+question: ¿Qué limitación de los modelos de IA generativa explica este comportamiento?
+options:
+- id: a
+  text: Alucinación, cuando el modelo genera identificadores inventados que parecen plausibles
+- id: b
+  text: Exclusión de contenido, que elimina de los prompts los nombres de bibliotecas reales
+- id: c
+  text: Compactación de la ventana de contexto, que reemplaza importaciones válidas por palabras aleatorias
+- id: d
+  text: Coincidencia con código público, que reescribe automáticamente los nombres de paquetes de código abierto
+explanation:
+  correct: Los modelos de lenguaje grandes predicen tokens probables y pueden alucinar nombres de paquetes, métodos o flags inexistentes que parecen válidos sintácticamente.
+  wrong:
+    b: Las exclusiones de contenido impiden que Copilot lea archivos especificados; no inventan nombres falsos de paquetes.
+    c: La compactación del contexto resume o descarta el historial más antiguo; no inventa paquetes de PyPI inexistentes.
+    d: La coincidencia con código público bloquea o cita fragmentos coincidentes, en lugar de modificar los identificadores de paquetes.

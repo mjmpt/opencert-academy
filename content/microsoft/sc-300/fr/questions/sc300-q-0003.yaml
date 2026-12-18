@@ -1,0 +1,16 @@
+id: sc300-q-0003
+exam: sc-300
+lang: fr
+scenario: "Vous avez besoin d'un rôle personnalisé Microsoft Entra permettant à un ingénieur DevOps de mettre à jour les informations d'identification sur une seule inscription d'application (App registration) sans lui accorder d'autorisations pour modifier d'autres inscriptions d'application."
+question: "Quelle combinaison de prérequis et d'étapes répond à cette exigence ?"
+options:
+  - { id: a, text: "Cloner le rôle intégré Application Administrator et le limiter à l'étendue du répertoire" }
+  - { id: b, text: "Ajouter l'ingénieur à une unité administrative standard contenant l'inscription d'application" }
+  - { id: c, text: "Créer un rôle personnalisé à partir de zéro avec l'autorisation de mise à jour des informations d'identification et le limiter à l'inscription d'application unique" }
+  - { id: d, text: "Définir Users can register applications sur Yes dans User settings" }
+explanation:
+  correct: "Les rôles personnalisés (nécessitant une licence P1 ou P2 et le rôle Privileged Role Administrator) ne peuvent pas cloner des rôles intégrés ; en créer un à partir de zéro avec l'autorisation de mise à jour des informations d'identification permet de le limiter à une seule inscription d'application."
+  wrong:
+    a: "Les rôles intégrés ne peuvent pas être clonés pour créer des rôles personnalisés dans Microsoft Entra ID."
+    b: "Les unités administratives prennent en charge les utilisateurs, les groupes et les appareils, pas les inscriptions d'application."
+    d: "Autoriser tous les utilisateurs à inscrire des applications ne donne pas accès à la mise à jour des informations d'identification d'une application d'entreprise existante."

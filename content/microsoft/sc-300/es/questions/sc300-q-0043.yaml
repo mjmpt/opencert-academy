@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: es
+scenario: Una organización es propietaria de un registro de aplicación en Tenant A y concede su consentimiento para que los usuarios de Tenant B utilicen esa aplicación.
+question: ¿Qué afirmación describe correctamente dónde existen el objeto Application y el objeto Service principal?
+options:
+- id: a
+  text: Tanto el objeto Application como el Service principal existen solo en Tenant B
+- id: b
+  text: Dos objetos Application separados se clonan automáticamente en Tenant A y Tenant B
+- id: c
+  text: El objeto Application reside solo en Tenant A, mientras que existe un Service principal en Tenant A y Tenant B
+- id: d
+  text: Tenant B contiene el objeto Application y Tenant A solo contiene un Service principal
+explanation:
+  correct: El objeto Application es el modelo global que reside únicamente en su tenant de origen (Tenant A), mientras que se crea una instancia local de Service principal en cada tenant donde se usa la aplicación.
+  wrong:
+    a: Tenant A conserva el objeto Application global.
+    b: Los objetos Application nunca se duplican automáticamente en tenants externos.
+    d: Tenant A es el tenant de origen que posee el objeto Application.

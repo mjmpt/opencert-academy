@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: ar
+scenario: تصل تحديثات مستندات المحادثة للمعرّف document_id نفسه إلى قائمة انتظار Service Bus، ويجب معالجتها بترتيب FIFO صارم، بينما يمكن معالجة التحديثات ذات معرّفات document_id المختلفة بالتوازي.
+question: ما ميزة Service Bus التي تفي بهذا المتطلب؟
+options:
+- id: a
+  text: مكّن الجلسات (RequiresSession) عند إنشاء قائمة الانتظار، وعيّن session_id إلى document_id
+- id: b
+  text: مكّن كشف التكرارات في قائمة انتظار موجودة من دون تغيير الرسائل
+- id: c
+  text: عيّن وضع الاستقبال إلى ReceiveAndDelete عبر عدة عمال
+- id: d
+  text: أنشئ موضوع نظام Event Grid مع عوامل تصفية subject
+explanation:
+  correct: تضمن جلسات Service Bus ترتيب FIFO صارمًا لكل session_id، مع السماح بمعالجة session_id المستقلة بالتوازي عبر العمال.
+  wrong:
+    b: يسقط كشف التكرارات قيم MessageId المتطابقة، لكنه لا يفرض ترتيب معالجة FIFO بين العمال.
+    c: يسمح ReceiveAndDelete للعمال المتزامنين بمعالجة الرسائل بترتيب مختلف.
+    d: لا يضمن Event Grid ترتيبًا صارمًا لرسائل FIFO.

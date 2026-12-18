@@ -1,0 +1,20 @@
+id: ai200-q-0026
+exam: ai-200
+lang: it
+scenario: La creazione di un indice HNSW pgvector di grandi dimensioni su Azure Database for PostgreSQL Flexible Server con livello Memory Optimized riversa dati su disco e richiede ore, bloccando le scritture simultanee se eseguita in modo ingenuo.
+question: Quale approccio accelera la creazione dell'indice HNSW in sicurezza senza bloccare le scritture in produzione?
+options:
+- id: a
+  text: Passa al livello di calcolo Burstable per accumulare crediti CPU
+- id: b
+  text: Imposta maintenance_work_mem della sessione su un valore più alto, ad esempio 2 GB, ed esegui CREATE INDEX CONCURRENTLY
+- id: c
+  text: Imposta hnsw.ef_search su 1000 durante le operazioni INSERT
+- id: d
+  text: Passa l'archiviazione da Premium SSD v2 ai backup standard
+explanation:
+  correct: Aumentare maintenance_work_mem mantiene in memoria la costruzione del grafo HNSW e CREATE INDEX CONCURRENTLY consente inserimenti e aggiornamenti simultanei durante la creazione.
+  wrong:
+    a: Il livello Burstable usa crediti CPU e poca RAM, rendendo molto più lenta la creazione di indici HNSW di grandi dimensioni.
+    c: hnsw.ef_search regola l'accuratezza delle query SELECT, non la memoria usata per creare l'indice.
+    d: Lo spazio di archiviazione dei backup non accelera la creazione attiva del grafo HNSW; Premium SSD v2 offre IOPS indipendenti più elevati.

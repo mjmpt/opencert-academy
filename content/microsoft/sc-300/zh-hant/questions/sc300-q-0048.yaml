@@ -1,0 +1,20 @@
+id: sc300-q-0048
+exam: sc-300
+lang: zh-hant
+scenario: 管理員建立 Defender for Cloud Apps Session policy，以封鎖未受管理裝置上的 Microsoft Teams 檔案下載，卻發現使用者直接開啟連結的 SharePoint Online 文件庫時，仍可下載檔案。
+question: 為什麼下載仍然成功？應如何解決？
+options:
+- id: a
+  text: App connectors must be switched from API mode to Snapshot mode
+- id: b
+  text: Session policies work only in Google Chrome, not Microsoft Edge
+- id: c
+  text: The user holds Global Reader permissions
+- id: d
+  text: Session policies 不會從主應用程式延伸至連結的資源應用程式；請在 Session policy 和 Conditional Access 範圍中建立或納入 SharePoint Online 和 OneDrive
+explanation:
+  correct: 為主應用程式 (例如 Teams 或 Exchange) 設定的 Access 和 Session policies 不會自動涵蓋不同的資源應用程式 (SharePoint 或 OneDrive)；必須明確指定這些資源應用程式。
+  wrong:
+    a: Snapshot mode 用於離線探索記錄，不會影響即時 Session policies。
+    b: Microsoft Edge 實際上提供 Conditional Access App Control 的原生瀏覽器內保護。
+    c: Global Reader 不會略過 Defender for Cloud Apps 反向 Proxy 工作階段控制。

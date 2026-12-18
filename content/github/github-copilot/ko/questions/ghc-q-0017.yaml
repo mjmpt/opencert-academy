@@ -1,0 +1,20 @@
+id: ghc-q-0017
+exam: github-copilot
+lang: ko
+scenario: 초기화된 Git 저장소가 아닌 디렉터리에서 대화형 Copilot CLI 세션을 진행하던 중, Copilot이 구성 파일 두 개를 잘못 편집했습니다. 현재 세션은 대기 상태입니다.
+question: Copilot CLI를 종료하지 않고 개발자가 Copilot이 변경한 파일을 어떻게 복원할 수 있나요?
+options:
+- id: a
+  text: '`/undo` 또는 `/rewind`를 실행하거나 Esc를 두 번 누른 다음 대화와 변경된 파일을 모두 복원하도록 선택합니다.'
+- id: b
+  text: Copilot CLI 롤백은 초기화된 Git 저장소 안에서만 작동하므로 불가능합니다.
+- id: c
+  text: '`copilot init --reset`을 실행해 폴더를 기본 템플릿으로 덮어씁니다.'
+- id: d
+  text: Ctrl + C를 두 번 눌러 디스크에 적용된 파일 변경을 모두 되돌립니다.
+explanation:
+  correct: Copilot CLI가 대기 상태일 때 `/undo`(별칭 `/rewind`)를 실행하거나 `Esc`를 두 번 누르면 대화 기록을 되감고 Copilot이 변경한 파일을 복원할 수 있습니다. Git 저장소가 아닌 디렉터리에서도 가능합니다.
+  wrong:
+    b: Copilot CLI 되감기는 Copilot이 수정한 파일에 대해 Git 저장소가 아닌 폴더를 포함한 모든 디렉터리에서 작동합니다.
+    c: '`copilot init`은 사용자 지정 지침을 초기화하며 임의로 편집된 파일을 되돌리지는 않습니다.'
+    d: '`Ctrl + C`는 진행 중인 작업을 취소할 뿐 완료된 파일 변경을 취소하지 않습니다.'

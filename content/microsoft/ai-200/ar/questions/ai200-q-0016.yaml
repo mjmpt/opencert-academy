@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: ar
+scenario: تستخدم خدمة Python بيانات اعتماد DefaultAzureCredential مع CosmosClient للوصول إلى Azure Cosmos DB for NoSQL. وتملك الهوية المُدارة دور Azure Resource Manager Contributor على حساب Cosmos DB، لكن upsert_item يفشل مع HTTP 403 Forbidden.
+question: ما الدور الذي يجب تعيينه لمعالجة الخطأ 403؟
+options:
+- id: a
+  text: وضع الاتساق Strong على مستوى الحساب
+- id: b
+  text: دور Azure Resource Manager Owner على مجموعة الموارد
+- id: c
+  text: دور Key Vault Secrets User على حساب Cosmos DB
+- id: d
+  text: دور SQL RBAC المضمّن Cosmos DB Built-in Data Contributor على مستوى الحساب أو قاعدة البيانات
+explanation:
+  correct: يدير ARM Contributor مستوى التحكم في Cosmos DB فقط. أما عمليات مستوى البيانات فتتطلب دور SQL RBAC في Cosmos DB، مثل Cosmos DB Built-in Data Contributor.
+  wrong:
+    a: تحدد مستويات الاتساق ضمانات النسخ المتماثل للقراءة، ولا تتحكم في التفويض.
+    b: دور ARM Owner هو أيضًا دور على مستوى التحكم، ولا يصرّح بكتابة العناصر عبر SQL API.
+    c: ينطبق Key Vault Secrets User على Azure Key Vault، وليس RBAC لمستوى بيانات Cosmos DB.

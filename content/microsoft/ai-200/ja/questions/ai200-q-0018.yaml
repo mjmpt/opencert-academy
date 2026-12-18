@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: ja
+scenario: マルチリージョンの AI チャットアプリケーションが Azure Cosmos DB for NoSQL を使用しています。読み取り RU の料金を 1x に保ちながら、ユーザーが自分で送信したメッセージを後続の読み取りですぐに確認できる必要があります。
+question: 両方の要件を満たす整合性レベルはどれですか？
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Session 整合性（既定）では、同じクライアントセッション内で自分の書き込みを読み取れることが保証され、読み取り RU の料金は 1x です。
+  wrong:
+    a: Strong 整合性では読み取り RU が 2x になり、マルチリージョン書き込みは使用できません。
+    c: Bounded Staleness も、複数レプリカのクォーラム読み取りを行うため、読み取り RU が 2x になります。
+    d: Eventual 整合性では読み取り RU は 1x ですが、ユーザーが自分の書き込みをすぐに読み取れる保証はありません。

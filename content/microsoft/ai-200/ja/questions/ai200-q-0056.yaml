@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: ja
+scenario: 3つの Python マイクロサービスが、同じ Application Insights リソースに OpenTelemetry span をエクスポートしています。Application Map では3つのサービスが匿名の1つのノードにまとまり、サンプリングによってサービス間のトレースが途切れています。
+question: Application Map でサービスを個別に表示し、分散サンプリングを正しく連携させるには、どの2つの修正が必要ですか？
+options:
+- id: a
+  text: すべてを Debug レベルで ContainerAppSystemLogs_CL に記録する
+- id: b
+  text: すべてのサービスで同じ APPINSIGHTS_INSTRUMENTATIONKEY を設定し、traceparent ヘッダーを無効にする
+- id: c
+  text: 親の伝播を行わず、サービスごとに独立したランダムな head sampling を使う
+- id: d
+  text: マイクロサービスごとに異なる OTEL_SERVICE_NAME を設定し、sampling_ratio を使って parent-based sampling を行う
+explanation:
+  correct: OTEL_SERVICE_NAME は cloud_RoleName（AppRoleName）を設定するため、Application Map で各サービスが個別のノードとして表示されます。また、parent-based sampling は traceparent を介して上流のサンプリング決定を引き継ぎます。
+  wrong:
+    a: システムログでは Application Map のサービスノードは作成されず、OTel のサンプリングの問題も解決しません。
+    b: traceparent を無効にすると、サービス間の分散トレース相関が途切れます。
+    c: 連携していない独立したサンプリングでは、親 span が保持された場合に子 span が破棄され、トレースの一部が欠けます。

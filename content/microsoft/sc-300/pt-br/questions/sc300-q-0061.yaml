@@ -1,0 +1,20 @@
+id: sc300-q-0061
+exam: sc-300
+lang: pt-br
+scenario: Uma organização que executa o Microsoft Entra ID P2 precisa manter todos os logs de Sign-in e Audit por 3 anos no arquivo imutável de menor custo para fins de conformidade regulatória, e também consultar interativamente os últimos 90 dias com KQL.
+question: Quais dois destinos de Diagnostic settings você deve configurar?
+options:
+- id: a
+  text: Arquivar em uma conta do Azure Storage (para conformidade com arquivo de baixo custo por 3 anos) e enviar para um workspace do Log Analytics (para consultas KQL de 90 dias)
+- id: b
+  text: Somente Azure Event Hubs
+- id: c
+  text: Somente workspace do Log Analytics com retenção de 7 dias
+- id: d
+  text: Confiar na retenção padrão do portal do Microsoft Entra
+explanation:
+  correct: O Azure Storage oferece o arquivo de conformidade de menor custo a longo prazo, enquanto o Log Analytics permite consultas KQL interativas e alertas/workbooks do Azure Monitor.
+  wrong:
+    b: O Event Hubs transmite logs em tempo real para SIEMs externos e não oferece armazenamento por 3 anos nem KQL nativo.
+    c: A retenção de 7 dias do Log Analytics não atende aos requisitos de 3 anos e 90 dias.
+    d: A retenção padrão no Microsoft Entra ID P2 é de apenas 30 dias.

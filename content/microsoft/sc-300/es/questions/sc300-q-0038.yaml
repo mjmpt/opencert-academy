@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: es
+scenario: Una aplicación empresarial tiene la opción Assignment required? configurada en Yes y está asignada al grupo principal SG-All-Engineering. Los miembros del grupo de seguridad anidado SG-QA-Team dentro de SG-All-Engineering informan que reciben un error que indica que no tienen asignada la aplicación.
+question: ¿Por qué se bloquea a los miembros de SG-QA-Team y cómo debería solucionarse?
+options:
+- id: a
+  text: Los certificados SAML vencieron; carga un nuevo certificado de firma
+- id: b
+  text: Las pertenencias a grupos anidados no se evalúan para las asignaciones de aplicaciones empresariales; asigna SG-QA-Team directamente o usa un grupo Dynamic User
+- id: c
+  text: Configura Visible to users? como No en Properties
+- id: d
+  text: Agrega la aplicación a una colección de aplicaciones de My Apps
+explanation:
+  correct: Las asignaciones de aplicaciones empresariales de Microsoft Entra no se propagan a grupos anidados; debes asignar directamente los grupos secundarios o completar un grupo Dynamic User.
+  wrong:
+    a: El vencimiento del certificado genera un error de firma para todos los usuarios, no un error de asignación solo para los miembros de un grupo anidado.
+    c: Visible to users? solo oculta el icono en My Apps y no resuelve la evaluación de grupos anidados.
+    d: Las colecciones de aplicaciones organizan las pestañas de My Apps y no conceden permisos.

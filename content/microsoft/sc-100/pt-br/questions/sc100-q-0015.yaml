@@ -1,0 +1,20 @@
+id: sc100-q-0015
+exam: sc-100
+lang: pt-br
+scenario: Um SOC precisa ingerir logs do AWS CloudTrail e do GuardDuty no Microsoft Sentinel sem armazenar chaves de acesso de usuários do AWS IAM de longa duração no Azure.
+question: Como o conector do Sentinel para AWS deve se autenticar?
+options:
+- id: a
+  text: Tornar o bucket S3 do CloudTrail publicamente legível por HTTPS
+- id: b
+  text: Criar uma chave de acesso da conta root da AWS e inseri-la em uma pasta de trabalho do Sentinel
+- id: c
+  text: Usar uma função do AWS IAM configurada com relação de confiança OIDC/STS entre contas para AssumeRole e um pipeline de ingestão SQS/S3
+- id: d
+  text: Implantar um host do Azure Bastion dentro da VPC da AWS para coletar logs por RDP
+explanation:
+  correct: O conector do Microsoft Sentinel para AWS usa uma função do IAM com relação de confiança STS AssumeRole e External ID para ler logs criptografados do CloudTrail e do GuardDuty no S3 via SQS, sem chaves estáticas de usuários do IAM.
+  wrong:
+    a: Buckets S3 públicos expõem logs de auditoria confidenciais da nuvem à Internet aberta.
+    b: Chaves de acesso root violam o princípio do menor privilégio e representam um risco catastrófico de impacto amplo.
+    d: Azure Bastion fornece acesso interativo por RDP/SSH a VMs do Azure e não ingere logs da AWS.

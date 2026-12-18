@@ -1,0 +1,16 @@
+id: sc100-q-0005
+exam: sc-100
+lang: fr
+scenario: "À la suite de deux acquisitions d'entreprise, un RSSI a besoin d'un modèle de référence visuel montrant comment l'identité Zero Trust, le SecOps, la posture cloud, l'OT et les pare-feu tiers s'articulent sur l'ensemble du parc hybride."
+question: "Quelle ressource Microsoft devez-vous utiliser comme plan architectural principal ?"
+options:
+  - { id: a, text: "Microsoft Cybersecurity Reference Architectures (MCRA)" }
+  - { id: b, text: "Schéma d'émetteur Microsoft Entra Verified ID" }
+  - { id: c, text: "Azure Pricing Calculator" }
+  - { id: d, text: "Modèle d'administration de stratégie de groupe Windows LAPS" }
+explanation:
+  correct: "MCRA fournit des architectures de référence visuelles de bout en bout alignées sur le modèle Zero Trust pour les environnements hybrides, multicloud, SaaS, OT et d'IA."
+  wrong:
+    b: "Verified ID définit l'émission d'identifiants décentralisés plutôt que des architectures de référence à l'échelle de l'entreprise."
+    c: "Pricing Calculator estime les coûts cloud sans cartographier les capacités d'architecture."
+    d: "Windows LAPS gère les mots de passe d'administrateur local sur les terminaux Windows."

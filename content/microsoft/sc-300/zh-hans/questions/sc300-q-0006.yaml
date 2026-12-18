@@ -1,0 +1,16 @@
+id: sc300-q-0006
+exam: sc-300
+lang: zh-hans
+scenario: "安全团队希望在每位员工的 Microsoft Entra 用户对象上存储机密安全许可级别，使标准 User Administrator 和 Global Administrator 无法查看该属性，并随后在 Azure Storage ABAC 条件中引用它。"
+question: "您应实施哪项功能？"
+options:
+  - { id: a, text: "在 SAML 令牌中发出的目录扩展属性" }
+  - { id: b, text: "配合 Attribute Assignment Reader 和 Attribute Assignment Administrator 角色的自定义安全属性 (Custom security attributes)" }
+  - { id: c, text: "Microsoft 365 组命名策略前缀" }
+  - { id: d, text: "动态设备成员身份规则" }
+explanation:
+  correct: "自定义安全属性默认对包括 Global Administrator 在内的管理员隐藏，除非分配了属性角色，并且支持在 Azure Storage Blob 上使用 Azure ABAC。"
+  wrong:
+    a: "目录扩展属性可被标准目录管理员读取，不提供属性级角色隔离或 Azure Storage ABAC 支持。"
+    c: "组命名策略用于格式化组显示名称，而不是存储机密用户元数据。"
+    d: "动态设备规则用于评估设备属性以确定组成员身份，而不是存储用户安全许可。"

@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: it
+scenario: Un'applicazione chat AI multi-area usa Azure Cosmos DB for NoSQL. Gli utenti devono sempre vedere i propri messaggi appena inviati nelle letture successive, mantenendo le tariffe delle RU di lettura a 1x.
+question: Quale livello di coerenza soddisfa entrambi i requisiti?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: La coerenza Session, predefinita, garantisce la lettura delle proprie scritture all'interno della sessione di un client al costo di 1x RU di lettura.
+  wrong:
+    a: La coerenza Strong costa 2x RU di lettura e impedisce le scritture multi-area.
+    c: Anche Bounded Staleness costa 2x RU di lettura a causa delle letture con quorum tra più repliche.
+    d: La coerenza Eventual costa 1x RU di lettura, ma non garantisce che gli utenti leggano immediatamente le proprie scritture.

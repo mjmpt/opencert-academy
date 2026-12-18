@@ -1,0 +1,20 @@
+id: ghc-q-0042
+exam: github-copilot
+lang: ko
+scenario: 개발자가 Copilot Chat에서 Kubernetes ingress 문제를 디버깅한 뒤 같은 IDE 창에서 Python billing service의 unit test를 작성해야 합니다.
+question: 개발자는 Copilot Chat thread에서 무엇을 해야 하며, 그 이유는 무엇인가요?
+options:
+- id: a
+  text: 같은 thread를 계속 사용해 Copilot이 Kubernetes YAML 맥락을 Python pytest fixture에 합치도록 하기
+- id: b
+  text: 관련 없는 Kubernetes 기록을 유지하면 집중도가 떨어지고 AI credit 사용량이 늘어나므로 `/new` 또는 `/clear`로 새 대화 시작하기
+- id: c
+  text: Chat에서 Kubernetes cluster 상태를 되돌리도록 `/undo` 실행하기
+- id: d
+  text: 파일을 선택하지 않은 채 Edit mode로 전환하고 prompt를 다섯 번 반복하기
+explanation:
+  correct: GitHub는 작업을 전환할 때 새 대화를 시작하도록 권장합니다. thread가 길어지면 관련 없는 기록이 다시 처리되어 token 및 AI credit 사용량이 늘고 맥락을 오염시키기 때문입니다.
+  wrong:
+    a: 관련 없는 Kubernetes 기록은 Python test 생성을 방해하고 매 turn마다 token을 낭비합니다.
+    c: '`/undo`는 로컬 CLI 편집 파일을 되돌리며 원격 cluster 상태나 IDE chat 주제를 되돌리지 않습니다.'
+    d: 빈 작업 집합에서 prompt를 반복해도 오래된 chat 기록은 지워지지 않습니다.

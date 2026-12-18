@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: ja
+scenario: 開発者が numpy と pydantic-core を含む macOS のローカル .venv フォルダーを zip ファイルにまとめ、remote build を使わずに Linux Python Function App にデプロイしたところ、起動時に import エラーが発生しました。
+question: チームは Python の依存関係をどのようにデプロイすればよいですか？
+options:
+- id: a
+  text: local.settings.json を zip パッケージのルートにコピーする
+- id: b
+  text: macOS のバイナリを含めずに requirements.txt を用意し、remote build（--build-remote true または func azure functionapp publish）を使用してデプロイする
+- id: c
+  text: host.json の名前を requirements.txt に変更する
+- id: d
+  text: FUNCTIONS_WORKER_RUNTIME を dotnet-isolated に変更する
+explanation:
+  correct: remote build（Oryx）を使うと、互換性のない macOS または Windows のネイティブバイナリを同梱する代わりに、Azure 上で requirements.txt から Linux 互換の wheel をビルドして解決します。
+  wrong:
+    a: local.settings.json はローカル開発用であり、Linux 向けの Python パッケージをビルドしません。
+    c: host.json は runtime extension の動作を構成するファイルで、requirements.txt の代わりにはなりません。
+    d: worker runtime を dotnet-isolated に変更すると、Python の実行に支障が出ます。

@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: zh-hans
+scenario: Azure Container App 需要从 Azure Container Registry 拉取私有推理映像，且不能将注册表密码存储在环境变量或机密中。
+question: 应应用哪种身份验证配置？
+options:
+- id: a
+  text: 启用 ACR admin user，并将密码存储在 Container Apps secret 中
+- id: b
+  text: 为 Container App 的托管标识分配注册表上的 AcrPull 角色
+- id: c
+  text: 在未配置注册表的情况下，向 Container App 授予资源组上的 Contributor 角色
+- id: d
+  text: 在容器入口点脚本启动时运行 az acr login
+explanation:
+  correct: 向工作负载托管标识分配 AcrPull RBAC 角色，可使用 Microsoft Entra ID 从 ACR 无密码拉取映像。
+  wrong:
+    a: ACR admin account 使用共享静态凭据，无法按调用方进行审计，仅适用于测试。
+    c: 仅授予控制平面的 Contributor 角色不会为应用配置容器拉取标识，也不符合最小特权原则。
+    d: 在容器启动前，平台拉取映像时，容器无法运行交互式 az acr login 来连接 Docker daemon。

@@ -1,0 +1,16 @@
+id: sc300-q-0049
+exam: sc-300
+lang: de
+scenario: "Ein Unternehmen möchte verhindern, dass Mitarbeitende, die bereits das Zugriffspaket Finance-Auditor besitzen, das Zugriffspaket Engineering-Prod-Deploy in der Microsoft Entra-Berechtigungsverwaltung anfordern können."
+question: "Welche Funktion sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Inkompatible Zugriffspakete (Aufgabentrennung)" }
+  - { id: b, text: "Gruppenablaufrichtlinie" }
+  - { id: c, text: "Dynamische Benutzermitgliedschaftsregeln" }
+  - { id: d, text: "Externe Sponsoren verbundener Organisationen" }
+explanation:
+  correct: "Das Festlegen inkompatibler Zugriffspakete (Incompatible access packages) erzwingt eine Aufgabentrennung, indem Benutzer daran gehindert werden, sich gegenseitig ausschließende Pakete zu besitzen oder anzufordern."
+  wrong:
+    b: "Gruppenablauf löscht inaktive Microsoft 365-Gruppen und blockiert keine widersprüchlichen Anforderungen."
+    c: "Dynamische Mitgliedschaft kann weder als Ressource in der Berechtigungsverwaltung verwendet werden noch paketübergreifende Ausschlüsse erzwingen."
+    d: "Externe Sponsoren genehmigen Zugriffsanfragen von Partnern, statt widersprüchliche interne Pakete zu blockieren."

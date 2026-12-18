@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: zh-hant
+scenario: 您需要在 Log Analytics 中針對 AppRequests 撰寫 KQL 查詢，以每 5 分鐘為區間，計算過去 6 小時 rag-gateway 服務的第 95 百分位延遲和失敗次數。
+question: 哪段 KQL 範例符合效能與準確性的最佳做法？
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: 先篩選 TimeGenerated 和完全相符的 AppRoleName，可提升查詢速度；percentile(DurationMs, 95)、countif(Success == false) 和 bin(TimeGenerated, 5m) 則能準確呈現尾端延遲和錯誤。
+  wrong:
+    b: summarize 會在後面的 where 篩選執行前移除 TimeGenerated，而 avg() 無法呈現 p95 尾端尖峰。
+    c: contains 會比 == 或 has 更慢地掃描子字串，而 min() 不會反映尾端延遲。
+    d: AppTraces 儲存記錄訊息，不包含 HTTP 要求的 DurationMs 和 Success 欄位。

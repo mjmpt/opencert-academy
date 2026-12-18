@@ -1,0 +1,16 @@
+id: sc300-q-0043
+exam: sc-300
+lang: de
+scenario: "Eine Organisation besitzt eine Anwendungsregistrierung in Mandant A und erteilt die Einwilligung, damit Benutzer in Mandant B diese Anwendung nutzen können."
+question: "Welche Aussage beschreibt korrekt, wo das Anwendungsobjekt (Application object) und das Dienstprinzipalobjekt (Service principal object) existieren?"
+options:
+  - { id: a, text: "Sowohl das Anwendungsobjekt als auch der Dienstprinzipal existieren nur in Mandant B" }
+  - { id: b, text: "Zwei getrennte Anwendungsobjekte werden automatisch zwischen Mandant A und Mandant B geklont" }
+  - { id: c, text: "Das Anwendungsobjekt verbleibt nur in Mandant A, während ein Dienstprinzipal sowohl in Mandant A als auch in Mandant B existiert" }
+  - { id: d, text: "Mandant B hält das Anwendungsobjekt, und Mandant A hält nur einen Dienstprinzipal" }
+explanation:
+  correct: "Das Anwendungsobjekt ist der globale Bauplan und verbleibt ausschließlich in seinem Heimatmandanten (Mandant A), während in jedem Mandanten, in dem die App genutzt wird, eine lokale Dienstprinzipal-Instanz erstellt wird."
+  wrong:
+    a: "Mandant A behält das globale Anwendungsobjekt."
+    b: "Anwendungsobjekte werden niemals automatisch über externe Mandanten hinweg dupliziert."
+    d: "Mandant A ist der Heimatmandant, dem das Anwendungsobjekt gehört."

@@ -1,0 +1,20 @@
+id: sc300-q-0017
+exam: sc-300
+lang: ko
+scenario: 신규 원격 직원이 영구 암호를 받지 않고 FIDO2 하드웨어 보안 키와 Microsoft Authenticator를 등록해야 합니다.
+question: 첫날 등록을 위해 Authentication Administrator가 어떤 자격 증명을 발급해야 합니까?
+options:
+- id: a
+  text: 일회용 Temporary Access Pass(TAP)
+- id: b
+  text: 레거시 per-user MFA를 통한 SMS 일회용 암호
+- id: c
+  text: SSPR에서 설정하는 보안 질문
+- id: d
+  text: App registration의 영구 client secret
+explanation:
+  correct: Temporary Access Pass(TAP)는 기간이 제한된 암호이며 일회용 또는 다회용으로 설정할 수 있습니다. 강력한 인증 요건을 충족하므로 사용자가 FIDO2와 같은 암호 없는 인증 방법을 초기 설정할 수 있습니다.
+  wrong:
+    b: SMS는 암호 없는 온보딩을 깔끔하게 지원하지 않으며 피싱에 취약한 레거시 방법입니다.
+    c: 보안 질문은 SSPR에만 사용되며 강력한 로그인 인증이나 FIDO2 등록에는 사용할 수 없습니다.
+    d: Client secret은 애플리케이션 인증에 사용되며 사람을 인증하지 않습니다.

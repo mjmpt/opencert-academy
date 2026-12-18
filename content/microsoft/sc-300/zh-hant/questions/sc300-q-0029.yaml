@@ -1,0 +1,20 @@
+id: sc300-q-0029
+exam: sc-300
+lang: zh-hant
+scenario: 遠端工程團隊需要在不使用 VPN 的情況下，透過 SMB (port 445)、RDP (port 3389) 和 SSH (port 22)，使用 Conditional Access 存取內部部署伺服器。
+question: 應部署哪項 Microsoft Entra 解決方案？
+options:
+- id: a
+  text: Microsoft Entra Private Access，搭配 Global Secure Access 用戶端和 Private network connectors
+- id: b
+  text: Microsoft Entra Application Proxy
+- id: c
+  text: 僅使用 Microsoft Entra Internet Access web content filtering
+- id: d
+  text: Enterprise applications 中的密碼式 SSO
+explanation:
+  correct: Microsoft Entra Private Access 可透過 Global Secure Access 用戶端和對外連線的 Private network connectors，為任何 TCP 或 UDP 通訊協定（包括 SMB、RDP 和 SSH）提供 ZTNA。
+  wrong:
+    b: Application Proxy 僅支援 HTTP 和 HTTPS Web 應用程式，不支援 SMB、RDP 或 SSH。
+    c: Internet Access 用於管理公用 Web 和 SaaS 對外流量，不適用於私人內部網路區段。
+    d: 密碼式 SSO 會在瀏覽器中重新提交 Web 表單認證資料，無法建立 SMB 或 SSH 通道。

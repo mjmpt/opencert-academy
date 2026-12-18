@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: zh-hans
+scenario: Embedding pipeline 使用 Cosmos DB change feed，在源文章通过 delete_item 或 TTL expiration 插入、更新或删除时，使搜索索引保持同步。
+question: 基于默认 Latest version mode 构建的初始 pipeline 为什么会漏掉硬删除？如何捕获这些删除？
+options:
+- id: a
+  text: Latest version mode 不包含删除和 TTL expiration；切换到 All versions and deletes mode，或在删除前使用 soft-delete 标志
+- id: b
+  text: lease container 按 /id 分区，而不是按 /tenantId 分区
+- id: c
+  text: Cosmos DB 帐户默认禁用 change feed，必须先在 lease container 上启用
+- id: d
+  text: 只有启用 Strong consistency 时，Latest version mode 才会发出删除事件
+explanation:
+  correct: 默认的 Latest version change feed mode 只发出插入和更新事件；All versions and deletes mode 可直接捕获硬删除和 TTL expiration（或者先写入 soft-delete 更新）。
+  wrong:
+    b: 按 /id 对 lease container 分区是 Change Feed Processor 的标准必要设计。
+    c: 所有 Cosmos DB 帐户默认都已启用 change feed。
+    d: 帐户一致性级别不会让 Latest version mode 增加删除事件。

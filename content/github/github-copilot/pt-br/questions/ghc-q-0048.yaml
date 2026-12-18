@@ -1,0 +1,20 @@
+id: ghc-q-0048
+exam: github-copilot
+lang: pt-br
+scenario: Um engenheiro mantém um script antigo de processamento de arquivos em Perl, que poucos colegas entendem, e quer que o Copilot o traduza para TypeScript.
+question: Qual restrição importante o prompt deve incluir para evitar mudanças sutis de comportamento durante a tradução?
+options:
+- id: a
+  text: Ignorar os testes do script traduzido se o TypeScript compilar sem avisos
+- id: b
+  text: Dizer ao Copilot para inventar novas opções de CLI e omitir as verificações de arquivos binários
+- id: c
+  text: Traduzir apenas os comentários e manter a sintaxe de Perl dentro dos arquivos TypeScript
+- id: d
+  text: Instruir o Copilot a manter exatamente a mesma funcionalidade, as verificações de validação de caminhos, o tratamento de erros e a saída do script Perl existente
+explanation:
+  correct: Ao traduzir scripts legados independentes, especifique que a funcionalidade, as verificações defensivas de validação e as saídas devem corresponder exatamente, e depois teste as duas versões lado a lado.
+  wrong:
+    a: Uma compilação sem erros não comprova a equivalência de comportamento em casos extremos.
+    b: Descartar verificações defensivas, como a detecção de arquivos binários ou a validação de caminhos, introduz regressões de segurança e confiabilidade.
+    c: Traduzir apenas os comentários não migra o código executável.

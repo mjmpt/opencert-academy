@@ -1,0 +1,20 @@
+id: sc300-q-0036
+exam: sc-300
+lang: it
+scenario: Una funzione di Azure usa un’identità gestita assegnata dal sistema e ha bisogno dell’autorizzazione applicativa Microsoft Graph User.Read.All per eseguire query sugli attributi del reparto durante la notte.
+question: Come concedi autorizzazioni applicative Microsoft Graph a un’identità gestita?
+options:
+- id: a
+  text: Apri Registrazioni app, individua l’identità gestita e fai clic su Concedi il consenso amministratore
+- id: b
+  text: Configura una classificazione delle autorizzazioni per il consenso utente per User.Read.All
+- id: c
+  text: Assegna il ruolo RBAC di Azure Lettore sicurezza a livello di sottoscrizione
+- id: d
+  text: Assegna direttamente l’appRoleAssignment all’entità servizio dell’identità gestita tramite Microsoft Graph PowerShell o API
+explanation:
+  correct: Le identità gestite non compaiono in Registrazioni app. Le autorizzazioni applicative di Microsoft Graph devono essere concesse tramite appRoleAssignment all’entità servizio dell’identità gestita con PowerShell o Graph API.
+  wrong:
+    a: Le identità gestite non hanno un oggetto di registrazione dell’app nel pannello Registrazioni app.
+    b: Le classificazioni per il consenso utente regolano le autorizzazioni delegate interattive degli utenti, non i ruoli applicativi delle identità gestite.
+    c: I ruoli RBAC di Azure assegnati a livello di sottoscrizione non concedono autorizzazioni di directory Microsoft Graph.

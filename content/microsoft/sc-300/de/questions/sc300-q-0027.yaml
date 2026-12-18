@@ -1,0 +1,16 @@
+id: sc300-q-0027
+exam: sc-300
+lang: de
+scenario: "Über 300 Mitarbeitende authentifizieren sich noch mit SMS-Codes. Sie möchten diese Benutzer bei normalen Anmeldungen auffordern, Passkeys (FIDO2) einzurichten, ihnen aber erlauben, die Aufforderung bis zu 3 Mal zurückzustellen."
+question: "Welche Funktion sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Mandantenübergreifende Synchronisierung" }
+  - { id: b, text: "Benutzerdefinierte Liste verbotener Kennwörter in Entra Password Protection" }
+  - { id: c, text: "Registrierungskampagne für Authentifizierungsmethoden" }
+  - { id: d, text: "PIM-Genehmigungsworkflow" }
+explanation:
+  correct: "Eine Registrierungskampagne (Registration campaign) unter Authentifizierungsmethoden fordert gezielte Benutzer mit konfigurierbaren Schlummerlimits dazu auf, einen Passkey (FIDO2) oder Microsoft Authenticator zu registrieren."
+  wrong:
+    a: "Mandantenübergreifende Synchronisierung stellt Benutzer über Mehrmandantenorganisationen hinweg bereit."
+    b: "Password Protection blockiert schwache Kennwörter und fordert nicht zur FIDO2-Registrierung auf."
+    d: "PIM-Genehmigungen steuern die Aktivierung privilegierter Rollen."

@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: id
+scenario: Engineer memperbarui lima pengaturan tuning RAG terkait di Azure App Configuration dan ingin container Python yang sedang berjalan menerapkan semua perubahan secara atomik tanpa restart atau pembacaan parsial saat pengeditan berlangsung.
+question: Bagaimana sebaiknya Anda mengonfigurasi dynamic refresh di azure-appconfiguration-provider?
+options:
+- id: a
+  text: Tempatkan kelima pengaturan di dalam satu Key Vault secret lalu restart container
+- id: b
+  text: Daftarkan satu WatchKey('Sentinel') di refresh_on, perbarui kelima pengaturan terlebih dahulu, lalu naikkan nilai Sentinel terakhir
+- id: c
+  text: Panggil load() di setiap handler rute HTTP yang masuk tanpa caching
+- id: d
+  text: Hapus semua label dan gunakan local.settings.json
+explanation:
+  correct: Memantau sentinel key melalui refresh_on memastikan config.refresh() memuat ulang seluruh batch konfigurasi hanya setelah semua pengeditan selesai dan Sentinel diperbarui.
+  wrong:
+    a: Merestart container tidak memenuhi persyaratan dynamic refresh tanpa restart dan menyalahgunakan Key Vault untuk pengaturan non-secret.
+    c: Memanggil load() pada setiap permintaan HTTP menimbulkan latensi tinggi dan throttling pada App Configuration.
+    d: local.settings.json adalah file pengembangan Azure Functions lokal, bukan penyimpanan konfigurasi terdistribusi yang aktif.

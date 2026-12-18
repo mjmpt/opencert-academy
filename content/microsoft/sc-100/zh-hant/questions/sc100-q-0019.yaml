@@ -1,0 +1,20 @@
+id: sc100-q-0019
+exam: sc-100
+lang: zh-hant
+scenario: 某混合式組織使用 AD FS 進行雲端驗證。在高階主管的復原能力審查中，架構師指出，如果勒索軟體導致內部部署資料中心停擺，使用者就無法登入 Microsoft 365 或 Azure 入口網站。
+question: 哪項混合式身分識別變更可消除對內部部署可用性的依賴，並新增外洩認證偵測功能？
+options:
+- id: a
+  text: 停用 Microsoft Entra ID Protection，並依賴本機 Windows NTLM
+- id: b
+  text: 從 AD FS 改用 Pass-through Authentication (PTA)，並只部署一個內部部署代理程式
+- id: c
+  text: 將驗證方式從 AD FS 遷移至 Microsoft Entra Password Hash Synchronization (PHS)，搭配 desktop SSO，並保留兩個僅限雲端的緊急存取帳戶
+- id: d
+  text: 將所有 AD FS token-signing 憑證移至公開的 GitHub repository，以供復原
+explanation:
+  correct: Password Hash Synchronization 會直接在 Entra ID 中驗證雲端使用者，即使內部部署網域控制站離線也能運作，並可啟用 Entra ID Protection 的外洩認證偵測功能。
+  wrong:
+    a: 停用 ID Protection 並使用 NTLM 會削弱驗證安全性，也會失去雲端復原能力。
+    b: PTA 會即時向內部部署 DC 驗證密碼，因此仍依賴內部部署服務可用性。
+    d: 公開 AD FS token-signing 憑證會讓攻擊者能夠偽造 Golden SAML tokens。

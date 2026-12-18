@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: zh-hant
+scenario: 某組織透過 entitlement management access packages 與供應商合作夥伴協作。政策要求，供應商員工的最後一項 access package 指派一到期，便立即封鎖其 B2B guest account 的登入，並在 30 天後刪除該帳戶。
+question: 要在哪裡設定這項自動清理行為？
+options:
+- id: a
+  text: Under Identity > Protection > Authentication methods > Registration campaign
+- id: b
+  text: Under Identity > External Identities > External collaboration settings
+- id: c
+  text: Under Identity governance > Entitlement management > Settings > Manage the lifecycle of external users
+- id: d
+  text: Under Enterprise applications > Admin consent settings
+explanation:
+  correct: Entitlement management 的外部使用者生命週期設定會在最後一項 access package 到期時自動封鎖登入，並在設定的天數後移除外部使用者。
+  wrong:
+    a: Registration campaigns 會提醒使用者設定 MFA/passkey，不會解除佈建 guest account。
+    b: External collaboration settings 管理邀請和 guest 讀取權限，不會在到期後自動刪除帳戶。
+    d: Admin consent settings 管理 OAuth 核准要求。

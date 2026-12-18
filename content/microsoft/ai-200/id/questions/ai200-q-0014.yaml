@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: id
+scenario: Pod AKS mengalami crash dan digantikan oleh Pod ReplicaSet baru dua jam lalu, sehingga kubectl logs tidak dapat lagi mengakses container yang dihentikan. Container Insights diaktifkan pada cluster.
+question: Tabel Log Analytics mana yang harus dikueri dengan KQL untuk memeriksa keluaran container lama dan kejadian peringatan Kubernetes?
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL dan AppRequests
+- id: b
+  text: ContainerLogV2 dan KubeEvents
+- id: c
+  text: AzureActivity dan AppDependencies
+- id: d
+  text: Hanya Perf dan Usage
+explanation:
+  correct: Azure Monitor Container Insights menyimpan stdout/stderr container AKS di ContainerLogV2 dan kejadian peringatan/normal cluster Kubernetes di KubeEvents.
+  wrong:
+    a: ContainerAppConsoleLogs_CL khusus untuk Azure Container Apps, bukan AKS.
+    c: AzureActivity melacak operasi control plane ARM, bukan stdout Pod atau kejadian kubelet.
+    d: Perf merekam penghitung kinerja host dan tidak menyimpan log stdout container atau alasan pengusiran Pod.

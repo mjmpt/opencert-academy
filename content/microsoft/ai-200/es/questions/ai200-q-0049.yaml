@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: es
+scenario: El cumplimiento normativo exige que, incluso si se vulnera una cuenta de administrador, los secretos eliminados de un Azure Key Vault de producción no puedan destruirse permanentemente antes de que venza el período de retención de soft-delete de 90 días.
+question: ¿Qué característica de Key Vault garantiza esto?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Directivas de acceso del vault sin RBAC
+- id: c
+  text: Fijar los identificadores de versión de los secretos en SecretClient
+- id: d
+  text: Establecer retention-days en 7
+explanation:
+  correct: Purge protection impide la eliminación permanente de vaults y secretos eliminados temporalmente hasta que transcurra el período de retención, y no se puede deshabilitar una vez activada.
+  wrong:
+    b: Las directivas de acceso heredadas no impiden que un usuario con privilegios purgue elementos eliminados temporalmente.
+    c: Fijar versiones en el código del cliente no protege los objetos del vault para evitar que se purguen.
+    d: Reducir retention-days a 7 acorta el período de recuperación en vez de bloquear las purgas prematuras.

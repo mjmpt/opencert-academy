@@ -1,0 +1,20 @@
+id: sc300-q-0020
+exam: sc-300
+lang: es
+scenario: Un atacante ha comprometido la cookie de sesión del navegador y la contraseña de un usuario. Un administrador deshabilita la cuenta en Microsoft Entra ID, pero quiere asegurarse de que todos los tokens de actualización existentes se invaliden inmediatamente en todas las aplicaciones.
+question: ¿Qué cmdlet de PowerShell debe ejecutar el administrador además de deshabilitar la cuenta?
+options:
+- id: a
+  text: Start-ADSyncSyncCycle -PolicyType Delta
+- id: b
+  text: Reset-MgUserAuthenticationMethod
+- id: c
+  text: Remove-MgDirectoryRoleMemberByRef
+- id: d
+  text: Revoke-MgUserSignInSession
+explanation:
+  correct: Deshabilitar una cuenta impide nuevos inicios de sesión, mientras que Revoke-MgUserSignInSession restablece signInSessionsValidFromDateTime e invalida todos los tokens de actualización existentes.
+  wrong:
+    a: Ejecutar una sincronización delta sincroniza atributos de AD y no invalida por sí solo los tokens de actualización de la nube.
+    b: Eliminar un método de autenticación no invalida inmediatamente los tokens de actualización existentes que tenga un atacante.
+    c: Eliminar roles de directorio quita los privilegios de administración, pero mantiene válidas las sesiones de usuario activas.

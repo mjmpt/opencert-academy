@@ -1,0 +1,20 @@
+id: ghc-q-0002
+exam: github-copilot
+lang: pt-br
+scenario: Uma equipe de plataforma está elaborando diretrizes internas de governança de IA alinhadas à estrutura de IA responsável da Microsoft e do GitHub. A equipe quer uma regra que estabeleça que os engenheiros continuam responsáveis pelo código enviado à produção, mesmo quando o Copilot escreve o primeiro rascunho.
+question: A qual princípio de IA responsável esse requisito se refere diretamente?
+options:
+- id: a
+  text: Inclusão
+- id: b
+  text: Responsabilização
+- id: c
+  text: Equidade
+- id: d
+  text: Confiabilidade e segurança
+explanation:
+  correct: A responsabilização estabelece que as pessoas continuam responsáveis pela forma como os sistemas de IA são usados e pelo código integrado à produção.
+  wrong:
+    a: A inclusão se concentra em apoiar usuários diversos e necessidades de acessibilidade.
+    c: A equidade se concentra em tratar as pessoas de forma justa e prevenir vieses algorítmicos.
+    d: A confiabilidade e segurança se concentram na dependabilidade do sistema, na precisão e no comportamento seguro diante de falhas.

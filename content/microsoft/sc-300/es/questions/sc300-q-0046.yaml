@@ -1,0 +1,20 @@
+id: sc300-q-0046
+exam: sc-300
+lang: es
+scenario: Una directiva de aplicaciones OAuth en Microsoft Defender for Cloud Apps genera alertas sobre una aplicación de terceros no verificada que tiene permisos de alto privilegio Mail.ReadWrite en 60 buzones. El analista del SOC hace clic en Ban app.
+question: ¿Qué sucede en Microsoft Entra ID cuando se prohíbe la aplicación OAuth?
+options:
+- id: a
+  text: Las cuentas de usuario que dieron su consentimiento se eliminan permanentemente
+- id: b
+  text: La Enterprise application asociada (service principal) se deshabilita para los inicios de sesión de usuarios en Microsoft Entra ID
+- id: c
+  text: Solo se purgan los registros de Cloud Discovery de esa aplicación
+- id: d
+  text: Se restablecen todas las directivas de acceso condicional del tenant
+explanation:
+  correct: Prohibir una aplicación OAuth en Defender for Cloud Apps deshabilita la Enterprise application correspondiente (service principal) en Microsoft Entra ID y bloquea el acceso futuro.
+  wrong:
+    a: Las cuentas de usuario permanecen intactas; solo se deshabilita la aplicación OAuth maliciosa o no aprobada.
+    c: La prohibición deshabilita la ejecución de la aplicación, no borra los registros de detección.
+    d: Prohibir una aplicación OAuth nunca restablece las directivas de Conditional Access.

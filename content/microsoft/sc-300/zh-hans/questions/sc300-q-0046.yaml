@@ -1,0 +1,20 @@
+id: sc300-q-0046
+exam: sc-300
+lang: zh-hans
+scenario: Microsoft Defender for Cloud Apps 中的一项 OAuth 应用策略会针对一个未经验证的第三方应用发出警报。该应用在 60 个邮箱中持有高权限 Mail.ReadWrite 权限。SOC 分析员点击 Ban app。
+question: 在 Microsoft Entra ID 中，禁止该 OAuth 应用后会发生什么？
+options:
+- id: a
+  text: 已同意该应用的用户帐户会被永久删除
+- id: b
+  text: 关联的 Enterprise application (service principal) 会在 Microsoft Entra ID 中被禁用，无法供用户登录
+- id: c
+  text: 只会清除该应用的 Cloud Discovery 日志
+- id: d
+  text: 租户中的所有 Conditional Access 策略都会重置
+explanation:
+  correct: 在 Defender for Cloud Apps 中禁止 OAuth 应用后，Microsoft Entra ID 中对应的 Enterprise application (service principal) 会被禁用，从而阻止后续访问。
+  wrong:
+    a: 用户帐户会保留；只有恶意或未经批准的 OAuth 应用会被禁用。
+    c: 禁止操作会禁用应用执行，而不会删除发现日志。
+    d: 禁止 OAuth 应用不会重置 Conditional Access 策略。

@@ -1,0 +1,20 @@
+id: sc300-q-0030
+exam: sc-300
+lang: zh-hant
+scenario: 您部署 Microsoft Entra Private Access，使用 Quick Access 為所有員工涵蓋 *.corp.internal，並另外為 sap.corp.internal 建立專用的 Global Secure Access 企業應用程式，只指派給 Finance，並要求 Phishing-resistant MFA。
+question: 非 Finance 員工嘗試連線至 sap.corp.internal 時會發生什麼情況？
+options:
+- id: a
+  text: 允許存取，因為 Quick Access 涵蓋 *.corp.internal
+- id: b
+  text: 拒絕存取，因為範圍更明確的每個應用程式 Global Secure Access 應用程式政策會覆寫 Quick Access
+- id: c
+  text: 流量會自動改用 Microsoft Entra Internet Access
+- id: d
+  text: Quick Access 會刪除每個應用程式的 Enterprise application
+explanation:
+  correct: 當 FQDN 或 IP 區段同時符合 Quick Access 和特定 Global Secure Access 應用程式時，範圍更明確的每個應用程式企業應用程式及其 Conditional Access 政策會優先套用。
+  wrong:
+    a: 範圍廣泛的萬用字元 Quick Access 規則不會略過限制更嚴格的每個應用程式 Private Access 指派。
+    c: 由 Private Access 路由的私人內部 FQDN 不會改用 Internet Access。
+    d: Quick Access 永遠不會刪除其他 Global Secure Access 企業應用程式。

@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: zh-hant
+scenario: 您想在 Microsoft Entra 系統管理中心部署內建的 Conditional Access Insights and Reporting 活頁簿，以及 Sign-ins using legacy authentication 活頁簿。
+question: Microsoft Entra 活頁簿要顯示任何遙測資料，必須先完成什麼設定？
+options:
+- id: a
+  text: 啟用 Security Defaults
+- id: b
+  text: 在每部工作站安裝 Microsoft Entra Connect Health agent
+- id: c
+  text: 設定 Diagnostic settings，將 Microsoft Entra SignInLogs 傳送至 Azure Monitor Log Analytics workspace（需具備 Entra ID P1 或 P2）
+- id: d
+  text: 發佈 Application Proxy connector
+explanation:
+  correct: Microsoft Entra Workbooks 是 Azure Monitor 儀表板，會查詢透過 Diagnostic settings 填入資料的 Log Analytics workspace（需要 P1 或 P2）。
+  wrong:
+    a: Security Defaults 不會將資料提供給 Log Analytics 活頁簿。
+    b: Connect Health 監控 AD DS、AD FS 和 Connect Sync 伺服器，不會為活頁簿提供工作站登入資料。
+    d: Application Proxy connector 用於發佈內部部署 Web 應用程式，不會為 Entra Workbooks 填入資料。

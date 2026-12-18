@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: ar
+scenario: يحتاج فريق منصة AI إلى تخزين خاص للحاويات مع اتصال Azure Private Link ونسخ متماثل جغرافيًا بين East US 2 وWest Europe.
+question: أي مستوى خدمة من Azure Container Registry ينبغي توفيره؟
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: يضيف مستوى Premium في Azure Container Registry نقاط نهاية خاصة لـ Private Link، والنسخ المتماثل الجغرافي، وموثوقية المحتوى، وسياسات الاحتفاظ بالبيانات التعريفية غير الموسومة.
+  wrong:
+    b: يدعم Standard أحمال عمل الإنتاج في منطقة واحدة، لكنه لا يتضمن Private Link أو النسخ المتماثل الجغرافي.
+    c: يستهدف Basic أحمال عمل التطوير والاختبار الصغيرة، ولا يتضمن Private Link أو النسخ المتماثل الجغرافي.
+    d: Consumption خطة بلا خوادم لـ Azure Functions وContainer Apps، وليس SKU لـ ACR.

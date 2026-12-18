@@ -1,0 +1,20 @@
+id: sc300-q-0026
+exam: sc-300
+lang: zh-hant
+scenario: 您希望 Microsoft Entra ID Protection 中被標記為 High user risk 的使用者在登入時自動自行修復，無須提交 IT 服務單。
+question: 應如何設定 Conditional Access 政策？
+options:
+- id: a
+  text: 只指定 Office 365，條件設為 Sign-in risk = Low，Grant = Block access
+- id: b
+  text: 指定 All cloud apps，條件設為 User risk = High，Grant = Require MFA 和 Require password change
+- id: c
+  text: 指定 All cloud apps，條件設為 User risk = High，Grant = Require compliant device only
+- id: d
+  text: 啟用以 Voice calls 為目標的 Registration campaign
+explanation:
+  correct: 對 High user risk 使用者，要求他們在 All cloud apps 中完成 MFA 和安全的密碼變更；使用者完成密碼變更後，系統就會自動修復風險。
+  wrong:
+    a: 封鎖 Low sign-in risk 會干擾一般使用者，也無法修復 User risk。
+    c: 僅要求裝置合規性無法修復遭入侵的使用者認證資料。
+    d: Registration campaigns 會協助使用者改用 Authenticator 或 FIDO2 passkeys，無法修復外洩的密碼。

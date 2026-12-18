@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: es
+scenario: Un equipo de ingeniería implementa en Azure Container Apps un trabajador de inserción de vectores de PDF en segundo plano con minReplicas establecido en 0 para ahorrar costos durante la noche.
+question: ¿Qué configuración de regla de escalado permite que el trabajador reduzca a cero réplicas cuando está inactivo y vuelva a escalar cuando lleguen tareas?
+options:
+- id: a
+  text: Una regla de escalado KEDA personalizada azure-servicebus que supervise la profundidad de la cola
+- id: b
+  text: Una regla de escalado por uso de memoria establecida en 80 %
+- id: c
+  text: Una regla de escalado por uso de CPU establecida en 70 %
+- id: d
+  text: No configurar reglas de escalado en la revisión
+explanation:
+  correct: Los escaladores KEDA personalizados (como azure-servicebus), las reglas HTTP y las reglas TCP pueden reducir a cero y reactivarse desde cero cuando llegan eventos.
+  wrong:
+    b: Las reglas de escalado por memoria tampoco pueden escalar desde o hasta cero réplicas.
+    c: Las reglas de escalado por CPU no pueden escalar desde o hasta cero réplicas porque no hay telemetría de CPU cuando no hay réplicas.
+    d: Sin reglas de escalado para un trabajador en segundo plano, Container Apps no escala automáticamente desde cero cuando llegan mensajes a la cola.

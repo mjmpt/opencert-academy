@@ -1,0 +1,16 @@
+id: sc300-q-0058
+exam: sc-300
+lang: de
+scenario: "Ein Cloud-Plattformteam möchte, dass Ingenieure sowohl die Microsoft Entra-Rolle Application Administrator als auch die Azure RBAC-Rolle Key Vault Secrets Officer in einer einzigen PIM-Anfrage aktivieren können."
+question: "Welche Konfiguration erfüllt diese Anforderung?"
+options:
+  - { id: a, text: "Eine dynamische Sicherheitsgruppe erstellen und in PIM für Gruppen einbinden" }
+  - { id: b, text: "Eine reine Cloud-Sicherheitsgruppe mit Rollenzuweisungsfähigkeit (isAssignableToRole = true) erstellen, ihr beide Rollen zuweisen und sie in PIM für Gruppen einbinden" }
+  - { id: c, text: "Eine aus lokalem AD synchronisierte Sicherheitsgruppe erstellen und in PIM für Gruppen einbinden" }
+  - { id: d, text: "Beide Rollen unter Rollen und Administratoren dauerhaft aktiv zuweisen" }
+explanation:
+  correct: "PIM für Gruppen ermöglicht es, mit einer einzigen Gruppenaktivierung gebündelte Entra-Rollen und Azure RBAC-Rollen zu gewähren, sofern die Gruppe rein in der Cloud liegt, zugewiesen (nicht dynamisch) ist und für Entra-Rollen mit isAssignableToRole = true erstellt wurde."
+  wrong:
+    a: "Dynamische Gruppen werden weder in PIM für Gruppen noch für Entra-Rollenzuweisungen unterstützt."
+    c: "Aus dem lokalen Verzeichnis synchronisierte Gruppen werden in PIM für Gruppen nicht unterstützt."
+    d: "Dauerhaft aktive Zuweisungen verstoßen gegen das Just-in-Time-Prinzip der geringsten Rechte."

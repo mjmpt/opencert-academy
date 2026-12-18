@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: zh-hant
+scenario: 開發人員使用 VectorDistance(c.contentVector, @queryVec) 撰寫 Cosmos DB SQL 查詢，以尋找相符區塊，但發現 RU 消耗偏高且回應速度緩慢。
+question: VectorDistance 查詢需要哪個關鍵 SQL 子句，才能限制 RU 費用和延遲？
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: 搭配 ORDER BY VectorDistance(c.contentVector, @queryVec) 使用 SELECT TOP N
+explanation:
+  correct: Microsoft Learn 明確要求將 ORDER BY VectorDistance(...) 與 TOP N 子句搭配使用，讓向量搜尋在找到距離最近的前 N 個相符項目後停止，避免掃描過多結果。
+  wrong:
+    a: GROUP BY 不會限制最近鄰候選項目的掃描範圍。
+    b: SELECT DISTINCT * 會增加去重負擔，卻無法限制最近鄰搜尋結果數量。
+    c: 傳回 10,000 筆結果會違背 top-k 擷取的目的，並增加 RU 費用。

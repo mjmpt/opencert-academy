@@ -1,0 +1,20 @@
+id: sc300-q-0005
+exam: sc-300
+lang: ja
+scenario: 管理者が 12 日前に Microsoft Entra 管理センターでクラウド専用ユーザー アカウントを誤って削除しましたが、Deleted users から完全削除していません。
+question: 管理者が今日そのユーザーを復元すると、どうなりますか？
+options:
+- id: a
+  text: 30 日の期間内であれば、元の Object ID とグループ メンバーシップを保持したまま復元される
+- id: b
+  text: 新しい Object ID が付与され、すべてのセキュリティ グループに再追加する必要がある
+- id: c
+  text: 論理削除の期間は 7 日間のみのため、アカウントを復元できない
+- id: d
+  text: クラウド ユーザーを復元できるのはオンプレミスの Active Directory Recycle Bin からのみである
+explanation:
+  correct: Microsoft Entra で論理削除されたユーザーは 30 日間復元可能です。元の Object ID とほとんどのメンバーシップは維持されます。
+  wrong:
+    b: 30 日以内に復元すれば、Object ID は新しいものに置き換わらず、元のものが維持されます。
+    c: Microsoft Entra ID の論理削除の保持期間は 7 日間ではなく 30 日間です。
+    d: クラウド専用ユーザーは Microsoft Entra ID で直接管理、復元します。オンプレミスの AD DS では行いません。

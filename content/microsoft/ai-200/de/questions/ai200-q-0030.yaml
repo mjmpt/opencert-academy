@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: de
+scenario: Ein KI-Dienst benötigt einen Azure Managed Redis-Cache mit mehr als 1 TB, um Benutzer-Feature-Vektoren zu speichern. 15 % der Schlüssel werden ständig abgerufen, während 85 % kalte historische Schlüssel sind. Geringe Schwankungen bei der Tail-Latenz sind akzeptabel, um Kosten zu senken.
+question: Welche Azure Managed Redis-Stufe passt zu diesem Zugriffsmuster?
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: Flash Optimized speichert ungefähr 20 % der Daten im RAM und 80 % auf NVMe-Flash-Speicher. Die Stufe ist für sehr große Datensätze mit heißen und kalten Daten ausgelegt und bietet geringere Kosten pro GB.
+  wrong:
+    a: Balanced hält alle Daten im RAM und bietet ein Verhältnis von Arbeitsspeicher zu vCPU von 4:1. Für kalte Datensätze mit mehreren Terabyte ist diese Stufe teurer.
+    c: Compute Optimized maximiert vCPUs und Shards pro GB im RAM für extrem hohen Durchsatz, statt NVMe-Speicherkapazität bereitzustellen.
+    d: Memory Optimized hält alle Daten im RAM und bietet weniger vCPUs pro GB, statt kalte Werte auf NVMe-Flash-Speicher auszulagern.

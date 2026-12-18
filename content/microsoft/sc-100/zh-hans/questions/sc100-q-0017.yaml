@@ -1,0 +1,20 @@
+id: sc100-q-0017
+exam: sc-100
+lang: zh-hans
+scenario: 某能源公用事业公司使用 MITRE ATT&CK 选项卡评估其 Microsoft Sentinel 检测覆盖范围，发现 ICS 矩阵和 Mobile 矩阵中均没有有效覆盖，尽管 Enterprise Windows 覆盖良好。
+question: 为了建立 Mobile 和 ICS 检测覆盖范围，架构师必须集成哪些遥测来源和解决方案？
+options:
+- id: a
+  text: 用于 Mobile 技术的 Microsoft Defender for Endpoint Mobile（通过 Intune），以及用于 ICS 技术的 Microsoft Defender for IoT OT 传感器
+- id: b
+  text: 仅使用 Azure DDoS Protection 日志和 Azure Storage 指标
+- id: c
+  text: Windows LAPS 审核事件和 Azure Backup 保管库日志
+- id: d
+  text: Purview Compliance Manager PDF 导出文件
+explanation:
+  correct: MITRE ATT&CK Mobile 覆盖需要移动终结点遥测数据（在 iOS/Android 上运行的 Defender for Endpoint，以及 Intune）；ICS 覆盖则需要 Microsoft Defender for IoT 传感器提供的被动 OT/SCADA 可见性和 ICS 分析规则。
+  wrong:
+    b: DDoS 和 Storage 日志无法检测移动设备威胁或工业 PLC 协议异常。
+    c: LAPS 和 Backup 日志涵盖 Windows 管理员密码和保管库恢复，不涵盖 Mobile 或 ICS 战术。
+    d: Compliance Manager 报告不提供用于 MITRE ATT&CK 检测的实时安全遥测数据。

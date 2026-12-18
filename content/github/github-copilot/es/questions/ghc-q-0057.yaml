@@ -1,0 +1,20 @@
+id: ghc-q-0057
+exam: github-copilot
+lang: es
+scenario: Una organización habilita `Suggestions matching public code = Allow` en un entorno de pruebas de código abierto y un desarrollador acepta una función auxiliar de ordenamiento sugerida en IntelliJ IDEA. Más tarde, durante una revisión jurídica, le preguntan qué repositorio público y qué licencia coincidían con esa sugerencia.
+question: ¿Dónde puede encontrar el desarrollador la URL coincidente y la etiqueta de licencia?
+options:
+- id: a
+  text: Buscar `[Public Code References]` en el archivo de registro del IDE de JetBrains (`idea.log`)
+- id: b
+  text: Consultar el registro de auditoría de la empresa con `action:copilot.public_code_snippet`
+- id: c
+  text: Revisar `~/.copilot/session-state/` en busca de un archivo auxiliar `.license`
+- id: d
+  text: Ejecutar `copilot workflow run license-check`
+explanation:
+  correct: Cuando se permite código público coincidente, o el modo `Block` no es compatible, los IDE compatibles, como los de JetBrains, registran entradas `[Public Code References]` en `idea.log` con la ubicación del archivo, las URL coincidentes de GitHub y las etiquetas de licencia.
+  wrong:
+    b: Los registros de auditoría de la empresa no registran sugerencias de código individuales del IDE ni coincidencias con referencias de código público.
+    c: '`~/.copilot/session-state/` almacena registros locales de sesiones de CLI o de aplicaciones, no entradas del registro de referencias de código público del IDE de JetBrains.'
+    d: No existe un comando integrado `copilot workflow run license-check` para las aceptaciones de sugerencias en línea del IDE.

@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: ar
+scenario: تعطّل Pod في AKS واستُبدل بـ Pod جديد من ReplicaSet قبل ساعتين، لذا لم يعد kubectl logs قادرًا على الوصول إلى الحاوية المتوقفة. وميزة Container Insights مفعّلة في المجموعة.
+question: ما الجدولين في Log Analytics اللذين ينبغي الاستعلام عنهما باستخدام KQL لفحص مخرجات الحاوية القديمة وأحداث تحذير Kubernetes؟
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL وAppRequests
+- id: b
+  text: ContainerLogV2 وKubeEvents
+- id: c
+  text: AzureActivity وAppDependencies
+- id: d
+  text: Perf وUsage فقط
+explanation:
+  correct: تخزّن Azure Monitor Container Insights مخرجات stdout/stderr لحاويات AKS في ContainerLogV2، وأحداث التحذير والأحداث العادية للمجموعة في KubeEvents.
+  wrong:
+    a: يخص ContainerAppConsoleLogs_CL Azure Container Apps، وليس AKS.
+    c: يتتبع AzureActivity عمليات مستوى التحكم في ARM، وليس مخرجات stdout لـ Pod أو أحداث kubelet.
+    d: يسجل Perf عدادات أداء المضيف، ولا يخزن سجلات stdout للحاويات أو أسباب إخلاء Pod.

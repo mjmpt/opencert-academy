@@ -1,0 +1,20 @@
+id: sc300-q-0025
+exam: sc-300
+lang: ko
+scenario: SOC 분석가에게 Conditional Access 정책을 편집할 수는 없지만 ID Protection 보고서를 보고 오탐 사용자 위험을 해제할 수 있는 최소 권한의 Microsoft Entra 역할이 필요합니다.
+question: 어떤 역할을 할당해야 하나요?
+options:
+- id: a
+  text: Security Operator
+- id: b
+  text: Security Reader
+- id: c
+  text: Conditional Access Administrator
+- id: d
+  text: Global Administrator
+explanation:
+  correct: Security Operator는 Microsoft Entra ID Protection에서 사용자 위험을 해제하거나 사용자가 침해되었다고 확인하는 데 필요한 최소 권한 역할입니다.
+  wrong:
+    b: Security Reader는 위험 보고서를 볼 수 있지만 위험을 해제하거나 침해를 확인할 수 없습니다.
+    c: Conditional Access Administrator는 위험 분류가 아니라 Conditional Access 정책을 관리합니다.
+    d: Global Administrator는 테넌트 전체 제어 권한을 부여하므로 최소 권한 원칙에 위배됩니다.

@@ -1,0 +1,20 @@
+id: sc300-q-0025
+exam: sc-300
+lang: es
+scenario: Un analista de SOC necesita el rol de Microsoft Entra con menos privilegios que permita ver los informes de ID Protection y descartar el riesgo de un usuario como falso positivo, sin poder editar las directivas de Conditional Access.
+question: ¿Qué rol debería asignarle?
+options:
+- id: a
+  text: Security Operator
+- id: b
+  text: Security Reader
+- id: c
+  text: Conditional Access Administrator
+- id: d
+  text: Global Administrator
+explanation:
+  correct: Security Operator es el rol con menos privilegios necesario para descartar el riesgo de un usuario o confirmar que las credenciales de un usuario de Microsoft Entra ID se han visto comprometidas.
+  wrong:
+    b: Security Reader puede ver los informes de riesgo, pero no puede descartar el riesgo ni confirmar que las credenciales se hayan visto comprometidas.
+    c: Conditional Access Administrator administra las directivas de Conditional Access, no la clasificación de riesgos.
+    d: Global Administrator concede control total del tenant e infringe el principio de privilegios mínimos.

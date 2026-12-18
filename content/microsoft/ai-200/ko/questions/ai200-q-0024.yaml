@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: ko
+scenario: PostgreSQL 테이블에 vector_cosine_ops를 사용하는 HNSW 인덱스가 있습니다. RAG 쿼리는 WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5 조건을 사용하지만, 소규모 테넌트에 행이 50개 있는데도 2개만 반환합니다.
+question: 쿼리가 5개보다 적은 행을 반환하는 이유는 무엇이며, recall을 어떻게 높이나요?
+options:
+- id: a
+  text: 행을 삽입하기 전에 빈 테이블에 IVFFlat 인덱스를 다시 만듭니다
+- id: b
+  text: <=> 연산자가 cosine distance 대신 L2 distance를 계산합니다. 인덱스를 vector_l2_ops로 전환합니다
+- id: c
+  text: PostgreSQL LIMIT 5가 tenant_id를 확인하기 전에 인덱스 스캔 횟수를 제한합니다
+- id: d
+  text: HNSW 인덱스는 ef_search 후보를 살펴본 후 필터링합니다. 트랜잭션 내에서 SET LOCAL을 사용해 hnsw.ef_search를 높이거나 iterative index scans를 활성화합니다
+explanation:
+  correct: ANN 인덱스는 tenant_id로 필터링하기 전에 ef_search만큼의 전역 이웃 후보를 살펴봅니다. hnsw.ef_search를 높이거나 SET LOCAL로 범위를 지정하거나 iterative scans를 사용하면 LIMIT 5에 해당하는 결과를 찾을 때까지 더 깊이 검색합니다.
+  wrong:
+    a: 빈 테이블에 IVFFlat을 만들면 k-means 클러스터가 제대로 형성되지 않아 recall이 낮아집니다.
+    b: <=>는 cosine distance 연산자이며 vector_cosine_ops와 올바르게 연결됩니다. vector_l2_ops로 바꾸면 인덱스를 사용할 수 없습니다.
+    c: LIMIT 5는 WHERE 필터 이후 반환되는 행 수를 제한하므로 결과가 적은 근본 원인이 아닙니다. 낮은 ef_search 때문에 후보 풀이 부족한 것입니다.

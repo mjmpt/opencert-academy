@@ -1,0 +1,20 @@
+id: sc100-q-0025
+exam: sc-100
+lang: ko
+scenario: 원격 Tier 0 ID 엔지니어는 현재 표준 기업용 Windows 노트북 안에서 실행되는 격리 VM을 통해 Microsoft Entra ID 및 Azure 구독을 관리합니다. 같은 노트북에서 Outlook 이메일을 읽고 웹을 탐색하기도 합니다.
+question: 이 설계가 Microsoft Privileged Access Workstation (PAW) 요구 사항을 충족하지 못하는 이유는 무엇이며, 어떤 설계로 대체해야 하나요?
+options:
+- id: a
+  text: 위험한 표준 호스트 OS가 침해되면 관리자 VM의 키 입력과 메모리가 노출됩니다. Conditional Access 디바이스 필터로 제한된 전용 하드닝 Entra 조인 PAW 하드웨어를 배포합니다.
+- id: b
+  text: VM은 Wi-Fi에 연결할 수 없다는 점만 문제이므로 Ethernet으로 바꾸면 위험이 해결됩니다.
+- id: c
+  text: 사용자가 매주 브라우저 쿠키를 삭제하기만 하면 표준 기업용 노트북도 Tier 0에 사용할 수 있습니다.
+- id: d
+  text: 개인 BYOD 스마트폰에서 Global Admin 액세스를 허용하여 PAW를 대체합니다.
+explanation:
+  correct: Clean-source 원칙에 따라 더 낮은 권한의 위험한 호스트에서 더 높은 권한의 관리자 VM을 실행할 수 없습니다. 원격 Tier 0 관리자는 WDAC 및 Conditional Access 디바이스 필터를 갖춘 전용 하드닝 PAW 하드웨어를 사용해야 합니다.
+  wrong:
+    b: 네트워크 연결 방식(Ethernet 또는 Wi-Fi)은 관리자 VM을 호스트 메모리 노출이나 키로거로부터 격리하지 않습니다.
+    c: 쿠키를 삭제해도 엔드포인트 맬웨어나 자격 증명 덤핑으로부터 권한 토큰을 보호할 수 없습니다.
+    d: BYOD 스마트폰은 Tier 0의 Clean-source 하드웨어 격리 원칙을 위반합니다.

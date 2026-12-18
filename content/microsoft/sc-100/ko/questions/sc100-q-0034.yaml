@@ -1,0 +1,20 @@
+id: sc100-q-0034
+exam: sc-100
+lang: ko
+scenario: 자회사를 인수한 뒤 CISO는 내부 CMDB에 기록되지 않은 오래된 공개 마케팅 웹사이트, 사용 중지한 클라우드 앱을 가리키는 연결이 끊긴 DNS CNAME 레코드, 만료된 TLS 인증서가 있는지 확인하려고 합니다.
+question: 에이전트나 내부 자격 증명 없이 알려지지 않은 인터넷 연결 자산을 찾아내는 Microsoft 솔루션은 무엇인가요?
+options:
+- id: a
+  text: Microsoft Entra Private Access
+- id: b
+  text: Microsoft Defender External Attack Surface Management (Defender EASM)
+- id: c
+  text: Azure Bastion
+- id: d
+  text: Microsoft Purview Exact Data Match
+explanation:
+  correct: Defender EASM은 초기 시드에서 시작해 공개 DNS, WHOIS, SSL/TLS 메타데이터를 지속적으로 검색합니다. 외부 관점에서 알려지지 않은 외부 섀도 자산, 연결이 끊긴 DNS, 엣지 노출을 찾아냅니다.
+  wrong:
+    a: Entra Private Access는 알려진 내부 프라이빗 앱에 ZTNA 연결을 제공합니다.
+    c: Azure Bastion은 Azure VNet 내에서 대화형 RDP/SSH 연결을 보호합니다.
+    d: Exact Data Match는 Purview Data Map 내부의 구조화된 민감 기록을 분류합니다.

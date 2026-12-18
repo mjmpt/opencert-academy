@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: zh-hans
+scenario: 你需要在生产环境中测试新的 Container App 映像修订版，将 15% 的实时 HTTP 流量分配给该修订版，同时将 85% 保留给稳定修订版，并为 QA 提供专用 URL 以直接测试。
+question: 应如何配置 Container App？
+options:
+- id: a
+  text: 使用单修订版模式，并为活动修订版附加两个标签
+- id: b
+  text: 使用 concurrentRequests 设为 15 的 HTTP 缩放规则
+- id: c
+  text: 在同一虚拟网络中部署两个单独的 Container Apps 环境
+- id: d
+  text: 启用多修订版模式，分配 85/15 的流量权重，并为金丝雀修订版添加标签
+explanation:
+  correct: 多修订版模式可让两个修订版同时保持活动状态，以便拆分流量权重，使权重总和为 100%，并为 QA 直接测试分配标签 URL。
+  wrong:
+    a: 单修订版模式一次只运行一个活动修订版，无法在两个修订版之间拆分流量。
+    b: 缩放规则用于控制每个修订版的副本数，不用于在修订版之间按百分比分配流量。
+    c: 单独的环境会完全隔离应用，无法在同一应用的修订版之间拆分入口流量。

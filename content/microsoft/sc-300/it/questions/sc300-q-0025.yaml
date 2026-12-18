@@ -1,0 +1,16 @@
+id: sc300-q-0025
+exam: sc-300
+lang: it
+scenario: "Un analista SOC necessita del ruolo Microsoft Entra con privilegi minimi che consenta di visualizzare i report di ID Protection e ignorare i rischi utente falsi positivi senza poter modificare i criteri di Conditional Access."
+question: "Quale ruolo deve assegnare?"
+options:
+  - { id: a, text: "Security Operator" }
+  - { id: b, text: "Security Reader" }
+  - { id: c, text: "Conditional Access Administrator" }
+  - { id: d, text: "Global Administrator" }
+explanation:
+  correct: "Security Operator è il ruolo con privilegi minimi necessario per ignorare i rischi utente o confermare la compromissione degli utenti in Microsoft Entra ID Protection."
+  wrong:
+    b: "Security Reader può visualizzare i report sui rischi, ma non può ignorare i rischi né confermare una compromissione."
+    c: "Conditional Access Administrator gestisce i criteri di Conditional Access anziché la valutazione dei rischi."
+    d: "Global Administrator concede il controllo completo del tenant e viola il principio del privilegio minimo."

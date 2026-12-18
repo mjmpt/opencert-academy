@@ -1,0 +1,16 @@
+id: sc300-q-0003
+exam: sc-300
+lang: zh-hans
+scenario: "您需要一个自定义 Microsoft Entra 角色，使 DevOps 工程师能够更新单个 App registration 的凭据，而不授予编辑其他应用注册的权限。"
+question: "以下哪项先决条件和步骤组合满足此要求？"
+options:
+  - { id: a, text: "克隆内置的 Application Administrator 角色并将其作用域限定为目录" }
+  - { id: b, text: "将该工程师添加到包含该应用注册的标准管理单元" }
+  - { id: c, text: "从头创建具有凭据更新权限的自定义角色，并将其作用域限定为该单个 App registration" }
+  - { id: d, text: "在“用户设置”中将“用户可以注册应用程序”设置为“是”" }
+explanation:
+  correct: "自定义角色（需要 P1 或 P2 许可证及 Privileged Role Administrator 权限）不支持克隆内置角色；从头创建具有凭据更新权限的自定义角色后，可将其作用域限定为单个 App registration。"
+  wrong:
+    a: "在 Microsoft Entra ID 中无法通过克隆内置角色来创建自定义角色。"
+    b: "管理单元支持用户、组和设备，不支持应用注册。"
+    d: "允许所有用户注册应用并不会授予对现有企业应用更新凭据的访问权限。"

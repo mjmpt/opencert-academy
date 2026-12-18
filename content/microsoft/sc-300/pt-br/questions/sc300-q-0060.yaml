@@ -1,0 +1,20 @@
+id: sc300-q-0060
+exam: sc-300
+lang: pt-br
+scenario: Uma organização quer que a ativação da função Global Administrator no PIM imponha Phishing-resistant MFA e exija que os administradores entrem de uma estação de trabalho de acesso privilegiado (PAW) compatível no momento da ativação.
+question: O que você deve configurar nas definições da função Global Administrator no PIM?
+options:
+- id: a
+  text: Definir On activation, require como None e confiar no SSPR
+- id: b
+  text: Usar apenas Azure MFA nas definições da função no PIM
+- id: c
+  text: Definir Maximum activation duration como 24 hours com Approval desabilitado
+- id: d
+  text: Definir On activation, require como Microsoft Entra Conditional Access authentication context vinculado a uma política de Conditional Access que exija Phishing-resistant MFA e filtro de dispositivo compatível
+explanation:
+  correct: Vincular a ativação do PIM a um contexto de autenticação de Conditional Access impõe requisitos granulares de Conditional Access, como Phishing-resistant MFA e filtros de dispositivo, no momento da ativação da função.
+  wrong:
+    a: Definir On activation, require como None não impõe verificação adicional na ativação.
+    b: A solicitação integrada do Azure MFA no PIM aceita qualquer método de MFA registrado, incluindo notificações push ou SMS, em vez de impor MFA resistente a phishing e conformidade do dispositivo.
+    c: Uma duração de 24 horas sem aprovação enfraquece os controles de privilégio e não impõe o uso de dispositivos FIDO2 ou PAW.

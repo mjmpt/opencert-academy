@@ -1,0 +1,20 @@
+id: ghc-q-0050
+exam: github-copilot
+lang: ja
+scenario: フロントエンドチームは、`/api/product/{id}`からデータを取得するReactの商品詳細コンポーネントを開発しています。本番バックエンドに接続せず、データ表示とAPIエラー状態の両方を検証する自動ブラウザーE2Eテストを作りたいと考えています。
+question: チームはE2Eテストを作るようCopilotにどう指示すべきですか？
+options:
+- id: a
+  text: '`README.md`内でインラインのghost textを使い、手動でクリックする手順を記述する'
+- id: b
+  text: Playwright（またはCypress/Selenium）を指定し、`#file`で既存のテストファイルを参照して、成功ケースとエラーケースの両方でAPIレスポンスをmockするようCopilotに指示する
+- id: c
+  text: mockを使わず、Playwrightを本番のcheckoutデータベースに直接接続する
+- id: d
+  text: '`copilot init`を使い、CSSファイルからPlaywrightのアサーションを自動生成する'
+explanation:
+  correct: GitHubのE2Eテストcookbookでは、Playwrightなどのテストフレームワークを指定し、`#file`で参考となるテストを提示して、APIレスポンスをmockしながら動的なDOM状態を検証する方法が紹介されています。
+  wrong:
+    a: READMEに手動手順を書いても、CIで実行される自動E2E検証にはなりません。
+    c: E2Eコンポーネントテストでは、本番データではなくAPIエンドポイントをmockするか、分離されたテスト用フィクスチャを使うべきです。
+    d: '`copilot init`が作成するのはカスタム指示ファイルであり、PlaywrightのE2Eテストスイートではありません。'

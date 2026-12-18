@@ -1,0 +1,20 @@
+id: sc100-q-0001
+exam: sc-100
+lang: zh-hans
+scenario: 某医疗服务提供商使用 Microsoft Security Exposure Management，降低其 2,000 台服务器和 40 个云订阅的业务中断风险。安全工程师目前严格按照 CVSS 分数修补漏洞。
+question: 你应建议采取什么措施，以便工程团队优先处理对核心患者系统构成最大运营风险的漏洞？
+options:
+- id: a
+  text: 在 Critical Asset Management 中将核心临床系统分类，并优先修复通往这些系统的攻击路径瓶颈
+- id: b
+  text: 配置 Azure Update Manager，在关键更新之前先部署所有低严重性更新
+- id: c
+  text: 要求所有开发人员每周手动导出漏洞 CSV 文件，供董事会审查
+- id: d
+  text: 在每个 Log Analytics 工作区启用 Microsoft Purview Retention Locks
+explanation:
+  correct: Critical Asset Management 会标记高价值临床工作负载，使 Security Exposure Management 优先处理通往这些工作负载的攻击路径和瓶颈。
+  wrong:
+    b: 先安装低严重性更新会使关键的可利用路径继续暴露。
+    c: 手动 CSV 电子表格无法建模多跳攻击路径或动态暴露情况。
+    d: Purview Retention Locks 用于保护合规记录，不用于运营漏洞优先级排序。

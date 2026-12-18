@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: zh-hant
+scenario: 你為 AI 產品搜尋 API 部署 Azure Managed Redis 叢集，接著嘗試執行 FT.CREATE 來定義向量索引，卻收到 unknown command 錯誤。
+question: FT.CREATE 為什麼失敗？
+options:
+- id: a
+  text: 執行 FT.CREATE 前必須停用 RDB persistence
+- id: b
+  text: FT.CREATE 只能透過未加密的連接埠 6379 使用
+- id: c
+  text: RediSearch 只會索引 Redis Strings，不支援 Hashes 或 JSON
+- id: d
+  text: 向量搜尋需要 RediSearch 模組，建立 Azure Managed Redis 執行個體時必須啟用該模組
+explanation:
+  correct: 佈建 Azure Managed Redis 時必須啟用 RediSearch（若要儲存 JSON，也要啟用 RedisJSON），因為無法將模組新增至已存在且正在執行的叢集。
+  wrong:
+    a: RDB persistence 與 RediSearch 相容，不會阻止執行 FT.CREATE。
+    b: Azure Managed Redis 的所有命令都使用 TLS 連接埠 10000，包括 FT.CREATE。
+    c: RediSearch 可以索引 Redis Hashes（ON HASH）和 Redis JSON 文件（ON JSON）。

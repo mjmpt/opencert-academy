@@ -1,0 +1,20 @@
+id: sc300-q-0047
+exam: sc-300
+lang: zh-hant
+scenario: 使用未受管理筆記型電腦的承包商必須能在 Web 瀏覽器中瀏覽 Salesforce，但不得下載 CSV 匯出檔或複製敏感文字；未受管理的原生行動用戶端則必須完全封鎖。
+question: Defender for Cloud Apps 原則與條件式存取設定應如何搭配，才能滿足所有需求？
+options:
+- id: a
+  text: Use app enforced restrictions in SharePoint Online
+- id: b
+  text: Cloud Discovery Snapshot report tagged Monitored
+- id: c
+  text: Conditional Access App Control (Use custom policy) paired with an MDCA Access policy blocking native clients and MDCA Session policies blocking downloads and copy activities
+- id: d
+  text: An Application Proxy Passthrough app
+explanation:
+  correct: Conditional Access App Control (Use custom policy) 會將瀏覽器流量路由至 Defender for Cloud Apps，再由 Access policy 封鎖未受管理的原生用戶端，並由 Session policies 封鎖下載和複製貼上。
+  wrong:
+    a: App-enforced restrictions 僅適用於 SharePoint Online 和 Exchange Online，不適用於 Salesforce。
+    b: Cloud Discovery reports 只提供可見性，無法封鎖 Salesforce 工作階段中的複製貼上或下載。
+    d: Application Proxy 會發佈內部部署 Web 應用程式，不會控制 Salesforce SaaS 工作階段。

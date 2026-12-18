@@ -1,0 +1,16 @@
+id: sc100-q-0056
+exam: sc-100
+lang: de
+scenario: "Ein Entwickler löscht einen Azure App Service für eine saisonale Aktionswebsite (promo.contoso.com), vergisst jedoch, den DNS-CNAME-Eintrag zu entfernen, der auf den alten Hostnamen azurewebsites.net verweist."
+question: "Welches Sicherheitsrisiko im Anwendungslebenszyklus entsteht durch diesen Fehler, und welcher Microsoft-Defender-Dienst meldet es?"
+options:
+  - { id: a, text: "BGP-Route-Hijacking innerhalb von ExpressRoute, erkannt durch Purview DLP" }
+  - { id: b, text: "Fälschung von Kerberos Golden Tickets, erkannt durch Windows LAPS" }
+  - { id: c, text: "Überlauf einer SQL-Server-Always-Encrypted-Enklave, erkannt durch Azure Backup" }
+  - { id: d, text: "Subdomain-Übernahme über verwaistes DNS (Dangling DNS), erkannt durch Microsoft Defender for App Service und Defender EASM" }
+explanation:
+  correct: "Bleibt ein DNS-CNAME auf einen gelöschten App Service bestehen, kann ein Angreifer denselben Namen unter azurewebsites.net registrieren und promo.contoso.com übernehmen; Defender for App Service und Defender EASM erkennen verwaiste DNS-Einträge."
+  wrong:
+    a: "BGP-Routing steht in keinem Zusammenhang mit verwaisten CNAME-Hostnamen."
+    b: "Golden Tickets betreffen die lokale Kerberos-Authentifizierung und keine öffentlichen Web-CNAME-Einträge."
+    c: "Always-Encrypted-Enklaven schützen SQL-Speicher und haben nichts mit dem DNS eines gelöschten App Service zu tun."

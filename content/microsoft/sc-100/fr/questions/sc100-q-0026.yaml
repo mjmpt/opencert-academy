@@ -1,0 +1,16 @@
+id: sc100-q-0026
+exam: sc-100
+lang: fr
+scenario: "Une équipe de réponse aux incidents soupçonne qu'un attaquant a brièvement obtenu des privilèges Domain Admin dans AD DS sur site et forgé un Kerberos Golden Ticket avant la désactivation du compte."
+question: "Quelle action invalide les Golden Tickets forgés sur l'ensemble du domaine Active Directory ?"
+options:
+  - { id: a, text: "Vider le cache de résolution DNS sur les postes clients" }
+  - { id: b, text: "Réinitialiser deux fois le mot de passe du compte krbtgt, en attendant au moins 10 heures entre les deux rotations" }
+  - { id: c, text: "Effectuer une rotation unique de la clé Azure Storage Account" }
+  - { id: d, text: "Activer Soft Delete sur Azure Key Vault" }
+explanation:
+  correct: "Active Directory conserve les clés krbtgt actuelle et précédente ; réinitialiser krbtgt deux fois (en respectant un intervalle supérieur à la durée de vie des tickets, soit plus de 10 heures) efface les deux clés et invalide les Golden Tickets forgés."
+  wrong:
+    a: "Les caches DNS ne stockent ni ne valident les Kerberos Ticket Granting Tickets."
+    c: "Les clés Azure Storage n'ont aucun lien avec le chiffrement des tickets Kerberos AD sur site."
+    d: "Key Vault Soft Delete n'affecte pas les secrets krbtgt de l'AD sur site."

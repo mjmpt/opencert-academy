@@ -1,0 +1,20 @@
+id: sc300-q-0004
+exam: sc-300
+lang: es
+scenario: Un administrador tiene Helpdesk Administrator con ámbito en la unidad administrativa North (AU) y User Administrator con ámbito de directorio del tenant. Un usuario objetivo pertenece a un grupo de seguridad agregado como miembro de North AU, pero el objeto del usuario no es miembro directo de la AU.
+question: ¿Qué permisos efectivos tiene el administrador sobre ese usuario objetivo?
+options:
+- id: a
+  text: El administrador solo puede administrar el grupo, no a ningún usuario del tenant
+- id: b
+  text: El administrador puede administrar al usuario únicamente mediante la asignación de Helpdesk Administrator en North AU
+- id: c
+  text: El administrador no tiene permisos sobre el usuario objetivo porque el ámbito de la AU prevalece sobre el ámbito de directorio
+- id: d
+  text: El administrador puede restablecer la contraseña del usuario objetivo debido al rol User Administrator con ámbito de directorio
+explanation:
+  correct: Los permisos efectivos son la unión de todas las asignaciones activas; la asignación de User Administrator con ámbito de directorio cubre a todos los usuarios del tenant que no estén en una RMAU.
+  wrong:
+    a: Una asignación de User Administrator con ámbito de directorio sigue concediendo derechos de administración de usuarios en todo el tenant.
+    b: Agregar un grupo a una AU no incluye a sus usuarios en la administración de usuarios con ámbito de AU, salvo que los objetos de usuario estén directamente en la AU.
+    c: Las AU estándar se suman a los roles de nivel de directorio y nunca reducen los permisos que se aplican a todo el directorio.

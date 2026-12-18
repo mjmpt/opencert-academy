@@ -1,0 +1,20 @@
+id: sc100-q-0055
+exam: sc-100
+lang: ko
+scenario: 핀테크 API 플랫폼은 AKS 마이크로서비스 앞단에서 Azure API Management(APIM)를 Internal VNet 모드로 실행합니다. 일반 고객은 HTTPS로 API를 호출하며, 보안 요구 사항에는 중앙 집중식 JWT OAuth 클레임 검증, 사용자별 요청 속도 제한, OWASP Layer 7 공격 차단 및 API 이상 징후 모니터링이 포함됩니다.
+question: 모든 요구 사항을 충족하는 아키텍처는 무엇입니까?
+options:
+- id: a
+  text: APIM을 제거하고 AKS 노드 포트를 Public IP로 직접 노출합니다
+- id: b
+  text: APIM을 External 퍼블릭 모드로 노출하고 Detection-only WAF를 사용하며 Ocp-Apim-Subscription-Key 헤더에만 의존합니다
+- id: c
+  text: Prevention 모드의 Azure Application Gateway WAF v2를 Internal APIM 앞에 두고, APIM에서 validate-azure-ad-token 및 rate-limit-by-key 정책을 적용하며 Defender for APIs를 사용하도록 설정합니다
+- id: d
+  text: APIM에서 JWT 검증을 사용하지 않도록 설정하고 클라이언트 비밀을 브라우저 JavaScript에 저장합니다
+explanation:
+  correct: Prevention 모드의 Application Gateway WAF v2는 Internal VNet APIM 앞에서 L7 OWASP 공격을 차단하고, APIM 정책은 Entra JWT 검증과 속도 제한을 적용하며, Defender for APIs는 API Top 10 위협을 탐지합니다.
+  wrong:
+    a: AKS 노드 포트를 퍼블릭으로 노출하면 L7 WAF와 API 중재 기능이 모두 사라집니다.
+    b: Detection-only WAF는 공격을 차단하지 않으며, 고정 구독 키는 OAuth JWT ID 검증을 대체하지 못합니다.
+    d: JWT 검사를 사용하지 않고 클라이언트 JavaScript에 비밀을 넣으면 인증이 완전히 무력화됩니다.

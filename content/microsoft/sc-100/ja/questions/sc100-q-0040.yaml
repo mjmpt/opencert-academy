@@ -1,0 +1,20 @@
+id: sc100-q-0040
+exam: sc-100
+lang: ja
+scenario: Azure App Service 上の Web アプリケーションの前段に Azure WAF を有効にした Azure Front Door が配置されています。セキュリティレビューで、呼び出し元が *.azurewebsites.net のホスト名に直接アクセスし、WAF の保護を回避できることが判明しました。
+question: Azure Front Door WAF の直接回避を防ぐ App Service の制御はどれですか？
+options:
+- id: a
+  text: App Service を Sandbox サブスクリプションに移動する
+- id: b
+  text: すべてのパブリック IP でポート 21 の FTPS デプロイを有効にする
+- id: c
+  text: App Service の HTTPS 専用リダイレクトを無効にする
+- id: d
+  text: App Service のインバウンドアクセスを AzureFrontDoor.Backend と X-Azure-FDID ヘッダーの完全一致（または Private Link オリジン）に制限し、FTP/SCM の基本認証を無効にする
+explanation:
+  correct: AzureFrontDoor.Backend サービスタグとテナント固有の X-Azure-FDID ヘッダーの両方を使ってインバウンドトラフィックをフィルター処理するか、Front Door Premium で Private Link オリジンを使うと、攻撃者が直接、または別テナントの Front Door 経由で WAF を回避するのを防げます。
+  wrong:
+    a: Sandbox サブスクリプションに移動しても、公開されているオリジンへの直接アクセスは防げません。
+    b: FTP/FTPS を開放したままにすると、WAF の外部にレガシーな認証情報攻撃の経路が残ります。
+    c: HTTPS を無効にすると、セッション Cookie と通信内容が平文で公開されます。

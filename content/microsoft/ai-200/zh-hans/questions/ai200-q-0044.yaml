@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: zh-hans
+scenario: 某个 Python Function App 需要无服务器缩放到零的计费模式、与 Azure Database for PostgreSQL 的专用虚拟网络集成、每个实例 2048 MB 内存，以及为其 HTTP 组配置始终就绪实例。
+question: 哪个 Azure Functions 托管计划符合所有这些要求？
+options:
+- id: a
+  text: 经典 Consumption 计划
+- id: b
+  text: Static Web Apps 托管函数
+- id: c
+  text: 未启用自动缩放的 Basic App Service Dedicated 计划
+- id: d
+  text: Flex Consumption 计划
+explanation:
+  correct: Flex Consumption 支持无服务器缩放到零、VNet 集成、可选内存大小（512、2048 或 4096 MB），以及按组配置始终就绪实例。
+  wrong:
+    a: 经典 Consumption 不支持 VNet 集成、可选的 2048 MB 内存和始终就绪实例。
+    b: Static Web Apps 托管函数不支持自定义 VNet PostgreSQL 集成或 Flex 的 2048 MB 始终就绪实例控制。
+    c: Dedicated App Service 计划不会缩放到零。

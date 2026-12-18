@@ -1,0 +1,20 @@
+id: sc100-q-0010
+exam: sc-100
+lang: pt-br
+scenario: Uma empresa que está migrando 50 cargas de trabalho para o Azure atualmente executa tudo em uma assinatura, na qual as equipes de aplicação têm direitos de Contributor sobre o firewall central e o workspace do Log Analytics. Você está projetando uma topologia de Azure landing zones.
+question: Onde devem ficar o Azure Firewall central, o DDoS Protection Plan e o workspace do Log Analytics?
+options:
+- id: a
+  text: Dentro do grupo de recursos de cada landing zone de aplicação, para que as equipes de produto os controlem
+- id: b
+  text: Em assinaturas dedicadas de Platform (Connectivity e Management), sob o grupo de gerenciamento Platform
+- id: c
+  text: No grupo de gerenciamento Sandbox para economizar com licenças
+- id: d
+  text: Na assinatura Identity, junto aos controladores de domínio
+explanation:
+  correct: As Azure landing zones isolam a rede compartilhada do hub (Azure Firewall, DDoS Plan) na assinatura Platform Connectivity e a telemetria central (Log Analytics, Sentinel) na assinatura Platform Management.
+  wrong:
+    a: Colocar controles de segurança compartilhados em assinaturas de aplicações permite que os Contributors das cargas de trabalho alterem firewalls ou excluam logs.
+    c: Assinaturas Sandbox são ambientes isolados de não produção, sem conectividade corporativa.
+    d: A assinatura Platform Identity é reservada estritamente para serviços de diretório essenciais, como controladores de domínio AD DS.

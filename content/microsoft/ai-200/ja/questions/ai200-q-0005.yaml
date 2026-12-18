@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: ja
+scenario: AI サービスの Dockerfile は FROM myacr.azurecr.io/base/python-ml:3.11 で始まります。セキュリティ要件として、ベース イメージに OS セキュリティ パッチが適用されるたびに、アプリケーション イメージを自動的に再ビルドし、pytest を実行する必要があります。
+question: Azure Container Registry で何を設定すべきですか？
+options:
+- id: a
+  text: ベース イメージ更新トリガーを有効にした複数ステップの ACR Task
+- id: b
+  text: Premium のタグなしマニフェスト保持ポリシー
+- id: c
+  text: 自動スワップを有効にした App Service デプロイ スロット
+- id: d
+  text: ローカル シェル スクリプトから実行する、1 回限りの az acr build コマンド
+explanation:
+  correct: ベース イメージ トリガーを有効にした継続的な複数ステップの ACR Task は、FROM イメージの更新を監視してイメージを再ビルドし、テスト用コンテナーのステップを実行します。テストに成功した場合にのみプッシュします。
+  wrong:
+    b: 保持ポリシーは古いタグなしマニフェストをクリーンアップするもので、イメージの再ビルドはトリガーしません。
+    c: App Service のデプロイ スロットは、実行中の Web アプリの切り替えを管理するもので、上流のベース イメージにパッチが適用された際のコンテナー イメージ再ビルドには使いません。
+    d: az acr build は手動のクイック タスクであり、上流のベース イメージを監視するトリガーは保持されません。

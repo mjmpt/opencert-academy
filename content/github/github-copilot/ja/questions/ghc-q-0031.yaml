@@ -1,0 +1,20 @@
+id: ghc-q-0031
+exam: github-copilot
+lang: ja
+scenario: 開発者が、カーソルより後ろにエラー処理と`return`文がすでにあるTypeScript関数の途中を編集しています。Copilotは、カーソルより後ろのコードに自然につながる補完を提案します。
+question: カーソルの前後にあるコードの両方をCopilotが考慮できるようにする前処理技術はどれですか？
+options:
+- id: a
+  text: 監査ログのSIEMストリーミング
+- id: b
+  text: Copilot Spacesの同期
+- id: c
+  text: Fill-in-the-Middle (FIM)
+- id: d
+  text: 公開コードの切り詰めによる後処理
+explanation:
+  correct: Fill-in-the-Middle (FIM)の前処理では、カーソルの前にあるprefixと後ろにあるsuffixの両方を渡すため、モデルはカーソルより後ろのコードに合う補完を生成できます。
+  wrong:
+    a: 監査ログのストリーミングは、エンタープライズのガバナンスイベントをSIEMにエクスポートします。
+    b: Copilot Spacesは、Q&Aのためにリポジトリやドキュメントのコンテキストを同期します。カーソル位置のprefixとsuffixを組み立てるものではありません。
+    d: 公開コードに対する送信時のチェックは推論後に実行されます。エディターのprefixとsuffixのコンテキストを組み立てる処理ではありません。

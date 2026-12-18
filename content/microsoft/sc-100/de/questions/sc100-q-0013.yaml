@@ -1,0 +1,16 @@
+id: sc100-q-0013
+exam: sc-100
+lang: de
+scenario: "Ein SOC bearbeitet Endpunkt- und E-Mail-Warnungen derzeit in Microsoft Defender XDR, untersucht aber Palo-Alto-Firewall- und AWS-CloudTrail-Warnungen in Microsoft Sentinel. Analysten verlieren Zeit beim Wechsel zwischen zwei Portalen und doppelten Vorfällen."
+question: "Welche Architekturänderung vereint Vorfallsverwaltung, Advanced Hunting und domänenübergreifende Untersuchungen in einer Konsole?"
+options:
+  - { id: a, text: "Den Microsoft Sentinel Workspace in die Unified Security Operations Platform im Microsoft Defender Portal einbinden" }
+  - { id: b, text: "Microsoft Defender XDR außer Betrieb nehmen und nur noch rohe Firewall-Syslogs in Azure Storage erfassen" }
+  - { id: c, text: "Sentinel-Warnungen jeden Morgen in eine SharePoint-Liste exportieren" }
+  - { id: d, text: "Pro Abteilung einen separaten Log Analytics Workspace ohne abfrageübergreifenden Zugriff bereitstellen" }
+explanation:
+  correct: "Die Anbindung von Microsoft Sentinel an das Microsoft Defender Portal liefert eine einheitliche Vorfallswarteschlange, kombinierte Entitäts-Zeitachsen und einheitliches KQL Advanced Hunting über SIEM- und XDR-Telemetrie."
+  wrong:
+    b: "Die Abschaltung von Defender XDR entfernt tiefgehende Endpunkt-, Identitäts- und E-Mail-Erkennungen sowie automatische Angriffsunterbrechung."
+    c: "Manuelle SharePoint-Listen verhindern Korrelation in Echtzeit und verletzen Reaktions-SLAs."
+    d: "Das Aufteilen von Workspaces verstärkt die Fragmentierung und blockiert eine einheitliche Korrelation."

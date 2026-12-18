@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: ja
+scenario: 同じ document_id に対する chat document update が Service Bus queue に届きます。これらは厳密な FIFO 順で処理する必要がありますが、異なる document_id の update は並行して処理できます。
+question: この要件を満たす Service Bus feature はどれですか？
+options:
+- id: a
+  text: queue の作成時に session（RequiresSession）を有効にし、session_id を document_id に設定する
+- id: b
+  text: message を変更せず、既存の queue で duplicate detection を有効にする
+- id: c
+  text: 複数の worker で receive mode を ReceiveAndDelete に設定する
+- id: d
+  text: subject filter を持つ Event Grid system topic を作成する
+explanation:
+  correct: Service Bus session は session_id ごとに厳密な FIFO 順序を保証し、異なる session_id は worker 間で並行して処理できます。
+  wrong:
+    b: duplicate detection は一致する MessageId を持つ message を破棄しますが、worker 間の FIFO 処理順序は保証しません。
+    c: ReceiveAndDelete では複数の worker が並行して message を順不同で処理できます。
+    d: Event Grid は厳密な FIFO message 順序を保証しません。

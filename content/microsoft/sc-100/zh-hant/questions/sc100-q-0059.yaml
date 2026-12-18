@@ -1,0 +1,20 @@
+id: sc100-q-0059
+exam: sc-100
+lang: zh-hant
+scenario: 某 Azure SQL Database 儲存員工的 Social Security Numbers。合規政策禁止資料庫管理員 (DBAs) 和雲端平台操作員查看 SSN 明文，即使他們執行具高權限的 SELECT queries 也不例外；但應用程式仍須能對 SSN 欄位執行 WHERE 和 LIKE pattern queries。
+question: 哪項 Azure SQL 功能可同時符合這兩項要求？
+options:
+- id: a
+  text: Dynamic Data Masking (DDM)
+- id: b
+  text: 使用 Customer-Managed Keys 的 Transparent Data Encryption (TDE)
+- id: c
+  text: 具 Secure Enclaves 的 Always Encrypted
+- id: d
+  text: Azure SQL Geo-Replication
+explanation:
+  correct: Always Encrypted 會在用戶端加密欄位資料，因此 DBAs 永遠看不到明文；Secure Enclaves 則可在隔離的硬體/VBS 記憶體中支援豐富的範圍、相等和 LIKE queries。
+  wrong:
+    a: Dynamic Data Masking 只會對未獲授權的使用者模糊輸出；DBAs 和持有 UNMASK 權限的使用者仍可讀取明文。
+    b: TDE 會加密靜態儲存檔案和備份，但 DBAs 查詢線上資料表時仍會取得解密後的明文。
+    d: Geo-Replication 會跨區域複寫資料庫以提供可用性，無法隔離 DBAs 對欄位的存取。

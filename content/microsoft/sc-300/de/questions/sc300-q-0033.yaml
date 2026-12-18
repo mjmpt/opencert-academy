@@ -1,0 +1,16 @@
+id: sc300-q-0033
+exam: sc-300
+lang: de
+scenario: "Eine Flotte aus fünf Azure Virtual Machine Scale Sets benötigt identische schreibgeschützte Berechtigungen für einen einzelnen Azure Key Vault, ohne fünf separate RBAC-Zuweisungen zu erstellen oder geheime Schlüssel zu verwalten."
+question: "Welchen Identitätstyp sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Eine einzelne benutzerseitig zugewiesene verwaltete Identität, die an alle fünf Skalierungsgruppen angefügt wird" }
+  - { id: b, text: "Fünf systemseitig zugewiesene verwaltete Identitäten" }
+  - { id: c, text: "Ein gemeinsames menschliches Benutzerkonto, das von MFA ausgenommen ist" }
+  - { id: d, text: "Ein lokales Group Managed Service Account (gMSA)" }
+explanation:
+  correct: "Eine benutzerseitig zugewiesene verwaltete Identität ist eine eigenständige Azure-Ressource, die einmalig für Key Vault autorisiert und von mehreren Compute-Ressourcen gemeinsam genutzt werden kann."
+  wrong:
+    b: "Systemseitig zugewiesene Identitäten stehen in einer 1:1-Beziehung zu jeder Ressource und erfordern fünf separate RBAC-Zuweisungen."
+    c: "Menschliche Benutzerkonten sollten niemals als gemeinsam genutzte Dienstkonten für Workloads verwendet werden."
+    d: "gMSAs gelten für lokale AD DS-Windows-Server, nicht für Azure Key Vault-RBAC über Skalierungsgruppen hinweg."

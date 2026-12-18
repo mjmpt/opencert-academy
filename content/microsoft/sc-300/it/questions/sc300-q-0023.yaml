@@ -1,0 +1,16 @@
+id: sc300-q-0023
+exam: sc-300
+lang: it
+scenario: "Il team di sicurezza richiede che gli amministratori superino una verifica con passkey FIDO2, Windows Hello for Business o Certificate-Based Authentication prima di poter modificare o eliminare qualsiasi criterio di Conditional Access, anche se hanno già effettuato l'accesso all'interfaccia di amministrazione di Microsoft Entra con MFA tramite notifica push di Microsoft Authenticator."
+question: "Quale combinazione di funzionalità applica questa verifica just-in-time?"
+options:
+  - { id: a, text: "Persistent browser session impostata su Always persistent" }
+  - { id: b, text: "App-enforced restrictions in SharePoint Online" }
+  - { id: c, text: "Authentication context abbinato a Protected actions e a un criterio di Conditional Access che richiede Phishing-resistant MFA" }
+  - { id: d, text: "Una Registration campaign indirizzata agli SMS" }
+explanation:
+  correct: "Protected actions associa specifiche autorizzazioni di gestione di Entra (come la modifica dei criteri di Conditional Access) a un Authentication context supportato da un criterio di Conditional Access che richiede Phishing-resistant MFA."
+  wrong:
+    a: "Le sessioni browser persistenti controllano la persistenza dei cookie del browser, non le verifiche di elevazione per le autorizzazioni di amministrazione."
+    b: "Le restrizioni applicate dalle app limitano i download di SharePoint ed Exchange sui dispositivi non gestiti."
+    d: "Le Registration campaign sollecitano gli utenti a registrare Authenticator o FIDO2, non proteggono le operazioni di scrittura degli amministratori."

@@ -1,0 +1,20 @@
+id: sc300-q-0012
+exam: sc-300
+lang: ja
+scenario: ある持株会社が 2 つの Microsoft Entra テナント (SourceCorp と TargetCorp) を所有しています。SourceCorp のユーザーを更新された役職とともに TargetCorp に自動的にプロビジョニングし、SourceCorp を退職したときに削除し、TargetCorp のアプリを開く際に招待への同意を求めるプロンプトを表示しないようにする必要があります。
+question: 構成すべき 2 つの設定はどれですか？
+options:
+- id: a
+  text: Default settings のみで B2B direct connect を構成する
+- id: b
+  text: SourceCorp の Enterprise アプリで、Google Workspace を接続先として SCIM プロビジョニングを構成する
+- id: c
+  text: TargetCorp で Email one-time passcode を有効にし、Cross-tenant access 設定を無効にする
+- id: d
+  text: SourceCorp で Cross-tenant synchronization を構成し、両テナントの Cross-tenant access 設定で Automatically redeem invitations を有効にする
+explanation:
+  correct: Cross-tenant synchronization は、会社が所有する Entra テナント間のユーザー ライフサイクルを自動化します。また、受信と送信の両方の設定で Automatically redeem invitations を有効にすると、同意を求めるプロンプトが表示されなくなります。
+  wrong:
+    a: B2B direct connect は、一般的な Enterprise アプリ向けのユーザー オブジェクトを作成または同期しません。
+    b: サードパーティの SaaS アプリへの SCIM では、Microsoft Entra テナント間の B2B ユーザーはプロビジョニングされません。
+    c: Email OTP は Entra 以外のゲスト向けの代替手段であり、マルチテナント環境でのライフサイクル自動化やプロンプト抑制は行いません。

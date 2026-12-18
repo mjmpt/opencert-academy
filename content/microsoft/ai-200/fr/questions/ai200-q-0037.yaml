@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: fr
+scenario: Les mises à jour de documents de chat portant le même document_id arrivent dans une file d’attente Service Bus et doivent être traitées strictement dans l’ordre FIFO, tandis que les mises à jour de document_id différents peuvent être traitées en parallèle.
+question: Quelle fonctionnalité Service Bus répond à ce besoin ?
+options:
+- id: a
+  text: Activez les sessions (RequiresSession) lors de la création de la file et définissez session_id sur document_id
+- id: b
+  text: Activez la détection des doublons sur une file existante sans modifier les messages
+- id: c
+  text: Définissez le mode de réception sur ReceiveAndDelete pour plusieurs workers
+- id: d
+  text: Créez une rubrique système Event Grid avec des filtres de sujet
+explanation:
+  correct: Les sessions Service Bus garantissent l’ordre FIFO strict pour chaque session_id, tout en permettant le traitement concurrent de session_id indépendants par plusieurs workers.
+  wrong:
+    b: La détection des doublons supprime les MessageId correspondants, mais ne garantit pas l’ordre FIFO du traitement entre plusieurs workers.
+    c: ReceiveAndDelete permet à plusieurs workers concurrents de traiter les messages dans le désordre.
+    d: Event Grid ne garantit pas un ordre FIFO strict des messages.

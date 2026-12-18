@@ -1,0 +1,20 @@
+id: sc300-q-0013
+exam: sc-300
+lang: ko
+scenario: 엔터프라이즈에 기본 Microsoft Entra Connect Sync 서버가 있으며, 모든 동기화 규칙을 가져와 평가하되 Microsoft Entra ID로 변경 사항을 중복 내보내지 않도록 재해 복구용 보조 서버를 배포합니다.
+question: 두 번째 Connect Sync 서버를 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 두 번째 서버에서 Staging mode를 사용하도록 설정합니다
+- id: b
+  text: 같은 OU를 대상으로 두 번째 서버를 active-active 모드로 실행합니다
+- id: c
+  text: 같은 OU에 Microsoft Entra Cloud Sync를 동시에 설치합니다
+- id: d
+  text: 기본 서버에서 ADSync 서비스를 사용하지 않도록 설정합니다
+explanation:
+  correct: Staging mode는 동기화 규칙을 로컬에서 가져와 실행하되 Microsoft Entra ID 또는 AD DS로 변경 사항을 내보내지 않으므로 안전하게 장애 조치할 수 있습니다.
+  wrong:
+    b: 테넌트로 내보낼 수 있는 활성 Connect Sync 서버는 한 번에 하나뿐입니다.
+    c: Connect Sync와 Cloud Sync는 같은 OU 또는 사용자에 대해 동시에 실행하면 안 됩니다.
+    d: 기본 서버를 사용하지 않도록 설정하면 수동 장애 조치가 구성되는 대신 모든 디렉터리 동기화가 중단됩니다.

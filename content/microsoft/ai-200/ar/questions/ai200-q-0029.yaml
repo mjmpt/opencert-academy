@@ -1,0 +1,20 @@
+id: ai200-q-0029
+exam: ai-200
+lang: ar
+scenario: ينقل بوابة Python لـ RAG اتصالها من Azure Cache for Redis القديم إلى Azure Managed Redis مع تمكين المصادقة باستخدام Microsoft Entra ID وتعطيل مفاتيح الوصول.
+question: ما المنفذ وإعداد المصادقة اللذان ينبغي أن يستخدمهما عميل Python redis؟
+options:
+- id: a
+  text: المنفذ 10000 مع ssl=True وموفّر redis-entraid DefaultAzureCredential
+- id: b
+  text: المنفذ 6380 مع مفتاح وصول أساسي ثابت
+- id: c
+  text: المنفذ 6379 دون TLS باستخدام هوية مُدارة
+- id: d
+  text: المنفذ 6432 باستخدام بيانات اعتماد PgBouncer
+explanation:
+  correct: يستمع Azure Managed Redis افتراضيًا على منفذ TLS 10000، ويصادق على هويات Entra ID في Python باستخدام redis-entraid مع ssl=True.
+  wrong:
+    b: المنفذ 6380 هو منفذ TLS لـ Azure Cache for Redis القديم، ومفاتيح الوصول الثابتة معطّلة.
+    c: المنفذ 6379 هو منفذ Redis دون TLS، وهو غير آمن وليس منفذ نقطة النهاية لـ Azure Managed Redis.
+    d: المنفذ 6432 مخصص لـ PgBouncer في Azure Database for PostgreSQL.

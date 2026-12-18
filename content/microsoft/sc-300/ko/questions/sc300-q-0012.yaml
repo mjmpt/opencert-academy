@@ -1,0 +1,20 @@
+id: sc300-q-0012
+exam: sc-300
+lang: ko
+scenario: 지주 회사가 Microsoft Entra 테넌트 두 개(SourceCorp 및 TargetCorp)를 소유하고 있습니다. SourceCorp의 사용자를 TargetCorp에 자동으로 프로비저닝하고, 직함이 변경되면 업데이트하며, SourceCorp에서 퇴사하면 제거하고, TargetCorp 앱을 열 때 초대 동의 프롬프트가 표시되지 않게 해야 합니다.
+question: 어떤 두 설정을 구성해야 합니까?
+options:
+- id: a
+  text: Default settings에서만 B2B direct connect를 구성합니다
+- id: b
+  text: SourceCorp의 Enterprise app에서 Google Workspace를 대상으로 SCIM provisioning을 구성합니다
+- id: c
+  text: TargetCorp에서 Email one-time passcode를 사용하도록 설정하고 Cross-tenant access settings를 사용하지 않도록 설정합니다
+- id: d
+  text: SourceCorp에서 Cross-tenant synchronization을 구성하고 두 테넌트의 Cross-tenant access settings에서 Automatically redeem invitations를 사용하도록 설정합니다
+explanation:
+  correct: Cross-tenant synchronization은 회사가 소유한 Entra 테넌트 간 사용자 수명 주기를 자동화하며, 인바운드 및 아웃바운드 설정 모두에서 Automatically redeem invitations를 사용하도록 설정하면 동의 프롬프트가 표시되지 않습니다.
+  wrong:
+    a: B2B direct connect는 일반 엔터프라이즈 앱용 사용자 개체를 만들거나 동기화하지 않습니다.
+    b: 타사 SaaS 앱에 대한 SCIM은 Microsoft Entra 테넌트 간에 B2B 사용자를 프로비저닝하지 않습니다.
+    c: Email OTP는 Entra가 아닌 게스트를 위한 대체 인증 방식이며, 다중 테넌트 수명 주기 관리나 프롬프트 억제를 자동화하지 않습니다.

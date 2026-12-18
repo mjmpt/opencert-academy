@@ -1,0 +1,20 @@
+id: sc100-q-0006
+exam: sc-100
+lang: ko
+scenario: 플랫폼 팀이 Azure OpenAI와 Microsoft Foundry에서 생성형 AI 챗봇을 배포하고, RAG를 위해 Azure AI Search도 사용하고 있습니다. 설계자는 이 배포를 Microsoft Cloud Security Benchmark (MCSB)의 Artificial Intelligence Security 제어에 맞춰야 합니다.
+question: MCSB AI Security 지침에 직접 부합하는 제어 조합은 무엇입니까?
+options:
+- id: a
+  text: Azure OpenAI 키를 파이프라인 변수에 저장하고 IP 허용 목록으로 공용 엔드포인트를 사용하도록 설정합니다
+- id: b
+  text: Entra ID를 사용하도록 로컬 API 키 인증을 사용하지 않도록 설정하고, Private Link로 엔드포인트를 격리하며, Prompt Shields를 사용하도록 설정합니다
+- id: c
+  text: 추론 지연 시간을 줄이기 위해 TLS 1.2를 사용하지 않도록 설정하고 모든 RAG 인덱스 사용자에게 Contributor를 부여합니다
+- id: d
+  text: RAG PDF 수집을 위해 익명 Blob 액세스를 구성하고 Content Safety 필터를 사용하지 않도록 설정합니다
+explanation:
+  correct: MCSB AI Security와 Foundry 기준선은 로컬 API 키를 사용하지 않고 Entra ID 또는 Managed Identities를 사용하며, Private Link로 격리하고, 프롬프트 인젝션에 대응해 Azure AI Content Safety Prompt Shields를 사용하도록 요구합니다.
+  wrong:
+    a: 정적 API 키와 공용 엔드포인트는 MCSB Identity Management 및 Network Security 제어를 위반합니다.
+    c: TLS를 사용하지 않도록 설정하고 광범위한 Contributor 역할을 부여하면 암호화 및 최소 권한 원칙을 위반합니다.
+    d: 익명 Blob 액세스와 안전 필터 비활성화는 기반 데이터의 노출을 유발하고 프롬프트 인젝션을 허용합니다.

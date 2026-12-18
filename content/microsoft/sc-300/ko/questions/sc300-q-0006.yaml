@@ -1,0 +1,20 @@
+id: sc300-q-0006
+exam: sc-300
+lang: ko
+scenario: 보안팀은 각 직원의 기밀 보안 등급을 Microsoft Entra 사용자 개체에 저장하고, 일반 User Administrator와 Global Administrator가 이를 볼 수 없도록 한 다음 Azure Storage ABAC 조건에서 참조하려고 합니다.
+question: 어떤 기능을 구현해야 하나요?
+options:
+- id: a
+  text: Directory extension attributes emitted in SAML tokens
+- id: b
+  text: Custom security attributes with Attribute Assignment Reader and Administrator roles
+- id: c
+  text: Microsoft 365 group naming policy prefixes
+- id: d
+  text: Dynamic device membership rules
+explanation:
+  correct: Custom security attribute는 기본적으로 숨겨져 있어 속성 역할이 할당되지 않은 Global Administrator도 볼 수 없으며, Azure Storage blob에서 Azure ABAC를 지원합니다.
+  wrong:
+    a: Directory extension은 일반 디렉터리 관리자가 읽을 수 있으며 속성 수준 역할 격리나 Azure Storage ABAC를 제공하지 않습니다.
+    c: 그룹 명명 정책은 그룹 표시 이름의 형식을 지정하며 기밀 사용자 메타데이터를 관리하지 않습니다.
+    d: Dynamic device 규칙은 그룹 멤버십을 위해 디바이스 속성을 평가하며 사용자 보안 등급을 저장하지 않습니다.

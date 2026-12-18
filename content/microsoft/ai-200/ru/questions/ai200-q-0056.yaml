@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: ru
+scenario: Три микросервиса Python отправляют spans OpenTelemetry в один ресурс Application Insights. В Application Map все три службы сливаются в один анонимный узел, а sampling нарушает трассировку между службами.
+question: Какие два исправления позволят разделить службы в Application Map и сохранить целостность распределенного sampling?
+options:
+- id: a
+  text: Записывать все события на уровне Debug в ContainerAppSystemLogs_CL
+- id: b
+  text: Задать одинаковый APPINSIGHTS_INSTRUMENTATIONKEY и отключить заголовки traceparent
+- id: c
+  text: Использовать независимый случайный head sampling для каждой службы без передачи родительского контекста
+- id: d
+  text: Задать отдельный OTEL_SERVICE_NAME для каждого микросервиса и использовать parent-based sampling через sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME задает cloud_RoleName (AppRoleName), чтобы каждая служба отображалась отдельным узлом в Application Map. Parent-based sampling учитывает решение вышестоящего сервиса о sampling, передаваемое через traceparent.
+  wrong:
+    a: Системные журналы не формируют узлы служб в Application Map и не исправляют sampling OpenTelemetry.
+    b: Отключение traceparent нарушает корреляцию распределенной трассировки между службами.
+    c: Независимый несогласованный sampling отбрасывает дочерние spans, если родительские spans сохранены, из-за чего трассировки оказываются неполными.

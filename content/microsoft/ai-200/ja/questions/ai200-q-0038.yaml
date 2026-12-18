@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: ja
+scenario: Azure Service Bus topic に新しい subscription を追加し、region='eu' に一致する CorrelationFilter を作成しました。しかし、region='us' の message も subscription に届きます。
+question: 一致しない message も subscription に配信されるのはなぜですか？
+options:
+- id: a
+  text: Correlation filter は完全一致ではなく部分文字列で照合する
+- id: b
+  text: subscription から既定の $Default TrueFilter rule を削除していない
+- id: c
+  text: region property を JSON body に入れ、application_properties には設定していない
+- id: d
+  text: Correlation filter の評価前に duplicate detection を有効にする必要がある
+explanation:
+  correct: 新しい subscription には、すべての message に一致する $Default rule（TrueFilter 1=1）が含まれます。rule は OR で結合されるため、custom filter を追加するときは $Default を削除する必要があります。
+  wrong:
+    a: Correlation filter は部分文字列ではなく、完全一致で高速に照合します。
+    c: Service Bus filter は system property と application_properties を評価しますが、JSON message body は評価しません。
+    d: duplicate detection は subscription filter rule とは独立しています。

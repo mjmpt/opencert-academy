@@ -1,0 +1,20 @@
+id: ghc-q-0016
+exam: github-copilot
+lang: ja
+scenario: CI パイプラインで GitHub Copilot CLI を非対話形式で実行し、コミットを要約させたいと考えています。セッションバナーのメタデータを含まない標準出力のテキストを取得し、確認質問を待って処理が停止しないようにする必要があります。
+question: '`copilot` にどのフラグを指定すればよいですか？'
+options:
+- id: a
+  text: '`--allow-all-urls` のみを指定し、`-p` は省略して、パイプで渡したバナー統計を表示する'
+- id: b
+  text: '`--interactive`、`--yolo`、`--host` を指定し、`-p` は省略する'
+- id: c
+  text: 標準入力で Shift + Tab を押してから `/rewind` を実行する
+- id: d
+  text: '`-p`、`-s`、`--no-ask-user`、スコープを限定した `--allow-tool` フラグを指定する'
+explanation:
+  correct: プログラムから CLI を実行する場合は、`-p`（またはパイプで渡した標準入力）を使い、バナーや統計を非表示にする `-s`、対話型の確認質問を防ぐ `--no-ask-user`、範囲を絞った許可を付与する `--allow-tool` を指定します。
+  wrong:
+    a: '`-s` がないとセッションのメタデータが標準出力に混ざります。また、`--allow-all-urls` は不要な任意 URL へのアクセスを許可します。'
+    b: 標準入力を渡さずに `-p` を省略すると対話モードが起動し、`--yolo` は無制限の権限を付与します。
+    c: '`Shift + Tab` と `/rewind` は対話型 UI の操作であり、非対話型 CI 用のフラグではありません。'

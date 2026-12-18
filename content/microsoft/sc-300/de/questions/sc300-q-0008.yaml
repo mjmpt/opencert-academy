@@ -1,0 +1,16 @@
+id: sc300-q-0008
+exam: sc-300
+lang: de
+scenario: "Ein IT-Team mustert 200 Windows 11-Laptops aus, die mit Microsoft Entra verbunden sind und sich seit 120 Tagen nicht mehr angemeldet haben. Die Sicherheitsrichtlinie verlangt, BitLocker-Wiederherstellungsschlüssel in Microsoft Entra ID für eine 30-tägige Prüfungsfrist aufzubewahren, bevor die Objekte dauerhaft entfernt werden."
+question: "Was sollte der Cloud Device Administrator zuerst tun?"
+options:
+  - { id: a, text: "Die 200 Geräteobjekte sofort aus Alle Geräte löschen" }
+  - { id: b, text: "Die Eigenschaft UsageLocation bei jedem Gerätebesitzer löschen" }
+  - { id: c, text: "Die Geräte nur aus dynamischen Gerätegruppen entfernen" }
+  - { id: d, text: "Die 200 Geräteobjekte zuerst deaktivieren, 30 Tage warten und sie dann löschen" }
+explanation:
+  correct: "Das Deaktivieren veralteter Geräte blockiert die Authentifizierung sofort, während BitLocker-Wiederherstellungsschlüssel während der Frist erhalten bleiben; beim Löschen eines Geräts werden dessen BitLocker-Schlüssel dauerhaft entfernt."
+  wrong:
+    a: "Das Löschen eines Geräts entfernt dessen BitLocker-Wiederherstellungsschlüssel sofort endgültig aus Microsoft Entra ID."
+    b: "UsageLocation steuert die Benutzerlizenzierung, nicht den Lebenszyklus von Geräteidentitäten."
+    c: "Das Entfernen eines Geräts aus einer Gruppe deaktiviert weder dessen Geräteidentität noch die Ausstellung von PRTs."

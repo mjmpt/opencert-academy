@@ -1,0 +1,20 @@
+id: sc100-q-0021
+exam: sc-100
+lang: ja
+scenario: 企業は、アクティブな Global Administrator または Conditional Access Administrator であっても、Conditional Access ポリシーを変更する前に、準拠 PAW から新たにフィッシング耐性のある FIDO2 認証を行うことを必須にしたいと考えています。
+question: このステップアップ要件を、正確な権限レベルで適用する Microsoft Entra の制御はどれですか？
+options:
+- id: a
+  text: Conditional Access Authentication Context に関連付けられた Microsoft Entra Protected Actions
+- id: b
+  text: Teams 共有チャネル向け B2B Direct Connect
+- id: c
+  text: ストレージアカウントに対する Azure Policy AuditIfNotExists
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Protected Actions は、Conditional Access ポリシーの作成や更新などの機密性の高い Entra ディレクトリ権限に Conditional Access Authentication Context を直接関連付け、実行前にステップアップ制御を強制します。
+  wrong:
+    b: B2B Direct Connect は、Teams 共有チャネルで相互にテナントをまたいだ接続を可能にします。
+    c: Azure Policy が評価するのは Azure ARM リソースであり、Entra Conditional Access の変更ではありません。
+    d: Communication Compliance は、メッセージや Copilot のテキストをポリシー違反がないか検査します。

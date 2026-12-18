@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: de
+scenario: Eine API stellt über PgBouncer im Transaktions-Pooling-Modus eine Verbindung zu PostgreSQL Flexible Server her und setzt vor Vektorabfragen hnsw.ef_search = 100. Entwickler bemerken, dass andere Mandanten gelegentlich den geänderten ef_search-Wert übernehmen.
+question: Wie sollte die Anwendung Abfrageparameter unter Transaktions-Pooling sicher anwenden?
+options:
+- id: a
+  text: Setzen Sie pgbouncer.default_pool_size höher als max_connections.
+- id: b
+  text: Führen Sie bei jeder HTTP-Anfrage SET GLOBAL hnsw.ef_search = 100 aus.
+- id: c
+  text: Wechseln Sie PgBouncer in den Statement-Pooling-Modus.
+- id: d
+  text: Fassen Sie den SET-Befehl und die Abfrage in eine Transaktion ein und verwenden Sie SET LOCAL hnsw.ef_search = 100.
+explanation:
+  correct: SET LOCAL gilt nur für die Dauer der aktuellen Transaktion und wird automatisch zurückgesetzt, bevor PgBouncer die Backend-Verbindung an den Pool zurückgibt.
+  wrong:
+    a: Ein default_pool_size über max_connections verursacht Fehler bei Backend-Verbindungen, statt Sitzungseinstellungen zu isolieren.
+    b: Ein sitzungsbezogenes SET bleibt auf der gepoolten Backend-Verbindung für nachfolgende Clients bestehen. SET GLOBAL ist hier ungültig.
+    c: Statement-Pooling verhindert mehrteilige Transaktionen vollständig.

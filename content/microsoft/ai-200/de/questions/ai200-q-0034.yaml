@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: de
+scenario: Eine Azure Managed Redis-Instanz speichert berechnete Produktkatalog-Embeddings, deren Neuerstellung drei Stunden dauert. Sie möchten, dass der Cache automatisch wiederhergestellt wird, falls sowohl primäre Knoten als auch Replikatknoten ausfallen.
+question: Welche Konfiguration schützt diese Embeddings vor unbemerkter Eviction und Datenverlust?
+options:
+- id: a
+  text: Setzen Sie maxmemory-policy auf allkeys-lru und deaktivieren Sie die Persistenz
+- id: b
+  text: Aktivieren Sie RDB- oder AOF-Persistenz und setzen Sie maxmemory-policy auf noeviction
+- id: c
+  text: Verwenden Sie volatile-lru mit 60-Sekunden-TTLs und ohne Persistenz
+- id: d
+  text: Wechseln Sie zu einem nicht geclusterten Dev-Cache ohne Hochverfügbarkeit
+explanation:
+  correct: RDB-Snapshots oder AOF-Persistenz stellen Cache-Daten nach schwerwiegenden Ausfällen wieder her. noeviction verhindert, dass Redis Katalogvektoren bei Speicherdruck unbemerkt entfernt.
+  wrong:
+    a: allkeys-lru entfernt gespeicherte Vektoren unbemerkt, wenn der Speicher voll ist. Ohne Persistenz geht bei einem Ausfall alles verloren.
+    c: 60-Sekunden-TTLs lassen die Embeddings jede Minute ablaufen, ohne dass sie aus einer Sicherung wiederhergestellt werden können.
+    d: Das Deaktivieren von HA verringert die Verfügbarkeit und speichert keine Daten auf der Festplatte.

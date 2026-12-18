@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: pt-br
+scenario: A identidade gerenciada de um Container App precisa chamar SecretClient.get_secret em um Azure Key Vault com RBAC habilitado. Atualmente, ela tem a função Contributor no vault, mas get_secret retorna 403 Forbidden.
+question: Qual atribuição de função corrige o erro 403 com o menor privilégio?
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: Owner no grupo de recursos
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor gerencia apenas as propriedades do vault; Key Vault Secrets User concede a permissão de plano de dados com menor privilégio para ler valores de segredos.
+  wrong:
+    a: Storage Blob Data Contributor concede acesso ao Azure Storage, não ao Key Vault.
+    b: Key Vault Administrator concede controle total sobre chaves, segredos e certificados, contrariando o princípio do menor privilégio para um app somente de leitura.
+    c: Owner é uma função do plano de controle ARM e ainda não concede leitura de segredos no plano de dados com Azure RBAC.

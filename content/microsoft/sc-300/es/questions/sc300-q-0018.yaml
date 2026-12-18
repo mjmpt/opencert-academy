@@ -1,0 +1,20 @@
+id: sc300-q-0018
+exam: sc-300
+lang: es
+scenario: Una organización de ingeniería regulada emite tarjetas inteligentes X.509 desde una PKI interna y quiere que los usuarios inicien sesión directamente en Microsoft Entra ID con esas tarjetas, sin implementar ni mantener servidores de AD FS.
+question: ¿Qué característica debes implementar?
+options:
+- id: a
+  text: Agente de controlador de dominio de Microsoft Entra Password Protection
+- id: b
+  text: Microsoft Entra Certificate-Based Authentication (CBA) con CA de confianza y CRL HTTP públicas
+- id: c
+  text: Agentes de Pass-through Authentication (PTA)
+- id: d
+  text: Licencias basadas en grupos
+explanation:
+  correct: Microsoft Entra CBA valida certificados de cliente X.509 directamente con las CA cargadas y las CRL HTTP accesibles, por lo que no se necesita AD FS federado.
+  wrong:
+    a: Password Protection bloquea contraseñas débiles en los controladores de dominio de AD y no autentica certificados X.509.
+    c: PTA valida contraseñas de AD, no certificados de tarjetas inteligentes.
+    d: Las licencias basadas en grupos asignan SKU y no configuran métodos de autenticación.

@@ -1,0 +1,20 @@
+id: sc100-q-0020
+exam: sc-100
+lang: ja
+scenario: 攻撃者がフィッシングで従業員の OAuth access token を盗み、SOC がユーザーアカウントを無効にしてパスワードをリセットした直後の10分後に、外部クラウド VPS からトークンのリプレイを試みています。
+question: 標準的なトークンの有効期限である60分を待たずに、CAE 対応サービスが盗まれたトークンをほぼリアルタイムで拒否するには、どの Microsoft Entra 機能が必要ですか？
+options:
+- id: a
+  text: Azure Storage Soft Delete を有効にする
+- id: b
+  text: Conditional Access Sign-in Frequency を30日に設定する
+- id: c
+  text: 従来の Active Directory Group Policy のパスワード履歴
+- id: d
+  text: 厳格な場所の適用を伴う Continuous Access Evaluation (CAE)
+explanation:
+  correct: Continuous Access Evaluation (CAE) は、アカウントの無効化、パスワードのリセット、ユーザーリスクの上昇といった重要な失効イベントを通知し、標準的な JWT の有効期限を待たずに、厳格な IP ロケーションの変更をほぼリアルタイムで評価します。
+  wrong:
+    a: Storage Soft Delete は、削除された blob を保護するものであり、クラウド ID の bearer token は保護しません。
+    b: サインイン頻度を30日に延長するとセッションの有効期間が長くなり、トークン発行後の失効は引き起こされません。
+    c: オンプレミスの GPO パスワード履歴では、発行済みのクラウド OAuth bearer token は失効しません。

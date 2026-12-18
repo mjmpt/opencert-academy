@@ -1,0 +1,16 @@
+id: sc100-q-0010
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen, das 50 Workloads nach Azure migriert, betreibt derzeit alles in einem einzigen Abonnement, in dem Anwendungsteams Contributor-Rechte auf die zentrale Firewall und den Log Analytics Workspace besitzen. Sie entwerfen eine Azure-Landing-Zone-Topologie."
+question: "Wo sollten die zentrale Azure Firewall, der DDoS Protection Plan und der Log Analytics Workspace angesiedelt werden?"
+options:
+  - { id: a, text: "In der Ressourcengruppe jeder Anwendungs-Landing-Zone, damit Produktteams sie steuern können" }
+  - { id: b, text: "In dedizierten Plattform-Abonnements (Connectivity und Management) unter der Plattform-Verwaltungsgruppe" }
+  - { id: c, text: "In der Sandbox-Verwaltungsgruppe, um Lizenzkosten zu sparen" }
+  - { id: d, text: "Im Identity-Abonnement neben den Domänencontrollern" }
+explanation:
+  correct: "Azure Landing Zones isolieren gemeinsam genutzte Hub-Netzwerkdienste (Azure Firewall, DDoS Plan) im Abonnement Platform Connectivity und zentrale Telemetrie (Log Analytics, Sentinel) im Abonnement Platform Management."
+  wrong:
+    a: "Wenn gemeinsam genutzte Sicherheitskontrollen in Anwendungsabonnements liegen, können Workload-Contributors Firewalls ändern oder Protokolle löschen."
+    c: "Sandbox-Abonnements sind isolierte Nicht-Produktionsumgebungen ohne Verbindung zum Unternehmensnetzwerk."
+    d: "Das Abonnement Platform Identity ist strikt für zentrale Verzeichnisdienste wie AD DS-Domänencontroller vorgesehen."

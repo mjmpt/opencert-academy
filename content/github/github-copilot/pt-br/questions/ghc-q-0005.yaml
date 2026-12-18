@@ -1,0 +1,20 @@
+id: ghc-q-0005
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora usa o Copilot Chat para gerar um novo helper de autenticação e pergunta imediatamente no mesmo thread de chat se o código contém algum bug de segurança, ignorando as ferramentas automatizadas de CI.
+question: O que a equipe deve fazer primeiro ao validar código gerado por IA?
+options:
+- id: a
+  text: Executar testes automatizados, compilação e ferramentas de análise estática, como CodeQL e Dependabot
+- id: b
+  text: Confiar no código se a resposta do chat incluir comentários inline detalhados
+- id: c
+  text: Desabilitar rulesets de branch para integrar mais rapidamente os pull requests com assistência de IA
+- id: d
+  text: Confiar somente na confirmação do Copilot Chat dentro da mesma sessão
+explanation:
+  correct: 'O GitHub recomenda começar a validação com verificações funcionais determinísticas: compilar, executar testes automatizados e usar ferramentas de análise estática e de dependências, como CodeQL e Dependabot.'
+  wrong:
+    b: Comentários plausíveis não garantem correção em tempo de execução nem segurança.
+    c: Os rulesets de branch aplicam verificações obrigatórias e aprovações humanas e não devem ser desabilitados.
+    d: O GitHub alerta para não depender somente do Copilot Chat para uma análise de segurança abrangente.

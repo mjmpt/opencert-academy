@@ -1,0 +1,20 @@
+id: ai200-q-0026
+exam: ai-200
+lang: ar
+scenario: يؤدي إنشاء فهرس HNSW كبير باستخدام pgvector على Azure Database for PostgreSQL Flexible Server من فئة Memory Optimized إلى ترحيل البيانات إلى القرص واستغراق ساعات، كما يحجب عمليات الكتابة المتزامنة إذا نُفّذ بالطريقة المباشرة.
+question: ما النهج الذي يسرّع إنشاء فهرس HNSW بأمان دون حجب عمليات الكتابة في الإنتاج؟
+options:
+- id: a
+  text: خفّض مستوى الحوسبة إلى فئة Burstable لتجميع أرصدة وحدة المعالجة المركزية
+- id: b
+  text: ارفع maintenance_work_mem للجلسة، مثلًا إلى 2 GB، وشغّل CREATE INDEX CONCURRENTLY
+- id: c
+  text: اضبط hnsw.ef_search على 1000 أثناء عمليات INSERT
+- id: d
+  text: بدّل التخزين من Premium SSD v2 إلى النسخ الاحتياطية القياسية
+explanation:
+  correct: يُبقي رفع maintenance_work_mem إنشاء رسم HNSW البياني ضمن الذاكرة، ويسمح CREATE INDEX CONCURRENTLY بإجراء عمليات الإدراج والتحديث بالتزامن أثناء إنشاء الفهرس.
+  wrong:
+    a: تستخدم فئة Burstable أرصدة وحدة المعالجة المركزية وذاكرة RAM قليلة، ما يجعل إنشاء فهارس HNSW الكبيرة أبطأ بكثير.
+    c: يضبط hnsw.ef_search دقة استعلامات SELECT، ولا يؤثر في ذاكرة إنشاء الفهرس.
+    d: لا تسرّع مساحة تخزين النسخ الاحتياطية إنشاء رسوم HNSW البيانية النشطة؛ إذ يوفّر Premium SSD v2 عددًا أكبر من عمليات الإدخال والإخراج المستقلة في الثانية.

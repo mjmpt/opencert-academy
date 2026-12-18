@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: id
+scenario: Anda menerapkan cluster Azure Managed Redis untuk API pencarian produk berbasis AI, lalu mencoba menjalankan FT.CREATE untuk menentukan indeks vektor, tetapi menerima error unknown command.
+question: Mengapa FT.CREATE gagal?
+options:
+- id: a
+  text: Persistensi RDB harus dinonaktifkan sebelum menjalankan FT.CREATE
+- id: b
+  text: FT.CREATE hanya berfungsi melalui port 6379 yang tidak terenkripsi
+- id: c
+  text: RediSearch hanya mengindeks Redis Strings, bukan Hash atau JSON
+- id: d
+  text: Pencarian vektor memerlukan modul RediSearch, yang harus diaktifkan saat membuat instans Azure Managed Redis
+explanation:
+  correct: RediSearch (dan RedisJSON jika menyimpan JSON) harus diaktifkan selama penyediaan Azure Managed Redis karena modul tidak dapat ditambahkan ke cluster yang sudah berjalan.
+  wrong:
+    a: Persistensi RDB kompatibel dengan RediSearch dan tidak menghalangi FT.CREATE.
+    b: Azure Managed Redis menggunakan port TLS 10000 untuk semua perintah, termasuk FT.CREATE.
+    c: RediSearch mengindeks Redis Hash (ON HASH) dan dokumen Redis JSON (ON JSON).

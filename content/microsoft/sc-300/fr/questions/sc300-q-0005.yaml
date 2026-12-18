@@ -1,0 +1,16 @@
+id: sc300-q-0005
+exam: sc-300
+lang: fr
+scenario: "Un administrateur a supprimé par erreur un compte utilisateur exclusivement cloud dans le centre d'administration Microsoft Entra il y a 12 jours et ne l'a pas purgé de Deleted users."
+question: "Que se passe-t-il lorsque l'administrateur restaure l'utilisateur aujourd'hui ?"
+options:
+  - { id: a, text: "L'utilisateur est restauré avec son Object ID d'origine et ses appartenances aux groupes dans la fenêtre de 30 jours" }
+  - { id: b, text: "L'utilisateur reçoit un tout nouvel Object ID et doit être rajouté à tous les groupes de sécurité" }
+  - { id: c, text: "Le compte ne peut pas être restauré, car la suppression réversible ne dure que 7 jours" }
+  - { id: d, text: "Seule une restauration depuis la corbeille Active Directory locale peut récupérer un utilisateur cloud" }
+explanation:
+  correct: "Les utilisateurs Microsoft Entra supprimés de façon réversible restent récupérables pendant 30 jours avec leur Object ID d'origine et la plupart de leurs appartenances conservées."
+  wrong:
+    b: "La restauration dans un délai de 30 jours conserve l'Object ID d'origine au lieu d'en générer un nouveau."
+    c: "La période de rétention de suppression réversible dans Microsoft Entra ID est de 30 jours, pas de 7 jours."
+    d: "Les utilisateurs exclusivement cloud sont gérés et restaurés directement dans Microsoft Entra ID, pas dans AD DS local."

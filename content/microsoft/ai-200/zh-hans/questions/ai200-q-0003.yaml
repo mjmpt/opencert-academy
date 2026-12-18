@@ -1,0 +1,20 @@
+id: ai200-q-0003
+exam: ai-200
+lang: zh-hans
+scenario: 开发人员经常使用 dev 标记推送更新后的构建到 Premium Azure Container Registry，留下数百 GB 的孤立未标记清单。
+question: 如何自动删除超过 14 天的未标记清单？
+options:
+- id: a
+  text: 将异地复制模式设为次要区域只读
+- id: b
+  text: 锁定 dev 标记，并将 write-enabled 设为 false
+- id: c
+  text: 在 Premium 注册表上启用设为 14 天的未标记清单保留策略
+- id: d
+  text: 禁用注册表上的内容信任签名
+explanation:
+  correct: Premium ACR 支持 UntaggedManifests 保留策略，可在配置的天数后自动删除未标记清单。
+  wrong:
+    a: 异地复制用于管理区域可用性，不会清理孤立清单。
+    b: 锁定标记会阻止覆盖或删除带有该标记的映像，而不是清理此前已未标记的清单。
+    d: 内容信任用于控制映像签名验证，不用于清理生命周期存储。

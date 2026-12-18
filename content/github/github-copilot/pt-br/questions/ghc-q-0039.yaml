@@ -1,0 +1,20 @@
+id: ghc-q-0039
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora precisa que o Copilot escreva uma função Python simples e padrão para verificar se um inteiro é primo e, depois, que converta códigos de faturamento proprietários delimitados por barras verticais em objetos JSON aninhados.
+question: Quais técnicas de prompting são mais adequadas para cada tarefa?
+options:
+- id: a
+  text: Desativar o histórico do Chat para ambas as tarefas e executar `copilot login` entre os exemplos
+- id: b
+  text: Usar prompting few-shot com 30 exemplos para verificar se o número é primo; usar prompting zero-shot para o parser de faturamento proprietário
+- id: c
+  text: Usar prompting zero-shot para a verificação padrão de número primo; usar prompting few-shot com exemplos representativos de entrada e saída para o parser de faturamento proprietário
+- id: d
+  text: Usar prompting zero-shot para ambas as tarefas, porque os exemplos reduzem a precisão da saída
+explanation:
+  correct: O prompting zero-shot funciona bem para tarefas padrão e conhecidas, enquanto o prompting few-shot fornece exemplos concretos de entrada e saída necessários para formatos proprietários e casos extremos com regras estritas.
+  wrong:
+    a: Fazer nova autenticação não fornece exemplos de formatação.
+    b: Fornecer 30 exemplos para um algoritmo padrão trivial desperdiça tokens, enquanto o prompting zero-shot deixa ambíguas as regras proprietárias.
+    d: Exemplos representativos melhoram substancialmente a precisão em esquemas e parsers personalizados.

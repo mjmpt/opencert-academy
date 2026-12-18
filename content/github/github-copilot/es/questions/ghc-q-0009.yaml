@@ -1,0 +1,20 @@
+id: ghc-q-0009
+exam: github-copilot
+lang: es
+scenario: Una redactora técnica edita documentación Markdown en el mismo espacio de trabajo de VS Code donde escribe código TypeScript. Quiere tener habilitadas las sugerencias en línea para TypeScript y desactivar las compleciones para los archivos Markdown.
+question: ¿Cómo debería configurar GitHub Copilot en el IDE?
+options:
+- id: a
+  text: Usar el icono de estado de Copilot o la configuración del IDE para desactivar las compleciones solo para el lenguaje markdown
+- id: b
+  text: Cerrar la sesión de GitHub Copilot cada vez que abra un archivo Markdown
+- id: c
+  text: Pedirle al propietario de la organización que revoque su licencia de Copilot Business
+- id: d
+  text: Eliminar la extensión de GitHub Copilot y volver a instalarla sin compatibilidad con Markdown
+explanation:
+  correct: Tanto el icono de estado de Copilot del IDE como la configuración del editor, como github.copilot.enable, permiten desactivar las compleciones para un lenguaje específico y mantener activos los demás.
+  wrong:
+    b: Cerrar la sesión desactiva Copilot para todos los lenguajes, lo cual no es necesario.
+    c: Revocar la licencia elimina el acceso a Copilot en toda la organización.
+    d: La extensión gestiona el comportamiento para cada lenguaje mediante la configuración, en lugar de usar instaladores independientes para cada lenguaje.

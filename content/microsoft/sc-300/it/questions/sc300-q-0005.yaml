@@ -1,0 +1,16 @@
+id: sc300-q-0005
+exam: sc-300
+lang: it
+scenario: "Un amministratore ha eliminato accidentalmente un account utente solo cloud nell'interfaccia di amministrazione di Microsoft Entra 12 giorni fa e non lo ha eliminato definitivamente da Deleted users."
+question: "Che cosa accade quando l'amministratore ripristina l'utente oggi?"
+options:
+  - { id: a, text: "L'utente viene ripristinato con l'Object ID originale e le appartenenze ai gruppi entro la finestra di 30 giorni" }
+  - { id: b, text: "L'utente riceve un Object ID nuovo e deve essere aggiunto nuovamente a tutti i gruppi di sicurezza" }
+  - { id: c, text: "L'account non può essere ripristinato perché l'eliminazione temporanea dura solo 7 giorni" }
+  - { id: d, text: "Solo un ripristino dal Cestino di Active Directory locale può recuperare un utente cloud" }
+explanation:
+  correct: "Gli utenti di Microsoft Entra eliminati temporaneamente rimangono recuperabili per 30 giorni mantenendo l'Object ID originale e la maggior parte delle appartenenze."
+  wrong:
+    b: "Il ripristino entro 30 giorni mantiene l'Object ID originale anziché generarne uno nuovo."
+    c: "Il periodo di conservazione per l'eliminazione temporanea in Microsoft Entra ID è di 30 giorni, non di 7 giorni."
+    d: "Gli utenti solo cloud vengono gestiti e ripristinati direttamente in Microsoft Entra ID, non in AD DS locale."

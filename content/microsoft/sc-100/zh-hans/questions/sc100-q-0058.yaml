@@ -1,0 +1,20 @@
+id: sc100-q-0058
+exam: sc-100
+lang: zh-hans
+scenario: 医疗保健应用程序在 Azure Blob Storage 中接收患者 PDF 文件，然后由自动索引管道读取文件并写入 AI RAG 搜索索引。必须在后续摄取发生之前阻止受恶意软件感染的 PDF 文件。
+question: 哪种 Azure Storage 安全架构可以满足此要求？
+options:
+- id: a
+  text: 启用 7 天的 Blob Soft Delete 并允许匿名读取访问
+- id: b
+  text: 启用 Defender for Storage 的 On-Upload Malware Scanning，并触发 Event Grid Function，在索引前隔离或删除未标记为 No threats found 的 blob
+- id: c
+  text: 仅依靠静态 Customer-Managed Keys 来消除 PDF 恶意软件
+- id: d
+  text: 禁用 allowSharedKeyAccess，但不扫描上传的文件内容
+explanation:
+  correct: Defender for Storage 的 On-Upload Malware Scanning 可通过 Microsoft Defender Antivirus 近乎实时地检查上传的 blob；Event Grid 自动化可在后续 AI 管道使用文件之前隔离恶意文件。
+  wrong:
+    a: Soft Delete 会保留已删除的 blob，而匿名访问会在没有恶意软件扫描的情况下将上传文件公开。
+    c: 静态加密可保护存储介质免遭窃取，但不会检查或阻止上传的恶意软件负载。
+    d: 禁用共享密钥可保护身份验证，但不会检查文件内容是否包含恶意软件。

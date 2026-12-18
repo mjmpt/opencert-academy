@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: ko
+scenario: 낮은 RU 비용의 의미 기반 RAG 검색을 위해 /contentVector에 1536차원 임베딩 300만 개를 저장하는 Cosmos DB for NoSQL 컨테이너를 구성하고 있습니다.
+question: 어떤 vector index 구성과 표준 indexing policy 조합을 적용해야 하나요?
+options:
+- id: a
+  text: vectorIndexes에서 diskANN을 사용하고 indexingMode를 none으로 설정합니다
+- id: b
+  text: vectorIndexes에서 flat을 사용하고 /contentVector/*를 includedPaths에 유지합니다
+- id: c
+  text: vectorIndexes에서 diskANN을 사용하고 /contentVector/*를 excludedPaths에 추가합니다
+- id: d
+  text: vectorEmbeddingPolicy 없이 /contentVector에 compositeIndexes를 사용합니다
+explanation:
+  correct: diskANN은 수백만 개 벡터의 확장 가능한 근사 벡터 검색을 지원합니다. /contentVector/*를 역방향 인덱스에서 제외하면 불필요한 쓰기 RU 소비를 방지할 수 있습니다.
+  wrong:
+    a: indexingMode none은 인덱싱을 비활성화합니다. 벡터 검색에는 vectorIndexes를 사용한 일관된 인덱싱이 필요합니다.
+    b: flat은 전수 검색을 수행하므로 벡터 300만 개에 적합하지 않습니다. 또한 includedPaths에서 벡터 배열을 인덱싱하면 쓰기 RU가 낭비됩니다.
+    d: compositeIndexes는 여러 속성을 기준으로 SQL 정렬할 때 사용하며 벡터 유사도 검색에는 사용되지 않습니다.

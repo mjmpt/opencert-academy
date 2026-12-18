@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: id
+scenario: Instans Azure Managed Redis menyimpan embedding katalog produk yang memerlukan waktu tiga jam untuk dibuat ulang. Anda ingin cache pulih secara otomatis jika node primary dan replica sama-sama gagal.
+question: Konfigurasi mana yang melindungi embedding tersebut dari pengusiran tanpa pemberitahuan dan kehilangan data?
+options:
+- id: a
+  text: Tetapkan maxmemory-policy ke allkeys-lru dan nonaktifkan persistensi
+- id: b
+  text: Aktifkan persistensi RDB atau AOF dan tetapkan maxmemory-policy ke noeviction
+- id: c
+  text: Gunakan volatile-lru dengan TTL 60 detik dan tanpa persistensi
+- id: d
+  text: Pindah ke cache dev non-cluster tanpa high availability
+explanation:
+  correct: Snapshot RDB atau persistensi AOF dapat memulihkan data cache setelah kegagalan besar, sementara noeviction mencegah Redis membuang vektor katalog secara diam-diam saat memori tertekan.
+  wrong:
+    a: allkeys-lru mengusir vektor yang tersimpan secara diam-diam saat memori penuh, dan menonaktifkan persistensi membuat semua data hilang saat terjadi kegagalan.
+    c: TTL 60 detik membuat embedding kedaluwarsa setiap menit tanpa pemulihan dari cadangan.
+    d: Menonaktifkan HA mengurangi ketersediaan dan tidak menyimpan data ke disk.

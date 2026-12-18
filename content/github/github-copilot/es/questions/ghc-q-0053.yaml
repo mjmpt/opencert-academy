@@ -1,0 +1,20 @@
+id: ghc-q-0053
+exam: github-copilot
+lang: es
+scenario: Una desarrolladora usaba anteriormente Copilot Pro con una cuenta personal de GitHub y tenía `Suggestions matching public code` configurado en `Allow`. Hoy, su empresa le asigna una licencia de Copilot Business mediante una organización de Enterprise Cloud que establece `Suggestions matching public code` en `Block`.
+question: ¿Qué configuración rige ahora sus sugerencias?
+options:
+- id: a
+  text: La política `Block` de la organización prevalece y bloquea su configuración personal
+- id: b
+  text: Su configuración personal `Allow` tiene prioridad en su IDE local
+- id: c
+  text: Ambas configuraciones se aplican en días alternos del ciclo de facturación
+- id: d
+  text: Copilot le pregunta con cada sugerencia de código si quiere permitirla o bloquearla
+explanation:
+  correct: Cuando una desarrolladora recibe una licencia de Copilot mediante una organización de Enterprise Cloud, las políticas de la organización o la empresa prevalecen sobre la configuración personal y la bloquean para las sugerencias que coinciden con código público.
+  wrong:
+    b: Las preferencias personales no pueden prevalecer sobre las políticas de Copilot Business o Enterprise impuestas por la organización.
+    c: Las políticas se aplican de forma determinista, no alternada.
+    d: El bloqueo de código público se aplica automáticamente durante el postprocesamiento, sin solicitar confirmación para cada sugerencia.

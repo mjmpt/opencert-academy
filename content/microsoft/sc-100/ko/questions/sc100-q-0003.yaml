@@ -1,0 +1,20 @@
+id: sc100-q-0003
+exam: sc-100
+lang: ko
+scenario: 한 회사가 Microsoft Security Best Practices를 검토한 뒤 랜섬웨어 완화 전략을 수립하고 있습니다. 예산과 인력의 제약으로 백업, ID, 엔드포인트 제어를 단계적으로 구현해야 합니다.
+question: 랜섬웨어 갈취 수단을 무력화하기 위해 설계자가 우선해야 할 제어는 무엇입니까?
+options:
+- id: a
+  text: 장기적인 위협 헌팅을 위해 사용자 지정 Sentinel Jupyter 노트북을 배포합니다
+- id: b
+  text: 모든 TLS 1.2 인증서를 하드웨어 기반 EV 인증서로 교체합니다
+- id: c
+  text: 세부적인 호스트 조정에 앞서 불변의 격리된 백업을 구성하고 Tier 0 권한 액세스를 보호합니다
+- id: d
+  text: 정적 마케팅 웹 사이트를 Azure Storage에서 Azure Front Door로 마이그레이션합니다
+explanation:
+  correct: Microsoft의 랜섬웨어 지침은 BCDR 복구 영역을 보호하고(불변 백업), 권한 액세스를 먼저 보호하도록 권고합니다. 이를 통해 공격자가 복구 옵션을 파괴하거나 테넌트 전반에서 권한을 상승시키지 못하게 합니다.
+  wrong:
+    a: 헌팅 노트북은 SecOps 성숙도 향상에 도움이 되지만 백업 삭제나 Tier 0 침해를 방지하지는 못합니다.
+    b: TLS 인증서 업그레이드는 랜섬웨어 자격 증명 탈취나 암호화를 막지 못합니다.
+    d: 마케팅용 정적 사이트는 BCDR 복구 가능성과 권한 ID 격리보다 우선순위가 낮습니다.

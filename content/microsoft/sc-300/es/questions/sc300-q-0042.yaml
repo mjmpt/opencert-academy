@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: es
+scenario: Un desarrollador crea un servicio de sincronización nocturna desatendido que lee todos los usuarios de Microsoft Graph mediante el flujo client_credentials, sin que haya ningún usuario conectado de forma interactiva.
+question: ¿Qué tipo de permiso de Microsoft Graph debe configurar y consentir en el registro de la aplicación?
+options:
+- id: a
+  text: Delegated permissions with user consent
+- id: b
+  text: Application permissions with admin consent granted
+- id: c
+  text: Delegated permissions with Permission classification set to Low
+- id: d
+  text: App roles with Allowed member types set to Users/Groups only
+explanation:
+  correct: Los daemons en segundo plano que se ejecutan sin un usuario conectado requieren Application permissions, que siempre requieren el consentimiento de un administrador.
+  wrong:
+    a: Delegated permissions requieren el contexto de un usuario conectado y fallan en los flujos desatendidos client_credentials.
+    c: Las clasificaciones de permisos solo afectan al consentimiento del usuario para permisos delegados, no a los daemons sin interfaz.
+    d: Los App roles para Users/Groups generan claims para inicios de sesión de personas, en lugar de autorizar una aplicación desatendida para acceder a Microsoft Graph.

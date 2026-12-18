@@ -1,0 +1,16 @@
+id: sc100-q-0021
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen möchte vorschreiben, dass selbst ein aktiver Global Administrator oder Conditional Access Administrator eine erneute phishingresistente FIDO2-Prüfung von einer konformen PAW bestehen muss, bevor er eine Conditional-Access-Richtlinie ändert."
+question: "Welche Microsoft-Entra-Kontrolle erzwingt diese Step-up-Anforderung exakt auf Berechtigungsebene?"
+options:
+  - { id: a, text: "Microsoft Entra Protected Actions, verknüpft mit einem Conditional Access Authentication Context" }
+  - { id: b, text: "B2B Direct Connect für freigegebene Teams-Kanäle" }
+  - { id: c, text: "Azure Policy AuditIfNotExists für Speicherkonten" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+explanation:
+  correct: "Protected Actions verknüpfen einen Conditional Access Authentication Context direkt mit sensiblen Entra-Verzeichnisberechtigungen (wie dem Erstellen oder Aktualisieren von Conditional-Access-Richtlinien) und erzwingen vor der Ausführung eine Step-up-Prüfung."
+  wrong:
+    b: "B2B Direct Connect ermöglicht gegenseitige mandantenübergreifende freigegebene Teams-Kanäle."
+    c: "Azure Policy bewertet Azure-ARM-Ressourcen und keine Änderungen an Entra Conditional Access."
+    d: "Communication Compliance prüft Nachrichten und Copilot-Texte auf Richtlinienverstöße."

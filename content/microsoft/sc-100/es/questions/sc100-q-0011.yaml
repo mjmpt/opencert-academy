@@ -1,0 +1,16 @@
+id: sc100-q-0011
+exam: sc-100
+lang: es
+scenario: "En una arquitectura de Azure landing zone, las aplicaciones internas de línea de negocio residen en suscripciones Corp y los portales web orientados a clientes residen en suscripciones Online. La directiva de seguridad exige que las cargas de trabajo internas de Corp nunca obtengan direcciones IP públicas."
+question: "¿Qué mecanismo de gobernanza aplica este requisito de forma coherente a medida que los equipos implementan nuevas suscripciones Corp?"
+options:
+  - { id: a, text: "Asignar el rol Reader de Azure RBAC a todos los desarrolladores en las suscripciones Corp" }
+  - { id: b, text: "Enviar un correo trimestral a los propietarios de suscripciones recordándoles que no creen direcciones IP públicas" }
+  - { id: c, text: "Asignar una Azure Policy con efecto Deny dirigida a Microsoft.Network/publicIPAddresses en el grupo de administración Corp" }
+  - { id: d, text: "Habilitar Microsoft Defender for Storage en la suscripción Management" }
+explanation:
+  correct: "Asignar una Azure Policy con efecto Deny en el grupo de administración Corp se hereda automáticamente en todas las suscripciones Corp actuales y futuras, bloqueando la creación de IP públicas durante la implementación de ARM."
+  wrong:
+    a: "Asignar Reader de forma global impide a los equipos implementar cargas de trabajo internas legítimas."
+    b: "Los correos manuales no evitan configuraciones erróneas en canalizaciones automatizadas de CI/CD."
+    d: "Defender for Storage no gobierna el aprovisionamiento de IP públicas de Virtual Network."

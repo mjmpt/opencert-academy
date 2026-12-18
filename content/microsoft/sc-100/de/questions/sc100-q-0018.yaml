@@ -1,0 +1,16 @@
+id: sc100-q-0018
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen stellt 40 autonome KI-Agents in Copilot Studio und benutzerdefinierten Azure-Apps bereit. Derzeit teilen sich alle Agents ein einziges reguläres Entra-App-Registration-Geheimnis ohne Sponsor-Zuständigkeit oder Agent-spezifischen Conditional Access."
+question: "Welche Microsoft-Entra-Architektur sollten Sie entwerfen, um diese KI-Agents zu steuern?"
+options:
+  - { id: a, text: "40 synchronisierte lokale Active-Directory-Benutzerkonten mit nicht ablaufenden Kennwörtern erstellen" }
+  - { id: b, text: "Microsoft Entra Agent ID mit Agent Identity Blueprints, zugewiesenen menschlichen Sponsoren, OAuth-OBO-Scoping und Conditional Access for Agent Identities einführen" }
+  - { id: c, text: "Einen Benutzernamen und ein Kennwort für Global Administrator direkt in jeden Agent-Prompt einbetten" }
+  - { id: d, text: "Conditional Access im gesamten Mandanten deaktivieren, damit Agents nie Tokenfehler erhalten" }
+explanation:
+  correct: "Microsoft Entra Agent ID stellt dedizierte Agent-Identitäten aus Blueprints mit menschlichen Sponsoren, delegiertem OBO-Scoping, Inaktivitätsrichtlinien und Conditional Access für riskante Agents bereit."
+  wrong:
+    a: "Lokalen AD-Benutzerkonten fehlen Blueprint-Abstammung, OBO/MCP-Semantik und Agent-Risikobewertung."
+    c: "Das Einbetten von Global-Admin-Anmeldeinformationen in Prompts schafft ein unmittelbares Kompromittierungsrisiko für den gesamten Mandanten."
+    d: "Das Deaktivieren von Conditional Access entfernt die Zero-Trust-Richtlinienauswertung im gesamten Mandanten."

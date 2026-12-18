@@ -1,0 +1,16 @@
+id: sc300-q-0025
+exam: sc-300
+lang: de
+scenario: "Ein SOC-Analyst benötigt die Microsoft Entra-Rolle mit den geringsten Rechten, mit der ID Protection-Berichte angezeigt und falsch-positive Benutzerrisiken verworfen werden können, ohne Richtlinien für bedingten Zugriff bearbeiten zu können."
+question: "Welche Rolle sollten Sie zuweisen?"
+options:
+  - { id: a, text: "Security Operator" }
+  - { id: b, text: "Security Reader" }
+  - { id: c, text: "Conditional Access Administrator" }
+  - { id: d, text: "Global Administrator" }
+explanation:
+  correct: "Security Operator ist die Rolle mit den geringsten Rechten, um Benutzerrisiken in Microsoft Entra ID Protection zu verwerfen oder Benutzer als kompromittiert zu bestätigen."
+  wrong:
+    b: "Security Reader kann Risikoberichte anzeigen, aber weder Risiken verwerfen noch eine Kompromittierung bestätigen."
+    c: "Conditional Access Administrator verwaltet Richtlinien für bedingten Zugriff statt der Risikobewertung."
+    d: "Global Administrator gewährt vollständige Mandantenkontrolle und verstößt gegen das Prinzip der geringsten Rechte."

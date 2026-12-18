@@ -1,0 +1,16 @@
+id: sc300-q-0051
+exam: sc-300
+lang: de
+scenario: "Eine Organisation arbeitet über Zugriffspakete der Berechtigungsverwaltung mit einem Anbieterpartner zusammen. Die Richtlinie verlangt, dass das B2B-Gastkonto eines Mitarbeitenden des Anbieters sofort für Anmeldungen gesperrt und 30 Tage später gelöscht wird, sobald seine letzte Zugriffspaket-Zuweisung abläuft."
+question: "Wo konfigurieren Sie dieses automatisierte Bereinigungsverhalten?"
+options:
+  - { id: a, text: "Unter Identität > Schutz > Authentifizierungsmethoden > Registrierungskampagne" }
+  - { id: b, text: "Unter Identität > Externe Identitäten > Einstellungen für die externe Zusammenarbeit" }
+  - { id: c, text: "Unter Identity Governance > Berechtigungsverwaltung > Einstellungen > Lebenszyklus externer Benutzer verwalten" }
+  - { id: d, text: "Unter Unternehmensanwendungen > Einstellungen für Administratoreinwilligung" }
+explanation:
+  correct: "Die Lebenszykluseinstellungen für externe Benutzer in der Berechtigungsverwaltung blockieren die Anmeldung automatisch, wenn das letzte Zugriffspaket abläuft, und entfernen den externen Benutzer nach der konfigurierten Anzahl von Tagen."
+  wrong:
+    a: "Registrierungskampagnen regen die Einrichtung von MFA oder Passkeys an, keine Bereinigung von Gästen."
+    b: "Einstellungen für die externe Zusammenarbeit regeln Einladungen und Leseberechtigungen von Gästen, nicht die automatische Löschung nach Ablauf."
+    d: "Einstellungen für Administratoreinwilligung regeln OAuth-Genehmigungsanfragen."

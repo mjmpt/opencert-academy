@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: ko
+scenario: 카탈로그 소유자가 Marketing 카탈로그에 이미 포함된 리소스에 대해 팀 리드에게 access package 생성 권한을 위임하려고 합니다. 단, 팀 리드가 임의의 테넌트 그룹이나 SharePoint 사이트를 카탈로그에 추가할 수 있어서는 안 됩니다.
+question: 팀 리드에게 어떤 entitlement management 역할을 할당해야 합니까?
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Access package manager는 카탈로그에 이미 배치된 리소스만 사용해 access package와 정책을 만들고 구성할 수 있으며 새 리소스를 추가할 수는 없습니다.
+  wrong:
+    a: Identity Governance Administrator는 모든 카탈로그와 리소스에 대해 테넌트 전체 권한을 가집니다.
+    c: Catalog owner는 카탈로그 내에서 임의의 리소스를 추가하고 제거할 수 있습니다.
+    d: User Administrator는 위임된 카탈로그 패키지 역할이 아니며 entitlement 카탈로그를 관리할 수 없습니다.

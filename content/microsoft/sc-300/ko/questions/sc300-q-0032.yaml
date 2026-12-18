@@ -1,0 +1,20 @@
+id: sc300-q-0032
+exam: sc-300
+lang: ko
+scenario: 보안 엔지니어가 Microsoft Entra Internet Access를 사용하여 원격 Windows 11 Microsoft Entra joined 노트북 전체에서 Gambling 및 Malware 웹 범주를 차단하고, Conditional Access를 통해 계약직 사용자에게만 Social Networking 차단을 추가로 적용하려고 합니다.
+question: 엔지니어는 Global Secure Access 구성을 어떻게 구성해야 하나요?
+options:
+- id: a
+  text: Microsoft Entra registered Windows 장치에 Global Secure Access client를 배포하여 Internet Access를 사용합니다
+- id: b
+  text: Kerberos Constrained Delegation을 사용하여 Application Proxy connector group을 구성합니다
+- id: c
+  text: Microsoft Entra Password Protection 사용자 지정 차단 목록에 웹 범주를 추가합니다
+- id: d
+  text: Web content filtering 정책을 만들고 이를 Baseline 및 Conditional Access 연결 Security profile에 연결한 다음 Internet access traffic forwarding profile을 사용하도록 설정합니다
+explanation:
+  correct: Microsoft Entra Internet Access는 Security profile로 그룹화되는 Web content filtering 정책을 사용합니다. 이 정책은 Baseline profile로 할당하거나 Conditional Access Session control에서 동적으로 연결할 수 있습니다.
+  wrong:
+    a: Microsoft Entra registered Windows 장치는 Private Access만 지원합니다. Internet Access를 사용하려면 Entra joined 또는 hybrid joined Windows 장치가 필요합니다.
+    b: Application Proxy는 내부 웹 앱으로 들어오는 연결을 게시하며, 아웃바운드 인터넷 범주를 필터링하지 않습니다.
+    c: Password Protection은 취약한 사용자 암호를 차단하며 아웃바운드 웹 범주를 차단하지 않습니다.

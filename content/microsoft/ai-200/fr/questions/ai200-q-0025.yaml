@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: fr
+scenario: Votre table de vecteurs PostgreSQL a atteint 30 millions d’embeddings de 1536 dimensions, bien au-delà de la RAM disponible sur le serveur, et les requêtes HNSW subissent désormais une forte latence due aux E/S disque.
+question: Quelle extension d’indexation d’Azure Database for PostgreSQL est conçue pour les charges de travail vectorielles à grande échelle qui dépassent la RAM ?
+options:
+- id: a
+  text: pg_diskann avec un index DiskANN
+- id: b
+  text: GIN avec jsonb_path_ops
+- id: c
+  text: IVFFlat créé sur une table vide avec probes défini sur 1
+- id: d
+  text: Scan séquentiel cosinus sans index
+explanation:
+  correct: L’extension pg_diskann de Microsoft utilise une indexation par graphe quantifié optimisée pour SSD (DiskANN) afin de maintenir un rappel élevé et une faible latence lorsque les jeux de données vectoriels dépassent la RAM.
+  wrong:
+    b: Les index GIN servent au JSONB et aux tokens de recherche textuelle, pas aux vecteurs flottants de grande dimension.
+    c: La création d’IVFFlat sur une table vide compromet le clustering, et probes=1 donne un rappel faible.
+    d: Les scans séquentiels lisent chaque ligne du disque et deviennent prohibitivement lents à 30 millions de lignes.

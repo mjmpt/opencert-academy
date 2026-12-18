@@ -1,0 +1,16 @@
+id: sc300-q-0049
+exam: sc-300
+lang: it
+scenario: "Un'azienda vuole impedire a qualsiasi dipendente che possiede già il pacchetto di accesso Finance-Auditor di richiedere il pacchetto di accesso Engineering-Prod-Deploy in Microsoft Entra entitlement management."
+question: "Quale funzionalità deve configurare?"
+options:
+  - { id: a, text: "Incompatible access packages (separazione dei compiti)" }
+  - { id: b, text: "Policy di scadenza dei gruppi" }
+  - { id: c, text: "Regole di appartenenza dinamica degli utenti" }
+  - { id: d, text: "Sponsor esterni delle organizzazioni connesse" }
+explanation:
+  correct: "La definizione di Incompatible access packages applica la separazione dei compiti impedendo agli utenti di detenere o richiedere pacchetti reciprocamente esclusivi."
+  wrong:
+    b: "La scadenza dei gruppi elimina i gruppi Microsoft 365 inattivi e non blocca le richieste in conflitto."
+    c: "L'appartenenza dinamica non può essere usata come risorsa di entitlement management né applicare l'esclusione incrociata tra pacchetti."
+    d: "Gli sponsor esterni approvano le richieste di accesso dei partner anziché bloccare pacchetti interni in conflitto."

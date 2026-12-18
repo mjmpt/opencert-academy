@@ -1,0 +1,16 @@
+id: sc300-q-0052
+exam: sc-300
+lang: de
+scenario: "Die Rechtsabteilung verlangt, dass externe Berater eine aktualisierte PDF-Geheimhaltungsvereinbarung lesen und akzeptieren, bevor sie auf eine Unternehmens-Cloud-Anwendung zugreifen können, und die Vereinbarung alle 90 Tage auf jedem verwendeten Gerät erneut akzeptieren."
+question: "Was sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Die PDF-Datei in den Fußzeilenlinks des Unternehmensbrandings hochladen" }
+  - { id: b, text: "Sicherheitsstandards aktivieren" }
+  - { id: c, text: "Die PDF-Datei ohne Conditional Access an eine Anfordererfrage eines Zugriffspakets anhängen" }
+  - { id: d, text: "Eine Nutzungsbedingungen-Richtlinie mit der PDF-Datei erstellen, Erweitern durch Benutzer erforderlich, Einwilligung auf jedem Gerät erforderlich und Ablauf der Einwilligungen aktivieren und sie anschließend in Conditional Access erzwingen" }
+explanation:
+  correct: "Nutzungsbedingungen (Terms of Use) in Microsoft Entra unterstützen PDF-Uploads, erzwungenes Erweitern, Einwilligung pro Gerät und periodischen Ablauf, durchgesetzt über Gewährungssteuerelemente in Conditional Access."
+  wrong:
+    a: "Fußzeilenlinks im Unternehmensbranding sind rein informativ und erzwingen weder eine protokollierte Annahme noch einen 90-Tage-Ablauf."
+    b: "Sicherheitsstandards können keine benutzerdefinierten PDF-Nutzungsbedingungen erzwingen."
+    c: "Anfordererfragen werden nur beim Einreichen einer Paketanforderung gestellt, nicht bei jeder Anmeldung oder pro Gerät."

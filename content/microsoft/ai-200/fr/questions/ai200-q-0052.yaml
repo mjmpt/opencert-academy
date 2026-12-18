@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: fr
+scenario: Une Function de rotation automatisée met à jour un identifiant pour une ressource Azure qui prend en charge deux identifiants actifs, key1 et key2. Les workers AI en cours d’exécution mettent le secret en cache pendant 15 minutes.
+question: Dans quel ordre effectuer la rotation pour éviter toute interruption de service ?
+options:
+- id: a
+  text: Régénérer d’abord key1, actuellement actif, sur la cible, puis mettre à jour Key Vault
+- id: b
+  text: Désactiver key1 et key2 pendant un redémarrage planifié
+- id: c
+  text: Supprimer toutes les versions antérieures du secret dans Key Vault avant d’écrire key2
+- id: d
+  text: Régénérer key2, l’emplacement inactif, sur la cible, enregistrer key2 comme nouvelle version du secret dans Key Vault, puis mettre à jour l’étiquette de l’emplacement actif pour la définir sur key2
+explanation:
+  correct: La régénération de l’emplacement inactif maintient la validité de l’emplacement actif pendant que les workers basculent progressivement lors de leur prochain rafraîchissement du cache Key Vault, ce qui évite les erreurs 401/403.
+  wrong:
+    a: La régénération de key1, actuellement actif, interrompt tous les workers qui utilisent des identifiants en cache jusqu’à l’expiration de leur cache.
+    b: La désactivation des deux clés provoque une interruption immédiate du service.
+    c: La suppression des versions du secret ou le fait de laisser la clé active remplacée provoque une interruption de service.

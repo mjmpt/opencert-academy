@@ -1,0 +1,20 @@
+id: ghc-q-0037
+exam: github-copilot
+lang: es
+scenario: Un desarrollador escribe una función en `services/invoice.ts` que usa una interfaz `InvoiceConfig` definida en `services/types.ts`, que está cerrada actualmente. Copilot sigue adivinando nombres de propiedades incorrectos en las completaciones en línea.
+question: ¿Qué acción rápida en el editor mejora de inmediato el contexto para las sugerencias en línea?
+options:
+- id: a
+  text: Abrir `services/types.ts` en una pestaña adyacente del editor para que Copilot lea sus definiciones
+- id: b
+  text: Cambiar el nombre de `services/types.ts` a `.copilotignore`
+- id: c
+  text: Deshabilitar Next Edit Suggestions en la configuración de VS Code
+- id: d
+  text: Ejecutar `copilot update` en la terminal del sistema
+explanation:
+  correct: Copilot reúne contexto de las pestañas adyacentes abiertas en el IDE. Al abrir archivos relevantes con interfaces o tipos, las completaciones en línea obtienen nombres de campos y firmas precisos.
+  wrong:
+    b: Cambiar el nombre del archivo rompe las importaciones de TypeScript y `.copilotignore` no tiene ningún efecto.
+    c: Deshabilitar Next Edit Suggestions reduce la predicción de ediciones, pero no aporta contexto de tipos de archivos cerrados.
+    d: Actualizar Copilot CLI no expone los archivos cerrados del editor a las completaciones en línea del IDE.

@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: it
+scenario: Un worker Service Bus preleva un messaggio contenente JSON non valido che non supera la convalida dello schema. Riprovare 10 volte con lo stesso payload spreca risorse di calcolo prima che il messaggio raggiunga la dead-letter queue.
+question: Come deve gestire il worker subito i messaggi non validi in modo permanente?
+options:
+- id: a
+  text: Lascia scadere naturalmente LockDuration
+- id: b
+  text: Chiama receiver.abandon_message(msg) in un ciclo stretto
+- id: c
+  text: Chiama receiver.complete_message(msg) e ignora l'errore
+- id: d
+  text: Chiama receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: La chiamata a dead_letter_message sposta direttamente un messaggio non elaborabile nella $DeadLetterQueue con metadati diagnostici, senza sprecare tentativi di MaxDeliveryCount.
+  wrong:
+    a: Attendere la scadenza del lock rallenta l'elaborazione e avvia cicli completi di retry.
+    b: Abbandonare il messaggio lo fa riprovare ripetutamente, fino a MaxDeliveryCount.
+    c: Completare il messaggio lo elimina senza lasciare traccia nella dead-letter queue per audit o rielaborazione.

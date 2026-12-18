@@ -1,0 +1,20 @@
+id: sc100-q-0013
+exam: sc-100
+lang: zh-hant
+scenario: 某 SOC 目前在 Microsoft Defender XDR 中分類端點和電子郵件警示，同時在 Microsoft Sentinel 中調查 Palo Alto 防火牆和 AWS CloudTrail 警示。分析師在兩個獨立入口網站之間切換並處理重複事件，耗費許多時間。
+question: 哪項架構變更可在單一主控台中整合事件管理、Advanced Hunting 和跨網域調查？
+options:
+- id: a
+  text: 將 Microsoft Sentinel 工作區上線至 Microsoft Defender 入口網站中的統一安全作業平台
+- id: b
+  text: 停用 Microsoft Defender XDR，並只將原始防火牆 syslog 擷取至 Azure Storage
+- id: c
+  text: 每天早上將 Sentinel 警示匯出至 SharePoint 清單
+- id: d
+  text: 每個部門部署獨立的 Log Analytics 工作區，且不允許跨工作區查詢
+explanation:
+  correct: 將 Microsoft Sentinel 連線至 Microsoft Defender 入口網站，可提供單一統一事件佇列、合併的實體時間軸，以及跨 SIEM 和 XDR 遙測的統一 KQL Advanced Hunting。
+  wrong:
+    b: 停用 Defender XDR 會失去深入的端點、身分識別和電子郵件偵測，以及自動化攻擊中斷功能。
+    c: 手動維護 SharePoint 清單會破壞即時關聯分析，並影響回應 SLA。
+    d: 拆分工作區會加劇碎片化，並阻礙統一關聯分析。

@@ -1,0 +1,20 @@
+id: sc300-q-0009
+exam: sc-300
+lang: ko
+scenario: 규정 준수팀은 외부 B2B 게스트가 자신의 사용자 프로필만 볼 수 있고 Microsoft Entra ID에서 다른 사용자, 그룹 또는 디렉터리 멤버십을 열거할 수 없도록 하려고 합니다.
+question: 어떤 External collaboration 설정을 구성해야 하나요?
+options:
+- id: a
+  text: Set Guest user access to restricted to properties and memberships of their own directory objects
+- id: b
+  text: Set Guest invite settings to allow anyone in the organization to invite guests
+- id: c
+  text: Add the guest domain to Collaboration restrictions allowlist
+- id: d
+  text: Enable Email one-time passcode for guests
+explanation:
+  correct: 게스트 사용자 액세스를 자신의 디렉터리 개체 속성과 멤버십으로 제한하는 설정은 가장 엄격한 설정이며 디렉터리 열거를 차단합니다.
+  wrong:
+    b: 게스트 초대 설정은 초대를 보낼 수 있는 사용자를 제어하며 게스트가 읽을 수 있는 디렉터리 개체를 제어하지 않습니다.
+    c: 도메인 허용 목록은 초대할 수 있는 대상을 필터링하며 게스트의 읽기 권한은 제어하지 않습니다.
+    d: Email OTP는 게스트 인증 대체 방법을 제어하며 디렉터리 개체의 표시 여부는 제어하지 않습니다.

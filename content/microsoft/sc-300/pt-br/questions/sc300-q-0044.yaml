@@ -1,0 +1,20 @@
+id: sc300-q-0044
+exam: sc-300
+lang: pt-br
+scenario: Uma API Web personalizada precisa autorizar usuários interativos e serviços daemon que a chamam, usando nomes de função claros na claim roles do JWT e evitando o limite de excesso de grupos de 200 grupos.
+question: O que você deve configurar no App registration da API?
+options:
+- id: a
+  text: Emitir todos os grupos de segurança em optional claims
+- id: b
+  text: Atributos de segurança personalizados em objetos de usuário
+- id: c
+  text: Strings localizadas de identidade visual da empresa
+- id: d
+  text: App roles com Allowed member types definido como Both (Users/Groups and Applications)
+explanation:
+  correct: Definir App roles com Allowed member types definido como Both permite atribuir funções a usuários e grupos em Enterprise applications e concedê-las como Application permissions aos daemons que chamam a API, emitindo claims roles claras.
+  wrong:
+    a: Emitir todos os grupos de segurança aciona o excesso de claims quando os usuários pertencem a mais de 200 grupos.
+    b: Atributos de segurança personalizados nunca são emitidos em claims de tokens JWT ou SAML.
+    c: A identidade visual da empresa personaliza a interface de entrada e não afeta claims de autorização do JWT.

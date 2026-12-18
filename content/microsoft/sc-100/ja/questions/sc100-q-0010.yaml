@@ -1,0 +1,20 @@
+id: sc100-q-0010
+exam: sc-100
+lang: ja
+scenario: ある企業は 50 個のワークロードを Azure に移行しようとしています。現在はすべてを 1 つのサブスクリプションで運用しており、アプリケーション チームには中央ファイアウォールと Log Analytics ワークスペースに対する Contributor 権限が付与されています。Azure ランディング ゾーンのトポロジを設計しています。
+question: 中央の Azure Firewall、DDoS Protection Plan、Log Analytics ワークスペースはどこに配置すべきですか？
+options:
+- id: a
+  text: 各アプリケーション ランディング ゾーンのリソース グループ内に配置し、製品チームが管理できるようにする
+- id: b
+  text: Platform 管理グループ配下の専用 Platform サブスクリプション（Connectivity と Management）に配置する
+- id: c
+  text: ライセンスを節約するため、Sandbox 管理グループ内に配置する
+- id: d
+  text: Identity サブスクリプション内のドメイン コントローラーと一緒に配置する
+explanation:
+  correct: Azure ランディング ゾーンでは、共有ハブ ネットワーク（Azure Firewall、DDoS Plan）を Platform Connectivity サブスクリプションに分離し、中央テレメトリ（Log Analytics、Sentinel）を Platform Management サブスクリプションに配置します。
+  wrong:
+    a: 共有セキュリティ制御をアプリケーションのサブスクリプションに配置すると、ワークロードの Contributor がファイアウォールを変更したり、ログを削除したりできるようになります。
+    c: Sandbox サブスクリプションは、企業ネットワークとの接続がない、分離された非本番環境です。
+    d: Platform Identity サブスクリプションは、AD DS ドメイン コントローラーなどのコア ディレクトリ サービス専用です。

@@ -1,0 +1,20 @@
+id: sc300-q-0003
+exam: sc-300
+lang: pt-br
+scenario: Você precisa de uma função personalizada do Microsoft Entra que permita a um engenheiro de DevOps atualizar as credenciais de um único registro de aplicativo sem conceder permissões para editar outros registros de aplicativo.
+question: Qual combinação de pré-requisitos e etapas atende a esse requisito?
+options:
+- id: a
+  text: Clone a função interna Application Administrator e defina o escopo para o diretório
+- id: b
+  text: Adicione o engenheiro a uma unidade administrativa padrão que contenha o registro de aplicativo
+- id: c
+  text: Crie uma função personalizada do zero com permissão para atualizar credenciais e defina o escopo para o único registro de aplicativo
+- id: d
+  text: Defina Users can register applications como Yes em User settings
+explanation:
+  correct: Funções personalizadas, que exigem P1 ou P2 e Privileged Role Administrator, não podem clonar funções internas; criar uma do zero com permissão para atualizar credenciais permite definir o escopo para um único registro de aplicativo.
+  wrong:
+    a: Não é possível clonar funções internas para criar funções personalizadas no Microsoft Entra ID.
+    b: Unidades administrativas oferecem suporte a usuários, grupos e dispositivos, não a registros de aplicativo.
+    d: Permitir que todos os usuários registrem aplicativos não concede acesso para atualizar credenciais de um aplicativo corporativo existente.

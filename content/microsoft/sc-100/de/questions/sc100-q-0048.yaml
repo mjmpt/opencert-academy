@@ -1,0 +1,16 @@
+id: sc100-q-0048
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen möchte seine im Internet erreichbaren SSL-VPN-Konzentratoren ablösen. Verwaltete Remote-Mitarbeitende benötigen Zugriff auf interne SMB-Freigaben, benutzerdefinierte TCP-ERP-Ports und RDP-Jump-Hosts, wobei überlappende breite IP-Zugriffe durch strengere MFA-Regeln auf den RDP-Jump-Hosts überschrieben werden sollen."
+question: "Wie sollten Sie die ZTNA-Architektur entwerfen?"
+options:
+  - { id: a, text: "Allen Remote-Mitarbeitenden Global Administrator zuweisen, damit sie Quick Access selbst verwalten können" }
+  - { id: b, text: "Microsoft Entra Application Proxy für SMB und rohe TCP-ERP-Ports bereitstellen" }
+  - { id: c, text: "Eingehenden TCP-Port 3389 auf den Rechenzentrums-Firewalls direkt für alle Heim-IP-Adressen öffnen" }
+  - { id: d, text: "Redundante, nur ausgehend arbeitende Entra Private Network Connectors bereitstellen, Quick Access für grundlegende interne Dienste konfigurieren und Per-App Access mit strengerem Conditional Access für die RDP-Jump-Hosts einrichten" }
+explanation:
+  correct: "Entra Private Access unterstützt beliebige TCP/UDP-Protokolle über rein ausgehende Connectors; bei überlappenden IP- und Portbereichen hat Per-App Access Vorrang vor Quick Access, um strengeres MFA oder PAW über Conditional Access durchzusetzen."
+  wrong:
+    a: "Die Vergabe von Global Admin verstößt vollständig gegen das Prinzip der geringsten Rechte."
+    b: "Entra Application Proxy unterstützt nur HTTP/HTTPS-Webanwendungen und keine SMB- oder beliebigen TCP/RDP-Ports."
+    c: "Das öffentliche Freigeben von RDP 3389 provoziert unmittelbare Brute-Force- und Ransomware-Kompromittierungen."

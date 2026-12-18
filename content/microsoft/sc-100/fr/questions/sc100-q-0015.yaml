@@ -1,0 +1,16 @@
+id: sc100-q-0015
+exam: sc-100
+lang: fr
+scenario: "Un SOC doit ingérer les journaux AWS CloudTrail et GuardDuty dans Microsoft Sentinel sans stocker de clés d'accès utilisateur IAM AWS à longue durée de vie dans Azure."
+question: "Comment le connecteur AWS de Sentinel doit-il s'authentifier ?"
+options:
+  - { id: a, text: "Rendre le compartiment S3 CloudTrail lisible publiquement en HTTPS" }
+  - { id: b, text: "Créer une clé d'accès de compte root AWS et la coller dans un classeur Sentinel" }
+  - { id: c, text: "Utiliser un rôle IAM AWS configuré avec une approbation OIDC/STS AssumeRole inter-comptes et un pipeline d'ingestion SQS/S3" }
+  - { id: d, text: "Déployer un hôte Azure Bastion dans le VPC AWS pour récupérer les journaux via RDP" }
+explanation:
+  correct: "Le connecteur AWS de Microsoft Sentinel utilise un rôle IAM avec approbation STS AssumeRole (et External ID) lisant les journaux CloudTrail et GuardDuty chiffrés depuis S3 via SQS sans clés statiques d'utilisateur IAM."
+  wrong:
+    a: "Les compartiments S3 publics exposent les pistes d'audit cloud sensibles sur Internet."
+    b: "Les clés d'accès root enfreignent le moindre privilège et créent un rayon d'impact catastrophique."
+    d: "Azure Bastion fournit un accès RDP/SSH interactif aux VM Azure et n'ingère pas les journaux AWS."

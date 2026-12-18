@@ -1,0 +1,16 @@
+id: sc300-q-0031
+exam: sc-300
+lang: fr
+scenario: "Une organisation active le profil de trafic Microsoft dans Global Secure Access et applique une stratégie Conditional Access exigeant All compliant networks pour Exchange Online et SharePoint Online."
+question: "Quel paramètre doit également être activé afin que les journaux Sign-in logs et ID Protection conservent l'adresse IP publique réelle de chaque utilisateur plutôt qu'une IP proxy SSE partagée ?"
+options:
+  - { id: a, text: "Enterprise State Roaming" }
+  - { id: b, text: "Pass-through Authentication" }
+  - { id: c, text: "Source IP restoration" }
+  - { id: d, text: "Custom security attributes" }
+explanation:
+  correct: "Source IP restoration dans Global Secure Access préserve l'adresse IP publique d'origine du client pour les journaux Sign-in logs Microsoft Entra, les Named locations et l'évaluation des risques ID Protection."
+  wrong:
+    a: "Enterprise State Roaming synchronise les paramètres Windows entre appareils."
+    b: "Pass-through Authentication valide les mots de passe AD en local et n'a aucun lien avec le transfert d'adresse IP SSE."
+    d: "Les attributs de sécurité personnalisés stockent des métadonnées d'objet et ne restaurent pas les en-têtes IP proxy."

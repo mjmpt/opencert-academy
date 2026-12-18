@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: ko
+scenario: guest 사용자가 있는 모든 Microsoft 365 그룹에 Access review를 구성하고 Group owners를 검토자로 지정했습니다. 일부 그룹에는 지정된 소유자가 없습니다.
+question: 소유자가 없는 그룹도 문제없이 검토되도록 하려면 어떤 설정을 사용해야 하나요?
+options:
+- id: a
+  text: Access review를 만들 때 Fallback reviewers 지정
+- id: b
+  text: Auto apply results to resource 사용 중지
+- id: c
+  text: If reviewers don't respond를 Approve access로 설정
+- id: d
+  text: 그룹을 dynamic membership으로 변환
+explanation:
+  correct: Fallback reviewers를 구성하면 소유자가 없는 그룹이 지정된 보안 또는 거버넌스 검토자에게 자동으로 전달됩니다.
+  wrong:
+    b: Auto apply를 사용 중지하면 정리는 막을 수 있지만, 소유자가 없는 그룹의 검토자를 지정하지는 않습니다.
+    c: 응답이 없는 경우 자동 승인하면 그룹 소유자가 없을 때 guest 인증 검토의 목적이 무력화됩니다.
+    d: Dynamic group에서는 수동으로 검토한 액세스 제거를 적용할 수 없습니다.

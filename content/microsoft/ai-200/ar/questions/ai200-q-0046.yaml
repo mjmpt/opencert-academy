@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: ar
+scenario: يضمّن مطوّر مجلد .venv محليًا لنظام macOS، ويحتوي على numpy وpydantic-core، داخل ملف zip ثم يرفعه إلى Python Function App يعمل على Linux من دون remote build، ما يؤدي إلى أخطاء استيراد عند بدء التشغيل.
+question: كيف ينبغي للفريق نشر التبعيات في Python على نحو سليم؟
+options:
+- id: a
+  text: انسخ local.settings.json إلى جذر حزمة zip
+- id: b
+  text: أدرج requirements.txt من دون ملفات macOS الثنائية المحلية، وانشر باستخدام remote build (--build-remote true أو func azure functionapp publish)
+- id: c
+  text: أعد تسمية host.json إلى requirements.txt
+- id: d
+  text: غيّر FUNCTIONS_WORKER_RUNTIME إلى dotnet-isolated
+explanation:
+  correct: يقوم remote build (Oryx) بترجمة الحزم المتوافقة مع Linux وحلّها من requirements.txt في Azure، بدلًا من تضمين ملفات ثنائية أصلية غير متوافقة مع macOS أو Windows.
+  wrong:
+    a: يُستخدم local.settings.json للتطوير المحلي فقط، ولا ينشئ حزم Python لنظام Linux.
+    c: يضبط host.json سلوك امتدادات runtime ولا يمكنه أن يحل محل requirements.txt.
+    d: يؤدي تغيير runtime العامل إلى dotnet-isolated إلى تعطيل تنفيذ Python.

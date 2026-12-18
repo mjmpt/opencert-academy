@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: id
+scenario: Rotation Function otomatis memperbarui kredensial untuk resource Azure yang mendukung dua kredensial aktif (key1 dan key2). AI worker yang sedang berjalan menyimpan secret di cache selama 15 menit.
+question: Urutan rotasi mana yang menghasilkan rotasi tanpa downtime?
+options:
+- id: a
+  text: Buat ulang key1 yang sedang aktif pada target terlebih dahulu, lalu perbarui Key Vault
+- id: b
+  text: Nonaktifkan key1 dan key2 saat restart terjadwal
+- id: c
+  text: Hapus semua versi secret sebelumnya di Key Vault sebelum menulis key2
+- id: d
+  text: Buat ulang key2 yang tidak aktif pada target, simpan key2 sebagai versi secret Key Vault yang baru, lalu perbarui tag slot aktif menjadi key2
+explanation:
+  correct: Membuat ulang slot yang tidak aktif membuat slot aktif tetap valid selama worker yang berjalan beralih dengan lancar saat menyegarkan cache Key Vault berikutnya, sehingga mencegah kegagalan 401/403.
+  wrong:
+    a: Membuat ulang key1 yang sedang aktif akan merusak kredensial cache yang digunakan semua worker sampai cache mereka kedaluwarsa.
+    b: Menonaktifkan kedua key menyebabkan gangguan layanan seketika.
+    c: Menghapus versi secret atau membiarkan key aktif dalam keadaan sudah dirotasi akan menyebabkan downtime.

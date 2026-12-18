@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: it
+scenario: I requisiti di conformità stabiliscono che, anche in caso di compromissione dell'account di un amministratore, i segreti eliminati in un Azure Key Vault di produzione non possano essere distrutti definitivamente prima della scadenza del periodo di conservazione soft-delete di 90 giorni.
+question: Quale funzionalità di Key Vault garantisce questo comportamento?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Policy di accesso al vault senza RBAC
+- id: c
+  text: Fissare gli ID delle versioni dei segreti in SecretClient
+- id: d
+  text: Impostare retention-days su 7
+explanation:
+  correct: Purge protection impedisce l'eliminazione definitiva di vault e segreti eliminati logicamente fino alla scadenza del periodo di conservazione e non può essere disabilitata una volta attivata.
+  wrong:
+    b: Le policy di accesso legacy non impediscono a un utente privilegiato di eliminare definitivamente gli elementi eliminati logicamente.
+    c: Fissare le versioni nel codice client non protegge gli oggetti del vault dall'eliminazione definitiva.
+    d: Ridurre retention-days a 7 accorcia il periodo di recupero, anziché impedire l'eliminazione definitiva prematura.

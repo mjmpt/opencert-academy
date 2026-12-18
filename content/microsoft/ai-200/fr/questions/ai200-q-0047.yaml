@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: fr
+scenario: Un Azure Function déclenché par HTTP appelle un workflow LLM qui prend 5 minutes. Même après avoir défini functionTimeout à 00:10:00 dans host.json, les clients reçoivent toujours des délais d’attente HTTP 502/504 au bout d’environ 230 secondes.
+question: Pourquoi la requête HTTP expire-t-elle toujours, et quelle est la bonne conception ?
+options:
+- id: a
+  text: Définir maxConcurrentCalls à 100 dans host.json pour prolonger la limite du socket HTTP
+- id: b
+  text: host.json ne prend en charge des valeurs functionTimeout que jusqu’à 00:03:00 sur tous les plans
+- id: c
+  text: L’équilibreur de charge HTTP frontal d’Azure impose un délai d’inactivité de 230 secondes ; renvoyer immédiatement HTTP 202 Accepted et traiter le travail via Service Bus ou Durable Functions
+- id: d
+  text: Ajouter un slot de déploiement sur le plan Consumption pour contourner les limites HTTP
+explanation:
+  correct: Quelle que soit la valeur de functionTimeout, l’entrée HTTP Azure interrompt les requêtes HTTP inactives après 230 secondes ; les workflows longs doivent être transmis à Service Bus ou Durable Functions, avec une réponse immédiate 202 Accepted.
+  wrong:
+    a: maxConcurrentCalls contrôle la concurrence des messages Service Bus, et non le délai de 230 secondes de l’équilibreur de charge HTTP.
+    b: Consumption prend en charge une durée maximale de 00:10:00, et Premium/Dedicated prennent en charge des durées plus longues pour les triggers en arrière-plan, mais pas les attentes HTTP synchrones au-delà de 230 s.
+    d: Consumption ne prend pas en charge les slots de déploiement, et les slots ne prolongent pas le délai HTTP de 230 secondes.

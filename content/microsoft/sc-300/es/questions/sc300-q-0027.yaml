@@ -1,0 +1,20 @@
+id: sc300-q-0027
+exam: sc-300
+lang: es
+scenario: Más de 300 empleados siguen autenticándose con códigos SMS. Quiere animarlos durante los inicios de sesión habituales a configurar claves de acceso (Passkeys (FIDO2)) y permitirles posponer el aviso hasta 3 veces.
+question: ¿Qué característica debería configurar?
+options:
+- id: a
+  text: Sincronización entre tenants
+- id: b
+  text: Lista personalizada de contraseñas prohibidas de Entra Password Protection
+- id: c
+  text: Registration campaign de Authentication methods
+- id: d
+  text: Flujo de aprobación de PIM
+explanation:
+  correct: Una Registration campaign en Authentication methods anima a los usuarios seleccionados a registrar Passkey (FIDO2) o Microsoft Authenticator, con límites configurables para posponer el aviso.
+  wrong:
+    a: La sincronización entre tenants aprovisiona usuarios en organizaciones con varios tenants.
+    b: Password Protection bloquea las contraseñas débiles y no solicita registrar FIDO2.
+    d: Las aprobaciones de PIM regulan la activación de roles con privilegios.

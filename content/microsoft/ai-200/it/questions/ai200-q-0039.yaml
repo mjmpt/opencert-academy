@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: it
+scenario: Un producer di acquisizione pubblica metadati di documenti su un topic Service Bus. Una subscription deve ricevere i messaggi in cui priority = 'high' OR doc_type = 'contract' e, a volte, i retry di rete inviano di nuovo lo stesso upload.
+question: Quale combinazione gestisce sia il routing sia la deduplicazione?
+options:
+- id: a
+  text: Usa un TrueFilter e abilita il rilevamento dei duplicati dopo aver creato il topic
+- id: b
+  text: Inserisci priority e doc_type solo nel corpo JSON e aggiungi un Correlation filter
+- id: c
+  text: Inserisci priority e doc_type in application_properties, aggiungi un SQL filter, imposta un message_id deterministico e abilita il rilevamento dei duplicati durante la creazione del topic
+- id: d
+  text: Usa Event Grid con un topic Service Bus del livello Basic
+explanation:
+  correct: I SQL filter supportano espressioni OR su application_properties e il rilevamento dei duplicati sul broker, abilitato durante la creazione del topic, elimina i valori message_id corrispondenti.
+  wrong:
+    a: TrueFilter accetta tutti i messaggi e RequiresDuplicateDetection non può essere abilitato dopo la creazione del topic.
+    b: I filtri Service Bus non possono leggere il corpo JSON e i Correlation filter combinano le condizioni con AND anziché OR.
+    d: Il livello Basic di Service Bus non supporta topic o subscription.

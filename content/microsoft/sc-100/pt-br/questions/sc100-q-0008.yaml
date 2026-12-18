@@ -1,0 +1,20 @@
+id: sc100-q-0008
+exam: sc-100
+lang: pt-br
+scenario: Uma empresa SaaS quer reforçar sua cadeia de fornecimento de software depois que um desenvolvedor acidentalmente confirmou um segredo de service principal em um repositório do GitHub usado para implantar recursos de produção do Azure.
+question: Quais duas mudanças de arquitetura eliminam as credenciais do Azure armazenadas no GitHub Actions e bloqueiam futuras confirmações de segredos?
+options:
+- id: a
+  text: Mover o segredo para um GitHub Gist público e desabilitar a proteção de branches
+- id: b
+  text: Habilitar o Azure Bastion no roteador doméstico do desenvolvedor
+- id: c
+  text: Converter o segredo do service principal em um token SAS compartilhado da Storage Account
+- id: d
+  text: Configurar Workload Identity Federation (OIDC) para o GitHub Actions e habilitar Secret Scanning Push Protection
+explanation:
+  correct: O Workload Identity Federation (OIDC) remove completamente os segredos estáticos do Azure dos pipelines de CI, e o Push Protection do GitHub Advanced Security bloqueia confirmações que contêm segredos antes que entrem no histórico do repositório.
+  wrong:
+    a: Mover segredos para um Gist expõe as credenciais publicamente.
+    b: O Azure Bastion protege o acesso RDP e SSH a VNets do Azure, não a higiene de confirmações Git.
+    c: Tokens SAS também são credenciais estáticas que podem vazar e contornar a auditoria do Entra.

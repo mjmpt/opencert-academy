@@ -1,0 +1,20 @@
+id: ghc-q-0054
+exam: github-copilot
+lang: pt-br
+scenario: O departamento jurídico pergunta quem é proprietário do código-fonte produzido quando os desenvolvedores aceitam sugestões inline e blocos de chat do GitHub Copilot, e quem responde caso um bug sutil chegue à produção.
+question: Como os termos e a documentação do GitHub definem a propriedade e a responsabilidade?
+options:
+- id: a
+  text: O GitHub é coproprietário de 50% de qualquer arquivo que contenha mais de 150 caracteres produzidos pelo Copilot
+- id: b
+  text: O cliente mantém a propriedade das sugestões aceitas como parte do próprio código e continua totalmente responsável por validá-lo e publicá-lo
+- id: c
+  text: O GitHub assume responsabilidade legal por todos os bugs funcionais em tempo de execução no código criado com a ajuda do Copilot
+- id: d
+  text: O código gerado passa automaticamente ao domínio público sob a licença CC0
+explanation:
+  correct: O GitHub não reivindica a propriedade das saídas do Copilot. Os desenvolvedores e as organizações mantêm a propriedade do código e são totalmente responsáveis por revisá-lo, testá-lo e publicá-lo.
+  wrong:
+    a: O GitHub nunca se torna coproprietário dos repositórios dos clientes nem das sugestões geradas.
+    c: Os desenvolvedores e as organizações continuam responsáveis pela correção funcional e pela segurança operacional.
+    d: As sugestões geradas não são automaticamente colocadas em domínio público.

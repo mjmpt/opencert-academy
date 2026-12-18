@@ -1,0 +1,20 @@
+id: sc100-q-0045
+exam: sc-100
+lang: zh-hans
+scenario: 通过 ExpressRoute 连接的本地服务器必须使用专用 RFC 1918 IP 地址空间访问 Azure Storage Account，同时阻止 Azure VM 将数据外泄到未经授权的外部租户的 Storage Account。
+question: 应选择哪项 Azure 网络功能来替代 Service Endpoints？
+options:
+- id: a
+  text: 使用 Azure Private Link (Private Endpoints)，并禁用 publicNetworkAccess，集中管理 privatelink DNS 区域
+- id: b
+  text: 使用 VNet Service Endpoints，并启用 Allow all networks
+- id: c
+  text: 仅使用基本 DNS 保护公共 IP 地址
+- id: d
+  text: 通过互联网直接对等互连，不使用专用 DNS
+explanation:
+  correct: Private Endpoints 会将专用 IP 地址映射到 VNet 中的特定目标 Storage 资源，使其可通过 ExpressRoute/VPN 访问，并阻止向外部 Storage Account 外泄数据。
+  wrong:
+    b: Service Endpoints 会让 PaaS 资源继续使用公共 IP，本地 ExpressRoute/VPN 客户端无法访问这些资源。
+    c: 公共 IP 会使端点暴露在外部网络中。
+    d: 没有 Private Link 和 privatelink DNS 解析时，流量会通过公共端点路由。

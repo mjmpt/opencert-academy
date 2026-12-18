@@ -1,0 +1,20 @@
+id: sc100-q-0034
+exam: sc-100
+lang: zh-hans
+scenario: 收购一家子公司后，CISO 怀疑公司存在未纳入内部 CMDB 的遗留公开营销网站、指向已停用云应用的悬空 DNS CNAME 记录，以及过期 TLS 证书。
+question: 哪项 Microsoft 解决方案无需代理或内部凭据，即可发现这些未知的互联网暴露资产？
+options:
+- id: a
+  text: Microsoft Entra Private Access
+- id: b
+  text: Microsoft Defender External Attack Surface Management（Defender EASM）
+- id: c
+  text: Azure Bastion
+- id: d
+  text: Microsoft Purview Exact Data Match
+explanation:
+  correct: Defender EASM 会从初始种子开始持续爬取公开 DNS、WHOIS 和 SSL/TLS 元数据，从外部发现未知的外部影子资产、悬空 DNS 记录和边缘暴露。
+  wrong:
+    a: Entra Private Access 为已知的内部专用应用提供 ZTNA 连接。
+    c: Azure Bastion 可保护 Azure VNet 内的交互式 RDP/SSH 连接。
+    d: Exact Data Match 用于在 Purview Data Map 中分类结构化敏感记录。

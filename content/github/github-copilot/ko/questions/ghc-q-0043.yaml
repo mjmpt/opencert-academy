@@ -1,0 +1,20 @@
+id: ghc-q-0043
+exam: github-copilot
+lang: ko
+scenario: 세 번의 후속 prompt에 걸쳐 까다로운 SQL deadlock 수정 작업을 진행하던 개발자는 같은 Chat thread에서 계속 답할지, 아니면 후속 prompt마다 새 thread를 열지 고민합니다.
+question: 언제 같은 Copilot Chat 대화를 계속 이어가야 하나요?
+options:
+- id: a
+  text: Copilot Chat은 thread 안의 이전 메시지를 모두 무시하므로 절대로 이어가지 않습니다.
+- id: b
+  text: 관련 없는 문서 작성이나 release notes 작업으로 전환할 때만 이어갑니다.
+- id: c
+  text: 생성된 코드를 다듬거나 같은 오류를 디버깅하는 등 다음 prompt가 이전 메시지에 의존할 때 이어갑니다.
+- id: d
+  text: context window가 100%에 도달한 뒤에만 이어갑니다.
+explanation:
+  correct: 생성된 코드를 다듬거나 같은 문제를 반복적으로 디버깅하는 등 다음 prompt가 이전 맥락에 의존할 때는 같은 대화를 계속하는 것이 적절합니다.
+  wrong:
+    a: Copilot Chat은 각 후속 prompt에 이전 대화 기록을 포함합니다.
+    b: 관련 없는 작업으로 전환할 때는 *새* 대화를 시작해야 합니다.
+    d: context window가 가득 차면 맥락 유지가 저하됩니다. 한계에 도달하기 전에 `/context`를 확인하거나 초기화해야 합니다.

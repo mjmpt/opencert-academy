@@ -1,0 +1,16 @@
+id: sc100-q-0026
+exam: sc-100
+lang: de
+scenario: "Ein Incident-Response-Team vermutet, dass ein Angreifer im lokalen AD DS kurzzeitig Domain-Admin-Rechte erlangt und ein Kerberos Golden Ticket gefälscht hat, bevor das Konto deaktiviert wurde."
+question: "Welche Aktion macht gefälschte Golden Tickets in der gesamten Active-Directory-Domäne ungültig?"
+options:
+  - { id: a, text: "Den DNS-Resolver-Cache auf den Client-Arbeitsstationen leeren" }
+  - { id: b, text: "Das Kennwort des krbtgt-Kontos zweimal zurücksetzen und zwischen den Rotationen mindestens 10 Stunden warten" }
+  - { id: c, text: "Den Azure-Storage-Account-Schlüssel einmal rotieren" }
+  - { id: d, text: "Soft Delete in Azure Key Vault aktivieren" }
+explanation:
+  correct: "Active Directory speichert den aktuellen und den vorherigen krbtgt-Schlüssel; ein zweimaliges Zurücksetzen von krbtgt (mit mehr als 10 Stunden Abstand entsprechend der Ticket-Lebensdauer) löscht beide Schlüssel und entwertet gefälschte Golden Tickets."
+  wrong:
+    a: "DNS-Caches speichern und validieren keine Kerberos Ticket Granting Tickets."
+    c: "Azure-Storage-Schlüssel stehen in keinem Zusammenhang mit der Kerberos-Ticketverschlüsselung im lokalen AD."
+    d: "Key Vault Soft Delete hat keine Auswirkung auf lokale AD-krbtgt-Geheimnisse."

@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: ar
+scenario: تتوسع Azure Functions وContainer Apps بلا خوادم إلى 80 نسخة متماثلة أثناء إدخال البيانات، فتستنفد max_connections على Azure Database for PostgreSQL Flexible Server من فئة General Purpose.
+question: ما الميزة المضمنة التي ينبغي تمكينها، وما منفذ TCP الذي ينبغي للتطبيقات الاتصال به؟
+options:
+- id: a
+  text: انتقل إلى فئة Burstable لزيادة max_connections
+- id: b
+  text: فعّل PgBouncer المضمن وتابع الاتصال عبر المنفذ 5432
+- id: c
+  text: فعّل PgBouncer المضمن واتصل عبر المنفذ 6432
+- id: d
+  text: عطّل تشفير TLS على المنفذ 5432
+explanation:
+  correct: يؤدي تمكين PgBouncer المضمن، المتاح في فئتَي General Purpose وMemory Optimized، إلى مضاعفة اتصالات العملاء عبر المنفذ 6432 على مجموعة أصغر من خوادم PostgreSQL الخلفية.
+  wrong:
+    a: تفرض فئة Burstable حدودًا أقل للاتصالات ولا تدعم PgBouncer المضمن.
+    b: يوصل المنفذ 5432 مباشرةً بـ PostgreSQL ويتجاوز تجميع الاتصالات عبر PgBouncer.
+    d: لا يحل تعطيل TLS مشكلة استنفاد الاتصالات، كما يُرفض افتراضيًا.

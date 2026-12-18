@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: it
+scenario: Una Function di rotazione automatica aggiorna una credenziale per una risorsa Azure che supporta due credenziali attive, key1 e key2. I worker AI attualmente in esecuzione mantengono il segreto nella cache per 15 minuti.
+question: Quale sequenza di rotazione garantisce zero tempi di inattività?
+options:
+- id: a
+  text: Rigenerare prima sulla risorsa di destinazione la key1 attualmente attiva, poi aggiornare Key Vault
+- id: b
+  text: Disabilitare sia key1 che key2 durante un riavvio programmato
+- id: c
+  text: Eliminare tutte le versioni precedenti del segreto in Key Vault prima di scrivere key2
+- id: d
+  text: Rigenerare sulla risorsa di destinazione la key2 inattiva, salvare key2 come nuova versione del segreto in Key Vault e aggiornare lo slot attivo impostando il tag su key2
+explanation:
+  correct: Rigenerare lo slot inattivo mantiene valido quello attivo mentre i worker in esecuzione passano senza interruzioni alla nuova credenziale al successivo aggiornamento della cache di Key Vault, evitando errori 401/403.
+  wrong:
+    a: Rigenerare la key1 attualmente attiva interrompe il funzionamento di tutti i worker che hanno le credenziali memorizzate nella cache, finché la cache non scade.
+    b: Disabilitare entrambe le chiavi provoca un'interruzione immediata del servizio.
+    c: Eliminare le versioni del segreto o lasciare attiva una chiave già ruotata provoca tempi di inattività.

@@ -1,0 +1,20 @@
+id: sc100-q-0013
+exam: sc-100
+lang: ja
+scenario: SOC では現在、Microsoft Defender XDR でエンドポイントとメールのアラートをトリアージし、Microsoft Sentinel で Palo Alto ファイアウォールと AWS CloudTrail のアラートを調査しています。アナリストは2つの別々のポータルを行き来し、インシデントを重複して処理するため、時間を浪費しています。
+question: インシデント管理、Advanced Hunting、ドメイン横断の調査を1つのコンソールに統合するには、どのアーキテクチャ変更が必要ですか？
+options:
+- id: a
+  text: Microsoft Sentinel ワークスペースを Microsoft Defender ポータルの統合セキュリティ運用プラットフォームにオンボードする
+- id: b
+  text: Microsoft Defender XDR を廃止し、生のファイアウォール syslog のみを Azure Storage に取り込む
+- id: c
+  text: 毎朝、Sentinel のアラートを SharePoint リストにエクスポートする
+- id: d
+  text: 部門ごとに Log Analytics ワークスペースを個別にデプロイし、ワークスペース横断のクエリアクセスを許可しない
+explanation:
+  correct: Microsoft Sentinel を Microsoft Defender ポータルに接続すると、統合された単一のインシデントキュー、統合されたエンティティタイムライン、SIEM と XDR のテレメトリを横断する統合 KQL Advanced Hunting が利用できます。
+  wrong:
+    b: Defender XDR を廃止すると、エンドポイント、ID、メールの高度な検出機能と、自動攻撃阻止機能が失われます。
+    c: 手動の SharePoint リストでは、リアルタイムの相関分析と対応 SLA を維持できません。
+    d: ワークスペースを分割すると断片化が悪化し、統合された相関分析が妨げられます。

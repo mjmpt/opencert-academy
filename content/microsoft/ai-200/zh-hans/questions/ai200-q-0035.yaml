@@ -1,0 +1,20 @@
+id: ai200-q-0035
+exam: ai-200
+lang: zh-hans
+scenario: OCR 工作进程从 Azure Service Bus 队列接收 PDF 作业，该队列的 LockDuration 为 60 秒。复杂 PDF 的处理通常需要 150 秒，导致消息被重复投递并最终进入死信队列。
+question: 你应该在 Python ServiceBusClient 工作进程中配置什么？
+options:
+- id: a
+  text: 将接收器切换到 ReceiveAndDelete 模式
+- id: b
+  text: 将 MaxDeliveryCount 从 10 降到 1
+- id: c
+  text: 使用 PeekLock 模式，并通过 AutoLockRenewer 注册消息，将最大续租时长设为 300 秒
+- id: d
+  text: 在继续处理时每 30 秒调用一次 abandon_message
+explanation:
+  correct: PeekLock 配合 AutoLockRenewer 会在后台自动延长消息锁，直到耗时较长的 OCR 处理完成，从而避免消息锁过期导致重复投递。
+  wrong:
+    a: ReceiveAndDelete 会在投递消息时立即将其删除，因此发生崩溃时作业会永久丢失。
+    b: 降低 MaxDeliveryCount 会让作业更快进入死信队列。
+    d: abandon_message 会立即释放锁，并将作业放回队列，供其他工作进程再次处理。

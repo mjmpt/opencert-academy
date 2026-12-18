@@ -1,0 +1,16 @@
+id: sc300-q-0004
+exam: sc-300
+lang: fr
+scenario: "Un administrateur détient le rôle Helpdesk Administrator limité à l'unité administrative (AU) North et le rôle User Administrator au niveau du répertoire du locataire. Un utilisateur cible appartient à un groupe de sécurité ajouté en tant que membre de l'AU North, tandis que l'objet utilisateur lui-même n'est pas membre direct de l'AU."
+question: "Quelles sont les autorisations effectives de l'administrateur sur cet utilisateur cible ?"
+options:
+  - { id: a, text: "L'administrateur ne peut gérer que le groupe de sécurité, et aucun utilisateur du locataire" }
+  - { id: b, text: "L'administrateur peut gérer l'utilisateur uniquement via l'attribution Helpdesk Administrator dans l'AU North" }
+  - { id: c, text: "L'administrateur n'a aucune autorisation sur l'utilisateur cible, car l'étendue de l'AU remplace celle du répertoire" }
+  - { id: d, text: "L'administrateur peut réinitialiser le mot de passe de l'utilisateur cible grâce au rôle User Administrator au niveau du répertoire" }
+explanation:
+  correct: "Les autorisations effectives correspondent à l'union de toutes les attributions actives ; l'attribution User Administrator au niveau du répertoire couvre tous les utilisateurs du locataire hors RMAU."
+  wrong:
+    a: "Un User Administrator au niveau du répertoire conserve des droits de gestion des utilisateurs sur tout le locataire."
+    b: "L'ajout d'un groupe à une AU ne place pas les utilisateurs membres de ce groupe sous la gestion des utilisateurs limitée à l'AU, sauf si les objets utilisateur sont directement dans l'AU."
+    c: "Les AU standard s'additionnent aux rôles au niveau du répertoire et ne retirent jamais d'autorisations à l'échelle du répertoire."

@@ -1,0 +1,16 @@
+id: sc100-q-0051
+exam: sc-100
+lang: de
+scenario: "Vor der Zuweisung von Microsoft-365-Copilot-Lizenzen entdeckt ein Architekt vertrauliche M&A-SharePoint-Websites, die versehentlich mit Everyone except external users (EEEU) geteilt wurden. Der Rollout von Copilot soll sicher beginnen, ohne sofort M&A-Dokumente in Copilot-Antworten offenzulegen."
+question: "Welche Kontrollen sollten Sie empfehlen, um Überfreigaben zu beheben und einzugrenzen?"
+options:
+  - { id: a, text: "Allen SharePoint-Websitebesitzern Global Administrator zuweisen, damit sie Websites manuell prüfen" }
+  - { id: b, text: "Double Key Encryption (DKE) für jede Datei im gesamten Microsoft-365-Mandanten aktivieren" }
+  - { id: c, text: "SharePoint Advanced Management (DAG-Berichte, Restricted Access Control, Restricted Content Discovery) zusammen mit Purview Sensitivity Labels und Purview DLP for Copilot einsetzen" }
+  - { id: d, text: "Microsoft Purview Audit deaktivieren, damit Copilot-Prompts nie protokolliert werden" }
+explanation:
+  correct: "SharePoint Advanced Management deckt EEEU-Überfreigaben auf (DAG), beschränkt sensible Websites auf bestimmte Entra-Gruppen (RAC) oder verbirgt ungeprüfte Archive vor der Copilot-Suche (RCD), während Purview DLP for Copilot gekennzeichnete M&A-Dateien vom Copilot-Grounding ausschließt."
+  wrong:
+    a: "Die Vergabe von Global Admin an Websitebesitzer verstößt gegen Least Privilege."
+    b: "Der mandantenweite Einsatz von DKE beeinträchtigt Suche, gemeinsame Web-Bearbeitung, eDiscovery und die normale Copilot-Produktivität."
+    d: "Das Deaktivieren von Purview Audit beseitigt Compliance- und forensische Nachvollziehbarkeit bei Copilot-Interaktionen."

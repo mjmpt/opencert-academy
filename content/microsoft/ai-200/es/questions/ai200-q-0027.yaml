@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: es
+scenario: Azure Functions sin servidor y Container Apps escalan hasta 80 réplicas durante la ingesta y agotan max_connections en un PostgreSQL Flexible Server de nivel General Purpose.
+question: ¿Qué característica integrada debes habilitar y a qué puerto TCP deben conectarse las aplicaciones?
+options:
+- id: a
+  text: Cambia al nivel Burstable para aumentar max_connections
+- id: b
+  text: Habilita PgBouncer integrado y sigue conectándote por el puerto 5432
+- id: c
+  text: Habilita PgBouncer integrado y conéctate por el puerto 6432
+- id: d
+  text: Deshabilita el cifrado TLS en el puerto 5432
+explanation:
+  correct: Habilitar PgBouncer integrado (disponible en los niveles General Purpose y Memory Optimized) multiplexa las conexiones de cliente por el puerto 6432 en un pool más pequeño de backends de PostgreSQL.
+  wrong:
+    a: El nivel Burstable tiene límites de conexiones más bajos y no admite PgBouncer integrado.
+    b: El puerto 5432 se conecta directamente a PostgreSQL y evita el pool de PgBouncer.
+    d: Deshabilitar TLS no resuelve el agotamiento de conexiones y se rechaza de forma predeterminada.

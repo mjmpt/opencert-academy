@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: ja
+scenario: worker Function が Service Bus メッセージの処理中に例外をスローしました。rag-gateway での該当 API リクエストまでトレースをさかのぼり、Log Analytics で Cosmos DB の 429 スロットリングログも調べたいと考えています。
+question: エンドツーエンドの相関と PaaS のスロットリング情報の可視化を可能にする仕組みはどれですか？
+options:
+- id: a
+  text: Cosmos DB の各アイテム読み取りについて、AzureActivity をクエリする
+- id: b
+  text: HTTP Port 80 で行を相関させ、Cosmos DB のログが AppDependencies に自動的にストリーミングされるのを待つ
+- id: c
+  text: Application Insights テーブルを OperationId でフィルターして union し、Cosmos DB を対象にして Log Analytics workspace へ送信する Azure Diagnostic Settings を構成する
+- id: d
+  text: OpenTelemetry のコンテキスト伝播を無効にし、各サービスで個別の OperationId を生成する
+explanation:
+  correct: OperationId によって AppRequests、AppDependencies、AppExceptions にまたがる各サービスの処理を関連付けられます。また、Cosmos DB などの PaaS リソースからデータプレーンや 429 のログを Log Analytics に送るには、Diagnostic Settings を構成する必要があります。
+  wrong:
+    a: AzureActivity が追跡するのは ARM のコントロールプレーン操作であり、データプレーンの RU スロットリングではありません。
+    b: Cosmos DB の 429 に関する内部診断の詳細を確認するには Diagnostic Settings が必要です。AppDependencies だけでは取得できません。
+    d: サービスごとに異なる OperationId を使うと、分散相関が完全に途切れます。

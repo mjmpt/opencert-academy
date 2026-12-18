@@ -1,0 +1,20 @@
+id: sc300-q-0045
+exam: sc-300
+lang: ko
+scenario: 보안 팀은 원격 Windows 및 macOS 노트북 전반에서 Shadow IT Cloud Discovery를 지속적으로 수행하고, 방화벽 로그 수집기를 배포하지 않으면서 해당 엔드포인트에서 승인되지 않은 클라우드 저장소 사이트를 차단하려고 합니다.
+question: Microsoft Defender for Cloud Apps에서 어떤 통합을 사용하도록 설정해야 합니까?
+options:
+- id: a
+  text: Microsoft Defender for Endpoint integration with Enforce app access
+- id: b
+  text: Manual firewall Snapshot reports only
+- id: c
+  text: Microsoft Entra Connect Health
+- id: d
+  text: Linked enterprise applications in My Apps
+explanation:
+  correct: Defender for Cloud Apps를 Microsoft Defender for Endpoint와 통합하면 지속적인 엔드포인트 검색 원격 분석 데이터가 전송되고 Unsanctioned 앱 차단이 기본적으로 적용됩니다.
+  wrong:
+    b: Snapshot reports는 로그를 수동으로 업로드해야 하며 엔드포인트 트래픽을 지속적으로 차단할 수 없습니다.
+    c: Connect Health는 온-프레미스 AD DS, AD FS, Connect Sync를 모니터링하며 엔드포인트 Shadow IT를 모니터링하지 않습니다.
+    d: My Apps의 연결된 타일은 Shadow IT 웹 트래픽을 검색하거나 차단하지 않습니다.

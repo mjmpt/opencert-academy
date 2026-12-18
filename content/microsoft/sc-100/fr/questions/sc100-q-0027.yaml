@@ -1,0 +1,16 @@
+id: sc100-q-0027
+exam: sc-100
+lang: fr
+scenario: "Les responsables de conformité juridique doivent mapper les clauses réglementaires RGPD, HIPAA et ISO 27001 aux contrôles techniques Microsoft 365, hériter des attestations d'audit tierces des datacenters Microsoft et suivre l'avancement de la remédiation interne."
+question: "Quel service Microsoft fournit directement cette capacité ?"
+options:
+  - { id: a, text: "Azure Application Gateway WAF" }
+  - { id: b, text: "Microsoft Entra Private Access" }
+  - { id: c, text: "Microsoft Purview Compliance Manager" }
+  - { id: d, text: "Azure Update Manager" }
+explanation:
+  correct: "Microsoft Purview Compliance Manager fournit des modèles d'évaluation préconfigurés, suit les contrôles hérités gérés par Microsoft aux côtés des actions d'amélioration client et automatise le test des contrôles."
+  wrong:
+    a: "Azure WAF inspecte le trafic HTTP de couche 7 pour contrer les exploits web."
+    b: "Entra Private Access fournit une connectivité ZTNA vers les applications privées."
+    d: "Azure Update Manager automatise l'application des correctifs OS sur les VM et serveurs Arc."

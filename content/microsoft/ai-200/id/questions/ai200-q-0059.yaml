@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: id
+scenario: Worker Function mengalami exception saat memproses pesan Service Bus, dan Anda perlu melacaknya hingga permintaan API yang tepat di rag-gateway serta memeriksa log throttling Cosmos DB 429 di Log Analytics.
+question: Mekanisme apa yang memungkinkan korelasi end-to-end dan visibilitas throttling PaaS?
+options:
+- id: a
+  text: Kueri AzureActivity untuk setiap pembacaan item Cosmos DB
+- id: b
+  text: Korelasikan baris menggunakan HTTP Port 80, lalu tunggu log Cosmos DB mengalir ke AppDependencies secara otomatis
+- id: c
+  text: Filter dan gabungkan tabel Application Insights berdasarkan OperationId, serta konfigurasi Azure Diagnostic Settings pada Cosmos DB dengan tujuan Log Analytics workspace
+- id: d
+  text: Nonaktifkan propagasi konteks OpenTelemetry agar setiap layanan membuat OperationId yang unik
+explanation:
+  correct: OperationId menghubungkan setiap lompatan layanan di AppRequests, AppDependencies, dan AppExceptions, sementara Diagnostic Settings harus dikonfigurasi pada resource PaaS seperti Cosmos DB untuk mengirim log data plane dan 429 ke Log Analytics.
+  wrong:
+    a: AzureActivity melacak operasi control plane ARM, bukan throttling RU data plane.
+    b: Detail diagnostik internal Cosmos DB 429 memerlukan Diagnostic Settings dan tidak tersedia hanya melalui AppDependencies.
+    d: OperationId yang unik untuk setiap layanan sepenuhnya merusak korelasi distributed.

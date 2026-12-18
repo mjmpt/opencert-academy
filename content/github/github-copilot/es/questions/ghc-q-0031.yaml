@@ -1,0 +1,20 @@
+id: ghc-q-0031
+exam: github-copilot
+lang: es
+scenario: Un desarrollador edita la parte central de una función de TypeScript donde ya hay instrucciones de gestión de errores y `return` debajo del cursor. Copilot sugiere una completación que encaja bien con el código que sigue al cursor.
+question: ¿Qué técnica de preprocesamiento permite que Copilot tenga en cuenta el código anterior y posterior al cursor?
+options:
+- id: a
+  text: Transmisión de registros de auditoría a SIEM
+- id: b
+  text: Sincronización de Copilot Spaces
+- id: c
+  text: Fill-in-the-Middle (FIM)
+- id: d
+  text: Truncamiento de código público en el posprocesamiento
+explanation:
+  correct: El preprocesamiento Fill-in-the-Middle (FIM) pasa al modelo tanto el prefijo anterior como el sufijo posterior al cursor, para que las completaciones encajen con el código que sigue.
+  wrong:
+    a: La transmisión de registros de auditoría exporta eventos de gobernanza empresarial a un SIEM.
+    b: Copilot Spaces sincroniza el contexto del repositorio y los documentos para responder preguntas, en lugar de ensamblar prefijos y sufijos a nivel del cursor.
+    d: Las comprobaciones de código público saliente se ejecutan después de la inferencia, en lugar de ensamblar el contexto del editor con el prefijo y el sufijo.

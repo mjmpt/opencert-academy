@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: it
+scenario: I dipendenti da remoto usano laptop aziendali che aggirano i proxy SSL locali quando lavorano da casa. Di recente, un dipendente ha effettuato l’accesso al tenant Microsoft 365 di un’azienda esterna e ha caricato documenti di progettazione riservati su un OneDrive esterno.
+question: Quale configurazione Security Service Edge (SSE) blocca gli accessi a tenant Microsoft 365 personali o esterni non autorizzati su tutte le reti, senza richiedere l’ispezione TLS tramite proxy legacy?
+options:
+- id: a
+  text: Distribuire un Azure Load Balancer interno in una VNet privata
+- id: b
+  text: Microsoft Entra Internet Access (Microsoft Traffic Profile) con Universal Tenant Restrictions v2 abilitato
+- id: c
+  text: Abilitare Azure Backup Immutable Vault
+- id: d
+  text: Disabilitare Microsoft Entra desktop SSO
+explanation:
+  correct: Microsoft Entra Internet Access applica Universal Tenant Restrictions v2 in modo nativo all’edge SSE cloud su reti remote e aziendali, senza richiedere proxy client che decifrano SSL.
+  wrong:
+    a: Un Azure Load Balancer interno non ispeziona l’autenticazione SaaS in uscita.
+    c: Immutable Backup Vault protegge i punti di ripristino dei backup, non l’accesso in uscita ai tenant M365.
+    d: Disabilitare desktop SSO peggiora l’esperienza di accesso senza bloccare gli accessi a tenant esterni.

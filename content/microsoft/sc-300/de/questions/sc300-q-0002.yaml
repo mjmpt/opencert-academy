@@ -1,0 +1,16 @@
+id: sc300-q-0002
+exam: sc-300
+lang: de
+scenario: "Ein Mandant im Gesundheitswesen platziert Konten der Geschäftsführung und Notfallzugriffskonten in einem Container, sodass selbst mandantenweite User Administrators und Global Administrators diese Konten nicht ändern können, sofern sie nicht ausdrücklich innerhalb dieses Containers zugewiesen wurden."
+question: "Was sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Eine dynamische Verwaltungseinheit" }
+  - { id: b, text: "Eine Verwaltungseinheit mit eingeschränkter Verwaltung" }
+  - { id: c, text: "Eine benutzerdefinierte Microsoft Entra-Rolle auf Verzeichnisebene" }
+  - { id: d, text: "Eine rollenzuweisbare Sicherheitsgruppe" }
+explanation:
+  correct: "Verwaltungseinheiten mit eingeschränkter Verwaltung (Restricted Management Administrative Units) hindern verzeichnisweite Administratoren, einschließlich Global Administrators ohne ausdrückliche Rolle in dieser AU, daran, geschützte Objekte zu ändern."
+  wrong:
+    a: "Standardmäßige dynamische Verwaltungseinheiten delegieren Berechtigungen, hindern mandantenweite Administratoren jedoch nicht am Ändern von Objekten."
+    c: "Benutzerdefinierte Rollen gewähren Berechtigungen; sie blockieren keine vorhandenen mandantenweiten Global Administrators."
+    d: "Rollenzuweisbare Gruppen ermöglichen die Zuweisung von Rollen an eine Gruppe, schützen jedoch Mitgliedsobjekte nicht vor Mandantenadministratoren."

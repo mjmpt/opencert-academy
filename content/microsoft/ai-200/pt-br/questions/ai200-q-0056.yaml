@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: pt-br
+scenario: Três microsserviços Python exportam spans de OpenTelemetry para o mesmo recurso do Application Insights. No Application Map, os três serviços se mesclam em um único nó sem identificação, e a amostragem interrompe os rastreamentos entre serviços.
+question: Quais duas correções resolvem a separação no Application Map e mantêm intacta a amostragem distribuída?
+options:
+- id: a
+  text: Registrar tudo no nível Debug em ContainerAppSystemLogs_CL
+- id: b
+  text: Definir a mesma APPINSIGHTS_INSTRUMENTATIONKEY e desabilitar os cabeçalhos traceparent
+- id: c
+  text: Usar amostragem head aleatória e independente por serviço, sem propagação do contexto pai
+- id: d
+  text: Definir um OTEL_SERVICE_NAME distinto para cada microsserviço e usar amostragem baseada no pai por meio de sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME define cloud_RoleName (AppRoleName), para que cada serviço seja exibido em seu próprio nó do Application Map; a amostragem baseada no pai respeita a decisão de amostragem upstream propagada por traceparent.
+  wrong:
+    a: Os logs do sistema não preenchem os nós de serviço do Application Map nem corrigem a amostragem OTel interrompida.
+    b: Desabilitar traceparent interrompe a correlação do rastreamento distribuído entre serviços.
+    c: A amostragem independente e não coordenada descarta spans filhos cujos pais foram mantidos, deixando rastreamentos incompletos.

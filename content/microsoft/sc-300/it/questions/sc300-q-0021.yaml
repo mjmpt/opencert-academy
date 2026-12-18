@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: it
+scenario: Un amministratore crea una nuova policy Conditional Access che richiede dispositivi conformi per Microsoft 365 e vuole stimare quante sessioni di accesso in produzione verrebbero bloccate nell'arco di 7 giorni, prima che la policy abbia effetto sugli utenti.
+question: Quale stato della policy e strumento di reportistica è opportuno usare?
+options:
+- id: a
+  text: Impostare la policy su Report-only mode ed esaminare la cartella di lavoro Conditional Access Insights and Reporting
+- id: b
+  text: Impostare la policy su On e chiedere agli utenti di segnalare gli errori all'help desk
+- id: c
+  text: Abilitare contemporaneamente Security Defaults e la policy
+- id: d
+  text: Impostare la policy su Off ed esaminare gli Audit logs
+explanation:
+  correct: Report-only mode valuta gli accessi reali in produzione senza bloccare gli utenti e registra l'impatto nei Sign-in logs e nella cartella di lavoro Conditional Access Insights and Reporting.
+  wrong:
+    b: Attivare direttamente una nuova policy può bloccare gli utenti in produzione prima della convalida.
+    c: Security Defaults non può essere attivato contemporaneamente alle policy Conditional Access.
+    d: Una policy impostata su Off non viene valutata durante gli accessi e non produce dati sull'impatto.

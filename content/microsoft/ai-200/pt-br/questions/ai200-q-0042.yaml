@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: pt-br
+scenario: Você está criando um endpoint HTTP do Azure Function em Python v2 no arquivo function_app.py que valida uma solicitação de documento JSON, enfileira uma mensagem no Service Bus e retorna HTTP 202 Accepted.
+question: Como declarar a gravação no Service Bus usando o modelo de decorators do Python v2?
+options:
+- id: a
+  text: Adicione @app.route e @app.service_bus_queue_trigger à mesma função
+- id: b
+  text: Adicione @app.service_bus_queue_output junto com @app.route e chame out_msg.set(...) antes de retornar func.HttpResponse
+- id: c
+  text: Crie um arquivo function.json em um diretório separado para os decorators v2
+- id: d
+  text: Passe a string de conexão bruta do Service Bus diretamente no parâmetro queue_name
+explanation:
+  correct: No modelo Python v2, uma função tem um trigger (@app.route) e pode ser combinada com um output binding (@app.service_bus_queue_output) usando func.Out[str].set(...), enquanto retorna func.HttpResponse.
+  wrong:
+    a: Uma Azure Function pode ter apenas um trigger.
+    c: O modelo de decorators do Python v2 substitui os arquivos function.json por pasta por decorators em function_app.py.
+    d: queue_name contém o nome da fila, enquanto connection contém o nome da configuração do app (não uma string secreta bruta).

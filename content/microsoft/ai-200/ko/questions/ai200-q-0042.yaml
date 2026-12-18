@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: ko
+scenario: Python v2 Azure Function HTTP endpoint를 function_app.py에서 구축하고 있습니다. 이 endpoint는 JSON 문서 요청을 검증하고, 메시지를 Service Bus에 enqueue한 뒤 HTTP 202 Accepted를 반환합니다.
+question: Python v2 decorator 모델에서 Service Bus 쓰기를 어떻게 선언해야 하나요?
+options:
+- id: a
+  text: 같은 함수에 @app.route와 @app.service_bus_queue_trigger를 모두 추가합니다.
+- id: b
+  text: '@app.route와 함께 @app.service_bus_queue_output을 추가하고, func.HttpResponse를 반환하기 전에 out_msg.set(...)을 호출합니다.'
+- id: c
+  text: v2 decorators용 별도 디렉터리에 function.json 파일을 만듭니다.
+- id: d
+  text: 원시 Service Bus connection string을 queue_name 매개변수에 직접 전달합니다.
+explanation:
+  correct: Python v2 모델에서 함수에는 하나의 trigger(@app.route)가 있으며, func.Out[str].set(...)을 사용하는 output binding(@app.service_bus_queue_output)과 함께 사용할 수 있습니다. 이때 func.HttpResponse를 반환합니다.
+  wrong:
+    a: Azure Function 하나에는 trigger를 하나만 지정할 수 있습니다.
+    c: Python v2 decorator 모델은 디렉터리별 function.json 파일 대신 function_app.py의 decorators를 사용합니다.
+    d: queue_name에는 queue 이름을 지정하고, connection에는 원시 secret 문자열이 아니라 앱 설정 이름을 지정합니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: pt-br
+scenario: Um invasor usa phishing adversary-in-the-middle (AiTM) para roubar o token de sessão válido de um usuário do Microsoft 365 e tenta reproduzi-lo a partir de um VPS de nuvem externo.
+question: Qual controle de Global Secure Access e Conditional Access bloqueia imediatamente o token de sessão roubado porque o invasor está fora do túnel do cliente Global Secure Access corporativo?
+options:
+- id: a
+  text: Aumentar a duração do token para 90 dias
+- id: b
+  text: Atribuir ao usuário uma User-Assigned Managed Identity
+- id: c
+  text: Microsoft Entra Internet Access Microsoft Traffic Profile combinado com uma política de Conditional Access que exige locais All Compliant Network
+- id: d
+  text: Desabilitar Continuous Access Evaluation
+explanation:
+  correct: Exigir Compliant Network no Conditional Access garante que as solicitações ao Microsoft 365/Entra sejam rejeitadas imediatamente, a menos que passem pelo canal autenticado do Global Secure Access.
+  wrong:
+    a: Durações maiores dos tokens ampliam o período de reprodução, em vez de impedir a reutilização externa de tokens.
+    b: Managed Identities se aplicam a recursos de computação do Azure, não a sessões de navegador de usuários.
+    d: Desabilitar CAE atrasa a revogação de sessões comprometidas.

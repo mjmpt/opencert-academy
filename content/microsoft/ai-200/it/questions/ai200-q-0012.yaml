@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: it
+scenario: Applichi un manifest Deployment AKS e un manifest Service ClusterIP con kubectl apply. Tutti i Pod risultano Running e Ready, ma le richieste tramite il Service non riescono e kubectl get endpoints mostra <none>.
+question: Che cosa dovresti controllare per prima cosa nei manifest?
+options:
+- id: a
+  text: Se i valori di ConfigMap sono codificati in base64
+- id: b
+  text: Se la policy di conservazione di ACR è impostata su 7 giorni
+- id: c
+  text: Se az aks get-credentials è stato eseguito con --admin
+- id: d
+  text: Se Service.spec.selector corrisponde alle etichette del template Pod in Deployment
+explanation:
+  correct: Un Service Kubernetes popola gli endpoint solo con i Pod Ready le cui etichette corrispondono a Service.spec.selector; endpoint vuoti con Pod Ready indicano un disallineamento del selector.
+  wrong:
+    a: ConfigMap memorizza chiavi in testo normale e non controlla la selezione delle etichette da Service a Pod.
+    b: Le policy di conservazione di ACR non influiscono sul rilevamento degli endpoint di Kubernetes Service per i Pod già in esecuzione.
+    c: Le credenziali di kubectl controllano l'accesso del client all'API, non la corrispondenza degli endpoint di kube-proxy all'interno del cluster.

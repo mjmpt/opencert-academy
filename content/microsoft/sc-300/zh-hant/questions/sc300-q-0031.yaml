@@ -1,0 +1,20 @@
+id: sc300-q-0031
+exam: sc-300
+lang: zh-hant
+scenario: 某組織在 Global Secure Access 中啟用 Microsoft 流量設定檔，並針對 Exchange Online 和 SharePoint Online 強制執行 Conditional Access 原則，要求使用 All compliant networks。
+question: 還必須啟用哪項設定，才能讓 Entra Sign-in logs 和 ID Protection 保留每位使用者實際的公用 IP，而不是共用的 SSE proxy IP？
+options:
+- id: a
+  text: Enterprise State Roaming
+- id: b
+  text: Pass-through Authentication
+- id: c
+  text: Source IP restoration
+- id: d
+  text: Custom security attributes
+explanation:
+  correct: Global Secure Access 中的 Source IP restoration 會保留用戶端的原始公用 IP 位址，供 Microsoft Entra Sign-in logs、Named locations 和 ID Protection 風險評估使用。
+  wrong:
+    a: Enterprise State Roaming 會在裝置間同步 Windows 設定。
+    b: Pass-through Authentication 會在內部部署驗證 AD 密碼，與 SSE IP 轉送無關。
+    d: Custom security attributes 用於儲存物件中繼資料，不會還原 proxy IP 標頭。

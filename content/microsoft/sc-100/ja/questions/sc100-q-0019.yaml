@@ -1,0 +1,20 @@
+id: sc100-q-0019
+exam: sc-100
+lang: ja
+scenario: ハイブリッド組織がクラウド認証に AD FS を使用しています。経営陣向けのレジリエンスレビューで、ランサムウェアによってオンプレミスのデータセンターが停止すると、ユーザーは Microsoft 365 や Azure ポータルにサインインできないことが判明しました。
+question: オンプレミスの可用性への依存をなくし、漏えいした認証情報の検出も可能にするハイブリッド ID の変更はどれですか？
+options:
+- id: a
+  text: Microsoft Entra ID Protection を無効にし、ローカルの Windows NTLM に依存する
+- id: b
+  text: AD FS から Pass-through Authentication (PTA) に切り替え、オンプレミスエージェントを1つだけ使用する
+- id: c
+  text: 認証を AD FS から Microsoft Entra Password Hash Synchronization (PHS) に移行し、desktop SSO を構成して、クラウド専用の緊急アクセスアカウントを2つ保持する
+- id: d
+  text: AD FS のトークン署名証明書をすべて、復旧用としてパブリック GitHub リポジトリに移す
+explanation:
+  correct: Password Hash Synchronization は、オンプレミスのドメインコントローラーがオフラインでもクラウドユーザーを Entra ID で直接認証し、Entra ID Protection による漏えい認証情報の検出を可能にします。
+  wrong:
+    a: ID Protection を無効にして NTLM を使用すると、認証セキュリティが弱まり、クラウドのレジリエンスも失われます。
+    b: PTA はオンプレミスの DC に対してリアルタイムでパスワードを検証するため、オンプレミスの障害への依存が残ります。
+    d: AD FS のトークン署名証明書を公開すると、攻撃者が Golden SAML トークンを偽造できるようになります。

@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: id
+scenario: Pembaruan dokumen chat untuk document_id yang sama tiba di antrean Service Bus dan harus diproses sesuai urutan FIFO, sedangkan pembaruan untuk document_id berbeda dapat berjalan secara paralel.
+question: Fitur Service Bus mana yang memenuhi kebutuhan ini?
+options:
+- id: a
+  text: Aktifkan sessions (RequiresSession) saat membuat antrean dan tetapkan session_id ke document_id
+- id: b
+  text: Aktifkan deteksi duplikat pada antrean yang sudah ada tanpa mengubah pesan
+- id: c
+  text: Tetapkan mode penerimaan ke ReceiveAndDelete pada beberapa worker
+- id: d
+  text: Buat system topic Event Grid dengan filter subject
+explanation:
+  correct: Service Bus sessions menjamin urutan FIFO yang ketat untuk setiap session_id, sementara session_id yang berbeda dapat diproses secara bersamaan oleh beberapa worker.
+  wrong:
+    b: Deteksi duplikat membuang MessageId yang cocok, tetapi tidak menegakkan urutan pemrosesan FIFO di beberapa worker.
+    c: ReceiveAndDelete memungkinkan beberapa worker memproses pesan di luar urutan.
+    d: Event Grid tidak menjamin urutan pesan FIFO yang ketat.

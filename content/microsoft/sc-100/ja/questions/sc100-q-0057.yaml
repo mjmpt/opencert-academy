@@ -1,0 +1,20 @@
+id: sc100-q-0057
+exam: sc-100
+lang: ja
+scenario: ある防衛関連の請負業者は、機密設計テレメトリ用に Azure Storage アカウントをプロビジョニングします。保存データを、互いに完全に独立した 2 つの暗号化実装で二重に暗号化する必要があります (サービス層の CMK と、その下位にあるストレージインフラストラクチャ層の暗号化)。
+question: Azure Infrastructure Encryption を構成する際に適用される設計上の制約はどれですか？
+options:
+- id: a
+  text: Infrastructure encryption は Storage Account の作成時に有効にする必要があり、既存のアカウントに後から有効化できない
+- id: b
+  text: Infrastructure encryption は既存の Storage Account でいつでも動的に有効化、無効化できる
+- id: c
+  text: Infrastructure encryption は TLS 1.2 による転送中の暗号化に置き換わる
+- id: d
+  text: Infrastructure encryption には Key Vault Soft Delete の無効化が必要である
+explanation:
+  correct: Azure Storage Infrastructure Encryption は保存データを二重に暗号化し (サービス層とストレージプラットフォーム層)、Storage Account の作成時に有効にする必要があります。
+  wrong:
+    b: 既存の Storage Account では Infrastructure Encryption をその場で有効化できません。新しく作成したアカウントにデータを移行する必要があります。
+    c: Infrastructure encryption は保存データを保護します。一方、TLS 1.2 以降は転送中のデータを保護します。
+    d: CMK と Key Vault を組み合わせる場合、Key Vault Soft Delete と Purge Protection が必須です。

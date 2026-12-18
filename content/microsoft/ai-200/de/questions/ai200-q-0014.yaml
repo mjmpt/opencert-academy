@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: de
+scenario: Ein AKS-Pod ist abgestürzt und wurde vor zwei Stunden durch einen Pod eines neuen ReplicaSet ersetzt. Daher kann kubectl logs nicht mehr auf den beendeten Container zugreifen. Container Insights ist für den Cluster aktiviert.
+question: Welche Log Analytics-Tabellen sollten Sie mit KQL abfragen, um die frühere Containerausgabe und Kubernetes-Warnereignisse zu untersuchen?
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL und AppRequests
+- id: b
+  text: ContainerLogV2 und KubeEvents
+- id: c
+  text: AzureActivity und AppDependencies
+- id: d
+  text: Nur Perf und Usage
+explanation:
+  correct: Azure Monitor Container Insights speichert stdout und stderr von AKS-Containern in ContainerLogV2 und Kubernetes-Warnungen sowie normale Clusterereignisse in KubeEvents.
+  wrong:
+    a: ContainerAppConsoleLogs_CL gilt für Azure Container Apps, nicht für AKS.
+    c: AzureActivity erfasst ARM-Steuerungsebenenoperationen, nicht die Pod-Ausgabe oder kubelet-Ereignisse.
+    d: Perf speichert Leistungsindikatoren des Hosts, aber keine Containerprotokolle oder Gründe für die Verdrängung eines Pods.

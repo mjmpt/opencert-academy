@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: id
+scenario: Dockerfile layanan AI dimulai dengan FROM myacr.azurecr.io/base/python-ml:3.11. Keamanan mengharuskan image aplikasi dibangun ulang dan menjalankan pytest secara otomatis setiap kali image dasar menerima patch keamanan OS.
+question: Apa yang harus Anda konfigurasi di Azure Container Registry?
+options:
+- id: a
+  text: ACR Task multi-langkah dengan pemicu pembaruan image dasar diaktifkan
+- id: b
+  text: Kebijakan retensi Premium untuk manifest tanpa tag
+- id: c
+  text: Deployment slot App Service dengan auto-swap diaktifkan
+- id: d
+  text: Perintah az acr build satu kali dalam skrip shell lokal
+explanation:
+  correct: ACR Task multi-langkah yang terus berjalan dengan pemicu image dasar diaktifkan akan memantau pembaruan image FROM, membangun ulang image, menjalankan langkah container pengujian, lalu mengirim image hanya jika pengujian berhasil.
+  wrong:
+    b: Kebijakan retensi membersihkan manifest lama tanpa tag dan tidak memicu pembangunan ulang image.
+    c: Deployment slot App Service mengelola perpindahan web app yang sedang berjalan, bukan membangun ulang image container saat ada patch pada image dasar upstream.
+    d: az acr build adalah quick task manual yang tidak menyimpan pemicu untuk memantau image dasar upstream.

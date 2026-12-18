@@ -1,0 +1,16 @@
+id: sc100-q-0019
+exam: sc-100
+lang: es
+scenario: "Una organización híbrida utiliza AD FS para la autenticación en la nube. Durante una revisión ejecutiva de resiliencia, el arquitecto señala que si un ransomware paraliza el centro de datos local, los usuarios no pueden iniciar sesión en los portales de Microsoft 365 ni de Azure."
+question: "¿Qué cambio de identidad híbrida elimina la dependencia de disponibilidad local y agrega detección de credenciales filtradas?"
+options:
+  - { id: a, text: "Deshabilitar Microsoft Entra ID Protection y depender de Windows NTLM local" }
+  - { id: b, text: "Cambiar de AD FS a Pass-through Authentication (PTA) con un único agente local" }
+  - { id: c, text: "Migrar la autenticación de AD FS a Microsoft Entra Password Hash Synchronization (PHS) con desktop SSO y mantener dos cuentas break-glass solo en la nube" }
+  - { id: d, text: "Mover todos los certificados de firma de tokens de AD FS a un repositorio público de GitHub para recuperación" }
+explanation:
+  correct: "Password Hash Synchronization autentica a los usuarios en la nube directamente en Entra ID incluso cuando los controladores de dominio locales están sin conexión y habilita la detección de credenciales filtradas de Entra ID Protection."
+  wrong:
+    a: "Deshabilitar ID Protection y usar NTLM debilita la seguridad de autenticación e impide la resiliencia en la nube."
+    b: "PTA valida las contraseñas en directo contra los controladores de dominio locales, manteniendo la dependencia ante caídas locales."
+    d: "Exponer los certificados de firma de tokens de AD FS permite a los atacantes falsificar tokens Golden SAML."

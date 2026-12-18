@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: es
+scenario: Una API de Python de alto rendimiento llama a SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') dentro del controlador de cada solicitud HTTP entrante, lo que genera respuestas 429 por limitación de solicitudes de Key Vault.
+question: ¿Cómo debes modificar la recuperación de secretos en la aplicación?
+options:
+- id: a
+  text: Cambiar DefaultAzureCredential por un token SAS codificado directamente
+- id: b
+  text: Reutilizar un SecretClient singleton, almacenar en caché el valor del secreto en memoria con un TTL y omitir el argumento de versión para que las rotaciones se apliquen al actualizar la caché
+- id: c
+  text: Pasar un GUID de versión de secreto explícito en cada solicitud
+- id: d
+  text: Deshabilitar soft-delete en Key Vault
+explanation:
+  correct: Almacenar el secreto en caché en memoria con un TTL (además de forzar una actualización ante errores de autenticación) y reutilizar SecretClient evita las llamadas a Key Vault en cada solicitud y las respuestas 429 por limitación.
+  wrong:
+    a: Key Vault usa tokens de Entra ID en lugar de tokens SAS, y el tipo de autenticación no elimina la limitación de la frecuencia de solicitudes.
+    c: Llamar a get_secret en cada solicitud sigue provocando respuestas 429 por limitación, y fijar una versión impide que se apliquen las actualizaciones de rotación.
+    d: soft-delete es obligatorio y no está relacionado con los límites de solicitudes de la API.

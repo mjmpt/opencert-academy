@@ -1,0 +1,20 @@
+id: sc100-q-0005
+exam: sc-100
+lang: ko
+scenario: 두 차례의 기업 인수 후 CISO가 하이브리드 환경 전반에서 Zero Trust ID, SecOps, 클라우드 보안 태세, OT, 타사 방화벽이 어떻게 연결되는지 보여주는 시각적 참조 모델을 필요로 합니다.
+question: 기본 아키텍처 청사진으로 어떤 Microsoft 리소스를 사용해야 합니까?
+options:
+- id: a
+  text: Microsoft Cybersecurity Reference Architectures (MCRA)
+- id: b
+  text: Microsoft Entra Verified ID Issuer Schema
+- id: c
+  text: Azure Pricing Calculator
+- id: d
+  text: Windows LAPS Group Policy Administrative Template
+explanation:
+  correct: MCRA는 하이브리드, 멀티클라우드, SaaS, OT, AI 기능 전반에 Zero Trust를 적용한 엔드투엔드 시각적 참조 아키텍처를 제공합니다.
+  wrong:
+    b: Verified ID는 탈중앙화 자격 증명 발급을 정의하며, 기업 전체의 참조 아키텍처를 제공하지 않습니다.
+    c: Pricing Calculator는 클라우드 비용을 추정하지만 아키텍처 기능을 매핑하지 않습니다.
+    d: Windows LAPS는 Windows 엔드포인트의 로컬 관리자 암호를 관리합니다.

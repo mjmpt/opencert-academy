@@ -1,0 +1,20 @@
+id: sc100-q-0022
+exam: sc-100
+lang: ko
+scenario: 규제를 받는 은행이 Azure에서 전용 단일 테넌트 FIPS 140-3 Level 3 하드웨어 보안 모듈을 필요로 합니다. 격리된 암호화 Security Domain을 통해 루트 Customer-Managed Keys가 다중 테넌트 HSM 파티션을 다른 고객과 공유하지 않도록 해야 합니다.
+question: 이 암호화 격리 요구 사항을 충족하는 Azure 서비스는 무엇인가요?
+options:
+- id: a
+  text: Vault Access Policies를 사용하는 Azure Key Vault Standard 계층
+- id: b
+  text: Azure Key Vault Managed HSM
+- id: c
+  text: Azure App Configuration Store
+- id: d
+  text: etcd에 저장하는 Kubernetes 기본 base64 Secrets
+explanation:
+  correct: Azure Key Vault Managed HSM은 로컬 RBAC 및 쿼럼 보호 Security Domain을 갖춘 단일 테넌트 전용 FIPS 140-3 Level 3 검증 HSM 클러스터를 제공합니다.
+  wrong:
+    a: Key Vault Standard는 다중 테넌트 인프라에서 소프트웨어로 보호되는 키를 사용합니다.
+    c: App Configuration은 비밀이 아닌 애플리케이션 설정과 기능 플래그를 관리합니다.
+    d: 표준 Kubernetes Secrets는 FIPS 140-3 Level 3 하드웨어 키가 아니라 base64로 인코딩된 문자열을 저장합니다.

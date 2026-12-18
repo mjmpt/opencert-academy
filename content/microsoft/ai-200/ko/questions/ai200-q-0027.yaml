@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: ko
+scenario: Serverless Azure Functions와 Container Apps가 수집 작업 중 복제본을 80개까지 확장해 General Purpose PostgreSQL Flexible Server의 max_connections를 모두 사용합니다.
+question: 어떤 기본 제공 기능을 활성화해야 하며 애플리케이션은 어떤 TCP 포트에 연결해야 하나요?
+options:
+- id: a
+  text: Burstable tier로 전환해 max_connections를 늘립니다
+- id: b
+  text: 기본 제공 PgBouncer를 활성화하고 포트 5432로 계속 연결합니다
+- id: c
+  text: 기본 제공 PgBouncer를 활성화하고 포트 6432로 연결합니다
+- id: d
+  text: 포트 5432에서 TLS 암호화를 비활성화합니다
+explanation:
+  correct: 기본 제공 PgBouncer를 활성화하면(General Purpose 및 Memory Optimized tier에서 사용 가능) 포트 6432의 클라이언트 연결을 더 적은 수의 PostgreSQL 백엔드 풀에 다중화합니다.
+  wrong:
+    a: Burstable tier는 연결 한도가 더 낮으며 기본 제공 PgBouncer를 지원하지 않습니다.
+    b: 포트 5432는 PostgreSQL에 직접 연결하므로 PgBouncer 풀링을 우회합니다.
+    d: TLS를 비활성화해도 연결 고갈 문제는 해결되지 않으며 기본적으로 연결이 거부됩니다.

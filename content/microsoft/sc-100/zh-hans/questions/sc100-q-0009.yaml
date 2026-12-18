@@ -1,0 +1,20 @@
+id: sc100-q-0009
+exam: sc-100
+lang: zh-hans
+scenario: 某企业的架构委员会正在讨论：应使用 Microsoft Cloud Adoption Framework (CAF) 还是 Azure Well-Architected Framework (WAF)，来统一订阅管理组、标记和跨产品组合安全基线，以及评审一个关键任务支付 API。
+question: 你应如何建议 CAF 和 WAF 结合使用？
+options:
+- id: a
+  text: 使用 CAF 管理产品组合的 landing zone 和平台基线，并使用 WAF Security 支柱评审单个工作负载
+- id: b
+  text: 仅使用 WAF 管理多订阅管理组，仅使用 CAF 检查 C# 代码
+- id: c
+  text: 在所有订阅中用 WAF 手动检查清单替代 Azure Policy
+- id: d
+  text: 仅在停用阶段使用 CAF，仅对本地服务器使用 WAF
+explanation:
+  correct: CAF 管理组织的云环境、运营模式和 Azure landing zone 层次结构，而 WAF（SE:01 到 SE:12）指导单个工作负载的安全架构和权衡决策。
+  wrong:
+    b: 此选项颠倒了 CAF（平台和产品组合）与 WAF（工作负载）的架构适用范围。
+    c: 与 Azure Policy 不同，手动检查清单无法大规模强制实施平台防护措施。
+    d: CAF 涵盖从战略到管理和治理的整个云生命周期。

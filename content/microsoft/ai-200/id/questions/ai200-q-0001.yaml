@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: id
+scenario: Tim platform AI memerlukan penyimpanan container privat dengan konektivitas Azure Private Link dan geo-replication di East US 2 dan West Europe.
+question: Azure Container Registry service tier mana yang harus Anda sediakan?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Tier Premium Azure Container Registry menyediakan private endpoint Private Link, geo-replication, content trust, dan kebijakan retensi manifest tanpa tag.
+  wrong:
+    b: Standard mendukung workload produksi di satu wilayah, tetapi tidak menyertakan Private Link atau geo-replication.
+    c: Basic ditujukan untuk workload dev/test skala kecil dan tidak memiliki Private Link maupun geo-replication.
+    d: Consumption adalah paket serverless untuk Azure Functions dan Container Apps, bukan SKU ACR.

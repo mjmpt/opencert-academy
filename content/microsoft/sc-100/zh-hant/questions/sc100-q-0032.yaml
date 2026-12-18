@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: zh-hant
+scenario: 安全主管希望盡可能有效地追蹤 Cloud Secure Score 的改善。目前，控制項 A 有 100 個資源中的 98 個符合規範（最高可得 4 分），控制項 B 有 10 個資源中的 0 個符合規範（最高可得 8 分）。
+question: 相較於修正控制項 A 中的 1 個資源，修正控制項 B 中所有剩餘的不健康資源，Cloud Secure Score 會如何給分？
+options:
+- id: a
+  text: Secure Score 只衡量 M365 Exchange Online 垃圾郵件設定
+- id: b
+  text: 無論控制項完成度如何，Secure Score 都會對每部 VM 固定給 10 分
+- id: c
+  text: 修正控制項 B 的資源會降低 Secure Score
+- id: d
+  text: 完成控制項 B 中所有不健康資源的修正，即可取得該控制項的完整 8 分；而部分完成控制項 A 的修正只會帶來少量分數提升
+explanation:
+  correct: Defender for Cloud Secure Score 會依各安全性控制項中健康資源占適用資源總數的比例加權，因此完整修正高權重控制項會獲得較多分數。
+  wrong:
+    a: Cloud Secure Score 會依據 MCSB 評估 Azure、AWS 和 GCP 基礎架構控制項。
+    b: 分數會依各安全性控制項按比例計算，而非按每部 VM 固定給分。
+    c: 修正不健康資源會提高 Secure Score，而非降低分數。

@@ -1,0 +1,20 @@
+id: ghc-q-0019
+exam: github-copilot
+lang: ja
+scenario: 開発者が手動で選んだ特定の TypeScript ファイル 3 つをすばやく慎重に更新し、各差分を確認したいと考えています。Copilot がほかのフォルダーを自律的に検索したり、ターミナルコマンドを実行したりすることは避けたいと考えています。
+question: この作業に最適な Copilot IDE ワークフローはどれですか？
+options:
+- id: a
+  text: ドラフト pull request に対する Copilot code review
+- id: b
+  text: issue から起動する Copilot cloud agent
+- id: c
+  text: Edit mode（Copilot Edits）で、対象ファイルを厳選した working set を使用する
+- id: d
+  text: Copilot CLI の Autopilot mode
+explanation:
+  correct: Edit mode（Copilot Edits）では、対象ファイルの working set を指定してプロンプトを送信し、ファイルごとに提案された差分を厳密に制御しながら採用または破棄できます。
+  wrong:
+    a: Copilot code review は既存の差分を確認する機能であり、エディター内で複数ファイルを編集する機能ではありません。
+    b: Cloud agent はクラウド環境で非同期に実行され、ブランチや PR を作成します。
+    d: Autopilot mode は、ターミナルで複数の手順からなるワークフローを自律的に実行します。

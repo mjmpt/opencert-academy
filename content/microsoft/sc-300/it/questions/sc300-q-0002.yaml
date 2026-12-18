@@ -1,0 +1,16 @@
+id: sc300-q-0002
+exam: sc-300
+lang: it
+scenario: "Un tenant sanitario inserisce gli account dei dirigenti e gli account break-glass all'interno di un contenitore in modo che nemmeno gli User Administrator e i Global Administrator a livello di tenant possano modificare tali account, a meno che non siano assegnati esplicitamente all'interno di quel contenitore."
+question: "Che cosa deve configurare?"
+options:
+  - { id: a, text: "Una dynamic administrative unit" }
+  - { id: b, text: "Una restricted management administrative unit" }
+  - { id: c, text: "Un ruolo personalizzato di Microsoft Entra con ambito directory" }
+  - { id: d, text: "Un gruppo di sicurezza assegnabile ai ruoli" }
+explanation:
+  correct: "Le restricted management administrative unit impediscono agli amministratori a livello di directory, inclusi i Global Administrator privi di un ruolo esplicito su tale unità amministrativa, di modificare gli oggetti protetti."
+  wrong:
+    a: "Le dynamic administrative unit standard delegano le autorizzazioni ma non impediscono agli amministratori a livello di tenant di modificare gli oggetti."
+    c: "I ruoli personalizzati concedono autorizzazioni; non bloccano i Global Administrator esistenti a livello di tenant."
+    d: "I gruppi assegnabili ai ruoli consentono di assegnare ruoli a un gruppo, non di proteggere gli oggetti membro dagli amministratori del tenant."

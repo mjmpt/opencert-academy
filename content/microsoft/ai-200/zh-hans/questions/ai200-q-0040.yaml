@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: zh-hans
+scenario: 某个 Azure Function 应仅在 Azure Storage account 的 raw-uploads container 中创建 .pdf blob 时运行，并忽略 .tmp 文件和删除事件。
+question: 哪种 Event Grid subscription 设置可在调用 Function 前筛除不需要的事件？
+options:
+- id: a
+  text: 在现有 system topic 上更改 Event Grid input schema
+- id: b
+  text: 使用 Service Bus SQL filter 检查 PDF 二进制 body
+- id: c
+  text: 将死信设置为 raw-uploads container，且不设置任何 subject filter
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated、subject-begins-with /blobServices/default/containers/raw-uploads/blobs/，以及 subject-ends-with .pdf
+explanation:
+  correct: Event Grid subscription 的 event-type filters、subject prefix filters 和 subject suffix filters 会在调用 Azure Function 前丢弃非 PDF 和非 BlobCreated 事件。
+  wrong:
+    a: input schemas 在 topic 创建时确定，不会筛选 BlobCreated PDF。
+    b: Service Bus filters 无法检查 PDF 二进制负载，也无法直接检查 Storage system topics。
+    c: 如果没有设置筛选器，将死信写回被监视的 raw-uploads container 可能会触发无限调用循环。

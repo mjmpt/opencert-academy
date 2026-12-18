@@ -1,0 +1,20 @@
+id: ai200-q-0029
+exam: ai-200
+lang: ru
+scenario: Шлюз RAG на Python переходит с устаревшего Azure Cache for Redis на Azure Managed Redis, где включена аутентификация Microsoft Entra ID, а ключи доступа отключены.
+question: Какой порт и способ аутентификации следует использовать в клиенте redis для Python?
+options:
+- id: a
+  text: Порт 10000 с ssl=True и провайдером redis-entraid DefaultAzureCredential
+- id: b
+  text: Порт 6380 со статическим основным ключом доступа
+- id: c
+  text: Порт 6379 без TLS с managed identity
+- id: d
+  text: Порт 6432 с учетными данными PgBouncer
+explanation:
+  correct: По умолчанию Azure Managed Redis использует TLS-порт 10000 и аутентифицирует удостоверения Entra ID в Python с помощью redis-entraid и ssl=True.
+  wrong:
+    b: Порт 6380 является TLS-портом устаревшего Azure Cache for Redis, а статические ключи доступа отключены.
+    c: Порт 6379 используется для Redis без TLS, что небезопасно; кроме того, это не порт конечной точки Azure Managed Redis.
+    d: Порт 6432 предназначен для PgBouncer в Azure Database for PostgreSQL.

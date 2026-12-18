@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: zh-hans
+scenario: 新部署的 Azure Container Apps 修订版本一直停留在 Activating 状态，应用程序控制台日志没有返回任何行。
+question: 哪个命令可以显示平台镜像拉取、机密绑定或探针失败的原因？
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Container Apps 系统日志（--type system / ContainerAppSystemLogs_CL）会记录平台生命周期事件，例如 ACR 拉取失败、Key Vault 引用错误和探针失败。
+  wrong:
+    b: 控制台日志（--type console）只会在容器开始运行后捕获 stdout/stderr。
+    c: 列出 ACR 存储库不会显示 Container Apps 激活错误。
+    d: kubectl 面向 AKS 集群，而不是托管的 Azure Container Apps。

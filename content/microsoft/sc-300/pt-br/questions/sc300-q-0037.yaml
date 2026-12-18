@@ -1,0 +1,20 @@
+id: sc300-q-0037
+exam: sc-300
+lang: pt-br
+scenario: Funcionários remotos precisam acessar por navegador um aplicativo Web IIS interno que usa Integrated Windows Authentication (IWA), sem abrir portas de firewall de entrada nem implantar um cliente VPN.
+question: Qual recurso do Microsoft Entra você deve implantar?
+options:
+- id: a
+  text: Microsoft Entra Application Proxy com Kerberos Constrained Delegation (KCD)
+- id: b
+  text: Microsoft Entra Cloud Sync
+- id: c
+  text: SSO baseado em senha
+- id: d
+  text: Cross-tenant synchronization
+explanation:
+  correct: O Microsoft Entra Application Proxy usa conectores de rede privada somente de saída e KCD para fornecer pré-autenticação do Entra e SSO com IWA para aplicativos HTTP/HTTPS internos, sem portas de firewall de entrada.
+  wrong:
+    b: O Cloud Sync sincroniza usuários e grupos do AD com o Entra ID; ele não faz proxy de aplicativos Web.
+    c: O SSO baseado em senha repete senhas de formulários em páginas de login de SaaS e não publica aplicativos IIS internos através de firewalls.
+    d: O Cross-tenant synchronization provisiona usuários B2B entre tenants do Entra.

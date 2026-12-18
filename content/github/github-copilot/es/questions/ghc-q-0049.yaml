@@ -1,0 +1,20 @@
+id: ghc-q-0049
+exam: github-copilot
+lang: es
+scenario: Un desarrollador tiene una función de Python `validate_price(price)` que rechaza valores <= 0 o > 1000 y quiere que Copilot Chat genere pruebas unitarias exhaustivas.
+question: ¿Qué enfoque para el prompt produce el conjunto de pruebas unitarias más sólido?
+options:
+- id: a
+  text: Usar `/tests` y solicitar explícitamente casos de éxito y de error, valores límite exactos (`0`, `1000`), entradas negativas y aserciones de mensajes de excepción
+- id: b
+  text: Ejecutar `/explain` y pedir solo una prueba del caso exitoso con `price = 50`
+- id: c
+  text: Pedir a Copilot que elimine las comprobaciones de `ValueError` para que las pruebas nunca fallen
+- id: d
+  text: Generar pruebas sin aserciones para que se ejecuten más rápido en CI
+explanation:
+  correct: Usar `/tests` con requisitos explícitos para casos de éxito y error, valores límite (0, 1000, negativos) y aserciones de excepciones produce una cobertura exhaustiva y significativa.
+  wrong:
+    b: '`/explain` resume el código en lugar de crear la estructura de pruebas unitarias, y las pruebas solo de casos exitosos no detectan los límites de validación.'
+    c: Eliminar las comprobaciones de validación debilita la aplicación para que las pruebas pasen.
+    d: Las pruebas sin aserciones no verifican los valores devueltos ni las excepciones.

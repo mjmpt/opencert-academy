@@ -1,0 +1,20 @@
+id: sc100-q-0025
+exam: sc-100
+lang: ja
+scenario: 現在、リモートの Tier 0 ID エンジニアは、標準的な社内 Windows ノート PC 内で動作する分離 VM から Microsoft Entra ID と Azure サブスクリプションを管理しています。同じノート PC で Outlook のメールを読んだり、Web を閲覧したりしています。
+question: この設計が Microsoft の Privileged Access Workstation (PAW) 要件を満たさない理由と、置き換えるべき構成は何ですか？
+options:
+- id: a
+  text: 侵害された一般用途のホスト OS から、管理 VM 内のキーストロークやメモリが漏えいする可能性があるため、Conditional Access のデバイス フィルターで制限した、専用の強化済み Entra 参加 PAW ハードウェアを導入する
+- id: b
+  text: VM は Wi-Fi に接続できないことだけが問題なので、Ethernet に切り替えればリスクは解消する
+- id: c
+  text: ユーザーが毎週ブラウザーの Cookie を消去すれば、標準的な社内ノート PC を Tier 0 で使用しても問題ない
+- id: d
+  text: Global Admin へのアクセスを個人所有の BYOD スマートフォンに許可し、PAW を置き換える
+explanation:
+  correct: Clean-source の原則では、低い特権レベルの一般用途ホスト上で、それより高い特権を持つ管理 VM を実行することを禁止しています。リモートの Tier 0 管理者には、WDAC と Conditional Access のデバイス フィルターを備えた専用の強化済み PAW ハードウェアが必要です。
+  wrong:
+    b: ネットワーク媒体を Ethernet にするか Wi-Fi にするかでは、管理 VM をホストのメモリやキーロガーから隔離できません。
+    c: Cookie を消去しても、エンドポイントのマルウェアや資格情報のダンプから特権トークンを保護することはできません。
+    d: BYOD スマートフォンは、Tier 0 に必要な Clean-source のハードウェア分離要件に違反します。

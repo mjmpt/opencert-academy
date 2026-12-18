@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: ja
+scenario: Serverless Azure Functions と Container Apps がデータ取り込み時に 80 レプリカまでスケールアウトし、General Purpose PostgreSQL Flexible Server の max_connections を使い切ります。
+question: 有効にすべき組み込み機能と、アプリケーションが接続する TCP port はどれですか？
+options:
+- id: a
+  text: Burstable tier に切り替えて max_connections を増やす
+- id: b
+  text: 組み込み PgBouncer を有効にし、port 5432 で接続する
+- id: c
+  text: 組み込み PgBouncer を有効にし、port 6432 で接続する
+- id: d
+  text: TLS 暗号化を無効にし、port 5432 で接続する
+explanation:
+  correct: 組み込み PgBouncer（General Purpose と Memory Optimized tier で利用可能）を有効にすると、port 6432 上のクライアント接続がより少数の PostgreSQL バックエンド接続に多重化されます。
+  wrong:
+    a: Burstable tier は接続数の上限が低く、組み込み PgBouncer もサポートしていません。
+    b: port 5432 は PostgreSQL に直接接続するため、PgBouncer の接続プールを経由しません。
+    d: TLS を無効にしても接続数の枯渇は解決せず、既定で拒否されます。

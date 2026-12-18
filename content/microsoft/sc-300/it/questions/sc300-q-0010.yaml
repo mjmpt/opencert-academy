@@ -1,0 +1,16 @@
+id: sc300-q-0010
+exam: sc-300
+lang: it
+scenario: "Un partner B2B esterno il cui account era già stato invitato e aveva ottenuto autorizzazioni per SharePoint e Teams ha cambiato azienda e ora utilizza un nuovo indirizzo email aziendale. Occorre mantenere intatte tutte le autorizzazioni esistenti e la cronologia di Teams."
+question: "Che cosa deve fare nell'interfaccia di amministrazione di Microsoft Entra?"
+options:
+  - { id: a, text: "Eliminare l'account ospite e inviare un nuovo invito B2B" }
+  - { id: b, text: "Aggiornare l'email dell'ospite e selezionare Reset redemption status" }
+  - { id: c, text: "Convertire il valore UserType dell'account ospite da Guest a Member" }
+  - { id: d, text: "Abilitare B2B direct connect in Default cross-tenant settings" }
+explanation:
+  correct: "Reset redemption status mantiene l'Object ID dell'ospite esistente, le appartenenze ai gruppi e le autorizzazioni, inviando al contempo un nuovo collegamento di invito all'indirizzo email aggiornato."
+  wrong:
+    a: "L'eliminazione e la ricreazione dell'ospite generano un nuovo Object ID e distruggono le autorizzazioni e la cronologia delle chat esistenti."
+    c: "La modifica di UserType non aggiorna l'email di autenticazione esterna né ricollega l'identità del partner."
+    d: "B2B direct connect si applica ai canali condivisi di Teams senza oggetti ospite e non corregge l'email di un ospite esistente."

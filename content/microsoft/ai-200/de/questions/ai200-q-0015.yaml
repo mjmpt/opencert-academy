@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: de
+scenario: Eine Chat-API ruft häufig ein einzelnes Nachrichtendokument mit 1 KB aus Azure Cosmos DB for NoSQL ab. Die Dokument-ID und der Partition Key sessionId sind bekannt.
+question: Welche Methode von azure-cosmos für Python minimiert den RU-Verbrauch und die Latenz?
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item führt einen direkten Point Read anhand von ID und partition_key aus. Das kostet für ein Element mit 1 KB ungefähr 1 RU und umgeht die SQL-Abfrage-Engine.
+  wrong:
+    a: Partitionenübergreifende SQL-Abfragen werden an jede physische Partition weitergeleitet und verbrauchen deutlich mehr RUs.
+    b: query_items_change_feed liest den chronologischen Änderungsstrom, statt ein einzelnes Element abzurufen.
+    d: read_all_items durchsucht jedes Element im Container.

@@ -1,0 +1,20 @@
+id: sc100-q-0003
+exam: sc-100
+lang: zh-hans
+scenario: 某公司在审阅 Microsoft Security Best Practices 后，正在制定勒索软件缓解策略。预算和人员配置只允许分阶段实施备份、身份和终结点控制措施。
+question: 架构师应优先采用哪些控制措施，以消除勒索软件敲诈的筹码？
+options:
+- id: a
+  text: 部署自定义 Sentinel Jupyter notebook，用于长期威胁搜寻
+- id: b
+  text: 将所有 TLS 1.2 证书替换为硬件支持的 EV 证书
+- id: c
+  text: 配置不可变的隔离备份，并在进行细粒度主机调优之前保护 Tier 0 特权访问
+- id: d
+  text: 将静态营销网站从 Azure Storage 迁移到 Azure Front Door
+explanation:
+  correct: Microsoft 的勒索软件指南优先建议保护 BCDR 恢复平面（不可变备份）并保护特权访问，以免攻击者破坏恢复选项或在租户中提升权限。
+  wrong:
+    a: 威胁搜寻 notebook 有助于提升 SecOps 成熟度，但无法阻止备份删除或 Tier 0 帐户被攻陷。
+    b: 升级 TLS 证书无法阻止勒索软件窃取凭据或加密数据。
+    d: 与 BCDR 生存能力和特权身份隔离相比，营销静态网站优先级较低。

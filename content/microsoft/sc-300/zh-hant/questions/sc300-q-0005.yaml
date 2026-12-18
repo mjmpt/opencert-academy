@@ -1,0 +1,20 @@
+id: sc300-q-0005
+exam: sc-300
+lang: zh-hant
+scenario: 系統管理員 12 天前在 Microsoft Entra 系統管理中心意外刪除了一個僅限雲端的使用者帳戶，且未從 Deleted users 中永久刪除該帳戶。
+question: 系統管理員今天還原該使用者時會發生什麼情況？
+options:
+- id: a
+  text: 在 30 天期限內還原後，使用者會保留原本的 Object ID 和群組成員資格
+- id: b
+  text: 使用者會取得全新的 Object ID，且必須重新加入所有安全性群組
+- id: c
+  text: 帳戶無法還原，因為虛刪除只會保留 7 天
+- id: d
+  text: 只有從內部部署 Active Directory Recycle Bin 還原，才能復原雲端使用者
+explanation:
+  correct: Microsoft Entra 中虛刪除的使用者可在 30 天內復原，並保留原本的 Object ID 和大多數成員資格。
+  wrong:
+    b: 在 30 天內還原會保留原本的 Object ID，不會發出新的 Object ID。
+    c: Microsoft Entra ID 中的虛刪除保留期間為 30 天，不是 7 天。
+    d: 僅限雲端的使用者直接在 Microsoft Entra ID 中管理和還原，不是在內部部署 AD DS 中處理。

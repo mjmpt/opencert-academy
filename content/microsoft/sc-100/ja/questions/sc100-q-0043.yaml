@@ -1,0 +1,20 @@
+id: sc100-q-0043
+exam: sc-100
+lang: ja
+scenario: Microsoft Foundry (Azure OpenAI) と Azure AI Search で構築された RAG アプリケーションのレッドチーム演習で、テスターはアップロードされたベンダー PDF に隠し命令を埋め込みました。その命令により、LLM はシステムガイドラインを無視し、内部プロンプトのコンテキストを漏えいしようとします。
+question: Entra のみの認証と併せて、取得したドキュメント内の間接的なプロンプトインジェクションを特に軽減するランタイム Azure AI コントロールはどれですか？
+options:
+- id: a
+  text: Azure Storage Static Website ホスティングを有効にする
+- id: b
+  text: PDF を無視するよう LLM に促す丁寧な警告をシステムプロンプトに追加する
+- id: c
+  text: Azure AI Content Safety Prompt Shields (Document Attacks) と disableLocalAuth、およびドキュメントレベルの Search セキュリティフィルターを組み合わせる
+- id: d
+  text: 企業ファイアウォールで TLS 検査を無効にする
+explanation:
+  correct: Azure AI Content Safety Prompt Shields は、直接入力されるユーザープロンプトと、信頼されていない取得ドキュメント (Document Attacks) の両方を分析し、推論の前に間接的なプロンプトインジェクションをブロックします。
+  wrong:
+    a: Static Website ホスティングは Blob を公開し、AI プロンプトのフィルタリングは行いません。
+    b: システムプロンプトの文言だけでは確実性がなく、敵対的なジェイルブレイクで容易に回避されます。
+    d: TLS 検査を無効にすると可視性が低下し、LLM の RAG ドキュメントコンテキストも検査されません。

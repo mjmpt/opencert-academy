@@ -1,0 +1,20 @@
+id: ghc-q-0056
+exam: github-copilot
+lang: ja
+scenario: リポジトリ管理者が、組織所有のリポジトリで**Repository Settings > Copilot > Content exclusion**を開くと、編集ボタンも削除ボタンもない、`"*.pem"`と表示されたグレーのボックスが見えます。
+question: なぜこのルールはリポジトリ設定で読み取り専用なのですか？
+options:
+- id: a
+  text: そのリポジトリは組織ではなく個人アカウントに属している
+- id: b
+  text: GitHubでは、`.pem`パターンの編集に`.copilotignore`ファイルだけがサポートされている
+- id: c
+  text: content exclusionは、作成から24時間後に永久にロックされる
+- id: d
+  text: 上位の組織またはEnterpriseのcontent exclusion設定から継承されており、リポジトリ管理者は上書きできない
+explanation:
+  correct: 上位の組織またはEnterpriseから継承されたルールは、リポジトリのContent exclusionページに読み取り専用のグレーのボックスとして表示されます。これにより、リポジトリ管理者が上位レベルの除外を弱めることを防ぎます。
+  wrong:
+    a: 個人用リポジトリには、リポジトリレベルのcontent exclusion設定自体がありません。
+    b: GitHubは`.copilotignore`を使用しません。組織所有者はOrganization Settingsで組織レベルのルールを編集します。
+    c: 組織所有者は、いつでも組織の除外ルールを更新できます。

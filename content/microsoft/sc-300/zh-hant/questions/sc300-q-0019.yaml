@@ -1,0 +1,20 @@
+id: sc300-q-0019
+exam: sc-300
+lang: zh-hant
+scenario: 使用者透過 Windows Hello for Business 登入已加入 Microsoft Entra 的 Windows 11 筆記型電腦，並需要對內部部署 SMB 檔案共用和 Azure Files 使用單一登入，而不部署內部企業 PKI。
+question: 應部署哪種 Windows Hello for Business 信任模型？
+options:
+- id: a
+  text: 舊版 NTLM pass-through
+- id: b
+  text: 使用內部部署 Enterprise Root CA 的 Certificate trust
+- id: c
+  text: 使用 Microsoft Entra Kerberos 的 Cloud Kerberos trust
+- id: d
+  text: 搭配 SSPR 使用 SMS OTP
+explanation:
+  correct: Cloud Kerberos trust 使用 Microsoft Entra Kerberos 作為雲端 KDC，為內部部署 SMB 共用和 Azure Files 核發部分 Kerberos TGT，無須內部 PKI。
+  wrong:
+    a: NTLM 無法提供 Windows Hello for Business Kerberos SSO。
+    b: Certificate trust 需要部署並維護企業 PKI，以核發使用者和 DC 憑證。
+    d: SMS OTP 和 SSPR 不會為 SMB 檔案共用核發 Kerberos 票證。

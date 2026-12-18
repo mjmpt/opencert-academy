@@ -1,0 +1,20 @@
+id: sc100-q-0038
+exam: sc-100
+lang: pt-br
+scenario: Consultores usam smartphones iOS e Android pessoais (BYOD) para acessar o Outlook e o Microsoft Teams corporativos. Os funcionários não aceitam que a TI tenha autoridade para limpar completamente os dispositivos pessoais, mas a política de segurança exige criptografia no nível do aplicativo, bloqueio de copiar e colar em aplicativos pessoais e limpeza seletiva dos dados corporativos.
+question: Qual arquitetura você deve recomendar?
+options:
+- id: a
+  text: Inscrição completa no Intune MDM com limpeza de fábrica automatizada habilitada
+- id: b
+  text: Políticas de Proteção de Aplicativo do Microsoft Intune (MAM) aplicadas por meio do Acesso Condicional, sem inscrição no MDM
+- id: c
+  text: Bloquear todos os dispositivos móveis e implantar o Azure Site Recovery
+- id: d
+  text: Publicar o Outlook Web Access anonimamente, sem autenticação
+explanation:
+  correct: As Políticas de Proteção de Aplicativo do Intune (MAM) protegem os dados corporativos dentro de aplicativos móveis aprovados, com criptografia, restrições para copiar e colar e limpeza seletiva, sem exigir inscrição completa no MDM.
+  wrong:
+    a: A inscrição completa no MDM viola as expectativas de privacidade dos usuários e prejudica a adoção em cenários BYOD.
+    c: O Site Recovery protege o failover de máquinas virtuais em caso de desastre, não contêineres de dados móveis.
+    d: O acesso sem autenticação expõe o email corporativo a qualquer pessoa na internet.

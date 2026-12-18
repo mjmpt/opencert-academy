@@ -1,0 +1,20 @@
+id: sc100-q-0029
+exam: sc-100
+lang: ja
+scenario: ある銀行は、Azure Arc に接続された Windows と Linux のハイブリッド サーバーを 300 台運用しています。コンプライアンス監査担当者は、Azure Policy を使用して、ゲスト OS 内の CIS 設定 (SSH の root ログイン無効化や Windows のパスワード複雑性など) を継続的に検証する必要があります。
+question: ゲスト VM 内の設定を Azure Policy で監査し、適用するにはどの機能を使いますか？
+options:
+- id: a
+  text: Azure Arc 経由の Azure Machine Configuration (Guest Configuration)
+- id: b
+  text: Azure Network Security Group のフロー ログ
+- id: c
+  text: Microsoft Entra ID Protection
+- id: d
+  text: Azure DDoS Network Protection
+explanation:
+  correct: Azure Machine Configuration は、Azure Policy を Windows と Linux のゲスト OS 内まで拡張し、Azure VM と Azure Arc サーバー全体で OS ベースラインの監査と適用を可能にします。
+  wrong:
+    b: NSG フロー ログが記録するのは VNet のネットワーク タプル メタデータであり、ゲスト OS 内のレジストリ設定や SSH デーモンの設定ではありません。
+    c: Entra ID Protection は、Microsoft Entra ID のユーザー リスクとサインイン リスクを評価します。
+    d: DDoS Protection は、大量のネットワーク トラフィックによる攻撃を軽減します。

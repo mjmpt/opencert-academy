@@ -1,0 +1,20 @@
+id: sc100-q-0027
+exam: sc-100
+lang: zh-hans
+scenario: 法律合规官需要将 GDPR、HIPAA 和 ISO 27001 法规条款映射到 Microsoft 365 技术控件，继承 Microsoft 第三方数据中心的审计证明，并跟踪内部整改进度。
+question: 哪项 Microsoft 服务可直接提供此功能？
+options:
+- id: a
+  text: Azure Application Gateway WAF
+- id: b
+  text: Microsoft Entra Private Access
+- id: c
+  text: Microsoft Purview Compliance Manager
+- id: d
+  text: Azure Update Manager
+explanation:
+  correct: Microsoft Purview Compliance Manager 提供预先构建的评估模板，跟踪由 Microsoft 管理的继承控件和客户改进措施，并自动执行控件测试。
+  wrong:
+    a: Azure WAF 会检查第 7 层 HTTP 流量中的 Web 攻击。
+    b: Entra Private Access 为专用应用提供 ZTNA 连接。
+    d: Azure Update Manager 可自动为 VM 和 Arc 服务器修补 OS。

@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: ko
+scenario: AppTraces의 dynamic 형식 Properties JSON 열에 저장된 사용자 지정 OpenTelemetry 특성 tenant.id를 기준으로 오류 수를 그룹화하려고 합니다.
+question: Properties['tenant.id']를 기준으로 summarize count()를 실행하면 왜 실패하며 어떻게 해결하나요?
+options:
+- id: a
+  text: AppTraces는 사용자 지정 span 또는 로그 특성을 저장할 수 없습니다
+- id: b
+  text: Properties['tenant.id']는 dynamic 형식을 반환하므로 summarize 전에 tostring(Properties['tenant.id'])로 감싸야 합니다
+- id: c
+  text: extend 전에 render timechart를 사용해야 합니다
+- id: d
+  text: Properties를 ContainerLogV2로 바꿉니다
+explanation:
+  correct: KQL summarize에서 그룹화하려면 dynamic 값이 아닌 스칼라 형식이 필요하므로 tostring(Properties['tenant.id'])로 형 변환해야 그룹화할 수 있습니다.
+  wrong:
+    a: AppTraces는 사용자 지정 특성을 Properties JSON 열에 자동으로 기록합니다.
+    c: render timechart는 파이프라인 끝에 있어야 하며 extend보다 앞에 올 수 없습니다.
+    d: ContainerLogV2에는 구조화된 Application Insights AppTraces가 아니라 컨테이너 stdout의 원시 행이 저장됩니다.

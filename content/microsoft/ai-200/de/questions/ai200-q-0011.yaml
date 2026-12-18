@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: de
+scenario: Ein Embedding-Microservice auf Azure Kubernetes Service (AKS) benötigt beim Start 45 Sekunden, um Modellgewichte in den Arbeitsspeicher zu laden. Nach dem Deployment startet Kubernetes den Pod wiederholt mit CrashLoopBackOff neu, bevor die Initialisierung abgeschlossen ist.
+question: Welche Änderung an den Probes im Deployment-Manifest behebt die vorzeitigen Neustarts?
+options:
+- id: a
+  text: Alle Probes entfernen und ClusterIP auf LoadBalancer setzen
+- id: b
+  text: resources.limits.memory verringern, damit der Pod schneller startet
+- id: c
+  text: Eine startupProbe hinzufügen, die das 45-sekündige Laden des Modells abdeckt, bevor die livenessProbe ausgeführt wird
+- id: d
+  text: Umgebungsvariablen aus einer ConfigMap in ein Ingress-Manifest verschieben
+explanation:
+  correct: Eine startupProbe setzt die Prüfungen durch livenessProbe und readinessProbe aus, bis der langsam startende Container gesund meldet. So werden vorzeitige Neustarts durch livenessProbe verhindert.
+  wrong:
+    a: Durch das Entfernen der Probes wird Benutzerverkehr an nicht bereite Pods geleitet, und hängende Prozesse bleiben unentdeckt.
+    b: Niedrigere Speicherlimits erhöhen das Risiko von OOMKilled-Abstürzen (Exitcode 137), statt das Laden des Modells zu beschleunigen.
+    d: Ingress übernimmt das HTTP-Routing auf Layer 7. Es stellt keine Pod-Umgebungsvariablen bereit und beeinflusst keine Neustarts durch Probes.

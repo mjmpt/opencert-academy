@@ -1,0 +1,20 @@
+id: sc300-q-0024
+exam: sc-300
+lang: zh-hant
+scenario: 員工離開公司辦公室時，仍持有有效的 SharePoint Online 存取權杖，並從不受信任的咖啡店 IP 位址連線。Conditional Access 政策會針對 All cloud apps，封鎖來自受信任 Named locations 以外位置的存取。
+question: 當用戶端 IP 位址變更時，哪項功能可以近乎即時地拒絕快取的存取權杖？
+options:
+- id: a
+  text: My Apps application collections
+- id: b
+  text: Group expiration policy
+- id: c
+  text: Password writeback
+- id: d
+  text: Continuous Access Evaluation (CAE) strict location enforcement
+explanation:
+  correct: SharePoint Online 等支援 CAE 的服務，會在目標為 All cloud apps 時，立即依據 Named locations 評估位置變更，並在使用者離開受信任網路時拒絕快取的權杖。
+  wrong:
+    a: Application collections 會整理 My Apps 入口網站索引標籤。
+    b: Group expiration 會管理 Microsoft 365 群組生命週期，不會檢查權杖的位置。
+    c: Password writeback 會將 SSPR 重設的密碼同步回 AD DS。

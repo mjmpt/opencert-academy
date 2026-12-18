@@ -1,0 +1,16 @@
+id: sc300-q-0028
+exam: sc-300
+lang: de
+scenario: "Ein Unternehmen erwirbt Microsoft Entra Workload ID Premium-Lizenzen, um automatisierte Anwendungsidentitäten vor dem Abfluss von Anmeldeinformationen und unbefugten Rechenzentrumsanmeldungen zu schützen."
+question: "Welche Workload-Identitäten werden von ID Protection-Risikoerkennungen und Richtlinien für bedingten Zugriff für Workload-Identitäten abgedeckt?"
+options:
+  - { id: a, text: "Dynamische Sicherheitsgruppen und Verwaltungseinheiten" }
+  - { id: b, text: "Nur systemseitig und benutzerseitig zugewiesene verwaltete Azure-Identitäten" }
+  - { id: c, text: "Nur lokale Group Managed Service Accounts (gMSAs)" }
+  - { id: d, text: "Einzelmandanten- und mehrmandantenfähige Anwendungsdienstprinzipale, ausgenommen verwaltete Identitäten" }
+explanation:
+  correct: "Risikoerkennungen und bedingter Zugriff für Workload-Identitäten in Microsoft Entra ID Protection gelten für Anwendungsdienstprinzipale; verwaltete Azure-Identitäten liegen außerhalb des Geltungsbereichs."
+  wrong:
+    a: "Gruppen und Verwaltungseinheiten sind Verzeichniscontainer, keine sich authentifizierenden Workload-Identitäten."
+    b: "Verwaltete Identitäten besitzen von Azure verwaltete Anmeldeinformationen und sind derzeit von ID Protection-Workload-Risikoerkennungen ausgenommen."
+    c: "gMSAs authentifizieren sich gegen lokales AD DS, nicht gegen Entra ID Protection-Workload-Richtlinien."

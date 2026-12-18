@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: zh-hans
+scenario: 某 AI 平台团队需要使用 Azure Private Link 连接的私有容器存储，并在 East US 2 和 West Europe 之间进行异地复制。
+question: 应预配哪个 Azure Container Registry 服务层级？
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Azure Container Registry 的 Premium 层级提供 Private Link 私有终结点、异地复制、内容信任和未标记清单保留策略。
+  wrong:
+    b: Standard 支持单区域生产工作负载，但不包含 Private Link 或异地复制。
+    c: Basic 面向小型开发和测试工作负载，不支持 Private Link 和异地复制。
+    d: Consumption 是面向 Azure Functions 和 Container Apps 的无服务器计划，不是 ACR SKU。

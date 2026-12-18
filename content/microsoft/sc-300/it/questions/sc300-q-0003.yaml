@@ -1,0 +1,16 @@
+id: sc300-q-0003
+exam: sc-300
+lang: it
+scenario: "Occorre un ruolo personalizzato di Microsoft Entra che consenta a un ingegnere DevOps di aggiornare le credenziali su una singola App registration senza concedere autorizzazioni per modificare altre registrazioni di app."
+question: "Quale combinazione di prerequisiti e passaggi soddisfa questo requisito?"
+options:
+  - { id: a, text: "Clonare il ruolo predefinito Application Administrator e impostarne l'ambito sulla directory" }
+  - { id: b, text: "Aggiungere l'ingegnere a un'administrative unit standard contenente la registrazione dell'app" }
+  - { id: c, text: "Creare un ruolo personalizzato da zero con l'autorizzazione di aggiornamento delle credenziali e limitarne l'ambito alla singola App registration" }
+  - { id: d, text: "Impostare Users can register applications su Yes nelle impostazioni utente" }
+explanation:
+  correct: "I ruoli personalizzati (che richiedono P1 o P2 e Privileged Role Administrator) non possono clonare i ruoli predefiniti; creandone uno da zero con l'autorizzazione di aggiornamento delle credenziali è possibile limitarne l'ambito a una singola App registration."
+  wrong:
+    a: "I ruoli predefiniti non possono essere clonati per creare ruoli personalizzati in Microsoft Entra ID."
+    b: "Le administrative unit supportano utenti, gruppi e dispositivi, non le App registration."
+    d: "Consentire a tutti gli utenti di registrare app non concede l'accesso per aggiornare le credenziali su un'app aziendale esistente."

@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: zh-hans
+scenario: 你为 AI 产品搜索 API 部署了一个 Azure Managed Redis 集群，随后尝试运行 FT.CREATE 来定义向量索引，却收到 unknown command 错误。
+question: FT.CREATE 为什么会失败？
+options:
+- id: a
+  text: 运行 FT.CREATE 前必须禁用 RDB persistence
+- id: b
+  text: FT.CREATE 只能通过未加密的端口 6379 使用
+- id: c
+  text: RediSearch 只能索引 Redis Strings，不能索引 Hashes 或 JSON
+- id: d
+  text: 向量搜索需要 RediSearch 模块，创建 Azure Managed Redis 实例时必须启用该模块
+explanation:
+  correct: 必须在 Azure Managed Redis 预配期间启用 RediSearch（如果存储 JSON，还需启用 RedisJSON），因为无法将模块添加到已运行的现有集群中。
+  wrong:
+    a: RDB persistence 与 RediSearch 兼容，不会阻止 FT.CREATE。
+    b: Azure Managed Redis 对所有命令都使用 TLS 端口 10000，包括 FT.CREATE。
+    c: RediSearch 可以索引 Redis Hashes（ON HASH）和 Redis JSON 文档（ON JSON）。

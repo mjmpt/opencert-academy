@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: it
+scenario: Un amministratore crea una nuova raccolta di applicazioni chiamata Finance Apps nel portale My Apps e vi aggiunge Salesforce, anche se gli utenti del reparto marketing non hanno Salesforce tra le app assegnate.
+question: Che cosa vedrà un utente del reparto marketing nel portale My Apps?
+options:
+- id: a
+  text: L’utente del reparto marketing ottiene automaticamente l’accesso a Salesforce tramite la raccolta
+- id: b
+  text: L’utente del reparto marketing vede Salesforce solo se Assegnazione obbligatoria? è impostato su Sì
+- id: c
+  text: L’utente del reparto marketing può esplorare tutte le raccolte del tenant e ignorare le assegnazioni delle app
+- id: d
+  text: La raccolta filtra solo le app a cui l’utente è già assegnato, quindi Salesforce non concede l’accesso e non compare per gli utenti del reparto marketing a cui non è assegnato
+explanation:
+  correct: Le raccolte di applicazioni organizzano e filtrano i riquadri in My Apps per le applicazioni a cui un utente è già autorizzato ad accedere. Aggiungere un’app a una raccolta non concede mai nuove autorizzazioni.
+  wrong:
+    a: Le raccolte non concedono autorizzazioni alle applicazioni né assegnazioni di ruoli.
+    b: Assegnazione obbligatoria? = Sì blocca l’accesso a Salesforce agli utenti a cui l’app non è assegnata.
+    c: Le raccolte non ignorano mai le assegnazioni di utenti o gruppi dell’applicazione aziendale.

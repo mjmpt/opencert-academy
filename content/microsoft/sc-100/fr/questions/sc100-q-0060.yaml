@@ -1,0 +1,16 @@
+id: sc100-q-0060
+exam: sc-100
+lang: fr
+scenario: "Une équipe d'analytique d'entreprise construit un entrepôt de données dans Azure Synapse Analytics et exploite également des microservices distribués mondialement sur Azure Cosmos DB. Vous devez empêcher des notebooks Synapse Spark compromis d'exporter des tables vers des tenants Azure externes et éliminer les clés principales en lecture-écriture sur Cosmos DB."
+question: "Quelle paire de contrôles satisfait les deux exigences de base de données ?"
+options:
+  - { id: a, text: "Désactiver les Private Endpoints sur les deux services pour simplifier le trafic sortant Spark" }
+  - { id: b, text: "Utiliser des points de terminaison publics Synapse avec des connexions SQL locales et renouveler les Primary Keys Cosmos DB chaque trimestre" }
+  - { id: c, text: "Activer Dynamic Data Masking dans Synapse et attribuer DocumentDB Account Contributor dans Cosmos DB sans désactiver l'authentification locale" }
+  - { id: d, text: "Provisionner Synapse avec un Managed VNet et Data Exfiltration Protection activé, et définir disableLocalAuth: true sur Cosmos DB avec Data-Plane RBAC attribué aux Managed Identities" }
+explanation:
+  correct: "Synapse Managed VNet avec Data Exfiltration Protection bloque les Managed Private Endpoints sortants vers des tenants Entra externes non approuvés, tandis que disableLocalAuth: true sur Cosmos DB impose le Data-Plane RBAC Entra au lieu des clés principales."
+  wrong:
+    a: "Désactiver les Private Endpoints expose publiquement les services de base de données."
+    b: "Les points de terminaison publics et les clés principales Cosmos renouvelées permettent toujours l'exfiltration de données externe et le contournement par clé principale."
+    c: "DDM n'arrête pas les exports sortants Spark, et le RBAC du plan de contrôle ARM n'élimine pas les clés principales Cosmos tant que disableLocalAuth n'est pas défini sur true."

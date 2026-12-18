@@ -1,0 +1,16 @@
+id: sc300-q-0039
+exam: sc-300
+lang: de
+scenario: "Das Sicherheitsteam möchte, dass Mitarbeitende nur solchen OAuth-Apps von verifizierten Microsoft-Partnern selbst zustimmen können, die grundlegende Profilberechtigungen (openid, User.Read) anfordern, während jede andere OAuth-App-Anfrage in eine prüfbare Überprüfungswarteschlange geleitet wird."
+question: "Welche zwei Einstellungen sollten Sie unter Unternehmensanwendungen > Einwilligung und Berechtigungen konfigurieren?"
+options:
+  - { id: a, text: "Benutzereinwilligung für alle Apps zulassen und Einstellungen für Administratoreinwilligung deaktivieren" }
+  - { id: b, text: "Mail.Read und Files.ReadWrite.All zu den Berechtigungsklassifizierungen Niedrig hinzufügen" }
+  - { id: c, text: "Benutzereinwilligung für Apps verifizierter Herausgeber für ausgewählte Berechtigungen zulassen wählen, Bereiche mit geringer Auswirkung klassifizieren und den Workflow für Administratoreinwilligungen aktivieren" }
+  - { id: d, text: "Allen Mitarbeitenden die Rolle Application Developer zuweisen" }
+explanation:
+  correct: "Das Beschränken der Benutzereinwilligung auf verifizierte Herausgeber und von Administratoren als Niedrig klassifizierte Berechtigungen in Kombination mit dem Workflow für Administratoreinwilligungen verhindert Phishing über unzulässige Einwilligungen und leitet nicht genehmigte Anfragen an Prüfer weiter."
+  wrong:
+    a: "Das Zulassen der Benutzereinwilligung für alle Apps erlaubt nicht verifizierten Apps, Postfach- und Dateizugriff anzufordern."
+    b: "Das Einstufen von Mail.Read oder Files.ReadWrite.All als Niedrig ermöglicht es Benutzern, sensible Daten externen Apps preiszugeben."
+    d: "Application Developer gewährt Rechte zur App-Registrierung, keine Governance für OAuth-Einwilligungen."

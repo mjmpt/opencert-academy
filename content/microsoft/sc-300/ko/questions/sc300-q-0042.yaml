@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: ko
+scenario: 개발자가 Microsoft Graph를 사용해 모든 사용자를 읽고, 대화형으로 로그인한 사용자가 없는 client_credentials 흐름으로 실행되는 무인 야간 동기화 서비스를 만듭니다.
+question: 앱 등록에서 어떤 Microsoft Graph 권한 유형을 구성하고 동의해야 합니까?
+options:
+- id: a
+  text: Delegated permissions with user consent
+- id: b
+  text: Application permissions with admin consent granted
+- id: c
+  text: Delegated permissions with Permission classification set to Low
+- id: d
+  text: App roles with Allowed member types set to Users/Groups only
+explanation:
+  correct: 로그인한 사용자 없이 실행되는 백그라운드 데몬에는 Application permissions가 필요하며, 이 권한에는 항상 관리자 동의가 필요합니다.
+  wrong:
+    a: Delegated permissions는 로그인한 사용자 컨텍스트가 필요하므로 무인 client_credentials 흐름에서는 작동하지 않습니다.
+    c: Permission classifications는 사용자 동의가 필요한 위임된 권한에만 영향을 미치며, 무인 데몬에는 영향을 주지 않습니다.
+    d: Allowed member types가 Users/Groups로 설정된 App roles는 사람의 로그인에 대한 클레임을 생성하며, Microsoft Graph에 대해 무인 앱을 인증하지 않습니다.

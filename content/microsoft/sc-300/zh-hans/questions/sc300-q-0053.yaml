@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: zh-hans
+scenario: 你为所有包含来宾用户的 Microsoft 365 groups 配置 Access review，并指定 Group owners 作为审阅者。多个组没有分配所有者。
+question: 哪项设置可以确保仍能顺利审阅没有所有者的组？
+options:
+- id: a
+  text: 创建 access review 时指定 Fallback reviewers
+- id: b
+  text: 禁用 Auto apply results to resource
+- id: c
+  text: 将 If reviewers don't respond 设置为 Approve access
+- id: d
+  text: 将这些组转换为动态成员资格
+explanation:
+  correct: 配置 Fallback reviewers 可确保任何没有所有者的组都会自动转交给指定的安全或治理审阅者。
+  wrong:
+    b: 禁用 Auto apply 会阻止清理操作，也不会指定任何人来审阅没有所有者的组。
+    c: 对于没有所有者的组，自动批准未响应者的访问权限会破坏来宾访问证明流程。
+    d: 动态组无法保留通过手动审阅移除的访问权限。

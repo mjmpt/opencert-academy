@@ -1,0 +1,20 @@
+id: ghc-q-0051
+exam: github-copilot
+lang: es
+scenario: Al revisar código JavaScript, Copilot Chat advierte que `nameElement.innerHTML = 'Showing results for ' + name` crea un riesgo de cross-site scripting (XSS) y sugiere usar `textContent`. La desarrolladora se pregunta si ejecutar Copilot Chat en cada archivo reemplaza GitHub code scanning.
+question: ¿Qué recomienda GitHub respecto al análisis de seguridad?
+options:
+- id: a
+  text: Mantener `innerHTML` porque el postprocesamiento de salida depura la entrada del usuario en tiempo de ejecución en los navegadores
+- id: b
+  text: Desactivar CodeQL en GitHub Actions una vez que Copilot Chat revise el archivo
+- id: c
+  text: Usar Copilot Chat para ayudar a encontrar y corregir defectos comunes, y complementarlo con CodeQL code scanning para un análisis de seguridad exhaustivo
+- id: d
+  text: Excluir todos los archivos JavaScript mediante la exclusión de contenido para que las vulnerabilidades no puedan ejecutarse
+explanation:
+  correct: GitHub advierte explícitamente que no se debe confiar únicamente en Copilot Chat para un análisis de seguridad exhaustivo; se debe usar code scanning dedicado (CodeQL) junto con las sugerencias de corrección de Copilot.
+  wrong:
+    a: El postprocesamiento de Copilot solo se aplica a las sugerencias de IA durante la programación, no a la entrada en tiempo de ejecución del navegador.
+    b: Copilot Chat es un asistente y no reemplaza herramientas SAST deterministas como CodeQL.
+    d: Las exclusiones de contenido impiden que Copilot lea archivos; no corrigen ni neutralizan los errores de XSS en el código fuente.

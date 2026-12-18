@@ -1,0 +1,20 @@
+id: sc100-q-0031
+exam: sc-100
+lang: ko
+scenario: 클라우드 보안팀은 모든 VM에 에이전트를 설치하지 않고 Azure에서 에이전트 없는 디스크 취약성 검사, VM 스냅샷 전반의 비밀 정보 검사, 데이터 인식 보안 태세, 다중 홉 공격 경로 분석을 수행하려고 합니다.
+question: 이러한 기능을 제공하는 Microsoft Defender for Cloud 제품은 무엇인가요?
+options:
+- id: a
+  text: Azure Network Watcher Connection Monitor
+- id: b
+  text: Foundational CSPM (Free tier)
+- id: c
+  text: Defender Cloud Security Posture Management (Defender CSPM)
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Defender CSPM은 Foundational CSPM에 더해 에이전트 없는 VM 및 비밀 정보 검사, Cloud Security Graph 공격 경로, Data-Aware 태세, AI-SPM, Governance Rules를 제공합니다.
+  wrong:
+    a: Network Watcher는 네트워크 지연 시간과 패킷 흐름을 모니터링하며, 디스크 취약성이나 클라우드 공격 그래프는 검사하지 않습니다.
+    b: Foundational CSPM은 무료 MCSB 태세 검사와 Secure Score를 제공하지만 공격 경로와 에이전트 없는 스냅샷 검사는 제공하지 않습니다.
+    d: Communication Compliance는 M365 메시지와 AI 프롬프트에서 행동 및 규정 준수 위반을 모니터링합니다.

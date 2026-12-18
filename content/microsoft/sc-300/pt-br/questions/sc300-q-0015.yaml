@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: pt-br
+scenario: A segurança exige que o Microsoft Entra ID Protection detecte credenciais de funcionários vazadas em compilações de dados de violações disponíveis na dark web, mantendo os logins na nuvem funcionando mesmo se os controladores de domínio locais ficarem indisponíveis.
+question: Qual método de autenticação híbrida deve ser habilitado?
+options:
+- id: a
+  text: Somente federação AD FS
+- id: b
+  text: Somente Pass-through Authentication (PTA)
+- id: c
+  text: Password Hash Synchronization (PHS)
+- id: d
+  text: Federação SAML direta
+explanation:
+  correct: Password Hash Synchronization armazena no Entra ID um hash do hash, permitindo que os logins continuem durante indisponibilidades e que o ID Protection detecte credenciais vazadas.
+  wrong:
+    a: AD FS falha durante indisponibilidades locais e não oferece detecção de credenciais vazadas, a menos que PHS também esteja habilitado.
+    b: PTA exige conectividade ativa com os controladores de domínio locais e, por si só, não habilita a detecção de credenciais vazadas.
+    d: A federação direta SAML se aplica a parceiros B2B externos, não à autenticação híbrida interna do AD.

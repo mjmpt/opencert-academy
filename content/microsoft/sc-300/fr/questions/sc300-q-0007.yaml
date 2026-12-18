@@ -1,0 +1,16 @@
+id: sc300-q-0007
+exam: sc-300
+lang: fr
+scenario: "Une organisation a ajouté 40 nouvelles recrues à un groupe de sécurité configuré pour l'attribution de licences Microsoft 365 E5 basée sur les groupes, mais 15 utilisateurs échouent avec des erreurs de licence dans le panneau Licenses du groupe."
+question: "Quels sont les deux problèmes qui provoquent le plus souvent des échecs d'attribution de licences basée sur les groupes pour les nouveaux utilisateurs ?"
+options:
+  - { id: a, text: "Les utilisateurs n'ont pas encore inscrit de clé de sécurité FIDO2" }
+  - { id: b, text: "Un logo Company branding manquant ou un domaine personnalisé non vérifié" }
+  - { id: c, text: "Un attribut UsageLocation manquant sur l'utilisateur ou des plans de service en conflit provenant d'une licence directe existante" }
+  - { id: d, text: "Le groupe de sécurité utilise une appartenance utilisateur dynamique au lieu d'une appartenance attribuée" }
+explanation:
+  correct: "L'attribution de licences basée sur les groupes exige un attribut UsageLocation renseigné sur chaque utilisateur et échoue lorsqu'un pack contient un plan de service en conflit avec une autre licence attribuée."
+  wrong:
+    a: "L'inscription des méthodes d'authentification est indépendante de l'attribution de licences."
+    b: "L'image de marque et les domaines personnalisés n'empêchent pas l'attribution de licences Microsoft 365."
+    d: "Les groupes de sécurité utilisateur dynamiques sont entièrement pris en charge pour l'attribution de licences basée sur les groupes."

@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: fr
+scenario: Une instance Azure Managed Redis stocke des embeddings calculés pour un catalogue de produits, dont la régénération prend trois heures. Vous voulez que le cache récupère automatiquement si les nœuds principal et réplica tombent tous les deux en panne.
+question: Quelle configuration protège ces embeddings contre l’éviction silencieuse et la perte de données ?
+options:
+- id: a
+  text: Définissez maxmemory-policy sur allkeys-lru et désactivez la persistance
+- id: b
+  text: Activez la persistance RDB ou AOF et définissez maxmemory-policy sur noeviction
+- id: c
+  text: Utilisez volatile-lru avec des TTL de 60 secondes et sans persistance
+- id: d
+  text: Passez à un cache de développement sans cluster et sans haute disponibilité
+explanation:
+  correct: Les snapshots RDB ou la persistance AOF reconstruisent les données du cache après des défaillances catastrophiques, tandis que noeviction empêche Redis de supprimer silencieusement les vecteurs du catalogue en cas de pression mémoire.
+  wrong:
+    a: allkeys-lru évince silencieusement les vecteurs stockés lorsque la mémoire est saturée, et la désactivation de la persistance entraîne une perte totale en cas de défaillance.
+    c: Des TTL de 60 secondes font expirer les embeddings chaque minute sans récupération depuis une sauvegarde.
+    d: La désactivation de la haute disponibilité réduit la disponibilité et ne conserve pas les données sur disque.

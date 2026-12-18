@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: ja
+scenario: 従業員は、オンプレミスの Active Directory に接続できない環境で、クラウドネイティブな Microsoft Entra 参加済みの Windows 11 ノート PC を使ってリモートワークをしています。IT 部門は、各ノート PC のローカル管理者アカウントに一意で複雑なパスワードを設定し、サポート利用後に自動でローテーションさせたいと考えています。
+question: 指定すべきソリューションはどれですか？
+options:
+- id: a
+  text: Microsoft Entra ID にバックアップする Windows LAPS を、Intune ポリシーと認証後のリセットで管理する
+- id: b
+  text: オンプレミスの AD DS に平文パスワードを保存する旧式の 2015 Microsoft LAPS
+- id: c
+  text: Windows Autopilot イメージに共有のハードコードされたパスワードを設定する
+- id: d
+  text: すべてのローカルアカウントを削除し、Entra ID サインインを無効にする
+explanation:
+  correct: 最新の Windows LAPS は、Intune ポリシーを通じて一意のローカル管理者パスワードを Microsoft Entra ID に直接バックアップし、認証後に自動でローテーションできます。
+  wrong:
+    b: 旧式の LAPS はオンプレミスの AD DS への接続が必要で、Entra ID にはバックアップできません。
+    c: 共有のハードコードされたパスワードを使うと、フリート全体で Pass-the-Hash による横展開が容易になります。
+    d: オフライン時に復旧用アカウントがないと、ネットワーク接続が失われた際にローカルでトラブルシューティングできません。

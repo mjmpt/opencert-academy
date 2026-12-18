@@ -1,0 +1,20 @@
+id: ghc-q-0060
+exam: github-copilot
+lang: ko
+scenario: 개발자가 조직 소유 저장소를 개인 GitHub 계정으로 fork해 실험합니다. 보안팀은 원래 조직 저장소에 `secrets.json`을 대상으로 한 저장소 수준 content exclusion이 있었는데도 개인 fork의 `secrets.json`에서 Copilot 인라인 완성이 표시되는 것을 발견합니다.
+question: 저장소 수준 content exclusion이 개인 fork의 완성을 차단하지 않은 이유는 무엇인가요?
+options:
+- id: a
+  text: 개인 fork는 28일 후에 조직 규칙을 자동으로 복사합니다
+- id: b
+  text: Content exclusion은 `secrets.json` 같은 와일드카드 또는 파일명 패턴을 지원하지 않습니다
+- id: c
+  text: Content exclusion은 Copilot code review에만 적용되며 IDE 인라인 완성에는 영향을 주지 않습니다
+- id: d
+  text: 저장소 수준 content exclusion은 Copilot이 활성화된 조직 소유 저장소에만 적용되며 개인 저장소에는 적용되지 않습니다
+explanation:
+  correct: 저장소 수준 content exclusion은 Copilot이 활성화된 조직이 소유한 저장소에만 적용됩니다. 개인 저장소에는 적용되지 않습니다. 단, 조직 수준 제외가 조직에서 할당한 Copilot 좌석에 적용되는 경우는 예외입니다.
+  wrong:
+    a: 개인 fork는 upstream 조직 저장소의 저장소 수준 Copilot 설정을 상속하지 않습니다.
+    b: '`secrets.json`은 GitHub content exclusion에서 유효한 fnmatch 파일명 패턴입니다.'
+    c: 지원되는 클라이언트에서 content exclusion은 IDE 인라인 완성뿐 아니라 Chat 컨텍스트와 Copilot code review도 제한합니다.

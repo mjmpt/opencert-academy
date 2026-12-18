@@ -1,0 +1,20 @@
+id: sc300-q-0028
+exam: sc-300
+lang: zh-hant
+scenario: 公司取得 Microsoft Entra Workload ID Premium 授權，以保護自動化應用程式身分識別，避免認證資料外洩和未經授權的資料中心登入。
+question: ID Protection 風險偵測和 Conditional Access 工作負載身分識別政策涵蓋哪些工作負載身分識別？
+options:
+- id: a
+  text: 動態安全性群組和管理單位
+- id: b
+  text: 僅限系統指派和使用者指派的 Azure 受控識別
+- id: c
+  text: 僅限內部部署 Group Managed Service Accounts (gMSAs)
+- id: d
+  text: 單一租用戶和多租用戶應用程式服務主體，不包括受控識別
+explanation:
+  correct: Microsoft Entra ID Protection 工作負載身分識別偵測和 Conditional Access 適用於應用程式服務主體；Azure 受控識別不在適用範圍內。
+  wrong:
+    a: 群組和管理單位是目錄容器，不是用來驗證的工作負載身分識別。
+    b: 受控識別使用由 Azure 管理的認證資料，目前不在 ID Protection 工作負載風險偵測的適用範圍內。
+    c: gMSAs 會向內部部署 AD DS 驗證，不適用於 Entra ID Protection 工作負載政策。

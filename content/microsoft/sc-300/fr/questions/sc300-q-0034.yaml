@@ -1,0 +1,16 @@
+id: sc300-q-0034
+exam: sc-300
+lang: fr
+scenario: "Un workflow CI/CD GitHub Actions doit déployer des ressources Azure dans votre abonnement sans stocker de secrets client à longue durée de vie ni de certificats X.509 dans les secrets du dépôt GitHub."
+question: "Quelle fonctionnalité Microsoft Entra devez-vous configurer sur l'inscription d'application de déploiement ?"
+options:
+  - { id: a, text: "Un secret client avec une expiration de 24 mois" }
+  - { id: b, text: "La fédération d'identités de charge de travail (informations d'identification d'identité fédérée pour GitHub Actions OIDC)" }
+  - { id: c, text: "Un mot de passe d'accès temporaire (TAP)" }
+  - { id: d, text: "L'authentification unique (SSO) basée sur un mot de passe" }
+explanation:
+  correct: "La fédération d'identités de charge de travail permet aux fournisseurs OIDC externes tels que GitHub Actions d'échanger des jetons OIDC signés à courte durée de vie contre des jetons d'accès Microsoft Entra, sans aucun secret stocké."
+  wrong:
+    a: "Les secrets client nécessitent toujours le stockage et la rotation des secrets dans GitHub."
+    c: "Le mot de passe d'accès temporaire sert à l'intégration et à la récupération des utilisateurs humains, pas à l'automatisation CI/CD."
+    d: "Le SSO basé sur un mot de passe rejoue les connexions par formulaire de navigateur et ne s'applique pas au CI/CD."

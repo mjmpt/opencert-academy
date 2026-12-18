@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: ko
+scenario: Azure Container App은 환경 변수나 시크릿에 레지스트리 암호를 저장하지 않고 Azure Container Registry에서 프라이빗 추론 이미지를 가져와야 합니다.
+question: 어떤 인증 구성을 적용해야 합니까?
+options:
+- id: a
+  text: ACR admin 사용자를 활성화하고 암호를 Container Apps 시크릿에 저장합니다
+- id: b
+  text: Container App의 관리 ID에 레지스트리에 대한 AcrPull 역할을 할당합니다
+- id: c
+  text: 레지스트리 구성을 하지 않고 리소스 그룹에서 Container App에 Contributor 역할을 부여합니다
+- id: d
+  text: 시작 시 컨테이너 진입점 스크립트에서 az acr login을 사용합니다
+explanation:
+  correct: 워크로드 관리 ID에 AcrPull RBAC 역할을 할당하면 Microsoft Entra ID를 사용해 암호 없이 ACR에서 이미지를 가져올 수 있습니다.
+  wrong:
+    a: ACR admin 계정은 호출자별 감사가 불가능한 공유 정적 자격 증명을 사용하며 테스트 용도로만 사용해야 합니다.
+    c: 제어 평면의 Contributor 역할만으로는 앱의 컨테이너 가져오기 ID가 구성되지 않으며 최소 권한 원칙에도 부합하지 않습니다.
+    d: 플랫폼이 컨테이너를 시작하기도 전에 이미지 가져오기가 수행되므로, 컨테이너가 시작될 때 Docker 데몬에 대해 대화형 az acr login을 실행할 수 없습니다.

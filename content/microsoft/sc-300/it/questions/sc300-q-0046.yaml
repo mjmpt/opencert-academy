@@ -1,0 +1,16 @@
+id: sc300-q-0046
+exam: sc-300
+lang: it
+scenario: "Una policy per le app OAuth in Microsoft Defender for Cloud Apps genera un avviso su un'app di terze parti non verificata che detiene autorizzazioni Mail.ReadWrite ad alto privilegio su 60 cassette postali. L'analista SOC fa clic su Ban app."
+question: "Che cosa succede in Microsoft Entra ID quando si banna l'app OAuth?"
+options:
+  - { id: a, text: "Gli account utente che hanno fornito il consenso vengono eliminati in modo permanente" }
+  - { id: b, text: "La Enterprise application associata (service principal) viene disabilitata per gli accessi degli utenti in Microsoft Entra ID" }
+  - { id: c, text: "Vengono eliminati solo i log di Cloud Discovery per quell'app" }
+  - { id: d, text: "Tutte le policy di Conditional Access nel tenant vengono reimpostate" }
+explanation:
+  correct: "Bannare un'app OAuth in Defender for Cloud Apps disabilita la corrispondente Enterprise application (service principal) in Microsoft Entra ID, bloccando ulteriori accessi."
+  wrong:
+    a: "Gli account utente rimangono intatti; viene disabilitata solo l'app OAuth dannosa o non approvata."
+    c: "Il ban disabilita l'esecuzione dell'app anziché cancellare i log di discovery."
+    d: "Bannare un'app OAuth non reimposta mai le policy di Conditional Access."

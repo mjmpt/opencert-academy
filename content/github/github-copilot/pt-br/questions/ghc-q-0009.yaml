@@ -1,0 +1,20 @@
+id: ghc-q-0009
+exam: github-copilot
+lang: pt-br
+scenario: Uma redatora técnica edita documentação Markdown no mesmo workspace do VS Code em que escreve código TypeScript. Ela quer manter as sugestões inline habilitadas para TypeScript e desabilitar as conclusões para arquivos Markdown.
+question: Como ela deve configurar o GitHub Copilot no IDE?
+options:
+- id: a
+  text: Usar o ícone de status do Copilot ou as configurações do IDE para desabilitar as conclusões somente para a linguagem Markdown
+- id: b
+  text: Sair da conta do GitHub Copilot sempre que abrir um arquivo Markdown
+- id: c
+  text: Pedir ao proprietário da organização para revogar sua licença do Copilot Business
+- id: d
+  text: Excluir a extensão do GitHub Copilot e reinstalá-la sem suporte a Markdown
+explanation:
+  correct: Tanto o ícone de status do Copilot no IDE quanto as configurações do editor, como github.copilot.enable, permitem desabilitar as conclusões para uma linguagem específica e manter as demais ativas.
+  wrong:
+    b: Sair da conta desabilita o Copilot em todas as linguagens sem necessidade.
+    c: Revogar a licença remove o acesso ao Copilot em toda a organização.
+    d: A extensão gerencia o comportamento por linguagem por meio das configurações, em vez de instaladores separados para cada linguagem.

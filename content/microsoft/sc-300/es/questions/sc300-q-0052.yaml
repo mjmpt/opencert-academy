@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: es
+scenario: El departamento legal exige que los consultores externos lean y acepten un PDF actualizado del Acuerdo de confidencialidad antes de acceder a cualquier aplicación en la nube corporativa y que vuelvan a aceptar el acuerdo cada 90 días en todos los dispositivos que utilicen.
+question: ¿Qué debería configurar?
+options:
+- id: a
+  text: Cargar el PDF en Company branding footer links
+- id: b
+  text: Habilitar Security Defaults
+- id: c
+  text: Adjuntar el PDF a una pregunta para el solicitante de Access package sin Conditional Access
+- id: d
+  text: Crear una política de Terms of Use con el PDF, habilitar Require users to expand, Require consent on every device y Expire consents, y luego aplicarla en Conditional Access
+explanation:
+  correct: Microsoft Entra Terms of Use admite la carga de PDF, la expansión obligatoria, el consentimiento por dispositivo y el vencimiento periódico aplicado mediante los controles Grant de Conditional Access.
+  wrong:
+    a: Company branding footer links son informativos y no aplican una aceptación registrada ni un vencimiento a los 90 días.
+    b: Security Defaults no puede aplicar Terms of Use personalizados en PDF.
+    c: Las preguntas para el solicitante solo se presentan durante el envío de solicitudes de paquetes, no en cada inicio de sesión ni por dispositivo.

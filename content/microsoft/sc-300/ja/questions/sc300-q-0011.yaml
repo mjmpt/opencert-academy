@@ -1,0 +1,20 @@
+id: sc300-q-0011
+exam: sc-300
+lang: ja
+scenario: Microsoft Entra ID を使用する別々の 2 社が、互いのディレクトリにゲストユーザー オブジェクトを作成せずに、Microsoft Teams の共有チャネルで従業員が共同作業できるようにしたいと考えています。
+question: 必要な構成はどれですか？
+options:
+- id: a
+  text: 両方のテナントで Cross-tenant synchronization を有効にする
+- id: b
+  text: 2 つの Entra テナント間で SAML 2.0 の直接フェデレーションを構成する
+- id: c
+  text: 両方のテナントで Cross-tenant access の組織設定にある B2B direct connect を有効にする
+- id: d
+  text: すべてのパートナー ユーザーを UserType を Member に設定して一括招待する
+explanation:
+  correct: B2B direct connect は、ゲスト オブジェクトを作成せずに Teams の共有チャネルで相互信頼を確立します。また、両テナントの受信および送信の Cross-tenant access 設定で有効にする必要があります。
+  wrong:
+    a: Cross-tenant synchronization はユーザー オブジェクトを対象テナントにプロビジョニングします。これは、1 社が所有するマルチテナント組織を対象としています。
+    b: 直接フェデレーションは、Entra 以外の SAML/WS-Fed ID プロバイダー向けであり、Entra テナント間の Teams 共有チャネルには使用しません。
+    d: ユーザーを一括招待すると、ディレクトリに外部ユーザー オブジェクトが作成されます。

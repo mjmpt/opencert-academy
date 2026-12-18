@@ -1,0 +1,16 @@
+id: sc100-q-0003
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen entwickelt nach Prüfung der Microsoft Security Best Practices eine Strategie zur Eindämmung von Ransomware. Budget und Personal erlauben nur eine schrittweise Einführung bei Backups, Identitäten und Endpunktkontrollen."
+question: "Welche Kontrollen sollte der Architekt zuerst priorisieren, um das Erpressungspotenzial von Ransomware zu neutralisieren?"
+options:
+  - { id: a, text: "Benutzerdefinierte Sentinel Jupyter Notebooks für langfristiges Threat Hunting bereitstellen" }
+  - { id: b, text: "Alle TLS 1.2-Zertifikate durch hardwaregestützte EV-Zertifikate ersetzen" }
+  - { id: c, text: "Unveränderliche, isolierte Backups konfigurieren und privilegierten Tier-0-Zugriff absichern, bevor Hosts im Detail optimiert werden" }
+  - { id: d, text: "Statische Marketing-Websites von Azure Storage zu Azure Front Door migrieren" }
+explanation:
+  correct: "Die Microsoft-Leitlinien zu Ransomware priorisieren den Schutz der BCDR-Wiederherstellungsebenen (unveränderliche Backups) und die Absicherung privilegierter Zugriffe, damit Angreifer Wiederherstellungsoptionen nicht zerstören oder sich im Mandanten ausbreiten können."
+  wrong:
+    a: "Hunting Notebooks unterstützen die SecOps-Reife, verhindern aber weder das Löschen von Backups noch eine Tier-0-Kompromittierung."
+    b: "TLS-Zertifikats-Upgrades stoppen weder den Diebstahl von Anmeldedaten noch eine Verschlüsselung durch Ransomware."
+    d: "Statische Marketing-Websites haben eine geringere Priorität als die Überlebensfähigkeit von BCDR und die Isolierung privilegierter Identitäten."

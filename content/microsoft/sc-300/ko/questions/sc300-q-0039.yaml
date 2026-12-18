@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: ko
+scenario: 보안팀은 직원이 기본 프로필 권한(openid, User.Read)을 요청하는 검증된 Microsoft 파트너의 OAuth 앱에만 직접 동의하도록 하고, 그 밖의 모든 OAuth 앱 요청은 감사 가능한 검토 대기열로 보내려고 합니다.
+question: Enterprise applications > Consent and permissions에서 어떤 두 설정을 구성해야 하나요?
+options:
+- id: a
+  text: 모든 앱에 사용자 동의를 허용하고 Admin consent 설정을 사용하지 않도록 설정합니다
+- id: b
+  text: Mail.Read 및 Files.ReadWrite.All을 Low permission classifications에 추가합니다
+- id: c
+  text: 검증된 게시자의 앱에 대해 선택한 권한만 사용자 동의 허용을 선택하고, 영향이 적은 범위를 분류한 뒤 Admin consent workflow를 사용하도록 설정합니다
+- id: d
+  text: 모든 직원에게 Application Developer를 할당합니다
+explanation:
+  correct: 사용자 동의를 검증된 게시자와 관리자가 Low로 분류한 권한으로 제한하고 Admin consent workflow를 사용하도록 설정하면 악성 동의 피싱을 막고 승인되지 않은 요청을 검토자에게 전달할 수 있습니다.
+  wrong:
+    a: 모든 앱에 사용자 동의를 허용하면 검증되지 않은 앱이 사서함 및 파일 액세스를 요청할 수 있습니다.
+    b: Mail.Read 또는 Files.ReadWrite.All을 Low로 분류하면 사용자가 민감한 데이터를 외부 앱에 노출할 수 있습니다.
+    d: Application Developer는 앱 등록 권한을 부여하며 OAuth 동의 정책을 관리하지 않습니다.

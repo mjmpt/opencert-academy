@@ -1,0 +1,16 @@
+id: sc100-q-0042
+exam: sc-100
+lang: fr
+scenario: "Une entreprise conçoit un déploiement Azure IoT Hub connectant 100 000 passerelles de terrain intelligentes. Les exigences de sécurité interdisent d'intégrer des clés SAS symétriques partagées dans le firmware des appareils."
+question: "Comment les appareils doivent-ils s'authentifier et être provisionnés de manière sécurisée à grande échelle ?"
+options:
+  - { id: a, text: "Partager une même chaîne de connexion iothubowner IoT Hub entre les 100 000 appareils" }
+  - { id: b, text: "Utiliser Azure IoT Hub Device Provisioning Service (DPS) avec des certificats X.509 par appareil ou une attestation TPM 2.0" }
+  - { id: c, text: "Connecter tous les appareils en HTTP port 80 non chiffré sans TLS" }
+  - { id: d, text: "Configurer les appareils pour qu'ils s'authentifient via une MFA interactive dans un navigateur" }
+explanation:
+  correct: "IoT Hub DPS automatise le provisionnement sans intervention du parc à l'aide de certificats X.509 ou d'une attestation matérielle TPM 2.0 uniques plutôt que des clés symétriques partagées."
+  wrong:
+    a: "Partager une chaîne iothubowner permet à un seul appareil compromis de contrôler l'ensemble d'IoT Hub."
+    c: "Le HTTP non chiffré expose la télémétrie et les identifiants des appareils à l'interception."
+    d: "Les appareils IoT de terrain sans interface graphique ne peuvent pas effectuer une MFA interactive par navigateur utilisateur."

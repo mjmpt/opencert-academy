@@ -1,0 +1,20 @@
+id: sc300-q-0001
+exam: sc-300
+lang: ko
+scenario: 한 회사에서 커뮤니케이션 책임자가 최소 권한 역할을 사용해 Microsoft Entra 로그인 배경 이미지, 배너 로고, 셀프 서비스 암호 재설정 도움말 텍스트를 사용자 지정하려고 합니다.
+question: 커뮤니케이션 책임자에게 어떤 Microsoft Entra 역할을 할당해야 하나요?
+options:
+- id: a
+  text: Organizational Branding Administrator
+- id: b
+  text: Global Administrator
+- id: c
+  text: Domain Name Administrator
+- id: d
+  text: User Administrator
+explanation:
+  correct: Organizational Branding Administrator는 Microsoft Entra ID에서 회사 브랜딩 설정을 구성하는 데 필요한 최소 권한 역할입니다.
+  wrong:
+    b: Global Administrator는 테넌트 전체에 대한 모든 권한을 부여하므로 최소 권한 원칙을 위반합니다.
+    c: Domain Name Administrator는 사용자 지정 DNS 도메인을 관리하며 로그인 페이지 브랜딩은 관리하지 않습니다.
+    d: User Administrator는 사용자와 그룹을 관리하며 테넌트 브랜딩은 관리하지 않습니다.

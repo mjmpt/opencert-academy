@@ -1,0 +1,20 @@
+id: sc300-q-0016
+exam: sc-300
+lang: ko
+scenario: 검증된 도메인을 AD FS에서 Password Hash Synchronization으로 마이그레이션하고 있습니다. 도메인 전체를 Managed 인증으로 전환하기 전에 IT 파일럿 보안 그룹의 사용자 40명으로 클라우드 인증을 테스트하고, 나머지 사용자는 모두 AD FS를 계속 사용하게 해야 합니다.
+question: 먼저 무엇을 구성해야 합니까?
+options:
+- id: a
+  text: Microsoft Entra Connect Sync를 제거하고 Cloud Sync를 배포합니다
+- id: b
+  text: Update-MgDomain을 실행해 도메인을 즉시 Managed로 전환합니다
+- id: c
+  text: Active Directory에서 AZUREADSSOACC$ 컴퓨터 계정을 삭제합니다
+- id: d
+  text: Connect Sync에서 Password Hash Synchronization을 사용하도록 설정하고 파일럿 그룹을 Staged rollout에 추가합니다
+explanation:
+  correct: Staged rollout을 사용하면 도메인 DNS가 계속 AD FS와 페더레이션된 상태에서도 특정 보안 그룹 사용자는 Entra ID의 Password Hash Synchronization을 사용해 인증할 수 있습니다.
+  wrong:
+    a: Connect Sync를 제거하면 하이브리드 동기화가 중단되며 Staged rollout을 위해 제거할 필요가 없습니다.
+    b: 도메인을 Managed로 전환하면 파일럿을 거치지 않고 해당 도메인의 모든 사용자가 즉시 전환됩니다.
+    c: AZUREADSSOACC$는 도메인 가입 클라이언트의 데스크톱 SSO를 지원하며 AD FS Staged rollout에는 사용되지 않습니다.

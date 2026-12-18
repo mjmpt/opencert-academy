@@ -1,0 +1,20 @@
+id: ghc-q-0003
+exam: github-copilot
+lang: pt-br
+scenario: Um gerente de engenharia está avaliando o Copilot cloud agent antes de habilitá-lo em um repositório de produção e quer proteções integradas contra chaves de API expostas e pacotes novos vulneráveis antes da revisão dos pull requests.
+question: Qual proteção padrão o Copilot cloud agent executa antes de concluir um pull request?
+options:
+- id: a
+  text: Ele implanta o branch em staging e executa testes de penetração externos automaticamente
+- id: b
+  text: Ele integra as alterações diretamente ao main somente depois de excluir os arquivos de teste não modificados
+- id: c
+  text: Ele executa CodeQL, verifica dependências com o GitHub Advisory Database e faz secret scanning
+- id: d
+  text: Ele exige que cada contribuidor sem acesso de escrita aprove o workflow do agente
+explanation:
+  correct: Por padrão, o Copilot cloud agent valida as alterações com CodeQL, verifica as novas dependências no GitHub Advisory Database, executa secret scanning e obtém uma segunda opinião do Copilot code review.
+  wrong:
+    a: O cloud agent valida o código em um ambiente efêmero com verificações estáticas e de avisos de segurança, em vez de executar testes de penetração externos em produção.
+    b: O cloud agent envia as alterações para um branch copilot/ ou para um branch de PR para revisão e não ignora as proteções de branch para integrar diretamente ao main.
+    d: Usuários sem acesso de escrita não podem acionar o Copilot cloud agent nem aprovar integrações protegidas.

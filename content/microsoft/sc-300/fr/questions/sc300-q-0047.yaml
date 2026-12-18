@@ -1,0 +1,16 @@
+id: sc300-q-0047
+exam: sc-300
+lang: fr
+scenario: "Les sous-traitants sur des ordinateurs portables non gérés doivent être autorisés à consulter Salesforce dans un navigateur web, mais doivent être empêchés de télécharger des exports CSV et de copier du texte sensible, tandis que les clients mobiles natifs non gérés doivent être entièrement bloqués."
+question: "Quelle combinaison de stratégies Defender for Cloud Apps et de paramètres d'accès conditionnel répond à toutes ces exigences ?"
+options:
+  - { id: a, text: "Utiliser les restrictions appliquées par l'application dans SharePoint Online" }
+  - { id: b, text: "Un rapport d'instantané Cloud Discovery marqué Surveillé (Monitored)" }
+  - { id: c, text: "Le contrôle d'application d'accès conditionnel (Utiliser une stratégie personnalisée) associé à une stratégie d'accès MDCA bloquant les clients natifs et à des stratégies de session MDCA bloquant les téléchargements et les activités de copie" }
+  - { id: d, text: "Une application Application Proxy avec authentification directe (Passthrough)" }
+explanation:
+  correct: "Le contrôle d'application d'accès conditionnel (Utiliser une stratégie personnalisée) achemine le trafic navigateur vers Defender for Cloud Apps, où une stratégie d'accès bloque les clients natifs non gérés et des stratégies de session bloquent les téléchargements et le copier-coller."
+  wrong:
+    a: "Les restrictions appliquées par l'application s'appliquent uniquement à SharePoint Online et Exchange Online, pas à Salesforce."
+    b: "Cloud Discovery fournit de la visibilité et ne peut pas bloquer le copier-coller ou les téléchargements en cours de session dans Salesforce."
+    d: "Application Proxy publie des applications web locales et ne contrôle pas les sessions SaaS Salesforce."

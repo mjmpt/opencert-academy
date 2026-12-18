@@ -1,0 +1,20 @@
+id: sc300-q-0031
+exam: sc-300
+lang: ko
+scenario: 조직에서 Global Secure Access의 Microsoft traffic profile을 사용하도록 설정하고, Exchange Online 및 SharePoint Online에 All compliant networks를 요구하는 Conditional Access 정책을 적용합니다.
+question: Entra Sign-in logs와 ID Protection에서 공유 SSE proxy IP가 아니라 각 사용자의 실제 공용 IP를 유지하려면 어떤 설정도 사용하도록 설정해야 하나요?
+options:
+- id: a
+  text: Enterprise State Roaming
+- id: b
+  text: Pass-through Authentication
+- id: c
+  text: Source IP restoration
+- id: d
+  text: Custom security attributes
+explanation:
+  correct: Global Secure Access의 Source IP restoration은 Microsoft Entra Sign-in logs, Named locations 및 ID Protection 위험 평가에 사용할 클라이언트의 원래 공용 IP 주소를 보존합니다.
+  wrong:
+    a: Enterprise State Roaming은 여러 장치에서 Windows 설정을 동기화합니다.
+    b: Pass-through Authentication은 온-프레미스에서 AD 암호를 확인하며 SSE IP 전달과는 관련이 없습니다.
+    d: Custom security attributes는 개체 메타데이터를 저장하며 proxy IP 헤더를 복원하지 않습니다.

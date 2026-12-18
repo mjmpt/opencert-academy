@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: fr
+scenario: Vous concevez deux comptes d’accès d’urgence (break-glass) afin que les administrateurs puissent toujours récupérer le tenant en cas de défaillance d’AD FS, de panne des services MFA ou de mauvaise configuration de Conditional Access qui bloque tout le monde.
+question: Quelle configuration respecte les bonnes pratiques de Microsoft pour les comptes d’accès d’urgence ?
+options:
+- id: a
+  text: Créer deux comptes hybrides synchronisés depuis AD avec le rôle Global Administrator éligible dans PIM
+- id: b
+  text: Créer un compte cloud-only utilisant le domaine personnalisé principal et l’inclure dans toutes les stratégies Conditional Access
+- id: c
+  text: Créer au moins deux comptes cloud-only .onmicrosoft.com avec le rôle Permanent Active Global Administrator, exclus de toutes les stratégies Conditional Access, et surveillés à l’aide d’alertes de connexion
+- id: d
+  text: Enregistrer les deux comptes sur le téléphone mobile personnel du DSI pour la MFA par SMS
+explanation:
+  correct: L’accès d’urgence nécessite au moins deux comptes cloud-only .onmicrosoft.com avec le rôle Permanent Active Global Administrator, exclus de toutes les stratégies Conditional Access, utilisant des identifiants protégés physiquement sans dépendre du téléphone d’une seule personne, et déclenchant une alerte lors de toute connexion.
+  wrong:
+    a: Les comptes synchronisés échouent en cas de panne d’AD ou de fédération, et le rôle PIM Eligible échoue si PIM ou MFA est inaccessible.
+    b: Un seul compte constitue un point de défaillance unique, et les domaines fédérés personnalisés échouent lors des pannes du fournisseur d’identité.
+    d: La dépendance au téléphone mobile d’un seul employé pose problème si cette personne ou son opérateur est indisponible.

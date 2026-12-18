@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: ja
+scenario: カタログ所有者は、Marketing カタログ内にすでにあるリソースを使って access package を作成できるよう、チーム リーダーに権限を委任したいと考えています。ただし、そのチーム リーダーには、任意のテナント グループや SharePoint サイトをカタログに追加させたくありません。
+question: チーム リーダーに割り当てる entitlement management ロールはどれですか？
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Access package managers は、そのカタログにすでに追加されているリソースのみを使って access packages とポリシーを作成および構成できます。新しいリソースを追加することはできません。
+  wrong:
+    a: Identity Governance Administrator は、すべてのカタログとリソースに対するテナント全体のアクセス許可を持ちます。
+    c: Catalog owners は、カタログ内の任意のリソースを追加および削除できます。
+    d: User Administrator はカタログのパッケージ管理を委任するロールではなく、entitlement catalogs を管理できません。

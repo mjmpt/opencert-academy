@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: fr
+scenario: Un conteneur personnalisé App Service lit une clé API depuis un paramètre d’application associé à une référence Key Vault. Lorsque le secret est renouvelé dans Key Vault, App Service continue de renvoyer l’ancienne valeur du secret.
+question: Quelle est la cause la plus probable dans l’URI de référence Key Vault ?
+options:
+- id: a
+  text: WEBSITES_PORT est défini sur 443 au lieu de 80
+- id: b
+  text: L’identité managée de l’application web possède le rôle Key Vault Secrets User au lieu de Contributor
+- id: c
+  text: Le SecretUri contient un GUID de version de secret spécifique de 32 caractères
+- id: d
+  text: Le nom du paramètre d’application commence par APPINSIGHTS_
+explanation:
+  correct: Inclure l’ID de version du secret dans SecretUri épingle App Service à cette version précise. Si la version est omise, App Service résout automatiquement la dernière version activée.
+  wrong:
+    a: WEBSITES_PORT contrôle l’acheminement HTTP du conteneur et n’a aucun effet sur la résolution des références Key Vault.
+    b: Key Vault Secrets User est le rôle de plan de données avec le moindre privilège approprié pour résoudre les valeurs des secrets.
+    d: Les noms des paramètres n’épinglent pas les versions des secrets Key Vault.

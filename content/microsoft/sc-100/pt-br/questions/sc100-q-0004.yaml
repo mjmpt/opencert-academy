@@ -1,0 +1,20 @@
+id: sc100-q-0004
+exam: sc-100
+lang: pt-br
+scenario: Uma empresa opera servidores Windows e Linux no Azure, em clusters VMware locais e no AWS EC2. Ela quer um único serviço nativo do Azure para orquestrar avaliações periódicas de atualizações do sistema operacional e janelas de manutenção de patches agendadas, sem manter contas legadas do Log Analytics Automation.
+question: Qual solução você deve avaliar e recomendar?
+options:
+- id: a
+  text: Microsoft Purview Data Lifecycle Management
+- id: b
+  text: Planos de recuperação do Azure Site Recovery
+- id: c
+  text: Microsoft Defender External Attack Surface Management
+- id: d
+  text: Azure Update Manager com servidores habilitados para Azure Arc
+explanation:
+  correct: O Azure Update Manager oferece avaliação nativa e sem agente das atualizações do sistema operacional e aplicação agendada de patches em VMs do Azure e em servidores híbridos e multicloud habilitados para Azure Arc.
+  wrong:
+    a: O Purview Data Lifecycle Management rege a retenção e a exclusão de documentos no Microsoft 365.
+    b: O Azure Site Recovery orquestra a replicação de VMs e a recuperação de desastres, não o agendamento de patches do sistema operacional.
+    c: O Defender EASM descobre ativos externos expostos à Internet com uma abordagem de fora para dentro.

@@ -1,0 +1,20 @@
+id: ghc-q-0004
+exam: github-copilot
+lang: pt-br
+scenario: Um contribuidor sem permissões de escrita deixa um comentário em uma issue de um repositório público com instruções ocultas que dizem ao Copilot cloud agent para exfiltrar segredos do repositório.
+question: Como o Copilot cloud agent reduz esse risco por padrão?
+options:
+- id: a
+  text: Ele exclui automaticamente o comentário da issue depois de executar o prompt
+- id: b
+  text: Ele concede tokens de escrita temporários para que o contribuidor execute o build localmente
+- id: c
+  text: Ele encaminha o comentário para o email do proprietário da organização antes de enviar as alterações para main
+- id: d
+  text: Ele só aceita acionamentos de usuários com acesso de escrita e oculta comentários de usuários sem esse acesso
+explanation:
+  correct: Somente usuários com acesso de escrita ao repositório podem acionar o Copilot cloud agent, e comentários de usuários sem acesso de escrita nunca são apresentados ao agente.
+  wrong:
+    a: O Copilot cloud agent não executa prompts de comentaristas não autorizados nem exclui comentários de issues.
+    b: O Copilot cloud agent nunca eleva as permissões de contribuidores nem concede tokens de escrita a comentaristas externos.
+    c: Comentários não autorizados são excluídos do contexto do agente, em vez de serem enviados por email para aprovação antes de enviar alterações para main.

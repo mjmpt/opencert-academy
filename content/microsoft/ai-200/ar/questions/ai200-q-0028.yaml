@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: ar
+scenario: يتصل API بـ PostgreSQL Flexible Server عبر PgBouncer في وضع تجميع المعاملات، ويضبط hnsw.ef_search = 100 قبل استعلامات المتجهات. لاحظ المهندسون أن مستأجرين آخرين يرثون أحيانًا إعداد ef_search المعدّل.
+question: كيف ينبغي للتطبيق ضبط معاملات تحسين الاستعلام بأمان عند استخدام تجميع المعاملات؟
+options:
+- id: a
+  text: اضبط pgbouncer.default_pool_size على قيمة أعلى من max_connections
+- id: b
+  text: نفّذ SET GLOBAL hnsw.ef_search = 100 مع كل طلب HTTP
+- id: c
+  text: بدّل PgBouncer إلى وضع تجميع العبارات
+- id: d
+  text: ضع أمر الضبط والاستعلام داخل معاملة واستخدم SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: يطبّق SET LOCAL المعامل طوال مدة المعاملة الحالية فقط، ويُعيد ضبطه تلقائيًا قبل أن يعيد PgBouncer اتصال الخادم الخلفي إلى المجموعة.
+  wrong:
+    a: يؤدي ضبط default_pool_size على قيمة تتجاوز max_connections إلى فشل اتصالات الخادم الخلفية بدلًا من عزل إعدادات الجلسات.
+    b: يبقى إعداد SET على مستوى الجلسة محفوظًا في اتصال الخادم الخلفي المجمّع بين العملاء؛ كما أن SET GLOBAL غير صالح هنا.
+    c: يمنع تجميع العبارات إجراء المعاملات متعددة العبارات بالكامل.

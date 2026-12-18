@@ -1,0 +1,16 @@
+id: sc300-q-0002
+exam: sc-300
+lang: fr
+scenario: "Un locataire du secteur de la santé place les comptes de direction et les comptes d'urgence dans un conteneur afin que même les User Administrators et Global Administrators au niveau du locataire ne puissent pas modifier ces comptes sans attribution explicite à l'intérieur de ce conteneur."
+question: "Que devez-vous configurer ?"
+options:
+  - { id: a, text: "Une unité administrative dynamique" }
+  - { id: b, text: "Une unité administrative à gestion restreinte (Restricted management administrative unit)" }
+  - { id: c, text: "Un rôle personnalisé Microsoft Entra au niveau du répertoire" }
+  - { id: d, text: "Un groupe de sécurité pouvant recevoir des attributions de rôle" }
+explanation:
+  correct: "Les unités administratives à gestion restreinte empêchent les administrateurs à l'échelle du répertoire, y compris les Global Administrators sans rôle explicite sur cette unité administrative (AU), de modifier les objets protégés."
+  wrong:
+    a: "Les unités administratives dynamiques standard délèguent des autorisations, mais n'empêchent pas les administrateurs du locataire de modifier les objets."
+    c: "Les rôles personnalisés accordent des autorisations ; ils ne bloquent pas les Global Administrators existants à l'échelle du locataire."
+    d: "Les groupes pouvant recevoir des attributions de rôle permettent d'attribuer des rôles à un groupe, pas de protéger les objets membres contre les administrateurs du locataire."

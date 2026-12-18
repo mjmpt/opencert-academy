@@ -1,0 +1,20 @@
+id: sc100-q-0035
+exam: sc-100
+lang: it
+scenario: Un security architect vuole che dirigenti e ingegneri monitorino i progressi misurabili verso Ransomware Protection e Zero Trust su endpoint, identità, workload cloud e superfici esterne all'interno del portale Microsoft Defender.
+question: Quale funzionalità di Microsoft Security Exposure Management aggrega metriche tra domini e i progressi nella riduzione della superficie di attacco in relazione a questi obiettivi?
+options:
+- id: a
+  text: Fogli di calcolo Excel statici inviati via email ogni mese
+- id: b
+  text: Solo Azure Key Vault Purge Protection
+- id: c
+  text: Security Initiatives abbinate alle viste Attack Path and Exposure Insights
+- id: d
+  text: Livelli di Azure Storage Lifecycle Management
+explanation:
+  correct: Security Initiatives in Microsoft Security Exposure Management assegnano un punteggio e monitorano i progressi verso temi di rischio concreti, come Ransomware Protection, Zero Trust ed EASM, attraverso l'Enterprise Exposure Graph.
+  wrong:
+    a: I fogli di calcolo statici non includono la telemetria aggiornata dell'Enterprise Exposure Graph.
+    b: Key Vault Purge Protection protegge dall'eliminazione delle chiavi, ma non misura le iniziative di esposizione dell'intero patrimonio.
+    d: Le regole di Storage Lifecycle spostano i blob tra i livelli Hot, Cool e Archive.

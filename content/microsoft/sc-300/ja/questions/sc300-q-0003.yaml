@@ -1,0 +1,20 @@
+id: sc300-q-0003
+exam: sc-300
+lang: ja
+scenario: DevOps エンジニアに、他のアプリ登録を編集するアクセス許可を与えずに、単一のアプリ登録の資格情報を更新できるカスタム Microsoft Entra ロールが必要です。
+question: この要件を満たす前提条件と手順の組み合わせはどれですか？
+options:
+- id: a
+  text: Application Administrator 組み込みロールを複製し、ディレクトリにスコープを設定する
+- id: b
+  text: エンジニアを、アプリ登録を含む標準の管理単位に追加する
+- id: c
+  text: 資格情報の更新アクセス許可を含むカスタム ロールを新規作成し、単一のアプリ登録にスコープを設定する
+- id: d
+  text: User settings で Users can register applications を Yes に設定する
+explanation:
+  correct: カスタム ロールの作成には P1 または P2 と Privileged Role Administrator が必要です。組み込みロールは複製できませんが、資格情報の更新アクセス許可を含むカスタム ロールを新規作成し、単一のアプリ登録にスコープを設定できます。
+  wrong:
+    a: Microsoft Entra ID では、カスタム ロールを作成するために組み込みロールを複製することはできません。
+    b: 管理単位がサポートするのはユーザー、グループ、デバイスであり、アプリ登録は含まれません。
+    d: すべてのユーザーによるアプリ登録を許可しても、既存の社内アプリの資格情報を更新するアクセス許可は付与されません。

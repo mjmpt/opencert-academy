@@ -1,0 +1,20 @@
+id: sc100-q-0011
+exam: sc-100
+lang: pt-br
+scenario: Em uma arquitetura de zona de aterrissagem do Azure, os aplicativos internos de linha de negócio ficam em assinaturas Corp, e os portais Web voltados aos clientes ficam em assinaturas Online. A política de segurança determina que as cargas de trabalho internas de Corp nunca podem obter endereços IP públicos.
+question: Qual mecanismo de governança impõe esse requisito de forma consistente quando as equipes implantam novas assinaturas Corp?
+options:
+- id: a
+  text: Atribuir Azure RBAC Reader a todos os desenvolvedores nas assinaturas Corp
+- id: b
+  text: Enviar e-mails trimestrais aos proprietários das assinaturas lembrando-os de não criar IPs públicos
+- id: c
+  text: Atribuir uma Azure Policy com efeito Deny direcionada a Microsoft.Network/publicIPAddresses no grupo de gerenciamento Corp
+- id: d
+  text: Habilitar Microsoft Defender for Storage na assinatura Management
+explanation:
+  correct: A atribuição de uma Azure Policy com efeito Deny no grupo de gerenciamento Corp é herdada automaticamente por todas as assinaturas Corp atuais e futuras, bloqueando a criação de IPs públicos no momento da implantação pelo ARM.
+  wrong:
+    a: Atribuir Reader globalmente impede que as equipes implantem cargas de trabalho internas legítimas.
+    b: E-mails manuais não impedem configurações incorretas em pipelines de CI/CD automatizados.
+    d: Defender for Storage não controla o provisionamento de IPs públicos de Virtual Network.

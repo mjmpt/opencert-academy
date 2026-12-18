@@ -1,0 +1,20 @@
+id: sc100-q-0038
+exam: sc-100
+lang: es
+scenario: Los consultores usan teléfonos inteligentes iOS y Android personales (BYOD) para consultar Outlook y Microsoft Teams corporativos. Los empleados rechazan que el equipo de TI tenga autoridad para borrar por completo los teléfonos personales, pero la política de seguridad exige cifrado a nivel de aplicación, bloquear la copia y el pegado hacia aplicaciones personales y borrar selectivamente los datos corporativos.
+question: ¿Qué arquitectura debería recomendar?
+options:
+- id: a
+  text: Inscripción completa de Intune MDM con borrado automático de fábrica habilitado
+- id: b
+  text: Intune App Protection Policies (MAM) aplicadas mediante Conditional Access, sin inscripción MDM
+- id: c
+  text: Bloquear todos los dispositivos móviles e implementar Azure Site Recovery
+- id: d
+  text: Publicar Outlook Web Access de forma anónima, sin autenticación
+explanation:
+  correct: Intune App Protection Policies (MAM) protege los datos corporativos dentro de aplicaciones móviles aprobadas con cifrado, restricciones de copia y pegado y borrado selectivo, sin requerir inscripción MDM completa.
+  wrong:
+    a: La inscripción completa en MDM infringe las expectativas de privacidad de los usuarios y no cumple los requisitos de adopción en escenarios BYOD.
+    c: Site Recovery protege la conmutación por error ante desastres de las VM, no los contenedores de datos móviles.
+    d: El acceso sin autenticación expone el correo corporativo a cualquiera en Internet.

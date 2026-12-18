@@ -1,0 +1,20 @@
+id: sc100-q-0049
+exam: sc-100
+lang: zh-hant
+scenario: 某組織允許使用者在旅行期間，透過未受管理的居家瀏覽器檢視 Salesforce 和 SharePoint Online，但安全政策嚴格禁止將檔案下載至未受管理的裝置。
+question: 哪一組控制措施可即時封鎖 SharePoint Online 和第三方 Salesforce 工作階段的下載？
+options:
+- id: a
+  text: Microsoft Entra Conditional Access，搭配 Session > Use Conditional Access App Control (Microsoft Defender for Cloud Apps 工作階段原則)
+- id: b
+  text: 在公司總部 WAN 上使用 Azure DDoS Protection Standard
+- id: c
+  text: 在驗證後重設 Windows LAPS 密碼
+- id: d
+  text: 啟用 Azure Key Vault Purge Protection
+explanation:
+  correct: Defender for Cloud Apps Conditional Access App Control 會即時 Proxy 未受管理瀏覽器的 M365 和 Salesforce 等已連線 SaaS 應用程式工作階段，以封鎖下載、複製/貼上或上傳。
+  wrong:
+    b: DDoS Protection 可保護 Azure 公用 IP，抵禦大量流量攻擊。
+    c: Windows LAPS 會輪替本機 Windows 管理員密碼。
+    d: Key Vault Purge Protection 可防止金鑰和機密資料遭到永久刪除。

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: de
+scenario: Eine Azure Function soll nur dann ausgeführt werden, wenn .pdf-Blobs im Container raw-uploads eines Azure Storage-Kontos erstellt werden. .tmp-Dateien und Löschungen sollen ignoriert werden.
+question: Welche Einstellungen für das Event Grid-Abonnement filtern unerwünschte Ereignisse heraus, bevor die Function aufgerufen wird?
+options:
+- id: a
+  text: Ändern Sie das Event Grid-Eingabeschema für ein bestehendes Systemthema
+- id: b
+  text: Verwenden Sie einen Service-Bus-SQL-Filter, der den PDF-Binärinhalt überprüft
+- id: c
+  text: Legen Sie die Dead-Letter-Ablage auf den Container raw-uploads fest, ohne einen Subject-Filter zu verwenden
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/ und subject-ends-with .pdf
+explanation:
+  correct: Event-Grid-Abonnementfilter nach Ereignistyp sowie Subject-Präfix- und -Suffixfilter verwerfen Ereignisse, die nicht BlobCreated für PDF-Dateien entsprechen, bevor die Azure Function aufgerufen wird.
+  wrong:
+    a: Eingabeschemas sind beim Erstellen des Themas festgelegt und filtern keine BlobCreated-Ereignisse für PDF-Dateien.
+    b: Service-Bus-Filter können weder PDF-Binärdaten überprüfen noch direkt auf Storage-Systemthemen zugreifen.
+    c: Wenn Sie Dead-Letter-Nachrichten ohne Filter zurück in den überwachten Container raw-uploads schreiben, können Endlosschleifen von Aufrufen entstehen.

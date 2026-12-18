@@ -1,0 +1,20 @@
+id: sc100-q-0022
+exam: sc-100
+lang: ja
+scenario: 規制対象の銀行は、Azure 内に専用のシングルテナント FIPS 140-3 Level 3 ハードウェア セキュリティ モジュールを必要としています。また、ルート Customer-Managed Keys がマルチテナント HSM パーティションを共有しないよう、分離された暗号化 Security Domain も必要です。
+question: この暗号化分離要件を満たす Azure サービスはどれですか？
+options:
+- id: a
+  text: Vault Access Policies を使用する Azure Key Vault Standard tier
+- id: b
+  text: Azure Key Vault Managed HSM
+- id: c
+  text: Azure App Configuration Store
+- id: d
+  text: etcd 内の Kubernetes 標準 base64 Secrets
+explanation:
+  correct: Azure Key Vault Managed HSM は、ローカル RBAC とクォーラム保護された Security Domains を備えた、シングルテナントの専用 FIPS 140-3 Level 3 検証済み HSM クラスターを提供します。
+  wrong:
+    a: Key Vault Standard は、マルチテナント インフラストラクチャ上のソフトウェア保護キーを使用します。
+    c: App Configuration は、シークレットではないアプリケーション設定や機能フラグを管理します。
+    d: 標準的な Kubernetes Secrets は、FIPS 140-3 Level 3 のハードウェア キーではなく、base64 エンコードされた文字列を保存します。

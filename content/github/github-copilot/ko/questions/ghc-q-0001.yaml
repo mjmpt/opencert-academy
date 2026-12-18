@@ -1,0 +1,20 @@
+id: ghc-q-0001
+exam: github-copilot
+lang: ko
+scenario: 코드 리뷰 중 개발자가 GitHub Copilot 인라인 제안에 PyPI에 존재하지 않는 Python 헬퍼 패키지가 가져와진 것을 발견했습니다.
+question: 생성형 AI 모델의 어떤 한계가 이러한 동작을 설명하나요?
+options:
+- id: a
+  text: 환각(Hallucination). 모델이 그럴듯하지만 조작된 식별자를 생성하는 현상
+- id: b
+  text: Content exclusion. 프롬프트에서 실제 라이브러리 이름을 제거하는 기능
+- id: c
+  text: Context window compaction. 유효한 import를 임의의 단어로 바꾸는 기능
+- id: d
+  text: Public code matching. 오픈 소스 패키지 이름을 자동으로 다시 쓰는 기능
+explanation:
+  correct: 대규모 언어 모델은 가능성이 높은 토큰을 예측하므로, 구문상 유효해 보이는 존재하지 않는 패키지 이름, 메서드 또는 플래그를 환각으로 생성할 수 있습니다.
+  wrong:
+    b: Content exclusions는 Copilot이 지정된 파일을 읽지 못하도록 차단합니다. 가짜 패키지 이름을 만들어 내지는 않습니다.
+    c: Context compaction은 오래된 대화 기록을 요약하거나 삭제합니다. 존재하지 않는 PyPI 패키지를 만들어 내지는 않습니다.
+    d: Public code matching은 일치하는 코드 조각을 차단하거나 인용할 뿐, 패키지 식별자를 변경하지 않습니다.

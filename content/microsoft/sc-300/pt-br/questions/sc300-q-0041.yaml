@@ -1,0 +1,20 @@
+id: sc300-q-0041
+exam: sc-300
+lang: pt-br
+scenario: Um portal web interno registrado no seu tenant do Microsoft Entra será usado pelos seus próprios funcionários e por prestadores de serviços B2B convidados que já têm contas de convidado no seu diretório.
+question: Qual opção Supported account types você deve selecionar ao registrar o aplicativo?
+options:
+- id: a
+  text: Accounts in this organizational directory only (Single tenant)
+- id: b
+  text: Accounts in any organizational directory (Multitenant)
+- id: c
+  text: Accounts in any organizational directory and personal Microsoft accounts
+- id: d
+  text: Personal Microsoft accounts only
+explanation:
+  correct: Convidados B2B se autenticam por meio de contas de convidado no seu tenant. Portanto, aplicativos internos usados por funcionários e convidados B2B devem usar o registro Single tenant.
+  wrong:
+    b: Multitenant destina-se a produtos SaaS que atendem organizações externas do Entra sem contas de convidado no seu tenant.
+    c: Incluir diretórios externos e contas pessoais da Microsoft amplia desnecessariamente a superfície de autenticação.
+    d: Personal Microsoft accounts only bloqueia funcionários corporativos do Entra.

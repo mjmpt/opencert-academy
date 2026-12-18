@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: pt-br
+scenario: Um aplicativo RAG armazena atributos flexíveis de documentos, como departamento, região e tags, no PostgreSQL e filtra consultas com frequência usando predicados de contenção.
+question: Qual combinação de tipo de coluna e índice oferece a filtragem de metadados mais rápida?
+options:
+- id: a
+  text: Coluna TEXT com índice B-tree e LIKE '%department%'
+- id: b
+  text: Coluna JSON com índice HNSW
+- id: c
+  text: Coluna JSONB com índice GIN e operador de contenção @>
+- id: d
+  text: Coluna BYTEA com índice hash parcial
+explanation:
+  correct: JSONB armazena JSON binário analisado, compatível com indexação GIN, e acelera consultas de contenção @>, evitando varreduras completas da tabela causadas por LIKE com curinga no início.
+  wrong:
+    a: LIKE com curinga no início, como '%...%', não pode usar um índice B-tree padrão.
+    b: JSON simples não aceita índices GIN, e HNSW é para similaridade vetorial, não para atributos JSON.
+    d: Colunas BYTEA opacas não podem indexar a contenção de chave e valor de JSON.

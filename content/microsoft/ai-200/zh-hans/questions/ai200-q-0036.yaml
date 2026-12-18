@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: zh-hans
+scenario: Service Bus 工作进程拉取到一条包含格式错误 JSON 的消息，该消息未通过架构验证。将同一负载重试 10 次，会浪费计算资源，然后才进入死信队列。
+question: 工作进程应如何立即处理永久性格式错误的消息？
+options:
+- id: a
+  text: 让 LockDuration 自然过期
+- id: b
+  text: 在紧密循环中调用 receiver.abandon_message(msg)
+- id: c
+  text: 调用 receiver.complete_message(msg) 并忽略错误
+- id: d
+  text: 调用 receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: 调用 dead_letter_message 会将无法处理的中毒消息直接移到 $DeadLetterQueue，并附上诊断元数据，无需浪费 MaxDeliveryCount 次重试。
+  wrong:
+    a: 等待锁过期会拖慢处理速度，并触发完整的重试周期。
+    b: 放弃消息会反复重试同一条损坏的消息，直到达到 MaxDeliveryCount。
+    c: 完成消息会将其静默删除，死信队列中不会留下可供审计或重放的记录。

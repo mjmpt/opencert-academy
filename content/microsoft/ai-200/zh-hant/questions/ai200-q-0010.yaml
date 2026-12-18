@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: zh-hant
+scenario: Container App 修訂版本有一個 azure-servicebus KEDA 規則，messageCount 設為 10、minReplicas 設為 0、maxReplicas 設為 15。佇列中恰好有 80 則作用中訊息，且沒有 CPU 或 HTTP 規則。
+question: 在任何冷卻期間開始前，KEDA 會以多少個複本為目標？
+options:
+- id: a
+  text: 1 個複本
+- id: b
+  text: 8 個複本
+- id: c
+  text: 10 個複本
+- id: d
+  text: 15 個複本
+explanation:
+  correct: 在 azure-servicebus KEDA 擴縮器中，messageCount 指定每個複本的目標訊息數，因此 80 則訊息除以每個複本 10 則，目標為 8 個複本（未超過 maxReplicas 15）。
+  wrong:
+    a: KEDA 會直接依所需比例擴縮，不會一次只增加 1 個複本。
+    c: 10 是每個複本的 messageCount 閾值，不是計算得出的複本數量。
+    d: 15 是 maxReplicas 上限，只有在訊息數達 150 則或更多時才會用到。

@@ -1,0 +1,20 @@
+id: sc300-q-0022
+exam: sc-300
+lang: zh-hant
+scenario: Conditional Access 政策必須在整個租用戶中封鎖 IMAP、POP3 和 SMTP AUTH 等舊版驗證用戶端，同時允許現代瀏覽器和 Outlook 行動用戶端。
+question: 在 Grant 設為 Block access 的 Conditional Access 政策中，應指定哪個條件？
+options:
+- id: a
+  text: Device platforms：Android 和 iOS
+- id: b
+  text: Client apps：Exchange ActiveSync clients 和 Other clients
+- id: c
+  text: Locations：Any location
+- id: d
+  text: Filter for devices：device.isCompliant -eq False
+explanation:
+  correct: 在 Client apps 下，Exchange ActiveSync clients 和 Other clients 會比對不支援 MFA 的舊版驗證通訊協定。
+  wrong:
+    a: Device platforms 會指定作業系統，因此也會封鎖現代 Outlook 行動應用程式。
+    c: 若未篩選用戶端應用程式就封鎖 Any location，也會封鎖現代瀏覽器登入。
+    d: 裝置篩選器會評估裝置合規性，而不是驗證通訊協定類型。

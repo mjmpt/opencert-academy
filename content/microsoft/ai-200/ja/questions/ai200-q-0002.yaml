@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: ja
+scenario: Azure Container App は、レジストリのパスワードを環境変数やシークレットに保存せずに、Azure Container Registry からプライベートな推論イメージをプルする必要があります。
+question: どの認証設定を適用すべきですか？
+options:
+- id: a
+  text: ACR admin user を有効にし、パスワードを Container Apps のシークレットに保存する
+- id: b
+  text: Container App の managed identity に、レジストリで AcrPull ロールを割り当てる
+- id: c
+  text: レジストリ設定をせずに、リソース グループで Container App に Contributor ロールを付与する
+- id: d
+  text: 起動時にコンテナーのエントリポイント スクリプト内で az acr login を使用する
+explanation:
+  correct: ワークロードの managed identity に AcrPull RBAC ロールを割り当てると、Microsoft Entra ID を使用してパスワードなしで ACR からイメージをプルできます。
+  wrong:
+    a: ACR admin account は、呼び出し元ごとの監査に対応しない共有の静的な資格情報を使うため、テスト用途に限って使用します。
+    c: コントロール プレーンの Contributor ロールだけでは、アプリのコンテナー プル ID は設定されず、最小特権の原則にも従いません。
+    d: コンテナーが起動する前に行われるプラットフォームのイメージ プル時に、コンテナー内から対話型の az acr login を実行して Docker daemon に接続することはできません。

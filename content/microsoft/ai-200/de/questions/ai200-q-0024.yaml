@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: de
+scenario: Eine PostgreSQL-Tabelle hat einen HNSW-Index mit vector_cosine_ops. Eine RAG-Abfrage verwendet WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, gibt für einen kleinen Mandanten aber nur 2 Zeilen zurück, obwohl 50 vorhanden sind.
+question: Warum gibt die Abfrage weniger als 5 Zeilen zurück, und wie lässt sich der Recall verbessern?
+options:
+- id: a
+  text: Erstellen Sie den Index neu als IVFFlat auf einer leeren Tabelle, bevor Sie Zeilen einfügen.
+- id: b
+  text: Der Operator <=> berechnet die L2-Distanz statt der Cosinusdistanz. Wechseln Sie den Index zu vector_l2_ops.
+- id: c
+  text: PostgreSQL LIMIT 5 begrenzt die Anzahl der Indexscans, bevor tenant_id geprüft wird.
+- id: d
+  text: Der HNSW-Index führt die Filterung nach der Prüfung der ef_search-Kandidaten durch. Erhöhen Sie hnsw.ef_search mit SET LOCAL innerhalb der Transaktion oder aktivieren Sie iterative Indexscans.
+explanation:
+  correct: ANN-Indizes prüfen zunächst die globalen Top-Nachbarn gemäß ef_search und filtern dann nach tenant_id. Ein höherer Wert für hnsw.ef_search, begrenzt durch SET LOCAL, oder iterative Scans durchsuchen mehr Kandidaten, bis LIMIT 5 passende Treffer liefert.
+  wrong:
+    a: Ein IVFFlat-Index auf einer leeren Tabelle erzeugt ungeeignete K-Means-Cluster und einen schlechteren Recall.
+    b: <=> ist der Operator für Cosinusdistanz und passt korrekt zu vector_cosine_ops. Ein Wechsel zu vector_l2_ops würde die Indexnutzung verhindern.
+    c: LIMIT 5 begrenzt die Ausgabezeilen nach dem WHERE-Filter und ist nicht die Ursache für fehlende Ergebnisse. Ein niedriger ef_search-Wert führt zu einem zu kleinen Kandidatenpool.

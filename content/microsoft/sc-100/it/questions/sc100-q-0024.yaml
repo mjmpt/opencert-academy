@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: it
+scenario: Un team di sicurezza cloud scopre che centinaia di ruoli IAM AWS, account di servizio GCP e Managed Identities Azure dispongono di autorizzazioni wildcard che in pratica non vengono mai usate, creando percorsi nascosti di escalation dei privilegi tra cloud.
+question: Quale funzionalità individua le autorizzazioni inutilizzate in Azure, AWS e GCP e genera policy personalizzate con privilegi minimi?
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: Cloud Infrastructure Entitlement Management (CIEM) tramite Defender for Cloud Permissions Management / Entra Permissions Management
+explanation:
+  correct: CIEM (Microsoft Entra Permissions Management e Defender for Cloud Permissions Management) calcola il Permission Creep Index in Azure, AWS e GCP e genera policy con privilegi minimi basandosi sui dati di utilizzo degli ultimi 90 giorni.
+  wrong:
+    a: Windows LAPS ruota le password degli amministratori locali sugli endpoint Windows.
+    b: Azure Bastion protegge le connessioni RDP/SSH alle VM basate su browser.
+    c: Safe Links protegge gli URL in email e Teams dal phishing.

@@ -1,0 +1,20 @@
+id: sc300-q-0030
+exam: sc-300
+lang: ko
+scenario: 모든 직원에 대해 *.corp.internal을 포함하는 Quick Access로 Microsoft Entra Private Access를 배포하고, Finance에만 할당되며 Phishing-resistant MFA가 적용되는 sap.corp.internal 전용 Global Secure Access 엔터프라이즈 앱도 만듭니다.
+question: Finance 소속이 아닌 직원이 sap.corp.internal에 접속하려고 하면 어떻게 되나요?
+options:
+- id: a
+  text: Quick Access가 *.corp.internal을 포함하므로 액세스가 허용됩니다
+- id: b
+  text: 더 구체적인 앱별 Global Secure Access 앱 정책이 Quick Access보다 우선하므로 액세스가 거부됩니다
+- id: c
+  text: 트래픽이 자동으로 Microsoft Entra Internet Access로 전환됩니다
+- id: d
+  text: Quick Access가 해당 Enterprise application을 삭제합니다
+explanation:
+  correct: FQDN 또는 IP 세그먼트가 Quick Access와 특정 Global Secure Access 앱 모두에 일치하면 더 구체적인 앱별 엔터프라이즈 애플리케이션과 해당 Conditional Access 정책이 우선합니다.
+  wrong:
+    a: 와일드카드로 설정된 광범위한 Quick Access 규칙은 더 엄격한 앱별 Private Access 할당을 우회하지 않습니다.
+    c: Private Access를 통해 라우팅되는 비공개 내부 FQDN은 Internet Access로 전환되지 않습니다.
+    d: Quick Access는 다른 Global Secure Access 엔터프라이즈 앱을 삭제하지 않습니다.

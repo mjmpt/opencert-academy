@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: de
+scenario: Ein Python-Dienst verwendet Azure App Configuration mit einer Key Vault-Referenz (OpenAI:ApiKey) unter dem Label prod. Die verwaltete Identität der App hat App Configuration Data Reader, aber das Laden der Konfiguration schlägt beim Auflösen von OpenAI:ApiKey fehl.
+question: Warum ist die Auflösung der Key Vault-Referenz fehlgeschlagen?
+options:
+- id: a
+  text: Die verwaltete Identität der App benötigt außerdem Key Vault Secrets User für den Ziel-Key Vault
+- id: b
+  text: App Configuration muss Key Vault Administrator erhalten, um Secret-Werte intern zu kopieren
+- id: c
+  text: Key Vault-Referenzen können nicht zusammen mit Umgebungslabels wie prod verwendet werden
+- id: d
+  text: Der Sentinel-Schlüssel muss gelöscht werden, bevor Key Vault-Referenzen aufgelöst werden
+explanation:
+  correct: App Configuration speichert nur den URI-Verweis auf das Secret. Der Python-Provider löst das Secret direkt in Key Vault mit den Anmeldeinformationen der App auf und benötigt dafür Key Vault Secrets User.
+  wrong:
+    b: App Configuration leitet Klartext-Secrets aus Key Vault weder weiter noch kopiert es sie.
+    c: Key Vault-Referenzen funktionieren mit Labels wie prod genauso wie reguläre Einstellungen.
+    d: Der Sentinel-Schlüssel steuert die dynamische Aktualisierung und verhindert nicht die Auflösung von Key Vault-Referenzen.

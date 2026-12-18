@@ -1,0 +1,16 @@
+id: sc300-q-0023
+exam: sc-300
+lang: de
+scenario: "Das Sicherheitsteam verlangt, dass Administratoren eine Prüfung per FIDO2-Passkey, Windows Hello for Business oder zertifikatbasierter Authentifizierung bestehen, bevor sie eine Richtlinie für bedingten Zugriff bearbeiten oder löschen können, selbst wenn sie sich bereits mit Push-MFA von Microsoft Authenticator beim Entra Admin Center angemeldet haben."
+question: "Welche Kombination von Funktionen erzwingt diese Just-in-Time-Prüfung?"
+options:
+  - { id: a, text: "Dauerhafte Browsersitzung festgelegt auf Immer dauerhaft" }
+  - { id: b, text: "Durch Apps erzwungene Einschränkungen in SharePoint Online" }
+  - { id: c, text: "Authentifizierungskontext gekoppelt mit Geschützten Aktionen und einer Richtlinie für bedingten Zugriff, die Phishing-resistente MFA erfordert" }
+  - { id: d, text: "Eine Registrierungskampagne für SMS" }
+explanation:
+  correct: "Geschützte Aktionen (Protected actions) verknüpfen bestimmte Entra-Verwaltungsberechtigungen (wie das Ändern von Richtlinien für bedingten Zugriff) mit einem Authentifizierungskontext, der durch eine Richtlinie für bedingten Zugriff mit Anforderung Phishing-resistenter MFA abgesichert ist."
+  wrong:
+    a: "Dauerhafte Browsersitzungen steuern die Lebensdauer von Browsercookies, nicht erneute Prüfungen für Administratorberechtigungen."
+    b: "Durch Apps erzwungene Einschränkungen begrenzen SharePoint- und Exchange-Downloads auf nicht verwalteten Geräten."
+    d: "Registrierungskampagnen fordern Benutzer zur Einrichtung von Authenticator oder FIDO2 auf und schützen keine administrativen Schreibvorgänge."

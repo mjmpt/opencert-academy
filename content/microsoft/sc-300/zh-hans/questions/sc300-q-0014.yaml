@@ -1,0 +1,16 @@
+id: sc300-q-0014
+exam: sc-300
+lang: zh-hans
+scenario: "收购一家子公司后，某组织需要将该子公司 Active Directory 林中的 1,200 名用户同步到现有的企业 Microsoft Entra 租户中。两个 AD 林之间没有网络路由或林信任，且该子公司不需要混合设备同步。"
+question: "您应在该子公司林中部署哪种同步解决方案？"
+options:
+  - { id: a, text: "指向同一租户的第二台活动 Microsoft Entra Connect Sync 服务器" }
+  - { id: b, text: "使用轻量级预配代理的 Microsoft Entra Cloud Sync" }
+  - { id: c, text: "仅使用直通身份验证 (Pass-through Authentication) 代理而不进行目录同步" }
+  - { id: d, text: "仅使用 AD FS 联合身份验证而不进行用户预配" }
+explanation:
+  correct: "Microsoft Entra Cloud Sync 原生支持相互隔离、无林信任或林间网络连接的 Active Directory 林，并采用由云管理的轻量级预配代理。"
+  wrong:
+    a: "Microsoft Entra Connect Sync 每个租户仅允许一台活动同步服务器，并且需要与各林之间具备网络连通性。"
+    c: "PTA 仅验证密码，不会将用户对象或属性同步到 Entra ID。"
+    d: "AD FS 处理身份验证，不负责断开连接的林之间的用户预配。"

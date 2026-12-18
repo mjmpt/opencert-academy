@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: zh-hant
+scenario: 安全團隊希望員工只能自行同意來自已驗證 Microsoft 合作夥伴、且要求基本個人資料權限（openid、User.Read）的 OAuth 應用程式，同時將其他 OAuth 應用程式要求送入可供稽核的審查佇列。
+question: 應在 Enterprise applications > Consent and permissions 下設定哪兩項設定？
+options:
+- id: a
+  text: 允許使用者同意所有應用程式，並停用 Admin consent settings
+- id: b
+  text: 將 Mail.Read 和 Files.ReadWrite.All 加入 Low permission classifications
+- id: c
+  text: 選取 Allow user consent for apps from verified publishers，選擇適用的權限、將低影響範圍分類，並啟用 Admin consent workflow
+- id: d
+  text: 將 Application Developer 指派給所有員工
+explanation:
+  correct: 將使用者同意限制為已驗證發行者及管理員分類為 Low 的權限，並啟用 Admin consent workflow，可防止惡意同意釣魚攻擊，並將未核准的要求送交審查者處理。
+  wrong:
+    a: 允許使用者同意所有應用程式，會讓未驗證的應用程式要求信箱和檔案存取權。
+    b: 將 Mail.Read 或 Files.ReadWrite.All 加入 Low classification，會讓使用者將敏感資料暴露給外部應用程式。
+    d: Application Developer 會授予應用程式註冊權限，不會管理 OAuth 同意。

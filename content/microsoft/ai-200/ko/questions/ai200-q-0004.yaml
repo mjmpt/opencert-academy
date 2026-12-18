@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: ko
+scenario: 로컬 Docker 데몬이 없는 노트북에서 작업하는 개발자가 로컬 Dockerfile로 Linux 컨테이너 이미지를 빌드해 Azure Container Registry에 바로 푸시해야 합니다.
+question: 한 단계로 이를 수행하는 명령은 무엇입니까?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build는 ACR Tasks에서 빠른 작업을 실행합니다. 빌드 컨텍스트를 업로드하고 Azure에서 이미지를 빌드한 뒤 레지스트리에 푸시하므로 로컬 Docker 데몬이 필요하지 않습니다.
+  wrong:
+    a: az acr login --expose-token은 레지스트리 로그인에 사용할 Entra 액세스 토큰을 출력하지만 Dockerfile을 빌드하거나 푸시하지 않습니다.
+    b: az acr config retention update는 태그 없는 매니페스트 정리 정책을 구성합니다.
+    c: az acr manifest list-metadata는 기존 이미지 매니페스트를 검사하며 새 이미지를 빌드하지 않습니다.

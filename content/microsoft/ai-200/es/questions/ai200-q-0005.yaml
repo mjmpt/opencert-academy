@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: es
+scenario: Un Dockerfile de un servicio de IA comienza con FROM myacr.azurecr.io/base/python-ml:3.11. La seguridad exige que la imagen de la aplicación se vuelva a compilar y ejecute pytest automáticamente cada vez que la imagen base reciba parches de seguridad del sistema operativo.
+question: ¿Qué debe configurar en Azure Container Registry?
+options:
+- id: a
+  text: Una tarea ACR de varios pasos con el desencadenador de actualización de imagen base habilitado
+- id: b
+  text: Una política Premium de retención de manifiestos sin etiquetar
+- id: c
+  text: Una ranura de implementación de App Service con intercambio automático habilitado
+- id: d
+  text: Un comando az acr build de una sola vez en un script de shell local
+explanation:
+  correct: Una tarea ACR persistente de varios pasos con desencadenadores de imagen base habilitados supervisa la imagen de FROM, vuelve a compilar la imagen, ejecuta el paso del contenedor de prueba y la inserta solo si las pruebas se completan correctamente.
+  wrong:
+    b: Las políticas de retención limpian manifiestos antiguos sin etiquetar y no desencadenan la recompilación de imágenes.
+    c: Las ranuras de implementación de App Service gestionan los intercambios de aplicaciones web en ejecución, no la recompilación de imágenes de contenedor cuando se aplican parches a una imagen base de origen.
+    d: az acr build es una tarea rápida manual que no mantiene un desencadenador para supervisar imágenes base de origen.

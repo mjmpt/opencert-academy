@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: de
+scenario: Sie wenden ein AKS-Deployment-Manifest und ein ClusterIP-Service-Manifest mit kubectl apply an. Alle Pods haben den Status Running und Ready, doch Anfragen über den Service schlagen fehl und kubectl get endpoints zeigt <none> an.
+question: Was sollten Sie zuerst in den Manifesten überprüfen?
+options:
+- id: a
+  text: Ob ConfigMap-Werte base64-codiert sind
+- id: b
+  text: Ob die ACR-Aufbewahrungsrichtlinie auf 7 Tage eingestellt ist
+- id: c
+  text: Ob az aks get-credentials mit --admin ausgeführt wurde
+- id: d
+  text: Ob Service.spec.selector mit den Labels der Pod-Vorlage im Deployment übereinstimmt
+explanation:
+  correct: Ein Kubernetes-Service erstellt Endpoints nur für bereite Pods, deren Labels mit Service.spec.selector übereinstimmen. Leere Endpoints bei bereiten Pods weisen auf eine Abweichung beim Selector hin.
+  wrong:
+    a: ConfigMaps speichern Schlüssel und Werte als Klartext und steuern nicht die Labelauswahl zwischen Service und Pods.
+    b: ACR-Aufbewahrungsrichtlinien beeinflussen die Endpoint-Erkennung eines Kubernetes-Service für bereits laufende Pods nicht.
+    c: kubectl-Anmeldedaten steuern den Clientzugriff auf die API, nicht den Abgleich von Endpoints durch kube-proxy innerhalb des Clusters.

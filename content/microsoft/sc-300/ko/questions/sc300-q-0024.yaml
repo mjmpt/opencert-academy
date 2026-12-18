@@ -1,0 +1,20 @@
+id: sc300-q-0024
+exam: sc-300
+lang: ko
+scenario: 직원이 활성 SharePoint Online 액세스 토큰을 가진 상태로 회사 사무실을 나와 신뢰할 수 없는 카페 IP 주소에서 접속합니다. Conditional Access 정책은 All cloud apps를 대상으로 신뢰할 수 있는 Named locations 외부의 액세스를 차단합니다.
+question: 클라이언트 IP가 변경될 때 캐시된 액세스 토큰을 거의 실시간으로 거부하는 기능은 무엇인가요?
+options:
+- id: a
+  text: My Apps 애플리케이션 컬렉션
+- id: b
+  text: 그룹 만료 정책
+- id: c
+  text: Password writeback
+- id: d
+  text: Continuous Access Evaluation (CAE) strict location enforcement
+explanation:
+  correct: SharePoint Online과 같은 CAE 지원 서비스는 All cloud apps를 대상으로 할 때 Named locations에 따라 위치 변경을 즉시 평가하고 신뢰할 수 있는 네트워크 외부의 캐시된 토큰을 거부합니다.
+  wrong:
+    a: 애플리케이션 컬렉션은 My Apps 포털 탭을 구성합니다.
+    b: 그룹 만료는 Microsoft 365 그룹 수명 주기를 관리하며 토큰의 위치 확인과는 관련이 없습니다.
+    c: Password writeback은 SSPR 재설정을 AD DS와 동기화합니다.

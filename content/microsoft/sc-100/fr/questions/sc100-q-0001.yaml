@@ -1,0 +1,16 @@
+id: sc100-q-0001
+exam: sc-100
+lang: fr
+scenario: "Un prestataire de santé utilise Microsoft Security Exposure Management pour réduire le risque d'interruption d'activité sur 2 000 serveurs et 40 abonnements cloud. Les ingénieurs sécurité corrigent actuellement les vulnérabilités uniquement selon le score CVSS."
+question: "Que devez-vous recommander pour que les équipes d'ingénierie priorisent les vulnérabilités qui présentent le plus grand risque opérationnel pour les systèmes critiques dédiés aux patients ?"
+options:
+  - { id: a, text: "Classifier les systèmes cliniques essentiels dans Critical Asset Management et prioriser la remédiation des points d'étranglement des chemins d'attaque" }
+  - { id: b, text: "Configurer Azure Update Manager pour déployer toutes les mises à jour de faible gravité avant les mises à jour critiques" }
+  - { id: c, text: "Exiger de tous les développeurs qu'ils exportent manuellement chaque semaine des fichiers CSV de vulnérabilités pour examen par la direction" }
+  - { id: d, text: "Activer Microsoft Purview Retention Locks sur chaque espace de travail Log Analytics" }
+explanation:
+  correct: "Critical Asset Management étiquette les charges de travail cliniques à forte valeur afin que Security Exposure Management priorise les chemins d'attaque et les points d'étranglement qui y mènent."
+  wrong:
+    b: "Installer d'abord les mises à jour de faible gravité laisse ouverts les chemins critiques exploitables."
+    c: "Les feuilles de calcul CSV manuelles ne modélisent ni les chemins d'attaque à sauts multiples ni l'exposition dynamique."
+    d: "Purview Retention Locks protège les enregistrements de conformité, et non la priorisation opérationnelle des vulnérabilités."

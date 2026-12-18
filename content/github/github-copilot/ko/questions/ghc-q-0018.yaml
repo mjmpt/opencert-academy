@@ -1,0 +1,20 @@
+id: ghc-q-0018
+exam: github-copilot
+lang: ko
+scenario: 자동화 스크립트가 `echo 'List open PRs' | copilot -p 'Summarize git log' --allow-tool='shell(git log)'`을 실행합니다.
+question: 이 명령에서 Copilot CLI는 무엇을 실행하나요?
+options:
+- id: a
+  text: 두 프롬프트를 합쳐 열린 PR 조회를 먼저 실행합니다.
+- id: b
+  text: '`-p`에 지정된 프롬프트(''Summarize git log'')를 실행하고 파이프로 전달된 stdin은 무시합니다.'
+- id: c
+  text: '`-p`와 파이프를 함께 사용할 수 없으므로 즉시 오류와 함께 종료합니다.'
+- id: d
+  text: 대화형 세션을 열고 사용자에게 프롬프트 하나를 선택하라고 요청합니다.
+explanation:
+  correct: GitHub Docs에는 명령줄에 `-p` 또는 `--prompt`를 함께 지정하면 파이프로 전달된 표준 입력을 무시한다고 명시되어 있습니다.
+  wrong:
+    a: 파이프로 전달된 입력은 `-p`와 연결되지 않습니다. `-p`가 우선하며 stdin을 무시합니다.
+    c: Copilot CLI는 두 입력을 함께 사용해도 오류를 내지 않고 파이프 입력을 무시합니다.
+    d: '`-p`를 제공하면 Copilot CLI가 비대화형 프로그래밍 모드로 실행됩니다.'

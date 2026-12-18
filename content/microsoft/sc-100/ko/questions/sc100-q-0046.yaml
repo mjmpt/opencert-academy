@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: ko
+scenario: 원격 근무 직원은 집에서 근무할 때 온프레미스 SSL Proxy를 우회하는 회사 노트북을 사용합니다. 최근 한 직원이 외부 회사의 Microsoft 365 테넌트에 로그인해 기밀 설계 문서를 외부 OneDrive에 업로드했습니다.
+question: 레거시 Proxy TLS 검사를 요구하지 않으면서 모든 네트워크에서 개인용 또는 승인되지 않은 외부 Microsoft 365 테넌트에 대한 로그인을 차단하는 Security Service Edge (SSE) 구성은 무엇인가요?
+options:
+- id: a
+  text: 비공개 VNet에 내부 Azure Load Balancer를 배포합니다.
+- id: b
+  text: Microsoft Entra Internet Access (Microsoft Traffic Profile)에서 Universal Tenant Restrictions v2를 활성화합니다.
+- id: c
+  text: Azure Backup Immutable Vault를 활성화합니다.
+- id: d
+  text: Microsoft Entra 데스크톱 SSO를 비활성화합니다.
+explanation:
+  correct: Microsoft Entra Internet Access는 TLS를 복호화하는 클라이언트 Proxy 없이도 클라우드 SSE 엣지에서 Universal Tenant Restrictions v2를 적용해 원격 및 회사 네트워크 전체에서 정책을 시행합니다.
+  wrong:
+    a: 내부 Azure Load Balancer는 아웃바운드 SaaS 인증을 검사하지 않습니다.
+    c: Immutable Backup Vault는 백업 복구 지점을 보호하며 아웃바운드 M365 테넌트 액세스는 제어하지 않습니다.
+    d: 데스크톱 SSO를 비활성화하면 외부 테넌트 로그인을 차단하지 못한 채 로그인 환경만 저하됩니다.

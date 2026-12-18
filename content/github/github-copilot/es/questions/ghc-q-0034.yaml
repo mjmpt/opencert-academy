@@ -1,0 +1,20 @@
+id: ghc-q-0034
+exam: github-copilot
+lang: es
+scenario: Durante el ciclo de vida de una sugerencia de código, una respuesta saliente contiene una función de 200 caracteres que coincide estrechamente con un repositorio público de GitHub, y la política de la organización bloquea las sugerencias que coinciden con código público.
+question: ¿Qué ocurre con esa sugerencia antes de que llegue al editor del IDE?
+options:
+- id: a
+  text: Se muestra en texto rojo y se crea automáticamente un archivo de licencia GPL en el espacio de trabajo
+- id: b
+  text: Se trunca o descarta durante el posprocesamiento saliente y no se muestra al desarrollador
+- id: c
+  text: Omite el posprocesamiento y se escribe directamente en el registro de auditoría empresarial
+- id: d
+  text: Convierte automáticamente la función en un script de Python
+explanation:
+  correct: Cuando está habilitada la opción de bloquear coincidencias con código público, el posprocesamiento saliente descarta o trunca las sugerencias de aproximadamente 150 caracteres o más que coinciden o casi coinciden con código público de GitHub.
+  wrong:
+    a: Copilot no resalta en rojo las sugerencias bloqueadas ni crea automáticamente archivos de licencia.
+    c: La política de bloqueo impide que la coincidencia se entregue y no escribe código del IDE en los registros de auditoría.
+    d: El filtro de código público nunca activa traducciones de lenguaje de forma silenciosa.

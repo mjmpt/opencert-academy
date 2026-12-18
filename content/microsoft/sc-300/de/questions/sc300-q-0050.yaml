@@ -1,0 +1,16 @@
+id: sc300-q-0050
+exam: sc-300
+lang: de
+scenario: "Ein Katalogbesitzer möchte die Erstellung von Zugriffspaketen für Ressourcen, die sich bereits im Katalog Marketing befinden, an eine Teamleitung delegieren, ohne dass diese beliebige Mandantengruppen oder SharePoint-Websites zu diesem Katalog hinzufügen kann."
+question: "Welche Berechtigungsverwaltungsrolle sollten Sie der Teamleitung zuweisen?"
+options:
+  - { id: a, text: "Identity Governance Administrator" }
+  - { id: b, text: "Zugriffspaket-Manager (Access package manager)" }
+  - { id: c, text: "Katalogbesitzer (Catalog owner)" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Zugriffspaket-Manager können Zugriffspakete und Richtlinien ausschließlich mit Ressourcen erstellen und konfigurieren, die bereits in diesem Katalog enthalten sind, ohne neue Ressourcen hinzuzufügen."
+  wrong:
+    a: "Identity Governance Administrator besitzt mandantenweite Berechtigungen über alle Kataloge und Ressourcen hinweg."
+    c: "Katalogbesitzer können beliebige Ressourcen im Katalog hinzufügen und entfernen."
+    d: "User Administrator ist keine delegierte Katalogpaketrolle und kann Berechtigungskataloge nicht verwalten."

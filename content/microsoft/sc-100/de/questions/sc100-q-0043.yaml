@@ -1,0 +1,16 @@
+id: sc100-q-0043
+exam: sc-100
+lang: de
+scenario: "Beim Red-Teaming einer RAG-Anwendung auf Basis von Microsoft Foundry (Azure OpenAI) und Azure AI Search betten Tester versteckte Anweisungen in ein hochgeladenes Lieferanten-PDF ein, die das LLM dazu bringen, Systemrichtlinien zu ignorieren und internen Prompt-Kontext preiszugeben."
+question: "Welche Laufzeitkontrolle von Azure AI mindert gezielt indirekte Prompt Injection in abgerufenen Dokumenten zusammen mit reiner Entra-Authentifizierung?"
+options:
+  - { id: a, text: "Azure Storage Static Website Hosting aktivieren" }
+  - { id: b, text: "Einen höflichen Hinweis im System-Prompt hinzufügen, der das LLM anweist, PDFs zu ignorieren" }
+  - { id: c, text: "Azure AI Content Safety Prompt Shields (Document Attacks) in Kombination mit disableLocalAuth und dokumentenbasierten Search-Sicherheitsfiltern" }
+  - { id: d, text: "TLS-Inspektion auf Unternehmens-Firewalls deaktivieren" }
+explanation:
+  correct: "Azure AI Content Safety Prompt Shields analysieren sowohl direkte Benutzer-Prompts als auch nicht vertrauenswürdige abgerufene Dokumente (Document Attacks), um indirekte Prompt Injection vor der Inferenz zu blockieren."
+  wrong:
+    a: "Static Website Hosting legt Blobs öffentlich ohne KI-Prompt-Filterung offen."
+    b: "Formulierungen im System-Prompt wirken nur probabilistisch und lassen sich durch adversarielle Jailbreaks leicht umgehen."
+    d: "Das Deaktivieren der TLS-Inspektion schwächt die Transparenz und prüft keinen Dokumentkontext für LLM-RAG."

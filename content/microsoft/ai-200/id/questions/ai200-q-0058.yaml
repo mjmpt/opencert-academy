@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: id
+scenario: Anda ingin mengelompokkan jumlah error di AppTraces berdasarkan atribut OpenTelemetry kustom tenant.id yang disimpan di dalam kolom JSON dinamis Properties.
+question: Mengapa summarize count() by Properties['tenant.id'] gagal, dan bagaimana cara memperbaikinya?
+options:
+- id: a
+  text: AppTraces tidak dapat menyimpan atribut span atau log kustom
+- id: b
+  text: Properties['tenant.id'] menghasilkan tipe dynamic; bungkus dengan tostring(Properties['tenant.id']) sebelum melakukan summarize
+- id: c
+  text: Anda harus menggunakan render timechart sebelum extend
+- id: d
+  text: Ganti Properties dengan ContainerLogV2
+explanation:
+  correct: Pengelompokan summarize KQL memerlukan tipe scalar, bukan nilai dynamic, sehingga konversi dengan tostring(Properties['tenant.id']) membuatnya dapat dikelompokkan.
+  wrong:
+    a: AppTraces secara otomatis mencatat atribut kustom di kolom JSON Properties.
+    c: render timechart harus muncul di akhir pipeline, bukan sebelum extend.
+    d: ContainerLogV2 menyimpan baris stdout container mentah, bukan AppTraces Application Insights yang terstruktur.

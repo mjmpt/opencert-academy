@@ -1,0 +1,16 @@
+id: sc100-q-0031
+exam: sc-100
+lang: fr
+scenario: "Une équipe de sécurité cloud souhaite une analyse sans agent des vulnérabilités disque, une détection des secrets sur les instantanés de VM, une posture sensible aux données et une analyse des chemins d'attaque à sauts multiples dans Azure sans installer d'agents dans chaque VM."
+question: "Quelle offre Microsoft Defender for Cloud fournit ces capacités ?"
+options:
+  - { id: a, text: "Azure Network Watcher Connection Monitor" }
+  - { id: b, text: "Foundational CSPM (niveau gratuit)" }
+  - { id: c, text: "Defender Cloud Security Posture Management (Defender CSPM)" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+explanation:
+  correct: "Defender CSPM ajoute l'analyse sans agent des VM et des secrets, les chemins d'attaque Cloud Security Graph, la posture Data-Aware, AI-SPM et les Governance Rules en complément de Foundational CSPM."
+  wrong:
+    a: "Network Watcher surveille la latence réseau et les flux de paquets plutôt que les vulnérabilités disque ou les graphes d'attaque cloud."
+    b: "Foundational CSPM fournit des vérifications de posture MCSB gratuites et le Secure Score, mais omet les chemins d'attaque et l'analyse sans agent des instantanés."
+    d: "Communication Compliance surveille les messages M365 et les prompts d'IA pour détecter les violations de conduite et de conformité."

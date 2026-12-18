@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: id
+scenario: Anda mengganti connection string AzureWebJobsStorage pada Flex Consumption Function App dengan AzureWebJobsStorage__accountName menggunakan managed identity yang ditetapkan sistem, lalu host gagal mendapatkan trigger lock.
+question: RBAC role apa yang belum ditetapkan pada host storage account?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: Host storage berbasis identity memerlukan Storage Blob Data Owner (serta data role Queue/Table jika menggunakan trigger tersebut) agar Functions host dapat mengelola container lease dan state.
+  wrong:
+    b: Reader hanya dapat membaca control-plane dan tidak dapat membuat blob atau lease lock.
+    c: Key Vault Secrets User berlaku untuk Key Vault, bukan Azure Storage blob.
+    d: AcrPull berlaku untuk menarik image dari Azure Container Registry.

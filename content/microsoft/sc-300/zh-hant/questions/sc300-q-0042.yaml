@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: zh-hant
+scenario: 開發人員使用 client_credentials 流程建置無人值守的夜間同步服務，透過 Microsoft Graph 讀取所有使用者，且沒有任何使用者以互動方式登入。
+question: 應在 App registration 中設定並授予同意哪一種 Microsoft Graph 權限類型？
+options:
+- id: a
+  text: Delegated permissions with user consent
+- id: b
+  text: Application permissions with admin consent granted
+- id: c
+  text: Delegated permissions with Permission classification set to Low
+- id: d
+  text: App roles with Allowed member types set to Users/Groups only
+explanation:
+  correct: 在沒有已登入使用者的情況下執行的背景 Daemon 需要 Application permissions，且一律需要管理員同意。
+  wrong:
+    a: Delegated permissions 需要已登入使用者的內容，因此無法用於無人值守的 client_credentials 流程。
+    c: Permission classifications 只會影響 Delegated permissions 的使用者同意，不會影響無人值守的 Daemon。
+    d: 供 Users/Groups 使用的 App roles 會為人類使用者登入發出宣告，不會授權無人值守的應用程式存取 Microsoft Graph。

@@ -1,0 +1,20 @@
+id: sc100-q-0020
+exam: sc-100
+lang: pt-br
+scenario: Um invasor rouba o token de acesso OAuth de um funcionário por phishing e tenta reproduzi-lo de uma VPS de nuvem externa 10 minutos depois, logo após o SOC desabilitar a conta do usuário e redefinir a senha.
+question: Qual recurso do Microsoft Entra garante que serviços compatíveis com CAE rejeitem o token roubado quase em tempo real, sem esperar o vencimento do token de 60 minutos?
+options:
+- id: a
+  text: Habilitar Azure Storage Soft Delete
+- id: b
+  text: Definir Conditional Access Sign-in Frequency como 30 dias
+- id: c
+  text: Histórico de senhas da Política de Grupo do Active Directory legado
+- id: d
+  text: Continuous Access Evaluation (CAE) com imposição estrita de localização
+explanation:
+  correct: Continuous Access Evaluation (CAE) envia eventos críticos de revogação, como conta desabilitada, redefinição de senha e alto risco do usuário, e avalia mudanças estritas de localização de IP quase em tempo real, em vez de aguardar o vencimento padrão do JWT.
+  wrong:
+    a: Storage Soft Delete protege blobs contra exclusão, não tokens bearer de identidade na nuvem.
+    b: Estender a frequência de entrada para 30 dias prolonga a duração das sessões e não aciona a revogação de tokens em uso.
+    c: O histórico de senhas da GPO local não revoga tokens bearer OAuth na nuvem já emitidos.

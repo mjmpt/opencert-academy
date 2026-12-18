@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: zh-hans
+scenario: 工程师更新 Azure App Configuration 中五个相关的 RAG 调优设置，希望运行中的 Python 容器无需重启即可原子地获取全部五项更改，并避免编辑过程中读取到不完整配置。
+question: 应如何配置 azure-appconfiguration-provider 的动态刷新？
+options:
+- id: a
+  text: 将五项设置全部放入一个 Key Vault secret，然后重启容器
+- id: b
+  text: 在 refresh_on 中注册单个 WatchKey('Sentinel')，先更新全部五项设置，最后递增 Sentinel
+- id: c
+  text: 在每个传入的 HTTP 路由处理函数中调用 load()，且不进行缓存
+- id: d
+  text: 删除所有 label 并使用 local.settings.json
+explanation:
+  correct: 通过 refresh_on 监视 sentinel key，可确保只有在全部编辑完成并更新 Sentinel 后，config.refresh() 才会重新加载整个配置批次。
+  wrong:
+    a: 重启容器不符合零重启的动态刷新要求，而且将 Key Vault 用于非机密设置也不合适。
+    c: 每个 HTTP 请求都调用 load() 会导致 App Configuration 延迟严重并触发限流。
+    d: local.settings.json 是用于本地 Azure Functions 开发的文件，不是实时的分布式配置存储。

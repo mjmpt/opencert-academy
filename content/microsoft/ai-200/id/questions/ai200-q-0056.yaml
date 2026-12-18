@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: id
+scenario: Tiga microservice Python mengekspor span OpenTelemetry ke resource Application Insights yang sama. Pada Application Map, ketiga layanan menyatu menjadi satu node anonim, dan sampling merusak trace di antara layanan.
+question: Perbaikan apa yang dapat mengatasi pemisahan Application Map dan mempertahankan distributed sampling?
+options:
+- id: a
+  text: Catat semuanya pada level Debug ke ContainerAppSystemLogs_CL
+- id: b
+  text: Tetapkan APPINSIGHTS_INSTRUMENTATIONKEY yang sama dan nonaktifkan header traceparent
+- id: c
+  text: Gunakan head sampling acak yang independen untuk setiap layanan tanpa parent propagation
+- id: d
+  text: Tetapkan OTEL_SERVICE_NAME yang berbeda untuk setiap microservice dan gunakan parent-based sampling melalui sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME menetapkan cloud_RoleName (AppRoleName) agar setiap layanan ditampilkan sebagai node tersendiri di Application Map, sementara parent-based sampling mengikuti keputusan sampling upstream melalui traceparent.
+  wrong:
+    a: System logs tidak mengisi node layanan Application Map atau memperbaiki sampling OTel yang rusak.
+    b: Menonaktifkan traceparent merusak korelasi distributed trace di antara layanan.
+    c: Sampling independen tanpa koordinasi membuang span anak yang induknya dipertahankan, sehingga menghasilkan trace yang tidak utuh.

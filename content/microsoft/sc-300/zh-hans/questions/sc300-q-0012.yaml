@@ -1,0 +1,16 @@
+id: sc300-q-0012
+exam: sc-300
+lang: zh-hans
+scenario: "一家控股公司拥有两个 Microsoft Entra 租户（SourceCorp 和 TargetCorp）。SourceCorp 中的用户必须自动预配到 TargetCorp 并同步更新职位，在离开 SourceCorp 时被移除，且在打开 TargetCorp 应用时绝不看到邀请同意提示。"
+question: "您应配置哪两项设置？"
+options:
+  - { id: a, text: "仅在默认设置中配置 B2B 直接连接" }
+  - { id: b, text: "在 SourceCorp 的企业应用程序上配置指向 Google Workspace 的 SCIM 预配" }
+  - { id: c, text: "在 TargetCorp 中启用电子邮件一次性密码并禁用跨租户访问设置" }
+  - { id: d, text: "在 SourceCorp 中配置“跨租户同步”(Cross-tenant synchronization)，并在两个租户的跨租户访问设置中启用“自动兑换邀请”(Automatically redeem invitations)" }
+explanation:
+  correct: "跨租户同步可自动管理公司自有 Entra 租户之间的用户生命周期，而在双方的入站和出站设置上启用“自动兑换邀请”可抑制同意提示。"
+  wrong:
+    a: "B2B 直接连接不会为一般企业应用程序创建或同步用户对象。"
+    b: "向第三方 SaaS 应用的 SCIM 预配不会在 Microsoft Entra 租户之间预配 B2B 用户。"
+    c: "电子邮件一次性密码是针对非 Entra 来宾的回退方式，不能实现多租户生命周期自动化或抑制同意提示。"

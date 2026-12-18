@@ -1,0 +1,20 @@
+id: ghc-q-0006
+exam: github-copilot
+lang: pt-br
+scenario: Uma organização aplica uma regra de proteção de branch que exige uma revisão aprovada antes da integração ao main. Uma desenvolvedora solicita uma revisão do Copilot code review em um pull request e espera que ela atenda automaticamente ao requisito de aprovação.
+question: Por que o pull request continua bloqueado para integração por padrão?
+options:
+- id: a
+  text: O Copilot code review só é executado depois que um pull request já foi integrado
+- id: b
+  text: Por padrão, o Copilot code review publica uma revisão Comment em vez de uma revisão Approve
+- id: c
+  text: O Copilot code review exclui linhas com falhas em vez de enviar um status formal de revisão
+- id: d
+  text: As aprovações obrigatórias só se aplicam quando o Copilot code review está desativado
+explanation:
+  correct: Por padrão, o Copilot code review envia uma revisão Comment em vez de Approve ou Request changes, portanto ela não conta para as aprovações obrigatórias de pull request.
+  wrong:
+    a: O Copilot code review é executado em pull requests abertos antes da integração, normalmente em até 30 segundos.
+    c: O Copilot deixa comentários de feedback e sugestões de correção em vez de excluir código silenciosamente.
+    d: As aprovações obrigatórias são regidas pelos rulesets de branch do repositório, independentemente de o Copilot revisar o PR.

@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: zh-hans
+scenario: PostgreSQL 表上有一个使用 vector_cosine_ops 构建的 HNSW 索引。RAG 查询使用 WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5，但某个小租户明明有 50 行数据，查询却只返回 2 行。
+question: 为什么查询返回的行数少于 5？如何提高召回率？
+options:
+- id: a
+  text: 在空表上将索引重建为 IVFFlat，然后再插入数据
+- id: b
+  text: <=> 运算符计算的是 L2 距离，而不是余弦距离；将索引切换为 vector_l2_ops
+- id: c
+  text: PostgreSQL 的 LIMIT 5 会在检查 tenant_id 之前限制索引扫描次数
+- id: d
+  text: HNSW 索引在检查 ef_search 个候选项后再进行后过滤；在事务内使用 SET LOCAL 提高 hnsw.ef_search，或启用 iterative index scans
+explanation:
+  correct: ANN 索引会先检查全局最相近的 ef_search 个邻居，再进行 tenant_id 筛选；提高 hnsw.ef_search（使用 SET LOCAL 将其作用范围限制在当前事务内）或使用 iterative scans，可以继续搜索，直到找到满足 LIMIT 5 的结果。
+  wrong:
+    a: 在空表上创建 IVFFlat 会产生退化的 k-means 聚类，导致召回率更低。
+    b: <=> 是余弦距离运算符，与 vector_cosine_ops 正确匹配；切换到 vector_l2_ops 会导致无法使用该索引。
+    c: LIMIT 5 会在 WHERE 筛选后限制输出行数，这并非结果不足的根本原因；ef_search 过低会使候选集不足。

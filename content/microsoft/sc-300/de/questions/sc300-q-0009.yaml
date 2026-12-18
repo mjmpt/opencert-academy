@@ -1,0 +1,16 @@
+id: sc300-q-0009
+exam: sc-300
+lang: de
+scenario: "Ein Compliance-Team möchte sicherstellen, dass externe B2B-Gäste nur ihr eigenes Benutzerprofil anzeigen können und keine anderen Benutzer, Gruppen oder Verzeichnismitgliedschaften in Microsoft Entra ID auflisten können."
+question: "Welche Einstellung für die externe Zusammenarbeit sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "Den Gastbenutzerzugriff auf Eigenschaften und Mitgliedschaften der eigenen Verzeichnisobjekte beschränken" }
+  - { id: b, text: "Die Einladungseinstellungen für Gäste so festlegen, dass jeder in der Organisation Gäste einladen kann" }
+  - { id: c, text: "Die Gastdomäne zur Zulassungsliste der Zusammenarbeitseinschränkungen hinzufügen" }
+  - { id: d, text: "Einmalkennung per E-Mail für Gäste aktivieren" }
+explanation:
+  correct: "Das Beschränken des Gastbenutzerzugriffs auf Eigenschaften und Mitgliedschaften der eigenen Verzeichnisobjekte ist die restriktivste Einstellung und verhindert das Durchsuchen des Verzeichnisses."
+  wrong:
+    b: "Einladungseinstellungen für Gäste steuern, wer Einladungen senden darf, nicht welche Verzeichnisobjekte Gäste lesen können."
+    c: "Domänen-Zulassungslisten filtern, wer eingeladen werden darf, nicht die Leseberechtigungen von Gästen."
+    d: "E-Mail-OTP steuert den Fallback bei der Gastauthentifizierung, nicht die Sichtbarkeit von Verzeichnisobjekten."

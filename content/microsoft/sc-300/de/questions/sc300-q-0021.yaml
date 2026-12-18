@@ -1,0 +1,16 @@
+id: sc300-q-0021
+exam: sc-300
+lang: de
+scenario: "Ein Administrator erstellt eine neue Richtlinie für bedingten Zugriff (Conditional Access), die konforme Geräte für Microsoft 365 erfordert, und möchte 7 Tage lang messen, wie viele Produktionsanmeldungen blockiert würden, bevor Benutzer betroffen sind."
+question: "Welchen Richtlinienstatus und welches Berichtstool sollten Sie verwenden?"
+options:
+  - { id: a, text: "Die Richtlinie auf Nur Bericht festlegen und die Arbeitsmappe Erkenntnisse und Berichte zum bedingten Zugriff prüfen" }
+  - { id: b, text: "Die Richtlinie auf Ein setzen und Benutzer bitten, Fehler dem Helpdesk zu melden" }
+  - { id: c, text: "Sicherheitsstandards gleichzeitig mit der Richtlinie aktivieren" }
+  - { id: d, text: "Die Richtlinie auf Aus setzen und Überwachungsprotokolle prüfen" }
+explanation:
+  correct: "Der Modus Nur Bericht (Report-only) wertet reale Produktionsanmeldungen aus, ohne Benutzer zu blockieren, und protokolliert die Auswirkungen in den Anmeldeprotokollen sowie in der Arbeitsmappe Erkenntnisse und Berichte zum bedingten Zugriff."
+  wrong:
+    b: "Eine neue Richtlinie direkt auf Ein zu schalten birgt das Risiko, Produktionsbenutzer vor der Validierung auszusperren."
+    c: "Sicherheitsstandards können nicht gleichzeitig mit Richtlinien für bedingten Zugriff ausgeführt werden."
+    d: "Eine Richtlinie im Status Aus wird bei Anmeldungen nicht ausgewertet und erzeugt keine Auswirkungstelemetrie."

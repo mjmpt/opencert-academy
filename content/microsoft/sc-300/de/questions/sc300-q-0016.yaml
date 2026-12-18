@@ -1,0 +1,16 @@
+id: sc300-q-0016
+exam: sc-300
+lang: de
+scenario: "Sie migrieren eine überprüfte Domäne von AD FS zu Password Hash Synchronization. Bevor Sie die gesamte Domäne auf verwaltete Authentifizierung umstellen, müssen Sie die Cloud-Authentifizierung mit einer IT-Pilotsicherheitsgruppe von 40 Benutzern testen, während alle anderen Benutzer bei AD FS bleiben."
+question: "Was sollten Sie zuerst konfigurieren?"
+options:
+  - { id: a, text: "Microsoft Entra Connect Sync deinstallieren und Cloud Sync bereitstellen" }
+  - { id: b, text: "Update-MgDomain ausführen, um die Domäne sofort auf Managed umzustellen" }
+  - { id: c, text: "Das Computerkonto AZUREADSSOACC$ aus Active Directory löschen" }
+  - { id: d, text: "Password Hash Synchronization in Connect Sync aktivieren und die Pilotgruppe zum Gestaffelten Rollout hinzufügen" }
+explanation:
+  correct: "Der gestaffelte Rollout (Staged rollout) ermöglicht es bestimmten Sicherheitsgruppen, sich mit Password Hash Synchronization in Entra ID zu authentifizieren, während die Domäne im DNS für alle anderen weiterhin mit AD FS verbunden bleibt."
+  wrong:
+    a: "Das Deinstallieren von Connect Sync unterbricht die hybride Synchronisierung und ist für den gestaffelten Rollout unnötig."
+    b: "Das Umstellen der Domäne auf Managed schaltet sofort jeden Benutzer dieser Domäne um und umgeht einen Pilottest."
+    c: "AZUREADSSOACC$ unterstützt nahtloses Desktop-SSO für in die Domäne eingebundene Clients, nicht den gestaffelten Rollout von AD FS."

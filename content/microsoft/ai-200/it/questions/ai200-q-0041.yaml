@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: it
+scenario: Una sottoscrizione Event Grid recapita CloudEvents personalizzati a un webhook partner che occasionalmente non è disponibile per manutenzione o restituisce HTTP 400 quando cambia il suo schema.
+question: Come gestisce Event Grid gli errori di recapito per impostazione predefinita e come si evita di perdere gli eventi non recapitabili?
+options:
+- id: a
+  text: Event Grid riprova gli errori temporanei con backoff esponenziale fino a 24 ore, invia immediatamente in dead letter gli errori 400 e richiede la configurazione di un deadletter-endpoint di Blob Storage per conservarli
+- id: b
+  text: Event Grid archivia automaticamente gli eventi non recapitati in una sotto-coda integrata $DeadLetterQueue per 14 giorni
+- id: c
+  text: Event Grid riprova gli errori 400 Bad Request ogni 10 secondi per sempre, finché non vengono annullati manualmente
+- id: d
+  text: Event Grid esegue automaticamente il failover sulle code Service Bus senza configurazione
+explanation:
+  correct: Event Grid riprova gli errori temporanei con backoff esponenziale fino a 24 ore (massimo 30 tentativi), non riprova gli errori di configurazione 400/404 e scarta gli eventi non recapitati a meno che non sia configurato un deadletter-endpoint di Blob Storage.
+  wrong:
+    b: $DeadLetterQueue è una funzionalità di Service Bus; Event Grid scarta gli eventi non recapitati a meno che non sia configurato un endpoint di contenitore Blob.
+    c: Gli errori di configurazione, come 400 e 404, non vengono ritentati.
+    d: Event Grid non esegue automaticamente il failover su una coda Service Bus non configurata.

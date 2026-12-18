@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: de
+scenario: Sie ersetzen die Verbindungszeichenfolge AzureWebJobsStorage in einer Flex Consumption Function App durch AzureWebJobsStorage__accountName und verwenden eine systemseitig zugewiesene verwaltete Identität. Daraufhin kann der Host keine Trigger-Sperren abrufen.
+question: Welche RBAC-Rolle fehlt für das Host-Speicherkonto?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: Für identitätsbasierte Hostspeicherung ist Storage Blob Data Owner erforderlich (zusätzlich zu Datenrollen für Queue/Table, wenn diese Trigger verwendet werden), damit der Functions-Host Container-Leases und den Status verwalten kann.
+  wrong:
+    b: Reader bietet schreibgeschützten Zugriff auf die Steuerungsebene und kann weder Blobs erstellen noch Sperren leasen.
+    c: Key Vault Secrets User gilt für Key Vault und nicht für Azure Storage-Blobs.
+    d: AcrPull gilt für das Abrufen von Images aus Azure Container Registry.

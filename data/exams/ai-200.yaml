@@ -7,7 +7,7 @@ exams:
     vendor: Microsoft
     name: "Microsoft Certified: Azure AI Cloud Developer Associate"
     code: AI-200
-    version: "skills measured as of 2026-12-18"
+    version: "study guide last updated 2026-10-30"
     target_for_content: true
     exam_languages: [en, ar-SA, zh-Hans, zh-Hant, fr, de, id, it, ja, ko, pt-BR, ru, es]
     language_notes: "Languages as listed on the certification page on 2026-12-18."

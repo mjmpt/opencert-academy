@@ -1,0 +1,20 @@
+id: ghc-q-0043
+exam: github-copilot
+lang: es
+scenario: Mientras itera en una complicada corrección de un deadlock de SQL con tres prompts de seguimiento, un desarrollador se pregunta si debe seguir respondiendo en el mismo hilo de Chat o abrir uno nuevo en cada seguimiento.
+question: ¿Cuándo deberías continuar la misma conversación de Copilot Chat?
+options:
+- id: a
+  text: Nunca, porque Copilot Chat ignora todos los mensajes anteriores dentro de un hilo
+- id: b
+  text: Solo al cambiar a una tarea no relacionada de documentación o notas de versión
+- id: c
+  text: Cuando el siguiente prompt depende de mensajes anteriores, como al refinar código generado o depurar el mismo error
+- id: d
+  text: Solo cuando la ventana de contexto llega al 100 % de capacidad
+explanation:
+  correct: Continuar la misma conversación es ideal cuando el siguiente prompt depende del contexto anterior, por ejemplo, al refinar código generado o depurar iterativamente el mismo problema.
+  wrong:
+    a: Copilot Chat incluye el historial de la conversación anterior en cada prompt de seguimiento.
+    b: Al cambiar a una tarea no relacionada es cuando deberías iniciar una conversación *nueva*.
+    d: Una ventana de contexto llena reduce la retención; deberías comprobar `/context` o reiniciar antes de agotarla.

@@ -1,0 +1,16 @@
+id: sc100-q-0014
+exam: sc-100
+lang: it
+scenario: "Durante un'indagine per compromissione della posta aziendale (BEC), l'ufficio legale richiede prove crittografiche e forensi che dimostrino se un attaccante abbia effettivamente letto specifiche email riservate tramite Graph API o IMAP, oltre alla conservazione di 2 anni dei log di controllo di Microsoft 365."
+question: "Quale funzionalità di controllo deve essere inclusa nell'architettura delle operazioni di sicurezza?"
+options:
+  - { id: a, text: "Microsoft Purview Audit (Standard) con conservazione predefinita di 180 giorni" }
+  - { id: b, text: "Microsoft Purview Audit (Premium) con eventi forensi MailItemsAccessed e criteri di conservazione estesa dei log di controllo" }
+  - { id: c, text: "Solo le impostazioni di diagnostica di Azure Activity Log" }
+  - { id: d, text: "Log di recupero delle password di Windows LAPS" }
+explanation:
+  correct: "Purview Audit (Premium) abilita la telemetria forense MailItemsAccessed per determinare quali messaggi sono stati letti o sincronizzati e offre una conservazione predefinita di 1 anno (estendibile fino a 10 anni con componente aggiuntivo)."
+  wrong:
+    a: "Audit (Standard) conserva i log per 180 giorni e non include la registrazione forense intelligente MailItemsAccessed."
+    c: "Gli Azure Activity Log registrano operazioni sul piano di controllo ARM, non l'accesso agli elementi delle cassette postali Exchange."
+    d: "I log di Windows LAPS tengono traccia delle letture delle password degli amministratori locali sui dispositivi Windows."

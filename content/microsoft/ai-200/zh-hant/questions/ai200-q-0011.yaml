@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: zh-hant
+scenario: Azure Kubernetes Service (AKS) 上的 embedding 微服務在啟動時需要 45 秒才能將模型權重載入記憶體。部署後，Kubernetes 在初始化完成前反覆重新啟動 Pod，使其進入 CrashLoopBackOff。
+question: 在 Deployment manifest 中應如何調整探針，才能修正過早重新啟動的問題？
+options:
+- id: a
+  text: 移除所有探針，並將 ClusterIP 設為 LoadBalancer
+- id: b
+  text: 降低 resources.limits.memory，讓 Pod 更快啟動
+- id: c
+  text: 新增 startupProbe，涵蓋 45 秒的模型載入時間，再執行 livenessProbe
+- id: d
+  text: 將環境變數從 ConfigMap 移至 Ingress manifest
+explanation:
+  correct: startupProbe 會在載入緩慢的容器回報健康狀態前，停用 liveness 和 readiness 探針檢查，避免 liveness 探針過早觸發重新啟動。
+  wrong:
+    a: 移除探針會將使用者流量導向尚未就緒的 Pod，也無法偵測當機程序。
+    b: 降低記憶體限制可能導致 OOMKilled（結束代碼 137）當機，而不是加快模型載入。
+    d: Ingress 負責 Layer 7 HTTP 路由，不會提供 Pod 環境變數，也不會影響探針觸發的重新啟動。

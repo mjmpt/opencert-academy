@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: zh-hant
+scenario: RAG 應用程式在 PostgreSQL 中儲存彈性的文件屬性，例如 department、region 和 tags，並經常使用 containment predicates 篩選查詢。
+question: 哪種欄位類型和索引組合能提供最快的 metadata filtering？
+options:
+- id: a
+  text: 使用 B-tree index 的 TEXT column，並以 LIKE '%department%' 查詢
+- id: b
+  text: 使用 HNSW index 的 JSON column
+- id: c
+  text: 使用 GIN index 的 JSONB column，並搭配 @> containment operator
+- id: d
+  text: 使用 partial hash index 的 BYTEA column
+explanation:
+  correct: JSONB 會儲存經解析的 binary JSON，支援 GIN indexing，並能加速 @> containment queries，避免使用前置萬用字元 LIKE 導致的全表掃描。
+  wrong:
+    a: 前置萬用字元 LIKE '%...%' 無法使用標準 B-tree index。
+    b: 一般 JSON 不支援 GIN indexes，而 HNSW 用於向量相似度搜尋，不適用於 JSON 屬性。
+    d: 不透明的 BYTEA 欄位無法對 JSON key-value containment 建立索引。

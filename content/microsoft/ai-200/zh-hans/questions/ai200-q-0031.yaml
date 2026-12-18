@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: zh-hans
+scenario: 一个配置了 volatile-lru eviction policy 的 Azure Managed Redis 缓存开始在 SET 调用时返回 OOM command not allowed 错误，尽管旧键很少被读取。
+question: OOM 错误是什么原因导致的？如何修复？
+options:
+- id: a
+  text: RediSearch 模块在 volatile-lru 模式下最多只允许 100 个键
+- id: b
+  text: AOF persistence 在主分片上运行并占满了内存；禁用 TLS
+- id: c
+  text: 写入的键没有设置 TTL，因此 volatile-lru 无法将其逐出；设置 EX expiration，或切换到 allkeys-lru
+- id: d
+  text: 客户端使用了端口 10000，而不是 6379
+explanation:
+  correct: volatile-lru 只会逐出设置了 expiration（TTL）的键；如果键没有 TTL，内存就会被占满，写入也会失败。除非设置 TTL，或切换到 allkeys-lru。
+  wrong:
+    a: RediSearch 不会将缓存限制为 100 个键。
+    b: AOF persistence 会在副本分片上将日志写入磁盘，而且不会因为 TLS 而阻止逐出。
+    d: 端口 10000 是 Azure Managed Redis 正确的 TLS 端口，不会导致 OOM 错误。

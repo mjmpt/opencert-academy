@@ -1,0 +1,16 @@
+id: sc300-q-0004
+exam: sc-300
+lang: de
+scenario: "Ein Administrator besitzt die Rolle Helpdesk Administrator mit Geltungsbereich auf die Verwaltungseinheit (AU) Nord sowie die Rolle User Administrator auf Ebene des Mandantenverzeichnisses. Ein Zielbenutzer gehört zu einer Sicherheitsgruppe, die als Mitglied zur AU Nord hinzugefügt wurde, während das Benutzerobjekt selbst kein direktes Mitglied der AU ist."
+question: "Welche effektiven Berechtigungen hat der Administrator für diesen Zielbenutzer?"
+options:
+  - { id: a, text: "Der Administrator kann nur die Sicherheitsgruppe verwalten, jedoch keine Benutzer im Mandanten" }
+  - { id: b, text: "Der Administrator kann den Benutzer nur über die Zuweisung als Helpdesk Administrator in der AU Nord verwalten" }
+  - { id: c, text: "Der Administrator hat keine Berechtigungen für den Zielbenutzer, da der AU-Geltungsbereich den Verzeichnisgeltungsbereich außer Kraft setzt" }
+  - { id: d, text: "Der Administrator kann das Kennwort des Zielbenutzers aufgrund der verzeichnisweit zugewiesenen Rolle User Administrator zurücksetzen" }
+explanation:
+  correct: "Effektive Berechtigungen ergeben sich aus der Vereinigung aller aktiven Zuweisungen; die verzeichnisweit zugewiesene Rolle User Administrator deckt alle Benutzer im Mandanten ab, die nicht in einer RMAU liegen."
+  wrong:
+    a: "Ein verzeichnisweit zugewiesener User Administrator behält weiterhin mandantenweite Rechte zur Benutzerverwaltung."
+    b: "Das Hinzufügen einer Gruppe zu einer AU unterstellt die Benutzer-Mitglieder der Gruppe nicht der AU-bezogenen Benutzerverwaltung, solange die Benutzerobjekte nicht direkt in der AU liegen."
+    c: "Standard-AUs wirken additiv zu Rollen auf Verzeichnisebene und entziehen niemals verzeichnisweite Berechtigungen."

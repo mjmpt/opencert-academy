@@ -1,0 +1,20 @@
+id: sc300-q-0019
+exam: sc-300
+lang: it
+scenario: Gli utenti accedono a laptop Windows 11 aggiunti a Microsoft Entra con Windows Hello for Business e hanno bisogno di single sign-on per le condivisioni file SMB locali e Azure Files, senza distribuire una PKI aziendale interna.
+question: Quale modello di trust di Windows Hello for Business è opportuno distribuire?
+options:
+- id: a
+  text: NTLM pass-through legacy
+- id: b
+  text: Certificate trust con una Enterprise Root CA locale
+- id: c
+  text: Cloud Kerberos trust con Microsoft Entra Kerberos
+- id: d
+  text: SMS OTP con SSPR
+explanation:
+  correct: Cloud Kerberos trust usa Microsoft Entra Kerberos come KDC cloud per rilasciare TGT Kerberos parziali per le condivisioni SMB locali e Azure Files, senza richiedere una PKI interna.
+  wrong:
+    a: NTLM non fornisce il single sign-on Kerberos di Windows Hello for Business.
+    b: Certificate trust richiede la distribuzione e la gestione di una PKI aziendale per i certificati utente e dei domain controller.
+    d: SMS OTP e SSPR non rilasciano ticket Kerberos per le condivisioni file SMB.

@@ -1,0 +1,20 @@
+id: sc100-q-0042
+exam: sc-100
+lang: zh-hant
+scenario: 某公司正在建置 Azure IoT Hub 部署環境，以連接 100,000 個智慧型現場閘道器。安全要求禁止將共用對稱 SAS 金鑰烘焙至裝置韌體。
+question: 裝置應如何安全地進行驗證，並大規模佈建？
+options:
+- id: a
+  text: 在全部 100,000 個裝置上共用一個 IoT Hub iothubowner 連接字串
+- id: b
+  text: 使用 Azure IoT Hub Device Provisioning Service (DPS)，搭配每部裝置專屬的 X.509 憑證或 TPM 2.0 認證
+- id: c
+  text: 讓所有裝置透過未加密的 HTTP port 80 連線，不使用 TLS
+- id: d
+  text: 設定裝置透過互動式瀏覽器 MFA 進行驗證
+explanation:
+  correct: IoT Hub DPS 可使用每部裝置獨有、以硬體為根基的 TPM 2.0 或 X.509 憑證，自動執行裝置群的零接觸佈建，而不必使用共用對稱金鑰。
+  wrong:
+    a: 共用 iothubowner 字串會讓任何遭入侵的裝置都能控制整個 IoT Hub。
+    c: 未加密的 HTTP 會使裝置遙測資料和認證資料暴露於攔截風險。
+    d: 無人值守的現場 IoT 裝置無法完成互動式使用者瀏覽器 MFA。

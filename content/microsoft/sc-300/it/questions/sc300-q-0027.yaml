@@ -1,0 +1,16 @@
+id: sc300-q-0027
+exam: sc-300
+lang: it
+scenario: "Oltre 300 dipendenti si autenticano ancora con codici SMS. Desidera sollecitare questi utenti durante i normali accessi a configurare le passkey (FIDO2), consentendo loro di posticipare la richiesta fino a 3 volte."
+question: "Quale funzionalità deve configurare?"
+options:
+  - { id: a, text: "Cross-tenant synchronization" }
+  - { id: b, text: "Elenco di password personalizzate non consentite in Entra Password Protection" }
+  - { id: c, text: "Registration campaign nei metodi di autenticazione" }
+  - { id: d, text: "Flusso di approvazione PIM" }
+explanation:
+  correct: "Una Registration campaign nei metodi di autenticazione sollecita gli utenti interessati a registrare una Passkey (FIDO2) o Microsoft Authenticator con limiti di posticipo configurabili."
+  wrong:
+    a: "Cross-tenant synchronization effettua il provisioning degli utenti tra organizzazioni multitenant."
+    b: "Password Protection blocca le password deboli e non richiede la registrazione FIDO2."
+    d: "Le approvazioni PIM regolano l'attivazione dei ruoli con privilegi."

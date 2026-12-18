@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: de
+scenario: Sie implementieren einen semantischen LLM-Cache in Azure Managed Redis. Ein Engineer verwendet zunächst KNN 1, ohne Ähnlichkeitswerte zu prüfen. Dadurch erhalten völlig unzusammenhängende Fragen Cache-Antworten früherer Benutzer.
+question: Welches Abfragemuster verhindert falsche Cache-Treffer und gewährleistet die Mandantenisolation?
+options:
+- id: a
+  text: Verwenden Sie VECTOR_RANGE mit einem engen Distanzschwellwert und einem @tenant TAG-Vorfilter mit DIALECT 2
+- id: b
+  text: Erhöhen Sie KNN 1 auf KNN 10 und wählen Sie das letzte zurückgegebene Element
+- id: c
+  text: Führen Sie vor jeder semantischen Cache-Abfrage KEYS * aus
+- id: d
+  text: Wechseln Sie die Distanzmetrik mit DIALECT 1 von COSINE zu L2
+explanation:
+  correct: VECTOR_RANGE gibt nur Treffer innerhalb eines festgelegten Distanzradius zurück. In Verbindung mit einem @tenant TAG-Filter und DIALECT 2 werden so weder unzusammenhängende Prompts noch Antworten anderer Mandanten zurückgegeben.
+  wrong:
+    b: KNN 10 gibt weiterhin weit entfernte, unzusammenhängende Einträge zurück, wenn sich im Cache kein ähnlicher Prompt befindet.
+    c: KEYS * blockiert die Redis-Befehlsschleife und berechnet keine Vektordistanz.
+    d: DIALECT 1 lehnt die parametrisierte Vektor-Abfragesyntax ab. Ein Metrikwechsel ohne Schwellwert lässt weiterhin falsche Treffer zu.

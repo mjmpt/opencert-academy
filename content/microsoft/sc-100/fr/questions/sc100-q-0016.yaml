@@ -1,0 +1,16 @@
+id: sc100-q-0016
+exam: sc-100
+lang: fr
+scenario: "Un architecte sécurité souhaite que chaque nouvel incident Sentinel à gravité élevée soit automatiquement étiqueté, attribué à l'analyste Tier 2 d'astreinte et enrichi avec Threat Intelligence avant de publier une carte Teams demandant l'approbation d'un analyste pour bloquer l'IP sur le pare-feu périmétrique."
+question: "Quelle combinaison de fonctionnalités SOAR de Microsoft Sentinel devez-vous utiliser ?"
+options:
+  - { id: a, text: "Une requête de chasse KQL manuelle exécutée chaque vendredi" }
+  - { id: b, text: "Une règle Azure Policy Deny dans l'abonnement Management" }
+  - { id: c, text: "Des Maintenance Configurations d'Azure Update Manager" }
+  - { id: d, text: "Une Sentinel Automation Rule pour le triage et l'attribution synchrones, et un Logic Apps Playbook utilisant une Managed Identity pour l'enrichissement et l'approbation Teams" }
+explanation:
+  correct: "Les Sentinel Automation Rules exécutent les actions de triage rapides (étiquetage, attribution) et appellent des Logic Apps Playbooks (authentifiés via Managed Identity) pour l'enrichissement externe et les approbations humaines dans Teams."
+  wrong:
+    a: "Les requêtes manuelles hebdomadaires manquent l'enrichissement en temps réel et les SLA de réponse aux incidents."
+    b: "Azure Policy régit les déploiements de ressources ARM, et non l'enrichissement des incidents SOC ni les blocages pare-feu."
+    c: "Update Manager orchestre la mise à jour des systèmes d'exploitation, et non la réponse aux incidents SOAR."

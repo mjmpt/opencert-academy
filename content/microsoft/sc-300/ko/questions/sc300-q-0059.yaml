@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: ko
+scenario: AD FS 장애, MFA 서비스 중단 또는 Conditional Access 구성 오류로 모든 관리자가 테넌트에 접근할 수 없게 되는 경우에도 관리자가 테넌트를 복구할 수 있도록 조직에서 긴급 액세스(break-glass) 계정 두 개를 설계하고 있습니다.
+question: Microsoft 긴급 액세스 모범 사례에 맞는 구성은 무엇인가요?
+options:
+- id: a
+  text: 하이브리드 AD 동기화 계정 두 개를 만들고 PIM Eligible Global Administrator를 할당
+- id: b
+  text: 사용자 지정 기본 도메인을 사용하는 클라우드 전용 계정 하나를 만들고 모든 Conditional Access 정책에 포함
+- id: c
+  text: Permanent Active Global Administrator가 할당된 클라우드 전용 .onmicrosoft.com 계정을 두 개 이상 만들고, 모든 Conditional Access 정책에서 제외하며, 로그인 알림을 설정해 모니터링
+- id: d
+  text: 두 계정을 CIO의 개인 휴대폰에 등록해 SMS MFA 사용
+explanation:
+  correct: 긴급 액세스에는 Permanent Active Global Administrator가 할당된 클라우드 전용 .onmicrosoft.com 계정이 두 개 이상 필요합니다. 이 계정은 모든 Conditional Access 정책에서 제외하고, 특정 한 사람의 휴대폰에 의존하지 않는 물리적으로 안전하게 보관된 자격 증명을 사용하며, 로그인 알림을 설정해야 합니다.
+  wrong:
+    a: 동기화된 계정은 AD 또는 페더레이션 장애 시 작동하지 않으며, PIM Eligible 계정은 PIM 또는 MFA에 접근할 수 없으면 사용할 수 없습니다.
+    b: 계정 하나만 두면 단일 장애 지점이 생기며, 페더레이션된 사용자 지정 도메인은 IdP 장애 시 작동하지 않습니다.
+    d: 긴급 액세스를 한 직원의 휴대폰에 종속시키면 해당 직원이나 통신사를 이용할 수 없을 때 실패합니다.

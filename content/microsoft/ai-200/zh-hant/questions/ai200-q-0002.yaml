@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: zh-hant
+scenario: Azure Container App 需要從 Azure Container Registry 提取私人推論映像，而不將 registry 密碼儲存在環境變數或 secrets 中。
+question: 您應套用哪種驗證設定？
+options:
+- id: a
+  text: 啟用 ACR 管理員使用者，並將密碼儲存於 Container Apps secret
+- id: b
+  text: 在 registry 上將 AcrPull 角色指派給 Container App managed identity
+- id: c
+  text: 將 Container App 的 Contributor 角色授予資源群組，但不設定 registry
+- id: d
+  text: 在容器進入點指令碼啟動時執行 az acr login
+explanation:
+  correct: 將 AcrPull RBAC 角色指派給工作負載 managed identity，即可使用 Microsoft Entra ID，無需密碼便從 ACR 提取映像。
+  wrong:
+    a: ACR 管理員帳戶使用共用的靜態認證，沒有個別呼叫者稽核功能，因此僅適合測試用途。
+    c: 只有控制平面的 Contributor 權限，不會在應用程式上設定容器提取身分，也不符合最低權限原則。
+    d: 在容器啟動前，平台就會先提取映像，因此容器無法在啟動指令碼中執行互動式 az acr login 來連線 Docker daemon。

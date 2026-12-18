@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: ja
+scenario: ある組織は、Conditional Access または MFA が停止した場合にも緊急アクセスを確保しながら、常時有効な Global Administrator と Azure Subscription Owner の割り当てをなくしたいと考えています。
+question: アーキテクトは何を設計すべきですか？
+options:
+- id: a
+  text: すべての IT ヘルプデスク メンバーに常時有効な Global Administrator を割り当てる
+- id: b
+  text: 緊急用アカウントを含むすべてのアカウントに PIM の承認と Conditional Access を適用する
+- id: c
+  text: 管理者の割り当てを Microsoft Entra PIM Eligible に変更して JIT で有効化し、Conditional Access と PIM の対象外とする監視対象のクラウド専用緊急用アカウントを 2 つ維持する
+- id: d
+  text: セットアップ後にすべての Global Administrator アカウントを削除する
+explanation:
+  correct: Entra PIM は JIT Eligible の割り当てによって常時有効な特権をなくします。また、Conditional Access と PIM の対象外とするクラウド専用の緊急用アカウントを 2 つ用意すれば、ID サービスの停止時にもテナントを復旧できます。
+  wrong:
+    a: ヘルプデスクに常時有効な Global Admin を割り当てると、最小特権と Enterprise Access Model の分離に反します。
+    b: 緊急用アカウントにも CA または PIM を適用すると、ポリシーや MFA の停止時にすべての管理者がロックアウトされる危険があります。
+    d: すべての Global Admin を削除すると、Control Plane の復旧時にテナントを管理できなくなります。

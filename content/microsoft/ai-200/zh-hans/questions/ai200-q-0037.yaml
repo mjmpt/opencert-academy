@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: zh-hans
+scenario: 同一 document_id 的聊天文档更新会到达 Service Bus 队列，必须严格按照 FIFO 顺序处理；不同 document_id 的更新则可以并行处理。
+question: 哪项 Service Bus 功能可以满足此要求？
+options:
+- id: a
+  text: 创建队列时启用 sessions（RequiresSession），并将 session_id 设为 document_id
+- id: b
+  text: 在现有队列上启用重复检测，而不更改消息
+- id: c
+  text: 让多个工作进程使用 ReceiveAndDelete 接收模式
+- id: d
+  text: 创建带有 subject 筛选器的 Event Grid system topic
+explanation:
+  correct: Service Bus sessions 可确保每个 session_id 内严格按照 FIFO 顺序处理，同时允许多个工作进程并发处理彼此独立的 session_id。
+  wrong:
+    b: 重复检测会丢弃 MessageId 相同的消息，但不会在多个工作进程之间强制执行 FIFO 处理顺序。
+    c: ReceiveAndDelete 会让多个工作进程并发处理消息，导致顺序错乱。
+    d: Event Grid 不保证严格的 FIFO 消息顺序。

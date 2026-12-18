@@ -1,0 +1,20 @@
+id: sc100-q-0052
+exam: sc-100
+lang: it
+scenario: Un team addetto alla conformità vuole impedire ai dipendenti di copiare su unità flash USB i file contrassegnati con l'etichetta di riservatezza Confidential o di caricarli su siti Web non approvati dai laptop aziendali Windows 11.
+question: Quale funzionalità di Microsoft Purview applica queste restrizioni direttamente sull'endpoint?
+options:
+- id: a
+  text: Azure Private Link
+- id: b
+  text: Azure Site Recovery
+- id: c
+  text: Microsoft Entra B2B Direct Connect
+- id: d
+  text: Microsoft Purview Endpoint DLP integrato con Sensitivity Labels
+explanation:
+  correct: Purview Endpoint DLP monitora e blocca le azioni non autorizzate sui file (copia su USB, stampa, caricamento tramite browser non approvato, appunti RDP) nei dispositivi Windows e macOS, in base alle etichette di riservatezza e ai SIT.
+  wrong:
+    a: Azure Private Link protegge l'accesso privato alle risorse Azure PaaS tramite VNet.
+    b: Azure Site Recovery gestisce la replica di emergenza delle VM.
+    c: B2B Direct Connect configura i canali condivisi di Teams tra organizzazioni.

@@ -1,0 +1,20 @@
+id: sc300-q-0029
+exam: sc-300
+lang: ko
+scenario: 원격 엔지니어링 팀이 Conditional Access를 사용해 SMB (포트 445), RDP (포트 3389), SSH (포트 22)로 내부 온-프레미스 서버에 VPN 없이 액세스해야 합니다.
+question: 어떤 Microsoft Entra 솔루션을 배포해야 하나요?
+options:
+- id: a
+  text: Global Secure Access 클라이언트 및 Private network connectors와 함께 Microsoft Entra Private Access
+- id: b
+  text: Microsoft Entra Application Proxy
+- id: c
+  text: 웹 콘텐츠 필터링만 사용하는 Microsoft Entra Internet Access
+- id: d
+  text: Enterprise applications의 암호 기반 SSO
+explanation:
+  correct: Microsoft Entra Private Access는 Global Secure Access 클라이언트와 아웃바운드 Private network connectors를 통해 SMB, RDP, SSH를 포함한 모든 TCP 또는 UDP 프로토콜에서 ZTNA를 제공합니다.
+  wrong:
+    b: Application Proxy는 HTTP 및 HTTPS 웹 애플리케이션만 지원하며 SMB, RDP 또는 SSH는 지원하지 않습니다.
+    c: Internet Access는 공용 웹 및 SaaS 트래픽의 송신을 제어하며 비공개 내부 네트워크 세그먼트는 제어하지 않습니다.
+    d: 암호 기반 SSO는 브라우저에서 웹 양식 자격 증명을 재생하며 SMB 또는 SSH를 터널링하지 않습니다.

@@ -1,0 +1,16 @@
+id: sc300-q-0045
+exam: sc-300
+lang: it
+scenario: "Un team di sicurezza desidera una funzionalità continua di Cloud Discovery per lo shadow IT su laptop remoti Windows e macOS e vuole bloccare i siti di archiviazione cloud non approvati su tali endpoint senza distribuire log collector per firewall."
+question: "Quale integrazione deve abilitare in Microsoft Defender for Cloud Apps?"
+options:
+  - { id: a, text: "Integrazione con Microsoft Defender for Endpoint con Enforce app access" }
+  - { id: b, text: "Solo report manuali Snapshot del firewall" }
+  - { id: c, text: "Microsoft Entra Connect Health" }
+  - { id: d, text: "Applicazioni aziendali collegate in My Apps" }
+explanation:
+  correct: "L'integrazione di Defender for Cloud Apps con Microsoft Defender for Endpoint invia in streaming telemetria continua di discovery dagli endpoint e applica in modo nativo i blocchi per le app Unsanctioned."
+  wrong:
+    b: "I report Snapshot richiedono caricamenti manuali dei log e non possono bloccare il traffico degli endpoint in modo continuo."
+    c: "Connect Health monitora AD DS locale, AD FS e Connect Sync, non lo shadow IT sugli endpoint."
+    d: "I riquadri collegati in My Apps non rilevano né bloccano il traffico web shadow IT."

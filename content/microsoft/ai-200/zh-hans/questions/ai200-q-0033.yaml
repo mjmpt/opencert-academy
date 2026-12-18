@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: zh-hans
+scenario: 你正在 Azure Managed Redis 中实现 LLM 语义缓存。一名工程师最初使用 KNN 1，却没有检查相似度分数，导致完全无关的问题返回了先前用户的缓存答案。
+question: 哪种查询模式可以防止缓存误命中并确保租户隔离？
+options:
+- id: a
+  text: 使用带有严格距离阈值的 VECTOR_RANGE，并通过 DIALECT 2 添加 @tenant TAG 预过滤
+- id: b
+  text: 将 KNN 1 增大到 KNN 10，并选择返回的最后一项
+- id: c
+  text: 每次进行语义缓存查找前都运行 KEYS *
+- id: d
+  text: 将距离度量从 COSINE 切换为 L2，并使用 DIALECT 1
+explanation:
+  correct: VECTOR_RANGE 只返回严格距离半径内的匹配项。将其与 @tenant TAG 过滤器和 DIALECT 2 结合使用，可以确保不会返回无关提示或其他租户的响应。
+  wrong:
+    b: 如果缓存中没有相似提示，KNN 10 仍会返回距离较远且无关的条目。
+    c: KEYS * 会阻塞 Redis 命令循环，也不会计算向量距离。
+    d: DIALECT 1 不接受参数化向量查询语法；在没有阈值的情况下切换度量仍会导致误命中。

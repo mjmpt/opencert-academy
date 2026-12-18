@@ -1,0 +1,20 @@
+id: sc100-q-0018
+exam: sc-100
+lang: ko
+scenario: 기업에서 Copilot Studio와 사용자 지정 Azure 앱 전반에 40개의 자율 AI 에이전트를 배포하고 있습니다. 현재 모든 에이전트가 후원자 소유권이나 에이전트별 Conditional Access 없이 단일 표준 Entra App Registration 암호를 공유합니다.
+question: 이 AI 에이전트를 관리하려면 어떤 Microsoft Entra 아키텍처를 설계해야 하나요?
+options:
+- id: a
+  text: 만료되지 않는 암호를 사용하는 동기화된 온프레미스 Active Directory 사용자 계정 40개를 만듭니다.
+- id: b
+  text: Agent Identity Blueprint, 지정된 인간 후원자, OAuth OBO 범위 지정, Agent Identity용 Conditional Access를 적용하는 Microsoft Entra Agent ID를 도입합니다.
+- id: c
+  text: 각 에이전트 프롬프트에 Global Administrator 사용자 이름과 암호를 삽입합니다.
+- id: d
+  text: 에이전트에서 토큰 오류가 발생하지 않도록 테넌트 전체에서 Conditional Access를 사용하지 않습니다.
+explanation:
+  correct: Microsoft Entra Agent ID는 blueprint에서 생성되는 전용 에이전트 ID를 제공하며 인간 후원자, 위임된 OBO 범위 지정, 비활성 정책, 위험 에이전트를 대상으로 하는 Conditional Access를 지원합니다.
+  wrong:
+    a: 온프레미스 AD 사용자 계정에는 에이전트 blueprint 계보, OBO/MCP 의미 체계, 에이전트 위험 점수가 없습니다.
+    c: 프롬프트에 Global Admin 자격 증명을 넣으면 테넌트 전체가 즉시 침해될 위험이 있습니다.
+    d: Conditional Access를 사용하지 않으면 테넌트 전체에서 Zero Trust 정책 평가가 제거됩니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: pt-br
+scenario: Uma tabela PostgreSQL tem um índice HNSW criado com vector_cosine_ops. Uma consulta RAG filtra com WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, mas retorna apenas 2 linhas para um tenant pequeno, embora existam 50 linhas.
+question: Por que a consulta retorna menos de 5 linhas e como melhorar o recall?
+options:
+- id: a
+  text: Recrie o índice como IVFFlat em uma tabela vazia antes de inserir linhas
+- id: b
+  text: O operador <=> calcula a distância L2 em vez da distância cosseno; altere o índice para vector_l2_ops
+- id: c
+  text: O PostgreSQL LIMIT 5 limita o número de varreduras do índice antes de verificar tenant_id
+- id: d
+  text: O índice HNSW aplica o filtro depois de inspecionar os candidatos de ef_search; aumente hnsw.ef_search com SET LOCAL dentro da transação ou habilite varreduras iterativas do índice
+explanation:
+  correct: Os índices ANN inspecionam os vizinhos globais mais próximos de ef_search antes de filtrar por tenant_id; aumentar hnsw.ef_search (com escopo definido por SET LOCAL) ou usar varreduras iterativas pesquisa mais profundamente até encontrar correspondências suficientes para LIMIT 5.
+  wrong:
+    a: Criar IVFFlat em uma tabela vazia produz clusters k-means degenerados e piora o recall.
+    b: <=> é o operador de distância cosseno e combina corretamente com vector_cosine_ops; mudar para vector_l2_ops desabilitaria o uso do índice.
+    c: LIMIT 5 limita as linhas de saída após o filtro WHERE, não é a causa principal dos resultados incompletos; um ef_search baixo reduz demais o conjunto de candidatos.

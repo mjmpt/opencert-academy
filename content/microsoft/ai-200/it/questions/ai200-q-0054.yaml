@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: it
+scenario: Gli ingegneri aggiornano cinque impostazioni correlate per la configurazione di RAG in Azure App Configuration e vogliono che i container Python in esecuzione acquisiscano tutte e cinque le modifiche in modo atomico, senza riavvii né letture parziali durante le modifiche.
+question: Come dovresti configurare l'aggiornamento dinamico in azure-appconfiguration-provider?
+options:
+- id: a
+  text: Inserire tutte e cinque le impostazioni in un unico segreto di Key Vault e riavviare i container
+- id: b
+  text: Registrare un singolo WatchKey('Sentinel') in refresh_on, aggiornare prima tutte e cinque le impostazioni e incrementare Sentinel per ultimo
+- id: c
+  text: Chiamare load() all'interno di ogni gestore di route HTTP in ingresso senza usare la cache
+- id: d
+  text: Rimuovere tutte le etichette e usare local.settings.json
+explanation:
+  correct: Monitorare una chiave sentinel tramite refresh_on assicura che config.refresh() ricarichi l'intero gruppo di configurazione solo dopo che tutte le modifiche sono state completate e Sentinel è stato aggiornato.
+  wrong:
+    a: Riavviare i container non soddisfa il requisito di aggiornamento dinamico senza riavvii e usa impropriamente Key Vault per impostazioni non segrete.
+    c: Chiamare load() a ogni richiesta HTTP causa latenza elevata e throttling verso App Configuration.
+    d: local.settings.json è un file locale di sviluppo per Azure Functions, non un archivio di configurazione distribuito e attivo.

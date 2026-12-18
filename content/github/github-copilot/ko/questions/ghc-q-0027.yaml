@@ -1,0 +1,20 @@
+id: ghc-q-0027
+exam: github-copilot
+lang: ko
+scenario: 보안 감사 담당자가 지난 90일 동안의 모든 Copilot 정책 변경과 GitHub.com agent 작업을 확인하고, 개발자가 어제 로컬 VS Code Copilot Chat prompt에 독점 코드를 붙여넣었는지도 검증해 달라고 요청합니다.
+question: 엔터프라이즈 관리자는 GitHub Enterprise audit log에서 무엇을 확인할 수 있나요?
+options:
+- id: a
+  text: agent 작업은 기록되지 않으므로 seat 할당 삭제만 확인할 수 있습니다
+- id: b
+  text: 지난 365일 동안의 모든 로컬 VS Code chat prompt와 inline completion을 확인할 수 있습니다
+- id: c
+  text: 정책 변경(`action:copilot`)과 GitHub.com agent 작업(`actor:Copilot`)은 확인할 수 있지만 로컬 IDE chat prompt는 확인할 수 없습니다
+- id: d
+  text: 사용자가 bash tab completion을 활성화했다면 로컬 Copilot CLI prompt를 확인할 수 있습니다
+explanation:
+  correct: audit log에는 180일 동안의 Copilot 플랜, 정책, seat 이벤트(`action:copilot`)와 GitHub.com agent 활동(`actor:Copilot`)이 보존되지만 로컬 client 세션 prompt는 명시적으로 제외됩니다.
+  wrong:
+    a: GitHub.com의 agent 활동은 기록되며 `actor:Copilot`으로 검색할 수 있습니다.
+    b: audit log는 180일 동안 보존되며 로컬 IDE prompt나 inline completion은 저장하지 않습니다.
+    d: shell completion은 로컬 CLI prompt를 GitHub Enterprise audit log에 기록하지 않습니다.

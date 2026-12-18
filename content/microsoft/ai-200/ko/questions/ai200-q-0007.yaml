@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: ko
+scenario: App Service 사용자 지정 컨테이너가 Key Vault 참조로 연결된 앱 설정에서 API 키를 읽습니다. Key Vault에서 시크릿을 교체한 뒤에도 App Service는 이전 시크릿 값을 계속 확인합니다.
+question: Key Vault 참조 URI에서 가장 가능성 높은 원인은 무엇입니까?
+options:
+- id: a
+  text: WEBSITES_PORT가 80 대신 443으로 설정되어 있습니다
+- id: b
+  text: 웹 앱 관리 ID에 Contributor 대신 Key Vault Secrets User 역할이 있습니다
+- id: c
+  text: SecretUri에 특정 32자 시크릿 버전 GUID가 포함되어 있습니다
+- id: d
+  text: 앱 설정 이름이 APPINSIGHTS_로 시작합니다
+explanation:
+  correct: SecretUri에 시크릿 버전 ID를 포함하면 App Service가 해당 버전으로 고정됩니다. 버전을 생략하면 App Service가 자동으로 최신 활성화 버전을 확인합니다.
+  wrong:
+    a: WEBSITES_PORT는 컨테이너 HTTP 라우팅을 제어하며 Key Vault 참조 확인에는 영향을 주지 않습니다.
+    b: Key Vault Secrets User는 시크릿 값을 확인하는 데 필요한 최소 권한 데이터 평면 역할입니다.
+    d: 앱 설정 이름은 Key Vault 시크릿 버전을 고정하지 않습니다.

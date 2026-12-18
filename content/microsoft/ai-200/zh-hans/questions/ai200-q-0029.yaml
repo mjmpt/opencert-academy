@@ -1,0 +1,20 @@
+id: ai200-q-0029
+exam: ai-200
+lang: zh-hans
+scenario: Python RAG 网关正在从旧版 Azure Cache for Redis 迁移到已启用 Microsoft Entra ID 身份验证并禁用访问密钥的 Azure Managed Redis。
+question: Python redis 客户端应使用哪个端口和身份验证配置？
+options:
+- id: a
+  text: 使用端口 10000、ssl=True，以及 redis-entraid 的 DefaultAzureCredential provider
+- id: b
+  text: 使用端口 6380 和静态 primary access key
+- id: c
+  text: 使用端口 6379，通过 managed identity 连接且不启用 TLS
+- id: d
+  text: 使用端口 6432 和 PgBouncer 凭据
+explanation:
+  correct: Azure Managed Redis 默认侦听 TLS 端口 10000；在 Python 中通过 redis-entraid 使用 ssl=True 对 Entra ID 身份进行身份验证。
+  wrong:
+    b: 端口 6380 是旧版 Azure Cache for Redis 的 TLS 端口，且静态访问密钥已禁用。
+    c: 端口 6379 使用非 TLS Redis，安全性不足，也不是 Azure Managed Redis 的端点端口。
+    d: 端口 6432 是 Azure Database for PostgreSQL 的 PgBouncer 端口。

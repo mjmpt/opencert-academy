@@ -1,0 +1,20 @@
+id: ai200-q-0022
+exam: ai-200
+lang: ru
+scenario: Служба на Python, использующая psycopg, подключается к Azure Database for PostgreSQL Flexible Server с помощью DefaultAzureCredential. При запуске подключения работают, но примерно через 70 минут начинают завершаться ошибками аутентификации.
+question: Из-за чего возникла задержка перед сбоем и как это исправить?
+options:
+- id: a
+  text: PostgreSQL автоматически отключил TLS через 60 минут; задайте sslmode=disable
+- id: b
+  text: Срок действия токена доступа Entra ID истек примерно через час; при создании новых подключений получайте новый токен для https://ossrdbms-aad.database.windows.net/.default
+- id: c
+  text: Индексы pgvector аннулируют клиентские сеансы через час
+- id: d
+  text: Для DefaultAzureCredential нужно перейти с psycopg на прямые вызовы HTTP REST API
+explanation:
+  correct: Срок действия токенов Microsoft Entra ID составляет около часа, поэтому пул подключений должен получать новый токен через DefaultAzureCredential при каждом открытии или повторном создании подключения.
+  wrong:
+    a: Azure Database for PostgreSQL требует TLS и отклоняет подключения с sslmode=disable.
+    c: Индексы pgvector не приводят к истечению срока действия подключений к базе данных.
+    d: PostgreSQL использует подключения по wire protocol через psycopg, а не конечную точку HTTP REST.

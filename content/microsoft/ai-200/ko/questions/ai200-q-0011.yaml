@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: ko
+scenario: Azure Kubernetes Service (AKS)의 임베딩 마이크로서비스는 시작 시 모델 가중치를 메모리에 로드하는 데 45초가 걸립니다. 배포 후 초기화가 완료되기 전에 Kubernetes가 CrashLoopBackOff 상태에서 Pod를 반복적으로 재시작합니다.
+question: Deployment manifest에서 어떤 probe를 변경하면 조기 재시작을 방지할 수 있나요?
+options:
+- id: a
+  text: 모든 probe를 제거하고 ClusterIP를 LoadBalancer로 설정합니다
+- id: b
+  text: Pod가 더 빨리 시작되도록 resources.limits.memory를 낮춥니다
+- id: c
+  text: livenessProbe가 실행되기 전에 모델 로드에 걸리는 45초 동안 작동하는 startupProbe를 추가합니다
+- id: d
+  text: 환경 변수를 ConfigMap에서 Ingress manifest로 옮깁니다
+explanation:
+  correct: startupProbe는 느리게 로드되는 컨테이너가 정상 상태를 보고할 때까지 liveness 및 readiness probe 검사를 비활성화하여 liveness에 따른 조기 재시작을 방지합니다.
+  wrong:
+    a: probe를 제거하면 준비되지 않은 Pod로 사용자 트래픽이 전달되고, 응답이 멈춘 프로세스도 감지되지 않습니다.
+    b: 메모리 제한을 낮추면 모델 로드가 빨라지는 대신 OOMKilled(exit code 137) 오류가 발생할 위험이 있습니다.
+    d: Ingress는 Layer 7 HTTP 라우팅을 처리하며 Pod 환경 변수를 제공하거나 probe에 따른 재시작에 영향을 주지 않습니다.

@@ -1,0 +1,16 @@
+id: sc100-q-0042
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen baut eine Bereitstellung mit Azure IoT Hub auf, die 100.000 intelligente Feldgateways verbindet. Sicherheitsvorgaben verbieten das Einbetten gemeinsam genutzter symmetrischer SAS-Schlüssel in die Geräte-Firmware."
+question: "Wie sollten sich Geräte im großen Maßstab sicher authentifizieren und bereitstellen?"
+options:
+  - { id: a, text: "Eine einzige iothubowner-Verbindungszeichenfolge von IoT Hub auf allen 100.000 Geräten gemeinsam nutzen" }
+  - { id: b, text: "Azure IoT Hub Device Provisioning Service (DPS) mit gerätespezifischen X.509-Zertifikaten oder TPM-2.0-Attestierung verwenden" }
+  - { id: c, text: "Alle Geräte über unverschlüsseltes HTTP auf Port 80 ohne TLS verbinden" }
+  - { id: d, text: "Geräte für eine Authentifizierung über interaktive Browser-MFA konfigurieren" }
+explanation:
+  correct: "IoT Hub DPS automatisiert die Zero-Touch-Bereitstellung ganzer Flotten mithilfe eindeutiger hardwaregestützter TPM-2.0- oder X.509-Zertifikate statt gemeinsam genutzter symmetrischer Schlüssel."
+  wrong:
+    a: "Die gemeinsame Nutzung einer iothubowner-Zeichenfolge ermöglicht es einem einzigen kompromittierten Gerät, den gesamten IoT Hub zu kontrollieren."
+    c: "Unverschlüsseltes HTTP setzt Gerätetelemetrie und Anmeldeinformationen dem Abfangen aus."
+    d: "Headless-IoT-Feldgeräte können keine interaktive Browser-MFA durch Benutzer durchführen."

@@ -1,0 +1,20 @@
+id: sc100-q-0056
+exam: sc-100
+lang: ja
+scenario: 開発者が季節限定のプロモーションサイト (promo.contoso.com) をホストする Azure App Service を削除しましたが、古い azurewebsites.net ホスト名を指す CNAME DNS レコードを削除し忘れました。
+question: このミスによって発生するアプリケーションライフサイクル上のセキュリティリスクは何ですか。また、どの Microsoft Defender サービスがこれを検出しますか？
+options:
+- id: a
+  text: ExpressRoute 内部の BGP ルートハイジャック。Purview DLP が検出する
+- id: b
+  text: Kerberos Golden Ticket の偽造。Windows LAPS が検出する
+- id: c
+  text: SQL Server Always Encrypted enclave のオーバーフロー。Azure Backup が検出する
+- id: d
+  text: 削除済みサブドメインの DNS を悪用した乗っ取り。Microsoft Defender for App Service と Defender EASM が検出する
+explanation:
+  correct: 削除済み App Service を指す DNS CNAME を残すと、攻撃者が同じ azurewebsites.net 名を登録し、promo.contoso.com を乗っ取ることができます。Defender for App Service と Defender EASM は、参照先のない DNS レコードを検出します。
+  wrong:
+    a: BGP ルーティングは、参照先のなくなった CNAME ホスト名とは関係ありません。
+    b: Golden Ticket はオンプレミスの Kerberos 認証に影響するもので、パブリック Web の CNAME レコードとは関係ありません。
+    c: Always Encrypted enclave は SQL メモリを保護する機能であり、削除済み App Service の DNS とは関係ありません。

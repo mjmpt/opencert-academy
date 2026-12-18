@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: ar
+scenario: يريد فريق العمليات إرسال إشعارات فورية كل دقيقة إلى قائمة بريد إلكتروني جماعية للمناوبين وإلى webhook كلما ارتفعت DeadletteredMessages في Service Bus فوق الصفر، بالإضافة إلى تنبيه منفصل عندما يتجاوز زمن استجابة RAG المخصص عند المئين 95 ثلاث ثوانٍ.
+question: ما إعداد تنبيهات Azure Monitor الأنسب؟
+options:
+- id: a
+  text: استعلام KQL يدوي ينفذه مهندس مرة واحدة أسبوعيًا
+- id: b
+  text: تنبيه Activity Log لعدد الرسائل الميتة في Service Bus من دون Action Group
+- id: c
+  text: تنبيهان من نوع Log Search Alerts يستطلعان AzureActivity كل 60 دقيقة
+- id: d
+  text: تنبيه Metric Alert على DeadletteredMessages في Service Bus وتنبيه Log Search Alert (KQL) على AppRequests، وكلاهما موصول بـ Action Group
+explanation:
+  correct: تقيّم تنبيهات المقاييس عدادات المنصة الرقمية مثل DeadletteredMessages بسرعة وبتواتر دقيقة واحدة، وتقيّم تنبيهات Log Search استعلامات KQL عن المئينات في AppRequests، بينما ترسل Action Groups الإشعارات وطلبات webhook.
+  wrong:
+    a: تفوت الاستعلامات اليدوية الأسبوعية الحوادث التشغيلية.
+    b: تراقب تنبيهات Activity Log عمليات إدارة ARM بدلًا من أعداد الرسائل، كما أن التنبيهات من دون Action Groups لا ترسل إشعارات.
+    c: لا يحتوي AzureActivity على أعداد قوائم Service Bus أو زمن استجابة AppRequests.

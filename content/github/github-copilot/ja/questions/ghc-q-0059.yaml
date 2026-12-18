@@ -1,0 +1,20 @@
+id: ghc-q-0059
+exam: github-copilot
+lang: ja
+scenario: 企業VPNとHTTPプロキシを経由している環境で、VS Codeのインラインコード補完が失敗します。`curl --verbose -x http://proxy.corp:8080 -i -L https://copilot-proxy.githubusercontent.com/_ping`を実行すると証明書の失効確認エラーで失敗し、`--insecure`を追加した場合にだけ成功します。
+question: 根本原因と適切な対処方法は何ですか？
+options:
+- id: a
+  text: Copilotのエンドポイントは信頼できない自己署名証明書を使うため、本番環境でも`--insecure`を常に有効にしておく
+- id: b
+  text: GitHub Copilotの補完にはport 80のHTTP通信が必要なので、VS CodeでHTTPSを無効にする
+- id: c
+  text: ワークステーションの信頼ストアに企業プロキシのルートまたは中間CA証明書がありません。TLS検証を無効にしたままにせず、企業CA証明書を正しくインストールする
+- id: d
+  text: '`api.githubcopilot.com/_ping`を代わりにテストし、OS設定からプロキシURLを削除する'
+explanation:
+  correct: '`curl`テストが証明書の検証または失効確認で失敗し、`--insecure`を付けた場合にだけ成功するなら、TLSを検査するプロキシのCA証明書がクライアントで信頼されていません。SSLチェックを回避せず、企業CA証明書を正しくインストールしてください。'
+  wrong:
+    a: 証明書の検証を恒久的に回避すると、中間者攻撃によってトークンやコードが危険にさらされます。
+    b: CopilotにはHTTPS（port 443）が必要です。平文のHTTPは使いません。
+    d: '`api.githubcopilot.com/_ping`はChat接続をテストし、`copilot-proxy.githubusercontent.com/_ping`は補完機能をテストします。どちらも、信頼されていないプロキシCAの問題は解決しません。'

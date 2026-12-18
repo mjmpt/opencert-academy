@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: ar
+scenario: تضيف تتبّعًا موزعًا إلى خدمة Python FastAPI مصغّرة جديدة تستهدف Azure Application Insights باستخدام OpenTelemetry.
+question: ما الحزمة واستدعاء التهيئة اللذان يمثلان مسار Microsoft الموصى به لإضافة أدوات OpenTelemetry؟
+options:
+- id: a
+  text: اكتب سجلات HTTP خامًا إلى stdout من دون ترويسات سياق التتبّع
+- id: b
+  text: ثبّت opencensus-ext-azure واستخدم Instrumentation Key فقط
+- id: c
+  text: ثبّت azure-monitor-opentelemetry واستدعِ configure_azure_monitor() عند بدء التشغيل مع APPLICATIONINSIGHTS_CONNECTION_STRING
+- id: d
+  text: استخدم إعدادات التشخيص في ACR بدلًا من إضافة أدوات إلى التطبيق
+explanation:
+  correct: يُعد Azure Monitor OpenTelemetry Distro (azure-monitor-opentelemetry)، الذي تتم تهيئته عبر configure_azure_monitor() وباستخدام سلسلة اتصال، تكامل OTel القياسي لـ Python.
+  wrong:
+    a: تفتقر سجلات stdout العادية إلى ترابط W3C traceparent عبر انتقالات HTTP وService Bus.
+    b: أصبح OpenCensus قديمًا، كما أن مفاتيح Instrumentation Key وحدها مهملة لصالح سلاسل الاتصال.
+    d: تلتقط إعدادات تشخيص ACR أحداث السجل، لا مقاطع الشفرة والتبعيات في FastAPI.

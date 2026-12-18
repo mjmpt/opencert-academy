@@ -1,0 +1,20 @@
+id: ghc-q-0027
+exam: github-copilot
+lang: ja
+scenario: セキュリティ監査担当者が、過去90日間のCopilotポリシー変更とGitHub.comでのエージェント操作をすべて確認するとともに、開発者が昨日、VS CodeのCopilot Chatのプロンプトに機密コードを貼り付けたかどうかを確認したいと考えています。
+question: エンタープライズ管理者はGitHub Enterpriseの監査ログから何を取得できますか？
+options:
+- id: a
+  text: シート割り当ての削除のみ。エージェント操作は記録されないため
+- id: b
+  text: 過去365日間の、ローカルVS Codeのチャットプロンプトとインライン補完のすべて
+- id: c
+  text: ポリシー変更（`action:copilot`）とGitHub.comでのエージェント操作（`actor:Copilot`）。ただし、ローカルIDEのチャットプロンプトは取得できない
+- id: d
+  text: ユーザーがbashのタブ補完を有効にしていれば、ローカルのCopilot CLIプロンプト
+explanation:
+  correct: 監査ログにはCopilotのプラン、ポリシー、シートに関するイベント（`action:copilot`）とGitHub.comでのエージェントのアクティビティ（`actor:Copilot`）が180日間保持されます。一方、ローカルクライアントのセッションプロンプトは明示的に除外されています。
+  wrong:
+    a: GitHub.comでのエージェントのアクティビティは記録され、`actor:Copilot`で検索できます。
+    b: 監査ログの保持期間は180日間です。ローカルIDEのプロンプトやインライン補完は保存されません。
+    d: シェル補完によって、ローカルのCLIプロンプトがGitHub Enterpriseの監査ログに記録されることはありません。

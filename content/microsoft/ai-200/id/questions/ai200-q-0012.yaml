@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: id
+scenario: Anda menerapkan manifest Deployment dan Service ClusterIP di AKS dengan kubectl apply. Semua Pod berstatus Running dan Ready, tetapi permintaan melalui Service gagal dan kubectl get endpoints menampilkan <none>.
+question: Apa yang harus diperiksa terlebih dahulu dalam manifest?
+options:
+- id: a
+  text: Apakah nilai ConfigMap dikodekan dengan base64
+- id: b
+  text: Apakah kebijakan retensi ACR ditetapkan selama 7 hari
+- id: c
+  text: Apakah az aks get-credentials menggunakan --admin
+- id: d
+  text: Apakah Service.spec.selector cocok dengan label template Pod di Deployment
+explanation:
+  correct: Kubernetes Service mengisi endpoint hanya dengan Pod berstatus Ready yang labelnya cocok dengan Service.spec.selector. Endpoint kosong pada Pod berstatus Ready menunjukkan ketidakcocokan selector.
+  wrong:
+    a: ConfigMap menyimpan kunci teks biasa dan tidak mengatur pemilihan label Service ke Pod.
+    b: Kebijakan retensi ACR tidak memengaruhi penemuan endpoint Kubernetes Service untuk Pod yang sudah berjalan.
+    c: Kredensial kubectl mengatur akses klien ke API, bukan pencocokan endpoint kube-proxy di dalam cluster.

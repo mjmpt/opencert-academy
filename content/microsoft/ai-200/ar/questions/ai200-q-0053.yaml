@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: ar
+scenario: تستخدم خدمة Python Azure App Configuration مع مرجع إلى Key Vault (OpenAI:ApiKey) تحت التسمية prod. لدى الهوية المُدارة للتطبيق دور App Configuration Data Reader، لكن تحميل الإعدادات يفشل عند حل OpenAI:ApiKey.
+question: لماذا فشل حل مرجع Key Vault؟
+options:
+- id: a
+  text: تحتاج الهوية المُدارة للتطبيق أيضًا إلى دور Key Vault Secrets User في Key Vault المستهدف
+- id: b
+  text: يجب منح App Configuration دور Key Vault Administrator لنسخ قيم الأسرار داخليًا
+- id: c
+  text: لا يمكن استخدام مراجع Key Vault مع تسميات بيئة مثل prod
+- id: d
+  text: يجب حذف مفتاح Sentinel قبل حل مراجع Key Vault
+explanation:
+  correct: لا يخزّن App Configuration سوى مؤشر URI للسر؛ ويحل موفّر Python المرجع مباشرةً من Key Vault باستخدام بيانات اعتماد التطبيق نفسه، ما يتطلب دور Key Vault Secrets User.
+  wrong:
+    b: لا يعمل App Configuration كوسيط لنسخ الأسرار بنص واضح من Key Vault.
+    c: تعمل مراجع Key Vault مع تسميات مثل prod كما تعمل الإعدادات العادية.
+    d: يُستخدم مفتاح Sentinel للتحديث الديناميكي ولا يمنع حل مرجع Key Vault.

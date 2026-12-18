@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: zh-hant
+scenario: 目錄擁有者希望將權限委派給團隊主管，讓其在 Marketing 目錄中為現有資源建立 access package，但不允許該主管將任意租用戶群組或 SharePoint 網站加入目錄。
+question: 應將哪個 entitlement management 角色指派給團隊主管？
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Access package managers 可以使用已加入該目錄的資源建立及設定 access packages 和原則，但不能新增資源。
+  wrong:
+    a: Identity Governance Administrator 在所有目錄和資源中擁有全租用戶範圍的權限。
+    c: Catalog owners 可以在目錄中新增和移除任意資源。
+    d: User Administrator 不是委派的目錄套件角色，無法管理 entitlement catalogs。

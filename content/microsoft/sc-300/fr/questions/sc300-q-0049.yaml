@@ -1,0 +1,20 @@
+id: sc300-q-0049
+exam: sc-300
+lang: fr
+scenario: Une entreprise veut empêcher tout employé qui détient déjà le package d’accès Finance-Auditor de demander le package d’accès Engineering-Prod-Deploy dans la gestion des droits Microsoft Entra.
+question: Quelle fonctionnalité devez-vous configurer ?
+options:
+- id: a
+  text: Incompatible access packages (separation of duties)
+- id: b
+  text: Group expiration policy
+- id: c
+  text: Dynamic user membership rules
+- id: d
+  text: Connected organizations external sponsors
+explanation:
+  correct: La définition de packages d’accès incompatibles impose la séparation des tâches en empêchant les utilisateurs de détenir ou de demander des packages mutuellement exclusifs.
+  wrong:
+    b: Group expiration supprime les groupes Microsoft 365 inactifs et ne bloque pas les demandes conflictuelles.
+    c: L’appartenance dynamique ne peut pas être utilisée comme ressource de gestion des droits ni imposer l’exclusion entre plusieurs packages.
+    d: Les sponsors externes approuvent les demandes d’accès des partenaires au lieu de bloquer les demandes conflictuelles d’utilisateurs internes.

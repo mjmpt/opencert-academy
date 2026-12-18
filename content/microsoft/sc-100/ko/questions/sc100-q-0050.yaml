@@ -1,0 +1,20 @@
+id: sc100-q-0050
+exam: sc-100
+lang: ko
+scenario: SOC는 사용자가 Microsoft Teams 메시지와 이메일의 무기화된 URL을 클릭하지 못하게 하고, 전달 후 발견된 피싱 이메일을 모든 받은 편지함에서 자동으로 제거하며, 모의 피싱 캠페인도 실행해야 합니다.
+question: 이 모든 기능을 제공하는 Microsoft Defender for Office 365 등급은 무엇인가요?
+options:
+- id: a
+  text: Exchange Online Protection (EOP)만 사용합니다.
+- id: b
+  text: Microsoft Defender for Office 365 Plan 2
+- id: c
+  text: Microsoft Defender for Storage
+- id: d
+  text: Azure Web Application Firewall
+explanation:
+  correct: Defender for Office 365 Plan 2는 Plan 1의 Safe Links/Safe Attachments 기능(이메일 및 Teams 전체 지원)에 Automated Investigation and Response (AIR), ZAP, Threat Explorer, Attack Simulation Training을 결합합니다.
+  wrong:
+    a: EOP는 기본 스팸 방지 및 맬웨어 방지를 제공하지만 Safe Links, Safe Attachments, AIR, Attack Simulation Training은 제공하지 않습니다.
+    c: Defender for Storage는 Azure Blob 및 Files Storage Account를 보호합니다.
+    d: Azure WAF는 HTTP/HTTPS 웹 앱을 보호하며 Teams나 이메일 피싱 캠페인은 보호하지 않습니다.

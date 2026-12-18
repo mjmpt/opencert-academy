@@ -1,0 +1,16 @@
+id: sc300-q-0041
+exam: sc-300
+lang: fr
+scenario: "Un portail web interne inscrit dans votre locataire Microsoft Entra sera utilisé par vos propres employés ainsi que par des sous-traitants invités B2B qui disposent déjà de comptes invités dans votre annuaire."
+question: "Quelle option Types de comptes pris en charge (Supported account types) devez-vous sélectionner lors de l'inscription de l'application ?"
+options:
+  - { id: a, text: "Comptes dans cet annuaire d'organisation uniquement (Locataire unique / Single tenant)" }
+  - { id: b, text: "Comptes dans tout annuaire d'organisation (Multilocataire / Multitenant)" }
+  - { id: c, text: "Comptes dans tout annuaire d'organisation et comptes Microsoft personnels" }
+  - { id: d, text: "Comptes Microsoft personnels uniquement" }
+explanation:
+  correct: "Les invités B2B s'authentifient via des comptes invités au sein de votre locataire ; les applications internes utilisées par des employés et des invités B2B doivent donc utiliser une inscription à locataire unique."
+  wrong:
+    b: "Le mode multilocataire est destiné aux produits SaaS desservant des organisations Entra externes sans comptes invités dans votre locataire."
+    c: "L'ajout d'annuaires externes et de comptes Microsoft personnels élargit inutilement la surface d'authentification."
+    d: "Les comptes Microsoft personnels uniquement bloquent les employés Entra de l'entreprise."

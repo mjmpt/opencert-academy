@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: ru
+scenario: Бессерверные Azure Functions и Container Apps масштабируются до 80 реплик во время загрузки данных и исчерпывают max_connections на PostgreSQL Flexible Server уровня General Purpose.
+question: Какую встроенную функцию следует включить и к какому TCP-порту должны подключаться приложения?
+options:
+- id: a
+  text: Перейдите на уровень Burstable, чтобы увеличить max_connections
+- id: b
+  text: Включите встроенный PgBouncer и продолжайте подключаться через порт 5432
+- id: c
+  text: Включите встроенный PgBouncer и подключайтесь через порт 6432
+- id: d
+  text: Отключите шифрование TLS на порту 5432
+explanation:
+  correct: Встроенный PgBouncer (доступен на уровнях General Purpose и Memory Optimized) мультиплексирует клиентские подключения через порт 6432 на меньший пул серверных подключений PostgreSQL.
+  wrong:
+    a: На уровне Burstable лимиты подключений ниже, и встроенный PgBouncer не поддерживается.
+    b: Порт 5432 обеспечивает прямое подключение к PostgreSQL в обход пула PgBouncer.
+    d: Отключение TLS не решает проблему исчерпания подключений и по умолчанию не разрешено.

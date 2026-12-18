@@ -1,0 +1,16 @@
+id: sc300-q-0045
+exam: sc-300
+lang: fr
+scenario: "Une équipe de sécurité souhaite une découverte continue des applications cloud (Cloud Discovery) du shadow IT sur les ordinateurs portables Windows et macOS distants et veut bloquer les sites de stockage cloud non approuvés sur ces terminaux sans déployer de collecteurs de journaux de pare-feu."
+question: "Quelle intégration devez-vous activer dans Microsoft Defender for Cloud Apps ?"
+options:
+  - { id: a, text: "L'intégration Microsoft Defender for Endpoint avec l'application de l'accès aux applications (Enforce app access)" }
+  - { id: b, text: "Des rapports d'instantané (Snapshot) manuels de pare-feu uniquement" }
+  - { id: c, text: "Microsoft Entra Connect Health" }
+  - { id: d, text: "Des applications d'entreprise liées dans Mes applications (My Apps)" }
+explanation:
+  correct: "L'intégration de Defender for Cloud Apps avec Microsoft Defender for Endpoint diffuse en continu la télémétrie de découverte des terminaux et applique nativement le blocage des applications non approuvées (Unsanctioned)."
+  wrong:
+    b: "Les rapports d'instantané nécessitent des téléversements manuels de journaux et ne peuvent pas bloquer le trafic des terminaux en continu."
+    c: "Connect Health surveille AD DS, AD FS et Connect Sync en local, pas le shadow IT sur les terminaux."
+    d: "Les vignettes liées dans My Apps ne découvrent ni ne bloquent le trafic web du shadow IT."

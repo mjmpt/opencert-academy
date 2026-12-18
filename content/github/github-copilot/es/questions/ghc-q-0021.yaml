@@ -1,0 +1,20 @@
+id: ghc-q-0021
+exam: github-copilot
+lang: es
+scenario: Durante una tarea de refactorización extensa en VS Code Agent mode, leer veinte archivos de esquemas heredados satura la ventana de contexto de la conversación principal. El desarrollador quiere delegar el análisis de esos archivos a un trabajador aislado que devuelva solo un resumen conciso.
+question: ¿Qué capacidad debería habilitar e invocar el desarrollador, y qué restricción se aplica?
+options:
+- id: a
+  text: Habilitar `runSubagent`; el subagente usa una ventana de contexto aislada y no puede crear subagentes anidados
+- id: b
+  text: Habilitar `Copilot Spaces`; Spaces ejecuta comandos de terminal automáticamente en el shell del usuario
+- id: c
+  text: Habilitar `PR summaries`; los resúmenes ejecutan subsesiones aisladas en archivos locales
+- id: d
+  text: Habilitar `Edit mode`; los subagentes se detienen en cada lectura de archivo para solicitar aprobación interactiva y crean subagentes anidados
+explanation:
+  correct: Habilitar `runSubagent` delega las tareas pesadas a un agente aislado con su propia ventana de contexto; los subagentes se ejecutan sin detenerse para recibir comentarios, devuelven solo el resultado final y no pueden crear otros subagentes.
+  wrong:
+    b: Copilot Spaces organiza contexto compartido para preguntas y respuestas; no ejecuta comandos de terminal locales.
+    c: PR summaries genera resúmenes de texto de las diferencias de pull requests en GitHub.com.
+    d: Los subagentes trabajan de forma independiente, sin detenerse para recibir comentarios del usuario, y no pueden crear subagentes anidados.

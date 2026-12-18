@@ -1,0 +1,16 @@
+id: sc100-q-0023
+exam: sc-100
+lang: de
+scenario: "Eine Organisation möchte dauerhafte Zuweisungen für Global Administrator und Azure Subscription Owner abschaffen und dennoch einen Notfallzugriff behalten, falls Conditional Access oder MFA ausfallen."
+question: "Was sollte der Architekt entwerfen?"
+options:
+  - { id: a, text: "Jedem Mitglied des IT-Helpdesks dauerhaft Global Administrator zuweisen" }
+  - { id: b, text: "Alle Konten einschließlich der Notfallkonten hinter PIM-Genehmigung und Conditional Access legen" }
+  - { id: c, text: "Administratorzuweisungen auf Microsoft Entra PIM Eligible mit JIT-Aktivierung umstellen und zwei überwachte reine Cloud-Notfallkonten ohne CA und PIM vorhalten" }
+  - { id: d, text: "Nach der Einrichtung alle Global-Administrator-Konten löschen" }
+explanation:
+  correct: "Entra PIM beseitigt dauerhafte Berechtigungen über Eligible-Zuweisungen mit JIT-Aktivierung, während zwei reine Cloud-Notfallkonten ohne Conditional Access und PIM die Wiederherstellung des Mandanten bei Identitätsausfällen gewährleisten."
+  wrong:
+    a: "Ein dauerhafter Global Admin für den Helpdesk verstößt gegen Least Privilege und die Isolation im Enterprise Access Model."
+    b: "Werden Notfallkonten CA oder PIM unterworfen, droht bei einem Richtlinien- oder MFA-Ausfall die Aussperrung aller Administratoren."
+    d: "Das Löschen aller Global Admins macht den Mandanten für eine Control-Plane-Wiederherstellung unverwaltbar."

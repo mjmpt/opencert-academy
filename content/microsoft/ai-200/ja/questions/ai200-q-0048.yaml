@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: ja
+scenario: Container App のマネージド ID が、RBAC 対応 Azure Key Vault で SecretClient.get_secret を呼び出す必要があります。現在、この ID には vault の Contributor ロールがありますが、get_secret は 403 Forbidden を返します。
+question: 最小特権で 403 エラーを解消できるロール割り当てはどれですか？
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: リソースグループの Owner
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor は vault のプロパティのみを管理します。Key Vault Secrets User は、シークレット値の読み取りに必要な最小特権の data-plane 権限を付与します。
+  wrong:
+    a: Storage Blob Data Contributor は Azure Storage へのアクセスを許可するロールであり、Key Vault には適用されません。
+    b: Key Vault Administrator は keys、secrets、certificates の全権限を付与するため、読み取り専用アプリに対する最小特権の要件を満たしません。
+    c: Owner は ARM control-plane のロールであり、Azure RBAC では data-plane のシークレット読み取り権限を付与しません。

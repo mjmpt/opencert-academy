@@ -1,0 +1,20 @@
+id: sc100-q-0036
+exam: sc-100
+lang: zh-hans
+scenario: 某混合企业在 Azure 和 AWS 中运行 Windows Server 与 Red Hat Enterprise Linux 服务器。要求包括文件完整性监控（FIM）、即时 VM 访问（JIT）、EDR 保护，以及每个节点每天 500 MB 的免费安全日志引入量。
+question: 哪项 Microsoft Defender for Cloud 计划能满足这四项服务器要求？
+options:
+- id: a
+  text: Microsoft Defender for Office 365 Plan 1
+- id: b
+  text: Microsoft Defender for Servers Plan 1
+- id: c
+  text: 仅使用 Foundational CSPM
+- id: d
+  text: Microsoft Defender for Servers Plan 2
+explanation:
+  correct: Defender for Servers Plan 2 包含 MDE Plan 2 EDR、文件完整性监控、JIT VM 访问、自适应应用程序控制、无代理扫描，以及每个节点每天 500 MB 的免费安全日志引入量。
+  wrong:
+    a: Defender for Office 365 保护电子邮件和协作工作区，而不是操作系统服务器。
+    b: Defender for Servers Plan 1 提供 MDE Plan 2 EDR 和漏洞管理，但不包含 FIM、JIT 和每天 500 MB 的日志引入权益。
+    c: Foundational CSPM 不会部署运行时 EDR、FIM 或 JIT 访问。

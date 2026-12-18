@@ -1,0 +1,16 @@
+id: sc100-q-0053
+exam: sc-100
+lang: de
+scenario: "Während der Entwurfsphase eines neuen Finanzportals für Kunden möchte ein Architekt Autorisierungsfehler auf Designebene und Risiken an Vertrauensgrenzen erkennen, bevor Entwicklungsteams Anwendungscode schreiben."
+question: "Welche Praxis sollte am Design-Gate vorgeschrieben werden?"
+options:
+  - { id: a, text: "STRIDE-Bedrohungsmodellierung anhand von Datenflussdiagrammen über jede Vertrauensgrenze hinweg" }
+  - { id: b, text: "Einen externen Netzwerk-Portscan nach dem Produktionsstart ausführen" }
+  - { id: c, text: "Azure Update Manager auf dem Build-Server bereitstellen" }
+  - { id: d, text: "Die DTU-Kapazität von Azure SQL erhöhen" }
+explanation:
+  correct: "Die STRIDE-Bedrohungsmodellierung über Datenflussdiagramme deckt Designfehler in den Bereichen Spoofing, Tampering, Repudiation, Information Disclosure, DoS und Elevation of Privilege vor Beginn der Implementierung auf."
+  wrong:
+    b: "Portscans nach dem Start erkennen keine Fehler in der Geschäftslogik oder Autorisierungsarchitektur."
+    c: "Update Manager patcht Betriebssystempakete und prüft keine Vertrauensgrenzen der Softwarearchitektur."
+    d: "Das Skalieren der SQL-Rechenleistung behebt keine architektonischen Sicherheitsbedrohungen."

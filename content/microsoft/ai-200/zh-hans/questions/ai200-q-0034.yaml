@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: zh-hans
+scenario: 某个 Azure Managed Redis 实例存储了计算得到的产品目录 embeddings，重新生成这些 embeddings 需要三小时。你希望在主节点和副本节点都发生故障时，缓存能够自动恢复。
+question: 哪种配置可以避免这些 embeddings 被静默逐出或丢失？
+options:
+- id: a
+  text: 将 maxmemory-policy 设为 allkeys-lru 并禁用 persistence
+- id: b
+  text: 启用 RDB 或 AOF persistence，并将 maxmemory-policy 设为 noeviction
+- id: c
+  text: 使用带有 60 秒 TTL 的 volatile-lru，且不启用 persistence
+- id: d
+  text: 改用没有高可用性的非集群开发缓存
+explanation:
+  correct: RDB snapshots 或 AOF persistence 可以在灾难性故障后重建缓存数据，而 noeviction 则可防止 Redis 在内存压力下静默丢弃产品目录向量。
+  wrong:
+    a: 内存占满时，allkeys-lru 会静默逐出已存储的向量；禁用 persistence 会导致故障时所有数据丢失。
+    c: 60 秒 TTL 会让 embeddings 每分钟过期，且没有备份可用于恢复。
+    d: 禁用 HA 会降低可用性，也不会将数据持久化到磁盘。

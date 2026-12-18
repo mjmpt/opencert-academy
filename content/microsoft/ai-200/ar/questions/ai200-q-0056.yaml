@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: ar
+scenario: تصدّر ثلاث خدمات Python مصغّرة مقاطع OpenTelemetry إلى مورد Application Insights نفسه. في Application Map، تندمج الخدمات الثلاث في عقدة مجهولة واحدة، ويؤدي أخذ العينات إلى قطع التتبّعات بين الخدمات.
+question: ما الإصلاحان اللذان يعالجان فصل الخدمات في Application Map والحفاظ على أخذ العينات الموزع سليمًا؟
+options:
+- id: a
+  text: سجّل كل شيء بمستوى Debug في ContainerAppSystemLogs_CL
+- id: b
+  text: عيّن APPINSIGHTS_INSTRUMENTATIONKEY نفسه وعطّل ترويسات traceparent
+- id: c
+  text: استخدم أخذ عينات أوليًا عشوائيًا مستقلًا لكل خدمة من دون تمرير قرار العينة من الأصل
+- id: d
+  text: عيّن قيمة OTEL_SERVICE_NAME مختلفة لكل خدمة مصغّرة، واستخدم أخذ عينات قائمًا على الأصل عبر sampling_ratio
+explanation:
+  correct: تعيّن OTEL_SERVICE_NAME قيمة cloud_RoleName (AppRoleName)، بحيث تظهر لكل خدمة عقدتها الخاصة في Application Map، ويحترم أخذ العينات القائم على الأصل قرار أخذ العينة الوارد عبر traceparent.
+  wrong:
+    a: لا تملأ سجلات النظام عقد الخدمات في Application Map ولا تصلح أخذ عينات OTel المعطوب.
+    b: يؤدي تعطيل traceparent إلى قطع ترابط التتبّع الموزع بين الخدمات.
+    c: يؤدي أخذ العينات المستقل وغير المنسّق إلى إسقاط المقاطع الفرعية التي أبقت عينات آبائها، ما ينتج تتبّعات جزئية معطوبة.

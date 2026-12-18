@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: it
+scenario: Per un’applicazione aziendale, l’opzione Assegnazione obbligatoria? è impostata su Sì e al gruppo padre SG-All-Engineering è assegnato l’accesso. I membri del gruppo di sicurezza annidato SG-QA-Team, che appartiene a SG-All-Engineering, segnalano un errore che indica che non sono assegnati all’applicazione.
+question: Perché i membri di SG-QA-Team vengono bloccati e come devi risolvere il problema?
+options:
+- id: a
+  text: I certificati SAML sono scaduti; carica un nuovo certificato di firma
+- id: b
+  text: L’appartenenza ai gruppi annidati non viene valutata per le assegnazioni alle app aziendali; assegna SG-QA-Team direttamente oppure usa un gruppo Utenti dinamico
+- id: c
+  text: Imposta Visibile agli utenti? su No in Proprietà
+- id: d
+  text: Aggiungi l’app a una raccolta di applicazioni di My Apps
+explanation:
+  correct: Le assegnazioni alle applicazioni aziendali di Microsoft Entra non vengono ereditate dai gruppi annidati. Devi assegnare direttamente i gruppi figlio oppure popolare un gruppo Utenti dinamico.
+  wrong:
+    a: La scadenza del certificato causa un errore di firma per tutti gli utenti, non un errore di mancata assegnazione limitato ai membri di un gruppo annidato.
+    c: Visibile agli utenti? nasconde solo il riquadro in My Apps e non risolve la valutazione dei gruppi annidati.
+    d: Le raccolte di applicazioni organizzano le schede in My Apps, ma non concedono autorizzazioni.

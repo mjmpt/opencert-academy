@@ -1,0 +1,20 @@
+id: sc100-q-0015
+exam: sc-100
+lang: zh-hant
+scenario: 某 SOC 需要將 AWS CloudTrail 和 GuardDuty 記錄擷取至 Microsoft Sentinel，且不希望在 Azure 中儲存長期有效的 AWS IAM 使用者存取金鑰。
+question: Sentinel AWS connector 應如何驗證？
+options:
+- id: a
+  text: 透過 HTTPS 將 CloudTrail S3 bucket 設為可公開讀取
+- id: b
+  text: 建立 AWS root 帳戶存取金鑰，並貼到 Sentinel workbook 中
+- id: c
+  text: 使用設定跨帳戶 OIDC／STS AssumeRole 信任的 AWS IAM 角色，並搭配 SQS／S3 擷取管線
+- id: d
+  text: 在 AWS VPC 中部署 Azure Bastion 主機，透過 RDP 擷取記錄
+explanation:
+  correct: Microsoft Sentinel AWS connector 使用具 STS AssumeRole 信任設定（以及 External ID）的 IAM 角色，透過 SQS 從 S3 讀取已加密的 CloudTrail／GuardDuty 記錄，無須使用靜態 IAM 使用者金鑰。
+  wrong:
+    a: 公開 S3 bucket 會將敏感的雲端稽核追蹤暴露給整個網際網路。
+    b: Root 存取金鑰違反最低權限原則，並帶來極大的影響範圍風險。
+    d: Azure Bastion 提供對 Azure VM 的互動式 RDP／SSH 存取，不會擷取 AWS 記錄。

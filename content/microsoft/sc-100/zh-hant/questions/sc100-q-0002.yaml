@@ -1,0 +1,20 @@
+id: sc100-q-0002
+exam: sc-100
+lang: zh-hant
+scenario: 某組織使用 Recovery Services vault 中的 Azure Backup，保護正式環境 Azure VM 和 SQL 資料庫。領導層希望確保即使攻擊者入侵 Subscription Owner 帳戶，也無法縮短備份保留期間或停用 soft delete。
+question: 哪種架構設計可以防止遭入侵的 Subscription Owner 篡改復原點？
+options:
+- id: a
+  text: 啟用 Azure Site Recovery，將資料持續複寫至配對的次要區域
+- id: b
+  text: 設定 Locked Immutable Vault，搭配 Always-on Soft Delete，並使用位於另一個訂用帳戶中的 Resource Guard 進行 Multi-user authorization
+- id: c
+  text: 將 Recovery Services vault 移至與正式環境 VM 相同的資源群組，並指派 RBAC Reader
+- id: d
+  text: 在 Recovery Services vault 啟用 Microsoft 管理的加密金鑰
+explanation:
+  correct: locked Immutable Vault 可防止縮短保留期間或刪除復原點；Always-on soft delete 無法停用；位於不同權限界限中的 Resource Guard 則可強制執行 Multi-user authorization。
+  wrong:
+    a: Site Recovery 會立即複寫刪除和勒索軟體加密，不會保護備份保留原則。
+    c: 除非透過位於另一個權限界限的 Resource Guard 隔離，否則 Subscription Owner 可以覆寫資源群組權限。
+    d: 預設加密金鑰可保護靜態儲存資料，但無法阻止控制平面的保留或刪除作業。

@@ -1,0 +1,16 @@
+id: sc300-q-0008
+exam: sc-300
+lang: zh-hans
+scenario: "IT 团队正在退役 200 台已有 120 天未登录的 Windows 11 Microsoft Entra 已加入笔记本电脑。安全策略要求在永久移除这些对象之前，在 Microsoft Entra ID 中保留 BitLocker 恢复密钥 30 天作为审计宽限期。"
+question: "Cloud Device Administrator 首先应做什么？"
+options:
+  - { id: a, text: "立即从“所有设备”(All devices) 中删除这 200 个设备对象" }
+  - { id: b, text: "清除每位设备所有者的 UsageLocation 属性" }
+  - { id: c, text: "仅将这些设备从动态设备组中移除" }
+  - { id: d, text: "先禁用这 200 个设备对象，等待 30 天后再将其删除" }
+explanation:
+  correct: "禁用陈旧设备会立即阻止身份验证，同时在宽限期内保留 BitLocker 恢复密钥；删除设备会永久清除其 BitLocker 密钥。"
+  wrong:
+    a: "删除设备会立即从 Microsoft Entra ID 中永久清除其 BitLocker 恢复密钥。"
+    b: "UsageLocation 控制用户许可，而非设备标识生命周期。"
+    c: "将设备从组中移除不会禁用其设备标识或 PRT 颁发。"

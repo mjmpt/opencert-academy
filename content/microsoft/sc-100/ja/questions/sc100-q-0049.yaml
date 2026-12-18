@@ -1,0 +1,20 @@
+id: sc100-q-0049
+exam: sc-100
+lang: ja
+scenario: ある組織は、移動中にユーザーが管理対象外の自宅ブラウザーから Salesforce と SharePoint Online を閲覧することを許可していますが、管理対象外のデバイスへのファイルのダウンロードはセキュリティポリシーで厳しく禁止しています。
+question: SharePoint Online とサードパーティの Salesforce セッションの両方で、ダウンロードをリアルタイムにブロックするには、どの組み合わせを使用すべきですか？
+options:
+- id: a
+  text: Microsoft Entra Conditional Access で Session > Use Conditional Access App Control を選択する (Microsoft Defender for Cloud Apps のセッションポリシー)
+- id: b
+  text: 企業本社の WAN に Azure DDoS Protection Standard を適用する
+- id: c
+  text: 認証後に Windows LAPS のパスワードをリセットする
+- id: d
+  text: Azure Key Vault Purge Protection を有効にする
+explanation:
+  correct: Defender for Cloud Apps の Conditional Access App Control は、M365 と Salesforce などの連携済み SaaS アプリの管理対象外ブラウザーセッションをリアルタイムにプロキシ経由で処理し、ダウンロード、コピーと貼り付け、アップロードをブロックします。
+  wrong:
+    b: DDoS Protection は、Azure パブリック IP を大量トラフィック攻撃から保護します。
+    c: Windows LAPS は、ローカル Windows 管理者パスワードをローテーションします。
+    d: Key Vault Purge Protection は、キーとシークレットの完全削除を防ぎます。

@@ -1,0 +1,20 @@
+id: sc100-q-0019
+exam: sc-100
+lang: ko
+scenario: 하이브리드 조직에서 클라우드 인증에 AD FS를 사용합니다. 경영진 복원력 검토 중 설계자는 랜섬웨어로 온프레미스 데이터센터가 중단되면 사용자가 Microsoft 365 또는 Azure 포털에 로그인할 수 없다는 점을 확인합니다.
+question: 온프레미스 가용성 의존성을 제거하고 유출된 자격 증명 탐지를 추가하는 하이브리드 ID 변경은 무엇인가요?
+options:
+- id: a
+  text: Microsoft Entra ID Protection을 사용하지 않고 로컬 Windows NTLM에 의존합니다.
+- id: b
+  text: AD FS에서 Pass-through Authentication (PTA)으로 전환하고 단일 온프레미스 agent를 사용합니다.
+- id: c
+  text: 인증을 AD FS에서 Microsoft Entra Password Hash Synchronization (PHS)으로 마이그레이션하고 desktop SSO를 사용하며 클라우드 전용 비상 액세스 계정 두 개를 유지합니다.
+- id: d
+  text: 복구를 위해 모든 AD FS token-signing certificate를 공개 GitHub repository로 옮깁니다.
+explanation:
+  correct: Password Hash Synchronization은 온프레미스 domain controller가 오프라인이어도 Entra ID에서 클라우드 사용자를 직접 인증하고 Entra ID Protection의 유출 자격 증명 탐지를 지원합니다.
+  wrong:
+    a: ID Protection을 사용하지 않고 NTLM을 사용하면 인증 보안이 약화되고 클라우드 복원력이 낮아집니다.
+    b: PTA는 온프레미스 DC를 통해 실시간으로 암호를 확인하므로 온프레미스 장애 의존성이 유지됩니다.
+    d: AD FS token-signing certificate를 노출하면 공격자가 Golden SAML token을 위조할 수 있습니다.

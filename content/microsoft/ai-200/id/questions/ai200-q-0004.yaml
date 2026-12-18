@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: id
+scenario: Developer yang bekerja di laptop tanpa Docker daemon lokal perlu membangun image container Linux dari Dockerfile lokal dan langsung mengirimkannya ke Azure Container Registry.
+question: Perintah mana yang menyelesaikannya dalam satu langkah?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build menjalankan quick task di ACR Tasks yang mengunggah konteks build, membangun image di Azure, lalu mengirimkannya ke registry tanpa Docker daemon lokal.
+  wrong:
+    a: az acr login --expose-token mencetak token akses Entra untuk login ke registry, tetapi tidak membangun atau mengirim Dockerfile.
+    b: az acr config retention update mengonfigurasi kebijakan pembersihan manifest tanpa tag.
+    c: az acr manifest list-metadata memeriksa manifest image yang sudah ada, bukan membangun image baru.

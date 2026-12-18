@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: pt-br
+scenario: Um engenheiro do Azure já tem a função Contributor em uma VM do Azure e precisa da função RBAC do Azure com privilégio mínimo para anexar uma identidade gerenciada atribuída pelo usuário existente a essa VM, sem poder criar ou excluir identidades gerenciadas.
+question: Qual função RBAC do Azure você deve atribuir?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: A função Managed Identity Operator concede permissão para ler e atribuir identidades gerenciadas atribuídas pelo usuário existentes a recursos de computação, sem criar nem excluir identidades.
+  wrong:
+    a: A função Owner concede controle total sobre a assinatura e os recursos e não atende ao princípio do privilégio mínimo.
+    b: A função Managed Identity Contributor permite criar e excluir identidades gerenciadas atribuídas pelo usuário.
+    d: A função User Access Administrator gerencia atribuições de funções RBAC do Azure, em vez de atribuir identidades gerenciadas a VMs.

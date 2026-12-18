@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: ko
+scenario: kubectl apply로 AKS Deployment와 ClusterIP Service manifest를 적용했습니다. 모든 Pod가 Running 및 Ready 상태지만 Service를 통한 요청은 실패하고 kubectl get endpoints에는 <none>이 표시됩니다.
+question: manifest에서 무엇을 먼저 확인해야 하나요?
+options:
+- id: a
+  text: ConfigMap 값이 base64로 인코딩되었는지 여부
+- id: b
+  text: ACR 보존 정책이 7일로 설정되었는지 여부
+- id: c
+  text: az aks get-credentials에서 --admin을 사용했는지 여부
+- id: d
+  text: Service.spec.selector가 Deployment의 Pod 템플릿 레이블과 일치하는지 여부
+explanation:
+  correct: Kubernetes Service는 레이블이 Service.spec.selector와 일치하는 Ready Pod에 대해서만 엔드포인트를 채웁니다. Pod가 Ready인데 엔드포인트가 비어 있다면 selector가 일치하지 않을 가능성이 큽니다.
+  wrong:
+    a: ConfigMap은 일반 텍스트 키를 저장하며 Service와 Pod 간의 레이블 선택에는 관여하지 않습니다.
+    b: ACR 보존 정책은 이미 실행 중인 Pod의 Kubernetes Service 엔드포인트 검색에 영향을 주지 않습니다.
+    c: kubectl 자격 증명은 클라이언트의 API 액세스를 제어하며 클러스터 내부 kube-proxy의 엔드포인트 매칭에는 영향을 주지 않습니다.

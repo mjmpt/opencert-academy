@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: zh-hans
+scenario: 远程员工携带公司笔记本电脑在家办公时，会绕过本地 SSL 代理。最近，一名员工登录了外部公司的 Microsoft 365 租户，并将机密设计文档上传到了外部 OneDrive。
+question: 哪种 Security Service Edge (SSE) 配置可以在所有网络上阻止用户登录个人或未经授权的外部 Microsoft 365 租户，同时无需使用传统代理 TLS 拦截？
+options:
+- id: a
+  text: 在专用 VNet 中部署内部 Azure Load Balancer
+- id: b
+  text: 启用 Universal Tenant Restrictions v2 的 Microsoft Entra Internet Access (Microsoft Traffic Profile)
+- id: c
+  text: 启用 Azure Backup Immutable Vault
+- id: d
+  text: 禁用 Microsoft Entra 桌面单一登录
+explanation:
+  correct: Microsoft Entra Internet Access 可在云 SSE 边缘原生强制执行 Universal Tenant Restrictions v2，覆盖远程和公司网络，无需使用可解密 SSL 流量的客户端代理。
+  wrong:
+    a: 内部 Azure Load Balancer 不会检查出站 SaaS 身份验证。
+    c: Immutable Backup Vault 保护备份恢复点，不会限制出站 Microsoft 365 租户访问。
+    d: 禁用桌面单一登录会降低登录体验，但无法阻止登录外部租户。

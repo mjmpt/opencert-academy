@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: ar
+scenario: تجلب واجهة برمجة تطبيقات دردشة كثيرًا مستند رسالة واحدًا حجمه 1 KB من Azure Cosmos DB for NoSQL، مع معرفة كل من معرّف المستند ومفتاح القسم sessionId.
+question: ما طريقة Python في azure-cosmos التي تقلل استهلاك RU وزمن الاستجابة؟
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: تنفّذ read_item قراءة مباشرة بنقطة محددة باستخدام id وpartition_key، وتكلف نحو 1 RU لعنصر حجمه 1 KB، متجاوزةً محرك استعلام SQL.
+  wrong:
+    a: توزّع استعلامات SQL عبر الأقسام على جميع الأقسام الفعلية، وتستهلك عددًا أكبر بكثير من وحدات RU.
+    b: تقرأ query_items_change_feed تدفق التعديلات بترتيبها الزمني بدلًا من البحث عن عنصر واحد.
+    d: تفحص read_all_items كل العناصر في الحاوية.

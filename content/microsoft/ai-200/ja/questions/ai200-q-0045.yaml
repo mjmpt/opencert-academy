@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: ja
+scenario: Flex Consumption Function App の AzureWebJobsStorage 接続文字列を、システム割り当てマネージド ID を使用する AzureWebJobsStorage__accountName に置き換えたところ、host が trigger lock を取得できなくなりました。
+question: host storage account に不足している RBAC ロールはどれですか？
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: ID ベースの host storage では、Functions host がコンテナーの lease と状態を管理できるように Storage Blob Data Owner が必要です（Queue/Table trigger を使用する場合は、それぞれのデータロールも必要です）。
+  wrong:
+    b: Reader は control-plane の読み取り専用ロールで、blob の作成や lock の lease はできません。
+    c: Key Vault Secrets User は Key Vault 向けのロールであり、Azure Storage blob には適用されません。
+    d: AcrPull は Azure Container Registry からのイメージ取得に使用するロールです。

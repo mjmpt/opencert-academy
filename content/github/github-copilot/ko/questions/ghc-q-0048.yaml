@@ -1,0 +1,20 @@
+id: ghc-q-0048
+exam: github-copilot
+lang: ko
+scenario: 엔지니어가 팀원 대부분이 이해하지 못하는 오래된 Perl 파일 처리 스크립트를 유지보수하고 있으며, Copilot을 사용해 TypeScript로 변환하려고 합니다.
+question: 변환 중 미묘한 동작 차이를 방지하기 위해 prompt에 포함해야 할 핵심 제약 조건은 무엇인가요?
+options:
+- id: a
+  text: TypeScript가 경고 없이 컴파일되면 변환된 스크립트 테스트를 생략하기
+- id: b
+  text: Copilot에 새 CLI flag를 만들고 바이너리 파일 검증을 생략하라고 하기
+- id: c
+  text: 주석만 변환하고 TypeScript 파일 안에 Perl 구문을 유지하기
+- id: d
+  text: 기능, 경로 검증 검사, 오류 처리, 출력이 기존 Perl 스크립트와 동일해야 한다고 Copilot에 지시하기
+explanation:
+  correct: 독립형 레거시 스크립트를 변환할 때는 기능, 방어적 검증 검사 및 출력이 기존 스크립트와 동일해야 한다고 명시한 다음 두 버전을 나란히 테스트해야 합니다.
+  wrong:
+    a: 오류 없이 컴파일된다고 해서 모든 edge case에서 동작이 동등하다는 뜻은 아닙니다.
+    b: 바이너리 감지나 경로 검증 같은 방어적 검사를 제거하면 보안과 안정성이 저하됩니다.
+    c: 주석만 변환해서는 실행 코드가 마이그레이션되지 않습니다.

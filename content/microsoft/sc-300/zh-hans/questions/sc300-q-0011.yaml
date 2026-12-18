@@ -1,0 +1,16 @@
+id: sc300-q-0011
+exam: sc-300
+lang: zh-hans
+scenario: "两家各自运行 Microsoft Entra ID 的独立公司希望员工在 Microsoft Teams 共享频道中协作，且不在彼此的目录中创建来宾用户对象。"
+question: "需要哪项配置？"
+options:
+  - { id: a, text: "为两个租户启用“跨租户同步”(Cross-tenant synchronization)" }
+  - { id: b, text: "在两个 Entra 租户之间配置 SAML 2.0 直接联合身份验证" }
+  - { id: c, text: "在两个租户的“跨租户访问组织设置”中启用“B2B 直接连接”(B2B direct connect)" }
+  - { id: d, text: "批量邀请所有合作伙伴用户并将 UserType 设置为 Member" }
+explanation:
+  correct: "B2B 直接连接为 Teams 共享频道建立双向信任而无需创建来宾对象，并且必须在双方的入站和出站跨租户访问设置中启用。"
+  wrong:
+    a: "跨租户同步会在目标租户中预配用户对象，主要面向同一家公司拥有的多租户组织。"
+    b: "直接联合身份验证适用于非 Entra 的 SAML/WS-Fed 标识提供程序，而非 Entra 之间的 Teams 共享频道。"
+    d: "批量邀请用户会在目录中创建外部用户对象。"

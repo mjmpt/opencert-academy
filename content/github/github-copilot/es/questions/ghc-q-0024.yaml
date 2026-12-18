@@ -1,0 +1,20 @@
+id: ghc-q-0024
+exam: github-copilot
+lang: es
+scenario: Un administrador empresarial establece 'Copilot in the cloud' como Disabled en el nivel empresarial, mientras que el propietario de una organización dentro de esa empresa establece 'Copilot in GitHub Mobile' como Enabled.
+question: ¿Qué ocurre cuando los miembros de esa organización intentan usar Copilot en GitHub Mobile?
+options:
+- id: a
+  text: Pueden usar Copilot en GitHub Mobile porque la política secundaria prevalece sobre la política empresarial de la nube
+- id: b
+  text: La configuración empresarial entra en vigor solo después de que cada usuario restablezca su IDE local
+- id: c
+  text: Solo pueden usar Copilot en GitHub Mobile con cuentas de Copilot Free
+- id: d
+  text: No pueden usar Copilot en GitHub Mobile porque tanto 'Copilot in the cloud' como 'Copilot in GitHub Mobile' deben estar habilitados
+explanation:
+  correct: '`Copilot in GitHub Mobile` es una política secundaria de `Copilot in the cloud`; los usuarios solo pueden acceder a las funciones móviles cuando ambas políticas lo permiten, y las opciones Disabled de nivel empresarial no pueden ser anuladas por las organizaciones.'
+  wrong:
+    a: La configuración de la organización no puede anular una política empresarial Disabled, y las políticas secundarias requieren que la política principal esté habilitada.
+    b: Las políticas empresariales de GitHub.com y Mobile entran en vigor mediante la evaluación de políticas de GitHub, no al reiniciar los IDE locales.
+    c: Los usuarios de Business o Enterprise con licencias asignadas por la empresa se rigen por las políticas empresariales, no por Copilot Free.

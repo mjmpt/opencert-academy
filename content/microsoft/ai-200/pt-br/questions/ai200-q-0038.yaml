@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: pt-br
+scenario: Você adiciona uma nova subscription a um tópico Azure Service Bus e cria um CorrelationFilter que corresponde a region='eu'. No entanto, mensagens com region='us' ainda chegam à subscription.
+question: Por que mensagens que não correspondem ao filtro ainda são entregues à subscription?
+options:
+- id: a
+  text: Os filtros de correlação fazem correspondência de substring em vez de igualdade exata
+- id: b
+  text: A regra padrão $Default TrueFilter não foi excluída da subscription
+- id: c
+  text: A propriedade region foi colocada em application_properties em vez de no corpo JSON
+- id: d
+  text: A detecção de duplicatas precisa ser habilitada antes que os filtros de correlação sejam avaliados
+explanation:
+  correct: Novas subscriptions incluem uma regra $Default (TrueFilter 1=1) que corresponde a todas as mensagens. Como as regras são combinadas com OR, você precisa excluir $Default ao adicionar filtros personalizados.
+  wrong:
+    a: Os filtros de correlação fazem correspondência rápida por igualdade exata, não por substring.
+    c: Os filtros do Service Bus avaliam propriedades de sistema e application_properties, nunca o corpo da mensagem JSON.
+    d: A detecção de duplicatas é independente das regras de filtro da subscription.

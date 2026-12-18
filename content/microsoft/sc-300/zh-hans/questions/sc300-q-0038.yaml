@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: zh-hans
+scenario: 某企业应用的 Assignment required? 设置为 Yes，并已分配给父组 SG-All-Engineering。嵌套在 SG-All-Engineering 中的安全组 SG-QA-Team 的成员报告称，他们收到未分配给该应用的错误。
+question: SG-QA-Team 成员为何被阻止？应如何解决？
+options:
+- id: a
+  text: SAML 证书已过期；请上传新的签名证书
+- id: b
+  text: 企业应用分配不会评估嵌套组成员关系；请直接分配 SG-QA-Team，或使用 Dynamic User 组
+- id: c
+  text: 在 Properties 中将 Visible to users? 设置为 No
+- id: d
+  text: 将该应用添加到 My Apps 应用程序集合
+explanation:
+  correct: Microsoft Entra 企业应用分配不会级联到嵌套组；必须直接分配子组，或填充 Dynamic User 组。
+  wrong:
+    a: 证书过期会导致所有用户出现签名错误，不会只导致嵌套组成员出现未分配错误。
+    c: Visible to users? 只会在 My Apps 中隐藏磁贴，不能解决嵌套组评估问题。
+    d: 应用程序集合用于整理 My Apps 选项卡，不会授予权限。

@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: ko
+scenario: 제조 공장에서는 Modbus 및 S7comm을 사용하는 레거시 PLC와 SCADA HMI를 운영합니다. 공장 엔지니어링 팀은 Level 1 및 Level 2 OT 네트워크에 엔드포인트 에이전트를 설치하거나 능동 취약성 탐색을 수행하는 것을 금지합니다.
+question: OT/ICS 자산 검색 및 위협 모니터링을 어떻게 설계해야 하나요?
+options:
+- id: a
+  text: Microsoft Defender for Endpoint Windows 에이전트를 PLC에 직접 설치합니다.
+- id: b
+  text: PLC 서브넷 전체에 대해 매일 밤 Nmap 및 Nessus 능동 포트 검사를 예약합니다.
+- id: c
+  text: 수신 전용 SPAN 포트 또는 네트워크 TAP에 연결하고 Level 3.5 DMZ 프록시를 통해 원격 분석 데이터를 전송하는 수동 Microsoft Defender for IoT OT 센서를 배포합니다.
+- id: d
+  text: Level 1 PLC 관리 포트를 공용 Azure IP에 직접 연결합니다.
+explanation:
+  correct: Defender for IoT OT 센서는 SPAN/TAP 포트를 통해 능동 패킷을 전송하거나 취약한 PLC에 에이전트를 설치하지 않고 완전히 수동으로 Deep Packet Inspection을 수행합니다. 결과는 Level 3.5 DMZ 프록시를 통해 보고됩니다.
+  wrong:
+    a: PLC는 독점 펌웨어를 실행하므로 Windows/Linux EDR 에이전트를 호스팅할 수 없습니다.
+    b: 능동 포트 검사는 레거시 PLC를 자주 중단시키고 공장 운영을 방해합니다.
+    d: Level 1 OT 컨트롤러를 인터넷에 직접 노출하면 Purdue Model 네트워크 분할 원칙을 위반합니다.

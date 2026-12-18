@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: fr
+scenario: Un producteur d’ingestion publie des métadonnées de documents dans une rubrique Service Bus. Un abonnement doit recevoir les messages où priority = 'high' OR doc_type = 'contract', et des nouvelles tentatives réseau renvoient parfois le même chargement.
+question: Quelle combinaison gère le routage et la déduplication ?
+options:
+- id: a
+  text: Utilisez un TrueFilter et activez la détection des doublons après la création de la rubrique
+- id: b
+  text: Placez priority et doc_type uniquement dans le corps JSON et ajoutez un filtre Correlation
+- id: c
+  text: Placez priority et doc_type dans application_properties, ajoutez un filtre SQL, définissez un message_id déterministe et activez la détection des doublons lors de la création de la rubrique
+- id: d
+  text: Utilisez Event Grid avec une rubrique de niveau Basic Service Bus
+explanation:
+  correct: Les filtres SQL prennent en charge les expressions OR sur application_properties, et la détection des doublons par le broker (activée lors de la création de la rubrique) déduplique les valeurs message_id correspondantes.
+  wrong:
+    a: TrueFilter accepte tous les messages, et RequiresDuplicateDetection ne peut pas être activé après la création de la rubrique.
+    b: Les filtres Service Bus ne peuvent pas lire le corps JSON, et les filtres Correlation combinent les conditions avec AND plutôt qu’avec OR.
+    d: Le niveau Basic Service Bus ne prend pas en charge les rubriques ni les abonnements.

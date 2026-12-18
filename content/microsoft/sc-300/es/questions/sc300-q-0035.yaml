@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: es
+scenario: Un ingeniero de Azure ya tiene el rol Contributor en una Azure VM y necesita el rol RBAC de Azure con los mínimos privilegios para adjuntar una identidad administrada asignada por el usuario existente a esa VM, sin poder crear ni eliminar identidades administradas.
+question: ¿Qué rol RBAC de Azure debería asignarle?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: Managed Identity Operator permite leer y asignar identidades administradas asignadas por el usuario existentes a recursos de proceso, sin crear ni eliminar identidades.
+  wrong:
+    a: Owner otorga control total de la suscripción y los recursos, lo que infringe el principio de privilegios mínimos.
+    b: Managed Identity Contributor permite crear y eliminar identidades administradas asignadas por el usuario.
+    d: User Access Administrator administra asignaciones de roles RBAC de Azure en lugar de asignar identidades administradas a máquinas virtuales.

@@ -1,0 +1,20 @@
+id: ghc-q-0025
+exam: github-copilot
+lang: ja
+scenario: 組織は、Copilotのシートを持たない請負業者が作成したプルリクエストも含め、リポジトリ内のすべてのプルリクエストをCopilot code reviewで評価したいと考えています。
+question: 組織オーナーはCopilot Policiesでどのポリシー設定を行う必要がありますか？
+options:
+- id: a
+  text: AIクレジットの有料利用を有効にし、Copilot code reviewを有効にし、メンバーの請求先をOrganizationに設定して、「Copilotライセンスなしでのレビューを許可」を有効にする
+- id: b
+  text: すべての請負業者にCopilot Freeのシートを割り当て、AIクレジットの有料利用を無効にする
+- id: c
+  text: 「Opt in to preview features」を有効にし、Copilot code reviewの請求を無効にする
+- id: d
+  text: ライセンスのないユーザーがレビューを開始できるように、「Suggestions matching public code」をAllowに設定する
+explanation:
+  correct: AIクレジットの有料利用、Copilot code review、メンバーの組織請求、および「Copilotライセンスなしでのレビューを許可」を有効にすると、すべてのPRがレビューされ、その費用は組織に請求されます。
+  wrong:
+    b: 組織がCopilot Freeのシートを割り当てることはできません。また、AIクレジットの有料利用を無効にすると、組織負担のレビューができません。
+    c: プレビュー機能へのオプトインは、ライセンスのない作成者によるCopilot code reviewの利用可否とは関係ありません。
+    d: 公開コードとの一致に関する設定は、重複のフィルタリングを制御するものであり、ライセンスなしのコードレビューとは関係ありません。

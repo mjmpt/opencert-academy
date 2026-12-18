@@ -1,0 +1,16 @@
+id: sc300-q-0024
+exam: sc-300
+lang: zh-hans
+scenario: "一名员工带着有效的 SharePoint Online 访问令牌离开公司办公室，并从不受信任的咖啡店 IP 地址连接。一条条件访问策略跨“所有云应用”阻止来自受信任命名位置之外的访问。"
+question: "当客户端 IP 发生变化时，哪项功能会近乎实时地拒绝缓存的访问令牌？"
+options:
+  - { id: a, text: "“我的应用”应用程序集合" }
+  - { id: b, text: "组过期策略" }
+  - { id: c, text: "密码写回" }
+  - { id: d, text: "持续访问评估 (CAE) 严格位置强制执行" }
+explanation:
+  correct: "当策略面向“所有云应用”时，支持 CAE 的服务（如 SharePoint Online）会立即对照命名位置评估位置变化，并拒绝来自受信任网络之外的缓存令牌。"
+  wrong:
+    a: "应用程序集合用于组织“我的应用”门户选项卡。"
+    b: "组过期策略管理 Microsoft 365 组的生命周期，不执行令牌位置检查。"
+    c: "密码写回用于将 SSPR 重置同步回 AD DS。"

@@ -1,0 +1,20 @@
+id: ghc-q-0046
+exam: github-copilot
+lang: es
+scenario: Un equipo necesita migrar una aplicación heredada grande de un lenguaje a otro sin frenar las entregas continuas de funcionalidades en `main`.
+question: ¿Qué patrón de modernización incremental recomienda GitHub?
+options:
+- id: a
+  text: Congelar todo el desarrollo de funcionalidades durante seis meses y reescribir todo el repositorio en una sola pull request
+- id: b
+  text: Usar un archivo de plan (`REWRITE_PLAN.md`) para traducir una pieza pequeña a la vez detrás de wrappers finos, con controles de pruebas de CI y revisión humana («traducir primero, rediseñar después»)
+- id: c
+  text: Combinar rediseños arquitectónicos importantes con cada commit de traducción sintáctica sin ejecutar pruebas de integración
+- id: d
+  text: Desactivar las rulesets de ramas para que las reescrituras automatizadas se integren directamente en main sin revisión
+explanation:
+  correct: La guía de modernización de GitHub recomienda llevar el seguimiento de las piezas incrementales en `REWRITE_PLAN.md`, seguir el enfoque «traducir primero, rediseñar después» con wrappers finos y exigir pruebas de CI y revisión humana en cada PR.
+  wrong:
+    a: Las reescrituras de golpe frenan la entrega de funcionalidades y generan pull requests imposibles de revisar.
+    c: Combinar rediseños con la traducción de lenguaje rompe la equivalencia de comportamiento y complica la depuración.
+    d: Las rulesets de ramas y las revisiones humanas de PR son medidas de protección esenciales durante las migraciones automatizadas.

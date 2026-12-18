@@ -1,0 +1,20 @@
+id: ghc-q-0035
+exam: github-copilot
+lang: pt-br
+scenario: Em uma longa sessão de chat para depuração, uma desenvolvedora cola vários logs de compilação de 400 linhas e lê diversos arquivos. Com o tempo, o Copilot deixa de seguir uma restrição de arquitetura especificada na primeira mensagem.
+question: Qual limitação arquitetural explica por que o Copilot perdeu de vista a restrição inicial?
+options:
+- id: a
+  text: As conexões HTTPS são encerradas permanentemente após 28 dias de atividade
+- id: b
+  text: O Copilot exclui automaticamente `.github/copilot-instructions.md` após 10 mensagens
+- id: c
+  text: Mensagens, respostas e grandes saídas de ferramentas compartilham uma janela fixa de contexto de tokens que ficou cheia
+- id: d
+  text: As exclusões de conteúdo bloqueiam o histórico da conversa após cinco interações
+explanation:
+  correct: Cada modelo tem uma janela fixa de contexto de tokens que comporta instruções do sistema, prompts, respostas e saídas de ferramentas. Logs grandes e conversas longas esgotam essa janela, fazendo com que as interações mais antigas saiam dela.
+  wrong:
+    a: O período de 28 dias é a configuração de retenção do chat na Web e em dispositivos móveis, sem relação com os limites de contexto de tokens durante uma sessão.
+    b: O Copilot Chat nunca exclui automaticamente arquivos de instruções personalizadas do repositório.
+    d: As exclusões de conteúdo filtram caminhos de arquivos específicos, em vez de limitar a quantidade de interações no chat.

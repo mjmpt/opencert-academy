@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: es
+scenario: Una Function worker genera una excepción al procesar un mensaje de Service Bus, y necesitas rastrearla hasta la solicitud API exacta en rag-gateway y también examinar los registros de limitación 429 de Cosmos DB en Log Analytics.
+question: ¿Qué dos mecanismos permiten la correlación de extremo a extremo y la visibilidad de la limitación de PaaS?
+options:
+- id: a
+  text: Consultar AzureActivity para cada lectura individual de elementos de Cosmos DB
+- id: b
+  text: Correlacionar filas mediante el puerto HTTP 80 y esperar a que los registros de Cosmos DB se transmitan automáticamente a AppDependencies
+- id: c
+  text: Filtrar y unir tablas de Application Insights por OperationId, y configurar Azure Diagnostic Settings en Cosmos DB con Log Analytics como destino
+- id: d
+  text: Deshabilitar la propagación del contexto de OpenTelemetry para que cada servicio genere un OperationId único
+explanation:
+  correct: OperationId vincula todos los saltos del servicio en AppRequests, AppDependencies y AppExceptions, mientras que se deben configurar Diagnostic Settings en recursos PaaS como Cosmos DB para enviar a Log Analytics los registros del plano de datos y de limitación 429.
+  wrong:
+    a: AzureActivity registra operaciones del plano de control de ARM, no la limitación de RU del plano de datos.
+    b: Los detalles de diagnóstico internos de los errores 429 de Cosmos DB requieren Diagnostic Settings y no se exponen únicamente mediante AppDependencies.
+    d: Los OperationId únicos en cada servicio interrumpen por completo la correlación distribuida.

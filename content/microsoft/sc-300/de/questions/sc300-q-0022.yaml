@@ -1,0 +1,16 @@
+id: sc300-q-0022
+exam: sc-300
+lang: de
+scenario: "Eine Richtlinie für bedingten Zugriff muss Clients mit älterer Authentifizierung wie IMAP, POP3 und SMTP AUTH im gesamten Mandanten blockieren, während moderne Browser und mobile Outlook-Clients zulässig bleiben."
+question: "Auf welche Bedingung sollten Sie in der Richtlinie für bedingten Zugriff mit der Gewährung Zugriff blockieren abzielen?"
+options:
+  - { id: a, text: "Geräteplattformen: Android und iOS" }
+  - { id: b, text: "Client-Apps: Exchange ActiveSync-Clients und Andere Clients" }
+  - { id: c, text: "Standorte: Beliebiger Standort" }
+  - { id: d, text: "Filter für Geräte: device.isCompliant -eq False" }
+explanation:
+  correct: "Unter Client-Apps erfassen Exchange ActiveSync-Clients und Andere Clients ältere Authentifizierungsprotokolle, die kein MFA unterstützen."
+  wrong:
+    a: "Geräteplattformen zielen auf Betriebssysteme ab, was auch moderne mobile Outlook-Apps blockieren würde."
+    c: "Das Blockieren von Beliebiger Standort ohne Client-App-Filter blockiert auch moderne Browseranmeldungen."
+    d: "Gerätefilter werten die Gerätekonformität aus, nicht den Typ des Authentifizierungsprotokolls."

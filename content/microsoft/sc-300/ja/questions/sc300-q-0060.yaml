@@ -1,0 +1,20 @@
+id: sc300-q-0060
+exam: sc-300
+lang: ja
+scenario: ある組織は、PIM の Global Administrator のアクティブ化時に Phishing-resistant MFA を要求し、準拠した Privileged Access Workstation（PAW）からのサインインを強制したいと考えています。
+question: PIM の Global Administrator ロール設定で何を構成すべきですか？
+options:
+- id: a
+  text: On activation, require を None に設定し、SSPR に依存する
+- id: b
+  text: PIM ロール設定で Azure MFA のみを使う
+- id: c
+  text: Maximum activation duration を24時間に設定し、Approval を無効にする
+- id: d
+  text: On activation, require を、Phishing-resistant MFA と準拠した PAW デバイス フィルターを要求する Conditional Access ポリシーに関連付けられた Microsoft Entra Conditional Access authentication context に設定する
+explanation:
+  correct: PIM のアクティブ化を Conditional Access authentication context に関連付けると、Phishing-resistant MFA やデバイス フィルターなど、きめ細かな Conditional Access 要件をロールのアクティブ化時に適用できます。
+  wrong:
+    a: On activation, require を None に設定すると、アクティブ化時に追加認証は要求されません。
+    b: PIM に組み込まれた Azure MFA のプロンプトでは、登録済みのあらゆる MFA 方法（プッシュ通知や SMS を含む）が受け入れられます。フィッシング耐性 MFA やデバイス準拠は強制されません。
+    c: 承認なしでアクティブ化期間を24時間にしても、特権の制御は弱まり、FIDO2 や PAW デバイスは要求されません。

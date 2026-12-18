@@ -1,0 +1,16 @@
+id: sc300-q-0038
+exam: sc-300
+lang: fr
+scenario: "Une application d'entreprise a le paramètre Affectation requise ? (Assignment required?) défini sur Oui et est attribuée au groupe parent SG-All-Engineering. Les membres du groupe de sécurité imbriqué SG-QA-Team situé dans SG-All-Engineering signalent qu'ils reçoivent une erreur indiquant qu'ils ne sont pas affectés à l'application."
+question: "Pourquoi les membres de SG-QA-Team sont-ils bloqués, et comment devez-vous résoudre ce problème ?"
+options:
+  - { id: a, text: "Les certificats SAML ont expiré ; importez un nouveau certificat de signature" }
+  - { id: b, text: "Les appartenances aux groupes imbriqués ne sont pas évaluées pour les attributions d'applications d'entreprise ; attribuez SG-QA-Team directement ou utilisez un groupe d'utilisateurs dynamique" }
+  - { id: c, text: "Définissez Visible pour les utilisateurs ? (Visible to users?) sur Non dans les propriétés" }
+  - { id: d, text: "Ajoutez l'application à une collection d'applications Mes applications (My Apps)" }
+explanation:
+  correct: "Les attributions d'applications d'entreprise Microsoft Entra ne se propagent pas aux groupes imbriqués ; vous devez attribuer les groupes enfants directement ou alimenter un groupe d'utilisateurs dynamique."
+  wrong:
+    a: "L'expiration d'un certificat produit une erreur de signature pour tous les utilisateurs, et non une erreur d'attribution manquante uniquement pour les membres d'un groupe imbriqué."
+    c: "Visible to users? masque uniquement la vignette dans My Apps et ne résout pas l'évaluation des groupes imbriqués."
+    d: "Les collections d'applications organisent les onglets dans My Apps et n'accordent pas d'autorisations."

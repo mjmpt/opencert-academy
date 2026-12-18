@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: de
+scenario: Ein Engineering-Team stellt einen Hintergrundworker für PDF-Embeddings in Azure Container Apps mit minReplicas auf 0 bereit, um nachts Kosten zu sparen.
+question: Welche Konfiguration der Skalierungsregel ermöglicht es dem Worker, bei Inaktivität auf null Replikate herunterzuskalieren und bei eingehender Arbeit wieder hochzuskalieren?
+options:
+- id: a
+  text: Eine benutzerdefinierte KEDA azure-servicebus-Skalierungsregel, die die Warteschlangentiefe überwacht
+- id: b
+  text: Eine Skalierungsregel für die Speicherauslastung mit einem Wert von 80 %
+- id: c
+  text: Eine Skalierungsregel für die CPU-Auslastung mit einem Wert von 70 %
+- id: d
+  text: Für die Revision sind keine Skalierungsregeln konfiguriert
+explanation:
+  correct: Benutzerdefinierte KEDA-Scaler (z. B. azure-servicebus), HTTP-Regeln und TCP-Regeln können auf null herunter- und bei eingehenden Ereignissen aus null hochskalieren.
+  wrong:
+    b: Skalierungsregeln für die Speicherauslastung können ebenfalls nicht auf null Replikate herunter- oder aus null hochskalieren.
+    c: Skalierungsregeln für die CPU-Auslastung können nicht auf null Replikate herunter- oder aus null hochskalieren, da bei null Replikaten keine CPU-Telemetriedaten vorliegen.
+    d: Ohne Skalierungsregeln für einen Hintergrundworker skaliert Container Apps bei neuen Nachrichten in der Warteschlange nicht automatisch aus null hoch.

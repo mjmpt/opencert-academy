@@ -1,0 +1,20 @@
+id: ghc-q-0030
+exam: github-copilot
+lang: pt-br
+scenario: Um desenvolvedor executa Copilot CLI localmente em uma estação de trabalho e, mais tarde, inicia uma sessão na nuvem por meio do GitHub Actions em um pull request. Um colega pergunta onde o histórico de cada sessão é armazenado e quem pode vê-lo.
+question: Qual afirmação descreve corretamente o armazenamento e a visibilidade das duas sessões?
+options:
+- id: a
+  text: O CLI local grava todos os prompts no wiki público do repositório; as sessões do Actions permanecem permanentemente em uma VM compartilhada
+- id: b
+  text: O CLI local armazena o histórico da sessão em `~/.copilot/session-state/`; as sessões na nuvem do Actions são executadas em ambientes efêmeros, com logs visíveis para os colaboradores do repositório
+- id: c
+  text: Tanto o CLI local quanto as sessões do Actions não armazenam nada depois que cada prompt termina
+- id: d
+  text: Sincronizar uma sessão local do CLI com uma conta do GitHub a publica automaticamente para todos os membros da organização
+explanation:
+  correct: O Copilot CLI armazena registros de sessões locais em `~/.copilot/session-state/` (a sincronização não os compartilha com outras pessoas), enquanto as sessões na nuvem do GitHub Actions são executadas em ambientes efêmeros, cujos logs ficam visíveis para os colaboradores do repositório.
+  wrong:
+    a: As sessões do CLI local nunca são publicadas nos wikis dos repositórios, e os ambientes do Actions são destruídos quando a sessão termina.
+    c: Tanto as sessões do CLI quanto as da nuvem mantêm o estado e os logs da sessão para retomada e revisão.
+    d: Sincronizar com sua conta do GitHub uma sessão executada localmente não a compartilha com outras pessoas.

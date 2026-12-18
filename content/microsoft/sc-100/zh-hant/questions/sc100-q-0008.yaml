@@ -1,0 +1,20 @@
+id: sc100-q-0008
+exam: sc-100
+lang: zh-hant
+scenario: 某 SaaS 公司的一名開發人員意外將服務主體密碼提交至 GitHub 存放庫，該存放庫用於部署 Azure 正式環境資源。公司希望強化軟體供應鏈安全。
+question: 哪兩項架構變更可消除 GitHub Actions 中儲存的 Azure 認證，並阻止未來提交機密？
+options:
+- id: a
+  text: 將密碼移至公開的 GitHub Gist，並停用分支保護
+- id: b
+  text: 在開發人員的家用路由器上啟用 Azure Bastion
+- id: c
+  text: 將服務主體密碼轉換為共用 Storage Account SAS 權杖
+- id: d
+  text: 為 GitHub Actions 設定 Workload Identity Federation (OIDC)，並啟用 Secret Scanning Push Protection
+explanation:
+  correct: Workload Identity Federation (OIDC) 可完全移除 CI 管線中的靜態 Azure 密碼；GitHub Advanced Security Push Protection 則會在包含機密的提交進入存放庫歷程記錄前加以阻擋。
+  wrong:
+    a: 將機密移至 Gist 會使認證公開。
+    b: Azure Bastion 可保護對 Azure VNet 的 RDP 和 SSH 存取，不會改善 Git 提交的安全性。
+    c: SAS 權杖也是可能外洩的靜態認證，且可能繞過 Entra 稽核。

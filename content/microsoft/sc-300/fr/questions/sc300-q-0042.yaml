@@ -1,0 +1,16 @@
+id: sc300-q-0042
+exam: sc-300
+lang: fr
+scenario: "Un développeur crée un service de synchronisation nocturne sans assistance qui lit tous les utilisateurs depuis Microsoft Graph à l'aide du flux client_credentials, sans aucun utilisateur interactif connecté."
+question: "Quel type d'autorisation Microsoft Graph devez-vous configurer et approuver par consentement sur l'inscription d'application ?"
+options:
+  - { id: a, text: "Autorisations déléguées avec consentement de l'utilisateur" }
+  - { id: b, text: "Autorisations d'application avec consentement de l'administrateur accordé" }
+  - { id: c, text: "Autorisations déléguées avec classification d'autorisations définie sur Faible" }
+  - { id: d, text: "Rôles d'application avec types de membres autorisés définis sur Utilisateurs/Groupes uniquement" }
+explanation:
+  correct: "Les démons exécutés en arrière-plan sans utilisateur connecté nécessitent des autorisations d'application, qui exigent toujours le consentement d'un administrateur."
+  wrong:
+    a: "Les autorisations déléguées nécessitent le contexte d'un utilisateur connecté et échouent dans les flux client_credentials sans assistance."
+    c: "Les classifications d'autorisations n'affectent que le consentement délégué de l'utilisateur, pas les démons sans interface."
+    d: "Les rôles d'application pour Utilisateurs/Groupes émettent des revendications pour les connexions humaines plutôt que d'autoriser une application sans assistance auprès de Microsoft Graph."

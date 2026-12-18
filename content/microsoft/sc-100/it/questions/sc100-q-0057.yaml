@@ -1,0 +1,20 @@
+id: sc100-q-0057
+exam: sc-100
+lang: it
+scenario: Un appaltatore della difesa crea un account Azure Storage per dati di telemetria di progettazione classificati e deve assicurarsi che i dati inattivi vengano crittografati due volte, usando due implementazioni crittografiche del tutto indipendenti (CMK a livello di servizio e crittografia sottostante a livello dell'infrastruttura di archiviazione).
+question: Quale vincolo di progettazione si applica quando si configura Azure Infrastructure Encryption?
+options:
+- id: a
+  text: La crittografia dell'infrastruttura deve essere abilitata al momento della creazione dello Storage Account e non può essere abilitata retroattivamente su un account esistente
+- id: b
+  text: La crittografia dell'infrastruttura può essere attivata e disattivata dinamicamente in qualsiasi momento negli Storage Account esistenti
+- id: c
+  text: La crittografia dell'infrastruttura sostituisce la crittografia TLS 1.2 in transito
+- id: d
+  text: La crittografia dell'infrastruttura richiede la disattivazione di Key Vault Soft Delete
+explanation:
+  correct: Azure Storage Infrastructure Encryption fornisce la doppia crittografia dei dati inattivi, a livello di servizio e di piattaforma di archiviazione, e deve essere abilitata al momento della creazione dello Storage Account.
+  wrong:
+    b: Gli Storage Account esistenti non possono abilitare Infrastructure Encryption sul posto; i dati devono essere migrati a un account appena creato.
+    c: La crittografia dell'infrastruttura protegge i dati inattivi, mentre TLS 1.2+ protegge i dati in transito.
+    d: Key Vault Soft Delete e Purge Protection sono obbligatori quando si abbina CMK a Key Vault.

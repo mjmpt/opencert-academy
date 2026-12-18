@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: pt-br
+scenario: Um aplicativo empresarial está com Assignment required? definido como Yes e foi atribuído ao grupo principal SG-All-Engineering. Os membros do grupo de segurança aninhado SG-QA-Team dentro de SG-All-Engineering relatam que recebem um erro informando que não foram atribuídos ao aplicativo.
+question: Por que os membros do SG-QA-Team são bloqueados e como corrigir o problema?
+options:
+- id: a
+  text: Os certificados SAML expiraram; carregue um novo certificado de assinatura
+- id: b
+  text: As associações a grupos aninhados não são avaliadas para atribuições de aplicativos empresariais; atribua SG-QA-Team diretamente ou use um grupo Dynamic User
+- id: c
+  text: Defina Visible to users? como No em Properties
+- id: d
+  text: Adicione o aplicativo a uma coleção de aplicativos do My Apps
+explanation:
+  correct: As atribuições de aplicativos empresariais do Microsoft Entra não se propagam para grupos aninhados; é preciso atribuir os grupos filhos diretamente ou preenchê-los por meio de um grupo Dynamic User.
+  wrong:
+    a: A expiração do certificado causa um erro de assinatura para todos os usuários, não apenas um erro de atribuição para membros de grupos aninhados.
+    c: Visible to users? apenas oculta o bloco no My Apps e não resolve a avaliação de grupos aninhados.
+    d: As coleções de aplicativos organizam as guias do My Apps e não concedem permissões.

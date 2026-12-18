@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: ru
+scenario: HTTP-triggered Azure Function вызывает процесс LLM, выполнение которого занимает 5 минут. Даже после установки functionTimeout в значение 00:10:00 в host.json клиенты по-прежнему получают тайм-ауты HTTP 502/504 примерно через 230 секунд.
+question: Почему HTTP-запрос по-прежнему завершается по тайм-ауту и как правильно спроектировать решение?
+options:
+- id: a
+  text: Установить maxConcurrentCalls равным 100 в host.json, чтобы увеличить лимит HTTP-соединения
+- id: b
+  text: host.json поддерживает functionTimeout не более 00:03:00 во всех планах
+- id: c
+  text: Внешний HTTP load balancer Azure ограничивает время простоя 230 секундами. Сразу возвращайте HTTP 202 Accepted, а задачу обрабатывайте через Service Bus или Durable Functions
+- id: d
+  text: Добавить deployment slot в плане Consumption, чтобы обойти ограничения HTTP
+explanation:
+  correct: Независимо от functionTimeout, HTTP ingress Azure завершает неактивные HTTP-запросы через 230 секунд. Длительные процессы должны передаваться в Service Bus или Durable Functions с немедленным возвратом 202 Accepted.
+  wrong:
+    a: maxConcurrentCalls управляет параллельностью обработки сообщений Service Bus, а не ограничением HTTP load balancer в 230 секунд.
+    b: Consumption поддерживает тайм-аут до 00:10:00, а Premium/Dedicated поддерживают более длительные тайм-ауты для фоновых triggers, но не синхронное ожидание HTTP дольше 230 секунд.
+    d: Consumption не поддерживает deployment slots, а сами slots не увеличивают HTTP-тайм-аут в 230 секунд.

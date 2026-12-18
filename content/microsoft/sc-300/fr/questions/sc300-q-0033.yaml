@@ -1,0 +1,16 @@
+id: sc300-q-0033
+exam: sc-300
+lang: fr
+scenario: "Un parc de cinq groupes de machines virtuelles identiques (Virtual Machine Scale Sets) Azure a besoin d'autorisations en lecture seule identiques sur un seul Azure Key Vault, sans créer cinq attributions RBAC distinctes ni gérer de secrets."
+question: "Quel type d'identité devez-vous configurer ?"
+options:
+  - { id: a, text: "Une seule identité managée affectée par l'utilisateur attachée aux cinq groupes de machines virtuelles identiques" }
+  - { id: b, text: "Cinq identités managées affectées par le système" }
+  - { id: c, text: "Un compte d'utilisateur humain partagé exclu de la MFA" }
+  - { id: d, text: "Un compte de service administré de groupe (gMSA) local" }
+explanation:
+  correct: "Une identité managée affectée par l'utilisateur est une ressource Azure autonome qui peut être autorisée une seule fois sur Key Vault et partagée entre plusieurs ressources de calcul."
+  wrong:
+    b: "Les identités affectées par le système sont liées individuellement (1 pour 1) à chaque ressource, ce qui nécessite cinq attributions RBAC distinctes."
+    c: "Les comptes d'utilisateurs humains ne doivent jamais être utilisés comme comptes de service partagés pour des charges de travail."
+    d: "Les gMSA s'appliquent aux serveurs Windows AD DS locaux, et non au contrôle d'accès RBAC d'Azure Key Vault sur des groupes de machines virtuelles identiques."

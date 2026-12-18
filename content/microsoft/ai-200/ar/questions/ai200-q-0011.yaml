@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: ar
+scenario: تستغرق خدمة مصغرة للتضمين على Azure Kubernetes Service (AKS) مدة 45 ثانية لتحميل أوزان النموذج إلى الذاكرة عند بدء التشغيل. بعد النشر، يعيد Kubernetes تشغيل Pod مرارًا في حالة CrashLoopBackOff قبل اكتمال التهيئة.
+question: ما التغيير في probe الذي يصلح عمليات إعادة التشغيل المبكرة في بيان Deployment؟
+options:
+- id: a
+  text: إزالة جميع probes وتعيين ClusterIP إلى LoadBalancer
+- id: b
+  text: خفض resources.limits.memory حتى يبدأ Pod التشغيل بسرعة أكبر
+- id: c
+  text: إضافة startupProbe تغطي مدة تحميل النموذج البالغة 45 ثانية قبل تشغيل livenessProbe
+- id: d
+  text: نقل متغيرات البيئة من ConfigMap إلى بيان Ingress
+explanation:
+  correct: تعطّل startupProbe فحوصات liveness وreadiness probe إلى أن تشير الحاوية بطيئة التحميل إلى أنها سليمة، ما يمنع عمليات إعادة التشغيل المبكرة بفعل liveness.
+  wrong:
+    a: تؤدي إزالة probes إلى إرسال حركة مرور المستخدمين إلى Pods غير الجاهزة، كما تترك العمليات المتوقفة عن الاستجابة من دون اكتشاف.
+    b: ينطوي خفض حدود الذاكرة على خطر حدوث أعطال OOMKilled (رمز الخروج 137)، بدلًا من تسريع تحميل النموذج.
+    d: يتولى Ingress توجيه HTTP في Layer 7، ولا يوفّر متغيرات البيئة لـ Pod ولا يؤثر في عمليات إعادة التشغيل التي تسببها probes.

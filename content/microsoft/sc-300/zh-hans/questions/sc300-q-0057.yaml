@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: zh-hans
+scenario: 管理员为 Global Administrator 配置 PIM，并启用了 Require approval to activate。一名符合条件的用户于周一上午 9:00 提交激活请求，两名指定审批者直到周二上午 11:00 才有空处理。
+question: 待处理的 PIM 激活请求会发生什么？
+options:
+- id: a
+  text: 请求会在不可配置的 24 小时审批时限后过期，用户必须重新提交
+- id: b
+  text: 请求会在 24 小时后自动获批
+- id: c
+  text: 请求会保持待处理状态 7 天，直到审批者登录
+- id: d
+  text: PIM 会自动将用户切换为 Permanent Active
+explanation:
+  correct: 待审批的 PIM 激活请求会在不可配置的 24 小时时限后自动过期，符合条件的用户需要重新提交请求。
+  wrong:
+    b: PIM 不会自动批准已过期的请求。
+    c: PIM 审批请求不会保持打开状态 7 天。
+    d: PIM 不会将未经批准的请求提升为 Permanent Active。

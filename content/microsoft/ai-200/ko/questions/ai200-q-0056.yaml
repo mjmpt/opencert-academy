@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: ko
+scenario: Python 마이크로서비스 3개가 동일한 Application Insights 리소스로 OpenTelemetry span을 내보냅니다. Application Map에서 세 서비스가 이름 없는 단일 노드로 합쳐지고, sampling 때문에 서비스 간 trace가 끊깁니다.
+question: Application Map에서 서비스를 분리하고 분산 sampling을 온전히 유지하려면 어떤 두 가지를 수정해야 하나요?
+options:
+- id: a
+  text: 모든 항목을 Debug 수준으로 ContainerAppSystemLogs_CL에 기록합니다
+- id: b
+  text: 모든 서비스에 동일한 APPINSIGHTS_INSTRUMENTATIONKEY를 설정하고 traceparent 헤더를 비활성화합니다
+- id: c
+  text: parent 전파 없이 서비스별로 독립적인 무작위 head sampling을 사용합니다
+- id: d
+  text: 마이크로서비스마다 서로 다른 OTEL_SERVICE_NAME을 설정하고 sampling_ratio를 통해 parent-based sampling을 사용합니다
+explanation:
+  correct: OTEL_SERVICE_NAME은 cloud_RoleName(AppRoleName)을 설정하므로 각 서비스가 Application Map에서 별도 노드로 표시됩니다. parent-based sampling은 traceparent에 담긴 상위 항목의 sampling 결정을 따릅니다.
+  wrong:
+    a: 시스템 로그는 Application Map의 서비스 노드를 구성하거나 잘못된 OTel sampling을 수정하지 않습니다.
+    b: traceparent를 비활성화하면 서비스 간 분산 trace 상관관계가 끊깁니다.
+    c: 서로 조정되지 않는 독립 sampling은 상위 span이 유지된 경우에도 하위 span을 누락시켜 trace 일부가 끊기게 합니다.

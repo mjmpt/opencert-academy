@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: ja
+scenario: 製造工場では、Modbus と S7comm で通信するレガシー PLC と SCADA HMI を運用しています。工場のエンジニアリング部門は、レベル 1 とレベル 2 の OT ネットワークにエンドポイントエージェントをインストールすることも、アクティブな脆弱性プローブを実行することも禁止しています。
+question: OT/ICS 資産の検出と脅威監視は、どのように設計すべきですか？
+options:
+- id: a
+  text: Microsoft Defender for Endpoint の Windows エージェントを PLC に直接インストールする
+- id: b
+  text: PLC サブネット全体で Nmap と Nessus によるアクティブなポートスキャンを毎晩実行する
+- id: c
+  text: 受信専用 SPAN ポートまたはネットワーク TAP に接続したパッシブな Microsoft Defender for IoT OT センサーをデプロイし、レベル 3.5 の DMZ プロキシ経由でテレメトリを転送する
+- id: d
+  text: レベル 1 の PLC 管理ポートをパブリック Azure IP に直接接続する
+explanation:
+  correct: Defender for IoT OT センサーは、SPAN/TAP ポートを通じてアクティブなパケット送信や脆弱な PLC へのエージェントインストールを行わず、完全にパッシブな Deep Packet Inspection を実施します。レベル 3.5 の DMZ プロキシ経由で情報を報告します。
+  wrong:
+    a: PLC は独自のファームウェアで動作するため、Windows/Linux EDR エージェントを実行できません。
+    b: アクティブなポートスキャンはレガシー PLC を停止させ、工場の物理的な運用を中断させることがあります。
+    d: レベル 1 の OT コントローラーをインターネットに直接公開すると、Purdue Model のネットワーク分離に反します。

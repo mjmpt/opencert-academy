@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: ja
+scenario: Azure Managed Redis に LLM semantic cache を実装しています。ある engineer が similarity score を確認せずに KNN 1 を使い始めたため、まったく関係のない質問に対して、以前の user の回答が cache から返されるようになりました。
+question: 誤った cache hit を防ぎ、tenant を分離するには、どの query pattern を使用しますか？
+options:
+- id: a
+  text: VECTOR_RANGE と厳しい distance threshold を使い、@tenant TAG による事前 filter を DIALECT 2 で適用する
+- id: b
+  text: KNN 1 を KNN 10 に増やし、返された最後の item を選ぶ
+- id: c
+  text: semantic cache を検索する前に毎回 KEYS * を実行する
+- id: d
+  text: distance metric を COSINE から L2 に変更し、DIALECT 1 を使う
+explanation:
+  correct: VECTOR_RANGE は厳密な distance radius 内の match のみを返します。@tenant TAG filter と DIALECT 2 を組み合わせることで、無関係な prompt や他の tenant の応答が返されないようにできます。
+  wrong:
+    b: KNN 10 では、cache に類似した entry がない場合でも、距離の遠い無関係な entry が返される可能性があります。
+    c: KEYS * は Redis の command loop をブロックし、vector distance を計算しません。
+    d: DIALECT 1 は parameter 化された vector query syntax をサポートしません。また、threshold を指定せずに metric を切り替えても false positive は防げません。

@@ -1,0 +1,20 @@
+id: sc300-q-0004
+exam: sc-300
+lang: ko
+scenario: 관리자에게 North Administrative Unit(AU) 범위의 Helpdesk Administrator와 테넌트 디렉터리 수준 범위의 User Administrator가 할당되어 있습니다. 대상 사용자는 North AU의 구성원으로 추가된 보안 그룹에 속하지만, 사용자 개체 자체는 AU의 직접 구성원이 아닙니다.
+question: 해당 대상 사용자에 대해 관리자가 가진 유효 권한은 무엇인가요?
+options:
+- id: a
+  text: The administrator can manage only the security group, not any users in the tenant
+- id: b
+  text: The administrator can manage the user only through the Helpdesk Administrator assignment in the North AU
+- id: c
+  text: The administrator has no permissions on the target user because AU scope overrides directory scope
+- id: d
+  text: The administrator can reset the target user's password because of the directory-scoped User Administrator role
+explanation:
+  correct: 유효 권한은 활성화된 모든 할당의 합집합입니다. 디렉터리 범위의 User Administrator 할당은 테넌트 내 모든 비 RMAU 사용자를 포괄합니다.
+  wrong:
+    a: 디렉터리 범위의 User Administrator는 여전히 테넌트 전체의 사용자 관리 권한을 가집니다.
+    b: 그룹을 AU에 추가해도 사용자 개체가 AU에 직접 포함되지 않는 한 해당 그룹의 사용자 구성원에게 AU 범위의 사용자 관리 권한이 적용되지 않습니다.
+    c: 일반 AU는 디렉터리 수준 역할에 더해 적용되며 디렉터리 전체 권한을 빼앗지 않습니다.

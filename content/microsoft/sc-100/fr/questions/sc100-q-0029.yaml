@@ -1,0 +1,16 @@
+id: sc100-q-0029
+exam: sc-100
+lang: fr
+scenario: "Une banque exploite 300 serveurs Windows et Linux hybrides connectés via Azure Arc. Les auditeurs de conformité exigent une validation continue des paramètres CIS au niveau du système d'exploitation (tels que la désactivation de la connexion root SSH et la complexité des mots de passe Windows) à l'intérieur des systèmes invités depuis Azure Policy."
+question: "Quelle capacité permet à Azure Policy d'auditer et d'appliquer des paramètres à l'intérieur des VM invitées ?"
+options:
+  - { id: a, text: "Azure Machine Configuration (Guest Configuration) via Azure Arc" }
+  - { id: b, text: "Journaux de flux Azure Network Security Group" }
+  - { id: c, text: "Microsoft Entra ID Protection" }
+  - { id: d, text: "Azure DDoS Network Protection" }
+explanation:
+  correct: "Azure Machine Configuration étend Azure Policy à l'intérieur des systèmes d'exploitation invités Windows et Linux sur les VM Azure et les serveurs Azure Arc pour auditer et appliquer les référentiels OS."
+  wrong:
+    b: "Les journaux de flux NSG enregistrent les métadonnées de tuples réseau VNet, et non le registre OS ou la configuration du démon SSH."
+    c: "Entra ID Protection évalue les risques liés aux utilisateurs et aux connexions dans Microsoft Entra ID."
+    d: "DDoS Protection atténue les attaques volumétriques sur le trafic réseau."

@@ -1,0 +1,20 @@
+id: ghc-q-0053
+exam: github-copilot
+lang: ko
+scenario: 개발자는 이전에 개인 GitHub 계정에서 Copilot Pro를 사용했고, `Suggestions matching public code`를 `Allow`로 설정했습니다. 오늘 회사는 Enterprise Cloud 조직을 통해 Copilot Business 좌석을 할당하며, 해당 조직은 `Suggestions matching public code`를 `Block`으로 설정합니다.
+question: 이제 어떤 설정이 제안에 적용되나요?
+options:
+- id: a
+  text: 조직의 `Block` 정책이 개인 설정을 덮어쓰고 개인 설정을 잠급니다
+- id: b
+  text: 개인 `Allow` 설정이 로컬 IDE에서 우선 적용됩니다
+- id: c
+  text: 두 설정이 결제 주기에 따라 격일로 번갈아 적용됩니다
+- id: d
+  text: Copilot이 각 코드 완성 때마다 허용 또는 차단 여부를 묻습니다
+explanation:
+  correct: 개발자가 Enterprise Cloud 조직을 통해 Copilot 좌석을 받으면, 공개 코드와 일치하는 제안에 대한 조직 또는 엔터프라이즈 정책이 개인 설정을 덮어쓰고 잠급니다.
+  wrong:
+    b: 개인 기본 설정으로 조직에서 강제하는 Copilot Business 또는 Enterprise 정책을 덮어쓸 수 없습니다.
+    c: 정책은 번갈아 적용되는 것이 아니라 일관되게 적용됩니다.
+    d: 공개 코드 차단은 제안마다 묻는 방식이 아니라 후처리에서 자동으로 적용됩니다.

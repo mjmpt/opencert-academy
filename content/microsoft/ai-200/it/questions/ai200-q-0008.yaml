@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: it
+scenario: Devi testare in produzione una nuova revisione di un'immagine di Container App con il 15% del traffico HTTP attivo, mantenendo l'85% sulla revisione stabile e fornendo al team QA un URL dedicato per test diretti.
+question: Come dovresti configurare Container App?
+options:
+- id: a
+  text: Usare la modalità a revisione singola e associare due etichette alla revisione attiva
+- id: b
+  text: Usare una regola di scalabilità HTTP con concurrentRequests impostato su 15
+- id: c
+  text: Distribuire due Container Apps separati in ambienti diversi all'interno della stessa rete virtuale
+- id: d
+  text: Abilitare la modalità a più revisioni, assegnare ponderazioni del traffico 85/15 e aggiungere un'etichetta alla revisione canary
+explanation:
+  correct: La modalità a più revisioni mantiene attive contemporaneamente entrambe le revisioni, così puoi suddividere le ponderazioni del traffico, la cui somma deve essere 100%, e assegnare un URL con etichetta per i test diretti del team QA.
+  wrong:
+    a: La modalità a revisione singola esegue una sola revisione attiva alla volta e non può suddividere il traffico tra due revisioni.
+    b: Le regole di scalabilità controllano il numero di repliche per revisione, non il routing percentuale del traffico tra revisioni.
+    c: Gli ambienti separati isolano completamente le app, anziché suddividere il traffico in ingresso tra le revisioni di una stessa app.

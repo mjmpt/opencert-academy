@@ -1,0 +1,20 @@
+id: sc100-q-0025
+exam: sc-100
+lang: it
+scenario: Gli ingegneri remoti di identità Tier 0 amministrano attualmente Microsoft Entra ID e le sottoscrizioni Azure da una VM isolata in esecuzione sui loro normali laptop aziendali Windows, sui quali leggono anche la posta di Outlook e navigano sul Web.
+question: Perché questa architettura non soddisfa i requisiti Microsoft per le Privileged Access Workstation (PAW) e che cosa dovrebbe sostituirla?
+options:
+- id: a
+  text: La compromissione del sistema operativo host standard non sicuro espone le sequenze di tasti e la memoria della VM amministrativa; distribuire hardware PAW dedicato e protetto, aggiunto a Entra e limitato tramite filtri dispositivo di Conditional Access
+- id: b
+  text: Non soddisfa i requisiti solo perché le VM non possono connettersi al Wi-Fi; passare a Ethernet risolve il rischio
+- id: c
+  text: I laptop aziendali standard sono accettabili per Tier 0, purché gli utenti cancellino i cookie del browser ogni settimana
+- id: d
+  text: Sostituire le PAW consentendo l'accesso Global Admin da smartphone BYOD personali
+explanation:
+  correct: I principi di origine pulita vietano di eseguire una VM amministrativa con privilegi più elevati su un host non sicuro con privilegi inferiori; gli amministratori Tier 0 remoti richiedono hardware PAW dedicato e protetto con WDAC e filtri dispositivo di Conditional Access.
+  wrong:
+    b: Il mezzo di rete, Ethernet o Wi-Fi, non isola la memoria dell'host né protegge una VM amministrativa dai keylogger.
+    c: Cancellare i cookie non protegge i token con privilegi elevati da malware sugli endpoint o dal furto di credenziali.
+    d: Gli smartphone BYOD violano l'isolamento hardware basato sull'origine pulita per Tier 0.

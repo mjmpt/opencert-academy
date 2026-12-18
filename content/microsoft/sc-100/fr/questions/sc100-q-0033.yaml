@@ -1,0 +1,16 @@
+id: sc100-q-0033
+exam: sc-100
+lang: fr
+scenario: "Une organisation doit intégrer 180 machines virtuelles VMware sur site dans Microsoft Defender for Cloud afin qu'elles bénéficient des correctifs Azure Update Manager, des stratégies Azure Machine Configuration et de l'EDR Defender for Endpoint depuis un plan de contrôle Azure unique."
+question: "Quel service devez-vous déployer sur ces VM sur site à l'aide d'un principal d'intégration au moindre privilège ?"
+options:
+  - { id: a, text: "Des serveurs Azure Arc-enabled utilisant un service principal doté du rôle Azure Connected Machine Onboarding" }
+  - { id: b, text: "Une Azure Application Gateway WAF v2 dans le VLAN VMware" }
+  - { id: c, text: "Un profil Azure Front Door Premium" }
+  - { id: d, text: "Des service principals dotés du rôle Subscription Owner attribué à chaque utilisateur de VM" }
+explanation:
+  correct: "Les serveurs Azure Arc-enabled projettent les VM hors Azure dans ARM pour Update Manager, Machine Configuration, la journalisation AMA et Defender for Servers ; l'intégration en masse utilise le rôle minimal Azure Connected Machine Onboarding."
+  wrong:
+    b: "Application Gateway est un répartiteur de charge web et WAF de couche 7, et non un plan de gestion hybride des serveurs."
+    c: "Azure Front Door est un service mondial de routage périphérique HTTP/S."
+    d: "Attribuer Subscription Owner aux principaux d'intégration enfreint le moindre privilège."

@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: id
+scenario: Custom container App Service membaca API key dari app setting yang menggunakan referensi Key Vault. Setelah secret dirotasi di Key Vault, App Service tetap mendapatkan nilai secret sebelumnya.
+question: Apa penyebab yang paling mungkin pada URI referensi Key Vault?
+options:
+- id: a
+  text: WEBSITES_PORT diatur ke 443, bukan 80
+- id: b
+  text: Managed identity web app memiliki peran Key Vault Secrets User, bukan Contributor
+- id: c
+  text: SecretUri menyertakan GUID versi secret 32 karakter tertentu
+- id: d
+  text: Nama app setting diawali dengan APPINSIGHTS_
+explanation:
+  correct: Menyertakan ID versi secret di SecretUri mengunci App Service ke versi tersebut. Jika versi tidak dicantumkan, App Service akan otomatis mendapatkan versi terbaru yang diaktifkan.
+  wrong:
+    a: WEBSITES_PORT mengatur perutean HTTP container dan tidak memengaruhi resolusi referensi Key Vault.
+    b: Key Vault Secrets User adalah peran data plane dengan hak akses minimum yang tepat untuk mendapatkan nilai secret.
+    d: Nama app setting tidak mengunci versi secret Key Vault.

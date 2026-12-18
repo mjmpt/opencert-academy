@@ -1,0 +1,16 @@
+id: sc100-q-0034
+exam: sc-100
+lang: fr
+scenario: "Après l'acquisition d'une filiale, un RSSI soupçonne l'existence de sites web marketing publics oubliés, d'enregistrements DNS CNAME orphelins pointant vers des applications cloud décommissionnées et de certificats TLS expirés hors des registres CMDB internes."
+question: "Quelle solution Microsoft découvre ces expositions Internet inconnues sans nécessiter d'agents ni d'identifiants internes ?"
+options:
+  - { id: a, text: "Microsoft Entra Private Access" }
+  - { id: b, text: "Microsoft Defender External Attack Surface Management (Defender EASM)" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Purview Exact Data Match" }
+explanation:
+  correct: "Defender EASM explore en continu les métadonnées publiques DNS, WHOIS et SSL/TLS à partir d'amorces initiales pour découvrir les ressources fantômes externes inconnues, les DNS orphelins et les expositions en périphérie depuis l'extérieur."
+  wrong:
+    a: "Entra Private Access fournit une connectivité ZTNA vers des applications privées internes connues."
+    c: "Azure Bastion sécurise les sessions RDP/SSH interactives dans les VNet Azure."
+    d: "Exact Data Match classifie les enregistrements structurés sensibles dans Purview Data Map."

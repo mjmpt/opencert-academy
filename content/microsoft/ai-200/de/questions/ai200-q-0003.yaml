@@ -1,0 +1,20 @@
+id: ai200-q-0003
+exam: ai-200
+lang: de
+scenario: Entwickler pushen häufig aktualisierte Builds mit dem Tag dev in eine Premium Azure Container Registry. Dadurch bleiben Hunderte Gigabyte verwaister, nicht getaggter Manifeste zurück.
+question: Wie sollten Sie nicht getaggte Manifeste, die älter als 14 Tage sind, automatisch löschen?
+options:
+- id: a
+  text: Legen Sie den Geo-Replikationsmodus in sekundären Regionen auf schreibgeschützt fest
+- id: b
+  text: Sperren Sie den Tag dev mit write-enabled auf false
+- id: c
+  text: Aktivieren Sie in der Premium-Registry eine Aufbewahrungsrichtlinie für nicht getaggte Manifeste mit einer Frist von 14 Tagen
+- id: d
+  text: Deaktivieren Sie Content Trust-Signierung in der Registry
+explanation:
+  correct: Premium ACR unterstützt eine Aufbewahrungsrichtlinie für UntaggedManifests, die nicht getaggte Manifeste nach der konfigurierten Anzahl von Tagen automatisch löscht.
+  wrong:
+    a: Geo-Replikation verwaltet die regionale Verfügbarkeit und löscht keine verwaisten Manifeste.
+    b: Das Sperren eines Tags verhindert das Überschreiben oder Löschen des getaggten Images, bereinigt jedoch keine zuvor nicht getaggten Manifeste.
+    d: Content Trust steuert die Überprüfung von Image-Signaturen, nicht die Bereinigung des Speicherlebenszyklus.

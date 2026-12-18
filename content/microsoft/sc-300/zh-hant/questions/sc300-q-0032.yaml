@@ -1,0 +1,20 @@
+id: sc300-q-0032
+exam: sc-300
+lang: zh-hant
+scenario: 安全工程師想透過 Microsoft Entra Internet Access，封鎖所有遠端 Windows 11 Microsoft Entra joined 筆記型電腦上的 Gambling 和 Malware 網頁類別，並透過 Conditional Access 僅對承包商額外封鎖 Social Networking。
+question: 工程師應如何建置 Global Secure Access 設定？
+options:
+- id: a
+  text: 在 Microsoft Entra registered Windows 裝置上部署 Global Secure Access 用戶端以供 Internet Access 使用
+- id: b
+  text: 使用 Kerberos Constrained Delegation 設定 Application Proxy connector groups
+- id: c
+  text: 將網頁類別加入 Microsoft Entra Password Protection 自訂封鎖清單
+- id: d
+  text: 建立 Web content filtering 原則，將其附加至 Baseline 和連結至 Conditional Access 的 Security profiles，並啟用 Internet access traffic forwarding profile
+explanation:
+  correct: Microsoft Entra Internet Access 使用 Web content filtering 原則，並將其分組至 Security profiles（指派為 Baseline profile，或透過 Conditional Access Session controls 動態連結）。
+  wrong:
+    a: 在 Microsoft Entra registered Windows 裝置上僅支援 Private Access；Internet Access 需要 Entra joined 或 hybrid joined Windows 裝置。
+    b: Application Proxy 用於發佈內部網頁應用程式的輸入連線，不會篩選輸出的網際網路類別。
+    c: Password Protection 會封鎖弱密碼，不會封鎖輸出的網頁類別。

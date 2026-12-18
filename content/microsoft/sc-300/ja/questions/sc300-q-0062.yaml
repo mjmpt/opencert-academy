@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: ja
+scenario: SOCアナリストがLog Analyticsを開き、Azure DevOpsのサービスプリンシパルが夜間に認証に失敗した理由を調査しています。しかし、SigninLogsテーブルをクエリしても、そのサービスプリンシパルの行は返されません。
+question: アナリストはLog Analyticsでどのテーブルをクエリし、どの診断カテゴリを有効にする必要がありますか？
+options:
+- id: a
+  text: AuditLogsテーブル / AuditLogsカテゴリ
+- id: b
+  text: AADServicePrincipalSignInLogsテーブル / ServicePrincipalSignInLogsカテゴリ
+- id: c
+  text: AADNonInteractiveUserSignInLogsテーブル / NonInteractiveUserSignInLogsカテゴリ
+- id: d
+  text: AADProvisioningLogsテーブル / ProvisioningLogsカテゴリ
+explanation:
+  correct: サービスプリンシパルの認証は、対話型ユーザーのSigninLogsとは別に記録され、ServicePrincipalSignInLogsカテゴリとLog AnalyticsのAADServicePrincipalSignInLogsテーブルに保存されます。
+  wrong:
+    a: AuditLogsには、トークンのサインイン試行ではなく、ディレクトリオブジェクトの変更が記録されます。
+    c: AADNonInteractiveUserSignInLogsには、人間のユーザーアカウントのバックグラウンドでのトークン更新が記録されます。サービスプリンシパルは対象ではありません。
+    d: AADProvisioningLogsには、SCIMおよび人事システムによるユーザーやグループのプロビジョニングイベントが記録されます。

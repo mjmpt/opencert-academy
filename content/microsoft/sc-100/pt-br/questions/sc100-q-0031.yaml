@@ -1,0 +1,20 @@
+id: sc100-q-0031
+exam: sc-100
+lang: pt-br
+scenario: Uma equipe de segurança na nuvem quer varredura agentless de vulnerabilidades em disco, varredura de secrets em snapshots de VM, postura de segurança com reconhecimento de dados e análise de caminhos de ataque com vários saltos no Azure, sem instalar agentes em cada VM.
+question: Qual oferta do Microsoft Defender for Cloud fornece esses recursos?
+options:
+- id: a
+  text: Azure Network Watcher Connection Monitor
+- id: b
+  text: Foundational CSPM (Free tier)
+- id: c
+  text: Defender Cloud Security Posture Management (Defender CSPM)
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: O Defender CSPM adiciona varredura agentless de VM e secrets, caminhos de ataque do Cloud Security Graph, postura Data-Aware, AI-SPM e Governance Rules sobre o Foundational CSPM.
+  wrong:
+    a: O Network Watcher monitora latência de rede e fluxos de pacotes, em vez de vulnerabilidades em disco ou gráficos de ataque na nuvem.
+    b: O Foundational CSPM fornece verificações gratuitas de postura do MCSB e Secure Score, mas não inclui caminhos de ataque nem varredura agentless de snapshots.
+    d: O Communication Compliance monitora mensagens do M365 e prompts de IA em busca de violações de conduta e conformidade.

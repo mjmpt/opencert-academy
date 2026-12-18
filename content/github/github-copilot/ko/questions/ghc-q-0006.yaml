@@ -1,0 +1,20 @@
+id: ghc-q-0006
+exam: github-copilot
+lang: ko
+scenario: 조직에서 main에 병합하기 전에 승인 리뷰 1회를 요구하는 브랜치 보호 규칙을 적용하고 있습니다. 개발자는 pull request에서 Copilot code review를 요청하고, 이것만으로 승인 요건이 자동 충족될 것으로 예상합니다.
+question: 기본 설정에서 pull request가 여전히 병합 차단 상태인 이유는 무엇인가요?
+options:
+- id: a
+  text: Copilot code review는 pull request가 이미 병합된 뒤에만 실행됩니다
+- id: b
+  text: Copilot code review는 기본적으로 Approve 리뷰가 아니라 Comment 리뷰를 등록합니다
+- id: c
+  text: Copilot code review는 formal 리뷰 상태를 제출하는 대신 실패한 코드 줄을 삭제합니다
+- id: d
+  text: Copilot code review가 꺼져 있을 때만 필수 승인이 적용됩니다
+explanation:
+  correct: 기본적으로 Copilot code review는 Approve 또는 Request changes가 아니라 Comment 리뷰를 등록하므로 필수 pull request 승인 횟수에 포함되지 않습니다.
+  wrong:
+    a: Copilot code review는 병합 전에 열린 pull request에서 실행되며, 보통 30초 이내에 완료됩니다.
+    c: Copilot은 코드를 조용히 삭제하는 대신 피드백 댓글과 수정 제안을 남깁니다.
+    d: 필수 승인 여부는 Copilot이 PR을 리뷰하는지와 관계없이 리포지토리 브랜치 ruleset으로 관리됩니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: zh-hans
+scenario: 某组织需要将 180 台本地 VMware 虚拟机接入 Microsoft Defender for Cloud，使其能够通过一个 Azure 控制平面获得 Azure Update Manager 修补、Azure Machine Configuration 策略和 Defender for Endpoint EDR。
+question: 应使用具有最低权限的接入主体，在这些本地 VM 上部署哪项服务？
+options:
+- id: a
+  text: 使用分配了 Azure Connected Machine Onboarding 角色的服务主体部署 Azure Arc-enabled servers
+- id: b
+  text: 在 VMware VLAN 内部署 Azure Application Gateway WAF v2
+- id: c
+  text: 部署 Azure Front Door Premium 配置文件
+- id: d
+  text: 为每台 VM 用户分配持有 Subscription Owner 角色的服务主体
+explanation:
+  correct: Azure Arc-enabled servers 可将非 Azure VM 接入 ARM，以使用 Update Manager、Machine Configuration、AMA 日志记录和 Defender for Servers；批量接入时应为服务主体分配最低权限的 Azure Connected Machine Onboarding 角色。
+  wrong:
+    b: Application Gateway 是第 7 层 Web 负载均衡器和 WAF，不是混合服务器管理平面。
+    c: Azure Front Door 是全球 HTTP/S 边缘路由服务。
+    d: 为接入主体分配 Subscription Owner 违反最低权限原则。

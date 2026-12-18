@@ -1,0 +1,16 @@
+id: sc300-q-0014
+exam: sc-300
+lang: de
+scenario: "Nach der Übernahme einer Tochtergesellschaft muss eine Organisation 1.200 Benutzer aus der Active Directory-Gesamtstruktur der Tochtergesellschaft in den bestehenden Microsoft Entra-Mandanten des Unternehmens synchronisieren. Es gibt weder Netzwerkrouting noch eine Vertrauensstellung zwischen den beiden AD-Gesamtstrukturen, und für die Tochtergesellschaft ist keine hybride Gerätesynchronisierung erforderlich."
+question: "Welche Synchronisierungslösung sollten Sie in der Gesamtstruktur der Tochtergesellschaft bereitstellen?"
+options:
+  - { id: a, text: "Einen zweiten aktiven Microsoft Entra Connect Sync-Server für denselben Mandanten" }
+  - { id: b, text: "Microsoft Entra Cloud Sync mit ressourcenschonenden Bereitstellungs-Agents" }
+  - { id: c, text: "Pass-through Authentication-Agents ohne Verzeichnissynchronisierung" }
+  - { id: d, text: "AD FS-Verbund ohne Benutzerbereitstellung" }
+explanation:
+  correct: "Microsoft Entra Cloud Sync unterstützt nativ getrennte Active Directory-Gesamtstrukturen ohne Vertrauensstellungen oder Netzwerkverbindung zwischen den Gesamtstrukturen mithilfe ressourcenschonender, cloudverwalteter Bereitstellungs-Agents."
+  wrong:
+    a: "Microsoft Entra Connect Sync erlaubt nur einen aktiven Synchronisierungsserver pro Mandant und erfordert eine direkte Netzwerkverbindung zu den Gesamtstrukturen."
+    c: "PTA validiert nur Kennwörter und synchronisiert keine Benutzerobjekte oder Attribute nach Entra ID."
+    d: "AD FS übernimmt die Authentifizierung, nicht die Benutzerbereitstellung aus getrennten Gesamtstrukturen."

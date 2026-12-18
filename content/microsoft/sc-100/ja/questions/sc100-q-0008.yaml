@@ -1,0 +1,20 @@
+id: sc100-q-0008
+exam: sc-100
+lang: ja
+scenario: ある SaaS 企業では、本番環境の Azure リソースのデプロイに使われる GitHub リポジトリに、開発者が誤ってサービス プリンシパル シークレットをコミットしたことを受け、ソフトウェア サプライ チェーンのセキュリティを強化したいと考えています。
+question: GitHub Actions に保存された Azure 認証情報をなくし、今後のシークレットのコミットを阻止するには、どの 2 つのアーキテクチャ変更を行うべきですか？
+options:
+- id: a
+  text: シークレットを公開 GitHub Gist に移し、ブランチ保護を無効にする
+- id: b
+  text: 開発者の自宅のルーターで Azure Bastion を有効にする
+- id: c
+  text: サービス プリンシパル シークレットを共有 Storage Account SAS トークンに変換する
+- id: d
+  text: GitHub Actions 用に Workload Identity Federation (OIDC) を構成し、Secret Scanning Push Protection を有効にする
+explanation:
+  correct: Workload Identity Federation (OIDC) により CI パイプラインから Azure の静的シークレットを完全になくせます。また、GitHub Advanced Security の Push Protection により、シークレットを含むコミットがリポジトリの履歴に入る前に阻止されます。
+  wrong:
+    a: シークレットを Gist に移すと、認証情報が公開されます。
+    b: Azure Bastion は Azure VNet への RDP および SSH アクセスを保護するものであり、Git のコミット管理には対応しません。
+    c: SAS トークンも漏えいする可能性のある静的な認証情報であり、Entra の監査を回避することがあります。

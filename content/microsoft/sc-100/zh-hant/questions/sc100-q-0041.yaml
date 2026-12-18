@@ -1,0 +1,20 @@
+id: sc100-q-0041
+exam: sc-100
+lang: zh-hant
+scenario: 某組織在 Azure Kubernetes Service (AKS) 和 Azure Container Registry (ACR) 上執行微服務。稽核人員指出三項風險：管理員仍會下載本機管理員 kubeconfigs，藉此繞過 Entra MFA；Pod 會從 public Docker Hub 拉取映像；而機密資料以 base64 編碼後存放在 etcd 中。
+question: 哪一組 AKS 和 ACR 控制措施可以修正這三項問題？
+options:
+- id: a
+  text: 啟用 Entra ID + Kubernetes RBAC，並使用 --disable-local-accounts；強制執行 Azure Policy，僅允許指向 private ACR 的登錄；透過 Key Vault CSI Driver + Entra Workload ID 掛載機密資料
+- id: b
+  text: 啟用 ACR Admin user account，並將其密碼放在 Pod 環境變數中共用
+- id: c
+  text: '以 privileged: true 和 hostNetwork: true 執行所有容器'
+- id: d
+  text: 允許匿名 Docker Hub 拉取，並每週輪替本機 kubeconfigs
+explanation:
+  correct: 停用本機帳戶會在 kubectl 上強制執行 Entra MFA/PIM；AKS 的 Azure Policy 會封鎖 private ACR 以外的不受信任登錄；Entra Workload ID + Key Vault CSI Driver 則可避免機密資料以明文存放在 etcd 中。
+  wrong:
+    b: 啟用 ACR Admin users 並將認證資料注入環境變數，會暴露靜態機密資料。
+    c: 具備主機網路的特權容器可讓攻擊者立即逃逸至節點。
+    d: 允許任意公開映像拉取並使用本機 kubeconfigs，會留下供應鏈風險和 MFA 繞過漏洞。

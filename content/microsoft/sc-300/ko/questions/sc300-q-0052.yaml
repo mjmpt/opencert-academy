@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: ko
+scenario: 법무팀은 외부 컨설턴트가 회사의 모든 클라우드 애플리케이션에 액세스하기 전에 업데이트된 PDF Non-Disclosure Agreement를 읽고 동의해야 하며, 사용하는 모든 디바이스에서 90일마다 다시 동의하도록 요구합니다.
+question: 무엇을 구성해야 하나요?
+options:
+- id: a
+  text: Company branding footer links에 PDF 업로드
+- id: b
+  text: Security Defaults 사용
+- id: c
+  text: Conditional Access 없이 Access package requestor question에 PDF 첨부
+- id: d
+  text: PDF가 포함된 Terms of Use policy를 만들고, Require users to expand, Require consent on every device, Expire consents를 사용하도록 설정한 다음 Conditional Access에서 적용
+explanation:
+  correct: Microsoft Entra Terms of Use는 PDF 업로드, 강제 펼쳐 보기, 디바이스별 동의, 정기 만료를 지원하며, Conditional Access Grant 컨트롤을 통해 적용할 수 있습니다.
+  wrong:
+    a: Company branding footer links는 안내용이며, 추적되는 동의나 90일 만료를 강제하지 않습니다.
+    b: Security Defaults는 사용자 지정 PDF Terms of Use를 적용할 수 없습니다.
+    c: Requestor questions는 package 요청 제출 중에만 표시되며, 모든 로그인이나 디바이스별로 표시되지 않습니다.

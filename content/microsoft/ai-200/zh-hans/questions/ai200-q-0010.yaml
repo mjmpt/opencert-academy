@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: zh-hans
+scenario: 某 Container App 修订版配置了 azure-servicebus KEDA 规则，messageCount 设为 10，minReplicas 设为 0，maxReplicas 设为 15。队列中恰好有 80 条活动消息，且没有 CPU 或 HTTP 规则。
+question: 在触发任何冷却期之前，KEDA 会将目标副本数设为多少？
+options:
+- id: a
+  text: 1 个副本
+- id: b
+  text: 8 个副本
+- id: c
+  text: 10 个副本
+- id: d
+  text: 15 个副本
+explanation:
+  correct: 在 azure-servicebus KEDA 缩放器中，messageCount 指定每个副本的目标消息数，因此 80 条消息除以每个副本 10 条消息，目标副本数为 8（未超过 maxReplicas 15）。
+  wrong:
+    a: KEDA 会直接按目标比例进行缩放，而不是每次总共只增加 1 个副本。
+    c: 10 是每个副本的 messageCount 阈值，不是计算得出的副本数。
+    d: 15 是 maxReplicas 上限，只有消息数达到 150 条或更多时才会触及该上限。

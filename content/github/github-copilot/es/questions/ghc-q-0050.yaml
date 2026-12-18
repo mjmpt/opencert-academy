@@ -1,0 +1,20 @@
+id: ghc-q-0050
+exam: github-copilot
+lang: es
+scenario: Un equipo de frontend desarrolla un componente de detalles de producto en React que consulta `/api/product/{id}` y quiere pruebas automatizadas de extremo a extremo en el navegador que verifiquen tanto la presentación de los datos como los estados de error de la API, sin acceder a un backend de producción activo.
+question: ¿Cómo debería pedir el equipo a Copilot que cree estas pruebas E2E?
+options:
+- id: a
+  text: Usar texto fantasma en línea dentro de `README.md` para documentar pasos de interacción manual
+- id: b
+  text: Especificar Playwright (o Cypress/Selenium), hacer referencia a un archivo de prueba existente con `#file` e indicar a Copilot que simule respuestas de la API para los casos de éxito y error
+- id: c
+  text: Apuntar Playwright directamente a la base de datos activa de checkout de producción sin simulaciones
+- id: d
+  text: Usar `copilot init` para generar automáticamente aserciones de Playwright a partir de archivos CSS
+explanation:
+  correct: El recetario de pruebas E2E de GitHub muestra cómo indicar el framework de pruebas, como Playwright, hacer referencia a una prueba modelo con `#file` y simular respuestas de la API para verificar estados dinámicos del DOM.
+  wrong:
+    a: Los pasos manuales en un README no ejecutan una verificación E2E automatizada en CI.
+    c: Las pruebas E2E de componentes deberían simular los endpoints de la API o ejecutarse con fixtures de prueba aislados, en lugar de usar datos de producción activos.
+    d: '`copilot init` crea archivos de instrucciones personalizadas, no conjuntos de pruebas E2E de Playwright.'

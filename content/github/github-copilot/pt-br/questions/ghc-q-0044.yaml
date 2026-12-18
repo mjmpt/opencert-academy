@@ -1,0 +1,20 @@
+id: ghc-q-0044
+exam: github-copilot
+lang: pt-br
+scenario: Durante uma sessão prolongada do Copilot CLI, as respostas começam a omitir detalhes discutidos no início da conversa. Você quer verificar quanto da capacidade da janela de contexto ainda resta antes de decidir se deve resumir e redefinir a conversa.
+question: Qual comando slash verifica o uso de tokens do contexto no Copilot CLI e no aplicativo GitHub Copilot?
+options:
+- id: a
+  text: /rewind
+- id: b
+  text: /rename
+- id: c
+  text: /login
+- id: d
+  text: /context
+explanation:
+  correct: No Copilot CLI e no aplicativo GitHub Copilot, `/context` exibe o uso da janela de contexto da sessão atual. Nos IDEs compatíveis, há um ícone indicador de contexto.
+  wrong:
+    a: '`/rewind` (alias `/undo`) desfaz turnos da conversa e alterações em arquivos feitas pelo Copilot.'
+    b: '`/rename` renomeia uma conversa de chat salva.'
+    c: '`/login` inicia a autenticação OAuth.'

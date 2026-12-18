@@ -1,0 +1,16 @@
+id: sc300-q-0059
+exam: sc-300
+lang: de
+scenario: "Sie entwerfen zwei Notfallzugriffskonten (Break-Glass-Konten), damit Administratoren den Mandanten weiterhin wiederherstellen können, falls AD FS ausfällt, MFA-Dienste eine Störung haben oder eine Fehlkonfiguration von Conditional Access alle aussperrt."
+question: "Welche Konfiguration entspricht den Best Practices von Microsoft für den Notfallzugriff?"
+options:
+  - { id: a, text: "Zwei hybrid aus AD synchronisierte Konten mit PIM-berechtigtem Global Administrator erstellen" }
+  - { id: b, text: "Ein reines Cloud-Konto mit der primären benutzerdefinierten Domäne erstellen und in alle Conditional Access-Richtlinien einbeziehen" }
+  - { id: c, text: "Mindestens zwei reine Cloud-Konten auf .onmicrosoft.com mit dauerhaft aktivem Global Administrator erstellen, von allen Conditional Access-Richtlinien ausnehmen und mit Anmeldewarnungen überwachen" }
+  - { id: d, text: "Beide Konten für SMS-MFA auf dem persönlichen Mobiltelefon des CIO registrieren" }
+explanation:
+  correct: "Der Notfallzugriff erfordert mindestens zwei reine Cloud-Konten auf .onmicrosoft.com mit dauerhaft aktivem Global Administrator, ausgenommen von allen Conditional Access-Richtlinien, mit physisch gesicherten Anmeldeinformationen ohne Abhängigkeit vom Telefon einer einzelnen Person sowie Warnungen bei Anmeldung."
+  wrong:
+    a: "Synchronisierte Konten fallen bei AD- oder Verbundausfällen aus, und PIM Eligible versagt, wenn PIM oder MFA nicht erreichbar ist."
+    b: "Ein einzelnes Konto schafft einen Single Point of Failure, und benutzerdefinierte Verbunddomänen versagen bei IdP-Ausfällen."
+    d: "Die Bindung des Notfallzugriffs an das Mobiltelefon eines einzelnen Mitarbeiters versagt, wenn diese Person oder ihr Mobilfunkanbieter nicht erreichbar ist."

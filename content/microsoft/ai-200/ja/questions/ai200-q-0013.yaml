@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: ja
+scenario: 新しくデプロイした Azure Container Apps のリビジョンが Activating 状態から進まず、アプリケーションの console logs にもログが 1 行も表示されません。
+question: プラットフォームによるイメージの pull、secret のバインド、または probe の失敗理由を確認できるコマンドはどれですか？
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Container Apps の system logs（--type system / ContainerAppSystemLogs_CL）には、ACR の pull 失敗、Key Vault 参照エラー、probe の失敗など、プラットフォームのライフサイクルイベントが記録されます。
+  wrong:
+    b: console logs（--type console）に記録されるのは、コンテナーの実行開始後に出力された stdout/stderr のみです。
+    c: ACR リポジトリの一覧を表示しても、Container Apps のアクティブ化エラーは確認できません。
+    d: kubectl の接続先は AKS クラスターです。マネージド Azure Container Apps ではありません。

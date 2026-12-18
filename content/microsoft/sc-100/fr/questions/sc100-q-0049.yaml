@@ -1,0 +1,16 @@
+id: sc100-q-0049
+exam: sc-100
+lang: fr
+scenario: "Une organisation autorise les utilisateurs à consulter Salesforce et SharePoint Online depuis des navigateurs personnels non gérés lors de leurs déplacements, tout en interdisant strictement le téléchargement de fichiers sur des appareils non gérés."
+question: "Quelle combinaison impose le blocage des téléchargements en temps réel pour les sessions SharePoint Online et Salesforce tierces ?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access avec Session > Use Conditional Access App Control (stratégie de session Microsoft Defender for Cloud Apps)" }
+  - { id: b, text: "Azure DDoS Protection Standard sur le WAN du siège social" }
+  - { id: c, text: "La réinitialisation du mot de passe post-authentification Windows LAPS" }
+  - { id: d, text: "Azure Key Vault Purge Protection" }
+explanation:
+  correct: "Conditional Access App Control de Defender for Cloud Apps sert de proxy en temps réel pour les sessions de navigateur non gérées sur M365 et les applications SaaS connectées comme Salesforce afin de bloquer les téléchargements, le copier-coller ou les téléversements."
+  wrong:
+    b: "DDoS Protection protège les IP publiques Azure contre les inondations de trafic volumétriques."
+    c: "Windows LAPS renouvelle les mots de passe d'administrateur local Windows."
+    d: "Key Vault Purge Protection empêche la suppression définitive des clés et des secrets."

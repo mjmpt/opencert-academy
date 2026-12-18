@@ -1,0 +1,20 @@
+id: sc100-q-0007
+exam: sc-100
+lang: pt-br
+scenario: Uma organização quer impedir que funcionários que estão saindo da empresa exfiltrem propriedade intelectual para unidades USB ou armazenamento em nuvem pessoal, sem bloquear a colaboração diária normal entre funcionários de baixo risco.
+question: Qual recurso do Microsoft Purview ajusta dinamicamente a aplicação de DLP com base no comportamento de risco do usuário?
+options:
+- id: a
+  text: Azure DDoS IP Protection
+- id: b
+  text: Microsoft Defender External Attack Surface Management
+- id: c
+  text: Microsoft Purview Adaptive Protection, que integra Insider Risk Management ao Purview DLP
+- id: d
+  text: Regras de segurança do Azure Virtual Network Manager
+explanation:
+  correct: O Adaptive Protection vincula diretamente os níveis de severidade do Microsoft Purview Insider Risk Management ao Purview DLP e ao Conditional Access, aplicando bloqueios automáticos a usuários de alto risco que estão saindo da empresa sem prejudicar os colegas de baixo risco.
+  wrong:
+    a: O DDoS Protection mitiga ataques volumétricos de rede nas camadas 3 e 4.
+    b: O Defender EASM descobre ativos externos públicos na Internet, em vez de riscos internos de exfiltração de usuários.
+    d: O AVNM impõe regras de rede em VNets do Azure, não políticas de DLP para USB ou uploads na nuvem em endpoints.

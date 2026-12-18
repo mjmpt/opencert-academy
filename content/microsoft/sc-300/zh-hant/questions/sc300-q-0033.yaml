@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: zh-hant
+scenario: 一組由五個 Azure Virtual Machine Scale Sets 組成的資源，需要對單一 Azure Key Vault 具有相同的唯讀權限，且不想建立五個獨立的 RBAC 指派或管理密碼。
+question: 應設定哪種身分識別類型？
+options:
+- id: a
+  text: 將單一 user-assigned managed identity 附加至全部五個 scale sets
+- id: b
+  text: 五個 system-assigned managed identities
+- id: c
+  text: 排除於 MFA 之外的共用人員使用者帳戶
+- id: d
+  text: 內部部署 Group Managed Service Account (gMSA)
+explanation:
+  correct: user-assigned managed identity 是獨立的 Azure 資源，可在 Key Vault 上授權一次，並由多個運算資源共用。
+  wrong:
+    b: system-assigned identity 與各資源為一對一關係，因此需要五個獨立的 RBAC 指派。
+    c: 絕不應將人員使用者帳戶用作共用的工作負載服務帳戶。
+    d: gMSA 適用於內部部署 AD DS Windows 伺服器，不適用於跨多個 scale sets 的 Azure Key Vault RBAC。

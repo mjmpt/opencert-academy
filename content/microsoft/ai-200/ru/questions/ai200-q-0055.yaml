@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: ru
+scenario: Вы добавляете распределенную трассировку в новый микросервис Python FastAPI, предназначенный для работы с Azure Application Insights через OpenTelemetry.
+question: Какой пакет и вызов инициализации соответствуют рекомендованному Microsoft способу инструментирования OpenTelemetry?
+options:
+- id: a
+  text: Записывать необработанные HTTP-журналы в stdout без заголовков контекста трассировки
+- id: b
+  text: Установить opencensus-ext-azure и передать только Instrumentation Key
+- id: c
+  text: Установить azure-monitor-opentelemetry и вызвать configure_azure_monitor() при запуске с параметром APPLICATIONINSIGHTS_CONNECTION_STRING
+- id: d
+  text: Использовать параметры диагностики в ACR вместо инструментирования приложения
+explanation:
+  correct: Azure Monitor OpenTelemetry Distro, то есть azure-monitor-opentelemetry, настроенный через configure_azure_monitor() и строку подключения, является стандартной интеграцией OTel для Python.
+  wrong:
+    a: Обычные журналы stdout не обеспечивают корреляцию W3C traceparent между переходами HTTP и Service Bus.
+    b: OpenCensus устарел, а Instrumentation Keys считаются устаревшими и уступают место строкам подключения.
+    d: Параметры диагностики ACR собирают события реестра, а не spans и зависимости кода FastAPI.

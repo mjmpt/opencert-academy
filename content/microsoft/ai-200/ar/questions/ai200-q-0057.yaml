@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: ar
+scenario: تحتاج إلى استعلام KQL على AppRequests في Log Analytics لقياس زمن الاستجابة عند المئين 95 وعدد حالات الفشل ضمن فواصل مدتها 5 دقائق لخدمة rag-gateway خلال الساعات الست الماضية.
+question: أي مقطع KQL يتبع أفضل الممارسات للأداء والدقة؟
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: يؤدي ترشيح TimeGenerated وAppRoleName المطابق تمامًا أولًا إلى تحسين سرعة الاستعلام، بينما تلتقط percentile(DurationMs, 95) وcountif(Success == false) وbin(TimeGenerated, 5m) زمن الاستجابة عند الذيل والأخطاء بدقة.
+  wrong:
+    b: يزيل summarize الحقل TimeGenerated قبل أن يتمكن عامل where اللاحق من العمل، كما أن avg() يخفي ارتفاعات زمن الاستجابة عند المئين 95.
+    c: يبحث contains في أجزاء من النص، وهو أبطأ من == أو has، كما أن min() لا يرصد زمن الاستجابة عند الذيل.
+    d: يخزّن AppTraces رسائل السجل بدلًا من حقلي DurationMs وSuccess الخاصين بطلبات HTTP.

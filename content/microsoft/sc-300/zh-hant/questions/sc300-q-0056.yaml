@@ -1,0 +1,20 @@
+id: sc300-q-0056
+exam: sc-300
+lang: zh-hant
+scenario: 管理員為 Workday enterprise application 建立自動化季度 access review，並啟用 Auto apply results。審查者拒絕 12 位承包商的存取，稽核記錄也確認這 12 位使用者已從應用程式的 Users and groups 清單移除，但承包商仍可登入 Workday。
+question: 最可能的原因是什麼？
+options:
+- id: a
+  text: Fallback reviewers were not enabled
+- id: b
+  text: Workday uses SAML 2.0 instead of OIDC
+- id: c
+  text: The contractors were assigned via PIM for Groups
+- id: d
+  text: Assignment required? is set to No on the Workday enterprise application's Properties blade
+explanation:
+  correct: 如果 Workday enterprise application 的 Properties 頁面中 Assignment required? 設為 No，無論使用者是否仍在該應用程式的 Users and groups 清單中，Microsoft Entra ID 都會向租用戶中的任何使用者簽發權杖。
+  wrong:
+    a: 審查已完成並移除使用者，證明審查者已提交回覆。
+    b: 無論使用 SAML 2.0 或 OIDC，設定 Assignment required? = Yes 後都會生效。
+    c: 只有在 Assignment required? 設為 No 時，直接從 Users and groups 移除使用者才仍會保留存取權。

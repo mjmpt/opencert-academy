@@ -18,13 +18,14 @@
       <div class="omod">
         <p><span>{{.Number}}</span>{{if $local}}{{$.T "course.module"}}{{else}}{{.Name}}{{end}}</p>
         <ol>
-          {{range .Lessons}}
-          <li class="{{if index $done .ID}}done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
-            <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{end}}</span>
-            <span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if $c.HasCheckpoint .ID}} <em class="cp" title="{{$.T "lesson.kc_title"}}">{{template "icon" "check"}}</em>{{end}}</span>
-            <small>{{$.T "course.min" .Minutes}}</small>
-          </a></li>
-          {{end}}
+          {{/* Avoid repeating indentation for every lesson in every outline. */}}
+          {{- range .Lessons -}}
+<li class="{{if index $done .ID}}done{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}" {{if eq .ID $l.ID}}aria-current="page"{{end}}>
+<span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{end}}</span>
+<span{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if $c.HasCheckpoint .ID}} <em class="cp" title="{{$.T "lesson.kc_title"}}">{{template "icon" "check"}}</em>{{end}}</span>
+<small>{{$.T "course.min" .Minutes}}</small>
+</a></li>
+          {{- end -}}
         </ol>
       </div>
       {{end}}{{end}}

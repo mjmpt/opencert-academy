@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: it
+scenario: I responsabili della sicurezza vogliono monitorare nel modo più efficiente i miglioramenti di Cloud Secure Score. Attualmente, il Control A ha 98 risorse conformi su 100 e vale al massimo 4 punti, mentre il Control B ha 0 risorse conformi su 10 e vale al massimo 8 punti.
+question: In che modo Cloud Secure Score premia la correzione di tutte le risorse non integre rimanenti nel Control B rispetto alla correzione di 1 risorsa nel Control A?
+options:
+- id: a
+  text: Secure Score misura solo le impostazioni antispam di M365 Exchange Online
+- id: b
+  text: Secure Score assegna 10 punti fissi per ogni singola VM, indipendentemente dal completamento del controllo
+- id: c
+  text: Secure Score diminuisce quando vengono corrette le risorse del Control B
+- id: d
+  text: Il completamento della correzione di tutte le risorse non integre nel Control B assegna tutti gli 8 punti, mentre il completamento parziale del Control A produce un guadagno minimo
+explanation:
+  correct: Defender for Cloud pondera ogni Security Control in Secure Score in proporzione alle risorse integre rispetto al totale delle risorse applicabili, premiando la correzione completa dei controlli con peso maggiore.
+  wrong:
+    a: Cloud Secure Score valuta i controlli dell'infrastruttura Azure, AWS e GCP rispetto a MCSB.
+    b: I punti vengono assegnati proporzionalmente per ogni Security Control, non con una tariffa fissa per singola VM.
+    c: La correzione delle risorse non integre aumenta Secure Score, anziché ridurlo.

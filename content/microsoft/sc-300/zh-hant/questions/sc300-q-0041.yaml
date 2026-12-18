@@ -1,0 +1,20 @@
+id: sc300-q-0041
+exam: sc-300
+lang: zh-hant
+scenario: Microsoft Entra 租用戶中註冊的內部 Web 入口網站，將供貴組織員工及已在目錄中持有來賓帳戶的 B2B 來賓承包商使用。
+question: 註冊應用程式時，應選取哪個 Supported account types 選項？
+options:
+- id: a
+  text: Accounts in this organizational directory only (Single tenant)
+- id: b
+  text: Accounts in any organizational directory (Multitenant)
+- id: c
+  text: Accounts in any organizational directory and personal Microsoft accounts
+- id: d
+  text: Personal Microsoft accounts only
+explanation:
+  correct: B2B 來賓會透過租用戶中的來賓帳戶進行驗證，因此員工和 B2B 來賓使用的內部應用程式應採用 Single-tenant 註冊。
+  wrong:
+    b: Multitenant 適用於服務外部 Entra 組織的 SaaS 產品，這些組織不會在貴租用戶中使用來賓帳戶。
+    c: 加入外部目錄和個人 Microsoft 帳戶會不必要地擴大驗證範圍。
+    d: Personal Microsoft accounts only 會阻止使用公司 Entra 帳戶的員工登入。

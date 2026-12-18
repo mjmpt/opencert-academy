@@ -1,0 +1,16 @@
+id: sc300-q-0025
+exam: sc-300
+lang: zh-hans
+scenario: "一位 SOC 分析人员需要最小特权的 Microsoft Entra 角色，使其能够查看 ID Protection 报告并消除误报的用户风险，同时不能编辑条件访问策略。"
+question: "您应分配哪个角色？"
+options:
+  - { id: a, text: "Security Operator" }
+  - { id: b, text: "Security Reader" }
+  - { id: c, text: "Conditional Access Administrator" }
+  - { id: d, text: "Global Administrator" }
+explanation:
+  correct: "Security Operator 是在 Microsoft Entra ID Protection 中消除用户风险或确认用户已遭入侵所需的最小特权角色。"
+  wrong:
+    b: "Security Reader 可以查看风险报告，但无法消除风险或确认入侵。"
+    c: "Conditional Access Administrator 负责管理条件访问策略，而非风险处置。"
+    d: "Global Administrator 授予完整租户控制权，违反最小特权原则。"

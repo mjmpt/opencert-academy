@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: zh-hant
+scenario: 營運團隊希望在 Service Bus 的 DeadletteredMessages 高於零時，立即以每分鐘頻率向值班電子郵件通訊群組和 webhook 發送通知，並另外在自訂 RAG p95 延遲超過 3 秒時觸發警示。
+question: 哪種 Azure Monitor 警示設定最合適？
+options:
+- id: a
+  text: 工程師每週手動執行一次 KQL 查詢
+- id: b
+  text: 針對 Service Bus 死信計數設定 Activity Log Alert，但不設定 Action Group
+- id: c
+  text: 設定兩個 Log Search Alert，每 60 分鐘輪詢 AzureActivity
+- id: d
+  text: 針對 Service Bus DeadletteredMessages 設定 Metric Alert，並針對 AppRequests 設定 Log Search Alert（KQL），兩者都連結至 Action Group
+explanation:
+  correct: Metric Alert 可快速以每分鐘頻率評估 DeadletteredMessages 這類數值平台計量；Log Search Alert 會評估 AppRequests 的 KQL 百分位數查詢；Action Group 則負責傳送通知和 webhook。
+  wrong:
+    a: 每週手動執行查詢會錯過正式環境事件。
+    b: Activity Log Alert 監控 ARM 管理作業，不監控訊息數量；未設定 Action Group 的警示不會傳送通知。
+    c: AzureActivity 不包含 Service Bus 佇列計數或 AppRequests 延遲。

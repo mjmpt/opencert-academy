@@ -1,0 +1,16 @@
+id: sc300-q-0026
+exam: sc-300
+lang: it
+scenario: "Desidera che gli utenti contrassegnati con rischio utente High in Microsoft Entra ID Protection eseguano automaticamente la correzione all'accesso senza aprire un ticket IT."
+question: "Come deve configurare il criterio di Conditional Access?"
+options:
+  - { id: a, text: "Applicare a Office 365 soltanto, condizione Sign-in risk = Low, Grant = Block access" }
+  - { id: b, text: "Applicare a All cloud apps, condizione User risk = High, Grant = Require MFA e Require password change" }
+  - { id: c, text: "Applicare a All cloud apps, condizione User risk = High, Grant = Require compliant device soltanto" }
+  - { id: d, text: "Abilitare una Registration campaign indirizzata alle chiamate vocali" }
+explanation:
+  correct: "Richiedere sia l'MFA sia una modifica sicura della password su All cloud apps per un rischio utente High attiva la correzione automatica del rischio non appena l'utente completa il cambio password."
+  wrong:
+    a: "Bloccare il rischio di accesso Low interrompe gli utenti normali e non corregge il rischio utente."
+    c: "La sola conformità del dispositivo non corregge le credenziali utente compromesse."
+    d: "Le Registration campaign migrano gli utenti ad Authenticator o alle passkey FIDO2; non correggono le password trapelate."

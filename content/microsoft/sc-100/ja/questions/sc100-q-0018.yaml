@@ -1,0 +1,20 @@
+id: sc100-q-0018
+exam: sc-100
+lang: ja
+scenario: ある企業では、Copilot Studio とカスタム Azure アプリ全体に40個の自律型 AI エージェントを展開しています。現在、すべてのエージェントが、スポンサー所有者の設定もエージェント固有の Conditional Access もない、単一の標準的な Entra App Registration のシークレットを共有しています。
+question: これらの AI エージェントを管理するために、どの Microsoft Entra アーキテクチャを設計すべきですか？
+options:
+- id: a
+  text: 有効期限のないパスワードを持つオンプレミス Active Directory ユーザーアカウントを40個作成する
+- id: b
+  text: Agent Identity Blueprint、割り当てられた人間のスポンサー、OAuth OBO のスコープ設定、Agent Identities 向け Conditional Access を備えた Microsoft Entra Agent ID を採用する
+- id: c
+  text: 各エージェントのプロンプトに Global Administrator のユーザー名とパスワードを埋め込む
+- id: d
+  text: エージェントでトークンエラーが発生しないよう、テナント全体で Conditional Access を無効にする
+explanation:
+  correct: Microsoft Entra Agent ID は、Blueprint から派生する専用エージェント ID を提供し、人間のスポンサー、委任された OBO のスコープ設定、非アクティブポリシー、リスクの高いエージェントを対象とする Conditional Access を利用できます。
+  wrong:
+    a: オンプレミス AD のユーザーアカウントには、エージェントの Blueprint の系譜、OBO/MCP のセマンティクス、エージェントのリスクスコアリングがありません。
+    c: プロンプトに Global Admin の認証情報を埋め込むと、テナント全体が直ちに侵害される危険があります。
+    d: Conditional Access を無効にすると、テナント全体で Zero Trust のポリシー評価が失われます。

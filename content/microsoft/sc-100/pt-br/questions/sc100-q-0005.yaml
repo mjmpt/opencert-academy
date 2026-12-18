@@ -1,0 +1,20 @@
+id: sc100-q-0005
+exam: sc-100
+lang: pt-br
+scenario: Após duas aquisições corporativas, um CISO precisa de um modelo visual de referência que mostre como identidade Zero Trust, SecOps, postura de nuvem, OT e firewalls de terceiros se conectam em todo o ambiente híbrido.
+question: Qual recurso da Microsoft você deve usar como principal modelo de arquitetura?
+options:
+- id: a
+  text: Microsoft Cybersecurity Reference Architectures (MCRA)
+- id: b
+  text: Microsoft Entra Verified ID Issuer Schema
+- id: c
+  text: Azure Pricing Calculator
+- id: d
+  text: Modelo administrativo de Política de Grupo do Windows LAPS
+explanation:
+  correct: O MCRA oferece arquiteturas visuais de referência completas, alinhadas ao Zero Trust, para ambientes híbridos, multicloud, SaaS, OT e recursos de AI.
+  wrong:
+    b: O Verified ID define a emissão descentralizada de credenciais, não arquiteturas de referência para toda a empresa.
+    c: O Pricing Calculator estima os custos de nuvem sem mapear os recursos da arquitetura.
+    d: O Windows LAPS gerencia senhas de administrador local em endpoints Windows.

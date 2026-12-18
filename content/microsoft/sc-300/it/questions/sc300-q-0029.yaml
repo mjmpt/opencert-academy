@@ -1,0 +1,16 @@
+id: sc300-q-0029
+exam: sc-300
+lang: it
+scenario: "Un team di ingegneria remoto ha bisogno di accedere senza VPN ai server interni locali tramite SMB (porta 445), RDP (porta 3389) e SSH (porta 22) utilizzando Conditional Access."
+question: "Quale soluzione Microsoft Entra deve distribuire?"
+options:
+  - { id: a, text: "Microsoft Entra Private Access con il client Global Secure Access e i Private network connectors" }
+  - { id: b, text: "Microsoft Entra Application Proxy" }
+  - { id: c, text: "Solo il filtro dei contenuti web di Microsoft Entra Internet Access" }
+  - { id: d, text: "Password-based SSO nelle applicazioni aziendali" }
+explanation:
+  correct: "Microsoft Entra Private Access offre ZTNA su qualsiasi protocollo TCP o UDP (inclusi SMB, RDP e SSH) tramite il client Global Secure Access e i Private network connectors in uscita."
+  wrong:
+    b: "Application Proxy supporta solo applicazioni web HTTP e HTTPS, non SMB, RDP o SSH."
+    c: "Internet Access regola il traffico in uscita verso il web pubblico e SaaS, non i segmenti di rete interna privata."
+    d: "Password-based SSO riproduce le credenziali nei moduli web in un browser e non esegue il tunneling di SMB o SSH."

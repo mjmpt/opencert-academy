@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: ar
+scenario: يكتب مطوّر استعلام Cosmos DB SQL باستخدام VectorDistance(c.contentVector, @queryVec) للعثور على الأجزاء المطابقة، لكنه يلاحظ ارتفاع استهلاك RU وبطء الاستجابات.
+question: ما عبارة SQL المهمة اللازمة في استعلام VectorDistance للحد من تكلفة RU وزمن الاستجابة؟
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N مع ORDER BY VectorDistance(c.contentVector, @queryVec)
+explanation:
+  correct: تشترط Microsoft Learn صراحةً إقران ORDER BY VectorDistance(...) بعبارة TOP N حتى يتوقف البحث عن المتجهات بعد أفضل N نتائج الأقرب، بدلًا من فحص نتائج مفرطة.
+  wrong:
+    a: لا تحد GROUP BY من فحص المرشحين الأقرب جارًا.
+    b: تضيف SELECT DISTINCT * كلفة إزالة التكرار من دون الحد من نتائج أقرب الجيران.
+    c: إن إرجاع 10,000 نتيجة يناقض استرجاع أفضل k نتيجة ويزيد تكلفة RU.

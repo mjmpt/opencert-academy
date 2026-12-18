@@ -1,0 +1,16 @@
+id: sc100-q-0059
+exam: sc-100
+lang: fr
+scenario: "Une base Azure SQL Database stocke les numéros de sécurité sociale des employés. La politique de conformité interdit aux administrateurs de bases de données (DBA) et aux opérateurs de plateforme cloud de voir les numéros en clair même lors de l'exécution de requêtes SELECT privilégiées, tandis que l'application exige toujours des requêtes de motif WHERE et LIKE sur cette colonne."
+question: "Quelle capacité Azure SQL répond aux deux exigences ?"
+options:
+  - { id: a, text: "Dynamic Data Masking (DDM)" }
+  - { id: b, text: "Transparent Data Encryption (TDE) avec Customer-Managed Keys" }
+  - { id: c, text: "Always Encrypted avec Secure Enclaves" }
+  - { id: d, text: "Azure SQL Geo-Replication" }
+explanation:
+  correct: "Always Encrypted chiffre les données de colonne côté client afin que les DBA ne voient jamais le texte en clair, et Secure Enclaves permet des requêtes riches d'intervalle, d'égalité et LIKE dans une mémoire matérielle ou VBS isolée."
+  wrong:
+    a: "Dynamic Data Masking masque uniquement l'affichage pour les utilisateurs non privilégiés ; les DBA et les détenteurs de UNMASK lisent toujours le texte en clair."
+    b: "TDE chiffre les fichiers de stockage et les sauvegardes au repos, mais les DBA interrogeant les tables actives reçoivent toujours le texte déchiffré en clair."
+    d: "Geo-Replication réplique les bases de données entre régions pour la disponibilité, et non pour l'isolation des colonnes vis-à-vis des DBA."

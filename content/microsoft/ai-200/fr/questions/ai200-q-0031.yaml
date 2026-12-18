@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: fr
+scenario: Un cache Azure Managed Redis configuré avec la stratégie d’éviction volatile-lru commence à renvoyer des erreurs OOM command not allowed lors des appels SET, même si les anciennes clés sont rarement lues.
+question: Quelle est la cause des erreurs OOM et comment les corriger ?
+options:
+- id: a
+  text: Le module RediSearch n’autorise que 100 clés en mode volatile-lru
+- id: b
+  text: La persistance AOF s’est exécutée sur les partitions principales et a saturé la mémoire ; désactivez TLS
+- id: c
+  text: Les clés ont été écrites sans TTL, donc volatile-lru ne peut pas les évincer ; définissez des expirations EX ou passez à allkeys-lru
+- id: d
+  text: Les clients ont utilisé le port 10000 au lieu du port 6379
+explanation:
+  correct: volatile-lru n’évince que les clés ayant une expiration (TTL) définie ; si les clés n’ont pas de TTL, la mémoire se remplit et les écritures échouent, sauf si vous définissez des TTL ou passez à allkeys-lru.
+  wrong:
+    a: RediSearch ne limite pas les caches à 100 clés.
+    b: La persistance AOF écrit les journaux sur disque sur les partitions de réplica et ne bloque pas l’éviction à cause de TLS.
+    d: Le port 10000 est le port TLS correct pour Azure Managed Redis et ne provoque pas d’erreurs OOM.

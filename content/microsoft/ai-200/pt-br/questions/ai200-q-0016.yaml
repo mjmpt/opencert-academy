@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: pt-br
+scenario: Um serviço em Python usa DefaultAzureCredential com CosmosClient para o Azure Cosmos DB for NoSQL. A identidade gerenciada tem a função Azure Resource Manager Contributor na conta do Cosmos DB, mas upsert_item falha com HTTP 403 Forbidden.
+question: O que você precisa atribuir para resolver o erro 403?
+options:
+- id: a
+  text: O modo de consistência Strong no nível da conta
+- id: b
+  text: A função Azure Resource Manager Owner no grupo de recursos
+- id: c
+  text: A função Key Vault Secrets User na conta do Cosmos DB
+- id: d
+  text: A função Cosmos DB Built-in Data Contributor SQL RBAC no escopo da conta ou do banco de dados
+explanation:
+  correct: ARM Contributor gerencia somente o plano de controle do Cosmos DB. As operações no plano de dados exigem uma função SQL RBAC do Cosmos DB, como Cosmos DB Built-in Data Contributor.
+  wrong:
+    a: Os níveis de consistência determinam as garantias de replicação de leitura, não a autorização.
+    b: ARM Owner também é uma função do plano de controle e não autoriza gravações de itens pela API SQL.
+    c: Key Vault Secrets User se aplica ao Azure Key Vault, não ao RBAC do plano de dados do Cosmos DB.

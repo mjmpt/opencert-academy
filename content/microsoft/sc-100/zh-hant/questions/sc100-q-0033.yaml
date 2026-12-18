@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: zh-hant
+scenario: 組織需要將 180 部內部部署 VMware 虛擬機器納入 Microsoft Defender for Cloud，以便透過單一 Azure 控制平面，為這些 VM 提供 Azure Update Manager 修補、Azure Machine Configuration 原則，以及 Defender for Endpoint EDR。
+question: 應在這些內部部署 VM 上部署哪項服務，並使用符合最低權限原則的上線主體？
+options:
+- id: a
+  text: Azure Arc-enabled servers，使用指派 Azure Connected Machine Onboarding 角色的服務主體
+- id: b
+  text: 在 VMware VLAN 內部署 Azure Application Gateway WAF v2
+- id: c
+  text: Azure Front Door Premium 設定檔
+- id: d
+  text: 為每位 VM 使用者指派持有 Subscription Owner 角色的服務主體
+explanation:
+  correct: Azure Arc-enabled servers 可將非 Azure VM 納入 ARM，以使用 Update Manager、Machine Configuration、AMA 記錄和 Defender for Servers；大量上線時，應使用最低限度的 Azure Connected Machine Onboarding 角色。
+  wrong:
+    b: Application Gateway 是 Layer 7 Web 負載平衡器／WAF，並非混合式伺服器管理平面。
+    c: Azure Front Door 是全球 HTTP/S 邊緣路由服務。
+    d: 為上線主體指派 Subscription Owner 違反最低權限原則。

@@ -1,0 +1,20 @@
+id: sc100-q-0052
+exam: sc-100
+lang: zh-hant
+scenario: 合規團隊想要防止員工將標記為 Confidential sensitivity label 的檔案複製到 USB 隨身碟，或從公司 Windows 11 筆記型電腦上傳到未核准的網站。
+question: 哪項 Microsoft Purview 功能可直接在端點強制執行這些限制？
+options:
+- id: a
+  text: Azure Private Link
+- id: b
+  text: Azure Site Recovery
+- id: c
+  text: Microsoft Entra B2B Direct Connect
+- id: d
+  text: 與 Sensitivity Labels 整合的 Microsoft Purview Endpoint DLP
+explanation:
+  correct: Purview Endpoint DLP 會根據 sensitivity labels 和 SITs，在 Windows 和 macOS 裝置上監控並封鎖未授權的檔案操作（複製到 USB、列印、透過未核准的瀏覽器上傳、RDP 剪貼簿）。
+  wrong:
+    a: Azure Private Link 可保護對 Azure PaaS 服務的私人 VNet 存取。
+    b: Azure Site Recovery 負責 VM 災害複寫。
+    c: B2B Direct Connect 用於設定跨組織的 Teams 共用頻道。

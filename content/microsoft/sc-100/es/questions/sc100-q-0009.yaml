@@ -1,0 +1,16 @@
+id: sc100-q-0009
+exam: sc-100
+lang: es
+scenario: "Una junta de arquitectura empresarial debate si aplicar Microsoft Cloud Adoption Framework (CAF) o Azure Well-Architected Framework (WAF) para estandarizar grupos de administración de suscripciones, etiquetado y líneas base de seguridad entre carteras frente a la revisión de una API de pagos crítica para el negocio."
+question: "¿Cómo debe recomendar aplicar CAF y WAF de forma conjunta?"
+options:
+  - { id: a, text: "Usar CAF para gobernar las landing zones de la cartera y las líneas base de plataforma, y usar revisiones del pilar de seguridad de WAF para evaluar cargas de trabajo individuales" }
+  - { id: b, text: "Usar WAF únicamente para grupos de administración multisuscripción y CAF únicamente para análisis estático de código C#" }
+  - { id: c, text: "Reemplazar Azure Policy con listas de verificación manuales de WAF en todas las suscripciones" }
+  - { id: d, text: "Usar CAF solo durante el retiro de sistemas y WAF solo para servidores locales" }
+explanation:
+  correct: "CAF gobierna el patrimonio en la nube de la organización, el modelo operativo y la jerarquía de Azure landing zones, mientras que WAF (SE:01 a SE:12) orienta la arquitectura de seguridad y compensaciones de cargas de trabajo individuales."
+  wrong:
+    b: "Esto invierte el alcance arquitectónico de CAF (plataforma y cartera) y WAF (carga de trabajo)."
+    c: "Las listas de verificación manuales no pueden aplicar barreras de protección de plataforma a escala como Azure Policy."
+    d: "CAF abarca todo el ciclo de vida en la nube, desde la estrategia hasta la administración y la gobernanza."

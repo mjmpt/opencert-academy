@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: zh-hant
+scenario: 遠端員工使用公司筆記型電腦在家工作時，會繞過內部部署 SSL Proxy。最近有員工登入外部公司的 Microsoft 365 租用戶，並將機密設計文件上傳至外部 OneDrive。
+question: 哪一項 Security Service Edge (SSE) 設定可在所有網路上封鎖登入個人或未授權的外部 Microsoft 365 租用戶，且不需要傳統 Proxy TLS 攔截？
+options:
+- id: a
+  text: 在私人 VNet 中部署內部 Azure Load Balancer
+- id: b
+  text: 啟用 Universal Tenant Restrictions v2 的 Microsoft Entra Internet Access (Microsoft Traffic Profile)
+- id: c
+  text: 啟用 Azure Backup Immutable Vault
+- id: d
+  text: 停用 Microsoft Entra desktop SSO
+explanation:
+  correct: Microsoft Entra Internet Access 可在雲端 SSE 邊緣原生強制執行 Universal Tenant Restrictions v2，涵蓋遠端和公司網路，無須使用會解密 SSL 的用戶端 Proxy。
+  wrong:
+    a: 內部 Azure Load Balancer 不會檢查對外 SaaS 驗證。
+    c: Immutable Backup Vault 保護的是備份復原點，並非對外的 M365 租用戶存取。
+    d: 停用 desktop SSO 會降低登入體驗，卻無法封鎖外部租用戶登入。

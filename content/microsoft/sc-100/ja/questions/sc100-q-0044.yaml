@@ -1,0 +1,20 @@
+id: sc100-q-0044
+exam: sc-100
+lang: ja
+scenario: ある企業は、Azure のハブアンドスポークネットワークで、暗号化されたアウトバウンド HTTPS トラフィックの一元検査と、East-West のスポーク間トラフィックに対するシグネチャベースの侵入検知および防止 (IDPS) を必要としています。
+question: 必要となる Azure Firewall SKU はどれですか？
+options:
+- id: a
+  text: Network Security Groups (NSG) のみ
+- id: b
+  text: Azure Firewall Basic
+- id: c
+  text: Azure Firewall Standard
+- id: d
+  text: Azure Firewall Premium
+explanation:
+  correct: TLS Inspection、シグネチャベースの IDPS、完全な URL パスフィルタリングに対応するのは Azure Firewall Premium のみです (Basic と Standard は TLS Inspection と IDPS に対応していません)。
+  wrong:
+    a: NSG は L3/L4 のステートフルフィルタリングを行いますが、TLS を復号したり IDPS シグネチャを実行したりできません。
+    b: Azure Firewall Basic は上限が 250 Mbps で、脅威インテリジェンスはアラートのみです。IDPS と TLS Inspection には対応していません。
+    c: Azure Firewall Standard は脅威インテリジェンスと FQDN/Web Categories を提供しますが、TLS Inspection と IDPS はありません。

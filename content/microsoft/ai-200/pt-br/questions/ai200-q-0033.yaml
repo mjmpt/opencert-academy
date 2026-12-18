@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: pt-br
+scenario: Você está implementando um cache semântico de LLM no Azure Managed Redis. Um engenheiro começa usando KNN 1 sem verificar as pontuações de similaridade, fazendo com que perguntas completamente diferentes recebam respostas armazenadas em cache de usuários anteriores.
+question: Qual padrão de consulta evita falsos acertos no cache e garante o isolamento entre tenants?
+options:
+- id: a
+  text: Use VECTOR_RANGE com um limite de distância rigoroso e um pré-filtro @tenant TAG com DIALECT 2
+- id: b
+  text: Aumente KNN 1 para KNN 10 e escolha o último item retornado
+- id: c
+  text: Execute KEYS * antes de cada busca no cache semântico
+- id: d
+  text: Altere a métrica de distância de COSINE para L2 com DIALECT 1
+explanation:
+  correct: VECTOR_RANGE retorna correspondências somente dentro de um raio de distância rigoroso. Combine-o com um filtro @tenant TAG e DIALECT 2 para que prompts sem relação e respostas de outros tenants nunca sejam retornados.
+  wrong:
+    b: KNN 10 ainda retorna entradas distantes e sem relação se não houver um prompt semelhante no cache.
+    c: KEYS * bloqueia o loop de comandos do Redis e não calcula a distância vetorial.
+    d: DIALECT 1 rejeita a sintaxe de consulta vetorial parametrizada, e alterar as métricas sem definir um limite ainda permite falsos positivos.

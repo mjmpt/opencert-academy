@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: ja
+scenario: リモート勤務の従業員は、自宅で勤務する際、オンプレミスの SSL プロキシを経由せずに会社支給のノート PC を使用します。最近、ある従業員が外部企業の Microsoft 365 テナントにサインインし、機密設計文書を外部の OneDrive にアップロードしました。
+question: 従来型プロキシの TLS 検査を必要とせず、すべてのネットワークで個人用または未承認の外部 Microsoft 365 テナントへのサインインをブロックする Security Service Edge (SSE) 構成はどれですか？
+options:
+- id: a
+  text: プライベート VNet に内部 Azure Load Balancer をデプロイする
+- id: b
+  text: Universal Tenant Restrictions v2 を有効にした Microsoft Entra Internet Access (Microsoft Traffic Profile)
+- id: c
+  text: Azure Backup Immutable Vault を有効にする
+- id: d
+  text: Microsoft Entra desktop SSO を無効にする
+explanation:
+  correct: Microsoft Entra Internet Access は、クラウド SSE エッジで Universal Tenant Restrictions v2 をネイティブに適用します。リモートネットワークと社内ネットワークの両方で機能し、クライアント側で SSL を復号するプロキシは必要ありません。
+  wrong:
+    a: 内部 Azure Load Balancer は、アウトバウンドの SaaS 認証を検査しません。
+    c: Immutable Backup Vault はバックアップの復旧ポイントを保護するもので、アウトバウンドの M365 テナントアクセスは制御しません。
+    d: desktop SSO を無効にするとログインが不便になるだけで、外部テナントへのサインインはブロックされません。

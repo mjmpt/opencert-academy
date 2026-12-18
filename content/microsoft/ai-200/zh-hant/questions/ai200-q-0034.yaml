@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: zh-hant
+scenario: Azure Managed Redis 執行個體儲存了計算成本很高的產品目錄嵌入向量，重新產生需要三小時。你希望即使主要節點和複本節點都故障，快取也能自動復原。
+question: 哪項設定可避免這些嵌入向量遭到靜默逐出或資料遺失？
+options:
+- id: a
+  text: 將 maxmemory-policy 設為 allkeys-lru，並停用 persistence
+- id: b
+  text: 啟用 RDB 或 AOF persistence，並將 maxmemory-policy 設為 noeviction
+- id: c
+  text: 使用 volatile-lru，設定 60 秒 TTL，且不啟用 persistence
+- id: d
+  text: 改用沒有高可用性的非叢集開發快取
+explanation:
+  correct: RDB 快照或 AOF persistence 可在發生重大故障後重建快取資料；noeviction 則可避免 Redis 在記憶體不足時靜默丟棄產品向量。
+  wrong:
+    a: 記憶體填滿時，allkeys-lru 會靜默逐出已儲存的向量；停用 persistence 則會在故障時遺失所有資料。
+    c: 60 秒 TTL 會讓嵌入向量每分鐘到期，且沒有備份可供復原。
+    d: 停用 HA 會降低可用性，也不會將資料保存至磁碟。

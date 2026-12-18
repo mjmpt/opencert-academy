@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: id
+scenario: Developer mengemas folder .venv lokal macOS yang berisi numpy dan pydantic-core ke dalam file zip lalu mengunggahnya ke Linux Python Function App tanpa remote build, sehingga terjadi error impor saat startup.
+question: Bagaimana tim sebaiknya menerapkan dependency Python dengan benar?
+options:
+- id: a
+  text: Salin local.settings.json ke root paket zip
+- id: b
+  text: Sertakan requirements.txt tanpa binary macOS lokal dan deploy dengan remote build (--build-remote true atau func azure functionapp publish)
+- id: c
+  text: Ubah nama host.json menjadi requirements.txt
+- id: d
+  text: Ubah FUNCTIONS_WORKER_RUNTIME menjadi dotnet-isolated
+explanation:
+  correct: Remote build (Oryx) mengompilasi dan menyelesaikan wheel yang kompatibel dengan Linux dari requirements.txt di Azure, alih-alih mengirim binary native macOS atau Windows yang tidak kompatibel.
+  wrong:
+    a: local.settings.json hanya digunakan untuk pengembangan lokal dan tidak membuat paket Python untuk Linux.
+    c: host.json mengonfigurasi perilaku ekstensi runtime dan tidak dapat menggantikan requirements.txt.
+    d: Mengubah runtime worker ke dotnet-isolated akan membuat eksekusi Python gagal.

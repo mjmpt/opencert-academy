@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: zh-hant
+scenario: 你正在設定 Cosmos DB for NoSQL 容器，以低 RU 語意 RAG 擷取方式儲存 300 萬個位於 /contentVector 的 1536 維 embedding。
+question: 應採用哪種向量索引設定與標準索引原則組合？
+options:
+- id: a
+  text: 在 vectorIndexes 中使用 diskANN，並將 indexingMode 設為 none
+- id: b
+  text: 在 vectorIndexes 中使用 flat，並在 includedPaths 中保留 /contentVector/*
+- id: c
+  text: 在 vectorIndexes 中使用 diskANN，並將 /contentVector/* 加入 excludedPaths
+- id: d
+  text: 在 /contentVector 上建立 compositeIndexes，但不設定 vectorEmbeddingPolicy
+explanation:
+  correct: diskANN 可為數百萬個向量提供可擴展的近似向量搜尋；從反向索引中排除 /contentVector/* 可避免浪費寫入 RU。
+  wrong:
+    a: indexingMode none 會停用索引，而向量搜尋需要搭配 vectorIndexes 使用一致的索引。
+    b: flat 會執行暴力掃描，不適合 300 萬個向量；在 includedPaths 中索引向量陣列也會浪費寫入 RU。
+    d: compositeIndexes 用於處理多屬性 SQL 排序，不適用於向量相似度搜尋。

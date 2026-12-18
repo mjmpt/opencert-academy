@@ -1,0 +1,20 @@
+id: sc300-q-0034
+exam: sc-300
+lang: pt-br
+scenario: Um fluxo de trabalho CI/CD do GitHub Actions precisa implantar recursos do Azure na sua assinatura sem armazenar segredos de cliente ou certificados X.509 de longa duração nos segredos do repositório do GitHub.
+question: Qual recurso do Microsoft Entra você deve configurar no registro de aplicativo de implantação?
+options:
+- id: a
+  text: Client secret com expiração de 24 meses
+- id: b
+  text: Workload Identity Federation (credencial de identidade federada para OIDC do GitHub Actions)
+- id: c
+  text: Temporary Access Pass (TAP)
+- id: d
+  text: SSO baseado em senha
+explanation:
+  correct: O Workload Identity Federation permite que provedores OIDC externos, como o GitHub Actions, troquem tokens OIDC assinados e de curta duração por tokens de acesso do Microsoft Entra sem armazenar segredos.
+  wrong:
+    a: Os client secrets ainda exigem armazenamento e rotação de segredos no GitHub.
+    c: O Temporary Access Pass é usado para integração e recuperação de contas de usuários humanos, não para automação CI/CD.
+    d: O SSO baseado em senha repete logins de formulários do navegador e não se aplica a CI/CD.

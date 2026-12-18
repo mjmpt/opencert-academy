@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: zh-hant
+scenario: API 透過 transaction pooling mode 的 PgBouncer 連線至 PostgreSQL Flexible Server，並在執行向量查詢前設定 hnsw.ef_search = 100。工程師發現其他 tenants 偶爾會繼承被修改的 ef_search 設定。
+question: 在 transaction pooling 下，應用程式應如何安全地套用查詢調校參數？
+options:
+- id: a
+  text: 將 pgbouncer.default_pool_size 設為高於 max_connections
+- id: b
+  text: 每次 HTTP request 都執行 SET GLOBAL hnsw.ef_search = 100
+- id: c
+  text: 將 PgBouncer 切換為 statement pooling mode
+- id: d
+  text: 將調校命令和查詢包在同一個 transaction 中，並使用 SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL 只會在目前 transaction 期間套用參數；PgBouncer 將 backend connection 歸還至 pool 前，設定會自動重設。
+  wrong:
+    a: 將 default_pool_size 設為高於 max_connections 會造成 backend connection failures，無法隔離 session settings。
+    b: Session-level SET 會在 pooled backend connection 上持續生效，影響其他用戶端；此處 SET GLOBAL 無效。
+    c: Statement pooling 會完全破壞多陳述式 transactions。

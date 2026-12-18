@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: zh-hans
+scenario: 开发人员将包含 numpy 和 pydantic-core 的 macOS 本地 .venv 文件夹打包为 zip，并在未使用远程生成的情况下将其部署到 Linux Python Function App，导致启动时导入错误。
+question: 团队应如何妥善部署 Python 依赖项？
+options:
+- id: a
+  text: 将 local.settings.json 复制到 zip 包的根目录
+- id: b
+  text: 包含不带本地 macOS 二进制文件的 requirements.txt，并使用远程生成部署（--build-remote true 或 func azure functionapp publish）
+- id: c
+  text: 将 host.json 重命名为 requirements.txt
+- id: d
+  text: 将 FUNCTIONS_WORKER_RUNTIME 切换为 dotnet-isolated
+explanation:
+  correct: 远程生成（Oryx）会在 Azure 中根据 requirements.txt 编译并解析兼容 Linux 的 wheel，而不是随包发送不兼容的 macOS 或 Windows 原生二进制文件。
+  wrong:
+    a: local.settings.json 仅用于本地开发，无法生成 Linux Python 包。
+    c: host.json 用于配置运行时扩展行为，不能替代 requirements.txt。
+    d: 将工作进程运行时切换为 dotnet-isolated 会导致 Python 无法运行。

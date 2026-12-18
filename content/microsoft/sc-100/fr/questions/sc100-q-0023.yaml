@@ -1,0 +1,16 @@
+id: sc100-q-0023
+exam: sc-100
+lang: fr
+scenario: "Une organisation veut supprimer les attributions permanentes Global Administrator et Azure Subscription Owner tout en conservant un accès d'urgence en cas de panne de Conditional Access ou de la MFA."
+question: "Que devez-vous concevoir ?"
+options:
+  - { id: a, text: "Attribuer de manière permanente Global Administrator à chaque membre du support informatique" }
+  - { id: b, text: "Placer tous les comptes, y compris les comptes d'urgence (break-glass), derrière l'approbation PIM et Conditional Access" }
+  - { id: c, text: "Convertir les attributions d'administration en Microsoft Entra PIM Eligible avec activation JIT et maintenir deux comptes d'urgence uniquement cloud surveillés et exclus de CA et PIM" }
+  - { id: d, text: "Supprimer tous les comptes Global Administrator après la configuration initiale" }
+explanation:
+  correct: "Entra PIM élimine les privilèges permanents grâce aux attributions Eligible JIT, tandis que deux comptes d'urgence (break-glass) uniquement cloud exclus de Conditional Access et de PIM garantissent la récupération du tenant lors de pannes d'identité."
+  wrong:
+    a: "Un rôle Global Admin permanent pour le support informatique enfreint le moindre privilège et l'isolation de l'Enterprise Access Model."
+    b: "Soumettre les comptes break-glass à CA ou PIM risque de bloquer tous les administrateurs pendant une panne de stratégie ou de MFA."
+    d: "Supprimer tous les Global Admins rend le tenant ingérable pour la reprise du plan de contrôle."

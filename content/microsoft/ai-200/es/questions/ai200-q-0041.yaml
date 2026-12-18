@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: es
+scenario: Una suscripción de Event Grid entrega CloudEvents personalizados a un webhook de partner que ocasionalmente queda fuera de servicio por mantenimiento o devuelve HTTP 400 cuando cambia su esquema.
+question: ¿Cómo gestiona Event Grid los errores de entrega de forma predeterminada y cómo se evita perder los eventos que no se pueden entregar?
+options:
+- id: a
+  text: Event Grid reintenta los errores transitorios con retroceso exponencial hasta 24 horas, envía inmediatamente a dead-letter los errores 400 y requiere configurar un deadletter-endpoint de Blob Storage para conservarlos
+- id: b
+  text: Event Grid almacena automáticamente los eventos fallidos en una subcola integrada $DeadLetterQueue durante 14 días
+- id: c
+  text: Event Grid reintenta los errores 400 Bad Request cada 10 segundos para siempre hasta que se cancelan manualmente
+- id: d
+  text: Event Grid recurre automáticamente a las colas de Service Bus sin configuración
+explanation:
+  correct: Event Grid reintenta los errores transitorios con retroceso exponencial hasta 24 horas (máximo 30 intentos), omite los reintentos ante errores de configuración 400/404 y descarta los eventos enviados a dead-letter, salvo que se configure un deadletter-endpoint de Blob Storage.
+  wrong:
+    b: $DeadLetterQueue es una característica de Service Bus; Event Grid descarta los eventos enviados a dead-letter salvo que se configure un endpoint de contenedor de Blob.
+    c: Los errores de configuración, como 400 y 404, no se reintentan.
+    d: Event Grid no conmuta automáticamente a una cola de Service Bus que no esté configurada.

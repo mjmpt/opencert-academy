@@ -1,0 +1,16 @@
+id: sc300-q-0010
+exam: sc-300
+lang: de
+scenario: "Ein externer B2B-Partner, dessen Konto bereits eingeladen wurde und SharePoint- sowie Teams-Berechtigungen erhalten hat, hat das Unternehmen gewechselt und verwendet nun eine neue geschäftliche E-Mail-Adresse. Sie müssen alle bestehenden Berechtigungen und den Teams-Verlauf unverändert erhalten."
+question: "Was sollten Sie im Microsoft Entra Admin Center tun?"
+options:
+  - { id: a, text: "Das Gastkonto löschen und eine neue B2B-Einladung senden" }
+  - { id: b, text: "Die E-Mail-Adresse des Gastes aktualisieren und Einlösungsstatus zurücksetzen auswählen" }
+  - { id: c, text: "Den UserType des Gastkontos von Guest in Member ändern" }
+  - { id: d, text: "B2B Direct Connect in den mandantenübergreifenden Standardeinstellungen aktivieren" }
+explanation:
+  correct: "Das Zurücksetzen des Einlösungsstatus (Reset redemption status) bewahrt die bestehende Objekt-ID des Gastes, Gruppenmitgliedschaften und Berechtigungen und sendet gleichzeitig einen neuen Einladungslink an die aktualisierte E-Mail-Adresse."
+  wrong:
+    a: "Das Löschen und Neuerstellen des Gastes erzeugt eine neue Objekt-ID und zerstört bestehende Berechtigungen sowie den Chatverlauf."
+    c: "Das Ändern von UserType aktualisiert weder die externe Authentifizierungs-E-Mail-Adresse noch verknüpft es die Partneridentität neu."
+    d: "B2B Direct Connect gilt für freigegebene Teams-Kanäle ohne Gastobjekte und korrigiert nicht die E-Mail-Adresse eines bestehenden Gastes."

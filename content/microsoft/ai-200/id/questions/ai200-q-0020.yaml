@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: id
+scenario: Seorang developer menulis kueri SQL Cosmos DB menggunakan VectorDistance(c.contentVector, @queryVec) untuk menemukan potongan yang cocok, tetapi melihat konsumsi RU yang tinggi dan respons yang lambat.
+question: Klausa SQL penting apa yang diperlukan dalam kueri VectorDistance untuk membatasi biaya RU dan latensi?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N bersama ORDER BY VectorDistance(c.contentVector, @queryVec)
+explanation:
+  correct: Microsoft Learn secara eksplisit mensyaratkan penggunaan ORDER BY VectorDistance(...) bersama klausa TOP N agar pencarian vektor berhenti setelah menemukan N kecocokan terdekat, alih-alih memindai terlalu banyak hasil.
+  wrong:
+    a: GROUP BY tidak membatasi pemindaian kandidat tetangga terdekat.
+    b: SELECT DISTINCT * menambah beban deduplikasi tanpa membatasi hasil tetangga terdekat.
+    c: Mengembalikan 10.000 hasil menggagalkan pengambilan top-k dan meningkatkan biaya RU.

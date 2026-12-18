@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: ko
+scenario: 수집 프로듀서가 문서 메타데이터를 Service Bus 토픽에 게시합니다. 한 구독은 priority = 'high' OR doc_type = 'contract'인 메시지가 필요하며, 네트워크 재시도로 같은 업로드가 가끔 재전송됩니다.
+question: 라우팅과 중복 제거를 모두 처리하는 조합은 무엇인가요?
+options:
+- id: a
+  text: TrueFilter를 사용하고 토픽을 만든 후 중복 검색을 활성화합니다
+- id: b
+  text: priority와 doc_type을 JSON 본문에만 넣고 Correlation filter를 적용합니다
+- id: c
+  text: priority와 doc_type을 application_properties에 넣고 SQL filter를 적용하며, 결정적 message_id를 설정하고 토픽 생성 시 중복 검색을 활성화합니다
+- id: d
+  text: Event Grid와 Service Bus Basic tier 토픽을 사용합니다
+explanation:
+  correct: SQL filters는 application_properties에 OR 표현식을 적용할 수 있으며, 브로커 중복 검색은 토픽 생성 시 활성화해 message_id 값이 일치하는 메시지를 중복 제거합니다.
+  wrong:
+    a: TrueFilter는 모든 메시지를 허용하며 RequiresDuplicateDetection은 토픽 생성 후 활성화할 수 없습니다.
+    b: Service Bus 필터는 JSON 본문을 읽을 수 없으며 Correlation filters는 조건을 OR가 아닌 AND로 결합합니다.
+    d: Service Bus Basic tier는 토픽이나 구독을 지원하지 않습니다.

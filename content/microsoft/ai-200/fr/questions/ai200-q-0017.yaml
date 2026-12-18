@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: fr
+scenario: Un conteneur Cosmos DB stocke des blocs de documents de 5 Ko et exécute la requête SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. Vous voulez réduire les RU d’écriture sur les grands champs de texte qui ne sont pas interrogés, tout en corrigeant l’échec de ORDER BY sur plusieurs propriétés.
+question: Quels changements faut-il apporter à la stratégie d’indexation ?
+options:
+- id: a
+  text: Exclure /* par défaut, inclure uniquement les chemins de métadonnées interrogés et ajouter un index composite correspondant sur /docType ASC et /createdAt DESC
+- id: b
+  text: Définir indexingMode sur none pour l’ensemble du conteneur
+- id: c
+  text: Conserver /* dans includedPaths et définir la cohérence du compte sur Strong
+- id: d
+  text: Créer deux index spatiaux distincts à propriété unique sur /docType et /createdAt
+explanation:
+  correct: Exclure /* tout en incluant explicitement les chemins scalaires interrogés réduit fortement les RU d’écriture sur les grands champs de texte, et ORDER BY sur plusieurs propriétés nécessite un index composite correspondant.
+  wrong:
+    b: Définir indexingMode sur none désactive complètement l’indexation SQL, ce qui empêche l’exécution des requêtes WHERE et ORDER BY.
+    c: Conserver /* gaspille des RU d’écriture en indexant les grands blocs de texte, et la cohérence Strong double les RU de lecture sans fournir de tri composite.
+    d: Les index spatiaux servent aux coordonnées GeoJSON, pas au tri ORDER BY sur plusieurs propriétés.

@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: id
+scenario: Azure Function yang dipicu HTTP memanggil pipeline embedding Azure OpenAI yang mahal. Anda ingin pemanggil menyertakan header x-functions-key tanpa membagikan host master key.
+question: Authorization level apa yang sebaiknya Anda konfigurasi di @app.route?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: Parameter auth_level tidak didukung pada HTTP trigger
+explanation:
+  correct: AuthLevel.FUNCTION memerlukan function-specific key atau host key tanpa mengekspos admin key _master yang memiliki hak istimewa.
+  wrong:
+    a: ANONYMOUS mengizinkan permintaan publik tanpa autentikasi dan tanpa pemeriksaan key.
+    b: ADMIN memerlukan host key _master, yang dikhususkan untuk API runtime administratif.
+    d: auth_level adalah parameter standar pada @app.route dalam model Python v2.

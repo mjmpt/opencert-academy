@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: zh-hant
+scenario: 你將 Flex Consumption Function App 上的 AzureWebJobsStorage 連線字串替換為 AzureWebJobsStorage__accountName，並使用系統指派的 managed identity，但 host 無法取得 trigger 鎖定。
+question: host storage account 缺少哪個 RBAC 角色？
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: 以身分識別為基礎的 host storage 需要 Storage Blob Data Owner（若使用這些 triggers，也需要 Queue/Table data roles），讓 Functions host 能管理容器租用與狀態。
+  wrong:
+    b: Reader 是唯讀的 control-plane 角色，無法建立 blobs 或租用鎖定。
+    c: Key Vault Secrets User 適用於 Key Vault，而非 Azure Storage blobs。
+    d: AcrPull 適用於從 Azure Container Registry 擷取映像。

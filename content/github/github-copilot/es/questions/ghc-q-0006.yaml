@@ -1,0 +1,20 @@
+id: ghc-q-0006
+exam: github-copilot
+lang: es
+scenario: Una organización aplica una regla de protección de rama que exige una revisión aprobatoria antes de integrar cambios en main. Una desarrolladora solicita una revisión de Copilot code review en un pull request y espera que esta cumpla automáticamente el requisito de aprobación.
+question: ¿Por qué el pull request sigue bloqueado para la integración de forma predeterminada?
+options:
+- id: a
+  text: Copilot code review se ejecuta solo después de que ya se haya integrado un pull request
+- id: b
+  text: De forma predeterminada, Copilot code review publica una revisión de tipo Comment en lugar de una revisión de tipo Approve
+- id: c
+  text: Copilot code review elimina las líneas que fallan en lugar de enviar un estado de revisión formal
+- id: d
+  text: Las aprobaciones obligatorias solo se aplican cuando Copilot code review está desactivado
+explanation:
+  correct: De forma predeterminada, Copilot code review envía una revisión de tipo Comment en lugar de Approve o Request changes, por lo que no cuenta para las aprobaciones obligatorias de pull requests.
+  wrong:
+    a: Copilot code review se ejecuta en pull requests abiertos antes de la integración, por lo general en un plazo de 30 segundos.
+    c: Copilot deja comentarios con observaciones y correcciones sugeridas, en lugar de eliminar código sin avisar.
+    d: Las aprobaciones obligatorias se rigen por las reglas de protección de rama del repositorio, independientemente de que Copilot revise el PR.

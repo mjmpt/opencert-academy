@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: ru
+scenario: Разработчик работает на ноутбуке без локального Docker daemon и должен собрать образ контейнера Linux из локального Dockerfile и напрямую отправить его в Azure Container Registry.
+question: Какая команда выполняет это за один шаг?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: 'az acr build запускает быструю задачу в ACR Tasks: отправляет контекст сборки, собирает образ в Azure и отправляет его в реестр без локального Docker daemon.'
+  wrong:
+    a: az acr login --expose-token выводит токен доступа Entra для входа в реестр, но не собирает и не отправляет Dockerfile.
+    b: az acr config retention update настраивает политики очистки манифестов без тегов.
+    c: az acr manifest list-metadata проверяет существующие манифесты образов, а не собирает новые образы.

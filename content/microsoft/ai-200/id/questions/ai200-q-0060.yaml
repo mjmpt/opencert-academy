@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: id
+scenario: Tim operasi menginginkan notifikasi langsung setiap 1 menit ke milis email on-call dan webhook saat DeadletteredMessages Service Bus naik di atas nol, serta alert terpisah saat latensi p95 RAG kustom melampaui 3 detik.
+question: Pengaturan alert Azure Monitor mana yang paling sesuai?
+options:
+- id: a
+  text: Kueri KQL manual yang dijalankan engineer sekali seminggu
+- id: b
+  text: Activity Log Alert untuk jumlah dead-letter Service Bus tanpa Action Group
+- id: c
+  text: Dua Log Search Alert yang melakukan polling AzureActivity setiap 60 menit
+- id: d
+  text: Metric Alert pada DeadletteredMessages Service Bus dan Log Search Alert (KQL) pada AppRequests, keduanya dihubungkan ke Action Group
+explanation:
+  correct: Metric alert mengevaluasi counter numerik platform seperti DeadletteredMessages dengan cepat pada frekuensi 1 menit, Log Search Alert mengevaluasi kueri persentil KQL pada AppRequests, dan Action Group mengirimkan notifikasi serta webhook.
+  wrong:
+    a: Kueri manual mingguan tidak akan mendeteksi insiden produksi tepat waktu.
+    b: Activity Log Alert memantau operasi manajemen ARM, bukan jumlah pesan, dan alert tanpa Action Group tidak mengirimkan notifikasi.
+    c: AzureActivity tidak memuat jumlah antrean Service Bus atau latensi AppRequests.

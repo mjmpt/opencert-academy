@@ -1,0 +1,20 @@
+id: sc100-q-0004
+exam: sc-100
+lang: ja
+scenario: あるエンタープライズでは、Azure、オンプレミスの VMware クラスター、AWS EC2 に Windows サーバーと Linux サーバーを運用しています。従来の Log Analytics Automation アカウントを維持せずに、OS 更新プログラムの定期的な評価と、スケジュールされたパッチ適用メンテナンス期間を調整する Azure ネイティブ サービスを 1 つ導入したいと考えています。
+question: どのソリューションを評価し、推奨すべきですか？
+options:
+- id: a
+  text: Microsoft Purview Data Lifecycle Management
+- id: b
+  text: Azure Site Recovery の復旧計画
+- id: c
+  text: Microsoft Defender External Attack Surface Management
+- id: d
+  text: Azure Arc 対応サーバーを使用した Azure Update Manager
+explanation:
+  correct: Azure Update Manager は、Azure VM と Azure Arc 対応のハイブリッド環境およびマルチクラウド サーバーに対して、エージェントレスの OS 更新プログラム評価とスケジュールされたパッチ適用を提供します。
+  wrong:
+    a: Purview Data Lifecycle Management は、Microsoft 365 のドキュメントの保持と削除を管理します。
+    b: Azure Site Recovery は VM レプリケーションと災害時のフェールオーバーを調整するものであり、OS のパッチ適用スケジュールには対応しません。
+    c: Defender EASM は、外部からインターネットに公開されている資産を検出します。

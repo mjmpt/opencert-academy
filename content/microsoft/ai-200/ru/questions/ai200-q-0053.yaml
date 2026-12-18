@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: ru
+scenario: Служба Python использует Azure App Configuration с ссылкой Key Vault, OpenAI:ApiKey, под меткой prod. У managed identity приложения есть роль App Configuration Data Reader, но загрузка конфигурации завершается ошибкой при разрешении OpenAI:ApiKey.
+question: Почему не удалось разрешить ссылку Key Vault?
+options:
+- id: a
+  text: Managed identity приложения также нужна роль Key Vault Secrets User для целевого Key Vault
+- id: b
+  text: App Configuration нужно предоставить роль Key Vault Administrator, чтобы копировать значения секретов внутрь
+- id: c
+  text: Ссылки Key Vault нельзя использовать вместе с метками окружения, такими как prod
+- id: d
+  text: Перед разрешением ссылок Key Vault нужно удалить ключ Sentinel
+explanation:
+  correct: App Configuration хранит только указатель URI секрета. Провайдер Python разрешает секрет непосредственно из Key Vault с помощью собственных учетных данных приложения, для чего нужна роль Key Vault Secrets User.
+  wrong:
+    b: App Configuration не выполняет проксирование и не копирует незашифрованные секреты из Key Vault.
+    c: Ссылки Key Vault работают с метками, такими как prod, как и обычные параметры.
+    d: Ключ Sentinel управляет динамическим обновлением и не препятствует разрешению ссылки Key Vault.

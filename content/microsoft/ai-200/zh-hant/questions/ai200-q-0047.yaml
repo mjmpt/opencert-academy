@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: zh-hant
+scenario: 由 HTTP 觸發的 Azure Function 會呼叫需要 5 分鐘才能完成的 LLM 工作流程。即使在 host.json 中將 functionTimeout 設為 00:10:00，客戶端仍會在約 230 秒時收到 HTTP 502/504 timeout。
+question: 為什麼 HTTP 要求仍會 timeout？正確的設計方式是什麼？
+options:
+- id: a
+  text: 在 host.json 中將 maxConcurrentCalls 設為 100，以延長 HTTP socket 限制
+- id: b
+  text: host.json 在所有 plans 上都只支援最多 00:03:00 的 functionTimeout 值
+- id: c
+  text: Azure 的前端 HTTP load balancer 會強制執行 230 秒的閒置 timeout；應立即回傳 HTTP 202 Accepted，並透過 Service Bus 或 Durable Functions 處理工作
+- id: d
+  text: 在 Consumption plan 上新增 deployment slot，以繞過 HTTP 限制
+explanation:
+  correct: 無論 functionTimeout 設定為何，Azure HTTP ingress 都會在閒置 230 秒後 timeout；長時間工作流程必須交由 Service Bus 或 Durable Functions 處理，並回傳 202 Accepted。
+  wrong:
+    a: maxConcurrentCalls 控制 Service Bus 訊息並行處理數量，不會影響 230 秒的 HTTP load balancer timeout。
+    b: Consumption 支援最多 00:10:00，而 Premium/Dedicated 支援更長的 timeout，適用於背景 triggers，但不適用於等待超過 230 秒的同步 HTTP 要求。
+    d: Consumption 不支援 deployment slots，而且 slots 不會延長 230 秒的 HTTP timeout。

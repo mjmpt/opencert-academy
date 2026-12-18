@@ -1,0 +1,20 @@
+id: sc300-q-0013
+exam: sc-300
+lang: es
+scenario: Una empresa tiene un servidor principal de Microsoft Entra Connect Sync e implementa un segundo servidor para recuperación ante desastres, de modo que se importen y evalúen todas las reglas de sincronización sin exportar cambios duplicados a Microsoft Entra ID.
+question: ¿Cómo debes configurar el segundo servidor de Connect Sync?
+options:
+- id: a
+  text: Habilitar Staging mode en el segundo servidor
+- id: b
+  text: Ejecutar el segundo servidor en modo activo-activo con la misma OU como destino
+- id: c
+  text: Instalar Microsoft Entra Cloud Sync simultáneamente en la misma OU
+- id: d
+  text: Deshabilitar el servicio ADSync en el servidor principal
+explanation:
+  correct: Staging mode importa y ejecuta localmente las reglas de sincronización sin exportar cambios a Microsoft Entra ID ni a AD DS, lo que permite una conmutación por error segura.
+  wrong:
+    b: Solo un servidor activo de Connect Sync puede exportar a un tenant a la vez.
+    c: Connect Sync y Cloud Sync nunca deben coincidir en la misma OU o con los mismos usuarios.
+    d: Deshabilitar el servidor principal detiene toda la sincronización de directorios en vez de crear una instancia pasiva para la conmutación por error.

@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: ja
+scenario: RAG アプリケーションは、department、region、tags などの柔軟なドキュメント属性を PostgreSQL に保存し、包含条件を使って頻繁にクエリをフィルターします。
+question: メタデータのフィルタリングを最速にする列型とインデックスの組み合わせはどれですか？
+options:
+- id: a
+  text: TEXT 列と B-tree インデックスを使い、LIKE '%department%' で検索する
+- id: b
+  text: JSON 列と HNSW インデックスを使う
+- id: c
+  text: JSONB 列と GIN インデックスを使い、@> containment operator で検索する
+- id: d
+  text: BYTEA 列と部分 hash インデックスを使う
+explanation:
+  correct: JSONB は解析済みのバイナリ JSON を格納します。GIN インデックスをサポートし、@> containment query を高速化するため、先頭にワイルドカードを付けた LIKE による全テーブルスキャンを避けられます。
+  wrong:
+    a: 先頭にワイルドカードを付けた LIKE '%...%' では、標準的な B-tree インデックスを使用できません。
+    b: 通常の JSON は GIN インデックスをサポートせず、HNSW は JSON 属性ではなくベクトル類似検索用です。
+    d: 不透明な BYTEA 列では、JSON のキーと値の包含条件をインデックス化できません。

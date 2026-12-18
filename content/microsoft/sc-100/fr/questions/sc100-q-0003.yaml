@@ -1,0 +1,16 @@
+id: sc100-q-0003
+exam: sc-100
+lang: fr
+scenario: "Une entreprise élabore une stratégie d'atténuation des ransomwares après avoir étudié Microsoft Security Best Practices. Le budget et les effectifs n'autorisent qu'une mise en œuvre par phases entre les sauvegardes, l'identité et les contrôles des terminaux."
+question: "Quels contrôles devez-vous prioriser en premier pour neutraliser le levier d'extorsion des ransomwares ?"
+options:
+  - { id: a, text: "Déployer des notebooks Jupyter personnalisés dans Sentinel pour la chasse aux menaces à long terme" }
+  - { id: b, text: "Remplacer tous les certificats TLS 1.2 par des certificats EV adossés au matériel" }
+  - { id: c, text: "Configurer des sauvegardes immuables et isolées et sécuriser les accès privilégiés Tier 0 avant le réglage granulaire des hôtes" }
+  - { id: d, text: "Migrer les sites web marketing statiques d'Azure Storage vers Azure Front Door" }
+explanation:
+  correct: "Les recommandations Microsoft contre les ransomwares priorisent la protection des plans de reprise BCDR (sauvegardes immuables) et la sécurisation des accès privilégiés afin que les attaquants ne puissent ni détruire les options de restauration ni étendre leurs privilèges sur le tenant."
+  wrong:
+    a: "Les notebooks de chasse soutiennent la maturité SecOps, mais n'empêchent ni la suppression des sauvegardes ni la compromission du Tier 0."
+    b: "La mise à niveau des certificats TLS n'arrête ni le vol d'identifiants ni le chiffrement par ransomware."
+    d: "Les sites statiques marketing sont peu prioritaires face à la survivabilité BCDR et à l'isolation des identités privilégiées."

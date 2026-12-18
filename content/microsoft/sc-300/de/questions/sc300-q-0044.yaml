@@ -1,0 +1,16 @@
+id: sc300-q-0044
+exam: sc-300
+lang: de
+scenario: "Eine benutzerdefinierte Web-API muss sowohl interaktive Benutzer als auch aufrufende Daemon-Dienste über klare Rollennamen im JWT-Claim roles autorisieren und dabei das Token-Überlauflimit von 200 Gruppen vermeiden."
+question: "Was sollten Sie in der App-Registrierung der API konfigurieren?"
+options:
+  - { id: a, text: "Alle Sicherheitsgruppen in optionalen Ansprüchen ausgeben" }
+  - { id: b, text: "Benutzerdefinierte Sicherheitsattribute auf Benutzerobjekten" }
+  - { id: c, text: "Lokalisierte Zeichenfolgen im Unternehmensbranding" }
+  - { id: d, text: "App-Rollen mit Zulässige Mitgliedertypen festgelegt auf Beide (Benutzer/Gruppen und Anwendungen)" }
+explanation:
+  correct: "Das Definieren von App-Rollen mit Zulässige Mitgliedertypen auf Beide ermöglicht es, Rollen Benutzern/Gruppen in Unternehmensanwendungen zuzuweisen und sie aufrufenden Daemons als Anwendungsberechtigungen zu gewähren, wobei saubere roles-Claims ausgegeben werden."
+  wrong:
+    a: "Das Ausgeben aller Sicherheitsgruppen löst einen Token-Überlauf aus, sobald Benutzer mehr als 200 Gruppen angehören."
+    b: "Benutzerdefinierte Sicherheitsattribute werden niemals in JWT- oder SAML-Tokenansprüchen ausgegeben."
+    c: "Unternehmensbranding passt die Anmeldeoberfläche an und beeinflusst keine JWT-Autorisierungsansprüche."

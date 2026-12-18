@@ -1,0 +1,16 @@
+id: sc300-q-0027
+exam: sc-300
+lang: zh-hans
+scenario: "超过 300 名员工仍在使用短信验证码进行身份验证。您希望在正常登录期间引导这些用户设置通行密钥 (FIDO2)，同时允许他们最多推迟提示 3 次。"
+question: "您应配置哪项功能？"
+options:
+  - { id: a, text: "跨租户同步" }
+  - { id: b, text: "Entra 密码保护自定义禁用密码列表" }
+  - { id: c, text: "身份验证方法“注册活动”(Registration campaign)" }
+  - { id: d, text: "PIM 审批工作流" }
+explanation:
+  correct: "身份验证方法中的“注册活动”可引导目标用户注册通行密钥 (FIDO2) 或 Microsoft Authenticator，并支持配置可推迟次数上限。"
+  wrong:
+    a: "跨租户同步用于在多租户组织之间预配用户。"
+    b: "密码保护用于阻止弱密码，不会提示进行 FIDO2 注册。"
+    d: "PIM 审批用于管控特权角色激活。"

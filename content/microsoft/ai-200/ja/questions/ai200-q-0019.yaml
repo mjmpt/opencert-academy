@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: ja
+scenario: 低い RU 消費量でセマンティック RAG 検索を行うため、/contentVector に 1536 次元の embedding を 300 万件格納する Cosmos DB for NoSQL コンテナーを構成しています。
+question: どの vector index 構成と標準 indexing policy の組み合わせを適用すべきですか？
+options:
+- id: a
+  text: vectorIndexes で diskANN を使用し、indexingMode を none に設定する
+- id: b
+  text: vectorIndexes で flat を使用し、/contentVector/* を includedPaths に残す
+- id: c
+  text: vectorIndexes で diskANN を使用し、/contentVector/* を excludedPaths に追加する
+- id: d
+  text: vectorEmbeddingPolicy を設定せずに、/contentVector に compositeIndexes を設定する
+explanation:
+  correct: diskANN は数百万件のベクトルに対するスケーラブルな近似ベクトル検索を提供します。また、/contentVector/* を inverted index から除外すると、無駄な書き込み RU を避けられます。
+  wrong:
+    a: indexingMode none にするとインデックス作成が無効になりますが、ベクトル検索には vectorIndexes による一貫したインデックス作成が必要です。
+    b: flat は総当たりスキャンを行うため、300 万件のベクトルには適していません。また、配列を includedPaths でインデックス化すると書き込み RU が無駄になります。
+    d: compositeIndexes は SQL の複数プロパティのソートに使用するもので、ベクトル類似検索には使用しません。

@@ -1,0 +1,20 @@
+id: sc300-q-0058
+exam: sc-300
+lang: zh-hans
+scenario: 云平台团队希望工程师通过一次 PIM 请求，同时激活 Application Administrator Microsoft Entra 角色和 Key Vault Secrets Officer Azure RBAC 角色。
+question: 哪项配置可以满足此要求？
+options:
+- id: a
+  text: 创建动态安全组并将其加入 PIM for Groups
+- id: b
+  text: 创建仅限云端的可分配角色安全组（isAssignableToRole = true），将两个角色分配给该组，并将其加入 PIM for Groups
+- id: c
+  text: 创建从本地 AD 同步的安全组并将其加入 PIM for Groups
+- id: d
+  text: 在 Roles & admins 中将两个角色永久分配为活动状态
+explanation:
+  correct: PIM for Groups 可让一次组激活同时授予捆绑的 Entra 角色和 Azure RBAC 角色，前提是该组仅限云端、已分配而非动态创建，并且为 Entra 角色使用 isAssignableToRole = true 创建。
+  wrong:
+    a: PIM for Groups 和 Entra 角色分配均不支持动态组。
+    c: PIM for Groups 不支持从本地同步的组。
+    d: 永久活动分配不符合即时授权的最低权限原则。

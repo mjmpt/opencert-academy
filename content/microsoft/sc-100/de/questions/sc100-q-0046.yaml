@@ -1,0 +1,16 @@
+id: sc100-q-0046
+exam: sc-100
+lang: de
+scenario: "Mitarbeitende im Homeoffice nutzen Firmenlaptops und umgehen dabei lokale SSL-Proxys. Ein Mitarbeitender hat sich kürzlich bei einem fremden Microsoft-365-Mandanten angemeldet und vertrauliche Konstruktionsdokumente auf ein externes OneDrive hochgeladen."
+question: "Welche Security-Service-Edge-Konfiguration (SSE) blockiert Anmeldungen bei persönlichen oder nicht autorisierten externen Microsoft-365-Mandanten in allen Netzen ohne herkömmliche Proxy-TLS-Entschlüsselung?"
+options:
+  - { id: a, text: "Einen internen Azure Load Balancer in einem privaten VNet bereitstellen" }
+  - { id: b, text: "Microsoft Entra Internet Access (Microsoft Traffic Profile) mit aktiviertem Universal Tenant Restrictions v2" }
+  - { id: c, text: "Azure Backup Immutable Vault aktivieren" }
+  - { id: d, text: "Microsoft Entra Desktop-SSO deaktivieren" }
+explanation:
+  correct: "Microsoft Entra Internet Access setzt Universal Tenant Restrictions v2 nativ an der Cloud-SSE-Edge über entfernte und interne Netze hinweg durch, ohne clientseitige SSL-entschlüsselnde Proxys zu erfordern."
+  wrong:
+    a: "Ein interner Azure Load Balancer untersucht keine ausgehende SaaS-Authentifizierung."
+    c: "Immutable Backup Vault schützt Sicherungswiederherstellungspunkte und keinen ausgehenden Zugriff auf M365-Mandanten."
+    d: "Das Deaktivieren von Desktop-SSO verschlechtert die Anmeldung, blockiert aber keine Anmeldungen bei externen Mandanten."
