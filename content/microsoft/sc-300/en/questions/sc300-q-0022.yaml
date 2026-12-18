@@ -1,0 +1,31 @@
+id: sc300-q-0022
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Conditional Access policy must block legacy authentication clients such as IMAP, POP3, and SMTP AUTH across the tenant while allowing modern browsers and Outlook mobile clients."
+question: "Which condition should you target in the Conditional Access policy with Grant set to Block access?"
+options:
+  - { id: a, text: "Device platforms: Android and iOS" }
+  - { id: b, text: "Client apps: Exchange ActiveSync clients and Other clients" }
+  - { id: c, text: "Locations: Any location" }
+  - { id: d, text: "Filter for devices: device.isCompliant -eq False" }
+answer: [b]
+explanation:
+  correct: "Under Client apps, Exchange ActiveSync clients and Other clients match legacy authentication protocols that do not support MFA."
+  wrong:
+    a: "Device platforms targets operating systems, which would block modern Outlook mobile apps too."
+    c: "Blocking Any location without client app filters blocks modern browser logins as well."
+    d: "Device filters evaluate device compliance rather than authentication protocol type."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-conditions
+    title: "Conditions in Conditional Access policy (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["device platforms", "filter for devices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

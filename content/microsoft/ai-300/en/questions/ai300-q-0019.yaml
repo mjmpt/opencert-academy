@@ -1,0 +1,35 @@
+id: ai300-q-0019
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data scientist joins historical credit card transactions with a feature set containing 24-hour spending aggregates to build a fraud training dataset. After training, validation accuracy is suspiciously high, and an audit reveals future feature updates after the transaction time were joined to earlier rows."
+question: "How should the data scientist retrieve offline features to eliminate this data leakage?"
+options:
+  - { id: a, text: "Register the raw feature CSV as a custom_model asset before joining" }
+  - { id: b, text: "Query the online Redis store directly for each historical transaction ID" }
+  - { id: c, text: "Use get_offline_features() with the transaction timestamp column for a point-in-time join" }
+  - { id: d, text: "Disable feature set materialization and compute rolling windows after splitting test rows" }
+answer: [c]
+explanation:
+  correct: "get_offline_features() performs a point-in-time join aligned to the observation timestamp column, selecting only the latest feature values recorded at or before each event."
+  wrong:
+    a: "Model registration types do not govern temporal feature alignment during dataset creation."
+    b: "The online store holds only the latest materialized feature values for real-time lookup, not historical point-in-time snapshots."
+    d: "Disabling materialization without temporal alignment still causes future feature updates to leak unless joined point-in-time."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/offline-retrieval-point-in-time-join-concepts
+    title: "Offline retrieval and point-in-time join concepts (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["point-in-time", "feature"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/feature-retrieval-concepts
+    title: "Feature retrieval concepts (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["feature retrieval", "specification"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

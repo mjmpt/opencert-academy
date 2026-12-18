@@ -1,0 +1,31 @@
+id: ai300-q-0033
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank configures a managed virtual network for its Microsoft Foundry environment. Evaluation jobs and custom tools inside the managed network must connect privately to an Azure Storage account and retrieve Python packages from pypi.org, while blocking all other outbound internet traffic to prevent data exfiltration."
+question: "How should you configure the managed network outbound settings?"
+options:
+  - { id: a, text: "Set outbound isolation to Allow Only Approved Outbound, add a Private Endpoint rule to Storage, and add an FQDN rule for pypi.org and files.pythonhosted.org" }
+  - { id: b, text: "Set outbound isolation to Allow Internet Outbound and add a Storage service tag rule" }
+  - { id: c, text: "Disable public network access on the Foundry resource and remove all Private DNS zones" }
+  - { id: d, text: "Set outbound isolation to Allow Only Approved Outbound without any outbound rules" }
+answer: [a]
+explanation:
+  correct: "Allow Only Approved Outbound blocks general internet egress by default while permitting explicit Private Endpoint rules to Azure Storage and FQDN outbound rules for required package registry domains."
+  wrong:
+    b: "Allow Internet Outbound permits egress to arbitrary external webhooks and websites, failing the data exfiltration requirement."
+    c: "Disabling public network access controls inbound connectivity rather than managed VNet egress, and removing Private DNS breaks name resolution."
+    d: "Omitting outbound rules blocks both Storage access and package downloads from pypi.org."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/configure-managed-network
+    title: "Configure a managed network for Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["managed network", "outbound"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

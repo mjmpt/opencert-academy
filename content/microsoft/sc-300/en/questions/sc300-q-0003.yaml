@@ -1,0 +1,31 @@
+id: sc300-q-0003
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You need a custom Microsoft Entra role that allows a DevOps engineer to update credentials on a single App registration without granting permissions to edit other app registrations."
+question: "Which combination of prerequisites and steps meets this requirement?"
+options:
+  - { id: a, text: "Clone the Application Administrator built-in role and scope it to the directory" }
+  - { id: b, text: "Add the engineer to a standard administrative unit containing the app registration" }
+  - { id: c, text: "Create a custom role from scratch with credentials update permission and scope it to the single app registration" }
+  - { id: d, text: "Set Users can register applications to Yes in User settings" }
+answer: [c]
+explanation:
+  correct: "Custom roles (requiring P1 or P2 and Privileged Role Administrator) cannot clone built-in roles; creating one from scratch with credential update permission can be scoped to a single app registration."
+  wrong:
+    a: "Built-in roles cannot be cloned to create custom roles in Microsoft Entra ID."
+    b: "Administrative units support users, groups, and devices, not app registrations."
+    d: "Allowing all users to register apps does not grant credential update access on an existing corporate app."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/custom-create
+    title: "Create a custom role in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["custom role", "privileged role administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

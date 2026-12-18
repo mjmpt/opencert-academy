@@ -1,0 +1,31 @@
+id: sc100-q-0003
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company is building a ransomware mitigation strategy after reviewing Microsoft Security Best Practices. Budget and staff allow only phased implementation across backups, identity, and endpoint controls."
+question: "Which controls should the architect prioritize first to neutralize ransomware extortion leverage?"
+options:
+  - { id: a, text: "Deploy custom Sentinel Jupyter notebooks for long-term threat hunting" }
+  - { id: b, text: "Replace all TLS 1.2 certificates with hardware-backed EV certificates" }
+  - { id: c, text: "Configure immutable, isolated backups and secure Tier 0 privileged access before granular host tuning" }
+  - { id: d, text: "Migrate static marketing websites from Azure Storage to Azure Front Door" }
+answer: [c]
+explanation:
+  correct: "Microsoft ransomware guidance prioritizes protecting BCDR recovery planes (immutable backups) and securing privileged access first so attackers cannot destroy recovery options or escalate across the tenant."
+  wrong:
+    a: "Hunting notebooks support SecOps maturity but do not prevent backup deletion or Tier 0 compromise."
+    b: "TLS certificate upgrades do not stop ransomware credential theft or encryption."
+    d: "Marketing static sites are low priority compared to BCDR survivability and privileged identity isolation."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/ransomware/protect-against-ransomware
+    title: "Ransomware protection quickstart (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["ransomware", "privileged"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

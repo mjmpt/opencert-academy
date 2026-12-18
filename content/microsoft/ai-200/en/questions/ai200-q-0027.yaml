@@ -1,0 +1,43 @@
+id: ai200-q-0027
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Serverless Azure Functions and Container Apps scale out to 80 replicas during ingestion and exhaust max_connections on a General Purpose PostgreSQL Flexible Server.
+question: Which built-in feature should you enable and which TCP port should applications connect to?
+options:
+- id: a
+  text: Switch to the Burstable tier to increase max_connections
+- id: b
+  text: Enable built-in PgBouncer and continue connecting on port 5432
+- id: c
+  text: Enable built-in PgBouncer and connect on port 6432
+- id: d
+  text: Disable TLS encryption on port 5432
+answer:
+- c
+explanation:
+  correct: Enabling built-in PgBouncer (available on General Purpose and Memory Optimized tiers) multiplexes client connections on port 6432 onto a smaller pool of PostgreSQL backends.
+  wrong:
+    a: Burstable tier has lower connection limits and does not support built-in PgBouncer.
+    b: Port 5432 connects directly to PostgreSQL and bypasses PgBouncer pooling.
+    d: Disabling TLS does not solve connection exhaustion and is rejected by default.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-pgbouncer
+  title: PgBouncer in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - pgbouncer
+  - '6432'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0001
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a code review, a developer discovers that a GitHub Copilot inline suggestion imported a Python helper package that does not exist in PyPI."
+question: "Which limitation of generative AI models explains this behavior?"
+options:
+  - { id: a, text: "Hallucination, where the model generates plausible-sounding but fabricated identifiers" }
+  - { id: b, text: "Content exclusion, which strips real library names from prompts" }
+  - { id: c, text: "Context window compaction, which replaces valid imports with random words" }
+  - { id: d, text: "Public code matching, which rewrites open-source package names automatically" }
+answer: [a]
+explanation:
+  correct: "Large language models predict probable tokens and can hallucinate non-existent package names, methods, or flags that look syntactically valid."
+  wrong:
+    b: "Content exclusions block Copilot from reading specified files; they do not invent fake package names."
+    c: "Context compaction summarizes or drops older history; it does not fabricate non-existent PyPI packages."
+    d: "Public code matching blocks or cites matching snippets rather than altering package identifiers."
+sources:
+  - url: https://docs.github.com/en/copilot/responsible-use/inline-suggestions
+    title: "Application card: GitHub Copilot inline suggestions (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["hallucination", "fabricated"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

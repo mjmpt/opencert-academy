@@ -1,0 +1,31 @@
+id: sc300-q-0049
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants to prevent any employee who already holds the Finance-Auditor access package from requesting the Engineering-Prod-Deploy access package in Microsoft Entra entitlement management."
+question: "Which feature should you configure?"
+options:
+  - { id: a, text: "Incompatible access packages (separation of duties)" }
+  - { id: b, text: "Group expiration policy" }
+  - { id: c, text: "Dynamic user membership rules" }
+  - { id: d, text: "Connected organizations external sponsors" }
+answer: [a]
+explanation:
+  correct: "Defining Incompatible access packages enforces separation of duties by blocking users from holding or requesting mutually exclusive packages."
+  wrong:
+    b: "Group expiration deletes inactive Microsoft 365 groups and does not block conflicting requests."
+    c: "Dynamic membership cannot be used as an entitlement management resource or enforce cross-package exclusion."
+    d: "External sponsors approve partner access requests rather than blocking conflicting internal packages."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/entitlement-management-access-package-create
+    title: "Create an access package in entitlement management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["access package", "general catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

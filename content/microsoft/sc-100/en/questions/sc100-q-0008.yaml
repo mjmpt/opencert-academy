@@ -1,0 +1,31 @@
+id: sc100-q-0008
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SaaS company wants to harden its software supply chain after a developer accidentally committed a service principal secret into a GitHub repository used to deploy production Azure resources."
+question: "Which two architectural changes eliminate stored Azure credentials in GitHub Actions and block future secret commits?"
+options:
+  - { id: a, text: "Move the secret into a public GitHub Gist and disable branch protection" }
+  - { id: b, text: "Enable Azure Bastion on the developer's home router" }
+  - { id: c, text: "Convert the service principal secret into a shared Storage Account SAS token" }
+  - { id: d, text: "Configure Workload Identity Federation (OIDC) for GitHub Actions and enable Secret Scanning Push Protection" }
+answer: [d]
+explanation:
+  correct: "Workload Identity Federation (OIDC) removes static Azure secrets from CI pipelines completely, and GitHub Advanced Security Push Protection blocks commits containing secrets before they enter repository history."
+  wrong:
+    a: "Moving secrets to a Gist exposes credentials publicly."
+    b: "Azure Bastion secures RDP and SSH access to Azure VNets, not Git commit hygiene."
+    c: "SAS tokens are also static credentials that can leak and bypass Entra auditing."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction
+    title: "Microsoft Defender for Cloud DevOps Security Benefits (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["devops", "code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

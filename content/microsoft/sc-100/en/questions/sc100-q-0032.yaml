@@ -1,0 +1,31 @@
+id: sc100-q-0032
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Security leadership wants to track Cloud Secure Score improvements most efficiently. Currently, Control A has 98 of 100 resources compliant (worth 4 max points) and Control B has 0 of 10 resources compliant (worth 8 max points)."
+question: "How does Cloud Secure Score reward remediating all remaining unhealthy resources in Control B compared to fixing 1 resource in Control A?"
+options:
+  - { id: a, text: "Secure Score measures only M365 Exchange Online spam settings" }
+  - { id: b, text: "Secure Score awards flat 10 points per individual VM regardless of control completion" }
+  - { id: c, text: "Secure Score decreases when Control B resources are remediated" }
+  - { id: d, text: "Completing all unhealthy resources in Control B awards its full 8 points, whereas partial completion of Control A yields minimal gain" }
+answer: [d]
+explanation:
+  correct: "Defender for Cloud Secure Score weights each Security Control proportionally by healthy vs. total applicable resources, rewarding full remediation of high-weight controls."
+  wrong:
+    a: "Cloud Secure Score evaluates Azure, AWS, and GCP infrastructure controls against MCSB."
+    b: "Points are awarded per Security Control proportionally, not a flat rate per individual VM."
+    c: "Remediating unhealthy resources raises the Secure Score rather than lowering it."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/secure-score-security-controls
+    title: "Cloud Secure Score in Microsoft Defender for Cloud (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["secure score", "security controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0054
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Engineers update five related RAG tuning settings in Azure App Configuration and want running Python containers to pick up all five changes atomically without restarts or partial reads mid-edit.
+question: How should you configure dynamic refresh in azure-appconfiguration-provider?
+options:
+- id: a
+  text: Put all five settings inside a single Key Vault secret and restart the containers
+- id: b
+  text: Register a single WatchKey('Sentinel') in refresh_on, update all five settings first, and increment Sentinel last
+- id: c
+  text: Call load() inside every incoming HTTP route handler without caching
+- id: d
+  text: Remove all labels and use local.settings.json
+answer:
+- b
+explanation:
+  correct: Watching a sentinel key via refresh_on ensures config.refresh() reloads the entire configuration batch only after all edits are complete and Sentinel is updated.
+  wrong:
+    a: Restarting containers violates the zero-restart dynamic refresh requirement and misuses Key Vault for non-secret settings.
+    c: Calling load() per HTTP request creates severe latency and throttling against App Configuration.
+    d: local.settings.json is a local Azure Functions dev file, not a live distributed configuration store.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-app-configuration/enable-dynamic-configuration-python
+  title: Use dynamic configuration in Python, Azure App Configuration (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - dynamic configuration
+  - sentinel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

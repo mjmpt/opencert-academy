@@ -1,0 +1,31 @@
+id: ghc-q-0014
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A DevOps engineer wants to install GitHub Copilot CLI on an Ubuntu Linux build workstation using npm."
+question: "Which prerequisite and installation command are required?"
+options:
+  - { id: a, text: "Python 3.8 and `pip install github-copilot-cli`" }
+  - { id: b, text: "Node.js 22 or later and `npm install -g @github/copilot`" }
+  - { id: c, text: "Docker Desktop and `winget install GitHub.Copilot`" }
+  - { id: d, text: "Homebrew only, because npm is limited to macOS" }
+answer: [b]
+explanation:
+  correct: "Installing GitHub Copilot CLI via npm across platforms requires Node.js 22 or later and runs `npm install -g @github/copilot`."
+  wrong:
+    a: "Copilot CLI is not installed via a `pip install github-copilot-cli` Python package."
+    c: "WinGet is for Windows rather than Ubuntu Linux."
+    d: "npm installation works across Linux, macOS, and Windows when Node.js 22+ is available."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-cli/set-up-copilot-cli/install-copilot-cli
+    title: "Installing GitHub Copilot CLI (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["node.js 22 or later", "npm install -g @github/copilot"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

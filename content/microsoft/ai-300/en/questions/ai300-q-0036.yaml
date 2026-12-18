@@ -1,0 +1,35 @@
+id: ai300-q-0036
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product team is prototyping an internal document classification workflow using a supported open-weight Llama instruction model from the Microsoft Foundry catalog. Traffic is sporadic during business hours and zero overnight, and the subscription currently has zero dedicated GPU VM quota."
+question: "Which deployment option should you choose?"
+options:
+  - { id: a, text: "Managed compute deployment on Standard_NC24ads_A100_v4 virtual machines" }
+  - { id: b, text: "Batch inference cluster using dedicated ND-series VMs" }
+  - { id: c, text: "Global Provisioned Managed PTU deployment with a 1-year reservation" }
+  - { id: d, text: "Serverless API (Models as a Service) endpoint" }
+answer: [d]
+explanation:
+  correct: "Serverless API endpoints (MaaS) bill strictly per input and output token with zero idle cost, provision rapidly without consuming subscription GPU VM vCPU quota, and support catalog open-weight models."
+  wrong:
+    a: "Managed compute requires subscription GPU vCPU quota and incurs continuous hourly VM charges even when traffic is idle overnight."
+    b: "ND-series VMs also require GPU VM quota and incur compute infrastructure overhead for a sporadic prototype."
+    c: "Provisioned Throughput Units charge fixed hourly capacity rates and are built for predictable high-volume production workloads."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/deployments-overview
+    title: "Deployment options in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["serverless", "managed compute"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/deploy-models-serverless
+    title: "Deploy models as serverless APIs (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["serverless", "endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

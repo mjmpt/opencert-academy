@@ -1,0 +1,31 @@
+id: sc300-q-0055
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants reviewers in a quarterly Enterprise application access review to see automated Deny suggestions for any user who has not signed into the tenant during the last 30 days."
+question: "What should you enable in the Access review settings?"
+options:
+  - { id: a, text: "User-to-group affiliation helper only" }
+  - { id: b, text: "Company branding localized text" }
+  - { id: c, text: "Decision helpers: No sign-in within 30 days" }
+  - { id: d, text: "Entra Password Protection smart lockout" }
+answer: [c]
+explanation:
+  correct: "Enabling the No sign-in within 30 days decision helper surfaces automated Approve or Deny recommendations based on user sign-in inactivity."
+  wrong:
+    a: "User-to-group affiliation flags peer-group outliers rather than 30-day sign-in inactivity."
+    b: "Company branding affects the sign-in screen, not access review recommendations."
+    d: "Smart lockout protects against brute-force logins and does not feed access review recommendations."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/perform-access-review
+    title: "Review access to groups and applications (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["my access", "approve"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0059
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Azure SQL Database stores employee Social Security Numbers. Compliance policy prohibits database administrators (DBAs) and cloud platform operators from viewing plaintext SSNs even when running privileged SELECT queries, while the application still requires WHERE and LIKE pattern queries on the SSN column."
+question: "Which Azure SQL capability meets both requirements?"
+options:
+  - { id: a, text: "Dynamic Data Masking (DDM)" }
+  - { id: b, text: "Transparent Data Encryption (TDE) with Customer-Managed Keys" }
+  - { id: c, text: "Always Encrypted with Secure Enclaves" }
+  - { id: d, text: "Azure SQL Geo-Replication" }
+answer: [c]
+explanation:
+  correct: "Always Encrypted encrypts column data client-side so DBAs never see plaintext, and Secure Enclaves enable rich range, equality, and LIKE queries inside isolated hardware/VBS memory."
+  wrong:
+    a: "Dynamic Data Masking obfuscates output for unprivileged users only; DBAs and UNMASK holders still read plaintext."
+    b: "TDE encrypts storage files and backups at rest, yet DBAs querying live tables still receive decrypted plaintext."
+    d: "Geo-Replication replicates databases across regions for availability, not DBA column isolation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-sql/database/security-overview
+    title: "Security Overview for Azure SQL Database and SQL Managed Instance (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["azure sql", "always encrypted"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

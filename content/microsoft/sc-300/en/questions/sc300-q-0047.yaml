@@ -1,0 +1,31 @@
+id: sc300-q-0047
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Contractors on unmanaged laptops must be permitted to browse Salesforce in a web browser, but must be blocked from downloading CSV exports and copying sensitive text, while unmanaged native mobile clients must be blocked entirely."
+question: "Which combination of Defender for Cloud Apps policies and Conditional Access settings satisfies all requirements?"
+options:
+  - { id: a, text: "Use app enforced restrictions in SharePoint Online" }
+  - { id: b, text: "Cloud Discovery Snapshot report tagged Monitored" }
+  - { id: c, text: "Conditional Access App Control (Use custom policy) paired with an MDCA Access policy blocking native clients and MDCA Session policies blocking downloads and copy activities" }
+  - { id: d, text: "An Application Proxy Passthrough app" }
+answer: [c]
+explanation:
+  correct: "Conditional Access App Control (Use custom policy) routes browser traffic to Defender for Cloud Apps, where an Access policy blocks unmanaged native clients and Session policies block downloads and copy/paste."
+  wrong:
+    a: "App-enforced restrictions apply only to SharePoint Online and Exchange Online, not Salesforce."
+    b: "Cloud Discovery reports visibility and cannot block in-session copy/paste or downloads in Salesforce."
+    d: "Application Proxy publishes on-premises web apps and does not control Salesforce SaaS sessions."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/proxy-intro-aad
+    title: "Conditional Access app control (Microsoft Defender for Cloud Apps)"
+    checked: 2026-12-18
+    expect: ["conditional access app control", "reverse proxy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

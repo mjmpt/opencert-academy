@@ -1,0 +1,43 @@
+id: ai200-q-0009
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineering team deploys a background PDF embedding worker to Azure Container Apps with minReplicas set to 0 to save costs overnight.
+question: Which scale rule configuration allows the worker to scale down to zero replicas when idle and scale back up when work arrives?
+options:
+- id: a
+  text: A custom KEDA azure-servicebus scale rule watching queue depth
+- id: b
+  text: A memory utilization scale rule set to 80%
+- id: c
+  text: A CPU utilization scale rule set to 70%
+- id: d
+  text: No scale rules configured on the revision
+answer:
+- a
+explanation:
+  correct: Custom KEDA scalers (such as azure-servicebus), HTTP rules, and TCP rules can scale down to zero and wake up from zero when events arrive.
+  wrong:
+    b: Memory scale rules also cannot scale to or from zero replicas.
+    c: CPU scale rules cannot scale to or from zero replicas because CPU telemetry does not exist at zero replicas.
+    d: Without scale rules on a background worker, Container Apps does not autoscale up from zero on queue arrivals.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-apps/scale-app
+  title: Scaling in Azure Container Apps (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - keda
+  - scale rule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ai200-q-0049
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Compliance requires that even if an administrator account is compromised, deleted secrets in a production Azure Key Vault cannot be permanently destroyed before the 90-day soft-delete retention window expires.
+question: Which Key Vault feature enforces this guarantee?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Vault access policies without RBAC
+- id: c
+  text: Pinning secret version IDs in SecretClient
+- id: d
+  text: Setting retention-days to 7
+answer:
+- a
+explanation:
+  correct: Purge protection prevents permanent deletion of soft-deleted vaults and secrets until the retention period elapses, and cannot be disabled once enabled.
+  wrong:
+    b: Legacy access policies do not prevent a privileged user from purging soft-deleted items.
+    c: Version pinning in client code does not protect vault objects from being purged.
+    d: Lowering retention days to 7 shortens recovery time rather than blocking premature purges.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/general/soft-delete-overview
+  title: Azure Key Vault soft-delete (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - soft-delete
+  - purge protection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

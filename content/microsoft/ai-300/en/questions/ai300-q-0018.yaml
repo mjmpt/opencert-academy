@@ -1,0 +1,31 @@
+id: ai300-q-0018
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A machine learning team uses an Azure Machine Learning managed feature store to supply precomputed customer features for both historical training jobs and real-time online scoring."
+question: "Which Azure service backs the managed feature store's online store for low-latency feature lookups?"
+options:
+  - { id: a, text: "Azure Data Lake Storage Gen2" }
+  - { id: b, text: "Azure Managed Redis" }
+  - { id: c, text: "Azure Cosmos DB for NoSQL" }
+  - { id: d, text: "Azure SQL Database" }
+answer: [b]
+explanation:
+  correct: "In Azure Machine Learning managed feature stores, Azure Managed Redis backs the online store for low-latency real-time serving, while ADLS Gen2 backs the offline store."
+  wrong:
+    a: "Azure Data Lake Storage Gen2 backs the offline store for batch training and scoring, not the low-latency online store."
+    c: "Azure Cosmos DB is not the managed feature store's built-in online store backend."
+    d: "Azure SQL Database is not used as the managed feature store online store."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-what-is-managed-feature-store
+    title: "What is managed feature store in Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["feature store", "feature set"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0038
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Consultants use personal (BYOD) iOS and Android smartphones to check corporate Outlook and Microsoft Teams. Employees refuse full MDM device wipe authority on personal phones, yet security policy requires app-level encryption, blocking copy/paste to personal apps, and selective corporate data wipe."
+question: "Which architecture should you recommend?"
+options:
+  - { id: a, text: "Full Intune MDM enrollment with automated factory wipe enabled" }
+  - { id: b, text: "Microsoft Intune App Protection Policies (MAM) enforced via Conditional Access without MDM enrollment" }
+  - { id: c, text: "Blocking all mobile devices and deploying Azure Site Recovery" }
+  - { id: d, text: "Publishing Outlook Web Access anonymously without authentication" }
+answer: [b]
+explanation:
+  correct: "Intune App Protection Policies (MAM) protect corporate data inside approved mobile apps with encryption, copy/paste restrictions, and selective wipe without requiring full MDM enrollment."
+  wrong:
+    a: "Full MDM enrollment violates user privacy expectations and fails adoption requirements in BYOD scenarios."
+    c: "Site Recovery protects VM disaster failover, not mobile data containers."
+    d: "Unauthenticated access exposes corporate email to anyone on the internet."
+sources:
+  - url: https://learn.microsoft.com/en-us/intune/intune-service/fundamentals/what-is-intune
+    title: "What is Microsoft Intune (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["intune", "compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0012
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer uses Copilot Business in an organization-owned repository where an administrator configured content exclusions for `/secrets/**`. The developer notices that Copilot Chat still infers parameter types from an excluded TypeScript file while editing an unexcluded caller."
+question: "Why can this happen, and what does it demonstrate about content exclusion?"
+options:
+  - { id: a, text: "Content exclusion only applies to Copilot Free plans, not Copilot Business" }
+  - { id: b, text: "Exclusions disable inline completions only when the developer uses Neovim" }
+  - { id: c, text: "Exclusions only block JavaScript files and ignore TypeScript interfaces" }
+  - { id: d, text: "The IDE language server may indirectly provide symbol type and hover metadata from excluded files" }
+answer: [d]
+explanation:
+  correct: "GitHub documents that content exclusion is not a filesystem security boundary and that an IDE may indirectly pass semantic information such as type definitions and hover metadata from excluded files."
+  wrong:
+    a: "Content exclusion is specifically a Copilot Business and Copilot Enterprise feature, not Copilot Free."
+    b: "Neovim actually does not support content exclusions, whereas VS Code, Visual Studio, and JetBrains IDEs do."
+    c: "Content exclusions apply across supported languages using case-insensitive fnmatch path patterns."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion
+    title: "Content exclusion for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["semantic information", "hover-over definitions", "filesystem security boundary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

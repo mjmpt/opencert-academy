@@ -1,0 +1,31 @@
+id: sc100-q-0057
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A defense contractor provisions an Azure Storage account for classified design telemetry and must ensure data at rest is encrypted twice using two completely independent cryptographic implementations (service-layer CMK plus underlying storage infrastructure-layer encryption)."
+question: "Which design constraint applies when configuring Azure Infrastructure Encryption?"
+options:
+  - { id: a, text: "Infrastructure encryption must be enabled when the Storage Account is created and cannot be enabled retroactively on an existing account" }
+  - { id: b, text: "Infrastructure encryption can be toggled on and off dynamically on existing Storage Accounts at any time" }
+  - { id: c, text: "Infrastructure encryption replaces TLS 1.2 encryption in transit" }
+  - { id: d, text: "Infrastructure encryption requires disabling Key Vault Soft Delete" }
+answer: [a]
+explanation:
+  correct: "Azure Storage Infrastructure Encryption provides double encryption at rest (service layer + storage platform layer) and must be enabled at Storage Account creation time."
+  wrong:
+    b: "Existing Storage Accounts cannot enable Infrastructure Encryption in place; data must be migrated to a newly created account."
+    c: "Infrastructure encryption protects data at rest, whereas TLS 1.2+ protects data in transit."
+    d: "Key Vault Soft Delete and Purge Protection are mandatory when pairing CMK with Key Vault."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/common/infrastructure-encryption-enable
+    title: "Enable infrastructure encryption for double encryption of data (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["infrastructure encryption", "double encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

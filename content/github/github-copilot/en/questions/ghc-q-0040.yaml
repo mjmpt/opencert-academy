@@ -1,0 +1,31 @@
+id: ghc-q-0040
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer wants Copilot to implement a complex discount engine that matches strict rounding and coupon stacking rules without misinterpreting prose."
+question: "According to GitHub's prompt engineering docs, how can unit tests act as effective prompt context before implementation?"
+options:
+  - { id: a, text: "Run the test suite in production before writing the code" }
+  - { id: b, text: "Delete existing test files before prompting so Copilot ignores legacy rounding assumptions" }
+  - { id: c, text: "Place all test assertions inside `.github/copilot-instructions.md` instead of a test runner" }
+  - { id: d, text: "Generate or write unit tests first as executable examples, then ask Copilot to implement the function satisfying those tests" }
+answer: [d]
+explanation:
+  correct: "GitHub documents using unit tests as concrete examples: write or generate unit tests first, then prompt Copilot to implement the function described by those unit tests."
+  wrong:
+    a: "Tests verify code locally and in CI before code ever reaches production."
+    b: "Removing tests eliminates valuable context and verification."
+    c: "Unit tests belong in test files executed by the test runner, not inside custom instructions prose."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+    title: "Prompt engineering for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["unit tests can also serve as examples", "write a function described by those unit tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

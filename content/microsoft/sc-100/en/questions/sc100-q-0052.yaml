@@ -1,0 +1,31 @@
+id: sc100-q-0052
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A compliance team wants to prevent employees from copying files tagged with the Confidential sensitivity label onto USB flash drives or uploading them to unapproved websites from corporate Windows 11 laptops."
+question: "Which Microsoft Purview capability enforces these restrictions directly on the endpoint?"
+options:
+  - { id: a, text: "Azure Private Link" }
+  - { id: b, text: "Azure Site Recovery" }
+  - { id: c, text: "Microsoft Entra B2B Direct Connect" }
+  - { id: d, text: "Microsoft Purview Endpoint DLP integrated with Sensitivity Labels" }
+answer: [d]
+explanation:
+  correct: "Purview Endpoint DLP monitors and blocks unauthorized file actions (USB copy, print, unapproved browser upload, RDP clipboard) on Windows and macOS devices based on sensitivity labels and SITs."
+  wrong:
+    a: "Azure Private Link secures private VNet access to Azure PaaS services."
+    b: "Azure Site Recovery handles VM disaster replication."
+    c: "B2B Direct Connect configures Teams shared channels across organizations."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+    title: "Learn about data loss prevention (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["data loss prevention", "endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

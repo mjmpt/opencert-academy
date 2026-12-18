@@ -1,0 +1,31 @@
+id: ghc-q-0060
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer forks an organization-owned repository into her personal GitHub account to experiment, and security notices that Copilot still offers inline completions inside `secrets.json` even though the original organization repo had a repository-level content exclusion for `secrets.json`."
+question: "Why did the repository-level content exclusion not block completions in her personal fork?"
+options:
+  - { id: a, text: "Personal forks automatically copy organization rules after 28 days" }
+  - { id: b, text: "Content exclusions never support wildcard or filename patterns such as `secrets.json`" }
+  - { id: c, text: "Content exclusions apply only to Copilot code review and never affect IDE inline completions" }
+  - { id: d, text: "Repository-level content exclusions apply only to organization-owned repositories with Copilot enabled, not personal repositories" }
+answer: [d]
+explanation:
+  correct: "Repository-level content exclusions only apply to repositories owned by a Copilot-enabled organization, not personal repositories (unless an organization-level exclusion covers her org-assigned Copilot seat)."
+  wrong:
+    a: "Personal forks do not inherit repository-level Copilot settings from an upstream organization repo."
+    b: "`secrets.json` is a valid fnmatch filename pattern in GitHub content exclusions."
+    c: "Content exclusions suppress IDE inline completions as well as chat context and Copilot code review in supported clients."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+    title: "Excluding content from GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["not personal repositories", "organization with copilot enabled", "secrets.json"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

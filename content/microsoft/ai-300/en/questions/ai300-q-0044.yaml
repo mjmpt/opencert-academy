@@ -1,0 +1,35 @@
+id: ai300-q-0044
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Your organization is auditing its GitOps pipeline for Prompt Flow deployments. Security auditors require eliminating static Azure client secrets in GitHub Actions, enforcing manual release sign-off after staging smoke tests, and ensuring every production endpoint deployment can be traced back to a specific immutable prompt release."
+question: "Which combination of controls satisfies all three audit requirements?"
+options:
+  - { id: a, text: "Store an Azure service principal client secret in GitHub repository secrets, auto-deploy main to production, and label endpoints with the build timestamp" }
+  - { id: b, text: "Store API keys inside .prompty files committed to Git and deploy unreviewed feature branches directly to production" }
+  - { id: c, text: "Give all developers Azure AI Account Owner on the production Foundry resource and deploy from developer laptops" }
+  - { id: d, text: "Use GitHub Actions OIDC federated login (id-token: write), deploy main to staging for smoke tests, require a GitHub Environment approval gate before deploying semantic Git tags (prompt-v*), and record release_tag and git_sha on endpoint metadata" }
+answer: [d]
+explanation:
+  correct: "OIDC federated authentication removes static client secrets, GitHub Environment required reviewers enforce sign-off after staging verification, and semantic Git tags paired with deployment metadata tags provide immutable commit-level traceability."
+  wrong:
+    a: "Static client secrets violate the secretless authentication requirement, auto-deploying main skips manual sign-off, and timestamps do not identify the exact prompt commit."
+    b: "Committing API keys to Git leaks credentials and deploying unreviewed branches bypasses quality and approval controls."
+    c: "Laptop deployments bypass CI/CD governance, audit logging, and staging gates."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/how-to-end-to-end-llmops-with-prompt-flow
+    title: "End-to-end LLMOps with Prompt Flow and GitHub (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["github", "prompt flow"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/how-to-integrate-with-llm-app-devops
+    title: "Integrate Prompt Flow with DevOps pipelines (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["prompt", "evaluation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

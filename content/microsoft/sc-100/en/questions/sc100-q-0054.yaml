@@ -1,0 +1,31 @@
+id: sc100-q-0054
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization wants unified visibility into exposed Git secrets, vulnerable open-source dependencies, and IaC misconfigurations across GitHub and Azure DevOps repositories, mapped directly to affected cloud resources in Azure."
+question: "Which capability provides this code-to-cloud security integration?"
+options:
+  - { id: a, text: "Microsoft Purview Records Management" }
+  - { id: b, text: "Microsoft Defender for Cloud DevOps Security with GitHub and Azure DevOps connectors" }
+  - { id: c, text: "Azure Bastion Standard" }
+  - { id: d, text: "Microsoft Entra Verified ID" }
+answer: [b]
+explanation:
+  correct: "Defender for Cloud DevOps Security connects GitHub, Azure DevOps, and GitLab to surface repo posture, enable PR annotations, and map code findings directly to cloud attack paths."
+  wrong:
+    a: "Purview Records Management governs legal retention and disposition of documents."
+    c: "Azure Bastion secures interactive VM console access."
+    d: "Entra Verified ID issues decentralized verifiable credentials."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-devops-introduction
+    title: "Microsoft Defender for Cloud DevOps Security Benefits (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["devops", "pull request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

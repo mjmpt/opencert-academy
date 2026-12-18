@@ -1,0 +1,31 @@
+id: sc300-q-0029
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A remote engineering team needs VPN-free access to internal on-premises servers over SMB (port 445), RDP (port 3389), and SSH (port 22) using Conditional Access."
+question: "Which Microsoft Entra solution should you deploy?"
+options:
+  - { id: a, text: "Microsoft Entra Private Access with the Global Secure Access client and Private network connectors" }
+  - { id: b, text: "Microsoft Entra Application Proxy" }
+  - { id: c, text: "Microsoft Entra Internet Access web content filtering only" }
+  - { id: d, text: "Password-based SSO in Enterprise applications" }
+answer: [a]
+explanation:
+  correct: "Microsoft Entra Private Access provides ZTNA across any TCP or UDP protocol (including SMB, RDP, and SSH) through the Global Secure Access client and outbound Private network connectors."
+  wrong:
+    b: "Application Proxy supports HTTP and HTTPS web applications only, not SMB, RDP, or SSH."
+    c: "Internet Access governs public web/SaaS egress, not private internal network segments."
+    d: "Password-based SSO replays web form credentials in a browser and does not tunnel SMB or SSH."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access
+    title: "Learn about Microsoft Entra Private Access (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["quick access", "private network connector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

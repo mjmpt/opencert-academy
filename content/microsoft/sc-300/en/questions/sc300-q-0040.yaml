@@ -1,0 +1,31 @@
+id: sc300-q-0040
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator creates a new Application collection named Finance Apps in the My Apps portal and adds Salesforce to the collection, even though marketing users are not assigned to Salesforce."
+question: "What will a marketing user see in the My Apps portal?"
+options:
+  - { id: a, text: "The marketing user gains access to Salesforce automatically via the collection" }
+  - { id: b, text: "The marketing user sees Salesforce only if Assignment required? is Yes" }
+  - { id: c, text: "The marketing user can browse all tenant collections and override app assignments" }
+  - { id: d, text: "The collection only filters apps the user is already assigned to, so Salesforce does not grant access or appear for unassigned marketing users" }
+answer: [d]
+explanation:
+  correct: "Application collections organize and filter tiles in My Apps for applications a user is already authorized to access; adding an app to a collection never grants new permissions."
+  wrong:
+    a: "Collections do not grant application permissions or role assignments."
+    b: "Assignment required? = Yes blocks unassigned users from accessing Salesforce."
+    c: "Collections never override Enterprise application user/group assignments."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/access-panel-collections
+    title: "Create collections on the My Apps portal (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["collections", "my apps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

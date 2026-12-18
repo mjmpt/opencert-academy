@@ -1,0 +1,31 @@
+id: sc100-q-0017
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An energy utility evaluates its Microsoft Sentinel detection coverage using the MITRE ATT&CK blade and finds zero active coverage in the ICS matrix and Mobile matrix despite strong Enterprise Windows coverage."
+question: "Which telemetry sources and solutions must the architect integrate to establish Mobile and ICS detection coverage?"
+options:
+  - { id: a, text: "Microsoft Defender for Endpoint Mobile (via Intune) for Mobile techniques and Microsoft Defender for IoT OT sensors for ICS techniques" }
+  - { id: b, text: "Azure DDoS Protection logs and Azure Storage metrics only" }
+  - { id: c, text: "Windows LAPS audit events and Azure Backup vault logs" }
+  - { id: d, text: "Purview Compliance Manager PDF exports" }
+answer: [a]
+explanation:
+  correct: "MITRE ATT&CK Mobile coverage requires mobile endpoint telemetry (Defender for Endpoint on iOS/Android + Intune), while ICS coverage requires passive OT/SCADA visibility from Microsoft Defender for IoT sensors and ICS analytics rules."
+  wrong:
+    b: "DDoS and Storage logs do not detect mobile device threats or industrial PLC protocol anomalies."
+    c: "LAPS and Backup logs cover Windows admin passwords and vault recovery, not mobile or ICS tactics."
+    d: "Compliance Manager reports do not provide real-time security telemetry for MITRE ATT&CK detections."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/sentinel/mitre-coverage
+    title: "View MITRE ATT&CK Coverage in Microsoft Sentinel (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["mitre", "coverage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

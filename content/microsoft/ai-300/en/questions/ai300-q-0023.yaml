@@ -1,0 +1,31 @@
+id: ai300-q-0023
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer deploys a registered mlflow_model to a managed online endpoint using YAML and wants Azure Machine Learning to handle container creation and REST payload validation automatically."
+question: "Which properties should be omitted from the online deployment YAML for no-code MLflow deployment?"
+options:
+  - { id: a, text: "instance_type and instance_count" }
+  - { id: b, text: "endpoint_name and model" }
+  - { id: c, text: "code_configuration and environment" }
+  - { id: d, text: "name and request_settings" }
+answer: [c]
+explanation:
+  correct: "For registered mlflow_model assets, omitting code_configuration (scoring script) and environment triggers MLflow no-code deployment using the dependencies and signature stored in MLmodel."
+  wrong:
+    a: "instance_type and instance_count are still required to provision the managed online deployment compute."
+    b: "endpoint_name and model are mandatory to link the deployment to its parent endpoint and registered MLflow model."
+    d: "name identifies the deployment, and request_settings remains optional for timeout and concurrency tuning."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-deploy-online-endpoints
+    title: "Deploy and score a machine learning model by using an online endpoint (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["online endpoint", "deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

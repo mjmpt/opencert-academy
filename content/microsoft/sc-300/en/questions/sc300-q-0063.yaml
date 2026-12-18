@@ -1,0 +1,31 @@
+id: sc300-q-0063
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You want to deploy the built-in Conditional Access Insights and Reporting workbook and the Sign-ins using legacy authentication workbook in the Microsoft Entra admin center."
+question: "What is required before Microsoft Entra workbooks display any telemetry?"
+options:
+  - { id: a, text: "Enable Security Defaults" }
+  - { id: b, text: "Install the Microsoft Entra Connect Health agent on every workstation" }
+  - { id: c, text: "Configure Diagnostic settings to send Microsoft Entra SignInLogs to an Azure Monitor Log Analytics workspace (with Entra ID P1/P2)" }
+  - { id: d, text: "Publish an Application Proxy connector" }
+answer: [c]
+explanation:
+  correct: "Microsoft Entra Workbooks are Azure Monitor dashboards that query a Log Analytics workspace populated via Diagnostic settings (requiring P1 or P2)."
+  wrong:
+    a: "Security Defaults does not feed Log Analytics workbooks."
+    b: "Connect Health monitors AD DS/AD FS/Connect Sync servers, not workstation sign-ins for workbooks."
+    d: "Application Proxy connectors publish on-premises web apps and do not populate Entra Workbooks."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/howto-use-workbooks
+    title: "How to use Microsoft Entra workbooks (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["workbook", "microsoft entra id"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

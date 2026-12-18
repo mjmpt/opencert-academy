@@ -1,0 +1,31 @@
+id: sc300-q-0020
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An attacker compromised a user's browser session cookie and password. An administrator disables the user account in Microsoft Entra ID, but wants to ensure all existing refresh tokens are invalidated immediately across apps."
+question: "Which PowerShell cmdlet should the administrator run in addition to disabling the account?"
+options:
+  - { id: a, text: "Start-ADSyncSyncCycle -PolicyType Delta" }
+  - { id: b, text: "Reset-MgUserAuthenticationMethod" }
+  - { id: c, text: "Remove-MgDirectoryRoleMemberByRef" }
+  - { id: d, text: "Revoke-MgUserSignInSession" }
+answer: [d]
+explanation:
+  correct: "Disabling an account stops new sign-ins, while Revoke-MgUserSignInSession resets signInSessionsValidFromDateTime and invalidates all existing refresh tokens."
+  wrong:
+    a: "Running a delta sync synchronizes AD attributes and does not invalidate cloud refresh tokens on its own."
+    b: "Removing an auth method does not immediately invalidate existing refresh tokens held by an attacker."
+    c: "Removing directory roles strips admin rights but leaves active user sessions valid."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access
+    title: "Revoke user access in an emergency in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["revoke", "refresh token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

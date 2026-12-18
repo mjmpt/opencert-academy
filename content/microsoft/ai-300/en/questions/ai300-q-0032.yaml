@@ -1,0 +1,35 @@
+id: ai300-q-0032
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "You are automating the deployment of two Microsoft Foundry resources across primary and disaster-recovery regions. Both Foundry resources must authenticate to an existing Azure Key Vault and Azure AI Search service using Microsoft Entra ID, and your security team requires pre-assigning RBAC roles on Key Vault and AI Search before the Foundry resources are provisioned."
+question: "Which identity configuration should you implement?"
+options:
+  - { id: a, text: "Enable a system-assigned managed identity on each Foundry resource" }
+  - { id: b, text: "Assign Azure AI Account Owner to the Key Vault resource" }
+  - { id: c, text: "Store an Azure AI Search admin API key in each project connection" }
+  - { id: d, text: "Create a user-assigned managed identity, grant its RBAC roles first, and attach it to both Foundry resources" }
+answer: [d]
+explanation:
+  correct: "A user-assigned managed identity is a standalone Azure resource with an independent lifecycle, allowing you to pre-assign RBAC roles on downstream services and share the identity across multiple Foundry resources."
+  wrong:
+    a: "A system-assigned managed identity does not exist until the Foundry resource is created, so roles cannot be pre-assigned or shared across regions."
+    b: "Key Vault is a resource rather than a security principal, and Azure AI Account Owner is for managing Foundry resources."
+    c: "Using static admin API keys violates the Microsoft Entra ID requirement and increases credential rotation risk."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/architecture
+    title: "Microsoft Foundry architecture (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["foundry", "project"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/rbac-azure-ai-foundry
+    title: "Role-based access control in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["role-based access control", "foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

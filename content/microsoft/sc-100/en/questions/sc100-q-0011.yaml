@@ -1,0 +1,31 @@
+id: sc100-q-0011
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In an Azure landing zone architecture, internal line-of-business applications live in Corp subscriptions and customer-facing web portals live in Online subscriptions. Security policy mandates that internal Corp workloads must never obtain public IP addresses."
+question: "Which governance mechanism enforces this requirement consistently as teams deploy new Corp subscriptions?"
+options:
+  - { id: a, text: "Assign Azure RBAC Reader to all developers in Corp subscriptions" }
+  - { id: b, text: "Email subscription owners quarterly reminding them not to create public IPs" }
+  - { id: c, text: "Assign an Azure Policy with Deny effect targeting Microsoft.Network/publicIPAddresses at the Corp management group" }
+  - { id: d, text: "Enable Microsoft Defender for Storage on the Management subscription" }
+answer: [c]
+explanation:
+  correct: "Assigning a Deny Azure Policy at the Corp management group automatically inherits across every current and future Corp subscription, blocking public IP creation at ARM deployment time."
+  wrong:
+    a: "Assigning Reader globally blocks teams from deploying legitimate internal workloads."
+    b: "Manual emails do not prevent misconfigurations in automated CI/CD pipelines."
+    d: "Defender for Storage does not govern Virtual Network public IP provisioning."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/ready/landing-zone/design-area/security
+    title: "Security design in Azure landing zones (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["landing zone", "defender for cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

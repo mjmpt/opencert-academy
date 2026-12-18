@@ -1,0 +1,31 @@
+id: ai300-q-0015
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team submits a hyperparameter sweep job with Bayesian sampling over four continuous parameters and also attaches a Median stopping early termination policy to save GPU cost."
+question: "Why does the sweep configuration fail validation?"
+options:
+  - { id: a, text: "Median stopping supports only discrete Choice distributions" }
+  - { id: b, text: "Continuous parameters require Grid sampling instead of Bayesian sampling" }
+  - { id: c, text: "Bayesian sampling is incompatible with early termination policies" }
+  - { id: d, text: "Early termination requires at least 100 concurrent trials" }
+answer: [c]
+explanation:
+  correct: "Bayesian sampling needs complete trial results to update its surrogate model and does not support early termination policies; use Random or Grid sampling with early termination."
+  wrong:
+    a: "Median stopping works with Random and Grid sampling across supported parameter spaces, regardless of Choice distributions."
+    b: "Grid sampling supports only discrete Choice distributions, whereas Bayesian sampling supports continuous Uniform and QUniform distributions."
+    d: "Early termination policies do not impose a 100-concurrent-trial minimum."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-tune-hyperparameters
+    title: "Hyperparameter tuning a model with Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["hyperparameter", "sweep"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

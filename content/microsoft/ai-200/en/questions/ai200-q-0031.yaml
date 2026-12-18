@@ -1,0 +1,43 @@
+id: ai200-q-0031
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An Azure Managed Redis cache configured with the volatile-lru eviction policy starts returning OOM command not allowed errors on SET calls even though older keys are rarely read.
+question: What caused the OOM errors, and how do you fix them?
+options:
+- id: a
+  text: The RediSearch module only allows 100 keys in volatile-lru mode
+- id: b
+  text: AOF persistence ran on primary shards and filled memory; disable TLS
+- id: c
+  text: Keys were written without TTLs, so volatile-lru cannot evict them; set EX expirations or switch to allkeys-lru
+- id: d
+  text: Clients used port 10000 instead of 6379
+answer:
+- c
+explanation:
+  correct: volatile-lru only evicts keys that have an expiration (TTL) set; when keys lack TTLs, memory fills up and writes fail unless you set TTLs or switch to allkeys-lru.
+  wrong:
+    a: RediSearch does not cap caches at 100 keys.
+    b: AOF persistence writes logs to disk on replica shards and does not block eviction because of TLS.
+    d: Port 10000 is the correct Azure Managed Redis TLS port and does not trigger OOM errors.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/redis/overview
+  title: What is Azure Managed Redis?, Azure Managed Redis (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - azure managed redis
+  - enterprise
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

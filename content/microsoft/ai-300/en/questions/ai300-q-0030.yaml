@@ -1,0 +1,35 @@
+id: ai300-q-0030
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An MLOps team schedules daily model monitoring and subscribes an Azure Function via Event Grid to invoke an Azure ML retraining pipeline whenever data drift exceeds threshold. Last night, an upstream ETL bug sent null values in three required columns, triggering both data_quality and data_drift alerts, and the automated pipeline retrained on the corrupted data."
+question: "What architectural safeguard prevents retraining on corrupted production payloads while still alerting operators?"
+options:
+  - { id: a, text: "Increase data_collector sampling_percentage to 100 on the online deployment" }
+  - { id: b, text: "Filter Event Grid triggers and gate automated retraining on passing data_quality checks before invoking the pipeline" }
+  - { id: c, text: "Disable data_quality monitoring in create_monitor YAML so only data_drift fires" }
+  - { id: d, text: "Switch the monitoring schedule compute_type from serverless to a static GPU cluster" }
+answer: [b]
+explanation:
+  correct: "Upstream schema or null-rate bugs spike both data_quality and data_drift; gating retraining on clean data_quality checks (or requiring a Logic Apps approval step) stops corrupt data from entering retraining while Azure Monitor alerts still notify operators."
+  wrong:
+    a: "Collecting 100% of corrupted requests still logs null values and does not stop the retraining trigger."
+    c: "Disabling data_quality removes visibility into schema corruption and still leaves data_drift firing on nulls."
+    d: "Changing Spark monitoring compute type does not alter Event Grid event handling or guard against bad input data."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-use-event-grid
+    title: "Consume Azure Machine Learning events with Event Grid (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["event grid", "azure machine learning"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/reference-yaml-monitor
+    title: "Monitor schedule YAML schema (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["schedule", "monitor"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

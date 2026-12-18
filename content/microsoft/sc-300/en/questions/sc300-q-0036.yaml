@@ -1,0 +1,31 @@
+id: sc300-q-0036
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An Azure Function uses a system-assigned managed identity and needs the Microsoft Graph User.Read.All application permission to query department attributes overnight."
+question: "How do you grant Microsoft Graph application permissions to a managed identity?"
+options:
+  - { id: a, text: "Open App registrations, locate the managed identity, and click Grant admin consent" }
+  - { id: b, text: "Configure a user consent permission classification for User.Read.All" }
+  - { id: c, text: "Assign the Security Reader Azure RBAC role at the subscription scope" }
+  - { id: d, text: "Assign the Graph appRoleAssignment directly to the managed identity's service principal via Microsoft Graph PowerShell or API" }
+answer: [d]
+explanation:
+  correct: "Managed identities do not appear under App registrations; Microsoft Graph application permissions must be granted via appRoleAssignment to the managed identity's service principal in PowerShell or Graph API."
+  wrong:
+    a: "Managed identities do not have an App registration object in the App registrations blade."
+    b: "User consent classifications govern interactive user delegated permissions, not managed identity application roles."
+    c: "Azure RBAC roles on a subscription do not grant Microsoft Graph directory permissions."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/managed-identities-azure-resources/overview
+    title: "Managed identities for Azure resources (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["managed identity", "service principal"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

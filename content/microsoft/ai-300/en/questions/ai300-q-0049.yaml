@@ -1,0 +1,31 @@
+id: ai300-q-0049
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Users of a streaming support chat application report that the interface stalls for nearly four seconds after they press Enter before any words appear on screen, even though the full answer finishes shortly after."
+question: "Which generative AI performance metric isolates this initial waiting delay?"
+options:
+  - { id: a, text: "Time to first token (TTFT)" }
+  - { id: b, text: "Prompt token count" }
+  - { id: c, text: "Inter-token latency" }
+  - { id: d, text: "Requests per minute (RPM)" }
+answer: [a]
+explanation:
+  correct: "Time to first token (TTFT) measures the elapsed time from sending a request until the first streamed token arrives, capturing prompt prefill, retrieval, and queueing delays."
+  wrong:
+    b: "Prompt token count indicates input size rather than directly measuring client wait duration."
+    c: "Inter-token latency measures the pace between subsequent tokens after streaming has already begun."
+    d: "Requests per minute measures traffic volume rather than per-request responsiveness before the first token."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/monitor-applications
+    title: "Monitor your generative AI applications in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["monitoring", "token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

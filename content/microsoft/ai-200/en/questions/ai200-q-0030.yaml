@@ -1,0 +1,43 @@
+id: ai200-q-0030
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An AI service needs an Azure Managed Redis cache exceeding 1 TB to store user feature vectors where 15% of keys are accessed constantly and 85% are cold historical keys, and slight tail latency variance is acceptable to reduce cost.
+question: Which Azure Managed Redis tier fits this access pattern?
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+answer:
+- b
+explanation:
+  correct: Flash Optimized stores roughly 20% of data in RAM and 80% on NVMe flash storage, targeting very large hot/cold datasets at lower cost per GB.
+  wrong:
+    a: Balanced holds all data in RAM with a 4:1 memory-to-vCPU ratio at higher cost for multi-terabyte cold sets.
+    c: Compute Optimized maximizes vCPU and shards per GB in RAM for extreme throughput rather than NVMe storage capacity.
+    d: Memory Optimized keeps all data in RAM with fewer vCPUs per GB rather than tiering cold values to NVMe flash.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/redis/plan-tiers-and-capacity
+  title: Choose a tier and plan capacity for Azure Managed Redis, Azure Managed Redis (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - balanced
+  - flash optimized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

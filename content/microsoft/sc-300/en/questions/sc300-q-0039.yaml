@@ -1,0 +1,31 @@
+id: sc300-q-0039
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security wants employees to self-consent only to OAuth apps from verified Microsoft partners that request basic profile permissions (openid, User.Read), while forcing any other OAuth app request into an auditable review queue."
+question: "Which two settings should you configure under Enterprise applications > Consent and permissions?"
+options:
+  - { id: a, text: "Allow user consent for all apps and disable Admin consent settings" }
+  - { id: b, text: "Add Mail.Read and Files.ReadWrite.All to Low permission classifications" }
+  - { id: c, text: "Select Allow user consent for apps from verified publishers, for selected permissions, classify low-impact scopes, and enable the Admin consent workflow" }
+  - { id: d, text: "Assign Application Developer to all employees" }
+answer: [c]
+explanation:
+  correct: "Restricting user consent to verified publishers and administrator-classified Low permissions while enabling the Admin consent workflow stops illicit-consent phishing and routes unapproved requests to reviewers."
+  wrong:
+    a: "Allowing user consent for all apps permits unverified apps to request mailbox and file access."
+    b: "Adding Mail.Read or Files.ReadWrite.All to Low classification lets users expose sensitive data to external apps."
+    d: "Application Developer grants app registration rights, not OAuth consent governance."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/configure-user-consent
+    title: "Configure how users consent to applications (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["user consent", "verified publisher"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

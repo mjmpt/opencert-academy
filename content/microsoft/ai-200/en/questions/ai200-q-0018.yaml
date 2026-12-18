@@ -1,0 +1,43 @@
+id: ai200-q-0018
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A multi-region AI chat application uses Azure Cosmos DB for NoSQL. Users must always see their own newly submitted messages immediately on subsequent reads, while keeping read RU charges at 1x.
+question: Which consistency level satisfies both requirements?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+answer:
+- b
+explanation:
+  correct: Session consistency (the default) guarantees read-your-own-writes within a client session at 1x read RU cost.
+  wrong:
+    a: Strong consistency costs 2x read RUs and prohibits multi-region writes.
+    c: Bounded Staleness also costs 2x read RUs because of multi-replica quorum reads.
+    d: Eventual consistency costs 1x read RUs but does not guarantee users immediately read their own writes.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/consistency-levels
+  title: Consistency level choices, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - bounded staleness
+  - session
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0013
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise has a primary Microsoft Entra Connect Sync server and deploys a second server for disaster recovery so all sync rules are imported and evaluated without exporting duplicate changes to Microsoft Entra ID."
+question: "How should you configure the second Connect Sync server?"
+options:
+  - { id: a, text: "Enable Staging mode on the second server" }
+  - { id: b, text: "Run the second server in active-active mode targeting the same OU" }
+  - { id: c, text: "Install Microsoft Entra Cloud Sync on the same OU simultaneously" }
+  - { id: d, text: "Disable the ADSync service on the primary server" }
+answer: [a]
+explanation:
+  correct: "Staging mode imports and runs synchronization rules locally without exporting changes to Microsoft Entra ID or AD DS, providing safe failover."
+  wrong:
+    b: "Only one active Connect Sync server can export to a tenant at a time."
+    c: "Connect Sync and Cloud Sync must never overlap on the same OU or users."
+    d: "Disabling the primary server stops all directory synchronization instead of creating passive failover."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/whatis-azure-ad-connect
+    title: "What is Microsoft Entra Connect? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["microsoft entra connect", "password hash synchronization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

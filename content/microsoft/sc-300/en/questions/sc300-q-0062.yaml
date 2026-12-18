@@ -1,0 +1,31 @@
+id: sc300-q-0062
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC analyst opens Log Analytics to investigate why an Azure DevOps service principal failed to authenticate overnight, but querying the SigninLogs table returns zero rows for the service principal."
+question: "Which table should the analyst query in Log Analytics, and which diagnostic category must be enabled?"
+options:
+  - { id: a, text: "AuditLogs table / AuditLogs category" }
+  - { id: b, text: "AADServicePrincipalSignInLogs table / ServicePrincipalSignInLogs category" }
+  - { id: c, text: "AADNonInteractiveUserSignInLogs table / NonInteractiveUserSignInLogs category" }
+  - { id: d, text: "AADProvisioningLogs table / ProvisioningLogs category" }
+answer: [b]
+explanation:
+  correct: "Service principal authentications are recorded separately from interactive user SigninLogs in the ServicePrincipalSignInLogs category and AADServicePrincipalSignInLogs Log Analytics table."
+  wrong:
+    a: "AuditLogs records directory object modifications rather than token sign-in attempts."
+    c: "AADNonInteractiveUserSignInLogs tracks background token refreshes for human user accounts, not service principals."
+    d: "AADProvisioningLogs records SCIM and HR user/group provisioning events."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-sign-ins
+    title: "Sign-in logs in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["sign-in logs", "non-interactive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ai300-q-0053
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A technician RAG application uses pure vector search in Azure AI Search. Conceptual troubleshooting questions return accurate passages, but queries containing exact model codes like `XR-9040-V2` frequently return unrelated equipment pages."
+question: "Which search configuration directly resolves missed matches on exact part codes while preserving semantic matching?"
+options:
+  - { id: a, text: "Enable hybrid search combining BM25 keyword queries with vector queries via Reciprocal Rank Fusion" }
+  - { id: b, text: "Increase `k_nearest_neighbors` from 10 to 100 using pure vector queries only" }
+  - { id: c, text: "Remove all text fields from the index and store only embedding vectors" }
+  - { id: d, text: "Increase chunk overlap to 50 percent without changing the query type" }
+answer: [a]
+explanation:
+  correct: "Hybrid search runs BM25 full-text matching alongside vector similarity and merges results with Reciprocal Rank Fusion, capturing exact SKU identifiers and semantic intent together."
+  wrong:
+    b: "Expanding pure vector k-NN still lacks exact lexical matching for alphanumeric part numbers."
+    c: "Removing searchable text fields eliminates BM25 keyword retrieval completely."
+    d: "Larger chunk overlap preserves boundary context but does not give bi-encoder embeddings exact token matching."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/hybrid-search-overview
+    title: "Hybrid search using vectors and full text in Azure AI Search (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["hybrid search", "vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

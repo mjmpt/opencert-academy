@@ -1,0 +1,31 @@
+id: sc100-q-0022
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulated bank needs a dedicated, single-tenant FIPS 140-3 Level 3 hardware security module in Azure with an isolated cryptographic Security Domain so its root Customer-Managed Keys never share multi-tenant HSM partitions."
+question: "Which Azure service meets this cryptographic isolation requirement?"
+options:
+  - { id: a, text: "Azure Key Vault Standard tier with Vault Access Policies" }
+  - { id: b, text: "Azure Key Vault Managed HSM" }
+  - { id: c, text: "Azure App Configuration Store" }
+  - { id: d, text: "Kubernetes default base64 Secrets in etcd" }
+answer: [b]
+explanation:
+  correct: "Azure Key Vault Managed HSM provides single-tenant, dedicated FIPS 140-3 Level 3 validated HSM clusters with local RBAC and quorum-protected Security Domains."
+  wrong:
+    a: "Key Vault Standard uses software-protected keys on multi-tenant infrastructure."
+    c: "App Configuration manages non-secret application settings and feature flags."
+    d: "Standard Kubernetes Secrets store base64-encoded strings rather than FIPS 140-3 Level 3 hardware keys."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/key-vault/managed-hsm/overview
+    title: "Azure Key Vault Managed HSM Overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["managed hsm", "fips"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

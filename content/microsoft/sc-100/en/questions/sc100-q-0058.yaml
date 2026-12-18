@@ -1,0 +1,31 @@
+id: sc100-q-0058
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare application accepts patient PDF uploads into Azure Blob Storage before an automated indexing pipeline reads the files into an AI RAG search index. You must block malware-infected PDFs before downstream ingestion occurs."
+question: "Which Azure Storage security architecture fulfills this requirement?"
+options:
+  - { id: a, text: "Enable Blob Soft Delete for 7 days and allow anonymous read access" }
+  - { id: b, text: "Enable Defender for Storage with On-Upload Malware Scanning and trigger an Event Grid Function to quarantine or delete blobs not tagged No threats found before indexing" }
+  - { id: c, text: "Rely solely on Customer-Managed Keys at rest to neutralize PDF malware" }
+  - { id: d, text: "Disable allowSharedKeyAccess without scanning uploaded file contents" }
+answer: [b]
+explanation:
+  correct: "Defender for Storage On-Upload Malware Scanning inspects uploaded blobs in near-real time with Microsoft Defender Antivirus, and Event Grid automation quarantines malicious files before downstream AI pipelines consume them."
+  wrong:
+    a: "Soft Delete preserves deleted blobs and anonymous access exposes uploads publicly without malware scanning."
+    c: "Encryption at rest protects storage media from theft but does not inspect or block uploaded malware payloads."
+    d: "Disabling shared keys secures authentication without inspecting file contents for malware."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-storage-introduction
+    title: "What is Microsoft Defender for Storage (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender for storage", "malware scanning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

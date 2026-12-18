@@ -1,0 +1,31 @@
+id: sc300-q-0032
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A security engineer wants to block Gambling and Malware web categories for all remote Windows 11 Microsoft Entra joined laptops using Microsoft Entra Internet Access, while applying an extra Social Networking block only for contractors via Conditional Access."
+question: "How should the engineer structure the Global Secure Access configuration?"
+options:
+  - { id: a, text: "Deploy the Global Secure Access client on Microsoft Entra registered Windows devices for Internet Access" }
+  - { id: b, text: "Configure Application Proxy connector groups with Kerberos Constrained Delegation" }
+  - { id: c, text: "Add the web categories to Microsoft Entra Password Protection custom banned list" }
+  - { id: d, text: "Create Web content filtering policies, attach them to Baseline and Conditional Access-linked Security profiles, and enable the Internet access traffic forwarding profile" }
+answer: [d]
+explanation:
+  correct: "Microsoft Entra Internet Access uses Web content filtering policies grouped into Security profiles (assigned as a Baseline profile or linked dynamically in Conditional Access Session controls)."
+  wrong:
+    a: "On Microsoft Entra registered Windows devices, only Private Access is supported; Internet Access requires Entra joined or hybrid joined Windows devices."
+    b: "Application Proxy publishes inbound internal web apps and does not filter outbound internet categories."
+    c: "Password Protection blocks weak user passwords, not outbound web categories."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-internet-access
+    title: "Learn about Microsoft Entra Internet Access (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["web content filtering", "security profiles"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

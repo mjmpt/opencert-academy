@@ -1,0 +1,31 @@
+id: sc100-q-0048
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise wants to retire its internet-exposed SSL VPN concentrators. Managed remote employees need access to internal SMB shares, custom TCP ERP ports, and RDP jump hosts, while an administrator also wants overlapping broad IP access superseded by stricter MFA rules on the RDP jump hosts."
+question: "How should you design the ZTNA architecture?"
+options:
+  - { id: a, text: "Assign Global Administrator to all remote employees so they can manage Quick Access" }
+  - { id: b, text: "Deploy Microsoft Entra Application Proxy for SMB and raw TCP ERP ports" }
+  - { id: c, text: "Open inbound TCP 3389 directly on datacenter firewalls to all home IP addresses" }
+  - { id: d, text: "Deploy redundant outbound-only Entra Private Network Connectors, configure Quick Access for baseline internal services, and configure Per-App Access with stricter Conditional Access on the RDP jump hosts" }
+answer: [d]
+explanation:
+  correct: "Entra Private Access supports any TCP/UDP protocol via outbound-only connectors; when IP/port ranges overlap, Per-App Access takes precedence over Quick Access to enforce stricter MFA/PAW Conditional Access."
+  wrong:
+    a: "Granting Global Admin violates least privilege completely."
+    b: "Entra Application Proxy supports HTTP/HTTPS web applications only, not SMB or arbitrary TCP/RDP ports."
+    c: "Exposing RDP 3389 publicly invites immediate brute-force and ransomware compromises."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/concept-private-access
+    title: "Learn about Microsoft Entra Private Access (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["private access", "connector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

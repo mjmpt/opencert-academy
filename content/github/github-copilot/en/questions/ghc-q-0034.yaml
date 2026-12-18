@@ -1,0 +1,31 @@
+id: ghc-q-0034
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During the code suggestion lifecycle, an outbound response contains a 200-character function that closely matches a public GitHub repository, and the organization policy blocks suggestions matching public code."
+question: "What happens to that suggestion before it reaches the IDE editor?"
+options:
+  - { id: a, text: "It renders in red text with an automatic GPL license file created in the workspace" }
+  - { id: b, text: "It is truncated or discarded during outbound post-processing and not shown to the developer" }
+  - { id: c, text: "It bypasses post-processing and writes directly to the enterprise audit log" }
+  - { id: d, text: "It converts the function automatically into a Python script" }
+answer: [b]
+explanation:
+  correct: "When blocking matching public code is enabled, outbound post-processing discards or truncates suggestions (~150+ characters) that match or nearly match public GitHub code."
+  wrong:
+    a: "Copilot does not highlight blocked suggestions in red or auto-create license files."
+    c: "The block policy prevents the match from being delivered and does not write IDE code into audit logs."
+    d: "Language translation is never triggered silently by the public code filter."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+    title: "GitHub Copilot user prompt process flow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["150 characters", "truncated or discarded", "feedback loop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

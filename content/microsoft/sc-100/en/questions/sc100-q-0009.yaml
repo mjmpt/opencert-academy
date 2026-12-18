@@ -1,0 +1,31 @@
+id: sc100-q-0009
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise architecture board is debating whether to apply the Microsoft Cloud Adoption Framework (CAF) or the Azure Well-Architected Framework (WAF) to standardize subscription management groups, tagging, and cross-portfolio security baselines versus reviewing one mission-critical payment API."
+question: "How should you recommend applying CAF and WAF together?"
+options:
+  - { id: a, text: "Use CAF to govern portfolio landing zones and platform baselines, and use WAF Security pillar reviews to evaluate individual workloads" }
+  - { id: b, text: "Use WAF solely for multi-subscription management groups and CAF solely for C# code linting" }
+  - { id: c, text: "Replace Azure Policy with WAF manual checklists across all subscriptions" }
+  - { id: d, text: "Use CAF only during decommissioning and WAF only for on-premises servers" }
+answer: [a]
+explanation:
+  correct: "CAF governs the organizational cloud estate, operating model, and Azure landing zone hierarchy, whereas WAF (SE:01 through SE:12) guides security and trade-off architecture for individual workloads."
+  wrong:
+    b: "This reverses the architectural scope of CAF (platform/portfolio) and WAF (workload)."
+    c: "Manual checklists cannot enforce platform guardrails at scale like Azure Policy."
+    d: "CAF spans the entire cloud lifecycle from strategy through management and governance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/cloud-adoption-framework/secure/overview
+    title: "Secure Overview in Cloud Adoption Framework (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cloud adoption framework", "security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

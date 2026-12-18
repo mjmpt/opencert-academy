@@ -1,0 +1,35 @@
+id: ai300-q-0059
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a four-epoch fine-tuning run in Microsoft Foundry, `train_loss` drops smoothly from `1.45` to `0.09`, while `valid_loss` drops to `0.58` at epoch 2 and then climbs steadily to `0.94` by epoch 4. The final model repeats phrasing from training rows on unseen test inputs."
+question: "What is the fastest valid way to obtain a better-generalizing model without collecting new data first?"
+options:
+  - { id: a, text: "Copy half of the training rows into `validation.jsonl` to equalize both loss curves" }
+  - { id: b, text: "Increase `n_epochs` from 4 to 10 so `valid_loss` eventually catches up with `train_loss`" }
+  - { id: c, text: "Deploy the saved epoch-2 checkpoint or retrain with fewer epochs and a lower learning rate multiplier" }
+  - { id: d, text: "Increase `learning_rate_multiplier` to `2.0` to push `train_loss` to `0.00`" }
+answer: [c]
+explanation:
+  correct: "Rising validation loss alongside falling training loss signals overfitting after epoch 2; promoting the epoch-2 checkpoint or reducing epochs and learning rate prevents memorization."
+  wrong:
+    a: "Leaking training examples into the validation split invalidates validation metrics without improving generalization."
+    b: "Adding more epochs intensifies overfitting and drives validation loss even higher."
+    d: "Raising the learning rate multiplier accelerates memorization and destabilizes training."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/fine-tuning
+    title: "Customize a model with fine-tuning in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["fine-tune", "training"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/fine-tuning-considerations
+    title: "Azure OpenAI fine-tuning considerations (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["training", "model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

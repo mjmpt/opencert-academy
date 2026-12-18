@@ -1,0 +1,31 @@
+id: sc300-q-0027
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Over 300 employees still authenticate with SMS codes. You want to nudge those users during normal sign-ins to set up Passkeys (FIDO2) while allowing them to snooze the prompt up to 3 times."
+question: "Which feature should you configure?"
+options:
+  - { id: a, text: "Cross-tenant synchronization" }
+  - { id: b, text: "Entra Password Protection custom banned password list" }
+  - { id: c, text: "Authentication methods Registration campaign" }
+  - { id: d, text: "PIM approval workflow" }
+answer: [c]
+explanation:
+  correct: "A Registration campaign in Authentication methods nudges targeted users to register Passkey (FIDO2) or Microsoft Authenticator with configurable snooze limits."
+  wrong:
+    a: "Cross-tenant synchronization provisions users across multi-tenant organizations."
+    b: "Password Protection blocks weak passwords and does not prompt for FIDO2 registration."
+    d: "PIM approvals govern privileged role activation."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/authentication/how-to-mfa-registration-campaign
+    title: "Run a Registration Campaign to Set Up a Passkey or Microsoft Authenticator (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["registration campaign", "passkey (fido2)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

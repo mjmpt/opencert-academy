@@ -1,0 +1,31 @@
+id: ghc-q-0049
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer has a Python `validate_price(price)` function that rejects values <= 0 or > 1000 and wants Copilot Chat to generate thorough unit tests."
+question: "Which prompt approach produces the strongest unit test suite?"
+options:
+  - { id: a, text: "Use `/tests` while explicitly requesting both success and failure scenarios, exact boundary values (`0`, `1000`), negative inputs, and exception message assertions" }
+  - { id: b, text: "Run `/explain` and ask only for one happy-path test with `price = 50`" }
+  - { id: c, text: "Ask Copilot to delete the `ValueError` checks so tests never fail" }
+  - { id: d, text: "Generate tests without assertions so they run faster in CI" }
+answer: [a]
+explanation:
+  correct: "Prompting `/tests` with explicit requirements for success/failure paths, boundary values (0, 1000, negative), and exception assertions produces thorough, meaningful coverage."
+  wrong:
+    b: "`/explain` summarizes code rather than scaffolding unit tests, and happy-path-only tests miss validation boundaries."
+    c: "Removing validation checks weakens the application to make tests pass."
+    d: "Tests without assertions verify nothing about return values or exceptions."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/generate-unit-tests
+    title: "Generating unit tests (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["validate both success and failure", "edge cases", "/tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

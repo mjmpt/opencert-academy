@@ -1,0 +1,31 @@
+id: ghc-q-0013
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A repository administrator wants to configure content exclusions for all files under `/infra/prod/` in an organization-owned repository and ignore all `.cfg` files anywhere in the repository."
+question: "Where and in what format should the administrator add these rules?"
+options:
+  - { id: a, text: "Add fnmatch path patterns under Repository Settings > Copilot > Content exclusion on GitHub.com" }
+  - { id: b, text: "Commit a .copilotignore file to the root of the default branch using regex syntax" }
+  - { id: c, text: "Configure http.proxyStrictSSL rules inside each developer's local settings.json" }
+  - { id: d, text: "Add the directory paths to .github/copilot-instructions.md with a Do Not Read heading" }
+answer: [a]
+explanation:
+  correct: "Repository content exclusions are configured under Repository Settings > Copilot > Content exclusion on GitHub.com using case-insensitive fnmatch pattern notation."
+  wrong:
+    b: "GitHub Copilot content exclusion is managed in GitHub repository/org settings, not via a .copilotignore file."
+    c: "Proxy SSL settings manage TLS connections and do not exclude repository paths."
+    d: "Custom instructions guide prompt behavior rather than enforcing client/server content exclusions."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/configure-content-exclusion/exclude-content-from-copilot
+    title: "Excluding content from GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["content exclusion", "fnmatch", "*.cfg"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

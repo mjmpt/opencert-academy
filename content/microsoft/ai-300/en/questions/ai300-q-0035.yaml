@@ -1,0 +1,35 @@
+id: ai300-q-0035
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform engineering team wants three product squads to share one Microsoft Foundry resource deployed via Bicep so they share centralized networking and model deployments, while isolating each squad's files, evaluation runs, and project connections. Squad leads should be able to create projects and assign Azure AI User to their engineers without gaining permission to modify account-level private endpoints."
+question: "How should you structure the Bicep deployment and RBAC assignments?"
+options:
+  - { id: a, text: "Deploy three separate Foundry resources and grant each squad lead Azure AI Account Owner" }
+  - { id: b, text: "Deploy one Foundry resource with one shared project and grant all engineers Azure AI User at the resource group scope" }
+  - { id: c, text: "Deploy one Microsoft.CognitiveServices/accounts resource with child projects resources, grant squad leads Azure AI Project Manager, and scope Azure AI User to each squad's project" }
+  - { id: d, text: "Deploy one Foundry resource and grant squad leads Cognitive Services User at the subscription scope" }
+answer: [c]
+explanation:
+  correct: "Child projects isolate each squad's files, evaluations, and project connections under one Foundry resource, Azure AI Project Manager lets leads manage projects and project user access without touching account networking, and project-scoped Azure AI User maintains team isolation."
+  wrong:
+    a: "Deploying three separate Foundry resources duplicates networking and model governance unnecessarily, and Azure AI Account Owner allows modifying private endpoints."
+    b: "One shared project mixes squad artifacts, and resource-group scope propagates access across all child projects."
+    d: "Cognitive Services User only allows calling inference APIs and cannot create projects or assign Azure AI User."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/create-projects
+    title: "Create projects in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["project", "foundry"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/create-resource-template
+    title: "Create a Microsoft Foundry resource using Bicep (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["bicep", "foundry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

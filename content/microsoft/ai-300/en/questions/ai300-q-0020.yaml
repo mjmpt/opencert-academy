@@ -1,0 +1,35 @@
+id: ai300-q-0020
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An MLOps engineer wants each registered version of a churn model to bundle the exact feature set names, versions, and join keys used during training, and also wants to deploy the model without writing a custom scoring script."
+question: "Which combination of artifact packaging and model registration meets both requirements?"
+options:
+  - { id: a, text: "Save the MLTable training data file next to a pickle file and register as custom_model" }
+  - { id: b, text: "Store feature_retrieval_spec.yaml in a separate git repository and register as custom_model" }
+  - { id: c, text: "Record feature names in mutable model tags and register as triton_model" }
+  - { id: d, text: "Package feature_retrieval_spec.yaml inside the model artifacts and register as mlflow_model with a signature" }
+answer: [d]
+explanation:
+  correct: "Bundling feature_retrieval_spec.yaml inside the MLflow model directory keeps feature versions tied to the model version, and registering as mlflow_model with a signature enables no-code deployment."
+  wrong:
+    a: "custom_model requires an explicit scoring script and environment instead of supporting no-code deployment."
+    b: "Keeping the spec outside the model artifact risks version mismatch during rollbacks, and custom_model requires a scoring script."
+    c: "Model tags do not drive FeatureStoreClient retrieval, and triton_model is for NVIDIA Triton Inference Server."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/feature-retrieval-concepts
+    title: "Feature retrieval concepts (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["feature retrieval", "specification"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-manage-models
+    title: "Manage and register MLflow models in Azure Machine Learning (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["register", "mlflow"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

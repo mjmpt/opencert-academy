@@ -1,0 +1,31 @@
+id: ghc-q-0031
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer edits the middle of a TypeScript function where error-handling and `return` statements already exist below the cursor. Copilot suggests a completion that fits cleanly with the code after the cursor."
+question: "Which pre-processing technique enables Copilot to consider both code before and after the cursor?"
+options:
+  - { id: a, text: "Audit log SIEM streaming" }
+  - { id: b, text: "Copilot Space synchronization" }
+  - { id: c, text: "Fill-in-the-Middle (FIM)" }
+  - { id: d, text: "Post-processing public code truncation" }
+answer: [c]
+explanation:
+  correct: "Fill-in-the-Middle (FIM) pre-processing passes both the preceding prefix and the following suffix around the cursor so the model aligns completions with code below the cursor."
+  wrong:
+    a: "Audit log streaming exports enterprise governance events to a SIEM."
+    b: "Copilot Spaces sync repository/document context for Q&A rather than cursor-level prefix/suffix assembly."
+    d: "Outbound public code checks run after inference rather than assembling prefix/suffix editor context."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/3-github-copilot-user-prompt-process-flow
+    title: "GitHub Copilot user prompt process flow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["fill-in-the-middle", "preceding and following code context"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

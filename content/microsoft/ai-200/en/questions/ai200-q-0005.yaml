@@ -1,0 +1,43 @@
+id: ai200-q-0005
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An AI service Dockerfile starts with FROM myacr.azurecr.io/base/python-ml:3.11. Security requires the application image to rebuild and run pytest automatically whenever the base image receives OS security patches.
+question: What should you configure in Azure Container Registry?
+options:
+- id: a
+  text: A multi-step ACR Task with base image update trigger enabled
+- id: b
+  text: A Premium retention policy for untagged manifests
+- id: c
+  text: An App Service deployment slot with auto-swap enabled
+- id: d
+  text: A one-time az acr build command in a local shell script
+answer:
+- a
+explanation:
+  correct: A persistent multi-step ACR Task with base image triggers enabled watches the FROM image for updates, rebuilds the image, runs the test container step, and pushes only if tests succeed.
+  wrong:
+    b: Retention policies clean up old untagged manifests and do not trigger image rebuilds.
+    c: App Service deployment slots manage running web app swaps rather than rebuilding container images on upstream base image patches.
+    d: az acr build is a manual quick task that does not persist a trigger watching upstream base images.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-tasks-overview
+  title: Automate Container Builds with Azure Container Registry Tasks, Azure Container Registry (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - az acr build
+  - container registry tasks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0048
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator creates a Defender for Cloud Apps Session policy blocking file downloads on Microsoft Teams for unmanaged devices, and notices users can still download files when opening the linked SharePoint Online document library directly."
+question: "Why did the download still succeed, and how should you resolve it?"
+options:
+  - { id: a, text: "App connectors must be switched from API mode to Snapshot mode" }
+  - { id: b, text: "Session policies work only in Google Chrome, not Microsoft Edge" }
+  - { id: c, text: "The user holds Global Reader permissions" }
+  - { id: d, text: "Session policies for a host app do not extend to linked resource apps; create or include SharePoint Online and OneDrive in the Session policy and Conditional Access scope" }
+answer: [d]
+explanation:
+  correct: "Access and Session policies configured for a host app (like Teams or Exchange) do not automatically cover separate resource apps (SharePoint or OneDrive); you must target those resource apps explicitly."
+  wrong:
+    a: "Snapshot mode is for offline discovery logs and has no effect on real-time session policies."
+    b: "Microsoft Edge actually provides native in-browser protection for Conditional Access App Control."
+    c: "Global Reader does not bypass Defender for Cloud Apps reverse-proxy session controls."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/session-policy-aad
+    title: "Create session policies (Microsoft Defender for Cloud Apps)"
+    checked: 2026-12-18
+    expect: ["session policies", "block"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: ai300-q-0056
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You are testing semantic ranking (`queryType=\"semantic\"`) in Azure AI Search to improve top-5 precision for a RAG assistant. After enabling semantic ranking, a specific policy document still fails to appear in the top 5 results, and inspecting the raw L1 hybrid search output shows the document ranked at position 78."
+question: "Why did semantic ranking fail to promote that document into the top 5, and how should you address it?"
+options:
+  - { id: a, text: "Semantic ranking evaluates only vector similarity and ignores `search_text` keywords completely" }
+  - { id: b, text: "The `@search.reranker_score` threshold defaults to 3.5 and hides any document ranked below position 50" }
+  - { id: c, text: "Setting `top=5` restricts L1 retrieval to 5 candidates before semantic reranking begins" }
+  - { id: d, text: "Semantic ranking only reranks the top 50 L1 candidates, so you must improve L1 chunking, BM25/vector weights, or query formulation" }
+answer: [d]
+explanation:
+  correct: "Azure AI Search's L2 semantic ranker operates on the top 50 documents produced by L1 retrieval, so documents ranked at position 78 never enter the reranker pool."
+  wrong:
+    a: "Semantic ranking is a cross-encoder over text fields from L1 hybrid candidates, not a pure vector score."
+    b: "The semantic ranker scores candidates between 0 and 4 without a default 3.5 hidden filter, and rank 78 is excluded by the 50-item L2 cap."
+    c: "`top=5` caps the final returned page after semantic reranking of up to 50 L1 candidates, not before reranking."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/search/semantic-search-overview
+    title: "Semantic ranking in Azure AI Search (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["semantic", "ranking"]
+  - url: https://learn.microsoft.com/en-us/azure/search/vector-search-ranking
+    title: "Vector search ranking and scoring in Azure AI Search (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["similarity", "vector"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

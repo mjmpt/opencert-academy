@@ -1,0 +1,31 @@
+id: sc100-q-0036
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hybrid enterprise runs Windows Server and Red Hat Enterprise Linux servers across Azure and AWS. Requirements mandate File Integrity Monitoring (FIM), Just-In-Time (JIT) VM access, EDR protection, and 500 MB per node per day of free security log ingestion."
+question: "Which Microsoft Defender for Cloud plan meets all four server requirements?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365 Plan 1" }
+  - { id: b, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: c, text: "Foundational CSPM only" }
+  - { id: d, text: "Microsoft Defender for Servers Plan 2" }
+answer: [d]
+explanation:
+  correct: "Defender for Servers Plan 2 includes MDE Plan 2 EDR plus File Integrity Monitoring, JIT VM access, Adaptive Application Controls, agentless scanning, and 500 MB/node/day free security ingestion."
+  wrong:
+    a: "Defender for Office 365 protects email and collaboration workspaces, not OS servers."
+    b: "Defender for Servers Plan 1 provides MDE Plan 2 EDR and vulnerability management but omits FIM, JIT, and the 500 MB/day ingestion benefit."
+    c: "Foundational CSPM does not deploy runtime EDR, FIM, or JIT access."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/defender-for-servers-introduction
+    title: "Plan a Defender for Servers deployment (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender for servers", "defender for endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

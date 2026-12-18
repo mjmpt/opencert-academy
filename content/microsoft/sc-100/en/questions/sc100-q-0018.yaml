@@ -1,0 +1,31 @@
+id: sc100-q-0018
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise is deploying 40 autonomous AI agents across Copilot Studio and custom Azure apps. Currently, all agents share a single standard Entra App Registration secret with no sponsor ownership or agent-specific Conditional Access."
+question: "Which Microsoft Entra architecture should you design to govern these AI agents?"
+options:
+  - { id: a, text: "Create 40 synced on-premises Active Directory user accounts with non-expiring passwords" }
+  - { id: b, text: "Adopt Microsoft Entra Agent ID with Agent Identity Blueprints, assigned human sponsors, OAuth OBO scoping, and Conditional Access for Agent Identities" }
+  - { id: c, text: "Embed one Global Administrator username and password inside each agent prompt" }
+  - { id: d, text: "Disable Conditional Access across the tenant so agents never experience token errors" }
+answer: [b]
+explanation:
+  correct: "Microsoft Entra Agent ID provides dedicated agent identities derived from blueprints with human sponsors, delegated OBO scoping, inactivity policies, and Conditional Access targeting risky agents."
+  wrong:
+    a: "On-premises AD user accounts lack agent blueprint lineage, OBO/MCP semantics, and agent risk scoring."
+    c: "Embedding Global Admin credentials in prompts creates immediate tenant-wide compromise risk."
+    d: "Disabling Conditional Access removes Zero Trust policy evaluation across the entire tenant."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/agent-id/what-is-microsoft-entra-agent-id
+    title: "What is Microsoft Entra Agent ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["agent", "blueprint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

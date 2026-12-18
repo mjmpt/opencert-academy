@@ -1,0 +1,31 @@
+id: sc100-q-0007
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization wants to prevent departing employees from exfiltrating intellectual property to USB drives or personal cloud storage without blocking normal daily engineering collaboration across low-risk staff."
+question: "Which Microsoft Purview capability dynamically adjusts DLP enforcement based on user risk behavior?"
+options:
+  - { id: a, text: "Azure DDoS IP Protection" }
+  - { id: b, text: "Microsoft Defender External Attack Surface Management" }
+  - { id: c, text: "Microsoft Purview Adaptive Protection integrating Insider Risk Management with Purview DLP" }
+  - { id: d, text: "Azure Virtual Network Manager Security Admin Rules" }
+answer: [c]
+explanation:
+  correct: "Adaptive Protection links Microsoft Purview Insider Risk Management severity levels directly to Purview DLP and Conditional Access so high-risk departing users receive automatic blocks without hindering low-risk colleagues."
+  wrong:
+    a: "DDoS Protection mitigates volumetric Layer 3 and Layer 4 network floods."
+    b: "Defender EASM discovers public external internet assets rather than internal user exfiltration risk."
+    d: "AVNM enforces Azure VNet network rules rather than endpoint USB or cloud upload DLP."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/insider-risk-management
+    title: "Learn about Insider Risk Management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["insider risk", "indicators"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

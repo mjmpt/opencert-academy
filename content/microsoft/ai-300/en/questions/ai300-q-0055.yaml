@@ -1,0 +1,35 @@
+id: ai300-q-0055
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During offline RAG evaluation on 150 compliance questions, `GroundednessEvaluator` averages 4.7 out of 5, yet `ContextRecall` averages only 0.42 and users frequently receive responses stating 'the provided documents do not mention this policy' even though the answers exist in the repository."
+question: "Which layer of the RAG pipeline should you investigate and tune first?"
+options:
+  - { id: a, text: "Reduce LLM `temperature` from `0.3` to `0.0`" }
+  - { id: b, text: "Increase the LLM `max_tokens` parameter to allow longer refusals" }
+  - { id: c, text: "Chunking strategy, embedding coverage, or search retrieval configuration" }
+  - { id: d, text: "Add a stricter system prompt forbidding any external assumptions" }
+answer: [c]
+explanation:
+  correct: "High groundedness with low context recall shows the LLM faithfully follows the chunks it receives, while the retrieval stage fails to fetch the required evidence passages."
+  wrong:
+    a: "Lowering temperature affects generation sampling and cannot recover facts absent from retrieved context."
+    b: "Raising `max_tokens` will not surface policy facts that the search index never retrieved."
+    d: "The LLM is already faithfully refusing when context is missing, so stricter grounding prompts will not improve recall."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/retrieval-augmented-generation
+    title: "Retrieval Augmented Generation (RAG) in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["retrieval augmented generation", "index"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/evaluation-metrics-built-in
+    title: "Built-in evaluators in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["groundedness", "relevance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

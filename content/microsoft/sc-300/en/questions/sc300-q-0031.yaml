@@ -1,0 +1,31 @@
+id: sc300-q-0031
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization enables the Microsoft traffic profile in Global Secure Access and enforces a Conditional Access policy requiring All compliant networks for Exchange Online and SharePoint Online."
+question: "Which setting must also be enabled so Entra Sign-in logs and ID Protection retain each user's actual public IP rather than a shared SSE proxy IP?"
+options:
+  - { id: a, text: "Enterprise State Roaming" }
+  - { id: b, text: "Pass-through Authentication" }
+  - { id: c, text: "Source IP restoration" }
+  - { id: d, text: "Custom security attributes" }
+answer: [c]
+explanation:
+  correct: "Source IP restoration in Global Secure Access preserves the client's original public IP address for Microsoft Entra Sign-in logs, Named locations, and ID Protection risk evaluation."
+  wrong:
+    a: "Enterprise State Roaming syncs Windows settings across devices."
+    b: "Pass-through Authentication validates AD passwords on-premises and is unrelated to SSE IP forwarding."
+    d: "Custom security attributes store object metadata and do not restore proxy IP headers."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/global-secure-access/how-to-manage-microsoft-365-profile
+    title: "How to enable and manage the Microsoft traffic profile (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["microsoft traffic profile", "global secure access administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

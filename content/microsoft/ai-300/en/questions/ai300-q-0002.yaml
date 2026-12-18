@@ -1,0 +1,31 @@
+id: ai300-q-0002
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data scientist reports that their training jobs fail immediately when mounting the workspace default datastore after an operations engineer rotated the keys on the linked Azure Storage account earlier that morning."
+question: "Which command restores workspace access to the rotated storage account keys?"
+options:
+  - { id: a, text: "az ml datastore update --name workspaceblobstore --set credentials.account_key" }
+  - { id: b, text: "az ml workspace sync-keys --name mlw-prod --resource-group rg-mlops" }
+  - { id: c, text: "az ml compute restart --name cpu-cluster --workspace-name mlw-prod" }
+  - { id: d, text: "az ml workspace update --name mlw-prod --storage-account stmlprod" }
+answer: [b]
+explanation:
+  correct: "Running az ml workspace sync-keys refreshes the workspace's cached references to rotated keys on its linked Azure Storage account, Azure Container Registry, and Application Insights."
+  wrong:
+    a: "Manually updating datastore properties does not refresh the workspace control plane's cached linked-resource keys."
+    c: "Restarting compute targets does not update stale storage keys stored by the workspace service."
+    d: "Workspace update cannot reassign the primary linked storage account after workspace creation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-workspace
+    title: "What is an Azure Machine Learning workspace? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["workspace", "machine learning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

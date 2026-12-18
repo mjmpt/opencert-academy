@@ -1,0 +1,31 @@
+id: ai300-q-0038
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A German retail group deploys an Azure OpenAI chat model in Microsoft Foundry on a pay-as-you-go basis. Compliance requires that all inference processing remain within the European Union, while traffic projections exceed the TPM quota available in a single regional Standard deployment."
+question: "Which deployment type should you select?"
+options:
+  - { id: a, text: "Global Standard" }
+  - { id: b, text: "Data Zone Standard" }
+  - { id: c, text: "Standard" }
+  - { id: d, text: "Managed compute on CPU VMs" }
+answer: [b]
+explanation:
+  correct: "Data Zone Standard routes pay-as-you-go inference traffic across designated Azure regions inside the European Union data zone, providing higher TPM/RPM quota than single-region Standard while meeting EU processing residency."
+  wrong:
+    a: "Global Standard can route inference processing to regions outside the European Union."
+    c: "Standard restricts processing to a single Azure region and offers lower default TPM quota."
+    d: "Managed compute on CPU VMs does not host Azure OpenAI proprietary models."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/deployment-types
+    title: "Deployment types for Foundry Models (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["deployment", "standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

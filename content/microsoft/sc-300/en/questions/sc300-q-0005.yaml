@@ -1,0 +1,31 @@
+id: sc300-q-0005
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator accidentally deleted a cloud-only user account in the Microsoft Entra admin center 12 days ago and did not purge it from Deleted users."
+question: "What happens when the administrator restores the user today?"
+options:
+  - { id: a, text: "The user is restored with the original Object ID and group memberships within the 30-day window" }
+  - { id: b, text: "The user receives a brand-new Object ID and must be re-added to all security groups" }
+  - { id: c, text: "The account cannot be restored because soft deletion lasts only 7 days" }
+  - { id: d, text: "Only an on-premises Active Directory Recycle Bin restore can recover a cloud user" }
+answer: [a]
+explanation:
+  correct: "Soft-deleted Microsoft Entra users remain recoverable for 30 days with their original Object ID and most memberships preserved."
+  wrong:
+    b: "Restoring within 30 days preserves the original Object ID rather than issuing a new one."
+    c: "The soft-delete retention period in Microsoft Entra ID is 30 days, not 7 days."
+    d: "Cloud-only users are managed and restored directly in Microsoft Entra ID, not on-premises AD DS."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/how-to-create-delete-users
+    title: "How to create, invite, and delete users (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["30 days", "user administrator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

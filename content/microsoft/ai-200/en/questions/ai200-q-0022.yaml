@@ -1,0 +1,43 @@
+id: ai200-q-0022
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python service using psycopg connects to Azure Database for PostgreSQL Flexible Server with DefaultAzureCredential. Connections work at startup but start failing with authentication errors after 70 minutes.
+question: What caused the delayed failure, and how do you fix it?
+options:
+- id: a
+  text: PostgreSQL disabled TLS automatically after 60 minutes; set sslmode=disable
+- id: b
+  text: The Entra ID access token expired after roughly one hour; fetch a fresh token for https://ossrdbms-aad.database.windows.net/.default when creating new connections
+- id: c
+  text: pgvector indexes invalidate client sessions after one hour
+- id: d
+  text: DefaultAzureCredential requires switching from psycopg to raw HTTP REST calls
+answer:
+- b
+explanation:
+  correct: Microsoft Entra ID tokens expire after about an hour, so pools must acquire a fresh token via DefaultAzureCredential whenever opening or recycling connections.
+  wrong:
+    a: Azure Database for PostgreSQL requires TLS and rejects sslmode=disable connections.
+    c: pgvector indexes do not expire database connections.
+    d: PostgreSQL uses wire protocol connections via psycopg rather than an HTTP REST endpoint.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/connect-python
+  title: 'Quickstart: Use Python to Connect and Query Data in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)'
+  checked: '2026-12-18'
+  expect:
+  - psycopg
+  - postgresql
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,35 @@
+id: ai300-q-0004
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Your automation pipeline tears down and recreates GPU compute clusters weekly to stay within strict infrastructure governance rules. Every time a cluster is recreated, training jobs fail with AuthorizationPermissionMismatch when reading a credential-less ADLS Gen2 datastore until an administrator manually creates a new Storage Blob Data Reader assignment."
+question: "How should you configure the compute cluster identity to prevent manual RBAC re-assignment after cluster recreation?"
+options:
+  - { id: a, text: "Switch the cluster to a system-assigned managed identity with min_instances set to one" }
+  - { id: b, text: "Assign the AzureML Compute Operator role to the data science group on the workspace" }
+  - { id: c, text: "Change the compute target to serverless compute with low-priority virtual machine allocation" }
+  - { id: d, text: "Attach a persistent user-assigned managed identity that already holds Storage Blob Data Reader" }
+answer: [d]
+explanation:
+  correct: "A user-assigned managed identity exists independently of any compute cluster lifecycle, so Storage Blob Data Reader assignments persist across cluster deletions and recreations."
+  wrong:
+    a: "A system-assigned managed identity is deleted whenever the cluster is destroyed, generating a new principal ID on recreation."
+    b: "AzureML Compute Operator controls compute target operations in the workspace and does not grant compute nodes permission to read Azure Storage."
+    c: "Serverless compute does not automatically inherit storage RBAC without an explicitly configured user-assigned identity."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-compute-target
+    title: "What are compute targets in Azure Machine Learning? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["compute target", "compute cluster"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-datastore
+    title: "Create datastores (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["datastore", "storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

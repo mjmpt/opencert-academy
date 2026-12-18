@@ -1,0 +1,43 @@
+id: ai200-q-0023
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A RAG application stores flexible document attributes such as department, region, and tags in PostgreSQL and frequently filters queries using containment predicates.
+question: Which column type and index combination provides the fastest metadata filtering?
+options:
+- id: a
+  text: TEXT column with a B-tree index and LIKE '%department%'
+- id: b
+  text: JSON column with an HNSW index
+- id: c
+  text: JSONB column with a GIN index and @> containment operator
+- id: d
+  text: BYTEA column with a partial hash index
+answer:
+- c
+explanation:
+  correct: JSONB stores parsed binary JSON that supports GIN indexing and accelerates @> containment queries, avoiding full table scans caused by leading-wildcard LIKE.
+  wrong:
+    a: Leading-wildcard LIKE '%...%' cannot use a standard B-tree index.
+    b: Plain JSON does not support GIN indexes, and HNSW is for vector similarity rather than JSON attributes.
+    d: Opaque BYTEA columns cannot index JSON key-value containment.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-use-pgvector
+  title: Vector Search in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - pgvector
+  - vector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

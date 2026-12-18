@@ -1,0 +1,31 @@
+id: sc100-q-0043
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During red-teaming of a RAG application built on Microsoft Foundry (Azure OpenAI) and Azure AI Search, testers embed hidden instructions inside an uploaded vendor PDF that cause the LLM to ignore system guidelines and leak internal prompt context."
+question: "Which runtime Azure AI control specifically mitigates indirect prompt injection inside retrieved documents alongside Entra-only authentication?"
+options:
+  - { id: a, text: "Enabling Azure Storage Static Website hosting" }
+  - { id: b, text: "Adding a polite warning inside the system prompt telling the LLM to ignore PDFs" }
+  - { id: c, text: "Azure AI Content Safety Prompt Shields (Document Attacks) combined with disableLocalAuth and document-level Search security filters" }
+  - { id: d, text: "Disabling TLS inspection on corporate firewalls" }
+answer: [c]
+explanation:
+  correct: "Azure AI Content Safety Prompt Shields analyze both direct user prompts and untrusted retrieved documents (Document Attacks) to block indirect prompt injection before inference."
+  wrong:
+    a: "Static Website hosting exposes blobs publicly without AI prompt filtering."
+    b: "System prompt wording alone is probabilistic and easily bypassed by adversarial jailbreaks."
+    d: "Disabling TLS inspection weakens visibility and does not inspect LLM RAG document context."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/security-features
+    title: "Security for Foundry Tools (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["foundry", "authentication"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

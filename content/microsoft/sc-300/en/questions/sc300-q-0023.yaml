@@ -1,0 +1,31 @@
+id: sc300-q-0023
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security requires administrators to pass a FIDO2 passkey, Windows Hello for Business, or Certificate-Based Authentication check before they can edit or delete any Conditional Access policy, even if they already signed into the Entra admin center with Microsoft Authenticator push MFA."
+question: "Which combination of features enforces this just-in-time check?"
+options:
+  - { id: a, text: "Persistent browser session set to Always persistent" }
+  - { id: b, text: "App-enforced restrictions in SharePoint Online" }
+  - { id: c, text: "Authentication context paired with Protected actions and a Conditional Access policy requiring Phishing-resistant MFA" }
+  - { id: d, text: "A Registration campaign targeting SMS" }
+answer: [c]
+explanation:
+  correct: "Protected actions bind specific Entra management permissions (such as modifying Conditional Access policies) to an Authentication context backed by a Conditional Access policy requiring Phishing-resistant MFA."
+  wrong:
+    a: "Persistent browser sessions control browser cookie persistence, not admin permission step-up checks."
+    b: "App-enforced restrictions limit SharePoint and Exchange downloads on unmanaged devices."
+    d: "Registration campaigns nudge users to register Authenticator or FIDO2, not gate admin writes."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/protected-actions-overview
+    title: "What are protected actions in Microsoft Entra ID? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["protected actions", "conditional access"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

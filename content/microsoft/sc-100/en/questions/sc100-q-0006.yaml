@@ -1,0 +1,31 @@
+id: sc100-q-0006
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is deploying generative AI chatbots on Azure OpenAI and Microsoft Foundry alongside Azure AI Search for RAG. The architect must align the deployment to the Microsoft Cloud Security Benchmark (MCSB) Artificial Intelligence Security controls."
+question: "Which combination of controls aligns directly with MCSB AI Security guidance?"
+options:
+  - { id: a, text: "Store Azure OpenAI keys in pipeline variables and enable public endpoints with IP allowlists" }
+  - { id: b, text: "Disable local API key authentication in favor of Entra ID, isolate endpoints via Private Link, and enable Prompt Shields" }
+  - { id: c, text: "Disable TLS 1.2 to reduce inference latency and grant Contributor to all RAG index users" }
+  - { id: d, text: "Configure anonymous Blob access for RAG PDF ingestion and disable Content Safety filters" }
+answer: [b]
+explanation:
+  correct: "MCSB AI Security and Foundry baselines mandate disabling local API keys in favor of Entra ID/Managed Identities, Private Link isolation, and Azure AI Content Safety Prompt Shields against prompt injection."
+  wrong:
+    a: "Static API keys and public endpoints violate MCSB Identity Management and Network Security controls."
+    c: "Disabling TLS and granting broad Contributor roles violate encryption and least-privilege principles."
+    d: "Anonymous Blob access and disabled safety filters expose grounding data and allow prompt injection."
+sources:
+  - url: https://learn.microsoft.com/en-us/security/benchmark/azure/mcsb-v2-artificial-intelligence-security
+    title: "Microsoft cloud security benchmark v2 Artificial Intelligence Security (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["artificial intelligence", "prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

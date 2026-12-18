@@ -1,0 +1,31 @@
+id: sc300-q-0012
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A holding company owns two Microsoft Entra tenants (SourceCorp and TargetCorp). Users in SourceCorp must be provisioned automatically into TargetCorp with updated job titles, removed when they leave SourceCorp, and never see an invitation consent prompt when opening TargetCorp apps."
+question: "Which two settings should you configure?"
+options:
+  - { id: a, text: "Configure B2B direct connect in Default settings only" }
+  - { id: b, text: "Configure SCIM provisioning on an Enterprise app in SourceCorp pointing to Google Workspace" }
+  - { id: c, text: "Enable Email one-time passcode in TargetCorp and disable Cross-tenant access settings" }
+  - { id: d, text: "Configure Cross-tenant synchronization in SourceCorp and enable Automatically redeem invitations in both tenants' Cross-tenant access settings" }
+answer: [d]
+explanation:
+  correct: "Cross-tenant synchronization automates the user lifecycle across company-owned Entra tenants, and enabling Automatically redeem invitations on both inbound and outbound settings suppresses consent prompts."
+  wrong:
+    a: "B2B direct connect does not create or sync user objects for general enterprise apps."
+    b: "SCIM to a third-party SaaS app does not provision B2B users between Microsoft Entra tenants."
+    c: "Email OTP is a fallback for non-Entra guests and does not automate multi-tenant lifecycle or suppression."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/multi-tenant-organizations/cross-tenant-synchronization-overview
+    title: "What is cross-tenant synchronization? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cross-tenant synchronization", "redemption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

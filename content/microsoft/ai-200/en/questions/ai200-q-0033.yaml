@@ -1,0 +1,43 @@
+id: ai200-q-0033
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You are implementing an LLM semantic cache in Azure Managed Redis. An engineer initially uses KNN 1 without checking similarity scores, causing completely unrelated questions to return cached answers from earlier users.
+question: Which query pattern prevents false cache hits and ensures tenant isolation?
+options:
+- id: a
+  text: Use VECTOR_RANGE with a tight distance threshold and a @tenant TAG pre-filter with DIALECT 2
+- id: b
+  text: Increase KNN 1 to KNN 10 and pick the last item returned
+- id: c
+  text: Run KEYS * before every semantic cache lookup
+- id: d
+  text: Switch the distance metric from COSINE to L2 with DIALECT 1
+answer:
+- a
+explanation:
+  correct: VECTOR_RANGE returns matches only within a strict distance radius, combining with a @tenant TAG filter and DIALECT 2 so unrelated prompts and other tenants' responses are never returned.
+  wrong:
+    b: KNN 10 still returns distant unrelated entries if no similar prompt exists in the cache.
+    c: KEYS * blocks the Redis command loop and does not compute vector distance.
+    d: DIALECT 1 rejects parameterized vector query syntax, and switching metrics without a threshold still allows false positives.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/redis/tutorial-semantic-cache
+  title: 'Tutorial: Use Azure Managed Redis as a semantic cache, Azure Managed Redis (Microsoft Learn)'
+  checked: '2026-12-18'
+  expect:
+  - semantic cache
+  - vector
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

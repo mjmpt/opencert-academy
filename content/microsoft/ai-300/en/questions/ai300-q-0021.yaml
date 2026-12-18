@@ -1,0 +1,35 @@
+id: ai300-q-0021
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Compliance officers review a loan approval classifier in the Responsible AI dashboard. They want to tell denied applicants the smallest realistic changes to income and debt-to-income ratio that would flip the decision to approved, without ever suggesting changes to applicant age."
+question: "Which Responsible AI dashboard component and parameter should the engineer configure?"
+options:
+  - { id: a, text: "Counterfactual analysis with features_to_vary restricted to income and debt-to-income" }
+  - { id: b, text: "Causal analysis with treatment_features set to age" }
+  - { id: c, text: "Error analysis with filter_features set to income and debt-to-income" }
+  - { id: d, text: "Model interpretability with SHAP values restricted to denied applicants" }
+answer: [a]
+explanation:
+  correct: "Counterfactual analysis (DiCE) finds minimal feature perturbations that flip a prediction to the desired class, and features_to_vary restricts suggestions to mutable features."
+  wrong:
+    b: "Causal analysis estimates treatment effects of an intervention rather than generating per-applicant counterfactual changes."
+    c: "Error analysis builds cohort error trees to locate high-error slices rather than suggesting prediction-flipping changes."
+    d: "Model interpretability explains which features drove the current prediction rather than computing minimal changes to flip the outcome."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-responsible-ai-dashboard
+    title: "Responsible AI dashboard and scorecard (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["responsible ai", "dashboard"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/how-to-responsible-ai-insights-sdk-cli
+    title: "Generate Responsible AI insights via YAML and CLI or SDK v2 (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["responsible ai", "yaml"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

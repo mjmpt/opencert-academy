@@ -1,0 +1,35 @@
+id: ai300-q-0042
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "In Prompt Flow, an engineer wants to compare a zero-shot Jinja2 prompt against a three-shot Jinja2 prompt and test temperature 0.0 versus 0.3 across a 150-row labeled dataset without duplicating the entire flow folder three times."
+question: "Which Prompt Flow feature should the engineer use?"
+options:
+  - { id: a, text: "Create three separate Foundry resources with different private endpoints" }
+  - { id: b, text: "Configure node_variants on the LLM node and execute batch evaluation runs for each variant against the dataset" }
+  - { id: c, text: "Set versionUpgradeOption to OnceNewDefaultVersionAvailable" }
+  - { id: d, text: "Enable Allow Internet Outbound on the managed virtual network" }
+answer: [b]
+explanation:
+  correct: "Prompt Flow variants (use_variants and node_variants in flow.dag.yaml) let you define alternate templates and parameters on a single node and run side-by-side batch evaluations on the same dataset."
+  wrong:
+    a: "Creating separate Foundry resources duplicates infrastructure unnecessarily and does not compare node configurations."
+    c: "versionUpgradeOption controls model snapshot auto-upgrades on Azure deployments, not prompt template experiments."
+    d: "Managed VNet outbound mode controls network egress and has no relation to prompt experimentation."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/concept-variants
+    title: "Prompt variants in Prompt Flow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["variant", "prompt"]
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/prompt-flow/how-to-tune-prompts-using-variants
+    title: "Tune prompts using variants in Prompt Flow (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["variant", "prompt"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

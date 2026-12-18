@@ -1,0 +1,35 @@
+id: ai300-q-0060
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer distills 2,000 synthetic SFT training examples using a frontier teacher model to train a smaller student model. To speed up preparation, they generate rows without deduplication, split the raw file randomly into `train.jsonl` and `val.jsonl`, and deploy the resulting `Standard` fine-tuned endpoint straight to production after seeing low validation loss."
+question: "Which two operational and quality risks most directly threaten this deployment?"
+options:
+  - { id: a, text: "Synthetic teacher outputs automatically convert SFT jobs into RFT jobs and force full weight retraining" }
+  - { id: b, text: "Random train/validation splitting disables token counting in Application Insights and blocks BM25 search" }
+  - { id: c, text: "Fine-tuned `Standard` deployments expire automatically after 24 hours unless retrained daily" }
+  - { id: d, text: "Train/validation data leakage masking poor generalization, plus missing quality/safety evaluation gates and ongoing hourly hosting costs" }
+answer: [d]
+explanation:
+  correct: "Splitting before deduplication leaks near-identical synthetic rows into `val.jsonl` and inflates confidence, while skipping quality/safety evaluation gates risks broken outputs and `Standard` endpoints incur hourly hosting fees."
+  wrong:
+    a: "Dataset origin does not change SFT into RFT, and Azure OpenAI fine-tuning format depends on job configuration."
+    b: "Train/validation splitting has no effect on OpenTelemetry token reporting or Azure AI Search BM25 indexing."
+    c: "Developer-tier fine-tuned deployments are temporary for testing, whereas `Standard` deployments remain active and accrue hourly hosting charges."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/fine-tuning-considerations
+    title: "Azure OpenAI fine-tuning considerations (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["training", "model"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/how-to/fine-tuning
+    title: "Customize a model with fine-tuning in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["fine-tune", "training"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

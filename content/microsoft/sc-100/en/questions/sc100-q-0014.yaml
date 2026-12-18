@@ -1,0 +1,31 @@
+id: sc100-q-0014
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a business email compromise investigation, legal counsel requires cryptographic and forensic proof showing whether an attacker actually read specific confidential emails via Graph API or IMAP, plus 2-year retention of Microsoft 365 audit logs."
+question: "Which auditing capability must be included in the security operations architecture?"
+options:
+  - { id: a, text: "Microsoft Purview Audit (Standard) with default 180-day retention" }
+  - { id: b, text: "Microsoft Purview Audit (Premium) with MailItemsAccessed forensic events and extended audit retention policies" }
+  - { id: c, text: "Azure Activity Log diagnostic settings alone" }
+  - { id: d, text: "Windows LAPS password retrieval logs" }
+answer: [b]
+explanation:
+  correct: "Purview Audit (Premium) enables MailItemsAccessed forensic telemetry to determine which messages were read or synced and provides 1-year default (and up to 10-year add-on) retention."
+  wrong:
+    a: "Audit (Standard) retains logs for 180 days and does not include intelligent MailItemsAccessed forensic logging."
+    c: "Azure Activity Logs record ARM control-plane operations, not Exchange mailbox item access."
+    d: "Windows LAPS logs track local admin password reads on Windows devices."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/audit-solutions-overview
+    title: "Learn about auditing solutions in Microsoft Purview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["purview audit", "audit (premium)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

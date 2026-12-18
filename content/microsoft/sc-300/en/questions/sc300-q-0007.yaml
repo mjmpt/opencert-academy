@@ -1,0 +1,31 @@
+id: sc300-q-0007
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization added 40 new hires to a security group configured for group-based Microsoft 365 E5 licensing, but 15 users fail with licensing errors in the group's Licenses blade."
+question: "Which two issues most commonly cause group-based licensing failures for new users?"
+options:
+  - { id: a, text: "Users have not registered a FIDO2 passkey yet" }
+  - { id: b, text: "Missing Company branding logo or unverified custom domain" }
+  - { id: c, text: "Missing UsageLocation attribute on the user or conflicting service plans from an existing direct license" }
+  - { id: d, text: "The security group uses dynamic user membership instead of assigned membership" }
+answer: [c]
+explanation:
+  correct: "Group-based licensing requires a populated UsageLocation on each user and fails when a bundle contains a service plan that conflicts with another assigned license."
+  wrong:
+    a: "Authentication method registration is independent of license assignment."
+    b: "Branding and custom domains do not prevent Microsoft 365 license assignment."
+    d: "Dynamic user security groups are fully supported for group-based licensing."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/fundamentals/license-users-groups
+    title: "Assign or remove licenses in the Microsoft Entra admin center (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["group-based licensing", "usage location"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

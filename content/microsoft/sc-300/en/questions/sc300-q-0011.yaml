@@ -1,0 +1,31 @@
+id: sc300-q-0011
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two separate companies running Microsoft Entra ID want employees to collaborate in Microsoft Teams shared channels without creating guest user objects in each other's directories."
+question: "Which configuration is required?"
+options:
+  - { id: a, text: "Enable Cross-tenant synchronization for both tenants" }
+  - { id: b, text: "Configure SAML 2.0 direct federation between the two Entra tenants" }
+  - { id: c, text: "Enable B2B direct connect in Cross-tenant access organizational settings on both tenants" }
+  - { id: d, text: "Bulk invite all partner users with UserType set to Member" }
+answer: [c]
+explanation:
+  correct: "B2B direct connect establishes mutual trust for Teams shared channels without creating guest objects, and must be enabled in both inbound and outbound Cross-tenant access settings."
+  wrong:
+    a: "Cross-tenant synchronization provisions user objects into the target tenant and targets multi-tenant organizations owned by one company."
+    b: "Direct federation is for non-Entra SAML/WS-Fed identity providers, not Entra-to-Entra Teams shared channels."
+    d: "Bulk inviting users creates external user objects in the directory."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/external-id/cross-tenant-access-overview
+    title: "Cross-tenant access overview (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["cross-tenant access settings", "b2b direct connect"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

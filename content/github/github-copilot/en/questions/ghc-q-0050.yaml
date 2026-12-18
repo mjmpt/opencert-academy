@@ -1,0 +1,31 @@
+id: ghc-q-0050
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A frontend team builds a React product-details component that fetches `/api/product/{id}` and wants automated end-to-end browser tests verifying both data rendering and API error states without hitting a live production backend."
+question: "How should the team prompt Copilot to build these E2E tests?"
+options:
+  - { id: a, text: "Use inline ghost text inside `README.md` to document manual clicking steps" }
+  - { id: b, text: "Specify Playwright (or Cypress/Selenium), reference an existing test file with `#file`, and instruct Copilot to mock API responses for both success and error cases" }
+  - { id: c, text: "Point Playwright directly at the live production checkout database without mocks" }
+  - { id: d, text: "Use `copilot init` to automatically generate Playwright assertions from CSS files" }
+answer: [b]
+explanation:
+  correct: "GitHub's E2E testing cookbook shows naming the test framework (such as Playwright), referencing a model test with `#file`, and mocking API responses to verify dynamic DOM states."
+  wrong:
+    a: "Manual steps in a README do not execute automated E2E verification in CI."
+    c: "E2E component tests should mock API endpoints or run against isolated test fixtures rather than live production data."
+    d: "`copilot init` creates custom instruction files rather than Playwright E2E test suites."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/testing-code/create-end-to-end-tests
+    title: "Creating end-to-end tests for a webpage (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["playwright", "api mocking", "#file:"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

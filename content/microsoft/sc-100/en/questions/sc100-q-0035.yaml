@@ -1,0 +1,31 @@
+id: sc100-q-0035
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect wants executives and engineers to track measurable progress toward Ransomware Protection and Zero Trust across endpoints, identities, cloud workloads, and external surfaces inside the Microsoft Defender portal."
+question: "Which feature in Microsoft Security Exposure Management aggregates cross-domain metrics and attack surface reduction progress around these outcomes?"
+options:
+  - { id: a, text: "Static Excel spreadsheets emailed monthly" }
+  - { id: b, text: "Azure Key Vault Purge Protection alone" }
+  - { id: c, text: "Security Initiatives paired with Attack Path and Exposure Insights views" }
+  - { id: d, text: "Azure Storage Lifecycle Management tiers" }
+answer: [c]
+explanation:
+  correct: "Security Initiatives in Microsoft Security Exposure Management score and track progress toward concrete risk themes (such as Ransomware Protection, Zero Trust, and EASM) across the Enterprise Exposure Graph."
+  wrong:
+    a: "Static spreadsheets lack live Enterprise Exposure Graph telemetry."
+    b: "Key Vault Purge Protection protects key deletion but does not measure cross-estate exposure initiatives."
+    d: "Storage Lifecycle rules move blobs between Hot, Cool, and Archive tiers."
+sources:
+  - url: https://learn.microsoft.com/en-us/security-exposure-management/initiatives
+    title: "Review Security Initiatives in Microsoft Security Exposure Management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["initiatives", "exposure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

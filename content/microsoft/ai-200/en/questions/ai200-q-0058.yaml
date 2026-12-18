@@ -1,0 +1,43 @@
+id: ai200-q-0058
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You want to group error counts in AppTraces by a custom OpenTelemetry attribute tenant.id stored inside the dynamic Properties JSON column.
+question: Why does summarize count() by Properties['tenant.id'] fail, and how do you fix it?
+options:
+- id: a
+  text: AppTraces cannot store custom span or log attributes
+- id: b
+  text: Properties['tenant.id'] returns a dynamic type; wrap it with tostring(Properties['tenant.id']) before summarizing
+- id: c
+  text: You must use render timechart before extend
+- id: d
+  text: Replace Properties with ContainerLogV2
+answer:
+- b
+explanation:
+  correct: KQL summarize grouping requires scalar types rather than dynamic values, so casting with tostring(Properties['tenant.id']) makes it groupable.
+  wrong:
+    a: AppTraces automatically records custom attributes in the Properties JSON column.
+    c: render timechart must appear at the end of the pipeline, not before extend.
+    d: ContainerLogV2 stores raw container stdout lines rather than structured Application Insights AppTraces.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/data-explorer/kusto/query/
+  title: Kusto Query Language (KQL) overview, Kusto (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - kusto query language
+  - tabular
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0046
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to migrate a large legacy application from one language to another without stalling ongoing feature releases on `main`."
+question: "Which incremental modernization pattern does GitHub recommend?"
+options:
+  - { id: a, text: "Freeze all feature development for six months and rewrite the entire repository in a single pull request" }
+  - { id: b, text: "Use a plan file (`REWRITE_PLAN.md`) to translate one small piece at a time behind thin wrappers, gated by CI tests and human review ('translate first, redesign later')" }
+  - { id: c, text: "Mix major architectural redesigns into every syntax translation commit without running integration tests" }
+  - { id: d, text: "Disable branch rulesets so automated rewrites merge straight to main without review" }
+answer: [b]
+explanation:
+  correct: "GitHub's modernization guide recommends tracking incremental pieces in `REWRITE_PLAN.md`, following 'translate first, redesign later' behind thin wrappers, and requiring CI tests and human review on every PR."
+  wrong:
+    a: "Big-bang rewrites stall feature delivery and create unreviewable pull requests."
+    c: "Mixing redesigns with language translation breaks behavioral parity and complicates debugging."
+    d: "Branch rulesets and human PR reviews are essential safeguards during automated migrations."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/automate-workflows/modernize-legacy-code
+    title: "Rewrite a large app in a new language with AI (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["rewrite_plan.md", "translate first, redesign later", "thin wrapper"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

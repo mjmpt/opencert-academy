@@ -1,0 +1,31 @@
+id: sc100-q-0013
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC currently triages endpoint and email alerts in Microsoft Defender XDR while investigating Palo Alto firewall and AWS CloudTrail alerts in Microsoft Sentinel. Analysts lose time pivoting between two separate portals and duplicate incidents."
+question: "What architectural change unifies incident management, Advanced Hunting, and cross-domain investigation in one console?"
+options:
+  - { id: a, text: "Onboard the Microsoft Sentinel workspace into the unified security operations platform in the Microsoft Defender portal" }
+  - { id: b, text: "Decommission Microsoft Defender XDR and ingest only raw firewall syslog into Azure Storage" }
+  - { id: c, text: "Export Sentinel alerts to a SharePoint list every morning" }
+  - { id: d, text: "Deploy a separate Log Analytics workspace per department with no cross-workspace query access" }
+answer: [a]
+explanation:
+  correct: "Connecting Microsoft Sentinel to the Microsoft Defender portal delivers a single unified incident queue, combined entity timelines, and unified KQL Advanced Hunting across SIEM and XDR telemetry."
+  wrong:
+    b: "Decommissioning Defender XDR removes deep endpoint/identity/email detection and automated attack disruption."
+    c: "Manual SharePoint lists break real-time correlation and response SLAs."
+    d: "Splitting workspaces worsens fragmentation and blocks unified correlation."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-xdr/microsoft-365-defender-portal
+    title: "Microsoft Defender portal (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender portal", "unified"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

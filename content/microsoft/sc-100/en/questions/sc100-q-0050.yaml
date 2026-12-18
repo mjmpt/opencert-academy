@@ -1,0 +1,31 @@
+id: sc100-q-0050
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC needs to stop users from clicking weaponized URLs inside Microsoft Teams messages and emails, automatically purge phishing emails discovered post-delivery across all inboxes, and run simulated phishing campaigns."
+question: "Which Microsoft Defender for Office 365 tier provides all of these capabilities?"
+options:
+  - { id: a, text: "Exchange Online Protection (EOP) alone" }
+  - { id: b, text: "Microsoft Defender for Office 365 Plan 2" }
+  - { id: c, text: "Microsoft Defender for Storage" }
+  - { id: d, text: "Azure Web Application Firewall" }
+answer: [b]
+explanation:
+  correct: "Defender for Office 365 Plan 2 combines Plan 1 Safe Links/Safe Attachments (across email and Teams) with Automated Investigation and Response (AIR), ZAP, Threat Explorer, and Attack Simulation Training."
+  wrong:
+    a: "EOP provides baseline anti-spam/anti-malware but lacks Safe Links, Safe Attachments, AIR, and Attack Simulation Training."
+    c: "Defender for Storage secures Azure Blob and Files storage accounts."
+    d: "Azure WAF protects HTTP/HTTPS web apps, not Teams or email phish campaigns."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-office-365/mdo-about
+    title: "Why do I need Microsoft Defender for Office 365 (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender for office 365", "safe links"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

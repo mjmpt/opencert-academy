@@ -1,0 +1,31 @@
+id: ghc-q-0003
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering manager reviews Copilot cloud agent before enabling it on a production repository and wants built-in protection against exposed API keys and vulnerable new packages before pull requests are reviewed."
+question: "Which default safeguard does Copilot cloud agent run before completing a pull request?"
+options:
+  - { id: a, text: "It deploys the branch to staging and runs external penetration tests automatically" }
+  - { id: b, text: "It merges changes straight to main only after deleting unmodified test files" }
+  - { id: c, text: "It runs CodeQL, GitHub Advisory Database dependency checks, and secret scanning" }
+  - { id: d, text: "It requires every contributor without write access to approve the agent workflow" }
+answer: [c]
+explanation:
+  correct: "By default, Copilot cloud agent validates its changes with CodeQL, checks new dependencies against the GitHub Advisory Database, runs secret scanning, and gets a second opinion from Copilot code review."
+  wrong:
+    a: "Cloud agent validates code in an ephemeral environment with static and advisory checks rather than running external production penetration tests."
+    b: "Cloud agent pushes to a copilot/ branch or PR branch for review and does not bypass branch protections to merge straight to main."
+    d: "Users without write access cannot trigger Copilot cloud agent or approve protected merges."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/risks-and-mitigations
+    title: "Risks and mitigations for GitHub Copilot cloud agent (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["codeql", "github advisory database", "secret scanning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: ai300-q-0057
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-5.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A product engineering team wants an AI assistant that always emits compact, domain-specific YAML tickets matching internal schema conventions while answering questions grounded in live incident tickets updated every five minutes."
+question: "Which architecture fits both requirements best?"
+options:
+  - { id: a, text: "Combine RAG over the live ticket index with a fine-tuned model trained on the target YAML schema" }
+  - { id: b, text: "Fine-tune a base model every five minutes whenever an incident ticket changes" }
+  - { id: c, text: "Use Supervised Fine-Tuning alone without any retrieval pipeline" }
+  - { id: d, text: "Use Direct Preference Optimization to store live incident IDs inside model weights" }
+answer: [a]
+explanation:
+  correct: "RAG supplies fresh, rapidly changing ticket knowledge at query time, while fine-tuning teaches the model to emit the exact compact YAML structure reliably."
+  wrong:
+    b: "Retraining every five minutes is slow, costly, and unsuitable for rapidly mutating operational state."
+    c: "Fine-tuning alone cannot stay current with incidents created every five minutes."
+    d: "DPO aligns stylistic or response preferences rather than acting as a live database for dynamic incident records."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/concepts/fine-tuning-overview
+    title: "Fine-tuning overview in Microsoft Foundry (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["fine-tun", "model"]
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/openai/concepts/fine-tuning-considerations
+    title: "Azure OpenAI fine-tuning considerations (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["training", "model"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

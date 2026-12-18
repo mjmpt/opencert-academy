@@ -1,0 +1,31 @@
+id: sc100-q-0019
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hybrid organization uses AD FS for cloud authentication. During an executive resiliency review, the architect notes that if ransomware takes down the on-premises datacenter, users cannot sign in to Microsoft 365 or Azure portals."
+question: "Which hybrid identity change removes the on-premises availability dependency and adds leaked credential detection?"
+options:
+  - { id: a, text: "Disable Microsoft Entra ID Protection and rely on local Windows NTLM" }
+  - { id: b, text: "Switch from AD FS to Pass-through Authentication (PTA) with a single on-premises agent" }
+  - { id: c, text: "Migrate authentication from AD FS to Microsoft Entra Password Hash Synchronization (PHS) with desktop SSO and keep two cloud-only break-glass accounts" }
+  - { id: d, text: "Move all AD FS token-signing certificates to a public GitHub repository for recovery" }
+answer: [c]
+explanation:
+  correct: "Password Hash Synchronization authenticates cloud users directly in Entra ID even when on-premises domain controllers are offline and enables Entra ID Protection leaked credential detection."
+  wrong:
+    a: "Disabling ID Protection and using NTLM weakens authentication security and stops cloud resiliency."
+    b: "PTA validates passwords live against on-premises DCs, preserving the on-premises outage dependency."
+    d: "Exposing AD FS token-signing certificates enables attackers to forge Golden SAML tokens."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/whatis-hybrid-identity
+    title: "What is hybrid identity with Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["hybrid identity", "password hash synchronization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

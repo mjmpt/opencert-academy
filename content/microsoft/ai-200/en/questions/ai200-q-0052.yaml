@@ -1,0 +1,43 @@
+id: ai200-q-0052
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An automated rotation Function updates a credential for an Azure resource that supports two active credentials (key1 and key2). Currently running AI workers cache the secret for 15 minutes.
+question: Which rotation order achieves zero downtime during rotation?
+options:
+- id: a
+  text: Regenerate the currently active key1 on the target first, then update Key Vault
+- id: b
+  text: Disable both key1 and key2 during a scheduled restart
+- id: c
+  text: Delete all prior secret versions in Key Vault before writing key2
+- id: d
+  text: Regenerate the inactive key2 on the target, save key2 as the new Key Vault secret version, and update the active slot tag to key2
+answer:
+- d
+explanation:
+  correct: Regenerating the inactive slot keeps the active slot valid while running workers transition smoothly on their next Key Vault cache refresh, preventing any 401/403 failures.
+  wrong:
+    a: Regenerating the currently active key1 breaks every worker holding cached credentials until their cache expires.
+    b: Disabling both keys causes an immediate service outage.
+    c: Deleting secret versions or leaving the active key rotated out causes downtime.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/key-vault/secrets/tutorial-rotation-dual
+  title: Rotation tutorial for resources with two sets of credentials (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - two sets of credentials
+  - rotation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

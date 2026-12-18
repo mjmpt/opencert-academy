@@ -1,0 +1,31 @@
+id: sc100-q-0051
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Before assigning Microsoft 365 Copilot licenses, an architect discovers confidential M&A SharePoint sites accidentally shared with Everyone except external users (EEEU). Users need Copilot rollout to begin safely without immediately exposing M&A documents in Copilot answers."
+question: "Which controls should you recommend to remediate and contain oversharing?"
+options:
+  - { id: a, text: "Grant Global Administrator to all SharePoint site owners so they review sites manually" }
+  - { id: b, text: "Enable Double Key Encryption (DKE) on every file across the entire Microsoft 365 tenant" }
+  - { id: c, text: "Use SharePoint Advanced Management (DAG reports, Restricted Access Control, Restricted Content Discovery) alongside Purview Sensitivity Labels and Purview DLP for Copilot" }
+  - { id: d, text: "Disable Microsoft Purview Audit so Copilot prompts are never logged" }
+answer: [c]
+explanation:
+  correct: "SharePoint Advanced Management surfaces EEEU oversharing (DAG), restricts sensitive sites to specific Entra groups (RAC) or hides unvetted archives from Copilot search (RCD), while Purview DLP for Copilot blocks labeled M&A files from Copilot grounding."
+  wrong:
+    a: "Granting Global Admin to site owners violates least privilege."
+    b: "Applying DKE tenant-wide breaks search, web co-authoring, eDiscovery, and normal Copilot productivity."
+    d: "Disabling Purview Audit removes compliance and forensic accountability over Copilot interactions."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/ai-microsoft-purview
+    title: "Microsoft Purview protections for generative AI apps (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["copilot", "sensitivity labels"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

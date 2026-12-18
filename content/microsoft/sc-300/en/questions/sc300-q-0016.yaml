@@ -1,0 +1,31 @@
+id: sc300-q-0016
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "You are migrating a verified domain from AD FS to Password Hash Synchronization. Before switching the entire domain to Managed authentication, you must test cloud authentication with a 40-user IT pilot security group while all other users stay on AD FS."
+question: "What should you configure first?"
+options:
+  - { id: a, text: "Uninstall Microsoft Entra Connect Sync and deploy Cloud Sync" }
+  - { id: b, text: "Run Update-MgDomain to convert the domain to Managed immediately" }
+  - { id: c, text: "Delete the AZUREADSSOACC$ computer account from Active Directory" }
+  - { id: d, text: "Enable Password Hash Synchronization in Connect Sync and add the pilot group to Staged rollout" }
+answer: [d]
+explanation:
+  correct: "Staged rollout lets specific security groups authenticate with Password Hash Synchronization in Entra ID while the domain DNS remains federated with AD FS for everyone else."
+  wrong:
+    a: "Uninstalling Connect Sync breaks hybrid sync and is unnecessary for staged rollout."
+    b: "Converting the domain to Managed switches every user in that domain immediately, bypassing a pilot."
+    c: "AZUREADSSOACC$ supports desktop SSO for domain-joined clients, not AD FS staged rollout."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/hybrid/connect/migrate-from-federation-to-cloud-authentication
+    title: "Migrate from federation to cloud authentication in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["staged rollout", "ad fs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

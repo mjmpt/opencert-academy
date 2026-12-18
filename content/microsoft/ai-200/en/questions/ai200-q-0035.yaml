@@ -1,0 +1,43 @@
+id: ai200-q-0035
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An OCR worker receives PDF jobs from an Azure Service Bus queue whose LockDuration is 60 seconds. Processing complex PDFs regularly takes 150 seconds, causing duplicate deliveries and eventual dead-lettering.
+question: What should you configure in the Python ServiceBusClient worker?
+options:
+- id: a
+  text: Switch the receiver to ReceiveAndDelete mode
+- id: b
+  text: Lower MaxDeliveryCount from 10 to 1
+- id: c
+  text: Use PeekLock mode and register messages with AutoLockRenewer for a 300-second max renewal duration
+- id: d
+  text: Call abandon_message every 30 seconds while processing continues
+answer:
+- c
+explanation:
+  correct: PeekLock paired with AutoLockRenewer extends the message lock automatically in the background while long-running OCR finishes, preventing duplicate lock expirations.
+  wrong:
+    a: ReceiveAndDelete removes the message immediately on delivery so crashes lose jobs permanently.
+    b: Lowering MaxDeliveryCount sends jobs to the dead-letter queue even sooner.
+    d: abandon_message releases the lock immediately and puts the job back in the queue for another worker.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-messaging-overview
+  title: Introduction to Azure Service Bus Messaging, Azure Service Bus (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - service bus
+  - queues
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

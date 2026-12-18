@@ -1,0 +1,31 @@
+id: sc100-q-0020
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An attacker steals an employee's OAuth access token via phishing and attempts to replay it from an external cloud VPS 10 minutes later, immediately after the SOC disables the user account and resets the password."
+question: "Which Microsoft Entra capability ensures CAE-capable services reject the stolen token near-real-time without waiting for the 60-minute token expiry?"
+options:
+  - { id: a, text: "Enabling Azure Storage Soft Delete" }
+  - { id: b, text: "Setting Conditional Access Sign-in Frequency to 30 days" }
+  - { id: c, text: "Legacy Active Directory Group Policy password history" }
+  - { id: d, text: "Continuous Access Evaluation (CAE) with strict location enforcement" }
+answer: [d]
+explanation:
+  correct: "Continuous Access Evaluation (CAE) pushes critical revocation events (account disabled, password reset, high user risk) and evaluates strict IP location changes near-real-time instead of waiting for standard JWT expiry."
+  wrong:
+    a: "Storage Soft Delete protects blobs from deletion, not cloud identity bearer tokens."
+    b: "Extending sign-in frequency to 30 days lengthens session lifetimes and does not trigger mid-token revocation."
+    c: "On-premises GPO password history does not revoke issued cloud OAuth bearer tokens."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-continuous-access-evaluation
+    title: "Continuous access evaluation in Microsoft Entra (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["continuous access evaluation", "revocation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

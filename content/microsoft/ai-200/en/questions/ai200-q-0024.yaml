@@ -1,0 +1,43 @@
+id: ai200-q-0024
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A PostgreSQL table has an HNSW index built with vector_cosine_ops. A RAG query filters WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, yet returns only 2 rows for a small tenant even though 50 rows exist.
+question: Why does the query return fewer than 5 rows, and how do you improve recall?
+options:
+- id: a
+  text: Rebuild the index as IVFFlat on an empty table before inserting rows
+- id: b
+  text: The <=> operator computes L2 distance instead of cosine distance; switch the index to vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 caps the number of index scans before checking tenant_id
+- id: d
+  text: The HNSW index post-filters after inspecting ef_search candidates; raise hnsw.ef_search with SET LOCAL inside the transaction or enable iterative index scans
+answer:
+- d
+explanation:
+  correct: ANN indexes inspect top ef_search global neighbors before filtering by tenant_id; increasing hnsw.ef_search (scoped via SET LOCAL) or using iterative scans searches deeper until LIMIT 5 matches are found.
+  wrong:
+    a: Creating IVFFlat on an empty table produces degenerate k-means clusters and worse recall.
+    b: <=> is the cosine distance operator and correctly pairs with vector_cosine_ops; switching to vector_l2_ops would disable index usage.
+    c: LIMIT 5 caps output rows after the WHERE filter, not the root cause of empty results; low ef_search starves the candidate pool.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-optimize-performance-pgvector
+  title: Optimize Performance when Using pgvector in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - ef_search
+  - probes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

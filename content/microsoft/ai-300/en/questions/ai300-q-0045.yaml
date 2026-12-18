@@ -1,0 +1,31 @@
+id: ai300-q-0045
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You are preparing an offline evaluation run for a RAG support assistant using the Azure AI Evaluation SDK. Your `.jsonl` test file stores user prompts under `user_query`, retrieved passages under `passages`, and approved reference answers under `expected_answer`, while your `target` callable returns `{\"reply\": ...}`."
+question: "How should you configure `evaluate()` so `GroundednessEvaluator` reads the right values?"
+options:
+  - { id: a, text: "Define `column_mapping` under `evaluator_config` using `${data.user_query}`, `${data.passages}`, and `${target.reply}`" }
+  - { id: b, text: "Rename every key inside the `.jsonl` file and rewrite the `target` function output" }
+  - { id: c, text: "Pass `ground_truth` as the only input column to `GroundednessEvaluator`" }
+  - { id: d, text: "Convert the `.jsonl` dataset into a CSV table before passing it to `evaluate()`" }
+answer: [a]
+explanation:
+  correct: "`evaluator_config` supports `column_mapping` with `${data.<field>}` and `${target.<field>}` expressions to map arbitrary dataset and target output keys to evaluator parameters."
+  wrong:
+    b: "Rewriting source logs and production target functions is unnecessary when `column_mapping` handles schema differences."
+    c: "`GroundednessEvaluator` requires `query`, `context`, and `response`, not `ground_truth`."
+    d: "The Azure AI Evaluation SDK expects `.jsonl` records, and CSV conversion does not resolve field name mismatches."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-foundry/how-to/develop/evaluate-sdk
+    title: "Evaluate locally with the Azure AI Evaluation SDK (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["evaluate", "sdk"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

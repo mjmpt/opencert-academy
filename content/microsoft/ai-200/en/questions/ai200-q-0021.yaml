@@ -1,0 +1,43 @@
+id: ai200-q-0021
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An embedding pipeline uses the Cosmos DB change feed to keep a search index synchronized when source articles are inserted, updated, or deleted via delete_item or TTL expiration.
+question: Why did the initial pipeline built on default Latest version mode miss hard deletes, and how can you capture them?
+options:
+- id: a
+  text: Latest version mode omits deletes and TTL expirations; switch to All versions and deletes mode or use soft-delete flags before removal
+- id: b
+  text: The lease container was partitioned by /id instead of /tenantId
+- id: c
+  text: Change feed is disabled by default on Cosmos DB accounts until enabled on the lease container
+- id: d
+  text: Latest version mode emits deletes only when Strong consistency is enabled
+answer:
+- a
+explanation:
+  correct: Default Latest version change feed mode emits inserts and updates only; All versions and deletes mode captures hard deletes and TTL expirations directly (or you write a soft-delete update first).
+  wrong:
+    b: Partitioning the lease container by /id is the required standard design for the Change Feed Processor.
+    c: Change feed is enabled by default on all Cosmos DB accounts.
+    d: Account consistency level does not add delete events to Latest version mode.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/cosmos-db/change-feed
+  title: Work with the Change Feed, Azure Cosmos DB (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - change feed
+  - latest version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

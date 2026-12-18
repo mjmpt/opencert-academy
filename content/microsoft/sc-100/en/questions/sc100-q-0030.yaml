@@ -1,0 +1,31 @@
+id: sc100-q-0030
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization runs workloads across Azure, AWS, and GCP and needs continuous automated assessment against PCI DSS v4 and ISO 27001 across all three cloud providers from one dashboard, with SLA-tracked remediation ownership."
+question: "Which Defender for Cloud configuration fulfills this requirement?"
+options:
+  - { id: a, text: "Rely exclusively on Foundational CSPM (free tier) with no AWS or GCP connectors" }
+  - { id: b, text: "Enable Defender CSPM, connect AWS and GCP Organization connectors, add PCI DSS and ISO 27001 standards, and configure Governance Rules" }
+  - { id: c, text: "Install Microsoft Intune on AWS S3 buckets" }
+  - { id: d, text: "Delete failing resources automatically using Sentinel Automation Rules" }
+answer: [b]
+explanation:
+  correct: "Defender CSPM enables industry regulatory standards (PCI DSS, ISO 27001) across Azure, AWS, and GCP connectors, while Governance Rules assign owners and remediation SLAs."
+  wrong:
+    a: "Foundational CSPM evaluates only MCSB and lacks industry regulatory compliance standards like PCI DSS or Governance Rules."
+    c: "Microsoft Intune manages endpoints and mobile apps, not cloud object storage buckets."
+    d: "Automatically deleting production resources causes outages instead of structured compliance governance."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/defender-for-cloud/regulatory-compliance-dashboard
+    title: "Improve regulatory compliance in Microsoft Defender for Cloud (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["regulatory compliance", "standards"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc300-q-0064
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "In Identity Secure Score, an improvement action recommends enabling a Microsoft Entra ID protection control that your organization already enforces through an approved third-party identity vendor. The CISO wants the Identity Secure Score percentage to reflect this compensating control accurately."
+question: "What should a Security Administrator do on that improvement action?"
+options:
+  - { id: a, text: "Delete the improvement action from the tenant" }
+  - { id: b, text: "Assign Service Support Administrator, which automatically marks all actions Completed" }
+  - { id: c, text: "Wait 7 days for Identity Secure Score to inspect third-party vendor appliances automatically" }
+  - { id: d, text: "Change the improvement action status to Resolved through third party (or Resolved through alternate mitigation)" }
+answer: [d]
+explanation:
+  correct: "Security Administrators (or SharePoint/Global Administrators) can set an improvement action's status to Resolved through third party or Resolved through alternate mitigation so Identity Secure Score awards accurate posture credit."
+  wrong:
+    a: "Built-in improvement actions cannot be deleted from Identity Secure Score."
+    b: "Service Support Administrator has read-only access to Identity Secure Score and cannot update improvement action states."
+    c: "Microsoft Entra cannot inspect external third-party vendor configurations automatically."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/monitoring-health/concept-identity-secure-score
+    title: "What is the Identity Secure Score? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["identity secure score", "improvement actions"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

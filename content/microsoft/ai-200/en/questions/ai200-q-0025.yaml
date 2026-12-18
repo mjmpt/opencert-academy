@@ -1,0 +1,43 @@
+id: ai200-q-0025
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Your PostgreSQL vector table has grown to 30 million 1536-dimensional embeddings, far exceeding available server RAM, and HNSW queries now suffer heavy disk I/O latency.
+question: Which Azure Database for PostgreSQL indexing extension is designed for large-scale vector workloads that exceed RAM?
+options:
+- id: a
+  text: pg_diskann using a DiskANN index
+- id: b
+  text: GIN with jsonb_path_ops
+- id: c
+  text: IVFFlat created on an empty table with probes set to 1
+- id: d
+  text: Unindexed sequential cosine scan
+answer:
+- a
+explanation:
+  correct: Microsoft's pg_diskann extension uses SSD-optimized quantized graph indexing (DiskANN) to maintain high recall and low latency when vector datasets exceed RAM.
+  wrong:
+    b: GIN indexes JSONB and text search tokens, not high-dimensional float vectors.
+    c: Building IVFFlat on an empty table breaks clustering, and probes=1 gives poor recall.
+    d: Sequential scans read every row on disk and become prohibitively slow at 30 million rows.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/how-to-use-pgdiskann
+  title: Enable and Use DiskANN in Azure Database for PostgreSQL Flexible Server, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - pg_diskann
+  - diskann
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,31 @@
+id: ai300-q-0017
+exam: ai-300
+exam_version: "skills measured as of 2026-12-18"
+objective_ids: [ai300-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A multi-step Azure ML pipeline runs data preparation on a CPU cluster followed by model training on a GPU cluster. An engineer modifies only the training hyperparameters and resubmits the pipeline, but notices the data preparation step executes again from scratch instead of reusing its cached output."
+question: "Which change most likely prevented Azure Machine Learning from reusing the cached data preparation step?"
+options:
+  - { id: a, text: "A dynamic timestamp parameter was passed into the data preparation component" }
+  - { id: b, text: "The data preparation step used a different compute target than the training step" }
+  - { id: c, text: "The training step consumed the data preparation output using ro_mount mode" }
+  - { id: d, text: "The pipeline was submitted using ml_client.jobs.create_or_update()" }
+answer: [a]
+explanation:
+  correct: "Pipeline step caching compares the component definition, parameters, and input data versions; passing a dynamic timestamp changes the input signature on every submission and invalidates the cache."
+  wrong:
+    b: "Using different compute targets for separate steps is normal pipeline design and does not disable caching."
+    c: "Consuming an upstream output via ro_mount does not invalidate the upstream step's cache."
+    d: "ml_client.jobs.create_or_update() is the standard SDK v2 method to submit pipelines with caching enabled."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/machine-learning/concept-ml-pipelines
+    title: "What are Azure Machine Learning pipelines (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["pipeline", "component"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

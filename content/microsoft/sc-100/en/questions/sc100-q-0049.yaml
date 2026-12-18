@@ -1,0 +1,31 @@
+id: sc100-q-0049
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization allows users to view Salesforce and SharePoint Online from unmanaged home browsers during travel, yet security policy strictly prohibits downloading files onto unmanaged devices."
+question: "Which combination enforces real-time download blocking for both SharePoint Online and third-party Salesforce sessions?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access with Session > Use Conditional Access App Control (Microsoft Defender for Cloud Apps session policy)" }
+  - { id: b, text: "Azure DDoS Protection Standard on the corporate headquarters WAN" }
+  - { id: c, text: "Windows LAPS post-authentication password reset" }
+  - { id: d, text: "Azure Key Vault Purge Protection" }
+answer: [a]
+explanation:
+  correct: "Defender for Cloud Apps Conditional Access App Control proxies unmanaged browser sessions across M365 and connected SaaS apps like Salesforce in real time to block downloads, copy/paste, or uploads."
+  wrong:
+    b: "DDoS Protection protects Azure public IPs against volumetric traffic floods."
+    c: "Windows LAPS rotates local Windows administrator passwords."
+    d: "Key Vault Purge Protection prevents permanent deletion of keys and secrets."
+sources:
+  - url: https://learn.microsoft.com/en-us/defender-cloud-apps/what-is-defender-for-cloud-apps
+    title: "Overview of Microsoft Defender for Cloud Apps (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["defender for cloud apps", "shadow it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

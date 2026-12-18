@@ -1,0 +1,31 @@
+id: ghc-q-0021
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a large refactoring task in VS Code Agent mode, reading twenty legacy schema files clutters the main conversation's context window. The developer wants an isolated worker to analyze those files and return only a concise summary."
+question: "Which capability should the developer enable and invoke, and what constraint applies to it?"
+options:
+  - { id: a, text: "Enable `runSubagent`; the subagent uses an isolated context window and cannot spawn nested subagents" }
+  - { id: b, text: "Enable `Copilot Spaces`; Spaces run terminal commands inside the user's shell automatically" }
+  - { id: c, text: "Enable `PR summaries`; summaries execute isolated sub-sessions across local files" }
+  - { id: d, text: "Enable `Edit mode`; subagents pause at every file read for interactive approval and spawn nested subagents" }
+answer: [a]
+explanation:
+  correct: "Enabling `runSubagent` delegates heavy tasks to an isolated agent with its own context window; subagents run without pausing for feedback, return only the final result, and cannot create other subagents."
+  wrong:
+    b: "Copilot Spaces curate shared context for Q&A; they do not execute local terminal commands."
+    c: "PR summaries generate text overviews of pull request diffs on GitHub.com."
+    d: "Subagents operate independently without pausing for user feedback and cannot spawn nested subagents."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/use-copilot-agents/use-subagents
+    title: "Using subagents in your IDE (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["runsubagent", "isolated agent", "cannot create other subagents"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

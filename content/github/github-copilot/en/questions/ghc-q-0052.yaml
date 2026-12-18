@@ -1,0 +1,31 @@
+id: ghc-q-0052
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Python reporting job takes 12 seconds because it checks prime candidates using trial division in nested loops. You ask Copilot Chat to optimize the hotspot."
+question: "Which optimization strategy and verification step should you apply?"
+options:
+  - { id: a, text: "Switch from Python to Perl without running parity tests" }
+  - { id: b, text: "Accept any shorter-looking code Copilot returns without measuring runtime or checking edge cases" }
+  - { id: c, text: "Replace the timer output with a hardcoded `0.01s` log line" }
+  - { id: d, text: "Have Copilot refactor to a faster algorithm or data structure (such as a sieve or hashmap lookup), then benchmark timing and verify identical output" }
+answer: [d]
+explanation:
+  correct: "Copilot optimizes bottlenecks using better algorithms and data structures (such as sieves or hashmaps instead of linear scans), which you validate by benchmarking runtime and checking output equivalence."
+  wrong:
+    a: "Changing languages without parity testing adds maintenance overhead without fixing algorithmic complexity."
+    b: "Shorter code is not automatically faster and refactors can alter edge-case results unless verified."
+    c: "Hardcoding timing output hides real latency without optimizing execution."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/refactor-code/refactor-for-optimization
+    title: "Refactoring for performance optimization (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["sieve", "hashmaps", "time taken"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

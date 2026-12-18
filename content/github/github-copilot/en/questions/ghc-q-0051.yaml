@@ -1,0 +1,31 @@
+id: ghc-q-0051
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "While reviewing JavaScript code, Copilot Chat warns that `nameElement.innerHTML = 'Showing results for ' + name` creates a cross-site scripting (XSS) risk and suggests `textContent`. The developer wonders if running Copilot Chat on every file replaces GitHub code scanning."
+question: "What does GitHub recommend regarding security analysis?"
+options:
+  - { id: a, text: "Keep `innerHTML` because outbound post-processing sanitizes user input at runtime in browsers" }
+  - { id: b, text: "Disable CodeQL in GitHub Actions once Copilot Chat reviews the file" }
+  - { id: c, text: "Use Copilot Chat to help find and fix common flaws, but pair it with CodeQL code scanning for thorough security analysis" }
+  - { id: d, text: "Exclude all JavaScript files via content exclusion so vulnerabilities cannot execute" }
+answer: [c]
+explanation:
+  correct: "GitHub explicitly cautions not to rely solely on Copilot Chat for comprehensive security analysis; use dedicated code scanning (CodeQL) alongside Copilot's remediation suggestions."
+  wrong:
+    a: "Copilot post-processing only runs on AI suggestions at coding time, not on live browser runtime input."
+    b: "Copilot Chat is an assistant and does not replace deterministic SAST tools like CodeQL."
+    d: "Content exclusions stop Copilot from reading files; they do not fix or neutralize XSS bugs in source code."
+sources:
+  - url: https://docs.github.com/en/copilot/tutorials/copilot-cookbook/analyze-security/find-vulnerabilities
+    title: "Finding existing vulnerabilities in code (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["textcontent", "should not rely on copilot for a comprehensive security analysis", "code scanning"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

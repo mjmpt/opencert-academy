@@ -1,0 +1,31 @@
+id: sc100-q-0040
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A web application running on Azure App Service is fronted by Azure Front Door with Azure WAF enabled. Security reviewers discover callers can bypass WAF protections by hitting the *.azurewebsites.net hostname directly."
+question: "Which App Service controls prevent attackers from bypassing Azure Front Door WAF?"
+options:
+  - { id: a, text: "Move the App Service to a Sandbox subscription" }
+  - { id: b, text: "Enable FTPS deployments on port 21 across all public IPs" }
+  - { id: c, text: "Disable HTTPS-only redirection on the App Service" }
+  - { id: d, text: "Restrict App Service inbound access to AzureFrontDoor.Backend plus exact X-Azure-FDID header matching (or Private Link origin) and disable FTP/SCM basic auth" }
+answer: [d]
+explanation:
+  correct: "Filtering inbound traffic by both the AzureFrontDoor.Backend service tag and the tenant's unique X-Azure-FDID header (or using Private Link origin with Front Door Premium) stops attackers from bypassing WAF directly or via another tenant's Front Door."
+  wrong:
+    a: "Sandbox subscriptions do not prevent direct public origin bypass."
+    b: "Leaving FTP/FTPS open creates a legacy credential attack vector outside WAF."
+    c: "Disabling HTTPS exposes session cookies and traffic in plaintext."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/app-service/overview-security
+    title: "Secure your Azure App Service deployment (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["app service", "managed identity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

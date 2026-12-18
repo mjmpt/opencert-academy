@@ -1,0 +1,31 @@
+id: sc300-q-0004
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator holds Helpdesk Administrator scoped to the North Administrative Unit (AU) and User Administrator scoped at the tenant directory level. A target user belongs to a security group that was added as a member of the North AU, while the user object itself is not a direct member of the AU."
+question: "What are the administrator's effective permissions on that target user?"
+options:
+  - { id: a, text: "The administrator can manage only the security group, not any users in the tenant" }
+  - { id: b, text: "The administrator can manage the user only through the Helpdesk Administrator assignment in the North AU" }
+  - { id: c, text: "The administrator has no permissions on the target user because AU scope overrides directory scope" }
+  - { id: d, text: "The administrator can reset the target user's password because of the directory-scoped User Administrator role" }
+answer: [d]
+explanation:
+  correct: "Effective permissions are the union of all active assignments; the directory-scoped User Administrator assignment covers all non-RMAU users in the tenant."
+  wrong:
+    a: "A directory-scoped User Administrator still holds tenant-wide user management rights."
+    b: "Adding a group to an AU does not bring the group's user members under AU-scoped user management unless the user objects are directly in the AU."
+    c: "Standard AUs are additive with directory-level roles and never subtract directory-wide permissions."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/administrative-units
+    title: "Administrative units in Microsoft Entra ID (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["administrative unit", "scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

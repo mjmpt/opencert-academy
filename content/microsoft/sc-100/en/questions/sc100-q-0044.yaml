@@ -1,0 +1,31 @@
+id: sc100-q-0044
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company needs central inspection of encrypted outbound HTTPS traffic and signature-based Intrusion Detection and Prevention (IDPS) across East-West spoke traffic in an Azure hub-and-spoke network."
+question: "Which Azure Firewall SKU is required?"
+options:
+  - { id: a, text: "Network Security Groups (NSGs) alone" }
+  - { id: b, text: "Azure Firewall Basic" }
+  - { id: c, text: "Azure Firewall Standard" }
+  - { id: d, text: "Azure Firewall Premium" }
+answer: [d]
+explanation:
+  correct: "Only Azure Firewall Premium supports TLS Inspection, signature-based IDPS, and full URL path filtering (Basic and Standard lack TLS Inspection and IDPS)."
+  wrong:
+    a: "NSGs perform L3/L4 stateful filtering and cannot decrypt TLS or run IDPS signatures."
+    b: "Azure Firewall Basic has a 250 Mbps cap and alert-only threat intelligence without IDPS or TLS inspection."
+    c: "Azure Firewall Standard offers Threat Intelligence and FQDN/Web Categories but omits TLS inspection and IDPS."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/firewall/overview
+    title: "What is Azure Firewall (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["azure firewall", "threat intelligence"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

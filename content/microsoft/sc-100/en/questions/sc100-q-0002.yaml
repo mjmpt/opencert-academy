@@ -1,0 +1,31 @@
+id: sc100-q-0002
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization protects production Azure VMs and SQL databases with Azure Backup in a Recovery Services vault. Leadership wants assurance that even if an attacker compromises a Subscription Owner account, the attacker cannot shorten backup retention or disable soft delete."
+question: "Which architectural design prevents a compromised Subscription Owner from tampering with recovery points?"
+options:
+  - { id: a, text: "Enable Azure Site Recovery continuous replication to a paired secondary region" }
+  - { id: b, text: "Configure Locked Immutable Vault with Always-on Soft Delete and Multi-user authorization using a Resource Guard in a separate subscription" }
+  - { id: c, text: "Move the Recovery Services vault into the same resource group as the production VMs and assign RBAC Reader" }
+  - { id: d, text: "Enable Microsoft-managed encryption keys on the Recovery Services vault" }
+answer: [b]
+explanation:
+  correct: "A locked Immutable Vault prevents shortening retention or deleting recovery points, Always-on soft delete cannot be disabled, and a Resource Guard in a separate privilege boundary enforces multi-user authorization."
+  wrong:
+    a: "Site Recovery replicates deletions and ransomware encryption immediately and does not protect backup retention policies."
+    c: "A Subscription Owner overrides resource-group permissions unless separated by a Resource Guard in another privilege boundary."
+    d: "Default encryption keys protect storage at rest but do not block control-plane retention or delete operations."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/backup/security-overview
+    title: "Overview of security and cyber recovery in Azure Backup (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["immutable", "multi-user authorization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

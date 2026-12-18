@@ -1,0 +1,43 @@
+id: ai200-q-0034
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An Azure Managed Redis instance stores computed product catalog embeddings that take three hours to regenerate. You want the cache to recover automatically if both primary and replica nodes fail.
+question: Which configuration protects those embeddings against silent eviction and data loss?
+options:
+- id: a
+  text: Set maxmemory-policy to allkeys-lru and disable persistence
+- id: b
+  text: Enable RDB or AOF persistence and set maxmemory-policy to noeviction
+- id: c
+  text: Use volatile-lru with 60-second TTLs and no persistence
+- id: d
+  text: Move to a non-clustered dev cache without high availability
+answer:
+- b
+explanation:
+  correct: RDB snapshots or AOF persistence reconstruct cache data after catastrophic failures, while noeviction prevents Redis from silently dropping catalog vectors under memory pressure.
+  wrong:
+    a: allkeys-lru evicts stored vectors silently when memory fills, and disabling persistence loses everything on failure.
+    c: 60-second TTLs expire the embeddings every minute without backup recovery.
+    d: Disabling HA reduces availability and does not persist data to disk.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/redis/how-to-persistence
+  title: Configure data persistence, Azure Managed Redis (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - persistence
+  - rdb
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

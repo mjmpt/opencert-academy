@@ -1,0 +1,43 @@
+id: ai200-q-0007
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An App Service custom container reads an API key from an app setting backed by a Key Vault reference. When the secret is rotated in Key Vault, App Service continues resolving the previous secret value.
+question: What is the most likely cause in the Key Vault reference URI?
+options:
+- id: a
+  text: WEBSITES_PORT is set to 443 instead of 80
+- id: b
+  text: The web app managed identity holds Key Vault Secrets User instead of Contributor
+- id: c
+  text: The SecretUri includes a specific 32-character secret version GUID
+- id: d
+  text: The app setting name starts with APPINSIGHTS_
+answer:
+- c
+explanation:
+  correct: Including a secret version ID in SecretUri pins App Service to that exact version; omitting the version lets App Service automatically resolve the latest enabled version.
+  wrong:
+    a: WEBSITES_PORT controls container HTTP routing and does not affect Key Vault reference resolution.
+    b: Key Vault Secrets User is the correct least-privilege data-plane role for resolving secret values.
+    d: Setting names do not lock Key Vault secret versions.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/app-service/app-service-key-vault-references
+  title: Use Key Vault References as App Settings, Azure App Service (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - key vault reference
+  - secreturi
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

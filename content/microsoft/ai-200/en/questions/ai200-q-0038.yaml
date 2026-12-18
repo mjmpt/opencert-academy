@@ -1,0 +1,43 @@
+id: ai200-q-0038
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: You add a new subscription to an Azure Service Bus topic and create a CorrelationFilter matching region='eu'. However, messages with region='us' still arrive in the subscription.
+question: Why are non-matching messages still delivered to the subscription?
+options:
+- id: a
+  text: Correlation filters perform substring matching instead of exact equality
+- id: b
+  text: The default $Default TrueFilter rule was not deleted from the subscription
+- id: c
+  text: The region property was placed in application_properties instead of the JSON body
+- id: d
+  text: Duplicate detection must be enabled before correlation filters evaluate
+answer:
+- b
+explanation:
+  correct: New subscriptions include a $Default rule (TrueFilter 1=1) that matches all messages; because rules combine with OR, you must delete $Default when adding custom filters.
+  wrong:
+    a: Correlation filters perform fast exact equality matching, not substring matching.
+    c: Service Bus filters evaluate system properties and application_properties, never the JSON message body.
+    d: Duplicate detection is independent of subscription filter rules.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/service-bus-messaging/topic-filters
+  title: Azure Service Bus Topic Filters Overview, Azure Service Bus (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - sql filter
+  - correlation filter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

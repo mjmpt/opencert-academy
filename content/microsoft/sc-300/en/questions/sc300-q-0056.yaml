@@ -1,0 +1,31 @@
+id: sc300-q-0056
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator creates an automated quarterly access review for the Workday enterprise application with Auto apply results enabled. Reviewers deny 12 contractors, and the audit log confirms those 12 users were removed from the app's Users and groups list, yet the contractors can still sign into Workday."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Fallback reviewers were not enabled" }
+  - { id: b, text: "Workday uses SAML 2.0 instead of OIDC" }
+  - { id: c, text: "The contractors were assigned via PIM for Groups" }
+  - { id: d, text: "Assignment required? is set to No on the Workday enterprise application's Properties blade" }
+answer: [d]
+explanation:
+  correct: "If Assignment required? is set to No, Microsoft Entra ID issues tokens to any tenant user regardless of whether they remain in the enterprise application's Users and groups list."
+  wrong:
+    a: "The review already completed and removed the users from the list, proving reviewers responded."
+    b: "Both SAML 2.0 and OIDC honor Assignment required? = Yes when configured."
+    c: "Removing a user from Users and groups directly still leaves access open only if Assignment required? is No."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/enterprise-apps/assign-user-or-group-access-portal
+    title: "Assign users and groups to an application (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["require user assignment", "my apps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

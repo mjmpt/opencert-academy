@@ -1,0 +1,31 @@
+id: sc300-q-0021
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator creates a new Conditional Access policy requiring compliant devices for Microsoft 365 and wants to measure how many production sign-ins would be blocked over 7 days before affecting any user."
+question: "Which policy state and reporting tool should you use?"
+options:
+  - { id: a, text: "Set the policy to Report-only mode and review the Conditional Access Insights and Reporting workbook" }
+  - { id: b, text: "Set the policy to On and tell users to report errors to the help desk" }
+  - { id: c, text: "Enable Security Defaults simultaneously with the policy" }
+  - { id: d, text: "Set the policy to Off and inspect Audit logs" }
+answer: [a]
+explanation:
+  correct: "Report-only mode evaluates real production sign-ins without blocking users, logging impact in Sign-in logs and the Conditional Access Insights and Reporting workbook."
+  wrong:
+    b: "Turning a new policy directly to On risks locking out production users before validation."
+    c: "Security Defaults cannot run simultaneously with Conditional Access policies."
+    d: "An Off policy is not evaluated during sign-ins and produces no impact telemetry."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity/conditional-access/plan-conditional-access
+    title: "Plan a Microsoft Entra Conditional Access deployment (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["emergency access", "report-only"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ghc-q-0029
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance officer asks how long GitHub retains prompts and suggestions for developers using Copilot Business inside VS Code inline completions versus Copilot Chat on GitHub.com."
+question: "What are the default retention behaviors for Copilot Business?"
+options:
+  - { id: a, text: "IDE inline suggestions are discarded immediately after delivery; GitHub.com chat retains prompts and suggestions up to 28 days" }
+  - { id: b, text: "Both IDE inline suggestions and GitHub.com chat are retained permanently for foundation model training" }
+  - { id: c, text: "IDE inline suggestions are kept for 180 days in the audit log; GitHub.com chat is discarded immediately" }
+  - { id: d, text: "Neither surface transmits prompts over the network because models run offline inside the browser" }
+answer: [a]
+explanation:
+  correct: "Under Copilot Business and Enterprise, IDE code-suggestion prompts are discarded once the suggestion returns (and not used for model training), while Copilot in GitHub.com and Mobile retain prompts/suggestions up to 28 days by default."
+  wrong:
+    b: "Business and Enterprise prompts are not used to train GitHub's foundation models."
+    c: "Audit logs do not store IDE prompts, and web chat retains history up to 28 days rather than discarding immediately."
+    d: "Copilot transmits prompts over HTTPS to hosted Copilot endpoints."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/introduction-prompt-engineering-with-github-copilot/4-github-copilot-data
+    title: "GitHub Copilot data (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["discards the prompts once a suggestion is returned", "28 days"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

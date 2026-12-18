@@ -1,0 +1,31 @@
+id: ghc-q-0055
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise purchases GitHub Copilot Business and wants to preserve eligibility for Microsoft and GitHub's Copilot Copyright Commitment (contractual IP indemnification)."
+question: "Which technical policy condition must the enterprise maintain?"
+options:
+  - { id: a, text: "Assign developers personal Copilot Free seats instead of Business seats" }
+  - { id: b, text: "Switch `Suggestions matching public code` to `Allow` across all organizations" }
+  - { id: c, text: "Keep built-in safety filters and mitigations enabled, including blocking suggestions matching public code, and avoid intentional infringement" }
+  - { id: d, text: "Disable CodeQL and secret scanning on all repositories" }
+answer: [c]
+explanation:
+  correct: "Contractual IP protections under the Copilot Copyright Commitment apply to commercial Business/Enterprise plans only when customers keep built-in mitigations (such as public code filtering) enabled and do not intentionally generate infringing material."
+  wrong:
+    a: "Copilot Free is not covered by commercial enterprise IP indemnification terms."
+    b: "Turning off public code blocking disables a required mitigation for IP indemnification."
+    d: "Disabling security scanning undermines safety controls rather than satisfying contractual mitigations."
+sources:
+  - url: https://learn.microsoft.com/en-us/training/modules/github-copilot-management-and-customizations/
+    title: "Management and customization considerations with GitHub Copilot (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["contractual protections in github copilot", "disabling matching public code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: sc100-q-0055
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fintech API platform runs Azure API Management (APIM) in Internal VNet mode fronting AKS microservices. Public customers call APIs over HTTPS, and security requires centralized JWT OAuth claim verification, per-user rate throttling, OWASP Layer 7 exploit blocking, and API anomaly monitoring."
+question: "Which architecture satisfies all requirements?"
+options:
+  - { id: a, text: "Remove APIM and expose AKS node ports directly via Public IPs" }
+  - { id: b, text: "Expose APIM in External public mode with Detection-only WAF and rely solely on Ocp-Apim-Subscription-Key headers" }
+  - { id: c, text: "Front Internal APIM with Azure Application Gateway WAF v2 in Prevention mode, enforce validate-azure-ad-token and rate-limit-by-key policies in APIM, and enable Defender for APIs" }
+  - { id: d, text: "Disable JWT validation in APIM and store client secrets in browser JavaScript" }
+answer: [c]
+explanation:
+  correct: "Application Gateway WAF v2 (Prevention mode) provides L7 OWASP blocking in front of Internal VNet APIM, APIM policies enforce Entra JWT verification and rate limits, and Defender for APIs detects API Top 10 threats."
+  wrong:
+    a: "Exposing AKS node ports publicly removes both L7 WAF and API mediation."
+    b: "Detection-only WAF does not block attacks, and static subscription keys do not replace OAuth JWT identity validation."
+    d: "Disabling JWT checks and putting secrets in client JavaScript breaks authentication completely."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/api-management/api-management-authentication-policies
+    title: "Azure API Management Policy Reference (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["api management", "policies"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

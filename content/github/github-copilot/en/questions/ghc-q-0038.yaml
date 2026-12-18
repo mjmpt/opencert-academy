@@ -1,0 +1,31 @@
+id: ghc-q-0038
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer needs Copilot Chat to generate a multi-step Go parser matching an unusual internal log format with optional fields and custom error codes."
+question: "Which prompt structure follows GitHub's documented best practices?"
+options:
+  - { id: a, text: "Write a single five-word request with no examples so the model stays creative" }
+  - { id: b, text: "Start with the general goal, list specific constraints at the start and end, and supply 2 to 3 input/output examples" }
+  - { id: c, text: "Bury the critical error-handling rule in the middle of a 600-word background story" }
+  - { id: d, text: "Ask for the parser, database schema, React UI, and Terraform deployment in one monolithic prompt" }
+answer: [b]
+explanation:
+  correct: "GitHub recommends starting general then getting specific, placing key requirements at the beginning and end, breaking complex tasks down, and giving input/output examples."
+  wrong:
+    a: "Vague zero-shot prompts fail on proprietary formats and ambiguous edge cases."
+    c: "Models give extra weight to the beginning and end of prompts, so critical rules buried in the middle get missed."
+    d: "Monolithic prompts combining unrelated layers degrade accuracy; break complex tasks into simpler steps."
+sources:
+  - url: https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering
+    title: "Prompt engineering for GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["start general, then get specific", "beginning and end", "give examples"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

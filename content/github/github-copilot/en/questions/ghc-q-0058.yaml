@@ -1,0 +1,31 @@
+id: ghc-q-0058
+exam: github-copilot
+exam_version: "skills measured as of August 7, 2026"
+objective_ids: [ghc-6.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A developer opens a file in VS Code and notices that Copilot stops offering inline suggestions there while continuing to suggest code in other files. Looking at the status bar, the Copilot icon has a diagonal line through it."
+question: "What does that status bar indicator mean, and how do you inspect the cause?"
+options:
+  - { id: a, text: "The developer's Copilot subscription expired; run `copilot update` immediately" }
+  - { id: b, text: "The file is covered by a content exclusion rule; hover over the icon to see the tooltip naming the governing setting" }
+  - { id: c, text: "The file contains a syntax error; disable the TypeScript compiler" }
+  - { id: d, text: "The corporate proxy blocked `api.githubcopilot.com`; enable `--insecure` in settings" }
+answer: [b]
+explanation:
+  correct: "When a file matches a repository or organization content exclusion rule, the Copilot status bar icon displays a diagonal line through it, and hovering shows which setting applied the exclusion."
+  wrong:
+    a: "An expired seat affects all files, not a specific file showing the exclusion slash."
+    c: "Syntax errors do not display a diagonal exclusion slash across the Copilot icon."
+    d: "Proxy failures prevent connections globally rather than marking a specific file as excluded content."
+sources:
+  - url: https://docs.github.com/en/copilot/how-tos/troubleshoot-copilot/troubleshoot-common-issues
+    title: "Troubleshooting common issues with GitHub Copilot (GitHub Docs)"
+    checked: 2026-12-18
+    expect: ["diagonal line through it", "hover over the icon", "excluded content"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

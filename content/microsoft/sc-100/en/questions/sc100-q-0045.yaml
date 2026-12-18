@@ -1,0 +1,31 @@
+id: sc100-q-0045
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On-premises servers connected via ExpressRoute must access an Azure Storage Account over private RFC 1918 IP space while preventing Azure VMs from exfiltrating data to an unauthorized external tenant's Storage Account."
+question: "Which Azure networking feature should you select over Service Endpoints?"
+options:
+  - { id: a, text: "Azure Private Link (Private Endpoints) with publicNetworkAccess Disabled and centralized privatelink DNS zones" }
+  - { id: b, text: "VNet Service Endpoints with Allow all networks enabled" }
+  - { id: c, text: "Public IP addresses protected only by basic DNS" }
+  - { id: d, text: "Direct internet peering without private DNS" }
+answer: [a]
+explanation:
+  correct: "Private Endpoints map a private IP inside your VNet directly to the specific target Storage resource, making it reachable over ExpressRoute/VPN and blocking exfiltration to external storage accounts."
+  wrong:
+    b: "Service Endpoints keep PaaS resources on public IPs and are unreachable from on-premises ExpressRoute/VPN clients."
+    c: "Public IPs leave endpoints exposed externally."
+    d: "Without Private Link and privatelink DNS resolution, traffic routes over public endpoints."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview
+    title: "What is a private endpoint (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["private endpoint", "private link"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

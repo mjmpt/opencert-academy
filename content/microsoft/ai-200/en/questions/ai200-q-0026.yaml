@@ -1,0 +1,43 @@
+id: ai200-q-0026
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Building a large pgvector HNSW index on a Memory Optimized Azure Database for PostgreSQL Flexible Server spills to disk and takes hours, while blocking concurrent writes if run naively.
+question: Which approach speeds up the HNSW build safely without blocking production writes?
+options:
+- id: a
+  text: Downgrade to the Burstable compute tier to accumulate CPU credits
+- id: b
+  text: Set session maintenance_work_mem higher (such as 2 GB) and run CREATE INDEX CONCURRENTLY
+- id: c
+  text: Set hnsw.ef_search to 1000 during INSERT operations
+- id: d
+  text: Switch storage from Premium SSD v2 to standard backups
+answer:
+- b
+explanation:
+  correct: Raising maintenance_work_mem keeps the HNSW graph construction in memory, and CREATE INDEX CONCURRENTLY allows concurrent inserts and updates during the build.
+  wrong:
+    a: Burstable tier uses CPU credits and low RAM, making large HNSW builds much slower.
+    c: hnsw.ef_search tunes SELECT query accuracy, not index creation memory.
+    d: Backup storage does not speed up active HNSW graph builds; Premium SSD v2 offers faster independent IOPS.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-compute
+  title: Compute Options, Azure Database for PostgreSQL (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - burstable
+  - memory optimized
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

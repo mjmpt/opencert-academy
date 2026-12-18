@@ -1,0 +1,43 @@
+id: ai200-q-0056
+exam: ai-200
+exam_version: skills measured as of 2026-12-18
+objective_ids:
+- ai200-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Three Python microservices export OpenTelemetry spans to the same Application Insights resource. On the Application Map, all three services merge into one anonymous node, and sampling breaks traces across services.
+question: Which two fixes resolve Application Map separation and intact distributed sampling?
+options:
+- id: a
+  text: Log everything at Debug level into ContainerAppSystemLogs_CL
+- id: b
+  text: Set the same APPINSIGHTS_INSTRUMENTATIONKEY and disable traceparent headers
+- id: c
+  text: Use random independent per-service head sampling without parent propagation
+- id: d
+  text: Set a distinct OTEL_SERVICE_NAME per microservice and use parent-based sampling via sampling_ratio
+answer:
+- d
+explanation:
+  correct: OTEL_SERVICE_NAME sets cloud_RoleName (AppRoleName) so each service renders its own Application Map node, and parent-based sampling honors the upstream sampling decision across traceparent.
+  wrong:
+    a: System logs do not populate Application Map service nodes or fix broken OTel sampling.
+    b: Disabling traceparent breaks distributed trace correlation across services.
+    c: Independent uncoordinated sampling drops child spans whose parents were kept, leaving broken half-traces.
+sources:
+- url: https://learn.microsoft.com/en-us/azure/azure-monitor/app/opentelemetry-sampling
+  title: Sampling in Azure Application Insights with OpenTelemetry, Azure Monitor (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - sampling
+  - opentelemetry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

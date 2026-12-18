@@ -1,0 +1,31 @@
+id: sc100-q-0001
+exam: sc-100
+exam_version: "skills measured as of October 21, 2026"
+objective_ids: [sc100-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A healthcare provider uses Microsoft Security Exposure Management to reduce business disruption risk across 2,000 servers and 40 cloud subscriptions. Security engineers currently patch vulnerabilities strictly by CVSS score."
+question: "What should you recommend so engineering teams prioritize vulnerabilities that pose the greatest operational risk to core patient systems?"
+options:
+  - { id: a, text: "Classify core clinical systems in Critical Asset Management and prioritize remediation of attack path choke points" }
+  - { id: b, text: "Configure Azure Update Manager to deploy every low-severity update before critical updates" }
+  - { id: c, text: "Require all developers to manually export vulnerability CSV files weekly for board review" }
+  - { id: d, text: "Enable Microsoft Purview Retention Locks on every Log Analytics workspace" }
+answer: [a]
+explanation:
+  correct: "Critical Asset Management tags high-value clinical workloads so Security Exposure Management prioritizes attack paths and choke points leading to them."
+  wrong:
+    b: "Installing low-severity updates first leaves critical exploitable paths open."
+    c: "Manual CSV spreadsheets do not model multi-hop attack paths or dynamic exposure."
+    d: "Purview Retention Locks protect compliance records, not operational vulnerability prioritization."
+sources:
+  - url: https://learn.microsoft.com/en-us/security-exposure-management/critical-asset-management
+    title: "Overview of critical asset management in Microsoft Security Exposure Management (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["critical asset", "exposure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

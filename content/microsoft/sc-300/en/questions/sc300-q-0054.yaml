@@ -1,0 +1,31 @@
+id: sc300-q-0054
+exam: sc-300
+exam_version: "skills measured as of October 28, 2026"
+objective_ids: [sc300-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company configures a quarterly Access review with Auto apply results enabled on an on-premises Active Directory synced security group. The reviewers deny 10 users, yet those 10 users remain members after the review completes."
+question: "Why were the 10 users not removed automatically?"
+options:
+  - { id: a, text: "Access reviews support Microsoft 365 groups only, not security groups" }
+  - { id: b, text: "Auto apply cannot modify memberships of groups synchronized from on-premises Active Directory" }
+  - { id: c, text: "Auto apply removes users only after 60 days" }
+  - { id: d, text: "The reviewers lacked Global Administrator permissions" }
+answer: [b]
+explanation:
+  correct: "On-premises AD DS is the source of authority for synced security groups, so Microsoft Entra access reviews cannot write membership removals back to those groups automatically."
+  wrong:
+    a: "Cloud-mastered Microsoft Entra security groups support Auto apply cleanly."
+    c: "Auto apply executes immediately upon review completion, not after 60 days."
+    d: "Reviewers do not need Global Administrator to trigger Auto apply."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/id-governance/access-reviews-overview
+    title: "What are access reviews? (Microsoft Learn)"
+    checked: 2026-12-18
+    expect: ["access reviews", "external users"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
