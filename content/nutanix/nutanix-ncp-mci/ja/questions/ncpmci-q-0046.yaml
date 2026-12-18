@@ -1,0 +1,16 @@
+id: ncpmci-q-0046
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が AHV 上に最新 Windows Server DB VM を展開する際、仮想ディスクバス種別を選ぶ必要があります。"
+question: "本番 OS およびデータディスクに推奨されるバス種別はどれですか。"
+options:
+  - { id: a, text: "IDE" }
+  - { id: b, text: "SCSI（VirtIO ドライバー併用）" }
+  - { id: c, text: "フロッピー" }
+  - { id: d, text: "USB 1.1" }
+explanation:
+  correct: "AHV 上の本番 OS およびデータディスクには、Nutanix VirtIO ドライバーを併用した SCSI が推奨されます。"
+  wrong:
+    a: "IDE は ISO や旧 OS 向けの互換バスです。"
+    c: "フロッピーは本番用途に不適です。"
+    d: "USB 1.1 は本番 VM ディスクバスではありません。"

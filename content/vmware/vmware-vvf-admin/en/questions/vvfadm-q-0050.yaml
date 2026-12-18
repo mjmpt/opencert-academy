@@ -1,0 +1,31 @@
+id: vvfadm-q-0050
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security audit flags two hosts for unauthorized file changes and inconsistent hardening parameters inside a production cluster."
+question: "Which capability detects unauthorized file changes and helps return hosts to compliance automatically?"
+options:
+  - { id: a, text: "Manual spreadsheet checklists" }
+  - { id: b, text: "Continuous compliance and configuration management with auto-remediation" }
+  - { id: c, text: "Disabling host firewalls" }
+  - { id: d, text: "Creating extra VM snapshots" }
+answer: [b]
+explanation:
+  correct: "Automated infrastructure hardening detects unauthorized file changes and auto-remediates configuration drift continuously."
+  wrong:
+    a: "Manual spreadsheets cannot detect or remediate drift automatically."
+    c: "Disabling firewalls worsens security posture."
+    d: "VM snapshots do not enforce host hardening compliance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["automated infrastructure hardening", "unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

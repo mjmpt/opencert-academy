@@ -1,0 +1,31 @@
+id: ncpmci-q-0005
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer is preparing the IP worksheet for a three-node cluster before running Foundation."
+question: "Which set of IP addresses is required for each node during initial cluster formation?"
+options:
+  - { id: a, text: "AHV host IP, CVM IP, and IPMI out-of-band IP" }
+  - { id: b, text: "Only a single shared cluster VIP" }
+  - { id: c, text: "Only one IP for the guest VM subnet" }
+  - { id: d, text: "Only DNS and SMTP server IPs" }
+answer: [a]
+explanation:
+  correct: "Every node requires dedicated addresses for its hypervisor host, Controller VM (CVM), and out-of-band management interface such as IPMI."
+  wrong:
+    b: "A cluster VIP is required at the cluster level, but individual nodes still need host, CVM, and IPMI IPs."
+    c: "Guest VM subnets do not replace management addresses for nodes."
+    d: "DNS and SMTP are infrastructure services, not per-node management addresses."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

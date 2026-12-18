@@ -1,0 +1,16 @@
+id: ncpmci-q-0015
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "チームが AHV クラスター上に Flow Virtual Networking のオーバーレイ VPC サブネットを展開する計画です。"
+question: "断片化やタイムアウトを防ぐために確認すべきアンダーレイ物理ネットワークの前提条件はどれですか。"
+options:
+  - { id: a, text: "コアスイッチでの IPv4 ルーティング無効化" }
+  - { id: b, text: "全ポートの 100 Mbps 半二重設定" }
+  - { id: c, text: "カプセル化ヘッダー増加に対応できる十分な MTU サポート" }
+  - { id: d, text: "全ゲスト VM での Active-Backup 構成" }
+explanation:
+  correct: "Geneve などのオーバーレイカプセル化はヘッダーが増えるため、アンダーレイ側で標準 1500 バイトを超える MTU 対応が必要です。"
+  wrong:
+    a: "ホスト間オーバーレイ通信にはアンダーレイのルーティングが必要です。"
+    b: "低速な半二重設定はデータセンター性能を損ないます。"
+    d: "ゲスト VM 側では物理アップリンクのボンドモードを構成しません。"

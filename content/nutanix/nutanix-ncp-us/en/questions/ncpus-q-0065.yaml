@@ -1,0 +1,31 @@
+id: ncpus-q-0065
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Storage planners review the Data Lens dashboard and see 60% of a share classified as cold data untouched for over a year."
+question: "What is the recommended next step to reclaim primary flash without breaking user links?"
+options:
+  - { id: a, text: "Configure smart tiering policies to offload cold data to compatible object storage" }
+  - { id: b, text: "Immediately format the entire Files cluster" }
+  - { id: c, text: "Disable all snapshots on the share" }
+  - { id: d, text: "Increase FSVM vCPU by 400%" }
+answer: [a]
+explanation:
+  correct: "Smart tiering moves warm and cold data to lower-cost compatible object storage (such as Nutanix Objects or cloud S3 tiers) while optimizing primary flash capacity and cost."
+  wrong:
+    b: "Formatting destroys active hot data and disrupts users."
+    c: "Disabling snapshots removes protection without tiering cold data."
+    d: "Adding CPU does not free flash capacity."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["data age analytics", "tier off warm and cold data into compatible nutanix objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

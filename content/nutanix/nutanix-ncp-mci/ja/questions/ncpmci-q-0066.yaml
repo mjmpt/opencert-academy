@@ -1,0 +1,16 @@
+id: ncpmci-q-0066
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Prism Central ベース DR で、スナップショット頻度、RPO、複製先 AZ、保持数を定義する必要があります。"
+question: "これらの設定を制御する DR 要素はどれですか。"
+options:
+  - { id: a, text: "Recovery Plan" }
+  - { id: b, text: "Protection Policy" }
+  - { id: c, text: "Flow Isolation Policy" }
+  - { id: d, text: "VM-Host Affinity Policy" }
+explanation:
+  correct: "Protection Policy は Category 一致対象に対して RPO、取得頻度、複製先 Availability Zone、保持期間を制御します。"
+  wrong:
+    a: "Recovery Plan は RTO、起動順序、NW マッピング、フェイルオーバー後スクリプトを制御します。"
+    c: "Flow Isolation は東西通信制限です。"
+    d: "VM-Host Affinity はホスト固定配置です。"

@@ -1,0 +1,31 @@
+id: vcfarch-q-0065
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.10]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An enterprise operates three VCF 5.2 workload domains deployed over two hardware refresh waves. One domain still contains older NIC firmware that has not yet been verified against VCF 9.0."
+question: "How should the architect sequence the migration and upgrade waves?"
+options:
+  - { id: a, text: "Check hardware and firmware compatibility with VCF 9.0 for every domain first, remediating non-compliant hosts before scheduling their wave" }
+  - { id: b, text: "Upgrade the domain with unverified firmware first as a test bed for production behavior" }
+  - { id: c, text: "Skip compatibility checks because VCF 5.2 hosts automatically update third-party vendor firmware" }
+  - { id: d, text: "Delay all VCF 9.0 planning indefinitely even for domains whose hardware is already compatible" }
+answer: [a]
+explanation:
+  correct: "Checking hardware and firmware compatibility with 9.0 up front lets the architect sequence compatible domains earlier while remediating older firmware safely before upgrading the remaining wave."
+  wrong:
+    b: "Upgrading unverified hardware first creates the highest outage risk during the initial wave."
+    c: "VCF does not blindly guarantee compatibility across all third-party firmware levels without validation."
+    d: "Holding back fully compatible domains unnecessarily delays platform benefits when waves can be sequenced."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

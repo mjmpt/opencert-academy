@@ -1,0 +1,31 @@
+id: ncpus-q-0026
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A customer holds only an NUS STARTER license on a hybrid cluster and requests creating Nutanix Volumes iSCSI targets."
+question: "What should the administrator explain?"
+options:
+  - { id: a, text: "Volumes is included free in STARTER with unlimited all-flash support" }
+  - { id: b, text: "Volumes requires NUS PRO (STARTER provides Files and Objects only)" }
+  - { id: c, text: "Volumes only runs on public cloud S3 buckets" }
+  - { id: d, text: "Volumes requires disabling AOS compression" }
+answer: [b]
+explanation:
+  correct: "The NUS datasheet specifies that STARTER provides Files and Objects on hybrid clusters, while PRO offers Files, Objects, and Volumes."
+  wrong:
+    a: "STARTER is hybrid-only and does not include Volumes."
+    c: "Volumes runs on AOS block storage, not S3 buckets."
+    d: "Compression is supported with Volumes and does not gate licensing."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

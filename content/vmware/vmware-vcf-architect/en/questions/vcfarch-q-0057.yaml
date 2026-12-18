@@ -1,0 +1,31 @@
+id: vcfarch-q-0057
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "After a mistaken script run modified critical OS configuration files across 40 VMs, the security team asks how the VCF platform can recover workloads to a known compliant baseline quickly."
+question: "Which capability best supports automated recovery from unauthorized file changes?"
+options:
+  - { id: a, text: "VMware Compliance and Configuration Management, which detects unauthorized file changes and auto-remediates workloads" }
+  - { id: b, text: "Manual quarterly spreadsheet audits comparing file timestamps across VMs" }
+  - { id: c, text: "Extending password expiration intervals so administrators log in less often" }
+  - { id: d, text: "Turning off guest file integrity alerts to prevent ticket queues from filling up" }
+answer: [a]
+explanation:
+  correct: "VMware Compliance and Configuration Management continuously monitors for unauthorized file changes and auto-remediates drifted systems back to the approved configuration baseline."
+  wrong:
+    b: "Quarterly manual audits leave misconfigured systems exposed for weeks and do not recover them automatically."
+    c: "Password expiration settings do not detect or restore altered configuration files."
+    d: "Suppressing alerts hides the damage instead of restoring compliant state."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

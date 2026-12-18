@@ -1,0 +1,31 @@
+id: vvfadm-q-0020
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A mission-critical database VM on vSAN was deployed with FTT=0 during testing. It now enters production and must tolerate a single host failure without downtime."
+question: "How does Storage Policy-Based Management (SPBM) address this change?"
+options:
+  - { id: a, text: "Delete and recreate the VM on a brand new physical cluster" }
+  - { id: b, text: "Reformat the entire vSAN datastore from scratch" }
+  - { id: c, text: "Keep FTT=0 because storage policies are permanently static after deployment" }
+  - { id: d, text: "Assign an updated SPBM policy with tolerance of a single failure (FTT=1) online" }
+answer: [d]
+explanation:
+  correct: "vSAN storage policies are not static and can be updated or reassigned online to adjust fault tolerance per VM."
+  wrong:
+    a: "Deleting the VM is unnecessary for policy updates."
+    b: "Reformatting the datastore would cause destructive downtime."
+    c: "SPBM policies can be modified dynamically after deployment."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/06/12/modernize-with-virtualized-storage/
+    title: "Modernize with Virtualized Storage"
+    checked: 2026-12-18
+    expect: ["vsan uses these policies to define the storage characteristics", "tolerance of a single failure", "policies are not static"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

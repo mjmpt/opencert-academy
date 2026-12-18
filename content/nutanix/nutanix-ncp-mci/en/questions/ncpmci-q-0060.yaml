@@ -1,0 +1,31 @@
+id: ncpmci-q-0060
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When deploying a new web VM into a Flow-secured application, the admin wants security rules to apply automatically without editing IP lists."
+question: "What should be assigned to the new VM?"
+options:
+  - { id: a, text: "A static MAC address override" }
+  - { id: b, text: "A local admin password only" }
+  - { id: c, text: "An IDE controller" }
+  - { id: d, text: "The matching Prism Central categories" }
+answer: [d]
+explanation:
+  correct: "Assigning the matching Prism Central categories (such as `AppType` and `AppTier`) attaches the VM to existing Flow policies automatically."
+  wrong:
+    a: "MAC overrides do not drive category-based Flow rules."
+    b: "Local passwords do not control network policy attachment."
+    c: "Disk bus types are unrelated to Flow policies."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

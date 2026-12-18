@@ -1,0 +1,31 @@
+id: vvfadm-q-0067
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When a developer deploys a new VM from a self-service catalog, the platform team wants to register DNS records, attach backups, and update the CMDB automatically."
+question: "Which automation feature enables these integrations?"
+options:
+  - { id: a, text: "Manual sticky notes on the server rack" }
+  - { id: b, text: "Disabling network firewalls" }
+  - { id: c, text: "Extensibility via workflows and scripts" }
+  - { id: d, text: "Turning off vCenter logging" }
+answer: [c]
+explanation:
+  correct: "Extensibility via workflows and scripts hooks provisioning and retirement events directly into IPAM, DNS, backup, and CMDB systems."
+  wrong:
+    a: "Manual notes are neither automated nor auditable."
+    b: "Disabling firewalls compromises security."
+    d: "Turning off logs removes operational visibility."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2024/10/28/vmware-cloud-foundation-automation-to-provide-iaas-via-a-self-service-catalog/
+    title: "VMware Cloud Foundation: Automation to Provide IaaS via a Self-Service Catalog"
+    checked: 2026-12-18
+    expect: ["extensibility via workflows and scripts", "self-service catalog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

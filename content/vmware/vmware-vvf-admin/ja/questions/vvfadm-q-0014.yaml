@@ -1,0 +1,16 @@
+id: vvfadm-q-0014
+exam: vmware-vvf-admin
+lang: ja
+scenario: "計画的なサーバー再起動のため、管理者は ESX ホストをメンテナンスモードへ切り替えました。"
+question: "ダウンタイムなしで稼働中 VM をホストから自動退避させるクラスターサービスはどれですか。"
+options:
+  - { id: a, text: "vSphere HA" }
+  - { id: b, text: "vMotion を用いる vSphere DRS" }
+  - { id: c, text: "vCenter ファイルベースバックアップ" }
+  - { id: d, text: "コンテンツライブラリ同期" }
+explanation:
+  correct: "vSphere DRS はメンテナンスモード中に vMotion を使用して稼働中 VM を生存ホストへ安全に退避させます。"
+  wrong:
+    a: "vSphere HA は予期せぬホスト障害後に VM を再起動する機能でありライブ移行ではありません。"
+    c: "vCenter バックアップは vCenter 構成データを保護します。"
+    d: "コンテンツライブラリ同期はテンプレートや ISO を複製します。"

@@ -1,0 +1,16 @@
+id: ncpus-q-0086
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ローリング Files 更新中、1 台の FSVM が再起動後にドメインへ正常再参加できず停止しました。"
+question: "エスカレーション前に管理者が最初に確認すべきことはどれですか。"
+options:
+  - { id: a, text: "Prism から該当 FSVM を完全削除する" }
+  - { id: b, text: "他 FSVM のサービス継続を確認し、タスク詳細・NTP・DNS・AD 到達性を点検する" }
+  - { id: c, text: "稼働中クラスター内で単体 FSVM のスナップショットを戻す" }
+  - { id: d, text: "Retry を 10 回連続クリックする" }
+explanation:
+  correct: "クライアント継続性を確認し、タスクエラー・NTP・DNS・AD 到達性を調べることで安全に原因を切り分けられます。"
+  wrong:
+    a: "稼働 FSVM の削除はサービス影響を招きます。"
+    c: "単体切り戻しはメタデータ不整合の危険があります。"
+    d: "盲目的リトライはロック悪化を招きます。"

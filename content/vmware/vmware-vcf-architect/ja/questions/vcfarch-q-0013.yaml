@@ -1,0 +1,16 @@
+id: vcfarch-q-0013
+exam: vmware-vcf-architect
+lang: ja
+scenario: "アーキテクトが VCF 9.0 クラスタの技術設計要素を AMPRS 品質フレームワーク (可用性、管理性、パフォーマンス、復旧性、セキュリティ) に対応付けています。"
+question: "1 ラックが電源喪失してもワークロードを停止させずに継続稼働できるよう vSAN fault domain を設計することは、主にどの AMPRS 品質に対処していますか。"
+options:
+  - { id: a, text: "可用性 (Availability)" }
+  - { id: b, text: "管理性 (Manageability)" }
+  - { id: c, text: "パフォーマンス (Performance)" }
+  - { id: d, text: "セキュリティ (Security)" }
+explanation:
+  correct: "可用性は、コンポーネント障害時にもサービスへのアクセスを維持し、停止を防ぐことに焦点を当てます。ラック間での vSAN fault domain 分離は、単一ラック電源障害時の継続稼働を直接支えます。"
+  wrong:
+    b: "管理性は、導入、監視、更新、日々の運用のしやすさを扱います。"
+    c: "パフォーマンスは、スループット、レイテンシ、IOPS、応答時間を扱います。"
+    d: "セキュリティは、機密性、完全性、認証、最小権限アクセスを扱います。"

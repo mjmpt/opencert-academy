@@ -1,0 +1,31 @@
+id: vvfadm-q-0027
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network administrator wants to verify end-to-end jumbo frame connectivity from a new host's VMkernel interface (`vmk1`) without packet fragmentation."
+question: "Which command option tests MTU reachability directly from ESX?"
+options:
+  - { id: a, text: "esxcli license list" }
+  - { id: b, text: "ping -c 1 localhost" }
+  - { id: c, text: "vmkping -I vmk1 -d -s 8972 <target-ip>" }
+  - { id: d, text: "nslookup <target-ip>" }
+answer: [c]
+explanation:
+  correct: "vmkping with -I (interface), -d (don't fragment), and -s 8972 tests 9000-byte end-to-end IP MTU on the specified VMkernel adapter."
+  wrong:
+    a: "esxcli license list inspects licensing, not network MTU."
+    b: "Pinging localhost does not leave the host or test MTU."
+    d: "nslookup tests DNS resolution rather than packet fragmentation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modernize-networking-in-vcf-9-0/
+    title: "VMware Cloud Foundation 9.0 Networking Re-imagines the Cloud Operating Model for Private Clouds"
+    checked: 2026-12-18
+    expect: ["virtual private cloud (vpc)-ready out of the box", "isolated, policy-driven virtual networks", "transit gateways simplify the integration with the physical fabric"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

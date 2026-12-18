@@ -1,0 +1,31 @@
+id: vvfadm-q-0004
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A midsize enterprise runs multiple vSphere clusters and wants integrated operations, capacity planning, and container readiness without adopting a full private cloud automation stack."
+question: "Which platform choice best matches these requirements?"
+options:
+  - { id: a, text: "Standalone unmanaged ESX hosts" }
+  - { id: b, text: "Desktop virtualization software" }
+  - { id: c, text: "Public cloud object storage only" }
+  - { id: d, text: "VMware vSphere Foundation (VVF)" }
+answer: [d]
+explanation:
+  correct: "VVF packages core vSphere virtualization with integrated operations, storage flexibility, and Kubernetes readiness."
+  wrong:
+    a: "Standalone ESX hosts lack centralized operations, capacity analytics, and multi-cluster governance."
+    b: "Desktop virtualization does not address enterprise cluster operations."
+    c: "Public cloud object storage alone does not run vSphere clusters or workloads."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,54 @@
+# Facts checked against the VMware Certification page and VCF 9.0 Architect exam guide PDF on 2026-12-18.
+exams:
+  - id: vmware-vcf-architect
+    vendor: VMware
+    name: "VMware Certified Professional: VMware Cloud Foundation Architect"
+    code: 2V0-13.25
+    version: "2V0-13.25 Exam Guide, November 2026"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "The Broadcom certification program offers VCP VCF exams in English and Japanese."
+    question_count: "60 items"
+    question_types: [multiple choice, multiple selection]
+    duration_minutes: 135
+    passing_score: "300 (scaled)"
+    aliases: ["VCP-VCF Architect", "VCF Architect", "VCF 9 Architect", "AMPRS", "2V0-13.25"]
+    practice: { questions: 60, minutes: 135, percent: true, pass: 70, estimated: [pass], note: "The 70% practice target is an editorial estimate. Broadcom reports a scaled passing score of 300 and does not provide a percentage conversion in the exam guide." }
+    price_usd: "250"
+    retirement: not stated
+    level: professional
+    checked: 2026-12-18
+    version_notes: "The exam guide lists no testable objectives in Sections 4 or 5. Tested sections are Sections 1, 2, and 3."
+    sources:
+      - https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-architect
+      - https://docs.broadcom.com/doc/vmware-cloud-foundation-architect-exam-guide
+    domains:
+      - id: vmware-vcf-arch-1
+        name: IT Architectures, Technologies, Standards
+        objectives:
+          - { id: vmware-vcf-arch-1.1, name: "Differentiate between business and technical requirements" }
+          - { id: vmware-vcf-arch-1.2, name: "Differentiate between a Conceptual Model, logical design and physical design" }
+          - { id: vmware-vcf-arch-1.3, name: "Differentiate between requirements, assumptions, constraints and risks" }
+          - { id: vmware-vcf-arch-1.4, name: "Differentiate between availability, manageability, performance, recoverability and security (AMPRS)" }
+          - { id: vmware-vcf-arch-1.5, name: "Develop and document a risk mitigation strategy" }
+          - { id: vmware-vcf-arch-1.6, name: "Document design decisions" }
+          - { id: vmware-vcf-arch-1.7, name: "Develop a design validation strategy" }
+      - id: vmware-vcf-arch-2
+        name: VMware Cloud Foundation (VCF) Fundamentals
+        objectives:
+          - { id: vmware-vcf-arch-2.1, name: "Based on a scenario, differentiate between VCF architecture options" }
+      - id: vmware-vcf-arch-3
+        name: Plan and Design
+        objectives:
+          - { id: vmware-vcf-arch-3.1, name: "Gather and analyze business objectives and requirements" }
+          - { id: vmware-vcf-arch-3.2, name: "Given a set of business objectives, create a conceptual model" }
+          - { id: vmware-vcf-arch-3.3, name: "Create VMware Cloud Foundation (VCF) logical designs" }
+          - { id: vmware-vcf-arch-3.4, name: "Create VMware Cloud Foundation (VCF) physical designs" }
+          - { id: vmware-vcf-arch-3.5, name: "Design for Availability" }
+          - { id: vmware-vcf-arch-3.6, name: "Design for Manageability" }
+          - { id: vmware-vcf-arch-3.7, name: "Design for Performance" }
+          - { id: vmware-vcf-arch-3.8, name: "Design for Recoverability" }
+          - { id: vmware-vcf-arch-3.9, name: "Design for Security" }
+          - { id: vmware-vcf-arch-3.10, name: "Design a Workload Migration / Onboarding strategy" }
+          - { id: vmware-vcf-arch-3.11, name: "Design a consumption strategy for VMware Cloud Foundation (VCF)" }
+          - { id: vmware-vcf-arch-3.12, name: "Design a monitoring strategy for VMware Cloud Foundation (VCF)" }

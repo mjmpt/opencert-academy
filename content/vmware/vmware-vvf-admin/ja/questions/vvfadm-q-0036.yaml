@@ -1,0 +1,16 @@
+id: vvfadm-q-0036
+exam: vmware-vvf-admin
+lang: ja
+scenario: "VKS Quickstart を実行する際、管理者は Supervisor 用のストレージおよびネットワーク設定を指定する必要があります。"
+question: "有効化時に必須となる組み合わせはどれですか。"
+options:
+  - { id: a, text: "パブリック IP アドレスのみ (ストレージ不要)" }
+  - { id: b, text: "ローカル FAT32 パーティションと未ルーティングのループバック NIC" }
+  - { id: c, text: "従来のベースライン更新グループのみ" }
+  - { id: d, text: "ストレージポリシー、管理ネットワーク、ワークロードネットワーク" }
+explanation:
+  correct: "VKS Quickstart で Supervisor を有効化するには、ストレージポリシーと構成済みの管理ネットワークおよびワークロードネットワークが必要です。"
+  wrong:
+    a: "Supervisor 制御プレーン VM や永続ボリュームにはストレージポリシーが必須です。"
+    b: "ループバック NIC と FAT32 パーティションは無効です。"
+    c: "従来のベースラインは VKS Quickstart の前提条件と無関係です。"

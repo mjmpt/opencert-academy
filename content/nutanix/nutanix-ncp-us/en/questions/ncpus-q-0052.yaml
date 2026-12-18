@@ -1,0 +1,31 @@
+id: ncpus-q-0052
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a compromised laptop encrypts files inside a finance share before containment, operations needs to restore the share rapidly."
+question: "How does Data Lens accelerate recovery?"
+options:
+  - { id: a, text: "Manually decrypting each file with random keys" }
+  - { id: b, text: "Reinstalling Windows on all domain controllers" }
+  - { id: c, text: "Waiting for weekly off-site tape couriers" }
+  - { id: d, text: "Using 1-click recovery to restore from the last good snapshot" }
+answer: [d]
+explanation:
+  correct: "Data Lens supports instant data restore with 1-click recovery using the last good snapshot prior to the anomaly."
+  wrong:
+    a: "Random keys cannot decrypt ransomware-encrypted files."
+    b: "Reinstalling domain controllers does not restore encrypted share data."
+    c: "Tape couriers introduce long downtime compared to snapshot recovery."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["instant data restore with 1-click recovery", "actionable audit trails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

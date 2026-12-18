@@ -39,9 +39,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 103 current courses and one retired course across 29 vendor catalogs |
-| Lessons | 11,703 including 3,403 English originals |
-| Practice questions | 35,265 across all course languages |
+| Courses | 107 current courses and one retired course across 29 vendor catalogs |
+| Lessons | 11,823 including 3,463 English originals |
+| Practice questions | 35,913 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -64,7 +64,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Linux Professional Institute | [DevOps Tools Engineer](content/lpi/lpi-devops-200/en/intro.md), [Web Development Essentials](content/lpi/lpi-web/en/intro.md) |
 | Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-802 (Windows Server and Hyper-V)](content/microsoft/az-802/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md) |
 | NVIDIA | [NCA-AIIO](content/nvidia/nca-aiio/en/intro.md), [NCA-GENL](content/nvidia/nca-genl/en/intro.md) |
-| Nutanix | [NCA 7.5](content/nutanix/nutanix-nca/en/intro.md) |
+| Nutanix | [NCA 7.5](content/nutanix/nutanix-nca/en/intro.md), [NCP-MCI 7.5](content/nutanix/nutanix-ncp-mci/en/intro.md), [NCP-US 7.5](content/nutanix/nutanix-ncp-us/en/intro.md) |
 | Oracle | [Java Foundations](content/oracle/oracle-1z0-811/en/intro.md), [Java SE 25 Developer Professional](content/oracle/oracle-1z0-831/en/intro.md) |
 | PMI | [PMP](content/pmi/pmp/en/intro.md) |
 | PeopleCert | [ITIL Foundation (Version 5)](content/peoplecert/itil5f/en/intro.md) |
@@ -75,7 +75,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Salesforce | [Salesforce Certified Platform Administrator](content/salesforce/sf-admin/en/intro.md) |
 | Scrum.org | [PSM I](content/scrum-org/psm-i/en/intro.md) |
 | ServiceNow | [Certified System Administrator (CSA)](content/servicenow/snow-csa/en/intro.md) |
-| VMware | [2V0-17.25 (VMware Cloud Foundation Administrator)](content/vmware/vmware-vcf-admin/en/intro.md) |
+| VMware | [2V0-13.25 (VMware Cloud Foundation Architect)](content/vmware/vmware-vcf-architect/en/intro.md), [2V0-16.25 (VMware vSphere Foundation Administrator)](content/vmware/vmware-vvf-admin/en/intro.md), [2V0-17.25 (VMware Cloud Foundation Administrator)](content/vmware/vmware-vcf-admin/en/intro.md) |
 
 The [certification paths](https://opencertacademy.org/en/paths/) also link to vendor training and certifications. The Citrix map groups EUC, NetScaler and Security by experience level. Citrix lists available exams through Webassessor after sign-in. Veeam lists training requirements for VMCE+ and VMCSE on its certification page.
 

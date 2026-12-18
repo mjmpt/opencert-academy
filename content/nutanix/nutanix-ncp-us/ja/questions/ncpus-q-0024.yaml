@@ -1,0 +1,16 @@
+id: ncpus-q-0024
+exam: nutanix-ncp-us
+lang: ja
+scenario: "NUS PRO 環境の重要な病院共有で、近接する二つのデータセンター棟間でほぼゼロの RPO が求められています。"
+question: "この Files 要件に適した高度レプリケーション機能はどれですか。"
+options:
+  - { id: a, text: "ユーザー単位ソフトクォータ通知" }
+  - { id: b, text: "オブジェクトタグ付けのみ" }
+  - { id: c, text: "FSVM の圧縮無効化" }
+  - { id: d, text: "Metro File Sync（必要な高度レプリケーションライセンス付き）" }
+explanation:
+  correct: "NUS PRO では厳格な RPO 要件向けに Metro File Sync や File Server Near-Sync などの高度レプリケーション機能を利用できます。"
+  wrong:
+    a: "クォータは容量管理でありサイト間複製ではありません。"
+    b: "タグ付けは Objects のメタデータ整理機能です。"
+    c: "圧縮無効化はレプリケーション機能ではありません。"

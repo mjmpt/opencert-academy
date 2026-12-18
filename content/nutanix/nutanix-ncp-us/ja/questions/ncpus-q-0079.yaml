@@ -1,0 +1,16 @@
+id: ncpus-q-0079
+exam: nutanix-ncp-us
+lang: ja
+scenario: "新規構築した物理サーバーの iSCSI イニシエーターを Nutanix クラスターへ向けましたが、Volume Group ターゲットが 0 件です。"
+question: "検出失敗を切り分ける最初の確認事項はどれですか。"
+options:
+  - { id: a, text: "Objects バケットで WORM を有効化する" }
+  - { id: b, text: "File Analytics にランサムウェア署名を追加する" }
+  - { id: c, text: "外部 DSIP 設定、VLAN ルーティング、TCP 3260 到達性を確認する" }
+  - { id: d, text: "FSVM メモリを 8 GB 増設する" }
+explanation:
+  correct: "外部 iSCSI ターゲット検出には、正しい VLAN と TCP 3260 で到達可能な外部 DSIP が必須です。"
+  wrong:
+    a: "WORM は Objects 機能です。"
+    b: "Data Lens 署名は無関係です。"
+    d: "FSVM は Files 用であり Volumes ターゲットではありません。"

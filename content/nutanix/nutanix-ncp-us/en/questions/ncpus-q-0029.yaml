@@ -1,0 +1,31 @@
+id: ncpus-q-0029
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator mistakenly attaches an exclusive-mode Volume Group directly to two independent, non-clustered Linux servers for simultaneous writes."
+question: "What is the primary risk of allowing two standalone OS instances to write to the same block device?"
+options:
+  - { id: a, text: "Severe file-system corruption" }
+  - { id: b, text: "Automatic conversion to S3 object storage" }
+  - { id: c, text: "Higher compression ratios" }
+  - { id: d, text: "Instant Kerberos password expiry" }
+answer: [a]
+explanation:
+  correct: "Block volumes lack built-in file-system locking; without cluster-aware software coordinating writes, simultaneous writes from two independent hosts corrupt the file system."
+  wrong:
+    b: "Block devices do not auto-convert to S3 storage."
+    c: "Concurrent conflicting writes corrupt data rather than improving compression."
+    d: "Block attachment does not affect Kerberos passwords."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0072
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator connects to a Files SMB share during testing using its raw IP address and encounters authentication failures in a Kerberos-enforced domain."
+question: "Why should SMB access testing use the file server FQDN instead of the raw IP?"
+options:
+  - { id: a, text: "IP addresses cannot carry TCP port 445 traffic" }
+  - { id: b, text: "Raw IP connections automatically trigger WORM locks" }
+  - { id: c, text: "FQDNs bypass all NTFS ACL checks" }
+  - { id: d, text: "Kerberos authentication requires matching DNS/FQDN service principal names" }
+answer: [d]
+explanation:
+  correct: "Kerberos requires service principal resolution tied to the FQDN; accessing by raw IP breaks Kerberos when NTLM fallback is restricted."
+  wrong:
+    a: "TCP 445 works over IP; the issue is Kerberos authentication, not TCP routing."
+    b: "WORM locks apply to Objects, not SMB IP connections."
+    c: "FQDNs still enforce full NTFS ACL checks."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["visibility for capacity utilization", "identify growth patterns and trends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

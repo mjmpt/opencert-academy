@@ -1,0 +1,31 @@
+id: ncpus-q-0019
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A university deploys Nutanix Files for 5,000 student home directories accessed concurrently every morning."
+question: "Which share type best distributes load across multiple FSVMs?"
+options:
+  - { id: a, text: "Standard share" }
+  - { id: b, text: "Anonymous read-only export" }
+  - { id: c, text: "Distributed share" }
+  - { id: d, text: "Single-host loopback share" }
+answer: [c]
+explanation:
+  correct: "Distributed shares spread top-level directories across multiple FSVMs automatically, making them ideal for home directories and high-concurrency VDI profiles."
+  wrong:
+    a: "Standard shares are primarily served by one FSVM and can bottleneck high concurrency."
+    b: "Anonymous read-only access does not fit writable user home directories."
+    d: "Loopback shares do not exist for multi-FSVM load balancing."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpmci-q-0032
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "データベースチームが 4 ノード AHV クラスターに冗長 SQL ノード 2 台を展開し、同一物理ホスト上で絶対稼働させないよう求めました。"
+question: "この要件を満たす配置ポリシーはどれですか。"
+options:
+  - { id: a, text: "両 VM を Host 1 へ固定する VM-Host Affinity" }
+  - { id: b, text: "AHV HA の無効化" }
+  - { id: c, text: "Flow Quarantine ポリシー" }
+  - { id: d, text: "両 SQL VM を対象とする VM-VM Anti-Affinity ポリシー" }
+explanation:
+  correct: "VM-VM Anti-Affinity は冗長ペア VM を必ず別ホストへ配置し、1 台の障害で両方停止する事態を防ぎます。"
+  wrong:
+    a: "両 VM の同一ホスト固定は単一障害点になります。"
+    b: "HA 無効化は障害時の可用性を下げます。"
+    c: "Quarantine は侵害疑い VM のネットワーク隔離用です。"

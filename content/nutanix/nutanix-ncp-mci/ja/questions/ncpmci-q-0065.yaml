@@ -1,0 +1,16 @@
+id: ncpmci-q-0065
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "プライマリクラスターの壊滅的障害後にスケールアウト Prism Central を復元するための DR 手順書を整備しています。"
+question: "復元開始前に復旧先クラスターで確認すべき前提条件はどれですか。"
+options:
+  - { id: a, text: "十分な CPU/メモリ/ストレージ余力、バックアップ先への到達性、IP/VIP/DNS 準備" }
+  - { id: b, text: "IDE 光学ドライブのみ" }
+  - { id: c, text: "復旧先クラスターでの NTP 無効化" }
+  - { id: d, text: "全登録クラスター記録の削除" }
+explanation:
+  correct: "健全な復旧先クラスターへの復元には、リソース余力、バックアップ先到達性、IP/VIP/DNS の事前準備が不可欠です。"
+  wrong:
+    b: "IDE ドライブは復元と無関係です。"
+    c: "認証とサービス健全性のため NTP は有効に保ちます。"
+    d: "検証に必要な記録を削除してはいけません。"

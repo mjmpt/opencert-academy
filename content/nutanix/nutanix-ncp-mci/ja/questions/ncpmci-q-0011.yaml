@@ -1,0 +1,16 @@
+id: ncpmci-q-0011
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "5 ノード AHV クラスター上で 3 VM スケールアウト構成の Prism Central を運用しています。"
+question: "これら 3 台の Prism Central VM は物理ホスト上へどう配置すべきですか。"
+options:
+  - { id: a, text: "遅延最小化のため同一ホストへ固定する" }
+  - { id: b, text: "ネットワークなしで配置する" }
+  - { id: c, text: "アンチアフィニティで別々の物理ホストへ分散させる" }
+  - { id: d, text: "同一ゲスト OS 内に配置する" }
+explanation:
+  correct: "別々の物理ホストへ分散配置することで、1 台の障害で管理プレーン全体が停止するのを防ぎます。"
+  wrong:
+    a: "全 3 VM を同じホストに置くと単一障害点になります。"
+    b: "Prism Central にはクラスター管理用ネットワークが必要です。"
+    d: "各スケールアウトノードは独立した VM です。"

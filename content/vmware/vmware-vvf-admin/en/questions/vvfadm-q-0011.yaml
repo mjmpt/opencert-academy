@@ -1,0 +1,31 @@
+id: vvfadm-q-0011
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host experiences severe memory overcommitment and must reclaim memory from running virtual machines."
+question: "Which memory reclamation mechanism causes the most severe workload latency spikes?"
+options:
+  - { id: a, text: "Transparent page sharing" }
+  - { id: b, text: "Cooperative memory ballooning via VMware Tools" }
+  - { id: c, text: "Host-level swapping of active VM memory pages to disk" }
+  - { id: d, text: "Normal memory allocation with spare RAM" }
+answer: [c]
+explanation:
+  correct: "Host-level swapping writes active guest memory pages to disk as a last resort, introducing severe disk latency."
+  wrong:
+    a: "Transparent page sharing deduplicates identical pages with minimal latency impact."
+    b: "Ballooning reclaims idle guest memory cooperatively before swapping occurs."
+    d: "Normal allocation with spare RAM introduces no reclamation latency."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

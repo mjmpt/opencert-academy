@@ -1,0 +1,31 @@
+id: vvfadm-q-0034
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform administrator wants three software teams to deploy Kubernetes workloads on the same Supervisor cluster without seeing each other's resources or exceeding CPU limits."
+question: "Which construct provides those resource boundaries and RBAC isolation?"
+options:
+  - { id: a, text: "Shared root vCenter login" }
+  - { id: b, text: "Dedicated vSphere Namespaces" }
+  - { id: c, text: "Local ESX SSH accounts" }
+  - { id: d, text: "A single unpartitioned VM folder" }
+answer: [b]
+explanation:
+  correct: "vSphere Namespaces create governance and resource boundaries with dedicated permissions, quotas, and storage policies."
+  wrong:
+    a: "Sharing root login removes isolation and auditability."
+    c: "ESX SSH accounts are inappropriate for developer workloads."
+    d: "A plain VM folder does not enforce Kubernetes quotas or namespace API isolation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["control plan, referred to as the vsphere supervisor", "vsphere namespaces", "resource boundaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

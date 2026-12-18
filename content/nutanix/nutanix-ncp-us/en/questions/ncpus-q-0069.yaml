@@ -1,0 +1,31 @@
+id: ncpus-q-0069
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On a multiprotocol share, Linux users can open files created by Linux clients but receive Permission Denied on files created by Windows users."
+question: "Which configuration issue should the administrator inspect first?"
+options:
+  - { id: a, text: "Native protocol setting and AD SID to UNIX UID/GID user mapping" }
+  - { id: b, text: "Jumbo frame MTU on the backup switch" }
+  - { id: c, text: "Data Lens signature count" }
+  - { id: d, text: "Object versioning on an unrelated bucket" }
+answer: [a]
+explanation:
+  correct: "Missing or incorrect multiprotocol user mapping prevents translating Windows SIDs to Linux UIDs/GIDs accurately, causing cross-OS permission failures."
+  wrong:
+    b: "MTU mismatches cause stalls or drops, not deterministic cross-OS ACL denials."
+    c: "Ransomware signatures do not cause normal Windows-to-Linux mapping errors."
+    d: "Objects versioning is unrelated to Files multiprotocol ACLs."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

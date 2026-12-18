@@ -1,0 +1,16 @@
+id: ncpmci-q-0014
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が上位スイッチで LACP を構成せずに、AHV でアクティブ/アクティブのアップリンク負荷分散を実現したいと考えています。"
+question: "この要件に合うボンドモードはどれですか。"
+options:
+  - { id: a, text: "Active-Backup" }
+  - { id: b, text: "Balance-SLB" }
+  - { id: c, text: "Balance-TCP" }
+  - { id: d, text: "静的 Geneve トンネル" }
+explanation:
+  correct: "Balance-SLB はスイッチ側 LACP なしで、送信元 MAC と VLAN に基づき複数アップリンクへ負荷分散します。"
+  wrong:
+    a: "Active-Backup は同時に 1 本のアップリンクのみで通信します。"
+    c: "Balance-TCP はスイッチ側で LACP（802.3ad）が必須です。"
+    d: "Geneve はオーバーレイトンネルプロトコルでありボンドモードではありません。"

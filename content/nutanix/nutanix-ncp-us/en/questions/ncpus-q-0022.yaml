@@ -1,0 +1,31 @@
+id: ncpus-q-0022
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Windows engineers create CAD drawings over SMB, and Linux compute nodes must read the same drawings over NFS with consistent permissions."
+question: "What is required when configuring multiprotocol access on Nutanix Files?"
+options:
+  - { id: a, text: "Disable all authentication on both SMB and NFS" }
+  - { id: b, text: "Choose a native protocol and configure consistent AD SID to UNIX UID/GID user mapping" }
+  - { id: c, text: "Mount the same share twice as an iSCSI Volume Group" }
+  - { id: d, text: "Force Windows clients to install NFSv2 only" }
+answer: [b]
+explanation:
+  correct: "Multiprotocol access requires selecting a native protocol for permission enforcement and defining deterministic user mapping between Active Directory SIDs and UNIX UIDs/GIDs."
+  wrong:
+    a: "Disabling authentication creates severe security exposure."
+    c: "Volumes block storage is separate from Files multiprotocol shares."
+    d: "Clients should keep their standard native protocols (SMB and NFS)."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0025
+exam: nutanix-ncp-us
+lang: ja
+scenario: "データベースチームが、同じ AOS クラスターから AHV 仮想マシンと物理ベアメタルサーバーの両方へブロックストレージを提供したいと依頼しています。"
+question: "この要件を満たす Nutanix Unified Storage サービスはどれですか。"
+options:
+  - { id: a, text: "Nutanix Volumes" }
+  - { id: b, text: "Nutanix Data Lens" }
+  - { id: c, text: "Nutanix Files 標準共有" }
+  - { id: d, text: "Nutanix Objects WORM バケット" }
+explanation:
+  correct: "Nutanix Volumes は AOS 上のスケールアウト型ブロックストレージであり、VM と外部 iSCSI クライアントから同時アクセス可能です。"
+  wrong:
+    b: "Data Lens は分析・ランサムウェア防御サービスです。"
+    c: "Files は SMB/NFS ファイル共有向けです。"
+    d: "Objects は S3 オブジェクトストレージ向けです。"

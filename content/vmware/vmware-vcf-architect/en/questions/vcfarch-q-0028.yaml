@@ -1,0 +1,31 @@
+id: vcfarch-q-0028
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise wants to move from ticket-driven virtualization provisioning to a modern private cloud offering self-service automation catalogs, standardized infrastructure governance, and integrated operations."
+question: "Which architecture option best aligns with these goals?"
+options:
+  - { id: a, text: "Standalone hypervisors managed manually with custom PowerCLI scripts per ticket." }
+  - { id: b, text: "Multiple disconnected vSphere clusters with no automation or operations platform." }
+  - { id: c, text: "A single physical server per developer team without shared virtualization." }
+  - { id: d, text: "VMware Cloud Foundation 9.0 private cloud integrating core virtualization with VCF Automation and VCF Operations." }
+answer: [d]
+explanation:
+  correct: "VCF 9.0 delivers a unified private cloud platform combining core virtualization with VCF Automation for self-service consumption and VCF Operations for monitoring and governance."
+  wrong:
+    a: "Ticket-driven PowerCLI scripts perpetuate the manual provisioning bottleneck leadership wants to replace."
+    b: "Disconnected clusters without automation or operations fail to deliver self-service or standardized governance."
+    c: "Dedicated physical servers per team eliminate pooling efficiency and slow provisioning."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

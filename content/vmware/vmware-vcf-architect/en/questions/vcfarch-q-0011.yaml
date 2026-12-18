@@ -1,0 +1,31 @@
+id: vcfarch-q-0011
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An architect audits a proposed storage rack layout and notices that until separate vSAN fault domains are configured, a single top-of-rack switch outage could take down half the cluster's storage witnesses or objects."
+question: "What is this finding in standard architecture terminology?"
+options:
+  - { id: a, text: "Business requirement" }
+  - { id: b, text: "Design assumption" }
+  - { id: c, text: "Regulatory constraint" }
+  - { id: d, text: "Risk" }
+answer: [d]
+explanation:
+  correct: "A risk identifies a possible event and its negative consequence if it occurs. Here, the potential top-of-rack switch outage causing storage impact before fault domains are separated is a technical risk requiring mitigation."
+  wrong:
+    a: "A business requirement states a desired organizational outcome, not a failure hazard."
+    b: "An assumption is an unverified belief used to proceed with planning, whereas this describes a concrete failure exposure."
+    c: "A regulatory constraint is an externally mandated rule, not a hardware failure scenario."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

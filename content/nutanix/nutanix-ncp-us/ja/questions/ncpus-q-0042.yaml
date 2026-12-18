@@ -1,0 +1,16 @@
+id: ncpus-q-0042
+exam: nutanix-ncp-us
+lang: ja
+scenario: "別クラスターや別リージョン間でのオフサイト災害復旧を実現する Nutanix Objects の機能はどれですか。"
+question: "該当する Objects 可用性機能を選んでください。"
+options:
+  - { id: a, text: "ローカルユーザークォータのみ" }
+  - { id: b, text: "Geo 分散冗長性 / レプリケーション" }
+  - { id: c, text: "ホスト別 IPMI シリアルログ" }
+  - { id: d, text: "単一ノード RAM ディスクキャッシュ" }
+explanation:
+  correct: "Nutanix Objects は geo 分散冗長性により、クラスター間やリージョン間でオフサイト災害復旧を実現します。"
+  wrong:
+    a: "クォータは消費量制御でありオフサイト複製ではありません。"
+    c: "IPMI ログはハードウェア診断用です。"
+    d: "RAM ディスクは揮発性かつ単一ノードです。"

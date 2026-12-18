@@ -1,0 +1,16 @@
+id: ncpus-q-0088
+exam: nutanix-ncp-us
+lang: ja
+scenario: "制限されたデータセンターでのローリング Objects 更新中、バンドル取得時にチェックサムエラーまたはタイムアウトが発生しました。"
+question: "最も可能性が高い原因はどれですか。"
+options:
+  - { id: a, text: "Windows PC の SMB 個人クォータ到達" }
+  - { id: b, text: "iSCSI CHAP シークレット不一致" }
+  - { id: c, text: "アーカイブバケットの WORM 期限切れ" }
+  - { id: d, text: "プロキシ/ファイアウォールによるリポジトリ遮断またはオフラインバンドル破損" }
+explanation:
+  correct: "取得タイムアウトやチェックサムエラーは、プロキシ/FW 遮断、DNS 不良、またはオフラインバンドル破損が主因です。"
+  wrong:
+    a: "PC の SMB クォータは無関係です。"
+    b: "CHAP は Volumes の設定です。"
+    c: "WORM はバンドル取得と無関係です。"

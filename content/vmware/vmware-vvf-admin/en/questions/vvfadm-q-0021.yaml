@@ -1,0 +1,31 @@
+id: vvfadm-q-0021
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A six-host vSAN cluster is spread evenly across three server racks. Each rack has one top-of-rack switch."
+question: "How should the administrator protect data if one entire rack switch fails?"
+options:
+  - { id: a, text: "Group the hosts in each rack into a named vSAN fault domain" }
+  - { id: b, text: "Disable FTT policies across the cluster" }
+  - { id: c, text: "Move all witness objects into Rack 1" }
+  - { id: d, text: "Replace all uplinks with a single ungrouped standard switch" }
+answer: [a]
+explanation:
+  correct: "Named fault domains align vSAN object placement with physical racks so mirror copies do not share one rack switch."
+  wrong:
+    b: "Disabling FTT removes all data redundancy."
+    c: "Placing all witness objects in one rack creates a single point of failure."
+    d: "Removing redundancy increases outage risk."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/06/12/modernize-with-virtualized-storage/
+    title: "Modernize with Virtualized Storage"
+    checked: 2026-12-18
+    expect: ["vsan uses these policies to define the storage characteristics", "tolerance of a single failure", "policies are not static"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

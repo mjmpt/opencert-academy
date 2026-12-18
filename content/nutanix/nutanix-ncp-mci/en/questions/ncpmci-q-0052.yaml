@@ -1,0 +1,31 @@
+id: ncpmci-q-0052
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Before starting a large Move migration plan, an engineer reviews source VM configuration details."
+question: "Which source VM condition should be cleaned up or addressed BEFORE seeding begins?"
+options:
+  - { id: a, text: "Assigned Prism Central categories" }
+  - { id: b, text: "Enabled NTP client" }
+  - { id: c, text: "Standard VirtIO readiness" }
+  - { id: d, text: "Deep, stale snapshot chains on the source hypervisor" }
+answer: [d]
+explanation:
+  correct: "Clearing stale snapshot chains before seeding speeds change tracking and avoids unnecessary migration overhead."
+  wrong:
+    a: "Prism Central categories are applied cleanly on the target AHV cluster."
+    b: "NTP should remain enabled for accurate logs."
+    c: "VirtIO readiness helps Windows guests boot cleanly on AHV."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

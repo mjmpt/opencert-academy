@@ -1,0 +1,16 @@
+id: ncpus-q-0003
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ある企業がバックアップとビデオ監視向けにハイブリッドクラスター上で Files と Objects を使う計画を立てています。"
+question: "この導入に適した NUS ライセンス階層はどれですか。"
+options:
+  - { id: a, text: "NUS PRO のみ" }
+  - { id: b, text: "NUS なしの NCI Essentials" }
+  - { id: c, text: "NUS STARTER" }
+  - { id: d, text: "Data Lens オンプレミスのみ" }
+explanation:
+  correct: "NUS STARTER はバックアップ、アーカイブ、ビデオ監視などのハイブリッド低コスト大容量用途向けで、Files と Objects を提供します。"
+  wrong:
+    a: "PRO はオールフラッシュや高ランダム IO、Volumes も必要な用途向けです。"
+    b: "NCI Essentials のみでは Files/Objects の NUS ライセンスになりません。"
+    d: "Data Lens はセキュリティ/分析サービスでありストレージ階層ではありません。"

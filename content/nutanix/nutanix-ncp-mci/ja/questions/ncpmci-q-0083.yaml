@@ -1,0 +1,16 @@
+id: ncpmci-q-0083
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "継続的なプラットフォームエラーについて Nutanix Support ケースを起票した際、該当時間帯の診断アーカイブを求められました。"
+question: "この診断バンドルを生成する Prism 機能はどれですか。"
+options:
+  - { id: a, text: "Foundation Central" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Log Collector" }
+  - { id: d, text: "Image Service" }
+explanation:
+  correct: "Log Collector はクラスター内各コンポーネントの診断ログを集約し、サポート解析用バンドルを生成します。"
+  wrong:
+    a: "Foundation Central は初期展開用です。"
+    b: "Nutanix Move は VM 移行用です。"
+    d: "Image Service はイメージ保管用です。"

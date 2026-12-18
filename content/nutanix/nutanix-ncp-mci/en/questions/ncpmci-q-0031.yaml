@@ -1,0 +1,31 @@
+id: ncpmci-q-0031
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An AHV host fails unexpectedly during peak hours, and several production VMs were running on that host."
+question: "Which built-in AHV feature automatically restarts those affected VMs on surviving healthy hosts?"
+options:
+  - { id: a, text: "Live Migration" }
+  - { id: b, text: "Flow Isolation Policy" }
+  - { id: c, text: "High Availability (HA)" }
+  - { id: d, text: "Erasure Coding (EC-X)" }
+answer: [c]
+explanation:
+  correct: "AHV High Availability (HA) detects host failure and automatically restarts affected VMs on surviving hosts in the cluster."
+  wrong:
+    a: "Live Migration moves running VMs proactively during planned events without downtime."
+    b: "Flow Isolation controls network traffic rather than VM restarts."
+    d: "EC-X optimizes cold storage capacity."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["high availability (ha)", "live migration", "managed entirely through nutanix prism"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

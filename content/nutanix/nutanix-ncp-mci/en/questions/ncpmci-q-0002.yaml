@@ -1,0 +1,31 @@
+id: ncpmci-q-0002
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A project architect proposes Redundancy Factor 3 (RF3) for a newly purchased four-node branch cluster."
+question: "Why should the deployment engineer reject this RF3 request on the four-node cluster?"
+options:
+  - { id: a, text: "RF3 is only supported on hybrid HDD clusters" }
+  - { id: b, text: "RF3 requires a minimum of five nodes to maintain three separate copies" }
+  - { id: c, text: "RF3 disables Prism Central registration" }
+  - { id: d, text: "RF3 requires external iSCSI storage arrays" }
+answer: [b]
+explanation:
+  correct: "RF3 keeps three separate replicas of data across distinct nodes and therefore requires at least five nodes."
+  wrong:
+    a: "RF3 works on all-flash and NVMe clusters as well as hybrid deployments."
+    c: "RF3 does not prevent a cluster from registering with Prism Central."
+    d: "AOS uses internal node storage rather than external iSCSI arrays for resiliency."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

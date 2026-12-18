@@ -1,0 +1,16 @@
+id: vvfadm-q-0001
+exam: vmware-vvf-admin
+lang: ja
+scenario: "運用チームは週末のアップグレード時間帯に vCenter 9.0 を展開し、既存の ESX ホスト群を管理しようとしています。"
+question: "vCenter 9.0 が管理できる最小の ESX バージョンはどれですか。"
+options:
+  - { id: a, text: "ESX 8.0" }
+  - { id: b, text: "ESX 7.0 Update 3" }
+  - { id: c, text: "ESX 6.7 Update 3" }
+  - { id: d, text: "ESX 9.0 のみ" }
+explanation:
+  correct: "vCenter 9.0 が管理できる最小ハイパーバイザーバージョンは ESX 8.0 です。"
+  wrong:
+    b: "ESX 7.x ホストは vCenter 9.0 の最小サポートバージョンを下回っています。"
+    c: "ESX 6.7 は vCenter 9.0 による管理対象外です。"
+    d: "vCenter 9.0 は ESX 9.0 に加えて ESX 8.0 ホストも管理できます。"

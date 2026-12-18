@@ -1,0 +1,16 @@
+id: ncpus-q-0077
+exam: nutanix-ncp-us
+lang: ja
+scenario: "監視アラートにより、Objects バケットの使用量が通常一覧の現行オブジェクト容量の 2 倍あることが判明しました。"
+question: "バケット内で確認すべき二つの隠れた容量要因はどれですか。"
+options:
+  - { id: a, text: "非現行オブジェクトバージョンと未完了マルチパートアップロード" }
+  - { id: b, text: "FSVM ホームディレクトリと iSCSI LUN" }
+  - { id: c, text: "Active Directory GPO と DNS 逆引きゾーン" }
+  - { id: d, text: "ローカルブラウザ履歴" }
+explanation:
+  correct: "通常一覧は現行オブジェクトのみを表示するため、非現行バージョンと中断された未完了マルチパート断片が隠れた容量を消費します。"
+  wrong:
+    b: "それぞれ Files と Volumes の要素です。"
+    c: "AD や DNS はバケット肥大要因ではありません。"
+    d: "ブラウザ履歴は無関係です。"

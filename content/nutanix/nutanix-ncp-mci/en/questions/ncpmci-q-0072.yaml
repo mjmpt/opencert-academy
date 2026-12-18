@@ -1,0 +1,31 @@
+id: ncpmci-q-0072
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a planned datacenter power shutdown, the team wants to move a Protection Domain cleanly to the remote site with zero data loss."
+question: "Which Protection Domain action should they run?"
+options:
+  - { id: a, text: "Delete Remote Site" }
+  - { id: b, text: "Disable NTP" }
+  - { id: c, text: "Unplanned Activate" }
+  - { id: d, text: "Planned Migrate" }
+answer: [d]
+explanation:
+  correct: "Migrate stops active workloads gracefully, executes a final delta replication, and transfers ownership cleanly for zero data loss."
+  wrong:
+    a: "Deleting the Remote Site breaks replication."
+    b: "NTP should stay enabled for healthy cluster services."
+    c: "Activate is intended for unplanned outages when the source is unreachable."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

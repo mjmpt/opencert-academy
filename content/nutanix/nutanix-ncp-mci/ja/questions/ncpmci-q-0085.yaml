@@ -1,0 +1,16 @@
+id: ncpmci-q-0085
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が、誰がスナップショットを実行し移行が成功したかを Prism で時系列確認しようとしています。"
+question: "実行中および完了済みの管理ジョブを追跡する Prism 画面はどれですか。"
+options:
+  - { id: a, text: "Tasks 画面" }
+  - { id: b, text: "ライセンス概要" }
+  - { id: c, text: "Category 一覧" }
+  - { id: d, text: "SSH 鍵一覧" }
+explanation:
+  correct: "Tasks 画面はスナップショット、ライブマイグレーション、アップグレードなどの実行中・成功・失敗ジョブを記録します。"
+  wrong:
+    b: "ライセンス概要はタームライセンス確認用です。"
+    c: "Category 一覧はタグ管理用です。"
+    d: "SSH 鍵一覧は公開鍵管理用です。"

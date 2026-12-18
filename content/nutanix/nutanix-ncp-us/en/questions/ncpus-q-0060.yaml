@@ -1,0 +1,31 @@
+id: ncpus-q-0060
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A thin-provisioned Volume Group advertises 20 TB to an application server, while actual written data starts at 3 TB."
+question: "Why must administrators still monitor underlying cluster usable TiB closely?"
+options:
+  - { id: a, text: "Thin provisioning never consumes physical disk blocks" }
+  - { id: b, text: "Logical size automatically shrinks to zero every night" }
+  - { id: c, text: "Snapshots always use zero bytes" }
+  - { id: d, text: "Overcommitted thin disks can exhaust physical pool space if growth goes untracked" }
+answer: [d]
+explanation:
+  correct: "Thin provisioning allocates space as data is written; without monitoring actual pool consumption and growth trends, overcommitted virtual disks can silently fill physical storage."
+  wrong:
+    a: "Actual written data consumes physical blocks."
+    b: "Logical size does not reset nightly."
+    c: "Snapshots retain changed blocks and consume space over time."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0035
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A versioned backup bucket shows 45 TB consumed even though live current objects total only 18 TB."
+question: "Which lifecycle action helps control this silent space growth safely?"
+options:
+  - { id: a, text: "Delete the entire bucket during business hours" }
+  - { id: b, text: "Turn off encryption to save disk blocks" }
+  - { id: c, text: "Add lifecycle rules to expire non-current object versions and abort incomplete multipart uploads" }
+  - { id: d, text: "Revoke all backup access keys permanently" }
+answer: [c]
+explanation:
+  correct: "Versioning retains overwritten/deleted copies and interrupted uploads leave orphaned parts; lifecycle expiration rules clean up non-current versions and incomplete multipart uploads."
+  wrong:
+    a: "Deleting the bucket destroys all live backups."
+    b: "Encryption does not cause version bloat and should stay enabled."
+    d: "Revoking keys breaks nightly backups without reclaiming existing space."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["object versioning for deeper storage protection", "geo-distributed redundancy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

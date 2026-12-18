@@ -1,0 +1,31 @@
+id: ncpus-q-0056
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During peak hours, FSVM CPU stays above 90% while underlying AOS storage container latency remains low."
+question: "What does this comparison indicate?"
+options:
+  - { id: a, text: "Physical SSD drives have all failed simultaneously" }
+  - { id: b, text: "The network cables are unplugged" }
+  - { id: c, text: "AOS needs immediate firmware downgrade" }
+  - { id: d, text: "The bottleneck is in the FSVM compute tier rather than underlying AOS storage" }
+answer: [d]
+explanation:
+  correct: "Low AOS storage latency paired with saturated FSVM CPU points to compute pressure at the FSVM layer, suggesting scale-up (vCPU/RAM) or scale-out (more FSVMs)."
+  wrong:
+    a: "SSD failure would raise storage latency or trigger rebuild alerts."
+    b: "Unplugged cables would break connectivity entirely."
+    c: "Firmware downgrades do not resolve CPU saturation."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["visibility for capacity utilization", "identify growth patterns and trends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0074
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Protection Domain is scheduled to replicate every 15 minutes over a WAN link, yet each delta transfer takes 35 minutes to finish."
+question: "What operational problem occurs?"
+options:
+  - { id: a, text: "Storage compression turns off automatically" }
+  - { id: b, text: "Replications queue up and actual RPO drifts past the intended 15-minute SLA" }
+  - { id: c, text: "Prism Element automatically buys extra bandwidth" }
+  - { id: d, text: "The cluster upgrades to RF3" }
+answer: [b]
+explanation:
+  correct: "When replication takes longer than the schedule interval, transfers queue behind each other and real RPO exceeds the target SLA."
+  wrong:
+    a: "WAN lag does not disable storage compression."
+    c: "Prism Element cannot purchase WAN bandwidth."
+    d: "Replication schedules cannot change cluster RF."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

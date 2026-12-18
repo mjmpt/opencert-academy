@@ -1,0 +1,16 @@
+id: vvfadm-q-0044
+exam: vmware-vvf-admin
+lang: ja
+scenario: "データセンターアーキテクトが、9.0 の新規 vSAN ESA 展開に古い非 NVMe サーバーハードウェアを流用する案を出しています。"
+question: "ハードウェア計画を見直さなければならない理由はどれですか。"
+options:
+  - { id: a, text: "vSAN ESA にはローカルディスクが不要であるため" }
+  - { id: b, text: "vSAN ESA は従来の ESX 6.7 ホスト上でのみ動作するため" }
+  - { id: c, text: "DRS が有効なクラスターでは vSAN ESA が動作しないため" }
+  - { id: d, text: "vSAN ESA のハードウェア要件は大きく異なり NVMe デバイスが必須であるため" }
+explanation:
+  correct: "vSAN ESA のハードウェア要件は旧アーキテクチャと大きく異なり、NVMe ソリッドステートデバイスのみをサポートします。"
+  wrong:
+    a: "vSAN ESA はクラスターホスト内のローカル NVMe ストレージをプールします。"
+    b: "vSAN ESA は ESX 6.7 ではなく最新アーキテクチャです。"
+    c: "DRS は vSAN ESA クラスターと問題なく連携します。"

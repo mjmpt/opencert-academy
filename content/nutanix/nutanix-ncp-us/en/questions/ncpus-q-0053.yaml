@@ -1,0 +1,31 @@
+id: ncpus-q-0053
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An internal auditor asks who deleted sensitive HR documents and modified folder permissions last Tuesday."
+question: "Which capability provides that forensic record?"
+options:
+  - { id: a, text: "Detailed audit trails of file access, usage, and permission modifications" }
+  - { id: b, text: "Disabling storage compression" }
+  - { id: c, text: "Checking switch fan speeds" }
+  - { id: d, text: "Viewing CPU voltage curves" }
+answer: [a]
+explanation:
+  correct: "Files analytics and Data Lens build detailed audit trails recording who creates, accesses, moves, deletes, and modifies files and permissions."
+  wrong:
+    b: "Compression settings carry no user audit history."
+    c: "Switch fan speeds are hardware telemetry."
+    d: "CPU voltage curves do not record file operations."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["audit file access, usage and modifications", "policy-driven remediation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

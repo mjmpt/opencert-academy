@@ -1,0 +1,31 @@
+id: ncpus-q-0070
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users can open newly created files in a Files share normally, but every older archived file fails to recall and open."
+question: "What should the administrator check right away?"
+options:
+  - { id: a, text: "Monitor cable connections on client PCs" }
+  - { id: b, text: "Connectivity and credentials for the intelligent tiering S3 target" }
+  - { id: c, text: "Whether hard quotas are set to 100 TB" }
+  - { id: d, text: "Active Directory password complexity rules" }
+answer: [b]
+explanation:
+  correct: "When new hot files work while cold archived files fail to open, the remote S3 intelligent tiering target may be unreachable or have expired credentials."
+  wrong:
+    a: "Monitor cables would not break only old files."
+    c: "A 100 TB quota would not block reading cold files selectively."
+    d: "AD password policy does not affect only tiered cold files."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["intelligent tiering, erasure coding and compression", "per-user file storage quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

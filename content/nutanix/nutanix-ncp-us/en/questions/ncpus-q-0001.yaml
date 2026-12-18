@@ -1,0 +1,31 @@
+id: ncpus-q-0001
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An architect plans a cluster licensed only in dedicated NUS mode and asks how many user or application VMs can run on each node."
+question: "What is the maximum number of user or application VMs allowed per node in dedicated NUS mode?"
+options:
+  - { id: a, text: "One user or application VM per node" }
+  - { id: b, text: "Zero user or application VMs per node" }
+  - { id: c, text: "Four user or application VMs per node" }
+  - { id: d, text: "Unlimited user or application VMs per node" }
+answer: [a]
+explanation:
+  correct: "Nutanix states that dedicated NUS mode allows a maximum of one user or application VM per node. System VMs such as CVMs and FSVMs do not count toward this limit."
+  wrong:
+    b: "Dedicated NUS mode allows one user or application VM per node, not zero."
+    c: "Four is not the documented limit for dedicated NUS mode."
+    d: "Unlimited density requires NCI mode with both NCI and NUS licenses."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

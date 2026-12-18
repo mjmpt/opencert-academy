@@ -1,0 +1,31 @@
+id: vvfadm-q-0066
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team wants to centralize approved OS images, blueprints, and automation content across multiple teams."
+question: "Which capability manages this curated catalog content centrally?"
+options:
+  - { id: a, text: "Host swap partition" }
+  - { id: b, text: "Content hub" }
+  - { id: c, text: "Local desktop shared drive" }
+  - { id: d, text: "Individual email attachments" }
+answer: [b]
+explanation:
+  correct: "A content hub is used to manage content centrally so approved templates, blueprints, and scripts remain consistent."
+  wrong:
+    a: "Swap partitions hold memory overflow, not catalog assets."
+    c: "Desktop shares lack versioning and governance."
+    d: "Email attachments create uncontrolled template sprawl."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["the org admin can track", "content hub is used to manage content", "policy as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfarch-q-0009
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company plans to import an existing vCenter Server into VCF 9.0, and the CFO states that no new server hardware may be purchased during this fiscal year."
+question: "How should the architect classify the CFO's hardware purchasing freeze?"
+options:
+  - { id: a, text: "Assumption" }
+  - { id: b, text: "Risk" }
+  - { id: c, text: "Constraint" }
+  - { id: d, text: "Validation criterion" }
+answer: [c]
+explanation:
+  correct: "A constraint is a fixed limit or restriction that narrows available design choices. A budget freeze prohibiting new hardware purchases directly limits the architecture to existing equipment."
+  wrong:
+    a: "An assumption is an unverified belief treated as true for planning until confirmed, not a confirmed executive limit."
+    b: "A risk is a potential future event with negative impact, not an enforced policy decision."
+    d: "A validation criterion is a measurable test condition used to verify that the built solution meets requirements."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["all clusters within the vcenter server are imported and configured as part of a workload domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

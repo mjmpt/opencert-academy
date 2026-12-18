@@ -1,0 +1,16 @@
+id: ncpmci-q-0057
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "SOC アナリストが 1 台の Linux Web VM にランサムウェア感染の疑いを見つけ、調査用アクセスを残したまま即座に隔離する必要があります。"
+question: "即時封じ込めを提供する Flow ポリシー種別はどれですか。"
+options:
+  - { id: a, text: "Quarantine ポリシー" }
+  - { id: b, text: "Monitor モードの Application Security Policy" }
+  - { id: c, text: "VM-Host Affinity ポリシー" }
+  - { id: d, text: "Capacity Runway レポート" }
+explanation:
+  correct: "Quarantine ポリシーは即座に優先適用され、侵害疑い VM を隔離しつつ限定的な調査アクセスを維持できます。"
+  wrong:
+    b: "Monitor モードは通信を止めないため脅威封じ込めになりません。"
+    c: "VM-Host Affinity はホスト配置制御であり隔離機能ではありません。"
+    d: "Capacity Runway は容量予測です。"

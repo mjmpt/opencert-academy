@@ -1,0 +1,16 @@
+id: ncpus-q-0074
+exam: nutanix-ncp-us
+lang: ja
+scenario: "DevOps の自動削除スクリプトがコンプライアンスバケットのログ削除で `AccessDenied` を返されました。"
+question: "IAM 管理者権限を変更する前に最初に確認すべき二つの原因はどれですか。"
+options:
+  - { id: a, text: "FSVM CPU 使用率とスイッチ温度" }
+  - { id: b, text: "バケット上の有効な WORM 保持ロック、またはバケットポリシーの削除権限不足" }
+  - { id: c, text: "プリンター VLAN の逆引き DNS" }
+  - { id: d, text: "別 Volumes クラスターのシンプロビジョニング" }
+explanation:
+  correct: "DELETE 時の `AccessDenied` は、有効な WORM ロックが削除を阻止しているか、ポリシーに削除権限がないかのいずれかが主因です。"
+  wrong:
+    a: "FSVM CPU や温度は `AccessDenied` を返しません。"
+    c: "プリンター VLAN は無関係です。"
+    d: "別 Volumes クラスターは無関係です。"

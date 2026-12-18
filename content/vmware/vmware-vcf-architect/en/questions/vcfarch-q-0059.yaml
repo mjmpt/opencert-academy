@@ -1,0 +1,31 @@
+id: vcfarch-q-0059
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a security audit, regulators demand proof that workloads stay continuously hardened against unauthorized file modifications instead of relying on point-in-time scans."
+question: "Which VCF security design choice directly fulfills this requirement?"
+options:
+  - { id: a, text: "Run a manual hardening script once during initial VM deployment and never inspect again" }
+  - { id: b, text: "Grant all application users local root privileges so they can self-correct files during incidents" }
+  - { id: c, text: "Implement VMware Compliance and Configuration Management for continuous enforcement and auto-remediation of unauthorized file changes" }
+  - { id: d, text: "Archive compliance checklists in a shared drive once a year without automated scanning" }
+answer: [c]
+explanation:
+  correct: "VMware Compliance and Configuration Management delivers continuous enforcement across workloads by detecting unauthorized file changes and auto-remediating deviations from policy."
+  wrong:
+    a: "One-time hardening drifts quickly and provides no ongoing assurance to regulators."
+    b: "Expanding root privileges violates least privilege and increases the chance of unauthorized changes."
+    d: "Annual checklists cannot detect or remediate tampering in real time."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vvfadm-q-0015
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cluster administrator sets very large memory reservations on several development VMs."
+question: "What operational risk does excessive memory reservation introduce?"
+options:
+  - { id: a, text: "It disables DRS load balancing permanently" }
+  - { id: b, text: "It forces transparent page sharing to delete guest files" }
+  - { id: c, text: "It reduces available failover headroom calculated by vSphere HA admission control" }
+  - { id: d, text: "It converts thin-provisioned disks into eager zeroed thick disks" }
+answer: [c]
+explanation:
+  correct: "Large reservations pin physical RAM and reduce the free capacity available for HA admission control during host failures."
+  wrong:
+    a: "Reservations do not permanently disable DRS."
+    b: "Transparent page sharing never deletes guest files."
+    d: "Memory reservations do not alter virtual disk provisioning types."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

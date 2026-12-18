@@ -1,0 +1,31 @@
+id: ncpus-q-0021
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Primary flash capacity is filling with older project files that remain visible to users in their original share paths."
+question: "Which Nutanix Files feature moves cold data to lower-cost S3 storage transparently?"
+options:
+  - { id: a, text: "Intelligent tiering" }
+  - { id: b, text: "Static VLAN tagging" }
+  - { id: c, text: "Disable compression" }
+  - { id: d, text: "Local host swapfile expansion" }
+answer: [a]
+explanation:
+  correct: "Intelligent tiering automatically moves infrequently accessed cold data to S3-compatible object storage while keeping files visible and reducing primary flash pressure."
+  wrong:
+    b: "VLAN tagging separates network traffic, not storage tiers."
+    c: "Disabling compression increases flash consumption."
+    d: "Host swapfiles are unrelated to cold file tiering."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["intelligent tiering, erasure coding and compression", "per-user file storage quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

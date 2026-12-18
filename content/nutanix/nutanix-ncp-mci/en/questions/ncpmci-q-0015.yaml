@@ -1,0 +1,31 @@
+id: ncpmci-q-0015
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team plans to deploy Flow Virtual Networking overlay VPC subnets across an AHV cluster."
+question: "Which underlay physical network prerequisite must be verified to prevent fragmentation or timeouts?"
+options:
+  - { id: a, text: "Disabling IPv4 routing on core switches" }
+  - { id: b, text: "Setting every port to 100 Mbps half-duplex" }
+  - { id: c, text: "Supporting sufficient MTU to handle encapsulation header overhead" }
+  - { id: d, text: "Configuring Active-Backup on every guest VM" }
+answer: [c]
+explanation:
+  correct: "Overlay encapsulation (such as Geneve) adds header overhead, so the underlay network must support a larger MTU than standard 1500 bytes."
+  wrong:
+    a: "Underlay routing must be enabled for overlay traffic between hosts."
+    b: "Slow half-duplex links break datacenter performance and stability."
+    d: "Guest VMs do not configure physical uplink bond modes."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

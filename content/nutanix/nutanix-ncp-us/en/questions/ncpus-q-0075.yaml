@@ -1,0 +1,31 @@
+id: ncpus-q-0075
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a backup server is rebuilt over the weekend, HTTPS uploads to Nutanix Objects fail with certificate verification warnings."
+question: "Which remediation keeps production traffic secure?"
+options:
+  - { id: a, text: "Disable SSL/TLS certificate verification permanently in backup scripts" }
+  - { id: b, text: "Switch the S3 endpoint to plain HTTP forever" }
+  - { id: c, text: "Verify the Objects cert expiry/SAN and install the trusted CA bundle on the rebuilt host" }
+  - { id: d, text: "Regenerate all bucket access keys immediately" }
+answer: [c]
+explanation:
+  correct: "Installing the organization's trusted CA bundle on the rebuilt host (and confirming the endpoint certificate is valid and matches the FQDN) restores secure TLS trust."
+  wrong:
+    a: "Disabling TLS verification exposes traffic and hides expired certs."
+    b: "Plain HTTP removes encryption in transit."
+    d: "Access keys are unrelated to CA trust chain errors."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpmci-q-0004
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "調達担当が、同一 Prism Central 配下の 2 クラスターで異なる NCI エディションを運用できるか質問しました。"
+question: "Nutanix は NCI ライセンスエディションをどの単位で決定しますか。"
+options:
+  - { id: a, text: "個別 VM のゲスト OS 単位" }
+  - { id: b, text: "アカウント内全クラスター共通" }
+  - { id: c, text: "ストレージコンテナ単位のみ" }
+  - { id: d, text: "タームライセンスによるクラスター単位" }
+explanation:
+  correct: "NCI エディションはクラスター単位で決定され、全 SKU は更新管理が必要なタームライセンスです。"
+  wrong:
+    a: "NCI エディションはゲスト OS 単位ではライセンスされません。"
+    b: "調達内容に応じてクラスターごとに異なる NCI エディションを選べます。"
+    c: "コンテナが個別の NCI エディションを持つわけではありません。"

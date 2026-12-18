@@ -1,0 +1,16 @@
+id: ncpmci-q-0071
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "拠点クラスターが Prism Central Recovery Plans を使わず本社クラスターへ在庫 VM を直接複製します。"
+question: "直接 Async DR を有効化するために構成すべき 2 つの Prism Element 要素はどれですか。"
+options:
+  - { id: a, text: "Flow VPC と Security Policy" }
+  - { id: b, text: "What-If シナリオと SCMA" }
+  - { id: c, text: "Remote Site ペアリングと Async DR Protection Domain" }
+  - { id: d, text: "Image Service と Foundation" }
+explanation:
+  correct: "Prism Element ベース DR は Remote Site でクラスター間を接続し、Protection Domain で保護対象 VM/VG を管理します。"
+  wrong:
+    a: "Flow はネットワークとマイクロセグメンテーション機能です。"
+    b: "What-If と SCMA はキャパシティとセキュリティ検査です。"
+    d: "Image Service と Foundation はイメージ管理と初期展開用です。"

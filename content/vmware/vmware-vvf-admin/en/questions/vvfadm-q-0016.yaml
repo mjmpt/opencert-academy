@@ -1,0 +1,31 @@
+id: vvfadm-q-0016
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A host stalls while entering Maintenance Mode during a patching window."
+question: "Which common VM configuration frequently blocks automated DRS evacuation?"
+options:
+  - { id: a, text: "An assigned standard VM network port group" }
+  - { id: b, text: "Normal CPU shares" }
+  - { id: c, text: "Installed VMware Tools" }
+  - { id: d, text: "A mounted local CD/DVD ISO image or local datastore attachment" }
+answer: [d]
+explanation:
+  correct: "Mounted local ISO media or local-only storage binds a VM to one host and blocks vMotion evacuation."
+  wrong:
+    a: "A standard cluster-wide port group does not block evacuation."
+    b: "Normal CPU shares do not prevent live migration."
+    c: "VMware Tools supports guest operations and does not block vMotion."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0061
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A CIO asks what problem Nutanix Data Lens solves regarding unstructured 'dark data'."
+question: "How does Data Lens illuminate dark data?"
+options:
+  - { id: a, text: "By providing comprehensive analytics on access patterns, file distribution, and capacity consumption" }
+  - { id: b, text: "By compressing all files into unreadable blobs" }
+  - { id: c, text: "By hiding folder ownership from administrators" }
+  - { id: d, text: "By replacing S3 and SMB with FTP" }
+answer: [a]
+explanation:
+  correct: "Data Lens illuminates dark data through analytics on access patterns, file distribution across tiers, and capacity/growth tracking."
+  wrong:
+    b: "Data Lens analyzes metadata without turning files into unreadable blobs."
+    c: "Data Lens improves visibility into ownership and permissions rather than hiding them."
+    d: "FTP is insecure and unrelated to Data Lens."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["data age analytics", "tier off warm and cold data into compatible nutanix objects"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

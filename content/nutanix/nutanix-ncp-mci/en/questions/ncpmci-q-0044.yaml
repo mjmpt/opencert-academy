@@ -1,0 +1,31 @@
+id: ncpmci-q-0044
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator increases a Linux VM's data vDisk from 100 GB to 200 GB in Prism, but `df -h` inside the guest still shows 100 GB."
+question: "What remaining step is required?"
+options:
+  - { id: a, text: "Restart the entire AHV cluster" }
+  - { id: b, text: "Enable EC-X on the container" }
+  - { id: c, text: "Disable NTP on the guest" }
+  - { id: d, text: "Rescan the disk and extend the partition and filesystem inside the guest OS" }
+answer: [d]
+explanation:
+  correct: "Expanding a vDisk in Prism enlarges the underlying block device; the guest OS must rescan and extend its partition and filesystem to use the extra space."
+  wrong:
+    a: "Cluster restarts are unnecessary for online vDisk growth."
+    b: "EC-X does not extend guest filesystems."
+    c: "NTP is unrelated to disk partitioning."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

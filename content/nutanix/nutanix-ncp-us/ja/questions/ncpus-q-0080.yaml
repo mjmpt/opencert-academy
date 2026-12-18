@@ -1,0 +1,16 @@
+id: ncpus-q-0080
+exam: nutanix-ncp-us
+lang: ja
+scenario: "物理ホストで iSCSI ターゲットは検出できましたが、ログインが即座に拒否されます。"
+question: "Volume Group 側で最も疑うべき二つの設定はどれですか。"
+options:
+  - { id: a, text: "オブジェクトタグ付けとライフサイクル期限切れ" }
+  - { id: b, text: "Smart Sync 間隔と Data Lens リージョン" }
+  - { id: c, text: "NFS エクスポート squash と SMB ACL" }
+  - { id: d, text: "IQN ホワイトリスト表記不一致と CHAP 認証シークレット不一致" }
+explanation:
+  correct: "検出成功後にログイン失敗する場合、許可リストの IQN 誤記または CHAP シークレット不一致が主因です。"
+  wrong:
+    a: "Objects の設定です。"
+    b: "エッジ同期と Data Lens の設定です。"
+    c: "Files の設定です。"

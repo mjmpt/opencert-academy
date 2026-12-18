@@ -1,0 +1,16 @@
+id: vvfadm-q-0020
+exam: vmware-vvf-admin
+lang: ja
+scenario: "テスト中に FTT=0 で展開された vSAN 上の重要データベース VM を本番稼働させるため、無停止で単一ホスト障害に耐えられるようにする必要があります。"
+question: "Storage Policy-Based Management (SPBM) はこの変更にどう対応しますか。"
+options:
+  - { id: a, text: "VM を削除して新しい物理クラスター上に作り直す" }
+  - { id: b, text: "vSAN データストア全体を最初から再フォーマットする" }
+  - { id: c, text: "ストレージポリシーは展開後に固定されるため FTT=0 のままにする" }
+  - { id: d, text: "単一障害許容 (FTT=1) の更新済み SPBM ポリシーをオンラインで割り当てる" }
+explanation:
+  correct: "vSAN ストレージポリシーは静的ではなく、VM 単位でオンラインのまま更新・再割り当てして耐障害性を変更できます。"
+  wrong:
+    a: "ポリシー変更のために VM を削除する必要はありません。"
+    b: "データストアの再フォーマットは破壊的な停止を招きます。"
+    c: "SPBM ポリシーは展開後も動的に変更できます。"

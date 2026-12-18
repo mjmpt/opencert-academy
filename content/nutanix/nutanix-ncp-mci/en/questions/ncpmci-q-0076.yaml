@@ -1,0 +1,31 @@
+id: ncpmci-q-0076
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Finance asks which single resource (CPU, memory, or storage) will run out first on a production cluster over the next six months."
+question: "Which Prism Central view forecasts days remaining for each resource independently?"
+options:
+  - { id: a, text: "Flow Quarantine Log" }
+  - { id: b, text: "Image Service" }
+  - { id: c, text: "Remote Site List" }
+  - { id: d, text: "Capacity Runway" }
+answer: [d]
+explanation:
+  correct: "Capacity Runway analyzes historical trends for CPU, memory, and storage separately and highlights whichever resource constrains the cluster first."
+  wrong:
+    a: "Quarantine logs track isolated VMs."
+    b: "Image Service stores OS ISOs and disk templates."
+    c: "Remote Site lists show DR cluster pairings."
+sources:
+  - url: https://www.nutanix.com/blog/what-is-new-in-nutanix-prism-7-5
+    title: "What is New in Nutanix Prism Central 7.5"
+    checked: 2026-12-18
+    expect: ["cpu, memory, and disk resources", "multi-cluster health checks from the alerts page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

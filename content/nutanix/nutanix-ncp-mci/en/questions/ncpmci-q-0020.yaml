@@ -1,0 +1,31 @@
+id: ncpmci-q-0020
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator plans to enable Nutanix Volumes so external iSCSI initiators can mount Volume Groups."
+question: "Which cluster-level network address must be configured for external iSCSI clients?"
+options:
+  - { id: a, text: "Only the IPMI address of Node 1" }
+  - { id: b, text: "An external NTP server IP" }
+  - { id: c, text: "The Prism Central syslog target IP" }
+  - { id: d, text: "The cluster Data Services IP (DSIP)" }
+answer: [d]
+explanation:
+  correct: "External iSCSI initiators connect to Nutanix Volumes targets through the cluster Data Services IP (DSIP) address."
+  wrong:
+    a: "IPMI is strictly for out-of-band server hardware management."
+    b: "NTP provides clock synchronization, not storage connectivity."
+    c: "Syslog collects event logs rather than serving iSCSI blocks."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

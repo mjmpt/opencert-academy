@@ -1,0 +1,16 @@
+id: ncpmci-q-0017
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が既存社内 DHCP サーバーと同じ範囲を使って、AHV IPAM の管理型 VLAN サブネットを構成しました。"
+question: "この構成によって引き起こされる運用問題はどれですか。"
+options:
+  - { id: a, text: "IP アドレス重複競合による断続的な通信障害" }
+  - { id: b, text: "DHCP サーバーの自動統合" }
+  - { id: c, text: "DNS 名前解決速度の向上" }
+  - { id: d, text: "物理ポートへの VLAN 自動タグ付け" }
+explanation:
+  correct: "IPAM と外部 DHCP の範囲重複は同一 IP の二重割り当てを引き起こし、断続的で調査困難な障害を招きます。"
+  wrong:
+    b: "AHV IPAM は外部 DHCP スコープを自動統合しません。"
+    c: "IP 重複は速度向上ではなく障害原因になります。"
+    d: "IPAM は物理スイッチの VLAN 設定を変更しません。"

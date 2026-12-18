@@ -1,0 +1,31 @@
+id: vvfadm-q-0014
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a planned server reboot, an administrator puts an ESX host into Maintenance Mode."
+question: "Which cluster service automatically migrates running VMs off the host without downtime?"
+options:
+  - { id: a, text: "vSphere HA" }
+  - { id: b, text: "vSphere DRS with vMotion" }
+  - { id: c, text: "vCenter file-based backup" }
+  - { id: d, text: "Content library sync" }
+answer: [b]
+explanation:
+  correct: "vSphere DRS uses vMotion to evacuate running VMs cleanly across surviving hosts during Maintenance Mode."
+  wrong:
+    a: "vSphere HA restarts VMs after an unexpected host failure rather than live-migrating them."
+    c: "vCenter backups protect vCenter configuration data."
+    d: "Content library sync replicates templates and ISOs."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

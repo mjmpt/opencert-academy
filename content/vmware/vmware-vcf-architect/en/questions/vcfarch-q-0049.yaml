@@ -1,0 +1,31 @@
+id: vcfarch-q-0049
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations manager reports that adding or retiring ESXi hosts across four workload domains uses four different runbooks and causes inconsistent tags, certificates, and inventory state."
+question: "Which manageability improvement should the architect standardize in VCF 9.0?"
+options:
+  - { id: a, text: "Adopt the unified VCF 9.0 host commissioning and decommissioning workflows for existing and new workload domains" }
+  - { id: b, text: "Write a separate manual shell script per workload domain team to run on each ESXi host" }
+  - { id: c, text: "Freeze host counts across all domains and build a new domain for every single server purchase" }
+  - { id: d, text: "Delegate direct BIOS and vCenter removal steps to end-user application owners" }
+answer: [a]
+explanation:
+  correct: "VCF 9.0 provides simplified host commissioning and decommissioning for existing or new workload domains, reducing manual runbook variance and day 2 drift."
+  wrong:
+    b: "Per-team shell scripts perpetuate inconsistency and increase maintenance overhead."
+    c: "Creating a separate domain per server fragments management and multiplies control-plane overhead."
+    d: "Application owners should not perform low-level host lifecycle operations in vCenter or BIOS."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["host commissioning and decommissioning for existing or new workload domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

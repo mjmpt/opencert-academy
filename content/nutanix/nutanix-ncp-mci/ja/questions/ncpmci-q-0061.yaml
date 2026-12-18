@@ -1,0 +1,16 @@
+id: ncpmci-q-0061
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "DR 監査により、3 クラスターの Categories、Flow ポリシー、Recovery Plans を管理する Prism Central にバックアップがないことが判明しました。"
+question: "ネイティブ Prism Central バックアップと復旧でサポートされる 2 つのターゲット種別はどれですか。"
+options:
+  - { id: a, text: "登録済み Prism Element クラスターまたは S3 互換オブジェクトストア" }
+  - { id: b, text: "ローカル IDE CD-ROM イメージのみ" }
+  - { id: c, text: "ゲスト VM のスワップファイル" }
+  - { id: d, text: "外部 NTP サーバー" }
+explanation:
+  correct: "ネイティブ Prism Central バックアップは登録済みリモート PE クラスターまたは S3 互換オブジェクトストアへ管理プレーンメタデータを保護します。"
+  wrong:
+    b: "CD-ROM イメージは非対応です。"
+    c: "スワップファイルはバックアップ先になりません。"
+    d: "NTP サーバーは時刻同期用です。"

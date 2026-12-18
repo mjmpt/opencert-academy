@@ -1,0 +1,16 @@
+id: ncpmci-q-0052
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "大規模な Move 移行計画を開始する前に、エンジニアが移行元 VM 構成を確認しています。"
+question: "シーディング開始「前」に整理または対処すべき移行元 VM の状態はどれですか。"
+options:
+  - { id: a, text: "付与予定の Prism Central Categories" }
+  - { id: b, text: "有効な NTP クライアント" }
+  - { id: c, text: "標準 VirtIO 対応" }
+  - { id: d, text: "移行元ハイパーバイザー上の深く古いスナップショットチェーン" }
+explanation:
+  correct: "古いスナップショットチェーンを事前に整理することで、変更追跡が高速化し移行負荷を減らせます。"
+  wrong:
+    a: "Categories は移行先 AHV 側で付与します。"
+    b: "正確なログのため NTP は有効のままにします。"
+    c: "VirtIO 対応は AHV 起動を円滑にします。"

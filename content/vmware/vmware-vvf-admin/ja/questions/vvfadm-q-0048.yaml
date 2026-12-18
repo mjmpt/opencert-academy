@@ -1,0 +1,16 @@
+id: vvfadm-q-0048
+exam: vmware-vvf-admin
+lang: ja
+scenario: "初期 iSCSI クラスター構築中、4 ホストすべてで外部 VMFS データストアへのパスが冗長パスではなく 1 本しか見えていません。"
+question: "本番 VM を配置する前に管理者が確認すべき事項はどれですか。"
+options:
+  - { id: a, text: "ソフトウェア iSCSI を完全に無効化する" }
+  - { id: b, text: "VMFS データストアを削除する" }
+  - { id: c, text: "4 ホストすべてに同じ IP アドレスを割り当てる" }
+  - { id: d, text: "冗長 iSCSI VMkernel アダプター、ポートバインディング、上流スイッチ VLAN パスを確認する" }
+explanation:
+  correct: "冗長な iSCSI マルチパスには、別々の物理アップリンクと VLAN 経路に正しくバインドされた VMkernel アダプターが必要です。"
+  wrong:
+    a: "iSCSI を無効化すると外部データストアへアクセスできなくなります。"
+    b: "データストア削除は不要かつ破壊的です。"
+    c: "IP アドレス重複は深刻なネットワーク競合を引き起こします。"

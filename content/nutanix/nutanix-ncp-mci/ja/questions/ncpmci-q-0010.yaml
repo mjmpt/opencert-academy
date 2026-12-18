@@ -1,0 +1,16 @@
+id: ncpmci-q-0010
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ある組織が Prism Central を LDAPS で Active Directory に連携し、セキュリティグループを RBAC ロールへ割り当てました。"
+question: "緊急用ローカル管理者アカウントをボルトに 1 つ残すべき理由は何ですか。"
+options:
+  - { id: a, text: "LDAPS の暗号化にローカルアカウントが必要だから" }
+  - { id: b, text: "外部 ID プロバイダー障害時の緊急アクセスを確保するため" }
+  - { id: c, text: "Prism Central が毎晩 RBAC ロールを削除するから" }
+  - { id: d, text: "ディレクトリユーザーは Categories を閲覧できないから" }
+explanation:
+  correct: "Active Directory や SAML 障害時でも Prism Central へ緊急ログインできるようにするためです。"
+  wrong:
+    a: "LDAPS 暗号化はローカルアカウントではなく TLS 証明書で行います。"
+    c: "RBAC ロールは永続的に保持されます。"
+    d: "権限を持つディレクトリユーザーは Categories を操作できます。"

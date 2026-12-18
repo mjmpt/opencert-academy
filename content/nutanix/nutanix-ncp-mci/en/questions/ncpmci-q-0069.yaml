@@ -1,0 +1,31 @@
+id: ncpmci-q-0069
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payment application spans two database VMs and a shared Volume Group that must reflect one exact point in time when snapshotted."
+question: "What feature ensures point-in-time alignment across those related entities?"
+options:
+  - { id: a, text: "Consistency Group" }
+  - { id: b, text: "Flow Quarantine Policy" }
+  - { id: c, text: "Advertised Capacity" }
+  - { id: d, text: "Balance-SLB" }
+answer: [a]
+explanation:
+  correct: "Grouping related VMs and Volume Groups inside a Consistency Group ensures their snapshots capture a single aligned point in time."
+  wrong:
+    b: "Quarantine isolates compromised VMs on the network."
+    c: "Advertised Capacity sets container storage ceilings."
+    d: "Balance-SLB is a network bond mode."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

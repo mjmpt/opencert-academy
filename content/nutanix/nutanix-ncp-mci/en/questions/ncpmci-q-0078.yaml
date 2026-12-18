@@ -1,0 +1,31 @@
+id: ncpmci-q-0078
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM is allocated 16 vCPUs and 64 GB RAM but never exceeds 10 percent CPU or 12 GB RAM even during month-end close."
+question: "Which inefficiency classification describes this VM?"
+options:
+  - { id: a, text: "Constrained VM" }
+  - { id: b, text: "Overprovisioned VM" }
+  - { id: c, text: "Bully VM" }
+  - { id: d, text: "Witness VM" }
+answer: [b]
+explanation:
+  correct: "An Overprovisioned VM holds significantly more vCPU or RAM than historical peaks require; right-sizing reclaims real host capacity."
+  wrong:
+    a: "Constrained VMs consistently hit resource ceilings."
+    c: "Bully VMs consume excessive shared resources and starve neighbors."
+    d: "Witness VMs arbitrate Metro Availability clusters."
+sources:
+  - url: https://www.nutanix.com/blog/what-is-new-in-nutanix-prism-7-5
+    title: "What is New in Nutanix Prism Central 7.5"
+    checked: 2026-12-18
+    expect: ["cpu, memory, and disk resources", "multi-cluster health checks from the alerts page"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

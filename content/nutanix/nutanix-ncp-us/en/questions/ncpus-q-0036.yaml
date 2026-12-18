@@ -1,0 +1,31 @@
+id: ncpus-q-0036
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance team wants to label objects by project code and retention class for easy identification without building an external lookup database."
+question: "Which Nutanix Objects feature supports this?"
+options:
+  - { id: a, text: "Hard-coded SMB drive letters" }
+  - { id: b, text: "iSCSI IQN whitelisting" }
+  - { id: c, text: "Disabling REST API access" }
+  - { id: d, text: "Object tagging with key-value metadata" }
+answer: [d]
+explanation:
+  correct: "Nutanix Objects allows tagging objects directly based on projects, compliance, and other attributes because metadata travels with the object."
+  wrong:
+    a: "Drive letters apply to Windows SMB shares, not S3 objects."
+    b: "IQN whitelisting secures block iSCSI clients."
+    c: "Disabling the REST API would block S3 access altogether."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

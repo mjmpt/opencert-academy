@@ -1,0 +1,31 @@
+id: vcfarch-q-0015
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before moving an analytics workload onto a newly built vSAN cluster, the storage team uses VCF Operations benchmarking views to verify IOPS and write latency against the target SLA."
+question: "Which AMPRS quality attribute is being validated?"
+options:
+  - { id: a, text: "Recoverability" }
+  - { id: b, text: "Performance" }
+  - { id: c, text: "Security" }
+  - { id: d, text: "Manageability" }
+answer: [b]
+explanation:
+  correct: "Benchmarking IOPS and latency prior to production confirms that the storage cluster delivers the required responsiveness and throughput, which falls under Performance."
+  wrong:
+    a: "Recoverability measures backup, restoration, RPO, and RTO after data loss or disaster."
+    c: "Security validates encryption, access control, and compliance posture."
+    d: "Manageability evaluates administrative ease and lifecycle operations."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

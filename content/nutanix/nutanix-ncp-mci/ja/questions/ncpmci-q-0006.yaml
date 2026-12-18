@@ -1,0 +1,16 @@
+id: ncpmci-q-0006
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "既存 AHV クラスターに新規 2 ノードを追加した後、変更管理者が本番 VM 収容前の確認を求めました。"
+question: "ノード拡張完了直後に管理者が実行すべき操作はどれですか。"
+options:
+  - { id: a, text: "移行を早めるためデータ耐障害性チェックを無効化する" }
+  - { id: b, text: "NCC ヘルスチェックを実行し Data Resiliency Status が OK であることを確認する" }
+  - { id: c, text: "4 ノードクラスターで RF3 を有効化する" }
+  - { id: d, text: "クラスター VIP の DNS レコードを削除する" }
+explanation:
+  correct: "NCC ヘルスチェックと Data Resiliency Status の OK 確認により、本番稼働前に配線や設定不備を検出できます。"
+  wrong:
+    a: "耐障害性チェック無効化は障害を隠すため危険です。"
+    c: "RF3 は最低 5 ノードが必要であり安易に有効化できません。"
+    d: "クラスター VIP の DNS レコードは管理接続に必須です。"

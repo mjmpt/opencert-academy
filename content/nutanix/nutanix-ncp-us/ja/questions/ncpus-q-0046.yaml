@@ -1,0 +1,16 @@
+id: ncpus-q-0046
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ストレージエンジニアが既存の SMB および NFS 共有を Nutanix Files へ大量自動移行する必要があります。"
+question: "NUS は直接移行と自動化移行をどのように支援しますか。"
+options:
+  - { id: a, text: "エクスプローラーでの手動ドラッグ＆ドロップのみ" }
+  - { id: b, text: "NFS/SMB 両対応のネイティブ移行ツールおよび自動化用 API" }
+  - { id: c, text: "FAX 画像への変換" }
+  - { id: d, text: "転送中の TCP/IP 無効化" }
+explanation:
+  correct: "NUS は導入を早める NFS/SMB ネイティブ移行と、自動化スクリプト開発用 API を提供します。"
+  wrong:
+    a: "手動ドラッグは企業規模に向きません。"
+    c: "FAX 変換はデータを破壊します。"
+    d: "転送には TCP/IP が必須です。"

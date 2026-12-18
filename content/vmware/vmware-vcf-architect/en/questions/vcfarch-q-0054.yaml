@@ -1,0 +1,31 @@
+id: vcfarch-q-0054
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team has finished racking a new vSAN cluster for an ERP migration and wants objective performance baselines before onboarding production databases next week."
+question: "Which VCF Operations practice best supports performance readiness?"
+options:
+  - { id: a, text: "Move production databases immediately and wait for user tickets to identify bottlenecks" }
+  - { id: b, text: "Use VCF Operations holistic vSAN views to benchmark the new cluster prior to moving it into production" }
+  - { id: c, text: "Skip baseline testing because hardware specifications guarantee identical performance across every rack" }
+  - { id: d, text: "Disable vSAN performance metrics during go-live to avoid collecting baseline data" }
+answer: [b]
+explanation:
+  correct: "VCF Operations holistic views for vSAN clusters support benchmarking new clusters prior to moving into production, catching throughput or latency anomalies before workloads go live."
+  wrong:
+    a: "Waiting for user tickets exposes a critical ERP cutover to avoidable performance outages."
+    c: "Identical specs do not catch misconfigured switch ports, MTU mismatches, or firmware issues."
+    d: "Disabling metrics blinds the team during the highest-risk phase of go-live."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

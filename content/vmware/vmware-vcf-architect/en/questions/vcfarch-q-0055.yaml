@@ -1,0 +1,31 @@
+id: vcfarch-q-0055
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A recoverability design review evaluates whether a VCF workload domain can recover critical transactional data after a full rack power failure without restoring from overnight tape backups."
+question: "Which design element most directly strengthens storage recoverability against a rack failure?"
+options:
+  - { id: a, text: "Keep every data replica inside the same rack to reduce cable lengths" }
+  - { id: b, text: "Store witness components on the same ESXi host as the primary data copy" }
+  - { id: c, text: "Map vSAN fault domains to separate physical racks so surviving racks retain quorum and data copies" }
+  - { id: d, text: "Disable storage policy protection and rely solely on manual weekly exports" }
+answer: [c]
+explanation:
+  correct: "Defining vSAN fault domains across distinct physical racks ensures a single rack outage does not destroy both data copies and quorum, enabling rapid recovery without falling back to older backups."
+  wrong:
+    a: "Keeping all replicas in one rack exposes the entire dataset to a single rack power outage."
+    b: "Co-locating witness and primary data on one host destroys quorum when that host fails."
+    d: "Weekly manual exports fail to protect recent transactional data and dramatically worsen RPO."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

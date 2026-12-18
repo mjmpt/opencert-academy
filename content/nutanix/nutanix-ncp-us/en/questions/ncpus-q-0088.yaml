@@ -1,0 +1,31 @@
+id: ncpus-q-0088
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A rolling Objects upgrade in a restricted datacenter fails during bundle download with a checksum or timeout error."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "Per-user SMB quota reached on a Windows PC" }
+  - { id: b, text: "iSCSI CHAP secret mismatch" }
+  - { id: c, text: "Expired WORM policy on an archive bucket" }
+  - { id: d, text: "Proxy/firewall blocking repository access or a corrupted offline upgrade bundle" }
+answer: [d]
+explanation:
+  correct: "Download timeouts or checksum errors commonly trace to proxy/firewall restrictions, DNS issues, or a corrupted offline bundle uploaded without integrity verification."
+  wrong:
+    a: "SMB quotas on PCs do not block Objects downloads."
+    b: "iSCSI CHAP belongs to Volumes."
+    c: "WORM does not affect upgrade bundle downloads."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

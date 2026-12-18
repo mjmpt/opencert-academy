@@ -1,0 +1,31 @@
+id: ncpus-q-0010
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global organization needs a single S3-compatible namespace spanning multiple clusters across sites."
+question: "Which deployment capability of Nutanix Objects addresses this requirement?"
+options:
+  - { id: a, text: "Single standard SMB share" }
+  - { id: b, text: "Multi-cluster namespace / Geo-Federated Global Namespace" }
+  - { id: c, text: "Exclusive iSCSI Volume Group" }
+  - { id: d, text: "Standalone local desktop cache" }
+answer: [b]
+explanation:
+  correct: "Nutanix Objects can deploy across multiple clusters to present a single namespace, and NUS provides Geo-Federated Global Namespaces for secure S3-compatible storage across sites."
+  wrong:
+    a: "Standard SMB shares belong to Nutanix Files and target a single FSVM."
+    c: "Exclusive Volume Groups serve block storage to one host, not multi-site S3."
+    d: "A local desktop cache does not provide enterprise multi-cluster S3 storage."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["geo-federated global namespaces", "smart sync simplifies the sync of edge data into the core"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpmci-q-0005
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "エンジニアが Foundation 実行前に 3 ノードクラスター用 IP 設計表を作成しています。"
+question: "初期クラスター形成で各ノードに必須となる IP アドレスの組はどれですか。"
+options:
+  - { id: a, text: "AHV ホスト IP、CVM IP、IPMI 帯域外管理 IP" }
+  - { id: b, text: "共有のクラスター VIP のみ" }
+  - { id: c, text: "ゲスト VM サブネット用 IP のみ" }
+  - { id: d, text: "DNS と SMTP サーバー IP のみ" }
+explanation:
+  correct: "各ノードにはハイパーバイザーホスト、Controller VM（CVM）、IPMI などの帯域外管理用 IP が必要です。"
+  wrong:
+    b: "クラスター VIP はクラスター単位で必要ですが、各ノードの IP も必須です。"
+    c: "ゲスト VM サブネットはノード管理アドレスの代わりになりません。"
+    d: "DNS と SMTP は外部インフラサービスでありノード管理 IP ではありません。"

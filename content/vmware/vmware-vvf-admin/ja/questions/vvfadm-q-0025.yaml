@@ -1,0 +1,16 @@
+id: vvfadm-q-0025
+exam: vmware-vvf-admin
+lang: ja
+scenario: "管理者は 8 ホスト構成の本番クラスターで、全ホストに一貫したポートグループ、VLAN タグ、MTU サイズ、チーミングポリシーを適用したいと考えています。"
+question: "この要件に最も適した仮想スイッチ種別はどれですか。"
+options:
+  - { id: a, text: "vSphere Distributed Switch (vDS)" }
+  - { id: b, text: "各ホストの独立したローカル vSphere Standard Switch (vSS)" }
+  - { id: c, text: "未構成のループバックアダプター" }
+  - { id: d, text: "ホスト専用 NAT ブリッジ" }
+explanation:
+  correct: "vDS は vCenter でネットワーク構成を一元管理するため、接続された全ホストが同一のポートグループとポリシーを共有できます。"
+  wrong:
+    b: "ホスト単位の vSS は手動編集で設定ドリフトが発生しやすいです。"
+    c: "ループバックアダプターはクラスターホストを上流スイッチへ接続できません。"
+    d: "ホスト専用 NAT ブリッジは本番クラスターのスイッチングには使いません。"

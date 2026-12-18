@@ -1,0 +1,31 @@
+id: vcfarch-q-0004
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A telecommunications provider opens a change ticket after two prolonged outages. The ticket mixes business goals, constraints, and platform expectations from several teams."
+question: "Which item from the ticket is purely a technical requirement?"
+options:
+  - { id: a, text: "Protect subscriber trust by reducing customer-visible service outage durations this fiscal year." }
+  - { id: b, text: "All remediation work must finish before the annual regulatory audit deadline in November." }
+  - { id: c, text: "Reuse the existing NOC staffing headcount with no additional night-shift hires authorized." }
+  - { id: d, text: "Collect east-west network metrics and properties in VCF Operations to give operators unified network troubleshooting views." }
+answer: [d]
+explanation:
+  correct: "Collecting east-west network metrics and properties in VCF Operations prescribes a specific platform capability and data collection mechanism to improve troubleshooting, which is a technical requirement."
+  wrong:
+    a: "Protecting subscriber trust by reducing outage durations is a business objective."
+    b: "Completing work before the November regulatory audit deadline is a schedule constraint."
+    c: "Reusing existing NOC headcount with no new hires is a resource constraint."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

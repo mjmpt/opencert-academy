@@ -1,0 +1,31 @@
+id: ncpmci-q-0057
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "SOC analysts suspect a single Linux web VM is infected with ransomware and must isolate it immediately while keeping forensic access."
+question: "Which Flow policy type provides immediate containment?"
+options:
+  - { id: a, text: "Quarantine Policy" }
+  - { id: b, text: "Application Security Policy in Monitor mode" }
+  - { id: c, text: "VM-Host Affinity Policy" }
+  - { id: d, text: "Capacity Runway Report" }
+answer: [a]
+explanation:
+  correct: "A Quarantine Policy takes immediate priority to isolate suspected compromised VMs while allowing controlled forensic access."
+  wrong:
+    b: "Monitor mode logs traffic without blocking active threats."
+    c: "VM-Host affinity controls host placement, not network isolation."
+    d: "Capacity Runway tracks hardware headroom."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfarch-q-0044
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company adds two new racks of compute servers every six months and retires aging servers from existing VCF workload domains during scheduled hardware refresh cycles."
+question: "Which physical lifecycle design consideration aligns with VCF 9.0 enhancements?"
+options:
+  - { id: a, text: "Treat every server refresh as a greenfield VCF deployment because existing domains cannot change host count" }
+  - { id: b, text: "Leave retired hosts powered on inside clusters permanently to avoid altering inventory counts" }
+  - { id: c, text: "Keep an unpooled spreadsheet of IP addresses and remove hosts manually from vCenter without workflow integration" }
+  - { id: d, text: "Plan standardized host commissioning and decommissioning workflows for both existing and new workload domains" }
+answer: [d]
+explanation:
+  correct: "VCF 9.0 simplifies day 2 operations with enhanced host commissioning and decommissioning for existing or new workload domains, allowing repeatable physical refresh cycles."
+  wrong:
+    a: "Rebuilding greenfield domains for every refresh causes massive unnecessary migration effort."
+    b: "Keeping retired hardware powered on wastes power, rack space, and licensing while exposing workloads to aging components."
+    c: "Manual ad-hoc removal outside VCF workflows risks inventory mismatches and lingering configuration state."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["host commissioning and decommissioning for existing or new workload domains"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

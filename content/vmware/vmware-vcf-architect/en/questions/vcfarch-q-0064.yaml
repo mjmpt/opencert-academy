@@ -1,0 +1,31 @@
+id: vcfarch-q-0064
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.10]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A migration architect is writing the onboarding runbook to converge a production vSphere environment into VCF 9.0. Stakeholders assume the import tool requires zero preparation on the source environment."
+question: "Which assumption must the architect correct in the migration strategy?"
+options:
+  - { id: a, text: "No pre-checks are needed because VCF silently ignores unsupported source configurations" }
+  - { id: b, text: "Source environments can only be imported after formatting all datastores" }
+  - { id: c, text: "Existing vCenters must first be downgraded to an older major release before import" }
+  - { id: d, text: "Prerequisite configuration changes to support the import must be planned and executed before converging the vCenter" }
+answer: [d]
+explanation:
+  correct: "Converging a vSphere environment to VCF 9.0 requires planning and applying necessary configuration changes to support the import so the vCenter transitions cleanly as a workload domain."
+  wrong:
+    a: "Ignoring unsupported source settings causes pre-check failures or aborted imports."
+    b: "Formatting datastores would destroy production data rather than converge it."
+    c: "Downgrading vCenter is neither required nor supported as a convergence step."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/05/how-to-converge-a-vmware-vsphere-environment-to-vmware-cloud-foundation-9-0/
+    title: "How to Converge a VMware vSphere Environment to VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["the vcenter will be added as a workload domain", "configuration changes to support the import"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

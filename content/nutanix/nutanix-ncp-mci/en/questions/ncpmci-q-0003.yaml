@@ -1,0 +1,31 @@
+id: ncpmci-q-0003
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Shortly after forming a new Nutanix cluster, operators see authentication errors and skewed event timestamps across nodes."
+question: "Which core service should the administrator verify first on every host and CVM?"
+options:
+  - { id: a, text: "SMTP relay configuration" }
+  - { id: b, text: "Advertised container capacity" }
+  - { id: c, text: "NTP time synchronization servers" }
+  - { id: d, text: "Remote syslog forwarding" }
+answer: [c]
+explanation:
+  correct: "Distributed storage, authentication, and event logging rely on accurate NTP time sync across all hosts and CVMs."
+  wrong:
+    a: "SMTP handles email alerts rather than clock accuracy or authentication."
+    b: "Advertised capacity limits logical storage space and does not affect timestamps."
+    d: "Remote syslog copies logs off-cluster but does not synchronize node clocks."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

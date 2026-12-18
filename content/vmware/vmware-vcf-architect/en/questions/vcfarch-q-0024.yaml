@@ -1,0 +1,31 @@
+id: vcfarch-q-0024
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The team designed vSAN fault domain separation to keep tier-1 applications running during a single rack failure. Management requests proof before signing off on the production transition."
+question: "Which validation test best proves the design meets the availability requirement?"
+options:
+  - { id: a, text: "Review the logical diagram in a meeting and ask everyone to agree it looks resilient." }
+  - { id: b, text: "Power off all racks simultaneously and verify that every VM stays online." }
+  - { id: c, text: "Delete the vSAN datastore policy temporarily to check if alert emails arrive." }
+  - { id: d, text: "Conduct a controlled failure test simulating loss of one fault domain in staging and verify affected workloads remain accessible within the defined recovery criteria." }
+answer: [d]
+explanation:
+  correct: "A controlled fault domain failure test directly exercises the exact failure scenario the design promises to survive, providing measurable evidence for sign-off without jeopardizing production data."
+  wrong:
+    a: "Visual inspection of a diagram does not verify actual cluster behavior under failure."
+    b: "Powering off all racks exceeds the single-rack failure scope the design was built to tolerate."
+    c: "Removing a storage policy tests configuration alerting, not fault domain failover behavior."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

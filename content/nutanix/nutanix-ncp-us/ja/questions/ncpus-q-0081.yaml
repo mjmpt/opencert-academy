@@ -1,0 +1,16 @@
+id: ncpus-q-0081
+exam: nutanix-ncp-us
+lang: ja
+scenario: "通常のローリング CVM 再起動中、Windows Server Failover Cluster で Nutanix Volumes LUN の一時切断が報告されました。"
+question: "単一 CVM 保守中にディスクが落ちる最も一般的な設定漏れはどれですか。"
+options:
+  - { id: a, text: "MPIO の未構成・誤構成（または短すぎる OS ディスクタイムアウト）" }
+  - { id: b, text: "FIPS 140-2 暗号化の有効化" }
+  - { id: c, text: "分散 Files 共有の使用" }
+  - { id: d, text: "S3 バケット上のタグ過多" }
+explanation:
+  correct: "適切な MPIO 冗長セッションと推奨 OS タイムアウトがないと、接続先 CVM 再起動時に単一パスが切断されます。"
+  wrong:
+    b: "Objects 暗号化は iSCSI に影響しません。"
+    c: "Files 共有とは別です。"
+    d: "オブジェクトタグは無関係です。"

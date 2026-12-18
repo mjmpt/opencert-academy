@@ -1,0 +1,31 @@
+id: ncpmci-q-0062
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Prism Central goes offline unexpectedly while maintenance is performed on its hosting cluster."
+question: "What happens to running production guest VMs on registered AHV clusters during the Prism Central outage?"
+options:
+  - { id: a, text: "All guest VMs power off immediately" }
+  - { id: b, text: "Running guest VMs and AOS storage continue operating normally, with Prism Element available locally" }
+  - { id: c, text: "All Flow firewall rules are deleted" }
+  - { id: d, text: "All iSCSI disks unmount instantly" }
+answer: [b]
+explanation:
+  correct: "AHV workloads, AOS CVMs, and enforced Flow rules keep running normally during a Prism Central outage; only central operations pause until recovery."
+  wrong:
+    a: "Guest VMs do not halt when Prism Central restarts or goes offline."
+    c: "Existing enforced Flow rules remain active on each AHV host."
+    d: "AOS storage and Volumes stay online independently of Prism Central."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

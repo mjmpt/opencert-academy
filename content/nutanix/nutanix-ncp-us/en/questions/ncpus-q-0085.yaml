@@ -1,0 +1,31 @@
+id: ncpus-q-0085
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Nutanix Files pre-upgrade check stops with a compatibility warning regarding the installed AOS version."
+question: "What is the safest next action?"
+options:
+  - { id: a, text: "Check the release notes and compatibility matrix, then upgrade prerequisite layers first" }
+  - { id: b, text: "Force-bypass the pre-check immediately" }
+  - { id: c, text: "Delete one FSVM to clear the warning" }
+  - { id: d, text: "Disable NTP across all nodes" }
+answer: [a]
+explanation:
+  correct: "Pre-upgrade checks act as guardrails preventing unsupported states; always verify the compatibility matrix and upgrade prerequisite components such as Prism Central or AOS first."
+  wrong:
+    b: "Bypassing compatibility checks risks a broken or unsupported cluster."
+    c: "Deleting an FSVM is destructive and unrelated."
+    d: "Disabling NTP breaks Kerberos and inter-service auth."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

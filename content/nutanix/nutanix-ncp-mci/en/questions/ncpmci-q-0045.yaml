@@ -1,0 +1,31 @@
+id: ncpmci-q-0045
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security engineer reviews a newly created Nutanix Volumes iSCSI Volume Group that currently allows anonymous access."
+question: "Which controls should be applied to restrict client access?"
+options:
+  - { id: a, text: "Explicit client IQN authorization and optional CHAP authentication" }
+  - { id: b, text: "Disabling the Data Services IP" }
+  - { id: c, text: "Assigning an IDE bus to external servers" }
+  - { id: d, text: "Turning off Flow Network Security" }
+answer: [a]
+explanation:
+  correct: "Restrict iSCSI Volume Groups explicitly using approved client IQNs (or client attachment lists) and CHAP authentication when mandated."
+  wrong:
+    b: "Disabling the DSIP breaks all authorized external iSCSI clients."
+    c: "External iSCSI servers do not use AHV IDE buses."
+    d: "Disabling Flow weakens workload security."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0028
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A compliance team wants active ransomware detection, anomaly monitoring, and data exfiltration protection for Nutanix Unified Storage unstructured data."
+question: "Which Nutanix product addresses this need?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Prism Element remote sites" }
+  - { id: d, text: "Nutanix Data Lens" }
+answer: [d]
+explanation:
+  correct: "Nutanix Data Lens monitors unstructured data access patterns to detect, block, and recover from ransomware and exfiltration threats."
+  wrong:
+    a: "Nutanix Move migrates virtual machines to AHV."
+    b: "Foundation Central automates initial cluster deployment."
+    c: "Remote sites provide cluster-to-cluster DR replication."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["ransomware", "data exfiltration", "data lens"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

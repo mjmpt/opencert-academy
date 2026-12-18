@@ -1,0 +1,16 @@
+id: vvfadm-q-0057
+exam: vmware-vvf-admin
+lang: ja
+scenario: "ホスト電源状態が緑のまま、毎週火曜午前に vSAN 基盤クラスター上で断続的なアプリ遅延が報告されています。"
+question: "VM の遅延とバックエンド vSAN 活動を相関確認できる一元運用ビューはどれですか。"
+options:
+  - { id: a, text: "包括的 vSAN ストレージビューとパフォーマンスダッシュボード" }
+  - { id: b, text: "BIOS ブート順序画面" }
+  - { id: c, text: "DHCP リースエクスポートファイル" }
+  - { id: d, text: "SSL 証明書署名要求 (CSR)" }
+explanation:
+  correct: "vSAN クラスター向けの包括的ビューとダッシュボードは、vSAN ストレージをエンドツーエンドで監視する統一的なパフォーマンス表示機能を提供します。"
+  wrong:
+    b: "BIOS ブート順序にはライブのストレージ遅延は出ません。"
+    c: "DHCP リースは IP 割り当ての記録であり vSAN 遅延ではありません。"
+    d: "CSR は TLS 証明書管理でありストレージテレメトリではありません。"

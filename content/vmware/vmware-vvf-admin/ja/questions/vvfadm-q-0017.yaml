@@ -1,0 +1,16 @@
+id: vvfadm-q-0017
+exam: vmware-vvf-admin
+lang: ja
+scenario: "ストレージチームは新規 VVF 9.0 クラスターの設計において、全ワークロードで vVols を標準化する案を検討しています。"
+question: "判断の基準とすべきライフサイクル上の事実はどれですか。"
+options:
+  - { id: a, text: "vVols は VVF/VCF 9.0 から非推奨となる" }
+  - { id: b, text: "vVols はすべての vSAN ESA クラスターで必須である" }
+  - { id: c, text: "vVols が VMFS と NFS を置き換える唯一のサポート対象データストアである" }
+  - { id: d, text: "vVols には外部ストレージアレイベンダーのサポートが不要である" }
+explanation:
+  correct: "vVols は VVF/VCF 9.0 から非推奨となるため、新規設計の標準構成として採用すべきではありません。"
+  wrong:
+    b: "vSAN ESA は独自のオブジェクトプールを使い、vVols は不要です。"
+    c: "VMFS と NFS は引き続きサポート対象の中核データストア形式です。"
+    d: "vVols は外部ストレージベンダーの VASA プロバイダーに依存します。"

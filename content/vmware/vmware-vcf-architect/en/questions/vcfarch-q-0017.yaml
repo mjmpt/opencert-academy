@@ -1,0 +1,31 @@
+id: vcfarch-q-0017
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "The architecture team identifies a risk that latency-sensitive ERP databases might experience storage bottlenecks when migrated to a newly deployed vSAN cluster."
+question: "Which risk mitigation action best addresses this risk?"
+options:
+  - { id: a, text: "Migrate all ERP databases immediately during business hours to discover bottlenecks early." }
+  - { id: b, text: "Delete the risk from the register because vSAN always outperforms legacy SAN arrays." }
+  - { id: c, text: "Execute storage benchmarking on the new clusters prior to moving into production and document pass/fail acceptance thresholds." }
+  - { id: d, text: "Ask application owners to waive their SLA targets permanently before deployment begins." }
+answer: [c]
+explanation:
+  correct: "Running structured benchmarking on new vSAN clusters prior to moving into production validates actual throughput and latency under controlled load and provides objective go/no-go criteria before risking live ERP traffic."
+  wrong:
+    a: "Migrating live production databases during business hours increases impact instead of mitigating the risk."
+    b: "Assuming a platform always performs better without testing leaves the risk completely unaddressed."
+    d: "Permanently waiving SLAs abandons the business requirement instead of mitigating the technical risk."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["benchmarking", "new clusters prior to moving into production"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

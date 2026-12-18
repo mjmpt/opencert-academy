@@ -1,0 +1,31 @@
+id: ncpus-q-0067
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Windows users suddenly receive repeated password prompts and Access Denied errors when mapping an SMB share after a datacenter network change."
+question: "Which first check best diagnoses a Kerberos authentication failure?"
+options:
+  - { id: a, text: "Reboot every FSVM simultaneously" }
+  - { id: b, text: "Delete the share and recreate it" }
+  - { id: c, text: "Check NTP clock sync, FQDN DNS resolution, and Active Directory object health" }
+  - { id: d, text: "Convert the SMB share to an iSCSI Volume Group" }
+answer: [c]
+explanation:
+  correct: "Clock skew, connecting by raw IP, stale DNS, or broken AD connectivity commonly trigger Kerberos failures on SMB shares."
+  wrong:
+    a: "Rebooting healthy FSVMs causes avoidable outages."
+    b: "Deleting a share destroys data or disrupts users without fixing auth."
+    d: "Files shares cannot be converted into Volumes LUNs to fix AD."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

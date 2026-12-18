@@ -1,0 +1,16 @@
+id: ncpus-q-0072
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Kerberos 必須ドメインで、管理者がテスト時に生 IP アドレスで SMB 共有へ接続したところ認証失敗しました。"
+question: "SMB テストで生 IP ではなくファイルサーバー FQDN を使うべき理由はどれですか。"
+options:
+  - { id: a, text: "IP アドレスでは TCP 445 通信ができないから" }
+  - { id: b, text: "生 IP 接続が WORM ロックを自動発動するから" }
+  - { id: c, text: "FQDN が NTFS ACL チェックを回避するから" }
+  - { id: d, text: "Kerberos 認証には DNS/FQDN に紐付くサービスプリンシパル名照合が必要だから" }
+explanation:
+  correct: "Kerberos は FQDN に紐付くサービスプリンシパル解決を必要とするため、NTLM 制限下では生 IP 接続が認証失敗します。"
+  wrong:
+    a: "TCP 445 自体は IP でも動作します。"
+    b: "WORM は Objects の機能です。"
+    c: "FQDN でも NTFS ACL は厳格に評価されます。"

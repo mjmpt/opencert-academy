@@ -1,0 +1,31 @@
+id: ncpus-q-0040
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An architect configures advanced replication for Files on a cluster running in NCI mode rather than dedicated NUS mode."
+question: "Which licensing rule applies to advanced replication in NCI mode?"
+options:
+  - { id: a, text: "No license is ever needed in NCI mode" }
+  - { id: b, text: "Dedicated NUS STARTER automatically includes Metro File Sync" }
+  - { id: c, text: "Only Windows Server CALs are required" }
+  - { id: d, text: "Requires NCI Ultimate or NUS Pro with the NCI Advanced Replication add-on" }
+answer: [d]
+explanation:
+  correct: "The NUS datasheet states that NUS clusters running in NCI mode require NCI Ultimate or NUS Pro with the NCI Advanced Replication add-on and/or NCI Security add-on."
+  wrong:
+    a: "Advanced replication requires proper licensing in NCI mode."
+    b: "STARTER is hybrid-only for lower-cost capacity and excludes advanced replication."
+    c: "Windows CALs do not license Nutanix storage replication."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

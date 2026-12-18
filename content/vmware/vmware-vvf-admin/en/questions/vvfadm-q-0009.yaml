@@ -1,0 +1,31 @@
+id: vvfadm-q-0009
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A finance reporting VM pauses intermittently during month-end close even though average cluster CPU utilization stays around 55 percent."
+question: "Which metric should the administrator check first to detect CPU scheduling contention?"
+options:
+  - { id: a, text: "Per-VM CPU ready time" }
+  - { id: b, text: "Total datastore free space" }
+  - { id: c, text: "VLAN tag ID on the management port group" }
+  - { id: d, text: "Number of vCenter snapshots older than 90 days" }
+answer: [a]
+explanation:
+  correct: "CPU ready time measures how long ready vCPUs wait in the ESX scheduler queue for physical CPU cores."
+  wrong:
+    b: "Datastore free space tracks storage capacity, not CPU scheduling wait times."
+    c: "VLAN IDs affect network reachability rather than CPU scheduler queues."
+    d: "Snapshot age impacts storage performance, not direct CPU ready wait states."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "select the esx image and complete the cluster creation", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

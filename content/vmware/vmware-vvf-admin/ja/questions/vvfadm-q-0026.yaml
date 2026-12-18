@@ -1,0 +1,16 @@
+id: vvfadm-q-0026
+exam: vmware-vvf-admin
+lang: ja
+scenario: "vDS と vMotion 用 VMkernel アダプターでジャンボフレーム (MTU 9000) を有効にしたところ、パケットドロップによりライブマイグレーションが失敗しました。"
+question: "最も可能性の高い原因はどれですか。"
+options:
+  - { id: a, text: "ホスト上で SSH サービスが無効になっている" }
+  - { id: b, text: "経路上の物理スイッチポートが MTU 1500 のままになっている" }
+  - { id: c, text: "vCenter バックアップが毎晩スケジュールされている" }
+  - { id: d, text: "DRS が完全自動化に設定されている" }
+explanation:
+  correct: "ジャンボフレームは物理スイッチポートを含む全ホップで MTU を一致させる必要があり、1500 バイトのポートが 1 つあるだけで大きなパケットが破棄されます。"
+  wrong:
+    a: "SSH の状態は VMkernel MTU 転送に影響しません。"
+    c: "vCenter の夜間バックアップは vMotion パケットを破棄しません。"
+    d: "DRS 自動化レベルはフレームサイズを変更しません。"

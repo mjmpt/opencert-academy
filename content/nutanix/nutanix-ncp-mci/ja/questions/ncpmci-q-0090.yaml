@@ -1,0 +1,16 @@
+id: ncpmci-q-0090
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Node 3 の故障 DIMM を交換し、ノードを再起動しました。"
+question: "次のノードの計画保守を開始する「前」に確認すべき状態はどれですか。"
+options:
+  - { id: a, text: "NCC アラートを恒久無効化する" }
+  - { id: b, text: "CVM が AOS に再参加し、ホストがメンテナンスモードを解除され、Data Resiliency Status が OK であること" }
+  - { id: c, text: "全 VM スナップショットを即座に削除する" }
+  - { id: d, text: "クラスターを Active-Backup のみに切り替える" }
+explanation:
+  correct: "次ノードへ進む前に、保守済みノードの正常復帰と再同期完了（Data Resiliency Status OK）を必ず確認します。"
+  wrong:
+    a: "問題検知のため NCC は有効のままにします。"
+    c: "復帰時にスナップショットを無条件削除する必要はありません。"
+    d: "アップリンクボンド設定を不要に変更しないでください。"

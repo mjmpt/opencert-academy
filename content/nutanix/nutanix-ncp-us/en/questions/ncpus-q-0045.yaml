@@ -1,0 +1,31 @@
+id: ncpus-q-0045
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An enterprise operates clusters on-premises, at edge sites, and in the public cloud, and wants unified management with granular IAM-based access controls."
+question: "Which management capability does the NUS datasheet highlight for this global view?"
+options:
+  - { id: a, text: "Nutanix Central" }
+  - { id: b, text: "Standalone Windows Notepad" }
+  - { id: c, text: "BIOS boot menu" }
+  - { id: d, text: "Manual SSH loops per disk" }
+answer: [a]
+explanation:
+  correct: "Nutanix highlights Nutanix Central for managing data consistently whether on-premises, edge, or in the cloud with granular IAM-based access controls."
+  wrong:
+    b: "Notepad is a text editor, not a global management plane."
+    c: "BIOS boot menus manage single-server hardware startup."
+    d: "Manual SSH scripts do not provide unified IAM global management."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["geo-federated global namespaces", "smart sync simplifies the sync of edge data into the core"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

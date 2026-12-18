@@ -1,0 +1,16 @@
+id: ncpus-q-0028
+exam: nutanix-ncp-us
+lang: ja
+scenario: "2 台の物理 Windows Server Failover Cluster ノードが同一の Nutanix Volumes ディスクを同時マウントする必要があります。"
+question: "適切なセキュリティおよびアタッチ構成はどれですか。"
+options:
+  - { id: a, text: "排他モードとワイルドカード許可" }
+  - { id: b, text: "MPIO 無効化と DSIP のインターネット公開" }
+  - { id: c, text: "TCP 445 での SMB 共有" }
+  - { id: d, text: "共有 Volume Group、厳密な IQN ホワイトリスト、必要に応じた CHAP、MPIO" }
+explanation:
+  correct: "クラスター化された物理ホストには、共有アタッチモード、明示的な IQN ホワイトリスト（必要に応じ CHAP）、冗長パス用の MPIO が必要です。"
+  wrong:
+    a: "ワイルドカード許可は危険で、排他モードではクラスター構成できません。"
+    b: "iSCSI DSIP の外部公開や MPIO 省略は厳禁です。"
+    c: "ブロック共有には SMB 445 ではなく iSCSI を使います。"

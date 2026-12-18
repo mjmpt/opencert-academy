@@ -1,0 +1,31 @@
+id: ncpmci-q-0017
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator configures a managed VLAN subnet with AHV IPAM using the same range as an existing corporate DHCP server."
+question: "What operational problem will this configuration introduce?"
+options:
+  - { id: a, text: "Duplicate IP address conflicts causing intermittent outages" }
+  - { id: b, text: "Automatic DHCP server consolidation" }
+  - { id: c, text: "Improved DNS lookup speed" }
+  - { id: d, text: "Automatic VLAN tagging on physical ports" }
+answer: [a]
+explanation:
+  correct: "Overlapping IPAM and external DHCP pools can assign the same IP address to two different VMs or hosts, causing hard-to-diagnose conflicts."
+  wrong:
+    b: "AHV IPAM does not merge with or suppress external DHCP scopes automatically."
+    c: "Overlapping IPs cause errors rather than performance gains."
+    d: "IPAM pools do not modify physical switch port VLAN configs."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

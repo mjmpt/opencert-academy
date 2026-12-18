@@ -1,0 +1,31 @@
+id: vvfadm-q-0044
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A data center architect proposes reusing older non-NVMe server hardware for a new vSAN ESA deployment in 9.0."
+question: "Why must the architect revisit the hardware plan?"
+options:
+  - { id: a, text: "vSAN ESA requires no local disks" }
+  - { id: b, text: "vSAN ESA runs only on legacy ESX 6.7 hosts" }
+  - { id: c, text: "vSAN ESA cannot run inside clusters with DRS enabled" }
+  - { id: d, text: "Hardware requirements for vSAN ESA are significantly different and require NVMe devices" }
+answer: [d]
+explanation:
+  correct: "vSAN ESA has significantly different hardware requirements and supports only NVMe solid-state storage devices."
+  wrong:
+    a: "vSAN ESA pools local NVMe storage devices inside cluster hosts."
+    b: "vSAN ESA is a modern architecture, not ESX 6.7."
+    c: "DRS works normally with vSAN ESA clusters."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["hardware requirements for the vsan express storage architecture (esa) are significantly different", "check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

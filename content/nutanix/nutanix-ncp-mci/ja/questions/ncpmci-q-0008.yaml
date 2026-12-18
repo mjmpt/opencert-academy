@@ -1,0 +1,16 @@
+id: ncpmci-q-0008
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "設計者が大規模本番環境向けに 3 VM スケールアウト構成の Prism Central を設計しています。"
+question: "スケールアウト Prism Central 展開で IPAM に予約すべき静的 IP アドレス数はいくつですか。"
+options:
+  - { id: a, text: "1 つだけ" }
+  - { id: b, text: "合計 2 つ" }
+  - { id: c, text: "管理クラスター数と同じ数" }
+  - { id: d, text: "合計 4 つ（VM 用 3 つと VIP 用 1 つ）" }
+explanation:
+  correct: "3 VM スケールアウト Prism Central には各 VM の静的 IP 3 つと統合アクセス用 VIP 1 つが必要です。"
+  wrong:
+    a: "静的 IP 1 つは単一 VM 構成の場合のみです。"
+    b: "2 つでは 3 VM と VIP に不足します。"
+    c: "Prism Central の IP 数は管理クラスター数とは比例しません。"

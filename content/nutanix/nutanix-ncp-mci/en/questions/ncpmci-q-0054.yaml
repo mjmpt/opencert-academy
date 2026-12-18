@@ -1,0 +1,31 @@
+id: ncpmci-q-0054
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team considers using an older migration workflow that required manually downloading and installing extra proprietary VMware transfer libraries."
+question: "Which modern Nutanix Move feature simplifies deployment in supported vSphere migrations?"
+options:
+  - { id: a, text: "Manual ISO exporting" }
+  - { id: b, text: "VDDK-less migration workflows" }
+  - { id: c, text: "Disabling IPAM subnets" }
+  - { id: d, text: "Manual BIOS reflashing" }
+answer: [b]
+explanation:
+  correct: "VDDK-less migration simplifies workflows by removing the need to install additional proprietary software components."
+  wrong:
+    a: "Manual ISO export is slow and error-prone."
+    c: "IPAM settings do not replace transfer libraries."
+    d: "BIOS reflashing is unrelated to VM migration."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

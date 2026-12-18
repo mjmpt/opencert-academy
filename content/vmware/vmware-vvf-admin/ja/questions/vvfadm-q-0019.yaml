@@ -1,0 +1,16 @@
+id: vvfadm-q-0019
+exam: vmware-vvf-admin
+lang: ja
+scenario: "拠点サイトが SATA SSD を購入し、ハイパーコンバージドストレージとして vSAN Express Storage Architecture (ESA) を展開しようとしています。"
+question: "このハードウェア構成表が vSAN ESA の要件を満たさない理由はどれですか。"
+options:
+  - { id: a, text: "vSAN ESA には Fibre Channel SAN LUN が必須であるため" }
+  - { id: b, text: "vSAN ESA は磁気 HDD のみをサポートしているため" }
+  - { id: c, text: "vSAN ESA は NVMe ソリッドステートストレージデバイスのみをサポートしているため" }
+  - { id: d, text: "vSAN ESA には全ホスト上の NFS エクスポートサーバーが必要なため" }
+explanation:
+  correct: "vSAN ESA は NVMe ソリッドステートデバイスを厳格に要求する単一層プールアーキテクチャです。"
+  wrong:
+    a: "vSAN ESA はハイパーコンバージドのローカルストレージであり Fibre Channel SAN ではありません。"
+    b: "磁気 HDD は vSAN ESA ではサポートされません。"
+    d: "NFS エクスポートは外部 NAS ストレージであり vSAN ESA ではありません。"

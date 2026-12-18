@@ -1,0 +1,16 @@
+id: ncpmci-q-0076
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "財務担当が、今後 6 か月で本番クラスターの CPU、メモリ、ストレージのうちどれが最初に枯渇するか尋ねました。"
+question: "各リソースの残日数を個別に予測する Prism Central 画面はどれですか。"
+options:
+  - { id: a, text: "Flow Quarantine ログ" }
+  - { id: b, text: "Image Service" }
+  - { id: c, text: "Remote Site 一覧" }
+  - { id: d, text: "Capacity Runway" }
+explanation:
+  correct: "Capacity Runway は CPU、メモリ、ストレージを個別に傾向分析し、最初に制約となるリソースと残日数を示します。"
+  wrong:
+    a: "Quarantine ログは隔離 VM 管理用です。"
+    b: "Image Service は ISO やテンプレート置き場です。"
+    c: "Remote Site 一覧は DR ペアリング確認用です。"

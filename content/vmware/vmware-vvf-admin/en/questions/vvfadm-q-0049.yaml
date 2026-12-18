@@ -1,0 +1,31 @@
+id: vvfadm-q-0049
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operations team needs to create and expand a production cluster in a 9.0 environment."
+question: "Through which interface are cluster creation and expansion performed in version 9.0?"
+options:
+  - { id: a, text: "vCenter workflows" }
+  - { id: b, text: "Manual editing of local host JSON files over SSH" }
+  - { id: c, text: "Legacy update baseline groups" }
+  - { id: d, text: "DHCP reservation comments" }
+answer: [a]
+explanation:
+  correct: "In 9.0, creation and expansion of clusters are performed directly through vCenter workflows."
+  wrong:
+    b: "Editing host files manually over SSH causes drift and bypasses lifecycle tooling."
+    c: "Update baselines do not create or expand clusters."
+    d: "DHCP comments cannot manage cluster membership."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["hosts and clusters -> datacenter object -> new cluster -> new sddc cluster", "in vcf 9.0 creation and expansion of clusters is performed through vcenter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

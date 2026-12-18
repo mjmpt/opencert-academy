@@ -1,0 +1,31 @@
+id: ncpus-q-0057
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A department requests hardware expansion after a 75% capacity alert fires on a Files cluster."
+question: "What should the capacity planner inspect first before ordering new nodes?"
+options:
+  - { id: a, text: "90-day growth trends, file types, top consumers, quota enforcement, and cold-data tiering candidates" }
+  - { id: b, text: "Only the color of the rack LEDs" }
+  - { id: c, text: "Randomly delete departmental shares to clear the alert" }
+  - { id: d, text: "Disable capacity alerts permanently" }
+answer: [a]
+explanation:
+  correct: "Reviewing growth patterns, file size distribution, top consumers, per-user quotas, and tiering options separates avoidable bloat from true hardware expansion needs."
+  wrong:
+    b: "LED colors do not explain capacity growth."
+    c: "Deleting departmental shares destroys business data."
+    d: "Silencing alerts hides impending storage exhaustion."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["visibility for capacity utilization", "identify growth patterns and trends"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

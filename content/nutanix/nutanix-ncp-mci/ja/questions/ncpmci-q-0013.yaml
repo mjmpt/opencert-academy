@@ -1,0 +1,16 @@
+id: ncpmci-q-0013
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "エンジニアが上位物理スイッチを更新せずに、AHV 仮想スイッチのボンドモードを Balance-TCP に変更しました。"
+question: "最も起こりやすい結果はどれですか。"
+options:
+  - { id: a, text: "LACP 集約不一致によるパケットドロップやホスト到達不能" }
+  - { id: b, text: "スイッチポート側の LACP 自動生成" }
+  - { id: c, text: "単一フローのスループット即時向上" }
+  - { id: d, text: "Active-Backup への自動移行" }
+explanation:
+  correct: "Balance-TCP は物理スイッチ側で一致する 802.3ad LACP ポートチャネルが必須であり、不一致は通信断を招きます。"
+  wrong:
+    b: "AHV は物理スイッチのポートチャネルを自動構成しません。"
+    c: "LACP 不一致では通信速度向上ではなくドロップや断が発生します。"
+    d: "Balance-TCP が自動で Active-Backup に切り替わるわけではありません。"

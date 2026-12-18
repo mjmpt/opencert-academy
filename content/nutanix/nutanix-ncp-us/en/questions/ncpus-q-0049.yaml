@@ -1,0 +1,31 @@
+id: ncpus-q-0049
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A SOC analyst asks how Nutanix Data Lens stops known ransomware attacks writing to Nutanix Files shares."
+question: "What signature-based defense does Data Lens provide?"
+options:
+  - { id: a, text: "Blocks suspicious activity using over 65,000 known ransomware signatures" }
+  - { id: b, text: "Blocks only ZIP files larger than 1 MB" }
+  - { id: c, text: "Requires manual review of every single file read by an admin" }
+  - { id: d, text: "Relies exclusively on USB hardware dongles" }
+answer: [a]
+explanation:
+  correct: "Nutanix Data Lens blocks suspicious activity based on access patterns or a list of over 65,000 known ransomware signatures."
+  wrong:
+    b: "Blocking arbitrary ZIP files breaks normal business work."
+    c: "Manual review of every read is impossible at scale."
+    d: "USB dongles are not the Data Lens detection mechanism."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["over 65,000 known ransomware signatures", "real-time threat monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

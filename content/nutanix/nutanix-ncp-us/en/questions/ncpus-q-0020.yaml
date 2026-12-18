@@ -1,0 +1,31 @@
+id: ncpus-q-0020
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator wants to warn research teams when a folder approaches 10 TB without abruptly killing active batch simulations."
+question: "Which quota setting meets this requirement?"
+options:
+  - { id: a, text: "Hard quota at 1 TB" }
+  - { id: b, text: "Disable all quota tracking" }
+  - { id: c, text: "Delete oldest files automatically via SMB mount" }
+  - { id: d, text: "Soft quota with automated notification threshold" }
+answer: [d]
+explanation:
+  correct: "Soft quotas send warning notifications when consumption crosses a threshold without immediately blocking writes, protecting active workloads from abrupt failures."
+  wrong:
+    a: "A hard quota blocks writes and can crash active batch jobs."
+    b: "Disabling quotas removes visibility and governance."
+    c: "Automatic deletion through SMB is unsafe for active research data."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["intelligent tiering, erasure coding and compression", "per-user file storage quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

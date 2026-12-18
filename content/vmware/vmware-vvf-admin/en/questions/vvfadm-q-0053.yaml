@@ -1,0 +1,31 @@
+id: vvfadm-q-0053
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When a new ESX host joins a cluster that uses image-based lifecycle management, vCenter immediately marks the host non-compliant."
+question: "What does that warning indicate?"
+options:
+  - { id: a, text: "The host software stack differs from the cluster's desired image specification" }
+  - { id: b, text: "The host has no physical power supply" }
+  - { id: c, text: "vCenter licenses have expired globally" }
+  - { id: d, text: "The host cannot use vDS networking" }
+answer: [a]
+explanation:
+  correct: "Non-compliance means the joining host's ESX version, add-on, or components do not yet match the cluster's desired image."
+  wrong:
+    b: "A powered-off host without power could not join vCenter."
+    c: "License expiration reports licensing alerts, not image drift."
+    d: "Image compliance does not mean vDS is unavailable."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

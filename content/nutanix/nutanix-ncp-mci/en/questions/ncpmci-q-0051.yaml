@@ -1,0 +1,31 @@
+id: ncpmci-q-0051
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A migration wave finishes cutover on Sunday evening and all target VMs boot cleanly on AHV."
+question: "What should the team do with the source VMs on the legacy hypervisor?"
+options:
+  - { id: a, text: "Power them back on immediately with the same IP" }
+  - { id: b, text: "Delete them permanently before Monday morning" }
+  - { id: c, text: "Keep them powered off for an agreed rollback soak period" }
+  - { id: d, text: "Convert them to RF3 containers" }
+answer: [c]
+explanation:
+  correct: "Retaining the untouched source VMs powered off through the rollback window provides a fast recovery option if a post-cutover issue appears."
+  wrong:
+    a: "Powering on stale source VMs with matching IPs causes IP conflicts and split data."
+    b: "Immediate deletion removes your fastest rollback path."
+    d: "Source VMs cannot be converted into RF3 containers."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

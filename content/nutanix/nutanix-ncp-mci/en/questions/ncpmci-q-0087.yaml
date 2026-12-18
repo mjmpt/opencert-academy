@@ -1,0 +1,31 @@
+id: ncpmci-q-0087
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A secure government cluster runs in an air-gapped environment with zero direct internet access."
+question: "How should Life Cycle Manager (LCM) obtain approved software and firmware bundles?"
+options:
+  - { id: a, text: "Disable security firewalls to reach the public internet" }
+  - { id: b, text: "Skip all future security patches" }
+  - { id: c, text: "Use an LCM dark-site bundle hosted on an internal web server repository" }
+  - { id: d, text: "Upload BIOS files inside a guest VM" }
+answer: [c]
+explanation:
+  correct: "Air-gapped dark sites stage verified LCM dark-site bundles on an internal web server and point LCM to that local repository."
+  wrong:
+    a: "Violating air-gap security controls is unacceptable."
+    b: "Skipping patches leaves critical vulnerabilities exposed."
+    d: "Guest VMs cannot deliver platform firmware updates."
+sources:
+  - url: https://www.nutanix.com/products/life-cycle-manager
+    title: "Nutanix Life Cycle Manager"
+    checked: 2026-12-18
+    expect: ["automated dependency management", "automates pre-upgrade health checks", "preserve availability during the upgrade process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpmci-q-0019
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A platform team must serve block (iSCSI), file (SMB/NFS), and S3-compatible object storage from one Nutanix platform."
+question: "Which Nutanix offering unifies these three storage protocols?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Life Cycle Manager" }
+  - { id: c, text: "Nutanix Unified Storage (NUS)" }
+  - { id: d, text: "Flow Virtual Networking" }
+answer: [c]
+explanation:
+  correct: "Nutanix Unified Storage (NUS) delivers block (iSCSI), file (SMB/NFS), and S3-compatible object storage on one software-defined platform."
+  wrong:
+    a: "Nutanix Move migrates VM workloads between hypervisors."
+    b: "Life Cycle Manager orchestrates software and firmware upgrades."
+    d: "Flow Virtual Networking provides overlay VPCs and virtual routing."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS)"
+    checked: 2026-12-18
+    expect: ["block, file, and object storage", "s3-compatible, smb, or nfs and iscsi protocols"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

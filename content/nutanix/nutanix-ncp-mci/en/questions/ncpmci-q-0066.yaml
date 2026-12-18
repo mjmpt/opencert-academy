@@ -1,0 +1,31 @@
+id: ncpmci-q-0066
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "In Prism Central-based Disaster Recovery, an engineer needs to define snapshot frequency, RPO, replication target AZ, and retention counts."
+question: "Which DR construct controls these settings?"
+options:
+  - { id: a, text: "Recovery Plan" }
+  - { id: b, text: "Protection Policy" }
+  - { id: c, text: "Flow Isolation Policy" }
+  - { id: d, text: "VM-Host Affinity Policy" }
+answer: [b]
+explanation:
+  correct: "Protection Policies govern RPO, capture frequency, target Availability Zones, and snapshot retention for category-matched entities."
+  wrong:
+    a: "Recovery Plans control RTO, boot stages, network mappings, and post-failover scripts."
+    c: "Flow Isolation restricts east-west network traffic."
+    d: "VM-Host Affinity pins VMs to hosts."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

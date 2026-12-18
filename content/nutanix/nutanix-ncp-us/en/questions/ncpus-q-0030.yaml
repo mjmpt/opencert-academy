@@ -1,0 +1,31 @@
+id: ncpus-q-0030
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Why do administrators configure an external Data Services IP (DSIP) on the AOS cluster when using Nutanix Volumes?"
+question: "What role does the DSIP perform for external iSCSI initiators?"
+options:
+  - { id: a, text: "Stores Active Directory Group Policy objects" }
+  - { id: b, text: "Provides a stable cluster endpoint for iSCSI discovery and CVM failover" }
+  - { id: c, text: "Replaces DNS for HTTPS web browsers" }
+  - { id: d, text: "Acts as a Data Lens ransomware signature cache" }
+answer: [b]
+explanation:
+  correct: "The external Data Services IP (DSIP) gives external iSCSI initiators a dedicated, reachable address for target discovery and uninterrupted failover across CVMs."
+  wrong:
+    a: "AD GPOs are stored on domain controllers, not on the DSIP."
+    c: "DSIP is for storage services, not browser DNS."
+    d: "Data Lens signatures are managed separately from the cluster DSIP."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

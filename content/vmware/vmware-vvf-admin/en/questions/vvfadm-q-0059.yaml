@@ -1,0 +1,31 @@
+id: vvfadm-q-0059
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An incident channel receives hundreds of informational notifications every day, causing engineers to miss a real datastore outage warning."
+question: "What is the best operational remedy for this alert fatigue?"
+options:
+  - { id: a, text: "Mute the incident channel permanently" }
+  - { id: b, text: "Buy larger monitors for the operations room" }
+  - { id: c, text: "Tune alert definitions, suppress maintenance noise, and route only actionable alerts to on-call" }
+  - { id: d, text: "Disable all storage monitoring metrics" }
+answer: [c]
+explanation:
+  correct: "Tuning thresholds and routing only actionable alerts eliminates noise so critical warnings stand out immediately."
+  wrong:
+    a: "Muting the channel hides all real outage notifications."
+    b: "Larger monitors do not filter noisy alert signals."
+    d: "Disabling storage metrics creates dangerous blind spots."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["modern way to build and manage your private cloud", "private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

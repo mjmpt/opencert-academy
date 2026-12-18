@@ -1,0 +1,16 @@
+id: ncpmci-q-0088
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "RF2 クラスターで現在 Node 2 が修理のため停止中です。別の担当者が DIMM 交換のため Node 4 も同時に電源オフしたいと要求しました。"
+question: "Node 2 が正常復帰するまでこの要求を拒否すべき理由は何ですか。"
+options:
+  - { id: a, text: "RF2 ではパッチ中に全 VM 停止が必要だから" }
+  - { id: b, text: "Node 4 が世界で唯一の NTP サーバーだから" }
+  - { id: c, text: "LCM が DIMM 交換を恒久禁止するから" }
+  - { id: d, text: "RF2 クラスターで 2 ノード同時停止するとデータ利用不可リスクが高まるから" }
+explanation:
+  correct: "RF2 クラスターが耐えられるのは 1 ノード障害までであり、Resiliency OK 復帰前の 2 台目停止はデータ断絶リスクがあります。"
+  wrong:
+    a: "1 ノードずつのローリング保守なら VM は稼働継続できます。"
+    b: "NTP は外部冗長構成が基本です。"
+    c: "1 ノードずつのハードウェア保守はサポートされています。"

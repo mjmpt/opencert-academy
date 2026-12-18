@@ -1,0 +1,31 @@
+id: ncpus-q-0008
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During architecture design for Nutanix Objects, a colleague proposes deploying a separate SQL database to track object metadata."
+question: "Why is a separate external metadata database unnecessary in Nutanix Objects?"
+options:
+  - { id: a, text: "Nutanix Objects does not support object metadata" }
+  - { id: b, text: "Metadata is stored exclusively on client workstations" }
+  - { id: c, text: "Nutanix Volumes stores all Objects tags in LUN headers" }
+  - { id: d, text: "Metadata stays directly with each object inside the distributed store" }
+answer: [d]
+explanation:
+  correct: "Nutanix Objects keeps metadata directly with the object, eliminating the need for an external database and enabling horizontal scaling."
+  wrong:
+    a: "Objects supports custom metadata and tagging natively."
+    b: "Metadata is stored server-side with the object, not on client machines."
+    c: "Objects manages its own metadata with objects on AOS rather than inside Volumes LUN headers."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

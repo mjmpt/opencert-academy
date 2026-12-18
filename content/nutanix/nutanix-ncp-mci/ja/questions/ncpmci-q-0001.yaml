@@ -1,0 +1,16 @@
+id: ncpmci-q-0001
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "展開チームがセカンダリデータセンターで未構成のサーバーノード 4 台をイメージングし、新しい AOS と AHV クラスターを形成する必要があります。"
+question: "初期イメージングとクラスター形成を自動化する Nutanix ツールはどれですか。"
+options:
+  - { id: a, text: "Foundation" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Flow Network Security" }
+  - { id: d, text: "Nutanix Data Lens" }
+explanation:
+  correct: "Foundation は未構成ノードを検出し、ハイパーバイザーと AOS を導入して指定した IP 計画で初期クラスターを構築します。"
+  wrong:
+    b: "Nutanix Move は既存 VM を他ハイパーバイザーから AHV へ移行するツールです。"
+    c: "Flow Network Security は稼働後クラスターでマイクロセグメンテーションを適用します。"
+    d: "Nutanix Data Lens は非構造化データをランサムウェアや持ち出しから保護します。"

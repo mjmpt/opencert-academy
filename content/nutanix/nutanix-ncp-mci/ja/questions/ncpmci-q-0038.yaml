@@ -1,0 +1,16 @@
+id: ncpmci-q-0038
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "6 ノード本番クラスターがクラスターレベル Redundancy Factor 3（RF3）で構成されています。管理者が非重要ラボ VM 用コンテナを作成します。"
+question: "このラボ用コンテナで選択可能な Replication Factor はどれですか。"
+options:
+  - { id: a, text: "冗長化なしの RF1" }
+  - { id: b, text: "コンテナ単位で RF2 または RF3 を選択可能" }
+  - { id: c, text: "有効化後は RF3 のみ許可" }
+  - { id: d, text: "4 ホスト間の RF4" }
+explanation:
+  correct: "RF3 クラスターでは、耐障害性と利用可能容量のバランスをとるためコンテナ単位で RF2 または RF3 を選べます。"
+  wrong:
+    a: "RF1 は標準的な冗長オプションではありません。"
+    c: "RF3 クラスターでも低重要度コンテナに RF2 を設定できます。"
+    d: "RF4 はサポートされません。"

@@ -1,0 +1,16 @@
+id: vvfadm-q-0002
+exam: vmware-vvf-admin
+lang: ja
+scenario: "チームは既存の vSphere 環境をバージョン 8.x からバージョン 9.0 へアップグレードしています。"
+question: "バージョン整合性ルールを満たすアップグレード順序はどれですか。"
+options:
+  - { id: a, text: "すべての ESX ホストを先にアップグレードしてから vCenter をアップグレードする" }
+  - { id: b, text: "vCenter を先にアップグレードしてから ESX ホストをアップグレードする" }
+  - { id: c, text: "ESX ホストの半分を先にアップグレードしてから vCenter をアップグレードする" }
+  - { id: d, text: "vCenter に触れずにストレージアレイと ESX ホストを同時アップグレードする" }
+explanation:
+  correct: "vCenter のバージョンは常に対象 ESX バージョン以上である必要があるため、先に vCenter をアップグレードします。"
+  wrong:
+    a: "稼働中の vCenter より先に ESX ホストを上げると互換性違反になります。"
+    c: "一部のホストであっても vCenter より新しいバージョンにはできません。"
+    d: "アップグレード済み ESX ホストより古い vCenter を維持することはサポートされません。"

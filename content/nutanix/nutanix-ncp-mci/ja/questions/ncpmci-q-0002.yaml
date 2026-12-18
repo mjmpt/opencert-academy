@@ -1,0 +1,16 @@
+id: ncpmci-q-0002
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "設計担当者が新規購入した 4 ノード拠点クラスターに Redundancy Factor 3（RF3）を提案しました。"
+question: "展開エンジニアがこの 4 ノードクラスターへの RF3 提案を却下すべき理由は何ですか。"
+options:
+  - { id: a, text: "RF3 はハイブリッド HDD クラスターでのみサポートされる" }
+  - { id: b, text: "RF3 は独立した 3 コピーを維持するため最低 5 ノードが必要" }
+  - { id: c, text: "RF3 は Prism Central 登録を無効化する" }
+  - { id: d, text: "RF3 には外部 iSCSI ストレージアレイが必要" }
+explanation:
+  correct: "RF3 は別々のノードに 3 つのレプリカを保持するため、最低 5 ノードが必要です。"
+  wrong:
+    a: "RF3 はオールフラッシュや NVMe クラスターでも利用できます。"
+    c: "RF3 は Prism Central 登録を妨げません。"
+    d: "AOS の耐障害性は外部 iSCSI アレイではなくノード内蔵ストレージを使います。"

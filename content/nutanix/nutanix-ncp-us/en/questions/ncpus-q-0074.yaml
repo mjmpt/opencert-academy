@@ -1,0 +1,31 @@
+id: ncpus-q-0074
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A DevOps cleanup script receives `AccessDenied` when trying to delete log objects from a compliance bucket."
+question: "Which two causes should be checked first before altering IAM admin roles?"
+options:
+  - { id: a, text: "FSVM CPU utilization and switch temperature" }
+  - { id: b, text: "An active WORM retention lock on the bucket or missing delete permission in the bucket policy" }
+  - { id: c, text: "DNS reverse lookup on the printer VLAN" }
+  - { id: d, text: "Thin provisioning on a separate Volumes cluster" }
+answer: [b]
+explanation:
+  correct: "DELETE operations returning `AccessDenied` commonly mean either an active WORM policy is intentionally blocking deletion until expiry or the service account policy lacks delete rights."
+  wrong:
+    a: "FSVM CPU and temperature do not return S3 `AccessDenied`."
+    c: "Printer VLAN DNS is unrelated."
+    d: "Separate Volumes thin provisioning does not block S3 deletes."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["write-once read-many (worm) policies", "fips 140-2 compliance"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

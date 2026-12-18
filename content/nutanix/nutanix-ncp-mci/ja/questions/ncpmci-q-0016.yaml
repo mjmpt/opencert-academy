@@ -1,0 +1,16 @@
+id: ncpmci-q-0016
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "新しい AHV VLAN サブネットを作成した後、VM は Host 1 では通信できますが Host 3 へライブマイグレーションした直後に切断されます。"
+question: "最も可能性が高い原因はどれですか。"
+options:
+  - { id: a, text: "Prism Central のライセンス不足" }
+  - { id: b, text: "Host 3 の NTP サーバー相違" }
+  - { id: c, text: "VM に NGT が未導入" }
+  - { id: d, text: "Host 3 の物理スイッチポートで該当 VLAN ID がトランクされていない" }
+explanation:
+  correct: "ライブマイグレーション後も通信を維持するには、全ホストのアップリンクで同一 VLAN ID をトランクする必要があります。"
+  wrong:
+    a: "ライセンス不足が特定ホストの VLAN 通信だけを止めることはありません。"
+    b: "NTP ずれは Layer 2 VLAN スイッチングを遮断しません。"
+    c: "基本的な VLAN 通信に NGT は必須ではありません。"

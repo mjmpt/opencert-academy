@@ -1,0 +1,16 @@
+id: ncpus-q-0030
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Nutanix Volumes を利用する際、管理者はなぜ AOS クラスターに外部データサービス IP（DSIP）を構成しますか。"
+question: "外部 iSCSI イニシエーターにとって DSIP はどのような役割を果たしますか。"
+options:
+  - { id: a, text: "Active Directory GPO の保存" }
+  - { id: b, text: "iSCSI ターゲット検出と CVM フェイルオーバー用の安定したクラスター接続点" }
+  - { id: c, text: "Web ブラウザ向け HTTPS の DNS 代替" }
+  - { id: d, text: "Data Lens ランサムウェアシグネチャキャッシュ" }
+explanation:
+  correct: "外部 DSIP は、外部 iSCSI イニシエーターがターゲットを検出し CVM 間でフェイルオーバーするための安定した到達先を提供します。"
+  wrong:
+    a: "GPO はドメインコントローラー上に保存されます。"
+    c: "ブラウザ向け DNS の代替ではありません。"
+    d: "Data Lens シグネチャとは別機能です。"

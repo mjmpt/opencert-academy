@@ -1,0 +1,16 @@
+id: ncpmci-q-0086
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "エンジニアが本番クラスターで AOS、AHV、BIOS、NIC ファームウェアの更新を最小リスクで統合適用する必要があります。"
+question: "インベントリ検出、依存関係確認、事前検証、ローリング更新を自動化する Nutanix ツールはどれですか。"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Life Cycle Manager（LCM）" }
+  - { id: c, text: "Flow Virtual Networking" }
+  - { id: d, text: "Nutanix Data Lens" }
+explanation:
+  correct: "Life Cycle Manager（LCM）はフルスタック検出、依存順序制御、事前健全性チェック、無停止ローリング更新を自動化します。"
+  wrong:
+    a: "Nutanix Move は VM 移行ツールです。"
+    c: "Flow Virtual Networking はオーバーレイ VPC 機能です。"
+    d: "Data Lens は非構造化データ保護製品です。"

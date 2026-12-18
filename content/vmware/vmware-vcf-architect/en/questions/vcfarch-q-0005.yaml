@@ -1,0 +1,31 @@
+id: vcfarch-q-0005
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An architect is preparing the three standard design artifacts for a global manufacturing firm adopting VMware Cloud Foundation 9.0."
+question: "Which statement belongs in the Conceptual Model?"
+options:
+  - { id: a, text: "Assign VLAN 240 with MTU 9000 to the vSAN VMkernel interface on racks A1 through A4." }
+  - { id: b, text: "Multiple VCF instances will operate as a unified private cloud fleet delivering standardized services to engineering and ERP business units." }
+  - { id: c, text: "Install ESXi hosts with 64-core CPUs, 1 TB RAM, and dual 100 GbE network adapters." }
+  - { id: d, text: "Configure NTP servers ntp1.corp.internal and ntp2.corp.internal inside the management workload domain." }
+answer: [b]
+explanation:
+  correct: "A Conceptual Model shows high-level business capabilities, relationships, and intended service boundaries without locking in vendor hardware models, IP addresses, or VLAN numbers."
+  wrong:
+    a: "Specific VLAN IDs, MTU values, and rack identifiers belong in the physical design."
+    c: "CPU core counts, memory capacity, and NIC speeds are physical design specifications."
+    d: "Named NTP server FQDNs are physical implementation details."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

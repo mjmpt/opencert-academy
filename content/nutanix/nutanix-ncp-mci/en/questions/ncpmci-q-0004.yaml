@@ -1,0 +1,31 @@
+id: ncpmci-q-0004
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Procurement asks whether two clusters managed by the same Prism Central can run different NCI editions."
+question: "How does Nutanix determine NCI licensing editions?"
+options:
+  - { id: a, text: "Per individual VM guest OS" }
+  - { id: b, text: "Globally across all clusters in an account" }
+  - { id: c, text: "Per storage container only" }
+  - { id: d, text: "At the cluster level using term licenses" }
+answer: [d]
+explanation:
+  correct: "NCI editions are determined at the cluster level, and all SKUs deliver term licenses that must be tracked for renewal."
+  wrong:
+    a: "NCI editions are not licensed per individual guest VM OS."
+    b: "Different clusters can carry different NCI editions depending on procurement."
+    c: "Containers inherit features from the cluster rather than carrying separate NCI editions."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

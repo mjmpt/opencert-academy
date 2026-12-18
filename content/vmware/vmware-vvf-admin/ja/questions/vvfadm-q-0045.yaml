@@ -1,0 +1,16 @@
+id: vvfadm-q-0045
+exam: vmware-vvf-admin
+lang: ja
+scenario: "初期展開中に 2 台の ESX ホストが vCenter に正常参加できず、証明書検証エラーが繰り返し表示されます。"
+question: "管理者が最初に確認すべき基盤ネットワークサービスはどれですか。"
+options:
+  - { id: a, text: "DNS の正引き・逆引き名前解決と NTP 時刻同期" }
+  - { id: b, text: "SMTP メールリレーと SNMP トラップ" }
+  - { id: c, text: "開発者ノート PC の HTTP プロキシキャッシュ設定" }
+  - { id: d, text: "ゲスト VM の画面解像度" }
+explanation:
+  correct: "ホストと vCenter 間で正引き・逆引き DNS と正確な NTP 時刻同期が確保されていれば、参加失敗や証明書エラーを防げます。"
+  wrong:
+    b: "SMTP や SNMP は通知用であり、証明書信頼や名前解決には関係しません。"
+    c: "開発者端末のプロキシはホスト参加に影響しません。"
+    d: "ゲスト画面解像度は ESX 登録とは無関係です。"

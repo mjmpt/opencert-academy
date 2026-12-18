@@ -1,0 +1,31 @@
+id: ncpmci-q-0088
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "On an RF2 cluster, Node 2 is currently offline for repair. Another engineer asks to power off Node 4 now to replace a DIMM simultaneously."
+question: "Why must this request be denied until Node 2 returns healthy?"
+options:
+  - { id: a, text: "RF2 requires all VMs to stay powered off during patching" }
+  - { id: b, text: "Node 4 hosts the only NTP server in the world" }
+  - { id: c, text: "LCM blocks DIMM replacements permanently" }
+  - { id: d, text: "Taking two nodes offline concurrently on an RF2 cluster risks data unavailability" }
+answer: [d]
+explanation:
+  correct: "An RF2 cluster tolerates only one node failure at a time; servicing a second node before Data Resiliency returns to OK risks losing access to data."
+  wrong:
+    a: "Rolling maintenance keeps VMs online when servicing one node at a time."
+    b: "Redundant NTP servers should exist externally."
+    c: "Hardware maintenance is supported one node at a time."
+sources:
+  - url: https://www.nutanix.com/products/life-cycle-manager
+    title: "Nutanix Life Cycle Manager"
+    checked: 2026-12-18
+    expect: ["automated dependency management", "automates pre-upgrade health checks", "preserve availability during the upgrade process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

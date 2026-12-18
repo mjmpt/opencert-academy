@@ -1,0 +1,16 @@
+id: ncpus-q-0033
+exam: nutanix-ncp-us
+lang: ja
+scenario: "アプリケーションのバグにより、Nutanix Objects バケット内の重要な JSON マニフェストが誤って上書きされました。"
+question: "テープから戻さずに旧版を復旧できるバケット機能はどれですか。"
+options:
+  - { id: a, text: "オブジェクトバージョニング" }
+  - { id: b, text: "IAM キーの無効化" }
+  - { id: c, text: "DNS ドメイン名の変更" }
+  - { id: d, text: "ジャンボフレームの有効化" }
+explanation:
+  correct: "オブジェクトバージョニングは上書きや削除時に以前のコピーを保持するため、誤操作から迅速に復旧できます。"
+  wrong:
+    b: "IAM キー無効化はアクセス停止であり旧版復元になりません。"
+    c: "DNS 変更では復元できません。"
+    d: "ジャンボフレームは MTU 設定です。"

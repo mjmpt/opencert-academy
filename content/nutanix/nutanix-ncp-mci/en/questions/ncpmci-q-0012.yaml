@@ -1,0 +1,31 @@
+id: ncpmci-q-0012
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Teams create duplicate category keys such as `Env` and `Environment` in Prism Central, causing missed DR and Flow rules."
+question: "What best practice prevents this governance drift?"
+options:
+  - { id: a, text: "Disable categories completely across clusters" }
+  - { id: b, text: "Assign policies by static IP address only" }
+  - { id: c, text: "Grant cluster admin rights to every user" }
+  - { id: d, text: "Define and enforce a concise, standardized category taxonomy" }
+answer: [d]
+explanation:
+  correct: "A standardized category taxonomy ensures consistent policy coverage for Flow security, DR protection, and compliance reporting."
+  wrong:
+    a: "Disabling categories removes policy-driven automation benefits."
+    b: "Static IP rules break easily as workloads scale or change subnets."
+    c: "Over-broad admin rights worsen configuration drift."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

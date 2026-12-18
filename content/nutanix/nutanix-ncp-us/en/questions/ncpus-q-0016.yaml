@@ -1,0 +1,31 @@
+id: ncpus-q-0016
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two nodes in a four-node cluster are currently rebuilding after a disk replacement."
+question: "Should the administrator start a planned Nutanix Files upgrade during this window?"
+options:
+  - { id: a, text: "Yes, because upgrades accelerate disk rebuilds" }
+  - { id: b, text: "Yes, as long as SMB shares stay online" }
+  - { id: c, text: "Yes, after doubling the number of concurrent backups" }
+  - { id: d, text: "No, wait until active rebuilds and resiliency alerts clear" }
+answer: [d]
+explanation:
+  correct: "Never layer planned software upgrades on top of active node rebuilds or degraded resiliency; wait until cluster health returns to normal."
+  wrong:
+    a: "Upgrades do not accelerate rebuilds and add load to healthy nodes."
+    b: "Healthy-looking shares do not eliminate risk during degraded cluster state."
+    c: "Extra backup load worsens contention during a rebuild."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

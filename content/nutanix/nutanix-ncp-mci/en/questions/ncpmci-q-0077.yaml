@@ -1,0 +1,31 @@
+id: ncpmci-q-0077
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization plans to onboard 25 new VMs next quarter and wants to see how many additional nodes are required before issuing a purchase order."
+question: "Which Prism Central feature models future workload growth against live telemetry?"
+options:
+  - { id: a, text: "What-If Capacity Planning scenarios" }
+  - { id: b, text: "Cluster lockdown mode" }
+  - { id: c, text: "SSH key rotation" }
+  - { id: d, text: "IDE emulation" }
+answer: [a]
+explanation:
+  correct: "What-If scenarios simulate upcoming VM additions (vCPU, RAM, storage) against real cluster telemetry and recommend node expansions."
+  wrong:
+    b: "Cluster lockdown restricts SSH login."
+    c: "SSH key rotation secures admin access."
+    d: "IDE emulation is a legacy disk bus."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

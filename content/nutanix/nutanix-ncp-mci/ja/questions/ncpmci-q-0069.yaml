@@ -1,0 +1,16 @@
+id: ncpmci-q-0069
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "決済アプリが 2 台の DB VM と共有 Volume Group にまたがっており、スナップショット時に完全な同一時点整合が必要です。"
+question: "関連エンティティ間の時点整合を保証する機能はどれですか。"
+options:
+  - { id: a, text: "Consistency Group" }
+  - { id: b, text: "Flow Quarantine Policy" }
+  - { id: c, text: "Advertised Capacity" }
+  - { id: d, text: "Balance-SLB" }
+explanation:
+  correct: "関連 VM と Volume Group を Consistency Group にまとめることで、単一時点の整合スナップショットを取得できます。"
+  wrong:
+    b: "Quarantine は侵害 VM の隔離機能です。"
+    c: "Advertised Capacity はコンテナ上限設定です。"
+    d: "Balance-SLB はネットワークボンドモードです。"

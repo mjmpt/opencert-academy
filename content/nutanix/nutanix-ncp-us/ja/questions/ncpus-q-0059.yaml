@@ -1,0 +1,16 @@
+id: ncpus-q-0059
+exam: nutanix-ncp-us
+lang: ja
+scenario: "増加する SQL データベースを支える Nutanix Volumes クラスターを監視しています。"
+question: "Nutanix ノードを追加すると Volumes の性能はどう拡張しますか。"
+options:
+  - { id: a, text: "1 ノード目で拡張が止まる" }
+  - { id: b, text: "ノード追加ごとに線形低下する" }
+  - { id: c, text: "Nutanix クラスターに並列して性能が拡張する" }
+  - { id: d, text: "先に別 SAN シャーシへ全データ移行が必要" }
+explanation:
+  correct: "Nutanix は、Volumes の性能が Nutanix クラスターと並列して拡張し、大規模リプレースを不要にすると説明しています。"
+  wrong:
+    a: "スケールアウト設計であり 1 ノード上限ではありません。"
+    b: "ノード追加で性能と容量が向上します。"
+    d: "別 SAN シャーシ移行は不要です。"

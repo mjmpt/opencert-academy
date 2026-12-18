@@ -1,0 +1,31 @@
+id: vvfadm-q-0013
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator adds new servers with a newer CPU generation into an existing production cluster and notices vMotion fails between old and new hosts."
+question: "Which cluster feature masks newer CPU instruction sets to restore live migration compatibility?"
+options:
+  - { id: a, text: "Enhanced vMotion Compatibility (EVC)" }
+  - { id: b, text: "Memory compression" }
+  - { id: c, text: "Storage Policy-Based Management (SPBM)" }
+  - { id: d, text: "Network I/O Control (NIOC)" }
+answer: [a]
+explanation:
+  correct: "EVC presents a consistent baseline CPU feature set across hosts with different CPU generations so vMotion works safely."
+  wrong:
+    b: "Memory compression manages RAM pressure, not CPU instruction compatibility."
+    c: "SPBM controls storage policy compliance rather than CPU instructions."
+    d: "NIOC shapes network bandwidth rather than CPU feature flags."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

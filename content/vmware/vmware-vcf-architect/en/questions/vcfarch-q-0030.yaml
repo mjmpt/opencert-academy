@@ -1,0 +1,31 @@
+id: vcfarch-q-0030
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "You are starting a new VCF 9.0 private cloud design engagement. The project sponsor asks how you will gather business objectives and requirements before drawing any topology diagrams."
+question: "Which approach is most effective during initial discovery?"
+options:
+  - { id: a, text: "Copy the exact hardware bill of materials from an unrelated past customer." }
+  - { id: b, text: "Start deploying ESXi hosts immediately and ask about compliance later." }
+  - { id: c, text: "Interview only the storage team and ignore application, security, and finance stakeholders." }
+  - { id: d, text: "Facilitate structured workshops with business, application, security, and operations stakeholders to document measurable goals, automation expectations, timelines, and constraints." }
+answer: [d]
+explanation:
+  correct: "Effective discovery gathers measurable outcomes, compliance needs, automation goals, and constraints from every affected stakeholder group before committing to a technical architecture."
+  wrong:
+    a: "Reusing an unrelated bill of materials assumes identical business goals and constraints."
+    b: "Deploying before gathering requirements risks costly rework and missed compliance obligations."
+    c: "Interviewing only one team misses critical security, financial, and application requirements."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/whats-new-in-vmware-cloud-foundation-9-0/
+    title: "What's New in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["what's new in vmware cloud foundation 9.0", "private cloud", "automation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

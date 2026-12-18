@@ -1,0 +1,31 @@
+id: ncpmci-q-0064
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An S3 access key used for Prism Central backup expires silently, leaving no fresh backup for three weeks."
+question: "Which operational practice prevents this blind spot?"
+options:
+  - { id: a, text: "Hardcoding secret keys in plain-text wiki pages" }
+  - { id: b, text: "Disabling backup alerts to reduce noise" }
+  - { id: c, text: "Running backups only once a year" }
+  - { id: d, text: "Monitoring Prism Central backup failure alerts and rotating vaulted credentials proactively" }
+answer: [d]
+explanation:
+  correct: "Active alert monitoring catches failed backups immediately, and tracking vaulted credential expiry prevents silent backup gaps."
+  wrong:
+    a: "Never store secrets in plain-text documents."
+    b: "Disabling backup alerts hides failures until an actual outage."
+    c: "Annual backups provide an unacceptably large RPO."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

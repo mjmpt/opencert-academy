@@ -1,0 +1,31 @@
+id: ncpus-q-0009
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator is preparing IP reservations for a new Nutanix Objects deployment in Prism Central."
+question: "Which two networks require static IP pools during Objects deployment?"
+options:
+  - { id: a, text: "Public client-facing network and internal storage network" }
+  - { id: b, text: "iSCSI CHAP network and tape SAN fabric" }
+  - { id: c, text: "Out-of-band IPMI network only" }
+  - { id: d, text: "Single DHCP guest desktop subnet" }
+answer: [a]
+explanation:
+  correct: "Deploying Nutanix Objects requires a public network pool for S3 client and load balancer traffic and an internal storage network pool connecting Objects VMs to AOS storage."
+  wrong:
+    b: "Tape SAN and iSCSI CHAP networks are unrelated to Objects deployment."
+    c: "IPMI alone cannot serve S3 REST API or AOS storage traffic."
+    d: "Dynamic desktop DHCP subnets are unsuitable for production S3 endpoints and storage networks."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

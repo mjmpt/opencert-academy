@@ -1,0 +1,16 @@
+id: vcfarch-q-0009
+exam: vmware-vcf-architect
+lang: ja
+scenario: "ある企業が既存の vCenter Server を VCF 9.0 へインポートする計画を進めていますが、CFO から「今年度は新規サーバーハードウェアを購入してはならない」と指示がありました。"
+question: "CFO によるハードウェア購入凍結の指示は、アーキテクトとしてどのように分類すべきですか。"
+options:
+  - { id: a, text: "前提 (Assumption)" }
+  - { id: b, text: "リスク (Risk)" }
+  - { id: c, text: "制約 (Constraint)" }
+  - { id: d, text: "検証基準 (Validation criterion)" }
+explanation:
+  correct: "制約は設計の選択肢を狭める固定の制限事項です。新規ハードウェア購入を禁止する予算凍結は、既存機器の範囲内で設計することを直接強制する制約です。"
+  wrong:
+    a: "前提は確認が取れるまで暫定的に真とみなす未検証の事項であり、確定した経営指示ではありません。"
+    b: "リスクは将来起こりうる悪影響のある事象であり、強制される方針ではありません。"
+    d: "検証基準は構築後の環境が要件を満たすか確認するための測定可能なテスト条件です。"

@@ -1,0 +1,16 @@
+id: ncpmci-q-0033
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者がゲスト VM 内でアプリ整合 VSS スナップショット、Self-Service Restore（SSR）、DR 自動 IP スクリプトを有効化する必要があります。"
+question: "ゲスト OS 内に導入すべきソフトウェアパッケージはどれですか。"
+options:
+  - { id: a, text: "Nutanix Guest Tools（NGT）" }
+  - { id: b, text: "Foundation Central" }
+  - { id: c, text: "Life Cycle Manager" }
+  - { id: d, text: "Nutanix Data Lens" }
+explanation:
+  correct: "Nutanix Guest Tools（NGT）は VSS 静止、SSR、DR フェイルオーバー時のゲスト IP 設定やスクリプト実行を可能にします。"
+  wrong:
+    b: "Foundation Central はクラスター初期展開用でありゲスト内には入れません。"
+    c: "LCM は基盤ソフトウェアやファームウェア更新用です。"
+    d: "Data Lens は非構造化データの保護用です。"

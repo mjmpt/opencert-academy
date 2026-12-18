@@ -1,0 +1,31 @@
+id: vvfadm-q-0002
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team is upgrading an existing vSphere environment from version 8.x to version 9.0."
+question: "Which upgrade sequence satisfies the version alignment rule?"
+options:
+  - { id: a, text: "Upgrade all ESX hosts first, then upgrade vCenter" }
+  - { id: b, text: "Upgrade vCenter first, then upgrade ESX hosts" }
+  - { id: c, text: "Upgrade half the ESX hosts before upgrading vCenter" }
+  - { id: d, text: "Upgrade storage arrays and ESX hosts simultaneously without touching vCenter" }
+answer: [b]
+explanation:
+  correct: "The vCenter version must always be higher than or equal to the target ESX version, so vCenter is upgraded first."
+  wrong:
+    a: "Upgrading ESX hosts above the running vCenter version violates compatibility."
+    c: "Even partially upgraded hosts cannot exceed the vCenter version."
+    d: "Leaving vCenter on an older version than upgraded ESX hosts is unsupported."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

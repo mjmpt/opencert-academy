@@ -1,0 +1,31 @@
+id: ncpus-q-0005
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During procurement review, a manager asks how Nutanix Unified Storage measures licensed capacity when Files tiers cold data to a secondary Objects cluster."
+question: "Where must the tiered capacity be licensed under NUS terms?"
+options:
+  - { id: a, text: "At the primary source cluster" }
+  - { id: b, text: "Only on the public cloud provider invoice" }
+  - { id: c, text: "Double-licensed on both primary and secondary Nutanix clusters" }
+  - { id: d, text: "Exempt from licensing once moved off flash" }
+answer: [a]
+explanation:
+  correct: "Under NUS licensing terms, capacity tiered to cloud or another Objects cluster must be licensed at the primary source cluster, with no additional license required on a secondary Nutanix target."
+  wrong:
+    b: "NUS still requires licensing tiered capacity at the primary cluster."
+    c: "A secondary Nutanix cluster does not need a second license for data already licensed at the primary."
+    d: "Tiered data is not exempt from primary NUS licensing."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

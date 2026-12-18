@@ -1,0 +1,31 @@
+id: vcfarch-q-0032
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Post-incident reviews show that cross-cluster network outages take an average of 3 hours to diagnose because virtualization and network teams inspect different tools with incompatible timestamps."
+question: "Which analyzed requirement best translates this operational pain point into a measurable VCF 9.0 objective?"
+options:
+  - { id: a, text: "Make network troubleshooting feel much nicer for engineers next year." }
+  - { id: b, text: "Buy larger monitors for the network operations center." }
+  - { id: c, text: "Reduce mean time to isolate network-related workload incidents from 3 hours to under 30 minutes by providing correlated network metrics and properties in VCF Operations." }
+  - { id: d, text: "Require all developers to stop reporting intermittent network slowdowns." }
+answer: [c]
+explanation:
+  correct: "A well-analyzed requirement ties a verified baseline (3 hours) to a measurable target (under 30 minutes) and names the enabling capability (correlated network metrics and properties in VCF Operations) so success can be validated objectively."
+  wrong:
+    a: "Making troubleshooting feel nicer is vague and cannot be measured or validated."
+    b: "Larger monitors do not fix fragmented telemetry or incompatible timestamps."
+    d: "Suppressing incident reports hides outages instead of improving diagnosis time."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

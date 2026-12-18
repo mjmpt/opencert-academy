@@ -1,0 +1,31 @@
+id: ncpus-q-0050
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A defense agency operates an air-gapped datacenter with zero internet connectivity and strict data residency mandates."
+question: "Which Nutanix Data Lens deployment model should be selected?"
+options:
+  - { id: a, text: "Data Lens SaaS with public cloud metadata storage" }
+  - { id: b, text: "Data Lens On-Premises keeping 100% of analytics metadata inside the datacenter" }
+  - { id: c, text: "Public S3 bucket logging only" }
+  - { id: d, text: "Consumer cloud drive synchronization" }
+answer: [b]
+explanation:
+  correct: "Data Lens On-Premises is built for strict data residency requirements and dark sites that cannot connect to cloud services, keeping all analytics metadata on-premises."
+  wrong:
+    a: "SaaS requires cloud connectivity and stores metadata in Nutanix-managed cloud."
+    c: "Public S3 violates the air-gapped requirement."
+    d: "Consumer cloud drives violate enterprise security and residency mandates."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["dark sites", "gdpr, hipaa, and sox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

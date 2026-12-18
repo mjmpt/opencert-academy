@@ -1,0 +1,31 @@
+id: ncpmci-q-0058
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Security policy mandates that no VM tagged `Environment:Development` may ever communicate with any VM tagged `Environment:Production`."
+question: "Which Flow policy type enforces this hard boundary?"
+options:
+  - { id: a, text: "DHCP lease reservation" }
+  - { id: b, text: "Isolation Policy" }
+  - { id: c, text: "Erasure Coding policy" }
+  - { id: d, text: "Snapshots schedule" }
+answer: [b]
+explanation:
+  correct: "An Isolation Policy blocks all communication between two specified category groups, such as Development and Production."
+  wrong:
+    a: "DHCP reservations assign IPs rather than blocking traffic."
+    c: "Erasure coding is a storage feature."
+    d: "Snapshot schedules protect disks, not networks."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

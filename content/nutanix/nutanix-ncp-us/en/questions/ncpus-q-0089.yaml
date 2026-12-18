@@ -1,0 +1,31 @@
+id: ncpus-q-0089
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After basic read-only checks (power state, disk space, NTP, DNS), a rolling upgrade remains stalled at the exact same percentage for an extended period."
+question: "Which evidence package should be collected when escalating to Nutanix Support?"
+options:
+  - { id: a, text: "NCC output, logbay/upgrade logs, exact running/target versions, task UUID, error screenshots, and timestamps" }
+  - { id: b, text: "Only a single-word email saying 'stuck'" }
+  - { id: c, text: "Formatted backups of the FSVM boot disks" }
+  - { id: d, text: "Plaintext Active Directory domain admin passwords" }
+answer: [a]
+explanation:
+  correct: "Clean diagnostic bundles with NCC output, relevant logs, exact versions, task UUID, and timestamps enable Nutanix Support to resolve stuck upgrade flags safely."
+  wrong:
+    b: "A single-word ticket delays triage severely."
+    c: "Formatting boot disks destroys the system."
+    d: "Never email plaintext domain admin passwords."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["update non-disruptively with a single click", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

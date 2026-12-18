@@ -1,0 +1,31 @@
+id: vcfarch-q-0006
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A design peer review checks whether statements in the storage section are placed in the right architecture document."
+question: "Which statement is the best example of a logical design decision?"
+options:
+  - { id: a, text: "Tier-1 workloads will use vSAN fault domain separation so data remains available after a single rack failure." }
+  - { id: b, text: "The company wants zero unplanned downtime penalties from retail store managers during peak holiday sales." }
+  - { id: c, text: "Place hosts esx-r1-01 and esx-r1-02 in rack unit U12 and U14 of row B cabinet 3." }
+  - { id: d, text: "Wire port eth0 of server serial SN-88412 to leaf switch sw-b03 interface Ethernet1/14." }
+answer: [a]
+explanation:
+  correct: "Defining how fault domains separate Tier-1 workloads to survive a rack failure describes the functional arrangement and relationships between components without citing specific cables, hostnames, or rack units. That belongs in the logical design."
+  wrong:
+    b: "Avoiding peak-season downtime penalties is a business objective captured during conceptual design."
+    c: "Hostnames and rack unit coordinates belong in the physical design."
+    d: "Serial numbers, cabling, and switch port mappings are physical design details."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

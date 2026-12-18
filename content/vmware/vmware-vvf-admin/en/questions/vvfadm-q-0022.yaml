@@ -1,0 +1,31 @@
+id: vvfadm-q-0022
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An enterprise wants to keep using its existing Fibre Channel SAN array alongside new vSphere Foundation clusters."
+question: "Which datastore type provides clustered block storage across multiple ESX hosts on FC LUNs?"
+options:
+  - { id: a, text: "NFS" }
+  - { id: b, text: "VMFS" }
+  - { id: c, text: "Local FAT32" }
+  - { id: d, text: "Content Hub" }
+answer: [b]
+explanation:
+  correct: "VMFS is the clustered block file system formatted on Fibre Channel, iSCSI, or NVMe-oF LUNs."
+  wrong:
+    a: "NFS provides file-level storage over IP networks rather than FC block LUNs."
+    c: "FAT32 is not a supported ESX clustered datastore format."
+    d: "Content Hub manages templates and blueprints, not block LUNs."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+    title: "Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["modernize storage with vmware vsan", "vmfs and nfs datastore types", "vvols will be deprecated beginning with vvf/vcf 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

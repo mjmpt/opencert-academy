@@ -1,0 +1,31 @@
+id: ncpmci-q-0061
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A DR audit finds that Prism Central manages categories, Flow policies, and Recovery Plans across three clusters, yet has no backup configured."
+question: "Which two backup target types are supported for native Prism Central backup and recovery?"
+options:
+  - { id: a, text: "Registered Prism Element clusters or S3-compatible object stores" }
+  - { id: b, text: "Local IDE CD-ROM images only" }
+  - { id: c, text: "Guest VM swap files" }
+  - { id: d, text: "External NTP servers" }
+answer: [a]
+explanation:
+  correct: "Native Prism Central backup replicates management-plane metadata to registered remote Prism Element clusters or S3-compatible object stores."
+  wrong:
+    b: "CD-ROM images are not supported backup targets."
+    c: "Guest swap files cannot hold Prism Central backups."
+    d: "NTP servers synchronize clocks rather than storing backup data."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

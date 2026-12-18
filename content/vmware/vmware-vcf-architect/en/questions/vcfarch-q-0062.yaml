@@ -1,0 +1,31 @@
+id: vcfarch-q-0062
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.9]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Security operations notices that a small set of payment workloads sometimes needs emergency vendor-approved patches during incident bridges, while hundreds of standard servers must never tolerate unauthorized file edits."
+question: "How should the architect design enforcement with VMware Compliance and Configuration Management?"
+options:
+  - { id: a, text: "Turn off compliance monitoring across the entire VCF fleet whenever one payment server needs a patch" }
+  - { id: b, text: "Apply continuous monitoring and auto-remediation by default, using documented change exceptions only for authorized emergency updates" }
+  - { id: c, text: "Permit unauthorized file changes on all workloads so emergency patches never trigger alerts" }
+  - { id: d, text: "Delete audit logs after auto-remediation so exceptions do not appear in reports" }
+answer: [b]
+explanation:
+  correct: "Continuous enforcement and auto-remediation should remain the default baseline across workloads, paired with controlled change exception handling so legitimate emergency patches stay auditable."
+  wrong:
+    a: "Disabling monitoring fleet-wide removes protection from hundreds of unrelated servers."
+    c: "Allowing all unauthorized changes defeats the entire compliance posture."
+    d: "Deleting audit logs breaks regulatory traceability and incident forensics."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

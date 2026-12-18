@@ -1,0 +1,31 @@
+id: ncpmci-q-0006
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After expanding an existing AHV cluster with two new nodes, the change manager wants verification before onboarding production VMs."
+question: "Which action should the administrator perform immediately after node expansion completes?"
+options:
+  - { id: a, text: "Disable data resiliency checks to speed up migration" }
+  - { id: b, text: "Run NCC health checks and verify Data Resiliency Status reports OK" }
+  - { id: c, text: "Enable RF3 on a four-node cluster" }
+  - { id: d, text: "Delete the cluster VIP DNS record" }
+answer: [b]
+explanation:
+  correct: "Running NCC health checks and confirming Data Resiliency Status is OK catches cabling, DNS, firmware, or configuration defects before production load arrives."
+  wrong:
+    a: "Disabling resiliency checks hides real faults and is unsafe."
+    c: "RF3 requires at least five nodes and should not be enabled blindly."
+    d: "The cluster VIP DNS record is required for Prism management access."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["nutanix aos: scale-out storage technology", "foundation and foundation central for initial deployment", "nci editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

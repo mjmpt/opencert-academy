@@ -1,0 +1,16 @@
+id: ncpus-q-0036
+exam: nutanix-ncp-us
+lang: ja
+scenario: "コンプライアンスチームが外部検索 DB を作らずに、プロジェクトコードや保持区分でオブジェクトを識別したいと考えています。"
+question: "これを支援する Nutanix Objects の機能はどれですか。"
+options:
+  - { id: a, text: "SMB ドライブ文字の固定割当" }
+  - { id: b, text: "iSCSI IQN ホワイトリスト" }
+  - { id: c, text: "REST API アクセスの無効化" }
+  - { id: d, text: "キーと値のメタデータによるオブジェクトタグ付け" }
+explanation:
+  correct: "Nutanix Objects ではメタデータがオブジェクトに同梱されるため、プロジェクトやコンプライアンス区分でタグ付けできます。"
+  wrong:
+    a: "ドライブ文字は Windows SMB 共有の概念です。"
+    b: "IQN ホワイトリストは iSCSI ブロック接続向けです。"
+    c: "REST API を無効化するとオブジェクト操作ができなくなります。"

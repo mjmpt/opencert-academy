@@ -1,0 +1,16 @@
+id: ncpus-q-0014
+exam: nutanix-ncp-us
+lang: ja
+scenario: "管理者が Prism に新しい Nutanix Files リリースが表示されているのを見つけ、即時更新を検討しています。"
+question: "変更チケット承認前に必ず確認すべき事項はどれですか。"
+options:
+  - { id: a, text: "管理 IP へ 1 台のクライアントから ping が通ることだけ" }
+  - { id: b, text: "AOS、Prism Central、DR パートナーとの互換性および NCC 健全性" }
+  - { id: c, text: "全スナップショットが完全削除されていること" }
+  - { id: d, text: "ユーザー単位クォータが一時削除されていること" }
+explanation:
+  correct: "更新前には AOS、Prism Central、Data Lens、DR パートナーとの互換性マトリクスおよび NCC 健全性を必ず確認します。"
+  wrong:
+    a: "ping だけでは互換性や容量、NTP などの阻害要因を見落とします。"
+    c: "保守前は安全のため最新スナップショットを維持します。"
+    d: "クォータ削除は不要です。"

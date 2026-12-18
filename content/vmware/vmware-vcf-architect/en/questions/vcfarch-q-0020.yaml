@@ -1,0 +1,31 @@
+id: vcfarch-q-0020
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A junior architect submits a design decision record stating only: 'We will deploy a VCF Fleet with two VCF instances.' The lead architect returns it for revision."
+question: "What essential elements must be added to make this a complete design decision record?"
+options:
+  - { id: a, text: "Only the software download URL and installer SHA-256 checksum." }
+  - { id: b, text: "Only the purchase order number and hardware delivery date." }
+  - { id: c, text: "Only the names of the engineers who attended the kick-off call." }
+  - { id: d, text: "The justification tied to requirements, alternatives considered, and resulting implications or risks." }
+answer: [d]
+explanation:
+  correct: "A complete design decision record documents what was chosen, why it satisfies specific requirements (justification), what competing options were evaluated, and what operational implications, assumptions, or risks follow."
+  wrong:
+    a: "Download URLs and checksums belong in build runbooks, not architecture decision records."
+    b: "Procurement dates are project tracking metadata and do not explain architectural reasoning."
+    c: "Attendee lists alone provide no technical rationale or trade-off analysis."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

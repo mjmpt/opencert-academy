@@ -1,0 +1,31 @@
+id: ncpus-q-0047
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company plans to purchase 10 clusters with 100 TiB usable each (1,000 TiB total) across multiple sites."
+question: "How does NUS pricing treat combined capacity purchases?"
+options:
+  - { id: a, text: "Each 100 TiB cluster must always be priced at the smallest tier separately" }
+  - { id: b, text: "Only one site may be licensed per company" }
+  - { id: c, text: "Capacities across multiple sites and clusters can be combined for a lower $/TiB list price" }
+  - { id: d, text: "Pricing depends solely on CPU socket count" }
+answer: [c]
+explanation:
+  correct: "The NUS datasheet states that capacities purchased across multiple sites and clusters can be combined (for example, 10 x 100 TiB = 1,000 TiB) to achieve a lower $/TiB list price."
+  wrong:
+    a: "NUS allows combining capacity across sites and clusters for volume pricing."
+    b: "Organizations can license multiple sites together."
+    d: "NUS is priced per TiB of usable capacity, not CPU sockets."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

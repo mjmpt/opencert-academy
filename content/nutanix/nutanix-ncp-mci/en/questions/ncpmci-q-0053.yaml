@@ -1,0 +1,31 @@
+id: ncpmci-q-0053
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After a pilot Windows Server VM migrates from ESXi to AHV with Move, it must retain its static IP address for firewall compatibility."
+question: "Why does Move require valid local administrator credentials for automated guest preparation?"
+options:
+  - { id: a, text: "To inject VirtIO drivers and configure IP retention scripts inside the guest OS" }
+  - { id: b, text: "To license the physical rack switches" }
+  - { id: c, text: "To format the target storage pool" }
+  - { id: d, text: "To enable RF3 on the source ESXi host" }
+answer: [a]
+explanation:
+  correct: "Automated guest preparation uses supplied guest credentials to inject VirtIO drivers and preserve network IP settings during cutover."
+  wrong:
+    b: "Move does not license physical network switches."
+    c: "Move does not format target AOS storage pools."
+    d: "RF3 is a Nutanix AOS setting, not an ESXi feature."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

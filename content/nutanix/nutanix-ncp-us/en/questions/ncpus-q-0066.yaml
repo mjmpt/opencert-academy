@@ -1,0 +1,31 @@
+id: ncpus-q-0066
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a governance review, a security lead wants to know whether share permissions are becoming safer or riskier over time."
+question: "Which Data Lens capability answers this quantitatively?"
+options:
+  - { id: a, text: "Disk spindle RPM gauge" }
+  - { id: b, text: "Permissions visualization and relative risk score trend analysis" }
+  - { id: c, text: "Network cable length calculator" }
+  - { id: d, text: "Power supply wattage chart" }
+answer: [b]
+explanation:
+  correct: "Data Lens provides permissions visualization and relative risk score trend analysis so security leads can quantify risk posture changes over time."
+  wrong:
+    a: "Spindle RPM does not measure permission risk."
+    c: "Cable length is physical layer metadata."
+    d: "Power wattage measures energy draw, not access risk."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["instant data restore with 1-click recovery", "actionable audit trails"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

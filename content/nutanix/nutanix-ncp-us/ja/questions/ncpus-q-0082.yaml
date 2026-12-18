@@ -1,0 +1,16 @@
+id: ncpus-q-0082
+exam: nutanix-ncp-us
+lang: ja
+scenario: "物理 DB サーバーとクラスター DSIP 間の小さな ICMP ping は通りますが、大容量ブロック書き込みが不規則に停止します。"
+question: "この症状をまさに引き起こすネットワーク誤設定はどれですか。"
+options:
+  - { id: a, text: "Active Directory ごみ箱の無効化" }
+  - { id: b, text: "iSCSI 経路上の部分的なジャンボフレーム MTU 不一致" }
+  - { id: c, text: "S3 ライフサイクルルール欠落" }
+  - { id: d, text: "Data Lens レポートテンプレートの古さ" }
+explanation:
+  correct: "片側のみジャンボフレームを有効化すると、小パケットは通っても大パケットが破棄・停滞します。"
+  wrong:
+    a: "AD ごみ箱はパケットサイズと無関係です。"
+    c: "S3 ルールは Objects のみ影響します。"
+    d: "Data Lens は iSCSI MTU に影響しません。"

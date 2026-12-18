@@ -1,0 +1,31 @@
+id: vvfadm-q-0041
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An infrastructure team builds a greenfield branch cluster using an existing external storage array."
+question: "Which external storage types are supported in 9.0 deployment pathways?"
+options:
+  - { id: a, text: "NFS, VMFS on FC, and iSCSI" }
+  - { id: b, text: "USB flash drives attached to host rear ports" }
+  - { id: c, text: "Local desktop SATA drives shared via SMB" }
+  - { id: d, text: "Unencrypted FTP shares" }
+answer: [a]
+explanation:
+  correct: "Deployment pathways in version 9.0 support clusters configured with external storage using NFS, VMFS on FC, and iSCSI."
+  wrong:
+    b: "USB flash drives are not supported cluster datastores."
+    c: "SMB desktop shares are unsupported for ESX clusters."
+    d: "FTP is not a valid VMware datastore protocol."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["clusters configured using external storage using nfs, vmfs on fc, iscsi", "vcf 9 provides several deployment pathways"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

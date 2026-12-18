@@ -1,0 +1,31 @@
+id: vvfadm-q-0038
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A newly requested VKS workload cluster fails halfway through deployment with IP allocation errors."
+question: "What is the most likely infrastructure prerequisite issue?"
+options:
+  - { id: a, text: "CPU shares are set to High" }
+  - { id: b, text: "The workload network IP address pool is undersized or exhausted" }
+  - { id: c, text: "Content library templates are versioned" }
+  - { id: d, text: "NTP is synchronized across all hosts" }
+answer: [b]
+explanation:
+  correct: "VKS cluster nodes and services require adequate IP pool ranges on the workload network; exhaustion stalls deployment."
+  wrong:
+    a: "High CPU shares do not cause IP allocation errors."
+    c: "Versioned content libraries support deployments rather than blocking IPs."
+    d: "NTP synchronization prevents certificate errors and does not exhaust IPs."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+    title: "Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart"
+    checked: 2026-12-18
+    expect: ["both must be enabled on the target cluster", "a storage policy", "management and workload networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

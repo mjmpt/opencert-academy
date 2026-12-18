@@ -414,11 +414,9 @@ input[type=checkbox], input[type=radio] { accent-color: var(--brand); width: 1.0
 .cat-top h2 { font-size: clamp(1.3rem, 2.1vw, 1.55rem); margin: 0 0 .15em; }
 .cat-top p { margin: 0; color: var(--muted); font-size: .92rem; }
 
-/* interactive horizontal vendor filter strip */
-.vtabs { display: flex; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; margin: 0 0 10px; padding-bottom: 12px; }
-.vtabs::-webkit-scrollbar { display: none; }
-.vtabs a { flex: none; white-space: nowrap; }
-@media (max-width: 640px) { .vtabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; } .vtabs a { flex: none; } }
+/* vendor filter buttons */
+.vtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding-bottom: 12px; }
+.vtabs a { white-space: nowrap; }
 .vtab { display: inline-flex; align-items: center; gap: .4em; padding: .36em .72em; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); text-decoration: none; font-size: .81rem; font-weight: 550; transition: border-color .14s, background .14s, color .14s; }
 .vtab small { font-family: var(--mono); font-size: .72rem; color: var(--muted); background: var(--surface-2); padding: .08em .42em; border-radius: 4px; }
 .vtab:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }

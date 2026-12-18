@@ -1,0 +1,16 @@
+id: ncpus-q-0043
+exam: nutanix-ncp-us
+lang: ja
+scenario: "IT ディレクターが、Nutanix Unified Storage が一つのソフトウェア定義基盤に何を統合しているか尋ねています。"
+question: "NUS が統合する三つのストレージサービスはどれですか。"
+options:
+  - { id: a, text: "DNS、DHCP、NTP" }
+  - { id: b, text: "メール、チャット、ビデオ会議" }
+  - { id: c, text: "ファイル（Files）、オブジェクト（Objects）、ブロック（Volumes）" }
+  - { id: d, text: "BIOS、GPU ファームウェア、スイッチ OS" }
+explanation:
+  correct: "Nutanix Unified Storage はファイル、オブジェクト、ブロックの各ストレージを単一のソフトウェア定義基盤に統合します。"
+  wrong:
+    a: "それらはネットワーク基盤サービスです。"
+    b: "コラボレーションアプリです。"
+    d: "ハードウェアファームウェア層です。"

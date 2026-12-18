@@ -1,0 +1,31 @@
+id: ncpmci-q-0090
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator replaced a failed DIMM on Node 3 and powered the node back on cleanly."
+question: "What must be confirmed BEFORE starting planned maintenance on the next node?"
+options:
+  - { id: a, text: "Disable NCC alerts permanently" }
+  - { id: b, text: "The CVM has rejoined AOS, the host exited maintenance mode, and Data Resiliency Status shows OK" }
+  - { id: c, text: "Delete all VM snapshots immediately" }
+  - { id: d, text: "Switch the cluster to Active-Backup only" }
+answer: [b]
+explanation:
+  correct: "Always confirm the serviced node rejoins cleanly, exits maintenance mode, and finishes resync (Data Resiliency Status OK) before touching another node."
+  wrong:
+    a: "Keep NCC monitoring active to catch issues."
+    c: "Snapshots do not need blind deletion during hardware return."
+    d: "Do not alter uplink bonding modes unnecessarily."
+sources:
+  - url: https://www.nutanix.com/products/life-cycle-manager
+    title: "Nutanix Life Cycle Manager"
+    checked: 2026-12-18
+    expect: ["automated dependency management", "automates pre-upgrade health checks", "preserve availability during the upgrade process"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

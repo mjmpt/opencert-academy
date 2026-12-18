@@ -1,0 +1,16 @@
+id: ncpus-q-0056
+exam: nutanix-ncp-us
+lang: ja
+scenario: "ピーク時に FSVM の CPU が 90% 超に張り付いていますが、基盤 AOS ストレージコンテナの遅延は低いままです。"
+question: "この比較結果は何を示していますか。"
+options:
+  - { id: a, text: "物理 SSD がすべて同時故障している" }
+  - { id: b, text: "ネットワークケーブルが抜けている" }
+  - { id: c, text: "AOS を即時ダウングレードする必要がある" }
+  - { id: d, text: "ボトルネックは基盤 AOS ではなく FSVM のコンピュート層にある" }
+explanation:
+  correct: "AOS 遅延が低く FSVM CPU が飽和している場合、ボトルネックは FSVM 層にあり、スケールアップまたはスケールアウトの検討対象です。"
+  wrong:
+    a: "SSD 故障ならストレージ遅延悪化やアラートが出ます。"
+    b: "ケーブル抜けなら接続自体が切れます。"
+    c: "ダウングレードでは CPU 飽和は解決しません。"

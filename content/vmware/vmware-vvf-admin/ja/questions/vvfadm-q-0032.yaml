@@ -1,0 +1,16 @@
+id: vvfadm-q-0032
+exam: vmware-vvf-admin
+lang: ja
+scenario: "ホストに管理、vMotion、ストレージ用の専用 VMkernel アダプターが構成されています。"
+question: "これらのトラフィックを専用 VMkernel アダプターへ分離することが推奨される理由はどれですか。"
+options:
+  - { id: a, text: "物理ネットワークケーブルが不要になるため" }
+  - { id: b, text: "VM がハイパーバイザーの CPU スケジューリングを回避できるため" }
+  - { id: c, text: "IP アドレッシングが完全に不要になるため" }
+  - { id: d, text: "大規模な移行やストレージ負荷がホスト管理通信を妨げないよう制御トラフィックを分離するため" }
+explanation:
+  correct: "専用 VMkernel アダプターにより、管理、vMotion、ストレージ通信を適切な VLAN・MTU・セキュリティ制御で分離できます。"
+  wrong:
+    a: "ホスト接続には引き続き物理ケーブルが必要です。"
+    b: "VMkernel 分離は CPU スケジューリングを回避しません。"
+    c: "各 VMkernel アダプターは引き続き IP アドレスを使用します。"

@@ -1,0 +1,16 @@
+id: ncpmci-q-0031
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "ピーク時間帯に 1 台の AHV ホストが突然故障し、その上で複数の本番 VM が稼働していました。"
+question: "影響を受けた VM を正常な他ホストで自動再起動する AHV 内蔵機能はどれですか。"
+options:
+  - { id: a, text: "ライブマイグレーション" }
+  - { id: b, text: "Flow Isolation ポリシー" }
+  - { id: c, text: "High Availability（HA）" }
+  - { id: d, text: "イレイジャーコーディング（EC-X）" }
+explanation:
+  correct: "AHV High Availability（HA）はホスト障害を検知し、正常ホスト上で VM を自動再起動します。"
+  wrong:
+    a: "ライブマイグレーションは計画保守等で稼働中 VM を無停止移動する機能です。"
+    b: "Flow Isolation は通信遮断用であり VM 再起動機能ではありません。"
+    d: "EC-X はコールドデータ容量最適化機能です。"

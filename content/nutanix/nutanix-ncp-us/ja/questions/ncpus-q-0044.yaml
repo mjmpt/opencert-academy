@@ -1,0 +1,16 @@
+id: ncpus-q-0044
+exam: nutanix-ncp-us
+lang: ja
+scenario: "プライマリフラッシュ上のウォームおよびコールドファイルを特定し、低コストストレージへ階層化したいと考えています。"
+question: "Nutanix Data Lens がスマート階層化先として挙げるターゲットはどれですか。"
+options:
+  - { id: a, text: "DVD-R ライターのみ" }
+  - { id: b, text: "PC 接続 USB メモリ" }
+  - { id: c, text: "未フォーマットのスワップ領域" }
+  - { id: d, text: "互換 Nutanix Objects、AWS S3、Wasabi、Azure Blob ストレージ" }
+explanation:
+  correct: "Data Lens はウォーム/コールドデータを Nutanix Objects、AWS S3、Wasabi、Azure Blob へ階層化してプライマリ性能とコストを最適化します。"
+  wrong:
+    a: "光学メディアは対象外です。"
+    b: "PC 用 USB メモリは企業階層化先ではありません。"
+    c: "スワップ領域には格納できません。"

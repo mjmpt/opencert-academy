@@ -1,0 +1,31 @@
+id: ncpus-q-0051
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An unknown zero-day ransomware strain uses new file extensions not yet present in signature lists."
+question: "How does Data Lens still detect this threat?"
+options:
+  - { id: a, text: "It cannot detect unknown threats at all" }
+  - { id: b, text: "By disabling SMB networking permanently" }
+  - { id: c, text: "By analyzing behavioral patterns such as client IP, user account, and anomalous file activity" }
+  - { id: d, text: "By scanning BIOS firmware checksums" }
+answer: [c]
+explanation:
+  correct: "Beyond signatures, Data Lens monitors behavioral detection markers including client IP, user account details, and anomalous file activity patterns."
+  wrong:
+    a: "Behavioral detection catches unknown threats beyond signatures."
+    b: "Disabling SMB causes a total outage."
+    d: "BIOS checksums do not detect file-share ransomware behavior."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["over 65,000 known ransomware signatures", "real-time threat monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

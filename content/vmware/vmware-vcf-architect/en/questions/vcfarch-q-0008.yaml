@@ -1,0 +1,31 @@
+id: vcfarch-q-0008
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During an architecture gate review, the reviewer flags a draft document titled Conceptual Model because it mixes business goals with hardcoded tag category names, subnet masks, and host naming conventions."
+question: "How should the architect restructure this documentation to follow standard design methodology?"
+options:
+  - { id: a, text: "Keep all details inside the Conceptual Model so implementers only need to read one file." }
+  - { id: b, text: "Remove the business goals and rename the document Physical Design because it contains implementation values." }
+  - { id: c, text: "Keep business outcomes and high-level service intent in the Conceptual Model, place tag taxonomy structure in the logical design, and move exact subnet masks and hostnames to the physical design." }
+  - { id: d, text: "Move tag categories into the risk register and keep subnet masks in the Conceptual Model for executive sign-off." }
+answer: [c]
+explanation:
+  correct: "Separating artifacts by abstraction layer preserves traceability: executives validate business intent in the Conceptual Model, architects define relationships and tag governance logic in the logical design, and engineers implement exact subnets and naming strings from the physical design."
+  wrong:
+    a: "Mixing all layers in one file hides dependencies and makes executive approval and change control difficult."
+    b: "Deleting business goals breaks traceability from requirements to implementation."
+    d: "Tag categories are design standards rather than risks, and executives do not approve low-level subnet masks in a Conceptual Model."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

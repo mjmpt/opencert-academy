@@ -1,0 +1,16 @@
+id: ncpmci-q-0053
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "Move で ESXi から AHV へ移行するパイロット Windows Server VM で、ファイアウォール整合のため静的 IP を保持する必要があります。"
+question: "自動ゲスト準備のために Move が有効なローカル管理者資格情報を必要とする理由は何ですか。"
+options:
+  - { id: a, text: "ゲスト OS 内に VirtIO ドライバーを注入し IP 保持スクリプトを構成するため" }
+  - { id: b, text: "物理ラックスイッチにライセンス適用するため" }
+  - { id: c, text: "移行先ストレージプールをフォーマットするため" }
+  - { id: d, text: "移行元 ESXi ホストで RF3 を有効化するため" }
+explanation:
+  correct: "自動ゲスト準備は資格情報を使って VirtIO ドライバー注入と切替時の IP 設定保持を行います。"
+  wrong:
+    b: "Move は物理スイッチをライセンスしません。"
+    c: "Move は移行先ストレージプールを初期化しません。"
+    d: "RF3 は AOS 機能であり ESXi にはありません。"

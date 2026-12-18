@@ -1,0 +1,31 @@
+id: ncpus-q-0068
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering team reports 'disk full' errors when saving files to a Nutanix Files share even though Prism shows 25 TB of free cluster capacity."
+question: "What is the most likely cause?"
+options:
+  - { id: a, text: "All cluster SSDs are unplugged" }
+  - { id: b, text: "NTP time drifted by 5 seconds" }
+  - { id: c, text: "TLS certificate expired on an unrelated host" }
+  - { id: d, text: "A per-user or share-level hard quota ceiling has been reached" }
+answer: [d]
+explanation:
+  correct: "Hard per-user or share-level quotas block further writes independently of total free cluster capacity."
+  wrong:
+    a: "Unplugged SSDs trigger critical hardware alerts rather than quota-like write blocks."
+    b: "5-second NTP drift does not return 'disk full'."
+    c: "Unrelated TLS certs do not affect SMB/NFS quota blocks."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["intelligent tiering, erasure coding and compression", "per-user file storage quotas"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

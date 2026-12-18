@@ -1,0 +1,16 @@
+id: vcfarch-q-0063
+exam: vmware-vcf-architect
+lang: ja
+scenario: "ある組織は専用 vCenter で管理された既存のスタンドアロン vSphere 環境を運用しており、全 VM を一から再構築することなく VCF 9.0 へオンボーディングしたいと考えています。"
+question: "VCF 9.0 への統合 (convergence) 後、既存の vCenter はどのように位置づけられますか。"
+options:
+  - { id: a, text: "既存の vCenter を削除し、すべての VM インベントリメタデータを破棄する" }
+  - { id: b, text: "管理クラスター内のスタンドアロン ESXi ホストへ変換する" }
+  - { id: c, text: "既存の vCenter が VCF 9.0 のワークロードドメインとして追加される" }
+  - { id: d, text: "全 VM を OVF へエクスポートし、新規ドメインへ手動で再インポートさせる" }
+explanation:
+  correct: "VMware vSphere 環境を VCF 9.0 へ統合すると、既存の vCenter がワークロードドメインとして追加され、現行クラスターを VCF のライフサイクル・運用管理下に取り込めます。"
+  wrong:
+    a: "統合は既存 vCenter インベントリを破棄するのではなくインポートします。"
+    b: "vCenter は ESXi ホストではなく、ドメインの管理アプライアンスとして機能します。"
+    d: "既存 vCenter の統合に全 VM の OVF エクスポート／再インポートは不要です。"

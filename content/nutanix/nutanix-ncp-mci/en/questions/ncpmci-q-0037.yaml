@@ -1,0 +1,31 @@
+id: ncpmci-q-0037
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering test team filled up the shared storage pool with uncompressed build artifacts. Operations wants a logical upper limit on the test container."
+question: "Which container setting limits how much capacity clients see and can consume in that container?"
+options:
+  - { id: a, text: "Advertised Capacity" }
+  - { id: b, text: "Reserved Capacity" }
+  - { id: c, text: "Erasure Coding (EC-X)" }
+  - { id: d, text: "CHAP authentication" }
+answer: [a]
+explanation:
+  correct: "Advertised Capacity acts as a logical ceiling (soft quota) preventing one container from consuming the entire storage pool."
+  wrong:
+    b: "Reserved Capacity guarantees a minimum space floor rather than capping maximum usage."
+    c: "EC-X reduces space consumed by cold data."
+    d: "CHAP authenticates iSCSI clients."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfarch-q-0029
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An architect must choose HA placement options for two distinct workloads on VCF 9.0: (1) a modern stateless web tier that already runs active-active across three independent instances with built-in load balancing, and (2) a single-instance legacy ERP database with no native application clustering."
+question: "Which architecture option balances resilience and cost most effectively?"
+options:
+  - { id: a, text: "Use application-level HA across separate instances for the stateless web tier while relying on infrastructure-level vSAN fault domain protection for the legacy ERP database." }
+  - { id: b, text: "Remove all redundancy from the legacy ERP database because backups run once a week." }
+  - { id: c, text: "Force the stateless web tier to use a single VM instance with double vSAN mirror copies only." }
+  - { id: d, text: "Eliminate vSAN fault domains entirely and expect the legacy ERP app to self-heal automatically." }
+answer: [a]
+explanation:
+  correct: "Differentiating between application-level and infrastructure-level HA matches protection to workload design: the stateless web tier already handles node failure at the app layer, whereas the legacy single-instance ERP database depends on infrastructure-level vSAN fault domain HA."
+  wrong:
+    b: "Weekly backups do not provide high availability and risk major downtime and data loss for a critical ERP database."
+    c: "Collapsing a stateless web tier into one VM wastes its native active-active resilience."
+    d: "A single-instance legacy database without native clustering cannot self-heal after an infrastructure outage."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/10/28/application-versus-infrastructure-level-high-availability-with-vsan-in-vmware-cloud-foundation/
+    title: "Application Versus Infrastructure-Level High Availability with vSAN in VMware Cloud Foundation"
+    checked: 2026-12-18
+    expect: ["fault domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

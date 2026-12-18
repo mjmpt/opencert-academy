@@ -1,0 +1,31 @@
+id: ncpmci-q-0041
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A database SLA requires a guaranteed minimum of 4 TB of physical space reserved exclusively for the `prod-db` container."
+question: "Which container setting guarantees that minimum allocation?"
+options:
+  - { id: a, text: "Reserved Capacity" }
+  - { id: b, text: "Advertised Capacity" }
+  - { id: c, text: "Thin Provisioning" }
+  - { id: d, text: "VLAN Trunking" }
+answer: [a]
+explanation:
+  correct: "Reserved Capacity guarantees a minimum physical space allocation inside the pool exclusively for that container."
+  wrong:
+    b: "Advertised Capacity sets a logical upper cap, not a guaranteed minimum."
+    c: "Thin provisioning delays allocation until written rather than reserving space."
+    d: "VLAN trunking is a networking configuration."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

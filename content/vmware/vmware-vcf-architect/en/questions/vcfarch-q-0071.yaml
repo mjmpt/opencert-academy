@@ -1,0 +1,31 @@
+id: vcfarch-q-0071
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-3.12]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Application owners frequently blame the storage team for latency spikes that actually originate from network congestion. The current monitoring design shows only CPU, memory, and datastore metrics in VCF Operations."
+question: "Which change should the architect add to the monitoring strategy?"
+options:
+  - { id: a, text: "Remove datastore metrics from dashboards so fewer teams dispute the graphs" }
+  - { id: b, text: "Export daily static PDF screenshots instead of tracking live telemetry" }
+  - { id: c, text: "Surface network metrics and properties in VCF Operations to strengthen network operations and cross-layer correlation" }
+  - { id: d, text: "Rely solely on manual ping tests from a single jump host whenever a ticket is escalated" }
+answer: [c]
+explanation:
+  correct: "VCF 9.0 integrates network metrics and properties into VCF Operations, supporting unified network operations and helping teams distinguish network bottlenecks from storage or compute issues quickly."
+  wrong:
+    a: "Removing datastore metrics removes essential visibility rather than improving correlation."
+    b: "Static daily PDFs cannot capture transient congestion spikes or support interactive troubleshooting."
+    d: "One-off manual pings from a jump host lack historical context and cannot isolate path-level congestion."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

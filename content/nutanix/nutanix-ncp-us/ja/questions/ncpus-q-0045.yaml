@@ -1,0 +1,16 @@
+id: ncpus-q-0045
+exam: nutanix-ncp-us
+lang: ja
+scenario: "企業がオンプレミス、エッジ、パブリッククラウド上のデータを細粒度 IAM 制御とともに一元管理したいと考えています。"
+question: "NUS データシートがこのグローバル管理向けに挙げている機能はどれですか。"
+options:
+  - { id: a, text: "Nutanix Central" }
+  - { id: b, text: "Windows メモ帳" }
+  - { id: c, text: "BIOS ブートメニュー" }
+  - { id: d, text: "ディスクごとの手動 SSH スクリプト" }
+explanation:
+  correct: "Nutanix データシートでは、オンプレミス・エッジ・クラウドのデータを細粒度 IAM 制御とともに管理する機能として Nutanix Central を挙げています。"
+  wrong:
+    b: "メモ帳はテキストエディタです。"
+    c: "BIOS は単一サーバー起動設定です。"
+    d: "手動 SSH は統合 IAM 管理になりません。"

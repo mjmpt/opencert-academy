@@ -1,0 +1,31 @@
+id: vvfadm-q-0040
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security auditor reviews developer access to a VVF cluster running Kubernetes workloads."
+question: "Which access model best follows least privilege for engineering teams?"
+options:
+  - { id: a, text: "Add every developer to the global vCenter Administrators group" }
+  - { id: b, text: "Share the ESX root password in team chat" }
+  - { id: c, text: "Disable authentication on the Supervisor API" }
+  - { id: d, text: "Scope developer permissions to their assigned vSphere Namespace using kubeconfig" }
+answer: [d]
+explanation:
+  correct: "Scoping permissions to a dedicated vSphere Namespace lets developers manage their workloads without touching vCenter administration."
+  wrong:
+    a: "Global administrator access violates least privilege."
+    b: "Sharing root credentials violates security and audit controls."
+    c: "Disabling API authentication exposes the entire control plane."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["control plan, referred to as the vsphere supervisor", "vsphere namespaces", "resource boundaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

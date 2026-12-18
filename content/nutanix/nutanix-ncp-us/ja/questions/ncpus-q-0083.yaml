@@ -1,0 +1,16 @@
+id: ncpus-q-0083
+exam: nutanix-ncp-us
+lang: ja
+scenario: "DBA から、シンプロビジョニングされた Volume Group 上のデータベースが突然一時停止・読取専用になったと報告されました。"
+question: "管理者が Prism で最初に確認すべきことはどれですか。"
+options:
+  - { id: a, text: "メールスパムフィルタログ" }
+  - { id: b, text: "Files のユーザー単位クォータ通知" }
+  - { id: c, text: "クラスター物理利用可能 TiB の残余とスナップショット保持量" }
+  - { id: d, text: "ブラウザ Cookie 容量" }
+explanation:
+  correct: "シンプロビ仮想ディスクとスナップショットで物理利用可能容量を使い切ると、整合性保護のため書き込みが停止します。"
+  wrong:
+    a: "スパムフィルタは無関係です。"
+    b: "Files クォータは Volumes プールを制御しません。"
+    d: "ブラウザ Cookie は無関係です。"

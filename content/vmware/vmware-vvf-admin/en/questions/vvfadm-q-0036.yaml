@@ -1,0 +1,31 @@
+id: vvfadm-q-0036
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When running VKS Quickstart, the administrator must supply storage and network settings for Supervisor."
+question: "Which combination is required during enablement?"
+options:
+  - { id: a, text: "Only a public IP address and no storage" }
+  - { id: b, text: "A local FAT32 partition and unrouted loopback NIC" }
+  - { id: c, text: "Legacy baseline update group only" }
+  - { id: d, text: "A storage policy plus management and workload networks" }
+answer: [d]
+explanation:
+  correct: "Enabling Supervisor with VKS Quickstart requires a storage policy alongside configured management and workload networks."
+  wrong:
+    a: "Supervisor requires storage policies for control plane VMs and persistent volumes."
+    b: "Loopback NICs and FAT32 partitions are invalid."
+    c: "Legacy baselines are unrelated to VKS Quickstart prerequisites."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+    title: "Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart"
+    checked: 2026-12-18
+    expect: ["both must be enabled on the target cluster", "a storage policy", "management and workload networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

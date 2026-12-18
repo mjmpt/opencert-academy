@@ -1,0 +1,31 @@
+id: ncpmci-q-0049
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An organization wants to migrate 50 production VMs from VMware vSphere and Microsoft Hyper-V onto Nutanix AHV without refactoring applications."
+question: "Which Nutanix tool orchestrates these cross-hypervisor migrations?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Nutanix Data Lens" }
+  - { id: c, text: "Nutanix Objects" }
+  - { id: d, text: "Life Cycle Manager" }
+answer: [a]
+explanation:
+  correct: "Nutanix Move automates cross-hypervisor and cross-cloud migrations from vSphere, Hyper-V, AWS, and more to AHV without refactoring."
+  wrong:
+    b: "Data Lens provides ransomware and data security monitoring."
+    c: "Objects provides S3-compatible object storage."
+    d: "LCM updates Nutanix platform software and hardware firmware."
+sources:
+  - url: https://www.nutanix.com/products/move
+    title: "Nutanix Move"
+    checked: 2026-12-18
+    expect: ["nutanix move", "vddk-less", "vsphere, hyper-v", "automate vm cut-over"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

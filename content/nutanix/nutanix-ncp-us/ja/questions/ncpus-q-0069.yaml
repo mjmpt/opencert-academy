@@ -1,0 +1,16 @@
+id: ncpus-q-0069
+exam: nutanix-ncp-us
+lang: ja
+scenario: "マルチプロトコル共有で、Linux ユーザーは Linux 作成ファイルは開けますが Windows 作成ファイルで権限拒否になります。"
+question: "管理者が最初に確認すべき構成項目はどれですか。"
+options:
+  - { id: a, text: "ネイティブプロトコル設定と AD SID から UNIX UID/GID へのユーザーマッピング" }
+  - { id: b, text: "バックアップスイッチのジャンボフレーム MTU" }
+  - { id: c, text: "Data Lens のシグネチャ件数" }
+  - { id: d, text: "無関係バケットのオブジェクトバージョニング" }
+explanation:
+  correct: "マルチプロトコルマッピングの欠落・誤りにより Windows SID と Linux UID/GID を正しく変換できず、OS 間権限拒否が起きます。"
+  wrong:
+    b: "MTU 不一致は通信停止や遅延であり権限拒否とは異なります。"
+    c: "ランサムウェア署名数とは無関係です。"
+    d: "別バケットのバージョニングは無関係です。"

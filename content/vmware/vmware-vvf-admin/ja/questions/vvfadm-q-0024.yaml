@@ -1,0 +1,16 @@
+id: vvfadm-q-0024
+exam: vmware-vvf-admin
+lang: ja
+scenario: "拠点サイトが Ethernet IP ネットワーク経由で共有フォルダーを公開する外部 NAS アプライアンスを使用しています。"
+question: "この構成に適合するサポート対象のデータストア形式はどれですか。"
+options:
+  - { id: a, text: "Fibre Channel 上の VMFS" }
+  - { id: b, text: "vSAN ESA" }
+  - { id: c, text: "ローカルディスクの直接マッピングのみ" }
+  - { id: d, text: "NFS" }
+explanation:
+  correct: "NFS は外部 NAS アプライアンスから標準 IP ネットワーク経由でファイルレベルの共有ストレージを提供します。"
+  wrong:
+    a: "FC 上の VMFS は IP ファイル共有ではなくブロックストレージファブリックを使います。"
+    b: "vSAN ESA は ESX ホスト内のローカル NVMe ドライブをプールします。"
+    c: "ローカル直接マッピングは共有 NAS データストアではありません。"

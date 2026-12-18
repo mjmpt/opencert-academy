@@ -1,0 +1,31 @@
+id: ncpus-q-0059
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator monitors a Nutanix Volumes cluster supporting growing SQL databases."
+question: "How does Volumes performance scale as additional Nutanix nodes are added?"
+options:
+  - { id: a, text: "It stops scaling after the first node" }
+  - { id: b, text: "It decreases linearly with every added node" }
+  - { id: c, text: "Performance scales in parallel with Nutanix clusters" }
+  - { id: d, text: "It requires migrating all data to a separate SAN chassis first" }
+answer: [c]
+explanation:
+  correct: "Nutanix states that Volumes performance scales in parallel with Nutanix clusters, eliminating forklift upgrades."
+  wrong:
+    a: "Volumes is scale-out and does not stop at one node."
+    b: "Adding nodes increases aggregate capacity and performance rather than lowering it."
+    d: "Volumes runs on AOS without requiring a separate SAN chassis."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["deduplication, compression, erasure coding, and thin provisioning", "performance scales in parallel with nutanix clusters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

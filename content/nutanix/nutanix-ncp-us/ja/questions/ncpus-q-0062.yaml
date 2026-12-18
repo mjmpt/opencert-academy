@@ -1,0 +1,16 @@
+id: ncpus-q-0062
+exam: nutanix-ncp-us
+lang: ja
+scenario: "クラウドアーキテクトが Data Lens SaaS とオンプレミスの対応データソースを比較しています。"
+question: "Data Lens 導入比較表に基づく正しい違いはどれですか。"
+options:
+  - { id: a, text: "オンプレミスのみが Amazon S3 をサポートする" }
+  - { id: b, text: "SaaS は Nutanix Files、Objects、Amazon S3 に対応し、オンプレミスはデータセンター内の Files と Objects に対応する" }
+  - { id: c, text: "SaaS は Nutanix Files を監視できない" }
+  - { id: d, text: "どちらのモデルも Nutanix Objects に対応しない" }
+explanation:
+  correct: "Nutanix の公式比較では、SaaS は Nutanix Files、Objects、Amazon S3 に対応し、オンプレミスはデータセンター内の Files と Objects に対応します。"
+  wrong:
+    a: "Amazon S3 対応は SaaS 側です。"
+    c: "両モデルとも Nutanix Files に対応します。"
+    d: "両モデルとも Nutanix Objects に対応します。"

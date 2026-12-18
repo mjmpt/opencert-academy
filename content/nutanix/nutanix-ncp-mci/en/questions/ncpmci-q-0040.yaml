@@ -1,0 +1,31 @@
+id: ncpmci-q-0040
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After enabling inline compression on an existing 5 TB container, the admin sees almost no immediate capacity drop in the first two minutes."
+question: "What explains this behavior?"
+options:
+  - { id: a, text: "Compression only works after rebooting every host" }
+  - { id: b, text: "Compression requires deleting all VMs first" }
+  - { id: c, text: "Compression is broken whenever RF2 is used" }
+  - { id: d, text: "Compression applies to new writes and optimizes historical blocks gradually via background Curator tasks" }
+answer: [d]
+explanation:
+  correct: "AOS applies container optimization non-destructively to new writes and processes existing blocks over background Curator cycles."
+  wrong:
+    a: "No host reboot is needed to enable inline compression."
+    b: "VMs stay online during container policy updates."
+    c: "Compression works fully with both RF2 and RF3."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

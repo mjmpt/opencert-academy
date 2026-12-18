@@ -1,0 +1,31 @@
+id: ncpmci-q-0027
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A regulated enterprise enables data-at-rest encryption using an external Key Management Server (KMS)."
+question: "Why must KMS redundancy and key backups be verified before encrypting production data?"
+options:
+  - { id: a, text: "KMS replaces DNS resolution for VMs" }
+  - { id: b, text: "Without KMS, live migration turns into IDE mode" }
+  - { id: c, text: "Losing encryption keys can render encrypted cluster data unrecoverable after a restart or drive swap" }
+  - { id: d, text: "KMS controls VLAN trunking on physical switches" }
+answer: [c]
+explanation:
+  correct: "Encrypted data depends on valid key access; losing external KMS availability and key backups risks permanent data loss during restarts or replacements."
+  wrong:
+    a: "KMS manages cryptographic keys, not DNS lookups."
+    b: "Live migration does not change disk bus modes."
+    d: "Physical switch VLAN trunks are independent of KMS."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

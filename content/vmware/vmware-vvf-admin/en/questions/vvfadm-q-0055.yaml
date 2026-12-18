@@ -1,0 +1,31 @@
+id: vvfadm-q-0055
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator receives a temporary expanded role during a major incident bridge."
+question: "What is the best Day 2 access hygiene practice once the incident ticket closes?"
+options:
+  - { id: a, text: "Leave the expanded role permanently assigned" }
+  - { id: b, text: "Share the credentials with the entire department" }
+  - { id: c, text: "Revoke the temporary expanded permission and return to least-privilege scope" }
+  - { id: d, text: "Disable SSO identity integration" }
+answer: [c]
+explanation:
+  correct: "Revoking temporary expanded permissions after an incident preserves least privilege and tight audit control."
+  wrong:
+    a: "Permanent elevation increases blast radius for future mistakes or compromise."
+    b: "Sharing credentials violates security and audit standards."
+    d: "Disabling SSO weakens centralized identity governance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["hosts and clusters -> datacenter object -> new cluster -> new sddc cluster", "in vcf 9.0 creation and expansion of clusters is performed through vcenter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

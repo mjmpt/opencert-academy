@@ -1,0 +1,16 @@
+id: ncpmci-q-0026
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "管理者が保守ウィンドウ中にクラスターロックダウンモードを有効化する予定です。"
+question: "パスワード SSH を無効化する「前」に確認すべき重要な手順はどれですか。"
+options:
+  - { id: a, text: "Prism から全 TLS 証明書を削除する" }
+  - { id: b, text: "承認済み管理用公開鍵を登録し鍵ベース SSH ログインをテストする" }
+  - { id: c, text: "全ホストで NTP を無効化する" }
+  - { id: d, text: "クラスターを RF3 へ変換する" }
+explanation:
+  correct: "事前に鍵ベース SSH を確認しておかないと、パスワードログイン無効化後にホストや CVM へログインできなくなります。"
+  wrong:
+    a: "TLS 証明書削除はセキュリティ低下を招く無関係な操作です。"
+    c: "ログと認証の正確性のため NTP は有効のままにします。"
+    d: "Redundancy Factor は SSH ロックダウンと無関係です。"

@@ -1,0 +1,31 @@
+id: vvfadm-q-0018
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hardware refresh team asks whether spinning-disk hybrid vSAN OSA clusters are still recommended for new 9.0 deployments."
+question: "Which statement accurately reflects vSAN OSA support in 9.0?"
+options:
+  - { id: a, text: "Only hybrid clusters are supported; all-flash is deprecated" }
+  - { id: b, text: "Support of vSAN OSA on all-flash configurations continues, while hybrid clusters are deprecated" }
+  - { id: c, text: "Both hybrid and all-flash vSAN OSA are completely removed in 9.0" }
+  - { id: d, text: "Hybrid vSAN OSA automatically converts into vSAN ESA" }
+answer: [b]
+explanation:
+  correct: "Deprecation of hybrid clusters in vSAN OSA was announced in the VCF 9.0 release notes, while all-flash OSA support continues."
+  wrong:
+    a: "The reverse is true: all-flash continues and hybrid is deprecated."
+    c: "All-flash vSAN OSA remains supported."
+    d: "Hybrid hardware cannot convert directly into NVMe-only vSAN ESA."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/10/16/why-vsan-esa-only-supports-nvme-solid-state-storage-devices/
+    title: "Why vSAN ESA Only Supports NVMe Solid State Storage Devices"
+    checked: 2026-12-18
+    expect: ["support of vsan osa on all-flash configurations continues", "deprecation of hybrid clusters in vsan osa was announced in the vcf 9.0 release notes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

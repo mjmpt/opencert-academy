@@ -1,0 +1,31 @@
+id: ncpmci-q-0046
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An admin deploys a modern Windows Server database VM on AHV and must choose the virtual disk bus type."
+question: "Which bus type is recommended for production OS and data disks?"
+options:
+  - { id: a, text: "IDE" }
+  - { id: b, text: "SCSI (with VirtIO drivers)" }
+  - { id: c, text: "Floppy" }
+  - { id: d, text: "USB 1.1" }
+answer: [b]
+explanation:
+  correct: "SCSI with Nutanix VirtIO drivers is the recommended bus type for modern production OS and data disks on AHV."
+  wrong:
+    a: "IDE is a legacy compatibility bus intended for ISO media or older guests."
+    c: "Floppy is legacy and unsuitable for OS or database disks."
+    d: "USB 1.1 is not a production VM disk bus."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["high availability (ha)", "live migration", "managed entirely through nutanix prism"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

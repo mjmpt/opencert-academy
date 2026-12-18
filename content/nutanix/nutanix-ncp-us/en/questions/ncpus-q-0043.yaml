@@ -1,0 +1,31 @@
+id: ncpus-q-0043
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An IT director asks what Nutanix Unified Storage consolidates into one software-defined platform."
+question: "Which three storage services are unified by NUS?"
+options:
+  - { id: a, text: "DNS, DHCP, and NTP" }
+  - { id: b, text: "Email, chat, and video conferencing" }
+  - { id: c, text: "File (Files), Object (Objects), and Block (Volumes)" }
+  - { id: d, text: "BIOS, GPU firmware, and switch OS" }
+answer: [c]
+explanation:
+  correct: "Nutanix Unified Storage consolidates file, object, and block storage into a single software-defined data services platform."
+  wrong:
+    a: "Those are core network infrastructure services, not NUS storage types."
+    b: "Those are collaboration applications."
+    d: "Those are low-level hardware firmware layers."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

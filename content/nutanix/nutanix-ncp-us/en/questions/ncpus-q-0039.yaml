@@ -1,0 +1,31 @@
+id: ncpus-q-0039
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two sites connected by a high-latency regional WAN need scheduled disaster recovery for Nutanix Files shares where a 1-hour RPO is acceptable."
+question: "Which recovery method best fits this network and RPO profile?"
+options:
+  - { id: a, text: "Metro File Sync synchronous replication" }
+  - { id: b, text: "No backups, relying solely on RAID-0" }
+  - { id: c, text: "Asynchronous snapshot-based replication" }
+  - { id: d, text: "Removing secondary clusters completely" }
+answer: [c]
+explanation:
+  correct: "Asynchronous replication tolerates higher WAN latency while meeting RPOs measured in minutes to hours; synchronous/Metro options require low-latency links."
+  wrong:
+    a: "Metro File Sync requires strict low-latency connectivity."
+    b: "RAID-0 provides no resiliency or DR protection."
+    d: "A site outage requires off-site recovery capacity."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["metro file sync and file server near-sync", "native migration of data from both nfs and smb shares"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

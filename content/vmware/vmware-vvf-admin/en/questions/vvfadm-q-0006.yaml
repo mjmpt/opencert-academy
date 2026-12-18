@@ -1,0 +1,31 @@
+id: vvfadm-q-0006
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform lead compares responsibilities after adopting VVF. Application owners frequently ask why the virtualization team does not patch their guest databases."
+question: "Which action best resolves ongoing handoff confusion during incidents?"
+options:
+  - { id: a, text: "Grant all application owners full vCenter administrator rights" }
+  - { id: b, text: "Document a clear boundary separating platform duties from guest OS and application duties" }
+  - { id: c, text: "Remove role-based access control across all clusters" }
+  - { id: d, text: "Disable alerts for datastore capacity so teams only track database logs" }
+answer: [b]
+explanation:
+  correct: "Documenting ownership boundaries prevents confusion between platform infrastructure duties and guest application duties."
+  wrong:
+    a: "Full vCenter administrator rights violate least privilege and increase outage risk."
+    c: "Removing RBAC weakens security and governance."
+    d: "Disabling datastore alerts hides critical capacity exhaustion risks."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["the minimum supported esx version that vcenter 9.0 can manage is esx 8.0", "clusters and hosts must use image-based lifecycle management", "vcenter version must be higher or equal to the target esx version"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

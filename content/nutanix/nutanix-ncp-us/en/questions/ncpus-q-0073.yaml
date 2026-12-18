@@ -1,0 +1,31 @@
+id: ncpus-q-0073
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A nightly backup job targeting Nutanix Objects fails with the S3 error `RequestTimeTooSkewed`."
+question: "What is the root cause and proper fix?"
+options:
+  - { id: a, text: "Clock drift between the S3 client and Objects cluster; fix NTP synchronization" }
+  - { id: b, text: "Expired WORM retention; delete the bucket" }
+  - { id: c, text: "Missing NFS export rule; add a Linux IP" }
+  - { id: d, text: "Wrong iSCSI IQN; enable MPIO" }
+answer: [a]
+explanation:
+  correct: "Amazon S3 Signature V4 rejects requests with excessive clock skew; synchronizing NTP across the client and Objects/AOS cluster resolves `RequestTimeTooSkewed`."
+  wrong:
+    b: "WORM does not cause `RequestTimeTooSkewed`."
+    c: "NFS exports belong to Files, not Objects."
+    d: "IQN and MPIO belong to Volumes block storage."
+sources:
+  - url: https://www.nutanix.com/products/objects
+    title: "Nutanix Objects Storage"
+    checked: 2026-12-18
+    expect: ["s3 compatible storage tier on top of your nutanix aos platform", "amazon s3 rest api"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

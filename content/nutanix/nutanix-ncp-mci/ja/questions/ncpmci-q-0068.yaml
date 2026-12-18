@@ -1,0 +1,16 @@
+id: ncpmci-q-0068
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "2 つのデータセンター間の WAN 遅延が Synchronous Replication の上限を超えているものの、業務上 10 分 RPO が必要です。"
+question: "この要件に適合するレプリケーションティアはどれですか。"
+options:
+  - { id: a, text: "年 1 回の手動テープ書き出し" }
+  - { id: b, text: "毎時の Asynchronous 複製のみ" }
+  - { id: c, text: "リモート複製の無効化" }
+  - { id: d, text: "NearSync Replication（1〜15 分 RPO）" }
+explanation:
+  correct: "NearSync Replication は Synchronous の厳しい遅延要件なしで 1〜15 分 RPO の高頻度複製を実現します。"
+  wrong:
+    a: "年次書き出しでは 10 分 RPO を満たせません。"
+    b: "毎時複製では 10 分 RPO に届きません。"
+    c: "複製無効化では DR 保護がありません。"

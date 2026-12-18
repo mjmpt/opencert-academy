@@ -1,0 +1,31 @@
+id: ncpmci-q-0089
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator puts Host 3 into maintenance mode prior to hardware service, but one licensed database VM refuses to live-migrate off Host 3."
+question: "What configuration is most likely blocking automated evacuation?"
+options:
+  - { id: a, text: "A rigid VM-Host affinity rule pinning that VM to Host 3" }
+  - { id: b, text: "Inline storage compression" }
+  - { id: c, text: "Remote syslog forwarding" }
+  - { id: d, text: "A Flow Monitor-mode policy" }
+answer: [a]
+explanation:
+  correct: "A strict VM-Host affinity rule tied only to the target host prevents live migration off that host until adjusted or approved for downtime."
+  wrong:
+    b: "Inline compression does not block live migration."
+    c: "Syslog forwarding does not restrict VM placement."
+    d: "Flow policies follow VMs across live migrations."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["high availability (ha)", "live migration", "managed entirely through nutanix prism"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

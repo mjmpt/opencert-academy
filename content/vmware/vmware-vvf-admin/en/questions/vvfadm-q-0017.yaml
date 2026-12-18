@@ -1,0 +1,31 @@
+id: vvfadm-q-0017
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A storage team is designing a greenfield VVF 9.0 cluster and asks about standardizing on vVols for all new workloads."
+question: "Which lifecycle fact should guide their decision?"
+options:
+  - { id: a, text: "vVols will be deprecated beginning with VVF/VCF 9.0" }
+  - { id: b, text: "vVols is mandatory for every vSAN ESA cluster" }
+  - { id: c, text: "vVols replaces VMFS and NFS as the only supported datastore type" }
+  - { id: d, text: "vVols requires no external storage array vendor support" }
+answer: [a]
+explanation:
+  correct: "vVols will be deprecated beginning with VVF/VCF 9.0, so greenfield designs should avoid standardizing on it."
+  wrong:
+    b: "vSAN ESA uses its own object pool, not vVols."
+    c: "VMFS and NFS remain supported core datastore types."
+    d: "vVols depends on external storage vendor VASA providers."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+    title: "Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["modernize storage with vmware vsan", "vmfs and nfs datastore types", "vvols will be deprecated beginning with vvf/vcf 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

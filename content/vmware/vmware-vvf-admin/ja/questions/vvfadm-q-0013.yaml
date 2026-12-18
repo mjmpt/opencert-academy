@@ -1,0 +1,16 @@
+id: vvfadm-q-0013
+exam: vmware-vvf-admin
+lang: ja
+scenario: "管理者が新しい CPU 世代のサーバーを既存の本番クラスターへ追加したところ、新旧ホスト間で vMotion が失敗しました。"
+question: "新しい CPU 命令セットをマスクしてライブマイグレーション互換性を回復するクラスター機能はどれですか。"
+options:
+  - { id: a, text: "Enhanced vMotion Compatibility (EVC)" }
+  - { id: b, text: "メモリ圧縮" }
+  - { id: c, text: "Storage Policy-Based Management (SPBM)" }
+  - { id: d, text: "Network I/O Control (NIOC)" }
+explanation:
+  correct: "EVC は異なる CPU 世代のホスト間で一貫したベースライン CPU 機能セットを提示し、vMotion を安全に行えるようにします。"
+  wrong:
+    b: "メモリ圧縮は RAM 圧力を緩和する機能であり、CPU 命令互換性ではありません。"
+    c: "SPBM はストレージポリシーを制御し、CPU 命令は扱いません。"
+    d: "NIOC はネットワーク帯域を制御し、CPU 機能フラグは扱いません。"

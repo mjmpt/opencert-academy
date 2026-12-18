@@ -1,0 +1,31 @@
+id: vcfarch-q-0002
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After acquiring two regional firms, a finance executive asks the architecture team to standardize infrastructure across three data centers. The executive sends a ticket containing four notes from the board meeting."
+question: "Which note should the architect classify as a business requirement?"
+options:
+  - { id: a, text: "Create a single VCF Fleet that links all three VCF instances into one management plane." }
+  - { id: b, text: "Lower recurring infrastructure operations cost by 20 percent while establishing consistent governance across all regions." }
+  - { id: c, text: "Replicate management identity services across two sites using DNS round-robin and synchronized NTP servers." }
+  - { id: d, text: "Keep patch windows under four hours by automating lifecycle updates across every workload domain." }
+answer: [b]
+explanation:
+  correct: "Lowering recurring operations cost by 20 percent and establishing consistent cross-region governance describe financial and organizational objectives. These guide the architect before selecting VCF Fleet topology or tooling."
+  wrong:
+    a: "Creating a single VCF Fleet is a technical architecture choice designed to meet the consolidation objective."
+    c: "Identity replication, DNS, and NTP synchronization are technical implementation details."
+    d: "A four-hour automated patch window is a technical or operational requirement supporting maintenance discipline."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

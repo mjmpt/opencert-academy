@@ -1,0 +1,31 @@
+id: ncpmci-q-0047
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Twenty standalone Linux web servers need simultaneous read/write access to a shared directory of uploaded images."
+question: "Which Nutanix Unified Storage service fits this requirement safely?"
+options:
+  - { id: a, text: "Raw shared iSCSI block disk without a cluster filesystem" }
+  - { id: b, text: "Single-VM local vDisk copy" }
+  - { id: c, text: "Nutanix Files (NFS/SMB)" }
+  - { id: d, text: "IPMI virtual media" }
+answer: [c]
+explanation:
+  correct: "Nutanix Files provides multi-client SMB and NFS file shares designed safely for concurrent access without risking block corruption."
+  wrong:
+    a: "Sharing raw block storage without a cluster-aware filesystem corrupts data immediately."
+    b: "Local vDisks serve one VM only."
+    d: "IPMI virtual media is for OS installation ISOs."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS)"
+    checked: 2026-12-18
+    expect: ["block, file, and object storage", "s3-compatible, smb, or nfs and iscsi protocols"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0046
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A storage engineer needs to automate bulk onboarding of legacy SMB and NFS shares into Nutanix Files."
+question: "How does NUS support both direct and automated migrations?"
+options:
+  - { id: a, text: "Only manual drag-and-drop in File Explorer" }
+  - { id: b, text: "Native SMB/NFS migration tooling plus API support for automation scripts" }
+  - { id: c, text: "Converting shares to fax images" }
+  - { id: d, text: "Disabling TCP/IP during transfer" }
+answer: [b]
+explanation:
+  correct: "NUS provides native migration for both NFS and SMB shares to speed onboarding, plus API access to develop automation scripts."
+  wrong:
+    a: "Manual drag-and-drop lacks enterprise speed and repeatability."
+    c: "Fax conversion destroys file fidelity."
+    d: "Network transfers require TCP/IP connectivity."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["metro file sync and file server near-sync", "native migration of data from both nfs and smb shares"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: ncpus-q-0006
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Prism reports that the Create File Server task finished successfully. The administrator needs to verify readiness before scheduling user data migration."
+question: "Which validation step should be performed first?"
+options:
+  - { id: a, text: "Delete one FSVM to test cluster rebuild speed" }
+  - { id: b, text: "Confirm FSVM health, DNS resolution, AD join, and pilot share read/write access" }
+  - { id: c, text: "Migrate all production shares immediately without testing" }
+  - { id: d, text: "Disable firewall rules between client VLANs and storage VLANs" }
+answer: [b]
+explanation:
+  correct: "After deployment, verify that all FSVMs are healthy across nodes, DNS resolves the FQDN, Active Directory registration succeeded, and a pilot share supports read/write operations."
+  wrong:
+    a: "Deleting a healthy FSVM is destructive and unnecessary for baseline validation."
+    c: "Production migration should wait until pilot validation passes."
+    d: "Keep client and storage networks isolated for security and stability."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: ncpus-q-0085
+exam: nutanix-ncp-us
+lang: ja
+scenario: "Nutanix Files の事前アップグレードチェックが AOS バージョンとの互換性警告で停止しました。"
+question: "最も安全な次の対応はどれですか。"
+options:
+  - { id: a, text: "リリースノートと互換性マトリクスを確認し、前提層を先にアップグレードする" }
+  - { id: b, text: "事前チェックを即座に強制バイパスする" }
+  - { id: c, text: "警告を消すため FSVM を 1 台削除する" }
+  - { id: d, text: "全ノードの NTP を無効化する" }
+explanation:
+  correct: "事前チェックは非サポート状態を防ぐ安全装置です。互換性表を確認し Prism Central や AOS 等の前提層を先に更新します。"
+  wrong:
+    b: "互換性チェック回避は障害や非サポート状態につながります。"
+    c: "FSVM 削除は破壊的で無関係です。"
+    d: "NTP 無効化は認証障害を招きます。"

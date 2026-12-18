@@ -1,0 +1,16 @@
+id: ncpmci-q-0041
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "データベース SLA により、`prod-db` コンテナ専用に最低 4 TB の物理容量を保証する必要があります。"
+question: "この最小割り当てを保証するコンテナ設定はどれですか。"
+options:
+  - { id: a, text: "Reserved Capacity（予約容量）" }
+  - { id: b, text: "Advertised Capacity（公開容量）" }
+  - { id: c, text: "シンプロビジョニング" }
+  - { id: d, text: "VLAN トランキング" }
+explanation:
+  correct: "Reserved Capacity はプール内でそのコンテナ専用の最小物理容量を保証します。"
+  wrong:
+    b: "Advertised Capacity は論理上限であり最小保証ではありません。"
+    c: "シンプロビジョニングは書込時まで割り当てを遅らせる仕組みです。"
+    d: "VLAN トランキングはネットワーク設定です。"

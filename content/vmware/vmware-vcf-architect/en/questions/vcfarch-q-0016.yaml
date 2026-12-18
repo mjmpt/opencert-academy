@@ -1,0 +1,31 @@
+id: vcfarch-q-0016
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An insurance firm operates multiple VCF instances within a VCF Fleet. Legal mandates that if the primary region becomes completely unusable due to a flood, customer claims applications must be restored in the secondary region with at most 30 minutes of data loss and within 4 hours."
+question: "Which AMPRS quality attribute directly governs the 30-minute RPO and 4-hour RTO requirement?"
+options:
+  - { id: a, text: "Availability, because it eliminates all single points of failure inside the primary rack." }
+  - { id: b, text: "Manageability, because operators manage both regions from one dashboard." }
+  - { id: c, text: "Performance, because replication links must finish transfers inside 30 minutes." }
+  - { id: d, text: "Recoverability, because it defines restoring services and data within target RPO and RTO after a regional disaster." }
+answer: [d]
+explanation:
+  correct: "Recoverability addresses the ability to restore data and bring workloads back online after a disruptive event or site outage, measured explicitly by metrics such as RPO (30 minutes) and RTO (4 hours)."
+  wrong:
+    a: "Availability focuses on continuous operation during component failures without needing a disaster recovery restore event."
+    b: "Manageability focuses on day-to-day operational simplicity, not disaster restoration targets."
+    c: "Replication bandwidth supports recoverability, but RPO and RTO targets themselves define Recoverability rather than Performance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

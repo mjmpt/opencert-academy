@@ -1,0 +1,31 @@
+id: ncpus-q-0004
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Before launching the Create File Server wizard in Prism, an operator reviews network and directory prerequisites for SMB shares."
+question: "Which prerequisite is essential to prevent Kerberos authentication failures during domain join?"
+options:
+  - { id: a, text: "Disabling reverse DNS lookup records" }
+  - { id: b, text: "Assigning the same static IP to every FSVM" }
+  - { id: c, text: "Running FSVMs without an internal storage network" }
+  - { id: d, text: "Synchronizing NTP time across FSVMs, CVMs, and Active Directory" }
+answer: [d]
+explanation:
+  correct: "Consistent NTP time across CVMs, FSVMs, and Active Directory domain controllers is required so Kerberos authentication succeeds during domain join and SMB access."
+  wrong:
+    a: "Reverse DNS records should be configured, not disabled."
+    b: "Each FSVM requires its own unique static IP address."
+    c: "FSVMs require an internal storage network to reach AOS storage."
+sources:
+  - url: https://www.nutanix.com/products/files
+    title: "Nutanix Files Storage"
+    checked: 2026-12-18
+    expect: ["supporting smb and nfs on top of nutanix aos", "virtual file server controllers are deployed across nodes"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

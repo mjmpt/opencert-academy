@@ -1,0 +1,31 @@
+id: ncpus-q-0062
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud architect compares supported data sources between Data Lens SaaS and Data Lens On-Premises."
+question: "Which difference is accurate according to the Data Lens deployment comparison?"
+options:
+  - { id: a, text: "Only On-Premises supports Amazon S3" }
+  - { id: b, text: "SaaS supports Nutanix Files, Objects, and Amazon S3; On-Premises supports Files and Objects in your datacenter" }
+  - { id: c, text: "SaaS cannot monitor Nutanix Files" }
+  - { id: d, text: "Neither model supports Nutanix Objects" }
+answer: [b]
+explanation:
+  correct: "Nutanix documents that Data Lens SaaS supports Nutanix Files, Objects, and Amazon S3, while Data Lens On-Premises covers Files and Objects deployed in the datacenter."
+  wrong:
+    a: "Amazon S3 is listed under Data Lens SaaS, not On-Premises."
+    c: "Both models support Nutanix Files."
+    d: "Both models support Nutanix Objects."
+sources:
+  - url: https://www.nutanix.com/products/data-lens
+    title: "Nutanix Data Lens"
+    checked: 2026-12-18
+    expect: ["dark sites", "gdpr, hipaa, and sox"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

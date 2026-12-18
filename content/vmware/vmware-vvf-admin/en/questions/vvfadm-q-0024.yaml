@@ -1,0 +1,31 @@
+id: vvfadm-q-0024
+exam: vmware-vvf-admin
+exam_version: "2V0-16.25 Exam Guide, November 2026"
+objective_ids: [vmware-vvf-admin-2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A branch office uses an external NAS appliance exporting shared folders over Ethernet IP networking."
+question: "Which supported datastore type matches this architecture?"
+options:
+  - { id: a, text: "VMFS over Fibre Channel" }
+  - { id: b, text: "vSAN ESA" }
+  - { id: c, text: "Raw local disk mapping only" }
+  - { id: d, text: "NFS" }
+answer: [d]
+explanation:
+  correct: "NFS delivers file-level shared storage over standard IP networking from external NAS arrays."
+  wrong:
+    a: "VMFS over FC requires block storage fabrics rather than IP file shares."
+    b: "vSAN ESA pools local NVMe drives inside ESX hosts."
+    c: "Raw local mappings are not shared NAS datastores."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+    title: "Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["modernize storage with vmware vsan", "vmfs and nfs datastore types", "vvols will be deprecated beginning with vvf/vcf 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

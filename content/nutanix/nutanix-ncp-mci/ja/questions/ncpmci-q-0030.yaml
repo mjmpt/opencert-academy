@@ -1,0 +1,16 @@
+id: ncpmci-q-0030
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "インシデント担当者が管理監査ログがローカルクラスター内だけにあることに気づき、改ざん耐性を高めたいと考えています。"
+question: "SIEM 相関分析のために監査ログをクラスター外へ保存する制御はどれですか。"
+options:
+  - { id: a, text: "RBAC の無効化" }
+  - { id: b, text: "リモート Syslog 転送の構成" }
+  - { id: c, text: "NTP 同期の停止" }
+  - { id: d, text: "共有ローカル管理者ログインの利用" }
+explanation:
+  correct: "リモート Syslog 転送により、認証や管理操作ログをクラスター外の中央 SIEM に保全できます。"
+  wrong:
+    a: "RBAC 無効化は最小権限管理を損ないます。"
+    c: "NTP 停止はログ時系列の整合性を壊します。"
+    d: "共有ログインは個人の操作追跡を不可能にします。"

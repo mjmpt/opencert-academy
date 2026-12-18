@@ -1,0 +1,31 @@
+id: ncpus-q-0003
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company plans a new hybrid cluster strictly for low-cost backup and video surveillance using Files and Objects."
+question: "Which NUS license tier matches this deployment?"
+options:
+  - { id: a, text: "NUS PRO only" }
+  - { id: b, text: "NCI Essentials without NUS" }
+  - { id: c, text: "NUS STARTER" }
+  - { id: d, text: "Data Lens On-Premises only" }
+answer: [c]
+explanation:
+  correct: "Nutanix describes NUS STARTER as hybrid-only for lower-cost capacity workloads such as backup, archive, and video surveillance, providing Files and Objects."
+  wrong:
+    a: "PRO targets all-flash, high random IO, and Volumes in addition to Files and Objects."
+    b: "NCI Essentials alone does not replace NUS licensing for Files and Objects."
+    d: "Data Lens is a security and analytics service, not the storage license tier."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nus
+    title: "Nutanix Unified Storage (NUS) datasheet"
+    checked: 2026-12-18
+    expect: ["nutanix unified storage has two licenses: starter and pro", "nus is priced per tib of usable capacity"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

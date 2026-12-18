@@ -1,0 +1,31 @@
+id: vcfarch-q-0019
+exam: vmware-vcf-architect
+exam_version: "2V0-13.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-arch-1.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A company plans a brownfield import of an existing vCenter Server hosting three production clusters and one deprecated lab cluster scheduled for retirement. Because VCF 9.0 imports all clusters within the vCenter Server as part of a workload domain, the architect notes a scope-creep and compliance risk."
+question: "Which risk mitigation plan is most complete and defensible?"
+options:
+  - { id: a, text: "Import the vCenter Server as is and ignore the deprecated lab cluster indefinitely." }
+  - { id: b, text: "Document the import behavior in the risk register, inventory all clusters before the change window, remediate or decommission the lab cluster ahead of import, and record rollback checkpoints." }
+  - { id: c, text: "Proceed with the import using undocumented host overrides so the lab cluster is silently skipped." }
+  - { id: d, text: "Cancel VCF adoption permanently and keep every cluster unmanaged." }
+answer: [b]
+explanation:
+  correct: "Because all clusters within the vCenter Server are imported and configured as part of a workload domain, mitigating the risk requires explicit inventorying, decommissioning or remediating out-of-scope clusters beforehand, and documenting rollback steps inside the risk plan."
+  wrong:
+    a: "Leaving an unsupported lab cluster inside a production workload domain introduces lifecycle and compliance risks."
+    c: "Relying on undocumented overrides violates supportability and increases failure risk during upgrades."
+    d: "Abandoning the entire modernization program is an extreme reaction when the risk can be managed directly through pre-import cleanup."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["all clusters within the vcenter server are imported and configured as part of a workload domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

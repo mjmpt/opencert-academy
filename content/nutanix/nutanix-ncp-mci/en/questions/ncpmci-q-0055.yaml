@@ -1,0 +1,31 @@
+id: ncpmci-q-0055
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team wants to block unauthorized east-west VM-to-VM lateral movement directly on AHV hosts without deploying guest firewall agents."
+question: "Which Nutanix feature provides this distributed stateful firewall?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "Storage containers" }
+  - { id: c, text: "Flow Network Security" }
+  - { id: d, text: "Life Cycle Manager" }
+answer: [c]
+explanation:
+  correct: "Flow Network Security applies distributed stateful microsegmentation firewall rules directly at each AHV host vNIC."
+  wrong:
+    a: "Nutanix Move handles VM migrations."
+    b: "Storage containers manage AOS disk policies."
+    d: "LCM updates platform software and firmware."
+sources:
+  - url: https://www.nutanix.com/products/flow
+    title: "Nutanix Flow"
+    checked: 2026-12-18
+    expect: ["flow virtual networking", "flow network security", "microsegmentation", "distributed firewall"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

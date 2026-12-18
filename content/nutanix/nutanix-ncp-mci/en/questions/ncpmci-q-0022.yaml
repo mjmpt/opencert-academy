@@ -1,0 +1,31 @@
+id: ncpmci-q-0022
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Cluster utilization has reached 94 percent, and the operations lead asks why this creates an immediate resiliency risk."
+question: "What happens when a Nutanix cluster runs without adequate free capacity?"
+options:
+  - { id: a, text: "Prism Element switches automatically to dark-site mode" }
+  - { id: b, text: "AOS lacks rebuild space to restore data replicas cleanly after a node or disk failure" }
+  - { id: c, text: "Flow security policies switch to Monitor mode" }
+  - { id: d, text: "AHV disables VLAN trunking" }
+answer: [b]
+explanation:
+  correct: "AOS requires free rebuild space to recreate lost replicas automatically when a drive or node fails; running near 100 percent degrades self-healing."
+  wrong:
+    a: "Dark-site mode relates to LCM connectivity, not free disk space."
+    c: "Low disk space does not alter Flow firewall modes."
+    d: "Capacity levels do not modify virtual switch VLAN trunks."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure Edge"
+    checked: 2026-12-18
+    expect: ["tunable redundancy factor with choice of rf2 or rf3", "built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

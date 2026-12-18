@@ -1,0 +1,31 @@
+id: ncpus-q-0079
+exam: nutanix-ncp-us
+exam_version: "NCP-US 7.5"
+objective_ids: [ncpus-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A newly built physical server points its iSCSI initiator at a Nutanix cluster but discovers zero Volume Group targets."
+question: "Which first check best isolates the discovery failure?"
+options:
+  - { id: a, text: "Enable WORM on an Objects bucket" }
+  - { id: b, text: "Add a File Analytics ransomware signature" }
+  - { id: c, text: "Verify external DSIP configuration, VLAN routing, and TCP port 3260 reachability" }
+  - { id: d, text: "Increase FSVM memory by 8 GB" }
+answer: [c]
+explanation:
+  correct: "External iSCSI discovery requires a configured cluster DSIP reachable over the correct VLAN and TCP port 3260."
+  wrong:
+    a: "WORM is an Objects feature."
+    b: "Data Lens signatures do not affect iSCSI discovery."
+    d: "FSVMs serve Files, not Volumes iSCSI targets."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes Block Storage"
+    checked: 2026-12-18
+    expect: ["scale-out volumes block storage built for the acropolis os", "access block storage resources from vms and iscsi simultaneously"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

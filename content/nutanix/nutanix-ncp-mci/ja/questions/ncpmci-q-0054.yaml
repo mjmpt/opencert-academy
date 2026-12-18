@@ -1,0 +1,16 @@
+id: ncpmci-q-0054
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "チームが、追加の独自 VMware 転送ライブラリを手動導入する必要があった旧移行ワークフローを見直しています。"
+question: "対応する vSphere 移行で展開を簡素化する最新の Nutanix Move 機能はどれですか。"
+options:
+  - { id: a, text: "手動 ISO エクスポート" }
+  - { id: b, text: "VDDK レス移行ワークフロー" }
+  - { id: c, text: "IPAM サブネットの無効化" }
+  - { id: d, text: "手動 BIOS 書き換え" }
+explanation:
+  correct: "VDDK レス移行は追加の独自ソフトウェアコンポーネント導入を不要にし、移行準備を簡素化します。"
+  wrong:
+    a: "手動 ISO 書き出しは低速でミスが起きやすい手法です。"
+    c: "IPAM は転送ライブラリの代わりになりません。"
+    d: "BIOS 更新は VM 移行と無関係です。"

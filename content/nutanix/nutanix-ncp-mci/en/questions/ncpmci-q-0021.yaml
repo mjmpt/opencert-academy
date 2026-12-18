@@ -1,0 +1,31 @@
+id: ncpmci-q-0021
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A storage engineer is tuning a container dedicated exclusively to cold compliance archives and long-term log backups."
+question: "Which AOS space-reduction feature is specifically designed to maximize usable capacity for cold, write-once data?"
+options:
+  - { id: a, text: "Erasure coding (EC-X)" }
+  - { id: b, text: "Disabling RF2 redundancy" }
+  - { id: c, text: "IDE disk bus attachment" }
+  - { id: d, text: "Increasing vCPU count on CVMs" }
+answer: [a]
+explanation:
+  correct: "Erasure coding (EC-X) calculates parity across stripes of cold data to increase usable storage capacity over full mirroring."
+  wrong:
+    b: "You cannot disable redundancy for production data safety."
+    c: "IDE bus selection affects VM disk emulation, not container efficiency."
+    d: "Extra CVM vCPUs do not change storage block efficiency ratios."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

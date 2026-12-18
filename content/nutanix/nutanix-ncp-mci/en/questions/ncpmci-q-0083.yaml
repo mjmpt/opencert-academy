@@ -1,0 +1,31 @@
+id: ncpmci-q-0083
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "When opening a Nutanix Support case for a recurring platform error, the support engineer requests diagnostic archives from the affected window."
+question: "Which Prism capability generates this diagnostic bundle?"
+options:
+  - { id: a, text: "Foundation Central" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Log Collector" }
+  - { id: d, text: "Image Service" }
+answer: [c]
+explanation:
+  correct: "Log Collector aggregates diagnostic logs across cluster components into a downloadable bundle for Nutanix Support analysis."
+  wrong:
+    a: "Foundation Central automates initial deployment."
+    b: "Nutanix Move handles VM migrations."
+    d: "Image Service manages OS ISOs and templates."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism Datasheet"
+    checked: 2026-12-18
+    expect: ["prism central management plane", "prism element is for single cluster operations", "proactive health monitoring"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

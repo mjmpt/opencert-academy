@@ -1,0 +1,31 @@
+id: ncpmci-q-0010
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization integrates Prism Central with Active Directory using LDAPS and maps security groups to RBAC roles."
+question: "Why should operations keep one local administrator break-glass account stored in a vault?"
+options:
+  - { id: a, text: "LDAPS requires a local account to encrypt network packets" }
+  - { id: b, text: "Operators need emergency access if the external identity provider experiences an outage" }
+  - { id: c, text: "Prism Central deletes RBAC roles nightly" }
+  - { id: d, text: "Categories cannot be viewed by directory users" }
+answer: [b]
+explanation:
+  correct: "A vaulted break-glass local admin account preserves emergency access to Prism Central when Active Directory or SAML is unavailable."
+  wrong:
+    a: "TLS certificates, not local accounts, encrypt LDAPS traffic."
+    c: "Prism Central retains RBAC role mappings persistently."
+    d: "Authorized directory users can view and manage categories through RBAC."
+sources:
+  - url: https://www.nutanix.com/products/prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["single console", "multi-cluster management", "native encryption", "rbac"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

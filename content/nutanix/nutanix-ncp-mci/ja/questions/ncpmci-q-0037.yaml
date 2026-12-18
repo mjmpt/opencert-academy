@@ -1,0 +1,16 @@
+id: ncpmci-q-0037
+exam: nutanix-ncp-mci
+lang: ja
+scenario: "開発テストチームが非圧縮ビルド成果物で共有ストレージプールを圧迫しました。運用チームはテスト用コンテナに論理上限を設けたいと考えています。"
+question: "クライアントに見える上限容量と書き込み上限を制限するコンテナ設定はどれですか。"
+options:
+  - { id: a, text: "Advertised Capacity" }
+  - { id: b, text: "Reserved Capacity（予約容量）" }
+  - { id: c, text: "イレイジャーコーディング（EC-X）" }
+  - { id: d, text: "CHAP 認証" }
+explanation:
+  correct: "Advertised Capacity は論理上限として機能し、1 コンテナがプール全体を消費し尽くすのを防ぎます。"
+  wrong:
+    b: "Reserved Capacity は最大上限ではなく最小保証領域です。"
+    c: "EC-X はコールドデータ容量削減機能です。"
+    d: "CHAP は iSCSI 認証機能です。"

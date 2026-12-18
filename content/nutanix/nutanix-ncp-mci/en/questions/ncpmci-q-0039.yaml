@@ -1,0 +1,31 @@
+id: ncpmci-q-0039
+exam: nutanix-ncp-mci
+exam_version: "NCP-MCI 7.5"
+objective_ids: [ncpmci-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator enables Erasure Coding (EC-X) on a hot, write-intensive transactional database container expecting instant savings."
+question: "Why is this configuration poorly suited for that workload?"
+options:
+  - { id: a, text: "EC-X disables VM networking" }
+  - { id: b, text: "EC-X prevents Prism Central login" }
+  - { id: c, text: "EC-X targets cold, rarely overwritten data; hot random writes add parity overhead" }
+  - { id: d, text: "EC-X is only supported on IDE disks" }
+answer: [c]
+explanation:
+  correct: "EC-X computes parity on cold data blocks and fits archives or backups rather than random write-heavy transactional databases."
+  wrong:
+    a: "EC-X does not alter VM network interfaces."
+    b: "Container efficiency settings never block Prism login."
+    d: "EC-X operates on AOS containers, not IDE buses."
+sources:
+  - url: https://www.nutanix.com/products/volumes
+    title: "Nutanix Volumes"
+    checked: 2026-12-18
+    expect: ["block storage", "deduplication, compression, erasure coding", "iscsi"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
