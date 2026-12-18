@@ -673,6 +673,7 @@
   "home.popular": "인기:",
   "home.showing": "코스 %d개 표시 중",
   "home.filter_clear": "영역 필터 지우기",
+  "home.vendor_label": "공급업체",
   "home.level_label": "레벨",
   "home.level_all": "모든 레벨",
   "home.band_beginner": "입문",

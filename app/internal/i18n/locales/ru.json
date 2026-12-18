@@ -673,6 +673,7 @@
   "home.popular": "Популярно:",
   "home.showing": "Показано курсов: %d",
   "home.filter_clear": "Сбросить фильтр области",
+  "home.vendor_label": "Вендор",
   "home.level_label": "Уровень",
   "home.level_all": "Все уровни",
   "home.band_beginner": "Начальный",

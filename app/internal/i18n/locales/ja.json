@@ -673,6 +673,7 @@
   "home.popular": "人気:",
   "home.showing": "%d コースを表示中",
   "home.filter_clear": "領域フィルターを解除",
+  "home.vendor_label": "ベンダー",
   "home.level_label": "レベル",
   "home.level_all": "すべてのレベル",
   "home.band_beginner": "入門",

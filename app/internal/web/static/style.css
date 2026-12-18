@@ -414,15 +414,6 @@ input[type=checkbox], input[type=radio] { accent-color: var(--brand); width: 1.0
 .cat-top h2 { font-size: clamp(1.3rem, 2.1vw, 1.55rem); margin: 0 0 .15em; }
 .cat-top p { margin: 0; color: var(--muted); font-size: .92rem; }
 
-/* vendor filter buttons */
-.vtabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding-bottom: 12px; }
-.vtabs a { white-space: nowrap; }
-.vtab { display: inline-flex; align-items: center; gap: .4em; padding: .36em .72em; border-radius: var(--r-sm); border: 1px solid var(--line-2); background: var(--surface); color: var(--ink-2); text-decoration: none; font-size: .81rem; font-weight: 550; transition: border-color .14s, background .14s, color .14s; }
-.vtab small { font-family: var(--mono); font-size: .72rem; color: var(--muted); background: var(--surface-2); padding: .08em .42em; border-radius: 4px; }
-.vtab:hover { border-color: var(--brand); color: var(--brand); background: var(--brand-soft); }
-.vtab.is-active { background: var(--brand); border-color: var(--brand); color: var(--brand-ink); }
-.vtab.is-active small { background: rgba(255, 255, 255, .2); color: #ffffff; }
-
 /* ---------- course cards (3-column grid on catalog, clean list on search) ---------- */
 .vgroups { display: grid; gap: 40px; }
 .vgroup { scroll-margin-top: 84px; --vcolor: var(--brand); }
@@ -1383,9 +1374,15 @@ form.quiz > .qbar { position: sticky; top: 63px; z-index: 30; background: var(--
 .dchip:hover { text-decoration: underline; text-underline-offset: .2em; }
 .dchip-x { font-size: 1.05em; line-height: 1; }
 
-.cat-controls { position: sticky; top: 63px; z-index: 40; background: color-mix(in srgb, var(--paper) 92%, transparent); backdrop-filter: blur(10px); padding: 12px 0 10px; margin: 0 0 6px; border-bottom: 1px solid var(--line); }
-.filters2 { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.filters2 .flabel { font-size: .8rem; color: var(--muted); font-weight: 600; }
+.cat-controls { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; padding: 12px 0; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.cat-controls label { display: grid; gap: 4px; min-width: 0; max-width: 100%; margin: 0; font-size: .8rem; color: var(--muted); font-weight: 600; }
+.cat-controls select { min-width: 0; width: 100%; min-height: 44px; font-size: 1rem; cursor: pointer; }
+@media (max-width: 640px) {
+  .cat-controls label { flex: 1 1 12rem; }
+}
+@media (min-width: 960px) and (min-height: 700px) {
+  .cat-controls { position: sticky; top: 63px; z-index: 40; background: var(--paper); }
+}
 .ltab { font: inherit; font-size: .8rem; font-weight: 600; padding: .32em .75em; border-radius: 99px; border: 1px solid var(--line); background: transparent; color: var(--ink-2); cursor: pointer; }
 .ltab:hover { border-color: var(--brand); color: var(--brand); }
 .ltab.is-active { background: var(--ink); color: var(--paper); border-color: var(--ink); }

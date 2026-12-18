@@ -673,6 +673,7 @@
   "home.popular": "Popularne:",
   "home.showing": "Wyświetlane kursy: %d",
   "home.filter_clear": "Wyczyść filtr obszaru",
+  "home.vendor_label": "Dostawca",
   "home.level_label": "Poziom",
   "home.level_all": "Wszystkie poziomy",
   "home.band_beginner": "Podstawowy",
