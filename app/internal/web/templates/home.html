@@ -103,24 +103,25 @@
         <p>{{.T "home.catalog_p"}}</p>
       </div>
     </div>
-    <div class="cat-controls">
-    <nav class="vtabs" aria-label="{{.T "home.strip"}}" data-vtabs>
-      <a class="vtab is-active" href="#catalog" data-vfilter="all"><span>{{.T "search.all"}}</span><small>{{.D.examCount}}</small></a>
-      {{range .D.groups}}<a class="vtab" href="#{{.Slug}}" data-vfilter="{{.Slug}}"><span>{{.Name}}</span><small>{{len .Items}}</small></a>
-      {{end}}
-    </nav>
-    <div class="filters2">
-      <span class="flabel" id="level-label">{{.T "home.level_label"}}</span>
-      <span role="group" aria-labelledby="level-label">
-        <button type="button" class="ltab is-active" data-lfilter="all" aria-pressed="true">{{.T "home.level_all"}}</button>
-        <button type="button" class="ltab" data-lfilter="beginner" aria-pressed="false">{{.T "home.band_beginner"}}</button>
-        <button type="button" class="ltab" data-lfilter="intermediate" aria-pressed="false">{{.T "home.band_intermediate"}}</button>
-        <button type="button" class="ltab" data-lfilter="advanced" aria-pressed="false">{{.T "home.band_advanced"}}</button>
-      </span>
+    <div class="cat-controls" hidden>
+      <label>{{.T "home.vendor_label"}}
+        <select data-vfilter>
+          <option value="all">{{.T "search.all"}} ({{.D.examCount}})</option>
+          {{range .D.groups}}<option value="{{.Slug}}">{{.Name}} ({{len .Items}})</option>
+          {{end}}
+        </select>
+      </label>
+      <label>{{.T "home.level_label"}}
+        <select data-lfilter>
+          <option value="all">{{.T "home.level_all"}}</option>
+          <option value="beginner">{{.T "home.band_beginner"}}</option>
+          <option value="intermediate">{{.T "home.band_intermediate"}}</option>
+          <option value="advanced">{{.T "home.band_advanced"}}</option>
+        </select>
+      </label>
       {{if and .D.nativeCount (lt .D.nativeCount .D.examCount)}}<button type="button" class="ltab" data-native-filter aria-pressed="false" hidden>{{template "icon" "globe"}} {{langname .Lang}} ({{.D.nativeCount}})</button>{{end}}
       <span class="showing" data-showing data-t-showing="{{.T "home.showing"}}" aria-live="polite">{{.T "home.showing" .D.examCount}}</span>
       <button type="button" class="dchip" data-dchip aria-label="{{.T "home.filter_clear"}}" hidden><span data-dchip-name></span><span class="dchip-x" aria-hidden="true">&times;</span></button>
-    </div>
     </div>
     <div class="vgroups">
     {{range .D.groups}}

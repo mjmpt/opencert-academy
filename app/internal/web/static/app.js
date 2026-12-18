@@ -531,21 +531,23 @@
     });
   }
 
-  // ---------- home: instant catalog filter, vendor tabs, and "/" shortcut ----------
+  // ---------- home: instant catalog filter, vendor and level selectors, and "/" shortcut ----------
   var catInput = document.getElementById("cq");
   var vgroups = document.querySelector(".vgroups");
-  var vtabsWrap = document.querySelector("[data-vtabs]");
   if (vgroups) {
     var groups = Array.prototype.slice.call(vgroups.querySelectorAll(".vgroup"));
-    var activeVendor = "all";
+    var controls = document.querySelector(".cat-controls");
+    var vendorSelect = document.querySelector("[data-vfilter]");
+    var levelSelect = document.querySelector("[data-lfilter]");
     var nativeButton = document.querySelector("[data-native-filter]");
     var nativeOnly = false;
-    var activeLevel = "all";
     var activeDomain = "all";
     var showingEl = document.querySelector("[data-showing]");
     var filterCatalog = function () {
       var q = catInput ? catInput.value.trim().toLowerCase() : "";
       var terms = q ? q.split(/\s+/) : [];
+      var activeVendor = vendorSelect ? vendorSelect.value : "all";
+      var activeLevel = levelSelect ? levelSelect.value : "all";
       var totalShown = 0;
       groups.forEach(function (g) {
         var slug = g.getAttribute("data-vendor") || g.id;
@@ -579,47 +581,28 @@
         showingEl.textContent = fmt(tpl, totalShown);
       }
     };
+    var applyCatalogFilters = function () {
+      // A pinned toolbar can still be in view several vendors down the list.
+      var covered = controls && vgroups.getBoundingClientRect().top < controls.getBoundingClientRect().bottom;
+      filterCatalog();
+      if (covered) document.getElementById("catalog").scrollIntoView({ behavior: "instant" });
+    };
     if (nativeButton) {
       nativeButton.hidden = false;
       nativeButton.addEventListener("click", function () {
         nativeOnly = !nativeOnly;
         nativeButton.classList.toggle("is-active", nativeOnly);
         nativeButton.setAttribute("aria-pressed", String(nativeOnly));
-        filterCatalog();
+        applyCatalogFilters();
       });
     }
     if (catInput) {
       catInput.addEventListener("input", filterCatalog);
-      if (catInput.value) filterCatalog();
     }
-    if (vtabsWrap) {
-      var tabs = Array.prototype.slice.call(vtabsWrap.querySelectorAll("[data-vfilter]"));
-      tabs.forEach(function (tab) {
-        tab.addEventListener("click", function (ev) {
-          ev.preventDefault();
-          activeVendor = tab.getAttribute("data-vfilter") || "all";
-          tabs.forEach(function (t) {
-            var on = t === tab;
-            t.classList.toggle("is-active", on);
-            if (on) t.setAttribute("aria-current", "true");
-            else t.removeAttribute("aria-current");
-          });
-          filterCatalog();
-        });
-      });
-      var ltabs = Array.prototype.slice.call(document.querySelectorAll("[data-lfilter]"));
-      ltabs.forEach(function (tab) {
-        tab.addEventListener("click", function () {
-          activeLevel = tab.getAttribute("data-lfilter") || "all";
-          ltabs.forEach(function (t) {
-            var on = t === tab;
-            t.classList.toggle("is-active", on);
-            t.setAttribute("aria-pressed", on ? "true" : "false");
-          });
-          filterCatalog();
-        });
-      });
-    }
+    if (vendorSelect) vendorSelect.addEventListener("change", applyCatalogFilters);
+    if (levelSelect) levelSelect.addEventListener("change", applyCatalogFilters);
+    if (controls) controls.hidden = false;
+    filterCatalog();
     /* Start-here tiles: each picks a skill area (domain) from data/paths.yaml
        and filters the catalog to that area across all vendors. Picking a tile
        resets the vendor, level and hero search so the result is exactly that
@@ -644,24 +627,6 @@
         }
       }
     };
-    var setVendorAll = function () {
-      activeVendor = "all";
-      if (vtabsWrap) {
-        Array.prototype.forEach.call(vtabsWrap.querySelectorAll("[data-vfilter]"), function (t) {
-          var on = t.getAttribute("data-vfilter") === "all";
-          t.classList.toggle("is-active", on);
-          if (on) t.setAttribute("aria-current", "true"); else t.removeAttribute("aria-current");
-        });
-      }
-    };
-    var setLevelAll = function () {
-      activeLevel = "all";
-      Array.prototype.forEach.call(document.querySelectorAll("[data-lfilter]"), function (t) {
-        var on = t.getAttribute("data-lfilter") === "all";
-        t.classList.toggle("is-active", on);
-        t.setAttribute("aria-pressed", on ? "true" : "false");
-      });
-    };
     var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     startCards.forEach(function (card) {
       card.addEventListener("click", function (ev) {
@@ -669,8 +634,8 @@
         var dom = card.getAttribute("data-start") || "all";
         activeDomain = activeDomain === dom ? "all" : dom;
         if (activeDomain !== "all") {
-          setVendorAll();
-          setLevelAll();
+          if (vendorSelect) vendorSelect.value = "all";
+          if (levelSelect) levelSelect.value = "all";
           if (catInput) catInput.value = "";
         }
         syncDomain();
@@ -685,7 +650,7 @@
       dchip.addEventListener("click", function () {
         activeDomain = "all";
         syncDomain();
-        filterCatalog();
+        applyCatalogFilters();
       });
     }
   }

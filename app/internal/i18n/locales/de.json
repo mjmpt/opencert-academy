@@ -673,6 +673,7 @@
   "home.popular": "Beliebt:",
   "home.showing": "%d Kurse angezeigt",
   "home.filter_clear": "Bereichsfilter löschen",
+  "home.vendor_label": "Anbieter",
   "home.level_label": "Stufe",
   "home.level_all": "Alle Stufen",
   "home.band_beginner": "Anfänger",
