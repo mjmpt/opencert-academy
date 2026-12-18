@@ -1,0 +1,20 @@
+id: ghc-q-0020
+exam: github-copilot
+lang: es
+scenario: Una organización que usa Copilot Business quiere que los desarrolladores conecten Copilot Chat en VS Code a un sistema interno de seguimiento de incidencias mediante Model Context Protocol (MCP). Un desarrollador agrega el servidor a `mcp.json`, pero Copilot no puede usarlo.
+question: ¿Cuál es la razón administrativa más probable por la que MCP está bloqueado?
+options:
+- id: a
+  text: MCP solo está disponible con cuentas individuales de Copilot Free y Copilot Pro
+- id: b
+  text: VS Code requiere Neovim para alojar configuraciones de mcp.json
+- id: c
+  text: Los servidores MCP solo se ejecutan en ejecutores de GitHub Actions, no dentro de VS Code
+- id: d
+  text: La directiva de organización o empresa 'MCP servers in Copilot' está deshabilitada de forma predeterminada
+explanation:
+  correct: En Copilot Business y Enterprise, la directiva `MCP servers in Copilot` está deshabilitada de forma predeterminada hasta que un administrador de la empresa o la organización la habilita.
+  wrong:
+    a: MCP funciona con distintos planes, incluidos Business y Enterprise, cuando la directiva lo permite.
+    b: VS Code admite MCP de forma nativa (v1.99 o posterior) sin Neovim.
+    c: MCP funciona en VS Code y en entornos aislados en la nube (con conectores verificados), mientras que las sesiones de GitHub Actions no admiten conectores.

@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: de
+scenario: Aktualisierungen von Chat-Dokumenten mit derselben document_id treffen in einer Service-Bus-Warteschlange ein und müssen strikt in FIFO-Reihenfolge verarbeitet werden. Aktualisierungen mit unterschiedlichen document_id-Werten können parallel verarbeitet werden.
+question: Welche Service-Bus-Funktion erfüllt diese Anforderung?
+options:
+- id: a
+  text: Aktivieren Sie beim Erstellen der Warteschlange Sessions (RequiresSession) und setzen Sie session_id auf document_id
+- id: b
+  text: Aktivieren Sie die Duplikaterkennung für eine bestehende Warteschlange, ohne die Nachrichten zu ändern
+- id: c
+  text: Setzen Sie den Empfangsmodus für mehrere Worker auf ReceiveAndDelete
+- id: d
+  text: Erstellen Sie ein Event Grid-Systemthema mit Subject-Filtern
+explanation:
+  correct: Service-Bus-Sessions gewährleisten eine strikte FIFO-Reihenfolge pro session_id. Unabhängige session_id-Werte können gleichzeitig von verschiedenen Workern verarbeitet werden.
+  wrong:
+    b: Die Duplikaterkennung verwirft übereinstimmende MessageId-Werte, gewährleistet aber keine FIFO-Verarbeitungsreihenfolge über mehrere Worker hinweg.
+    c: ReceiveAndDelete ermöglicht mehreren Workern, Nachrichten in einer anderen Reihenfolge zu verarbeiten.
+    d: Event Grid gewährleistet keine strikte FIFO-Nachrichtenreihenfolge.

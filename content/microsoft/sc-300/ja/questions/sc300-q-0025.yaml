@@ -1,0 +1,20 @@
+id: sc300-q-0025
+exam: sc-300
+lang: ja
+scenario: SOC アナリストには、Conditional Access ポリシーを編集する権限を与えずに、ID Protection レポートの閲覧と誤検知されたユーザー リスクの解除を許可する、最小特権の Microsoft Entra ロールが必要です。
+question: どのロールを割り当てるべきですか？
+options:
+- id: a
+  text: Security Operator
+- id: b
+  text: Security Reader
+- id: c
+  text: Conditional Access Administrator
+- id: d
+  text: Global Administrator
+explanation:
+  correct: Security Operator は、Microsoft Entra ID Protection でユーザー リスクを解除したり、ユーザーが侵害されたことを確認したりするために必要な最小特権のロールです。
+  wrong:
+    b: Security Reader はリスク レポートを閲覧できますが、リスクの解除や侵害の確認はできません。
+    c: Conditional Access Administrator は Conditional Access ポリシーを管理するロールであり、リスクのトリアージには使用しません。
+    d: Global Administrator はテナント全体への完全な制御権を与えるため、最小特権の原則に反します。

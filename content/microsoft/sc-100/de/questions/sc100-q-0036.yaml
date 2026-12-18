@@ -1,0 +1,16 @@
+id: sc100-q-0036
+exam: sc-100
+lang: de
+scenario: "Ein hybrides Unternehmen betreibt Server mit Windows Server und Red Hat Enterprise Linux in Azure und AWS. Die Anforderungen verlangen File Integrity Monitoring (FIM), Just-In-Time (JIT) VM Access, EDR-Schutz und 500 MB kostenlose Sicherheitsprotokoll-Erfassung pro Knoten und Tag."
+question: "Welcher Plan von Microsoft Defender for Cloud erfüllt alle vier Serveranforderungen?"
+options:
+  - { id: a, text: "Microsoft Defender for Office 365 Plan 1" }
+  - { id: b, text: "Microsoft Defender for Servers Plan 1" }
+  - { id: c, text: "Nur Foundational CSPM" }
+  - { id: d, text: "Microsoft Defender for Servers Plan 2" }
+explanation:
+  correct: "Defender for Servers Plan 2 umfasst MDE Plan 2 EDR sowie File Integrity Monitoring, JIT VM Access, Adaptive Application Controls, agentenlose Scans und 500 MB kostenlose Sicherheitsprotokoll-Erfassung pro Knoten und Tag."
+  wrong:
+    a: "Defender for Office 365 schützt E-Mails und Kollaborationsarbeitsbereiche und keine Betriebssystem-Server."
+    b: "Defender for Servers Plan 1 bietet MDE Plan 2 EDR und Schwachstellenmanagement, enthält aber weder FIM noch JIT noch das Freivolumen von 500 MB/Tag."
+    c: "Foundational CSPM stellt weder Laufzeit-EDR noch FIM oder JIT-Zugriff bereit."

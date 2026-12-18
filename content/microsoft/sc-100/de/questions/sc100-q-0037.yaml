@@ -1,0 +1,16 @@
+id: sc100-q-0037
+exam: sc-100
+lang: de
+scenario: "Mitarbeitende arbeiten mobil auf rein cloudbasierten Microsoft Entra-joined Windows-11-Laptops ohne direkte Verbindung zum lokalen Active Directory. Die IT verlangt für jedes Gerät ein eindeutiges, komplexes lokales Administratorkennwort, das nach jeder Supportnutzung automatisch rotiert wird."
+question: "Welche Lösung sollten Sie festlegen?"
+options:
+  - { id: a, text: "Windows LAPS mit Sicherung in Microsoft Entra ID, verwaltet per Intune-Richtlinie mit Zurücksetzung nach Authentifizierung" }
+  - { id: b, text: "Veraltetes Microsoft LAPS von 2015, das Klartextkennwörter im lokalen AD DS speichert" }
+  - { id: c, text: "Ein gemeinsam genutztes, fest codiertes Kennwort im Windows-Autopilot-Image" }
+  - { id: d, text: "Alle lokalen Konten entfernen und die Entra-ID-Anmeldung deaktivieren" }
+explanation:
+  correct: "Modernes Windows LAPS unterstützt die Sicherung eindeutiger lokaler Administratorkennwörter direkt in Microsoft Entra ID über Intune-Richtlinien sowie die automatische Rotation nach einer Authentifizierung."
+  wrong:
+    b: "Das alte LAPS erfordert eine direkte Verbindung zum lokalen AD DS und kann nicht in Entra ID sichern."
+    c: "Gemeinsame fest codierte Kennwörter ermöglichen triviale Pass-the-Hash-Seitwärtsbewegungen in der gesamten Flotte."
+    d: "Das Entfernen von Offline-Wiederherstellungskonten verhindert lokale Fehlerbehebung bei fehlender Netzwerkverbindung."

@@ -1,0 +1,16 @@
+id: sc100-q-0039
+exam: sc-100
+lang: de
+scenario: "Ein Produktionswerk betreibt ältere SPS-Steuerungen und SCADA-HMIs, die über Modbus und S7comm kommunizieren. Die Werkstechnik untersagt die Installation von Endpunktagenten sowie aktive Schwachstellenabfragen in Level-1- und Level-2-OT-Netzen."
+question: "Wie sollten Sie die OT/ICS-Asset-Erkennung und Bedrohungsüberwachung entwerfen?"
+options:
+  - { id: a, text: "Windows-Agenten von Microsoft Defender for Endpoint direkt auf den SPS-Steuerungen installieren" }
+  - { id: b, text: "Nächtliche aktive Portscans mit Nmap und Nessus im gesamten SPS-Subnetz planen" }
+  - { id: c, text: "Passive OT-Sensoren von Microsoft Defender for IoT an reinen Empfangs-SPAN-Ports oder Netzwerk-TAPs bereitstellen und Telemetrie über einen Level-3.5-DMZ-Proxy weiterleiten" }
+  - { id: d, text: "Level-1-SPS-Verwaltungsports direkt mit öffentlichen Azure-IPs verbinden" }
+explanation:
+  correct: "OT-Sensoren von Defender for IoT führen über SPAN-Ports oder TAPs eine zu 100 Prozent passive Deep Packet Inspection durch, ohne aktive Pakete zu senden oder Agenten auf empfindlichen SPSen zu installieren, und melden über einen Level-3.5-DMZ-Proxy."
+  wrong:
+    a: "SPS-Steuerungen nutzen proprietäre Firmware und können keine Windows- oder Linux-EDR-Agenten ausführen."
+    b: "Aktive Portscans bringen ältere SPSen häufig zum Absturz und unterbrechen physische Werksabläufe."
+    d: "Die direkte Exposition von Level-1-OT-Steuerungen im Internet verstößt gegen die Segmentierung des Purdue-Modells."

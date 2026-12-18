@@ -1,0 +1,20 @@
+id: sc300-q-0008
+exam: sc-300
+lang: es
+scenario: Un equipo de TI está retirando 200 portátiles Windows 11 unidos a Microsoft Entra que no han iniciado sesión durante 120 días. La política de seguridad exige conservar las claves de recuperación de BitLocker en Microsoft Entra ID durante un período de auditoría de 30 días antes de eliminar los objetos de forma permanente.
+question: ¿Qué debería hacer primero Cloud Device Administrator?
+options:
+- id: a
+  text: Eliminar inmediatamente los 200 objetos de dispositivo de All devices
+- id: b
+  text: Borrar la propiedad UsageLocation de cada propietario del dispositivo
+- id: c
+  text: Quitar los dispositivos únicamente de los grupos dinámicos de dispositivos
+- id: d
+  text: Deshabilitar primero los 200 objetos de dispositivo, esperar 30 días y luego eliminarlos
+explanation:
+  correct: Deshabilitar los dispositivos obsoletos bloquea la autenticación de inmediato y conserva las claves de recuperación de BitLocker durante el período de gracia; eliminar un dispositivo suprime permanentemente sus claves de BitLocker.
+  wrong:
+    a: Eliminar un dispositivo purga inmediatamente sus claves de recuperación de BitLocker de Microsoft Entra ID.
+    b: UsageLocation se aplica a las licencias de usuario, no al ciclo de vida de la identidad del dispositivo.
+    c: Quitar un dispositivo de un grupo no deshabilita su identidad ni la emisión de PRT.

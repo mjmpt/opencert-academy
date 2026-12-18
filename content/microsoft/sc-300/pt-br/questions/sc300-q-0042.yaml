@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: pt-br
+scenario: Um desenvolvedor cria um serviço de sincronização noturna autônomo que lê todos os usuários do Microsoft Graph usando o fluxo client_credentials, sem nenhum usuário conectado interativamente.
+question: Que tipo de permissão do Microsoft Graph você deve configurar e para qual deve conceder consentimento no App registration?
+options:
+- id: a
+  text: Delegated permissions com consentimento do usuário
+- id: b
+  text: Application permissions com consentimento de administrador concedido
+- id: c
+  text: Delegated permissions com Permission classification definida como Low
+- id: d
+  text: App roles com Allowed member types definido como Users/Groups only
+explanation:
+  correct: Daemons em segundo plano executados sem um usuário conectado exigem Application permissions, que sempre requerem consentimento do administrador.
+  wrong:
+    a: Delegated permissions exigem o contexto de um usuário conectado e falham em fluxos client_credentials autônomos.
+    c: As classificações de permissão afetam apenas o consentimento do usuário para permissões delegadas, não os daemons sem interface.
+    d: App roles para Users/Groups emitem claims para logins de pessoas, em vez de autorizar um aplicativo autônomo no Microsoft Graph.

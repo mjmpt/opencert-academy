@@ -1,0 +1,20 @@
+id: sc100-q-0001
+exam: sc-100
+lang: zh-hant
+scenario: 某醫療照護機構使用 Microsoft Security Exposure Management，降低 2,000 台伺服器和 40 個雲端訂用帳戶的營運中斷風險。目前安全工程師嚴格依照 CVSS 分數修補弱點。
+question: 你應該提出什麼建議，讓工程團隊優先處理對核心病患系統營運風險最高的弱點？
+options:
+- id: a
+  text: 在 Critical Asset Management 中分類核心臨床系統，並優先修復通往這些系統的攻擊路徑瓶頸
+- id: b
+  text: 設定 Azure Update Manager，在重大更新之前先部署所有低嚴重性更新
+- id: c
+  text: 要求所有開發人員每週手動匯出弱點 CSV 檔案，供董事會審查
+- id: d
+  text: 在每個 Log Analytics 工作區啟用 Microsoft Purview Retention Locks
+explanation:
+  correct: Critical Asset Management 會標記高價值臨床工作負載，讓 Security Exposure Management 優先處理通往這些工作負載的攻擊路徑和瓶頸。
+  wrong:
+    b: 先安裝低嚴重性更新，會讓可遭利用的重大攻擊路徑持續開放。
+    c: 手動 CSV 試算表無法建模多跳攻擊路徑或動態曝險。
+    d: Purview Retention Locks 保護的是合規記錄，無法排定營運弱點的修復優先順序。

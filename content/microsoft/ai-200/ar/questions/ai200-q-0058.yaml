@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: ar
+scenario: تريد تجميع أعداد الأخطاء في AppTraces حسب سمة OpenTelemetry مخصصة اسمها tenant.id ومخزّنة داخل عمود JSON الديناميكي Properties.
+question: لماذا يفشل summarize count() by Properties['tenant.id']، وكيف تصلح ذلك؟
+options:
+- id: a
+  text: لا يمكن لـ AppTraces تخزين سمات المقاطع أو السجلات المخصصة
+- id: b
+  text: تعيد Properties['tenant.id'] قيمة من النوع dynamic؛ أدرجها داخل tostring(Properties['tenant.id']) قبل التجميع
+- id: c
+  text: يجب استخدام render timechart قبل extend
+- id: d
+  text: استبدل Properties بـ ContainerLogV2
+explanation:
+  correct: يتطلب التجميع باستخدام summarize في KQL أنواعًا قياسية بدلًا من القيم الديناميكية، لذا يجعل التحويل باستخدام tostring(Properties['tenant.id']) القيمة قابلة للتجميع.
+  wrong:
+    a: يسجّل AppTraces السمات المخصصة تلقائيًا في عمود JSON المسمى Properties.
+    c: يجب أن يظهر render timechart في نهاية المسار، لا قبل extend.
+    d: يخزّن ContainerLogV2 أسطر stdout الخام للحاوية بدلًا من سجلات AppTraces المنظمة في Application Insights.

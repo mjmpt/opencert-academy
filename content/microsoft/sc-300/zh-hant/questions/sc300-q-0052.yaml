@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: zh-hant
+scenario: 法務部門要求外部顧問在存取任何公司雲端應用程式前，先閱讀並接受更新版 PDF 保密協議，且每 90 天都要在使用的每部裝置上重新接受協議。
+question: 應該設定什麼？
+options:
+- id: a
+  text: Upload the PDF in Company branding footer links
+- id: b
+  text: Enable Security Defaults
+- id: c
+  text: Attach the PDF to an Access package requestor question without Conditional Access
+- id: d
+  text: Create a Terms of Use policy with the PDF, enable Require users to expand, Require consent on every device, and Expire consents, then enforce it in Conditional Access
+explanation:
+  correct: Microsoft Entra Terms of Use 支援上傳 PDF、強制展開內容、逐裝置取得同意，以及透過 Conditional Access Grant 控制項強制定期重新接受。
+  wrong:
+    a: Company branding footer links 僅提供資訊，無法強制追蹤接受狀態或設定 90 天到期。
+    b: Security Defaults 無法強制執行自訂 PDF Terms of Use。
+    c: Requestor questions 只會在提交 package 要求時執行，不會在每次登入或每部裝置上執行。

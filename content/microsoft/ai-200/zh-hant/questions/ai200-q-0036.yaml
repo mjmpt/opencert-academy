@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: zh-hant
+scenario: Service Bus 工作人員收到一則包含格式錯誤 JSON 的訊息，且該訊息未通過結構描述驗證。相同內容重試 10 次才進入死信佇列，浪費了運算資源。
+question: 工作人員應如何立即處理永久格式錯誤的訊息？
+options:
+- id: a
+  text: 讓 LockDuration 自然到期
+- id: b
+  text: 在緊密迴圈中呼叫 receiver.abandon_message(msg)
+- id: c
+  text: 呼叫 receiver.complete_message(msg) 並忽略錯誤
+- id: d
+  text: 呼叫 receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: 呼叫 dead_letter_message 會將無法處理的毒性訊息直接移至 $DeadLetterQueue，並附上診斷中繼資料，無須浪費 MaxDeliveryCount 重試次數。
+  wrong:
+    a: 等待鎖定到期會拖慢處理速度，並觸發完整的重試週期。
+    b: 放棄訊息會反覆重試同一則錯誤訊息，直到達到 MaxDeliveryCount。
+    c: 完成訊息會直接將其刪除，且不會在死信佇列中留下稽核或重播紀錄。

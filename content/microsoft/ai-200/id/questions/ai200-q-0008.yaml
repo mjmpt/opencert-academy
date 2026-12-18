@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: id
+scenario: Anda perlu menguji revision image Container App baru di produksi dengan 15% lalu lintas HTTP langsung, sementara 85% tetap menggunakan revision stabil, dan menyediakan URL khusus bagi QA untuk pengujian langsung.
+question: Bagaimana sebaiknya Anda mengonfigurasi Container App?
+options:
+- id: a
+  text: Gunakan mode single revision dan lampirkan dua label ke revision aktif
+- id: b
+  text: Gunakan aturan HTTP scale dengan concurrentRequests diatur ke 15
+- id: c
+  text: Deploy dua Container Apps environment terpisah di dalam virtual network yang sama
+- id: d
+  text: Aktifkan mode multiple revision, tetapkan bobot lalu lintas 85/15, dan tambahkan label ke revision canary
+explanation:
+  correct: Mode multiple revision menjaga kedua revision tetap aktif secara bersamaan sehingga Anda dapat membagi bobot lalu lintas dengan total 100% dan menetapkan URL berlabel untuk pengujian langsung oleh QA.
+  wrong:
+    a: Mode single revision hanya menjalankan satu revision aktif pada satu waktu dan tidak dapat membagi lalu lintas di antara dua revision.
+    b: Aturan scale mengontrol jumlah replica per revision, bukan perutean lalu lintas persentase di antara revision.
+    c: Environment terpisah mengisolasi app sepenuhnya dan tidak membagi lalu lintas ingress di antara revision dari satu app.

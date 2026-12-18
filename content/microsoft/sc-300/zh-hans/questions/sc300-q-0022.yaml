@@ -1,0 +1,16 @@
+id: sc300-q-0022
+exam: sc-300
+lang: zh-hans
+scenario: "一条条件访问策略必须在租户范围内阻止 IMAP、POP3 和 SMTP AUTH 等旧版身份验证客户端，同时允许现代浏览器和 Outlook 移动客户端访问。"
+question: "当“授予”设置为“阻止访问”时，您应在条件访问策略中面向哪个条件？"
+options:
+  - { id: a, text: "设备平台：Android 和 iOS" }
+  - { id: b, text: "客户端应用：Exchange ActiveSync 客户端和其他客户端" }
+  - { id: c, text: "位置：任何位置" }
+  - { id: d, text: "设备筛选器：device.isCompliant -eq False" }
+explanation:
+  correct: "在“客户端应用”下，“Exchange ActiveSync 客户端”和“其他客户端”匹配不支持 MFA 的旧版身份验证协议。"
+  wrong:
+    a: "设备平台面向操作系统，这同样会阻止现代 Outlook 移动应用。"
+    c: "在不使用客户端应用筛选器的情况下阻止“任何位置”也会阻止现代浏览器登录。"
+    d: "设备筛选器评估的是设备合规性，而非身份验证协议类型。"

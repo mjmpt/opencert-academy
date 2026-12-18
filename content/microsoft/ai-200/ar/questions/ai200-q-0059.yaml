@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: ar
+scenario: يطرح عامل Function استثناءً أثناء معالجة رسالة Service Bus، وتحتاج إلى تتبّعها وصولًا إلى طلب API المحدد في rag-gateway، وكذلك فحص سجلات تقييد Cosmos DB بمعدل 429 في Log Analytics.
+question: ما الآليتان اللتان تتيحان الترابط من البداية إلى النهاية وإظهار تقييد خدمات PaaS؟
+options:
+- id: a
+  text: استعلم عن AzureActivity لكل عملية قراءة عنصر منفردة في Cosmos DB
+- id: b
+  text: اربط الصفوف باستخدام HTTP Port 80 وانتظر حتى تُرسل سجلات Cosmos DB إلى AppDependencies تلقائيًا
+- id: c
+  text: رشّح جداول Application Insights واجمعها باستخدام OperationId، واضبط Azure Diagnostic Settings على Cosmos DB لاستهداف مساحة عمل Log Analytics
+- id: d
+  text: عطّل تمرير سياق OpenTelemetry كي تنشئ كل خدمة OperationId فريدًا
+explanation:
+  correct: يربط OperationId كل خطوة في الخدمات عبر AppRequests وAppDependencies وAppExceptions، بينما يجب ضبط Diagnostic Settings على موارد PaaS مثل Cosmos DB لإرسال سجلات مستوى البيانات وسجلات 429 إلى Log Analytics.
+  wrong:
+    a: يتعقب AzureActivity عمليات مستوى التحكم الخاصة بإدارة ARM، لا تقييد RU على مستوى البيانات.
+    b: تتطلب التفاصيل التشخيصية الداخلية لأخطاء 429 في Cosmos DB ضبط Diagnostic Settings، ولا تظهر من خلال AppDependencies وحده.
+    d: تؤدي معرّفات OperationId الفريدة لكل خدمة إلى قطع الترابط الموزع بالكامل.

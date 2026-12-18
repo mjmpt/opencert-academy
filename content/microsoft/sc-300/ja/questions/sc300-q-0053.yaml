@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: ja
+scenario: ゲスト ユーザーがいるすべての Microsoft 365 グループを対象に Access review を構成し、Group owners をレビュアーに指定しました。割り当てられた所有者がいないグループがいくつかあります。
+question: 所有者のいないグループも確実にレビューされるようにするには、どの設定を使いますか？
+options:
+- id: a
+  text: Access review の作成時に Fallback reviewers を指定する
+- id: b
+  text: Auto apply results to resource を無効にする
+- id: c
+  text: If reviewers don't respond を Approve access に設定する
+- id: d
+  text: グループを動的メンバーシップに変換する
+explanation:
+  correct: Fallback reviewers を構成すると、所有者がいないグループは指定されたセキュリティまたはガバナンス担当のレビュアーに自動的に割り当てられます。
+  wrong:
+    b: Auto apply を無効にしてもクリーンアップが行われなくなるだけで、所有者のいないグループのレビュアーは割り当てられません。
+    c: 応答がない場合に自動承認すると、グループに所有者がいないときにゲストの確認が行われません。
+    d: 動的グループでも Access review による削除をレビューできます。

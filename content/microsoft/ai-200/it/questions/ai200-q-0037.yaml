@@ -1,0 +1,20 @@
+id: ai200-q-0037
+exam: ai-200
+lang: it
+scenario: Gli aggiornamenti dei documenti di chat con lo stesso document_id arrivano in una coda Service Bus e devono essere elaborati rigorosamente in ordine FIFO, mentre gli aggiornamenti con document_id diversi possono essere elaborati in parallelo.
+question: Quale funzionalità di Service Bus soddisfa questo requisito?
+options:
+- id: a
+  text: Abilita le sessioni (RequiresSession) durante la creazione della coda e imposta session_id su document_id
+- id: b
+  text: Abilita il rilevamento dei duplicati su una coda esistente senza modificare i messaggi
+- id: c
+  text: Imposta la modalità di ricezione su ReceiveAndDelete su più worker
+- id: d
+  text: Crea un argomento di sistema Event Grid con filtri subject
+explanation:
+  correct: Le sessioni Service Bus garantiscono l'ordine FIFO rigoroso per ogni session_id, consentendo al contempo di elaborare session_id indipendenti in parallelo su più worker.
+  wrong:
+    b: Il rilevamento dei duplicati elimina i messaggi con MessageId corrispondenti, ma non impone l'ordine FIFO tra i worker.
+    c: ReceiveAndDelete consente a worker concorrenti di elaborare i messaggi fuori ordine.
+    d: Event Grid non garantisce un ordine FIFO rigoroso dei messaggi.

@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: ru
+scenario: Вам нужен KQL-запрос к AppRequests в Log Analytics, чтобы измерять 95-й перцентиль задержки и число сбоев с интервалом 5 минут для службы rag-gateway за последние 6 часов.
+question: Какой фрагмент KQL соответствует рекомендациям по производительности и точности?
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: Сначала фильтры по TimeGenerated и точному AppRoleName повышают скорость запроса. percentile(DurationMs, 95), countif(Success == false) и bin(TimeGenerated, 5m) точно показывают задержки в хвосте распределения и ошибки.
+  wrong:
+    b: Операция summarize удаляет TimeGenerated до выполнения последующего фильтра where, а avg() скрывает пики задержек в 95-м перцентиле.
+    c: Оператор contains ищет подстроки и работает медленнее, чем == или has, а min() не показывает задержки в хвосте распределения.
+    d: AppTraces хранит сообщения журналов, а не поля DurationMs и Success HTTP-запросов.

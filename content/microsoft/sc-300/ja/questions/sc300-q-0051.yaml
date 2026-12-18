@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: ja
+scenario: ある組織は、権利管理のアクセス パッケージを通じてベンダー パートナーと連携しています。ポリシーでは、ベンダー従業員の最後のアクセス パッケージ割り当てが期限切れになった時点で、その従業員の B2B ゲスト アカウントへのサインインを直ちにブロックし、30 日後にアカウントを削除する必要があります。
+question: この自動クリーンアップ動作はどこで構成しますか？
+options:
+- id: a
+  text: Identity > Protection > Authentication methods > Registration campaign
+- id: b
+  text: Identity > External Identities > External collaboration settings
+- id: c
+  text: Identity governance > Entitlement management > Settings > Manage the lifecycle of external users
+- id: d
+  text: Enterprise applications > Admin consent settings
+explanation:
+  correct: Entitlement management の外部ユーザー ライフサイクル設定では、最後のアクセス パッケージが期限切れになるとサインインを自動的にブロックし、指定した日数の経過後に外部ユーザーを削除できます。
+  wrong:
+    a: Registration campaigns は MFA やパスキーの設定を促すもので、ゲストのプロビジョニング解除には使いません。
+    b: External collaboration settings は招待やゲストの読み取り権限を管理するもので、期限切れ後の自動削除には使いません。
+    d: Admin consent settings は OAuth の承認要求を管理します。

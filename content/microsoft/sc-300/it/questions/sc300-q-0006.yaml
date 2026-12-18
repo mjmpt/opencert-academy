@@ -1,0 +1,16 @@
+id: sc300-q-0006
+exam: sc-300
+lang: it
+scenario: "Il team di sicurezza desidera archiviare il livello di autorizzazione riservato di ciascun dipendente sul rispettivo oggetto utente Microsoft Entra, in modo che gli User Administrator e i Global Administrator standard non possano visualizzarlo, per poi farvi riferimento nelle condizioni ABAC di Azure Storage."
+question: "Quale funzionalità deve implementare?"
+options:
+  - { id: a, text: "Attributi di estensione della directory emessi nei token SAML" }
+  - { id: b, text: "Custom security attributes con i ruoli Attribute Assignment Reader e Administrator" }
+  - { id: c, text: "Prefissi dei criteri di denominazione dei gruppi di Microsoft 365" }
+  - { id: d, text: "Regole di appartenenza dinamica dei dispositivi" }
+explanation:
+  correct: "I custom security attributes sono nascosti per impostazione predefinita anche ai Global Administrator, a meno che non siano assegnati i ruoli degli attributi, e supportano Azure ABAC sui blob di Azure Storage."
+  wrong:
+    a: "Le estensioni della directory sono leggibili dagli amministratori standard della directory e non forniscono isolamento dei ruoli a livello di attributo né ABAC per Azure Storage."
+    c: "I criteri di denominazione dei gruppi formattano i nomi visualizzati dei gruppi, non i metadati riservati degli utenti."
+    d: "Le regole dinamiche dei dispositivi valutano le proprietà dei dispositivi per l'appartenenza ai gruppi, non l'archiviazione dei livelli di autorizzazione degli utenti."

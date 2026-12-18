@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: id
+scenario: Sebuah revision Container App memiliki aturan KEDA azure-servicebus dengan messageCount diatur ke 10, minReplicas 0, dan maxReplicas 15. Tepat 80 pesan aktif masuk ke antrean sementara tidak ada aturan CPU atau HTTP.
+question: Berapa jumlah replica yang ditargetkan KEDA sebelum periode cooldown apa pun?
+options:
+- id: a
+  text: 1 replica
+- id: b
+  text: 8 replica
+- id: c
+  text: 10 replica
+- id: d
+  text: 15 replica
+explanation:
+  correct: Pada scaler KEDA azure-servicebus, messageCount menentukan target jumlah pesan per replica. Jadi, 80 pesan dibagi 10 pesan per replica menargetkan 8 replica, masih dalam batas maxReplicas 15.
+  wrong:
+    a: KEDA menskalakan langsung menuju rasio yang diinginkan, bukan hanya menambah 1 replica secara keseluruhan.
+    c: 10 adalah ambang messageCount per replica, bukan jumlah replica hasil perhitungan.
+    d: 15 adalah batas maxReplicas, yang baru tercapai saat ada 150 pesan atau lebih.

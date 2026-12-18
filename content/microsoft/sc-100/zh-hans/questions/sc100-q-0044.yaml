@@ -1,0 +1,20 @@
+id: sc100-q-0044
+exam: sc-100
+lang: zh-hans
+scenario: 一家公司需要在 Azure 中心辐射型网络的辐射 VNet 之间，集中检查加密的出站 HTTPS 流量，并运行基于签名的入侵检测和防御 (IDPS)。
+question: 需要哪种 Azure Firewall SKU？
+options:
+- id: a
+  text: 仅使用 Network Security Groups (NSG)
+- id: b
+  text: Azure Firewall Basic
+- id: c
+  text: Azure Firewall Standard
+- id: d
+  text: Azure Firewall Premium
+explanation:
+  correct: 只有 Azure Firewall Premium 支持 TLS Inspection、基于签名的 IDPS 和完整 URL 路径筛选 (Basic 和 Standard 不支持 TLS Inspection 和 IDPS)。
+  wrong:
+    a: NSG 执行第 3 层和第 4 层有状态筛选，无法解密 TLS 或运行 IDPS 签名检测。
+    b: Azure Firewall Basic 的带宽上限为 250 Mbps，并且只提供警报级别的威胁情报，不支持 IDPS 或 TLS 检查。
+    c: Azure Firewall Standard 提供 Threat Intelligence 和 FQDN/Web Categories，但不支持 TLS 检查和 IDPS。

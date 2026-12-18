@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: zh-hant
+scenario: 您的 PostgreSQL vector table 已成長至 3,000 萬個 1536 維 embeddings，遠超過伺服器可用 RAM，HNSW queries 現在因大量磁碟 I/O 而延遲嚴重。
+question: 哪個 Azure Database for PostgreSQL indexing extension 專為超出 RAM 的大型向量工作負載而設計？
+options:
+- id: a
+  text: 使用 DiskANN index 的 pg_diskann
+- id: b
+  text: 使用 jsonb_path_ops 的 GIN
+- id: c
+  text: 在空資料表上建立 probes 設為 1 的 IVFFlat
+- id: d
+  text: 未建立索引的 sequential cosine scan
+explanation:
+  correct: Microsoft 的 pg_diskann extension 使用針對 SSD 最佳化的量化圖形索引（DiskANN），即使向量資料集超出 RAM，仍能維持高召回率和低延遲。
+  wrong:
+    b: GIN indexes 用於 JSONB 和全文搜尋 token，不能用於高維度浮點向量。
+    c: 在空資料表上建立 IVFFlat 會破壞分群，而 probes=1 會造成召回率不佳。
+    d: Sequential scans 會讀取磁碟上的每一列，對 3,000 萬筆資料而言會慢得難以接受。

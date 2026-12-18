@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: de
+scenario: Compliance-Anforderungen schreiben vor, dass gelöschte Geheimnisse in einem produktiven Azure Key Vault nicht dauerhaft gelöscht werden können, bevor die 90-tägige Soft-Delete-Aufbewahrungsfrist abgelaufen ist, selbst wenn ein Administratorkonto kompromittiert wird.
+question: Welche Key Vault-Funktion setzt diese Vorgabe durch?
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: Vault-Zugriffsrichtlinien ohne RBAC
+- id: c
+  text: Anheften von Secret-Versions-IDs in SecretClient
+- id: d
+  text: Festlegen von retention-days auf 7
+explanation:
+  correct: Purge protection verhindert das dauerhafte Löschen von softgelöschten Vaults und Geheimnissen, bis die Aufbewahrungsfrist abgelaufen ist. Nach der Aktivierung kann sie nicht deaktiviert werden.
+  wrong:
+    b: Veraltete Zugriffsrichtlinien hindern einen privilegierten Benutzer nicht daran, softgelöschte Elemente endgültig zu löschen.
+    c: Das Anheften einer Version im Clientcode schützt Vault-Objekte nicht vor dem endgültigen Löschen.
+    d: Wenn Sie die Aufbewahrungsfrist auf 7 Tage verkürzen, verkürzt sich die Wiederherstellungszeit, statt vorzeitiges endgültiges Löschen zu verhindern.

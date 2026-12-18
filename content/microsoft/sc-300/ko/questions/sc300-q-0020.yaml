@@ -1,0 +1,20 @@
+id: sc300-q-0020
+exam: sc-300
+lang: ko
+scenario: 공격자가 사용자의 브라우저 세션 쿠키와 암호를 탈취했습니다. 관리자가 Microsoft Entra ID에서 사용자를 사용하지 않도록 설정했으며, 모든 앱에서 기존 refresh token을 즉시 무효화하려고 합니다.
+question: 계정을 사용하지 않도록 설정하는 것 외에 관리자가 실행해야 하는 PowerShell cmdlet은 무엇입니까?
+options:
+- id: a
+  text: Start-ADSyncSyncCycle -PolicyType Delta
+- id: b
+  text: Reset-MgUserAuthenticationMethod
+- id: c
+  text: Remove-MgDirectoryRoleMemberByRef
+- id: d
+  text: Revoke-MgUserSignInSession
+explanation:
+  correct: 계정을 사용하지 않도록 설정하면 새 로그인이 차단됩니다. Revoke-MgUserSignInSession은 signInSessionsValidFromDateTime을 재설정해 기존 refresh token을 모두 무효화합니다.
+  wrong:
+    a: Delta sync를 실행하면 AD 특성이 동기화되지만, 그 자체로 클라우드 refresh token을 무효화하지는 않습니다.
+    b: 인증 방법을 제거해도 공격자가 보유한 기존 refresh token은 즉시 무효화되지 않습니다.
+    c: 디렉터리 역할을 제거하면 관리자 권한은 박탈되지만 활성 사용자 세션은 유지됩니다.

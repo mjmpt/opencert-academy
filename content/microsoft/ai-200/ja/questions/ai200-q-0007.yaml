@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: ja
+scenario: App Service のカスタム コンテナーは、Key Vault 参照を使うアプリ設定から API キーを読み取ります。Key Vault でシークレットをローテーションしても、App Service は以前のシークレット値を解決し続けます。
+question: Key Vault 参照 URI で最も考えられる原因は何ですか？
+options:
+- id: a
+  text: WEBSITES_PORT が 80 ではなく 443 に設定されている
+- id: b
+  text: Web アプリの managed identity に、Contributor ではなく Key Vault Secrets User が割り当てられている
+- id: c
+  text: SecretUri に特定の 32 文字のシークレット バージョン GUID が含まれている
+- id: d
+  text: アプリ設定名が APPINSIGHTS_ で始まっている
+explanation:
+  correct: SecretUri にシークレットのバージョン ID が含まれていると、App Service はそのバージョンに固定されます。バージョンを省略すると、App Service は有効な最新バージョンを自動的に解決します。
+  wrong:
+    a: WEBSITES_PORT はコンテナーの HTTP ルーティングを制御し、Key Vault 参照の解決には影響しません。
+    b: Key Vault Secrets User は、シークレット値の解決に適した最小特権のデータ プレーン ロールです。
+    d: アプリ設定名によって Key Vault シークレットのバージョンが固定されることはありません。

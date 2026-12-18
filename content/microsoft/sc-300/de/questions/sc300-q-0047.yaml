@@ -1,0 +1,16 @@
+id: sc300-q-0047
+exam: sc-300
+lang: de
+scenario: "Auftragnehmer auf nicht verwalteten Laptops müssen Salesforce im Webbrowser aufrufen dürfen, dürfen jedoch keine CSV-Exporte herunterladen und keinen vertraulichen Text kopieren, während nicht verwaltete native mobile Clients vollständig blockiert werden müssen."
+question: "Welche Kombination aus Defender for Cloud Apps-Richtlinien und Conditional Access-Einstellungen erfüllt alle Anforderungen?"
+options:
+  - { id: a, text: "Durch Apps erzwungene Einschränkungen in SharePoint Online verwenden" }
+  - { id: b, text: "Einen Cloud Discovery-Momentaufnahmebericht mit dem Tag Überwacht verwenden" }
+  - { id: c, text: "App-Steuerung für bedingten Zugriff (Benutzerdefinierte Richtlinie verwenden) gekoppelt mit einer MDCA-Zugriffsrichtlinie zum Blockieren nativer Clients und MDCA-Sitzungsrichtlinien zum Blockieren von Downloads und Kopiervorgängen" }
+  - { id: d, text: "Eine Application Proxy-Passthrough-App" }
+explanation:
+  correct: "Die App-Steuerung für bedingten Zugriff (Benutzerdefinierte Richtlinie verwenden) leitet Browserdatenverkehr über Defender for Cloud Apps, wo eine Zugriffsrichtlinie nicht verwaltete native Clients blockiert und Sitzungsrichtlinien Downloads sowie Kopieren und Einfügen unterbinden."
+  wrong:
+    a: "Durch Apps erzwungene Einschränkungen gelten nur für SharePoint Online und Exchange Online, nicht für Salesforce."
+    b: "Cloud Discovery meldet Sichtbarkeit und kann in Salesforce-Sitzungen kein Kopieren/Einfügen oder Herunterladen blockieren."
+    d: "Application Proxy veröffentlicht lokale Web-Apps und steuert keine Salesforce-SaaS-Sitzungen."

@@ -1,0 +1,16 @@
+id: sc100-q-0032
+exam: sc-100
+lang: fr
+scenario: "La direction de la sécurité souhaite suivre le plus efficacement possible les progrès du Cloud Secure Score. Actuellement, le contrôle A compte 98 ressources conformes sur 100 (pour 4 points maximum) et le contrôle B compte 0 ressource conforme sur 10 (pour 8 points maximum)."
+question: "Comment le Cloud Secure Score récompense-t-il la remédiation de toutes les ressources non saines restantes du contrôle B par rapport à la correction d'une ressource du contrôle A ?"
+options:
+  - { id: a, text: "Le Secure Score mesure uniquement les paramètres anti-spam M365 Exchange Online" }
+  - { id: b, text: "Le Secure Score attribue un forfait de 10 points par VM individuelle indépendamment de l'achèvement du contrôle" }
+  - { id: c, text: "Le Secure Score diminue lorsque les ressources du contrôle B sont corrigées" }
+  - { id: d, text: "Corriger toutes les ressources non saines du contrôle B rapporte l'intégralité de ses 8 points, tandis qu'une correction partielle du contrôle A apporte un gain minime" }
+explanation:
+  correct: "Le Secure Score de Defender for Cloud pondère chaque Security Control proportionnellement au ratio de ressources saines sur les ressources applicables, récompensant la remédiation complète des contrôles à poids élevé."
+  wrong:
+    a: "Le Cloud Secure Score évalue les contrôles d'infrastructure Azure, AWS et GCP par rapport à MCSB."
+    b: "Les points sont attribués proportionnellement par Security Control, et non selon un tarif fixe par VM."
+    c: "Corriger les ressources non saines augmente le Secure Score au lieu de le diminuer."

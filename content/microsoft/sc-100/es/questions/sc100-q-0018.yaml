@@ -1,0 +1,16 @@
+id: sc100-q-0018
+exam: sc-100
+lang: es
+scenario: "Una empresa está implementando 40 agentes de IA autónomos en Copilot Studio y aplicaciones personalizadas de Azure. Actualmente, todos los agentes comparten un único secreto estándar de Entra App Registration sin propietario patrocinador ni Conditional Access específico para agentes."
+question: "¿Qué arquitectura de Microsoft Entra debe diseñar para gobernar estos agentes de IA?"
+options:
+  - { id: a, text: "Crear 40 cuentas de usuario sincronizadas de Active Directory local con contraseñas que no caducan" }
+  - { id: b, text: "Adoptar Microsoft Entra Agent ID con Agent Identity Blueprints, patrocinadores humanos asignados, alcance OAuth OBO y Conditional Access para Agent Identities" }
+  - { id: c, text: "Incrustar un nombre de usuario y contraseña de Global Administrator dentro del prompt de cada agente" }
+  - { id: d, text: "Deshabilitar Conditional Access en todo el inquilino para que los agentes nunca sufran errores de token" }
+explanation:
+  correct: "Microsoft Entra Agent ID proporciona identidades de agente dedicadas derivadas de blueprints con patrocinadores humanos, alcance delegado OBO, directivas de inactividad y Conditional Access dirigido a agentes de riesgo."
+  wrong:
+    a: "Las cuentas de usuario de AD local carecen de linaje de blueprints de agentes, semántica OBO/MCP y puntuación de riesgo de agentes."
+    c: "Incrustar credenciales de Global Admin en los prompts genera un riesgo inmediato de compromiso en todo el inquilino."
+    d: "Deshabilitar Conditional Access elimina la evaluación de directivas Zero Trust en todo el inquilino."

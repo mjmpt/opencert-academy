@@ -1,0 +1,20 @@
+id: sc100-q-0007
+exam: sc-100
+lang: ja
+scenario: ある組織は、リスクの低い従業員の日常的なエンジニアリング コラボレーションを妨げずに、退職予定の従業員が知的財産を USB ドライブや個人用クラウド ストレージに持ち出すことを防ぎたいと考えています。
+question: ユーザーのリスク行動に応じて DLP の適用を動的に調整する Microsoft Purview の機能はどれですか？
+options:
+- id: a
+  text: Azure DDoS IP Protection
+- id: b
+  text: Microsoft Defender External Attack Surface Management
+- id: c
+  text: Insider Risk Management と Purview DLP を統合する Microsoft Purview Adaptive Protection
+- id: d
+  text: Azure Virtual Network Manager Security Admin Rules
+explanation:
+  correct: Adaptive Protection は、Microsoft Purview Insider Risk Management の重大度レベルを Purview DLP および Conditional Access に直接連携させます。そのため、リスクの高い退職予定者には自動的にブロックを適用し、リスクの低い同僚の業務は妨げません。
+  wrong:
+    a: DDoS Protection は、レイヤー 3 とレイヤー 4 の大容量ネットワーク フラッドを軽減します。
+    b: Defender EASM はパブリックな外部インターネット資産を検出するものであり、社内ユーザーのデータ持ち出しリスクには対応しません。
+    d: AVNM は Azure VNet のネットワーク ルールを適用するものであり、エンドポイントの USB やクラウドへのアップロードに対する DLP には対応しません。

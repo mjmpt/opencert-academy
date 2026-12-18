@@ -1,0 +1,20 @@
+id: ai200-q-0029
+exam: ai-200
+lang: pt-br
+scenario: Um gateway RAG Python está migrando do Azure Cache for Redis legado para o Azure Managed Redis, com autenticação do Microsoft Entra ID habilitada e chaves de acesso desabilitadas.
+question: Qual porta e configuração de autenticação o cliente redis do Python deve usar?
+options:
+- id: a
+  text: Porta 10000 com ssl=True e o provedor DefaultAzureCredential do redis-entraid
+- id: b
+  text: Porta 6380 com uma chave de acesso primária estática
+- id: c
+  text: Porta 6379 sem TLS usando identidade gerenciada
+- id: d
+  text: Porta 6432 usando credenciais do PgBouncer
+explanation:
+  correct: Por padrão, o Azure Managed Redis usa a porta TLS 10000 e autentica identidades do Entra ID em Python por meio de redis-entraid com ssl=True.
+  wrong:
+    b: A porta 6380 é a porta TLS do Azure Cache for Redis legado, e as chaves de acesso estáticas estão desabilitadas.
+    c: A porta 6379 é Redis sem TLS, o que é inseguro e não corresponde à porta do endpoint do Azure Managed Redis.
+    d: A porta 6432 é do PgBouncer para o Azure Database for PostgreSQL.

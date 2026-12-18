@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: de
+scenario: Eine RAG-Anwendung speichert flexible Dokumentattribute wie Abteilung, Region und Tags in PostgreSQL und filtert Abfragen häufig mit Containment-Prädikaten.
+question: Welche Kombination aus Spaltentyp und Index ermöglicht die schnellste Metadatenfilterung?
+options:
+- id: a
+  text: TEXT-Spalte mit einem B-tree-Index und LIKE '%department%'
+- id: b
+  text: JSON-Spalte mit einem HNSW-Index
+- id: c
+  text: JSONB-Spalte mit einem GIN-Index und dem Operator @> für Containment-Abfragen
+- id: d
+  text: BYTEA-Spalte mit einem partiellen Hash-Index
+explanation:
+  correct: JSONB speichert geparstes binäres JSON, unterstützt GIN-Indizes und beschleunigt Containment-Abfragen mit @>. So lassen sich vollständige Tabellenscans vermeiden, die durch LIKE mit führendem Platzhalter verursacht würden.
+  wrong:
+    a: LIKE '%...%' mit führendem Platzhalter kann keinen gewöhnlichen B-tree-Index verwenden.
+    b: Plain JSON unterstützt keine GIN-Indizes, und HNSW dient der Vektorsimilarität, nicht JSON-Attributen.
+    d: In undurchsichtigen BYTEA-Spalten lassen sich JSON-Schlüssel-Wert-Containment-Abfragen nicht indizieren.

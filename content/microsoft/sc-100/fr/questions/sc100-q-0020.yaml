@@ -1,0 +1,16 @@
+id: sc100-q-0020
+exam: sc-100
+lang: fr
+scenario: "Un attaquant dérobe le jeton d'accès OAuth d'un employé par hameçonnage et tente de le rejouer depuis un VPS cloud externe 10 minutes plus tard, juste après que le SOC a désactivé le compte utilisateur et réinitialisé le mot de passe."
+question: "Quelle capacité Microsoft Entra garantit que les services compatibles CAE rejettent le jeton volé en temps quasi réel sans attendre son expiration à 60 minutes ?"
+options:
+  - { id: a, text: "L'activation d'Azure Storage Soft Delete" }
+  - { id: b, text: "Le réglage de Conditional Access Sign-in Frequency sur 30 jours" }
+  - { id: c, text: "L'historique des mots de passe par stratégie de groupe Active Directory héritée" }
+  - { id: d, text: "Continuous Access Evaluation (CAE) avec application stricte de l'emplacement" }
+explanation:
+  correct: "Continuous Access Evaluation (CAE) diffuse les événements de révocation critiques (compte désactivé, réinitialisation du mot de passe, risque utilisateur élevé) et évalue les changements stricts d'emplacement IP en temps quasi réel au lieu d'attendre l'expiration standard du JWT."
+  wrong:
+    a: "Storage Soft Delete protège les blobs contre la suppression, et non les jetons bearer d'identité cloud."
+    b: "Allonger la fréquence de connexion à 30 jours prolonge la durée de session et ne déclenche pas de révocation en cours de validité du jeton."
+    c: "L'historique des mots de passe GPO sur site ne révoque pas les jetons OAuth bearer émis dans le cloud."

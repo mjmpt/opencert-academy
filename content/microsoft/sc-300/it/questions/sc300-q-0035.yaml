@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: it
+scenario: Un ingegnere di Azure dispone già del ruolo Collaboratore su una macchina virtuale di Azure e ha bisogno del ruolo RBAC di Azure con privilegi minimi per collegare a tale macchina virtuale un’identità gestita assegnata dall’utente esistente, senza poter creare o eliminare identità gestite.
+question: Quale ruolo RBAC di Azure devi assegnare?
+options:
+- id: a
+  text: Proprietario
+- id: b
+  text: Collaboratore identità gestite
+- id: c
+  text: Operatore identità gestite
+- id: d
+  text: Amministratore accessi utente
+explanation:
+  correct: Operatore identità gestite consente di leggere e assegnare identità gestite assegnate dall’utente esistenti alle risorse di calcolo, senza creare o eliminare identità.
+  wrong:
+    a: Proprietario concede il controllo completo della sottoscrizione e delle risorse e non rispetta il principio dei privilegi minimi.
+    b: Collaboratore identità gestite consente di creare ed eliminare identità gestite assegnate dall’utente.
+    d: Amministratore accessi utente gestisce le assegnazioni di ruoli RBAC di Azure, non l’assegnazione di identità gestite alle macchine virtuali.

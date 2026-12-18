@@ -1,0 +1,20 @@
+id: sc100-q-0046
+exam: sc-100
+lang: es
+scenario: Los empleados remotos llevan portátiles corporativos que omiten los proxies SSL locales cuando trabajan desde casa. Hace poco, un empleado inició sesión en el inquilino de Microsoft 365 de una empresa externa y cargó documentos de diseño confidenciales en un OneDrive externo.
+question: ¿Qué configuración de Security Service Edge (SSE) bloquea los inicios de sesión en inquilinos personales o externos no autorizados de Microsoft 365 en todas las redes, sin requerir la interceptación TLS de un proxy heredado?
+options:
+- id: a
+  text: Implementar un Azure Load Balancer interno en una VNet privada
+- id: b
+  text: Microsoft Entra Internet Access (Microsoft Traffic Profile) con Universal Tenant Restrictions v2 habilitado
+- id: c
+  text: Habilitar Azure Backup Immutable Vault
+- id: d
+  text: Deshabilitar el inicio de sesión único de escritorio de Microsoft Entra
+explanation:
+  correct: Microsoft Entra Internet Access aplica Universal Tenant Restrictions v2 de forma nativa en el perímetro SSE en la nube, tanto en redes remotas como corporativas, sin requerir proxies cliente que descifren SSL.
+  wrong:
+    a: Un Azure Load Balancer interno no inspecciona la autenticación saliente de SaaS.
+    c: Immutable Backup Vault protege los puntos de recuperación de copias de seguridad, no el acceso saliente a inquilinos de M365.
+    d: Deshabilitar el inicio de sesión único de escritorio empeora la experiencia de inicio de sesión, pero no bloquea los inicios de sesión en inquilinos externos.

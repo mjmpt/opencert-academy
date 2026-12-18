@@ -1,0 +1,16 @@
+id: sc100-q-0012
+exam: sc-100
+lang: it
+scenario: "Un'organizzazione di ingegneria sta adottando agenti di IA generativa nei flussi di lavoro del servizio clienti mentre sviluppa microservizi tramite pipeline CI/CD. Attualmente i modelli di minaccia considerano solo le minacce web STRIDE."
+question: "Quali tassonomie di minaccia aggiuntive e pratiche DevSecOps del CAF dovrebbe integrare nella strategia di adozione sicura dell'IA?"
+options:
+  - { id: a, text: "Condividere un unico segreto client statico tra i runner CI/CD di Dev, Staging e Production" }
+  - { id: b, text: "Disabilitare le code review in GitHub per accelerare la distribuzione dei modelli" }
+  - { id: c, text: "Archiviare i template di prompt e i dataset di grounding RAG in contenitori Blob pubblici anonimi" }
+  - { id: d, text: "MITRE ATLAS e OWASP Top 10 for LLM Applications durante il threat modeling, oltre a scansioni IaC automatizzate e red-teaming IA prima del rilascio" }
+explanation:
+  correct: "L'adozione sicura dell'IA secondo il CAF integra STRIDE con MITRE ATLAS e OWASP Top 10 for LLMs, gate automatizzati su IaC e pipeline, Prompt Shields e red-teaming avversario sull'IA prima della promozione in produzione."
+  wrong:
+    a: "Condividere segreti statici tra ambienti consente ai flussi Dev di compromettere la produzione."
+    b: "Rimuovere le revisioni del codice tra pari e automatizzate aumenta i difetti logici e della supply chain."
+    c: "I contenitori pubblici espongono dati di grounding proprietari e consentono il data poisoning indiretto."

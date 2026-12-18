@@ -1,0 +1,20 @@
+id: sc100-q-0011
+exam: sc-100
+lang: ja
+scenario: Azure landing zone アーキテクチャでは、社内業務アプリケーションは Corp サブスクリプションに、顧客向け Web ポータルは Online サブスクリプションに配置されています。セキュリティポリシーでは、社内の Corp ワークロードにパブリック IP アドレスを取得させないことが義務付けられています。
+question: チームが新しい Corp サブスクリプションをデプロイする際に、この要件を一貫して適用するガバナンスの仕組みはどれですか？
+options:
+- id: a
+  text: Corp サブスクリプションのすべての開発者に Azure RBAC Reader を割り当てる
+- id: b
+  text: パブリック IP を作成しないよう、四半期ごとにサブスクリプション所有者へメールで注意を促す
+- id: c
+  text: Corp 管理グループを対象に、Microsoft.Network/publicIPAddresses に Deny 効果を適用する Azure Policy を割り当てる
+- id: d
+  text: Management サブスクリプションで Microsoft Defender for Storage を有効にする
+explanation:
+  correct: Corp 管理グループに Deny Azure Policy を割り当てると、現在および将来のすべての Corp サブスクリプションに自動的に継承され、ARM デプロイ時にパブリック IP の作成がブロックされます。
+  wrong:
+    a: すべての開発者に Reader を割り当てると、チームが正当な社内ワークロードをデプロイできなくなります。
+    b: 手動のメールでは、自動化された CI/CD パイプラインでの構成ミスを防げません。
+    d: Defender for Storage は、Virtual Network のパブリック IP のプロビジョニングを制御しません。

@@ -1,0 +1,20 @@
+id: sc300-q-0017
+exam: sc-300
+lang: es
+scenario: Un nuevo empleado remoto debe registrar una clave de seguridad de hardware FIDO2 y Microsoft Authenticator sin recibir nunca una contraseña permanente.
+question: ¿Qué credencial debe emitir un Authentication Administrator para el registro del primer día?
+options:
+- id: a
+  text: Un Temporary Access Pass (TAP) de un solo uso
+- id: b
+  text: Un código de acceso de un solo uso por SMS mediante MFA por usuario heredada
+- id: c
+  text: Un conjunto de preguntas de seguridad en SSPR
+- id: d
+  text: Un secreto de cliente permanente en un registro de aplicaciones
+explanation:
+  correct: Un Temporary Access Pass (TAP) es un código de acceso de duración limitada, de un solo uso o de varios usos, que satisface los requisitos de autenticación fuerte para que los usuarios puedan configurar métodos sin contraseña, como FIDO2.
+  wrong:
+    b: Los SMS no permiten iniciar correctamente la configuración sin contraseña y son un método heredado susceptible a la suplantación.
+    c: Las preguntas de seguridad solo funcionan con SSPR, no para la autenticación de inicio de sesión fuerte ni el registro de FIDO2.
+    d: Los secretos de cliente autentican aplicaciones, no usuarios humanos.

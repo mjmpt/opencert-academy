@@ -1,0 +1,20 @@
+id: sc100-q-0058
+exam: sc-100
+lang: ko
+scenario: 의료 애플리케이션은 환자 PDF 업로드를 Azure Blob Storage에 저장한 뒤 자동 인덱싱 파이프라인에서 파일을 AI RAG 검색 인덱스로 읽어들입니다. 후속 수집 작업이 시작되기 전에 맬웨어에 감염된 PDF를 차단해야 합니다.
+question: 이 요구 사항을 충족하는 Azure Storage 보안 아키텍처는 무엇입니까?
+options:
+- id: a
+  text: Blob Soft Delete를 7일 동안 사용하도록 설정하고 익명 읽기 액세스를 허용합니다
+- id: b
+  text: On-Upload Malware Scanning을 사용하는 Defender for Storage를 사용하도록 설정하고 Event Grid Function을 실행해 인덱싱 전에 No threats found 태그가 없는 blob을 격리하거나 삭제합니다
+- id: c
+  text: 저장 시 Customer-Managed Keys만 사용해 PDF 맬웨어를 무력화합니다
+- id: d
+  text: allowSharedKeyAccess를 사용하지 않도록 설정하고 업로드된 파일 내용을 검사하지 않습니다
+explanation:
+  correct: Defender for Storage On-Upload Malware Scanning은 Microsoft Defender Antivirus를 사용해 업로드된 blob을 거의 실시간으로 검사하고, Event Grid 자동화는 악성 파일이 후속 AI 파이프라인에 전달되기 전에 격리합니다.
+  wrong:
+    a: Soft Delete는 삭제된 blob을 보존하며 익명 액세스는 맬웨어 검사 없이 업로드 파일을 공개적으로 노출합니다.
+    c: 저장 데이터 암호화는 저장 매체의 도난으로부터 보호하지만 업로드된 맬웨어 페이로드를 검사하거나 차단하지는 않습니다.
+    d: 공유 키를 사용하지 않도록 설정하면 인증은 보호되지만 파일 내용의 맬웨어 여부는 검사되지 않습니다.

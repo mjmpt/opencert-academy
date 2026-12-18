@@ -1,0 +1,20 @@
+id: sc300-q-0049
+exam: sc-300
+lang: ja
+scenario: ある企業は、Finance-Auditor access package をすでに持っている従業員が、Microsoft Entra entitlement management で Engineering-Prod-Deploy access package を要求できないようにしたいと考えています。
+question: どの機能を構成する必要がありますか？
+options:
+- id: a
+  text: 非互換の access packages (職務分掌)
+- id: b
+  text: グループの有効期限ポリシー
+- id: c
+  text: 動的ユーザー メンバーシップ ルール
+- id: d
+  text: 接続された組織の外部スポンサー
+explanation:
+  correct: 非互換の access packages を定義すると、相互に排他的なパッケージをユーザーが保有または要求できないようにし、職務分掌を適用できます。
+  wrong:
+    b: グループの有効期限は非アクティブな Microsoft 365 グループを削除するものであり、競合する要求はブロックしません。
+    c: 動的メンバーシップは entitlement management のリソースとして使用できず、パッケージ間の相互排他も適用できません。
+    d: 外部スポンサーはパートナーのアクセス要求を承認するものであり、社内パッケージ間の競合をブロックするものではありません。

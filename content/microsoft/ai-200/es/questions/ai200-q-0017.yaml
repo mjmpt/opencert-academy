@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: es
+scenario: Un contenedor de Cosmos DB almacena fragmentos de documentos de 5 KB y ejecuta la consulta SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. Quieres reducir las RU de escritura en campos de texto grandes que no se consultan y corregir el fallo del ORDER BY con varias propiedades.
+question: ¿Qué cambios deberías realizar en la política de indexación?
+options:
+- id: a
+  text: Excluir /* de forma predeterminada, incluir solo las rutas de metadatos consultadas y añadir un índice compuesto coincidente en /docType ASC y /createdAt DESC
+- id: b
+  text: Establecer indexingMode en none en todo el contenedor
+- id: c
+  text: Mantener /* en includedPaths y cambiar la coherencia de la cuenta a Strong
+- id: d
+  text: Crear dos índices espaciales de propiedad única separados en /docType y /createdAt
+explanation:
+  correct: Excluir /* e incluir explícitamente las rutas escalares consultadas reduce mucho las RU de escritura en campos de texto grandes, y ORDER BY con varias propiedades requiere un índice compuesto coincidente.
+  wrong:
+    b: Establecer indexingMode en none deshabilita por completo la indexación SQL, por lo que las consultas WHERE y ORDER BY no podrán ejecutarse.
+    c: Mantener /* indexa innecesariamente grandes bloques de texto y consume RU de escritura; la coherencia Strong duplica las RU de lectura sin proporcionar ordenación compuesta.
+    d: Los índices espaciales sirven para coordenadas GeoJSON, no para la ordenación ORDER BY con varias propiedades.

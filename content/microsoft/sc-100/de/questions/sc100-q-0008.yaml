@@ -1,0 +1,16 @@
+id: sc100-q-0008
+exam: sc-100
+lang: de
+scenario: "Ein SaaS-Unternehmen möchte seine Software-Lieferkette härten, nachdem ein Entwickler versehentlich ein Service-Principal-Geheimnis in ein GitHub-Repository für produktive Azure-Bereitstellungen committet hat."
+question: "Welche beiden Architekturänderungen beseitigen gespeicherte Azure-Anmeldeinformationen in GitHub Actions und blockieren künftige Secret-Commits?"
+options:
+  - { id: a, text: "Das Geheimnis in ein öffentliches GitHub Gist verschieben und den Branch-Schutz deaktivieren" }
+  - { id: b, text: "Azure Bastion auf dem Heimrouter des Entwicklers aktivieren" }
+  - { id: c, text: "Das Service-Principal-Geheimnis in ein gemeinsam genutztes Storage Account SAS-Token umwandeln" }
+  - { id: d, text: "Workload Identity Federation (OIDC) für GitHub Actions konfigurieren und Secret Scanning Push Protection aktivieren" }
+explanation:
+  correct: "Workload Identity Federation (OIDC) entfernt statische Azure-Geheimnisse vollständig aus CI-Pipelines, und GitHub Advanced Security Push Protection blockiert Commits mit Geheimnissen, bevor sie in die Repository-Historie gelangen."
+  wrong:
+    a: "Das Verschieben von Geheimnissen in ein Gist legt Anmeldeinformationen öffentlich offen."
+    b: "Azure Bastion sichert RDP- und SSH-Zugriffe auf Azure VNets und prüft keine Git-Commits."
+    c: "SAS-Token sind ebenfalls statische Anmeldeinformationen, die abfließen können und die Entra-Überwachung umgehen."

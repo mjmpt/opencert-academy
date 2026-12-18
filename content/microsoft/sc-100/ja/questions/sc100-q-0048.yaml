@@ -1,0 +1,20 @@
+id: sc100-q-0048
+exam: sc-100
+lang: ja
+scenario: ある企業は、インターネットに公開された SSL VPN コンセントレーターを廃止しようとしています。管理対象のリモート従業員は、内部 SMB 共有、カスタム TCP ERP ポート、RDP ジャンプホストへのアクセスが必要です。また管理者は、広範な IP アクセスとより厳格な MFA ルールが重複する場合に、RDP ジャンプホストではより厳格なルールを優先させたいと考えています。
+question: ZTNA アーキテクチャはどのように設計すべきですか？
+options:
+- id: a
+  text: すべてのリモート従業員に Global Administrator を割り当て、Quick Access を管理できるようにする
+- id: b
+  text: SMB と未加工の TCP ERP ポート向けに Microsoft Entra Application Proxy をデプロイする
+- id: c
+  text: データセンターのファイアウォールで、すべての自宅の IP アドレスに対してインバウンド TCP 3389 を開放する
+- id: d
+  text: 冗長なアウトバウンド専用 Entra Private Network Connector をデプロイし、基本的な内部サービス向けに Quick Access を構成し、RDP ジャンプホストにはより厳格な Conditional Access を適用する Per-App Access を構成する
+explanation:
+  correct: Entra Private Access はアウトバウンド専用 Connector を介して任意の TCP/UDP プロトコルをサポートします。IP/ポート範囲が重複する場合、Per-App Access は Quick Access より優先されるため、より厳格な MFA/PAW Conditional Access を適用できます。
+  wrong:
+    a: Global Admin を付与すると、最小特権の原則に完全に反します。
+    b: Entra Application Proxy がサポートするのは HTTP/HTTPS Web アプリケーションのみです。SMB や任意の TCP/RDP ポートはサポートしません。
+    c: RDP 3389 を公開すると、ブルートフォース攻撃やランサムウェアによる侵害をすぐに招くおそれがあります。

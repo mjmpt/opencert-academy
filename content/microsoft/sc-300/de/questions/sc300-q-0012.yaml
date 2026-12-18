@@ -1,0 +1,16 @@
+id: sc300-q-0012
+exam: sc-300
+lang: de
+scenario: "Eine Holdinggesellschaft besitzt zwei Microsoft Entra-Mandanten (SourceCorp und TargetCorp). Benutzer in SourceCorp müssen automatisch mit aktualisierten Jobtiteln in TargetCorp bereitgestellt, beim Verlassen von SourceCorp entfernt werden und beim Öffnen von TargetCorp-Apps niemals eine Einladungs-Zustimmungsabfrage sehen."
+question: "Welche zwei Einstellungen sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "B2B Direct Connect nur in den Standardeinstellungen konfigurieren" }
+  - { id: b, text: "SCIM-Bereitstellung für eine Unternehmens-App in SourceCorp konfigurieren, die auf Google Workspace verweist" }
+  - { id: c, text: "Einmalkennung per E-Mail in TargetCorp aktivieren und Einstellungen für mandantenübergreifenden Zugriff deaktivieren" }
+  - { id: d, text: "Mandantenübergreifende Synchronisierung in SourceCorp konfigurieren und Einladungen automatisch einlösen in den Einstellungen für mandantenübergreifenden Zugriff beider Mandanten aktivieren" }
+explanation:
+  correct: "Die mandantenübergreifende Synchronisierung automatisiert den Benutzerlebenszyklus über unternehmenseigene Entra-Mandanten hinweg, und das Aktivieren von Einladungen automatisch einlösen sowohl bei den eingehenden als auch bei den ausgehenden Einstellungen unterdrückt Zustimmungsabfragen."
+  wrong:
+    a: "B2B Direct Connect erstellt oder synchronisiert keine Benutzerobjekte für allgemeine Unternehmens-Apps."
+    b: "SCIM zu einer SaaS-App eines Drittanbieters stellt keine B2B-Benutzer zwischen Microsoft Entra-Mandanten bereit."
+    c: "E-Mail-OTP ist ein Fallback für Nicht-Entra-Gäste und automatisiert weder den mandantenübergreifenden Lebenszyklus noch die Unterdrückung von Abfragen."

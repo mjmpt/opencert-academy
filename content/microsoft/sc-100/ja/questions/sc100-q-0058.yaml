@@ -1,0 +1,20 @@
+id: sc100-q-0058
+exam: sc-100
+lang: ja
+scenario: 医療アプリケーションは、患者がアップロードした PDF を Azure Blob Storage に保存し、自動インデックス作成パイプラインがそれらのファイルを AI RAG 検索インデックスに取り込みます。後続の取り込みが行われる前に、マルウェアに感染した PDF をブロックする必要があります。
+question: この要件を満たす Azure Storage のセキュリティアーキテクチャはどれですか？
+options:
+- id: a
+  text: Blob Soft Delete を 7 日間有効にし、匿名読み取りアクセスを許可する
+- id: b
+  text: On-Upload Malware Scanning を有効にした Defender for Storage を使い、Event Grid Function を起動して、No threats found タグが付いていない BLOB を隔離または削除してからインデックスに登録する
+- id: c
+  text: 保存データの Customer-Managed Keys だけに頼って、PDF マルウェアを無害化する
+- id: d
+  text: アップロードされたファイルの内容をスキャンせずに allowSharedKeyAccess を無効にする
+explanation:
+  correct: Defender for Storage の On-Upload Malware Scanning は、Microsoft Defender Antivirus を使用してアップロードされた BLOB をほぼリアルタイムで検査します。Event Grid の自動化により、悪意のあるファイルを後続の AI パイプラインが読み込む前に隔離できます。
+  wrong:
+    a: Soft Delete は削除された BLOB を保持する機能です。匿名アクセスを許可すると、マルウェアスキャンなしでアップロードを公開することになります。
+    c: 保存データの暗号化は、ストレージメディアの盗難からデータを保護しますが、アップロードされたマルウェアのペイロードを検査またはブロックしません。
+    d: 共有キーを無効にすると認証は保護されますが、ファイルの内容を検査してマルウェアを検出することはできません。

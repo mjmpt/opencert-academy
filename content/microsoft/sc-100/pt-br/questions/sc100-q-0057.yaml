@@ -1,0 +1,20 @@
+id: sc100-q-0057
+exam: sc-100
+lang: pt-br
+scenario: Um contratado de defesa provisiona uma conta do Azure Storage para telemetria de design classificada e precisa garantir que os dados em repouso sejam criptografados duas vezes usando duas implementações criptográficas completamente independentes (CMK na camada de serviço mais criptografia subjacente na camada de infraestrutura de armazenamento).
+question: Qual restrição de design se aplica ao configurar Azure Infrastructure Encryption?
+options:
+- id: a
+  text: A criptografia de infraestrutura deve ser habilitada quando a Storage Account é criada e não pode ser habilitada retroativamente em uma conta existente
+- id: b
+  text: A criptografia de infraestrutura pode ser ativada e desativada dinamicamente em Storage Accounts existentes a qualquer momento
+- id: c
+  text: A criptografia de infraestrutura substitui a criptografia TLS 1.2 em trânsito
+- id: d
+  text: A criptografia de infraestrutura exige desabilitar Key Vault Soft Delete
+explanation:
+  correct: Azure Storage Infrastructure Encryption fornece criptografia dupla em repouso (camada de serviço e camada da plataforma de armazenamento) e deve ser habilitada no momento da criação da Storage Account.
+  wrong:
+    b: Storage Accounts existentes não podem habilitar Infrastructure Encryption no local; os dados precisam ser migrados para uma conta recém-criada.
+    c: A criptografia de infraestrutura protege os dados em repouso, enquanto TLS 1.2+ protege os dados em trânsito.
+    d: Key Vault Soft Delete e Purge Protection são obrigatórios ao associar CMK ao Key Vault.

@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: zh-hans
+scenario: AKS Pod 两小时前崩溃并被新的 ReplicaSet Pod 替换，因此 kubectl logs 已无法访问已终止的容器。集群已启用 Container Insights。
+question: 你应使用 KQL 查询哪些 Log Analytics 表，以检查旧容器输出和 Kubernetes 警告事件？
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL 和 AppRequests
+- id: b
+  text: ContainerLogV2 和 KubeEvents
+- id: c
+  text: AzureActivity 和 AppDependencies
+- id: d
+  text: 仅 Perf 和 Usage
+explanation:
+  correct: Azure Monitor Container Insights 会将 AKS 容器的 stdout/stderr 存储在 ContainerLogV2 中，并将 Kubernetes 集群警告及普通事件存储在 KubeEvents 中。
+  wrong:
+    a: ContainerAppConsoleLogs_CL 专用于 Azure Container Apps，而非 AKS。
+    c: AzureActivity 跟踪 ARM 控制平面操作，不存储 Pod stdout 或 kubelet 事件。
+    d: Perf 记录主机性能计数器，不存储容器 stdout 日志或 Pod 驱逐原因。

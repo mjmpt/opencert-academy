@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: de
+scenario: Ein Ingestion-Produzent veröffentlicht Dokumentmetadaten in einem Service-Bus-Thema. Ein Abonnement benötigt Nachrichten, bei denen priority = 'high' ODER doc_type = 'contract' gilt. Bei Netzwerk-Wiederholungen wird derselbe Upload gelegentlich erneut gesendet.
+question: Welche Kombination deckt sowohl das Routing als auch die Deduplizierung ab?
+options:
+- id: a
+  text: Verwenden Sie einen TrueFilter und aktivieren Sie die Duplikaterkennung nach dem Erstellen des Themas
+- id: b
+  text: Legen Sie priority und doc_type nur im JSON-Body ab und fügen Sie einen Correlation-Filter hinzu
+- id: c
+  text: Legen Sie priority und doc_type in application_properties ab, fügen Sie einen SQL-Filter hinzu, setzen Sie eine deterministische message_id und aktivieren Sie die Duplikaterkennung beim Erstellen des Themas
+- id: d
+  text: Verwenden Sie Event Grid mit einem Service-Bus-Thema der Basic-Stufe
+explanation:
+  correct: SQL-Filter unterstützen OR-Ausdrücke für application_properties. Die brokerseitige Duplikaterkennung wird beim Erstellen des Themas aktiviert und dedupliziert Nachrichten mit übereinstimmenden message_id-Werten.
+  wrong:
+    a: TrueFilter akzeptiert jede Nachricht, und RequiresDuplicateDetection kann nach dem Erstellen des Themas nicht mehr aktiviert werden.
+    b: Service-Bus-Filter können den JSON-Body nicht lesen. Außerdem verknüpfen Correlation-Filter Bedingungen mit AND statt OR.
+    d: Die Basic-Stufe von Service Bus unterstützt keine Themen oder Abonnements.

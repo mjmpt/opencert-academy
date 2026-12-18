@@ -1,0 +1,16 @@
+id: sc300-q-0055
+exam: sc-300
+lang: de
+scenario: "Eine Organisation möchte, dass Prüfer in einer vierteljährlichen Zugriffsüberprüfung für Unternehmensanwendungen automatische Ablehnungsvorschläge für jeden Benutzer sehen, der sich in den letzten 30 Tagen nicht am Mandanten angemeldet hat."
+question: "Was sollten Sie in den Einstellungen der Zugriffsüberprüfung aktivieren?"
+options:
+  - { id: a, text: "Nur Entscheidungshilfe Benutzer-zu-Gruppe-Zugehörigkeit" }
+  - { id: b, text: "Lokalisierter Text im Unternehmensbranding" }
+  - { id: c, text: "Entscheidungshilfen: Keine Anmeldung innerhalb von 30 Tagen" }
+  - { id: d, text: "Intelligente Sperrung in Entra Password Protection" }
+explanation:
+  correct: "Das Aktivieren der Entscheidungshilfe Keine Anmeldung innerhalb von 30 Tagen blendet automatische Genehmigungs- oder Ablehnungsempfehlungen basierend auf der Anmelde-Inaktivität der Benutzer ein."
+  wrong:
+    a: "Die Benutzer-zu-Gruppe-Zugehörigkeit markiert Ausreißer gegenüber Vergleichsgruppen statt einer 30-tägigen Anmelde-Inaktivität."
+    b: "Unternehmensbranding beeinflusst den Anmeldebildschirm, nicht Empfehlungen in Zugriffsüberprüfungen."
+    d: "Intelligente Sperrung schützt vor Brute-Force-Anmeldungen und speist keine Empfehlungen in Zugriffsüberprüfungen."

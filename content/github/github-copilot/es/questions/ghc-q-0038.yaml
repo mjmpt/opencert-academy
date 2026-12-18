@@ -1,0 +1,20 @@
+id: ghc-q-0038
+exam: github-copilot
+lang: es
+scenario: Un ingeniero necesita que Copilot genere un parser de Go de varios pasos que se ajuste a un formato de registros interno poco común, con campos opcionales y códigos de error personalizados.
+question: ¿Qué estructura del prompt sigue las prácticas recomendadas documentadas por GitHub?
+options:
+- id: a
+  text: Escribir una solicitud de cinco palabras sin ejemplos para que el modelo sea creativo
+- id: b
+  text: Empezar con el objetivo general, enumerar las restricciones específicas al principio y al final, e incluir de 2 a 3 ejemplos de entrada y salida
+- id: c
+  text: Esconder la regla crítica sobre gestión de errores en medio de una historia de contexto de 600 palabras
+- id: d
+  text: Pedir el parser, el esquema de base de datos, la interfaz de React y el despliegue de Terraform en un único prompt monolítico
+explanation:
+  correct: GitHub recomienda empezar con una descripción general y luego concretar, colocar los requisitos clave al principio y al final, dividir las tareas complejas y proporcionar ejemplos de entrada y salida.
+  wrong:
+    a: Los prompts vagos sin ejemplos fallan con formatos propietarios y casos límite ambiguos.
+    c: Los modelos dan más peso al principio y al final de los prompts, por lo que pueden pasar por alto reglas críticas escondidas en medio.
+    d: Los prompts monolíticos que combinan capas no relacionadas reducen la precisión; conviene dividir las tareas complejas en pasos más sencillos.

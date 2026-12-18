@@ -1,0 +1,16 @@
+id: sc300-q-0036
+exam: sc-300
+lang: de
+scenario: "Eine Azure-Funktion nutzt eine systemseitig zugewiesene verwaltete Identität und benötigt die Microsoft Graph-Anwendungsberechtigung User.Read.All, um über Nacht Abteilungsattribute abzufragen."
+question: "Wie gewähren Sie einer verwalteten Identität Microsoft Graph-Anwendungsberechtigungen?"
+options:
+  - { id: a, text: "App-Registrierungen öffnen, die verwaltete Identität suchen und auf Administratoreinwilligung erteilen klicken" }
+  - { id: b, text: "Eine Berechtigungsklassifizierung für Benutzereinwilligung für User.Read.All konfigurieren" }
+  - { id: c, text: "Die Azure RBAC-Rolle Security Reader auf Abonnementebene zuweisen" }
+  - { id: d, text: "Die Graph-appRoleAssignment direkt dem Dienstprinzipal der verwalteten Identität über Microsoft Graph PowerShell oder die API zuweisen" }
+explanation:
+  correct: "Verwaltete Identitäten erscheinen nicht unter App-Registrierungen; Microsoft Graph-Anwendungsberechtigungen müssen per appRoleAssignment dem Dienstprinzipal der verwalteten Identität über PowerShell oder die Graph-API zugewiesen werden."
+  wrong:
+    a: "Verwaltete Identitäten besitzen kein App-Registrierungsobjekt auf dem Blatt App-Registrierungen."
+    b: "Klassifizierungen für Benutzereinwilligungen steuern interaktive delegierte Benutzerberechtigungen, keine Anwendungsrollen verwalteter Identitäten."
+    c: "Azure RBAC-Rollen auf einem Abonnement gewähren keine Microsoft Graph-Verzeichnisberechtigungen."

@@ -1,0 +1,20 @@
+id: ghc-q-0023
+exam: github-copilot
+lang: es
+scenario: Un equipo de plataforma quiere crear una base de conocimientos permanente que combine dos repositorios de arquitectura, notas de incidentes y documentos de diseño, para que las nuevas incorporaciones puedan hacer preguntas con respuestas fundamentadas y mantenerse al día a medida que evolucionan los archivos.
+question: ¿Qué función de GitHub Copilot está diseñada para este flujo de trabajo?
+options:
+- id: a
+  text: Next Edit Suggestions
+- id: b
+  text: Copilot CLI `/undo`
+- id: c
+  text: Copilot Spaces
+- id: d
+  text: Copilot REST API `/billing/seats`
+explanation:
+  correct: Copilot Spaces permite a los equipos organizar repositorios, código, PRs, issues, notas y archivos cargados en un contexto sincronizado y compartible para obtener respuestas fundamentadas.
+  wrong:
+    a: Next Edit Suggestions predice ediciones posteriores en un archivo de código activo.
+    b: '`/undo` revierte ediciones locales y turnos de conversación de CLI.'
+    d: '`/billing/seats` es un endpoint de la REST API de la organización para consultar asignaciones de licencias.'

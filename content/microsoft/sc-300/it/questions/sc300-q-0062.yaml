@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: it
+scenario: Un analista SOC apre Log Analytics per indagare sul motivo per cui un service principal di Azure DevOps non è riuscito ad autenticarsi durante la notte, ma la query sulla tabella SigninLogs non restituisce righe per il service principal.
+question: Quale tabella deve interrogare l'analista in Log Analytics e quale categoria di diagnostica deve essere abilitata?
+options:
+- id: a
+  text: Tabella AuditLogs / categoria AuditLogs
+- id: b
+  text: Tabella AADServicePrincipalSignInLogs / categoria ServicePrincipalSignInLogs
+- id: c
+  text: Tabella AADNonInteractiveUserSignInLogs / categoria NonInteractiveUserSignInLogs
+- id: d
+  text: Tabella AADProvisioningLogs / categoria ProvisioningLogs
+explanation:
+  correct: Le autenticazioni dei service principal vengono registrate separatamente dai SigninLogs degli utenti interattivi, nella categoria ServicePrincipalSignInLogs e nella tabella Log Analytics AADServicePrincipalSignInLogs.
+  wrong:
+    a: AuditLogs registra le modifiche agli oggetti della directory, non i tentativi di accesso per ottenere token.
+    c: AADNonInteractiveUserSignInLogs tiene traccia degli aggiornamenti dei token in background per gli account utente, non per i service principal.
+    d: AADProvisioningLogs registra gli eventi di provisioning di utenti e gruppi tramite SCIM e HR.

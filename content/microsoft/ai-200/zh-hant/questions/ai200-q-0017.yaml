@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: zh-hant
+scenario: Cosmos DB 容器儲存 5 KB 的文件區塊，並執行查詢 SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC。你想降低大型且未用於查詢的文字欄位之寫入 RU，同時修正多屬性 ORDER BY 失敗的問題。
+question: 應如何調整索引原則？
+options:
+- id: a
+  text: 預設排除 /*，只納入查詢會用到的中繼資料路徑，並新增符合條件的複合索引：/docType ASC 和 /createdAt DESC
+- id: b
+  text: 將整個容器的 indexingMode 設為 none
+- id: c
+  text: 在 includedPaths 中保留 /*，並將帳戶一致性改為 Strong
+- id: d
+  text: 在 /docType 和 /createdAt 上建立兩個獨立的單屬性空間索引
+explanation:
+  correct: 排除 /* 並明確納入查詢會用到的純量路徑，可大幅降低大型文字欄位的寫入 RU；多屬性 ORDER BY 則需要符合條件的複合索引。
+  wrong:
+    b: 將 indexingMode 設為 none 會完全停用 SQL 索引，因此 WHERE 和 ORDER BY 查詢都無法執行。
+    c: 保留 /* 會浪費寫入 RU 來索引大型文字 Blob；Strong 一致性會使讀取 RU 加倍，卻無法提供複合排序。
+    d: 空間索引適用於 GeoJSON 座標，不適用於多屬性 ORDER BY 排序。

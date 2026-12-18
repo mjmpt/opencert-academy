@@ -1,0 +1,20 @@
+id: ghc-q-0047
+exam: github-copilot
+lang: ja
+scenario: QAエンジニアは、顧客注文サービス向けに、境界日付や空のオプションフィールドを含む現実的なJSONとSQLのシードデータセットを必要としています。実際の顧客レコードは公開できません。
+question: Copilotを使ってこのサンプルデータを生成する、最も安全な方法はどれですか？
+options:
+- id: a
+  text: TLS検証を無効にし、Copilot Chatを本番データベースに直接接続する
+- id: b
+  text: 実際の本番顧客データを50行Copilot Chatに貼り付け、500通りのバリエーションを求める
+- id: c
+  text: SQL/TypeScriptのスキーマと境界条件を明示し、架空のサンプルレコードを合成するようCopilotに依頼する
+- id: d
+  text: Copilotが現実的なtokenを推測できるよう、秘密鍵ファイルのcontent exclusionを無効にする
+explanation:
+  correct: スキーマと境界条件の指定を渡すことで、実際のPIIや本番レコードを公開せずに、Copilotに現実的なサンプルデータセットを合成させられます。
+  wrong:
+    a: TLSを無効にして本番データベースへ直接接続するのは、セキュリティのベストプラクティスに反します。
+    b: 本番顧客のPIIをプロンプトに貼り付けると、プライバシーやコンプライアンス上のリスクが不必要に生じます。
+    d: content exclusionを無効にすると、合成フィクスチャを生成する代わりに実際の秘密情報が露出します。

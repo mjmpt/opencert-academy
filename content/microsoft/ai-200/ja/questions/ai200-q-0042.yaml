@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: ja
+scenario: Python v2 Azure Function の HTTP endpoint を function_app.py で構築しています。この endpoint は JSON ドキュメントのリクエストを検証し、Service Bus にメッセージを登録して、HTTP 202 Accepted を返します。
+question: Python v2 の decorator モデルで Service Bus への書き込みを宣言するには、どうすればよいですか？
+options:
+- id: a
+  text: 同じ関数に @app.route と @app.service_bus_queue_trigger の両方を追加する
+- id: b
+  text: '@app.route と並べて @app.service_bus_queue_output を追加し、func.HttpResponse を返す前に out_msg.set(...) を呼び出す'
+- id: c
+  text: v2 decorator 用に別ディレクトリ内に function.json ファイルを作成する
+- id: d
+  text: 生の Service Bus 接続文字列を queue_name パラメーターに直接渡す
+explanation:
+  correct: Python v2 モデルでは、関数は 1 つのトリガー（@app.route）を持ち、func.Out[str].set(...) を使用する出力バインディング（@app.service_bus_queue_output）と組み合わせて、func.HttpResponse を返せます。
+  wrong:
+    a: 1 つの Azure Function が持てるトリガーは 1 つだけです。
+    c: Python v2 decorator モデルでは、関数ごとの function.json ファイルが不要になり、function_app.py の decorator に置き換わります。
+    d: queue_name にはキュー名を指定し、connection にはアプリ設定名を指定します（シークレット文字列そのものではありません）。

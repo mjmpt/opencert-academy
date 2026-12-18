@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: id
+scenario: Producer ingestion menerbitkan metadata dokumen ke topic Service Bus. Satu subscription memerlukan pesan dengan priority = 'high' OR doc_type = 'contract', dan retry jaringan terkadang mengirim ulang unggahan yang sama.
+question: Kombinasi apa yang menangani routing dan deduplikasi?
+options:
+- id: a
+  text: Gunakan TrueFilter dan aktifkan deteksi duplikat setelah membuat topic
+- id: b
+  text: Letakkan priority dan doc_type hanya di isi JSON lalu pasang Correlation filter
+- id: c
+  text: Letakkan priority dan doc_type di application_properties, pasang SQL filter, tetapkan message_id deterministik, dan aktifkan deteksi duplikat saat membuat topic
+- id: d
+  text: Gunakan Event Grid dengan topic Service Bus tier Basic
+explanation:
+  correct: SQL filter mendukung ekspresi OR pada application_properties, dan deteksi duplikat broker (diaktifkan saat pembuatan topic) menghapus duplikat berdasarkan nilai message_id yang cocok.
+  wrong:
+    a: TrueFilter menerima semua pesan, dan RequiresDuplicateDetection tidak dapat diaktifkan setelah topic dibuat.
+    b: Filter Service Bus tidak dapat membaca isi JSON, dan Correlation filter menggabungkan kondisi dengan AND, bukan OR.
+    d: Service Bus tier Basic tidak mendukung topic atau subscription.

@@ -1,0 +1,20 @@
+id: sc100-q-0017
+exam: sc-100
+lang: ko
+scenario: 에너지 유틸리티 기업이 MITRE ATT&CK blade를 사용해 Microsoft Sentinel 탐지 범위를 평가한 결과, Enterprise Windows 범위는 강하지만 ICS 및 Mobile matrix의 활성 범위는 0입니다.
+question: Mobile 및 ICS 탐지 범위를 구축하려면 어떤 원격 분석 소스와 솔루션을 통합해야 하나요?
+options:
+- id: a
+  text: Mobile 기술에는 Microsoft Defender for Endpoint Mobile(Intune을 통해)을, ICS 기술에는 Microsoft Defender for IoT OT sensor를 사용합니다.
+- id: b
+  text: Azure DDoS Protection 로그와 Azure Storage 지표만 사용합니다.
+- id: c
+  text: Windows LAPS 감사 이벤트와 Azure Backup vault 로그를 사용합니다.
+- id: d
+  text: Purview Compliance Manager PDF 내보내기를 사용합니다.
+explanation:
+  correct: MITRE ATT&CK Mobile 범위에는 모바일 엔드포인트 원격 분석( iOS/Android의 Defender for Endpoint 및 Intune)이 필요하고, ICS 범위에는 Microsoft Defender for IoT sensor와 ICS analytics rule을 통한 수동 OT/SCADA 가시성이 필요합니다.
+  wrong:
+    b: DDoS 및 Storage 로그는 모바일 디바이스 위협이나 산업용 PLC 프로토콜 이상을 탐지하지 못합니다.
+    c: LAPS 및 Backup 로그는 Windows 관리자 암호와 vault 복구를 다루며 Mobile이나 ICS 전술은 다루지 않습니다.
+    d: Compliance Manager 보고서는 MITRE ATT&CK 탐지에 필요한 실시간 보안 원격 분석을 제공하지 않습니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: ja
+scenario: volatile-lru eviction policy に設定された Azure Managed Redis cache が、古い key がほとんど読み取られていないにもかかわらず、SET 呼び出しで OOM command not allowed エラーを返すようになりました。
+question: OOM エラーの原因と、その解決方法は何ですか？
+options:
+- id: a
+  text: RediSearch module は volatile-lru mode で 100 個の key しか許可しない
+- id: b
+  text: AOF persistence が primary shard 上で実行されて memory を使い切ったため、TLS を無効にする
+- id: c
+  text: key に TTL を設定せずに書き込んだため、volatile-lru では eviction できない。EX expiration を設定するか、allkeys-lru に切り替える
+- id: d
+  text: client が 6379 ではなく port 10000 を使用した
+explanation:
+  correct: volatile-lru が eviction するのは expiration（TTL）が設定された key だけです。TTL のない key で memory が埋まると書き込みに失敗するため、TTL を設定するか allkeys-lru に切り替えてください。
+  wrong:
+    a: RediSearch が cache の key 数を 100 個に制限することはありません。
+    b: AOF persistence は replica shard 上の disk に log を書き込みます。TLS が原因で eviction が妨げられることはありません。
+    d: port 10000 は Azure Managed Redis の正しい TLS port であり、OOM エラーの原因にはなりません。

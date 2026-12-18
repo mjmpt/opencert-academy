@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: ko
+scenario: AI platform 팀은 East US 2와 West Europe 간의 Azure Private Link 연결 및 지역 복제를 지원하는 프라이빗 컨테이너 저장소가 필요합니다.
+question: 어떤 Azure Container Registry 서비스 계층을 프로비저닝해야 합니까?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Azure Container Registry의 Premium 계층에는 Private Link 프라이빗 엔드포인트, 지역 복제, 콘텐츠 신뢰 및 태그가 없는 매니페스트 보존 정책이 포함됩니다.
+  wrong:
+    b: Standard는 단일 지역 프로덕션 워크로드를 지원하지만 Private Link 또는 지역 복제를 포함하지 않습니다.
+    c: Basic은 소규모 개발 및 테스트 워크로드용이며 Private Link와 지역 복제를 지원하지 않습니다.
+    d: Consumption은 Azure Functions 및 Container Apps용 서버리스 플랜이며 ACR SKU가 아닙니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0044
+exam: sc-100
+lang: zh-hant
+scenario: 某公司需要在 Azure 中心輻射式網路內，集中檢查加密的 HTTPS 對外流量，並對輻射 VNet 之間的東西向流量執行以簽章為基礎的入侵偵測與防護 (IDPS)。
+question: 需要哪一種 Azure Firewall SKU？
+options:
+- id: a
+  text: 僅使用 Network Security Groups (NSGs)
+- id: b
+  text: Azure Firewall Basic
+- id: c
+  text: Azure Firewall Standard
+- id: d
+  text: Azure Firewall Premium
+explanation:
+  correct: 只有 Azure Firewall Premium 支援 TLS Inspection、以簽章為基礎的 IDPS，以及完整的 URL 路徑篩選 (Basic 和 Standard 不具備 TLS Inspection 和 IDPS)。
+  wrong:
+    a: NSGs 執行 L3/L4 狀態式篩選，無法解密 TLS 或執行 IDPS 簽章檢查。
+    b: Azure Firewall Basic 的流量上限為 250 Mbps，並提供僅能產生警示的威脅情報，不具備 IDPS 或 TLS 檢查。
+    c: Azure Firewall Standard 提供 Threat Intelligence 和 FQDN/Web Categories，但不包含 TLS 檢查和 IDPS。

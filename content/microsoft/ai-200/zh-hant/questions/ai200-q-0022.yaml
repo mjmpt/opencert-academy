@@ -1,0 +1,20 @@
+id: ai200-q-0022
+exam: ai-200
+lang: zh-hant
+scenario: 使用 psycopg 的 Python 服務透過 DefaultAzureCredential 連線至 Azure Database for PostgreSQL Flexible Server。服務啟動時連線正常，但約 70 分鐘後開始發生驗證錯誤。
+question: 延遲發生的故障是什麼原因造成的？要如何修正？
+options:
+- id: a
+  text: PostgreSQL 在 60 分鐘後會自動停用 TLS；設定 sslmode=disable
+- id: b
+  text: Entra ID access token 約一小時後到期；建立新連線時，請取得 https://ossrdbms-aad.database.windows.net/.default 的新 token
+- id: c
+  text: pgvector indexes 會在一小時後使 client sessions 失效
+- id: d
+  text: DefaultAzureCredential 必須改用 raw HTTP REST calls，不能使用 psycopg
+explanation:
+  correct: Microsoft Entra ID tokens 約一小時後到期，因此 connection pools 每次開啟或重新建立連線時，都必須透過 DefaultAzureCredential 取得新 token。
+  wrong:
+    a: Azure Database for PostgreSQL 需要 TLS，並會拒絕 sslmode=disable 連線。
+    c: pgvector indexes 不會讓資料庫連線到期。
+    d: PostgreSQL 透過 psycopg 使用 wire protocol 連線，而非 HTTP REST endpoint。

@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: zh-hant
+scenario: 你正在 Azure Managed Redis 中實作 LLM 語意快取。一位工程師一開始使用 KNN 1，卻沒有檢查相似度分數，導致完全無關的問題也會傳回先前其他使用者的快取答案。
+question: 哪種查詢模式可以避免錯誤的快取命中，並確保租用戶隔離？
+options:
+- id: a
+  text: 使用嚴格距離閾值的 VECTOR_RANGE，並搭配 @tenant TAG 預先篩選及 DIALECT 2
+- id: b
+  text: 將 KNN 1 增加為 KNN 10，並選擇最後一個項目
+- id: c
+  text: 每次語意快取查詢前都執行 KEYS *
+- id: d
+  text: 使用 DIALECT 1，將距離度量從 COSINE 改為 L2
+explanation:
+  correct: VECTOR_RANGE 只會傳回嚴格距離半徑內的相符項目；搭配 @tenant TAG 篩選器和 DIALECT 2，可避免傳回無關提示或其他租用戶的回應。
+  wrong:
+    b: 即使快取中沒有相似提示，KNN 10 仍會傳回距離很遠且無關的項目。
+    c: KEYS * 會阻塞 Redis 命令迴圈，也不會計算向量距離。
+    d: DIALECT 1 不接受參數化向量查詢語法；若未設定閾值，只切換度量方式仍會造成誤判。

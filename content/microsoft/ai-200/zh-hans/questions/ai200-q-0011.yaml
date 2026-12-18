@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: zh-hans
+scenario: Azure Kubernetes Service (AKS) 上的嵌入微服务在启动时需要 45 秒才能将模型权重加载到内存中。部署后，在初始化完成之前，Kubernetes 会反复重启 Pod，使其进入 CrashLoopBackOff 状态。
+question: 在 Deployment manifest 中应如何更改探针，以修复过早重启的问题？
+options:
+- id: a
+  text: 移除所有探针，并将 ClusterIP 设置为 LoadBalancer
+- id: b
+  text: 降低 resources.limits.memory，让 Pod 更快启动
+- id: c
+  text: 添加 startupProbe，在 livenessProbe 开始运行前覆盖 45 秒的模型加载时间
+- id: d
+  text: 将环境变量从 ConfigMap 移到 Ingress manifest 中
+explanation:
+  correct: startupProbe 会在加载缓慢的容器报告健康状态之前，暂停 liveness 和 readiness 探针检查，从而防止 liveness 探针过早重启容器。
+  wrong:
+    a: 移除探针会将用户流量发送到尚未就绪的 Pod，也会导致无法检测到进程挂起。
+    b: 降低内存限制可能导致 OOMKilled（退出代码 137）崩溃，而不是加快模型加载。
+    d: Ingress 负责 Layer 7 HTTP 路由，不提供 Pod 环境变量，也不会影响探针导致的重启。

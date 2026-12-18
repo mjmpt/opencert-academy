@@ -1,0 +1,16 @@
+id: sc300-q-0036
+exam: sc-300
+lang: fr
+scenario: "Une Azure Function utilise une identité managée affectée par le système et a besoin de l'autorisation d'application Microsoft Graph User.Read.All pour interroger les attributs de département pendant la nuit."
+question: "Comment accorder des autorisations d'application Microsoft Graph à une identité managée ?"
+options:
+  - { id: a, text: "Ouvrir Inscriptions d'applications (App registrations), localiser l'identité managée et cliquer sur Accorder le consentement de l'administrateur" }
+  - { id: b, text: "Configurer une classification d'autorisations de consentement utilisateur pour User.Read.All" }
+  - { id: c, text: "Attribuer le rôle RBAC Azure Security Reader à l'étendue de l'abonnement" }
+  - { id: d, text: "Attribuer l'objet appRoleAssignment de Microsoft Graph directement au principal de service de l'identité managée via Microsoft Graph PowerShell ou l'API" }
+explanation:
+  correct: "Les identités managées n'apparaissent pas sous App registrations ; les autorisations d'application Microsoft Graph doivent être accordées via appRoleAssignment au principal de service de l'identité managée dans PowerShell ou l'API Graph."
+  wrong:
+    a: "Les identités managées ne disposent pas d'objet d'inscription d'application dans le panneau App registrations."
+    b: "Les classifications de consentement utilisateur régissent les autorisations déléguées d'utilisateurs interactifs, et non les rôles d'application des identités managées."
+    c: "Les rôles RBAC Azure sur un abonnement n'accordent pas d'autorisations d'annuaire Microsoft Graph."

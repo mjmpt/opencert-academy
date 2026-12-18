@@ -1,0 +1,16 @@
+id: sc300-q-0048
+exam: sc-300
+lang: fr
+scenario: "Un administrateur crée une stratégie de session Defender for Cloud Apps bloquant les téléchargements de fichiers sur Microsoft Teams pour les appareils non gérés, et constate que les utilisateurs peuvent toujours télécharger des fichiers lorsqu'ils ouvrent directement la bibliothèque de documents SharePoint Online liée."
+question: "Pourquoi le téléchargement a-t-il tout de même réussi, et comment devez-vous résoudre ce problème ?"
+options:
+  - { id: a, text: "Les connecteurs d'applications doivent passer du mode API au mode Instantané (Snapshot)" }
+  - { id: b, text: "Les stratégies de session fonctionnent uniquement dans Google Chrome, pas dans Microsoft Edge" }
+  - { id: c, text: "L'utilisateur dispose des autorisations Global Reader" }
+  - { id: d, text: "Les stratégies de session d'une application hôte ne s'étendent pas aux applications de ressources liées ; créez ou incluez SharePoint Online et OneDrive dans la stratégie de session et dans l'étendue d'accès conditionnel" }
+explanation:
+  correct: "Les stratégies d'accès et de session configurées pour une application hôte (comme Teams ou Exchange) ne couvrent pas automatiquement les applications de ressources distinctes (SharePoint ou OneDrive) ; vous devez cibler ces applications de ressources explicitement."
+  wrong:
+    a: "Le mode Instantané concerne les journaux de découverte hors ligne et n'a aucun effet sur les stratégies de session en temps réel."
+    b: "Microsoft Edge offre en fait une protection native dans le navigateur pour le contrôle d'application d'accès conditionnel."
+    c: "Le rôle Global Reader ne contourne pas les contrôles de session par proxy inverse de Defender for Cloud Apps."

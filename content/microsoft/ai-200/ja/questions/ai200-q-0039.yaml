@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: ja
+scenario: ingestion producer が document metadata を Service Bus topic に発行します。ある subscription では priority = 'high' OR doc_type = 'contract' の message が必要で、network retry によって同じ upload が再送されることがあります。
+question: routing と deduplication の両方に対応する組み合わせはどれですか？
+options:
+- id: a
+  text: TrueFilter を使い、topic の作成後に duplicate detection を有効にする
+- id: b
+  text: priority と doc_type を JSON body のみに入れ、Correlation filter を設定する
+- id: c
+  text: priority と doc_type を application_properties に入れ、SQL filter を設定し、決定的な message_id を指定して、topic の作成時に duplicate detection を有効にする
+- id: d
+  text: Service Bus Basic tier topic で Event Grid を使う
+explanation:
+  correct: SQL filter は application_properties に対する OR 式をサポートします。また、broker duplicate detection は topic の作成時に有効にでき、一致する message_id の値を持つ message を重複排除します。
+  wrong:
+    a: TrueFilter はすべての message を受け入れます。また、RequiresDuplicateDetection は topic の作成後に有効化できません。
+    b: Service Bus filter は JSON body を読み取れません。また、Correlation filter は条件を OR ではなく AND で結合します。
+    d: Service Bus Basic tier は topic と subscription をサポートしません。

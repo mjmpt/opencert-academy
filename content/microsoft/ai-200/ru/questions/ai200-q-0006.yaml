@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: ru
+scenario: Вы развертываете пользовательский контейнер FastAPI, прослушивающий порт 8000, в Azure App Service на Linux. Запросы завершаются ошибкой HTTP 502 Bad Gateway из-за сбоев проверок запуска контейнера.
+question: Какая настройка приложения App Service устраняет несоответствие портов?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: Настройка WEBSITES_PORT=8000 указывает App Service направлять входящий HTTP-трафик и проверки работоспособности при запуске на порт 8000 внутри пользовательского контейнера.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT задает время ожидания запуска в секундах, максимум 1800, а не TCP-порт прослушивания.
+    c: DOCKER_CUSTOM_PORT не является допустимой настройкой пользовательского контейнера в App Service.
+    d: FUNCTIONS_WORKER_PORT не является настройкой порта пользовательского контейнера в App Service.

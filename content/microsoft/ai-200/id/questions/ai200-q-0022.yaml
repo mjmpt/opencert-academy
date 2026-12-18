@@ -1,0 +1,20 @@
+id: ai200-q-0022
+exam: ai-200
+lang: id
+scenario: Layanan Python yang menggunakan psycopg terhubung ke Azure Database for PostgreSQL Flexible Server dengan DefaultAzureCredential. Koneksi berfungsi saat startup, tetapi mulai gagal dengan kesalahan autentikasi setelah 70 menit.
+question: Apa penyebab kegagalan yang tertunda, dan bagaimana cara memperbaikinya?
+options:
+- id: a
+  text: PostgreSQL otomatis menonaktifkan TLS setelah 60 menit; atur sslmode=disable
+- id: b
+  text: Access token Entra ID kedaluwarsa setelah kira-kira satu jam; ambil token baru untuk https://ossrdbms-aad.database.windows.net/.default saat membuat koneksi baru
+- id: c
+  text: Indeks pgvector membatalkan sesi klien setelah satu jam
+- id: d
+  text: DefaultAzureCredential mengharuskan peralihan dari psycopg ke panggilan HTTP REST langsung
+explanation:
+  correct: Token Microsoft Entra ID kedaluwarsa setelah sekitar satu jam, jadi connection pool harus memperoleh token baru melalui DefaultAzureCredential setiap kali membuka atau mendaur ulang koneksi.
+  wrong:
+    a: Azure Database for PostgreSQL mewajibkan TLS dan menolak koneksi sslmode=disable.
+    c: Indeks pgvector tidak kedaluwarsa sehingga memutus koneksi database.
+    d: PostgreSQL menggunakan koneksi wire protocol melalui psycopg, bukan endpoint HTTP REST.

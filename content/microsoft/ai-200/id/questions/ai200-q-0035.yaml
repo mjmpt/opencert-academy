@@ -1,0 +1,20 @@
+id: ai200-q-0035
+exam: ai-200
+lang: id
+scenario: Worker OCR menerima tugas PDF dari antrean Azure Service Bus yang LockDuration-nya 60 detik. Pemrosesan PDF kompleks biasanya memerlukan 150 detik, sehingga pesan terkirim berulang kali dan akhirnya masuk ke dead-letter.
+question: Apa yang harus Anda konfigurasi di worker Python ServiceBusClient?
+options:
+- id: a
+  text: Alihkan receiver ke mode ReceiveAndDelete
+- id: b
+  text: Turunkan MaxDeliveryCount dari 10 menjadi 1
+- id: c
+  text: Gunakan mode PeekLock dan daftarkan pesan dengan AutoLockRenewer dengan durasi perpanjangan maksimum 300 detik
+- id: d
+  text: Panggil abandon_message setiap 30 detik selama pemrosesan berlangsung
+explanation:
+  correct: PeekLock yang dipadukan dengan AutoLockRenewer memperpanjang lock pesan secara otomatis di latar belakang selama OCR yang berjalan lama diselesaikan, sehingga mencegah lock kedaluwarsa dan pesan terkirim berulang kali.
+  wrong:
+    a: ReceiveAndDelete langsung menghapus pesan saat diterima, sehingga crash menyebabkan tugas hilang secara permanen.
+    b: Menurunkan MaxDeliveryCount membuat tugas masuk ke dead-letter queue lebih cepat.
+    d: abandon_message langsung melepaskan lock dan mengembalikan tugas ke antrean agar diambil worker lain.

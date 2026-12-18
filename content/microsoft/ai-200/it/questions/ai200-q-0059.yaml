@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: it
+scenario: Una Function worker genera un'eccezione durante l'elaborazione di un messaggio Service Bus e devi risalire alla richiesta API esatta in rag-gateway e anche esaminare in Log Analytics i log dei throttling 429 di Cosmos DB.
+question: Quali due meccanismi consentono la correlazione end-to-end e la visibilità dei throttling PaaS?
+options:
+- id: a
+  text: Interrogare AzureActivity per ogni singola lettura di un elemento Cosmos DB
+- id: b
+  text: Correlare le righe tramite la porta HTTP 80 e attendere che i log di Cosmos DB vengano trasmessi automaticamente ad AppDependencies
+- id: c
+  text: Filtrare e unire le tabelle di Application Insights usando OperationId e configurare Azure Diagnostic Settings su Cosmos DB con Log Analytics come destinazione
+- id: d
+  text: Disabilitare la propagazione del contesto OpenTelemetry affinché ogni servizio generi un OperationId univoco
+explanation:
+  correct: OperationId collega tutti i passaggi tra servizi in AppRequests, AppDependencies e AppExceptions, mentre per inviare a Log Analytics i log dei dati e dei throttling 429, è necessario configurare Diagnostic Settings sulle risorse PaaS come Cosmos DB.
+  wrong:
+    a: AzureActivity registra le operazioni del piano di controllo ARM, non i throttling RU del piano dati.
+    b: I dettagli di diagnostica interni di Cosmos DB relativi ai 429 richiedono Diagnostic Settings e non sono disponibili tramite AppDependencies.
+    d: OperationId univoci per ciascun servizio interrompono completamente la correlazione distribuita.

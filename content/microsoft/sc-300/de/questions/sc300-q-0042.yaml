@@ -1,0 +1,16 @@
+id: sc300-q-0042
+exam: sc-300
+lang: de
+scenario: "Ein Entwickler erstellt einen unbeaufsichtigten nächtlichen Synchronisierungsdienst, der alle Benutzer aus Microsoft Graph über den client_credentials-Flow ausliest, ohne dass ein interaktiver Benutzer angemeldet ist."
+question: "Welchen Microsoft Graph-Berechtigungstyp müssen Sie in der App-Registrierung konfigurieren und genehmigen?"
+options:
+  - { id: a, text: "Delegierte Berechtigungen mit Benutzereinwilligung" }
+  - { id: b, text: "Anwendungsberechtigungen mit erteilter Administratoreinwilligung" }
+  - { id: c, text: "Delegierte Berechtigungen mit Berechtigungsklassifizierung Niedrig" }
+  - { id: d, text: "App-Rollen mit Zulässige Mitgliedertypen festgelegt auf Nur Benutzer/Gruppen" }
+explanation:
+  correct: "Hintergrunddaemons, die ohne angemeldeten Benutzer laufen, erfordern Anwendungsberechtigungen (Application permissions), die immer eine Administratoreinwilligung voraussetzen."
+  wrong:
+    a: "Delegierte Berechtigungen erfordern einen angemeldeten Benutzerkontext und schlagen bei unbeaufsichtigten client_credentials-Flows fehl."
+    c: "Berechtigungsklassifizierungen wirken sich nur auf die delegierte Benutzereinwilligung aus, nicht auf Daemons ohne Benutzer."
+    d: "App-Rollen für Benutzer/Gruppen geben Ansprüche für menschliche Anmeldungen aus, statt einen unbeaufsichtigten Daemon gegen Microsoft Graph zu autorisieren."

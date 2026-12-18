@@ -1,0 +1,20 @@
+id: sc300-q-0044
+exam: sc-300
+lang: zh-hans
+scenario: 某自定义 Web API 需要使用清晰的角色名称，在 JWT roles claim 中授权交互式用户和调用该 API 的守护程序服务，同时避免触及 200 个组的令牌超限阈值。
+question: 你应该在该 API 的 App registration 中配置什么？
+options:
+- id: a
+  text: 在 optional claims 中发出所有安全组
+- id: b
+  text: 用户对象上的自定义安全属性
+- id: c
+  text: 本地化的公司品牌字符串
+- id: d
+  text: 配置 App roles，并将 Allowed member types 设为 Both (Users/Groups and Applications)
+explanation:
+  correct: 将 Allowed member types 设为 Both 的 App roles，既可在 Enterprise applications 中分配给用户或组，也可作为 Application permissions 授予调用该 API 的守护程序，并在 roles claims 中发出角色。
+  wrong:
+    a: 用户所属组超过 200 个时，发出所有安全组会触发令牌超限。
+    b: 自定义安全属性不会在 JWT 或 SAML 令牌 claims 中发出。
+    c: 公司品牌用于自定义登录 UI，不会影响 JWT 授权 claims。

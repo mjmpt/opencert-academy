@@ -1,0 +1,16 @@
+id: sc100-q-0004
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen betreibt Windows- und Linux-Server in Azure, in lokalen VMware-Clustern und auf AWS EC2. Es benötigt einen nativen Azure-Dienst zur Orchestrierung regelmäßiger Betriebssystem-Updatebewertungen und geplanter Patch-Wartungsfenster, ohne veraltete Log Analytics Automation Accounts pflegen zu müssen."
+question: "Welche Lösung sollten Sie prüfen und empfehlen?"
+options:
+  - { id: a, text: "Microsoft Purview Data Lifecycle Management" }
+  - { id: b, text: "Wiederherstellungspläne von Azure Site Recovery" }
+  - { id: c, text: "Microsoft Defender External Attack Surface Management" }
+  - { id: d, text: "Azure Update Manager mit Azure Arc-enabled Servers" }
+explanation:
+  correct: "Azure Update Manager bietet eine agentenlose native Bewertung von Betriebssystemupdates sowie geplantes Patching für Azure VMs und hybride sowie Multicloud-Server über Azure Arc."
+  wrong:
+    a: "Purview Data Lifecycle Management steuert die Aufbewahrung und Löschung von Dokumenten in Microsoft 365."
+    b: "Azure Site Recovery orchestriert VM-Replikation und Disaster-Failover, nicht die Planung von Betriebssystempatches."
+    c: "Defender EASM ermittelt extern aus dem Internet erreichbare Assets von außen."

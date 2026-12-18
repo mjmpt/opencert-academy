@@ -1,0 +1,20 @@
+id: sc100-q-0034
+exam: sc-100
+lang: pt-br
+scenario: Após adquirir uma subsidiária, um CISO suspeita que existam sites públicos de marketing esquecidos, registros CNAME de DNS obsoletos que apontam para aplicativos de nuvem desativados e certificados TLS expirados fora dos registros do CMDB interno.
+question: Qual solução da Microsoft descobre essas exposições desconhecidas voltadas para a Internet sem exigir agentes ou credenciais internas?
+options:
+- id: a
+  text: Microsoft Entra Private Access
+- id: b
+  text: Microsoft Defender External Attack Surface Management (Defender EASM)
+- id: c
+  text: Azure Bastion
+- id: d
+  text: Microsoft Purview Exact Data Match
+explanation:
+  correct: O Defender EASM rastreia continuamente metadados públicos de DNS, WHOIS e SSL/TLS a partir de sementes iniciais para descobrir ativos externos desconhecidos, DNS obsoleto e exposições na borda, de fora para dentro.
+  wrong:
+    a: O Entra Private Access fornece conectividade ZTNA a aplicativos privados internos conhecidos.
+    c: O Azure Bastion protege conexões interativas por RDP/SSH dentro de VNets do Azure.
+    d: O Exact Data Match classifica registros confidenciais estruturados no Purview Data Map.

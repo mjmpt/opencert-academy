@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: zh-hans
+scenario: 管理员在 My Apps 门户中新建了一个名为 Finance Apps 的 Application collection，并将 Salesforce 添加到该集合，但营销用户并未分配到 Salesforce。
+question: 营销用户会在 My Apps 门户中看到什么？
+options:
+- id: a
+  text: 营销用户会通过该集合自动获得 Salesforce 的访问权限
+- id: b
+  text: 只有当 Assignment required? 为 Yes 时，营销用户才会看到 Salesforce
+- id: c
+  text: 营销用户可以浏览租户中的所有集合并覆盖应用分配
+- id: d
+  text: 该集合只会筛选用户已获分配的应用，因此未获分配的营销用户不会获得 Salesforce 访问权限，也不会看到它
+explanation:
+  correct: Application collection 用于在 My Apps 中整理和筛选用户已获授权访问的应用磁贴；将应用添加到集合绝不会授予新权限。
+  wrong:
+    a: 集合不会授予应用权限或角色分配。
+    b: Assignment required? = Yes 会阻止未获分配的用户访问 Salesforce。
+    c: 集合绝不会覆盖 Enterprise application 用户或组分配。

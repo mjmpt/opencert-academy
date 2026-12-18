@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: de
+scenario: Sie möchten eine automatisierte Azure Function einrichten, die ein in Key Vault gespeichertes Anmeldegeheimnis 30 Tage vor seinem expires_on-Datum rotiert, ohne Key Vault regelmäßig per Timer abzufragen.
+question: Welchen Event Grid-Ereignistyp und welche Key Vault-RBAC-Rolle benötigt die Rotation Function?
+options:
+- id: a
+  text: Microsoft.Storage.BlobCreated-Ereignis und Contributor-Rolle
+- id: b
+  text: Microsoft.KeyVault.SecretExpired-Ereignis und Key Vault Secrets User-Rolle
+- id: c
+  text: Microsoft.KeyVault.SecretNearExpiry-Ereignis und Key Vault Secrets Officer-Rolle
+- id: d
+  text: Microsoft.KeyVault.SecretNearExpiry-Ereignis und Reader-Rolle
+explanation:
+  correct: Key Vault löst SecretNearExpiry 30 Tage vor expires_on aus. Die Rotation Function benötigt Key Vault Secrets Officer sowie die Operatorberechtigungen für das Ziel, um eine neue Secret-Version zu schreiben.
+  wrong:
+    a: Storage BlobCreated überwacht keine Ablaufmetadaten von Key Vault, und Contributor kann keine Secrets auf der Datenebene schreiben.
+    b: SecretExpired wird erst nach dem Ablauf ausgelöst. Key Vault Secrets User ist schreibgeschützt und kann set_secret nicht aufrufen.
+    d: Reader kann Secret-Werte in Key Vault weder lesen noch schreiben.

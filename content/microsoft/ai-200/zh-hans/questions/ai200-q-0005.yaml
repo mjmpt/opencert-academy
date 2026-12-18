@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: zh-hans
+scenario: AI 服务 Dockerfile 的起始行为 FROM myacr.azurecr.io/base/python-ml:3.11。安全要求基础映像收到 OS 安全补丁时，应用映像自动重新构建并运行 pytest。
+question: 应在 Azure Container Registry 中配置什么？
+options:
+- id: a
+  text: 启用基础映像更新触发器的多步骤 ACR Task
+- id: b
+  text: Premium 未标记清单保留策略
+- id: c
+  text: 启用自动交换的 App Service 部署槽
+- id: d
+  text: 在本地 shell 脚本中运行一次性 az acr build 命令
+explanation:
+  correct: 启用基础映像触发器的持久多步骤 ACR Task 会监视 FROM 映像的更新、重新构建映像、运行测试容器步骤，并且仅在测试成功后推送映像。
+  wrong:
+    b: 保留策略用于清理旧的未标记清单，不会触发映像重新构建。
+    c: App Service 部署槽用于管理正在运行的 Web 应用交换，不会在上游基础映像收到补丁时重新构建容器映像。
+    d: az acr build 是手动快速任务，不会持续监视上游基础映像的触发器。

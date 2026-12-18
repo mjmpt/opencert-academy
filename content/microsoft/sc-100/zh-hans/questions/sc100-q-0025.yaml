@@ -1,0 +1,20 @@
+id: sc100-q-0025
+exam: sc-100
+lang: zh-hans
+scenario: 远程 Tier 0 身份工程师目前通过一台隔离 VM 管理 Microsoft Entra ID 和 Azure 订阅。这台 VM 运行在他们的标准公司 Windows 笔记本电脑内，而他们也会用这些笔记本阅读 Outlook 邮件和浏览网页。
+question: 这种设计为何不符合 Microsoft Privileged Access Workstation (PAW) 要求？应该采用什么方案取代？
+options:
+- id: a
+  text: 遭入侵的非洁净标准主机 OS 会暴露管理 VM 中的击键记录和内存；应部署专用的强化型 Entra joined PAW 硬件，并通过 Conditional Access device filters 限制访问
+- id: b
+  text: 问题仅在于 VM 无法连接 Wi-Fi；改用 Ethernet 即可解决风险
+- id: c
+  text: 只要用户每周清除浏览器 cookie，标准公司笔记本就可用于 Tier 0
+- id: d
+  text: 允许从个人 BYOD 智能手机访问 Global Admin，以此取代 PAW
+explanation:
+  correct: 洁净源原则禁止在较低特权的非洁净主机上运行较高特权的管理 VM；远程 Tier 0 管理员需要使用专用的强化型 PAW 硬件，并配置 WDAC 和 Conditional Access device filters。
+  wrong:
+    b: 网络连接介质（Ethernet 或 Wi-Fi）无法隔离主机内存，也无法阻止键盘记录程序访问管理 VM。
+    c: 清除 cookie 无法保护特权令牌免遭终端恶意软件或凭据转储攻击。
+    d: BYOD 智能手机违反了 Tier 0 洁净源硬件隔离要求。

@@ -1,0 +1,20 @@
+id: sc100-q-0030
+exam: sc-100
+lang: ja
+scenario: ある組織は Azure、AWS、GCP 全体でワークロードを実行しており、1 つのダッシュボードから 3 つすべてのクラウド プロバイダーについて PCI DSS v4 と ISO 27001 に基づく継続的な自動評価を行い、SLA に基づいて是正対応の担当者を追跡する必要があります。
+question: この要件を満たす Defender for Cloud の構成はどれですか？
+options:
+- id: a
+  text: AWS または GCP のコネクタを使用せず、Foundational CSPM (無料レベル) だけを利用する
+- id: b
+  text: Defender CSPM を有効にし、AWS と GCP の Organization コネクタを接続して、PCI DSS と ISO 27001 の標準を追加し、Governance Rules を構成する
+- id: c
+  text: AWS S3 バケットに Microsoft Intune をインストールする
+- id: d
+  text: Sentinel Automation Rules を使用して、失敗したリソースを自動的に削除する
+explanation:
+  correct: Defender CSPM は、Azure、AWS、GCP のコネクタ全体で PCI DSS や ISO 27001 などの業界規制標準を有効にします。Governance Rules は、担当者と是正対応 SLA を割り当てます。
+  wrong:
+    a: Foundational CSPM が評価するのは MCSB のみで、PCI DSS などの業界規制コンプライアンス標準や Governance Rules は利用できません。
+    c: Microsoft Intune はエンドポイントとモバイル アプリを管理するもので、クラウドのオブジェクト ストレージ バケットは管理しません。
+    d: 本番リソースを自動削除すると、体系的なコンプライアンス ガバナンスではなく、サービス停止を引き起こします。

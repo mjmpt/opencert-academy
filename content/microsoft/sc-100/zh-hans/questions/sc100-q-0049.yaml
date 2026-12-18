@@ -1,0 +1,20 @@
+id: sc100-q-0049
+exam: sc-100
+lang: zh-hans
+scenario: 某组织允许用户在旅行期间通过不受管理的家庭浏览器查看 Salesforce 和 SharePoint Online，但安全策略严格禁止将文件下载到不受管理的设备。
+question: 哪种组合可以实时阻止 SharePoint Online 和第三方 Salesforce 会话中的文件下载？
+options:
+- id: a
+  text: Microsoft Entra Conditional Access 中的 Session > Use Conditional Access App Control (Microsoft Defender for Cloud Apps session policy)
+- id: b
+  text: 在公司总部 WAN 上启用 Azure DDoS Protection Standard
+- id: c
+  text: 在身份验证后重置 Windows LAPS 密码
+- id: d
+  text: 启用 Azure Key Vault Purge Protection
+explanation:
+  correct: Defender for Cloud Apps Conditional Access App Control 会实时代理不受管理浏览器中的 Microsoft 365 和 Salesforce 等已连接 SaaS 应用会话，以阻止下载、复制粘贴或上传。
+  wrong:
+    b: DDoS Protection 可保护 Azure 公共 IP 地址免受流量洪水攻击。
+    c: Windows LAPS 会轮换 Windows 本地管理员密码。
+    d: Key Vault Purge Protection 可防止密钥和机密被永久删除。

@@ -1,0 +1,16 @@
+id: sc300-q-0001
+exam: sc-300
+lang: it
+scenario: "Un'azienda vuole che il proprio responsabile delle comunicazioni personalizzi l'immagine di sfondo della pagina di accesso di Microsoft Entra, il logo del banner e il testo di aiuto per la reimpostazione della password self-service utilizzando il ruolo con privilegi minimi."
+question: "Quale ruolo di Microsoft Entra deve assegnare al responsabile delle comunicazioni?"
+options:
+  - { id: a, text: "Organizational Branding Administrator" }
+  - { id: b, text: "Global Administrator" }
+  - { id: c, text: "Domain Name Administrator" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Organizational Branding Administrator è il ruolo con privilegi minimi necessario per configurare le impostazioni di Company branding in Microsoft Entra ID."
+  wrong:
+    b: "Global Administrator concede autorizzazioni complete a livello di tenant e viola il principio del privilegio minimo."
+    c: "Domain Name Administrator gestisce i domini DNS personalizzati, non il branding della pagina di accesso."
+    d: "User Administrator gestisce utenti e gruppi, non il branding del tenant."

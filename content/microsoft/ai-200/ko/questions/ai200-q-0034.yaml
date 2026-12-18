@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: ko
+scenario: Azure Managed Redis 인스턴스에 다시 생성하는 데 3시간이 걸리는 계산된 제품 카탈로그 임베딩을 저장합니다. 기본 노드와 복제본 노드가 모두 장애를 일으켜도 캐시가 자동으로 복구되기를 원합니다.
+question: 이 임베딩을 자동 제거와 데이터 손실로부터 보호하는 구성은 무엇인가요?
+options:
+- id: a
+  text: maxmemory-policy를 allkeys-lru로 설정하고 persistence를 비활성화합니다
+- id: b
+  text: RDB 또는 AOF persistence를 활성화하고 maxmemory-policy를 noeviction으로 설정합니다
+- id: c
+  text: volatile-lru를 사용하고 TTL을 60초로 설정하되 persistence는 활성화하지 않습니다
+- id: d
+  text: 고가용성이 없는 비클러스터링 개발용 캐시로 옮깁니다
+explanation:
+  correct: RDB 스냅샷 또는 AOF persistence는 치명적인 장애 후 캐시 데이터를 복구할 수 있게 하며, noeviction은 메모리 압박 시 Redis가 카탈로그 벡터를 자동으로 제거하지 않도록 합니다.
+  wrong:
+    a: 메모리가 가득 차면 allkeys-lru가 저장된 벡터를 자동으로 제거하며 persistence를 비활성화하면 장애 시 모든 데이터가 손실됩니다.
+    c: 60초 TTL을 설정하면 백업 복구 없이 임베딩이 매분 만료됩니다.
+    d: HA를 비활성화하면 가용성이 낮아지며 데이터를 디스크에 persistence하지 않습니다.

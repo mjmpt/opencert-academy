@@ -1,0 +1,20 @@
+id: sc300-q-0018
+exam: sc-300
+lang: zh-hant
+scenario: 受法規監管的工程組織使用內部 PKI 核發 X.509 智慧卡，希望使用者能直接透過智慧卡登入 Microsoft Entra ID，而不必部署或維護 AD FS 伺服器。
+question: 應實作哪項功能？
+options:
+- id: a
+  text: Microsoft Entra Password Protection DC Agent
+- id: b
+  text: Microsoft Entra Certificate-Based Authentication (CBA)，搭配受信任的 CA 和公開 HTTP CRL
+- id: c
+  text: Pass-through Authentication (PTA) 代理程式
+- id: d
+  text: Group-based licensing
+explanation:
+  correct: Microsoft Entra CBA 可直接使用上傳的 CA 和可存取的 HTTP CRL 來驗證 X.509 用戶端憑證，因此不需要 AD FS 同盟。
+  wrong:
+    a: Password Protection 會在 AD DC 上封鎖弱式密碼，不會驗證 X.509 憑證。
+    c: PTA 會驗證 AD 密碼，不會驗證智慧卡憑證。
+    d: Group-based licensing 會指派 SKU，不會設定驗證方法。

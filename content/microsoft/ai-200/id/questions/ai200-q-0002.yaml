@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: id
+scenario: Azure Container App perlu mengambil image inference privat dari Azure Container Registry tanpa menyimpan kata sandi registry di variabel lingkungan atau secret.
+question: Konfigurasi autentikasi mana yang harus Anda terapkan?
+options:
+- id: a
+  text: Aktifkan pengguna admin ACR dan simpan kata sandinya dalam secret Container Apps
+- id: b
+  text: Tetapkan peran AcrPull ke managed identity Container App pada registry
+- id: c
+  text: Berikan peran Contributor Container App pada resource group tanpa konfigurasi registry
+- id: d
+  text: Gunakan az acr login di dalam skrip entrypoint container saat startup
+explanation:
+  correct: Menetapkan peran RBAC AcrPull ke managed identity workload memungkinkan pengambilan image dari ACR tanpa kata sandi menggunakan Microsoft Entra ID.
+  wrong:
+    a: Akun admin ACR menggunakan kredensial statis bersama tanpa audit per pemanggil dan hanya ditujukan untuk pengujian.
+    c: Peran Contributor pada control plane saja tidak mengonfigurasi identitas pengambilan container pada app dan tidak mengikuti prinsip hak akses minimum.
+    d: Container tidak dapat menjalankan az acr login interaktif terhadap Docker daemon saat platform mengambil image, sebelum container dimulai.

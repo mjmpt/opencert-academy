@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: ko
+scenario: volatile-lru eviction policy로 구성된 Azure Managed Redis 캐시에서 오래된 키를 거의 읽지 않는데도 SET 호출 시 OOM command not allowed 오류가 발생하기 시작합니다.
+question: OOM 오류의 원인은 무엇이며 어떻게 해결하나요?
+options:
+- id: a
+  text: RediSearch 모듈은 volatile-lru 모드에서 키를 100개만 허용합니다
+- id: b
+  text: 기본 샤드에서 AOF persistence가 실행되어 메모리를 채웠으므로 TLS를 비활성화합니다
+- id: c
+  text: 키에 TTL을 설정하지 않아 volatile-lru가 키를 제거할 수 없습니다. EX 만료 시간을 설정하거나 allkeys-lru로 전환합니다
+- id: d
+  text: 클라이언트가 6379 대신 10000 포트를 사용했습니다
+explanation:
+  correct: volatile-lru는 만료 시간(TTL)이 설정된 키만 제거합니다. 키에 TTL이 없으면 메모리가 가득 차 쓰기 작업이 실패하므로 TTL을 설정하거나 allkeys-lru로 전환해야 합니다.
+  wrong:
+    a: RediSearch는 캐시 키 개수를 100개로 제한하지 않습니다.
+    b: AOF persistence는 복제본 샤드의 디스크에 로그를 기록하며 TLS 때문에 제거 작업을 막지 않습니다.
+    d: 10000 포트는 Azure Managed Redis의 올바른 TLS 포트이며 OOM 오류를 유발하지 않습니다.

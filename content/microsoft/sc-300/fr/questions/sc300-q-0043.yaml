@@ -1,0 +1,16 @@
+id: sc300-q-0043
+exam: sc-300
+lang: fr
+scenario: "Une organisation possède une inscription d'application dans le locataire A et accorde le consentement aux utilisateurs du locataire B pour utiliser cette application."
+question: "Quelle affirmation décrit avec précision l'emplacement où existent l'objet Application et l'objet Principal de service (Service principal) ?"
+options:
+  - { id: a, text: "L'objet Application et le principal de service existent tous deux uniquement dans le locataire B" }
+  - { id: b, text: "Deux objets Application distincts sont clonés automatiquement entre le locataire A et le locataire B" }
+  - { id: c, text: "L'objet Application réside uniquement dans le locataire A, tandis qu'un principal de service existe dans le locataire A et dans le locataire B" }
+  - { id: d, text: "Le locataire B détient l'objet Application, et le locataire A détient uniquement un principal de service" }
+explanation:
+  correct: "L'objet Application est le modèle global qui réside uniquement dans son locataire d'origine (locataire A), tandis qu'une instance locale de principal de service est créée dans chaque locataire où l'application est utilisée."
+  wrong:
+    a: "Le locataire A conserve l'objet Application global."
+    b: "Les objets Application ne sont jamais dupliqués automatiquement dans des locataires externes."
+    d: "Le locataire A est le locataire d'origine propriétaire de l'objet Application."

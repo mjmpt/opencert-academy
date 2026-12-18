@@ -1,0 +1,16 @@
+id: sc100-q-0015
+exam: sc-100
+lang: de
+scenario: "Ein SOC muss AWS-CloudTrail- und GuardDuty-Protokolle in Microsoft Sentinel erfassen, ohne langlebige Zugriffsschlüssel für AWS-IAM-Benutzer in Azure zu speichern."
+question: "Wie sollte sich der Sentinel-AWS-Konnektor authentifizieren?"
+options:
+  - { id: a, text: "Den CloudTrail-S3-Bucket öffentlich über HTTPS lesbar machen" }
+  - { id: b, text: "Einen Zugriffsschlüssel für das AWS-Root-Konto erstellen und in eine Sentinel-Arbeitsmappe einfügen" }
+  - { id: c, text: "Eine AWS-IAM-Rolle mit kontoübergreifender OIDC/STS-AssumeRole-Vertrauensstellung und einer SQS/S3-Erfassungspipeline verwenden" }
+  - { id: d, text: "Einen Azure-Bastion-Host in der AWS VPC bereitstellen, um Protokolle per RDP auszulesen" }
+explanation:
+  correct: "Der Microsoft Sentinel AWS-Konnektor nutzt eine IAM-Rolle mit STS-AssumeRole-Vertrauensstellung (und External ID), die verschlüsselte CloudTrail- und GuardDuty-Protokolle über SQS aus S3 liest, ohne statische IAM-Benutzerschlüssel zu benötigen."
+  wrong:
+    a: "Öffentliche S3-Buckets legen sensible Cloud-Überwachungsprotokolle im offenen Internet offen."
+    b: "Root-Zugriffsschlüssel verstoßen gegen Least Privilege und erzeugen ein katastrophales Schadenspotenzial."
+    d: "Azure Bastion bietet interaktives RDP/SSH für Azure VMs und erfasst keine AWS-Protokolle."

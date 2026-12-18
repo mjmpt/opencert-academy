@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: ko
+scenario: 임베딩 파이프라인은 Cosmos DB change feed를 사용해 delete_item 또는 TTL 만료로 원본 문서가 삽입, 업데이트 또는 삭제될 때 검색 인덱스를 동기화합니다.
+question: 기본 Latest version mode를 사용해 구축한 초기 파이프라인에서 hard delete를 놓친 이유는 무엇이며, 이를 어떻게 포착할 수 있나요?
+options:
+- id: a
+  text: Latest version mode는 삭제와 TTL 만료를 생략합니다. All versions and deletes mode로 전환하거나 제거 전에 soft-delete 플래그를 사용합니다
+- id: b
+  text: lease 컨테이너가 /tenantId 대신 /id를 기준으로 파티션 분할되었습니다
+- id: c
+  text: lease 컨테이너에서 활성화하기 전까지 Cosmos DB 계정에서는 change feed가 기본적으로 비활성화되어 있습니다
+- id: d
+  text: Strong consistency가 활성화된 경우에만 Latest version mode에서 삭제가 발생합니다
+explanation:
+  correct: 기본 Latest version change feed mode는 삽입과 업데이트만 내보냅니다. All versions and deletes mode는 hard delete와 TTL 만료를 직접 포착합니다. 또는 먼저 soft-delete 업데이트를 작성할 수 있습니다.
+  wrong:
+    b: lease 컨테이너를 /id 기준으로 파티션 분할하는 것은 Change Feed Processor의 필수 표준 설계입니다.
+    c: 모든 Cosmos DB 계정에서는 change feed가 기본적으로 활성화되어 있습니다.
+    d: 계정의 consistency level은 Latest version mode에 삭제 이벤트를 추가하지 않습니다.

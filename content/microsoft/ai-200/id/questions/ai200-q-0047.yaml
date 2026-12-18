@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: id
+scenario: Azure Function yang dipicu HTTP memanggil workflow LLM yang membutuhkan waktu 5 menit untuk selesai. Meskipun functionTimeout di host.json telah diatur ke 00:10:00, klien tetap menerima timeout HTTP 502/504 sekitar 230 detik.
+question: Mengapa permintaan HTTP tetap mengalami timeout, dan apa desain yang tepat?
+options:
+- id: a
+  text: Atur maxConcurrentCalls ke 100 di host.json untuk memperpanjang batas socket HTTP
+- id: b
+  text: host.json hanya mendukung nilai functionTimeout hingga 00:03:00 pada semua plan
+- id: c
+  text: HTTP load balancer front-end Azure memberlakukan idle timeout 230 detik; segera kembalikan HTTP 202 Accepted dan proses pekerjaan melalui Service Bus atau Durable Functions
+- id: d
+  text: Tambahkan deployment slot pada Consumption plan untuk melewati batas HTTP
+explanation:
+  correct: Terlepas dari functionTimeout, ingress HTTP Azure menghentikan permintaan HTTP yang idle setelah 230 detik; workflow yang lama harus dialihkan ke Service Bus atau Durable Functions dan mengembalikan 202 Accepted.
+  wrong:
+    a: maxConcurrentCalls mengontrol konkurensi pesan Service Bus, bukan timeout HTTP load balancer 230 detik.
+    b: Consumption mendukung hingga 00:10:00 dan Premium/Dedicated mendukung timeout yang lebih lama untuk background trigger, bukan menunggu sinkron HTTP lebih dari 230 detik.
+    d: Consumption tidak mendukung deployment slot, dan slot tidak memperpanjang timeout HTTP 230 detik.

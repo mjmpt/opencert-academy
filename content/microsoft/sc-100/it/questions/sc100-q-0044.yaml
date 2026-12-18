@@ -1,0 +1,20 @@
+id: sc100-q-0044
+exam: sc-100
+lang: it
+scenario: Un’azienda ha bisogno di ispezionare centralmente il traffico HTTPS in uscita crittografato e di applicare il rilevamento e la prevenzione delle intrusioni (IDPS) basati su firme al traffico tra spoke in una rete Azure hub-and-spoke.
+question: Quale SKU di Azure Firewall è necessaria?
+options:
+- id: a
+  text: Solo Network Security Groups (NSG)
+- id: b
+  text: Azure Firewall Basic
+- id: c
+  text: Azure Firewall Standard
+- id: d
+  text: Azure Firewall Premium
+explanation:
+  correct: Solo Azure Firewall Premium supporta TLS Inspection, IDPS basato su firme e il filtraggio completo dei percorsi URL (Basic e Standard non dispongono di TLS Inspection né di IDPS).
+  wrong:
+    a: Gli NSG eseguono filtri stateful L3/L4 e non possono decifrare TLS né eseguire il rilevamento di firme IDPS.
+    b: Azure Firewall Basic ha un limite di 250 Mbps e offre Threat Intelligence solo con avvisi, senza IDPS né ispezione TLS.
+    c: Azure Firewall Standard offre Threat Intelligence e FQDN/Web Categories, ma non include TLS Inspection né IDPS.

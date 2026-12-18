@@ -1,0 +1,16 @@
+id: sc300-q-0008
+exam: sc-300
+lang: it
+scenario: "Un team IT sta dismettendo 200 laptop Windows 11 aggiunti a Microsoft Entra che non effettuano l'accesso da 120 giorni. Il criterio di sicurezza richiede di conservare le chiavi di ripristino BitLocker in Microsoft Entra ID per un periodo di tolleranza di 30 giorni per l'audit prima di rimuovere definitivamente gli oggetti."
+question: "Che cosa deve fare per prima cosa il Cloud Device Administrator?"
+options:
+  - { id: a, text: "Eliminare immediatamente i 200 oggetti dispositivo da All devices" }
+  - { id: b, text: "Cancellare la proprietà UsageLocation su ciascun proprietario del dispositivo" }
+  - { id: c, text: "Rimuovere i dispositivi soltanto dai gruppi di dispositivi dinamici" }
+  - { id: d, text: "Disabilitare prima i 200 oggetti dispositivo, attendere 30 giorni e poi eliminarli" }
+explanation:
+  correct: "La disabilitazione dei dispositivi obsoleti blocca immediatamente l'autenticazione mantenendo le chiavi di ripristino BitLocker durante il periodo di tolleranza; l'eliminazione di un dispositivo rimuove definitivamente le relative chiavi BitLocker."
+  wrong:
+    a: "L'eliminazione di un dispositivo rimuove immediatamente le sue chiavi di ripristino BitLocker da Microsoft Entra ID."
+    b: "UsageLocation regola le licenze degli utenti, non il ciclo di vita dell'identità del dispositivo."
+    c: "La rimozione di un dispositivo da un gruppo non ne disabilita l'identità dispositivo né il rilascio del PRT."

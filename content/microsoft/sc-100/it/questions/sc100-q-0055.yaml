@@ -1,0 +1,20 @@
+id: sc100-q-0055
+exam: sc-100
+lang: it
+scenario: Una piattaforma API fintech esegue Azure API Management (APIM) in modalità Internal VNet, davanti a microservizi AKS. I clienti pubblici chiamano le API tramite HTTPS e la sicurezza richiede la verifica centralizzata delle attestazioni JWT OAuth, la limitazione della frequenza per utente, il blocco degli exploit OWASP a livello 7 e il monitoraggio delle anomalie API.
+question: Quale architettura soddisfa tutti i requisiti?
+options:
+- id: a
+  text: Rimuovere APIM ed esporre direttamente i node port di AKS tramite IP pubblici
+- id: b
+  text: Esporre APIM in modalità External pubblica con WAF in modalità Detection-only e affidarsi esclusivamente alle intestazioni Ocp-Apim-Subscription-Key
+- id: c
+  text: Collocare Azure Application Gateway WAF v2 in modalità Prevention davanti ad APIM Internal, applicare in APIM le policy validate-azure-ad-token e rate-limit-by-key e abilitare Defender for APIs
+- id: d
+  text: Disabilitare la convalida JWT in APIM e archiviare i segreti client nel codice JavaScript del browser
+explanation:
+  correct: Application Gateway WAF v2 in modalità Prevention fornisce il blocco OWASP a livello 7 davanti ad APIM in Internal VNet, le policy APIM applicano la verifica dei token JWT Entra e i limiti di frequenza, mentre Defender for APIs rileva le minacce API Top 10.
+  wrong:
+    a: Esporre pubblicamente i node port di AKS elimina sia il WAF a livello 7 sia la mediazione delle API.
+    b: Il WAF in modalità Detection-only non blocca gli attacchi e le chiavi di sottoscrizione statiche non sostituiscono la verifica dell'identità OAuth JWT.
+    d: Disabilitare la verifica JWT e inserire i segreti nel codice JavaScript del client compromette completamente l'autenticazione.

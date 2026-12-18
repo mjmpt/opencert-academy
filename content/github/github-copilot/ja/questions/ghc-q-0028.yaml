@@ -1,0 +1,20 @@
+id: ghc-q-0028
+exam: github-copilot
+lang: ja
+scenario: 運用スクリプトで、fine-grained tokenを使ってGitHub REST APIから`platform-eng`チームにCopilot Businessのシートを割り当てる必要があります。
+question: スクリプトではどのエンドポイントとトークン権限を使うべきですか？
+options:
+- id: a
+  text: '`DELETE /orgs/{org}/copilot/billing`と、ユーザーのメールアドレスに関する権限'
+- id: b
+  text: '`GET /orgs/{org}/copilot/billing/seats`と、`public_repo`スコープのみ'
+- id: c
+  text: '`POST /orgs/{org}/copilot/billing/selected_users`とチームのslug、および`read:org`スコープ'
+- id: d
+  text: '`POST /orgs/{org}/copilot/billing/selected_teams`と、GitHub Copilot Businessの組織書き込み権限'
+explanation:
+  correct: '`POST /orgs/{org}/copilot/billing/selected_teams`は、チームを組織のCopilotサブスクリプションに追加します。`GitHub Copilot Business`の組織権限で書き込みアクセスが必要です。classic tokenの場合は`manage_billing:copilot`が必要です。'
+  wrong:
+    a: '`DELETE /orgs/{org}/copilot/billing`は、チームへのシート割り当てに使うエンドポイントではありません。'
+    b: '`GET .../billing/seats`はシートの割り当てを一覧表示するだけです。また、`public_repo`ではCopilotの請求を管理できません。'
+    c: '`selected_users`はチームではなくユーザー名を対象とします。また、`read:org`は読み取り専用です。'

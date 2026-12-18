@@ -1,0 +1,16 @@
+id: sc300-q-0001
+exam: sc-300
+lang: de
+scenario: "Ein Unternehmen möchte, dass die Leitung der Unternehmenskommunikation das Hintergrundbild für die Microsoft Entra-Anmeldung, das Bannerlogo und den Hilfetext für die Self-Service-Kennwortzurücksetzung mit der Rolle mit den geringsten Rechten anpasst."
+question: "Welche Microsoft Entra-Rolle sollten Sie der Leitung der Unternehmenskommunikation zuweisen?"
+options:
+  - { id: a, text: "Organizational Branding Administrator" }
+  - { id: b, text: "Global Administrator" }
+  - { id: c, text: "Domain Name Administrator" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Organizational Branding Administrator ist die Rolle mit den geringsten Rechten, die zum Konfigurieren der Unternehmensbranding-Einstellungen in Microsoft Entra ID erforderlich ist."
+  wrong:
+    b: "Global Administrator gewährt vollständige mandantenweite Berechtigungen und verstößt gegen das Prinzip der geringsten Rechte."
+    c: "Domain Name Administrator verwaltet benutzerdefinierte DNS-Domänen, nicht das Branding der Anmeldeseite."
+    d: "User Administrator verwaltet Benutzer und Gruppen, nicht das Mandantenbranding."

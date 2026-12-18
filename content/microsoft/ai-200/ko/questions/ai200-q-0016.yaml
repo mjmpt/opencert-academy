@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: ko
+scenario: Python 서비스가 Azure Cosmos DB for NoSQL에서 DefaultAzureCredential과 CosmosClient를 사용합니다. 관리 ID에는 Cosmos DB 계정에 대한 Azure Resource Manager Contributor 역할이 있지만 upsert_item이 HTTP 403 Forbidden 오류로 실패합니다.
+question: 403 오류를 해결하려면 무엇을 할당해야 하나요?
+options:
+- id: a
+  text: 계정 수준의 Strong 일관성 모드
+- id: b
+  text: 리소스 그룹의 Azure Resource Manager Owner 역할
+- id: c
+  text: Cosmos DB 계정의 Key Vault Secrets User 역할
+- id: d
+  text: 계정 또는 데이터베이스 범위의 Cosmos DB Built-in Data Contributor SQL RBAC 역할
+explanation:
+  correct: ARM Contributor는 Cosmos DB 제어 평면만 관리합니다. 데이터 평면 작업에는 Cosmos DB Built-in Data Contributor와 같은 Cosmos DB SQL RBAC 역할이 필요합니다.
+  wrong:
+    a: 일관성 수준은 읽기 복제 보장에 적용되며 권한 부여와는 관계가 없습니다.
+    b: ARM Owner도 제어 평면 역할이므로 SQL API 항목 쓰기 권한을 부여하지 않습니다.
+    c: Key Vault Secrets User는 Azure Key Vault에 적용되며 Cosmos DB 데이터 평면 RBAC에는 적용되지 않습니다.

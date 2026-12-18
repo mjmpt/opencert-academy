@@ -1,0 +1,16 @@
+id: sc300-q-0050
+exam: sc-300
+lang: it
+scenario: "Un proprietario di catalogo vuole delegare la creazione dei pacchetti di accesso a un team lead per le risorse già presenti nel catalogo Marketing, senza consentire al team lead di aggiungere gruppi del tenant o siti SharePoint arbitrari a quel catalogo."
+question: "Quale ruolo di entitlement management deve assegnare al team lead?"
+options:
+  - { id: a, text: "Identity Governance Administrator" }
+  - { id: b, text: "Access package manager" }
+  - { id: c, text: "Catalog owner" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Gli Access package manager possono creare e configurare pacchetti di accesso e policy utilizzando solo le risorse già inserite in quel catalogo, senza aggiungere nuove risorse."
+  wrong:
+    a: "Identity Governance Administrator dispone di autorizzazioni a livello di tenant su tutti i cataloghi e le risorse."
+    c: "I Catalog owner possono aggiungere e rimuovere risorse arbitrarie all'interno del catalogo."
+    d: "User Administrator non è un ruolo delegato per i pacchetti di catalogo e non può gestire i cataloghi di entitlement."

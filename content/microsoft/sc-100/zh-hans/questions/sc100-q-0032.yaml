@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: zh-hans
+scenario: 安全管理层希望尽可能高效地跟踪 Cloud Secure Score 的提升情况。目前，Control A 有 100 个资源中的 98 个符合要求（最高可得 4 分），Control B 有 10 个资源中的 0 个符合要求（最高可得 8 分）。
+question: 与修复 Control A 中的 1 个资源相比，修复 Control B 中所有剩余的不合规资源会如何影响 Cloud Secure Score？
+options:
+- id: a
+  text: Secure Score 只衡量 M365 Exchange Online 垃圾邮件设置
+- id: b
+  text: 无论控制措施是否完成，Secure Score 都会为每台 VM 固定奖励 10 分
+- id: c
+  text: 修复 Control B 中的资源会降低 Secure Score
+- id: d
+  text: 修复 Control B 中所有不合规资源可获得该控制的全部 8 分，而部分完成 Control A 只能带来很小的提升
+explanation:
+  correct: Defender for Cloud Secure Score 会根据符合要求的资源占所有适用资源的比例，为每项 Security Control 加权，因此修复高权重控制中的所有资源会带来更大的提升。
+  wrong:
+    a: Cloud Secure Score 会根据 MCSB 评估 Azure、AWS 和 GCP 基础设施控制措施。
+    b: 分数按每项 Security Control 的符合比例计算，而不是按单台 VM 采用固定分值。
+    c: 修复不合规资源会提高 Secure Score，而不是降低它。

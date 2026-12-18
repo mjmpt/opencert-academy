@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: es
+scenario: Una Function de rotación automatizada actualiza una credencial de un recurso de Azure que admite dos credenciales activas (key1 y key2). Los workers de IA que ya están en ejecución almacenan el secreto en caché durante 15 minutos.
+question: ¿Qué orden de rotación permite evitar el tiempo de inactividad?
+options:
+- id: a
+  text: Regenerar primero key1, que está activa en el recurso de destino, y luego actualizar Key Vault
+- id: b
+  text: Deshabilitar key1 y key2 durante un reinicio programado
+- id: c
+  text: Eliminar todas las versiones anteriores del secreto en Key Vault antes de escribir key2
+- id: d
+  text: Regenerar key2, que está inactiva en el recurso de destino, guardar key2 como la nueva versión del secreto en Key Vault y actualizar la etiqueta de la ranura activa a key2
+explanation:
+  correct: Regenerar la ranura inactiva mantiene válida la ranura activa mientras los workers en ejecución cambian sin problemas al actualizar su caché de Key Vault, lo que evita errores 401/403.
+  wrong:
+    a: Regenerar la key1 activa interrumpe el funcionamiento de todos los workers que tienen credenciales en caché hasta que esta caduque.
+    b: Deshabilitar ambas keys provoca una interrupción inmediata del servicio.
+    c: Eliminar versiones del secreto o dejar la key activa rotada provoca una interrupción del servicio.

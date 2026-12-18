@@ -1,0 +1,20 @@
+id: sc300-q-0054
+exam: sc-300
+lang: ko
+scenario: 회사에서 온-프레미스 Active Directory와 동기화된 보안 그룹에 Auto apply results를 사용하도록 설정해 분기별 Access review를 구성했습니다. 검토자가 사용자 10명을 거부했지만 검토가 완료된 후에도 해당 사용자는 그룹 구성원으로 남아 있습니다.
+question: 사용자 10명이 자동으로 제거되지 않은 이유는 무엇인가요?
+options:
+- id: a
+  text: Access reviews는 Microsoft 365 그룹만 지원하며 보안 그룹은 지원하지 않음
+- id: b
+  text: Auto apply는 온-프레미스 Active Directory에서 동기화된 그룹의 구성원 자격을 수정할 수 없음
+- id: c
+  text: Auto apply는 60일이 지난 후에만 사용자를 제거함
+- id: d
+  text: 검토자에게 Global Administrator 권한이 없음
+explanation:
+  correct: 온-프레미스 AD DS가 동기화된 보안 그룹의 권한 있는 원본이므로 Microsoft Entra access reviews는 해당 그룹에 구성원 제거를 자동으로 다시 쓸 수 없습니다.
+  wrong:
+    a: 클라우드에서 관리되는 Microsoft Entra 보안 그룹은 Auto apply를 정상적으로 지원합니다.
+    c: Auto apply는 검토 완료 후 즉시 실행되며, 60일이 지난 후 실행되지 않습니다.
+    d: Auto apply를 실행하기 위해 검토자에게 Global Administrator 권한은 필요하지 않습니다.

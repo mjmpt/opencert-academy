@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: ru
+scenario: Вы развертываете кластер Azure Managed Redis для API поиска продуктов на основе ИИ, а затем пытаетесь выполнить FT.CREATE, чтобы определить векторный индекс, и получаете ошибку unknown command.
+question: Почему команда FT.CREATE завершилась ошибкой?
+options:
+- id: a
+  text: Перед выполнением FT.CREATE нужно отключить RDB persistence
+- id: b
+  text: FT.CREATE работает только через незашифрованный порт 6379
+- id: c
+  text: RediSearch индексирует только Redis Strings, но не Hashes и JSON
+- id: d
+  text: Для векторного поиска требуется модуль RediSearch, который нужно включить при создании экземпляра Azure Managed Redis
+explanation:
+  correct: RediSearch (а также RedisJSON, если данные хранятся в JSON) нужно включить при развертывании Azure Managed Redis, поскольку добавить модули в уже работающий кластер нельзя.
+  wrong:
+    a: RDB persistence совместима с RediSearch и не препятствует выполнению FT.CREATE.
+    b: Azure Managed Redis использует TLS-порт 10000 для всех команд, включая FT.CREATE.
+    c: RediSearch индексирует Redis Hashes (ON HASH) и документы Redis JSON (ON JSON).

@@ -1,0 +1,20 @@
+id: sc100-q-0011
+exam: sc-100
+lang: zh-hans
+scenario: 在 Azure landing zone 架构中，内部业务应用位于 Corp 订阅中，面向客户的 Web 门户位于 Online 订阅中。安全策略要求内部 Corp 工作负载绝不能获取公共 IP 地址。
+question: 团队部署新的 Corp 订阅时，哪种治理机制可以始终如一地强制执行此要求？
+options:
+- id: a
+  text: 为 Corp 订阅中的所有开发人员分配 Azure RBAC Reader
+- id: b
+  text: 每季度向订阅所有者发送电子邮件，提醒他们不要创建公共 IP
+- id: c
+  text: 在 Corp 管理组中分配 Azure Policy，并将 Microsoft.Network/publicIPAddresses 设为 Deny 效果
+- id: d
+  text: 在 Management 订阅上启用 Microsoft Defender for Storage
+explanation:
+  correct: 在 Corp 管理组分配 Deny Azure Policy 后，该策略会自动继承到所有现有和未来的 Corp 订阅，并在 ARM 部署时阻止创建公共 IP。
+  wrong:
+    a: 全局分配 Reader 会阻止团队部署合法的内部工作负载。
+    b: 手动发送电子邮件无法阻止自动化 CI/CD 管道中的错误配置。
+    d: Defender for Storage 不会管理 Virtual Network 公共 IP 的预配。

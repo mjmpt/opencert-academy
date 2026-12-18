@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: es
+scenario: El propietario de un catálogo quiere delegar la creación de paquetes de acceso a un líder de equipo para los recursos que ya están dentro del catálogo Marketing, sin permitir que el líder agregue grupos arbitrarios del tenant o sitios de SharePoint al catálogo.
+question: ¿Qué rol de entitlement management debe asignar al líder de equipo?
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Los administradores de paquetes de acceso pueden crear y configurar paquetes de acceso y directivas utilizando únicamente los recursos que ya están incluidos en ese catálogo, sin agregar nuevos recursos.
+  wrong:
+    a: Identity Governance Administrator tiene permisos para todo el tenant en todos los catálogos y recursos.
+    c: Los propietarios de catálogos pueden agregar y quitar recursos arbitrarios dentro del catálogo.
+    d: User Administrator no es un rol delegado para administrar paquetes de catálogos y no puede administrar catálogos de entitlement.

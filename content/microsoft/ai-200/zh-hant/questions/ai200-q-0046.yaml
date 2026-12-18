@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: zh-hant
+scenario: 開發人員將包含 numpy 和 pydantic-core 的 macOS 本機 .venv 資料夾打包成 zip 檔，並在未使用 remote build 的情況下推送至 Linux Python Function App，導致啟動時發生 import 錯誤。
+question: 團隊應如何乾淨俐落地部署 Python 相依套件？
+options:
+- id: a
+  text: 將 local.settings.json 複製到 zip 套件根目錄
+- id: b
+  text: 加入不含本機 macOS binaries 的 requirements.txt，並使用 remote build 部署（--build-remote true 或 func azure functionapp publish）
+- id: c
+  text: 將 host.json 重新命名為 requirements.txt
+- id: d
+  text: 將 FUNCTIONS_WORKER_RUNTIME 切換為 dotnet-isolated
+explanation:
+  correct: Remote build（Oryx）會在 Azure 中根據 requirements.txt 編譯並解析與 Linux 相容的 wheels，避免隨部署套件附上不相容的 macOS 或 Windows 原生 binaries。
+  wrong:
+    a: local.settings.json 僅供本機開發使用，不會建置 Linux Python 套件。
+    c: host.json 會設定 runtime extension 行為，不能取代 requirements.txt。
+    d: 將 worker runtime 切換為 dotnet-isolated 會導致 Python 無法執行。

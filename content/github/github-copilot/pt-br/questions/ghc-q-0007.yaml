@@ -1,0 +1,20 @@
+id: ghc-q-0007
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora pede ao Copilot para implementar uma função de cálculo de impostos e também gerar os testes unitários em uma única etapa. Os testes passam, mas a equipe de QA descobre que o limite da faixa de imposto está incorreto em produção.
+question: O que causou essa falha de validação e como a desenvolvedora deve evitá-la?
+options:
+- id: a
+  text: O Copilot ignora arquivos de teste Python, a menos que estejam na raiz do repositório
+- id: b
+  text: Os testes unitários gerados pelo Copilot sempre falham quando executados no GitHub Actions
+- id: c
+  text: Os testes gerados por IA podem codificar a mesma premissa incorreta do código, a menos que as pessoas verifiquem as afirmações em relação aos requisitos
+- id: d
+  text: Habilitar a filtragem de código público remove operadores matemáticos das afirmações dos testes unitários
+explanation:
+  correct: Se o Copilot gerar tanto a implementação quanto os testes com base em uma especificação ambígua, os testes poderão confirmar o comportamento com bugs; os desenvolvedores precisam verificar as afirmações dos testes em relação aos requisitos reais do negócio.
+  wrong:
+    a: A descoberta de testes depende da configuração do executor de testes, não de o Copilot ignorar subdiretórios.
+    b: Os testes gerados pelo Copilot são executados normalmente em CI quando configurados para o executor de testes do projeto.
+    d: A correspondência de código público verifica similaridade substancial com repositórios públicos e não remove operadores aritméticos.

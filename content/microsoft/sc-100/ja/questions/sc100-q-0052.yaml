@@ -1,0 +1,20 @@
+id: sc100-q-0052
+exam: sc-100
+lang: ja
+scenario: コンプライアンスチームは、Confidential の Sensitivity Label が付いたファイルを、企業の Windows 11 ノート PC から USB フラッシュドライブにコピーしたり、未承認の Web サイトにアップロードしたりすることを防ぎたいと考えています。
+question: これらの制限をエンドポイント上で直接適用する Microsoft Purview の機能はどれですか？
+options:
+- id: a
+  text: Azure Private Link
+- id: b
+  text: Azure Site Recovery
+- id: c
+  text: Microsoft Entra B2B Direct Connect
+- id: d
+  text: Sensitivity Labels と統合された Microsoft Purview Endpoint DLP
+explanation:
+  correct: Purview Endpoint DLP は Sensitivity Labels と SIT に基づき、Windows および macOS デバイスで許可されていないファイル操作 (USB へのコピー、印刷、未承認ブラウザーからのアップロード、RDP クリップボードの使用) を監視してブロックします。
+  wrong:
+    a: Azure Private Link は、Azure PaaS サービスへのプライベート VNet アクセスを保護します。
+    b: Azure Site Recovery は VM の災害復旧レプリケーションを処理します。
+    c: B2B Direct Connect は、組織間で Teams の共有チャネルを構成します。

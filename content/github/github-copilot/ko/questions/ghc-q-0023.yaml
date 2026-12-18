@@ -1,0 +1,20 @@
+id: ghc-q-0023
+exam: github-copilot
+lang: ko
+scenario: 플랫폼 팀은 두 개의 architecture 저장소, incident 메모, design 문서를 결합한 최신 지식 기반을 만들고자 합니다. 신규 입사자가 파일 변경에 맞춰 동기화되는 자료를 바탕으로 질문할 수 있어야 합니다.
+question: 이 작업 흐름에 맞게 설계된 GitHub Copilot 기능은 무엇인가요?
+options:
+- id: a
+  text: Next Edit Suggestions
+- id: b
+  text: Copilot CLI `/undo`
+- id: c
+  text: Copilot Spaces
+- id: d
+  text: Copilot REST API `/billing/seats`
+explanation:
+  correct: Copilot Spaces를 사용하면 팀이 저장소, 코드, PR, issue, 메모, 업로드 파일을 동기화 및 공유 가능한 context로 구성해 근거에 기반한 답변을 얻을 수 있습니다.
+  wrong:
+    a: Next Edit Suggestions는 활성 코드 파일에서 이어질 편집 내용을 예측합니다.
+    b: '`/undo`는 로컬 CLI 편집과 대화 단계를 되돌립니다.'
+    d: '`/billing/seats`는 seat 할당을 조회하는 조직 REST API endpoint입니다.'

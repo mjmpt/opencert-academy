@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: zh-hans
+scenario: 攻击者使用中间人攻击 (AiTM) 网络钓鱼窃取用户有效的 Microsoft 365 会话令牌，并试图从外部云 VPS 重放该令牌。
+question: 由于攻击者位于公司 Global Secure Access 客户端隧道之外，哪项 Global Secure Access 和 Conditional Access 控件可以立即阻止被盗会话令牌？
+options:
+- id: a
+  text: 将令牌生命周期延长到 90 天
+- id: b
+  text: 为用户分配 User-Assigned Managed Identity
+- id: c
+  text: 将 Microsoft Entra Internet Access Microsoft Traffic Profile 与要求 All Compliant Network locations 的 Conditional Access 策略配合使用
+- id: d
+  text: 禁用 Continuous Access Evaluation
+explanation:
+  correct: 在 Conditional Access 中要求 Compliant Network，可确保对 Microsoft 365/Entra 的请求除非经过经过身份验证的 Global Secure Access 通道，否则会立即被拒绝。
+  wrong:
+    a: 延长令牌生命周期会扩大令牌重放窗口，无法阻止外部重用令牌。
+    b: Managed Identities 适用于 Azure 计算资源，不适用于人工用户的浏览器会话。
+    d: 禁用 CAE 会延缓对已泄露会话的撤销。

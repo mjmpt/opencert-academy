@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: de
+scenario: Eine Dockerfile für einen AI-Dienst beginnt mit FROM myacr.azurecr.io/base/python-ml:3.11. Aus Sicherheitsgründen muss das Anwendungsimage automatisch neu erstellt und pytest ausgeführt werden, sobald das Basisimage Betriebssystem-Sicherheitspatches erhält.
+question: Was sollten Sie in Azure Container Registry konfigurieren?
+options:
+- id: a
+  text: Eine mehrstufige ACR Task mit aktiviertem Trigger für Aktualisierungen des Basisimages
+- id: b
+  text: Eine Premium-Aufbewahrungsrichtlinie für nicht getaggte Manifeste
+- id: c
+  text: Einen App Service-Bereitstellungsslot mit aktiviertem Auto-Swap
+- id: d
+  text: Einen einmaligen az acr build-Befehl in einem lokalen Shell-Skript
+explanation:
+  correct: Eine persistente mehrstufige ACR Task mit aktivierten Triggern für Basisimages überwacht das FROM-Image auf Aktualisierungen, erstellt das Image neu, führt den Test-Container-Schritt aus und pusht das Image nur, wenn die Tests erfolgreich sind.
+  wrong:
+    b: Aufbewahrungsrichtlinien bereinigen alte, nicht getaggte Manifeste und lösen keine Image-Neuerstellungen aus.
+    c: App Service-Bereitstellungsslots verwalten den Wechsel zwischen laufenden Web-Apps, anstatt Container-Images bei Patches für vorgelagerte Basisimages neu zu erstellen.
+    d: az acr build ist ein manueller Quick Task, der keinen Trigger zur Überwachung vorgelagerter Basisimages dauerhaft einrichtet.

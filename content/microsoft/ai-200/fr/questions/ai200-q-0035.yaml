@@ -1,0 +1,20 @@
+id: ai200-q-0035
+exam: ai-200
+lang: fr
+scenario: Un worker OCR reçoit des tâches PDF depuis une file d’attente Azure Service Bus dont LockDuration est de 60 secondes. Le traitement des PDF complexes prend régulièrement 150 secondes, ce qui provoque des livraisons en double et finit par envoyer les messages dans la file de lettres mortes.
+question: Que devez-vous configurer dans le worker Python ServiceBusClient ?
+options:
+- id: a
+  text: Passez le récepteur en mode ReceiveAndDelete
+- id: b
+  text: Réduisez MaxDeliveryCount de 10 à 1
+- id: c
+  text: Utilisez le mode PeekLock et inscrivez les messages auprès d’AutoLockRenewer avec une durée maximale de renouvellement de 300 secondes
+- id: d
+  text: Appelez abandon_message toutes les 30 secondes pendant que le traitement continue
+explanation:
+  correct: PeekLock associé à AutoLockRenewer prolonge automatiquement le verrou du message en arrière-plan pendant le traitement OCR de longue durée, évitant ainsi l’expiration du verrou et les livraisons en double.
+  wrong:
+    a: ReceiveAndDelete supprime immédiatement le message à sa livraison ; une panne entraîne donc la perte définitive de la tâche.
+    b: Réduire MaxDeliveryCount envoie les tâches dans la file de lettres mortes encore plus rapidement.
+    d: abandon_message libère immédiatement le verrou et remet la tâche dans la file pour qu’un autre worker la traite.

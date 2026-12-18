@@ -1,0 +1,20 @@
+id: ghc-q-0004
+exam: github-copilot
+lang: ko
+scenario: 쓰기 권한이 없는 기여자가 공개 리포지토리의 이슈에 숨겨진 지침이 담긴 댓글을 남겨 Copilot cloud agent가 리포지토리 비밀 정보를 유출하도록 유도합니다.
+question: Copilot cloud agent는 기본적으로 이 위험을 어떻게 완화하나요?
+options:
+- id: a
+  text: 프롬프트를 실행한 뒤 이슈 댓글을 자동으로 삭제합니다
+- id: b
+  text: 기여자가 로컬에서 빌드를 실행할 수 있도록 임시 쓰기 토큰을 부여합니다
+- id: c
+  text: main에 푸시하기 전에 댓글을 조직 소유자의 이메일로 전달합니다
+- id: d
+  text: 쓰기 권한이 있는 사용자만 실행을 요청할 수 있으며, 쓰기 권한이 없는 사용자의 댓글은 agent에 표시되지 않습니다
+explanation:
+  correct: 리포지토리에 쓰기 권한이 있는 사용자만 Copilot cloud agent 실행을 요청할 수 있으며, 쓰기 권한이 없는 사용자의 댓글은 agent에 전달되지 않습니다.
+  wrong:
+    a: Copilot cloud agent는 권한이 없는 댓글 작성자의 프롬프트를 실행하거나 이슈 댓글을 삭제하지 않습니다.
+    b: Copilot cloud agent는 기여자의 권한을 높이거나 외부 댓글 작성자에게 쓰기 토큰을 부여하지 않습니다.
+    c: 권한이 없는 댓글은 main에 푸시하기 위한 승인 이메일로 전달되는 대신 agent 컨텍스트에서 제외됩니다.

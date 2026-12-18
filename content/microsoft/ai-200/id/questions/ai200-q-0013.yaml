@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: id
+scenario: Revisi Azure Container Apps yang baru di-deploy tertahan dalam status Activating, dan log konsol aplikasi tidak menampilkan baris apa pun.
+question: Perintah mana yang menampilkan alasan kegagalan penarikan image platform, pengikatan secret, atau probe?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Log sistem Container Apps (--type system / ContainerAppSystemLogs_CL) mencatat kejadian siklus hidup platform seperti kegagalan penarikan dari ACR, kesalahan referensi Key Vault, dan kegagalan probe.
+  wrong:
+    b: Log konsol (--type console) hanya merekam stdout/stderr setelah container mulai berjalan.
+    c: Menampilkan daftar repository ACR tidak menunjukkan kesalahan aktivasi Container Apps.
+    d: kubectl menargetkan cluster AKS, bukan Azure Container Apps terkelola.

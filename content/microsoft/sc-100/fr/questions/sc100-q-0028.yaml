@@ -1,0 +1,16 @@
+id: sc100-q-0028
+exam: sc-100
+lang: fr
+scenario: "Une fintech européenne doit s'assurer que les développeurs ne peuvent pas provisionner de ressources Azure en dehors des régions de l'UE et que chaque nouveau Key Vault déploie automatiquement des paramètres de diagnostic envoyant les journaux AuditEvent vers l'espace de travail Log Analytics central Management."
+question: "Quels effets Azure Policy devez-vous configurer dans l'initiative de conformité ?"
+options:
+  - { id: a, text: "Azure RBAC Contributor attribué au Tenant Root Group" }
+  - { id: b, text: "Audit sur les deux stratégies sans remédiation" }
+  - { id: c, text: "Disabled sur Allowed locations et Deny sur les paramètres de diagnostic" }
+  - { id: d, text: "Deny sur la stratégie Allowed locations et DeployIfNotExists sur la stratégie des paramètres de diagnostic" }
+explanation:
+  correct: "Deny bloque les déploiements hors UE au moment de l'admission, tandis que DeployIfNotExists provisionne automatiquement les paramètres de diagnostic manquants via une Managed Identity."
+  wrong:
+    a: "RBAC Contributor contrôle qui peut déployer, et non les restrictions régionales ni le routage automatisé des journaux."
+    b: "Audit journalise la non-conformité sans empêcher les déploiements hors UE ni déployer les paramètres de diagnostic manquants."
+    c: "Désactiver le contrôle de localisation compromet la résidence des données, et Deny sur les paramètres de diagnostic ne les déploie pas automatiquement."

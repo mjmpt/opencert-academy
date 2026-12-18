@@ -1,0 +1,20 @@
+id: ghc-q-0014
+exam: github-copilot
+lang: ja
+scenario: DevOps エンジニアが、npm を使って Ubuntu Linux のビルドワークステーションに GitHub Copilot CLI をインストールしようとしています。
+question: 必要な前提条件とインストールコマンドはどれですか？
+options:
+- id: a
+  text: Python 3.8 と `pip install github-copilot-cli`
+- id: b
+  text: Node.js 22 以降と `npm install -g @github/copilot`
+- id: c
+  text: Docker Desktop と `winget install GitHub.Copilot`
+- id: d
+  text: npm は macOS に限られるため、Homebrew のみ
+explanation:
+  correct: npm を使って各プラットフォームに GitHub Copilot CLI をインストールするには、Node.js 22 以降が必要です。実行するコマンドは `npm install -g @github/copilot` です。
+  wrong:
+    a: Copilot CLI は、Python パッケージの `pip install github-copilot-cli` でインストールするものではありません。
+    c: WinGet は Windows 用であり、Ubuntu Linux 用ではありません。
+    d: Node.js 22 以降があれば、npm によるインストールは Linux、macOS、Windows で利用できます。

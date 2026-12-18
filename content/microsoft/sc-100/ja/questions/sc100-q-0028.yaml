@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: ja
+scenario: 欧州のフィンテック企業は、開発者が EU 以外のリージョンに Azure リソースをデプロイできないようにする必要があります。また、新しく作成されたすべての Key Vault に診断設定を自動的に構成し、AuditEvent ログを中央の Management Log Analytics workspace に送信する必要があります。
+question: コンプライアンス イニシアティブで、どの Azure Policy エフェクトを構成すべきですか？
+options:
+- id: a
+  text: Tenant Root Group に Azure RBAC Contributor を割り当てる
+- id: b
+  text: どちらのポリシーも修復なしの Audit にする
+- id: c
+  text: Allowed locations を Disabled にし、診断設定を Deny にする
+- id: d
+  text: Allowed locations ポリシーを Deny にし、診断設定ポリシーを DeployIfNotExists にする
+explanation:
+  correct: Deny は EU 以外へのデプロイを受け付け時点でブロックします。DeployIfNotExists は Managed Identity を使用して、不足している診断設定を自動的に構成します。
+  wrong:
+    a: RBAC Contributor はデプロイできるユーザーを制御しますが、リソースのリージョン制限やログ転送の自動化は行いません。
+    b: Audit は非準拠を記録するだけで、EU 以外へのデプロイを阻止せず、不足している診断設定も構成しません。
+    c: リージョンのチェックを無効にするとデータ レジデンシー要件を満たせず、診断設定を Deny にしても自動的には構成されません。

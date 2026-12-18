@@ -1,0 +1,20 @@
+id: sc100-q-0012
+exam: sc-100
+lang: zh-hant
+scenario: 某工程組織正將生成式 AI agents 導入客戶服務工作流程，同時透過 CI/CD 管線建置微服務。目前的威脅模型只考量 STRIDE Web 威脅。
+question: 在安全 AI 採用策略中，應整合哪些額外的威脅分類法和 CAF DevSecOps 作法？
+options:
+- id: a
+  text: 在 Dev、Staging 和 Production CI/CD runners 之間共用一個靜態用戶端密碼
+- id: b
+  text: 在 GitHub 中停用程式碼審查，以加快模型部署速度
+- id: c
+  text: 將提示範本和 RAG grounding 資料集存放在可匿名公開存取的 Blob 容器中
+- id: d
+  text: 在威脅模型中納入 MITRE ATLAS 和 OWASP Top 10 for LLM Applications，並在發布前執行自動化 IaC 掃描和 AI red-teaming
+explanation:
+  correct: CAF 安全 AI 採用會以 MITRE ATLAS 和 OWASP Top 10 for LLMs 擴充 STRIDE，並納入自動化 IaC／管線閘控、Prompt Shields，以及在正式環境推廣前執行對抗式 AI red-teaming。
+  wrong:
+    a: 跨環境共用靜態密碼會讓 Dev 工作流程有機會危及 Production。
+    b: 移除同儕和自動化程式碼審查會增加供應鏈和邏輯缺陷。
+    c: 公開容器會暴露專有 grounding 資料，並可能遭到間接資料投毒。

@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: ar
+scenario: يستخدم مسار تضمين البيانات Cosmos DB change feed لإبقاء فهرس البحث متزامنًا عند إدراج المقالات المصدرية أو تحديثها أو حذفها باستخدام delete_item أو بانتهاء TTL.
+question: لماذا أخفق المسار الأولي المبني على الوضع الافتراضي Latest version في التقاط عمليات الحذف النهائي، وكيف يمكن التقاطها؟
+options:
+- id: a
+  text: لا يتضمن وضع Latest version عمليات الحذف وانتهاء TTL؛ بدّل إلى وضع All versions and deletes أو استخدم علامات الحذف المنطقي قبل الإزالة
+- id: b
+  text: كان تقسيم lease container بحسب /id بدلًا من /tenantId
+- id: c
+  text: يكون change feed معطّلًا افتراضيًا في حسابات Cosmos DB إلى أن يُفعّل على lease container
+- id: d
+  text: لا يصدر وضع Latest version عمليات الحذف إلا عند تمكين Strong consistency
+explanation:
+  correct: يصدر وضع change feed الافتراضي Latest version عمليات الإدراج والتحديث فقط؛ أما وضع All versions and deletes فيلتقط عمليات الحذف النهائي وانتهاء TTL مباشرةً، أو يمكنك كتابة تحديث للحذف المنطقي أولًا.
+  wrong:
+    b: تقسيم lease container بحسب /id هو التصميم القياسي المطلوب لـ Change Feed Processor.
+    c: يكون change feed مفعّلًا افتراضيًا في جميع حسابات Cosmos DB.
+    d: لا يضيف مستوى اتساق الحساب أحداث الحذف إلى وضع Latest version.

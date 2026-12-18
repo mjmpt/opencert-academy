@@ -1,0 +1,16 @@
+id: sc100-q-0014
+exam: sc-100
+lang: fr
+scenario: "Lors d'une enquête sur une compromission de messagerie professionnelle, le service juridique exige des preuves cryptographiques et forensiques montrant si un attaquant a réellement lu certains e-mails confidentiels via Graph API ou IMAP, ainsi qu'une rétention de 2 ans des journaux d'audit Microsoft 365."
+question: "Quelle capacité d'audit devez-vous inclure dans l'architecture des opérations de sécurité ?"
+options:
+  - { id: a, text: "Microsoft Purview Audit (Standard) avec une rétention par défaut de 180 jours" }
+  - { id: b, text: "Microsoft Purview Audit (Premium) avec les événements forensiques MailItemsAccessed et des stratégies de rétention d'audit étendues" }
+  - { id: c, text: "Les paramètres de diagnostic Azure Activity Log uniquement" }
+  - { id: d, text: "Les journaux de récupération de mots de passe Windows LAPS" }
+explanation:
+  correct: "Purview Audit (Premium) active la télémétrie forensique MailItemsAccessed pour déterminer quels messages ont été lus ou synchronisés et fournit une rétention par défaut de 1 an (extensible jusqu'à 10 ans en module complémentaire)."
+  wrong:
+    a: "Audit (Standard) conserve les journaux 180 jours et n'inclut pas la journalisation forensique intelligente MailItemsAccessed."
+    c: "Les journaux Azure Activity Log enregistrent les opérations du plan de contrôle ARM, et non l'accès aux éléments de boîte aux lettres Exchange."
+    d: "Les journaux Windows LAPS suivent les lectures de mots de passe d'administrateur local sur les appareils Windows."

@@ -1,0 +1,16 @@
+id: sc100-q-0030
+exam: sc-100
+lang: de
+scenario: "Eine Organisation betreibt Workloads auf Azure, AWS und GCP und benötigt eine kontinuierliche automatisierte Bewertung nach PCI DSS v4 und ISO 27001 über alle drei Cloud-Anbieter hinweg in einem Dashboard mit SLA-verfolgter Zuständigkeit für die Behebung."
+question: "Welche Konfiguration von Defender for Cloud erfüllt diese Anforderung?"
+options:
+  - { id: a, text: "Ausschließlich Foundational CSPM (kostenlose Stufe) ohne AWS- oder GCP-Konnektoren nutzen" }
+  - { id: b, text: "Defender CSPM aktivieren, AWS- und GCP-Organisationskonnektoren verbinden, die Standards PCI DSS und ISO 27001 hinzufügen und Governance Rules konfigurieren" }
+  - { id: c, text: "Microsoft Intune auf AWS S3-Buckets installieren" }
+  - { id: d, text: "Fehlerhafte Ressourcen automatisch über Sentinel-Automatisierungsregeln löschen" }
+explanation:
+  correct: "Defender CSPM ermöglicht branchenspezifische Compliance-Standards (PCI DSS, ISO 27001) über Azure-, AWS- und GCP-Konnektoren hinweg, während Governance Rules Verantwortliche und Behebungs-SLAs zuweisen."
+  wrong:
+    a: "Foundational CSPM prüft nur MCSB und bietet weder branchenspezifische Compliance-Standards wie PCI DSS noch Governance Rules."
+    c: "Microsoft Intune verwaltet Endpunkte und mobile Apps und keine Cloud-Objektspeicher-Buckets."
+    d: "Das automatische Löschen produktiver Ressourcen verursacht Ausfälle statt strukturierter Compliance-Governance."

@@ -1,0 +1,20 @@
+id: ghc-q-0041
+exam: github-copilot
+lang: es
+scenario: Un desarrollador pide a Copilot Chat que revise un módulo de C++ y recibe consejos genéricos y superficiales en lugar de comentarios rigurosos sobre memory safety y legibilidad.
+question: ¿Qué técnica de ingeniería de prompts de las prácticas recomendadas de GitHub ayuda a que Copilot se centre en criterios de revisión de nivel experto?
+options:
+- id: a
+  text: Asignar una persona específica, como un Senior C++ Developer centrado en la calidad y la eficiencia del código
+- id: b
+  text: Configurar `Suggestions matching public code` como Allow
+- id: c
+  text: Pegar el ejecutable binario compilado en Chat
+- id: d
+  text: Desactivar la indexación del repositorio
+explanation:
+  correct: Las prácticas recomendadas de GitHub aconsejan pedir a Copilot Chat que actúe como una persona específica, por ejemplo, un Senior C++ Developer que se preocupe por la calidad, la legibilidad y la eficiencia.
+  wrong:
+    b: La coincidencia con código público controla las comprobaciones de duplicación, no el nivel de profundidad de la revisión del código.
+    c: Los ejecutables binarios no son un contexto de código fuente legible para Chat.
+    d: Desactivar la indexación elimina contexto útil del espacio de trabajo en lugar de mejorar la calidad de la revisión.

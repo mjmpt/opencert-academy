@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: es
+scenario: Un desarrollador que trabaja en un portátil sin un daemon local de Docker necesita compilar una imagen de contenedor Linux a partir de un Dockerfile local e insertarla directamente en Azure Container Registry.
+question: ¿Qué comando lo realiza en un solo paso?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build ejecuta una tarea rápida en ACR Tasks que carga el contexto de compilación, compila la imagen en Azure y la inserta en el registro sin necesidad de un daemon local de Docker.
+  wrong:
+    a: az acr login --expose-token muestra un token de acceso de Entra para iniciar sesión en el registro, pero no compila ni inserta un Dockerfile.
+    b: az acr config retention update configura políticas de limpieza de manifiestos sin etiquetar.
+    c: az acr manifest list-metadata inspecciona manifiestos de imágenes existentes en lugar de compilar imágenes nuevas.

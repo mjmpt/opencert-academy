@@ -1,0 +1,20 @@
+id: sc300-q-0002
+exam: sc-300
+lang: zh-hant
+scenario: 某醫療機構的租用戶將高階主管帳戶和緊急存取帳戶放在一個容器中，確保即使是全租用戶範圍的 User Administrator 和 Global Administrator，除非在該容器中明確獲指派角色，否則也無法修改這些帳戶。
+question: 應設定什麼？
+options:
+- id: a
+  text: 動態 administrative unit
+- id: b
+  text: 受限管理 administrative unit
+- id: c
+  text: 目錄範圍的自訂 Microsoft Entra 角色
+- id: d
+  text: 可指派角色的安全性群組
+explanation:
+  correct: 受限管理 administrative unit 會阻止目錄範圍的系統管理員修改受保護物件，包括未在該 AU 明確獲指派角色的 Global Administrator。
+  wrong:
+    a: 標準動態 administrative unit 可委派權限，但不會阻止全租用戶範圍的系統管理員修改物件。
+    c: 自訂角色會授予權限，但不會阻止現有的全租用戶範圍 Global Administrator。
+    d: 可指派角色的群組允許將角色指派給群組，但無法保護其成員物件不受租用戶系統管理員修改。

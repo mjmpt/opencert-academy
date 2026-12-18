@@ -1,0 +1,16 @@
+id: sc300-q-0039
+exam: sc-300
+lang: fr
+scenario: "L'équipe de sécurité souhaite que les employés puissent accorder leur propre consentement uniquement aux applications OAuth provenant d'éditeurs Microsoft vérifiés qui demandent des autorisations de profil de base (openid, User.Read), tout en dirigeant toute autre demande d'application OAuth vers une file d'examen auditable."
+question: "Quels deux paramètres devez-vous configurer sous Applications d'entreprise > Consentement et autorisations (Enterprise applications > Consent and permissions) ?"
+options:
+  - { id: a, text: "Autoriser le consentement de l'utilisateur pour toutes les applications et désactiver les paramètres de consentement de l'administrateur" }
+  - { id: b, text: "Ajouter Mail.Read et Files.ReadWrite.All aux classifications d'autorisations Faible (Low)" }
+  - { id: c, text: "Sélectionner Autoriser le consentement de l'utilisateur pour les applications d'éditeurs vérifiés, pour les autorisations sélectionnées, classifier les étendues à faible impact et activer le workflow de consentement de l'administrateur" }
+  - { id: d, text: "Attribuer le rôle Application Developer à tous les employés" }
+explanation:
+  correct: "Limiter le consentement des utilisateurs aux éditeurs vérifiés et aux autorisations classées Faible par l'administrateur tout en activant le workflow de consentement de l'administrateur bloque l'hameçonnage par consentement illicite et redirige les demandes non approuvées vers des réviseurs."
+  wrong:
+    a: "Autoriser le consentement des utilisateurs pour toutes les applications permet à des applications non vérifiées de demander l'accès aux boîtes aux lettres et aux fichiers."
+    b: "Ajouter Mail.Read ou Files.ReadWrite.All à la classification Faible permet aux utilisateurs d'exposer des données sensibles à des applications externes."
+    d: "Application Developer accorde des droits d'inscription d'applications, et non de gouvernance du consentement OAuth."

@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: es
+scenario: Un embedding pipeline usa el change feed de Cosmos DB para mantener sincronizado un índice de búsqueda cuando se insertan, actualizan o eliminan artículos de origen mediante delete_item o la expiración de TTL.
+question: ¿Por qué el pipeline inicial, basado en el modo predeterminado Latest version, no detectó las eliminaciones definitivas y cómo puedes capturarlas?
+options:
+- id: a
+  text: El modo Latest version omite las eliminaciones y las expiraciones de TTL; cambia a All versions and deletes o usa indicadores de soft delete antes de eliminar
+- id: b
+  text: El lease container estaba particionado por /id en lugar de /tenantId
+- id: c
+  text: El change feed está deshabilitado de forma predeterminada en las cuentas de Cosmos DB hasta que se habilita en el lease container
+- id: d
+  text: El modo Latest version solo emite eliminaciones cuando está habilitada la coherencia Strong
+explanation:
+  correct: El modo predeterminado Latest version del change feed solo emite inserciones y actualizaciones; el modo All versions and deletes captura directamente las eliminaciones definitivas y las expiraciones de TTL (o puedes escribir primero una actualización de soft delete).
+  wrong:
+    b: Particionar el lease container por /id es el diseño estándar requerido para el Change Feed Processor.
+    c: El change feed está habilitado de forma predeterminada en todas las cuentas de Cosmos DB.
+    d: El nivel de coherencia de la cuenta no agrega eventos de eliminación al modo Latest version.

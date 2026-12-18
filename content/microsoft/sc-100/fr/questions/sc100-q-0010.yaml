@@ -1,0 +1,16 @@
+id: sc100-q-0010
+exam: sc-100
+lang: fr
+scenario: "Une entreprise qui migre 50 charges de travail vers Azure exécute actuellement tout dans un seul abonnement où les équipes applicatives détiennent les droits Contributor sur le pare-feu central et l'espace de travail Log Analytics. Vous concevez une topologie Azure landing zone."
+question: "Où doivent résider l'Azure Firewall central, le DDoS Protection Plan et l'espace de travail Log Analytics ?"
+options:
+  - { id: a, text: "Dans chaque groupe de ressources d'application landing zone afin que les équipes produit les contrôlent" }
+  - { id: b, text: "Dans des abonnements Platform dédiés (Connectivity et Management) sous le groupe d'administration Platform" }
+  - { id: c, text: "Dans le groupe d'administration Sandbox pour réduire les coûts de licence" }
+  - { id: d, text: "Dans l'abonnement Identity aux côtés des contrôleurs de domaine" }
+explanation:
+  correct: "Les Azure landing zones isolent la mise en réseau hub partagée (Azure Firewall, DDoS Plan) dans l'abonnement Platform Connectivity et la télémétrie centrale (Log Analytics, Sentinel) dans l'abonnement Platform Management."
+  wrong:
+    a: "Placer des contrôles de sécurité partagés dans les abonnements applicatifs permet aux Contributors des charges de travail de modifier les pare-feu ou de supprimer des journaux."
+    c: "Les abonnements Sandbox sont des environnements hors production isolés sans aucune connectivité d'entreprise."
+    d: "L'abonnement Platform Identity est réservé strictement aux services d'annuaire principaux tels que les contrôleurs de domaine AD DS."

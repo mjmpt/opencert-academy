@@ -1,0 +1,20 @@
+id: sc100-q-0041
+exam: sc-100
+lang: it
+scenario: 'Un’organizzazione esegue microservizi su Azure Kubernetes Service (AKS) e Azure Container Registry (ACR). Gli auditor segnalano tre rischi: gli amministratori scaricano ancora kubeconfig locale di amministrazione che aggira Entra MFA, i pod scaricano immagini pubbliche da Docker Hub e i segreti sono archiviati in etcd codificati in base64.'
+question: Quale combinazione di controlli per AKS e ACR risolve tutte e tre le criticità?
+options:
+- id: a
+  text: Abilitare Entra ID e Kubernetes RBAC con --disable-local-accounts, applicare Azure Policy per consentire i registri che puntano ad ACR privato e montare i segreti tramite Key Vault CSI Driver e Entra Workload ID
+- id: b
+  text: Abilitare l’account utente Admin di ACR e condividere la relativa password nelle variabili d’ambiente dei pod
+- id: c
+  text: 'Eseguire tutti i container con privileged: true e hostNetwork: true'
+- id: d
+  text: Consentire i download anonimi da Docker Hub e ruotare ogni settimana i kubeconfig locali
+explanation:
+  correct: La disabilitazione degli account locali applica Entra MFA/PIM a kubectl, Azure Policy per AKS blocca i registri non attendibili al di fuori di ACR privato ed Entra Workload ID con Key Vault CSI Driver elimina i segreti in chiaro in etcd.
+  wrong:
+    b: Abilitare gli utenti Admin di ACR e inserire le credenziali nelle variabili d’ambiente espone segreti statici.
+    c: I container privilegiati con rete host consentono l’immediata evasione dal nodo.
+    d: Consentire download pubblici arbitrari e usare kubeconfig locali lascia aperte le lacune nella sicurezza della supply chain e nell’aggiramento di MFA.

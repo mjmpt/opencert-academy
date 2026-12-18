@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: de
+scenario: Eine HTTP-ausgelöste Azure Function ruft eine aufwendige Azure OpenAI-Einbettungspipeline auf. Anrufer sollen einen x-functions-key-Header übergeben können, ohne den Host-Masterschlüssel weiterzugeben.
+question: Welche Autorisierungsebene sollten Sie für @app.route konfigurieren?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: Für HTTP-Trigger wird kein Parameter auth_level unterstützt
+explanation:
+  correct: AuthLevel.FUNCTION erfordert einen funktionsspezifischen Schlüssel oder einen Hostschlüssel, ohne den privilegierten _master-Administratorschlüssel offenzulegen.
+  wrong:
+    a: ANONYMOUS erlaubt nicht authentifizierte öffentliche Anforderungen ohne Schlüsselprüfung.
+    b: ADMIN erfordert den Hostschlüssel _master, der für administrative Runtime-APIs vorgesehen ist.
+    d: auth_level ist ein standardmäßiger Parameter von @app.route im Python-v2-Modell.

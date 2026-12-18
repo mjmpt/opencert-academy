@@ -1,0 +1,20 @@
+id: ghc-q-0017
+exam: github-copilot
+lang: pt-br
+scenario: Durante uma sessão interativa do Copilot CLI em um diretório que não foi inicializado como repositório Git, o Copilot edita incorretamente dois arquivos de configuração. A sessão agora está ociosa.
+question: Como o desenvolvedor pode restaurar os arquivos alterados pelo Copilot sem sair do Copilot CLI?
+options:
+- id: a
+  text: Executar /undo ou /rewind (ou pressionar Esc duas vezes) e escolher restaurar a conversa e os arquivos alterados
+- id: b
+  text: Isso é impossível porque a reversão do Copilot CLI só funciona em repositórios Git inicializados
+- id: c
+  text: Executar copilot init --reset para substituir a pasta por modelos padrão
+- id: d
+  text: Pressionar Ctrl + C duas vezes para reverter todas as edições concluídas nos arquivos em disco
+explanation:
+  correct: Quando o Copilot CLI está ocioso, `/undo` (alias de `/rewind`) ou pressionar `Esc` duas vezes permite voltar no histórico da conversa e restaurar os arquivos alterados pelo Copilot, inclusive fora de repositórios Git.
+  wrong:
+    b: A reversão do Copilot CLI funciona em qualquer diretório, inclusive em pastas que não são repositórios Git, para arquivos modificados pelo Copilot.
+    c: '`copilot init` inicializa instruções personalizadas em vez de reverter arquivos editados arbitrariamente.'
+    d: '`Ctrl + C` cancela uma operação em andamento; não desfaz alterações concluídas nos arquivos.'

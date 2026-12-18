@@ -1,0 +1,16 @@
+id: sc100-q-0019
+exam: sc-100
+lang: fr
+scenario: "Une organisation hybride utilise AD FS pour l'authentification cloud. Lors d'une revue exécutive de résilience, il apparaît que si un ransomware paralyse le datacenter sur site, les utilisateurs ne peuvent plus se connecter aux portails Microsoft 365 ou Azure."
+question: "Quel changement d'identité hybride supprime la dépendance de disponibilité sur site et ajoute la détection des identifiants compromis ?"
+options:
+  - { id: a, text: "Désactiver Microsoft Entra ID Protection et s'appuyer sur Windows NTLM local" }
+  - { id: b, text: "Passer d'AD FS à Pass-through Authentication (PTA) avec un seul agent sur site" }
+  - { id: c, text: "Migrer l'authentification d'AD FS vers Microsoft Entra Password Hash Synchronization (PHS) avec desktop SSO et conserver deux comptes d'urgence (break-glass) uniquement cloud" }
+  - { id: d, text: "Déplacer tous les certificats de signature de jetons AD FS vers un dépôt GitHub public pour la reprise" }
+explanation:
+  correct: "Password Hash Synchronization authentifie directement les utilisateurs cloud dans Entra ID même lorsque les contrôleurs de domaine sur site sont hors ligne et active la détection des identifiants compromis dans Entra ID Protection."
+  wrong:
+    a: "Désactiver ID Protection et utiliser NTLM affaiblit la sécurité d'authentification et empêche la résilience cloud."
+    b: "PTA valide les mots de passe en direct auprès des contrôleurs de domaine sur site, maintenant la dépendance aux pannes sur site."
+    d: "Exposer les certificats de signature de jetons AD FS permet aux attaquants de forger des jetons Golden SAML."

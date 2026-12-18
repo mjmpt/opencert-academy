@@ -1,0 +1,16 @@
+id: sc100-q-0047
+exam: sc-100
+lang: fr
+scenario: "Un attaquant utilise une attaque de hameçonnage adversary-in-the-middle (AiTM) pour dérober le jeton de session Microsoft 365 valide d'un utilisateur et tente de le rejouer depuis un VPS cloud externe."
+question: "Quel contrôle Global Secure Access et Conditional Access bloque immédiatement le jeton de session volé parce que l'attaquant se trouve hors du tunnel client Global Secure Access de l'entreprise ?"
+options:
+  - { id: a, text: "Augmenter la durée de vie du jeton à 90 jours" }
+  - { id: b, text: "Attribuer à l'utilisateur une User-Assigned Managed Identity" }
+  - { id: c, text: "Microsoft Entra Internet Access Microsoft Traffic Profile associé à une stratégie Conditional Access exigeant All Compliant Network locations" }
+  - { id: d, text: "Désactiver Continuous Access Evaluation" }
+explanation:
+  correct: "Exiger Compliant Network dans Conditional Access garantit que les requêtes vers Microsoft 365 et Entra sont immédiatement rejetées à moins qu'elles ne transitent par le canal authentifié Global Secure Access."
+  wrong:
+    a: "Des durées de vie de jeton plus longues augmentent la fenêtre de rejeu au lieu d'empêcher la réutilisation externe du jeton."
+    b: "Les Managed Identities s'appliquent aux ressources de calcul Azure, et non aux sessions de navigateur humaines."
+    d: "Désactiver CAE ralentit la révocation des sessions compromises."

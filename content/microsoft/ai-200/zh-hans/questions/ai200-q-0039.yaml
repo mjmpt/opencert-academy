@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: zh-hans
+scenario: 某个 ingestion producer 会将文档元数据发布到 Service Bus topic。一个 subscription 需要接收 priority = 'high' OR doc_type = 'contract' 的消息，而网络重试偶尔会重新发送同一次上传。
+question: 哪种组合可以同时处理路由和重复消息去重？
+options:
+- id: a
+  text: 使用 TrueFilter，并在创建 topic 后启用重复检测
+- id: b
+  text: 只将 priority 和 doc_type 放入 JSON body，并添加 Correlation filter
+- id: c
+  text: 将 priority 和 doc_type 放入 application_properties，添加 SQL filter，设置确定性的 message_id，并在创建 topic 时启用重复检测
+- id: d
+  text: 使用 Event Grid 和 Service Bus Basic tier topic
+explanation:
+  correct: SQL filters 支持对 application_properties 使用 OR 表达式；在 topic 创建时启用的 broker duplicate detection 会对 message_id 相同的消息去重。
+  wrong:
+    a: TrueFilter 会接收所有消息，而且无法在 topic 创建后启用 RequiresDuplicateDetection。
+    b: Service Bus filters 无法读取 JSON body，而 Correlation filters 会以 AND 而非 OR 的方式组合条件。
+    d: Service Bus Basic tier 不支持 topics 或 subscriptions。

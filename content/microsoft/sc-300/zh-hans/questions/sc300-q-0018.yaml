@@ -1,0 +1,16 @@
+id: sc300-q-0018
+exam: sc-300
+lang: zh-hans
+scenario: "某受监管的工程组织通过内部 PKI 颁发 X.509 智能卡，并希望用户直接使用智能卡登录 Microsoft Entra ID，而无需部署或维护 AD FS 服务器。"
+question: "您应实施哪项功能？"
+options:
+  - { id: a, text: "Microsoft Entra 密码保护 DC 代理" }
+  - { id: b, text: "配置了受信任 CA 和公共 HTTP CRL 的 Microsoft Entra 基于证书的身份验证 (CBA)" }
+  - { id: c, text: "直通身份验证 (PTA) 代理" }
+  - { id: d, text: "基于组的许可" }
+explanation:
+  correct: "Microsoft Entra CBA 直接对照已上传的 CA 和可访问的 HTTP CRL 验证 X.509 客户端证书，无需联合 AD FS。"
+  wrong:
+    a: "密码保护用于在 AD DC 上阻止弱密码，不用于验证 X.509 证书。"
+    c: "PTA 验证 AD 密码，不验证智能卡证书。"
+    d: "基于组的许可用于分配 SKU，不配置身份验证方法。"

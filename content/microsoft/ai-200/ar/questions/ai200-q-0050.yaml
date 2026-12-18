@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: ar
+scenario: يستدعي Python API عالي الإنتاجية SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') داخل معالج كل مسار HTTP وارد، ما يؤدي إلى استجابات تحديد المعدل 429 من Key Vault.
+question: كيف ينبغي تعديل استرجاع الأسرار في التطبيق؟
+options:
+- id: a
+  text: استبدل DefaultAzureCredential برمز SAS مضمّن في الشيفرة
+- id: b
+  text: أعد استخدام SecretClient مفرد، وخزّن قيمة السر مؤقتًا في الذاكرة مع TTL، واحذف معامل الإصدار كي تلتقط عملية التحديث التدويرات
+- id: c
+  text: مرّر GUID صريحًا لإصدار السر في كل طلب
+- id: d
+  text: عطّل soft-delete في Key Vault
+explanation:
+  correct: يؤدي تخزين السر مؤقتًا في الذاكرة مع TTL (بالإضافة إلى فرض التحديث عند أخطاء المصادقة) وإعادة استخدام SecretClient إلى إزالة استدعاءات Key Vault لكل طلب وتفادي تحديد المعدل 429.
+  wrong:
+    a: يستخدم Key Vault رموز Entra ID بدلًا من رموز SAS، كما أن نوع المصادقة لا يلغي تحديد معدل الطلبات.
+    c: يظل استدعاء get_secret في كل طلب يؤدي إلى تحديد المعدل 429، كما أن تثبيت إصدار يمنع التقاط التدوير.
+    d: ميزة soft-delete إلزامية ولا علاقة لها بحدود معدل API.

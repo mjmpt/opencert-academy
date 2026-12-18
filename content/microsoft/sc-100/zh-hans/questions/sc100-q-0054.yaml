@@ -1,0 +1,20 @@
+id: sc100-q-0054
+exam: sc-100
+lang: zh-hans
+scenario: 某组织希望统一查看 GitHub 和 Azure DevOps 存储库中泄露的 Git 密钥、有漏洞的开源依赖项和 IaC 配置错误，并将这些问题直接映射到 Azure 中受影响的云资源。
+question: 哪项功能可提供这种代码到云的安全集成？
+options:
+- id: a
+  text: Microsoft Purview Records Management
+- id: b
+  text: Microsoft Defender for Cloud DevOps Security 与 GitHub 和 Azure DevOps 连接器
+- id: c
+  text: Azure Bastion Standard
+- id: d
+  text: Microsoft Entra Verified ID
+explanation:
+  correct: Defender for Cloud DevOps Security 可连接 GitHub、Azure DevOps 和 GitLab，展示存储库安全态势、支持 PR 注释，并将代码问题直接映射到云攻击路径。
+  wrong:
+    a: Purview Records Management 用于管理文档的法律保留和处置。
+    c: Azure Bastion 用于安全地交互访问 VM 控制台。
+    d: Entra Verified ID 用于签发去中心化可验证凭据。

@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: es
+scenario: Un equipo de operaciones quiere notificaciones inmediatas cada minuto a una lista de distribución de correo del equipo de guardia y a un webhook cuando DeadletteredMessages de Service Bus supera cero, además de una alerta independiente cuando la latencia p95 personalizada de RAG supera los 3 segundos.
+question: ¿Qué configuración de alertas de Azure Monitor es la más adecuada?
+options:
+- id: a
+  text: Una consulta KQL manual que un ingeniero ejecuta una vez por semana
+- id: b
+  text: Una Activity Log Alert para los recuentos de mensajes sin salida de Service Bus, sin un Action Group
+- id: c
+  text: Dos Log Search Alerts que consultan AzureActivity cada 60 minutos
+- id: d
+  text: Una Metric Alert sobre DeadletteredMessages de Service Bus y una Log Search Alert (KQL) sobre AppRequests, ambas conectadas a un Action Group
+explanation:
+  correct: Las alertas de métricas evalúan rápidamente contadores numéricos de la plataforma, como DeadletteredMessages, con una frecuencia de un minuto; las Log Search Alerts evalúan consultas KQL de percentiles sobre AppRequests; y los Action Groups envían notificaciones y llamadas a webhooks.
+  wrong:
+    a: Las consultas manuales semanales no detectan a tiempo los incidentes en producción.
+    b: Las Activity Log Alerts supervisan operaciones de administración de ARM, no recuentos de mensajes, y las alertas sin Action Groups no envían notificaciones.
+    c: AzureActivity no contiene recuentos de colas de Service Bus ni datos de latencia de AppRequests.

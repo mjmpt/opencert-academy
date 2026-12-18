@@ -1,0 +1,20 @@
+id: ghc-q-0031
+exam: github-copilot
+lang: pt-br
+scenario: Um desenvolvedor edita o meio de uma função TypeScript que já contém tratamento de erros e instruções `return` abaixo do cursor. O Copilot sugere uma conclusão que se encaixa perfeitamente no código após o cursor.
+question: Qual técnica de pré-processamento permite que o Copilot considere tanto o código antes quanto depois do cursor?
+options:
+- id: a
+  text: Streaming de logs de auditoria para SIEM
+- id: b
+  text: Sincronização do Copilot Spaces
+- id: c
+  text: Fill-in-the-Middle (FIM)
+- id: d
+  text: Truncamento de código público no pós-processamento
+explanation:
+  correct: O pré-processamento Fill-in-the-Middle (FIM) passa ao modelo tanto o prefixo anterior quanto o sufixo posterior ao cursor, para que ele alinhe as conclusões com o código abaixo do cursor.
+  wrong:
+    a: O streaming de logs de auditoria exporta eventos de governança empresarial para um SIEM.
+    b: O Copilot Spaces sincroniza o contexto de repositórios e documentos para perguntas e respostas, em vez de montar prefixos e sufixos no nível do cursor.
+    d: As verificações de código público de saída são executadas após a inferência, em vez de montar o contexto do editor com prefixo e sufixo.

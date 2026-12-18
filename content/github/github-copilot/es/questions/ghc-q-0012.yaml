@@ -1,0 +1,20 @@
+id: ghc-q-0012
+exam: github-copilot
+lang: es
+scenario: Un desarrollador usa Copilot Business en un repositorio propiedad de una organización donde un administrador configuró exclusiones de contenido para `/secrets/**`. El desarrollador observa que Copilot Chat aún infiere tipos de parámetros a partir de un archivo TypeScript excluido mientras edita un archivo que llama a ese código y no está excluido.
+question: ¿Por qué puede ocurrir esto y qué demuestra sobre las exclusiones de contenido?
+options:
+- id: a
+  text: La exclusión de contenido solo se aplica a los planes Copilot Free, no a Copilot Business
+- id: b
+  text: Las exclusiones deshabilitan las completaciones en línea solo cuando el desarrollador usa Neovim
+- id: c
+  text: Las exclusiones solo bloquean archivos JavaScript e ignoran las interfaces TypeScript
+- id: d
+  text: El servidor de lenguaje del IDE puede proporcionar indirectamente metadatos de símbolos, tipos y hover de archivos excluidos
+explanation:
+  correct: GitHub documenta que la exclusión de contenido no es un límite de seguridad del sistema de archivos y que un IDE puede pasar indirectamente información semántica, como definiciones de tipos y metadatos de hover, de archivos excluidos.
+  wrong:
+    a: La exclusión de contenido es una función específica de Copilot Business y Copilot Enterprise, no de Copilot Free.
+    b: Neovim no admite exclusiones de contenido, mientras que VS Code, Visual Studio y los IDE de JetBrains sí las admiten.
+    c: Las exclusiones de contenido se aplican en los lenguajes compatibles mediante patrones de ruta fnmatch que no distinguen entre mayúsculas y minúsculas.

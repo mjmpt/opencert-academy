@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: zh-hans
+scenario: 无服务器 Azure Functions 和 Container Apps 在摄取数据时扩展到 80 个副本，导致 General Purpose PostgreSQL Flexible Server 的 max_connections 耗尽。
+question: 应启用哪项内置功能？应用应连接到哪个 TCP 端口？
+options:
+- id: a
+  text: 切换到 Burstable 层以提高 max_connections
+- id: b
+  text: 启用内置 PgBouncer，并继续通过端口 5432 连接
+- id: c
+  text: 启用内置 PgBouncer，并通过端口 6432 连接
+- id: d
+  text: 在端口 5432 上禁用 TLS 加密
+explanation:
+  correct: 启用内置 PgBouncer（General Purpose 和 Memory Optimized 层均提供）后，它会将端口 6432 上的客户端连接复用到数量较少的 PostgreSQL 后端连接池中。
+  wrong:
+    a: Burstable 层的连接限制较低，并且不支持内置 PgBouncer。
+    b: 端口 5432 直接连接 PostgreSQL，会绕过 PgBouncer 连接池。
+    d: 禁用 TLS 无法解决连接耗尽问题，而且默认情况下会被拒绝。

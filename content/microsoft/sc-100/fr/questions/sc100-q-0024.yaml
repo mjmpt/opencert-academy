@@ -1,0 +1,16 @@
+id: sc100-q-0024
+exam: sc-100
+lang: fr
+scenario: "Une équipe de sécurité cloud découvre que des centaines de rôles AWS IAM, de comptes de service GCP et d'Azure Managed Identities détiennent des autorisations génériques jamais exercées en pratique, créant des chemins d'escalade de privilèges inter-cloud cachés."
+question: "Quelle capacité découvre les autorisations inutilisées sur Azure, AWS et GCP et synthétise des stratégies personnalisées au moindre privilège ?"
+options:
+  - { id: a, text: "Windows LAPS" }
+  - { id: b, text: "Azure Bastion Standard SKU" }
+  - { id: c, text: "Microsoft Defender for Office 365 Safe Links" }
+  - { id: d, text: "Cloud Infrastructure Entitlement Management (CIEM) via Defender for Cloud Permissions Management / Entra Permissions Management" }
+explanation:
+  correct: "CIEM (Microsoft Entra Permissions Management et Defender for Cloud Permissions Management) calcule le Permission Creep Index sur Azure, AWS et GCP et génère des stratégies au moindre privilège à partir des données d'utilisation sur 90 jours."
+  wrong:
+    a: "Windows LAPS renouvelle les mots de passe d'administrateur local sur les terminaux Windows OS."
+    b: "Azure Bastion sécurise les connexions RDP/SSH par navigateur vers les VM."
+    c: "Safe Links protège les URL dans les e-mails et Teams contre le hameçonnage."

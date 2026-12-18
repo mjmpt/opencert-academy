@@ -1,0 +1,20 @@
+id: ghc-q-0058
+exam: github-copilot
+lang: ko
+scenario: 개발자가 VS Code에서 파일을 열었더니 Copilot 인라인 제안이 해당 파일에서만 중단되고 다른 파일에서는 계속 표시됩니다. 상태 표시줄을 보니 Copilot 아이콘에 대각선이 그어져 있습니다.
+question: 상태 표시줄 표시는 무엇을 뜻하며 원인을 어떻게 확인하나요?
+options:
+- id: a
+  text: 개발자의 Copilot 구독이 만료되었습니다. 즉시 `copilot update`를 실행합니다
+- id: b
+  text: 파일에 content exclusion 규칙이 적용되었습니다. 아이콘에 마우스를 올려 적용된 설정을 표시하는 툴팁을 확인합니다
+- id: c
+  text: 파일에 구문 오류가 있습니다. TypeScript 컴파일러를 비활성화합니다
+- id: d
+  text: 회사 프록시가 `api.githubcopilot.com`을 차단했습니다. 설정에서 `--insecure`를 활성화합니다
+explanation:
+  correct: 파일이 저장소 또는 조직의 content exclusion 규칙과 일치하면 Copilot 상태 표시줄 아이콘에 대각선이 표시됩니다. 아이콘에 마우스를 올리면 어떤 설정이 제외를 적용했는지 확인할 수 있습니다.
+  wrong:
+    a: 좌석이 만료되면 모든 파일에 영향을 주며, 특정 파일에 제외 표시가 나타나지는 않습니다.
+    c: 구문 오류는 Copilot 아이콘에 대각선 제외 표시를 만들지 않습니다.
+    d: 프록시 오류는 전역 연결을 차단하며 특정 파일을 제외된 콘텐츠로 표시하지 않습니다.

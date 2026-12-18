@@ -1,0 +1,20 @@
+id: sc100-q-0020
+exam: sc-100
+lang: zh-hant
+scenario: 攻擊者透過網路釣魚竊取員工的 OAuth access token，並在 10 分鐘後立即於外部雲端 VPS 重放該 token。此時 SOC 剛停用該使用者帳戶並重設密碼。
+question: 哪項 Microsoft Entra 功能可讓支援 CAE 的服務近乎即時地拒絕遭竊的 token，而無須等待 60 分鐘的 token 到期？
+options:
+- id: a
+  text: 啟用 Azure Storage Soft Delete
+- id: b
+  text: 將 Conditional Access Sign-in Frequency 設為 30 天
+- id: c
+  text: 舊版 Active Directory Group Policy 密碼歷程記錄
+- id: d
+  text: 啟用 Continuous Access Evaluation (CAE)，並嚴格執行位置限制
+explanation:
+  correct: Continuous Access Evaluation (CAE) 會傳送重要的撤銷事件（帳戶停用、密碼重設、使用者風險升高），並近乎即時地評估嚴格的 IP 位置變更，無須等待標準 JWT 到期。
+  wrong:
+    a: Storage Soft Delete 可保護 blob 不被刪除，無法保護雲端身分識別 bearer tokens。
+    b: 將 sign-in frequency 延長至 30 天會延長工作階段存留時間，且不會在 token 有效期間觸發撤銷。
+    c: 內部部署 GPO 密碼歷程記錄不會撤銷已簽發的雲端 OAuth bearer tokens。

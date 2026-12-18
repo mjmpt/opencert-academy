@@ -1,0 +1,20 @@
+id: sc300-q-0013
+exam: sc-300
+lang: zh-hant
+scenario: 某企業有一部主要的 Microsoft Entra Connect Sync 伺服器，並部署第二部伺服器作為災害復原用途，讓所有同步規則都能匯入並評估，同時不會將重複變更匯出至 Microsoft Entra ID。
+question: 應如何設定第二部 Connect Sync 伺服器？
+options:
+- id: a
+  text: 在第二部伺服器上啟用 Staging mode
+- id: b
+  text: 讓第二部伺服器以 active-active 模式執行，並以相同 OU 為目標
+- id: c
+  text: 在同一個 OU 上同時安裝 Microsoft Entra Cloud Sync
+- id: d
+  text: 停用主要伺服器上的 ADSync 服務
+explanation:
+  correct: Staging mode 會在本機匯入並執行同步規則，但不會將變更匯出至 Microsoft Entra ID 或 AD DS，因此可安全地進行容錯移轉。
+  wrong:
+    b: 同一時間只能有一部作用中的 Connect Sync 伺服器匯出至租用戶。
+    c: Connect Sync 和 Cloud Sync 絕不可在相同 OU 或使用者上重疊執行。
+    d: 停用主要伺服器會停止所有目錄同步，而不是建立被動容錯移轉。

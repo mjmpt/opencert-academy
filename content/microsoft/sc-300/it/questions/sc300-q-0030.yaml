@@ -1,0 +1,16 @@
+id: sc300-q-0030
+exam: sc-300
+lang: it
+scenario: "Distribuisce Microsoft Entra Private Access con Quick Access che copre *.corp.internal per tutti i dipendenti e crea inoltre una specifica app aziendale Global Secure Access per sap.corp.internal assegnata solo al reparto Finance con Phishing-resistant MFA."
+question: "Cosa accade quando un dipendente non appartenente al reparto Finance tenta di raggiungere sap.corp.internal?"
+options:
+  - { id: a, text: "L'accesso è consentito perché Quick Access copre *.corp.internal" }
+  - { id: b, text: "L'accesso viene negato perché il criterio più specifico della singola app Global Secure Access prevale su Quick Access" }
+  - { id: c, text: "Il traffico passa automaticamente a Microsoft Entra Internet Access" }
+  - { id: d, text: "Quick Access elimina l'applicazione aziendale della singola app" }
+explanation:
+  correct: "Quando un FQDN o un segmento IP corrisponde sia a Quick Access sia a un'app specifica di Global Secure Access, l'applicazione aziendale per singola app più specifica e il relativo criterio di Conditional Access hanno la precedenza."
+  wrong:
+    a: "Le regole generiche con caratteri jolly di Quick Access non aggirano le assegnazioni più restrittive per singola app di Private Access."
+    c: "Gli FQDN interni privati instradati da Private Access non passano a Internet Access."
+    d: "Quick Access non elimina mai altre applicazioni aziendali di Global Secure Access."

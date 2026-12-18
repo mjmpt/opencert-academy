@@ -1,0 +1,20 @@
+id: ghc-q-0022
+exam: github-copilot
+lang: pt-br
+scenario: Uma equipe quer que todas as interações com Copilot em um repositório sigam automaticamente convenções rígidas de tratamento de erros. Também quer um template de checklist reutilizável e sob demanda, que os engenheiros invoquem manualmente ao revisar endpoints REST.
+question: Qual par de arquivos a equipe deve enviar ao repositório?
+options:
+- id: a
+  text: '`.github/prompts/*.prompt.md` para padrões automáticos e `.copilotignore` para o template sob demanda'
+- id: b
+  text: '`.github/copilot-instructions.md` para padrões automáticos e `.github/prompts/*.prompt.md` para o template sob demanda'
+- id: c
+  text: '`README.md` para aplicação automática das regras na IDE e `audit.log` para checklists de revisão'
+- id: d
+  text: Somente instruções pessoais no perfil de cada desenvolvedor, pois arquivos do repositório não podem conter templates de prompt
+explanation:
+  correct: '`.github/copilot-instructions.md` fornece instruções personalizadas do repositório que são aplicadas automaticamente o tempo todo, enquanto `.github/prompts/*.prompt.md` define arquivos de prompt independentes, invocados manualmente para tarefas específicas.'
+  wrong:
+    a: Arquivos de prompt são invocados manualmente, e `.copilotignore` não é um mecanismo de prompt ou de exclusão.
+    c: '`README.md` não é um arquivo de instruções do Copilot aplicado automaticamente, e logs de auditoria registram eventos de governança.'
+    d: Os repositórios oferecem suporte nativo tanto a `.github/copilot-instructions.md` quanto a `.github/prompts/*.prompt.md`.

@@ -1,0 +1,20 @@
+id: sc100-q-0018
+exam: sc-100
+lang: zh-hans
+scenario: 某企业正在通过 Copilot Studio 和自定义 Azure 应用部署 40 个自主 AI 代理。目前，所有代理共用一个标准 Entra App Registration 机密，没有指定赞助人，也没有针对代理的 Conditional Access。
+question: 应设计哪种 Microsoft Entra 架构来管理这些 AI 代理？
+options:
+- id: a
+  text: 创建 40 个同步的本地 Active Directory 用户账户，并设置永不过期的密码
+- id: b
+  text: 采用 Microsoft Entra Agent ID，使用 Agent Identity Blueprints，指定人类赞助人，配置 OAuth OBO 范围，并为 Agent Identities 设置 Conditional Access
+- id: c
+  text: 将一个 Global Administrator 用户名和密码嵌入每个代理的提示中
+- id: d
+  text: 在整个租户中禁用 Conditional Access，避免代理遇到令牌错误
+explanation:
+  correct: Microsoft Entra Agent ID 可根据蓝图创建专用代理身份，指定人类赞助人，限定委托 OBO 范围，实施闲置策略，并通过 Conditional Access 管理有风险的代理。
+  wrong:
+    a: 本地 AD 用户账户不具备代理蓝图沿袭、OBO/MCP 语义或代理风险评分功能。
+    c: 将 Global Admin 凭据嵌入提示会立即造成整个租户面临失陷风险。
+    d: 禁用 Conditional Access 会移除整个租户的 Zero Trust 策略评估。

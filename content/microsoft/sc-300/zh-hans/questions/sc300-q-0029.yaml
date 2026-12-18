@@ -1,0 +1,16 @@
+id: sc300-q-0029
+exam: sc-300
+lang: zh-hans
+scenario: "一个远程工程团队需要通过条件访问，以无 VPN 方式使用 SMB（端口 445）、RDP（端口 3389）和 SSH（端口 22）访问内部本地服务器。"
+question: "您应部署哪种 Microsoft Entra 解决方案？"
+options:
+  - { id: a, text: "配合 Global Secure Access 客户端和专用网络连接的 Microsoft Entra Private Access" }
+  - { id: b, text: "Microsoft Entra 应用程序代理 (Application Proxy)" }
+  - { id: c, text: "仅使用 Microsoft Entra Internet Access Web 内容筛选" }
+  - { id: d, text: "企业应用程序中的基于密码的 SSO" }
+explanation:
+  correct: "Microsoft Entra Private Access 通过 Global Secure Access 客户端和出站专用网络连接器，为任意 TCP 或 UDP 协议（包括 SMB、RDP 和 SSH）提供 ZTNA 访问。"
+  wrong:
+    b: "应用程序代理仅支持 HTTP 和 HTTPS Web 应用程序，不支持 SMB、RDP 或 SSH。"
+    c: "Internet Access 管控公共 Web/SaaS 出站访问，而非私有内部网段。"
+    d: "基于密码的 SSO 在浏览器中重放 Web 表单凭据，无法为 SMB 或 SSH 建立隧道。"

@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: ko
+scenario: 클라우드 보안팀은 수백 개의 AWS IAM 역할, GCP 서비스 계정 및 Azure Managed Identities에 실제로는 사용되지 않는 와일드카드 권한이 있어 숨겨진 클라우드 간 권한 상승 경로가 생긴 것을 발견했습니다.
+question: Azure, AWS 및 GCP에서 사용되지 않는 권한을 찾아 최소 권한 사용자 지정 정책을 구성하는 기능은 무엇인가요?
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: Defender for Cloud Permissions Management / Entra Permissions Management를 통한 Cloud Infrastructure Entitlement Management (CIEM)
+explanation:
+  correct: CIEM(Microsoft Entra Permissions Management 및 Defender for Cloud Permissions Management)은 Azure, AWS 및 GCP에서 Permission Creep Index를 계산하고 90일 사용 데이터를 바탕으로 최소 권한 정책을 생성합니다.
+  wrong:
+    a: Windows LAPS는 Windows OS 엔드포인트의 로컬 관리자 암호를 교체합니다.
+    b: Azure Bastion은 VM에 대한 브라우저 기반 RDP/SSH 연결을 보호합니다.
+    c: Safe Links는 이메일 및 Teams URL을 피싱으로부터 보호합니다.

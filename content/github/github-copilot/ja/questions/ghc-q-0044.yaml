@@ -1,0 +1,20 @@
+id: ghc-q-0044
+exam: github-copilot
+lang: ja
+scenario: Copilot CLIで長時間セッションを続けていたところ、会話の初期に話し合った詳細が回答から抜け始めました。要約してリセットするか決める前に、コンテキストウィンドウの残り容量を確認したいと考えています。
+question: Copilot CLIとGitHub Copilotアプリでtokenのコンテキスト使用量を確認するslash commandはどれですか？
+options:
+- id: a
+  text: /rewind
+- id: b
+  text: /rename
+- id: c
+  text: /login
+- id: d
+  text: /context
+explanation:
+  correct: Copilot CLIとGitHub Copilotアプリでは、`/context`で現在のセッションのコンテキストウィンドウ使用量を表示します（対応するIDEではコンテキストインジケーターアイコンが表示されます）。
+  wrong:
+    a: '`/rewind`（別名`/undo`）は、会話のターンとCopilotが編集したファイルを元に戻します。'
+    b: '`/rename`は、保存済みのチャット会話の名前を変更します。'
+    c: '`/login`はOAuth認証を開始します。'

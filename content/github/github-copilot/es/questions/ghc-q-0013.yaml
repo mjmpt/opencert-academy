@@ -1,0 +1,20 @@
+id: ghc-q-0013
+exam: github-copilot
+lang: es
+scenario: Un administrador de repositorio quiere configurar exclusiones de contenido para todos los archivos de `/infra/prod/` en un repositorio propiedad de una organización e ignorar todos los archivos `.cfg` del repositorio.
+question: ¿Dónde y en qué formato debe agregar estas reglas el administrador?
+options:
+- id: a
+  text: Agregar patrones de ruta fnmatch en Repository Settings > Copilot > Content exclusion en GitHub.com
+- id: b
+  text: Confirmar un archivo .copilotignore en la raíz de la rama predeterminada usando sintaxis regex
+- id: c
+  text: Configurar reglas http.proxyStrictSSL en el settings.json local de cada desarrollador
+- id: d
+  text: Agregar las rutas de directorio a .github/copilot-instructions.md con el encabezado Do Not Read
+explanation:
+  correct: Las exclusiones de contenido de repositorio se configuran en Repository Settings > Copilot > Content exclusion en GitHub.com, usando la notación de patrones fnmatch que no distingue entre mayúsculas y minúsculas.
+  wrong:
+    b: La exclusión de contenido de GitHub Copilot se administra en la configuración del repositorio o de la organización en GitHub, no mediante un archivo .copilotignore.
+    c: La configuración de proxy SSL administra las conexiones TLS y no excluye rutas del repositorio.
+    d: Las instrucciones personalizadas guían el comportamiento de los prompts, pero no aplican exclusiones de contenido en el cliente o el servidor.

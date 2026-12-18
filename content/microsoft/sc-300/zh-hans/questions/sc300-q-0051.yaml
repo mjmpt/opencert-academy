@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: zh-hans
+scenario: 某组织通过 entitlement management access packages 与供应商合作伙伴协作。策略要求：供应商员工最后一个访问包分配到期后，立即阻止其 B2B guest account 登录，并在 30 天后删除该帐户。
+question: 应该在哪里配置此自动清理行为？
+options:
+- id: a
+  text: 在 Identity > Protection > Authentication methods > Registration campaign 下
+- id: b
+  text: 在 Identity > External Identities > External collaboration settings 下
+- id: c
+  text: 在 Identity governance > Entitlement management > Settings > Manage the lifecycle of external users 下
+- id: d
+  text: 在 Enterprise applications > Admin consent settings 下
+explanation:
+  correct: entitlement management 的 external user lifecycle settings 可在最后一个访问包到期时自动阻止用户登录，并在所配置的天数后删除外部用户。
+  wrong:
+    a: Registration campaigns 用于提醒用户设置 MFA 或 passkey，不用于解除来宾用户的配置。
+    b: External collaboration settings 用于管理邀请和来宾读取权限，不用于到期后自动删除用户。
+    d: Admin consent settings 用于管理 OAuth 批准请求。

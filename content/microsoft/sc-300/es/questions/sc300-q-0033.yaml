@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: es
+scenario: Una flota de cinco Azure Virtual Machine Scale Sets necesita permisos idénticos de solo lectura para un único Azure Key Vault, sin crear cinco asignaciones RBAC independientes ni administrar secretos.
+question: ¿Qué tipo de identidad debería configurar?
+options:
+- id: a
+  text: Una única identidad administrada asignada por el usuario adjunta a los cinco conjuntos de escalado
+- id: b
+  text: Cinco identidades administradas asignadas por el sistema
+- id: c
+  text: Una cuenta de usuario humana compartida excluida de MFA
+- id: d
+  text: Una Group Managed Service Account (gMSA) local
+explanation:
+  correct: Una identidad administrada asignada por el usuario es un recurso independiente de Azure que se puede autorizar una sola vez en Key Vault y compartir entre varios recursos de proceso.
+  wrong:
+    b: Las identidades asignadas por el sistema tienen una relación de uno a uno con cada recurso, por lo que se requieren cinco asignaciones RBAC independientes.
+    c: Las cuentas de usuario humanas nunca deben usarse como cuentas de servicio compartidas para cargas de trabajo.
+    d: Las gMSA se aplican a servidores Windows locales de AD DS, no a RBAC de Azure Key Vault en varios conjuntos de escalado.

@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: zh-hans
+scenario: 使用 Azure Cosmos DB for NoSQL 的多区域 AI 聊天应用要求用户在后续读取中始终能立即看到自己刚提交的消息，同时将读取 RU 费用保持在 1 倍。
+question: 哪种一致性级别能满足这两个要求？
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Session 一致性（默认设置）可保证客户端会话中的读取能看到该会话自身的写入，同时读取 RU 费用为 1 倍。
+  wrong:
+    a: Strong 一致性会使读取 RU 翻倍，并且不允许多区域写入。
+    c: Bounded Staleness 也会因多副本仲裁读取而使读取 RU 翻倍。
+    d: Eventual 一致性的读取 RU 费用为 1 倍，但无法保证用户立即读到自己写入的数据。

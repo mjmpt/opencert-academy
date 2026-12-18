@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: ko
+scenario: Container App managed identity에 RBAC가 활성화된 Azure Key Vault에서 SecretClient.get_secret을 호출해야 합니다. 현재 vault의 Contributor 역할이 있지만 get_secret 호출 시 403 Forbidden이 반환됩니다.
+question: 최소 권한으로 403 오류를 해결하려면 어떤 역할을 할당해야 하나요?
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: 리소스 그룹의 Owner
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor는 vault 속성만 관리합니다. Key Vault Secrets User는 secret 값을 읽는 데 필요한 최소 권한의 data-plane 권한을 부여합니다.
+  wrong:
+    a: Storage Blob Data Contributor는 Azure Storage에 대한 권한이며 Key Vault에 대한 권한은 부여하지 않습니다.
+    b: Key Vault Administrator는 keys, secrets, certificates에 대한 전체 제어 권한을 부여하므로 읽기 전용 앱에 필요한 최소 권한을 초과합니다.
+    c: Owner는 ARM control-plane 역할이며 Azure RBAC에서 data-plane secret 읽기 권한을 부여하지 않습니다.

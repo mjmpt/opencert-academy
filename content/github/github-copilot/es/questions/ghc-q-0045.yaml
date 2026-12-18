@@ -1,0 +1,20 @@
+id: ghc-q-0045
+exam: github-copilot
+lang: es
+scenario: Un desarrollador hereda un módulo de Python lleno de largas cadenas secuenciales de `if/elif/else` y nombres de parámetros de una sola letra (`a`, `b`, `c`), lo que hace que su mantenimiento sea propenso a errores.
+question: ¿Cómo puede Copilot Chat mejorar la legibilidad sin cambiar el comportamiento?
+options:
+- id: a
+  text: Cambiar los nombres de los parámetros por otros descriptivos y sustituir las cadenas secuenciales de `if/elif` por un diccionario de correspondencias, conservando exactamente los valores devueltos
+- id: b
+  text: Eliminar todas las ramas de gestión de errores para que las funciones quepan en tres líneas
+- id: c
+  text: Convertir el módulo de Python en código máquina compilado dentro de Chat
+- id: d
+  text: Sustituir los nombres de las funciones por hashes numéricos
+explanation:
+  correct: El recetario de legibilidad de GitHub muestra cómo pedir a Copilot que sugiera nombres descriptivos para variables y parámetros y que simplifique las cadenas secuenciales de `if/elif` con búsquedas en diccionarios, conservando todos los valores devueltos.
+  wrong:
+    b: Eliminar las ramas de error rompe la equivalencia funcional e introduce errores silenciosos.
+    c: Copilot ayuda con el código fuente y la documentación, no genera binarios compilados sin procesar en Chat.
+    d: Los hashes numéricos reducen la legibilidad en lugar de mejorar la facilidad de mantenimiento.

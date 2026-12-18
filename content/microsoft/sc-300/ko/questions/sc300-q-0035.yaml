@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: ko
+scenario: Azure 엔지니어는 이미 Azure VM에 Contributor 권한이 있습니다. 관리형 ID를 만들거나 삭제할 수는 없지만 기존 user-assigned managed identity를 해당 VM에 연결할 수 있도록 최소 권한의 Azure RBAC 역할이 필요합니다.
+question: 어떤 Azure RBAC 역할을 할당해야 하나요?
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: Managed Identity Operator는 ID를 만들거나 삭제하지 않고 기존 user-assigned managed identity를 읽고 컴퓨팅 리소스에 할당할 수 있는 권한을 부여합니다.
+  wrong:
+    a: Owner는 구독 및 리소스를 완전히 제어할 수 있으므로 최소 권한 원칙에 위배됩니다.
+    b: Managed Identity Contributor는 user-assigned managed identity를 만들고 삭제할 수 있습니다.
+    d: User Access Administrator는 Azure RBAC 역할 할당을 관리하며 VM에 managed identity를 할당하는 역할은 하지 않습니다.

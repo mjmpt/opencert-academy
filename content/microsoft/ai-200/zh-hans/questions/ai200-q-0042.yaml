@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: zh-hans
+scenario: 你正在 function_app.py 中构建一个 Python v2 Azure Function HTTP 端点，用于验证 JSON 文档请求、将消息放入 Service Bus 队列，并返回 HTTP 202 Accepted。
+question: 在 Python v2 装饰器模型中，应该如何声明 Service Bus 写入操作？
+options:
+- id: a
+  text: 在同一个函数上同时添加 @app.route 和 @app.service_bus_queue_trigger
+- id: b
+  text: 在 @app.route 旁添加 @app.service_bus_queue_output，并在返回 func.HttpResponse 前调用 out_msg.set(...)
+- id: c
+  text: 为 v2 装饰器在单独目录中创建 function.json 文件
+- id: d
+  text: 将原始 Service Bus 连接字符串直接传给 queue_name 参数
+explanation:
+  correct: 在 Python v2 模型中，一个函数有一个触发器（@app.route），并可将其与输出绑定（@app.service_bus_queue_output）配合使用，通过 func.Out[str].set(...) 设置输出，同时返回 func.HttpResponse。
+  wrong:
+    a: 单个 Azure Function 只能有一个触发器。
+    c: Python v2 装饰器模型使用 function_app.py 中的装饰器取代每个文件夹中的 function.json 文件。
+    d: queue_name 用于指定队列名称，而 connection 用于指定应用设置名称（不是原始密钥字符串）。

@@ -1,0 +1,16 @@
+id: sc100-q-0017
+exam: sc-100
+lang: de
+scenario: "Ein Energieversorger bewertet seine Microsoft-Sentinel-Erkennungsabdeckung über das MITRE-ATT&CK-Blade und stellt trotz starker Abdeckung für Enterprise Windows fest, dass in der ICS-Matrix und der Mobile-Matrix keinerlei aktive Abdeckung besteht."
+question: "Welche Telemetriequellen und Lösungen muss der Architekt integrieren, um Erkennungsabdeckung für Mobile und ICS herzustellen?"
+options:
+  - { id: a, text: "Microsoft Defender for Endpoint Mobile (über Intune) für Mobile-Techniken und Microsoft Defender for IoT OT-Sensoren für ICS-Techniken" }
+  - { id: b, text: "Nur Protokolle von Azure DDoS Protection und Metriken von Azure Storage" }
+  - { id: c, text: "Überwachungsereignisse von Windows LAPS und Protokolle von Azure Backup Vaults" }
+  - { id: d, text: "PDF-Exporte aus Purview Compliance Manager" }
+explanation:
+  correct: "Die Abdeckung von MITRE ATT&CK Mobile erfordert mobile Endpunkt-Telemetrie (Defender for Endpoint auf iOS und Android plus Intune), während die ICS-Abdeckung passive OT/SCADA-Transparenz durch Microsoft Defender for IoT-Sensoren und ICS-Analyseregeln benötigt."
+  wrong:
+    b: "DDoS- und Storage-Protokolle erkennen weder Bedrohungen auf Mobilgeräten noch Anomalien in industriellen SPS-Protokollen."
+    c: "LAPS- und Backup-Protokolle decken Windows-Adminkennwörter und Vault-Wiederherstellung ab, nicht Mobile- oder ICS-Taktiken."
+    d: "Berichte des Compliance Managers liefern keine Echtzeit-Sicherheitstelemetrie für MITRE-ATT&CK-Erkennungen."

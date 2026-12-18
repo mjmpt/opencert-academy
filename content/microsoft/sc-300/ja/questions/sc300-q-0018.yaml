@@ -1,0 +1,20 @@
+id: sc300-q-0018
+exam: sc-300
+lang: ja
+scenario: 規制対象のエンジニアリング組織は、内部 PKI から X.509 スマートカードを発行しています。AD FS サーバーを導入または維持せずに、ユーザーがスマートカードで Microsoft Entra ID に直接サインインできるようにしたいと考えています。
+question: どの機能を実装すべきですか？
+options:
+- id: a
+  text: Microsoft Entra Password Protection DC Agent
+- id: b
+  text: 信頼された CA とパブリック HTTP CRL を使用する Microsoft Entra Certificate-Based Authentication (CBA)
+- id: c
+  text: Pass-through Authentication (PTA) エージェント
+- id: d
+  text: グループベースのライセンス
+explanation:
+  correct: Microsoft Entra CBA は、アップロードされた CA とアクセス可能な HTTP CRL に基づいて X.509 クライアント証明書を直接検証するため、フェデレーション用の AD FS は不要です。
+  wrong:
+    a: Password Protection は AD DC 上で弱いパスワードをブロックする機能であり、X.509 証明書による認証は行いません。
+    c: PTA は AD パスワードを検証するものであり、スマートカード証明書は検証しません。
+    d: グループベースのライセンスは SKU を割り当てる機能であり、認証方式は構成しません。

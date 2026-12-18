@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: fr
+scenario: Vous devez tester une nouvelle révision d’image Container App en production avec 15 % du trafic HTTP réel, tout en conservant 85 % sur la révision stable et en fournissant à l’équipe QA une URL dédiée pour effectuer des tests directs.
+question: Comment devez-vous configurer la Container App ?
+options:
+- id: a
+  text: Utiliser le mode de révision unique et associer deux étiquettes à la révision active
+- id: b
+  text: Utiliser une règle de mise à l’échelle HTTP avec concurrentRequests défini sur 15
+- id: c
+  text: Déployer deux Container Apps distinctes dans le même réseau virtuel
+- id: d
+  text: Activer le mode de révisions multiples, définir les poids de trafic sur 85/15 et ajouter une étiquette à la révision canary
+explanation:
+  correct: Le mode de révisions multiples maintient les deux révisions actives simultanément afin de répartir le trafic selon des poids dont la somme est de 100 %, et d’attribuer une URL d’étiquette pour les tests directs de l’équipe QA.
+  wrong:
+    a: Le mode de révision unique n’exécute qu’une seule révision active à la fois et ne permet pas de répartir le trafic entre deux révisions.
+    b: Les règles de mise à l’échelle contrôlent le nombre de réplicas par révision, pas le routage du trafic en pourcentage entre les révisions.
+    c: Des environnements distincts isolent entièrement les applications au lieu de répartir le trafic entrant entre les révisions d’une même application.

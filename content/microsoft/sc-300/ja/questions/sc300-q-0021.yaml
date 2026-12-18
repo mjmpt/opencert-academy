@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: ja
+scenario: 管理者が、Microsoft 365 へのアクセスに準拠デバイスを要求する新しい Conditional Access ポリシーを作成し、ユーザーに影響を与える前に、7 日間でブロックされる本番サインインの数を測定したいと考えています。
+question: どのポリシー状態とレポートツールを使用すべきですか？
+options:
+- id: a
+  text: ポリシーを Report-only モードに設定し、Conditional Access Insights and Reporting ブックを確認する
+- id: b
+  text: ポリシーを On に設定し、エラーをヘルプデスクに報告するようユーザーに伝える
+- id: c
+  text: ポリシーと同時に Security Defaults を有効にする
+- id: d
+  text: ポリシーを Off に設定し、Audit ログを確認する
+explanation:
+  correct: Report-only モードでは、ユーザーをブロックせずに本番環境のサインインを評価し、その影響を Sign-in logs と Conditional Access Insights and Reporting ブックに記録します。
+  wrong:
+    b: 新しいポリシーを直接 On にすると、検証前に本番ユーザーをロックアウトするおそれがあります。
+    c: Security Defaults と Conditional Access ポリシーは同時に使用できません。
+    d: Off のポリシーはサインイン時に評価されず、影響に関するテレメトリも生成されません。

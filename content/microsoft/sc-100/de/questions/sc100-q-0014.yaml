@@ -1,0 +1,16 @@
+id: sc100-q-0014
+exam: sc-100
+lang: de
+scenario: "Während einer Untersuchung zu Business Email Compromise verlangt die Rechtsabteilung forensische Nachweise darüber, ob ein Angreifer bestimmte vertrauliche E-Mails per Graph API oder IMAP tatsächlich gelesen hat, sowie eine 2-jährige Aufbewahrung von Microsoft-365-Überwachungsprotokollen."
+question: "Welche Überwachungsfunktion muss in der Security-Operations-Architektur enthalten sein?"
+options:
+  - { id: a, text: "Microsoft Purview Audit (Standard) mit der standardmäßigen 180-Tage-Aufbewahrung" }
+  - { id: b, text: "Microsoft Purview Audit (Premium) mit forensischen MailItemsAccessed-Ereignissen und erweiterten Richtlinien zur Überwachungsaufbewahrung" }
+  - { id: c, text: "Allein die Diagnoseeinstellungen des Azure Activity Log" }
+  - { id: d, text: "Abrufprotokolle von Windows-LAPS-Kennwörtern" }
+explanation:
+  correct: "Purview Audit (Premium) aktiviert forensische MailItemsAccessed-Telemetrie zur Feststellung, welche Nachrichten gelesen oder synchronisiert wurden, und bietet standardmäßig 1 Jahr (sowie mit Add-on bis zu 10 Jahre) Aufbewahrung."
+  wrong:
+    a: "Audit (Standard) bewahrt Protokolle 180 Tage auf und enthält keine intelligente MailItemsAccessed-Forensikprotokollierung."
+    c: "Azure Activity Logs zeichnen ARM-Control-Plane-Vorgänge auf und keine Zugriffe auf Exchange-Postfachelemente."
+    d: "Windows-LAPS-Protokolle verfolgen Abrufe lokaler Administratorkennwörter auf Windows-Geräten."

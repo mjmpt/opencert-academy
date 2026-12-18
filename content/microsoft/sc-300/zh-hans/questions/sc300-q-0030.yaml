@@ -1,0 +1,16 @@
+id: sc300-q-0030
+exam: sc-300
+lang: zh-hans
+scenario: "您部署了 Microsoft Entra Private Access，其“快速访问”(Quick Access) 为所有员工覆盖 *.corp.internal，同时还为 sap.corp.internal 创建了一个专用的 Global Secure Access 企业应用，仅分配给财务部门并要求抗网络钓鱼 MFA。"
+question: "当非财务部门员工尝试访问 sap.corp.internal 时会发生什么？"
+options:
+  - { id: a, text: "访问被允许，因为快速访问覆盖了 *.corp.internal" }
+  - { id: b, text: "访问被拒绝，因为更具体的按应用 Global Secure Access 应用策略会覆盖快速访问" }
+  - { id: c, text: "流量会自动回退到 Microsoft Entra Internet Access" }
+  - { id: d, text: "快速访问会删除该按应用的企业应用程序" }
+explanation:
+  correct: "当 FQDN 或 IP 网段同时匹配快速访问和特定的 Global Secure Access 应用时，更具体的按应用企业应用程序及其条件访问策略优先。"
+  wrong:
+    a: "宽泛的通配符快速访问规则不会绕过更严格的按应用 Private Access 分配。"
+    c: "由 Private Access 路由的私有内部 FQDN 不会回退到 Internet Access。"
+    d: "快速访问永远不会删除其他 Global Secure Access 企业应用。"

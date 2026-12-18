@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: ja
+scenario: 開発者が、サインイン中のユーザーがいない状態で client_credentials フローを使用し、Microsoft Graph からすべてのユーザーを読み取る、無人の夜間同期サービスを構築します。
+question: App registration で構成し、同意を付与する必要がある Microsoft Graph のアクセス許可の種類はどれですか？
+options:
+- id: a
+  text: ユーザーの同意を伴う委任されたアクセス許可
+- id: b
+  text: 管理者の同意が付与されたアプリケーションのアクセス許可
+- id: c
+  text: アクセス許可の分類を Low に設定した委任されたアクセス許可
+- id: d
+  text: Allowed member types が Users/Groups のみのアプリ ロール
+explanation:
+  correct: サインイン中のユーザーなしで実行されるバックグラウンド デーモンには、常に管理者の同意が必要なアプリケーションのアクセス許可が必要です。
+  wrong:
+    a: 委任されたアクセス許可にはサインイン中のユーザー コンテキストが必要なため、無人の client_credentials フローでは失敗します。
+    c: アクセス許可の分類が影響するのは委任されたユーザーの同意だけであり、ユーザー操作なしのデーモンには影響しません。
+    d: Users/Groups 向けのアプリ ロールは人間のサインインに対するクレームを出力するものであり、無人のアプリによる Microsoft Graph へのアクセスを許可するものではありません。

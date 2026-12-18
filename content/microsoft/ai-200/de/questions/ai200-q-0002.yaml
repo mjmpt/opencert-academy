@@ -1,0 +1,20 @@
+id: ai200-q-0002
+exam: ai-200
+lang: de
+scenario: Eine Azure Container App muss private Inference-Images aus Azure Container Registry abrufen, ohne Registry-Kennwörter in Umgebungsvariablen oder Secrets zu speichern.
+question: Welche Authentifizierungskonfiguration sollten Sie anwenden?
+options:
+- id: a
+  text: Aktivieren Sie den ACR admin user und speichern Sie das Kennwort in einem Container Apps-Secret
+- id: b
+  text: Weisen Sie der verwalteten Identität der Container App die Rolle AcrPull für die Registry zu
+- id: c
+  text: Weisen Sie der Container App die Rolle Contributor für die Ressourcengruppe zu, ohne die Registry zu konfigurieren
+- id: d
+  text: Führen Sie beim Start im Entrypoint-Skript des Containers az acr login aus
+explanation:
+  correct: Durch Zuweisung der RBAC-Rolle AcrPull an die verwaltete Identität des Workloads können Images kennwortlos aus ACR mithilfe von Microsoft Entra ID abgerufen werden.
+  wrong:
+    a: Das ACR-Administratorkonto verwendet gemeinsame statische Anmeldeinformationen ohne Auditierung pro Aufrufer und ist nur für Tests vorgesehen.
+    c: Contributor allein für die Steuerungsebene konfiguriert weder die Container-Pull-Identität der App noch entspricht es dem Prinzip der geringsten Berechtigungen.
+    d: Container können während des Plattform-Image-Pulls keinen interaktiven az acr login-Befehl für den Docker-Daemon ausführen, bevor der Container überhaupt startet.

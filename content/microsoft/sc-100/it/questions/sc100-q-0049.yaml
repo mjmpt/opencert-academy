@@ -1,0 +1,20 @@
+id: sc100-q-0049
+exam: sc-100
+lang: it
+scenario: Un’organizzazione consente agli utenti di visualizzare Salesforce e SharePoint Online da browser domestici non gestiti durante i viaggi, ma le policy di sicurezza vietano rigorosamente di scaricare file su dispositivi non gestiti.
+question: Quale combinazione applica il blocco dei download in tempo reale sia per SharePoint Online sia per le sessioni Salesforce di terze parti?
+options:
+- id: a
+  text: Microsoft Entra Conditional Access con Session > Use Conditional Access App Control (policy di sessione Microsoft Defender for Cloud Apps)
+- id: b
+  text: Azure DDoS Protection Standard sulla WAN della sede aziendale
+- id: c
+  text: Reimpostazione della password post autenticazione con Windows LAPS
+- id: d
+  text: Azure Key Vault Purge Protection
+explanation:
+  correct: Conditional Access App Control di Defender for Cloud Apps instrada in tempo reale le sessioni browser non gestite su M365 e app SaaS connesse come Salesforce, per bloccare download, copia/incolla o caricamenti.
+  wrong:
+    b: DDoS Protection protegge gli IP pubblici Azure dagli attacchi volumetrici.
+    c: Windows LAPS ruota le password degli amministratori locali di Windows.
+    d: Key Vault Purge Protection impedisce l’eliminazione permanente di chiavi e segreti.

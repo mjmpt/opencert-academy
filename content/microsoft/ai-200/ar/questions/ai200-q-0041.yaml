@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: ar
+scenario: يوصل اشتراك Event Grid أحداث CloudEvents مخصصة إلى webhook لشريك يصبح أحيانًا غير متاح أثناء الصيانة، أو يعيد HTTP 400 عند تغيير مخططه.
+question: كيف يتعامل Event Grid افتراضيًا مع حالات فشل التسليم، وكيف تتجنب فقدان الأحداث التي يتعذر تسليمها؟
+options:
+- id: a
+  text: يعيد Event Grid المحاولة عند الأخطاء العابرة باستخدام تراجع أسي لمدة تصل إلى 24 ساعة، ويضع أحداث 400 في dead-letter فورًا، ويتطلب إعداد deadletter-endpoint في Blob Storage للاحتفاظ بها
+- id: b
+  text: يخزّن Event Grid الأحداث الفاشلة تلقائيًا في قائمة انتظار فرعية مضمّنة باسم $DeadLetterQueue لمدة 14 يومًا
+- id: c
+  text: يعيد Event Grid المحاولة عند أخطاء 400 Bad Request كل 10 ثوانٍ إلى ما لا نهاية حتى يتم الإلغاء يدويًا
+- id: d
+  text: يتحول Event Grid تلقائيًا إلى قوائم انتظار Service Bus من دون إعداد
+explanation:
+  correct: يعيد Event Grid المحاولة عند الإخفاقات العابرة باستخدام تراجع أسي لمدة تصل إلى 24 ساعة (بحد أقصى 30 محاولة)، ويتجاوز إعادة المحاولة عند أخطاء الإعداد 400/404، ويحذف رسائل dead-letter ما لم يتم إعداد deadletter-endpoint في Blob Storage.
+  wrong:
+    b: $DeadLetterQueue ميزة في Service Bus؛ ويحذف Event Grid رسائل dead-letter ما لم يتم إعداد نقطة نهاية لحاوية Blob.
+    c: لا تتم إعادة المحاولة عند أخطاء الإعداد مثل 400 و404.
+    d: لا يتحول Event Grid تلقائيًا إلى قائمة انتظار Service Bus غير مُعدّة.

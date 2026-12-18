@@ -1,0 +1,20 @@
+id: sc300-q-0042
+exam: sc-300
+lang: it
+scenario: Uno sviluppatore crea un servizio di sincronizzazione notturno non interattivo che legge tutti gli utenti da Microsoft Graph usando il flusso client_credentials, senza che alcun utente abbia effettuato l’accesso.
+question: Quale tipo di autorizzazione Microsoft Graph devi configurare e a quale devi concedere il consenso nella registrazione dell’app?
+options:
+- id: a
+  text: Autorizzazioni delegate con consenso utente
+- id: b
+  text: Autorizzazioni applicative con consenso amministratore concesso
+- id: c
+  text: Autorizzazioni delegate con Classificazione delle autorizzazioni impostata su Bassa
+- id: d
+  text: Ruoli app con Tipi di membri consentiti impostato solo su Utenti/Gruppi
+explanation:
+  correct: I daemon in background eseguiti senza un utente connesso richiedono autorizzazioni applicative, che richiedono sempre il consenso dell’amministratore.
+  wrong:
+    a: Le autorizzazioni delegate richiedono il contesto di un utente connesso e non funzionano nei flussi client_credentials non interattivi.
+    c: Le classificazioni delle autorizzazioni influiscono solo sul consenso degli utenti alle autorizzazioni delegate, non sui daemon senza interfaccia utente.
+    d: I ruoli app per Utenti/Gruppi generano attestazioni per gli accessi di utenti umani, ma non autorizzano un’app non interattiva ad accedere a Microsoft Graph.

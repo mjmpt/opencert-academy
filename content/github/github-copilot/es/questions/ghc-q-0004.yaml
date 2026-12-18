@@ -1,0 +1,20 @@
+id: ghc-q-0004
+exam: github-copilot
+lang: es
+scenario: Un colaborador sin permisos de escritura deja un comentario en un issue de un repositorio público que contiene instrucciones ocultas para que Copilot cloud agent extraiga secretos del repositorio.
+question: ¿Cómo mitiga Copilot cloud agent este riesgo de forma predeterminada?
+options:
+- id: a
+  text: Elimina automáticamente el comentario del issue después de ejecutar el prompt
+- id: b
+  text: Concede tokens de escritura temporales para que el colaborador pueda ejecutar la compilación localmente
+- id: c
+  text: Envía el comentario por correo electrónico al propietario de la organización antes de enviar cambios a main
+- id: d
+  text: Solo acepta activaciones de usuarios con acceso de escritura y oculta al agente los comentarios de usuarios sin ese acceso
+explanation:
+  correct: Solo los usuarios con acceso de escritura al repositorio pueden activar Copilot cloud agent, y los comentarios de usuarios sin acceso de escritura nunca se muestran al agente.
+  wrong:
+    a: Copilot cloud agent no ejecuta prompts de comentaristas no autorizados ni elimina comentarios de issues.
+    b: Copilot cloud agent nunca eleva los permisos de los colaboradores ni concede tokens de escritura a comentaristas externos.
+    c: Los comentarios no autorizados se excluyen del contexto del agente; no se envían por correo electrónico para autorizar el envío de cambios a main.

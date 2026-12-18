@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: zh-hans
+scenario: RAG 应用在 PostgreSQL 中存储灵活的文档属性，例如 department、region 和 tags，并经常使用 containment 谓词筛选查询。
+question: 哪种列类型和索引组合能提供最快的元数据筛选？
+options:
+- id: a
+  text: TEXT 列，使用 B-tree 索引和 LIKE '%department%'
+- id: b
+  text: JSON 列，使用 HNSW 索引
+- id: c
+  text: JSONB 列，使用 GIN 索引和 @> containment 运算符
+- id: d
+  text: BYTEA 列，使用部分哈希索引
+explanation:
+  correct: JSONB 将 JSON 存储为经过解析的二进制格式，支持 GIN 索引并能加速 @> containment 查询，避免前导通配符 LIKE 导致的全表扫描。
+  wrong:
+    a: LIKE '%...%' 这种带前导通配符的查询无法使用标准 B-tree 索引。
+    b: 普通 JSON 不支持 GIN 索引，而且 HNSW 用于向量相似度查询，而非 JSON 属性。
+    d: 不透明的 BYTEA 列无法为 JSON 键值 containment 建立索引。

@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: ko
+scenario: 조직은 온프레미스 VMware 가상 머신 180대를 Microsoft Defender for Cloud에 온보딩해 하나의 Azure 제어 평면에서 Azure Update Manager 패치 관리, Azure Machine Configuration 정책, Defender for Endpoint EDR을 적용하려고 합니다.
+question: 최소 권한 온보딩 주체를 사용해 온프레미스 VM에 배포해야 하는 서비스는 무엇인가요?
+options:
+- id: a
+  text: 서비스 주체에 Azure Connected Machine Onboarding 역할을 할당해 Azure Arc-enabled servers를 사용합니다.
+- id: b
+  text: VMware VLAN 내부에 Azure Application Gateway WAF v2를 배포합니다.
+- id: c
+  text: Azure Front Door Premium 프로필을 배포합니다.
+- id: d
+  text: 서비스 주체에 Subscription Owner를 부여하고 모든 VM 사용자에게 할당합니다.
+explanation:
+  correct: Azure Arc-enabled servers는 ARM에서 비 Azure VM을 관리할 수 있게 하여 Update Manager, Machine Configuration, AMA 로깅, Defender for Servers를 사용할 수 있도록 합니다. 대량 온보딩에는 최소 권한인 Azure Connected Machine Onboarding 역할을 사용합니다.
+  wrong:
+    b: Application Gateway는 Layer 7 웹 로드 밸런서이자 WAF이며, 하이브리드 서버 관리 평면이 아닙니다.
+    c: Azure Front Door는 전역 HTTP/S 엣지 라우팅 서비스입니다.
+    d: 온보딩 주체에 Subscription Owner를 할당하면 최소 권한 원칙을 위반합니다.

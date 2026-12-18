@@ -1,0 +1,20 @@
+id: sc100-q-0045
+exam: sc-100
+lang: ko
+scenario: ExpressRoute를 통해 연결된 온프레미스 서버가 비공개 RFC 1918 IP 공간을 사용해 Azure Storage Account에 액세스해야 합니다. 동시에 Azure VM이 권한이 없는 외부 테넌트의 Storage Account로 데이터를 반출하지 못하도록 해야 합니다.
+question: Service Endpoints 대신 어떤 Azure 네트워킹 기능을 선택해야 하나요?
+options:
+- id: a
+  text: Azure Private Link (Private Endpoints)를 사용하고 publicNetworkAccess를 Disabled로 설정한 다음, privatelink DNS 영역을 중앙에서 관리합니다.
+- id: b
+  text: 모든 네트워크에 대해 Allow를 활성화한 VNet Service Endpoints를 사용합니다.
+- id: c
+  text: 기본 DNS만으로 보호되는 공용 IP 주소를 사용합니다.
+- id: d
+  text: 비공개 DNS 없이 인터넷에 직접 피어링합니다.
+explanation:
+  correct: Private Endpoint는 VNet 내부의 비공개 IP를 특정 대상 Storage 리소스에 직접 연결합니다. 따라서 ExpressRoute/VPN을 통해 액세스할 수 있고 외부 Storage Account로의 데이터 반출을 차단합니다.
+  wrong:
+    b: Service Endpoint는 PaaS 리소스에 공용 IP를 계속 사용하므로 온프레미스 ExpressRoute/VPN 클라이언트에서는 연결할 수 없습니다.
+    c: 공용 IP를 사용하면 엔드포인트가 외부에 노출됩니다.
+    d: Private Link와 privatelink DNS 확인이 없으면 트래픽은 공용 엔드포인트를 통해 라우팅됩니다.

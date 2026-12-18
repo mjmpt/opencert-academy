@@ -1,0 +1,20 @@
+id: sc300-q-0056
+exam: sc-300
+lang: es
+scenario: Un administrador crea una Access review trimestral automatizada para la aplicación empresarial Workday con Auto apply results habilitado. Los revisores deniegan el acceso a 12 contratistas y el registro de auditoría confirma que esos 12 usuarios se eliminaron de la lista Users and groups de la aplicación, pero los contratistas todavía pueden iniciar sesión en Workday.
+question: ¿Cuál es la causa más probable?
+options:
+- id: a
+  text: No se habilitaron Fallback reviewers
+- id: b
+  text: Workday usa SAML 2.0 en lugar de OIDC
+- id: c
+  text: Los contratistas se asignaron mediante PIM for Groups
+- id: d
+  text: Assignment required? está establecido en No en la pestaña Properties de la aplicación empresarial Workday
+explanation:
+  correct: Si Assignment required? está establecido en No, Microsoft Entra ID emite tokens a cualquier usuario del tenant, independientemente de que siga en la lista Users and groups de la aplicación empresarial.
+  wrong:
+    a: La revisión ya terminó y eliminó a los usuarios de la lista, lo que demuestra que los revisores respondieron.
+    b: Tanto SAML 2.0 como OIDC respetan Assignment required? = Yes cuando está configurado.
+    c: La eliminación directa de un usuario de Users and groups deja el acceso abierto solo si Assignment required? está establecido en No.

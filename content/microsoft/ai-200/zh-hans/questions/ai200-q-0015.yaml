@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: zh-hans
+scenario: 聊天 API 经常从 Azure Cosmos DB for NoSQL 中读取一个 1 KB 的消息文档，并且已知文档 id 和分区键 sessionId。
+question: 哪种 Python azure-cosmos 方法可以最大限度地减少 RU 消耗和延迟？
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item 按 id 和 partition_key 直接执行点读取，一个 1 KB 的项大约消耗 1 RU，并绕过 SQL 查询引擎。
+  wrong:
+    a: 跨分区 SQL 查询会扇出到每个物理分区，消耗的 RU 明显更多。
+    b: query_items_change_feed 读取按时间排列的修改流，而不是查找单个项。
+    d: read_all_items 会扫描容器中的所有项。

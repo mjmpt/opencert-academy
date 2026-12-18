@@ -1,0 +1,16 @@
+id: sc300-q-0014
+exam: sc-300
+lang: fr
+scenario: "Après l'acquisition d'une filiale, une organisation doit synchroniser 1 200 utilisateurs de la forêt Active Directory de la filiale vers le locataire Microsoft Entra existant de l'entreprise. Il n'existe ni routage réseau ni relation d'approbation entre les deux forêts AD, et aucune synchronisation d'appareils hybrides n'est nécessaire pour la filiale."
+question: "Quelle solution de synchronisation devez-vous déployer dans la forêt de la filiale ?"
+options:
+  - { id: a, text: "Un second serveur Microsoft Entra Connect Sync actif ciblant le même locataire" }
+  - { id: b, text: "Microsoft Entra Cloud Sync avec des agents de provisionnement légers" }
+  - { id: c, text: "Des agents Pass-through Authentication sans synchronisation d'annuaire" }
+  - { id: d, text: "Une fédération AD FS sans provisionnement d'utilisateurs" }
+explanation:
+  correct: "Microsoft Entra Cloud Sync prend nativement en charge les forêts Active Directory déconnectées sans relation d'approbation ni connectivité réseau entre forêts, à l'aide d'agents de provisionnement légers gérés dans le cloud."
+  wrong:
+    a: "Microsoft Entra Connect Sync n'autorise qu'un seul serveur de synchronisation actif par locataire et exige une visibilité réseau directe vers les forêts."
+    c: "PTA valide uniquement les mots de passe et ne synchronise pas les objets utilisateur ni les attributs dans Entra ID."
+    d: "AD FS gère l'authentification, pas le provisionnement d'utilisateurs depuis des forêts déconnectées."

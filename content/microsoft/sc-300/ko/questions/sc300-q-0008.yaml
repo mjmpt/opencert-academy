@@ -1,0 +1,20 @@
+id: sc300-q-0008
+exam: sc-300
+lang: ko
+scenario: IT 팀에서 120일 동안 로그인하지 않은 Windows 11 Microsoft Entra 조인 노트북 200대를 폐기하려고 합니다. 보안 정책에 따라 개체를 영구 제거하기 전에 감사 유예 기간 30일 동안 BitLocker 복구 키를 Microsoft Entra ID에 보존해야 합니다.
+question: Cloud Device Administrator가 먼저 수행해야 하는 작업은 무엇인가요?
+options:
+- id: a
+  text: Delete the 200 device objects immediately from All devices
+- id: b
+  text: Clear the UsageLocation property on each device owner
+- id: c
+  text: Remove the devices from dynamic device groups only
+- id: d
+  text: Disable the 200 device objects first, wait 30 days, and then delete them
+explanation:
+  correct: 오래된 디바이스를 사용하지 않도록 설정하면 인증이 즉시 차단되며 유예 기간 동안 BitLocker 복구 키는 보존됩니다. 디바이스를 삭제하면 BitLocker 키가 영구 제거됩니다.
+  wrong:
+    a: 디바이스를 삭제하면 Microsoft Entra ID에서 BitLocker 복구 키가 즉시 제거됩니다.
+    b: UsageLocation은 사용자 라이선스를 관리하며 디바이스 ID 수명 주기와는 관련이 없습니다.
+    c: 그룹에서 디바이스를 제거해도 디바이스 ID나 PRT 발급이 사용하지 않도록 설정되지는 않습니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: de
+scenario: Ein Cosmos DB-Container speichert Dokumentblöcke mit je 5 KB und führt die Abfrage SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC aus. Sie möchten die Schreib-RUs für große, nicht abgefragte Textfelder verringern und zugleich den Fehler bei ORDER BY mit mehreren Eigenschaften beheben.
+question: Welche Änderungen an der Indizierungsrichtlinie sollten Sie vornehmen?
+options:
+- id: a
+  text: /* standardmäßig ausschließen, nur abgefragte Metadatenpfade einschließen und einen passenden zusammengesetzten Index für /docType ASC und /createdAt DESC hinzufügen
+- id: b
+  text: indexingMode für den gesamten Container auf none setzen
+- id: c
+  text: /* in includedPaths beibehalten und die Kontokonsistenz auf Strong setzen
+- id: d
+  text: Zwei separate räumliche Einzelindizes für /docType und /createdAt erstellen
+explanation:
+  correct: Wenn Sie /* ausschließen und abgefragte skalare Pfade explizit einschließen, sinken die Schreib-RUs für große Textfelder deutlich. Für ORDER BY mit mehreren Eigenschaften ist ein passender zusammengesetzter Index erforderlich.
+  wrong:
+    b: Mit indexingMode auf none wird die SQL-Indizierung vollständig deaktiviert, sodass WHERE- und ORDER BY-Abfragen nicht ausgeführt werden können.
+    c: Wenn /* beibehalten wird, werden große Textblobs unnötig indiziert und Schreib-RUs verbraucht. Strong-Konsistenz verdoppelt die Lese-RUs und ermöglicht keine zusammengesetzte Sortierung.
+    d: Räumliche Indizes dienen GeoJSON-Koordinaten, nicht der Sortierung nach mehreren Eigenschaften in ORDER BY.

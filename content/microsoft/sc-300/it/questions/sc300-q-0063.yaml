@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: it
+scenario: Vuoi distribuire la cartella di lavoro predefinita Conditional Access Insights and Reporting e la cartella di lavoro Sign-ins using legacy authentication nell'interfaccia di amministrazione di Microsoft Entra.
+question: Che cosa è necessario prima che le cartelle di lavoro Microsoft Entra visualizzino dati di telemetria?
+options:
+- id: a
+  text: Abilitare Security Defaults
+- id: b
+  text: Installare l'agente Microsoft Entra Connect Health in ogni workstation
+- id: c
+  text: Configurare Diagnostic settings per inviare Microsoft Entra SignInLogs a un'area di lavoro Azure Monitor Log Analytics (con Entra ID P1/P2)
+- id: d
+  text: Pubblicare un connettore Application Proxy
+explanation:
+  correct: Le cartelle di lavoro Microsoft Entra sono dashboard di Azure Monitor che eseguono query su un'area di lavoro Log Analytics popolata tramite Diagnostic settings (con licenza P1 o P2).
+  wrong:
+    a: Security Defaults non invia dati alle cartelle di lavoro Log Analytics.
+    b: Connect Health monitora i server AD DS, AD FS e Connect Sync, non gli accessi alle workstation per le cartelle di lavoro.
+    d: I connettori Application Proxy pubblicano app Web locali e non popolano le cartelle di lavoro Entra.

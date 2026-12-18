@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: ja
+scenario: Cosmos DB コンテナーに 5 KB のドキュメントチャンクが格納されており、SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC というクエリを実行します。クエリで使用しない大きなテキストフィールドの書き込み RU を削減しながら、複数プロパティの ORDER BY の失敗も解決したいと考えています。
+question: どのような indexing policy の変更を行うべきですか？
+options:
+- id: a
+  text: 既定で /* を除外し、クエリ対象のメタデータパスのみを含め、/docType ASC と /createdAt DESC に一致する composite index を追加する
+- id: b
+  text: コンテナー全体で indexingMode を none に設定する
+- id: c
+  text: /* を includedPaths に残し、アカウントの整合性を Strong に変更する
+- id: d
+  text: /docType と /createdAt に個別の spatial index を 2 つ作成する
+explanation:
+  correct: /* を除外し、クエリ対象のスカラー値のパスを明示的に含めると、大きなテキストフィールドの書き込み RU を大幅に削減できます。また、複数プロパティの ORDER BY には一致する composite index が必要です。
+  wrong:
+    b: indexingMode を none に設定すると SQL インデックスが完全に無効になり、WHERE や ORDER BY を使うクエリを実行できません。
+    c: /* を残すと大きなテキスト BLOB のインデックス作成に書き込み RU が浪費されます。また、Strong 整合性では読み取り RU が 2 倍になり、複合ソートも実現できません。
+    d: spatial index は GeoJSON 座標に使用するもので、複数プロパティの ORDER BY のソートには使用しません。

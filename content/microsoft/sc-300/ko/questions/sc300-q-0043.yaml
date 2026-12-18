@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: ko
+scenario: 조직이 Tenant A에서 앱 등록을 소유하고 있으며 Tenant B의 사용자가 해당 앱을 사용하도록 동의를 부여합니다.
+question: Application object와 Service principal object가 각각 어디에 존재하는지 정확히 설명한 문장은 무엇입니까?
+options:
+- id: a
+  text: Application object와 Service principal은 모두 Tenant B에만 존재합니다.
+- id: b
+  text: Tenant A와 Tenant B에 서로 다른 Application object 두 개가 자동으로 복제됩니다.
+- id: c
+  text: Application object는 Tenant A에만 있고 Service principal은 Tenant A와 Tenant B에 모두 존재합니다.
+- id: d
+  text: Tenant B에는 Application object가 있고 Tenant A에는 Service principal만 있습니다.
+explanation:
+  correct: Application object는 홈 테넌트인 Tenant A에만 있는 전역 청사진이며, 앱을 사용하는 각 테넌트에는 로컬 Service principal 인스턴스가 생성됩니다.
+  wrong:
+    a: Tenant A에는 전역 Application object가 계속 유지됩니다.
+    b: Application object는 외부 테넌트에 자동으로 복제되지 않습니다.
+    d: Tenant A는 Application object를 소유한 홈 테넌트입니다.

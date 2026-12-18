@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: pt-br
+scenario: Uma organização quer eliminar atribuições permanentes de Global Administrator e Azure Subscription Owner e, ao mesmo tempo, manter o acesso de emergência caso Conditional Access ou MFA fique indisponível.
+question: O que o arquiteto deve projetar?
+options:
+- id: a
+  text: Atribuir Global Administrator permanente a todos os membros do suporte de TI
+- id: b
+  text: Colocar todas as contas, inclusive as contas de emergência, sob aprovação do PIM e Conditional Access
+- id: c
+  text: Converter as atribuições de administrador em Microsoft Entra PIM Eligible com ativação JIT e manter duas contas de emergência cloud-only monitoradas, excluídas de CA e PIM
+- id: d
+  text: Excluir todas as contas de Global Administrator após a configuração
+explanation:
+  correct: Entra PIM elimina privilégios permanentes com atribuições Eligible e ativação JIT, enquanto duas contas de emergência cloud-only excluídas de Conditional Access e PIM garantem a recuperação do locatário durante indisponibilidades de identidade.
+  wrong:
+    a: Manter Global Admin permanente para o suporte viola o princípio do menor privilégio e o isolamento do Enterprise Access Model.
+    b: Submeter contas de emergência a CA ou PIM pode impedir o acesso de todos os administradores durante uma indisponibilidade de política ou MFA.
+    d: Excluir todas as contas de Global Admin deixa o locatário sem possibilidade de gerenciamento para recuperação do Control Plane.

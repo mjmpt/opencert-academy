@@ -1,0 +1,16 @@
+id: sc300-q-0005
+exam: sc-300
+lang: de
+scenario: "Ein Administrator hat vor 12 Tagen versehentlich ein reines Cloud-Benutzerkonto im Microsoft Entra Admin Center gelöscht und es nicht aus Gelöschte Benutzer endgültig entfernt."
+question: "Was geschieht, wenn der Administrator den Benutzer heute wiederherstellt?"
+options:
+  - { id: a, text: "Der Benutzer wird innerhalb des 30-Tage-Fensters mit der ursprünglichen Objekt-ID und den Gruppenmitgliedschaften wiederhergestellt" }
+  - { id: b, text: "Der Benutzer erhält eine brandneue Objekt-ID und muss allen Sicherheitsgruppen erneut hinzugefügt werden" }
+  - { id: c, text: "Das Konto kann nicht wiederhergestellt werden, da die vorläufige Löschung nur 7 Tage dauert" }
+  - { id: d, text: "Nur eine Wiederherstellung über den Active Directory-Papierkorb vor Ort kann einen Cloud-Benutzer wiederherstellen" }
+explanation:
+  correct: "Vorläufig gelöschte Microsoft Entra-Benutzer bleiben 30 Tage lang wiederherstellbar, wobei ihre ursprüngliche Objekt-ID und die meisten Mitgliedschaften erhalten bleiben."
+  wrong:
+    b: "Bei der Wiederherstellung innerhalb von 30 Tagen bleibt die ursprüngliche Objekt-ID erhalten, anstatt dass eine neue vergeben wird."
+    c: "Die Aufbewahrungsfrist für vorläufiges Löschen in Microsoft Entra ID beträgt 30 Tage, nicht 7 Tage."
+    d: "Reine Cloud-Benutzer werden direkt in Microsoft Entra ID verwaltet und wiederhergestellt, nicht in AD DS vor Ort."

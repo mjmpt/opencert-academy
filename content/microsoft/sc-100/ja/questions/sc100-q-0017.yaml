@@ -1,0 +1,20 @@
+id: sc100-q-0017
+exam: sc-100
+lang: ja
+scenario: あるエネルギー事業者が MITRE ATT&CK blade を使って Microsoft Sentinel の検出範囲を評価したところ、Enterprise Windows の範囲は充実している一方で、ICS マトリックスと Mobile マトリックスでは有効なカバレッジがゼロでした。
+question: Mobile と ICS の検出範囲を確立するために、アーキテクトはどのテレメトリソースとソリューションを統合する必要がありますか？
+options:
+- id: a
+  text: Mobile の手法には Microsoft Defender for Endpoint Mobile (Intune 経由)、ICS の手法には Microsoft Defender for IoT OT センサーを使用する
+- id: b
+  text: Azure DDoS Protection のログと Azure Storage のメトリックのみ
+- id: c
+  text: Windows LAPS の監査イベントと Azure Backup vault のログ
+- id: d
+  text: Purview Compliance Manager の PDF エクスポート
+explanation:
+  correct: MITRE ATT&CK の Mobile カバレッジにはモバイルエンドポイントのテレメトリ (iOS/Android 上の Defender for Endpoint と Intune) が必要で、ICS カバレッジには Microsoft Defender for IoT センサーによる受動的な OT/SCADA の可視化と ICS 分析ルールが必要です。
+  wrong:
+    b: DDoS と Storage のログでは、モバイルデバイスの脅威や産業用 PLC プロトコルの異常を検出できません。
+    c: LAPS と Backup のログが対象とするのは、Windows 管理者パスワードと vault の復旧であり、Mobile や ICS の戦術ではありません。
+    d: Compliance Manager のレポートは、MITRE ATT&CK の検出に必要なリアルタイムのセキュリティテレメトリを提供しません。

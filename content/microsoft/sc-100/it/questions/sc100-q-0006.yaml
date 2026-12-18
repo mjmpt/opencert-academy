@@ -1,0 +1,16 @@
+id: sc100-q-0006
+exam: sc-100
+lang: it
+scenario: "Un team di piattaforma sta distribuendo chatbot di IA generativa su Azure OpenAI e Microsoft Foundry insieme ad Azure AI Search per il RAG. L'architetto deve allineare la distribuzione ai controlli Artificial Intelligence Security del Microsoft Cloud Security Benchmark (MCSB)."
+question: "Quale combinazione di controlli è direttamente allineata alle linee guida MCSB AI Security?"
+options:
+  - { id: a, text: "Archiviare le chiavi Azure OpenAI nelle variabili della pipeline e abilitare endpoint pubblici con elenchi di IP consentiti" }
+  - { id: b, text: "Disabilitare l'autenticazione locale con chiave API a favore di Entra ID, isolare gli endpoint tramite Private Link e abilitare Prompt Shields" }
+  - { id: c, text: "Disabilitare TLS 1.2 per ridurre la latenza di inferenza e concedere Contributor a tutti gli utenti dell'indice RAG" }
+  - { id: d, text: "Configurare l'accesso anonimo ai Blob per l'acquisizione di PDF RAG e disabilitare i filtri Content Safety" }
+explanation:
+  correct: "I controlli MCSB AI Security e le baseline di Foundry impongono la disabilitazione delle chiavi API locali a favore di Entra ID e Managed Identities, l'isolamento tramite Private Link e Azure AI Content Safety Prompt Shields contro il prompt injection."
+  wrong:
+    a: "Le chiavi API statiche e gli endpoint pubblici violano i controlli MCSB di Identity Management e Network Security."
+    c: "La disabilitazione di TLS e l'assegnazione di ruoli Contributor ampi violano i principi di crittografia e privilegio minimo."
+    d: "L'accesso anonimo ai Blob e i filtri di sicurezza disabilitati espongono i dati di grounding e consentono il prompt injection."

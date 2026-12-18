@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: zh-hant
+scenario: Container App managed identity 需要呼叫已啟用 RBAC 的 Azure Key Vault 上的 SecretClient.get_secret。目前它在 vault 上具有 Contributor 角色，但 get_secret 回傳 403 Forbidden。
+question: 哪個角色指派能以最低權限修正 403 錯誤？
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: 資源群組上的 Owner
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor 只能管理 vault 屬性；Key Vault Secrets User 會授予讀取 secret 值所需的最低權限 data-plane 存取權。
+  wrong:
+    a: Storage Blob Data Contributor 授予 Azure Storage 的存取權，而非 Key Vault。
+    b: Key Vault Administrator 可完全控制 keys、secrets 和 certificates，對唯讀應用程式而言不符合最低權限原則。
+    c: Owner 是 ARM control-plane 角色，在 Azure RBAC 下仍不會授予 data-plane secret 讀取權。

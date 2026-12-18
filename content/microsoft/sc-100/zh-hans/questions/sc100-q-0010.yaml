@@ -1,0 +1,20 @@
+id: sc100-q-0010
+exam: sc-100
+lang: zh-hans
+scenario: 某公司计划将 50 个工作负载迁移到 Azure。目前所有资源都运行在一个订阅中，应用团队拥有对中央防火墙和 Log Analytics 工作区的 Contributor 权限。你正在设计 Azure landing zone 拓扑。
+question: 中央 Azure Firewall、DDoS Protection Plan 和 Log Analytics 工作区应部署在哪里？
+options:
+- id: a
+  text: 部署在每个应用 landing zone 的资源组中，由产品团队管理
+- id: b
+  text: 部署在 Platform 管理组下专用的 Platform 订阅中（Connectivity 和 Management）
+- id: c
+  text: 部署在 Sandbox 管理组中以节省许可费用
+- id: d
+  text: 部署在与域控制器相同的 Identity 订阅中
+explanation:
+  correct: Azure landing zone 会将共享中心网络（Azure Firewall、DDoS Plan）隔离在 Platform Connectivity 订阅中，并将中央遥测（Log Analytics、Sentinel）隔离在 Platform Management 订阅中。
+  wrong:
+    a: 将共享安全控制放在应用订阅中，会让工作负载 Contributor 有权修改防火墙或删除日志。
+    c: Sandbox 订阅是隔离的非生产环境，不与企业网络连接。
+    d: Platform Identity 订阅专用于 AD DS 域控制器等核心目录服务。

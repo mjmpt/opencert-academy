@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: it
+scenario: I dipendenti lavorano da remoto su laptop Windows 11 cloud-native aggiunti a Microsoft Entra, senza connettività diretta ad Active Directory locale. L'IT deve fare in modo che l'account amministratore locale di ogni laptop abbia una password univoca e complessa, ruotata automaticamente dopo ogni intervento di supporto.
+question: Quale soluzione è opportuno specificare?
+options:
+- id: a
+  text: Windows LAPS con backup in Microsoft Entra ID e gestione tramite criteri Intune, con reimpostazione dopo l'autenticazione
+- id: b
+  text: Microsoft LAPS legacy del 2015, che archivia le password in testo non crittografato in AD DS locale
+- id: c
+  text: Una password hardcoded condivisa, configurata nell'immagine Windows Autopilot
+- id: d
+  text: Rimuovere tutti gli account locali e disabilitare l'accesso a Entra ID
+explanation:
+  correct: Windows LAPS moderno supporta il backup delle password univoche degli amministratori locali direttamente in Microsoft Entra ID tramite criteri Intune e la rotazione automatica delle password dopo l'autenticazione.
+  wrong:
+    b: LAPS legacy richiede la connettività diretta ad AD DS locale e non può eseguire il backup in Entra ID.
+    c: Le password hardcoded condivise consentono movimenti laterali Pass-the-Hash molto semplici nell'intera flotta.
+    d: La rimozione degli account di ripristino offline impedisce la risoluzione dei problemi locali quando la connessione di rete non è disponibile.

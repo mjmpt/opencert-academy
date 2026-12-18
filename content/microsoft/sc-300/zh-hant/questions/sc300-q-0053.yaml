@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: zh-hant
+scenario: 你在所有含有 guest users 的 Microsoft 365 群組上設定 Access review，並指定 Group owners 為審查者。部分群組沒有指派擁有者。
+question: 哪項設定可確保沒有擁有者的群組也能順利完成審查？
+options:
+- id: a
+  text: Specify Fallback reviewers when creating the access review
+- id: b
+  text: Disable Auto apply results to resource
+- id: c
+  text: Set If reviewers don't respond to Approve access
+- id: d
+  text: Convert the groups to dynamic membership
+explanation:
+  correct: 設定 Fallback reviewers 可確保任何缺少擁有者的群組都會自動交由指定的安全性或治理審查者審查。
+  wrong:
+    b: 停用 Auto apply 會阻止清理，且不會指派任何人審查沒有擁有者的群組。
+    c: 在群組沒有擁有者時自動核准未回覆的審查，會使 guest 存取權確認失去作用。
+    d: Dynamic groups 無法保留透過手動 Access review 移除成員的結果。

@@ -1,0 +1,20 @@
+id: sc300-q-0013
+exam: sc-300
+lang: ja
+scenario: 企業は、プライマリの Microsoft Entra Connect Sync サーバーに加えて、災害復旧用の 2 台目のサーバーを導入します。すべての同期ルールをインポートして評価しつつ、重複する変更を Microsoft Entra ID にエクスポートしないようにする必要があります。
+question: 2 台目の Connect Sync サーバーはどのように構成すべきですか？
+options:
+- id: a
+  text: 2 台目のサーバーで Staging mode を有効にする
+- id: b
+  text: 同じ OU を対象に 2 台目のサーバーを active-active モードで実行する
+- id: c
+  text: 同じ OU に Microsoft Entra Cloud Sync を同時にインストールする
+- id: d
+  text: プライマリ サーバーの ADSync サービスを無効にする
+explanation:
+  correct: Staging mode では同期ルールがローカルでインポートされて実行されますが、変更は Microsoft Entra ID や AD DS にエクスポートされないため、安全にフェールオーバーできます。
+  wrong:
+    b: 同時にテナントへエクスポートできるアクティブな Connect Sync サーバーは 1 台だけです。
+    c: Connect Sync と Cloud Sync を同じ OU やユーザーに対して同時に実行することはできません。
+    d: プライマリ サーバーを無効にすると、パッシブなフェールオーバーが実現するのではなく、ディレクトリ同期がすべて停止します。

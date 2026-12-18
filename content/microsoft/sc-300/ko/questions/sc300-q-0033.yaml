@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: ko
+scenario: Azure Virtual Machine Scale Set 5개로 이루어진 집합에서 Azure Key Vault 하나에 동일한 읽기 전용 권한을 부여하려고 합니다. RBAC 할당을 5개 만들거나 비밀을 관리할 필요가 없어야 합니다.
+question: 어떤 ID 유형을 구성해야 하나요?
+options:
+- id: a
+  text: 5개 Scale Set 모두에 연결된 단일 user-assigned managed identity
+- id: b
+  text: system-assigned managed identity 5개
+- id: c
+  text: MFA에서 제외된 공유 사용자 계정
+- id: d
+  text: 온-프레미스 Group Managed Service Account (gMSA)
+explanation:
+  correct: user-assigned managed identity는 독립된 Azure 리소스이며, Key Vault에서 한 번 권한을 부여한 뒤 여러 컴퓨팅 리소스에서 공유할 수 있습니다.
+  wrong:
+    b: system-assigned identity는 리소스마다 하나씩 연결되므로 RBAC 할당을 5개 만들어야 합니다.
+    c: 공유 워크로드 서비스 계정으로 사람의 사용자 계정을 사용해서는 안 됩니다.
+    d: gMSA는 온-프레미스 AD DS Windows 서버에 적용되며, 여러 Scale Set에서 Azure Key Vault RBAC를 사용하는 데는 적용되지 않습니다.

@@ -1,0 +1,20 @@
+id: sc300-q-0019
+exam: sc-300
+lang: es
+scenario: Los usuarios de portátiles con Windows 11 unidos a Microsoft Entra se autentican con Windows Hello for Business y necesitan inicio de sesión único en recursos compartidos de archivos SMB locales y Azure Files, sin implementar una PKI empresarial interna.
+question: ¿Qué modelo de confianza de Windows Hello for Business debes implementar?
+options:
+- id: a
+  text: NTLM pass-through heredado
+- id: b
+  text: Confianza de certificado con una CA raíz empresarial local
+- id: c
+  text: Confianza de Kerberos en la nube mediante Microsoft Entra Kerberos
+- id: d
+  text: SMS OTP con SSPR
+explanation:
+  correct: La confianza de Kerberos en la nube usa Microsoft Entra Kerberos como KDC en la nube para emitir TGT de Kerberos parciales para recursos compartidos SMB locales y Azure Files, sin requerir una PKI interna.
+  wrong:
+    a: NTLM no proporciona inicio de sesión único de Kerberos con Windows Hello for Business.
+    b: La confianza de certificado requiere implementar y mantener una PKI empresarial para los certificados de usuario y de controlador de dominio.
+    d: SMS OTP y SSPR no emiten tickets de Kerberos para recursos compartidos de archivos SMB.

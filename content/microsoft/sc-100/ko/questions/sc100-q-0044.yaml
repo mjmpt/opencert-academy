@@ -1,0 +1,20 @@
+id: sc100-q-0044
+exam: sc-100
+lang: ko
+scenario: 한 회사가 Azure Hub-and-Spoke 네트워크에서 East-West Spoke 트래픽에 대해 암호화된 아웃바운드 HTTPS 트래픽을 중앙에서 검사하고 서명 기반 Intrusion Detection and Prevention (IDPS)을 수행해야 합니다.
+question: 필요한 Azure Firewall SKU는 무엇인가요?
+options:
+- id: a
+  text: Network Security Groups (NSG)만 사용합니다.
+- id: b
+  text: Azure Firewall Basic
+- id: c
+  text: Azure Firewall Standard
+- id: d
+  text: Azure Firewall Premium
+explanation:
+  correct: TLS Inspection, 서명 기반 IDPS, 전체 URL 경로 필터링을 지원하는 SKU는 Azure Firewall Premium뿐입니다. Basic 및 Standard에는 TLS Inspection과 IDPS가 없습니다.
+  wrong:
+    a: NSG는 L3/L4 상태 기반 필터링을 수행하며 TLS를 복호화하거나 IDPS 서명을 실행할 수 없습니다.
+    b: Azure Firewall Basic은 250 Mbps 제한이 있으며 IDPS나 TLS Inspection 없이 경고 전용 Threat Intelligence만 제공합니다.
+    c: Azure Firewall Standard는 Threat Intelligence 및 FQDN/Web Categories를 제공하지만 TLS Inspection과 IDPS는 포함하지 않습니다.

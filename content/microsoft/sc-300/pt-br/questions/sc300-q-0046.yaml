@@ -1,0 +1,20 @@
+id: sc300-q-0046
+exam: sc-300
+lang: pt-br
+scenario: Uma política de aplicativos OAuth no Microsoft Defender for Cloud Apps gera alertas sobre um aplicativo de terceiros não verificado que tem permissões de alto privilégio Mail.ReadWrite em 60 caixas de correio. O analista do SOC clica em Ban app.
+question: O que acontece no Microsoft Entra ID quando você bane o aplicativo OAuth?
+options:
+- id: a
+  text: As contas de usuário que concederam consentimento são excluídas permanentemente
+- id: b
+  text: O Enterprise application associado, ou service principal, é desabilitado para entradas de usuários no Microsoft Entra ID
+- id: c
+  text: Somente os logs de Cloud Discovery desse aplicativo são eliminados
+- id: d
+  text: Todas as políticas de acesso condicional do tenant são redefinidas
+explanation:
+  correct: Banir um aplicativo OAuth no Defender for Cloud Apps desabilita o Enterprise application correspondente, ou service principal, no Microsoft Entra ID, bloqueando novos acessos.
+  wrong:
+    a: As contas de usuário permanecem intactas. Somente o aplicativo OAuth malicioso ou não aprovado é desabilitado.
+    c: O banimento desabilita a execução do aplicativo, em vez de apagar os logs de descoberta.
+    d: Banir um aplicativo OAuth nunca redefine as políticas de Conditional Access.

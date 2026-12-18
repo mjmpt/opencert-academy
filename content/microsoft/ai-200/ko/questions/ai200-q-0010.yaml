@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: ko
+scenario: Container App 리비전에 messageCount를 10으로 설정하고 minReplicas를 0, maxReplicas를 15로 설정한 azure-servicebus KEDA 규칙이 있습니다. CPU 또는 HTTP 규칙은 없으며 큐에 활성 메시지가 정확히 80개 도착합니다.
+question: 쿨다운 기간에 들어가기 전에 KEDA가 목표로 하는 복제본 수는 몇 개입니까?
+options:
+- id: a
+  text: 복제본 1개
+- id: b
+  text: 복제본 8개
+- id: c
+  text: 복제본 10개
+- id: d
+  text: 복제본 15개
+explanation:
+  correct: azure-servicebus KEDA 스케일러에서 messageCount는 복제본당 목표 메시지 수를 지정합니다. 따라서 메시지 80개를 복제본당 10개로 나누면 maxReplicas 15개 이내인 복제본 8개가 목표가 됩니다.
+  wrong:
+    a: KEDA는 총 복제본 수를 1개씩만 늘리는 대신 원하는 비율에 맞춰 확장합니다.
+    c: 10은 messageCount에 지정된 복제본당 임계값이며 계산된 복제본 수가 아닙니다.
+    d: 15는 maxReplicas 상한이며 메시지가 150개 이상일 때만 도달합니다.

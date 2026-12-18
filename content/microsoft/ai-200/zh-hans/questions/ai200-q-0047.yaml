@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: zh-hans
+scenario: 一个由 HTTP 触发的 Azure Function 会调用一个需要 5 分钟才能完成的 LLM 工作流。即使在 host.json 中将 functionTimeout 设置为 00:10:00，客户端仍会在约 230 秒时收到 HTTP 502/504 超时。
+question: 为什么 HTTP 请求仍会超时？正确的设计是什么？
+options:
+- id: a
+  text: 在 host.json 中将 maxConcurrentCalls 设为 100，以延长 HTTP 套接字限制
+- id: b
+  text: host.json 在所有计划上都只支持最长 00:03:00 的 functionTimeout 值
+- id: c
+  text: Azure 的前端 HTTP 负载均衡器强制执行 230 秒空闲超时；应立即返回 HTTP 202 Accepted，并通过 Service Bus 或 Durable Functions 处理作业
+- id: d
+  text: 在 Consumption 计划上添加部署槽以绕过 HTTP 限制
+explanation:
+  correct: 无论 functionTimeout 设置为何，Azure HTTP 入口都会在空闲 230 秒后超时；长时间运行的工作流必须转交给 Service Bus 或 Durable Functions 处理，并返回 202 Accepted。
+  wrong:
+    a: maxConcurrentCalls 控制 Service Bus 消息并发数，无法改变 230 秒 HTTP 负载均衡器超时。
+    b: Consumption 支持最长 00:10:00 的超时，Premium/Dedicated 支持更长的后台触发器超时，但同步 HTTP 等待无法超过 230 秒。
+    d: Consumption 不支持部署槽，而且部署槽无法延长 230 秒 HTTP 超时。

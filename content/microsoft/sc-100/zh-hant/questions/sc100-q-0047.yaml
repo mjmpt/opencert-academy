@@ -1,0 +1,20 @@
+id: sc100-q-0047
+exam: sc-100
+lang: zh-hant
+scenario: 攻擊者利用中間人攻擊 (AiTM) 網路釣魚竊取使用者有效的 Microsoft 365 工作階段權杖，並嘗試從外部雲端 VPS 重放該權杖。
+question: 攻擊者位於公司 Global Secure Access 用戶端通道之外時，哪一項 Global Secure Access 和 Conditional Access 控制措施可立即封鎖遭竊的工作階段權杖？
+options:
+- id: a
+  text: 將權杖存留時間延長至 90 天
+- id: b
+  text: 為使用者指派 User-Assigned Managed Identity
+- id: c
+  text: 將 Microsoft Entra Internet Access Microsoft Traffic Profile 與要求 All Compliant Network locations 的 Conditional Access 原則搭配使用
+- id: d
+  text: 停用 Continuous Access Evaluation
+explanation:
+  correct: 在 Conditional Access 中要求 Compliant Network，可確保 Microsoft 365/Entra 只接受經過驗證的 Global Secure Access 通道所傳送的要求。
+  wrong:
+    a: 延長權杖存留時間會增加遭重放的時間範圍，無法阻止外部重用權杖。
+    b: Managed Identities 適用於 Azure 計算資源，不適用於人員的瀏覽器工作階段。
+    d: 停用 CAE 會延遲遭入侵工作階段的撤銷。

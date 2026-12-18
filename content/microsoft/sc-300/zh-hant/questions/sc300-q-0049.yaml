@@ -1,0 +1,20 @@
+id: sc300-q-0049
+exam: sc-300
+lang: zh-hant
+scenario: 公司希望禁止已持有 Finance-Auditor access package 的任何員工申請 Engineering-Prod-Deploy access package，並使用 Microsoft Entra entitlement management 執行此管控。
+question: 應設定哪項功能？
+options:
+- id: a
+  text: Incompatible access packages (separation of duties)
+- id: b
+  text: Group expiration policy
+- id: c
+  text: Dynamic user membership rules
+- id: d
+  text: Connected organizations external sponsors
+explanation:
+  correct: 定義 Incompatible access packages 可強制執行職務分離，禁止使用者持有或申請彼此互斥的套件。
+  wrong:
+    b: Group expiration policy 會刪除非使用中的 Microsoft 365 群組，不會阻止使用者提出衝突的申請。
+    c: Dynamic membership 無法用作 entitlement management 資源，也無法強制執行跨套件互斥。
+    d: External sponsors 會核准合作夥伴的存取要求，不會阻止內部使用者申請互斥套件。

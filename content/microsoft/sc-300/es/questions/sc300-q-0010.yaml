@@ -1,0 +1,20 @@
+id: sc300-q-0010
+exam: sc-300
+lang: es
+scenario: Un partner externo de B2B, cuya cuenta ya fue invitada y recibió permisos de SharePoint y Teams, cambió de empresa y ahora usa una nueva dirección de correo electrónico corporativa. Debe conservar todos los permisos existentes y el historial de Teams.
+question: ¿Qué debería hacer en el centro de administración de Microsoft Entra?
+options:
+- id: a
+  text: Eliminar la cuenta de invitado y enviar una nueva invitación de B2B
+- id: b
+  text: Actualizar el correo electrónico del invitado y seleccionar Reset redemption status
+- id: c
+  text: Cambiar UserType de la cuenta de invitado de Guest a Member
+- id: d
+  text: Habilitar B2B direct connect en Default cross-tenant settings
+explanation:
+  correct: Al restablecer el estado de canje, se conservan el ID de objeto, las pertenencias a grupos y los permisos del invitado existente, y se envía un nuevo vínculo de invitación a la dirección de correo electrónico actualizada.
+  wrong:
+    a: Eliminar y volver a crear al invitado genera un ID de objeto nuevo y destruye los permisos existentes y el historial de chats.
+    c: Cambiar UserType no actualiza el correo electrónico de autenticación externo ni vuelve a vincular la identidad del partner.
+    d: B2B direct connect se aplica a los canales compartidos de Teams sin objetos de invitado y no corrige el correo electrónico de un invitado existente.

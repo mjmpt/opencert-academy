@@ -1,0 +1,16 @@
+id: sc300-q-0003
+exam: sc-300
+lang: de
+scenario: "Sie benötigen eine benutzerdefinierte Microsoft Entra-Rolle, die es einem DevOps-Engineer ermöglicht, Anmeldeinformationen für eine einzelne App-Registrierung zu aktualisieren, ohne Berechtigungen zum Bearbeiten anderer App-Registrierungen zu gewähren."
+question: "Welche Kombination aus Voraussetzungen und Schritten erfüllt diese Anforderung?"
+options:
+  - { id: a, text: "Die integrierte Rolle Application Administrator klonen und auf das Verzeichnis beschränken" }
+  - { id: b, text: "Den Engineer einer Standard-Verwaltungseinheit hinzufügen, die die App-Registrierung enthält" }
+  - { id: c, text: "Eine benutzerdefinierte Rolle von Grund auf neu mit der Berechtigung zum Aktualisieren von Anmeldeinformationen erstellen und auf die einzelne App-Registrierung beschränken" }
+  - { id: d, text: "In den Benutzereinstellungen die Option Benutzer können Anwendungen registrieren auf Ja setzen" }
+explanation:
+  correct: "Benutzerdefinierte Rollen (die P1 oder P2 sowie Privileged Role Administrator erfordern) können integrierte Rollen nicht klonen; eine von Grund auf neu erstellte Rolle mit der Berechtigung zum Aktualisieren von Anmeldeinformationen lässt sich auf eine einzelne App-Registrierung beschränken."
+  wrong:
+    a: "Integrierte Rollen können in Microsoft Entra ID nicht geklont werden, um benutzerdefinierte Rollen zu erstellen."
+    b: "Verwaltungseinheiten unterstützen Benutzer, Gruppen und Geräte, jedoch keine App-Registrierungen."
+    d: "Wenn alle Benutzer Apps registrieren dürfen, gewährt das keinen Zugriff zum Aktualisieren von Anmeldeinformationen einer vorhandenen Unternehmens-App."

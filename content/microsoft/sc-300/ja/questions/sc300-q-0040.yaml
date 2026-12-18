@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: ja
+scenario: 管理者が My Apps ポータルに Finance Apps という新しい Application collection を作成し、Salesforce をそのコレクションに追加しました。ただし、マーケティング ユーザーには Salesforce が割り当てられていません。
+question: マーケティング ユーザーには My Apps ポータルで何が表示されますか？
+options:
+- id: a
+  text: コレクションによって、マーケティング ユーザーは Salesforce に自動的にアクセスできる
+- id: b
+  text: Assignment required? が Yes の場合に限り、マーケティング ユーザーには Salesforce が表示される
+- id: c
+  text: マーケティング ユーザーはテナント内のすべてのコレクションを参照し、アプリの割り当てを上書きできる
+- id: d
+  text: コレクションは、ユーザーがすでに割り当てられているアプリだけを絞り込むため、Salesforce は割り当てのないマーケティング ユーザーにアクセス権を付与せず、表示もされない
+explanation:
+  correct: Application collections は、ユーザーがアクセスを許可されているアプリのタイルを My Apps で整理、絞り込みする機能です。コレクションにアプリを追加しても、新しいアクセス許可は付与されません。
+  wrong:
+    a: コレクションはアプリケーションのアクセス許可やロールの割り当てを付与しません。
+    b: Assignment required? = Yes の場合、割り当てのないユーザーは Salesforce にアクセスできません。
+    c: コレクションによってエンタープライズ アプリケーションのユーザーまたはグループへの割り当てが上書きされることはありません。

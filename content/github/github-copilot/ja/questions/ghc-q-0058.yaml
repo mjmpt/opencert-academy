@@ -1,0 +1,20 @@
+id: ghc-q-0058
+exam: github-copilot
+lang: ja
+scenario: 開発者がVS Codeでファイルを開くと、他のファイルでは引き続きインライン提案が表示されるのに、そのファイルではCopilotの提案が表示されなくなりました。ステータスバーを見ると、Copilotアイコンに斜線が入っています。
+question: このステータスバーの表示は何を意味し、原因をどう確認できますか？
+options:
+- id: a
+  text: 開発者のCopilotサブスクリプションが期限切れです。すぐに`copilot update`を実行する
+- id: b
+  text: そのファイルはcontent exclusionルールの対象です。アイコンにカーソルを合わせ、適用された設定名が表示されるツールチップを確認する
+- id: c
+  text: そのファイルに構文エラーがあります。TypeScriptコンパイラーを無効にする
+- id: d
+  text: 企業プロキシが`api.githubcopilot.com`をブロックしました。設定で`--insecure`を有効にする
+explanation:
+  correct: ファイルがリポジトリまたは組織のcontent exclusionルールに一致すると、Copilotのステータスバーアイコンに斜線が表示されます。アイコンにカーソルを合わせると、どの設定によって除外されたかが表示されます。
+  wrong:
+    a: シートの期限切れはすべてのファイルに影響します。特定のファイルだけに除外の斜線が表示される原因ではありません。
+    c: 構文エラーがあっても、Copilotアイコンにcontent exclusionを示す斜線は表示されません。
+    d: プロキシの障害は通常、特定のファイルを除外済みとして示すのではなく、接続全体に影響します。

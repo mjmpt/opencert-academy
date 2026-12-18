@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: de
+scenario: Ein benutzerdefinierter App Service-Container liest einen API-Schlüssel aus einer App-Einstellung, die auf einer Key Vault-Referenz basiert. Nach der Rotation des Secrets in Key Vault löst App Service weiterhin den vorherigen Secret-Wert auf.
+question: Was ist die wahrscheinlichste Ursache in der Key Vault-Referenz-URI?
+options:
+- id: a
+  text: WEBSITES_PORT ist auf 443 statt auf 80 festgelegt
+- id: b
+  text: Die verwaltete Identität der Web-App hat die Rolle Key Vault Secrets User statt Contributor
+- id: c
+  text: Die SecretUri enthält eine spezifische 32-stellige Secret-Version-GUID
+- id: d
+  text: Der Name der App-Einstellung beginnt mit APPINSIGHTS_
+explanation:
+  correct: Wenn die SecretUri eine Versions-ID enthält, wird App Service auf genau diese Version festgelegt. Wird die Version weggelassen, löst App Service automatisch die neueste aktivierte Version auf.
+  wrong:
+    a: WEBSITES_PORT steuert das HTTP-Routing des Containers und wirkt sich nicht auf die Auflösung von Key Vault-Referenzen aus.
+    b: Key Vault Secrets User ist die Datenebenenrolle mit den geringsten Berechtigungen, die für das Auflösen von Secret-Werten geeignet ist.
+    d: Namen von Einstellungen legen keine Key Vault-Secret-Versionen fest.

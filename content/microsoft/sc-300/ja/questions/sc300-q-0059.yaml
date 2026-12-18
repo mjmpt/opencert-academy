@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: ja
+scenario: AD FS の障害、MFA サービスの停止、または Conditional Access の誤構成によって全員がロックアウトされた場合にも管理者がテナントを復旧できるよう、緊急アクセス（break-glass）アカウントを2つ設計しています。
+question: Microsoft の緊急アクセスに関するベスト プラクティスに沿う構成はどれですか？
+options:
+- id: a
+  text: PIM Eligible Global Administrator を持つ、ハイブリッド AD 同期アカウントを2つ作成する
+- id: b
+  text: 主要なカスタム ドメインを使うクラウド専用アカウントを1つ作成し、すべての Conditional Access ポリシーに含める
+- id: c
+  text: Permanent Active Global Administrator を持つ .onmicrosoft.com のクラウド専用アカウントを2つ以上作成し、すべての Conditional Access ポリシーから除外して、サインイン アラートを設定する
+- id: d
+  text: 2つのアカウントを CIO 個人の携帯電話に SMS MFA 用として登録する
+explanation:
+  correct: 緊急アクセスには、.onmicrosoft.com のクラウド専用アカウントが2つ以上必要です。Permanent Active Global Administrator を付与し、すべての Conditional Access ポリシーから除外したうえで、特定の1人の電話に依存しない物理的に保護された認証情報を使い、サインイン時にアラートを設定します。
+  wrong:
+    a: 同期されたアカウントは AD またはフェデレーションの停止時に機能せず、PIM Eligible のアカウントは PIM または MFA にアクセスできない場合に使えません。
+    b: アカウントが1つだけでは単一障害点になります。フェデレーションされたカスタム ドメインは IdP の停止時に使えません。
+    d: 緊急アクセスを1人の従業員の携帯電話に依存させると、その人や通信事業者が利用できない場合にアクセスできません。

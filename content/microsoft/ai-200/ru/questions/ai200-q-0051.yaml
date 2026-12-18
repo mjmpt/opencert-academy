@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: ru
+scenario: Вы хотите, чтобы Azure Function автоматически меняла учетные данные, хранящиеся в Key Vault, за 30 дней до даты expires_on, без периодических запросов к Key Vault по таймеру.
+question: Какие тип события Event Grid и роль RBAC в Key Vault нужны Function для ротации?
+options:
+- id: a
+  text: Событие Microsoft.Storage.BlobCreated и роль Contributor
+- id: b
+  text: Событие Microsoft.KeyVault.SecretExpired и роль Key Vault Secrets User
+- id: c
+  text: Событие Microsoft.KeyVault.SecretNearExpiry и роль Key Vault Secrets Officer
+- id: d
+  text: Событие Microsoft.KeyVault.SecretNearExpiry и роль Reader
+explanation:
+  correct: Key Vault отправляет событие SecretNearExpiry за 30 дней до expires_on. Для записи новой версии секрета Function ротации нужна роль Key Vault Secrets Officer, а также разрешения оператора целевого ресурса.
+  wrong:
+    a: Событие BlobCreated относится к хранилищу Storage и не отслеживает метаданные срока действия в Key Vault. Роль Contributor не дает доступ к секретам на уровне плоскости данных.
+    b: SecretExpired срабатывает только после истечения срока действия. Роль Key Vault Secrets User предоставляет доступ только для чтения и не позволяет вызвать set_secret.
+    d: Reader не дает возможности читать или записывать значения секретов в Key Vault.

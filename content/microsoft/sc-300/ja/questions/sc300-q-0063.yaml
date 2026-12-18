@@ -1,0 +1,20 @@
+id: sc300-q-0063
+exam: sc-300
+lang: ja
+scenario: Microsoft Entra管理センターで、組み込みのConditional Access Insights and ReportingブックとSign-ins using legacy authenticationブックをデプロイする予定です。
+question: Microsoft Entraブックにテレメトリを表示するには、事前に何が必要ですか？
+options:
+- id: a
+  text: Security Defaultsを有効にする
+- id: b
+  text: すべてのワークステーションにMicrosoft Entra Connect Healthエージェントをインストールする
+- id: c
+  text: Diagnostic settingsを構成してMicrosoft Entra SignInLogsをAzure Monitor Log Analyticsワークスペースに送信する（Entra ID P1またはP2が必要）
+- id: d
+  text: Application Proxyコネクタを公開する
+explanation:
+  correct: Microsoft Entra WorkbooksはAzure Monitorのダッシュボードです。Diagnostic settingsを介してデータが取り込まれたLog Analyticsワークスペースに対してクエリを実行します（P1またはP2が必要です）。
+  wrong:
+    a: Security Defaultsを有効にしても、Log Analyticsブックにデータは送信されません。
+    b: Connect HealthはAD DS、AD FS、Connect Syncサーバーを監視するもので、ブック用のワークステーションのサインインを監視するものではありません。
+    d: Application ProxyコネクタはオンプレミスのWebアプリを公開するもので、Entra Workbooksにデータを取り込むことはありません。

@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: de
+scenario: Ein AI platform team benötigt privaten Container-Speicher mit Azure Private Link-Konnektivität und Geo-Replikation zwischen East US 2 und West Europe.
+question: Welche Azure Container Registry-Serviceebene sollten Sie bereitstellen?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Die Premium-Ebene von Azure Container Registry bietet private Private Link-Endpunkte, Geo-Replikation, Content Trust und Aufbewahrungsrichtlinien für nicht getaggte Manifeste.
+  wrong:
+    b: Standard unterstützt Produktionsworkloads in einer einzelnen Region, umfasst jedoch weder Private Link noch Geo-Replikation.
+    c: Basic ist für kleine Dev/Test-Workloads vorgesehen und bietet weder Private Link noch Geo-Replikation.
+    d: Consumption ist ein serverloser Tarif für Azure Functions und Container Apps, keine ACR-SKU.

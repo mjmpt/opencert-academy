@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: ko
+scenario: 새로 배포한 Azure Container Apps revision이 Activating 상태에서 멈춰 있고, 애플리케이션 콘솔 로그에는 아무 줄도 표시되지 않습니다.
+question: 플랫폼의 이미지 가져오기, secret 바인딩 또는 probe 실패 원인을 확인하는 명령은 무엇인가요?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Container Apps 시스템 로그(--type system / ContainerAppSystemLogs_CL)에는 ACR 가져오기 실패, Key Vault 참조 오류, probe 실패 등의 플랫폼 수명 주기 이벤트가 기록됩니다.
+  wrong:
+    b: 콘솔 로그(--type console)는 컨테이너가 실행된 후 stdout/stderr로 출력된 내용만 캡처합니다.
+    c: ACR repository 목록을 표시해도 Container Apps 활성화 오류는 확인할 수 없습니다.
+    d: kubectl은 관리형 Azure Container Apps가 아니라 AKS 클러스터를 대상으로 합니다.

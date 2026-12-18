@@ -1,0 +1,16 @@
+id: sc300-q-0030
+exam: sc-300
+lang: de
+scenario: "Sie stellen Microsoft Entra Private Access mit Schnellzugriff (Quick Access) für *.corp.internal für alle Mitarbeitenden bereit und erstellen zusätzlich eine dedizierte Global Secure Access-Unternehmens-App für sap.corp.internal, die nur der Finanzabteilung mit Phishing-resistenter MFA zugewiesen ist."
+question: "Was geschieht, wenn ein Mitarbeiter außerhalb der Finanzabteilung versucht, sap.corp.internal zu erreichen?"
+options:
+  - { id: a, text: "Der Zugriff wird zugelassen, da Schnellzugriff *.corp.internal abdeckt" }
+  - { id: b, text: "Der Zugriff wird verweigert, da die spezifischere App-bezogene Global Secure Access-Richtlinie den Schnellzugriff außer Kraft setzt" }
+  - { id: c, text: "Der Datenverkehr fällt automatisch auf Microsoft Entra Internet Access zurück" }
+  - { id: d, text: "Schnellzugriff löscht die App-bezogene Unternehmensanwendung" }
+explanation:
+  correct: "Wenn ein FQDN oder IP-Segment sowohl auf Schnellzugriff als auch auf eine spezifische Global Secure Access-App zutrifft, hat die spezifischere App-bezogene Unternehmensanwendung mit ihrer Richtlinie für bedingten Zugriff Vorrang."
+  wrong:
+    a: "Breite Platzhalterregeln im Schnellzugriff umgehen keine engeren App-bezogenen Private Access-Zuweisungen."
+    c: "Private interne FQDNs, die über Private Access geleitet werden, fallen nicht auf Internet Access zurück."
+    d: "Schnellzugriff löscht niemals andere Global Secure Access-Unternehmens-Apps."

@@ -1,0 +1,16 @@
+id: sc100-q-0041
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen betreibt Microservices auf Azure Kubernetes Service (AKS) und Azure Container Registry (ACR). Prüfer beanstanden drei Risiken: Administratoren laden weiterhin lokale Admin-Kubeconfigs herunter und umgehen Entra MFA, Pods ziehen öffentliche Docker-Hub-Images, und Secrets liegen Base64-kodiert in etcd."
+question: "Welche Kombination aus AKS- und ACR-Kontrollen behebt alle drei Befunde?"
+options:
+  - { id: a, text: "Entra ID + Kubernetes RBAC mit --disable-local-accounts aktivieren, über Azure Policy nur die private ACR als zulässige Registry erzwingen und Secrets über Key Vault CSI Driver + Entra Workload ID einbinden" }
+  - { id: b, text: "Das ACR-Admin-Benutzerkonto aktivieren und dessen Kennwort in Pod-Umgebungsvariablen weitergeben" }
+  - { id: c, text: "Alle Container mit privileged: true und hostNetwork: true ausführen" }
+  - { id: d, text: "Anonyme Docker-Hub-Pulls erlauben und lokale Kubeconfigs wöchentlich rotieren" }
+explanation:
+  correct: "Das Deaktivieren lokaler Konten erzwingt Entra MFA/PIM für kubectl, Azure Policy für AKS blockiert nicht vertrauenswürdige Registries außerhalb der privaten ACR, und Entra Workload ID + Key Vault CSI Driver beseitigen Klartext-Secrets in etcd."
+  wrong:
+    b: "Das Aktivieren von ACR-Admin-Benutzern und das Einfügen von Anmeldeinformationen in Umgebungsvariablen legt statische Geheimnisse offen."
+    c: "Privilegierte Container mit Host-Netzwerk ermöglichen sofortige Node-Ausbrüche."
+    d: "Beliebige öffentliche Pulls und lokale Kubeconfigs lassen Lücken in der Lieferkette und bei der MFA-Umgehung offen."

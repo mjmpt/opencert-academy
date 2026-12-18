@@ -1,0 +1,20 @@
+id: sc300-q-0007
+exam: sc-300
+lang: pt-br
+scenario: Uma organização adicionou 40 novos funcionários a um grupo de segurança configurado para licenciamento baseado em grupo do Microsoft 365 E5, mas 15 usuários apresentam erros de licenciamento na guia Licenses do grupo.
+question: Quais dois problemas costumam causar falhas de licenciamento baseado em grupo para novos usuários?
+options:
+- id: a
+  text: Os usuários ainda não registraram uma chave de acesso FIDO2
+- id: b
+  text: Falta o logotipo de identidade visual da empresa ou o domínio personalizado não foi verificado
+- id: c
+  text: Falta o atributo UsageLocation no usuário ou há planos de serviço conflitantes em uma licença direta existente
+- id: d
+  text: O grupo de segurança usa associação dinâmica de usuários em vez de associação atribuída
+explanation:
+  correct: O licenciamento baseado em grupo exige que UsageLocation esteja preenchido para cada usuário e falha quando um pacote contém um plano de serviço que entra em conflito com outra licença atribuída.
+  wrong:
+    a: O registro de métodos de autenticação não está relacionado à atribuição de licenças.
+    b: A identidade visual e os domínios personalizados não impedem a atribuição de licenças do Microsoft 365.
+    d: Grupos de segurança dinâmicos de usuários têm suporte total para licenciamento baseado em grupo.

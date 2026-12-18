@@ -1,0 +1,16 @@
+id: sc300-q-0026
+exam: sc-300
+lang: de
+scenario: "Sie möchten, dass Benutzer, die in Microsoft Entra ID Protection mit dem Benutzerrisiko Hoch markiert sind, bei der Anmeldung automatisch eine Selbstbehebung durchführen, ohne ein IT-Ticket zu eröffnen."
+question: "Wie sollten Sie die Richtlinie für bedingten Zugriff konfigurieren?"
+options:
+  - { id: a, text: "Nur auf Office 365 abzielen, Bedingung Anmelderisiko = Niedrig, Gewährung = Zugriff blockieren" }
+  - { id: b, text: "Auf Alle Cloud-Apps abzielen, Bedingung Benutzerrisiko = Hoch, Gewährung = MFA anfordern und Kennwortänderung anfordern" }
+  - { id: c, text: "Auf Alle Cloud-Apps abzielen, Bedingung Benutzerrisiko = Hoch, Gewährung = Nur konformes Gerät anfordern" }
+  - { id: d, text: "Eine Registrierungskampagne für Sprachanrufe aktivieren" }
+explanation:
+  correct: "Die Anforderung sowohl von MFA als auch einer sicheren Kennwortänderung für Alle Cloud-Apps bei Benutzerrisiko Hoch löst eine automatische Risikobehebung aus, sobald der Benutzer die Kennwortänderung abgeschlossen hat."
+  wrong:
+    a: "Das Blockieren von niedrigem Anmelderisiko stört normale Benutzer und behebt kein Benutzerrisiko."
+    c: "Gerätekonformität allein behebt keine kompromittierten Benutzeranmeldeinformationen."
+    d: "Registrierungskampagnen migrieren Benutzer zu Authenticator oder FIDO2-Passkeys; sie beheben keine kompromittierten Kennwörter."

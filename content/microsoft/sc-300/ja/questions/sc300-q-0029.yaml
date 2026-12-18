@@ -1,0 +1,20 @@
+id: sc300-q-0029
+exam: sc-300
+lang: ja
+scenario: リモートのエンジニアリング チームが、Conditional Access を使用して VPN なしで SMB (port 445)、RDP (port 3389)、SSH (port 22) 経由で社内のオンプレミス サーバーにアクセスする必要があります。
+question: どの Microsoft Entra ソリューションを導入すべきですか？
+options:
+- id: a
+  text: Global Secure Access client と Private network connectors を使用する Microsoft Entra Private Access
+- id: b
+  text: Microsoft Entra Application Proxy
+- id: c
+  text: Web コンテンツ フィルタリングのみを行う Microsoft Entra Internet Access
+- id: d
+  text: Enterprise applications のパスワード ベースの SSO
+explanation:
+  correct: Microsoft Entra Private Access は、Global Secure Access client と送信接続型の Private network connectors を通じて、SMB、RDP、SSH を含むあらゆる TCP または UDP プロトコルで ZTNA を提供します。
+  wrong:
+    b: Application Proxy がサポートするのは HTTP と HTTPS の Web アプリケーションのみであり、SMB、RDP、SSH は対象外です。
+    c: Internet Access は公開 Web や SaaS への送信トラフィックを制御するものであり、社内のプライベート ネットワーク セグメントには適用されません。
+    d: パスワード ベースの SSO はブラウザーで Web フォームの資格情報を再入力するもので、SMB や SSH のトンネルは作成しません。

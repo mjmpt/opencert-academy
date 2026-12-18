@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: fr
+scenario: Un Azure Function déclenché par HTTP appelle un pipeline d’incorporation Azure OpenAI coûteux. Vous voulez que les appelants puissent fournir un en-tête x-functions-key sans partager la clé master de l’hôte.
+question: Quel niveau d’autorisation devez-vous configurer dans @app.route ?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: Aucun paramètre auth_level n’est pris en charge sur les déclencheurs HTTP
+explanation:
+  correct: AuthLevel.FUNCTION exige une clé propre à la fonction ou une clé de l’hôte, sans exposer la clé d’administration privilégiée _master.
+  wrong:
+    a: ANONYMOUS autorise les requêtes publiques sans authentification ni vérification de clé.
+    b: ADMIN exige la clé de l’hôte _master, réservée aux API d’administration du runtime.
+    d: auth_level est un paramètre standard de @app.route dans le modèle Python v2.

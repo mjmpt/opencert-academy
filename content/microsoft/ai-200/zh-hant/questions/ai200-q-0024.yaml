@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: zh-hant
+scenario: PostgreSQL 資料表有一個以 vector_cosine_ops 建立的 HNSW index。RAG 查詢使用 WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5 篩選，但某個小型 tenant 明明有 50 筆資料，查詢卻只傳回 2 筆。
+question: 為什麼查詢傳回的筆數不到 5 筆？要如何改善召回率？
+options:
+- id: a
+  text: 在空資料表上將索引重建為 IVFFlat，然後再插入資料列
+- id: b
+  text: <=> operator 計算的是 L2 distance，而非 cosine distance；將索引切換為 vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 會在檢查 tenant_id 前限制索引掃描的筆數
+- id: d
+  text: HNSW index 在檢查 ef_search 候選項目後才套用篩選；請在交易中使用 SET LOCAL 提高 hnsw.ef_search，或啟用 iterative index scans
+explanation:
+  correct: ANN indexes 會先檢查全域最近鄰中的前 ef_search 筆，再依 tenant_id 篩選；提高 hnsw.ef_search（使用 SET LOCAL 限定範圍），或使用 iterative scans，便能深入搜尋，直到找到符合條件的 5 筆資料。
+  wrong:
+    a: 在空資料表上建立 IVFFlat 會產生退化的 k-means clusters，導致召回率更差。
+    b: <=> 是 cosine distance operator，與 vector_cosine_ops 正確搭配；切換為 vector_l2_ops 會導致無法使用索引。
+    c: LIMIT 5 會在 WHERE filter 之後限制輸出資料列數，並非結果不足的根本原因；ef_search 過低會使候選項目不足。

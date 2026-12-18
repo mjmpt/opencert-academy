@@ -1,0 +1,20 @@
+id: sc100-q-0056
+exam: sc-100
+lang: zh-hant
+scenario: 開發人員刪除了託管季節性促銷網站 (promo.contoso.com) 的 Azure App Service，卻忘記移除指向舊 azurewebsites.net 主機名稱的 CNAME DNS 記錄。
+question: 這個錯誤會造成哪種應用程式生命週期安全風險？哪項 Microsoft Defender 服務會標示此風險？
+options:
+- id: a
+  text: ExpressRoute 內部的 BGP 路由劫持，由 Purview DLP 偵測
+- id: b
+  text: Kerberos Golden Ticket 偽造，由 Windows LAPS 偵測
+- id: c
+  text: SQL Server Always Encrypted enclave 溢位，由 Azure Backup 偵測
+- id: d
+  text: DNS 子網域懸掛接管，由 Microsoft Defender for App Service 和 Defender EASM 偵測
+explanation:
+  correct: DNS CNAME 若仍指向已刪除的 App Service，攻擊者便可註冊相同的 azurewebsites.net 名稱，並劫持 promo.contoso.com；Defender for App Service 和 Defender EASM 會偵測懸掛的 DNS 記錄。
+  wrong:
+    a: BGP 路由與已孤立的 CNAME 主機名稱無關。
+    b: Golden Tickets 會影響內部部署 Kerberos 驗證，與公開網站的 CNAME 記錄無關。
+    c: Always Encrypted enclaves 可保護 SQL 記憶體，與已刪除 App Service 的 DNS 無關。

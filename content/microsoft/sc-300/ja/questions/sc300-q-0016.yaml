@@ -1,0 +1,20 @@
+id: sc300-q-0016
+exam: sc-300
+lang: ja
+scenario: 検証済みドメインを AD FS から Password Hash Synchronization に移行しています。ドメイン全体を Managed 認証に切り替える前に、他のすべてのユーザーを AD FS のままにして、40 人の IT パイロット セキュリティ グループでクラウド認証をテストする必要があります。
+question: 最初に何を構成すべきですか？
+options:
+- id: a
+  text: Microsoft Entra Connect Sync をアンインストールし、Cloud Sync を導入する
+- id: b
+  text: Update-MgDomain を実行して、ただちにドメインを Managed に変換する
+- id: c
+  text: Active Directory から AZUREADSSOACC$ コンピューター アカウントを削除する
+- id: d
+  text: Connect Sync で Password Hash Synchronization を有効にし、パイロット グループを Staged rollout に追加する
+explanation:
+  correct: Staged rollout を使用すると、ドメインの DNS が引き続き AD FS とのフェデレーション状態でも、特定のセキュリティ グループだけが Entra ID の Password Hash Synchronization で認証できます。
+  wrong:
+    a: Connect Sync をアンインストールするとハイブリッド同期が中断します。Staged rollout にも不要です。
+    b: ドメインを Managed に変換すると、そのドメインのすべてのユーザーがただちに切り替わり、パイロット テストを経由しません。
+    c: AZUREADSSOACC$ はドメイン参加クライアントのデスクトップ SSO をサポートするものであり、AD FS の Staged rollout には使用しません。

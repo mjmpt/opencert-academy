@@ -1,0 +1,20 @@
+id: sc100-q-0051
+exam: sc-100
+lang: ko
+scenario: Microsoft 365 Copilot 라이선스를 할당하기 전에 한 아키텍트가 기밀 M&A SharePoint 사이트가 실수로 Everyone except external users(EEEU)와 공유된 것을 발견했습니다. 사용자는 Copilot 응답에서 M&A 문서가 즉시 노출되지 않도록 안전하게 Copilot 배포를 시작해야 합니다.
+question: 과도한 공유를 해결하고 통제하기 위해 어떤 조치를 권장해야 합니까?
+options:
+- id: a
+  text: 모든 SharePoint 사이트 소유자에게 Global Administrator 역할을 부여하여 사이트를 수동으로 검토하게 합니다
+- id: b
+  text: 전체 Microsoft 365 테넌트의 모든 파일에 Double Key Encryption(DKE)을 사용하도록 설정합니다
+- id: c
+  text: Purview Sensitivity Labels 및 Copilot용 Purview DLP와 함께 SharePoint Advanced Management(DAG 보고서, Restricted Access Control, Restricted Content Discovery)를 사용합니다
+- id: d
+  text: Copilot 프롬프트가 기록되지 않도록 Microsoft Purview Audit을 사용하지 않도록 설정합니다
+explanation:
+  correct: SharePoint Advanced Management는 EEEU 과도 공유를 표시하고(DAG), 민감한 사이트를 특정 Entra 그룹으로 제한하거나(RAC), 검토되지 않은 보관 자료가 Copilot 검색에 표시되지 않게 합니다(RCD). 또한 Copilot용 Purview DLP는 레이블이 지정된 M&A 파일이 Copilot의 근거 자료로 사용되지 않도록 차단합니다.
+  wrong:
+    a: 사이트 소유자에게 Global Administrator 역할을 부여하면 최소 권한 원칙을 위반합니다.
+    b: 테넌트 전체에 DKE를 적용하면 검색, 웹 공동 작성, eDiscovery 및 일반적인 Copilot 생산성이 저하됩니다.
+    d: Purview Audit을 사용하지 않도록 설정하면 Copilot 상호 작용에 대한 규정 준수 및 포렌식 책임 추적 기능이 사라집니다.

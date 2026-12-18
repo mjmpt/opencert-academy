@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: pt-br
+scenario: Um Dockerfile de serviço de IA começa com FROM myacr.azurecr.io/base/python-ml:3.11. Os requisitos de segurança determinam que a imagem do aplicativo seja recriada e execute pytest automaticamente sempre que a imagem base receber patches de segurança do sistema operacional.
+question: O que você deve configurar no Azure Container Registry?
+options:
+- id: a
+  text: Uma ACR Task de várias etapas com o gatilho de atualização da imagem base habilitado
+- id: b
+  text: Uma política Premium de retenção de manifestos sem tags
+- id: c
+  text: Um slot de implantação do App Service com auto-swap habilitado
+- id: d
+  text: Um comando az acr build executado uma única vez em um script de shell local
+explanation:
+  correct: Uma ACR Task persistente de várias etapas com gatilhos de imagem base habilitados monitora atualizações na imagem FROM, recria a imagem, executa a etapa do contêiner de teste e envia a imagem somente se os testes forem aprovados.
+  wrong:
+    b: As políticas de retenção limpam manifestos antigos sem tags e não acionam a recriação de imagens.
+    c: Os slots de implantação do App Service gerenciam a alternância de aplicativos Web em execução, em vez de recriar imagens de contêiner quando há patches na imagem base upstream.
+    d: az acr build é uma quick task manual que não mantém um gatilho para monitorar imagens base upstream.

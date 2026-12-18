@@ -1,0 +1,16 @@
+id: sc100-q-0032
+exam: sc-100
+lang: de
+scenario: "Die Sicherheitsleitung möchte Verbesserungen beim Cloud Secure Score möglichst effizient verfolgen. Derzeit sind in Control A 98 von 100 Ressourcen konform (maximal 4 Punkte wert) und in Control B 0 von 10 Ressourcen konform (maximal 8 Punkte wert)."
+question: "Wie belohnt der Cloud Secure Score das Beheben aller verbleibenden fehlerhaften Ressourcen in Control B im Vergleich zur Behebung von 1 Ressource in Control A?"
+options:
+  - { id: a, text: "Der Secure Score misst ausschließlich Spam-Einstellungen in M365 Exchange Online" }
+  - { id: b, text: "Der Secure Score vergibt pauschal 10 Punkte pro einzelner VM unabhängig vom Abschluss der Kontrolle" }
+  - { id: c, text: "Der Secure Score sinkt, wenn Ressourcen in Control B behoben werden" }
+  - { id: d, text: "Das Abschließen aller fehlerhaften Ressourcen in Control B bringt die vollen 8 Punkte, während ein Teilabschluss von Control A nur einen minimalen Zuwachs ergibt" }
+explanation:
+  correct: "Der Defender for Cloud Secure Score gewichtet jede Security Control proportional zum Verhältnis gesunder zu gesamten anwendbaren Ressourcen und belohnt die vollständige Behebung stark gewichteter Kontrollen."
+  wrong:
+    a: "Der Cloud Secure Score bewertet Infrastrukturkontrollen in Azure, AWS und GCP anhand des MCSB."
+    b: "Punkte werden proportional je Security Control vergeben und nicht pauschal pro einzelner VM."
+    c: "Das Beheben fehlerhafter Ressourcen erhöht den Secure Score und senkt ihn nicht."

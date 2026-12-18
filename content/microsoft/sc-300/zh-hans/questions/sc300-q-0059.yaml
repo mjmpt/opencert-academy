@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: zh-hans
+scenario: 你正在设计两个紧急访问（break-glass）帐户，以便在 AD FS 故障、MFA 服务中断或 Conditional Access 配置错误导致所有人都无法访问时，管理员仍能恢复租户。
+question: 哪种配置符合 Microsoft 紧急访问最佳实践？
+options:
+- id: a
+  text: 创建两个混合 AD 同步帐户，并通过 PIM 分配符合条件的 Global Administrator 角色
+- id: b
+  text: 创建一个使用主要自定义域的仅限云端帐户，并将其纳入所有 Conditional Access 策略
+- id: c
+  text: 至少创建两个使用 .onmicrosoft.com 域的仅限云端帐户，分配 Permanent Active Global Administrator 角色，将其排除在所有 Conditional Access 策略之外，并设置登录警报进行监控
+- id: d
+  text: 将两个帐户注册到 CIO 的个人手机，以使用 SMS MFA
+explanation:
+  correct: 紧急访问至少需要两个使用 .onmicrosoft.com 域的仅限云端帐户，并分配 Permanent Active Global Administrator 角色；这些帐户应排除在所有 Conditional Access 策略之外，凭据应妥善保管，不能依赖单个人的手机，并且应在帐户登录时触发警报。
+  wrong:
+    a: 同步帐户会在 AD 或联合身份验证中断时失效；如果 PIM 或 MFA 无法访问，符合条件的 PIM 分配也会失效。
+    b: 一个帐户会造成单点故障；在身份提供程序中断期间，使用自定义联合域的帐户也会失效。
+    d: 如果依赖某位员工的手机，该员工或移动运营商不可用时，紧急访问就会失效。

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: zh-hant
+scenario: Azure Function 只應在 Azure Storage 帳戶的 raw-uploads 容器中建立 .pdf blob 時執行，並忽略 .tmp 檔案和刪除事件。
+question: Event Grid 訂閱應使用哪些設定，才能在呼叫 Function 前篩除不需要的事件？
+options:
+- id: a
+  text: 在現有系統主題上變更 Event Grid 輸入結構描述
+- id: b
+  text: 使用 Service Bus SQL filter 檢查 PDF 二進位本文
+- id: c
+  text: 將死信目的地設為 raw-uploads 容器，但不設定任何 subject 篩選器
+- id: d
+  text: included-event-types 設為 Microsoft.Storage.BlobCreated，subject-begins-with 設為 /blobServices/default/containers/raw-uploads/blobs/，subject-ends-with 設為 .pdf
+explanation:
+  correct: Event Grid 訂閱的事件類型篩選器，加上 subject 前置字串和後置字串篩選器，會在呼叫 Azure Function 前排除非 PDF 和非 BlobCreated 事件。
+  wrong:
+    a: 輸入結構描述會在建立主題時固定，無法篩選 BlobCreated PDF 事件。
+    b: Service Bus 篩選器無法檢查 PDF 二進位承載，也無法直接檢查 Storage 系統主題。
+    c: 若未設定篩選器，將死信寫回受監視的 raw-uploads 容器可能觸發無限呼叫迴圈。

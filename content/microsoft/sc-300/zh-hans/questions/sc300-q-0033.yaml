@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: zh-hans
+scenario: 五个 Azure Virtual Machine Scale Sets 需要对同一个 Azure Key Vault 拥有相同的只读权限，同时不想创建五个单独的 RBAC 分配，也不想管理机密。
+question: 应配置哪种身份类型？
+options:
+- id: a
+  text: 将一个用户分配的托管身份附加到全部五个规模集
+- id: b
+  text: 五个系统分配的托管身份
+- id: c
+  text: 一个豁免 MFA 的共享人工用户帐户
+- id: d
+  text: 一个本地 Group Managed Service Account (gMSA)
+explanation:
+  correct: 用户分配的托管身份是独立的 Azure 资源，可以在 Key Vault 上授权一次，并由多个计算资源共享。
+  wrong:
+    b: 系统分配的身份与资源一一对应，因此需要五个单独的 RBAC 分配。
+    c: 绝不应将人工用户帐户用作共享的工作负载服务帐户。
+    d: gMSA 适用于本地 AD DS Windows 服务器，不能用于跨规模集的 Azure Key Vault RBAC。

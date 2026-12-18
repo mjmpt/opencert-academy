@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: zh-hant
+scenario: 工程團隊將背景 PDF 嵌入工作者部署至 Azure Container Apps，並將 minReplicas 設為 0，以便在夜間閒置時節省成本。
+question: 哪種擴縮規則設定可以讓工作者在閒置時縮減為零個複本，並在有工作到達時重新擴大？
+options:
+- id: a
+  text: 監視佇列深度的自訂 KEDA azure-servicebus 擴縮規則
+- id: b
+  text: 設為 80% 的記憶體使用率擴縮規則
+- id: c
+  text: 設為 70% 的 CPU 使用率擴縮規則
+- id: d
+  text: 未在修訂版本上設定擴縮規則
+explanation:
+  correct: 自訂 KEDA 擴縮器（例如 azure-servicebus）、HTTP 規則和 TCP 規則可以縮減至零個複本，並在事件到達時從零個複本啟動。
+  wrong:
+    b: 記憶體擴縮規則也無法縮減至零個複本或從零個複本啟動。
+    c: CPU 擴縮規則無法縮減至零個複本或從零個複本啟動，因為在零個複本時沒有 CPU 遙測資料。
+    d: 背景工作者若未設定擴縮規則，Container Apps 就不會在佇列收到訊息時從零個複本自動擴大。

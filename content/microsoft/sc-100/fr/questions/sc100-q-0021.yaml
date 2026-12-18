@@ -1,0 +1,16 @@
+id: sc100-q-0021
+exam: sc-100
+lang: fr
+scenario: "Une entreprise souhaite exiger que même un Global Administrator ou un Conditional Access Administrator actif valide une nouvelle vérification FIDO2 résistante au hameçonnage depuis un PAW conforme juste avant de modifier toute stratégie Conditional Access."
+question: "Quel contrôle Microsoft Entra impose cette élévation d'authentification au niveau exact de l'autorisation ?"
+options:
+  - { id: a, text: "Microsoft Entra Protected Actions associées à un Conditional Access Authentication Context" }
+  - { id: b, text: "B2B Direct Connect pour les canaux partagés Teams" }
+  - { id: c, text: "Azure Policy AuditIfNotExists sur les comptes de stockage" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+explanation:
+  correct: "Protected Actions associent un Conditional Access Authentication Context directement à des autorisations d'annuaire Entra sensibles (comme la création ou la mise à jour de stratégies Conditional Access), imposant une vérification renforcée avant l'exécution."
+  wrong:
+    b: "B2B Direct Connect active les canaux partagés Teams inter-tenants."
+    c: "Azure Policy évalue les ressources Azure ARM, et non les modifications Entra Conditional Access."
+    d: "Communication Compliance inspecte les messages et textes Copilot pour détecter les violations de conformité."

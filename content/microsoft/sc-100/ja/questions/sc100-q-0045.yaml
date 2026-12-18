@@ -1,0 +1,20 @@
+id: sc100-q-0045
+exam: sc-100
+lang: ja
+scenario: ExpressRoute 経由で接続されたオンプレミスサーバーは、プライベート RFC 1918 IP アドレス空間を通じて Azure Storage Account にアクセスする必要があります。また、Azure VM が未承認の外部テナントの Storage Account にデータを流出させることを防ぐ必要があります。
+question: Service Endpoints ではなく、どの Azure ネットワーク機能を選択すべきですか？
+options:
+- id: a
+  text: Azure Private Link (Private Endpoints) を使用し、publicNetworkAccess を Disabled に設定して、privatelink DNS ゾーンを一元管理する
+- id: b
+  text: VNet Service Endpoints を使用し、すべてのネットワークを許可する
+- id: c
+  text: 基本的な DNS のみで保護したパブリック IP アドレスを使用する
+- id: d
+  text: プライベート DNS を使わずにインターネットへ直接ピアリングする
+explanation:
+  correct: Private Endpoints は、特定の対象 Storage リソースに VNet 内のプライベート IP を直接割り当てます。ExpressRoute/VPN 経由で到達でき、外部 Storage Account へのデータ流出を防げます。
+  wrong:
+    b: Service Endpoints は PaaS リソースをパブリック IP 上に維持するため、オンプレミスの ExpressRoute/VPN クライアントから到達できません。
+    c: パブリック IP を使うと、エンドポイントが外部に公開されたままになります。
+    d: Private Link と privatelink DNS の名前解決がなければ、トラフィックはパブリックエンドポイント経由でルーティングされます。

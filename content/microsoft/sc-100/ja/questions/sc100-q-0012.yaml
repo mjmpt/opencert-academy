@@ -1,0 +1,20 @@
+id: sc100-q-0012
+exam: sc-100
+lang: ja
+scenario: あるエンジニアリング組織では、カスタマーサービスのワークフローに生成 AI エージェントを導入する一方、CI/CD パイプラインを通じてマイクロサービスを構築しています。現在の脅威モデルでは STRIDE の Web 脅威のみを考慮しています。
+question: セキュアな AI 導入戦略に、どの追加の脅威分類体系と CAF DevSecOps のプラクティスを組み込むべきですか？
+options:
+- id: a
+  text: Dev、Staging、Production の CI/CD ランナー間で単一の静的クライアントシークレットを共有する
+- id: b
+  text: モデルのデプロイ速度を上げるために GitHub のコードレビューを無効にする
+- id: c
+  text: プロンプトテンプレートと RAG のグラウンディングデータセットを、匿名アクセス可能なパブリック Blob コンテナーに保存する
+- id: d
+  text: 脅威モデリングで MITRE ATLAS と OWASP Top 10 for LLM Applications を使用し、リリース前に IaC の自動スキャンと AI レッドチーミングを実施する
+explanation:
+  correct: CAF のセキュアな AI 導入では、MITRE ATLAS と OWASP Top 10 for LLMs を加えて STRIDE を補完し、自動化された IaC とパイプラインのゲート、Prompt Shields、本番環境への昇格前の敵対的 AI レッドチーミングを取り入れます。
+  wrong:
+    a: 環境間で静的シークレットを共有すると、Dev のワークフローから Production が侵害される可能性があります。
+    b: ピアレビューと自動コードレビューをなくすと、サプライチェーン上の欠陥やロジックの不具合が増加します。
+    c: パブリックコンテナーは、専有のグラウンディングデータを漏えいさせ、間接的なデータポイズニングを可能にします。

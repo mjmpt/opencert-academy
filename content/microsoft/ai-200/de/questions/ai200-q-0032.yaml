@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: de
+scenario: Sie stellen für eine KI-Produktsuch-API einen Azure Managed Redis-Cluster bereit und versuchen anschließend, mit FT.CREATE einen Vektorindex zu definieren. Dabei erhalten Sie einen Fehler wegen eines unbekannten Befehls.
+question: Warum ist FT.CREATE fehlgeschlagen?
+options:
+- id: a
+  text: Vor der Ausführung von FT.CREATE muss die RDB-Persistenz deaktiviert werden
+- id: b
+  text: FT.CREATE funktioniert nur über den unverschlüsselten Port 6379
+- id: c
+  text: RediSearch indiziert nur Redis Strings, keine Hashes oder JSON-Dokumente
+- id: d
+  text: Die Vektorsuche erfordert das RediSearch-Modul, das beim Erstellen der Azure Managed Redis-Instanz aktiviert werden muss
+explanation:
+  correct: RediSearch und RedisJSON, falls JSON gespeichert wird, müssen während der Bereitstellung von Azure Managed Redis aktiviert werden, da Module nicht zu einem bereits ausgeführten Cluster hinzugefügt werden können.
+  wrong:
+    a: RDB-Persistenz ist mit RediSearch kompatibel und verhindert FT.CREATE nicht.
+    b: Azure Managed Redis verwendet für alle Befehle, einschließlich FT.CREATE, den TLS-Port 10000.
+    c: RediSearch indiziert Redis Hashes (ON HASH) und Redis JSON-Dokumente (ON JSON).

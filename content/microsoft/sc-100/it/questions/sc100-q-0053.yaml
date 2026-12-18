@@ -1,0 +1,20 @@
+id: sc100-q-0053
+exam: sc-100
+lang: it
+scenario: Durante la fase di progettazione di un nuovo portale finanziario per i clienti, un architetto vuole individuare le vulnerabilità di autorizzazione a livello di progettazione e i rischi relativi ai confini di attendibilità, prima che i team di sviluppo scrivano il codice dell'applicazione.
+question: Quale pratica dovrebbe essere obbligatoria al gate di progettazione?
+options:
+- id: a
+  text: Applicare il threat modeling STRIDE ai Data Flow Diagrams, includendo ogni confine di attendibilità
+- id: b
+  text: Eseguire una scansione delle porte di rete esterna dopo il lancio in produzione
+- id: c
+  text: Distribuire Azure Update Manager sul server di build
+- id: d
+  text: Aumentare la capacità DTU di Azure SQL
+explanation:
+  correct: Il threat modeling STRIDE applicato ai Data Flow Diagrams individua difetti di progettazione relativi a Spoofing, Tampering, Repudiation, Information Disclosure, DoS ed Elevation of Privilege prima dell'inizio dell'implementazione.
+  wrong:
+    b: Le scansioni delle porte dopo il lancio non rilevano difetti nella logica aziendale dell'applicazione o nell'architettura delle autorizzazioni.
+    c: Update Manager applica patch ai pacchetti del sistema operativo, non esamina i confini di attendibilità dell'architettura software.
+    d: Aumentare le risorse di calcolo SQL non risolve le minacce alla sicurezza dell'architettura.

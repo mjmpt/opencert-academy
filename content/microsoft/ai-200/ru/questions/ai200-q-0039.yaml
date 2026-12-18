@@ -1,0 +1,20 @@
+id: ai200-q-0039
+exam: ai-200
+lang: ru
+scenario: Производитель данных публикует метаданные документов в раздел Service Bus. Одной подписке нужны сообщения, где priority = 'high' ИЛИ doc_type = 'contract', а при сетевых повторах иногда повторно отправляется та же загрузка.
+question: Какое сочетание настроек обеспечивает и маршрутизацию, и устранение дубликатов?
+options:
+- id: a
+  text: Использовать TrueFilter и включить обнаружение дубликатов после создания раздела
+- id: b
+  text: Поместить priority и doc_type только в JSON-тело и добавить Correlation filter
+- id: c
+  text: Поместить priority и doc_type в application_properties, добавить SQL filter, задать детерминированный message_id и включить обнаружение дубликатов при создании раздела
+- id: d
+  text: Использовать Event Grid с разделом Service Bus уровня Basic
+explanation:
+  correct: SQL filters поддерживают выражения OR для application_properties, а обнаружение дубликатов на брокере, включаемое при создании раздела, устраняет дубликаты с одинаковым значением message_id.
+  wrong:
+    a: TrueFilter принимает все сообщения, а RequiresDuplicateDetection нельзя включить после создания раздела.
+    b: Фильтры Service Bus не могут читать JSON-тело, а Correlation filters объединяют условия оператором AND, а не OR.
+    d: Уровень Basic в Service Bus не поддерживает разделы и подписки.

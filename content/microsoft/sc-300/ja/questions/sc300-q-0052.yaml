@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: ja
+scenario: 法務部門は、外部コンサルタントが企業のクラウド アプリケーションにアクセスする前に、更新された PDF の秘密保持契約書に目を通して同意することを求めています。また、使用する各デバイスで90日ごとに再同意する必要があります。
+question: 何を構成すべきですか？
+options:
+- id: a
+  text: Company branding footer links に PDF をアップロードする
+- id: b
+  text: Security Defaults を有効にする
+- id: c
+  text: Conditional Access を使わずに、Access package の requestor question に PDF を添付する
+- id: d
+  text: PDF を使った Terms of Use ポリシーを作成し、Require users to expand、Require consent on every device、Expire consents を有効にしてから、Conditional Access で適用する
+explanation:
+  correct: Microsoft Entra Terms of Use は PDF のアップロード、内容の強制表示、デバイスごとの同意、定期的な同意の有効期限をサポートし、Conditional Access の Grant controls で適用できます。
+  wrong:
+    a: Company branding footer links は情報を表示するだけで、同意の記録や90日後の期限切れを強制しません。
+    b: Security Defaults では、カスタム PDF の Terms of Use を適用できません。
+    c: Requestor questions はパッケージの申請時のみ表示され、すべてのサインインやデバイスごとの同意には対応しません。

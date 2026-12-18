@@ -1,0 +1,20 @@
+id: sc300-q-0061
+exam: sc-300
+lang: ko
+scenario: 규제 준수를 위해 Microsoft Entra ID P2를 사용하는 조직은 모든 Sign-in 및 Audit 로그를 최저 비용의 변경 불가능한 아카이브에 3년간 보관하면서, 최근 90일의 로그는 KQL로 대화형 쿼리할 수 있어야 합니다.
+question: 어떤 두 개의 Diagnostic settings 대상을 구성해야 합니까?
+options:
+- id: a
+  text: Azure Storage 계정에 보관(3년간 저비용 규정 준수 보관)하고 Log Analytics workspace로 보내기(90일간 KQL 쿼리)
+- id: b
+  text: Azure Event Hubs만
+- id: c
+  text: Log Analytics workspace만 사용하고 보존 기간을 7일로 설정
+- id: d
+  text: 기본 Microsoft Entra 포털 보존 기간에 의존
+explanation:
+  correct: Azure Storage는 장기 규정 준수 보관에 가장 저렴한 옵션이며, Log Analytics는 대화형 KQL 쿼리와 Azure Monitor 알림 및 통합 문서를 지원합니다.
+  wrong:
+    b: Event Hubs는 로그를 외부 SIEM으로 실시간 스트리밍하며, 3년 저장소나 기본 KQL을 제공하지 않습니다.
+    c: Log Analytics 보존 기간이 7일이면 3년 및 90일 요구 사항을 충족하지 못합니다.
+    d: Microsoft Entra ID P2의 기본 보존 기간은 30일뿐입니다.

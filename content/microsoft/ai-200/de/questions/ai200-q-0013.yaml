@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: de
+scenario: Eine neu bereitgestellte Azure Container Apps-Revision bleibt im Status Activating hängen, und die Anwendungsprotokolle der Konsole enthalten keine Zeilen.
+question: Welcher Befehl zeigt den Grund für Fehler beim Image-Pull, bei der Secret-Zuordnung oder bei Probes auf Plattformebene?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Systemprotokolle von Container Apps (--type system / ContainerAppSystemLogs_CL) erfassen Ereignisse des Plattformlebenszyklus, darunter ACR-Pull-Fehler, Fehler bei Key Vault-Referenzen und Fehler bei Probes.
+  wrong:
+    b: Konsolenprotokolle (--type console) erfassen nur stdout und stderr, sobald der Container ausgeführt wird.
+    c: Das Auflisten von ACR-Repositories zeigt keine Aktivierungsfehler von Container Apps an.
+    d: kubectl greift auf AKS-Cluster zu, nicht auf verwaltete Azure Container Apps.

@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: zh-hant
+scenario: 由 HTTP 觸發的 Azure Function 會呼叫成本高昂的 Azure OpenAI embedding pipeline。你希望呼叫端可以提供 x-functions-key 標頭，而不必共用 host master key。
+question: 在 @app.route 上應設定哪個授權層級？
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: HTTP triggers 不支援 auth_level 參數
+explanation:
+  correct: AuthLevel.FUNCTION 需要函式專屬金鑰或 host key，無須公開權限較高的 _master admin key。
+  wrong:
+    a: ANONYMOUS 允許未經驗證的公開要求，不會檢查金鑰。
+    b: ADMIN 需要 host _master key，此金鑰保留供管理 runtime API 使用。
+    d: auth_level 是 Python v2 模型中 @app.route 的標準參數。

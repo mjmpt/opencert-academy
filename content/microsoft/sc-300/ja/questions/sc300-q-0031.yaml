@@ -1,0 +1,20 @@
+id: sc300-q-0031
+exam: sc-300
+lang: ja
+scenario: ある組織では、Global Secure Access で Microsoft traffic profile を有効にし、Exchange Online と SharePoint Online に対して All compliant networks を要求する Conditional Access ポリシーを適用しています。
+question: Entra Sign-in logs と ID Protection で、共有 SSE プロキシ IP ではなく各ユーザーの実際のパブリック IP を保持するには、どの設定も有効にする必要がありますか？
+options:
+- id: a
+  text: Enterprise State Roaming
+- id: b
+  text: Pass-through Authentication
+- id: c
+  text: Source IP restoration
+- id: d
+  text: Custom security attributes
+explanation:
+  correct: Global Secure Access の Source IP restoration は、Microsoft Entra Sign-in logs、Named locations、ID Protection のリスク評価で使用するために、クライアントの元のパブリック IP アドレスを保持します。
+  wrong:
+    a: Enterprise State Roaming は、デバイス間で Windows の設定を同期します。
+    b: Pass-through Authentication は、オンプレミスで AD パスワードを検証する機能であり、SSE の IP 転送とは関係ありません。
+    d: Custom security attributes はオブジェクトのメタデータを格納するもので、プロキシ IP ヘッダーを復元しません。

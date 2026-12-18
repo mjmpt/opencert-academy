@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: zh-hant
+scenario: 某組織在 Tenant A 擁有一項應用程式註冊，並授予 Tenant B 使用者同意，讓他們使用該應用程式。
+question: 下列哪項陳述正確描述 Application 物件和 Service principal 物件的所在位置？
+options:
+- id: a
+  text: Application 物件和 Service principal 都只存在於 Tenant B
+- id: b
+  text: 系統會在 Tenant A 和 Tenant B 中自動複製出兩個不同的 Application 物件
+- id: c
+  text: Application 物件只位於 Tenant A，而 Tenant A 和 Tenant B 都有 Service principal
+- id: d
+  text: Tenant B 持有 Application 物件，而 Tenant A 只持有 Service principal
+explanation:
+  correct: Application 物件是全域藍圖，只存在於其主租用戶 Tenant A；每個使用該應用程式的租用戶都會建立本機 Service principal 執行個體。
+  wrong:
+    a: Tenant A 會保留全域 Application 物件。
+    b: Application 物件絕不會自動複製到外部租用戶。
+    d: Tenant A 是擁有 Application 物件的主租用戶。

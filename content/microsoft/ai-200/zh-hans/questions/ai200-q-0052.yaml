@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: zh-hans
+scenario: 自动轮换 Function 会更新 Azure 资源的凭据，该资源支持两个同时有效的凭据（key1 和 key2）。当前运行的 AI workers 会将 secret 缓存 15 分钟。
+question: 哪种轮换顺序可以实现零停机？
+options:
+- id: a
+  text: 先在目标资源上重新生成当前启用的 key1，然后更新 Key Vault
+- id: b
+  text: 在计划重启期间禁用 key1 和 key2
+- id: c
+  text: 先删除 Key Vault 中所有之前的 secret 版本，再写入 key2
+- id: d
+  text: 在目标资源上重新生成未启用的 key2，将 key2 保存为新的 Key Vault secret 版本，然后将 active slot tag 更新为 key2
+explanation:
+  correct: 重新生成未启用的 slot 可保持当前启用的 slot 有效，让正在运行的 workers 在下次刷新 Key Vault 缓存时平稳切换，从而避免任何 401/403 错误。
+  wrong:
+    a: 重新生成当前启用的 key1 后，所有持有缓存凭据的 workers 都会失效，直到缓存过期。
+    b: 同时禁用两个 key 会导致服务立即中断。
+    c: 删除 secret 版本或让当前启用的 key 失效都会导致停机。

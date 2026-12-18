@@ -1,0 +1,20 @@
+id: ghc-q-0024
+exam: github-copilot
+lang: ko
+scenario: 엔터프라이즈 관리자가 엔터프라이즈 수준에서 'Copilot in the cloud'를 Disabled로 설정한 상태에서, 해당 엔터프라이즈 내 조직의 owner가 'Copilot in GitHub Mobile'을 Enabled로 설정합니다.
+question: 해당 조직의 구성원이 GitHub Mobile에서 Copilot을 사용하려고 하면 어떻게 되나요?
+options:
+- id: a
+  text: 하위 정책이 상위 cloud 정책을 재정의하므로 GitHub Mobile에서 Copilot을 사용할 수 있습니다
+- id: b
+  text: 각 사용자가 로컬 IDE를 재설정해야 엔터프라이즈 설정이 적용됩니다
+- id: c
+  text: Copilot Free 계정에서만 GitHub Mobile의 Copilot을 사용할 수 있습니다
+- id: d
+  text: '''Copilot in the cloud''와 ''Copilot in GitHub Mobile''이 모두 활성화되어야 하므로 GitHub Mobile에서 Copilot을 사용할 수 없습니다'
+explanation:
+  correct: '`Copilot in GitHub Mobile`은 `Copilot in the cloud`의 하위 정책입니다. 두 정책이 모두 허용해야 사용자가 모바일 기능에 접근할 수 있으며, 엔터프라이즈의 Disabled 설정은 조직에서 재정의할 수 없습니다.'
+  wrong:
+    a: 조직 설정은 엔터프라이즈의 Disabled 정책을 재정의할 수 없으며, 하위 정책을 사용하려면 상위 정책이 활성화되어 있어야 합니다.
+    b: GitHub.com과 Mobile의 엔터프라이즈 정책은 로컬 IDE를 재시작해서가 아니라 GitHub 정책 평가를 통해 적용됩니다.
+    c: 엔터프라이즈가 Business 또는 Enterprise seat를 할당한 사용자는 Copilot Free가 아니라 엔터프라이즈 정책의 적용을 받습니다.

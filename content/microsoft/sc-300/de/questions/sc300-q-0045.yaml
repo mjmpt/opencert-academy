@@ -1,0 +1,16 @@
+id: sc300-q-0045
+exam: sc-300
+lang: de
+scenario: "Ein Sicherheitsteam wünscht eine kontinuierliche Schatten-IT-Cloud-Ermittlung (Cloud Discovery) auf Remote-Laptops mit Windows und macOS und möchte nicht genehmigte Cloud-Speicherseiten auf diesen Endpunkten blockieren, ohne Firewall-Protokollsammler bereitzustellen."
+question: "Welche Integration sollten Sie in Microsoft Defender for Cloud Apps aktivieren?"
+options:
+  - { id: a, text: "Integration von Microsoft Defender for Endpoint mit App-Zugriff erzwingen" }
+  - { id: b, text: "Nur manuelle Firewall-Momentaufnahmeberichte" }
+  - { id: c, text: "Microsoft Entra Connect Health" }
+  - { id: d, text: "Verknüpfte Unternehmensanwendungen in Meine Apps" }
+explanation:
+  correct: "Die Integration von Defender for Cloud Apps mit Microsoft Defender for Endpoint überträgt kontinuierlich Endpunkt-Ermittlungstelemetrie und erzwingt Sperren für nicht genehmigte Apps nativ."
+  wrong:
+    b: "Momentaufnahmeberichte erfordern manuelle Protokoll-Uploads und können Endpunkt-Datenverkehr nicht kontinuierlich blockieren."
+    c: "Connect Health überwacht lokales AD DS, AD FS und Connect Sync, nicht Schatten-IT auf Endpunkten."
+    d: "Verknüpfte Kacheln in Meine Apps erkennen oder blockieren keinen Web-Datenverkehr von Schatten-IT."

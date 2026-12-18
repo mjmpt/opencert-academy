@@ -1,0 +1,20 @@
+id: sc100-q-0021
+exam: sc-100
+lang: zh-hans
+scenario: 一家公司希望规定，即使是处于活动状态的 Global Administrator 或 Conditional Access Administrator，在修改任何 Conditional Access policy 之前，也必须先从合规 PAW 完成一次新的抗钓鱼 FIDO2 验证。
+question: 哪项 Microsoft Entra 控件可在精确的权限级别强制执行此升级验证要求？
+options:
+- id: a
+  text: 将 Microsoft Entra Protected Actions 绑定到 Conditional Access Authentication Context
+- id: b
+  text: 用于 Teams 共享频道的 B2B Direct Connect
+- id: c
+  text: 针对存储帐户的 Azure Policy AuditIfNotExists
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Protected Actions 会将 Conditional Access Authentication Context 直接附加到敏感的 Entra 目录权限（例如创建或更新 Conditional Access policies），从而在执行操作前强制实施升级验证控件。
+  wrong:
+    b: B2B Direct Connect 可启用跨租户 Teams 共享频道的互连。
+    c: Azure Policy 评估的是 Azure ARM 资源，而不是 Entra Conditional Access 修改。
+    d: Communication Compliance 会检查消息和 Copilot 文本是否违反策略。

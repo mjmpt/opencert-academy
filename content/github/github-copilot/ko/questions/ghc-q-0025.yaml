@@ -1,0 +1,20 @@
+id: ghc-q-0025
+exam: github-copilot
+lang: ko
+scenario: 조직은 Copilot code review가 contractor가 연 pull request를 포함해 조직 저장소의 모든 pull request를 검토하도록 하려 합니다. 해당 contractor는 Copilot seat를 보유하지 않습니다.
+question: 조직 owner는 Copilot Policies에서 어떤 정책을 설정해야 하나요?
+options:
+- id: a
+  text: AI credit 유료 사용을 활성화하고, Copilot code review를 활성화하며, 구성원 청구를 Organization으로 설정하고, 'Allow reviews without a Copilot license'를 활성화합니다
+- id: b
+  text: 모든 contractor에게 Copilot Free seat를 할당하고 AI credit 유료 사용을 비활성화합니다
+- id: c
+  text: '''Opt in to preview features''를 활성화하고 Copilot code review 청구를 비활성화합니다'
+- id: d
+  text: 무면허 사용자가 검토를 실행할 수 있도록 'Suggestions matching public code'를 Allow로 설정합니다
+explanation:
+  correct: AI credit 유료 사용, Copilot code review, 구성원에 대한 조직 청구, 'Allow reviews without a Copilot license'를 활성화하면 모든 PR이 검토되고 비용은 조직에 청구됩니다.
+  wrong:
+    b: 조직은 Copilot Free seat를 할당하지 않으며 AI credit 유료 사용을 비활성화하면 조직이 부담하는 검토가 차단됩니다.
+    c: preview 기능 등록은 무면허 작성자가 Copilot code review를 사용하도록 허용하는 것과 관련이 없습니다.
+    d: 공개 코드 일치 설정은 중복 코드 필터링을 제어하며 무면허 code review와는 관련이 없습니다.

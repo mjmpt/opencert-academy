@@ -1,0 +1,20 @@
+id: sc300-q-0011
+exam: sc-300
+lang: ko
+scenario: Microsoft Entra ID를 실행하는 두 개의 별도 회사에서 직원들이 서로의 디렉터리에 guest user 개체를 만들지 않고 Microsoft Teams shared channels에서 협업하려고 합니다.
+question: 어떤 구성이 필요합니까?
+options:
+- id: a
+  text: 두 테넌트 모두에서 Cross-tenant synchronization을 사용하도록 설정합니다
+- id: b
+  text: 두 Entra 테넌트 간에 SAML 2.0 direct federation을 구성합니다
+- id: c
+  text: 두 테넌트의 Cross-tenant access 조직 설정에서 B2B direct connect를 사용하도록 설정합니다
+- id: d
+  text: 모든 파트너 사용자를 UserType을 Member로 설정해 일괄 초대합니다
+explanation:
+  correct: B2B direct connect는 guest 개체를 만들지 않고 Teams shared channels에 대한 상호 신뢰를 설정하며, 양쪽 테넌트의 인바운드 및 아웃바운드 Cross-tenant access 설정에서 사용하도록 설정해야 합니다.
+  wrong:
+    a: Cross-tenant synchronization은 대상 테넌트에 사용자 개체를 프로비저닝하며, 한 회사가 소유한 다중 테넌트 조직을 대상으로 합니다.
+    b: Direct federation은 Entra가 아닌 SAML/WS-Fed ID 공급자를 위한 기능이며, Entra 간 Teams shared channels에는 사용되지 않습니다.
+    d: 사용자를 일괄 초대하면 디렉터리에 외부 사용자 개체가 생성됩니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: id
+scenario: Cache Azure Managed Redis yang dikonfigurasi dengan kebijakan pengusiran volatile-lru mulai mengembalikan error OOM command not allowed pada pemanggilan SET, meskipun key lama jarang dibaca.
+question: Apa penyebab error OOM, dan bagaimana cara memperbaikinya?
+options:
+- id: a
+  text: Modul RediSearch hanya mengizinkan 100 key dalam mode volatile-lru
+- id: b
+  text: Persistensi AOF berjalan pada shard primary dan memenuhi memori; nonaktifkan TLS
+- id: c
+  text: Key ditulis tanpa TTL, sehingga volatile-lru tidak dapat mengusirnya; tetapkan waktu kedaluwarsa EX atau beralih ke allkeys-lru
+- id: d
+  text: Client menggunakan port 10000, bukan 6379
+explanation:
+  correct: volatile-lru hanya mengusir key yang memiliki waktu kedaluwarsa (TTL); jika key tidak memiliki TTL, memori akan penuh dan penulisan gagal. Atasi dengan menetapkan TTL atau beralih ke allkeys-lru.
+  wrong:
+    a: RediSearch tidak membatasi cache hingga 100 key.
+    b: Persistensi AOF menulis log ke disk pada shard replica dan tidak menghalangi pengusiran karena TLS.
+    d: Port 10000 adalah port TLS Azure Managed Redis yang benar dan tidak memicu error OOM.

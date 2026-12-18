@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: ja
+scenario: セキュリティ チームは、従業員が基本的なプロファイル権限 (openid、User.Read) を要求する、Microsoft の検証済みパートナーの OAuth アプリに限って、自分で同意できるようにしたいと考えています。それ以外の OAuth アプリからの要求は、監査可能なレビュー キューに送る必要があります。
+question: Enterprise applications > Consent and permissions で、どの 2 つの設定を構成すべきですか？
+options:
+- id: a
+  text: すべてのアプリに対するユーザー同意を許可し、Admin consent settings を無効にする
+- id: b
+  text: Mail.Read と Files.ReadWrite.All を Low permission classifications に追加する
+- id: c
+  text: 検証済みの発行元によるアプリについて、選択したアクセス許可に限りユーザー同意を許可し、影響の小さいスコープを分類して、Admin consent workflow を有効にする
+- id: d
+  text: すべての従業員に Application Developer を割り当てる
+explanation:
+  correct: ユーザー同意を検証済みの発行元と管理者が Low に分類したアクセス許可に限定し、Admin consent workflow を有効にすると、不正な同意を誘うフィッシングを防ぎ、未承認の要求をレビュー担当者に回せます。
+  wrong:
+    a: すべてのアプリへのユーザー同意を許可すると、未検証のアプリがメールボックスやファイルへのアクセスを要求できるようになります。
+    b: Mail.Read や Files.ReadWrite.All を Low に分類すると、ユーザーが機密データを外部アプリに公開できるようになります。
+    d: Application Developer はアプリ登録の権限を付与するものであり、OAuth 同意のガバナンスを管理するものではありません。

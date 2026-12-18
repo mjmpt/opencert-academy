@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: zh-hans
+scenario: 某组织在 Tenant A 中拥有一个应用程序注册，并同意 Tenant B 中的用户使用该应用程序。
+question: 以下哪项准确描述了 Application object 和 Service principal object 的存在位置？
+options:
+- id: a
+  text: Application object 和 Service principal 都仅存在于 Tenant B
+- id: b
+  text: Tenant A 和 Tenant B 中会自动克隆出两个独立的 Application object
+- id: c
+  text: Application object 仅位于 Tenant A，而 Tenant A 和 Tenant B 中都存在 Service principal
+- id: d
+  text: Tenant B 持有 Application object，Tenant A 仅持有 Service principal
+explanation:
+  correct: Application object 是全局蓝图，仅位于其主租户 Tenant A；每个使用该应用的租户中都会创建一个本地 Service principal 实例。
+  wrong:
+    a: Tenant A 保留全局 Application object。
+    b: Application object 不会自动复制到外部租户。
+    d: Tenant A 是拥有 Application object 的主租户。

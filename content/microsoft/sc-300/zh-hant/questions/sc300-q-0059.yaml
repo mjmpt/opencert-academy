@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: zh-hant
+scenario: 你正在設計兩個緊急存取帳戶（break-glass accounts），以便在 AD FS 故障、MFA 服務中斷，或 Conditional Access 設定錯誤導致所有人都無法存取時，管理員仍能復原租用戶。
+question: 哪項設定符合 Microsoft 的緊急存取最佳做法？
+options:
+- id: a
+  text: Create two hybrid AD-synced accounts with PIM Eligible Global Administrator
+- id: b
+  text: Create one cloud-only account using the primary custom domain and include it in all Conditional Access policies
+- id: c
+  text: Create at least two cloud-only .onmicrosoft.com accounts with Permanent Active Global Administrator, excluded from all Conditional Access policies, and monitored with sign-in alerts
+- id: d
+  text: Register both accounts to the CIO's personal mobile phone for SMS MFA
+explanation:
+  correct: 緊急存取至少需要兩個僅限雲端的 .onmicrosoft.com 帳戶，並指派 Permanent Active Global Administrator，從所有 Conditional Access policies 中排除，使用實體妥善保管且不依賴單一人員手機的認證資料，並在帳戶登入時發出警示。
+  wrong:
+    a: 同步帳戶會在 AD/聯合驗證故障時失效，而 PIM Eligible 會在 PIM/MFA 無法使用時失效。
+    b: 只有一個帳戶會造成單點故障，而自訂聯合網域會在 IdP 故障時無法使用。
+    d: 若緊急存取依賴單一員工的手機，當該員工或電信業者無法提供服務時便會失效。

@@ -1,0 +1,20 @@
+id: sc300-q-0005
+exam: sc-300
+lang: pt-br
+scenario: Um administrador excluiu acidentalmente uma conta de usuário somente na nuvem no centro de administração do Microsoft Entra há 12 dias e não a removeu permanentemente de Deleted users.
+question: O que acontece quando o administrador restaura o usuário hoje?
+options:
+- id: a
+  text: O usuário é restaurado com o Object ID original e as associações a grupos dentro do período de 30 dias
+- id: b
+  text: O usuário recebe um Object ID totalmente novo e precisa ser adicionado novamente a todos os grupos de segurança
+- id: c
+  text: A conta não pode ser restaurada porque a exclusão temporária dura apenas 7 dias
+- id: d
+  text: Somente a restauração da Lixeira do Active Directory local pode recuperar um usuário da nuvem
+explanation:
+  correct: Usuários excluídos temporariamente do Microsoft Entra permanecem recuperáveis por 30 dias, com o Object ID original e a maioria das associações preservados.
+  wrong:
+    b: A restauração dentro de 30 dias preserva o Object ID original, em vez de emitir um novo.
+    c: O período de retenção da exclusão temporária no Microsoft Entra ID é de 30 dias, não 7 dias.
+    d: Usuários somente na nuvem são gerenciados e restaurados diretamente no Microsoft Entra ID, não no AD DS local.

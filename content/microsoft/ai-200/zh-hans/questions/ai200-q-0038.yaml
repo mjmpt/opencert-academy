@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: zh-hans
+scenario: 你在 Azure Service Bus topic 中新增了一个 subscription，并创建了一个匹配 region='eu' 的 CorrelationFilter。然而，region='us' 的消息仍然到达该 subscription。
+question: 为什么不匹配的消息仍会投递到该 subscription？
+options:
+- id: a
+  text: Correlation filters 执行的是子字符串匹配，而不是精确匹配
+- id: b
+  text: 没有删除 subscription 上默认的 $Default TrueFilter 规则
+- id: c
+  text: region 属性放在 application_properties 中，而不是 JSON body 中
+- id: d
+  text: 必须先启用重复检测，Correlation filters 才会进行评估
+explanation:
+  correct: 新建的 subscriptions 包含一条 $Default 规则（TrueFilter 1=1），它会匹配所有消息；由于规则采用 OR 方式组合，添加自定义筛选器时必须删除 $Default。
+  wrong:
+    a: Correlation filters 执行快速的精确匹配，而不是子字符串匹配。
+    c: Service Bus filters 会评估 system properties 和 application_properties，不会评估 JSON message body。
+    d: 重复检测与 subscription 筛选规则相互独立。

@@ -1,0 +1,20 @@
+id: ghc-q-0016
+exam: github-copilot
+lang: pt-br
+scenario: Um pipeline de CI precisa executar o GitHub Copilot CLI de forma não interativa para resumir commits, capturar texto limpo de stdout sem metadados de banner da sessão e garantir que a execução nunca fique travada aguardando perguntas de esclarecimento.
+question: Qual conjunto de flags o pipeline deve passar para `copilot`?
+options:
+- id: a
+  text: Somente --allow-all-urls, omitindo -p para manter visíveis as estatísticas do banner enviado por pipe
+- id: b
+  text: --interactive, --yolo e --host sem -p
+- id: c
+  text: Shift + Tab seguido de /rewind em stdin
+- id: d
+  text: -p, -s, --no-ask-user e flags --allow-tool com escopo limitado
+explanation:
+  correct: As execuções programáticas da CLI usam `-p` (ou stdin enviado por pipe) com `-s` para suprimir banners e estatísticas, `--no-ask-user` para impedir perguntas interativas de esclarecimento e concessões restritas de `--allow-tool`.
+  wrong:
+    a: Sem `-s`, os metadados da sessão poluem stdout, e `--allow-all-urls` permite URLs arbitrárias sem necessidade.
+    b: Omitir `-p` sem stdin inicia o modo interativo, e `--yolo` concede permissões irrestritas.
+    c: '`Shift + Tab` e `/rewind` são ações da interface interativa, não flags para CI não interativo.'

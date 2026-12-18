@@ -1,0 +1,20 @@
+id: sc300-q-0040
+exam: sc-300
+lang: zh-hant
+scenario: 管理員在 My Apps 入口網站建立名為 Finance Apps 的新 Application collection，並將 Salesforce 加入該集合，儘管行銷使用者並未獲指派 Salesforce。
+question: 行銷使用者會在 My Apps 入口網站看到什麼？
+options:
+- id: a
+  text: 行銷使用者會透過該集合自動取得 Salesforce 存取權
+- id: b
+  text: 只有在 Assignment required? 設為 Yes 時，行銷使用者才會看到 Salesforce
+- id: c
+  text: 行銷使用者可以瀏覽租用戶中的所有集合，並略過應用程式指派
+- id: d
+  text: 該集合只會篩選使用者已獲指派的應用程式；因此 Salesforce 不會授予未獲指派的行銷使用者存取權，也不會顯示給他們
+explanation:
+  correct: Application collections 會整理和篩選使用者已獲授權存取的應用程式圖示；將應用程式加入集合絕不會授予新權限。
+  wrong:
+    a: 集合不會授予應用程式權限或角色指派。
+    b: Assignment required? = Yes 會阻止未獲指派的使用者存取 Salesforce。
+    c: 集合絕不會覆寫 Enterprise application 的使用者或群組指派。

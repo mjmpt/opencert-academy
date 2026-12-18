@@ -1,0 +1,20 @@
+id: ghc-q-0028
+exam: github-copilot
+lang: ko
+scenario: 운영 script에서 fine-grained token을 사용해 GitHub REST API로 `platform-eng` 팀에 Copilot Business seat를 할당해야 합니다.
+question: script는 어떤 endpoint와 token 권한을 사용해야 하나요?
+options:
+- id: a
+  text: DELETE /orgs/{org}/copilot/billing을 사용하고 user email 권한을 부여합니다
+- id: b
+  text: GET /orgs/{org}/copilot/billing/seats를 사용하고 public_repo scope만 부여합니다
+- id: c
+  text: POST /orgs/{org}/copilot/billing/selected_users를 사용하고 team slug와 read:org scope를 전달합니다
+- id: d
+  text: POST /orgs/{org}/copilot/billing/selected_teams를 사용하고 GitHub Copilot Business 조직 쓰기 권한을 부여합니다
+explanation:
+  correct: '`POST /orgs/{org}/copilot/billing/selected_teams`는 조직의 Copilot 구독에 팀을 추가합니다. `GitHub Copilot Business` 조직 권한의 쓰기 액세스가 필요하며, classic token에서는 `manage_billing:copilot`이 필요합니다.'
+  wrong:
+    a: '`DELETE /orgs/{org}/copilot/billing`은 팀의 seat를 할당하는 endpoint가 아닙니다.'
+    b: '`GET .../billing/seats`는 seat 할당 목록만 반환하며 `public_repo`로는 Copilot 청구를 관리할 수 없습니다.'
+    c: '`selected_users`는 팀이 아니라 username을 대상으로 하며, `read:org`는 읽기 전용입니다.'

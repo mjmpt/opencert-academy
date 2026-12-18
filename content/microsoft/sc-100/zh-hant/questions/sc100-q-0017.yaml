@@ -1,0 +1,20 @@
+id: sc100-q-0017
+exam: sc-100
+lang: zh-hant
+scenario: 某能源公用事業透過 MITRE ATT&CK blade 評估 Microsoft Sentinel 偵測涵蓋範圍，發現 ICS matrix 和 Mobile matrix 中的作用中涵蓋範圍為零，儘管 Enterprise Windows 涵蓋範圍表現良好。
+question: 架構師必須整合哪些遙測來源和解決方案，才能建立 Mobile 和 ICS 偵測涵蓋範圍？
+options:
+- id: a
+  text: 使用 Microsoft Defender for Endpoint Mobile（透過 Intune）偵測 Mobile 技術，並使用 Microsoft Defender for IoT OT 感應器偵測 ICS 技術
+- id: b
+  text: 僅使用 Azure DDoS Protection 記錄和 Azure Storage metrics
+- id: c
+  text: Windows LAPS 稽核事件和 Azure Backup vault 記錄
+- id: d
+  text: Purview Compliance Manager PDF 匯出檔
+explanation:
+  correct: MITRE ATT&CK Mobile 涵蓋範圍需要行動端點遙測（iOS／Android 上的 Defender for Endpoint 加上 Intune），ICS 涵蓋範圍則需要透過 Microsoft Defender for IoT 感應器和 ICS analytics rules，取得被動式 OT／SCADA 可視性。
+  wrong:
+    b: DDoS 和 Storage 記錄無法偵測行動裝置威脅或工業 PLC 通訊協定異常。
+    c: LAPS 和 Backup 記錄涵蓋 Windows 系統管理員密碼和保存庫復原，不涵蓋行動裝置或 ICS 戰術。
+    d: Compliance Manager 報告不會提供 MITRE ATT&CK 偵測所需的即時安全性遙測。

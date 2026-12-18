@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: ja
+scenario: AI product search API 用に Azure Managed Redis cluster をデプロイし、vector index を定義するために FT.CREATE を実行したところ、unknown command エラーが発生しました。
+question: FT.CREATE が失敗したのはなぜですか？
+options:
+- id: a
+  text: FT.CREATE を実行する前に RDB persistence を無効にする必要がある
+- id: b
+  text: FT.CREATE は暗号化されていない port 6379 でのみ動作する
+- id: c
+  text: RediSearch が index 化できるのは Redis Strings のみで、Hashes や JSON は対象外である
+- id: d
+  text: vector search には RediSearch module が必要で、Azure Managed Redis instance の作成時に有効にする必要がある
+explanation:
+  correct: RediSearch（JSON を保存する場合は RedisJSON も）は Azure Managed Redis のプロビジョニング時に有効にする必要があります。稼働中の cluster に module を追加することはできません。
+  wrong:
+    a: RDB persistence は RediSearch と互換性があり、FT.CREATE の妨げにはなりません。
+    b: Azure Managed Redis は FT.CREATE を含むすべての command に TLS port 10000 を使用します。
+    c: RediSearch は Redis Hashes（ON HASH）と Redis JSON document（ON JSON）を index 化できます。

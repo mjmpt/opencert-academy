@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: zh-hant
+scenario: 聊天 API 在已知文件 ID 和分割區索引鍵 sessionId 時，經常從 Azure Cosmos DB for NoSQL 取得單一 1 KB 訊息文件。
+question: 哪個 Python azure-cosmos 方法能將 RU 消耗和延遲降到最低？
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item 會依 ID 和 partition_key 直接執行點讀取，讀取 1 KB 項目約消耗 1 RU，並略過 SQL 查詢引擎。
+  wrong:
+    a: 跨分割區 SQL 查詢會向每個實體分割區發出要求，消耗的 RU 明顯更多。
+    b: query_items_change_feed 會讀取依時間排序的修改串流，而非查找單一項目。
+    d: read_all_items 會掃描容器中的所有項目。

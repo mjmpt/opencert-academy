@@ -1,0 +1,20 @@
+id: sc300-q-0047
+exam: sc-300
+lang: pt-br
+scenario: Prestadores de serviços que usam laptops não gerenciados devem poder acessar o Salesforce em um navegador web, mas devem ser impedidos de baixar exportações CSV e copiar texto confidencial. Além disso, clientes móveis nativos não gerenciados devem ser totalmente bloqueados.
+question: Que combinação de políticas do Defender for Cloud Apps e configurações de Conditional Access atende a todos os requisitos?
+options:
+- id: a
+  text: Usar app enforced restrictions no SharePoint Online
+- id: b
+  text: Relatório Cloud Discovery Snapshot marcado como Monitored
+- id: c
+  text: Conditional Access App Control (Use custom policy) combinado com uma política de Access do MDCA que bloqueia clientes nativos e políticas de Session do MDCA que bloqueiam downloads e atividades de cópia
+- id: d
+  text: Um aplicativo Application Proxy Passthrough
+explanation:
+  correct: Conditional Access App Control (Use custom policy) direciona o tráfego do navegador ao Defender for Cloud Apps, onde uma política de Access bloqueia clientes nativos não gerenciados e políticas de Session bloqueiam downloads e copiar e colar.
+  wrong:
+    a: As restrições impostas pelo aplicativo se aplicam somente ao SharePoint Online e ao Exchange Online, não ao Salesforce.
+    b: Os relatórios do Cloud Discovery fornecem visibilidade e não podem bloquear ações de copiar e colar ou downloads durante sessões do Salesforce.
+    d: O Application Proxy publica aplicativos web locais e não controla sessões de SaaS do Salesforce.

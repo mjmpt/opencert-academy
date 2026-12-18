@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: ko
+scenario: 다중 지역 AI 채팅 애플리케이션이 Azure Cosmos DB for NoSQL을 사용합니다. 사용자가 새로 제출한 메시지를 이후 읽기에서 항상 즉시 확인할 수 있어야 하며, 읽기 RU 비용은 1배로 유지해야 합니다.
+question: 두 요구 사항을 모두 충족하는 일관성 수준은 무엇인가요?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Session 일관성(기본값)은 1배 읽기 RU 비용으로 클라이언트 세션 내에서 자신이 쓴 데이터를 읽을 수 있도록 보장합니다.
+  wrong:
+    a: Strong 일관성은 읽기 RU를 2배로 늘리고 다중 지역 쓰기를 허용하지 않습니다.
+    c: Bounded Staleness도 여러 복제본의 quorum 읽기로 인해 읽기 RU가 2배로 듭니다.
+    d: Eventual 일관성은 읽기 RU가 1배이지만 사용자가 자신의 쓰기 결과를 즉시 읽는다고 보장하지 않습니다.

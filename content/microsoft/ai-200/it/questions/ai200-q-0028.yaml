@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: it
+scenario: Un'API si connette a PostgreSQL Flexible Server tramite PgBouncer in modalità di pooling delle transazioni e imposta hnsw.ef_search = 100 prima delle query vettoriali. Gli ingegneri notano che occasionalmente altri tenant ereditano il valore modificato di ef_search.
+question: Come dovrebbe applicare l'applicazione i parametri di ottimizzazione delle query in sicurezza con il pooling delle transazioni?
+options:
+- id: a
+  text: Imposta pgbouncer.default_pool_size su un valore superiore a max_connections
+- id: b
+  text: Esegui SET GLOBAL hnsw.ef_search = 100 a ogni richiesta HTTP
+- id: c
+  text: Passa PgBouncer alla modalità di pooling delle istruzioni
+- id: d
+  text: Racchiudi il comando di ottimizzazione e la query in una transazione e usa SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL applica il parametro solo per la durata della transazione corrente e lo ripristina automaticamente prima che PgBouncer restituisca la connessione backend al pool.
+  wrong:
+    a: Impostare default_pool_size sopra max_connections causa errori di connessione al backend invece di isolare le impostazioni di sessione.
+    b: SET a livello di sessione persiste sulla connessione backend del pool tra un client e l'altro; SET GLOBAL non è valido in questo contesto.
+    c: Il pooling delle istruzioni interrompe del tutto le transazioni composte da più istruzioni.

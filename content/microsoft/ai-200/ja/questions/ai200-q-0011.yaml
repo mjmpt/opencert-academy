@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: ja
+scenario: Azure Kubernetes Service (AKS) 上の embedding マイクロサービスは、起動時にモデルの重みをメモリへ読み込むのに 45 秒かかります。デプロイ後、初期化が完了する前に Kubernetes が Pod を繰り返し再起動し、CrashLoopBackOff になります。
+question: Deployment マニフェストのどの probe を変更すれば、早すぎる再起動を防げますか？
+options:
+- id: a
+  text: すべての probe を削除し、ClusterIP を LoadBalancer に設定する
+- id: b
+  text: resources.limits.memory を下げて Pod の起動を速める
+- id: c
+  text: livenessProbe の実行前に、45 秒のモデル読み込み時間をカバーする startupProbe を追加する
+- id: d
+  text: 環境変数を ConfigMap から Ingress マニフェストに移す
+explanation:
+  correct: startupProbe を設定すると、読み込みに時間がかかるコンテナーが正常になったことを報告するまで、liveness と readiness の probe チェックが無効になります。これにより、liveness による早すぎる再起動を防げます。
+  wrong:
+    a: probe を削除すると、準備ができていない Pod にユーザーのトラフィックが送られ、ハングしたプロセスも検出されなくなります。
+    b: メモリ上限を下げると、モデルの読み込みが速くなるのではなく、OOMKilled（終了コード 137）によるクラッシュのリスクが高まります。
+    d: Ingress は Layer 7 の HTTP ルーティングを処理します。Pod の環境変数を設定する機能はなく、probe による再起動にも影響しません。

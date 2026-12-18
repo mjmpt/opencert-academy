@@ -1,0 +1,20 @@
+id: sc300-q-0047
+exam: sc-300
+lang: ko
+scenario: 관리되지 않는 노트북을 사용하는 계약자는 웹 브라우저에서 Salesforce를 탐색할 수 있어야 하지만 CSV 내보내기 다운로드와 민감한 텍스트 복사는 차단되어야 합니다. 또한 관리되지 않는 네이티브 모바일 클라이언트는 완전히 차단해야 합니다.
+question: 모든 요구 사항을 충족하는 Defender for Cloud Apps 정책 및 Conditional Access 설정 조합은 무엇입니까?
+options:
+- id: a
+  text: Use app enforced restrictions in SharePoint Online
+- id: b
+  text: Cloud Discovery Snapshot report tagged Monitored
+- id: c
+  text: Conditional Access App Control (Use custom policy) paired with an MDCA Access policy blocking native clients and MDCA Session policies blocking downloads and copy activities
+- id: d
+  text: An Application Proxy Passthrough app
+explanation:
+  correct: Conditional Access App Control (Use custom policy)은 브라우저 트래픽을 Defender for Cloud Apps로 전달합니다. 여기서 Access policy는 관리되지 않는 네이티브 클라이언트를 차단하고 Session policies는 다운로드와 복사 및 붙여넣기를 차단합니다.
+  wrong:
+    a: 앱 적용 제한은 SharePoint Online과 Exchange Online에만 적용되며 Salesforce에는 적용되지 않습니다.
+    b: Cloud Discovery 보고서는 가시성을 제공하지만 Salesforce 세션 중 복사 및 붙여넣기나 다운로드를 차단할 수 없습니다.
+    d: Application Proxy는 온-프레미스 웹 앱을 게시하며 Salesforce SaaS 세션을 제어하지 않습니다.

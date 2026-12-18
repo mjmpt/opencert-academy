@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: pt-br
+scenario: Uma equipe de engenharia implanta um worker em segundo plano de incorporação de PDFs no Azure Container Apps com minReplicas definido como 0 para economizar custos durante a noite.
+question: Qual configuração de regra de escala permite que o worker diminua até zero réplicas quando estiver ocioso e volte a escalar quando chegarem tarefas?
+options:
+- id: a
+  text: Uma regra de escala personalizada KEDA azure-servicebus que monitora a profundidade da fila
+- id: b
+  text: Uma regra de escala de utilização de memória definida como 80%
+- id: c
+  text: Uma regra de escala de utilização de CPU definida como 70%
+- id: d
+  text: Nenhuma regra de escala configurada na revisão
+explanation:
+  correct: Scalers personalizados do KEDA (como azure-servicebus), regras HTTP e regras TCP podem reduzir até zero e sair de zero quando chegam eventos.
+  wrong:
+    b: As regras de escala de memória também não podem reduzir até zero nem escalar a partir de zero réplicas.
+    c: As regras de escala de CPU não podem reduzir até zero nem escalar a partir de zero réplicas, pois não há telemetria de CPU quando existem zero réplicas.
+    d: Sem regras de escala em um worker em segundo plano, o Container Apps não faz autoscale a partir de zero quando chegam mensagens à fila.

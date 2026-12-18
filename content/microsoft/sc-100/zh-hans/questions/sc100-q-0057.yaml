@@ -1,0 +1,20 @@
+id: sc100-q-0057
+exam: sc-100
+lang: zh-hans
+scenario: 某国防承包商为机密设计遥测数据创建 Azure Storage 帐户，并且必须确保静态数据经过两次加密，使用两个完全独立的加密实现（服务层 CMK 加底层存储基础设施层加密）。
+question: 配置 Azure Infrastructure Encryption 时，适用哪项设计约束？
+options:
+- id: a
+  text: 必须在创建 Storage Account 时启用基础设施加密，无法在现有帐户上追溯启用
+- id: b
+  text: 可随时在现有 Storage Account 上动态启用和关闭基础设施加密
+- id: c
+  text: 基础设施加密会取代传输中的 TLS 1.2 加密
+- id: d
+  text: 基础设施加密要求禁用 Key Vault Soft Delete
+explanation:
+  correct: Azure Storage Infrastructure Encryption 可对静态数据进行双重加密（服务层加存储平台层），并且必须在创建 Storage Account 时启用。
+  wrong:
+    b: 现有 Storage Account 无法原地启用 Infrastructure Encryption；必须将数据迁移到新创建的帐户。
+    c: 基础设施加密用于保护静态数据，而 TLS 1.2+ 用于保护传输中的数据。
+    d: 将 CMK 与 Key Vault 配合使用时，必须启用 Key Vault Soft Delete 和 Purge Protection。

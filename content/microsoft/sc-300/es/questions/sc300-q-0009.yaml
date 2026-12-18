@@ -1,0 +1,20 @@
+id: sc300-q-0009
+exam: sc-300
+lang: es
+scenario: Un equipo de cumplimiento quiere garantizar que los invitados externos de B2B solo puedan ver su propio perfil de usuario y no puedan enumerar otros usuarios, grupos ni pertenencias del directorio en Microsoft Entra ID.
+question: ¿Qué ajuste de External collaboration debería configurar?
+options:
+- id: a
+  text: Establecer Guest user access en restricted to properties and memberships of their own directory objects
+- id: b
+  text: Establecer Guest invite settings para permitir que cualquier persona de la organización invite a invitados
+- id: c
+  text: Agregar el dominio del invitado a la lista de permitidos de Collaboration restrictions
+- id: d
+  text: Habilitar Email one-time passcode para invitados
+explanation:
+  correct: Restringir el acceso de invitados a las propiedades y pertenencias de sus propios objetos de directorio es el ajuste más restrictivo y bloquea la enumeración del directorio.
+  wrong:
+    b: Guest invite settings controla quién puede enviar invitaciones, no qué objetos del directorio pueden leer los invitados.
+    c: Las listas de dominios permitidos filtran quién puede recibir invitaciones, no los permisos de lectura de los invitados.
+    d: Email OTP controla el método alternativo de autenticación de invitados, no la visibilidad de los objetos del directorio.

@@ -1,0 +1,20 @@
+id: sc100-q-0060
+exam: sc-100
+lang: ja
+scenario: ある企業の分析チームは Azure Synapse Analytics にデータウェアハウスを構築し、Azure Cosmos DB 上でグローバルに分散したマイクロサービスも運用しています。アーキテクトは、侵害された Synapse Spark notebook がテーブルを外部の Azure テナントに持ち出すことを防ぎ、Cosmos DB のマスター読み書きキーをなくす必要があります。
+question: 両方のデータベース要件を満たす制御の組み合わせはどれですか？
+options:
+- id: a
+  text: 両サービスで Private Endpoints を無効にして、Spark の送信通信を簡素化する
+- id: b
+  text: Synapse のパブリックエンドポイントと SQL ローカルログインを使用し、Cosmos DB の Primary Keys を四半期ごとにローテーションする
+- id: c
+  text: Synapse で Dynamic Data Masking を有効にし、Cosmos DB ではローカル認証を無効にせずに DocumentDB Account Contributor を割り当てる
+- id: d
+  text: 'Managed VNet と Data Exfiltration Protection を有効にして Synapse をプロビジョニングし、Cosmos DB で disableLocalAuth: true を設定して、Managed Identities に Data-Plane RBAC を割り当てる'
+explanation:
+  correct: 'Synapse Managed VNet と Data Exfiltration Protection は、未承認の外部 Entra テナントへの送信 Managed Private Endpoints をブロックします。一方、Cosmos DB の disableLocalAuth: true は、マスターキーの代わりに Entra Data-Plane RBAC を適用します。'
+  wrong:
+    a: Private Endpoints を無効にすると、データベースサービスがパブリックに公開されます。
+    b: パブリックエンドポイントとローテーション済みの Cosmos マスターキーでも、外部へのデータ流出やマスターキーによる認証の回避を防げません。
+    c: 'DDM は Spark による外向きのエクスポートを阻止しません。また、ARM のコントロールプレーン RBAC では、disableLocalAuth: true を設定しない限り、Cosmos のマスターキーをなくせません。'

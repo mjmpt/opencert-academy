@@ -1,0 +1,16 @@
+id: sc300-q-0004
+exam: sc-300
+lang: it
+scenario: "Un amministratore detiene il ruolo Helpdesk Administrator con ambito sulla North Administrative Unit (AU) e il ruolo User Administrator con ambito a livello di directory del tenant. Un utente di destinazione appartiene a un gruppo di sicurezza aggiunto come membro della North AU, mentre l'oggetto utente stesso non è un membro diretto dell'AU."
+question: "Quali sono le autorizzazioni effettive dell'amministratore su tale utente di destinazione?"
+options:
+  - { id: a, text: "L'amministratore può gestire solo il gruppo di sicurezza, nessun utente nel tenant" }
+  - { id: b, text: "L'amministratore può gestire l'utente solo tramite l'assegnazione di Helpdesk Administrator nella North AU" }
+  - { id: c, text: "L'amministratore non ha alcuna autorizzazione sull'utente di destinazione perché l'ambito AU prevale sull'ambito directory" }
+  - { id: d, text: "L'amministratore può reimpostare la password dell'utente di destinazione grazie al ruolo User Administrator con ambito directory" }
+explanation:
+  correct: "Le autorizzazioni effettive corrispondono all'unione di tutte le assegnazioni attive; l'assegnazione di User Administrator con ambito directory copre tutti gli utenti non RMAU nel tenant."
+  wrong:
+    a: "Un User Administrator con ambito directory mantiene comunque i diritti di gestione degli utenti a livello di tenant."
+    b: "L'aggiunta di un gruppo a un'AU non include i membri utente del gruppo nella gestione utenti con ambito AU, a meno che gli oggetti utente non siano direttamente nell'AU."
+    c: "Le AU standard si sommano ai ruoli a livello di directory e non sottraggono mai le autorizzazioni a livello di directory."

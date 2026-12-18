@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: de
+scenario: Ihre PostgreSQL-Vektortabelle ist auf 30 Millionen Embeddings mit 1536 Dimensionen angewachsen. Damit übersteigt sie den verfügbaren Server-RAM, und HNSW-Abfragen verursachen nun starke Festplatten-E/A-Latenzen.
+question: Welche Azure Database for PostgreSQL-Indexerweiterung ist für umfangreiche Vektor-Workloads ausgelegt, die den RAM übersteigen?
+options:
+- id: a
+  text: pg_diskann mit einem DiskANN-Index
+- id: b
+  text: GIN mit jsonb_path_ops
+- id: c
+  text: IVFFlat, erstellt auf einer leeren Tabelle mit probes auf 1 gesetzt
+- id: d
+  text: Ein nicht indizierter sequenzieller Cosinusdistanz-Scan
+explanation:
+  correct: Die Microsoft-Erweiterung pg_diskann verwendet SSD-optimierte, quantisierte Graphindizierung (DiskANN), um bei Vektordatensätzen, die den RAM übersteigen, hohen Recall und niedrige Latenz zu gewährleisten.
+  wrong:
+    b: GIN-Indizes dienen JSONB und Volltextsuch-Tokens, nicht hochdimensionalen Fließkommavektoren.
+    c: Das Erstellen von IVFFlat auf einer leeren Tabelle beeinträchtigt die Clusterbildung, und probes=1 führt zu einem schlechten Recall.
+    d: Sequenzielle Scans lesen jede Zeile von der Festplatte und werden bei 30 Millionen Zeilen extrem langsam.

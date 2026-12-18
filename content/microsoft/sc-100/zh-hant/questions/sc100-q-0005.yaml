@@ -1,0 +1,20 @@
+id: sc100-q-0005
+exam: sc-100
+lang: zh-hant
+scenario: 兩家公司合併後，CISO 需要一份視覺化參考模型，呈現 Zero Trust 身分識別、SecOps、雲端安全態勢、OT 和第三方防火牆如何在混合式環境中連結。
+question: 你應使用哪項 Microsoft 資源作為主要架構藍圖？
+options:
+- id: a
+  text: Microsoft Cybersecurity Reference Architectures (MCRA)
+- id: b
+  text: Microsoft Entra Verified ID Issuer Schema
+- id: c
+  text: Azure Pricing Calculator
+- id: d
+  text: Windows LAPS Group Policy Administrative Template
+explanation:
+  correct: MCRA 提供端對端視覺化參考架構，展現符合 Zero Trust 的混合式、多雲端、SaaS、OT 和 AI 能力。
+  wrong:
+    b: Verified ID 定義去中心化認證的簽發方式，並非企業整體參考架構。
+    c: Pricing Calculator 用於估算雲端支出，不會對應架構能力。
+    d: Windows LAPS 管理 Windows 端點上的本機系統管理員密碼。

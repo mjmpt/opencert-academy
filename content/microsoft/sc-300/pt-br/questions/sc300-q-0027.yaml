@@ -1,0 +1,20 @@
+id: sc300-q-0027
+exam: sc-300
+lang: pt-br
+scenario: Mais de 300 funcionários ainda se autenticam com códigos SMS. Você quer incentivá-los, durante os sign-ins normais, a configurar Passkeys (FIDO2), permitindo que adiem o aviso até 3 vezes.
+question: Qual recurso você deve configurar?
+options:
+- id: a
+  text: Cross-tenant synchronization
+- id: b
+  text: Lista personalizada de senhas proibidas do Entra Password Protection
+- id: c
+  text: Registration campaign de Authentication methods
+- id: d
+  text: Fluxo de aprovação do PIM
+explanation:
+  correct: Uma Registration campaign em Authentication methods incentiva os usuários selecionados a registrar Passkey (FIDO2) ou Microsoft Authenticator, com limites configuráveis para adiar o aviso.
+  wrong:
+    a: Cross-tenant synchronization provisiona usuários em organizações com vários tenants.
+    b: Password Protection bloqueia senhas fracas e não solicita o registro de FIDO2.
+    d: As aprovações do PIM controlam a ativação de funções privilegiadas.

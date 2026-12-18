@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: zh-hans
+scenario: 某工程团队将后台 PDF 嵌入工作器部署到 Azure Container Apps，并将 minReplicas 设为 0，以便夜间节省成本。
+question: 哪种缩放规则配置可以让工作器在空闲时缩减到零个副本，并在有任务到达时重新扩容？
+options:
+- id: a
+  text: 监视队列深度的自定义 KEDA azure-servicebus 缩放规则
+- id: b
+  text: 设为 80% 的内存利用率缩放规则
+- id: c
+  text: 设为 70% 的 CPU 利用率缩放规则
+- id: d
+  text: 修订版未配置缩放规则
+explanation:
+  correct: 自定义 KEDA 缩放器（例如 azure-servicebus）、HTTP 规则和 TCP 规则可以缩减到零个副本，并在事件到达时从零扩容。
+  wrong:
+    b: 内存缩放规则也无法扩容到零个副本或从零个副本扩容。
+    c: CPU 缩放规则无法扩容到零个副本或从零个副本扩容，因为副本数为零时不存在 CPU 遥测数据。
+    d: 后台工作器未配置缩放规则时，Container Apps 不会在队列中有新消息时从零自动扩容。

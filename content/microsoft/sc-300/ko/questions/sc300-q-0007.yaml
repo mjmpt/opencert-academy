@@ -1,0 +1,20 @@
+id: sc300-q-0007
+exam: sc-300
+lang: ko
+scenario: 조직에서 그룹 기반 Microsoft 365 E5 라이선스가 구성된 보안 그룹에 신규 입사자 40명을 추가했지만, 15명에게서 그룹의 Licenses 창에 라이선스 오류가 표시됩니다.
+question: 신규 사용자의 그룹 기반 라이선스 할당이 실패하는 가장 흔한 원인 두 가지는 무엇인가요?
+options:
+- id: a
+  text: Users have not registered a FIDO2 passkey yet
+- id: b
+  text: Missing Company branding logo or unverified custom domain
+- id: c
+  text: Missing UsageLocation attribute on the user or conflicting service plans from an existing direct license
+- id: d
+  text: The security group uses dynamic user membership instead of assigned membership
+explanation:
+  correct: 그룹 기반 라이선스를 사용하려면 각 사용자에게 UsageLocation이 설정되어 있어야 합니다. 번들에 기존에 할당된 라이선스와 충돌하는 서비스 플랜이 있으면 할당이 실패합니다.
+  wrong:
+    a: 인증 방법 등록은 라이선스 할당과 무관합니다.
+    b: 브랜딩과 사용자 지정 도메인은 Microsoft 365 라이선스 할당을 막지 않습니다.
+    d: 그룹 기반 라이선스에는 dynamic user security group이 완전히 지원됩니다.

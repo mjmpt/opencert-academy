@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: de
+scenario: Ein Entwickler packt einen lokalen macOS-Ordner .venv mit numpy und pydantic-core in eine ZIP-Datei und überträgt diese ohne Remote Build an eine Linux-Python Function App. Beim Start treten daraufhin Importfehler auf.
+question: Wie sollte das Team Python-Abhängigkeiten sauber bereitstellen?
+options:
+- id: a
+  text: Kopieren Sie local.settings.json in das Stammverzeichnis des ZIP-Pakets
+- id: b
+  text: Fügen Sie requirements.txt ohne lokale macOS-Binärdateien hinzu und stellen Sie mit Remote Build bereit (--build-remote true oder func azure functionapp publish)
+- id: c
+  text: Benennen Sie host.json in requirements.txt um
+- id: d
+  text: Ändern Sie FUNCTIONS_WORKER_RUNTIME in dotnet-isolated
+explanation:
+  correct: Remote Build (Oryx) erstellt und bezieht in Azure Linux-kompatible Wheels anhand von requirements.txt, anstatt inkompatible native Binärdateien für macOS oder Windows mitzuliefern.
+  wrong:
+    a: local.settings.json ist nur für die lokale Entwicklung vorgesehen und erstellt keine Linux-Pakete für Python.
+    c: host.json konfiguriert das Verhalten von Runtime-Erweiterungen und kann requirements.txt nicht ersetzen.
+    d: Wenn Sie die Worker-Runtime auf dotnet-isolated umstellen, funktioniert Python nicht mehr.

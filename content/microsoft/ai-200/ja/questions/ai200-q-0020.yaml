@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: ja
+scenario: 開発者が Cosmos DB SQL クエリで VectorDistance(c.contentVector, @queryVec) を使用して一致するチャンクを検索していますが、RU 消費量が多く、応答も遅いことに気付きました。
+question: RU コストとレイテンシを抑えるには、VectorDistance クエリにどの重要な SQL 句が必要ですか？
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: ORDER BY VectorDistance(c.contentVector, @queryVec) とともに SELECT TOP N を使用する
+explanation:
+  correct: Microsoft Learn では、VectorDistance(...) を使う ORDER BY と TOP N 句を組み合わせる必要があると明記されています。これにより、過剰な数の結果を走査せずに、上位 N 件の最も近い一致が見つかった時点でベクトル検索を終了できます。
+  wrong:
+    a: GROUP BY を指定しても、最近傍候補の走査数は制限されません。
+    b: SELECT DISTINCT * は重複排除の処理負荷を増やしますが、最近傍検索の結果数は制限しません。
+    c: 10,000 件の結果を返すと top-k 検索の利点が失われ、RU コストが増加します。

@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: id
+scenario: Layanan Python menggunakan DefaultAzureCredential dengan CosmosClient terhadap Azure Cosmos DB for NoSQL. Managed identity-nya memiliki peran Azure Resource Manager Contributor pada akun Cosmos DB, tetapi upsert_item gagal dengan HTTP 403 Forbidden.
+question: Apa yang harus Anda tetapkan untuk mengatasi kesalahan 403?
+options:
+- id: a
+  text: Mode konsistensi Strong di tingkat akun
+- id: b
+  text: Peran Azure Resource Manager Owner pada resource group
+- id: c
+  text: Peran Key Vault Secrets User pada akun Cosmos DB
+- id: d
+  text: Peran SQL RBAC Cosmos DB Built-in Data Contributor pada cakupan akun atau database
+explanation:
+  correct: ARM Contributor hanya mengelola control plane Cosmos DB. Operasi data plane memerlukan peran SQL RBAC Cosmos DB seperti Cosmos DB Built-in Data Contributor.
+  wrong:
+    a: Tingkat konsistensi mengatur jaminan replikasi pembacaan, bukan otorisasi.
+    b: ARM Owner juga merupakan peran control plane dan tidak mengotorisasi penulisan item melalui SQL API.
+    c: Key Vault Secrets User berlaku untuk Azure Key Vault, bukan RBAC data plane Cosmos DB.

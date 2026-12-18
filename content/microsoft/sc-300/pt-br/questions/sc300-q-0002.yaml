@@ -1,0 +1,20 @@
+id: sc300-q-0002
+exam: sc-300
+lang: pt-br
+scenario: Um locatário de serviços de saúde coloca contas de executivos e contas de emergência em um contêiner para que nem mesmo User Administrators e Global Administrators de todo o locatário possam modificar essas contas, a menos que recebam atribuições explícitas dentro desse contêiner.
+question: O que você deve configurar?
+options:
+- id: a
+  text: Uma unidade administrativa dinâmica
+- id: b
+  text: Uma unidade administrativa de gerenciamento restrito
+- id: c
+  text: Uma função personalizada do Microsoft Entra no escopo do diretório
+- id: d
+  text: Um grupo de segurança atribuível a funções
+explanation:
+  correct: Unidades administrativas de gerenciamento restrito impedem que administradores com escopo em todo o diretório, incluindo Global Administrators sem uma função explícita nessa AU, modifiquem objetos protegidos.
+  wrong:
+    a: Unidades administrativas dinâmicas padrão delegam permissões, mas não impedem que administradores de todo o locatário modifiquem objetos.
+    c: Funções personalizadas concedem permissões, mas não bloqueiam as permissões existentes de Global Administrators com escopo em todo o locatário.
+    d: Grupos atribuíveis a funções permitem atribuir funções a um grupo, mas não protegem os objetos membros contra administradores do locatário.

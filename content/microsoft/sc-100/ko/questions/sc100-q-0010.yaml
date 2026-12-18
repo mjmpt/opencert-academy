@@ -1,0 +1,20 @@
+id: sc100-q-0010
+exam: sc-100
+lang: ko
+scenario: 한 회사가 50개의 워크로드를 Azure로 마이그레이션하려 합니다. 현재는 모든 항목을 하나의 구독에서 실행하며 애플리케이션 팀이 중앙 방화벽과 Log Analytics 작업 영역에 대한 Contributor 권한을 갖고 있습니다. Azure 랜딩 존 토폴로지를 설계하고 있습니다.
+question: 중앙 Azure Firewall, DDoS Protection Plan, Log Analytics 작업 영역은 어디에 배치해야 합니까?
+options:
+- id: a
+  text: 제품 팀이 제어할 수 있도록 각 애플리케이션 랜딩 존 리소스 그룹에 배치합니다
+- id: b
+  text: Platform 관리 그룹 아래의 전용 Platform 구독(Connectivity 및 Management)에 배치합니다
+- id: c
+  text: 라이선스 비용을 절감하기 위해 Sandbox 관리 그룹에 배치합니다
+- id: d
+  text: 도메인 컨트롤러와 함께 Identity 구독에 배치합니다
+explanation:
+  correct: Azure 랜딩 존은 공유 허브 네트워킹(Azure Firewall, DDoS Plan)을 Platform Connectivity 구독에, 중앙 원격 분석(Log Analytics, Sentinel)을 Platform Management 구독에 격리합니다.
+  wrong:
+    a: 공유 보안 제어를 앱 구독에 배치하면 워크로드 Contributor가 방화벽을 변경하거나 로그를 삭제할 수 있습니다.
+    c: Sandbox 구독은 기업 네트워크에 연결되지 않는 격리된 비프로덕션 환경입니다.
+    d: Platform Identity 구독은 AD DS 도메인 컨트롤러 같은 핵심 디렉터리 서비스 전용입니다.

@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: ar
+scenario: تطبّق بيانَي AKS Deployment وClusterIP Service باستخدام kubectl apply. تظهر جميع Pods بحالتي Running وReady، لكن الطلبات عبر Service تفشل ويعرض kubectl get endpoints القيمة <none>.
+question: ما أول ما ينبغي فحصه في البيانين؟
+options:
+- id: a
+  text: ما إذا كانت قيم ConfigMap مشفّرة بترميز base64
+- id: b
+  text: ما إذا كانت سياسة الاحتفاظ في ACR مضبوطة على 7 أيام
+- id: c
+  text: ما إذا كان az aks get-credentials قد استُخدم مع --admin
+- id: d
+  text: ما إذا كان Service.spec.selector يطابق تسميات قالب Pod في Deployment
+explanation:
+  correct: لا ينشئ Kubernetes نقاط نهاية Service إلا لـ Pods الجاهزة التي تطابق تسمياتها Service.spec.selector. وعندما تكون نقاط النهاية فارغة رغم جاهزية Pods، فهذا يشير إلى عدم تطابق المحدد.
+  wrong:
+    a: تخزّن ConfigMaps مفاتيح بنص عادي ولا تتحكم في اختيار Service لـ Pods حسب التسميات.
+    b: لا تؤثر سياسات الاحتفاظ في ACR في اكتشاف نقاط نهاية Kubernetes Service لـ Pods قيد التشغيل بالفعل.
+    c: تتحكم بيانات اعتماد kubectl في وصول العميل إلى API، ولا تتحكم في مطابقة نقاط النهاية بواسطة kube-proxy داخل المجموعة.

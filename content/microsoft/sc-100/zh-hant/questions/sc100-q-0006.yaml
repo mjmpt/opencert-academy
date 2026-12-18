@@ -1,0 +1,20 @@
+id: sc100-q-0006
+exam: sc-100
+lang: zh-hant
+scenario: 某平台團隊正在 Azure OpenAI 和 Microsoft Foundry 上部署生成式 AI 聊天機器人，並搭配 Azure AI Search 執行 RAG。架構師必須讓部署符合 Microsoft Cloud Security Benchmark (MCSB) 的 Artificial Intelligence Security 控制措施。
+question: 哪一組控制措施直接符合 MCSB AI Security 指引？
+options:
+- id: a
+  text: 將 Azure OpenAI 金鑰儲存在管線變數中，並啟用公用端點和 IP 允許清單
+- id: b
+  text: 停用本機 API 金鑰驗證，改用 Entra ID，透過 Private Link 隔離端點，並啟用 Prompt Shields
+- id: c
+  text: 停用 TLS 1.2 以降低推論延遲，並授予所有 RAG 索引使用者 Contributor 權限
+- id: d
+  text: 為 RAG PDF 擷取設定匿名 Blob 存取，並停用 Content Safety 篩選器
+explanation:
+  correct: MCSB AI Security 和 Foundry 基準要求停用本機 API 金鑰，改用 Entra ID/Managed Identities、以 Private Link 隔離，並使用 Azure AI Content Safety Prompt Shields 防範提示注入。
+  wrong:
+    a: 靜態 API 金鑰和公用端點違反 MCSB 的 Identity Management 和 Network Security 控制措施。
+    c: 停用 TLS 並授予廣泛的 Contributor 角色，違反加密和最低權限原則。
+    d: 匿名 Blob 存取和停用安全篩選器會暴露依據資料，並允許提示注入。

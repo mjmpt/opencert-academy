@@ -1,0 +1,16 @@
+id: sc100-q-0052
+exam: sc-100
+lang: fr
+scenario: "Une équipe de conformité souhaite empêcher les employés de copier des fichiers portant l'étiquette de sensibilité Confidential sur des clés USB ou de les téléverser vers des sites web non approuvés depuis des ordinateurs portables Windows 11 d'entreprise."
+question: "Quelle capacité Microsoft Purview applique ces restrictions directement sur le terminal ?"
+options:
+  - { id: a, text: "Azure Private Link" }
+  - { id: b, text: "Azure Site Recovery" }
+  - { id: c, text: "Microsoft Entra B2B Direct Connect" }
+  - { id: d, text: "Microsoft Purview Endpoint DLP intégré aux Sensitivity Labels" }
+explanation:
+  correct: "Purview Endpoint DLP surveille et bloque les actions non autorisées sur les fichiers (copie USB, impression, téléversement via navigateur non approuvé, presse-papiers RDP) sur les appareils Windows et macOS en fonction des étiquettes de sensibilité et des SIT."
+  wrong:
+    a: "Azure Private Link sécurise l'accès VNet privé aux services PaaS Azure."
+    b: "Azure Site Recovery gère la réplication des VM en cas de sinistre."
+    c: "B2B Direct Connect configure les canaux partagés Teams entre organisations."

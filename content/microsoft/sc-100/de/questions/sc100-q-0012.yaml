@@ -1,0 +1,16 @@
+id: sc100-q-0012
+exam: sc-100
+lang: de
+scenario: "Eine Entwicklungsabteilung führt generative KI-Agents in Kundenservice-Workflows ein und entwickelt gleichzeitig Microservices über CI/CD-Pipelines. Bedrohungsmodelle berücksichtigen derzeit nur STRIDE-Webbedrohungen."
+question: "Welche zusätzlichen Bedrohungstaxonomien und CAF-DevSecOps-Praktiken sollten Sie in die sichere KI-Einführungsstrategie aufnehmen?"
+options:
+  - { id: a, text: "Ein einziges statisches Client-Geheimnis für Dev-, Staging- und Production-CI/CD-Runner gemeinsam nutzen" }
+  - { id: b, text: "Code-Reviews in GitHub deaktivieren, um die Modellbereitstellung zu beschleunigen" }
+  - { id: c, text: "Prompt-Vorlagen und RAG-Grounding-Datensätze in öffentlichen anonymen Blob-Containern speichern" }
+  - { id: d, text: "MITRE ATLAS und OWASP Top 10 for LLM Applications bei der Bedrohungsmodellierung sowie automatisierte IaC-Scans und KI-Red-Teaming vor der Freigabe" }
+explanation:
+  correct: "Die sichere KI-Einführung nach CAF ergänzt STRIDE um MITRE ATLAS und OWASP Top 10 for LLMs, automatisierte IaC- und Pipeline-Gates, Prompt Shields sowie adversarielles KI-Red-Teaming vor der Überführung in die Produktion."
+  wrong:
+    a: "Die gemeinsame Nutzung statischer Geheimnisse über Umgebungen hinweg ermöglicht es Dev-Workflows, die Produktion zu kompromittieren."
+    b: "Der Verzicht auf Peer- und automatisierte Code-Reviews erhöht Lieferketten- und Logikfehler."
+    c: "Öffentliche Container legen proprietäre Grounding-Daten offen und ermöglichen indirekte Datenvergiftung."

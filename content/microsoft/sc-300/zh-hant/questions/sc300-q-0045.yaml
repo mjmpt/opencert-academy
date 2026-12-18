@@ -1,0 +1,20 @@
+id: sc300-q-0045
+exam: sc-300
+lang: zh-hant
+scenario: 安全性團隊希望在遠端 Windows 和 macOS 筆記型電腦上持續執行 Cloud Discovery，以識別 Shadow IT，並在這些端點封鎖未核准的雲端儲存網站，而且不部署防火牆記錄收集器。
+question: 應在 Microsoft Defender for Cloud Apps 中啟用哪項整合？
+options:
+- id: a
+  text: Microsoft Defender for Endpoint integration with Enforce app access
+- id: b
+  text: Manual firewall Snapshot reports only
+- id: c
+  text: Microsoft Entra Connect Health
+- id: d
+  text: Linked enterprise applications in My Apps
+explanation:
+  correct: 將 Defender for Cloud Apps 與 Microsoft Defender for Endpoint 整合，可持續串流端點探索遙測資料，並以原生方式強制封鎖 Unsanctioned app。
+  wrong:
+    b: Snapshot reports 需要手動上傳記錄，無法持續封鎖端點流量。
+    c: Connect Health 會監控內部部署 AD DS、AD FS 和 Connect Sync，不會監控端點 Shadow IT。
+    d: My Apps 中的連結磚不會探索或封鎖 Shadow IT Web 流量。

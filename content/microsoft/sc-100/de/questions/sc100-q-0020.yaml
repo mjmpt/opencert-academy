@@ -1,0 +1,16 @@
+id: sc100-q-0020
+exam: sc-100
+lang: de
+scenario: "Ein Angreifer stiehlt das OAuth-Zugriffstoken eines Mitarbeitenden per Phishing und versucht 10 Minuten später, es von einem externen Cloud-VPS aus erneut zu verwenden, unmittelbar nachdem das SOC das Benutzerkonto deaktiviert und das Kennwort zurückgesetzt hat."
+question: "Welche Microsoft-Entra-Funktion stellt sicher, dass CAE-fähige Dienste das gestohlene Token nahezu in Echtzeit ablehnen, ohne auf den 60-minütigen Tokenablauf zu warten?"
+options:
+  - { id: a, text: "Azure Storage Soft Delete aktivieren" }
+  - { id: b, text: "Die Anmeldehäufigkeit in Conditional Access auf 30 Tage festlegen" }
+  - { id: c, text: "Veralteter Kennwortverlauf über Active Directory-Gruppenrichtlinien" }
+  - { id: d, text: "Continuous Access Evaluation (CAE) mit strikter Standortdurchsetzung" }
+explanation:
+  correct: "Continuous Access Evaluation (CAE) übermittelt kritische Widerrufsereignisse (Konto deaktiviert, Kennwort zurückgesetzt, hohes Benutzerrisiko) und prüft strikte IP-Standortänderungen nahezu in Echtzeit statt bis zum regulären JWT-Ablauf zu warten."
+  wrong:
+    a: "Storage Soft Delete schützt Blobs vor dem Löschen, nicht aber Bearer-Token von Cloud-Identitäten."
+    b: "Eine Verlängerung der Anmeldehäufigkeit auf 30 Tage verlängert Sitzungslebensdauern und löst keinen Token-Widerruf während der Laufzeit aus."
+    c: "Der lokale GPO-Kennwortverlauf widerruft keine bereits ausgestellten Cloud-OAuth-Bearer-Token."

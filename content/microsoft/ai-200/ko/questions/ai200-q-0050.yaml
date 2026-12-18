@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: ko
+scenario: 처리량이 높은 Python API가 각 HTTP route handler 안에서 SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key')를 호출하여 Key Vault에서 429 throttling 응답을 받습니다.
+question: 앱에서 secret을 가져오는 방식을 어떻게 바꿔야 하나요?
+options:
+- id: a
+  text: DefaultAzureCredential 대신 하드코딩한 SAS token을 사용합니다.
+- id: b
+  text: singleton SecretClient를 재사용하고, 메모리에 secret 값을 TTL과 함께 cache하며, 갱신 시 rotation된 값이 반영되도록 version 인수를 생략합니다.
+- id: c
+  text: 모든 요청에서 명시적인 secret version GUID를 전달합니다.
+- id: d
+  text: Key Vault의 soft-delete를 비활성화합니다.
+explanation:
+  correct: 메모리에 secret을 TTL과 함께 cache하고(인증 오류 발생 시 강제 갱신 포함) SecretClient를 재사용하면 요청마다 Key Vault를 호출하지 않아도 되므로 429 throttling을 줄일 수 있습니다.
+  wrong:
+    a: Key Vault는 SAS token이 아닌 Entra ID tokens를 사용합니다. 인증 유형을 바꿔도 요청 속도 제한은 없어지지 않습니다.
+    c: 모든 요청에서 get_secret을 호출하면 여전히 429 throttling이 발생하며 version을 고정하면 rotation된 값이 반영되지 않습니다.
+    d: Soft-delete는 필수 기능이며 API rate limits와 관련이 없습니다.

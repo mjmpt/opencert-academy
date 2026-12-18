@@ -1,0 +1,16 @@
+id: sc100-q-0009
+exam: sc-100
+lang: de
+scenario: "Ein Enterprise Architecture Board diskutiert, ob das Microsoft Cloud Adoption Framework (CAF) oder das Azure Well-Architected Framework (WAF) zur Standardisierung von Abonnement-Verwaltungsgruppen, Tagging und portfolioweiten Sicherheits-Baselines im Vergleich zur Prüfung einer geschäftskritischen Zahlungs-API eingesetzt werden soll."
+question: "Wie sollten Sie den gemeinsamen Einsatz von CAF und WAF empfehlen?"
+options:
+  - { id: a, text: "CAF zur Steuerung von Portfolio Landing Zones und Plattform-Baselines verwenden und WAF-Prüfungen der Security-Säule zur Bewertung einzelner Workloads nutzen" }
+  - { id: b, text: "WAF ausschließlich für Verwaltungsgruppen über mehrere Abonnements und CAF ausschließlich für C#-Code-Linting nutzen" }
+  - { id: c, text: "Azure Policy in allen Abonnements durch manuelle WAF-Checklisten ersetzen" }
+  - { id: d, text: "CAF nur bei der Außerbetriebnahme und WAF nur für lokale Server verwenden" }
+explanation:
+  correct: "CAF steuert die gesamte Cloud-Umgebung der Organisation, das Betriebsmodell und die Azure-Landing-Zone-Hierarchie, während WAF (SE:01 bis SE:12) Sicherheitsarchitektur und Abwägungen für einzelne Workloads leitet."
+  wrong:
+    b: "Dies kehrt den architektonischen Geltungsbereich von CAF (Plattform und Portfolio) und WAF (Workload) um."
+    c: "Manuelle Checklisten können Plattform-Leitplanken nicht wie Azure Policy skalierbar durchsetzen."
+    d: "CAF deckt den gesamten Cloud-Lebenszyklus von der Strategie bis zu Management und Governance ab."

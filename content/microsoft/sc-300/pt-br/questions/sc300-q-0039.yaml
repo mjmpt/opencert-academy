@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: pt-br
+scenario: A equipe de segurança quer que os funcionários possam dar consentimento por conta própria somente a aplicativos OAuth de parceiros Microsoft verificados que solicitem permissões básicas de perfil (openid, User.Read), encaminhando qualquer outra solicitação de aplicativo OAuth para uma fila de revisão auditável.
+question: Quais duas configurações você deve definir em Enterprise applications > Consent and permissions?
+options:
+- id: a
+  text: Permitir o consentimento do usuário para todos os aplicativos e desabilitar as configurações de consentimento do administrador
+- id: b
+  text: Adicionar Mail.Read e Files.ReadWrite.All às classificações de permissões Low
+- id: c
+  text: Selecionar Allow user consent for apps from verified publishers, para permissões selecionadas, classificar os escopos de baixo impacto e habilitar o Admin consent workflow
+- id: d
+  text: Atribuir Application Developer a todos os funcionários
+explanation:
+  correct: Restringir o consentimento do usuário a fabricantes verificados e às permissões classificadas como Low pelo administrador, habilitando o Admin consent workflow, impede phishing por consentimento malicioso e encaminha solicitações não aprovadas aos revisores.
+  wrong:
+    a: Permitir o consentimento do usuário para todos os aplicativos possibilita que aplicativos não verificados solicitem acesso a caixas de correio e arquivos.
+    b: Adicionar Mail.Read ou Files.ReadWrite.All à classificação Low permite que os usuários exponham dados confidenciais a aplicativos externos.
+    d: Application Developer concede direitos de registro de aplicativos, não controla o consentimento OAuth.

@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: id
+scenario: Sebuah tabel PostgreSQL memiliki indeks HNSW yang dibuat dengan vector_cosine_ops. Kueri RAG memfilter WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, tetapi hanya mengembalikan 2 baris untuk tenant kecil meskipun ada 50 baris.
+question: Mengapa kueri mengembalikan kurang dari 5 baris, dan bagaimana cara meningkatkan recall?
+options:
+- id: a
+  text: Bangun ulang indeks sebagai IVFFlat pada tabel kosong sebelum menyisipkan baris
+- id: b
+  text: Operator <=> menghitung jarak L2, bukan jarak cosine; ganti indeks menjadi vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 membatasi jumlah pemindaian indeks sebelum memeriksa tenant_id
+- id: d
+  text: Indeks HNSW menerapkan filter setelah memeriksa kandidat ef_search; tingkatkan hnsw.ef_search dengan SET LOCAL di dalam transaksi atau aktifkan iterative index scans
+explanation:
+  correct: Indeks ANN memeriksa tetangga global teratas sebanyak ef_search sebelum memfilter berdasarkan tenant_id; menaikkan hnsw.ef_search (dengan cakupan melalui SET LOCAL) atau menggunakan iterative scans akan menelusuri lebih dalam hingga ditemukan LIMIT 5 yang cocok.
+  wrong:
+    a: Membuat IVFFlat pada tabel kosong menghasilkan klaster k-means yang buruk dan recall lebih rendah.
+    b: <=> adalah operator jarak cosine dan cocok dipasangkan dengan vector_cosine_ops; menggantinya dengan vector_l2_ops akan menonaktifkan penggunaan indeks.
+    c: LIMIT 5 membatasi baris keluaran setelah filter WHERE, bukan penyebab utama hasil yang kurang; ef_search yang rendah mengurangi kumpulan kandidat.

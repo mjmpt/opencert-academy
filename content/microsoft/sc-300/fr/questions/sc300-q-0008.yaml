@@ -1,0 +1,16 @@
+id: sc300-q-0008
+exam: sc-300
+lang: fr
+scenario: "Une équipe informatique met hors service 200 ordinateurs portables Windows 11 joints à Microsoft Entra qui ne se sont pas connectés depuis 120 jours. La stratégie de sécurité exige de conserver les clés de récupération BitLocker dans Microsoft Entra ID pendant une période de grâce d'audit de 30 jours avant de supprimer définitivement les objets."
+question: "Que doit faire le Cloud Device Administrator en premier ?"
+options:
+  - { id: a, text: "Supprimer immédiatement les 200 objets d'appareil depuis All devices" }
+  - { id: b, text: "Effacer la propriété UsageLocation sur chaque propriétaire d'appareil" }
+  - { id: c, text: "Retirer uniquement les appareils des groupes dynamiques d'appareils" }
+  - { id: d, text: "Désactiver d'abord les 200 objets d'appareil, attendre 30 jours, puis les supprimer" }
+explanation:
+  correct: "La désactivation des appareils obsolètes bloque immédiatement l'authentification tout en conservant les clés de récupération BitLocker pendant la période de grâce ; la suppression d'un appareil supprime définitivement ses clés BitLocker."
+  wrong:
+    a: "La suppression d'un appareil purge immédiatement ses clés de récupération BitLocker de Microsoft Entra ID."
+    b: "UsageLocation régit l'attribution de licences utilisateur, pas le cycle de vie des identités d'appareil."
+    c: "Le retrait d'un appareil d'un groupe ne désactive pas son identité d'appareil ni l'émission de PRT."

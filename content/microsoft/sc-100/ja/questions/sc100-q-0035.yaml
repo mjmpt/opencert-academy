@@ -1,0 +1,20 @@
+id: sc100-q-0035
+exam: sc-100
+lang: ja
+scenario: セキュリティアーキテクトは、Microsoft Defender ポータルで、エンドポイント、ID、クラウドワークロード、外部アタックサーフェス全体にわたる Ransomware Protection と Zero Trust の進捗を、経営幹部とエンジニアが定量的に追跡できるようにしたいと考えています。
+question: Microsoft Security Exposure Management のどの機能が、こうした目標に沿って複数のドメインにまたがる指標とアタックサーフェス削減の進捗を集約しますか？
+options:
+- id: a
+  text: 毎月メールで送付する静的な Excel スプレッドシート
+- id: b
+  text: Azure Key Vault の Purge Protection のみ
+- id: c
+  text: Security Initiatives と Attack Path および Exposure Insights ビューの組み合わせ
+- id: d
+  text: Azure Storage Lifecycle Management の階層化
+explanation:
+  correct: Microsoft Security Exposure Management の Security Initiatives は、Enterprise Exposure Graph 全体で、Ransomware Protection、Zero Trust、EASM などの具体的なリスクテーマに向けた進捗を評価し、追跡します。
+  wrong:
+    a: 静的なスプレッドシートには、Enterprise Exposure Graph の最新テレメトリが反映されません。
+    b: Key Vault の Purge Protection はキーの削除を防ぎますが、環境全体の露出イニシアティブを測定しません。
+    d: Storage Lifecycle ルールは、Blob を Hot、Cool、Archive の各層間で移動します。

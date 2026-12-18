@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: ru
+scenario: Function worker выдает исключение при обработке сообщения Service Bus. Вам нужно определить точный API-запрос в rag-gateway, с которым оно связано, а также просмотреть журналы ограничения скорости Cosmos DB с кодом 429 в Log Analytics.
+question: Какие два механизма обеспечивают сквозную корреляцию и видимость ограничений PaaS?
+options:
+- id: a
+  text: Запрашивать AzureActivity для каждого отдельного чтения элемента Cosmos DB
+- id: b
+  text: Сопоставлять строки по HTTP Port 80 и ждать, пока журналы Cosmos DB автоматически появятся в AppDependencies
+- id: c
+  text: Фильтровать и объединять таблицы Application Insights по OperationId, а для Cosmos DB настроить Azure Diagnostic Settings с целевым Log Analytics workspace
+- id: d
+  text: Отключить передачу контекста OpenTelemetry, чтобы каждая служба создавала уникальный OperationId
+explanation:
+  correct: OperationId связывает переходы между службами в AppRequests, AppDependencies и AppExceptions. Для отправки журналов PaaS-ресурсов, например Cosmos DB, с данными плоскости данных и ограничениями 429 в Log Analytics нужно настроить Diagnostic Settings.
+  wrong:
+    a: AzureActivity отслеживает операции управления плоскостью управления ARM, а не ограничения пропускной способности плоскости данных.
+    b: Для получения подробных диагностических сведений о внутренних ответах Cosmos DB с кодом 429 нужны Diagnostic Settings. Одних данных AppDependencies недостаточно.
+    d: Уникальные OperationId для каждой службы полностью нарушают распределенную корреляцию.

@@ -1,0 +1,20 @@
+id: ghc-q-0047
+exam: github-copilot
+lang: es
+scenario: Los ingenieros de QA necesitan conjuntos de datos de ejemplo realistas en JSON y SQL que cubran fechas límite y campos opcionales vacíos para un servicio de pedidos de clientes, sin exponer registros de clientes de producción.
+question: ¿Cuál es la forma más segura de generar estos datos de ejemplo con Copilot?
+options:
+- id: a
+  text: Desactivar la verificación TLS y conectar Copilot Chat directamente a la base de datos de producción
+- id: b
+  text: Pegar 50 filas reales de clientes de producción en Copilot Chat y pedir 500 variaciones
+- id: c
+  text: Proporcionar el esquema de SQL/TypeScript y requisitos explícitos para los casos límite, y pedir a Copilot que sintetice registros ficticios de ejemplo
+- id: d
+  text: Desactivar las exclusiones de contenido en los archivos de claves secretas para que Copilot adivine tokens realistas
+explanation:
+  correct: Proporcionar esquemas y especificaciones de casos límite permite que Copilot sintetice conjuntos de datos de ejemplo realistas de forma segura, sin exponer PII real ni registros de producción.
+  wrong:
+    a: Desactivar TLS y conectarse directamente a bases de datos de producción incumple las prácticas recomendadas de seguridad.
+    b: Incluir PII de clientes de producción en los prompts genera exposición innecesaria en materia de privacidad y cumplimiento.
+    d: Desactivar las exclusiones de contenido expone secretos reales en lugar de generar fixtures sintéticos.

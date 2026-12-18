@@ -1,0 +1,16 @@
+id: sc100-q-0044
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen benötigt eine zentrale Inspektion von verschlüsseltem ausgehendem HTTPS-Datenverkehr sowie signaturbasierte Intrusion Detection and Prevention (IDPS) für Ost-West-Spoke-Datenverkehr in einem Azure-Hub-and-Spoke-Netzwerk."
+question: "Welche Azure Firewall SKU ist erforderlich?"
+options:
+  - { id: a, text: "Allein Network Security Groups (NSGs)" }
+  - { id: b, text: "Azure Firewall Basic" }
+  - { id: c, text: "Azure Firewall Standard" }
+  - { id: d, text: "Azure Firewall Premium" }
+explanation:
+  correct: "Nur Azure Firewall Premium unterstützt TLS Inspection, signaturbasiertes IDPS und vollständige URL-Pfadfilterung (Basic und Standard bieten weder TLS Inspection noch IDPS)."
+  wrong:
+    a: "NSGs führen zustandsorientierte Layer-3/Layer-4-Filterung durch und können weder TLS entschlüsseln noch IDPS-Signaturen ausführen."
+    b: "Azure Firewall Basic ist auf 250 Mbps begrenzt und bietet Threat Intelligence nur im Warnmodus ohne IDPS oder TLS Inspection."
+    c: "Azure Firewall Standard bietet Threat Intelligence sowie FQDN- und Webkategorien, verzichtet aber auf TLS Inspection und IDPS."

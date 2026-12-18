@@ -1,0 +1,20 @@
+id: sc300-q-0022
+exam: sc-300
+lang: ko
+scenario: Conditional Access 정책으로 테넌트 전체에서 IMAP, POP3, SMTP AUTH와 같은 레거시 인증 클라이언트를 차단하면서 최신 브라우저와 Outlook 모바일 클라이언트는 허용해야 합니다.
+question: Grant를 Block access로 설정한 Conditional Access 정책에서 어떤 조건을 대상으로 해야 하나요?
+options:
+- id: a
+  text: 'Device platforms: Android 및 iOS'
+- id: b
+  text: 'Client apps: Exchange ActiveSync clients 및 Other clients'
+- id: c
+  text: 'Locations: Any location'
+- id: d
+  text: 'Filter for devices: device.isCompliant -eq False'
+explanation:
+  correct: Client apps에서 Exchange ActiveSync clients와 Other clients를 선택하면 MFA를 지원하지 않는 레거시 인증 프로토콜에 해당합니다.
+  wrong:
+    a: Device platforms는 운영 체제를 대상으로 하므로 최신 Outlook 모바일 앱도 차단됩니다.
+    c: 클라이언트 앱 필터 없이 Any location을 차단하면 최신 브라우저 로그인도 차단됩니다.
+    d: 디바이스 필터는 인증 프로토콜 유형이 아니라 디바이스 규정 준수 여부를 평가합니다.

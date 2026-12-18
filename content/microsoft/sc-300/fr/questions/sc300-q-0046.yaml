@@ -1,0 +1,16 @@
+id: sc300-q-0046
+exam: sc-300
+lang: fr
+scenario: "Une stratégie d'application OAuth dans Microsoft Defender for Cloud Apps déclenche une alerte sur une application tierce non vérifiée disposant d'autorisations élevées Mail.ReadWrite sur 60 boîtes aux lettres. L'analyste SOC clique sur Interdire l'application (Ban app)."
+question: "Que se passe-t-il dans Microsoft Entra ID lorsque vous interdisez l'application OAuth ?"
+options:
+  - { id: a, text: "Les comptes d'utilisateurs ayant donné leur consentement sont supprimés définitivement" }
+  - { id: b, text: "L'application d'entreprise (principal de service) associée est désactivée pour les connexions des utilisateurs dans Microsoft Entra ID" }
+  - { id: c, text: "Seuls les journaux Cloud Discovery sont purgés pour cette application" }
+  - { id: d, text: "Toutes les stratégies d'accès conditionnel du locataire sont réinitialisées" }
+explanation:
+  correct: "L'interdiction d'une application OAuth dans Defender for Cloud Apps désactive l'application d'entreprise (principal de service) correspondante dans Microsoft Entra ID, bloquant tout accès ultérieur."
+  wrong:
+    a: "Les comptes d'utilisateurs restent intacts ; seule l'application OAuth malveillante ou non approuvée est désactivée."
+    c: "L'interdiction désactive l'exécution de l'application plutôt que d'effacer les journaux de découverte."
+    d: "Interdire une application OAuth ne réinitialise jamais les stratégies d'accès conditionnel."

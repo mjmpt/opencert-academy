@@ -1,0 +1,20 @@
+id: sc100-q-0006
+exam: sc-100
+lang: ja
+scenario: あるプラットフォーム チームは、Azure OpenAI と Microsoft Foundry に加え、RAG 用の Azure AI Search を使用して生成 AI チャットボットを展開しています。アーキテクトは、展開を Microsoft Cloud Security Benchmark (MCSB) の Artificial Intelligence Security 制御に準拠させる必要があります。
+question: どの制御の組み合わせが MCSB AI Security のガイダンスに直接沿っていますか？
+options:
+- id: a
+  text: Azure OpenAI キーをパイプライン変数に保存し、IP 許可リストを使ってパブリック エンドポイントを有効にする
+- id: b
+  text: ローカル API キー認証を無効にして Entra ID に切り替え、Private Link でエンドポイントを分離し、Prompt Shields を有効にする
+- id: c
+  text: 推論のレイテンシを下げるために TLS 1.2 を無効にし、すべての RAG インデックス ユーザーに Contributor を付与する
+- id: d
+  text: RAG の PDF 取り込みに匿名の Blob アクセスを構成し、Content Safety フィルターを無効にする
+explanation:
+  correct: MCSB AI Security と Foundry のベースラインでは、ローカル API キーを無効にして Entra ID または Managed Identities に切り替え、Private Link で分離し、プロンプト インジェクション対策として Azure AI Content Safety の Prompt Shields を有効にすることが求められます。
+  wrong:
+    a: 静的な API キーとパブリック エンドポイントは、MCSB の Identity Management と Network Security の制御に違反します。
+    c: TLS を無効にし、広範な Contributor ロールを付与すると、暗号化と最小権限の原則に違反します。
+    d: 匿名の Blob アクセスと安全性フィルターの無効化は、グラウンディング データを露出させ、プロンプト インジェクションを許してしまいます。

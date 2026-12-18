@@ -1,0 +1,20 @@
+id: sc100-q-0026
+exam: sc-100
+lang: zh-hant
+scenario: 事件回應團隊懷疑攻擊者曾短暫取得內部部署 AD DS 的 Domain Admin 權限，並在帳戶停用前偽造 Kerberos Golden Ticket。
+question: 哪項動作可使 Active Directory 網域中的偽造 Golden Ticket 失效？
+options:
+- id: a
+  text: 清除用戶端工作站上的 DNS 解析器快取
+- id: b
+  text: 重設 krbtgt 帳戶密碼兩次，兩次輪替之間至少間隔 10 小時
+- id: c
+  text: 輪替一次 Azure Storage Account 金鑰
+- id: d
+  text: 在 Azure Key Vault 啟用 Soft Delete
+explanation:
+  correct: Active Directory 會保留目前和先前的 krbtgt 金鑰；重設 krbtgt 兩次，且兩次重設之間間隔至少一個票證存留期並超過 10 小時，就會清除這兩把金鑰，使偽造的 Golden Ticket 失效。
+  wrong:
+    a: DNS 快取不會儲存或驗證 Kerberos Ticket Granting Ticket。
+    c: Azure Storage 金鑰與內部部署 AD Kerberos 票證加密無關。
+    d: Key Vault Soft Delete 不會影響內部部署 AD 的 krbtgt 機密資料。

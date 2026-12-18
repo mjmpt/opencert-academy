@@ -1,0 +1,20 @@
+id: ghc-q-0049
+exam: github-copilot
+lang: pt-br
+scenario: Um desenvolvedor tem uma função Python `validate_price(price)` que rejeita valores <= 0 ou > 1000 e quer que o Copilot Chat gere testes unitários abrangentes.
+question: Qual abordagem de prompt produz a suíte de testes unitários mais completa?
+options:
+- id: a
+  text: Usar `/tests` e solicitar explicitamente casos de sucesso e falha, valores exatos de limite (`0`, `1000`), entradas negativas e verificações das mensagens de exceção
+- id: b
+  text: Executar `/explain` e pedir apenas um teste do caminho feliz com `price = 50`
+- id: c
+  text: Pedir ao Copilot que exclua as verificações de `ValueError` para que os testes nunca falhem
+- id: d
+  text: Gerar testes sem asserções para que sejam executados mais rapidamente na CI
+explanation:
+  correct: Usar `/tests` com requisitos explícitos para caminhos de sucesso e falha, valores limite (0, 1000 e negativos) e asserções de exceção produz uma cobertura abrangente e significativa.
+  wrong:
+    b: '`/explain` resume o código, em vez de criar a estrutura de testes unitários, e testes apenas do caminho feliz não cobrem os limites da validação.'
+    c: Remover as verificações de validação enfraquece o aplicativo para fazer os testes passarem.
+    d: Testes sem asserções não verificam valores de retorno nem exceções.

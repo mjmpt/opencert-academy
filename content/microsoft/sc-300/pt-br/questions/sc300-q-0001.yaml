@@ -1,0 +1,20 @@
+id: sc300-q-0001
+exam: sc-300
+lang: pt-br
+scenario: Uma empresa quer que seu responsável por comunicações personalize a imagem de fundo de entrada do Microsoft Entra, o logotipo do banner e o texto de ajuda para redefinição de senha por autoatendimento usando a função com menos privilégios.
+question: Qual função do Microsoft Entra você deve atribuir ao responsável por comunicações?
+options:
+- id: a
+  text: Organizational Branding Administrator
+- id: b
+  text: Global Administrator
+- id: c
+  text: Domain Name Administrator
+- id: d
+  text: User Administrator
+explanation:
+  correct: Organizational Branding Administrator é a função com menos privilégios necessária para configurar as definições de identidade visual da empresa no Microsoft Entra ID.
+  wrong:
+    b: Global Administrator concede permissões em todo o locatário e viola o princípio do menor privilégio.
+    c: Domain Name Administrator gerencia domínios DNS personalizados, não a identidade visual da página de entrada.
+    d: User Administrator gerencia usuários e grupos, não a identidade visual do locatário.

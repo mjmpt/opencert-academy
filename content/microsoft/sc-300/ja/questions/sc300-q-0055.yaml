@@ -1,0 +1,20 @@
+id: sc300-q-0055
+exam: sc-300
+lang: ja
+scenario: ある組織は、四半期ごとの Enterprise application access review で、過去30日間にテナントへサインインしていないユーザーに対して、自動的な Deny の提案をレビュアーに表示したいと考えています。
+question: Access review の設定で何を有効にすべきですか？
+options:
+- id: a
+  text: User-to-group affiliation helper のみ
+- id: b
+  text: Company branding localized text
+- id: c
+  text: 'Decision helpers: No sign-in within 30 days'
+- id: d
+  text: Entra Password Protection smart lockout
+explanation:
+  correct: No sign-in within 30 days の decision helper を有効にすると、ユーザーのサインインがない期間に基づく自動的な Approve または Deny の推奨が表示されます。
+  wrong:
+    a: User-to-group affiliation は、30日間のサインインがないことではなく、同僚のグループから外れたユーザーを示します。
+    b: Company branding はサインイン画面に影響しますが、Access review の推奨には影響しません。
+    d: Smart lockout はブルートフォース ログイン攻撃から保護するもので、Access review の推奨には使われません。

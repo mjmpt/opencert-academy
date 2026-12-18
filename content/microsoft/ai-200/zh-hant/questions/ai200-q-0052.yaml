@@ -1,0 +1,20 @@
+id: ai200-q-0052
+exam: ai-200
+lang: zh-hant
+scenario: 自動化輪替 Function 會更新 Azure 資源的認證，該資源支援兩個作用中的認證（key1 和 key2）。目前執行中的 AI worker 會將 secret 快取 15 分鐘。
+question: 哪種輪替順序可在輪替期間達成零停機？
+options:
+- id: a
+  text: 先在目標上重新產生目前作用中的 key1，再更新 Key Vault
+- id: b
+  text: 在排定的重新啟動期間停用 key1 和 key2
+- id: c
+  text: 先刪除 Key Vault 中所有舊版 secret，再寫入 key2
+- id: d
+  text: 在目標上重新產生非作用中的 key2，將 key2 儲存為新的 Key Vault secret 版本，並將作用中插槽標籤更新為 key2
+explanation:
+  correct: 重新產生非作用中的插槽可讓作用中插槽保持有效，執行中的 worker 會在下次重新整理 Key Vault 快取時順利轉換，避免任何 401/403 錯誤。
+  wrong:
+    a: 重新產生目前作用中的 key1，會讓所有持有快取認證的 worker 在快取到期前無法使用。
+    b: 停用兩個 key 會立即造成服務中斷。
+    c: 刪除 secret 版本或讓作用中的 key 維持在已輪替狀態，都會造成停機。

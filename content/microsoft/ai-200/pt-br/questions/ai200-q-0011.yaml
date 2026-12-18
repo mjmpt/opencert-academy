@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: pt-br
+scenario: Um microsserviço de embeddings no Azure Kubernetes Service (AKS) leva 45 segundos para carregar os pesos do modelo na memória durante a inicialização. Após a implantação, o Kubernetes reinicia o Pod repetidamente em CrashLoopBackOff antes que a inicialização seja concluída.
+question: Qual alteração na probe do manifesto Deployment corrige as reinicializações prematuras?
+options:
+- id: a
+  text: Remova todas as probes e defina ClusterIP como LoadBalancer
+- id: b
+  text: Reduza resources.limits.memory para que o Pod inicialize mais rápido
+- id: c
+  text: Adicione uma startupProbe que cubra os 45 segundos de carregamento do modelo antes da execução da livenessProbe
+- id: d
+  text: Mova as variáveis de ambiente de um ConfigMap para um manifesto Ingress
+explanation:
+  correct: Uma startupProbe desativa as verificações das probes liveness e readiness até que o contêiner com carregamento lento informe que está íntegro, impedindo reinicializações prematuras pela livenessProbe.
+  wrong:
+    a: Remover as probes direciona o tráfego dos usuários para Pods que ainda não estão prontos e deixa processos travados sem detecção.
+    b: Reduzir os limites de memória aumenta o risco de falhas OOMKilled (código de saída 137), em vez de acelerar o carregamento do modelo.
+    d: O Ingress trata o roteamento HTTP da Camada 7 e não fornece variáveis de ambiente para Pods nem afeta reinicializações causadas por probes.

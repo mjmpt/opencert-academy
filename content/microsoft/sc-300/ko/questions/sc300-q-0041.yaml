@@ -1,0 +1,20 @@
+id: sc300-q-0041
+exam: sc-300
+lang: ko
+scenario: Microsoft Entra tenant에 등록된 내부 웹 포털을 자체 직원과 디렉터리에 이미 게스트 계정이 있는 B2B 게스트 계약자가 사용합니다.
+question: 앱을 등록할 때 어떤 Supported account types 옵션을 선택해야 합니까?
+options:
+- id: a
+  text: Accounts in this organizational directory only (Single tenant)
+- id: b
+  text: Accounts in any organizational directory (Multitenant)
+- id: c
+  text: Accounts in any organizational directory and personal Microsoft accounts
+- id: d
+  text: Personal Microsoft accounts only
+explanation:
+  correct: B2B 게스트는 테넌트 내의 게스트 계정을 통해 인증하므로 직원과 B2B 게스트가 사용하는 내부 앱은 Single-tenant 등록을 사용해야 합니다.
+  wrong:
+    b: Multitenant는 테넌트에 게스트 계정을 두지 않고 외부 Entra 조직에 서비스를 제공하는 SaaS 제품을 위한 것입니다.
+    c: 외부 디렉터리와 개인 Microsoft 계정을 추가하면 인증 범위가 불필요하게 넓어집니다.
+    d: Personal Microsoft accounts only는 회사 Entra 직원의 접근을 차단합니다.

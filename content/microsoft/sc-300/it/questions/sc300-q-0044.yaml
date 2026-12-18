@@ -1,0 +1,16 @@
+id: sc300-q-0044
+exam: sc-300
+lang: it
+scenario: "Una Web API personalizzata deve autorizzare sia gli utenti interattivi sia i servizi daemon chiamanti utilizzando nomi di ruolo chiari nel claim roles del token JWT, evitando il limite di token overage di 200 gruppi."
+question: "Che cosa deve configurare nella App registration dell'API?"
+options:
+  - { id: a, text: "Emettere tutti i gruppi di sicurezza negli optional claims" }
+  - { id: b, text: "Attributi di sicurezza personalizzati sugli oggetti utente" }
+  - { id: c, text: "Stringhe localizzate del branding aziendale" }
+  - { id: d, text: "App roles con Allowed member types impostato su Both (Users/Groups and Applications)" }
+explanation:
+  correct: "La definizione di App roles con Allowed member types impostato su Both consente di assegnare i ruoli a utenti e gruppi in Enterprise applications e di concederli come Application permissions ai servizi daemon chiamanti, emettendo claim roles chiari."
+  wrong:
+    a: "L'emissione di tutti i gruppi di sicurezza attiva il token overage quando gli utenti appartengono a più di 200 gruppi."
+    b: "Gli attributi di sicurezza personalizzati non vengono mai emessi nei claim dei token JWT o SAML."
+    c: "Il branding aziendale personalizza l'interfaccia di accesso e non influisce sui claim di autorizzazione JWT."

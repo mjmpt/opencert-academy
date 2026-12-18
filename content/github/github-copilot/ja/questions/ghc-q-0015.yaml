@@ -1,0 +1,20 @@
+id: ghc-q-0015
+exam: github-copilot
+lang: ja
+scenario: エンジニアがリポジトリで対話型の `copilot` セッションを開始しました。作業を始める前に、ターミナルからリポジトリ全体に適用するカスタムインストラクションを初期化したいと考えています。
+question: リポジトリの Copilot カスタムインストラクションを初期化する CLI サブコマンドはどれですか？
+options:
+- id: a
+  text: copilot workflow run
+- id: b
+  text: copilot completion bash
+- id: c
+  text: copilot init
+- id: d
+  text: copilot sandbox ca
+explanation:
+  correct: '`copilot init` コマンドは、現在のリポジトリの Copilot カスタムインストラクションを初期化します。'
+  wrong:
+    a: '`copilot workflow run` は既存の動的ワークフローを直接実行します。'
+    b: '`copilot completion` は bash、zsh、fish 用のシェル補完スクリプトを出力します。'
+    d: '`copilot sandbox ca` はサンドボックスのプロキシ認証局を管理します。'

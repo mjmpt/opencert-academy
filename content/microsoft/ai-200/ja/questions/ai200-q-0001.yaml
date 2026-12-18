@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: ja
+scenario: AI プラットフォームチームは、Azure Private Link 接続と East US 2 および West Europe 間の geo-replication に対応した、プライベートなコンテナー ストレージを必要としています。
+question: プロビジョニングする Azure Container Registry のサービス ティアはどれですか？
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Azure Container Registry の Premium ティアでは、Private Link のプライベート エンドポイント、geo-replication、content trust、タグのないマニフェストの保持ポリシーが利用できます。
+  wrong:
+    b: Standard は単一リージョンの本番ワークロードに対応しますが、Private Link と geo-replication は含まれません。
+    c: Basic は小規模な開発およびテスト用ワークロードを対象としており、Private Link と geo-replication は利用できません。
+    d: Consumption は Azure Functions と Container Apps 向けのサーバーレス プランであり、ACR SKU ではありません。

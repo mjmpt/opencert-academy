@@ -1,0 +1,16 @@
+id: sc300-q-0005
+exam: sc-300
+lang: zh-hans
+scenario: "12 天前，管理员在 Microsoft Entra 管理中心意外删除了一个仅限云的用户账户，但未从“已删除的用户”(Deleted users) 中永久删除它。"
+question: "当管理员今天还原该用户时会发生什么？"
+options:
+  - { id: a, text: "在 30 天窗口期内，该用户将以原始 Object ID 和组成员身份被还原" }
+  - { id: b, text: "该用户会获得一个全新的 Object ID，并且必须重新添加到所有安全组" }
+  - { id: c, text: "无法还原该账户，因为软删除仅持续 7 天" }
+  - { id: d, text: "只有通过本地 Active Directory 回收站还原才能恢复云用户" }
+explanation:
+  correct: "软删除的 Microsoft Entra 用户在 30 天内可恢复，并保留其原始 Object ID 及大多数成员身份。"
+  wrong:
+    b: "在 30 天内还原会保留原始 Object ID，而不是分配新的 Object ID。"
+    c: "Microsoft Entra ID 中的软删除保留期为 30 天，而不是 7 天。"
+    d: "仅限云的用户直接在 Microsoft Entra ID 中管理和还原，而不通过本地 AD DS。"

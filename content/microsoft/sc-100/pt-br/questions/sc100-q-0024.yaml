@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: pt-br
+scenario: Uma equipe de segurança na nuvem descobre que centenas de funções do AWS IAM, contas de serviço do GCP e Managed Identities do Azure têm permissões curinga que nunca são usadas na prática, criando caminhos ocultos de escalonamento de privilégios entre nuvens.
+question: Qual recurso descobre permissões não utilizadas no Azure, AWS e GCP e sintetiza políticas personalizadas de menor privilégio?
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: Cloud Infrastructure Entitlement Management (CIEM) via Defender for Cloud Permissions Management / Entra Permissions Management
+explanation:
+  correct: CIEM (Microsoft Entra Permissions Management e Defender for Cloud Permissions Management) calcula o Permission Creep Index no Azure, AWS e GCP e gera políticas de menor privilégio com base em 90 dias de dados de uso.
+  wrong:
+    a: Windows LAPS alterna as senhas de administrador local em endpoints com Windows OS.
+    b: Azure Bastion protege conexões RDP/SSH baseadas em navegador com VMs.
+    c: Safe Links protege URLs no email e no Teams contra phishing.

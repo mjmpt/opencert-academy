@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: pt-br
+scenario: Um pipeline de embeddings usa o change feed do Cosmos DB para manter um índice de pesquisa sincronizado quando artigos de origem são inseridos, atualizados ou excluídos por meio de delete_item ou expiração de TTL.
+question: Por que o pipeline inicial, criado no modo padrão Latest version, não detectava hard deletes e como é possível capturá-los?
+options:
+- id: a
+  text: O modo Latest version omite exclusões e expirações de TTL; altere para o modo All versions and deletes ou use flags de soft delete antes da remoção
+- id: b
+  text: O contêiner de leases foi particionado por /id em vez de /tenantId
+- id: c
+  text: O change feed fica desabilitado por padrão nas contas do Cosmos DB até ser habilitado no contêiner de leases
+- id: d
+  text: O modo Latest version emite exclusões somente quando Strong consistency está habilitada
+explanation:
+  correct: O modo padrão Latest version do change feed emite somente inserções e atualizações; o modo All versions and deletes captura diretamente hard deletes e expirações de TTL (ou você grava primeiro uma atualização de soft delete).
+  wrong:
+    b: Particionar o contêiner de leases por /id é o padrão de design exigido para o Change Feed Processor.
+    c: O change feed fica habilitado por padrão em todas as contas do Cosmos DB.
+    d: O nível de consistência da conta não adiciona eventos de exclusão ao modo Latest version.

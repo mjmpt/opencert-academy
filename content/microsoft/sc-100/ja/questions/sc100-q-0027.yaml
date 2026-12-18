@@ -1,0 +1,20 @@
+id: sc100-q-0027
+exam: sc-100
+lang: ja
+scenario: 法務コンプライアンス担当者は、GDPR、HIPAA、ISO 27001 の規制条項を Microsoft 365 の技術的制御に対応付け、Microsoft のサードパーティ データセンター監査証明に基づく継承制御を利用し、社内の是正対応の進捗を追跡する必要があります。
+question: この機能を直接提供する Microsoft サービスはどれですか？
+options:
+- id: a
+  text: Azure Application Gateway WAF
+- id: b
+  text: Microsoft Entra Private Access
+- id: c
+  text: Microsoft Purview Compliance Manager
+- id: d
+  text: Azure Update Manager
+explanation:
+  correct: Microsoft Purview Compliance Manager は、事前構築済みの評価テンプレートを提供し、Microsoft が管理する継承制御と顧客の改善アクションをあわせて追跡し、制御のテストを自動化します。
+  wrong:
+    a: Azure WAF は、Web のエクスプロイトを検出するために Layer 7 の HTTP トラフィックを検査します。
+    b: Entra Private Access は、プライベート アプリケーションへの ZTNA 接続を提供します。
+    d: Azure Update Manager は、VM と Arc サーバー全体の OS パッチ適用を自動化します。

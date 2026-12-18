@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: ja
+scenario: エンジニアが Azure App Configuration の関連する RAG チューニング設定5つを更新します。稼働中の Python コンテナーで、再起動せず、編集途中の一部だけが読み込まれることもなく、5つすべての変更を一括で反映したいと考えています。
+question: azure-appconfiguration-provider の動的更新はどのように構成すればよいですか？
+options:
+- id: a
+  text: 5つの設定を単一の Key Vault シークレットにまとめ、コンテナーを再起動する
+- id: b
+  text: refresh_on に単一の WatchKey('Sentinel') を登録し、5つの設定をすべて更新してから最後に Sentinel をインクリメントする
+- id: c
+  text: 受信する HTTP ルートハンドラーごとに load() を呼び出し、キャッシュしない
+- id: d
+  text: すべてのラベルを削除して local.settings.json を使う
+explanation:
+  correct: refresh_on で sentinel キーを監視すると、編集がすべて完了して Sentinel が更新された後にのみ config.refresh() が構成一式を再読み込みします。
+  wrong:
+    a: コンテナーの再起動は、再起動なしの動的更新という要件に反し、シークレット以外の設定に Key Vault を不適切に使うことになります。
+    c: HTTP リクエストごとに load() を呼ぶと、App Configuration へのアクセスで大きな遅延やスロットリングが発生します。
+    d: local.settings.json は Azure Functions のローカル開発用ファイルであり、稼働中の分散構成ストアではありません。

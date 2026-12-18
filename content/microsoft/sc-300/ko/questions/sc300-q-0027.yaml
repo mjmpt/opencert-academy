@@ -1,0 +1,20 @@
+id: sc300-q-0027
+exam: sc-300
+lang: ko
+scenario: 300명이 넘는 직원이 아직 SMS 코드를 사용해 인증합니다. 해당 사용자가 일반 로그인 중에 Passkeys (FIDO2)를 설정하도록 유도하면서 안내를 최대 3회 미룰 수 있게 하려 합니다.
+question: 어떤 기능을 구성해야 하나요?
+options:
+- id: a
+  text: Cross-tenant synchronization
+- id: b
+  text: Entra Password Protection 사용자 지정 금지 암호 목록
+- id: c
+  text: Authentication methods Registration campaign
+- id: d
+  text: PIM 승인 워크플로
+explanation:
+  correct: Authentication methods의 Registration campaign은 대상 사용자가 Passkey (FIDO2) 또는 Microsoft Authenticator를 등록하도록 유도하며, 안내를 미룰 수 있는 횟수를 설정할 수 있습니다.
+  wrong:
+    a: Cross-tenant synchronization은 다중 테넌트 조직 간에 사용자를 프로비저닝합니다.
+    b: Password Protection은 취약한 암호를 차단하며 FIDO2 등록 안내를 표시하지 않습니다.
+    d: PIM 승인은 권한 있는 역할 활성화를 제어합니다.

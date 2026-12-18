@@ -1,0 +1,20 @@
+id: ghc-q-0047
+exam: github-copilot
+lang: ko
+scenario: QA 엔지니어가 customer orders service를 위해 경계 날짜와 비어 있는 선택 필드를 포함한 현실적인 JSON 및 SQL seed dataset이 필요하지만, production 고객 기록을 노출해서는 안 됩니다.
+question: Copilot으로 이 샘플 데이터를 생성하는 가장 안전한 방법은 무엇인가요?
+options:
+- id: a
+  text: TLS verification을 비활성화하고 Copilot Chat을 production database에 직접 연결하기
+- id: b
+  text: 실제 production 고객 데이터 50개 행을 Copilot Chat에 붙여넣고 500개 변형을 요청하기
+- id: c
+  text: SQL/TypeScript schema와 명시적인 경계 조건을 제공하고 허구의 샘플 레코드를 생성하도록 요청하기
+- id: d
+  text: Copilot이 현실적인 token을 추측하도록 secret key 파일의 content exclusion을 해제하기
+explanation:
+  correct: schema와 경계 조건을 제공하면 실제 PII나 production 기록을 노출하지 않고도 Copilot이 현실적인 샘플 dataset을 안전하게 생성할 수 있습니다.
+  wrong:
+    a: TLS를 비활성화하고 production database에 직접 연결하는 것은 보안 모범 사례를 위반합니다.
+    b: prompt에 production 고객 PII를 붙여넣으면 불필요한 개인정보 및 규정 준수 위험이 발생합니다.
+    d: content exclusion을 비활성화하면 synthetic fixture를 생성하는 대신 실제 secret이 노출됩니다.

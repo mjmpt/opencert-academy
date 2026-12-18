@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: zh-hant
+scenario: 合規要求規定，即使管理員帳戶遭入侵，production Azure Key Vault 中已刪除的 secrets 也不能在 90 天 soft-delete 保留期限屆滿前永久銷毀。
+question: 哪項 Key Vault 功能可強制確保這項要求？
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: 不使用 RBAC 的 vault access policies
+- id: c
+  text: 在 SecretClient 中固定 secret version ID
+- id: d
+  text: 將 retention-days 設為 7
+explanation:
+  correct: Purge protection 會在保留期限屆滿前，阻止永久刪除 soft-deleted vault 和 secrets；啟用後也無法停用。
+  wrong:
+    b: 舊版 access policies 無法阻止具備足夠權限的使用者清除 soft-deleted 項目。
+    c: 在用戶端程式碼中固定版本，無法保護 vault 物件不被清除。
+    d: 將保留天數降低至 7 天會縮短復原時間，而非阻止過早清除。

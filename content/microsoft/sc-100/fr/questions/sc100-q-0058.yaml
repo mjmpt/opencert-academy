@@ -1,0 +1,16 @@
+id: sc100-q-0058
+exam: sc-100
+lang: fr
+scenario: "Une application de santé accepte le téléversement de PDF patients dans Azure Blob Storage avant qu'un pipeline d'indexation automatisé ne lise les fichiers dans un index de recherche AI RAG. Vous devez bloquer les PDF infectés par des malwares avant l'ingestion en aval."
+question: "Quelle architecture de sécurité Azure Storage répond à cette exigence ?"
+options:
+  - { id: a, text: "Activer Blob Soft Delete pour 7 jours et autoriser l'accès en lecture anonyme" }
+  - { id: b, text: "Activer Defender for Storage avec On-Upload Malware Scanning et déclencher une Event Grid Function pour mettre en quarantaine ou supprimer les blobs non étiquetés No threats found avant l'indexation" }
+  - { id: c, text: "S'appuyer uniquement sur les Customer-Managed Keys au repos pour neutraliser les malwares PDF" }
+  - { id: d, text: "Désactiver allowSharedKeyAccess sans analyser le contenu des fichiers téléversés" }
+explanation:
+  correct: "On-Upload Malware Scanning de Defender for Storage inspecte les blobs téléversés en temps quasi réel avec Microsoft Defender Antivirus, et l'automatisation Event Grid met en quarantaine les fichiers malveillants avant que les pipelines IA en aval ne les consomment."
+  wrong:
+    a: "Soft Delete conserve les blobs supprimés et l'accès anonyme expose publiquement les téléversements sans analyse antivirus."
+    c: "Le chiffrement au repos protège les supports de stockage contre le vol, mais n'inspecte ni ne bloque les charges malveillantes téléversées."
+    d: "Désactiver les clés partagées sécurise l'authentification sans inspecter le contenu des fichiers à la recherche de malwares."

@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: it
+scenario: Un'Azure Function attivata da HTTP richiama una pipeline di embedding Azure OpenAI costosa. Vuoi che i chiamanti possano fornire un'intestazione x-functions-key senza condividere la chiave master dell'host.
+question: Quale livello di autorizzazione devi configurare in @app.route?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: Il parametro auth_level non è supportato nei trigger HTTP
+explanation:
+  correct: AuthLevel.FUNCTION richiede una chiave specifica della funzione o una chiave dell'host, senza esporre la chiave amministrativa privilegiata _master.
+  wrong:
+    a: ANONYMOUS consente richieste pubbliche non autenticate, senza verifica della chiave.
+    b: ADMIN richiede la chiave _master dell'host, riservata alle API amministrative del runtime.
+    d: auth_level è un parametro standard di @app.route nel modello Python v2.

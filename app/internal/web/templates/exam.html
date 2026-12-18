@@ -83,13 +83,14 @@
         </summary>
         {{if .Lessons}}
         <ol class="lrows">
-          {{range .Lessons}}
-          <li class="lrow{{if index $done .ID}} done{{end}}{{if eq .ID $curID}} current{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
-            <span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
-            <span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
-            <span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>
-          </a></li>
-          {{end}}
+          {{/* Avoid repeating indentation for every lesson in every outline. */}}
+          {{- range .Lessons -}}
+<li class="lrow{{if index $done .ID}} done{{end}}{{if eq .ID $curID}} current{{end}}" data-lesson="{{.ID}}"><a href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">
+<span class="st">{{if index $done .ID}}{{template "icon" "check"}}{{else}}{{template "icon" "play"}}{{end}}</span>
+<span class="lt"{{if ne .Lang $.Lang}} lang="{{htmllang .Lang}}" dir="{{langdir .Lang}}"{{end}}>{{.Title}}{{if .Summary}}<small>{{.Summary}}</small>{{end}}</span>
+<span class="lm">{{if $c.HasCheckpoint .ID}}<em class="cp">{{$.T "lesson.kc_title"}}</em> · {{end}}{{$.T "course.min" .Minutes}}</span>
+</a></li>
+          {{- end -}}
         </ol>
         {{end}}
         {{if or $local .Skills}}<details class="skills" id="obj-{{.ID}}"><summary>{{if $local}}{{$.T "exam.objectives"}} · <bdi>{{.ID}}</bdi> (<span lang="en" dir="ltr">English</span>){{else}}{{$.T "course.skills" (len .Skills)}}{{end}}</summary><ul lang="en" dir="ltr">{{if $local}}<li>{{.Name}}</li>{{end}}{{range .Skills}}<li><span class="oid">{{.ID}}</span> {{.Name}}</li>{{end}}</ul></details>{{end}}

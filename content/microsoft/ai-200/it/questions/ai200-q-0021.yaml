@@ -1,0 +1,20 @@
+id: ai200-q-0021
+exam: ai-200
+lang: it
+scenario: Una pipeline di embedding usa il change feed di Cosmos DB per mantenere sincronizzato un indice di ricerca quando gli articoli di origine vengono inseriti, aggiornati o eliminati tramite delete_item o scadenza TTL.
+question: Perché la pipeline iniziale basata sulla modalità Latest version prede finte hard delete e come è possibile acquisirle?
+options:
+- id: a
+  text: La modalità Latest version omette le eliminazioni e le scadenze TTL; passa alla modalità All versions and deletes oppure usa flag di soft-delete prima della rimozione
+- id: b
+  text: Il container delle lease era partizionato per /id invece che per /tenantId
+- id: c
+  text: Il change feed è disabilitato per impostazione predefinita negli account Cosmos DB finché non viene abilitato nel container delle lease
+- id: d
+  text: La modalità Latest version emette le eliminazioni solo se è abilitata la coerenza Strong
+explanation:
+  correct: La modalità predefinita Latest version del change feed emette solo inserimenti e aggiornamenti; la modalità All versions and deletes acquisisce direttamente le hard delete e le scadenze TTL (oppure puoi prima scrivere un aggiornamento di soft-delete).
+  wrong:
+    b: Partizionare il container delle lease per /id è la progettazione standard obbligatoria per il Change Feed Processor.
+    c: Il change feed è abilitato per impostazione predefinita in tutti gli account Cosmos DB.
+    d: Il livello di coerenza dell'account non aggiunge eventi di eliminazione alla modalità Latest version.

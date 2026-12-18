@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: ja
+scenario: セキュリティ責任者は、Cloud Secure Score の改善を最も効率よく追跡したいと考えています。現在、Control A は対象リソース 100 個のうち 98 個が準拠しており、最大 4 ポイントです。Control B は対象リソース 10 個のうち準拠しているものがなく、最大 8 ポイントです。
+question: Control B の残りの不健全なリソースをすべて修正した場合、Control A のリソースを 1 個修正した場合と比べて、Cloud Secure Score はどのように評価しますか？
+options:
+- id: a
+  text: Secure Score は M365 Exchange Online のスパム設定のみを測定する
+- id: b
+  text: Secure Score はコントロールの完了状況に関係なく、個々の VM ごとに一律 10 ポイントを付与する
+- id: c
+  text: Control B のリソースを修正すると Secure Score が低下する
+- id: d
+  text: Control B の不健全なリソースをすべて修正すると最大の 8 ポイントが付与される一方、Control A を部分的に修正した場合の増加はわずかです
+explanation:
+  correct: Defender for Cloud の Secure Score は、各 Security Control の配点に対して、準拠リソース数と該当するリソースの合計数の比率を反映します。そのため、配点の高いコントロールを完全に修正すると高く評価されます。
+  wrong:
+    a: Cloud Secure Score は、Azure、AWS、GCP のインフラストラクチャコントロールを MCSB に照らして評価します。
+    b: ポイントは個々の VM に一律で付与されるのではなく、各 Security Control の準拠状況に応じて付与されます。
+    c: 不健全なリソースを修正すると Secure Score は上昇し、低下することはありません。

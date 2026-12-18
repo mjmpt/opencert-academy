@@ -1,0 +1,20 @@
+id: ghc-q-0008
+exam: github-copilot
+lang: ko
+scenario: 엔터프라이즈 플랫폼 팀이 40개의 마이크로서비스 전반에서 GitHub Copilot을 책임 있게 운영하려 합니다. 일관된 코딩 표준, pull request에서의 인간 책임성, 180일을 초과하는 장기 감사 가시성을 확보하려 합니다.
+question: 이 세 가지 운영 목표를 달성하는 방법의 조합은 무엇인가요?
+options:
+- id: a
+  text: Cloud agent 워크플로에서 CodeQL을 끄고 승인된 인라인 코드 줄 수만으로 팀 성과를 측정합니다
+- id: b
+  text: 로컬 .copilotignore 파일을 만들고 CI에서 --allow-all을 활성화한 뒤, 엔터프라이즈 audit log에서 로컬 IDE 로그를 조회합니다
+- id: c
+  text: Copilot pull request 요약을 법적 승인으로 간주하고 GitHub audit log 보존 기간을 UI 설정에서 5년으로 연장합니다
+- id: d
+  text: .github/copilot-instructions.md에 규칙을 저장하고, ruleset으로 사람의 PR 승인을 요구하며, 감사 로그를 SIEM으로 스트리밍합니다
+explanation:
+  correct: 버전 관리되는 custom instructions는 일관된 지침을 제공하고, 브랜치 ruleset은 사람의 리뷰를 강제하며, 감사 로그를 SIEM으로 스트리밍하면 GitHub의 180일 보존 기간을 넘어 이벤트를 보존할 수 있습니다.
+  wrong:
+    a: CodeQL을 비활성화하면 검증이 약해지고, 승인된 코드 줄 수만으로는 코드 품질이나 안전성을 측정할 수 없습니다.
+    b: GitHub content exclusions는 .copilotignore로 설정하지 않습니다. --allow-all은 최소 권한 원칙을 약화하며, 로컬 IDE 프롬프트는 audit log에 기록되지 않습니다.
+    c: PR 요약은 사람의 승인을 대체하지 않으며, 외부로 스트리밍하지 않으면 GitHub는 감사 로그를 180일간 보존합니다.

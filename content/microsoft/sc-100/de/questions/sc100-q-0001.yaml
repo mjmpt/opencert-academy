@@ -1,0 +1,16 @@
+id: sc100-q-0001
+exam: sc-100
+lang: de
+scenario: "Ein Gesundheitsdienstleister nutzt Microsoft Security Exposure Management, um das Risiko von Betriebsunterbrechungen auf 2.000 Servern und in 40 Cloud-Abonnements zu reduzieren. Sicherheitsingenieure beheben Schwachstellen derzeit strikt nach CVSS-Score."
+question: "Was sollten Sie empfehlen, damit Engineering-Teams Schwachstellen priorisieren, die das größte Betriebsrisiko für zentrale Patientensysteme darstellen?"
+options:
+  - { id: a, text: "Zentrale klinische Systeme in Critical Asset Management klassifizieren und die Behebung von Attack Path Choke Points priorisieren" }
+  - { id: b, text: "Azure Update Manager so konfigurieren, dass jedes Update mit niedrigem Schweregrad vor kritischen Updates bereitgestellt wird" }
+  - { id: c, text: "Von allen Entwicklern verlangen, wöchentlich manuell CSV-Dateien zu Schwachstellen für die Prüfung durch den Vorstand zu exportieren" }
+  - { id: d, text: "Microsoft Purview Retention Locks für jeden Log Analytics Workspace aktivieren" }
+explanation:
+  correct: "Critical Asset Management kennzeichnet hochwertige klinische Workloads, sodass Security Exposure Management die zu ihnen führenden Attack Paths und Choke Points priorisiert."
+  wrong:
+    b: "Wenn Updates mit niedrigem Schweregrad zuerst installiert werden, bleiben kritische ausnutzbare Pfade offen."
+    c: "Manuelle CSV-Tabellen modellieren weder mehrstufige Attack Paths noch dynamische Gefährdung."
+    d: "Purview Retention Locks schützen Compliance-Datensätze, priorisieren aber keine operative Schwachstellenbehebung."

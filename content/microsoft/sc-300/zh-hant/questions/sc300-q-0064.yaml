@@ -1,0 +1,20 @@
+id: sc300-q-0064
+exam: sc-300
+lang: zh-hant
+scenario: 在 Identity Secure Score 中，某項改善動作建議啟用 Microsoft Entra ID Protection 控制項，但您的組織已透過核准的第三方身分識別廠商實施該控制項。CISO 希望 Identity Secure Score 百分比能準確反映這項補償性控制措施。
+question: Security Administrator 應如何處理該改善動作？
+options:
+- id: a
+  text: 從租用戶中刪除該改善動作
+- id: b
+  text: 指派 Service Support Administrator，此角色會自動將所有動作標記為 Completed
+- id: c
+  text: 等待 7 天，讓 Identity Secure Score 自動檢查第三方廠商設備
+- id: d
+  text: 將改善動作狀態變更為 Resolved through third party（或 Resolved through alternate mitigation）
+explanation:
+  correct: Security Administrator（或 SharePoint Administrator / Global Administrator）可以將改善動作狀態設為 Resolved through third party 或 Resolved through alternate mitigation，讓 Identity Secure Score 正確計入安全態勢分數。
+  wrong:
+    a: Identity Secure Score 中的內建改善動作無法刪除。
+    b: Service Support Administrator 對 Identity Secure Score 只有唯讀存取權，無法更新改善動作狀態。
+    c: Microsoft Entra 無法自動檢查外部第三方廠商的設定。

@@ -1,0 +1,20 @@
+id: sc300-q-0032
+exam: sc-300
+lang: ja
+scenario: セキュリティ エンジニアは、Microsoft Entra Internet Access を使用して、すべてのリモートの Windows 11 Microsoft Entra 参加済みノート PC で Gambling と Malware の Web カテゴリをブロックし、Conditional Access を通じて請負業者に限り Social Networking も追加でブロックしたいと考えています。
+question: エンジニアは Global Secure Access の構成をどのように設定すべきですか？
+options:
+- id: a
+  text: Microsoft Entra 登録済み Windows デバイスに Global Secure Access クライアントを展開して Internet Access を利用する
+- id: b
+  text: Kerberos Constrained Delegation を使用して Application Proxy connector groups を構成する
+- id: c
+  text: Web カテゴリを Microsoft Entra Password Protection のカスタム禁止リストに追加する
+- id: d
+  text: Web content filtering ポリシーを作成し、Baseline および Conditional Access にリンクした Security profiles に割り当て、Internet access traffic forwarding profile を有効にする
+explanation:
+  correct: Microsoft Entra Internet Access では、Web content filtering ポリシーを Security profiles にまとめます。Security profiles は Baseline profile として割り当てるか、Conditional Access の Session controls で動的にリンクします。
+  wrong:
+    a: Microsoft Entra 登録済み Windows デバイスでサポートされるのは Private Access のみです。Internet Access には Entra 参加済み、またはハイブリッド参加済みの Windows デバイスが必要です。
+    b: Application Proxy は、内部 Web アプリへの受信アクセスを公開する機能であり、送信インターネットのカテゴリをフィルターしません。
+    c: Password Protection は脆弱なユーザー パスワードをブロックする機能であり、送信 Web カテゴリをブロックしません。

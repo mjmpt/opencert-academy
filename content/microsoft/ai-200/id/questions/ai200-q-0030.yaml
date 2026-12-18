@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: id
+scenario: Layanan AI membutuhkan cache Azure Managed Redis berukuran lebih dari 1 TB untuk menyimpan vektor fitur pengguna, dengan 15% key yang terus diakses dan 85% key historis yang jarang diakses; sedikit variasi latensi tail dapat diterima untuk mengurangi biaya.
+question: Tingkat Azure Managed Redis mana yang sesuai untuk pola akses ini?
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: Flash Optimized menyimpan sekitar 20% data di RAM dan 80% di penyimpanan flash NVMe, sehingga sesuai untuk dataset hot/cold yang sangat besar dengan biaya per GB lebih rendah.
+  wrong:
+    a: Balanced menyimpan semua data di RAM dengan rasio memori terhadap vCPU 4:1, dengan biaya lebih tinggi untuk kumpulan data cold berukuran beberapa terabita.
+    c: Compute Optimized memaksimalkan vCPU dan shard per GB di RAM untuk throughput ekstrem, bukan kapasitas penyimpanan NVMe.
+    d: Memory Optimized menyimpan semua data di RAM dengan vCPU lebih sedikit per GB, bukan menempatkan nilai cold secara bertingkat di flash NVMe.

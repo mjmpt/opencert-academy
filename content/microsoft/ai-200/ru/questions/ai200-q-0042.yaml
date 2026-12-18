@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: ru
+scenario: Вы создаёте HTTP endpoint на Python v2 Azure Function в файле function_app.py. Он проверяет JSON-документ запроса, ставит сообщение в очередь Service Bus и возвращает HTTP 202 Accepted.
+question: Как объявить отправку данных в Service Bus с помощью модели декораторов Python v2?
+options:
+- id: a
+  text: Добавить @app.route и @app.service_bus_queue_trigger к одной и той же функции
+- id: b
+  text: Добавить @app.service_bus_queue_output вместе с @app.route и вызвать out_msg.set(...) перед возвратом func.HttpResponse
+- id: c
+  text: Создать файл function.json в отдельном каталоге для декораторов v2
+- id: d
+  text: Передать необработанную строку подключения Service Bus непосредственно в параметр queue_name
+explanation:
+  correct: В модели Python v2 у функции есть один trigger (@app.route), который можно использовать вместе с output binding (@app.service_bus_queue_output) через func.Out[str].set(...), возвращая func.HttpResponse.
+  wrong:
+    a: У Azure Function может быть только один trigger.
+    c: Модель декораторов Python v2 заменяет отдельные файлы function.json в каталогах функций декораторами в function_app.py.
+    d: queue_name содержит имя очереди, а connection содержит имя параметра приложения, а не необработанный секрет.

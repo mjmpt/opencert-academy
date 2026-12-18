@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: zh-hans
+scenario: 某个 Python 服务使用 DefaultAzureCredential 和 CosmosClient 访问 Azure Cosmos DB for NoSQL。其托管标识在 Cosmos DB 帐户上拥有 Azure Resource Manager Contributor 角色，但 upsert_item 失败并返回 HTTP 403 Forbidden。
+question: 要解决 403 错误，你必须分配什么角色？
+options:
+- id: a
+  text: 在帐户级别设置 Strong 一致性模式
+- id: b
+  text: 为该资源组分配 Azure Resource Manager Owner 角色
+- id: c
+  text: 为 Cosmos DB 帐户分配 Key Vault Secrets User 角色
+- id: d
+  text: 在帐户或数据库范围内分配 Cosmos DB Built-in Data Contributor SQL RBAC 角色
+explanation:
+  correct: ARM Contributor 只能管理 Cosmos DB 控制平面；数据平面操作需要 Cosmos DB SQL RBAC 角色，例如 Cosmos DB Built-in Data Contributor。
+  wrong:
+    a: 一致性级别控制读取复制保证，不负责授权。
+    b: ARM Owner 也是控制平面角色，不能授权 SQL API 项写入操作。
+    c: Key Vault Secrets User 适用于 Azure Key Vault，不适用于 Cosmos DB 数据平面 RBAC。

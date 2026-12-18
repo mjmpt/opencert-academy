@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: fr
+scenario: Vous configurez une Access review sur tous les groupes Microsoft 365 comportant des utilisateurs invités et désignez les propriétaires de groupe comme réviseurs. Plusieurs groupes n’ont aucun propriétaire attribué.
+question: Quel paramètre garantit que les groupes sans propriétaire seront tout de même examinés correctement ?
+options:
+- id: a
+  text: Spécifier des réviseurs de secours lors de la création de l’Access review
+- id: b
+  text: Désactiver Auto apply results to resource
+- id: c
+  text: Définir If reviewers don't respond sur Approve access
+- id: d
+  text: Convertir les groupes en groupes à appartenance dynamique
+explanation:
+  correct: La configuration de réviseurs de secours garantit que chaque groupe sans propriétaire est automatiquement confié aux réviseurs de sécurité ou de gouvernance désignés.
+  wrong:
+    b: Désactiver Auto apply empêche le nettoyage et n’attribue personne à l’examen des groupes sans propriétaire.
+    c: Approuver automatiquement les accès en l’absence de réponse compromet l’attestation des invités lorsqu’un groupe n’a pas de propriétaire.
+    d: Les groupes dynamiques ne peuvent pas faire l’objet de suppressions d’accès examinées manuellement.

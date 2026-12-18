@@ -1,0 +1,20 @@
+id: sc300-q-0014
+exam: sc-300
+lang: ko
+scenario: 자회사를 인수한 뒤 자회사의 Active Directory 포리스트에서 사용자 1,200명을 기존 기업 Microsoft Entra 테넌트로 동기화해야 합니다. 두 AD 포리스트 간 네트워크 라우팅이나 트러스트는 없으며, 자회사의 하이브리드 디바이스 동기화는 필요하지 않습니다.
+question: 자회사 포리스트에 어떤 동기화 솔루션을 배포해야 합니까?
+options:
+- id: a
+  text: 같은 테넌트를 대상으로 하는 두 번째 활성 Microsoft Entra Connect Sync 서버
+- id: b
+  text: 경량 프로비저닝 에이전트를 사용하는 Microsoft Entra Cloud Sync
+- id: c
+  text: 디렉터리 동기화가 없는 Pass-through Authentication 에이전트
+- id: d
+  text: 사용자 프로비저닝이 없는 AD FS 페더레이션
+explanation:
+  correct: Microsoft Entra Cloud Sync는 포리스트 간 트러스트나 네트워크 연결 없이 분리된 Active Directory 포리스트를 기본 지원하며, 경량의 클라우드 관리형 프로비저닝 에이전트를 사용합니다.
+  wrong:
+    a: Microsoft Entra Connect Sync는 테넌트당 활성 동기화 서버를 하나만 허용하며 포리스트에 대한 네트워크 연결이 필요합니다.
+    c: PTA는 암호만 검증하며 사용자 개체나 특성을 Entra ID에 동기화하지 않습니다.
+    d: AD FS는 인증을 처리하며 분리된 포리스트의 사용자 프로비저닝은 처리하지 않습니다.

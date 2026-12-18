@@ -1,0 +1,16 @@
+id: sc300-q-0007
+exam: sc-300
+lang: de
+scenario: "Eine Organisation hat 40 neue Mitarbeitende zu einer Sicherheitsgruppe hinzugefügt, die für die gruppenbasierte Lizenzierung von Microsoft 365 E5 konfiguriert ist, aber bei 15 Benutzern treten auf dem Blatt Lizenzen der Gruppe Lizenzierungsfehler auf."
+question: "Welche zwei Ursachen führen bei neuen Benutzern am häufigsten zu Fehlern bei der gruppenbasierten Lizenzierung?"
+options:
+  - { id: a, text: "Benutzer haben noch keinen FIDO2-Passkey registriert" }
+  - { id: b, text: "Fehlendes Unternehmensbranding-Logo oder nicht überprüfte benutzerdefinierte Domäne" }
+  - { id: c, text: "Fehlendes Attribut UsageLocation beim Benutzer oder in Konflikt stehende Dienstpläne aus einer bestehenden direkten Lizenz" }
+  - { id: d, text: "Die Sicherheitsgruppe verwendet eine dynamische Benutzermitgliedschaft statt einer zugewiesenen Mitgliedschaft" }
+explanation:
+  correct: "Die gruppenbasierte Lizenzierung erfordert ein ausgefülltes Attribut UsageLocation bei jedem Benutzer und schlägt fehl, wenn ein Paket einen Dienstplan enthält, der mit einer anderen zugewiesenen Lizenz in Konflikt steht."
+  wrong:
+    a: "Die Registrierung von Authentifizierungsmethoden ist unabhängig von der Lizenzzuweisung."
+    b: "Branding und benutzerdefinierte Domänen verhindern keine Zuweisung von Microsoft 365-Lizenzen."
+    d: "Dynamische Benutzersicherheitsgruppen werden für die gruppenbasierte Lizenzierung vollständig unterstützt."

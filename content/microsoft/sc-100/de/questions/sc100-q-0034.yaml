@@ -1,0 +1,16 @@
+id: sc100-q-0034
+exam: sc-100
+lang: de
+scenario: "Nach der Übernahme einer Tochtergesellschaft vermutet ein CISO, dass vergessene öffentliche Marketing-Websites, verwaiste DNS-CNAME-Einträge auf stillgelegte Cloud-Apps und abgelaufene TLS-Zertifikate außerhalb der internen CMDB existieren."
+question: "Welche Microsoft-Lösung entdeckt diese unbekannten internetseitigen Gefährdungen, ohne Agenten oder interne Anmeldeinformationen zu benötigen?"
+options:
+  - { id: a, text: "Microsoft Entra Private Access" }
+  - { id: b, text: "Microsoft Defender External Attack Surface Management (Defender EASM)" }
+  - { id: c, text: "Azure Bastion" }
+  - { id: d, text: "Microsoft Purview Exact Data Match" }
+explanation:
+  correct: "Defender EASM durchsucht kontinuierlich öffentliche DNS-, WHOIS- und SSL/TLS-Metadaten ausgehend von Startwerten, um unbekannte externe Schatten-Assets, verwaiste DNS-Einträge und Edge-Risiken von außen aufzudecken."
+  wrong:
+    a: "Entra Private Access bietet ZTNA-Konnektivität zu bekannten internen privaten Apps."
+    c: "Azure Bastion sichert interaktives RDP und SSH innerhalb von Azure VNets."
+    d: "Exact Data Match klassifiziert strukturierte sensible Datensätze innerhalb der Purview Data Map."

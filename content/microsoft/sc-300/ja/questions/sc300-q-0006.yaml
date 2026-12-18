@@ -1,0 +1,20 @@
+id: sc300-q-0006
+exam: sc-300
+lang: ja
+scenario: セキュリティ チームは、各従業員の機密扱いのクリアランス レベルを Microsoft Entra ユーザー オブジェクトに保存し、通常の User Administrator と Global Administrator にも閲覧できないようにしたうえで、後から Azure Storage の ABAC 条件で参照したいと考えています。
+question: どの機能を実装する必要がありますか？
+options:
+- id: a
+  text: SAML トークンに出力されるディレクトリ拡張属性
+- id: b
+  text: Attribute Assignment Reader および Administrator ロールを使ったカスタム セキュリティ属性
+- id: c
+  text: Microsoft 365 グループの命名ポリシーのプレフィックス
+- id: d
+  text: 動的デバイス メンバーシップ ルール
+explanation:
+  correct: カスタム セキュリティ属性は既定で非表示であり、属性ロールを割り当てられていない Global Administrator からも見えません。また、Azure Storage の BLOB に対する Azure ABAC でサポートされています。
+  wrong:
+    a: ディレクトリ拡張属性は通常のディレクトリ管理者が読み取ることができ、属性単位のロール分離や Azure Storage の ABAC を提供しません。
+    c: グループの命名ポリシーはグループの表示名を整える機能であり、機密のユーザー メタデータを管理するものではありません。
+    d: 動的デバイス ルールはデバイスのプロパティを評価してグループ メンバーシップを決めるものであり、ユーザーのクリアランス情報を保存するものではありません。

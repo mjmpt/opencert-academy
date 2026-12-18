@@ -1,0 +1,20 @@
+id: sc300-q-0037
+exam: sc-300
+lang: ja
+scenario: リモート勤務の従業員が、受信ファイアウォール ポートを開いたり VPN クライアントを展開したりせずに、Integrated Windows Authentication (IWA) を使用する内部 IIS Web アプリケーションにブラウザーからアクセスする必要があります。
+question: どの Microsoft Entra 機能を展開すべきですか？
+options:
+- id: a
+  text: Kerberos Constrained Delegation (KCD) を使用する Microsoft Entra Application Proxy
+- id: b
+  text: Microsoft Entra Cloud Sync
+- id: c
+  text: Password-based SSO
+- id: d
+  text: Cross-tenant synchronization
+explanation:
+  correct: Microsoft Entra Application Proxy は、送信専用の Private network connectors と KCD を使用します。これにより、受信ファイアウォール ポートを開かずに、内部 HTTP/HTTPS アプリに対して Entra の事前認証と IWA SSO を提供できます。
+  wrong:
+    b: Cloud Sync は AD のユーザーとグループを Entra ID に同期する機能であり、Web アプリケーションをプロキシしません。
+    c: Password-based SSO は SaaS のログイン ページにフォーム パスワードを再送信する機能であり、ファイアウォール経由で内部 IIS アプリを公開しません。
+    d: Cross-tenant synchronization は、Entra テナント間で B2B ユーザーをプロビジョニングします。

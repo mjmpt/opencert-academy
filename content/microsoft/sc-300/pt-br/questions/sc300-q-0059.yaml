@@ -1,0 +1,20 @@
+id: sc300-q-0059
+exam: sc-300
+lang: pt-br
+scenario: Você está projetando duas contas de acesso de emergência (break-glass) para que os administradores ainda possam recuperar o tenant caso o AD FS falhe, os serviços de MFA sofram uma interrupção ou uma configuração incorreta de Conditional Access bloqueie todos.
+question: Qual configuração segue as práticas recomendadas da Microsoft para acesso de emergência?
+options:
+- id: a
+  text: Criar duas contas híbridas sincronizadas do AD com Global Administrator elegível no PIM
+- id: b
+  text: Criar uma conta somente na nuvem usando o domínio personalizado principal e incluí-la em todas as políticas de Conditional Access
+- id: c
+  text: Criar pelo menos duas contas somente na nuvem no domínio .onmicrosoft.com com Global Administrator Permanent Active, excluí-las de todas as políticas de Conditional Access e monitorá-las com alertas de entrada
+- id: d
+  text: Registrar as duas contas no celular pessoal do CIO para MFA por SMS
+explanation:
+  correct: O acesso de emergência exige pelo menos duas contas somente na nuvem no domínio .onmicrosoft.com com Global Administrator Permanent Active, excluídas de todas as políticas de Conditional Access, usando credenciais protegidas fisicamente sem dependência do telefone de uma única pessoa e com alertas quando houver entrada.
+  wrong:
+    a: Contas sincronizadas falham durante interrupções do AD/federação, e o PIM Eligible falha se o PIM/MFA estiver inacessível.
+    b: Uma conta cria um ponto único de falha, e domínios federados personalizados falham durante interrupções do IdP.
+    d: Vincular o acesso de emergência ao celular de um funcionário falha se essa pessoa ou a operadora estiver indisponível.

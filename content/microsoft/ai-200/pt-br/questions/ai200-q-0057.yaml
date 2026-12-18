@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: pt-br
+scenario: Você precisa de uma consulta KQL em AppRequests no Log Analytics para medir a latência do percentil 95 e a contagem de falhas em intervalos de 5 minutos para o serviço rag-gateway nas últimas 6 horas.
+question: Qual trecho KQL segue as práticas recomendadas de desempenho e precisão?
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: Filtrar primeiro TimeGenerated e o valor exato de AppRoleName maximiza a velocidade da consulta, enquanto percentile(DurationMs, 95), countif(Success == false) e bin(TimeGenerated, 5m) capturam com precisão a latência de cauda e os erros.
+  wrong:
+    b: summarize descarta TimeGenerated antes que o filtro where posterior possa ser executado, e avg() oculta os picos de latência p95.
+    c: contains verifica substrings e é mais lento que == ou has, e min() ignora a latência de cauda.
+    d: AppTraces armazena mensagens de log, não os campos DurationMs e Success de solicitações HTTP.

@@ -1,0 +1,16 @@
+id: sc100-q-0011
+exam: sc-100
+lang: de
+scenario: "In einer Azure-Landing-Zone-Architektur laufen interne Fachanwendungen in Corp-Abonnements und kundenorientierte Webportale in Online-Abonnements. Die Sicherheitsrichtlinie schreibt vor, dass interne Corp-Workloads niemals öffentliche IP-Adressen erhalten dürfen."
+question: "Welcher Governance-Mechanismus setzt diese Anforderung konsistent durch, sobald Teams neue Corp-Abonnements bereitstellen?"
+options:
+  - { id: a, text: "Allen Entwicklern in Corp-Abonnements Azure RBAC Reader zuweisen" }
+  - { id: b, text: "Abonnementbesitzer vierteljährlich per E-Mail daran erinnern, keine öffentlichen IPs zu erstellen" }
+  - { id: c, text: "Eine Azure Policy mit Effekt Deny auf Microsoft.Network/publicIPAddresses der Corp-Verwaltungsgruppe zuweisen" }
+  - { id: d, text: "Microsoft Defender for Storage im Management-Abonnement aktivieren" }
+explanation:
+  correct: "Eine an der Corp-Verwaltungsgruppe zugewiesene Azure Policy mit Deny wird automatisch an alle aktuellen und künftigen Corp-Abonnements vererbt und blockiert die Erstellung öffentlicher IPs bereits bei der ARM-Bereitstellung."
+  wrong:
+    a: "Die globale Zuweisung von Reader blockiert Teams bei der Bereitstellung legitimer interner Workloads."
+    b: "Manuelle E-Mails verhindern keine Fehlkonfigurationen in automatisierten CI/CD-Pipelines."
+    d: "Defender for Storage steuert nicht die Bereitstellung öffentlicher IPs für Virtual Networks."

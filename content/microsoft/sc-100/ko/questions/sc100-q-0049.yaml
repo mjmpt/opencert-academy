@@ -1,0 +1,20 @@
+id: sc100-q-0049
+exam: sc-100
+lang: ko
+scenario: 한 조직은 직원이 출장 중 관리되지 않는 가정용 브라우저에서 Salesforce와 SharePoint Online을 볼 수 있도록 허용하지만, 보안 정책상 관리되지 않는 장치로 파일을 다운로드하는 것은 엄격히 금지합니다.
+question: SharePoint Online과 타사 Salesforce 세션 모두에서 실시간 다운로드 차단을 적용하는 조합은 무엇인가요?
+options:
+- id: a
+  text: Microsoft Entra Conditional Access에서 Session > Use Conditional Access App Control을 설정합니다. 이는 Microsoft Defender for Cloud Apps 세션 정책입니다.
+- id: b
+  text: 회사 본사 WAN에 Azure DDoS Protection Standard를 적용합니다.
+- id: c
+  text: 인증 후 Windows LAPS 암호를 재설정합니다.
+- id: d
+  text: Azure Key Vault Purge Protection을 활성화합니다.
+explanation:
+  correct: Defender for Cloud Apps Conditional Access App Control은 관리되지 않는 브라우저 세션을 Proxy를 통해 실시간으로 전달합니다. M365와 Salesforce 같은 연결된 SaaS 앱에서 다운로드, 복사/붙여넣기 또는 업로드를 차단할 수 있습니다.
+  wrong:
+    b: DDoS Protection은 Azure 공용 IP를 대량 트래픽 공격으로부터 보호합니다.
+    c: Windows LAPS는 로컬 Windows 관리자 암호를 교체합니다.
+    d: Key Vault Purge Protection은 키와 Secret의 영구 삭제를 방지합니다.

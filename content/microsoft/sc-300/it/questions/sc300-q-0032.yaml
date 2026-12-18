@@ -1,0 +1,16 @@
+id: sc300-q-0032
+exam: sc-300
+lang: it
+scenario: "Un tecnico della sicurezza vuole bloccare le categorie web Gambling e Malware per tutti i laptop remoti Windows 11 Microsoft Entra joined tramite Microsoft Entra Internet Access, applicando inoltre un blocco aggiuntivo per Social Networking solo per i collaboratori esterni tramite Conditional Access."
+question: "Come deve strutturare la configurazione di Global Secure Access?"
+options:
+  - { id: a, text: "Distribuire il client Global Secure Access su dispositivi Windows Microsoft Entra registered per Internet Access" }
+  - { id: b, text: "Configurare i gruppi di connettori Application Proxy con Kerberos Constrained Delegation" }
+  - { id: c, text: "Aggiungere le categorie web all'elenco personalizzato non consentito di Microsoft Entra Password Protection" }
+  - { id: d, text: "Creare criteri di Web content filtering, allegarli ai Security profiles Baseline e collegati a Conditional Access, e abilitare il profilo di inoltro del traffico Internet access" }
+explanation:
+  correct: "Microsoft Entra Internet Access utilizza criteri di Web content filtering raggruppati in Security profiles (assegnati come profilo Baseline o collegati dinamicamente nei Session controls di Conditional Access)."
+  wrong:
+    a: "Sui dispositivi Windows Microsoft Entra registered è supportato solo Private Access; Internet Access richiede dispositivi Windows Entra joined o hybrid joined."
+    b: "Application Proxy pubblica applicazioni web interne in ingresso e non filtra le categorie internet in uscita."
+    c: "Password Protection blocca le password utente deboli, non le categorie web in uscita."

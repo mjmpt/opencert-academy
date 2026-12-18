@@ -1,0 +1,20 @@
+id: sc100-q-0003
+exam: sc-100
+lang: zh-hant
+scenario: 某公司檢視 Microsoft Security Best Practices 後，正在制定勒索軟體緩解策略。預算和人力僅足以分階段導入備份、身分識別和端點控制措施。
+question: 架構師應優先採用哪些控制措施，以消除勒索軟體的勒索籌碼？
+options:
+- id: a
+  text: 部署自訂 Sentinel Jupyter notebooks，進行長期威脅搜捕
+- id: b
+  text: 將所有 TLS 1.2 憑證替換為硬體支援的 EV 憑證
+- id: c
+  text: 設定不可變且隔離的備份，並在微調主機設定前保護 Tier 0 特權存取
+- id: d
+  text: 將靜態行銷網站從 Azure Storage 移轉至 Azure Front Door
+explanation:
+  correct: Microsoft 的勒索軟體指引建議優先保護 BCDR 復原平面（不可變備份）並確保特權存取安全，避免攻擊者摧毀復原選項或在租用戶中提升權限。
+  wrong:
+    a: 威脅搜捕 notebooks 可提升 SecOps 成熟度，但無法防止備份遭刪除或 Tier 0 遭入侵。
+    b: 升級 TLS 憑證無法阻止勒索軟體竊取認證或加密資料。
+    d: 相較於 BCDR 韌性和特權身分隔離，行銷靜態網站的優先順序較低。

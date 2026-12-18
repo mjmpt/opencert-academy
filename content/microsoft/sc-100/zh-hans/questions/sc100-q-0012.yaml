@@ -1,0 +1,20 @@
+id: sc100-q-0012
+exam: sc-100
+lang: zh-hans
+scenario: 某工程组织正在客户服务工作流中采用生成式 AI 代理，同时通过 CI/CD 管道构建微服务。目前的威胁模型只考虑 STRIDE Web 威胁。
+question: 为了制定安全的 AI 采用策略，应整合哪些额外的威胁分类体系和 CAF DevSecOps 实践？
+options:
+- id: a
+  text: 在 Dev、Staging 和 Production CI/CD 运行器之间共用一个静态客户端机密
+- id: b
+  text: 在 GitHub 中禁用代码审查，以加快模型部署
+- id: c
+  text: 将提示模板和 RAG 接地数据集存储在公开匿名访问的 Blob 容器中
+- id: d
+  text: 在威胁建模中使用 MITRE ATLAS 和 OWASP Top 10 for LLM Applications，并在发布前自动扫描 IaC 和进行 AI 红队测试
+explanation:
+  correct: CAF 安全 AI 采用实践会在 STRIDE 的基础上加入 MITRE ATLAS 和 OWASP Top 10 for LLMs、自动化 IaC/管道关卡、Prompt Shields，以及在提升到 Production 前进行对抗性 AI 红队测试。
+  wrong:
+    a: 在多个环境之间共用静态机密，会使 Dev 工作流能够危及 Production。
+    b: 取消同行审查和自动化代码审查会增加供应链缺陷和逻辑缺陷。
+    c: 公开容器会暴露专有接地数据，并允许通过间接方式污染数据。

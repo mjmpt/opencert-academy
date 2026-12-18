@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: fr
+scenario: Une API Python à débit élevé appelle SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') dans chaque gestionnaire de route HTTP entrant, ce qui provoque des réponses 429 de limitation du débit de Key Vault.
+question: Comment modifier la récupération des secrets dans l’application ?
+options:
+- id: a
+  text: Remplacer DefaultAzureCredential par un jeton SAS codé en dur
+- id: b
+  text: Réutiliser un SecretClient singleton, mettre en cache la valeur du secret en mémoire avec un TTL et omettre l’argument de version pour détecter les rotations lors de l’actualisation
+- id: c
+  text: Fournir un GUID de version explicite du secret à chaque requête
+- id: d
+  text: Désactiver la suppression réversible sur Key Vault
+explanation:
+  correct: La mise en cache du secret en mémoire avec un TTL (et une actualisation forcée en cas d’erreurs d’authentification) ainsi que la réutilisation de SecretClient éliminent les appels Key Vault à chaque requête et les réponses 429 de limitation du débit.
+  wrong:
+    a: Key Vault utilise les jetons Entra ID plutôt que les jetons SAS, et le type d’authentification ne supprime pas la limitation du débit des requêtes.
+    c: Appeler get_secret à chaque requête provoque toujours une limitation 429, et épingler une version empêche la prise en compte des rotations.
+    d: La suppression réversible est obligatoire et n’a aucun lien avec les limites de débit de l’API.

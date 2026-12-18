@@ -1,0 +1,20 @@
+id: sc100-q-0013
+exam: sc-100
+lang: ko
+scenario: SOC는 현재 Microsoft Defender XDR에서 엔드포인트 및 이메일 경고를 분류하고, Microsoft Sentinel에서 Palo Alto 방화벽과 AWS CloudTrail 경고를 조사합니다. 분석가는 별도의 두 포털을 오가느라 시간을 낭비하고 인시던트도 중복으로 처리합니다.
+question: 인시던트 관리, Advanced Hunting, 도메인 간 조사를 하나의 콘솔로 통합하는 아키텍처 변경은 무엇인가요?
+options:
+- id: a
+  text: Microsoft Defender 포털의 통합 보안 운영 플랫폼에 Microsoft Sentinel workspace를 온보딩합니다.
+- id: b
+  text: Microsoft Defender XDR을 폐기하고 원시 방화벽 syslog만 Azure Storage로 수집합니다.
+- id: c
+  text: 매일 아침 Sentinel 경고를 SharePoint 목록으로 내보냅니다.
+- id: d
+  text: 부서마다 별도의 Log Analytics workspace를 배포하고 workspace 간 쿼리 액세스를 허용하지 않습니다.
+explanation:
+  correct: Microsoft Sentinel을 Microsoft Defender 포털에 연결하면 SIEM과 XDR 원격 분석을 위한 통합 인시던트 큐, 결합된 엔터티 타임라인, 통합 KQL Advanced Hunting을 사용할 수 있습니다.
+  wrong:
+    b: Defender XDR을 폐기하면 심층적인 엔드포인트, ID, 이메일 탐지와 자동 공격 차단 기능이 사라집니다.
+    c: 수동 SharePoint 목록은 실시간 상관 분석을 방해하고 대응 SLA를 위반하게 합니다.
+    d: workspace를 분리하면 파편화가 심해지고 통합 상관 분석이 차단됩니다.

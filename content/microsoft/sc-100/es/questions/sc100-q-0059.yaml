@@ -1,0 +1,20 @@
+id: sc100-q-0059
+exam: sc-100
+lang: es
+scenario: Una base de datos de Azure SQL almacena números de la Seguridad Social de empleados. La política de cumplimiento prohíbe que los administradores de bases de datos (DBA) y los operadores de la plataforma en la nube vean los números sin cifrar, incluso al ejecutar consultas SELECT con privilegios, mientras que la aplicación aún necesita ejecutar consultas WHERE y LIKE sobre la columna de esos números.
+question: ¿Qué capacidad de Azure SQL cumple ambos requisitos?
+options:
+- id: a
+  text: Dynamic Data Masking (DDM)
+- id: b
+  text: Transparent Data Encryption (TDE) con Customer-Managed Keys
+- id: c
+  text: Always Encrypted con Secure Enclaves
+- id: d
+  text: Azure SQL Geo-Replication
+explanation:
+  correct: Always Encrypted cifra los datos de las columnas en el cliente para que los DBA nunca vean el texto sin cifrar, y Secure Enclaves permite consultas enriquecidas de rango, igualdad y LIKE dentro de memoria aislada de hardware/VBS.
+  wrong:
+    a: Dynamic Data Masking ofusca los resultados solo para usuarios sin privilegios; los DBA y quienes tienen UNMASK siguen pudiendo leer el texto sin cifrar.
+    b: TDE cifra los archivos de almacenamiento y las copias de seguridad en reposo, pero los DBA reciben los datos descifrados al consultar tablas activas.
+    d: Geo-Replication replica bases de datos entre regiones para ofrecer disponibilidad, no para aislar columnas de los DBA.

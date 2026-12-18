@@ -1,0 +1,20 @@
+id: sc300-q-0027
+exam: sc-300
+lang: ja
+scenario: 従業員 300 人以上が今も SMS コードで認証しています。通常のサインイン時に、対象ユーザーへ Passkeys (FIDO2) の設定を促し、プロンプトを最大 3 回スヌーズできるようにしたいと考えています。
+question: どの機能を構成すべきですか？
+options:
+- id: a
+  text: Cross-tenant synchronization
+- id: b
+  text: Entra Password Protection のカスタム禁止パスワード リスト
+- id: c
+  text: Authentication methods の Registration campaign
+- id: d
+  text: PIM の承認ワークフロー
+explanation:
+  correct: Authentication methods の Registration campaign では、対象ユーザーに Passkey (FIDO2) または Microsoft Authenticator の登録を促すことができ、スヌーズ回数も設定できます。
+  wrong:
+    a: Cross-tenant synchronization は、マルチテナント組織間でユーザーをプロビジョニングします。
+    b: Password Protection は脆弱なパスワードをブロックする機能であり、FIDO2 登録を促すプロンプトは表示しません。
+    d: PIM の承認は、特権ロールのアクティブ化を管理します。

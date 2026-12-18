@@ -1,0 +1,20 @@
+id: sc300-q-0034
+exam: sc-300
+lang: ja
+scenario: GitHub Actions の CI/CD ワークフローで、GitHub リポジトリのシークレットに長期間有効なクライアント シークレットや X.509 証明書を保存せずに、サブスクリプションへ Azure リソースをデプロイする必要があります。
+question: デプロイ用 App registration では、どの Microsoft Entra 機能を構成すべきですか？
+options:
+- id: a
+  text: 有効期限を 24 か月に設定した Client secret
+- id: b
+  text: Workload Identity Federation (GitHub Actions OIDC 用の federated identity credential)
+- id: c
+  text: Temporary Access Pass (TAP)
+- id: d
+  text: Password-based SSO
+explanation:
+  correct: Workload Identity Federation を使うと、GitHub Actions などの外部 OIDC プロバイダーが、署名済みの短期間有効な OIDC トークンを Microsoft Entra のアクセス トークンと交換できます。シークレットの保存は不要です。
+  wrong:
+    a: Client secret は GitHub での保存とローテーションが引き続き必要です。
+    c: Temporary Access Pass は、人間のユーザーのオンボーディングやアカウント回復向けであり、CI/CD の自動化には使用しません。
+    d: Password-based SSO はブラウザーのログイン フォームにパスワードを再送信する機能であり、CI/CD には適用されません。

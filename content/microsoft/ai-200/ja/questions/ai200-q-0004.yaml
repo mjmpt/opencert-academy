@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: ja
+scenario: ローカルの Docker daemon がないノート PC を使う開発者が、ローカルの Dockerfile から Linux コンテナー イメージをビルドし、Azure Container Registry に直接プッシュする必要があります。
+question: これを 1 つの手順で実行するコマンドはどれですか？
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build は ACR Tasks でクイック タスクを実行します。ビルド コンテキストをアップロードし、Azure でイメージをビルドしてレジストリにプッシュするため、ローカルの Docker daemon は不要です。
+  wrong:
+    a: az acr login --expose-token はレジストリ ログイン用の Entra アクセス トークンを出力しますが、Dockerfile のビルドやプッシュは行いません。
+    b: az acr config retention update は、タグなしマニフェストのクリーンアップ ポリシーを設定します。
+    c: az acr manifest list-metadata は既存のイメージ マニフェストを調査するコマンドで、新しいイメージはビルドしません。

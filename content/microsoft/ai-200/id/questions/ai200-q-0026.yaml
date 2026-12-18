@@ -1,0 +1,20 @@
+id: ai200-q-0026
+exam: ai-200
+lang: id
+scenario: Pembuatan indeks HNSW pgvector yang besar pada Azure Database for PostgreSQL Flexible Server Memory Optimized melimpahkan data ke disk dan memakan waktu berjam-jam, sekaligus memblokir penulisan serentak jika dijalankan secara naif.
+question: Pendekatan apa yang mempercepat pembuatan HNSW dengan aman tanpa memblokir penulisan produksi?
+options:
+- id: a
+  text: Turunkan tingkat komputasi ke Burstable agar kredit CPU terkumpul
+- id: b
+  text: Naikkan maintenance_work_mem sesi (misalnya menjadi 2 GB) dan jalankan CREATE INDEX CONCURRENTLY
+- id: c
+  text: Atur hnsw.ef_search ke 1000 selama operasi INSERT
+- id: d
+  text: Alihkan penyimpanan dari Premium SSD v2 ke cadangan standar
+explanation:
+  correct: Menaikkan maintenance_work_mem menjaga konstruksi graf HNSW tetap berada di memori, dan CREATE INDEX CONCURRENTLY memungkinkan penyisipan serta pembaruan berlangsung selama proses pembuatan indeks.
+  wrong:
+    a: Tingkat Burstable menggunakan kredit CPU dan RAM yang kecil, sehingga pembuatan HNSW besar menjadi jauh lebih lambat.
+    c: hnsw.ef_search mengatur akurasi kueri SELECT, bukan penggunaan memori saat pembuatan indeks.
+    d: Penyimpanan cadangan tidak mempercepat pembuatan graf HNSW yang sedang berlangsung; Premium SSD v2 menyediakan IOPS independen yang lebih cepat.

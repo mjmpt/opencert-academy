@@ -1,0 +1,16 @@
+id: sc300-q-0028
+exam: sc-300
+lang: it
+scenario: "Un'azienda acquisisce le licenze Microsoft Entra Workload ID Premium per proteggere le identità delle applicazioni automatizzate da fughe di credenziali e accessi non autorizzati da datacenter."
+question: "Quali identità dei carichi di lavoro sono coperte dai rilevamenti dei rischi di ID Protection e dai criteri di Conditional Access per le identità dei carichi di lavoro?"
+options:
+  - { id: a, text: "Gruppi di sicurezza dinamici e unità amministrative" }
+  - { id: b, text: "Solo identità gestite di Azure assegnate dal sistema e assegnate dall'utente" }
+  - { id: c, text: "Solo Group Managed Service Accounts (gMSA) locali" }
+  - { id: d, text: "Entità servizio delle applicazioni a tenant singolo e multitenant, escluse le identità gestite" }
+explanation:
+  correct: "I rilevamenti delle identità dei carichi di lavoro e il Conditional Access di Microsoft Entra ID Protection si applicano alle entità servizio delle applicazioni; le identità gestite di Azure non rientrano nell'ambito."
+  wrong:
+    a: "I gruppi e le unità amministrative sono contenitori della directory, non identità dei carichi di lavoro che eseguono l'autenticazione."
+    b: "Le identità gestite dispongono di credenziali gestite da Azure e attualmente sono escluse dai rilevamenti dei rischi dei carichi di lavoro in ID Protection."
+    c: "I gMSA si autenticano rispetto ad AD DS locale, non ai criteri per i carichi di lavoro di Entra ID Protection."

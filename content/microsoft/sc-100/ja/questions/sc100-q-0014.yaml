@@ -1,0 +1,20 @@
+id: sc100-q-0014
+exam: sc-100
+lang: ja
+scenario: ビジネスメール詐欺の調査で、法務顧問は、攻撃者が Graph API または IMAP を通じて特定の機密メールを実際に読んだかどうかを示す暗号学的およびフォレンジックな証拠と、Microsoft 365 の監査ログを2年間保持することを求めています。
+question: セキュリティ運用アーキテクチャに、どの監査機能を含める必要がありますか？
+options:
+- id: a
+  text: 既定の180日間の保持期間を備えた Microsoft Purview Audit (Standard)
+- id: b
+  text: MailItemsAccessed フォレンジックイベントと、延長された監査保持ポリシーを備えた Microsoft Purview Audit (Premium)
+- id: c
+  text: Azure Activity Log の診断設定のみ
+- id: d
+  text: Windows LAPS のパスワード取得ログ
+explanation:
+  correct: Purview Audit (Premium) は、どのメッセージが読まれたか、または同期されたかを特定する MailItemsAccessed フォレンジックテレメトリを提供し、既定で1年間、アドオンを使うと最長10年間の保持が可能です。
+  wrong:
+    a: Audit (Standard) のログ保持期間は180日間で、インテリジェントな MailItemsAccessed フォレンジックログは含まれません。
+    c: Azure Activity Log に記録されるのは ARM のコントロールプレーン操作であり、Exchange メールボックスアイテムへのアクセスではありません。
+    d: Windows LAPS のログが追跡するのは、Windows デバイス上でのローカル管理者パスワードの読み取りです。

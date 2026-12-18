@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: ko
+scenario: 엔터프라이즈 애플리케이션에서 Assignment required?가 Yes로 설정되어 있고 상위 그룹 SG-All-Engineering이 할당되어 있습니다. SG-All-Engineering 안에 중첩된 보안 그룹 SG-QA-Team의 구성원은 애플리케이션에 할당되지 않았다는 오류가 발생한다고 보고합니다.
+question: SG-QA-Team 구성원이 차단되는 이유는 무엇이며 어떻게 해결해야 하나요?
+options:
+- id: a
+  text: SAML certificate가 만료되었으므로 새 signing certificate를 업로드합니다
+- id: b
+  text: 엔터프라이즈 앱 할당에서는 중첩 그룹 멤버십이 평가되지 않으므로 SG-QA-Team을 직접 할당하거나 Dynamic User 그룹을 사용합니다
+- id: c
+  text: Properties에서 Visible to users?를 No로 설정합니다
+- id: d
+  text: 앱을 My Apps application collection에 추가합니다
+explanation:
+  correct: Microsoft Entra 엔터프라이즈 애플리케이션 할당은 중첩 그룹으로 이어지지 않습니다. 하위 그룹을 직접 할당하거나 Dynamic User 그룹에 구성원을 채워야 합니다.
+  wrong:
+    a: Certificate 만료는 모든 사용자에게 서명 오류를 일으키며, 중첩 그룹 구성원에게만 할당 누락 오류를 일으키지는 않습니다.
+    c: Visible to users? 설정은 My Apps에서 타일을 숨길 뿐이며 중첩 그룹 평가 문제를 해결하지 않습니다.
+    d: Application collection은 My Apps 탭을 구성하며 권한을 부여하지 않습니다.

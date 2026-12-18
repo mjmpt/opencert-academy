@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: ru
+scenario: Новая revision Azure Container Apps застряла в состоянии Activating, а журналы консоли приложения не содержат ни одной строки.
+question: Какая команда покажет причину ошибки загрузки образа платформой, привязки секрета или probe?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: System logs Container Apps (--type system / ContainerAppSystemLogs_CL) записывают события жизненного цикла платформы, например ошибки загрузки из ACR, ошибки ссылок на Key Vault и сбои probe.
+  wrong:
+    b: Console logs (--type console) содержат только stdout/stderr после запуска контейнера.
+    c: Список репозиториев ACR не показывает ошибки активации Container Apps.
+    d: kubectl работает с кластерами AKS, а не с управляемой службой Azure Container Apps.

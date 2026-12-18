@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: es
+scenario: Una Function App de Python necesita facturación serverless con escalado a cero, integración con una red virtual privada a Azure Database for PostgreSQL, 2048 MB por instancia e instancias siempre listas para su grupo HTTP.
+question: ¿Qué plan de hospedaje de Azure Functions satisface todos estos requisitos?
+options:
+- id: a
+  text: Plan Classic Consumption
+- id: b
+  text: Funciones administradas de Static Web Apps
+- id: c
+  text: Plan Basic App Service Dedicated sin escalado automático
+- id: d
+  text: Plan Flex Consumption
+explanation:
+  correct: Flex Consumption admite el escalado serverless a cero, la integración con una red virtual, tamaños de memoria seleccionables (512, 2048 o 4096 MB) e instancias siempre listas por grupo.
+  wrong:
+    a: Classic Consumption no ofrece integración con una red virtual, memoria seleccionable de 2048 MB ni instancias siempre listas.
+    b: Las funciones administradas de Static Web Apps no admiten integración personalizada con una red virtual para PostgreSQL ni controles de instancias siempre listas Flex de 2048 MB.
+    c: Los planes App Service Dedicated no escalan a cero.

@@ -1,0 +1,20 @@
+id: sc100-q-0014
+exam: sc-100
+lang: ko
+scenario: 비즈니스 이메일 침해 조사 중 법률 고문은 공격자가 Graph API 또는 IMAP을 통해 특정 기밀 이메일을 실제로 읽었는지 보여주는 암호화 및 포렌식 증거와 Microsoft 365 감사 로그의 2년 보존을 요구합니다.
+question: 보안 운영 아키텍처에 어떤 감사 기능을 포함해야 하나요?
+options:
+- id: a
+  text: 기본 180일 보존이 적용되는 Microsoft Purview Audit (Standard)
+- id: b
+  text: MailItemsAccessed 포렌식 이벤트와 확장 감사 보존 정책을 사용하는 Microsoft Purview Audit (Premium)
+- id: c
+  text: Azure Activity Log 진단 설정만 사용
+- id: d
+  text: Windows LAPS 암호 검색 로그
+explanation:
+  correct: Purview Audit (Premium)은 어떤 메시지를 읽거나 동기화했는지 확인하는 MailItemsAccessed 포렌식 원격 분석을 제공하고, 기본 1년 보존 및 추가 기능을 통한 최대 10년 보존을 지원합니다.
+  wrong:
+    a: Audit (Standard)은 로그를 180일간 보존하며 지능형 MailItemsAccessed 포렌식 로깅을 포함하지 않습니다.
+    c: Azure Activity Logs는 ARM 제어 평면 작업을 기록하며 Exchange 사서함 항목 액세스는 기록하지 않습니다.
+    d: Windows LAPS 로그는 Windows 디바이스의 로컬 관리자 암호 열람을 추적합니다.

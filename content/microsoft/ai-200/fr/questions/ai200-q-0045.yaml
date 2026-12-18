@@ -1,0 +1,20 @@
+id: ai200-q-0045
+exam: ai-200
+lang: fr
+scenario: Vous remplacez la chaîne de connexion AzureWebJobsStorage d’une Function App Flex Consumption par AzureWebJobsStorage__accountName avec une identité managée attribuée par le système, et l’hôte ne parvient pas à acquérir les verrous des triggers.
+question: Quel rôle RBAC manque sur le compte de stockage de l’hôte ?
+options:
+- id: a
+  text: Storage Blob Data Owner
+- id: b
+  text: Reader
+- id: c
+  text: Key Vault Secrets User
+- id: d
+  text: AcrPull
+explanation:
+  correct: Le stockage d’hôte basé sur une identité exige Storage Blob Data Owner (ainsi que les rôles de données Queue/Table si ces triggers sont utilisés) pour que l’hôte Functions puisse gérer les baux de conteneur et l’état.
+  wrong:
+    b: Reader est un rôle de lecture seule du plan de contrôle et ne peut pas créer de blobs ni de verrous de bail.
+    c: Key Vault Secrets User s’applique à Key Vault, et non aux blobs Azure Storage.
+    d: AcrPull s’applique à la récupération d’images depuis Azure Container Registry.

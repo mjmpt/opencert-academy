@@ -1,0 +1,20 @@
+id: sc100-q-0042
+exam: sc-100
+lang: pt-br
+scenario: Uma empresa cria uma implantação do Azure IoT Hub que conecta 100.000 gateways de campo inteligentes. Os requisitos de segurança proíbem gravar chaves SAS simétricas compartilhadas no firmware dos dispositivos.
+question: Como os dispositivos devem se autenticar e ser provisionados com segurança em escala?
+options:
+- id: a
+  text: Compartilhar uma única cadeia de conexão iothubowner do IoT Hub entre todos os 100.000 dispositivos
+- id: b
+  text: Usar o Azure IoT Hub Device Provisioning Service (DPS) com certificados X.509 por dispositivo ou atestação TPM 2.0
+- id: c
+  text: Conectar todos os dispositivos por HTTP não criptografado na porta 80, sem TLS
+- id: d
+  text: Configurar os dispositivos para se autenticarem por MFA interativa no navegador
+explanation:
+  correct: O IoT Hub DPS automatiza o provisionamento sem intervenção de uma frota usando certificados X.509 exclusivos ou TPM 2.0 com raiz de confiança no hardware, em vez de chaves simétricas compartilhadas.
+  wrong:
+    a: Compartilhar uma cadeia iothubowner permite que um único dispositivo comprometido controle todo o IoT Hub.
+    c: HTTP não criptografado expõe a telemetria e as credenciais dos dispositivos à interceptação.
+    d: Dispositivos IoT de campo sem interface não conseguem concluir a MFA interativa no navegador de um usuário.

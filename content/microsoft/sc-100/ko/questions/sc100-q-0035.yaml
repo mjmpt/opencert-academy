@@ -1,0 +1,20 @@
+id: sc100-q-0035
+exam: sc-100
+lang: ko
+scenario: 보안 설계자는 경영진과 엔지니어가 Microsoft Defender 포털에서 엔드포인트, ID, 클라우드 워크로드, 외부 공격 표면 전반의 Ransomware Protection 및 Zero Trust 달성 상황을 측정 가능한 지표로 추적하길 원합니다.
+question: Microsoft Security Exposure Management의 어떤 기능이 여러 보안 영역의 지표와 공격 표면 축소 진행 상황을 이러한 결과에 맞춰 통합하나요?
+options:
+- id: a
+  text: 매월 이메일로 전달하는 정적 Excel 스프레드시트
+- id: b
+  text: Azure Key Vault Purge Protection만 사용
+- id: c
+  text: Attack Path 및 Exposure Insights 보기와 연계된 Security Initiatives
+- id: d
+  text: Azure Storage Lifecycle Management 계층화
+explanation:
+  correct: Microsoft Security Exposure Management의 Security Initiatives는 Enterprise Exposure Graph 전반에서 Ransomware Protection, Zero Trust, EASM과 같은 구체적인 위험 주제의 진행 상황을 점수화하고 추적합니다.
+  wrong:
+    a: 정적 스프레드시트에는 실시간 Enterprise Exposure Graph 원격 분석 데이터가 없습니다.
+    b: Key Vault Purge Protection은 키 삭제를 방지하지만 전체 환경의 노출 관련 이니셔티브를 측정하지 않습니다.
+    d: Storage Lifecycle 규칙은 Blob을 Hot, Cool, Archive 계층 간에 이동합니다.

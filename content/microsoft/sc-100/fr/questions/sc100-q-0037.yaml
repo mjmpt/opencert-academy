@@ -1,0 +1,16 @@
+id: sc100-q-0037
+exam: sc-100
+lang: fr
+scenario: "Les employés travaillent à distance sur des ordinateurs portables Windows 11 natifs cloud joints à Microsoft Entra sans visibilité directe sur Active Directory sur site. Le service informatique exige que le compte administrateur local de chaque portable dispose d'un mot de passe unique et complexe renouvelé automatiquement après chaque intervention de support."
+question: "Quelle solution devez-vous spécifier ?"
+options:
+  - { id: a, text: "Windows LAPS sauvegardé dans Microsoft Entra ID et géré via une stratégie Intune avec réinitialisation post-authentification" }
+  - { id: b, text: "L'ancien Microsoft LAPS 2015 stockant des mots de passe en clair dans AD DS sur site" }
+  - { id: c, text: "Un mot de passe partagé codé en dur configuré dans l'image Windows Autopilot" }
+  - { id: d, text: "La suppression de tous les comptes locaux et la désactivation de la connexion Entra ID" }
+explanation:
+  correct: "Windows LAPS moderne prend en charge la sauvegarde des mots de passe uniques d'administrateur local directement dans Microsoft Entra ID via des stratégies Intune et leur rotation automatique après authentification."
+  wrong:
+    b: "L'ancien LAPS nécessite une visibilité directe sur AD DS sur site et ne peut pas sauvegarder dans Entra ID."
+    c: "Les mots de passe partagés codés en dur permettent un mouvement latéral trivial par Pass-the-Hash sur tout le parc."
+    d: "Supprimer les comptes de récupération hors ligne empêche le dépannage local lorsque la connectivité réseau échoue."

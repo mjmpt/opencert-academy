@@ -1,0 +1,20 @@
+id: sc100-q-0043
+exam: sc-100
+lang: es
+scenario: Durante una prueba de red team de una aplicación RAG creada con Microsoft Foundry (Azure OpenAI) y Azure AI Search, los evaluadores insertan instrucciones ocultas en un PDF de proveedor cargado. Estas hacen que el LLM ignore las directrices del sistema y filtre el contexto del prompt interno.
+question: ¿Qué control de Azure AI en tiempo de ejecución mitiga específicamente la inyección indirecta de prompts dentro de documentos recuperados, junto con la autenticación exclusiva mediante Entra?
+options:
+- id: a
+  text: Habilitar el alojamiento de sitios web estáticos de Azure Storage
+- id: b
+  text: Añadir al prompt del sistema una advertencia cortés para que el LLM ignore los PDF
+- id: c
+  text: Azure AI Content Safety Prompt Shields (Document Attacks), combinado con disableLocalAuth y filtros de seguridad de Search a nivel de documento
+- id: d
+  text: Deshabilitar la inspección TLS en los firewalls corporativos
+explanation:
+  correct: Azure AI Content Safety Prompt Shields analiza tanto los prompts directos del usuario como los documentos recuperados no confiables (Document Attacks) para bloquear la inyección indirecta de prompts antes de la inferencia.
+  wrong:
+    a: El alojamiento de sitios web estáticos expone blobs públicamente y no filtra prompts de IA.
+    b: La redacción del prompt del sistema por sí sola es probabilística y los jailbreaks adversarios la eluden con facilidad.
+    d: Deshabilitar la inspección TLS reduce la visibilidad y no inspecciona el contexto de los documentos RAG del LLM.

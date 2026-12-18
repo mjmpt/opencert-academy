@@ -1,0 +1,16 @@
+id: sc100-q-0025
+exam: sc-100
+lang: de
+scenario: "Remote arbeitende Tier-0-Identitätsingenieure verwalten Microsoft Entra ID und Azure-Abonnements derzeit aus einer isolierten VM, die auf ihren regulären Windows-Arbeitslaptops läuft, auf denen sie auch Outlook-E-Mails lesen und im Web surfen."
+question: "Warum verstößt dieses Design gegen Microsofts Anforderungen an eine Privileged Access Workstation (PAW), und was sollte es ersetzen?"
+options:
+  - { id: a, text: "Eine Kompromittierung des unsicheren Standard-Hostbetriebssystems legt Tastatureingaben und Speicher der Admin-VM offen; stattdessen dedizierte gehärtete Entra-joined PAW-Hardware bereitstellen, eingeschränkt über Conditional-Access-Gerätefilter" }
+  - { id: b, text: "Es scheitert nur daran, dass VMs kein WLAN nutzen können; der Wechsel auf Ethernet löst das Risiko" }
+  - { id: c, text: "Reguläre Firmenlaptops sind für Tier 0 zulässig, solange Benutzer wöchentlich Browser-Cookies löschen" }
+  - { id: d, text: "PAWs ersetzen, indem Global-Admin-Zugriff von persönlichen BYOD-Smartphones aus erlaubt wird" }
+explanation:
+  correct: "Clean-Source-Prinzipien verbieten den Betrieb einer höher privilegierten Admin-VM auf einem weniger vertrauenswürdigen Standard-Host; Remote-Tier-0-Admins benötigen dedizierte gehärtete PAW-Hardware mit WDAC und Conditional-Access-Gerätefiltern."
+  wrong:
+    b: "Das Netzwerkmedium (Ethernet statt WLAN) isoliert weder den Hostspeicher noch Keylogger gegenüber einer Admin-VM."
+    c: "Das Löschen von Cookies schützt privilegierte Token nicht vor Endpunkt-Malware oder Credential Dumping."
+    d: "BYOD-Smartphones verletzen die Clean-Source-Hardwareisolation für Tier 0."

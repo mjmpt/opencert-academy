@@ -1,0 +1,20 @@
+id: sc300-q-0023
+exam: sc-300
+lang: zh-hant
+scenario: 安全性規定管理員在編輯或刪除任何 Conditional Access 政策之前，必須通過 FIDO2 passkey、Windows Hello for Business 或 Certificate-Based Authentication 檢查，即使他們已使用 Microsoft Authenticator 推播 MFA 登入 Entra 管理中心也一樣。
+question: 哪組功能可以強制執行這項即時檢查？
+options:
+- id: a
+  text: 將 Persistent browser session 設為 Always persistent
+- id: b
+  text: 在 SharePoint Online 中使用 App-enforced restrictions
+- id: c
+  text: 將 Authentication context 與 Protected actions 搭配使用，並設定要求 Phishing-resistant MFA 的 Conditional Access 政策
+- id: d
+  text: 設定以 SMS 為目標的 Registration campaign
+explanation:
+  correct: Protected actions 會將特定 Entra 管理權限（例如修改 Conditional Access 政策）連結至 Authentication context，並由要求 Phishing-resistant MFA 的 Conditional Access 政策提供支援。
+  wrong:
+    a: Persistent browser sessions 控制瀏覽器 Cookie 的持續時間，不會執行管理員權限的逐步驗證。
+    b: App-enforced restrictions 會限制未受管理裝置在 SharePoint 和 Exchange 中的下載行為。
+    d: Registration campaigns 會提示使用者註冊 Authenticator 或 FIDO2，不會限制管理員寫入操作。

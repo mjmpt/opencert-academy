@@ -1,0 +1,16 @@
+id: sc100-q-0002
+exam: sc-100
+lang: es
+scenario: "Una organización protege sus Azure VMs y bases de datos SQL de producción con Azure Backup en un Recovery Services vault. La dirección quiere garantías de que, incluso si un atacante compromete una cuenta con el rol Subscription Owner, no pueda acortar la retención de copias de seguridad ni deshabilitar la eliminación temporal (soft delete)."
+question: "¿Qué diseño de arquitectura impide que una cuenta Subscription Owner comprometida altere los puntos de recuperación?"
+options:
+  - { id: a, text: "Habilitar la replicación continua de Azure Site Recovery hacia una región secundaria emparejada" }
+  - { id: b, text: "Configurar Locked Immutable Vault con Always-on Soft Delete y autorización multiusuario mediante un Resource Guard en una suscripción separada" }
+  - { id: c, text: "Mover el Recovery Services vault al mismo grupo de recursos que las VMs de producción y asignar RBAC Reader" }
+  - { id: d, text: "Habilitar claves de cifrado administradas por Microsoft en el Recovery Services vault" }
+explanation:
+  correct: "Un Immutable Vault bloqueado impide acortar la retención o eliminar puntos de recuperación, Always-on Soft Delete no se puede deshabilitar y un Resource Guard en otro límite de privilegios exige autorización multiusuario."
+  wrong:
+    a: "Site Recovery replica de inmediato las eliminaciones y el cifrado por ransomware, y no protege las directivas de retención de copias de seguridad."
+    c: "Un Subscription Owner anula los permisos a nivel de grupo de recursos salvo que esté separado mediante un Resource Guard en otro límite de privilegios."
+    d: "Las claves de cifrado predeterminadas protegen el almacenamiento en reposo, pero no bloquean las operaciones de retención o eliminación en el plano de control."

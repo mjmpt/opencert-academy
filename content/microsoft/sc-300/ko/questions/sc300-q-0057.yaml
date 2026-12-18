@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: ko
+scenario: 관리자가 Require approval to activate를 사용하도록 설정해 Global Administrator에 PIM을 구성했습니다. 적격 사용자가 월요일 오전 9시에 활성화 요청을 제출했으며, 지정된 승인자 두 명은 화요일 오전 11시까지 자리를 비웁니다.
+question: 대기 중인 PIM 활성화 요청은 어떻게 되나요?
+options:
+- id: a
+  text: 구성할 수 없는 24시간 승인 기간이 지나면 요청이 만료되며, 사용자가 다시 제출해야 함
+- id: b
+  text: 24시간이 지나면 요청이 자동 승인됨
+- id: c
+  text: 승인자가 로그인할 때까지 요청이 7일 동안 대기 상태로 유지됨
+- id: d
+  text: PIM이 사용자를 Permanent Active로 자동 전환함
+explanation:
+  correct: 대기 중인 PIM 활성화 승인 요청은 구성할 수 없는 24시간의 기간이 지나면 자동 만료되므로 적격 사용자가 새 요청을 제출해야 합니다.
+  wrong:
+    b: PIM은 만료된 요청을 자동 승인하지 않습니다.
+    c: PIM 승인 요청은 7일 동안 열려 있지 않습니다.
+    d: PIM은 승인되지 않은 요청을 Permanent Active로 승격하지 않습니다.

@@ -1,0 +1,16 @@
+id: sc300-q-0062
+exam: sc-300
+lang: de
+scenario: "Ein SOC-Analyst öffnet Log Analytics, um zu untersuchen, warum sich ein Azure DevOps-Dienstprinzipal über Nacht nicht authentifizieren konnte, aber eine Abfrage der Tabelle SigninLogs liefert null Zeilen für den Dienstprinzipal."
+question: "Welche Tabelle sollte der Analyst in Log Analytics abfragen, und welche Diagnosekategorie muss aktiviert sein?"
+options:
+  - { id: a, text: "Tabelle AuditLogs / Kategorie AuditLogs" }
+  - { id: b, text: "Tabelle AADServicePrincipalSignInLogs / Kategorie ServicePrincipalSignInLogs" }
+  - { id: c, text: "Tabelle AADNonInteractiveUserSignInLogs / Kategorie NonInteractiveUserSignInLogs" }
+  - { id: d, text: "Tabelle AADProvisioningLogs / Kategorie ProvisioningLogs" }
+explanation:
+  correct: "Authentifizierungen von Dienstprinzipalen werden getrennt von interaktiven Benutzer-SigninLogs in der Kategorie ServicePrincipalSignInLogs und der Log Analytics-Tabelle AADServicePrincipalSignInLogs aufgezeichnet."
+  wrong:
+    a: "AuditLogs erfasst Änderungen an Verzeichnisobjekten statt Token-Anmeldeversuchen."
+    c: "AADNonInteractiveUserSignInLogs verfolgt Hintergrund-Tokenaktualisierungen für menschliche Benutzerkonten, nicht für Dienstprinzipale."
+    d: "AADProvisioningLogs erfasst SCIM- und HR-Benutzer- oder Gruppenbereitstellungsereignisse."

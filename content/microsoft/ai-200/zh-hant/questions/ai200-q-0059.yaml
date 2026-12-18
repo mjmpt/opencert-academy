@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: zh-hant
+scenario: Worker Function 在處理 Service Bus 訊息時擲回例外狀況。您需要追溯到 rag-gateway 中確切的 API 要求，並在 Log Analytics 中檢查 Cosmos DB 429 節流記錄。
+question: 哪兩種機制可實現端對端關聯，並查看 PaaS 節流情形？
+options:
+- id: a
+  text: 針對每次 Cosmos DB 項目讀取都查詢 AzureActivity
+- id: b
+  text: 依 HTTP Port 80 關聯資料列，並等待 Cosmos DB 記錄自動串流至 AppDependencies
+- id: c
+  text: 依 OperationId 篩選並合併 Application Insights 資料表，並在 Cosmos DB 上設定 Azure Diagnostic Settings，將資料傳送至 Log Analytics 工作區
+- id: d
+  text: 停用 OpenTelemetry 內容傳播，讓每個服務產生唯一的 OperationId
+explanation:
+  correct: OperationId 會關聯 AppRequests、AppDependencies 和 AppExceptions 中的每個服務跳接；Cosmos DB 這類 PaaS 資源則必須設定 Diagnostic Settings，才能將資料平面和 429 記錄傳送至 Log Analytics。
+  wrong:
+    a: AzureActivity 追蹤 ARM 控制平面作業，不追蹤資料平面的 RU 節流。
+    b: Cosmos DB 內部的 429 診斷詳細資料需要設定 Diagnostic Settings，單靠 AppDependencies 無法取得。
+    d: 各服務使用唯一的 OperationId 會完全破壞分散式關聯。

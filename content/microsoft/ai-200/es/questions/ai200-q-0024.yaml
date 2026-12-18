@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: es
+scenario: Una tabla de PostgreSQL tiene un índice HNSW creado con vector_cosine_ops. Una consulta RAG filtra con WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, pero devuelve solo 2 filas para un tenant pequeño, aunque existen 50 filas.
+question: ¿Por qué la consulta devuelve menos de 5 filas y cómo puedes mejorar la recuperación?
+options:
+- id: a
+  text: Vuelve a crear el índice como IVFFlat en una tabla vacía antes de insertar filas
+- id: b
+  text: El operador <=> calcula la distancia L2 en lugar de la distancia coseno; cambia el índice a vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 limita el número de escaneos del índice antes de comprobar tenant_id
+- id: d
+  text: El índice HNSW aplica el filtro después de inspeccionar los candidatos de ef_search; aumenta hnsw.ef_search con SET LOCAL dentro de la transacción o habilita los escaneos iterativos del índice
+explanation:
+  correct: Los índices ANN inspeccionan los vecinos globales más cercanos de ef_search antes de filtrar por tenant_id; aumentar hnsw.ef_search (con alcance limitado mediante SET LOCAL) o usar escaneos iterativos permite buscar más profundamente hasta encontrar 5 coincidencias para LIMIT 5.
+  wrong:
+    a: Crear IVFFlat en una tabla vacía produce clústeres k-means degenerados y una recuperación peor.
+    b: <=> es el operador de distancia coseno y se combina correctamente con vector_cosine_ops; cambiar a vector_l2_ops deshabilitaría el uso del índice.
+    c: LIMIT 5 limita las filas de salida después del filtro WHERE, no es la causa raíz de los resultados insuficientes; un ef_search bajo reduce demasiado el conjunto de candidatos.

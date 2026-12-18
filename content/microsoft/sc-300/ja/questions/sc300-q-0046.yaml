@@ -1,0 +1,20 @@
+id: sc300-q-0046
+exam: sc-300
+lang: ja
+scenario: Microsoft Defender for Cloud Apps の OAuth アプリ ポリシーが、60 個のメールボックスに対して高い特権を持つ Mail.ReadWrite アクセス許可を保持している未検証のサードパーティ アプリについてアラートを出します。SOC アナリストが Ban app をクリックします。
+question: OAuth アプリを禁止すると、Microsoft Entra ID では何が起こりますか？
+options:
+- id: a
+  text: 同意したユーザー アカウントが完全に削除される
+- id: b
+  text: 関連付けられた Enterprise application (service principal) が Microsoft Entra ID でユーザーのサインインに対して無効になる
+- id: c
+  text: そのアプリの Cloud Discovery ログのみが消去される
+- id: d
+  text: テナント内のすべての Conditional Access ポリシーがリセットされる
+explanation:
+  correct: Defender for Cloud Apps で OAuth アプリを禁止すると、Microsoft Entra ID 内の対応する Enterprise application (service principal) が無効になり、それ以降のアクセスがブロックされます。
+  wrong:
+    a: ユーザー アカウントはそのまま残り、無効になるのは悪意のある、または承認されていない OAuth アプリのみです。
+    c: アプリを禁止するとアプリの実行が無効になりますが、検出ログは消去されません。
+    d: OAuth アプリを禁止しても、Conditional Access ポリシーがリセットされることはありません。

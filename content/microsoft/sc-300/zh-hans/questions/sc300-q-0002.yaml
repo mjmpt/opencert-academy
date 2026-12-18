@@ -1,0 +1,16 @@
+id: sc300-q-0002
+exam: sc-300
+lang: zh-hans
+scenario: "某医疗保健租户将高管账户和应急 (break-glass) 账户放入一个容器中，使租户范围的 User Administrator 甚至 Global Administrator 都无法修改这些账户，除非在该容器内获得显式角色分配。"
+question: "您应配置什么？"
+options:
+  - { id: a, text: "动态管理单元" }
+  - { id: b, text: "受限管理单元 (restricted management administrative unit)" }
+  - { id: c, text: "目录作用域的自定义 Microsoft Entra 角色" }
+  - { id: d, text: "可分配角色的安全组" }
+explanation:
+  correct: "受限管理单元会阻止未在该管理单元上获得显式角色的目录范围管理员（包括 Global Administrator）修改受保护的对象。"
+  wrong:
+    a: "标准动态管理单元用于委派权限，但不会阻止租户范围的管理员修改对象。"
+    c: "自定义角色用于授予权限，无法阻止现有的租户范围 Global Administrator。"
+    d: "可分配角色的安全组允许将角色分配给组，而不是保护成员对象免受租户管理员修改。"

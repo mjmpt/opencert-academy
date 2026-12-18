@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: pt-br
+scenario: Você precisa testar uma nova revisão de imagem do Container App em produção com 15% do tráfego HTTP ativo, mantendo 85% na revisão estável e fornecendo à equipe de QA uma URL dedicada para testes diretos.
+question: Como você deve configurar o Container App?
+options:
+- id: a
+  text: Usar o modo de revisão única e anexar duas labels à revisão ativa
+- id: b
+  text: Usar uma regra de escala HTTP com concurrentRequests definido como 15
+- id: c
+  text: Implantar dois Container Apps separados em ambientes dentro da mesma rede virtual
+- id: d
+  text: Habilitar o modo de várias revisões, atribuir pesos de tráfego de 85/15 e adicionar uma label à revisão canary
+explanation:
+  correct: O modo de várias revisões mantém ambas as revisões ativas ao mesmo tempo, permitindo dividir os pesos do tráfego, cuja soma deve ser 100%, e atribuir uma URL de label para testes diretos pela equipe de QA.
+  wrong:
+    a: O modo de revisão única executa apenas uma revisão ativa de cada vez e não pode dividir o tráfego entre duas revisões.
+    b: As regras de escala controlam o número de réplicas por revisão, não o roteamento percentual do tráfego entre revisões.
+    c: Ambientes separados isolam os apps por completo, em vez de dividir o tráfego de entrada entre revisões de um mesmo app.

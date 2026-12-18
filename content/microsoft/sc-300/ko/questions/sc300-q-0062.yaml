@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: ko
+scenario: SOC 분석가가 Log Analytics를 열어 Azure DevOps 서비스 주체가 밤사이 인증에 실패한 이유를 조사하고 있지만, SigninLogs 테이블을 쿼리해도 해당 서비스 주체의 행이 반환되지 않습니다.
+question: 분석가는 Log Analytics에서 어떤 테이블을 쿼리해야 하며, 어떤 진단 범주를 사용하도록 설정해야 합니까?
+options:
+- id: a
+  text: AuditLogs 테이블 / AuditLogs 범주
+- id: b
+  text: AADServicePrincipalSignInLogs 테이블 / ServicePrincipalSignInLogs 범주
+- id: c
+  text: AADNonInteractiveUserSignInLogs 테이블 / NonInteractiveUserSignInLogs 범주
+- id: d
+  text: AADProvisioningLogs 테이블 / ProvisioningLogs 범주
+explanation:
+  correct: 서비스 주체 인증은 대화형 사용자 SigninLogs와 별도로 기록되며, ServicePrincipalSignInLogs 범주와 AADServicePrincipalSignInLogs Log Analytics 테이블에 저장됩니다.
+  wrong:
+    a: AuditLogs는 토큰 로그인 시도가 아니라 디렉터리 개체의 변경 사항을 기록합니다.
+    c: AADNonInteractiveUserSignInLogs는 서비스 주체가 아니라 사용자 계정의 백그라운드 토큰 새로 고침을 추적합니다.
+    d: AADProvisioningLogs는 SCIM 및 HR 사용자와 그룹 프로비저닝 이벤트를 기록합니다.

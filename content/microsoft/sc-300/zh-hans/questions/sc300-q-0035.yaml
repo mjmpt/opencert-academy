@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: zh-hans
+scenario: Azure 工程师已对一台 Azure VM 拥有 Contributor 权限，现在需要符合最低特权原则的 Azure RBAC 角色，以便将现有的用户分配托管身份附加到该 VM，同时不能创建或删除托管身份。
+question: 应分配哪个 Azure RBAC 角色？
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: Managed Identity Operator 允许读取现有用户分配托管身份并将其分配给计算资源，但不能创建或删除身份。
+  wrong:
+    a: Owner 提供对订阅和资源的完全控制，违反最低特权原则。
+    b: Managed Identity Contributor 允许创建和删除用户分配托管身份。
+    d: User Access Administrator 用于管理 Azure RBAC 角色分配，而非将托管身份分配给 VM。

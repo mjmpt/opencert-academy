@@ -1,0 +1,20 @@
+id: ghc-q-0027
+exam: github-copilot
+lang: pt-br
+scenario: Um auditor de segurança pede para inspecionar todas as alterações de políticas do Copilot e ações de agents do GitHub.com dos últimos 90 dias, além de verificar se um desenvolvedor colou código proprietário em um prompt local do Copilot Chat no VS Code ontem.
+question: O que o administrador corporativo pode recuperar do log de auditoria do GitHub Enterprise?
+options:
+- id: a
+  text: Somente exclusões de atribuições de licenças, pois as ações de agents nunca são registradas
+- id: b
+  text: Todos os prompts de chat locais do VS Code e as conclusões inline dos últimos 365 dias
+- id: c
+  text: Alterações de políticas (`action:copilot`) e ações de agents do GitHub.com (`actor:Copilot`), mas não prompts de chat da IDE local
+- id: d
+  text: Prompts locais do Copilot CLI, desde que o usuário tenha habilitado a conclusão de comandos bash
+explanation:
+  correct: O log de auditoria retém por 180 dias os eventos de plano, política e licença do Copilot (`action:copilot`) e a atividade de agents no GitHub.com (`actor:Copilot`), mas exclui explicitamente os prompts de sessões de clientes locais.
+  wrong:
+    a: A atividade de agents no GitHub.com é registrada e pode ser pesquisada com `actor:Copilot`.
+    b: Os logs de auditoria são retidos por 180 dias e nunca armazenam prompts da IDE local nem conclusões inline.
+    d: A conclusão de comandos do shell não registra os prompts locais do CLI no log de auditoria do GitHub Enterprise.

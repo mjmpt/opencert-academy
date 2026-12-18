@@ -1,0 +1,16 @@
+id: sc300-q-0019
+exam: sc-300
+lang: fr
+scenario: "Les utilisateurs équipés d'ordinateurs portables Windows 11 joints à Microsoft Entra s'authentifient avec Windows Hello for Business et ont besoin d'une authentification unique (SSO) vers des partages de fichiers SMB locaux et Azure Files sans déployer de PKI d'entreprise interne."
+question: "Quel modèle d'approbation Windows Hello for Business devez-vous déployer ?"
+options:
+  - { id: a, text: "Relais NTLM hérité" }
+  - { id: b, text: "Approbation par certificat (Certificate trust) avec une autorité de certification racine d'entreprise locale" }
+  - { id: c, text: "Cloud Kerberos trust utilisant Microsoft Entra Kerberos" }
+  - { id: d, text: "SMS OTP avec SSPR" }
+explanation:
+  correct: "Cloud Kerberos trust utilise Microsoft Entra Kerberos comme KDC cloud pour émettre des TGT Kerberos partiels destinés aux partages SMB locaux et à Azure Files sans nécessiter de PKI interne."
+  wrong:
+    a: "NTLM ne fournit pas le SSO Kerberos de Windows Hello for Business."
+    b: "L'approbation par certificat impose le déploiement et la maintenance d'une PKI d'entreprise pour les certificats des utilisateurs et des contrôleurs de domaine."
+    d: "SMS OTP et SSPR n'émettent pas de tickets Kerberos pour les partages de fichiers SMB."

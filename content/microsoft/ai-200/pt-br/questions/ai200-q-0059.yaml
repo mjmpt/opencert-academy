@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: pt-br
+scenario: Uma Function worker lança uma exceção ao processar uma mensagem do Service Bus, e você precisa rastrear a solicitação até a chamada de API exata em rag-gateway e também inspecionar logs de limitação de taxa 429 do Cosmos DB no Log Analytics.
+question: Quais dois mecanismos permitem a correlação de ponta a ponta e a visibilidade da limitação de taxa de PaaS?
+options:
+- id: a
+  text: Consultar AzureActivity para cada leitura individual de item do Cosmos DB
+- id: b
+  text: Correlacionar linhas pela porta HTTP 80 e aguardar os logs do Cosmos DB serem enviados automaticamente para AppDependencies
+- id: c
+  text: Filtrar e unir tabelas do Application Insights por OperationId e configurar Azure Diagnostic Settings no Cosmos DB com destino ao workspace do Log Analytics
+- id: d
+  text: Desabilitar a propagação de contexto do OpenTelemetry para que cada serviço gere um OperationId exclusivo
+explanation:
+  correct: OperationId vincula cada etapa entre serviços em AppRequests, AppDependencies e AppExceptions, enquanto Azure Diagnostic Settings precisa ser configurado nos recursos PaaS, como o Cosmos DB, para enviar logs do plano de dados e de respostas 429 ao Log Analytics.
+  wrong:
+    a: AzureActivity monitora operações de plano de controle do ARM, não a limitação de taxa de RU do plano de dados.
+    b: Os detalhes de diagnóstico internos das respostas 429 do Cosmos DB exigem Azure Diagnostic Settings e não são expostos somente por AppDependencies.
+    d: OperationIds exclusivos por serviço interrompem completamente a correlação distribuída.

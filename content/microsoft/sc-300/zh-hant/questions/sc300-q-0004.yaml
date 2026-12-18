@@ -1,0 +1,20 @@
+id: sc300-q-0004
+exam: sc-300
+lang: zh-hant
+scenario: 某系統管理員持有範圍限定為 North Administrative Unit (AU) 的 Helpdesk Administrator 角色，以及範圍限定為租用戶目錄的 User Administrator 角色。目標使用者屬於一個已加入 North AU 的安全性群組，但使用者物件本身並非 AU 的直接成員。
+question: 該系統管理員對目標使用者有哪些有效權限？
+options:
+- id: a
+  text: 系統管理員只能管理該安全性群組，不能管理租用戶中的任何使用者
+- id: b
+  text: 系統管理員只能透過 North AU 中的 Helpdesk Administrator 指派來管理該使用者
+- id: c
+  text: 由於 AU 範圍會覆寫目錄範圍，系統管理員對目標使用者沒有任何權限
+- id: d
+  text: 系統管理員因為目錄範圍的 User Administrator 角色而能重設目標使用者的密碼
+explanation:
+  correct: 有效權限是所有啟用中指派的聯集；目錄範圍的 User Administrator 指派涵蓋租用戶中所有非 RMAU 使用者。
+  wrong:
+    a: 目錄範圍的 User Administrator 仍具有全租用戶範圍的使用者管理權限。
+    b: 將群組加入 AU，不會讓群組中的使用者受到 AU 範圍的使用者管理；使用者物件必須直接位於 AU 中。
+    c: 標準 AU 的權限會與目錄層級角色累加，永遠不會扣除目錄範圍的權限。

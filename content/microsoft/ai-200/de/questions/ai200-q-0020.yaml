@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: de
+scenario: Ein Entwickler schreibt eine Cosmos DB SQL-Abfrage mit VectorDistance(c.contentVector, @queryVec), um passende Textblöcke zu finden, bemerkt jedoch einen hohen RU-Verbrauch und langsame Antworten.
+question: Welche wichtige SQL-Klausel ist in der VectorDistance-Abfrage erforderlich, um RU-Kosten und Latenz zu begrenzen?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: SELECT TOP N zusammen mit ORDER BY VectorDistance(c.contentVector, @queryVec)
+explanation:
+  correct: Microsoft Learn verlangt ausdrücklich, ORDER BY VectorDistance(...) mit einer TOP N-Klausel zu kombinieren. So endet die Vektorsuche nach den N nächsten Treffern, statt übermäßig viele Ergebnisse zu durchsuchen.
+  wrong:
+    a: GROUP BY begrenzt die Suche nach nächstgelegenen Nachbarn nicht.
+    b: SELECT DISTINCT * verursacht zusätzlichen Aufwand für die Duplikatentfernung, begrenzt aber nicht die Ergebnisse der Suche nach nächstgelegenen Nachbarn.
+    c: 10.000 Ergebnisse zurückzugeben, widerspricht dem Top-k-Abruf und erhöht die RU-Kosten.

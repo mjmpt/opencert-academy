@@ -1,0 +1,20 @@
+id: ghc-q-0055
+exam: github-copilot
+lang: ko
+scenario: 엔터프라이즈가 GitHub Copilot Business를 구매하고 Microsoft와 GitHub의 Copilot Copyright Commitment(계약상 IP 면책)를 계속 적용받으려 합니다.
+question: 엔터프라이즈가 유지해야 하는 기술 정책 조건은 무엇인가요?
+options:
+- id: a
+  text: 개발자에게 Business 좌석 대신 개인 Copilot Free 좌석을 할당합니다
+- id: b
+  text: 모든 조직에서 `Suggestions matching public code`를 `Allow`로 변경합니다
+- id: c
+  text: 공개 코드와 일치하는 제안 차단을 포함해 기본 제공 안전 필터와 완화 조치를 활성화 상태로 유지하고, 고의로 침해를 일으키지 않습니다
+- id: d
+  text: 모든 저장소에서 CodeQL과 secret scanning을 비활성화합니다
+explanation:
+  correct: Copilot Copyright Commitment에 따른 계약상 IP 보호는 상용 Business 또는 Enterprise 요금제에만 적용됩니다. 고객은 공개 코드 필터링과 같은 기본 제공 완화 조치를 활성화 상태로 유지하고, 침해 자료를 고의로 생성하지 않아야 합니다.
+  wrong:
+    a: Copilot Free는 상용 엔터프라이즈 IP 면책 약관의 적용 대상이 아닙니다.
+    b: 공개 코드 차단을 끄면 IP 면책에 필요한 완화 조치가 비활성화됩니다.
+    d: 보안 스캔을 비활성화하면 계약상 완화 조치를 충족하는 것이 아니라 안전 제어가 약화됩니다.

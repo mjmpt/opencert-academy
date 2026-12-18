@@ -1,0 +1,20 @@
+id: sc300-q-0003
+exam: sc-300
+lang: zh-hant
+scenario: 您需要建立自訂 Microsoft Entra 角色，讓 DevOps 工程師能更新單一 App registration 的認證，而不授予其編輯其他 App registration 的權限。
+question: 哪一組必要條件和步驟可滿足此需求？
+options:
+- id: a
+  text: 複製內建的 Application Administrator 角色，並將其範圍設為目錄
+- id: b
+  text: 將工程師加入包含該 App registration 的標準 administrative unit
+- id: c
+  text: 從頭建立具有認證更新權限的自訂角色，並將其範圍限定為該單一 App registration
+- id: d
+  text: 在 User settings 中將 Users can register applications 設為 Yes
+explanation:
+  correct: 建立自訂角色需要 P1 或 P2 授權及 Privileged Role Administrator 角色，而且無法複製內建角色；從頭建立具有認證更新權限的自訂角色後，可將其範圍限定為單一 App registration。
+  wrong:
+    a: 在 Microsoft Entra ID 中，無法複製內建角色來建立自訂角色。
+    b: Administrative unit 支援使用者、群組和裝置，不支援 App registration。
+    d: 允許所有使用者註冊應用程式，不會授予其更新現有公司應用程式認證的權限。

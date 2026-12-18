@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: it
+scenario: Un'applicazione RAG archivia attributi flessibili dei documenti, come department, region e tags, in PostgreSQL e filtra spesso le query usando predicati di contenimento.
+question: Quale combinazione di tipo di colonna e indice offre il filtraggio dei metadati più rapido?
+options:
+- id: a
+  text: Colonna TEXT con indice B-tree e LIKE '%department%'
+- id: b
+  text: Colonna JSON con indice HNSW
+- id: c
+  text: Colonna JSONB con indice GIN e operatore di contenimento @>
+- id: d
+  text: Colonna BYTEA con indice hash parziale
+explanation:
+  correct: JSONB archivia JSON binario analizzato, supporta l'indicizzazione GIN e accelera le query di contenimento @>, evitando le scansioni complete della tabella causate da LIKE con carattere jolly iniziale.
+  wrong:
+    a: LIKE '%...%' con carattere jolly iniziale non può usare un indice B-tree standard.
+    b: JSON semplice non supporta gli indici GIN e HNSW serve per la similarità vettoriale, non per gli attributi JSON.
+    d: Le colonne BYTEA opache non possono indicizzare il contenimento di coppie chiave-valore JSON.

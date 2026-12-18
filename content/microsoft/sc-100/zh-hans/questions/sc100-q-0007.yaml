@@ -1,0 +1,20 @@
+id: sc100-q-0007
+exam: sc-100
+lang: zh-hans
+scenario: 某组织希望防止即将离职的员工将知识产权外传到 USB 驱动器或个人云存储，同时不影响低风险员工的日常工程协作。
+question: 哪项 Microsoft Purview 功能可根据用户风险行为动态调整 DLP 强制措施？
+options:
+- id: a
+  text: Azure DDoS IP Protection
+- id: b
+  text: Microsoft Defender External Attack Surface Management
+- id: c
+  text: 集成 Insider Risk Management 与 Purview DLP 的 Microsoft Purview Adaptive Protection
+- id: d
+  text: Azure Virtual Network Manager Security Admin Rules
+explanation:
+  correct: Adaptive Protection 将 Microsoft Purview Insider Risk Management 的严重性级别直接关联到 Purview DLP 和 Conditional Access，因此可以自动阻止高风险的离职用户，同时不妨碍低风险同事的工作。
+  wrong:
+    a: DDoS Protection 用于缓解第 3 层和第 4 层的流量洪泛攻击。
+    b: Defender EASM 发现公开的外部互联网资产，不用于检测内部用户的数据外传风险。
+    d: AVNM 用于强制实施 Azure VNet 网络规则，不用于终结点 USB 或云上传 DLP。

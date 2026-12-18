@@ -1,0 +1,20 @@
+id: sc300-q-0024
+exam: sc-300
+lang: es
+scenario: Un empleado sale de la oficina corporativa con un token de acceso activo de SharePoint Online y se conecta desde la dirección IP de una cafetería que no es de confianza. Una directiva de Conditional Access bloquea el acceso fuera de las Named locations de confianza en All cloud apps.
+question: ¿Qué capacidad rechaza el token de acceso almacenado en caché casi en tiempo real cuando cambia la IP del cliente?
+options:
+- id: a
+  text: Colecciones de aplicaciones de My Apps
+- id: b
+  text: Directiva de expiración de grupos
+- id: c
+  text: Password writeback
+- id: d
+  text: Aplicación estricta de ubicaciones con Continuous Access Evaluation (CAE)
+explanation:
+  correct: Los servicios compatibles con CAE, como SharePoint Online, evalúan de inmediato los cambios de ubicación en función de las Named locations cuando el ámbito es All cloud apps y rechazan los tokens almacenados en caché fuera de las redes de confianza.
+  wrong:
+    a: Las colecciones de aplicaciones organizan las pestañas del portal My Apps.
+    b: La expiración de grupos administra el ciclo de vida de los grupos de Microsoft 365, no las comprobaciones de ubicación de los tokens.
+    c: Password writeback sincroniza los restablecimientos de SSPR con AD DS.

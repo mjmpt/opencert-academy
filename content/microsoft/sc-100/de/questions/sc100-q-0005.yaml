@@ -1,0 +1,16 @@
+id: sc100-q-0005
+exam: sc-100
+lang: de
+scenario: "Nach zwei Unternehmensübernahmen benötigt ein CISO ein visuelles Referenzmodell, das zeigt, wie Zero-Trust-Identitäten, SecOps, Cloud-Posture, OT und Firewalls von Drittanbietern in der hybriden Umgebung zusammenspielen."
+question: "Welche Microsoft-Ressource sollten Sie als primären Architekturentwurf verwenden?"
+options:
+  - { id: a, text: "Microsoft Cybersecurity Reference Architectures (MCRA)" }
+  - { id: b, text: "Microsoft Entra Verified ID Issuer Schema" }
+  - { id: c, text: "Azure Pricing Calculator" }
+  - { id: d, text: "Administrative Gruppenrichtlinienvorlage für Windows LAPS" }
+explanation:
+  correct: "MCRA bietet durchgängige visuelle Referenzarchitekturen nach Zero Trust für Hybrid-, Multicloud-, SaaS-, OT- und KI-Funktionen."
+  wrong:
+    b: "Verified ID definiert die dezentrale Ausstellung von Anmeldeinformationen und keine unternehmensweiten Referenzarchitekturen."
+    c: "Der Pricing Calculator schätzt Cloud-Kosten ohne Abbildung von Sicherheitsarchitektur-Funktionen."
+    d: "Windows LAPS verwaltet lokale Administratorkennwörter auf Windows-Endgeräten."

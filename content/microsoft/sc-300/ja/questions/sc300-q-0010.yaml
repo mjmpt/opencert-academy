@@ -1,0 +1,20 @@
+id: sc300-q-0010
+exam: sc-300
+lang: ja
+scenario: すでに招待され、SharePoint と Teams のアクセス許可が付与されている外部 B2B パートナーが転職し、新しい勤務先のメール アドレスを使うようになりました。既存のアクセス許可と Teams の履歴はすべて維持する必要があります。
+question: Microsoft Entra 管理センターで何を行うべきですか？
+options:
+- id: a
+  text: ゲスト アカウントを削除して、新しい B2B 招待を送信する
+- id: b
+  text: ゲストのメール アドレスを更新し、Reset redemption status を選択する
+- id: c
+  text: ゲスト アカウントの UserType を Guest から Member に変更する
+- id: d
+  text: Default cross-tenant settings で B2B direct connect を有効にする
+explanation:
+  correct: Reset redemption status を実行すると、既存のゲスト オブジェクト ID、グループ メンバーシップ、アクセス許可を維持したまま、更新されたメール アドレスに新しい招待リンクを送信できます。
+  wrong:
+    a: ゲストを削除して作り直すと新しいオブジェクト ID が生成され、既存のアクセス許可とチャット履歴が失われます。
+    c: UserType を変更しても、外部認証メール アドレスは更新されず、パートナーの ID も再リンクされません。
+    d: B2B direct connect はゲスト オブジェクトを使わない Teams 共有チャネルに適用されるため、既存のゲストのメール アドレスの問題は解決しません。

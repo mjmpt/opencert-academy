@@ -1,0 +1,20 @@
+id: ghc-q-0056
+exam: github-copilot
+lang: ko
+scenario: 저장소 관리자가 조직 소유 저장소에서 **Repository Settings > Copilot > Content exclusion**을 열었더니 편집 또는 삭제 버튼이 없는 회색 상자에 `"*.pem"`이 표시됩니다.
+question: 이 규칙은 저장소 설정에서 왜 읽기 전용인가요?
+options:
+- id: a
+  text: 저장소가 조직이 아닌 개인 계정에 속합니다
+- id: b
+  text: GitHub는 `.pem` 패턴을 `.copilotignore` 파일로만 편집하도록 지원합니다
+- id: c
+  text: Content exclusion 규칙은 처음 만든 뒤 24시간이 지나면 영구적으로 잠깁니다
+- id: d
+  text: 상위 조직 또는 엔터프라이즈의 content exclusion 설정에서 상속된 규칙이므로 저장소 관리자가 덮어쓸 수 없습니다
+explanation:
+  correct: 상위 조직이나 엔터프라이즈에서 상속된 규칙은 저장소의 Content exclusion 페이지에 읽기 전용 회색 상자로 표시됩니다. 따라서 저장소 관리자는 상위 수준에서 지정한 제외를 약화할 수 없습니다.
+  wrong:
+    a: 개인 저장소에는 저장소 수준의 content exclusion 설정이 없습니다.
+    b: GitHub는 `.copilotignore`를 사용하지 않습니다. 조직 소유자는 Organization Settings에서 조직 수준 규칙을 편집합니다.
+    c: 조직 소유자는 언제든지 조직 제외 설정을 업데이트할 수 있습니다.

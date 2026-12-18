@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: zh-hant
+scenario: Python Function App 需要無伺服器的 scale-to-zero 計費、與 Azure Database for PostgreSQL 的私人虛擬網路整合、每個執行個體 2048 MB 記憶體，以及為其 HTTP 群組設定 always-ready 執行個體。
+question: 哪個 Azure Functions hosting plan 符合所有這些需求？
+options:
+- id: a
+  text: Classic Consumption plan
+- id: b
+  text: Static Web Apps managed functions
+- id: c
+  text: 未設定 autoscale 的 Basic App Service Dedicated plan
+- id: d
+  text: Flex Consumption plan
+explanation:
+  correct: Flex Consumption 支援無伺服器的 scale-to-zero、VNet 整合、可選記憶體大小（512、2048 或 4096 MB），以及依群組設定的 always-ready 執行個體。
+  wrong:
+    a: Classic Consumption 不支援 VNet 整合、可選的 2048 MB 記憶體，也不支援 always-ready 執行個體。
+    b: Static Web Apps managed functions 不支援自訂 VNet PostgreSQL 整合，也不支援 2048 MB Flex always-ready 控制項。
+    c: Dedicated App Service plans 不會縮減至零。

@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: es
+scenario: Una empresa europea de tecnología financiera debe garantizar que los desarrolladores no puedan aprovisionar recursos de Azure fuera de las regiones de la UE y que cada Key Vault recién creado implemente automáticamente configuraciones de diagnóstico que envíen los registros AuditEvent al workspace central Management Log Analytics.
+question: ¿Qué efectos de Azure Policy deberían configurarse en la iniciativa de cumplimiento?
+options:
+- id: a
+  text: Azure RBAC Contributor asignado en Tenant Root Group
+- id: b
+  text: Audit en ambas políticas sin medidas correctivas
+- id: c
+  text: Disabled en Allowed locations y Deny en las configuraciones de diagnóstico
+- id: d
+  text: Deny en la política Allowed locations y DeployIfNotExists en la política de configuraciones de diagnóstico
+explanation:
+  correct: Deny bloquea las implementaciones fuera de la UE en el momento de la admisión, mientras que DeployIfNotExists aprovisiona automáticamente las configuraciones de diagnóstico que faltan mediante una Managed Identity.
+  wrong:
+    a: RBAC Contributor controla quién puede implementar, no las restricciones regionales de recursos ni el enrutamiento automatizado de registros.
+    b: Audit registra el incumplimiento, pero no impide las implementaciones fuera de la UE ni implementa las configuraciones de diagnóstico que faltan.
+    c: Deshabilitar las comprobaciones de ubicación incumple los requisitos de residencia de datos, y Deny en las configuraciones de diagnóstico no las implementa automáticamente.

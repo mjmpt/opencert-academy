@@ -1,0 +1,16 @@
+id: sc300-q-0016
+exam: sc-300
+lang: zh-hans
+scenario: "您正在将已验证域从 AD FS 迁移到密码哈希同步。在将整个域切换为托管身份验证之前，您必须先使用一个包含 40 名用户的 IT 试点安全组测试云身份验证，同时所有其他用户继续使用 AD FS。"
+question: "您首先应配置什么？"
+options:
+  - { id: a, text: "卸载 Microsoft Entra Connect Sync 并部署 Cloud Sync" }
+  - { id: b, text: "运行 Update-MgDomain 立即将该域转换为托管域" }
+  - { id: c, text: "从 Active Directory 中删除 AZUREADSSOACC$ 计算机账户" }
+  - { id: d, text: "在 Connect Sync 中启用密码哈希同步，并将该试点组添加到“分阶段推出”(Staged rollout)" }
+explanation:
+  correct: "分阶段推出允许特定安全组在 Entra ID 中使用密码哈希同步进行身份验证，同时该域的 DNS 对其余所有用户仍保持与 AD FS 的联合。"
+  wrong:
+    a: "卸载 Connect Sync 会破坏混合同步，且分阶段推出无需这样做。"
+    b: "将域转换为托管模式会立即切换该域中的每一位用户，绕过试点阶段。"
+    c: "AZUREADSSOACC$ 支持已加入域的客户端的无缝 SSO，与 AD FS 分阶段推出无关。"

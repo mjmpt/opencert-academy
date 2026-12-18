@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: id
+scenario: Anda sedang membangun endpoint HTTP Azure Function Python v2 di function_app.py yang memvalidasi permintaan dokumen JSON, mengantrekan pesan ke Service Bus, dan mengembalikan HTTP 202 Accepted.
+question: Bagaimana Anda sebaiknya mendeklarasikan penulisan ke Service Bus dalam model decorator Python v2?
+options:
+- id: a
+  text: Tambahkan @app.route dan @app.service_bus_queue_trigger pada fungsi yang sama
+- id: b
+  text: Tambahkan @app.service_bus_queue_output bersama @app.route dan panggil out_msg.set(...) sebelum mengembalikan func.HttpResponse
+- id: c
+  text: Buat file function.json di direktori terpisah untuk decorator v2
+- id: d
+  text: Teruskan connection string Service Bus mentah langsung ke parameter queue_name
+explanation:
+  correct: Dalam model Python v2, fungsi memiliki satu trigger (@app.route) dan dapat dipasangkan dengan output binding (@app.service_bus_queue_output) menggunakan func.Out[str].set(...) sambil mengembalikan func.HttpResponse.
+  wrong:
+    a: Satu Azure Function hanya dapat memiliki satu trigger.
+    c: Model decorator Python v2 menggantikan file function.json per folder dengan decorator di function_app.py.
+    d: queue_name berisi nama antrean, sedangkan connection berisi nama app setting (bukan string rahasia mentah).

@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: zh-hant
+scenario: 員工透過雲端原生、已加入 Microsoft Entra 的 Windows 11 筆記型電腦遠端工作，無法直接連線至內部部署 Active Directory。IT 部門需要讓每部筆記型電腦的本機系統管理員帳戶使用獨一無二的複雜密碼，並在每次支援使用後自動輪替密碼。
+question: 應指定哪項解決方案？
+options:
+- id: a
+  text: 使用 Windows LAPS，將密碼備份至 Microsoft Entra ID，並透過 Intune 原則管理，設定驗證後重設
+- id: b
+  text: 使用舊版 2015 Microsoft LAPS，將純文字密碼儲存在內部部署 AD DS
+- id: c
+  text: 在 Windows Autopilot 映像中設定共用的硬編碼密碼
+- id: d
+  text: 移除所有本機帳戶並停用 Entra ID 登入
+explanation:
+  correct: 新式 Windows LAPS 支援透過 Intune 原則，將獨一無二的本機系統管理員密碼直接備份至 Microsoft Entra ID，並在驗證後自動輪替密碼。
+  wrong:
+    b: 舊版 LAPS 需要連線至內部部署 AD DS，且無法將密碼備份至 Entra ID。
+    c: 共用硬編碼密碼會讓攻擊者輕易透過 Pass-the-Hash 在整個裝置群中橫向移動。
+    d: 移除離線復原帳戶會使網路連線中斷時無法進行本機疑難排解。

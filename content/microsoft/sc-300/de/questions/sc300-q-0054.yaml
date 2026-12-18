@@ -1,0 +1,16 @@
+id: sc300-q-0054
+exam: sc-300
+lang: de
+scenario: "Ein Unternehmen konfiguriert eine vierteljährliche Zugriffsüberprüfung mit aktivierter automatischer Anwendung der Ergebnisse für eine aus dem lokalen Active Directory synchronisierte Sicherheitsgruppe. Die Prüfer lehnen 10 Benutzer ab, doch diese 10 Benutzer bleiben nach Abschluss der Überprüfung weiterhin Mitglieder."
+question: "Warum wurden die 10 Benutzer nicht automatisch entfernt?"
+options:
+  - { id: a, text: "Zugriffsüberprüfungen unterstützen nur Microsoft 365-Gruppen, keine Sicherheitsgruppen" }
+  - { id: b, text: "Die automatische Anwendung kann Mitgliedschaften von Gruppen, die aus dem lokalen Active Directory synchronisiert wurden, nicht ändern" }
+  - { id: c, text: "Die automatische Anwendung entfernt Benutzer erst nach 60 Tagen" }
+  - { id: d, text: "Den Prüfern fehlten Global Administrator-Berechtigungen" }
+explanation:
+  correct: "Lokales AD DS ist die autoritative Quelle für synchronisierte Sicherheitsgruppen, daher können Microsoft Entra-Zugriffsüberprüfungen Mitgliedschaftsentfernungen nicht automatisch in diese Gruppen zurückschreiben."
+  wrong:
+    a: "In der Cloud verwaltete Microsoft Entra-Sicherheitsgruppen unterstützen die automatische Anwendung problemlos."
+    c: "Die automatische Anwendung wird unmittelbar nach Abschluss der Überprüfung ausgeführt, nicht erst nach 60 Tagen."
+    d: "Prüfer benötigen kein Global Administrator, um die automatische Anwendung auszulösen."

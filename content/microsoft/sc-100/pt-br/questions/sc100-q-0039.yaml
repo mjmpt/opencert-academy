@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: pt-br
+scenario: Uma fábrica opera PLCs legados e HMIs SCADA que se comunicam por Modbus e S7comm. A engenharia da fábrica proíbe a instalação de agentes de endpoint ou a execução de sondas ativas de vulnerabilidade nas redes OT de Nível 1 e Nível 2.
+question: Como você deve projetar a descoberta de ativos OT/ICS e o monitoramento de ameaças?
+options:
+- id: a
+  text: Instalar agentes do Microsoft Defender for Endpoint para Windows diretamente nos PLCs
+- id: b
+  text: Agendar varreduras ativas de portas com Nmap e Nessus todas as noites em toda a sub-rede dos PLCs
+- id: c
+  text: Implantar sensores OT passivos do Microsoft Defender for IoT conectados a portas SPAN somente de recebimento ou a TAPs de rede, roteando a telemetria por meio de um proxy DMZ de Nível 3.5
+- id: d
+  text: Conectar as portas de gerenciamento dos PLCs de Nível 1 diretamente a IPs públicos do Azure
+explanation:
+  correct: Os sensores OT do Defender for IoT realizam Inspeção Profunda de Pacotes 100% passiva por meio de portas SPAN/TAP, sem enviar pacotes ativos nem instalar agentes em PLCs frágeis, e enviam relatórios por meio de um proxy DMZ de Nível 3.5.
+  wrong:
+    a: Os PLCs executam firmware proprietário e não podem hospedar agentes EDR para Windows/Linux.
+    b: A varredura ativa de portas frequentemente trava PLCs legados e interrompe as operações físicas da fábrica.
+    d: Expor controladores OT de Nível 1 diretamente à internet viola a segmentação do Modelo Purdue.

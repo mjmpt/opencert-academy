@@ -1,0 +1,20 @@
+id: ai200-q-0016
+exam: ai-200
+lang: ja
+scenario: Python サービスが Azure Cosmos DB for NoSQL に対して CosmosClient と DefaultAzureCredential を使用しています。マネージド ID には Cosmos DB アカウントの Azure Resource Manager Contributor ロールが割り当てられていますが、upsert_item は HTTP 403 Forbidden で失敗します。
+question: 403 エラーを解決するには、何を割り当てる必要がありますか？
+options:
+- id: a
+  text: アカウントレベルの Strong 整合性モード
+- id: b
+  text: リソースグループの Azure Resource Manager Owner ロール
+- id: c
+  text: Cosmos DB アカウントの Key Vault Secrets User ロール
+- id: d
+  text: アカウントまたはデータベースのスコープに Cosmos DB Built-in Data Contributor SQL RBAC ロールを割り当てる
+explanation:
+  correct: ARM Contributor が管理するのは Cosmos DB のコントロールプレーンのみです。データプレーン操作には、Cosmos DB Built-in Data Contributor などの Cosmos DB SQL RBAC ロールが必要です。
+  wrong:
+    a: 整合性レベルは読み取りレプリケーションの保証を制御するもので、認可には関係しません。
+    b: ARM Owner もコントロールプレーンのロールであり、SQL API のアイテム書き込みは許可しません。
+    c: Key Vault Secrets User は Azure Key Vault に適用されるロールであり、Cosmos DB のデータプレーン RBAC には使用できません。

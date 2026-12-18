@@ -1,0 +1,20 @@
+id: sc300-q-0054
+exam: sc-300
+lang: zh-hans
+scenario: 一家公司为一个由本地 Active Directory 同步的安全组配置季度 Access review，并启用了 Auto apply results。审阅者拒绝了 10 名用户的访问权限，但审阅结束后，这 10 名用户仍是组成员。
+question: 为什么没有自动移除这 10 名用户？
+options:
+- id: a
+  text: Access reviews 仅支持 Microsoft 365 groups，不支持安全组
+- id: b
+  text: Auto apply 无法修改从本地 Active Directory 同步的组成员资格
+- id: c
+  text: Auto apply 仅在 60 天后移除用户
+- id: d
+  text: 审阅者缺少 Global Administrator 权限
+explanation:
+  correct: 本地 AD DS 是同步安全组的权威来源，因此 Microsoft Entra access reviews 无法自动将成员移除操作写回这些组。
+  wrong:
+    a: 云端管理的 Microsoft Entra 安全组支持正常使用 Auto apply。
+    c: Auto apply 会在审阅完成后立即执行，而不是等待 60 天。
+    d: 触发 Auto apply 不需要审阅者具有 Global Administrator 权限。

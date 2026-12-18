@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: pt-br
+scenario: Um administrador cria uma nova política de Conditional Access que exige dispositivos compatíveis para Microsoft 365 e quer medir quantos sign-ins de produção seriam bloqueados ao longo de 7 dias antes de afetar qualquer usuário.
+question: Qual estado da política e ferramenta de relatórios você deve usar?
+options:
+- id: a
+  text: Defina a política como Report-only mode e examine a pasta de trabalho Conditional Access Insights and Reporting
+- id: b
+  text: Defina a política como On e peça aos usuários que relatem erros ao suporte técnico
+- id: c
+  text: Habilite Security Defaults simultaneamente com a política
+- id: d
+  text: Defina a política como Off e inspecione os Audit logs
+explanation:
+  correct: Report-only mode avalia sign-ins reais de produção sem bloquear usuários e registra o impacto nos Sign-in logs e na pasta de trabalho Conditional Access Insights and Reporting.
+  wrong:
+    b: Ativar diretamente uma nova política pode bloquear usuários de produção antes da validação.
+    c: Security Defaults não pode ser executado simultaneamente com políticas de Conditional Access.
+    d: Uma política Off não é avaliada durante os sign-ins e não gera telemetria de impacto.

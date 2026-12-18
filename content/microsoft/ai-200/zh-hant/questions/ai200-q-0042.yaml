@@ -1,0 +1,20 @@
+id: ai200-q-0042
+exam: ai-200
+lang: zh-hant
+scenario: 你正在 function_app.py 中建置 Python v2 Azure Function HTTP 端點，用來驗證 JSON 文件要求、將訊息加入 Service Bus 佇列，並回傳 HTTP 202 Accepted。
+question: 在 Python v2 decorator 模型中，應如何宣告 Service Bus 寫入？
+options:
+- id: a
+  text: 在同一個函式上同時加入 @app.route 和 @app.service_bus_queue_trigger
+- id: b
+  text: 在 @app.route 旁加入 @app.service_bus_queue_output，並在回傳 func.HttpResponse 前呼叫 out_msg.set(...)
+- id: c
+  text: 為 v2 decorators 在不同目錄中建立 function.json 檔案
+- id: d
+  text: 將原始 Service Bus 連線字串直接傳入 queue_name 參數
+explanation:
+  correct: 在 Python v2 模型中，函式有一個 trigger（@app.route），並可搭配輸出繫結（@app.service_bus_queue_output），使用 func.Out[str].set(...)，同時回傳 func.HttpResponse。
+  wrong:
+    a: 單一 Azure Function 只能有一個 trigger。
+    c: Python v2 decorator 模型以 function_app.py 中的 decorators 取代每個資料夾中的 function.json 檔案。
+    d: queue_name 會放置佇列名稱，而 connection 會放置應用程式設定名稱（不是原始機密字串）。

@@ -1,0 +1,20 @@
+id: sc100-q-0025
+exam: sc-100
+lang: zh-hant
+scenario: 遠端 Tier 0 身分識別工程師目前在隔離 VM 中管理 Microsoft Entra ID 和 Azure 訂用帳戶，而該 VM 執行於一般公司 Windows 筆記型電腦內；他們也會用該筆電讀取 Outlook 電子郵件和瀏覽網頁。
+question: 為什麼此設計不符合 Microsoft Privileged Access Workstation (PAW) 要求？應以什麼取代？
+options:
+- id: a
+  text: 若一般主機 OS 遭入侵，攻擊者便能取得管理 VM 中的按鍵輸入和記憶體；應部署專用、已強化並加入 Entra 的 PAW 硬體，並透過 Conditional Access 裝置篩選器限制存取
+- id: b
+  text: 問題只在於 VM 無法連接 Wi-Fi；改用 Ethernet 即可消除風險
+- id: c
+  text: 只要使用者每週清除瀏覽器 Cookie，一般公司筆記型電腦就適用於 Tier 0
+- id: d
+  text: 改用允許使用個人 BYOD 智慧型手機存取 Global Admin 的方式取代 PAW
+explanation:
+  correct: Clean-source 原則禁止在較低權限且不可信的主機上執行較高權限的管理 VM；遠端 Tier 0 管理員需要專用且已強化的 PAW 硬體，並搭配 WDAC 和 Conditional Access 裝置篩選器。
+  wrong:
+    b: 網路連線媒介是 Ethernet 或 Wi-Fi，都無法隔離主機記憶體，也無法防止鍵盤側錄程式影響管理 VM。
+    c: 清除 Cookie 無法保護特權權杖免於端點惡意程式或認證資料竊取。
+    d: BYOD 智慧型手機違反 Tier 0 的 Clean-source 硬體隔離要求。

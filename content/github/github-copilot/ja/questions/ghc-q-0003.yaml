@@ -1,0 +1,20 @@
+id: ghc-q-0003
+exam: github-copilot
+lang: ja
+scenario: エンジニアリングマネージャーが、本番リポジトリで有効にする前にCopilot cloud agentを評価しています。プルリクエストのレビュー前に、漏えいしたAPIキーや新たに追加された脆弱なパッケージを検出する組み込みの保護機能を求めています。
+question: プルリクエストを完了する前に、Copilot cloud agentがデフォルトで実行する保護機能はどれですか？
+options:
+- id: a
+  text: ブランチをステージング環境にデプロイし、外部の侵入テストを自動実行する
+- id: b
+  text: 未変更のテストファイルを削除した後、変更をmainに直接マージする
+- id: c
+  text: CodeQL、GitHub Advisory Databaseによる依存関係チェック、secret scanningを実行する
+- id: d
+  text: 書き込み権限のないすべてのコントリビューターに、エージェントのワークフローの承認を求める
+explanation:
+  correct: デフォルトでCopilot cloud agentは、CodeQLで変更を検証し、新しい依存関係をGitHub Advisory Databaseと照合し、secret scanningを実行します。また、Copilot code reviewによるセカンドオピニオンも得ます。
+  wrong:
+    a: Cloud agentは、外部の本番侵入テストを実行するのではなく、一時的な環境で静的解析とアドバイザリのチェックを行ってコードを検証します。
+    b: Cloud agentはcopilot/ブランチまたはPRブランチに変更をプッシュしてレビューを受けます。ブランチ保護を回避してmainに直接マージすることはありません。
+    d: 書き込み権限のないユーザーは、Copilot cloud agentを起動したり、保護されたマージを承認したりできません。

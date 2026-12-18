@@ -1,0 +1,16 @@
+id: sc100-q-0059
+exam: sc-100
+lang: de
+scenario: "Eine Azure SQL Database speichert Sozialversicherungsnummern (SSNs) von Mitarbeitenden. Die Compliance-Richtlinie untersagt Datenbankadministratoren (DBAs) und Cloud-Plattformbetreibern den Einblick in Klartext-SSNs selbst bei privilegierten SELECT-Abfragen, während die Anwendung weiterhin WHERE- und LIKE-Musterabfragen auf die SSN-Spalte benötigt."
+question: "Welche Azure-SQL-Funktion erfüllt beide Anforderungen?"
+options:
+  - { id: a, text: "Dynamic Data Masking (DDM)" }
+  - { id: b, text: "Transparent Data Encryption (TDE) mit Customer-Managed Keys" }
+  - { id: c, text: "Always Encrypted with Secure Enclaves" }
+  - { id: d, text: "Azure SQL Geo-Replication" }
+explanation:
+  correct: "Always Encrypted verschlüsselt Spaltendaten clientseitig, sodass DBAs niemals Klartext sehen, und Secure Enclaves ermöglichen reichhaltige Bereichs-, Gleichheits- und LIKE-Abfragen innerhalb isolierten Hardware- oder VBS-Speichers."
+  wrong:
+    a: "Dynamic Data Masking verschleiert Ausgaben nur für nicht privilegierte Benutzer; DBAs und Inhaber von UNMASK lesen weiterhin Klartext."
+    b: "TDE verschlüsselt Speicherdateien und Backups im Ruhezustand, doch DBAs erhalten bei Abfragen aktiver Tabellen weiterhin entschlüsselten Klartext."
+    d: "Geo-Replication repliziert Datenbanken über Regionen hinweg für Verfügbarkeit und isoliert keine Spalten vor DBAs."

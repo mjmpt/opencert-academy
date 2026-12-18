@@ -1,0 +1,16 @@
+id: sc100-q-0049
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen erlaubt Benutzern auf Reisen den Zugriff auf Salesforce und SharePoint Online über nicht verwaltete private Browser, doch die Sicherheitsrichtlinie verbietet strengstens das Herunterladen von Dateien auf nicht verwaltete Geräte."
+question: "Welche Kombination erzwingt eine Echtzeit-Download-Sperre sowohl für SharePoint Online als auch für Salesforce-Sitzungen von Drittanbietern?"
+options:
+  - { id: a, text: "Microsoft Entra Conditional Access mit Session > Use Conditional Access App Control (Sitzungsrichtlinie von Microsoft Defender for Cloud Apps)" }
+  - { id: b, text: "Azure DDoS Protection Standard im WAN der Unternehmenszentrale" }
+  - { id: c, text: "Windows LAPS mit Kennwortzurücksetzung nach Authentifizierung" }
+  - { id: d, text: "Azure Key Vault Purge Protection" }
+explanation:
+  correct: "Conditional Access App Control von Defender for Cloud Apps leitet nicht verwaltete Browsersitzungen für M365 und verbundene SaaS-Apps wie Salesforce in Echtzeit über einen Proxy, um Downloads, Kopieren und Einfügen oder Uploads zu blockieren."
+  wrong:
+    b: "DDoS Protection schützt öffentliche Azure-IPs vor volumetrischen Überlastungsangriffen."
+    c: "Windows LAPS rotiert lokale Windows-Administratorkennwörter."
+    d: "Key Vault Purge Protection verhindert das dauerhafte Löschen von Schlüsseln und Geheimnissen."

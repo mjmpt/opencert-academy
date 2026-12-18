@@ -1,0 +1,20 @@
+id: sc300-q-0056
+exam: sc-300
+lang: ja
+scenario: 管理者は Workday エンタープライズ アプリケーション向けに、Auto apply results を有効にした四半期ごとの自動 Access review を作成しました。レビュアーは12人の契約社員を拒否し、監査ログでは、その12人がアプリの Users and groups リストから削除されたことが確認されています。それでも契約社員は Workday にサインインできます。
+question: 最も考えられる原因は何ですか？
+options:
+- id: a
+  text: Fallback reviewers が有効になっていなかった
+- id: b
+  text: Workday が OIDC ではなく SAML 2.0 を使用している
+- id: c
+  text: 契約社員が PIM for Groups を通じて割り当てられていた
+- id: d
+  text: Workday エンタープライズ アプリケーションの Properties ブレードで Assignment required? が No に設定されている
+explanation:
+  correct: Assignment required? が No の場合、Microsoft Entra ID は、ユーザーがエンタープライズ アプリケーションの Users and groups リストに残っているかどうかにかかわらず、テナント内のすべてのユーザーにトークンを発行します。
+  wrong:
+    a: レビューは完了し、ユーザーがリストから削除されているため、レビュアーが応答しなかったことが原因ではありません。
+    b: SAML 2.0 と OIDC はどちらも、Assignment required? が Yes に設定されていれば、その設定に従います。
+    c: Users and groups からユーザーを削除してもアクセスが継続するのは、Assignment required? が No に設定されている場合です。

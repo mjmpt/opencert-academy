@@ -1,0 +1,20 @@
+id: sc300-q-0016
+exam: sc-300
+lang: zh-hant
+scenario: 您正將已驗證網域從 AD FS 移轉至 Password Hash Synchronization。在將整個網域切換至 Managed authentication 之前，必須使用包含 40 位使用者的 IT 試行安全性群組測試雲端驗證，同時讓其他所有使用者繼續使用 AD FS。
+question: 應先設定什麼？
+options:
+- id: a
+  text: 解除安裝 Microsoft Entra Connect Sync 並部署 Cloud Sync
+- id: b
+  text: 執行 Update-MgDomain，立即將網域轉換為 Managed
+- id: c
+  text: 從 Active Directory 刪除 AZUREADSSOACC$ 電腦帳戶
+- id: d
+  text: 在 Connect Sync 中啟用 Password Hash Synchronization，並將試行群組加入 Staged rollout
+explanation:
+  correct: Staged rollout 可讓特定安全性群組在 Entra ID 中使用 Password Hash Synchronization 進行驗證，同時網域 DNS 仍保持同盟狀態，讓其他所有人繼續使用 AD FS。
+  wrong:
+    a: 解除安裝 Connect Sync 會中斷混合式同步，而且 Staged rollout 不需要這麼做。
+    b: 將網域轉換為 Managed 會立即切換該網域中的所有使用者，無法進行試行。
+    c: AZUREADSSOACC$ 支援已加入網域之用戶端的 desktop SSO，與 AD FS Staged rollout 無關。

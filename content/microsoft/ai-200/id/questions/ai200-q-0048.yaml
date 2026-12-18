@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: id
+scenario: Managed identity Container App perlu memanggil SecretClient.get_secret pada Azure Key Vault yang mengaktifkan RBAC. Saat ini identity tersebut memiliki role Contributor pada vault, tetapi get_secret mengembalikan 403 Forbidden.
+question: Role assignment mana yang memperbaiki error 403 dengan hak akses minimum?
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: Owner pada resource group
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: ARM Contributor hanya mengelola properti vault; Key Vault Secrets User memberikan izin data-plane dengan hak minimum untuk membaca nilai secret.
+  wrong:
+    a: Storage Blob Data Contributor memberikan akses ke Azure Storage, bukan Key Vault.
+    b: Key Vault Administrator memberikan kendali penuh atas key, secret, dan sertifikat, sehingga melanggar prinsip hak minimum untuk aplikasi yang hanya membaca.
+    c: Owner adalah role control-plane ARM dan tetap tidak memberikan akses data-plane untuk membaca secret saat Azure RBAC digunakan.

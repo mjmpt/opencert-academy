@@ -1,0 +1,20 @@
+id: ai200-q-0019
+exam: ai-200
+lang: ar
+scenario: أنت تهيئ حاوية Cosmos DB for NoSQL لتخزين 3 ملايين تضمين ذي 1536 بُعدًا في /contentVector، من أجل استرجاع RAG دلالي باستهلاك منخفض لوحدات RU.
+question: ما اقتران إعداد فهرس المتجهات بسياسة الفهرسة القياسية الذي ينبغي تطبيقه؟
+options:
+- id: a
+  text: استخدام diskANN في vectorIndexes وتعيين indexingMode إلى none
+- id: b
+  text: استخدام flat في vectorIndexes والإبقاء على /contentVector/* ضمن includedPaths
+- id: c
+  text: استخدام diskANN في vectorIndexes وإضافة /contentVector/* إلى excludedPaths
+- id: d
+  text: استخدام compositeIndexes على /contentVector من دون vectorEmbeddingPolicy
+explanation:
+  correct: يوفر diskANN بحثًا تقريبيًا قابلًا للتوسع عن المتجهات لملايين المتجهات، كما أن استبعاد /contentVector/* من الفهرس المعكوس يجنب هدر وحدات RU للكتابة.
+  wrong:
+    a: يعطّل indexingMode none الفهرسة، بينما يعتمد البحث عن المتجهات على فهرسة متسقة باستخدام vectorIndexes.
+    b: ينفذ flat مسحًا شاملًا غير مناسب لثلاثة ملايين متجه، كما أن فهرسة مصفوفة المتجهات ضمن includedPaths تهدر وحدات RU للكتابة.
+    d: تعالج compositeIndexes الترتيب في SQL متعدد الخصائص، وليس البحث عن تشابه المتجهات.

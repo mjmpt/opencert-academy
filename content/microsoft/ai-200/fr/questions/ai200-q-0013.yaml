@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: fr
+scenario: Une nouvelle révision déployée sur Azure Container Apps reste bloquée à l’état Activating, et les journaux de console de l’application ne renvoient aucune ligne.
+question: Quelle commande affiche la raison de l’échec de récupération de l’image, de liaison du secret ou de la probe côté plateforme ?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Les journaux système de Container Apps (--type system / ContainerAppSystemLogs_CL) enregistrent des événements du cycle de vie de la plateforme, comme les échecs de récupération depuis ACR, les erreurs de référence Key Vault et les échecs de probe.
+  wrong:
+    b: Les journaux de console (--type console) ne capturent stdout/stderr qu’une fois le conteneur démarré.
+    c: La liste des dépôts ACR n’affiche pas les erreurs d’activation de Container Apps.
+    d: kubectl cible les clusters AKS et non Azure Container Apps, un service managé.

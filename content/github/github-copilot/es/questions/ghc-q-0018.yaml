@@ -1,0 +1,20 @@
+id: ghc-q-0018
+exam: github-copilot
+lang: es
+scenario: Un script automatizado ejecuta `echo 'List open PRs' | copilot -p 'Summarize git log' --allow-tool='shell(git log)'`.
+question: ¿Qué ejecuta Copilot CLI con este comando?
+options:
+- id: a
+  text: Combina ambos prompts y primero busca los PR abiertos
+- id: b
+  text: Ejecuta el prompt de -p ('Summarize git log') e ignora el stdin canalizado
+- id: c
+  text: Termina inmediatamente con un error porque -p y las tuberías no pueden usarse a la vez
+- id: d
+  text: Abre una sesión interactiva y pide al usuario que elija un prompt
+explanation:
+  correct: GitHub Docs señala explícitamente que se ignora la entrada estándar canalizada cuando también se proporciona `-p` o `--prompt` en la línea de comandos.
+  wrong:
+    a: La entrada canalizada no se concatena con `-p`; `-p` tiene prioridad e ignora stdin.
+    c: Copilot CLI no genera un error si se usan ambos; ignora la entrada canalizada.
+    d: Al proporcionar `-p`, Copilot CLI se ejecuta en modo programático sin interacción.

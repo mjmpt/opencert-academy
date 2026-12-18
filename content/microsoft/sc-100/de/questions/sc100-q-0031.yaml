@@ -1,0 +1,16 @@
+id: sc100-q-0031
+exam: sc-100
+lang: de
+scenario: "Ein Cloud-Sicherheitsteam möchte in Azure agentenlose Schwachstellenscans von Datenträgern, Secret-Scans auf VM-Snapshots, Data-Aware Security Posture und mehrstufige Attack-Path-Analysen nutzen, ohne auf jeder VM Agenten zu installieren."
+question: "Welches Angebot von Microsoft Defender for Cloud stellt diese Funktionen bereit?"
+options:
+  - { id: a, text: "Azure Network Watcher Connection Monitor" }
+  - { id: b, text: "Foundational CSPM (kostenlose Stufe)" }
+  - { id: c, text: "Defender Cloud Security Posture Management (Defender CSPM)" }
+  - { id: d, text: "Microsoft Purview Communication Compliance" }
+explanation:
+  correct: "Defender CSPM ergänzt Foundational CSPM um agentenlose VM- und Secret-Scans, Attack Paths im Cloud Security Graph, Data-Aware Posture, AI-SPM und Governance Rules."
+  wrong:
+    a: "Network Watcher überwacht Netzwerklatenzen und Paketflüsse und keine Datenträgerschwachstellen oder Cloud-Angriffspfade."
+    b: "Foundational CSPM liefert kostenlose MCSB-Prüfungen und den Secure Score, enthält aber keine Attack Paths und keine agentenlosen Snapshot-Scans."
+    d: "Communication Compliance überwacht M365-Nachrichten und KI-Prompts auf Verhaltens- und Compliance-Verstöße."

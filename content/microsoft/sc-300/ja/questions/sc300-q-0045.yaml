@@ -1,0 +1,20 @@
+id: sc300-q-0045
+exam: sc-300
+lang: ja
+scenario: セキュリティ チームは、ファイアウォール ログ コレクターを展開せずに、リモートの Windows および macOS ノート PC でシャドー IT の Cloud Discovery を継続的に行い、未承認のクラウド ストレージ サイトをそれらのエンドポイントでブロックしたいと考えています。
+question: Microsoft Defender for Cloud Apps でどの統合を有効にする必要がありますか？
+options:
+- id: a
+  text: Enforce app access を使用した Microsoft Defender for Endpoint との統合
+- id: b
+  text: 手動でのファイアウォール Snapshot レポートのみ
+- id: c
+  text: Microsoft Entra Connect Health
+- id: d
+  text: My Apps のリンクされたエンタープライズ アプリケーション
+explanation:
+  correct: Defender for Cloud Apps を Microsoft Defender for Endpoint と統合すると、エンドポイントの検出テレメトリが継続的に送信され、未承認アプリのブロックをネイティブに適用できます。
+  wrong:
+    b: Snapshot レポートではログを手動でアップロードする必要があり、エンドポイントのトラフィックを継続的にブロックすることはできません。
+    c: Connect Health はオンプレミスの AD DS、AD FS、Connect Sync を監視するものであり、エンドポイントのシャドー IT は監視しません。
+    d: My Apps のリンク タイルでは、シャドー IT の Web トラフィックを検出またはブロックできません。

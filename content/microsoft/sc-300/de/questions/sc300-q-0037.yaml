@@ -1,0 +1,16 @@
+id: sc300-q-0037
+exam: sc-300
+lang: de
+scenario: "Remote-Mitarbeitende benötigen Browserzugriff auf eine interne IIS-Webanwendung mit integrierter Windows-Authentifizierung (IWA), ohne eingehende Firewallports zu öffnen oder einen VPN-Client bereitzustellen."
+question: "Welche Microsoft Entra-Funktion sollten Sie bereitstellen?"
+options:
+  - { id: a, text: "Microsoft Entra Application Proxy mit eingeschränkter Kerberos-Delegierung (KCD)" }
+  - { id: b, text: "Microsoft Entra Cloud Sync" }
+  - { id: c, text: "Kennwortbasiertes SSO" }
+  - { id: d, text: "Mandantenübergreifende Synchronisierung" }
+explanation:
+  correct: "Microsoft Entra Application Proxy nutzt rein ausgehende Private Network Connectors und KCD, um eine Vorauthentifizierung in Entra und IWA-SSO für interne HTTP/HTTPS-Apps ganz ohne eingehende Firewallports bereitzustellen."
+  wrong:
+    b: "Cloud Sync synchronisiert AD-Benutzer und Gruppen nach Entra ID; es leitet keine Webanwendungen per Proxy weiter."
+    c: "Kennwortbasiertes SSO gibt Formularkennwörter auf SaaS-Anmeldeseiten ein und veröffentlicht keine internen IIS-Apps durch Firewalls."
+    d: "Mandantenübergreifende Synchronisierung stellt B2B-Benutzer zwischen Entra-Mandanten bereit."

@@ -1,0 +1,20 @@
+id: sc300-q-0015
+exam: sc-300
+lang: it
+scenario: Il reparto di sicurezza deve consentire a Microsoft Entra ID Protection di rilevare le credenziali dei dipendenti divulgate nei dump di violazioni reperibili sul dark web, mantenendo al contempo operativi gli accessi cloud anche se i domain controller locali non sono disponibili.
+question: Quale metodo di autenticazione ibrida deve essere abilitato?
+options:
+- id: a
+  text: Solo federazione AD FS
+- id: b
+  text: Solo Pass-through Authentication (PTA)
+- id: c
+  text: Password Hash Synchronization (PHS)
+- id: d
+  text: Federazione SAML diretta
+explanation:
+  correct: Password Hash Synchronization archivia in Entra ID un hash dell'hash, consentendo sia di continuare ad accedere durante un'interruzione sia di rilevare le credenziali divulgate tramite ID Protection.
+  wrong:
+    a: AD FS non funziona durante le interruzioni dei sistemi locali e non rileva le credenziali divulgate, a meno che non sia abilitato anche PHS.
+    b: PTA richiede una connessione attiva ai domain controller locali e, da solo, non consente il rilevamento delle credenziali divulgate.
+    d: La federazione SAML diretta si applica ai partner B2B esterni, non all'autenticazione ibrida AD interna.

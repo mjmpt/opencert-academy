@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: zh-hans
+scenario: App Service 自定义容器从由 Key Vault 引用支持的应用设置中读取 API 密钥。Key Vault 中的机密轮换后，App Service 仍解析为旧的机密值。
+question: Key Vault 引用 URI 中最可能的原因是什么？
+options:
+- id: a
+  text: WEBSITES_PORT 被设为 443，而不是 80
+- id: b
+  text: Web 应用托管标识持有 Key Vault Secrets User，而不是 Contributor
+- id: c
+  text: SecretUri 包含特定的 32 字符机密版本 GUID
+- id: d
+  text: 应用设置名称以 APPINSIGHTS_ 开头
+explanation:
+  correct: SecretUri 中包含机密版本 ID，会将 App Service 固定到该特定版本；省略版本后，App Service 会自动解析最新的启用版本。
+  wrong:
+    a: WEBSITES_PORT 控制容器 HTTP 路由，不影响 Key Vault 引用解析。
+    b: Key Vault Secrets User 是用于解析机密值的正确最小特权数据平面角色。
+    d: 设置名称不会锁定 Key Vault 机密版本。

@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: es
+scenario: Una organización necesita incorporar 180 máquinas virtuales VMware locales a Microsoft Defender for Cloud para que reciban actualizaciones con Azure Update Manager, directivas de Azure Machine Configuration y EDR de Defender for Endpoint desde un único plano de control de Azure.
+question: ¿Qué servicio se debe implementar en esas VM locales mediante una entidad de servicio de incorporación con privilegios mínimos?
+options:
+- id: a
+  text: Azure Arc-enabled servers con una entidad de servicio asignada al rol Azure Connected Machine Onboarding
+- id: b
+  text: Un Azure Application Gateway WAF v2 dentro de la VLAN de VMware
+- id: c
+  text: Un perfil de Azure Front Door Premium
+- id: d
+  text: Entidades de servicio con el rol Subscription Owner asignado a cada usuario de VM
+explanation:
+  correct: Azure Arc-enabled servers proyecta las VM que no son de Azure en ARM para usar Update Manager, Machine Configuration, el registro de AMA y Defender for Servers. La incorporación masiva usa el rol mínimo Azure Connected Machine Onboarding.
+  wrong:
+    b: Application Gateway es un balanceador de carga web/WAF de Layer 7, no un plano de administración de servidores híbridos.
+    c: Azure Front Door es un servicio global de enrutamiento perimetral HTTP/S.
+    d: Asignar Subscription Owner a las entidades de servicio de incorporación infringe el principio de privilegios mínimos.

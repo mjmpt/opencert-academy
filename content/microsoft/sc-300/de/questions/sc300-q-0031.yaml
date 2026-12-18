@@ -1,0 +1,16 @@
+id: sc300-q-0031
+exam: sc-300
+lang: de
+scenario: "Eine Organisation aktiviert das Microsoft-Datenverkehrsprofil in Global Secure Access und erzwingt eine Richtlinie für bedingten Zugriff, die Alle konformen Netzwerke für Exchange Online und SharePoint Online erfordert."
+question: "Welche Einstellung muss ebenfalls aktiviert sein, damit Entra-Anmeldeprotokolle und ID Protection die tatsächliche öffentliche IP jedes Benutzers statt einer gemeinsam genutzten SSE-Proxy-IP behalten?"
+options:
+  - { id: a, text: "Enterprise State Roaming" }
+  - { id: b, text: "Pass-through Authentication" }
+  - { id: c, text: "Wiederherstellung der Quell-IP (Source IP restoration)" }
+  - { id: d, text: "Benutzerdefinierte Sicherheitsattribute" }
+explanation:
+  correct: "Die Wiederherstellung der Quell-IP (Source IP restoration) in Global Secure Access bewahrt die ursprüngliche öffentliche IP-Adresse des Clients für Microsoft Entra-Anmeldeprotokolle, Benannte Standorte und die Risikobewertung in ID Protection."
+  wrong:
+    a: "Enterprise State Roaming synchronisiert Windows-Einstellungen zwischen Geräten."
+    b: "Pass-through Authentication validiert AD-Kennwörter lokal und steht nicht im Zusammenhang mit der SSE-IP-Weiterleitung."
+    d: "Benutzerdefinierte Sicherheitsattribute speichern Objektmetadaten und stellen keine Proxy-IP-Header wieder her."

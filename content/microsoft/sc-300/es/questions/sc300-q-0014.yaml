@@ -1,0 +1,20 @@
+id: sc300-q-0014
+exam: sc-300
+lang: es
+scenario: Tras adquirir una filial, una organización necesita sincronizar 1.200 usuarios del bosque de Active Directory de la filial con el tenant corporativo de Microsoft Entra existente. No hay enrutamiento de red ni confianza entre los dos bosques de AD, y la filial no necesita sincronización híbrida de dispositivos.
+question: ¿Qué solución de sincronización debes implementar en el bosque de la filial?
+options:
+- id: a
+  text: Un segundo servidor activo de Microsoft Entra Connect Sync que apunte al mismo tenant
+- id: b
+  text: Microsoft Entra Cloud Sync con agentes de aprovisionamiento ligeros
+- id: c
+  text: Agentes de Pass-through Authentication sin sincronización de directorios
+- id: d
+  text: Federación de AD FS sin aprovisionamiento de usuarios
+explanation:
+  correct: Microsoft Entra Cloud Sync admite de forma nativa bosques de Active Directory desconectados, sin confianza ni conectividad de red entre ellos, mediante agentes de aprovisionamiento ligeros administrados desde la nube.
+  wrong:
+    a: Microsoft Entra Connect Sync permite un solo servidor de sincronización activo por tenant y requiere conectividad de red directa con los bosques.
+    c: PTA solo valida contraseñas y no sincroniza objetos de usuario ni atributos en Entra ID.
+    d: AD FS gestiona la autenticación, no el aprovisionamiento de usuarios desde bosques desconectados.

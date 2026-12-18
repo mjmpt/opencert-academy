@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: ko
+scenario: Key Vault에 저장된 자격 증명의 expires_on 날짜 30일 전에 Key Vault를 타이머로 폴링하지 않고 자동으로 교체하는 Azure Function을 만들려고 합니다.
+question: 교체 Function에 필요한 Event Grid 이벤트 유형과 Key Vault RBAC 역할은 무엇인가요?
+options:
+- id: a
+  text: Microsoft.Storage.BlobCreated 이벤트와 Contributor 역할
+- id: b
+  text: Microsoft.KeyVault.SecretExpired 이벤트와 Key Vault Secrets User 역할
+- id: c
+  text: Microsoft.KeyVault.SecretNearExpiry 이벤트와 Key Vault Secrets Officer 역할
+- id: d
+  text: Microsoft.KeyVault.SecretNearExpiry 이벤트와 Reader 역할
+explanation:
+  correct: Key Vault는 expires_on 30일 전에 SecretNearExpiry를 내보냅니다. 교체 Function에는 새 secret 버전을 쓰기 위한 Key Vault Secrets Officer 역할과 대상 시스템의 operator 권한이 필요합니다.
+  wrong:
+    a: Storage BlobCreated는 Key Vault 만료 메타데이터를 감시하지 않으며, Contributor는 데이터 평면 secret을 쓸 수 없습니다.
+    b: SecretExpired는 만료 후에만 발생하며, Key Vault Secrets User는 읽기 전용이므로 set_secret을 호출할 수 없습니다.
+    d: Reader는 Key Vault secret 값을 읽거나 쓸 수 없습니다.

@@ -1,0 +1,16 @@
+id: sc100-q-0051
+exam: sc-100
+lang: fr
+scenario: "Avant d'attribuer des licences Microsoft 365 Copilot, un architecte découvre des sites SharePoint confidentiels de fusion-acquisition partagés par erreur avec Everyone except external users (EEEU). Les utilisateurs doivent pouvoir démarrer le déploiement de Copilot en sécurité sans exposer immédiatement les documents de fusion-acquisition dans les réponses Copilot."
+question: "Quels contrôles devez-vous recommander pour remédier au surpartage et le contenir ?"
+options:
+  - { id: a, text: "Attribuer Global Administrator à tous les propriétaires de sites SharePoint afin qu'ils examinent les sites manuellement" }
+  - { id: b, text: "Activer Double Key Encryption (DKE) sur chaque fichier de l'ensemble du tenant Microsoft 365" }
+  - { id: c, text: "Utiliser SharePoint Advanced Management (rapports DAG, Restricted Access Control, Restricted Content Discovery) avec Purview Sensitivity Labels et Purview DLP for Copilot" }
+  - { id: d, text: "Désactiver Microsoft Purview Audit afin que les prompts Copilot ne soient jamais journalisés" }
+explanation:
+  correct: "SharePoint Advanced Management met en évidence le surpartage EEEU (DAG), restreint les sites sensibles à des groupes Entra spécifiques (RAC) ou masque les archives non vérifiées dans la recherche Copilot (RCD), tandis que Purview DLP for Copilot bloque l'ancrage Copilot sur les fichiers de fusion-acquisition étiquetés."
+  wrong:
+    a: "Attribuer Global Admin aux propriétaires de sites enfreint le moindre privilège."
+    b: "Appliquer DKE à l'échelle du tenant interrompt la recherche, la co-édition web, eDiscovery et la productivité normale de Copilot."
+    d: "Désactiver Purview Audit supprime la traçabilité de conformité et l'imputabilité forensique des interactions Copilot."

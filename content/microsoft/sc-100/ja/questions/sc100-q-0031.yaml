@@ -1,0 +1,20 @@
+id: sc100-q-0031
+exam: sc-100
+lang: ja
+scenario: クラウドセキュリティチームは、すべての VM にエージェントをインストールせずに、エージェントレスのディスク脆弱性スキャン、VM スナップショット全体のシークレットスキャン、データを考慮したセキュリティ態勢の評価、複数ホップの攻撃パス分析を Azure で実施したいと考えています。
+question: これらの機能を提供する Microsoft Defender for Cloud のサービスはどれですか？
+options:
+- id: a
+  text: Azure Network Watcher Connection Monitor
+- id: b
+  text: Foundational CSPM（Free tier）
+- id: c
+  text: Defender Cloud Security Posture Management（Defender CSPM）
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Defender CSPM は Foundational CSPM の機能に加え、エージェントレスの VM とシークレットのスキャン、Cloud Security Graph による攻撃パス分析、Data-Aware の態勢評価、AI-SPM、Governance Rules を提供します。
+  wrong:
+    a: Network Watcher はネットワークの待ち時間とパケットフローを監視するもので、ディスクの脆弱性やクラウドの攻撃グラフは対象ではありません。
+    b: Foundational CSPM は無料の MCSB 態勢チェックと Secure Score を提供しますが、攻撃パス分析やエージェントレスのスナップショットスキャンは含みません。
+    d: Communication Compliance は M365 のメッセージや AI プロンプトを監視し、行動規範やコンプライアンス違反を検出します。

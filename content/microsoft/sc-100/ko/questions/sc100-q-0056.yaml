@@ -1,0 +1,20 @@
+id: sc100-q-0056
+exam: sc-100
+lang: ko
+scenario: 개발자가 계절별 프로모션 사이트(promo.contoso.com)를 호스팅하는 Azure App Service를 삭제하면서 이전 azurewebsites.net 호스트 이름을 가리키는 CNAME DNS 레코드를 제거하지 않았습니다.
+question: 이 실수로 어떤 애플리케이션 수명 주기 보안 위험이 발생하며, 어떤 Microsoft Defender 서비스가 이를 표시합니까?
+options:
+- id: a
+  text: BGP route hijacking ExpressRoute 내부에서 발생하며 Purview DLP가 탐지합니다
+- id: b
+  text: Kerberos Golden Ticket 위조가 발생하며 Windows LAPS가 탐지합니다
+- id: c
+  text: SQL Server Always Encrypted enclave 오버플로가 발생하며 Azure Backup이 탐지합니다
+- id: d
+  text: Dangling DNS 하위 도메인 탈취가 발생하며 Microsoft Defender for App Service 및 Defender EASM이 탐지합니다
+explanation:
+  correct: 삭제된 App Service를 가리키는 DNS CNAME을 그대로 두면 공격자가 동일한 azurewebsites.net 이름을 등록해 promo.contoso.com을 탈취할 수 있습니다. Defender for App Service 및 Defender EASM은 dangling DNS 레코드를 탐지합니다.
+  wrong:
+    a: BGP 라우팅은 연결이 끊긴 CNAME 호스트 이름과 관련이 없습니다.
+    b: Golden Ticket은 온-프레미스 Kerberos 인증에 영향을 미치며 퍼블릭 웹 CNAME 레코드와는 관련이 없습니다.
+    c: Always Encrypted enclave는 SQL 메모리를 보호하며 삭제된 App Service의 DNS와는 관련이 없습니다.

@@ -1,0 +1,20 @@
+id: sc100-q-0053
+exam: sc-100
+lang: es
+scenario: Durante la fase de diseño de un nuevo portal financiero para clientes, un arquitecto quiere identificar fallas de autorización en el diseño y riesgos en los límites de confianza antes de que los equipos de ingeniería escriban código de la aplicación.
+question: ¿Qué práctica debería exigirse en la etapa de revisión del diseño?
+options:
+- id: a
+  text: Modelado de amenazas STRIDE sobre Data Flow Diagrams que cubran todos los límites de confianza
+- id: b
+  text: Ejecutar un análisis externo de puertos de red después del lanzamiento a producción
+- id: c
+  text: Implementar Azure Update Manager en el servidor de compilación
+- id: d
+  text: Aumentar la capacidad de DTU de Azure SQL
+explanation:
+  correct: El modelado de amenazas STRIDE en Data Flow Diagrams descubre fallas de diseño relacionadas con suplantación, manipulación, repudio, divulgación de información, DoS y elevación de privilegios antes de que comience la implementación.
+  wrong:
+    b: Los análisis de puertos posteriores al lanzamiento no detectan fallas en la lógica de negocio de la aplicación ni en la arquitectura de autorización.
+    c: Update Manager aplica parches a paquetes del sistema operativo, no revisa los límites de confianza de la arquitectura de software.
+    d: Aumentar los recursos de proceso de SQL no aborda las amenazas de seguridad arquitectónica.

@@ -1,0 +1,20 @@
+id: sc300-q-0003
+exam: sc-300
+lang: ko
+scenario: DevOps 엔지니어가 다른 앱 등록을 편집할 권한은 받지 않고 단일 App registration의 자격 증명만 업데이트할 수 있는 사용자 지정 Microsoft Entra 역할이 필요합니다.
+question: 어떤 사전 요구 사항과 단계의 조합이 이 요구 사항을 충족하나요?
+options:
+- id: a
+  text: Clone the Application Administrator built-in role and scope it to the directory
+- id: b
+  text: Add the engineer to a standard administrative unit containing the app registration
+- id: c
+  text: Create a custom role from scratch with credentials update permission and scope it to the single app registration
+- id: d
+  text: Set Users can register applications to Yes in User settings
+explanation:
+  correct: Custom role은 P1 또는 P2와 Privileged Role Administrator가 필요하며 기본 제공 역할을 복제할 수 없습니다. 처음부터 자격 증명 업데이트 권한을 포함해 역할을 만들면 단일 앱 등록으로 범위를 지정할 수 있습니다.
+  wrong:
+    a: Microsoft Entra ID에서는 기본 제공 역할을 복제해 사용자 지정 역할을 만들 수 없습니다.
+    b: Administrative unit은 사용자, 그룹, 디바이스를 지원하지만 앱 등록은 지원하지 않습니다.
+    d: 모든 사용자가 앱을 등록하도록 허용해도 기존 회사 앱의 자격 증명 업데이트 권한은 부여되지 않습니다.

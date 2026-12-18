@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: it
+scenario: Un'app Python Function richiede fatturazione serverless con scale-to-zero, integrazione con rete virtuale privata per Azure Database for PostgreSQL, 2048 MB per istanza e istanze always-ready per il gruppo HTTP.
+question: Quale piano di hosting Azure Functions soddisfa tutti questi requisiti?
+options:
+- id: a
+  text: Piano Classic Consumption
+- id: b
+  text: Funzioni gestite di Static Web Apps
+- id: c
+  text: Piano Basic App Service Dedicated senza autoscale
+- id: d
+  text: Piano Flex Consumption
+explanation:
+  correct: Flex Consumption supporta il serverless con scale-to-zero, l'integrazione con rete virtuale, dimensioni di memoria selezionabili (512, 2048 o 4096 MB) e istanze always-ready per ciascun gruppo.
+  wrong:
+    a: Classic Consumption non supporta l'integrazione con rete virtuale, la selezione di 2048 MB di memoria né le istanze always-ready.
+    b: Le funzioni gestite di Static Web Apps non supportano l'integrazione personalizzata con la rete virtuale per PostgreSQL né i controlli Flex always-ready per 2048 MB.
+    c: I piani App Service Dedicated non supportano lo scale-to-zero.

@@ -1,0 +1,20 @@
+id: sc100-q-0043
+exam: sc-100
+lang: zh-hant
+scenario: 在對使用 Microsoft Foundry (Azure OpenAI) 和 Azure AI Search 建置的 RAG 應用程式進行紅隊測試時，測試人員將隱藏指令嵌入上傳的供應商 PDF，導致 LLM 忽略系統指南並洩漏內部提示詞內容。
+question: 除了僅允許 Entra 驗證之外，哪一項執行階段 Azure AI 控制措施能專門緩解擷取文件中的間接提示詞注入？
+options:
+- id: a
+  text: 啟用 Azure Storage Static Website 託管
+- id: b
+  text: 在系統提示詞中加入禮貌警告，要求 LLM 忽略 PDF
+- id: c
+  text: 使用 Azure AI Content Safety Prompt Shields (Document Attacks)，搭配 disableLocalAuth 和文件層級的 Search 安全性篩選器
+- id: d
+  text: 停用公司防火牆上的 TLS 檢查
+explanation:
+  correct: Azure AI Content Safety Prompt Shields 會分析直接使用者提示詞和不受信任的擷取文件 (Document Attacks)，並在推論前封鎖間接提示詞注入。
+  wrong:
+    a: Static Website 託管會公開 Blob，卻不會篩選 AI 提示詞。
+    b: 只靠系統提示詞措辭屬於機率性防護，容易遭對抗式越獄繞過。
+    d: 停用 TLS 檢查會降低可視性，也不會檢查 LLM RAG 文件內容。

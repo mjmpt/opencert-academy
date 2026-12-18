@@ -1,0 +1,16 @@
+id: sc100-q-0050
+exam: sc-100
+lang: fr
+scenario: "Un SOC doit empêcher les utilisateurs de cliquer sur des URL malveillantes dans les messages Microsoft Teams et les e-mails, purger automatiquement les e-mails de hameçonnage découverts après livraison dans toutes les boîtes de réception et mener des campagnes de simulation de hameçonnage."
+question: "Quel niveau Microsoft Defender for Office 365 fournit toutes ces capacités ?"
+options:
+  - { id: a, text: "Exchange Online Protection (EOP) seul" }
+  - { id: b, text: "Microsoft Defender for Office 365 Plan 2" }
+  - { id: c, text: "Microsoft Defender for Storage" }
+  - { id: d, text: "Azure Web Application Firewall" }
+explanation:
+  correct: "Defender for Office 365 Plan 2 combine Safe Links et Safe Attachments du Plan 1 (sur la messagerie et Teams) avec Automated Investigation and Response (AIR), ZAP, Threat Explorer et Attack Simulation Training."
+  wrong:
+    a: "EOP fournit une protection de base anti-spam et anti-malware, mais ne dispose ni de Safe Links, ni de Safe Attachments, ni d'AIR, ni d'Attack Simulation Training."
+    c: "Defender for Storage sécurise les comptes de stockage Azure Blob et Files."
+    d: "Azure WAF protège les applications web HTTP/HTTPS, et non les campagnes de hameçonnage sur Teams ou par e-mail."

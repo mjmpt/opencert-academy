@@ -1,0 +1,20 @@
+id: sc300-q-0034
+exam: sc-300
+lang: zh-hant
+scenario: GitHub Actions CI/CD 工作流程需要將 Azure 資源部署至您的訂用帳戶，但不想在 GitHub repository secrets 中儲存長效用戶端密碼或 X.509 憑證。
+question: 應在部署用的 App registration 上設定哪項 Microsoft Entra 功能？
+options:
+- id: a
+  text: 有效期限為 24 個月的 client secret
+- id: b
+  text: Workload Identity Federation（適用於 GitHub Actions OIDC 的 federated identity credential）
+- id: c
+  text: Temporary Access Pass (TAP)
+- id: d
+  text: 以密碼為基礎的 SSO
+explanation:
+  correct: Workload Identity Federation 可讓 GitHub Actions 等外部 OIDC 提供者，以短效且已簽署的 OIDC token 換取 Microsoft Entra access token，無須儲存任何密碼。
+  wrong:
+    a: client secret 仍需要在 GitHub 中儲存並定期輪替。
+    c: Temporary Access Pass 用於人員使用者的加入流程和帳戶復原，不適用於 CI/CD 自動化。
+    d: 以密碼為基礎的 SSO 會重播瀏覽器表單登入，不適用於 CI/CD。

@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: es
+scenario: Quieres agrupar el recuento de errores de AppTraces por el atributo personalizado de OpenTelemetry tenant.id, almacenado dentro de la columna JSON dinámica Properties.
+question: ¿Por qué falla summarize count() by Properties['tenant.id'] y cómo se corrige?
+options:
+- id: a
+  text: AppTraces no puede almacenar atributos personalizados de spans o registros
+- id: b
+  text: Properties['tenant.id'] devuelve un tipo dynamic; conviértelo con tostring(Properties['tenant.id']) antes de resumir
+- id: c
+  text: Debes usar render timechart antes de extend
+- id: d
+  text: Reemplaza Properties por ContainerLogV2
+explanation:
+  correct: La agrupación de summarize en KQL requiere tipos escalares en vez de valores dynamic; convertir el valor con tostring(Properties['tenant.id']) permite agruparlo.
+  wrong:
+    a: AppTraces registra automáticamente los atributos personalizados en la columna JSON Properties.
+    c: render timechart debe aparecer al final de la canalización, no antes de extend.
+    d: ContainerLogV2 almacena líneas sin procesar de stdout de los contenedores, no registros estructurados de Application Insights AppTraces.

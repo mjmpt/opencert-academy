@@ -1,0 +1,20 @@
+id: ghc-q-0040
+exam: github-copilot
+lang: es
+scenario: Un desarrollador quiere que Copilot implemente un motor complejo de descuentos que siga reglas estrictas de redondeo y combinación de cupones sin malinterpretar el texto.
+question: Según la documentación de ingeniería de prompts de GitHub, ¿cómo pueden servir las pruebas unitarias como contexto eficaz para el prompt antes de implementar el código?
+options:
+- id: a
+  text: Ejecutar el conjunto de pruebas en producción antes de escribir el código
+- id: b
+  text: Eliminar los archivos de prueba existentes antes de crear el prompt para que Copilot ignore las reglas de redondeo heredadas
+- id: c
+  text: Colocar todas las aserciones de prueba dentro de `.github/copilot-instructions.md` en vez de en un ejecutor de pruebas
+- id: d
+  text: Generar o escribir primero las pruebas unitarias como ejemplos ejecutables y luego pedir a Copilot que implemente la función para que las supere
+explanation:
+  correct: 'GitHub documenta el uso de pruebas unitarias como ejemplos concretos: primero se escriben o generan las pruebas unitarias y luego se le pide a Copilot que implemente la función que describen.'
+  wrong:
+    a: Las pruebas verifican el código localmente y en CI antes de que llegue a producción.
+    b: Eliminar las pruebas suprime contexto y verificación valiosos.
+    c: Las pruebas unitarias deben estar en archivos de prueba ejecutados por el ejecutor de pruebas, no en el texto de las instrucciones personalizadas.

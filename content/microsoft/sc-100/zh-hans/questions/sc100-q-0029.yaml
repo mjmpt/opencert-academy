@@ -1,0 +1,20 @@
+id: sc100-q-0029
+exam: sc-100
+lang: zh-hans
+scenario: 一家银行运营着 300 台通过 Azure Arc 连接的混合 Windows 和 Linux 服务器。合规审计人员要求通过 Azure Policy 持续验证来宾操作系统内部的 OS 级 CIS 设置（例如禁用 SSH root 登录和设置 Windows 密码复杂性）。
+question: 哪项功能可让 Azure Policy 审计并强制执行来宾 VM 内部的设置？
+options:
+- id: a
+  text: 通过 Azure Arc 使用 Azure Machine Configuration (Guest Configuration)
+- id: b
+  text: Azure Network Security Group flow logs
+- id: c
+  text: Microsoft Entra ID Protection
+- id: d
+  text: Azure DDoS Network Protection
+explanation:
+  correct: Azure Machine Configuration 可将 Azure Policy 扩展到 Windows 和 Linux 来宾操作系统内部，在 Azure VM 和 Azure Arc 服务器上审计并强制执行 OS 基线。
+  wrong:
+    b: NSG flow logs 记录 VNet 网络元组元数据，不会检查来宾 OS 内的注册表设置或 SSH 守护程序设置。
+    c: Entra ID Protection 会评估 Microsoft Entra ID 中的用户和登录风险。
+    d: DDoS Protection 可缓解大流量网络攻击。

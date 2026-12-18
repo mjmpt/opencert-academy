@@ -1,0 +1,20 @@
+id: sc100-q-0019
+exam: sc-100
+lang: zh-hans
+scenario: 某混合组织使用 AD FS 进行云身份验证。在一次高管业务连续性评审中，架构师指出，如果勒索软件导致本地数据中心瘫痪，用户将无法登录 Microsoft 365 或 Azure 门户。
+question: 哪项混合身份变更可以消除对本地可用性的依赖，并增加泄露凭据检测能力？
+options:
+- id: a
+  text: 禁用 Microsoft Entra ID Protection，依靠本地 Windows NTLM
+- id: b
+  text: 从 AD FS 切换到 Pass-through Authentication (PTA)，并只部署一个本地代理
+- id: c
+  text: 将身份验证从 AD FS 迁移到 Microsoft Entra Password Hash Synchronization (PHS)，配置桌面单一登录，并保留两个仅限云端的紧急访问账户
+- id: d
+  text: 将所有 AD FS 令牌签名证书移至公开的 GitHub 存储库，以便恢复
+explanation:
+  correct: 即使本地域控制器离线，Password Hash Synchronization 也可以直接在 Entra ID 中对云用户进行身份验证，并支持 Entra ID Protection 检测泄露的凭据。
+  wrong:
+    a: 禁用 ID Protection 并使用 NTLM 会削弱身份验证安全性，也无法改善云服务的弹性。
+    b: PTA 会实时向本地 DC 验证密码，因此仍依赖本地环境的可用性。
+    d: 公开 AD FS 令牌签名证书会使攻击者能够伪造 Golden SAML 令牌。

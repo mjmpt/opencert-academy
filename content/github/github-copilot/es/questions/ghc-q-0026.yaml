@@ -1,0 +1,20 @@
+id: ghc-q-0026
+exam: github-copilot
+lang: es
+scenario: Un desarrollador tiene licencias de Copilot Business de dos organizaciones distintas (`org-alpha` y `org-beta`) que pertenecen a la misma GitHub Enterprise. `org-alpha` habilita una política de función, mientras que `org-beta` la deshabilita.
+question: ¿Cómo resuelve GitHub este conflicto de políticas dentro de la misma empresa?
+options:
+- id: a
+  text: La política más restrictiva siempre se aplica en todas las organizaciones de la misma empresa
+- id: b
+  text: La política menos restrictiva suele aplicarse en todas las organizaciones de la misma empresa
+- id: c
+  text: Copilot deshabilita todas las licencias del desarrollador hasta que un administrador elimine una organización
+- id: d
+  text: La configuración personal de Copilot Pro del desarrollador prevalece sobre ambas organizaciones
+explanation:
+  correct: Cuando un usuario recibe licencias de varias organizaciones dentro de la misma empresa, suele aplicarse la política menos restrictiva (mientras que entre distintas empresas casi siempre se aplica la más restrictiva).
+  wrong:
+    a: La regla de aplicar la política más restrictiva corresponde a varias empresas *distintas*, no a varias organizaciones de una misma empresa.
+    c: GitHub resuelve automáticamente la precedencia de las políticas, en lugar de deshabilitar las licencias.
+    d: Los planes individuales se cancelan al añadir un plan Business o Enterprise.

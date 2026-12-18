@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: fr
+scenario: Une API se connecte à PostgreSQL Flexible Server via PgBouncer en mode transaction pooling et définit hnsw.ef_search = 100 avant les requêtes vectorielles. Les ingénieurs remarquent que d’autres tenants héritent parfois de la valeur hnsw.ef_search modifiée.
+question: Comment l’application doit-elle appliquer les paramètres de réglage des requêtes en toute sécurité avec le transaction pooling ?
+options:
+- id: a
+  text: Définissez pgbouncer.default_pool_size à une valeur supérieure à max_connections
+- id: b
+  text: Exécutez SET GLOBAL hnsw.ef_search = 100 à chaque requête HTTP
+- id: c
+  text: Passez PgBouncer en mode statement pooling
+- id: d
+  text: Encadrez la commande de réglage et la requête dans une transaction, puis utilisez SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL applique le paramètre uniquement pendant la transaction en cours et le réinitialise automatiquement avant que PgBouncer ne remette la connexion backend dans le pool.
+  wrong:
+    a: Définir default_pool_size au-delà de max_connections provoque des échecs de connexion backend au lieu d’isoler les paramètres de session.
+    b: SET au niveau de la session persiste sur la connexion backend mutualisée entre les clients ; SET GLOBAL n’est pas valide ici.
+    c: Le statement pooling empêche complètement les transactions comportant plusieurs instructions.

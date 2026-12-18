@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: fr
+scenario: Une organisation collabore avec un partenaire fournisseur au moyen de packages d’accès de gestion des droits. La stratégie exige que, dès l’expiration de la dernière attribution de package d’accès d’un employé du fournisseur, son compte invité B2B soit immédiatement bloqué pour la connexion, puis supprimé 30 jours plus tard.
+question: Où configurez-vous ce comportement de nettoyage automatisé ?
+options:
+- id: a
+  text: Sous Identity > Protection > Authentication methods > Registration campaign
+- id: b
+  text: Sous Identity > External Identities > External collaboration settings
+- id: c
+  text: Sous Identity governance > Entitlement management > Settings > Manage the lifecycle of external users
+- id: d
+  text: Sous Enterprise applications > Admin consent settings
+explanation:
+  correct: Les paramètres de cycle de vie des utilisateurs externes de la gestion des droits bloquent automatiquement la connexion lorsque le dernier package d’accès expire et suppriment l’utilisateur externe après le nombre de jours configuré.
+  wrong:
+    a: Les campagnes d’inscription incitent à configurer MFA ou une passkey, et ne désactivent pas les comptes invités.
+    b: Les paramètres de collaboration externe régissent les invitations et les autorisations de lecture des invités, pas la suppression automatique après expiration.
+    d: Les paramètres de consentement administrateur gèrent les demandes d’approbation OAuth.

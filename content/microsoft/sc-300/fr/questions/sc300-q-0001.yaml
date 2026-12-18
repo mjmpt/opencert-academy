@@ -1,0 +1,16 @@
+id: sc300-q-0001
+exam: sc-300
+lang: fr
+scenario: "Une entreprise souhaite que son responsable de la communication personnalise l'image d'arrière-plan de connexion Microsoft Entra, le logo de bannière et le texte d'aide de la réinitialisation de mot de passe en libre-service (SSPR) avec le rôle à privilèges minimums."
+question: "Quel rôle Microsoft Entra devez-vous attribuer au responsable de la communication ?"
+options:
+  - { id: a, text: "Organizational Branding Administrator" }
+  - { id: b, text: "Global Administrator" }
+  - { id: c, text: "Domain Name Administrator" }
+  - { id: d, text: "User Administrator" }
+explanation:
+  correct: "Organizational Branding Administrator est le rôle à privilèges minimums requis pour configurer les paramètres Company branding dans Microsoft Entra ID."
+  wrong:
+    b: "Global Administrator accorde des autorisations complètes sur tout le locataire et ne respecte pas le principe du moindre privilège."
+    c: "Domain Name Administrator gère les domaines DNS personnalisés, pas la personnalisation de la page de connexion."
+    d: "User Administrator gère les utilisateurs et les groupes, pas l'image de marque du locataire."

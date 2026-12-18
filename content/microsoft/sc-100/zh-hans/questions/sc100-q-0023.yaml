@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: zh-hans
+scenario: 某组织希望取消长期有效的 Global Administrator 和 Azure Subscription Owner 分配，同时在 Conditional Access 或 MFA 服务中断时保留紧急访问能力。
+question: 架构师应如何设计？
+options:
+- id: a
+  text: 为每位 IT 服务台成员分配永久 Global Administrator 权限
+- id: b
+  text: 让所有帐户（包括紧急访问帐户）都受 PIM 审批和 Conditional Access 约束
+- id: c
+  text: 将管理员分配转换为 Microsoft Entra PIM Eligible，并采用 JIT 激活；同时维护两个不受 CA 和 PIM 约束且受监控的纯云端紧急访问帐户
+- id: d
+  text: 设置完成后删除所有 Global Administrator 帐户
+explanation:
+  correct: Entra PIM 通过 JIT Eligible 分配消除长期有效的特权，而两个不受 Conditional Access 和 PIM 约束的纯云端紧急访问帐户，可确保在身份服务中断时恢复租户访问。
+  wrong:
+    a: 为服务台设置长期有效的 Global Admin 权限违反最小特权原则和 Enterprise Access Model 隔离要求。
+    b: 让紧急访问帐户受 CA 或 PIM 约束，可能会在策略或 MFA 中断时导致所有管理员都无法访问。
+    d: 删除所有 Global Admin 会导致租户无法进行 Control Plane 恢复管理。

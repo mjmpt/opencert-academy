@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: de
+scenario: Sie stellen einen benutzerdefinierten FastAPI-Container bereit, der Port 8000 überwacht, und zwar in Azure App Service unter Linux. Anfragen schlagen mit HTTP 502 Bad Gateway fehl, weil die Container-Startprüfungen fehlschlagen.
+question: Welche App Service-Anwendungseinstellung behebt die Portabweichung?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: Mit WEBSITES_PORT=8000 weisen Sie App Service an, eingehenden HTTP-Datenverkehr und Startzustandsprüfungen an Port 8000 im benutzerdefinierten Container weiterzuleiten.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT legt das Startzeitlimit in Sekunden fest (max. 1800), nicht den TCP-Überwachungsport.
+    c: DOCKER_CUSTOM_PORT ist keine gültige App Service-Einstellung für die Konfiguration benutzerdefinierter Container.
+    d: FUNCTIONS_WORKER_PORT ist nicht die App Service-Einstellung für den Port benutzerdefinierter Container.

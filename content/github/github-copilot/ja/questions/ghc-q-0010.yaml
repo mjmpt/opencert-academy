@@ -1,0 +1,20 @@
+id: ghc-q-0010
+exam: github-copilot
+lang: ja
+scenario: 開発者がVS CodeでCopilot Chatを開き、コードベース全体から要件を調査して、まだファイルを編集せずに段階的な実装戦略を作成したいと考えています。
+question: 開発者はagentsドロップダウンからどのチャットモードを選ぶべきですか？
+options:
+- id: a
+  text: Next Edit Suggestions
+- id: b
+  text: Plan mode
+- id: c
+  text: Inline completion mode
+- id: d
+  text: Autopilot CLI mode
+explanation:
+  correct: IDEのCopilot ChatにあるPlan modeは、読み取り専用の分析でコードベースを調査し、要件を明確にして、承認されるまでファイルを変更せずに構成された計画を提示します。
+  wrong:
+    a: Next Edit Suggestionsは、エディターでのコーディング中に次の編集内容を予測します。
+    c: インライン補完は、構成された複数ファイルの実装計画ではなく、カーソル位置にゴーストテキストを表示します。
+    d: Autopilot modeはCopilot CLIでタスクを自律的に実行するモードです。IDEのChatドロップダウンで読み取り専用の計画を作成するモードではありません。

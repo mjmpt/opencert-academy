@@ -1,0 +1,20 @@
+id: ghc-q-0032
+exam: github-copilot
+lang: es
+scenario: Un ingeniero de seguridad audita el flujo de prompts de GitHub Copilot para verificar qué impide que los intentos de prompt hacking extraigan información interna del sistema y qué detecta XSS o SQL injection antes de que se muestren las respuestas.
+question: ¿Qué componentes se encargan de esas dos responsabilidades en el flujo de Copilot?
+options:
+- id: a
+  text: Los registros de auditoría bloquean el prompt hacking antes de la transmisión HTTPS; los hooks locales de git filtran XSS
+- id: b
+  text: ESLint del IDE local bloquea el prompt hacking; GitHub Actions bloquea XSS en cada pulsación
+- id: c
+  text: La caché del navegador del cliente elimina SQL injection; el firewall DNS elimina la manipulación de prompts
+- id: d
+  text: Un filtro de proxy entrante en un tenant de Azure propiedad de GitHub bloquea la manipulación de prompts; las comprobaciones salientes de posprocesamiento revisan la calidad del código para XSS y SQL injection
+explanation:
+  correct: Los prompts entrantes pasan por un filtro de proxy en un tenant de Microsoft Azure propiedad de GitHub que bloquea el prompt hacking, mientras que el posprocesamiento saliente comprueba las respuestas para detectar toxicidad, problemas de calidad relacionados con XSS/SQLi y coincidencias con código público.
+  wrong:
+    a: Los registros de auditoría registran eventos empresariales de forma pasiva, y los hooks de git se ejecutan solo al hacer commit o push.
+    b: ESLint y GitHub Actions se ejecutan localmente o en CI, no dentro del flujo en tiempo real de proxy y posprocesamiento de Copilot.
+    c: Las cachés del navegador y los firewalls DNS no inspeccionan la semántica de los prompts de LLM ni el SQLi/XSS generado.

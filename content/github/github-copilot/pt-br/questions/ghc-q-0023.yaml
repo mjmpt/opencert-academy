@@ -1,0 +1,20 @@
+id: ghc-q-0023
+exam: github-copilot
+lang: pt-br
+scenario: Uma equipe de plataforma quer uma base de conhecimento permanente que combine dois repositórios de arquitetura, notas de incidentes e documentos de design, para que novos contratados possam fazer perguntas com respostas fundamentadas e que permaneçam atualizadas conforme os arquivos evoluem.
+question: Qual recurso do GitHub Copilot foi desenvolvido para esse fluxo de trabalho?
+options:
+- id: a
+  text: '`Next Edit Suggestions`'
+- id: b
+  text: '`Copilot CLI /undo`'
+- id: c
+  text: '`Copilot Spaces`'
+- id: d
+  text: '`Copilot REST API /billing/seats`'
+explanation:
+  correct: Copilot Spaces permite que equipes organizem repositórios, código, PRs, issues, notas e uploads em um contexto sincronizado e compartilhável, para obter respostas fundamentadas.
+  wrong:
+    a: '`Next Edit Suggestions` prevê edições subsequentes dentro de um arquivo de código ativo.'
+    b: '`/undo` reverte edições locais e etapas da conversa no CLI.'
+    d: '`/billing/seats` é um endpoint da REST API da organização para consultar atribuições de licenças.'

@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: zh-hant
+scenario: 您想依據自訂 OpenTelemetry 屬性 tenant.id 分組計算 AppTraces 中的錯誤數量，該屬性儲存在 dynamic 型別的 Properties JSON 欄位內。
+question: 為什麼 summarize count() by Properties['tenant.id'] 會失敗？如何修正？
+options:
+- id: a
+  text: AppTraces 無法儲存自訂 span 或記錄屬性
+- id: b
+  text: Properties['tenant.id'] 會傳回 dynamic 型別；在彙總前以 tostring(Properties['tenant.id']) 包裝
+- id: c
+  text: 必須先使用 render timechart，才能執行 extend
+- id: d
+  text: 將 Properties 替換為 ContainerLogV2
+explanation:
+  correct: KQL summarize 分組需要純量型別，而非 dynamic 值，因此將值轉型為 tostring(Properties['tenant.id']) 後即可分組。
+  wrong:
+    a: AppTraces 會自動將自訂屬性記錄在 Properties JSON 欄位中。
+    c: render timechart 必須放在管線結尾，而不是 extend 之前。
+    d: ContainerLogV2 儲存原始容器 stdout 行，而非結構化的 Application Insights AppTraces。

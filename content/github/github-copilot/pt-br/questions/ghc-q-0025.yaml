@@ -1,0 +1,20 @@
+id: ghc-q-0025
+exam: github-copilot
+lang: pt-br
+scenario: Uma organização quer que a revisão de código do Copilot avalie cada pull request em seus repositórios, incluindo pull requests abertos por prestadores de serviços que não têm uma licença do Copilot.
+question: Qual configuração de política o proprietário da organização deve definir em Copilot Policies?
+options:
+- id: a
+  text: Habilitar o uso pago de créditos de IA, habilitar Copilot code review, definir o faturamento dos membros como Organization e habilitar `Allow reviews without a Copilot license`
+- id: b
+  text: Atribuir uma licença Copilot Free a cada prestador de serviços e desabilitar o uso pago de créditos de IA
+- id: c
+  text: Habilitar `Opt in to preview features` e desabilitar o faturamento de Copilot code review
+- id: d
+  text: Definir `Suggestions matching public code` como Allow para que usuários sem licença possam solicitar revisões
+explanation:
+  correct: Habilitar o uso pago de créditos de IA, Copilot code review, o faturamento dos membros pela organização e `Allow reviews without a Copilot license` garante que todos os PRs sejam revisados e cobrados da organização.
+  wrong:
+    b: As organizações não atribuem licenças Copilot Free, e desabilitar o uso pago de créditos de IA impede revisões financiadas pela organização.
+    c: A opção de participar da prévia não está relacionada ao licenciamento de Copilot code review para autores sem licença.
+    d: A correspondência com código público controla a filtragem de duplicações, não as revisões de código sem licença.

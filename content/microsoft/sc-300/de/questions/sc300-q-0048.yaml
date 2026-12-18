@@ -1,0 +1,16 @@
+id: sc300-q-0048
+exam: sc-300
+lang: de
+scenario: "Ein Administrator erstellt eine Defender for Cloud Apps-Sitzungsrichtlinie, die Dateidownloads in Microsoft Teams für nicht verwaltete Geräte blockiert, und stellt fest, dass Benutzer weiterhin Dateien herunterladen können, wenn sie die verknüpfte SharePoint Online-Dokumentbibliothek direkt öffnen."
+question: "Warum war der Download weiterhin möglich, und wie sollten Sie dies beheben?"
+options:
+  - { id: a, text: "App-Konnektoren müssen vom API-Modus in den Momentaufnahmemodus umgeschaltet werden" }
+  - { id: b, text: "Sitzungsrichtlinien funktionieren nur in Google Chrome, nicht in Microsoft Edge" }
+  - { id: c, text: "Der Benutzer verfügt über Global Reader-Berechtigungen" }
+  - { id: d, text: "Sitzungsrichtlinien für eine Host-App erstrecken sich nicht auf verknüpfte Ressourcen-Apps; SharePoint Online und OneDrive in der Sitzungsrichtlinie und im Conditional Access-Bereich einschließen oder dafür eigene Richtlinien erstellen" }
+explanation:
+  correct: "Zugriffs- und Sitzungsrichtlinien, die für eine Host-App (wie Teams oder Exchange) konfiguriert sind, decken getrennte Ressourcen-Apps (SharePoint oder OneDrive) nicht automatisch ab; Sie müssen diese Ressourcen-Apps ausdrücklich einbeziehen."
+  wrong:
+    a: "Der Momentaufnahmemodus ist für Offline-Ermittlungsprotokolle gedacht und hat keinen Einfluss auf Echtzeit-Sitzungsrichtlinien."
+    b: "Microsoft Edge bietet sogar nativen In-Browser-Schutz für die App-Steuerung für bedingten Zugriff."
+    c: "Global Reader umgeht keine Reverse-Proxy-Sitzungssteuerelemente von Defender for Cloud Apps."

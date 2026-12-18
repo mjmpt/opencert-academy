@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: zh-hant
+scenario: 您要設定自動化 Azure Function，在 Key Vault 中儲存的認證到期前 30 天進行輪替，且不透過計時器輪詢 Key Vault。
+question: 輪替 Function 需要哪種 Event Grid 事件類型和 Key Vault RBAC 角色？
+options:
+- id: a
+  text: Microsoft.Storage.BlobCreated 事件和 Contributor 角色
+- id: b
+  text: Microsoft.KeyVault.SecretExpired 事件和 Key Vault Secrets User 角色
+- id: c
+  text: Microsoft.KeyVault.SecretNearExpiry 事件和 Key Vault Secrets Officer 角色
+- id: d
+  text: Microsoft.KeyVault.SecretNearExpiry 事件和 Reader 角色
+explanation:
+  correct: Key Vault 會在 expires_on 前 30 天發出 SecretNearExpiry 事件，而輪替 Function 需要 Key Vault Secrets Officer（以及目標操作員權限），才能寫入新的 secret 版本。
+  wrong:
+    a: Storage BlobCreated 不會監控 Key Vault 到期中繼資料，而 Contributor 無法寫入資料平面 secret。
+    b: SecretExpired 只會在到期後觸發，而 Key Vault Secrets User 是唯讀角色，無法呼叫 set_secret。
+    d: Reader 無法讀取或寫入 Key Vault secret 值。

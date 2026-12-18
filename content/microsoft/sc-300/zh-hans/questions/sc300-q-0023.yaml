@@ -1,0 +1,16 @@
+id: sc300-q-0023
+exam: sc-300
+lang: zh-hans
+scenario: "安全团队要求管理员在编辑或删除任何条件访问策略之前，必须先通过 FIDO2 通行密钥、Windows Hello 企业版或基于证书的身份验证检查，即使他们此前已使用 Microsoft Authenticator 推送 MFA 登录了 Entra 管理中心。"
+question: "哪种功能组合可强制实施这一实时检查？"
+options:
+  - { id: a, text: "将持久浏览器会话设置为“始终持久”" }
+  - { id: b, text: "SharePoint Online 中的应用强制限制" }
+  - { id: c, text: "身份验证上下文 (Authentication context) 搭配受保护的操作 (Protected actions) 以及要求抗网络钓鱼 MFA 的条件访问策略" }
+  - { id: d, text: "面向短信的注册活动" }
+explanation:
+  correct: "受保护的操作将特定的 Entra 管理权限（例如修改条件访问策略）绑定到身份验证上下文，该上下文由要求抗网络钓鱼 MFA 的条件访问策略提供支持。"
+  wrong:
+    a: "持久浏览器会话控制浏览器 Cookie 持久性，而非管理员权限分步验证检查。"
+    b: "应用强制限制用于限制非托管设备上的 SharePoint 和 Exchange 下载。"
+    d: "注册活动用于引导用户注册 Authenticator 或 FIDO2，而非管控管理员写入操作。"

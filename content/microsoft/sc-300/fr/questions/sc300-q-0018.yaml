@@ -1,0 +1,16 @@
+id: sc300-q-0018
+exam: sc-300
+lang: fr
+scenario: "Une organisation d'ingénierie réglementée délivre des cartes à puce X.509 depuis une PKI interne et souhaite que les utilisateurs se connectent directement à Microsoft Entra ID avec leurs cartes à puce sans déployer ni maintenir de serveurs AD FS."
+question: "Quelle fonctionnalité devez-vous implémenter ?"
+options:
+  - { id: a, text: "Microsoft Entra Password Protection DC Agent" }
+  - { id: b, text: "Microsoft Entra Certificate-Based Authentication (CBA) avec des autorités de certification approuvées et des listes de révocation HTTP publiques" }
+  - { id: c, text: "Des agents Pass-through Authentication (PTA)" }
+  - { id: d, text: "L'attribution de licences basée sur les groupes" }
+explanation:
+  correct: "Microsoft Entra CBA valide directement les certificats clients X.509 auprès des autorités de certification importées et des listes de révocation HTTP accessibles, supprimant le besoin d'AD FS fédéré."
+  wrong:
+    a: "Password Protection bloque les mots de passe faibles sur les contrôleurs de domaine AD et n'authentifie pas les certificats X.509."
+    c: "PTA valide les mots de passe AD, pas les certificats de carte à puce."
+    d: "L'attribution de licences basée sur les groupes attribue des références de licence et ne configure pas de méthodes d'authentification."

@@ -1,0 +1,20 @@
+id: sc300-q-0052
+exam: sc-300
+lang: fr
+scenario: Le service juridique exige que les consultants externes lisent et acceptent un accord de confidentialité PDF mis à jour avant d’accéder à une application cloud de l’entreprise, puis qu’ils acceptent à nouveau l’accord tous les 90 jours sur chaque appareil utilisé.
+question: Que devez-vous configurer ?
+options:
+- id: a
+  text: Téléverser le PDF dans les liens de pied de page Company branding
+- id: b
+  text: Activer Security Defaults
+- id: c
+  text: Joindre le PDF à une question destinée au demandeur d’un package d’accès, sans Conditional Access
+- id: d
+  text: Créer une stratégie Terms of Use avec le PDF, activer Require users to expand, Require consent on every device et Expire consents, puis l’appliquer dans Conditional Access
+explanation:
+  correct: Microsoft Entra Terms of Use prend en charge le téléversement de PDF, l’obligation de développer le document, le consentement par appareil et l’expiration périodique appliquée au moyen des contrôles Grant de Conditional Access.
+  wrong:
+    a: Les liens de pied de page Company branding sont informatifs et n’imposent ni le suivi de l’acceptation ni une expiration au bout de 90 jours.
+    b: Security Defaults ne permet pas d’imposer des conditions d’utilisation PDF personnalisées.
+    c: Les questions destinées aux demandeurs ne sont posées que lors de la soumission d’une demande de package et ne s’appliquent pas à chaque connexion ni à chaque appareil.

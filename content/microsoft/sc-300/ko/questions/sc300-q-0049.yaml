@@ -1,0 +1,20 @@
+id: sc300-q-0049
+exam: sc-300
+lang: ko
+scenario: 회사에서 Finance-Auditor access package를 이미 보유한 직원이 Microsoft Entra entitlement management에서 Engineering-Prod-Deploy access package를 요청하지 못하도록 하려고 합니다.
+question: 어떤 기능을 구성해야 합니까?
+options:
+- id: a
+  text: Incompatible access packages (separation of duties)
+- id: b
+  text: Group expiration policy
+- id: c
+  text: Dynamic user membership rules
+- id: d
+  text: Connected organizations external sponsors
+explanation:
+  correct: Incompatible access packages를 정의하면 직무 분리를 적용하여 사용자가 상호 배타적인 패키지를 보유하거나 요청하지 못하도록 차단합니다.
+  wrong:
+    b: Group expiration은 비활성 Microsoft 365 그룹을 삭제하며 상충하는 요청을 차단하지 않습니다.
+    c: Dynamic membership은 entitlement management 리소스로 사용할 수 없으며 패키지 간 제외를 적용하지 않습니다.
+    d: External sponsors는 파트너 접근 요청을 승인하며 내부 패키지 간 상충 요청을 차단하지 않습니다.

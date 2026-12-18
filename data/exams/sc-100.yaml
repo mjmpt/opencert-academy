@@ -14,10 +14,10 @@ exams:
     language_notes: "Languages as listed on the SC-100 exam page on 2026-12-18. Localized versions follow English updates by about eight weeks."
     question_count: not stated
     question_types: [multiple choice, "interactive components: case studies, labs or drag and drop may appear"]
-    duration_minutes: 100
+    duration_minutes: not stated
     passing_score: "700 (scaled)"
     aliases: ["SC100", "Cybersecurity Architect Expert", "Microsoft Cybersecurity Architect"]
-    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions], note: "Microsoft does not publish a question count; expert exams usually have 40 to 60 questions." }
+    practice: { questions: 50, minutes: 100, scale_min: 1, scale_max: 1000, pass: 700, estimated: [questions, minutes], note: "Microsoft does not state the question count or duration on the exam page." }
     price_usd: "to confirm (depends on country or region)"
     retirement: not stated
     renewal: "Annual, by a free online assessment on Microsoft Learn"
@@ -25,6 +25,7 @@ exams:
     sources:
       - https://learn.microsoft.com/en-us/credentials/certifications/cybersecurity-architect-expert/
       - https://learn.microsoft.com/en-us/credentials/certifications/exams/sc-100/
+      - https://learn.microsoft.com/en-us/credentials/support/exam-duration-exam-experience
       - https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-100
     domains:
       - id: sc100-1

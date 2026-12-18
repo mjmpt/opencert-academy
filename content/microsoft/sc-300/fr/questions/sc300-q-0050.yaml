@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: fr
+scenario: Un propriétaire de catalogue veut déléguer la création de packages d’accès à un responsable d’équipe pour les ressources déjà présentes dans le catalogue Marketing, sans permettre à ce responsable d’ajouter des groupes du tenant ou des sites SharePoint arbitraires au catalogue.
+question: Quel rôle de gestion des droits devez-vous attribuer au responsable d’équipe ?
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Les gestionnaires de packages d’accès peuvent créer et configurer des packages d’accès et des stratégies à l’aide des ressources déjà ajoutées au catalogue, sans pouvoir ajouter de nouvelles ressources.
+  wrong:
+    a: Identity Governance Administrator dispose d’autorisations à l’échelle du tenant sur tous les catalogues et toutes les ressources.
+    c: Les propriétaires de catalogue peuvent ajouter et supprimer des ressources arbitraires dans le catalogue.
+    d: User Administrator n’est pas un rôle délégué de gestion des packages du catalogue et ne permet pas de gérer les catalogues de gestion des droits.

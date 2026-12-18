@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: it
+scenario: Un container Cosmos DB archivia chunk di documenti da 5 KB ed esegue la query SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. Vuoi ridurre le RU di scrittura per i campi di testo grandi che non vengono interrogati e correggere l'errore di ORDER BY su più proprietà.
+question: Quali modifiche dovresti apportare alla policy di indicizzazione?
+options:
+- id: a
+  text: Escludere /* per impostazione predefinita, includere solo i percorsi dei metadati interrogati e aggiungere un indice composito corrispondente su /docType ASC e /createdAt DESC
+- id: b
+  text: Impostare indexingMode su none per l'intero container
+- id: c
+  text: Mantenere /* in includedPaths e modificare la coerenza dell'account in Strong
+- id: d
+  text: Creare due indici spaziali separati a proprietà singola su /docType e /createdAt
+explanation:
+  correct: Escludendo /* e includendo esplicitamente i percorsi scalari interrogati si riducono notevolmente le RU di scrittura per i campi di testo grandi; inoltre, un ORDER BY su più proprietà richiede un indice composito corrispondente.
+  wrong:
+    b: Impostare indexingMode su none disabilita completamente l'indicizzazione SQL, quindi le query WHERE e ORDER BY non possono essere eseguite.
+    c: Mantenere /* spreca RU di scrittura indicizzando i grandi blocchi di testo, mentre la coerenza Strong raddoppia le RU di lettura senza fornire ordinamento composito.
+    d: Gli indici spaziali servono per coordinate GeoJSON, non per l'ordinamento ORDER BY su più proprietà.

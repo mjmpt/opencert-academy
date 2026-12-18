@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: es
+scenario: Una Azure Function activada por HTTP llama a una costosa canalización de embeddings de Azure OpenAI. Quieres que quienes realizan las solicitudes puedan enviar un encabezado x-functions-key sin compartir la clave maestra del host.
+question: ¿Qué nivel de autorización debes configurar en @app.route?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: No se admite el parámetro auth_level en los triggers HTTP
+explanation:
+  correct: AuthLevel.FUNCTION requiere una clave específica de la función o una clave del host, sin exponer la clave administrativa privilegiada _master.
+  wrong:
+    a: ANONYMOUS permite solicitudes públicas sin autenticar y sin comprobar ninguna clave.
+    b: ADMIN requiere la clave _master del host, reservada para las API administrativas del runtime.
+    d: auth_level es un parámetro estándar de @app.route en el modelo de Python v2.

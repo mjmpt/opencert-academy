@@ -1,0 +1,20 @@
+id: sc100-q-0059
+exam: sc-100
+lang: zh-hans
+scenario: 某 Azure SQL Database 存储员工的 Social Security Number。合规策略禁止数据库管理员（DBA）和云平台操作员查看明文 SSN，即使他们运行特权 SELECT 查询也是如此，同时应用程序仍需在 SSN 列上运行 WHERE 和 LIKE 模式查询。
+question: 哪项 Azure SQL 功能可以同时满足这两项要求？
+options:
+- id: a
+  text: Dynamic Data Masking (DDM)
+- id: b
+  text: 使用 Customer-Managed Keys 的 Transparent Data Encryption (TDE)
+- id: c
+  text: 带有 Secure Enclaves 的 Always Encrypted
+- id: d
+  text: Azure SQL Geo-Replication
+explanation:
+  correct: Always Encrypted 会在客户端加密列数据，因此 DBA 无法看到明文；Secure Enclaves 则可在隔离的硬件或 VBS 内存中支持丰富的范围、相等和 LIKE 查询。
+  wrong:
+    a: Dynamic Data Masking 只会为非特权用户混淆输出；DBA 和拥有 UNMASK 权限的用户仍可读取明文。
+    b: TDE 会加密静态存储文件和备份，但 DBA 查询实时表时仍会收到解密后的明文。
+    d: Geo-Replication 用于跨区域复制数据库以实现高可用性，无法隔离 DBA 对列数据的访问。

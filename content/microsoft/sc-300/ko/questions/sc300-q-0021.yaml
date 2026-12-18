@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: ko
+scenario: 관리자가 Microsoft 365에 대해 규정을 준수하는 디바이스를 요구하는 새 Conditional Access 정책을 만들고, 사용자에게 영향을 주기 전에 7일 동안 프로덕션 로그인 중 차단될 건수를 측정하려고 합니다.
+question: 어떤 정책 상태와 보고 도구를 사용해야 하나요?
+options:
+- id: a
+  text: 정책을 Report-only 모드로 설정하고 Conditional Access Insights and Reporting 통합 문서를 검토합니다
+- id: b
+  text: 정책을 On으로 설정하고 사용자에게 오류를 헬프 데스크에 신고하도록 안내합니다
+- id: c
+  text: 정책과 동시에 Security Defaults를 사용하도록 설정합니다
+- id: d
+  text: 정책을 Off로 설정하고 Audit 로그를 확인합니다
+explanation:
+  correct: Report-only 모드는 사용자를 차단하지 않고 실제 프로덕션 로그인을 평가하며, Sign-in 로그와 Conditional Access Insights and Reporting 통합 문서에 영향을 기록합니다.
+  wrong:
+    b: 새 정책을 바로 On으로 설정하면 검증하기 전에 프로덕션 사용자가 잠길 위험이 있습니다.
+    c: Security Defaults와 Conditional Access 정책은 동시에 실행할 수 없습니다.
+    d: Off 상태인 정책은 로그인 중 평가되지 않으며 영향 데이터를 생성하지 않습니다.

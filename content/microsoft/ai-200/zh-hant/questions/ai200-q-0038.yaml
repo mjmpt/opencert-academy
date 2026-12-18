@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: zh-hant
+scenario: 你在 Azure Service Bus 主題新增訂閱，並建立符合 region='eu' 的 CorrelationFilter。然而，region='us' 的訊息仍傳送至該訂閱。
+question: 為什麼不符合條件的訊息仍會傳送至該訂閱？
+options:
+- id: a
+  text: Correlation filters 會執行子字串比對，而不是完全相等比對
+- id: b
+  text: 訂閱上的預設 $Default TrueFilter 規則尚未刪除
+- id: c
+  text: region 屬性放在 application_properties，而不是 JSON 本文中
+- id: d
+  text: 必須先啟用重複偵測，Correlation filters 才會進行評估
+explanation:
+  correct: 新訂閱會包含一條 $Default 規則（TrueFilter 1=1），可比對所有訊息；由於規則之間採 OR 組合，新增自訂篩選器時必須刪除 $Default。
+  wrong:
+    a: Correlation filters 會快速執行完全相等比對，不會進行子字串比對。
+    c: Service Bus 篩選器會評估系統屬性和 application_properties，不會評估 JSON 訊息本文。
+    d: 重複偵測與訂閱篩選規則無關。

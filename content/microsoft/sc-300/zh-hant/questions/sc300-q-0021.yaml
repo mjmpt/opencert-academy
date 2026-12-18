@@ -1,0 +1,20 @@
+id: sc300-q-0021
+exam: sc-300
+lang: zh-hant
+scenario: 管理員建立新的 Conditional Access 政策，要求裝置符合規範才能存取 Microsoft 365，並希望在影響任何使用者之前，先衡量 7 天內有多少生產環境登入會遭到封鎖。
+question: 應使用哪種政策狀態和報告工具？
+options:
+- id: a
+  text: 將政策設為 Report-only mode，並檢視 Conditional Access Insights and Reporting 活頁簿
+- id: b
+  text: 將政策設為 On，並請使用者向服務台回報錯誤
+- id: c
+  text: 同時啟用 Security Defaults 和此政策
+- id: d
+  text: 將政策設為 Off，並檢查 Audit logs
+explanation:
+  correct: Report-only mode 會評估實際生產環境的登入，但不會封鎖使用者；影響情況會記錄在 Sign-in logs 和 Conditional Access Insights and Reporting 活頁簿中。
+  wrong:
+    b: 直接將新政策設為 On，可能會在驗證之前就讓生產環境使用者無法登入。
+    c: Security Defaults 無法與 Conditional Access 政策同時執行。
+    d: Off 政策不會在登入期間接受評估，因此不會產生影響遙測資料。

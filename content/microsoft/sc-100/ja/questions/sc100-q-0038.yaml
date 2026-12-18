@@ -1,0 +1,20 @@
+id: sc100-q-0038
+exam: sc-100
+lang: ja
+scenario: コンサルタントは、個人所有（BYOD）の iOS および Android スマートフォンで、会社の Outlook と Microsoft Teams を利用しています。従業員は個人のスマートフォンに対する完全な MDM ワイプ権限を認めませんが、セキュリティポリシーではアプリレベルの暗号化、個人用アプリへのコピーと貼り付けのブロック、会社データの選択的ワイプが求められています。
+question: 推奨すべきアーキテクチャはどれですか？
+options:
+- id: a
+  text: 自動工場出荷時リセットを有効にして Intune MDM に完全登録する
+- id: b
+  text: MDM に登録せず、Conditional Access を通じて Microsoft Intune App Protection Policies（MAM）を適用する
+- id: c
+  text: すべてのモバイルデバイスをブロックし、Azure Site Recovery をデプロイする
+- id: d
+  text: 認証なしで Outlook Web Access を公開する
+explanation:
+  correct: Intune App Protection Policies（MAM）は、完全な MDM 登録を必要とせずに、承認済みのモバイルアプリ内にある会社データを保護します。暗号化、コピーと貼り付けの制限、選択的ワイプが可能です。
+  wrong:
+    a: 完全な MDM 登録は、BYOD シナリオにおけるユーザーのプライバシーへの期待に反し、導入要件も満たしません。
+    c: Site Recovery は VM の災害復旧フェールオーバーを保護するもので、モバイルデータコンテナーは保護しません。
+    d: 認証なしでアクセスできると、インターネット上の誰でも会社のメールを閲覧できます。

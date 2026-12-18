@@ -1,0 +1,20 @@
+id: sc300-q-0004
+exam: sc-300
+lang: pt-br
+scenario: Um administrador tem Helpdesk Administrator com escopo na North Administrative Unit (AU) e User Administrator com escopo no nível do diretório do locatário. Um usuário de destino pertence a um grupo de segurança que foi adicionado como membro da North AU, mas o próprio objeto de usuário não é membro direto da AU.
+question: Quais são as permissões efetivas do administrador sobre esse usuário de destino?
+options:
+- id: a
+  text: O administrador pode gerenciar apenas o grupo de segurança, não usuários do locatário
+- id: b
+  text: O administrador pode gerenciar o usuário somente por meio da atribuição de Helpdesk Administrator na North AU
+- id: c
+  text: O administrador não tem permissões sobre o usuário de destino porque o escopo da AU substitui o escopo do diretório
+- id: d
+  text: O administrador pode redefinir a senha do usuário de destino devido à função User Administrator com escopo no diretório
+explanation:
+  correct: As permissões efetivas são a união de todas as atribuições ativas; a atribuição de User Administrator com escopo no diretório abrange todos os usuários não pertencentes a RMAU no locatário.
+  wrong:
+    a: Uma atribuição de User Administrator com escopo no diretório ainda concede direitos de gerenciamento de usuários em todo o locatário.
+    b: Adicionar um grupo a uma AU não coloca os usuários membros do grupo sob gerenciamento de usuários com escopo na AU, a menos que os próprios objetos de usuário sejam adicionados diretamente à AU.
+    c: As AUs padrão são aditivas em relação às funções no nível do diretório e nunca removem permissões em todo o diretório.

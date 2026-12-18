@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: id
+scenario: Tim engineering menerapkan worker embedding PDF di latar belakang ke Azure Container Apps dengan minReplicas diatur ke 0 untuk menghemat biaya pada malam hari.
+question: Konfigurasi aturan scale mana yang memungkinkan worker turun hingga nol replica saat tidak aktif dan kembali aktif saat pekerjaan masuk?
+options:
+- id: a
+  text: Aturan scale KEDA kustom azure-servicebus yang memantau jumlah pesan dalam antrean
+- id: b
+  text: Aturan scale penggunaan memori yang diatur ke 80%
+- id: c
+  text: Aturan scale penggunaan CPU yang diatur ke 70%
+- id: d
+  text: Tidak ada aturan scale yang dikonfigurasi pada revision
+explanation:
+  correct: Scaler KEDA kustom (seperti azure-servicebus), aturan HTTP, dan aturan TCP dapat menurunkan jumlah replica hingga nol dan mengaktifkannya dari nol saat ada event.
+  wrong:
+    b: Aturan scale memori juga tidak dapat menskalakan jumlah replica hingga atau dari nol.
+    c: Aturan scale CPU tidak dapat menskalakan jumlah replica hingga atau dari nol karena telemetri CPU tidak tersedia saat jumlah replica nol.
+    d: Tanpa aturan scale pada worker latar belakang, Container Apps tidak dapat melakukan autoscale dari nol saat ada pesan di antrean.

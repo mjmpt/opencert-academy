@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: es
+scenario: Una organización colabora con un proveedor mediante paquetes de acceso de entitlement management. La política exige que, tan pronto como venza la última asignación de paquete de acceso de un empleado del proveedor, su cuenta de invitado B2B se bloquee de inmediato para impedir el inicio de sesión y se elimine 30 días después.
+question: ¿Dónde se configura este comportamiento de limpieza automatizada?
+options:
+- id: a
+  text: En Identity > Protection > Authentication methods > Registration campaign
+- id: b
+  text: En Identity > External Identities > External collaboration settings
+- id: c
+  text: En Identity governance > Entitlement management > Settings > Manage the lifecycle of external users
+- id: d
+  text: En Enterprise applications > Admin consent settings
+explanation:
+  correct: La configuración del ciclo de vida de usuarios externos de entitlement management bloquea automáticamente el inicio de sesión cuando vence el último paquete de acceso y elimina al usuario externo después del número de días configurado.
+  wrong:
+    a: Las Registration campaigns promueven la configuración de MFA/passkey, no la eliminación de invitados.
+    b: External collaboration settings controla las invitaciones y los permisos de lectura de invitados, no la eliminación automática después del vencimiento.
+    d: Admin consent settings controla las solicitudes de aprobación de OAuth.

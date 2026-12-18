@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: ja
+scenario: Python サービスは、prod ラベルの Azure App Configuration にある Key Vault 参照（OpenAI:ApiKey）を使用しています。アプリのマネージド ID には App Configuration Data Reader が割り当てられていますが、OpenAI:ApiKey の解決時に構成の読み込みが失敗します。
+question: Key Vault 参照の解決が失敗したのはなぜですか？
+options:
+- id: a
+  text: アプリのマネージド ID に、対象の Key Vault に対する Key Vault Secrets User も必要です。
+- id: b
+  text: App Configuration がシークレット値を内部にコピーするために、Key Vault Administrator を割り当てる必要があります。
+- id: c
+  text: Key Vault 参照は prod などの環境ラベルと併用できません。
+- id: d
+  text: Key Vault 参照を解決する前に Sentinel キーを削除する必要があります。
+explanation:
+  correct: App Configuration に保存されるのはシークレット URI の参照だけです。Python provider はアプリ自身の資格情報を使って Key Vault から直接シークレットを解決するため、Key Vault Secrets User が必要です。
+  wrong:
+    b: App Configuration が Key Vault からプレーンテキストのシークレットを代理取得したり、コピーしたりすることはありません。
+    c: Key Vault 参照は通常の設定と同様に、prod などのラベルで使用できます。
+    d: Sentinel キーは動的な更新を制御するもので、Key Vault 参照の解決を妨げません。

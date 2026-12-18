@@ -1,0 +1,20 @@
+id: ai200-q-0020
+exam: ai-200
+lang: ko
+scenario: 개발자가 VectorDistance(c.contentVector, @queryVec)를 사용하는 Cosmos DB SQL query를 작성해 일치하는 청크를 찾지만 RU 소비량이 높고 응답이 느립니다.
+question: RU 비용과 지연 시간을 제한하려면 VectorDistance query에 어떤 핵심 SQL 절이 필요한가요?
+options:
+- id: a
+  text: GROUP BY c.id
+- id: b
+  text: SELECT DISTINCT *
+- id: c
+  text: OFFSET 0 LIMIT 10000
+- id: d
+  text: ORDER BY VectorDistance(c.contentVector, @queryVec)와 함께 SELECT TOP N을 사용합니다
+explanation:
+  correct: Microsoft Learn은 과도한 결과를 스캔하지 않고 상위 N개의 가장 가까운 일치 항목에서 벡터 검색을 멈추도록 ORDER BY VectorDistance(...)와 TOP N 절을 함께 사용해야 한다고 명시합니다.
+  wrong:
+    a: GROUP BY는 최근접 이웃 후보 스캔을 제한하지 않습니다.
+    b: SELECT DISTINCT *는 최근접 이웃 결과 수를 제한하지 않고 중복 제거 오버헤드를 추가합니다.
+    c: 결과 10,000개를 반환하면 top-k 검색의 효과가 사라지고 RU 비용이 증가합니다.

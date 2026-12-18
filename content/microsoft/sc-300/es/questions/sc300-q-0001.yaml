@@ -1,0 +1,20 @@
+id: sc300-q-0001
+exam: sc-300
+lang: es
+scenario: Una empresa quiere que su responsable de comunicaciones personalice la imagen de fondo de inicio de sesión de Microsoft Entra, el logotipo del banner y el texto de ayuda de self-service password reset mediante el rol con menos privilegios.
+question: ¿Qué rol de Microsoft Entra debería asignarle al responsable de comunicaciones?
+options:
+- id: a
+  text: Organizational Branding Administrator
+- id: b
+  text: Global Administrator
+- id: c
+  text: Domain Name Administrator
+- id: d
+  text: User Administrator
+explanation:
+  correct: Organizational Branding Administrator es el rol con menos privilegios necesario para configurar los ajustes de Company branding en Microsoft Entra ID.
+  wrong:
+    b: Global Administrator concede permisos completos en todo el tenant y no cumple el principio de mínimo privilegio.
+    c: Domain Name Administrator administra dominios DNS personalizados, no la marca de la página de inicio de sesión.
+    d: User Administrator administra usuarios y grupos, no la marca del tenant.

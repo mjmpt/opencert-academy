@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: de
+scenario: Für eine Container App-Revision gilt eine azure-servicebus-KEDA-Regel mit messageCount auf 10, minReplicas auf 0 und maxReplicas auf 15. Genau 80 aktive Nachrichten treffen in der Warteschlange ein, während keine CPU- oder HTTP-Regeln vorhanden sind.
+question: Wie viele Replikate zielt KEDA an, bevor eine Cooldown-Periode beginnt?
+options:
+- id: a
+  text: 1 Replikat
+- id: b
+  text: 8 Replikate
+- id: c
+  text: 10 Replikate
+- id: d
+  text: 15 Replikate
+explanation:
+  correct: Im azure-servicebus-KEDA-Scaler gibt messageCount die Zielanzahl an Nachrichten pro Replikat an. 80 Nachrichten geteilt durch 10 pro Replikat ergeben also ein Ziel von 8 Replikaten (innerhalb von maxReplicas 15).
+  wrong:
+    a: KEDA skaliert direkt auf das gewünschte Verhältnis und erhöht die Gesamtzahl nicht nur um ein Replikat.
+    c: 10 ist der messageCount-Schwellenwert pro Replikat, nicht die berechnete Anzahl der Replikate.
+    d: 15 ist die Obergrenze von maxReplicas, die erst bei 150 oder mehr Nachrichten erreicht wird.

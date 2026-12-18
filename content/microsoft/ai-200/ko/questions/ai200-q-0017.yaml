@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: ko
+scenario: Cosmos DB 컨테이너에 5KB 문서 청크를 저장하고 다음 query를 실행합니다. SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC. 쿼리되지 않는 큰 텍스트 필드의 쓰기 RU를 줄이면서 여러 속성에 대한 ORDER BY 오류를 해결하려고 합니다.
+question: 어떤 indexing policy 변경을 적용해야 하나요?
+options:
+- id: a
+  text: 기본적으로 /*를 제외하고, 쿼리되는 메타데이터 경로만 포함하며, /docType ASC 및 /createdAt DESC에 맞는 composite index를 추가합니다
+- id: b
+  text: 컨테이너 전체의 indexingMode를 none으로 설정합니다
+- id: c
+  text: /*를 includedPaths에 유지하고 계정 일관성을 Strong으로 변경합니다
+- id: d
+  text: /docType 및 /createdAt에 별도의 단일 속성 공간 인덱스 두 개를 생성합니다
+explanation:
+  correct: /*를 제외하고 쿼리되는 스칼라 경로만 명시적으로 포함하면 큰 텍스트 필드의 쓰기 RU를 크게 줄일 수 있습니다. 여러 속성에 대한 ORDER BY에는 이에 맞는 composite index가 필요합니다.
+  wrong:
+    b: indexingMode를 none으로 설정하면 SQL 인덱싱이 완전히 비활성화되므로 WHERE 및 ORDER BY 쿼리를 실행할 수 없습니다.
+    c: /*를 유지하면 큰 텍스트 블롭까지 인덱싱되어 쓰기 RU가 낭비됩니다. Strong 일관성은 읽기 RU를 두 배로 늘리지만 composite 정렬은 제공하지 않습니다.
+    d: 공간 인덱스는 GeoJSON 좌표에 사용되며 여러 속성에 대한 ORDER BY 정렬에는 사용되지 않습니다.

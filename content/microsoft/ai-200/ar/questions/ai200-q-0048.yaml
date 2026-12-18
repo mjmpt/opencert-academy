@@ -1,0 +1,20 @@
+id: ai200-q-0048
+exam: ai-200
+lang: ar
+scenario: تحتاج هوية مُدارة في Container App إلى استدعاء SecretClient.get_secret في Azure Key Vault مفعّل فيه RBAC. لديها حاليًا دور Contributor على المخزن، لكن get_secret يعيد 403 Forbidden.
+question: أي تعيين دور يعالج الخطأ 403 بأقل قدر من الامتيازات؟
+options:
+- id: a
+  text: Storage Blob Data Contributor
+- id: b
+  text: Key Vault Administrator
+- id: c
+  text: Owner على مجموعة الموارد
+- id: d
+  text: Key Vault Secrets User
+explanation:
+  correct: يدير ARM Contributor خصائص المخزن فقط؛ ويمنح Key Vault Secrets User أقل قدر من الامتيازات اللازمة لقراءة قيم الأسرار على مستوى مستوى البيانات.
+  wrong:
+    a: يمنح Storage Blob Data Contributor صلاحية الوصول إلى Azure Storage، وليس Key Vault.
+    b: يمنح Key Vault Administrator تحكمًا كاملًا في المفاتيح والأسرار والشهادات، وهذا يخالف مبدأ أقل قدر من الامتيازات لتطبيق للقراءة فقط.
+    c: Owner دور على مستوى التحكم في ARM، ولا يمنح بحد ذاته صلاحية قراءة الأسرار على مستوى البيانات عند استخدام Azure RBAC.

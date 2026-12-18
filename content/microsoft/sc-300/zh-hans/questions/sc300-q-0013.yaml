@@ -1,0 +1,16 @@
+id: sc300-q-0013
+exam: sc-300
+lang: zh-hans
+scenario: "某企业拥有一台主 Microsoft Entra Connect Sync 服务器，并部署了第二台服务器用于灾难恢复，以便导入和评估所有同步规则，同时不会将重复更改导出到 Microsoft Entra ID。"
+question: "您应如何配置第二台 Connect Sync 服务器？"
+options:
+  - { id: a, text: "在第二台服务器上启用“暂存模式”(Staging mode)" }
+  - { id: b, text: "以双活模式运行第二台服务器并指向相同的 OU" }
+  - { id: c, text: "同时在相同的 OU 上安装 Microsoft Entra Cloud Sync" }
+  - { id: d, text: "禁用主服务器上的 ADSync 服务" }
+explanation:
+  correct: "暂存模式会在本地导入并运行同步规则，但不会将更改导出到 Microsoft Entra ID 或 AD DS，从而提供安全的故障转移能力。"
+  wrong:
+    b: "同一时间只能有一台活动的 Connect Sync 服务器向租户导出数据。"
+    c: "绝不能在相同的 OU 或用户上同时重叠运行 Connect Sync 和 Cloud Sync。"
+    d: "禁用主服务器会停止所有目录同步，而不是构建被动故障转移。"

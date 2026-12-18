@@ -1,0 +1,20 @@
+id: sc300-q-0017
+exam: sc-300
+lang: ja
+scenario: 新しいリモート従業員が、恒久的なパスワードを一度も受け取ることなく、FIDO2 ハードウェア セキュリティ キーと Microsoft Authenticator を登録する必要があります。
+question: 初日の登録に向けて、Authentication Administrator はどの認証情報を発行すべきですか？
+options:
+- id: a
+  text: 1 回限りの Temporary Access Pass (TAP)
+- id: b
+  text: 従来のユーザーごとの MFA を使用した SMS ワンタイム パスコード
+- id: c
+  text: SSPR で設定するセキュリティの質問
+- id: d
+  text: アプリ登録に設定する恒久的なクライアント シークレット
+explanation:
+  correct: Temporary Access Pass (TAP) は有効期間が限られたパスコードです。1 回限りまたは複数回使用でき、強力な認証を満たすため、ユーザーは FIDO2 などのパスワードレス認証方式を設定できます。
+  wrong:
+    b: SMS はパスワードレスのオンボーディングに適さず、フィッシングに弱い従来型の方式です。
+    c: セキュリティの質問は SSPR のみで機能し、強力なサインイン認証や FIDO2 の登録には使用できません。
+    d: クライアント シークレットはアプリケーションを認証するためのものであり、人間のユーザーには使用しません。

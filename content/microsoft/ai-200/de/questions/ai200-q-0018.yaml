@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: de
+scenario: Eine KI-Chat-Anwendung mit mehreren Regionen verwendet Azure Cosmos DB for NoSQL. Benutzer müssen ihre gerade gesendeten Nachrichten bei nachfolgenden Lesevorgängen sofort selbst sehen und die Lesegebühren sollen bei 1x bleiben.
+question: Welche Konsistenzebene erfüllt beide Anforderungen?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Session-Konsistenz (die Standardeinstellung) garantiert innerhalb einer Client-Sitzung, dass Benutzer ihre eigenen Schreibvorgänge lesen können. Die Lese-RUs bleiben bei 1x.
+  wrong:
+    a: Strong-Konsistenz kostet 2x so viele Lese-RUs und schließt Schreibvorgänge in mehreren Regionen aus.
+    c: Bounded Staleness kostet ebenfalls 2x so viele Lese-RUs, da Lesevorgänge ein Quorum mehrerer Replikate erfordern.
+    d: Eventual-Konsistenz kostet 1x so viele Lese-RUs, garantiert aber nicht, dass Benutzer ihre eigenen Schreibvorgänge sofort lesen können.

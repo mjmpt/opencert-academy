@@ -1,0 +1,20 @@
+id: sc100-q-0007
+exam: sc-100
+lang: ko
+scenario: 한 조직이 퇴사 예정 직원이 지식 재산을 USB 드라이브나 개인 클라우드 저장소로 반출하지 못하게 하면서, 위험도가 낮은 직원의 일상적인 엔지니어링 협업은 방해하지 않으려 합니다.
+question: 사용자의 위험 행동에 따라 DLP 적용을 동적으로 조정하는 Microsoft Purview 기능은 무엇입니까?
+options:
+- id: a
+  text: Azure DDoS IP Protection
+- id: b
+  text: Microsoft Defender External Attack Surface Management
+- id: c
+  text: Insider Risk Management와 Purview DLP를 통합하는 Microsoft Purview Adaptive Protection
+- id: d
+  text: Azure Virtual Network Manager Security Admin Rules
+explanation:
+  correct: Adaptive Protection은 Microsoft Purview Insider Risk Management 심각도 수준을 Purview DLP 및 Conditional Access와 직접 연결하므로, 위험도가 높은 퇴사 예정 사용자에게 자동 차단을 적용하면서 위험도가 낮은 동료에게는 지장을 주지 않습니다.
+  wrong:
+    a: DDoS Protection은 대용량 Layer 3 및 Layer 4 네트워크 플러드를 완화합니다.
+    b: Defender EASM은 내부 사용자 데이터 반출 위험이 아니라 외부에 공개된 인터넷 자산을 검색합니다.
+    d: AVNM은 엔드포인트 USB 또는 클라우드 업로드 DLP가 아니라 Azure VNet 네트워크 규칙을 적용합니다.

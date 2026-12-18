@@ -1,0 +1,20 @@
+id: sc300-q-0041
+exam: sc-300
+lang: it
+scenario: Un portale Web interno registrato nel tenant Microsoft Entra sarà usato dai dipendenti e dai collaboratori guest B2B che hanno già account guest nella directory.
+question: Quale opzione Tipi di account supportati devi selezionare quando registri l’app?
+options:
+- id: a
+  text: Account solo in questa directory dell’organizzazione (tenant singolo)
+- id: b
+  text: Account in qualsiasi directory dell’organizzazione (multitenant)
+- id: c
+  text: Account in qualsiasi directory dell’organizzazione e account Microsoft personali
+- id: d
+  text: Solo account Microsoft personali
+explanation:
+  correct: Gli utenti guest B2B eseguono l’autenticazione tramite account guest nel tenant. Pertanto, le app interne usate da dipendenti e utenti guest B2B devono essere registrate come tenant singolo.
+  wrong:
+    b: La registrazione multitenant è destinata ai prodotti SaaS che servono organizzazioni Entra esterne senza account guest nel tuo tenant.
+    c: Includere directory esterne e account Microsoft personali amplia inutilmente le modalità di autenticazione.
+    d: Solo account Microsoft personali blocca i dipendenti con account aziendali Entra.

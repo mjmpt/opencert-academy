@@ -1,0 +1,16 @@
+id: sc300-q-0020
+exam: sc-300
+lang: zh-hans
+scenario: "攻击者窃取了某用户的浏览器会话 Cookie 和密码。管理员在 Microsoft Entra ID 中禁用了该用户账户，但希望确保跨应用的所有现有刷新令牌立即失效。"
+question: "除禁用账户外，管理员还应运行哪个 PowerShell cmdlet？"
+options:
+  - { id: a, text: "Start-ADSyncSyncCycle -PolicyType Delta" }
+  - { id: b, text: "Reset-MgUserAuthenticationMethod" }
+  - { id: c, text: "Remove-MgDirectoryRoleMemberByRef" }
+  - { id: d, text: "Revoke-MgUserSignInSession" }
+explanation:
+  correct: "禁用账户会阻止新的登录，而 Revoke-MgUserSignInSession 会重置 signInSessionsValidFromDateTime 并使所有现有刷新令牌失效。"
+  wrong:
+    a: "运行增量同步仅同步 AD 属性，本身不会使云刷新令牌失效。"
+    b: "移除身份验证方法不会立即使攻击者持有的现有刷新令牌失效。"
+    c: "移除目录角色会撤销管理员权限，但仍会保留有效的用户会话。"

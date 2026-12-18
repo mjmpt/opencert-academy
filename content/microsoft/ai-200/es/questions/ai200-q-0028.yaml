@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: es
+scenario: Una API se conecta a PostgreSQL Flexible Server a través de PgBouncer en modo de agrupación por transacción y establece hnsw.ef_search = 100 antes de las consultas vectoriales. Los ingenieros observan que, en ocasiones, otros tenants heredan el valor modificado de ef_search.
+question: ¿Cómo debe aplicar la aplicación los parámetros de ajuste de consultas de forma segura con la agrupación por transacción?
+options:
+- id: a
+  text: Establece pgbouncer.default_pool_size por encima de max_connections
+- id: b
+  text: Ejecuta SET GLOBAL hnsw.ef_search = 100 en cada solicitud HTTP
+- id: c
+  text: Cambia PgBouncer al modo de agrupación por instrucción
+- id: d
+  text: Incluye el comando de ajuste y la consulta en una transacción, y usa SET LOCAL hnsw.ef_search = 100
+explanation:
+  correct: SET LOCAL aplica el parámetro solo durante la transacción actual y lo restablece automáticamente antes de que PgBouncer devuelva la conexión backend al pool.
+  wrong:
+    a: Establecer default_pool_size por encima de max_connections provoca fallos en las conexiones backend, en lugar de aislar la configuración de sesión.
+    b: SET a nivel de sesión persiste en la conexión backend agrupada entre clientes; SET GLOBAL no es válido en este caso.
+    c: La agrupación por instrucción impide por completo las transacciones con varias instrucciones.

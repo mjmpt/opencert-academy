@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: ar
+scenario: تستدعي Azure Function التي يتم تشغيلها عبر HTTP مسارًا مكلفًا لإنشاء embeddings باستخدام Azure OpenAI. تريد أن يرسل المتصلون ترويسة x-functions-key من دون مشاركة المفتاح الرئيسي للمضيف.
+question: ما مستوى التفويض الذي ينبغي إعداده في @app.route؟
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: لا يتوفر المعامل auth_level لمشغّلات HTTP
+explanation:
+  correct: يتطلب AuthLevel.FUNCTION مفتاحًا خاصًا بالدالة أو مفتاح المضيف، من دون كشف المفتاح الإداري ذي الامتيازات _master.
+  wrong:
+    a: يتيح ANONYMOUS الطلبات العامة غير المصادق عليها من دون التحقق من مفتاح.
+    b: يتطلب ADMIN المفتاح _master للمضيف، وهو مخصص لواجهات runtime API الإدارية.
+    d: auth_level معامل قياسي في @app.route ضمن نموذج Python v2.

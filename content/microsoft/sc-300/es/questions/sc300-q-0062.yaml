@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: es
+scenario: Un analista de SOC abre Log Analytics para investigar por qué una entidad de servicio de Azure DevOps no pudo autenticarse durante la noche, pero una consulta a la tabla SigninLogs no devuelve filas para esa entidad de servicio.
+question: ¿Qué tabla debe consultar el analista en Log Analytics y qué categoría de diagnóstico debe habilitar?
+options:
+- id: a
+  text: Tabla AuditLogs / categoría AuditLogs
+- id: b
+  text: Tabla AADServicePrincipalSignInLogs / categoría ServicePrincipalSignInLogs
+- id: c
+  text: Tabla AADNonInteractiveUserSignInLogs / categoría NonInteractiveUserSignInLogs
+- id: d
+  text: Tabla AADProvisioningLogs / categoría ProvisioningLogs
+explanation:
+  correct: Las autenticaciones de entidades de servicio se registran por separado de SigninLogs de usuarios interactivos, en la categoría ServicePrincipalSignInLogs y en la tabla AADServicePrincipalSignInLogs de Log Analytics.
+  wrong:
+    a: AuditLogs registra modificaciones de objetos del directorio, no intentos de inicio de sesión para obtener tokens.
+    c: AADNonInteractiveUserSignInLogs realiza el seguimiento de la actualización de tokens en segundo plano de cuentas de usuarios humanos, no de entidades de servicio.
+    d: AADProvisioningLogs registra eventos de aprovisionamiento de usuarios y grupos mediante SCIM y sistemas de RR. HH.

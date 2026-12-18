@@ -1,0 +1,20 @@
+id: sc300-q-0020
+exam: sc-300
+lang: it
+scenario: Un utente malintenzionato ha compromesso il cookie di sessione del browser e la password di un utente. Un amministratore disabilita l'account in Microsoft Entra ID, ma vuole invalidare immediatamente tutti i token di aggiornamento esistenti in tutte le app.
+question: Quale cmdlet PowerShell deve eseguire l'amministratore, oltre a disabilitare l'account?
+options:
+- id: a
+  text: Start-ADSyncSyncCycle -PolicyType Delta
+- id: b
+  text: Reset-MgUserAuthenticationMethod
+- id: c
+  text: Remove-MgDirectoryRoleMemberByRef
+- id: d
+  text: Revoke-MgUserSignInSession
+explanation:
+  correct: Disabilitare un account impedisce i nuovi accessi, mentre Revoke-MgUserSignInSession reimposta signInSessionsValidFromDateTime e invalida tutti i token di aggiornamento esistenti.
+  wrong:
+    a: Eseguire una sincronizzazione delta sincronizza gli attributi AD e, da solo, non invalida i token di aggiornamento cloud.
+    b: Rimuovere un metodo di autenticazione non invalida immediatamente i token di aggiornamento esistenti in possesso dell'utente malintenzionato.
+    c: Rimuovere i ruoli di directory revoca i privilegi amministrativi, ma lascia valide le sessioni utente attive.

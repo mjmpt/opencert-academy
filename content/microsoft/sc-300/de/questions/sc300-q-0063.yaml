@@ -1,0 +1,16 @@
+id: sc300-q-0063
+exam: sc-300
+lang: de
+scenario: "Sie möchten die integrierten Arbeitsmappen Erkenntnisse und Berichte zum bedingten Zugriff sowie Anmeldungen mit älterer Authentifizierung im Microsoft Entra Admin Center bereitstellen."
+question: "Was ist erforderlich, bevor Microsoft Entra-Arbeitsmappen Telemetrie anzeigen?"
+options:
+  - { id: a, text: "Sicherheitsstandards aktivieren" }
+  - { id: b, text: "Den Microsoft Entra Connect Health-Agent auf jeder Arbeitsstation installieren" }
+  - { id: c, text: "Diagnoseeinstellungen konfigurieren, um Microsoft Entra SignInLogs an einen Azure Monitor Log Analytics-Arbeitsbereich zu senden (mit Entra ID P1/P2)" }
+  - { id: d, text: "Einen Application Proxy-Connector veröffentlichen" }
+explanation:
+  correct: "Microsoft Entra-Arbeitsmappen sind Azure Monitor-Dashboards, die einen über Diagnoseeinstellungen befüllten Log Analytics-Arbeitsbereich abfragen (erfordert P1 oder P2)."
+  wrong:
+    a: "Sicherheitsstandards speisen keine Log Analytics-Arbeitsmappen."
+    b: "Connect Health überwacht AD DS-, AD FS- und Connect Sync-Server, keine Arbeitsstationsanmeldungen für Arbeitsmappen."
+    d: "Application Proxy-Connectors veröffentlichen lokale Web-Apps und befüllen keine Entra-Arbeitsmappen."

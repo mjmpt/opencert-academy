@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: ja
+scenario: PostgreSQL のベクトルテーブルが 1536 次元の埋め込みベクトル 3,000 万件に増加し、利用可能なサーバー RAM を大幅に超えています。HNSW クエリでは大量のディスク I/O が発生し、遅延が大きくなっています。
+question: RAM を超える大規模なベクトル処理向けに設計された Azure Database for PostgreSQL のインデックス拡張機能はどれですか？
+options:
+- id: a
+  text: pg_diskann で DiskANN インデックスを使う
+- id: b
+  text: jsonb_path_ops を指定した GIN
+- id: c
+  text: 空のテーブルに IVFFlat を作成し、probes を 1 に設定する
+- id: d
+  text: インデックスなしで cosine scan を順次実行する
+explanation:
+  correct: Microsoft の pg_diskann 拡張機能は SSD に最適化された量子化グラフインデックス（DiskANN）を使い、ベクトルデータセットが RAM を超える場合でも高い recall と低い遅延を維持します。
+  wrong:
+    b: GIN インデックスは JSONB と全文検索トークン用で、高次元の浮動小数点ベクトル用ではありません。
+    c: テーブルが空の状態で IVFFlat を作成するとクラスタリングが適切に行われず、probes=1 では recall が低くなります。
+    d: 順次スキャンはディスク上のすべての行を読み取るため、3,000 万行では非常に遅くなります。

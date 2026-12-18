@@ -1,0 +1,20 @@
+id: sc300-q-0054
+exam: sc-300
+lang: pt-br
+scenario: Uma empresa configura uma Access review trimestral com Auto apply results habilitado em um grupo de segurança do Active Directory local sincronizado. Os revisores negam o acesso de 10 usuários, mas esses 10 usuários continuam como membros após a conclusão da revisão.
+question: Por que os 10 usuários não foram removidos automaticamente?
+options:
+- id: a
+  text: Access reviews oferecem suporte apenas a grupos do Microsoft 365, não a grupos de segurança
+- id: b
+  text: Auto apply não pode modificar a associação de grupos sincronizados do Active Directory local
+- id: c
+  text: Auto apply remove usuários apenas após 60 dias
+- id: d
+  text: Os revisores não tinham permissões de Global Administrator
+explanation:
+  correct: O AD DS local é a autoridade de origem dos grupos de segurança sincronizados, portanto, Microsoft Entra access reviews não pode gravar automaticamente as remoções de associação nesses grupos.
+  wrong:
+    a: Grupos de segurança do Microsoft Entra gerenciados na nuvem oferecem suporte a Auto apply.
+    c: Auto apply é executado imediatamente após a conclusão da revisão, não após 60 dias.
+    d: Os revisores não precisam de Global Administrator para acionar Auto apply.

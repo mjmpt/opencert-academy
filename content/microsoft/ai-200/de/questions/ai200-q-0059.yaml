@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: de
+scenario: Eine Worker Function löst beim Verarbeiten einer Service Bus-Nachricht eine Ausnahme aus. Sie müssen die genaue API-Anfrage in rag-gateway zurückverfolgen und außerdem Cosmos DB-Protokolle zu 429-Drosselungen in Log Analytics untersuchen.
+question: Welche zwei Mechanismen ermöglichen End-to-End-Korrelation und Einblick in PaaS-Drosselungen?
+options:
+- id: a
+  text: AzureActivity für jeden einzelnen Cosmos DB-Elementabruf abfragen
+- id: b
+  text: Zeilen über HTTP-Port 80 korrelieren und warten, bis Cosmos DB-Protokolle automatisch an AppDependencies übertragen werden
+- id: c
+  text: Application Insights-Tabellen nach OperationId filtern und per union zusammenführen sowie Azure Diagnostic Settings für Cosmos DB mit dem Log Analytics-Arbeitsbereich als Ziel konfigurieren
+- id: d
+  text: Die OpenTelemetry-Context-Propagation deaktivieren, damit jeder Dienst eine eindeutige OperationId erzeugt
+explanation:
+  correct: OperationId verknüpft alle Dienstaufrufe in AppRequests, AppDependencies und AppExceptions. Diagnostic Settings müssen für PaaS-Ressourcen wie Cosmos DB konfiguriert werden, damit Datenebenen- und 429-Protokolle an Log Analytics gesendet werden.
+  wrong:
+    a: AzureActivity erfasst ARM-Steuerungsebenenoperationen, aber keine RU-Drosselung auf der Datenebene.
+    b: Interne 429-Diagnosedetails von Cosmos DB erfordern Diagnostic Settings und werden nicht ausschließlich über AppDependencies bereitgestellt.
+    d: Eindeutige OperationIds pro Dienst unterbrechen die Distributed-Korrelation vollständig.

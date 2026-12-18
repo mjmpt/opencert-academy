@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: it
+scenario: Un amministratore configura PIM per il ruolo Global Administrator con Require approval to activate abilitato. Un utente idoneo invia una richiesta di attivazione alle 9:00 di lunedì e i due approvatori designati non sono disponibili fino alle 11:00 di martedì.
+question: Che cosa succede alla richiesta di attivazione PIM in attesa?
+options:
+- id: a
+  text: La richiesta scade dopo la finestra di approvazione non configurabile di 24 ore e l'utente deve inviarla di nuovo
+- id: b
+  text: La richiesta viene approvata automaticamente dopo 24 ore
+- id: c
+  text: La richiesta resta in attesa per 7 giorni, finché un approvatore non effettua l'accesso
+- id: d
+  text: PIM imposta automaticamente l'utente come Permanent Active
+explanation:
+  correct: Le richieste di approvazione PIM per le attivazioni in attesa scadono automaticamente dopo una finestra non configurabile di 24 ore; l'utente idoneo deve quindi inviare una nuova richiesta.
+  wrong:
+    b: PIM non approva mai automaticamente le richieste scadute.
+    c: Le richieste di approvazione PIM non restano aperte per 7 giorni.
+    d: PIM non trasforma mai una richiesta non approvata in Permanent Active.

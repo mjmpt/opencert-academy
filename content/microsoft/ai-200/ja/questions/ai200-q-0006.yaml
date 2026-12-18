@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: ja
+scenario: FastAPI のカスタム コンテナーがポート 8000 でリッスンするように構成されており、Azure App Service on Linux にデプロイされています。コンテナーの起動プローブが失敗するため、要求は HTTP 502 Bad Gateway になります。
+question: ポートの不一致を解消する App Service のアプリケーション設定はどれですか？
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: WEBSITES_PORT=8000 を設定すると、受信 HTTP トラフィックと起動時の正常性プローブがカスタム コンテナー内のポート 8000 にルーティングされます。
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT は秒単位の起動タイムアウトを制御します（最大 1800 秒）。リッスンする TCP ポートは設定しません。
+    c: DOCKER_CUSTOM_PORT は、App Service のカスタム コンテナー設定として有効な設定ではありません。
+    d: FUNCTIONS_WORKER_PORT は、App Service のカスタム コンテナー用ポート設定として存在しません。

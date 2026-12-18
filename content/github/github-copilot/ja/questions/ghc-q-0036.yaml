@@ -1,0 +1,20 @@
+id: ghc-q-0036
+exam: github-copilot
+lang: ja
+scenario: 開発者がGitHub Copilot Chatに英語以外の言語で一般的な法律相談をし、的外れで質の低い回答を受け取りました。
+question: GitHub Copilot Chatのどの文書化された対象範囲の制限が当てはまりますか？
+options:
+- id: a
+  text: MCPサーバーをインストールしない限り、Copilot ChatはすべてのLLM推論を無効にする
+- id: b
+  text: Copilot ChatはSQLクエリのみをサポートし、自然言語の文章を拒否する
+- id: c
+  text: Copilot ChatはNeovim内でのみ動作し、Webブラウザーを無視する
+- id: d
+  text: Copilot Chatはコーディングに関する質問向けに設計されており、主な対応言語は英語である
+explanation:
+  correct: GitHubのApplication Cardには、Copilot Chatはコーディング以外の質問に回答するよう設計されておらず、主な対応言語は英語であると記載されています。
+  wrong:
+    a: MCPサーバーは必要に応じてChatを拡張するもので、通常のChatプロンプトには必要ありません。
+    b: Copilot Chatでは、さまざまなプログラミング言語に関する自然言語の質問ができます。
+    c: Neovimは主に補完に対応しています。ChatはVS Code、Visual Studio、JetBrains、Eclipse、GitHub.com、Mobile、Windows Terminalで利用できます。

@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: id
+scenario: Azure Functions dan Container Apps serverless melakukan scale out hingga 80 replika selama proses ingestion dan menghabiskan max_connections pada PostgreSQL Flexible Server General Purpose.
+question: Fitur bawaan mana yang perlu diaktifkan, dan port TCP mana yang harus digunakan aplikasi untuk terhubung?
+options:
+- id: a
+  text: Beralih ke tingkat Burstable untuk meningkatkan max_connections
+- id: b
+  text: Aktifkan PgBouncer bawaan dan tetap gunakan port 5432 untuk terhubung
+- id: c
+  text: Aktifkan PgBouncer bawaan dan gunakan port 6432 untuk terhubung
+- id: d
+  text: Nonaktifkan enkripsi TLS pada port 5432
+explanation:
+  correct: Mengaktifkan PgBouncer bawaan (tersedia pada tingkat General Purpose dan Memory Optimized) akan melakukan multiplexing koneksi klien pada port 6432 ke kumpulan backend PostgreSQL yang lebih kecil.
+  wrong:
+    a: Tingkat Burstable memiliki batas koneksi yang lebih rendah dan tidak mendukung PgBouncer bawaan.
+    b: Port 5432 terhubung langsung ke PostgreSQL dan melewati connection pooling PgBouncer.
+    d: Menonaktifkan TLS tidak mengatasi habisnya koneksi dan akan ditolak secara default.

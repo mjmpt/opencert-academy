@@ -1,0 +1,20 @@
+id: sc100-q-0045
+exam: sc-100
+lang: zh-hant
+scenario: 透過 ExpressRoute 連線的內部部署伺服器，必須使用私人 RFC 1918 IP 位址空間存取 Azure Storage Account，同時防止 Azure VM 將資料外洩至未授權外部租用戶的 Storage Account。
+question: 相較於 Service Endpoints，應選擇哪一項 Azure 網路功能？
+options:
+- id: a
+  text: Azure Private Link (Private Endpoints)，搭配停用 publicNetworkAccess 和集中管理的 privatelink DNS zones
+- id: b
+  text: VNet Service Endpoints，並啟用 Allow all networks
+- id: c
+  text: 僅以基本 DNS 保護公用 IP 位址
+- id: d
+  text: 不使用私人 DNS，直接透過網際網路對等互連
+explanation:
+  correct: Private Endpoints 會將私人 IP 對應至 VNet 內的特定目標 Storage 資源，使其可透過 ExpressRoute/VPN 存取，並阻止資料外洩至外部儲存體帳戶。
+  wrong:
+    b: Service Endpoints 會讓 PaaS 資源保留公用 IP，內部部署的 ExpressRoute/VPN 用戶端無法連線至這些資源。
+    c: 公用 IP 會讓端點暴露於外部。
+    d: 若沒有 Private Link 和 privatelink DNS 解析，流量會透過公用端點路由。

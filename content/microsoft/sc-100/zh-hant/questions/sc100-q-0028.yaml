@@ -1,0 +1,20 @@
+id: sc100-q-0028
+exam: sc-100
+lang: zh-hant
+scenario: 某家歐洲金融科技公司必須確保開發人員無法在 EU 區域以外佈建 Azure 資源，且每個新建立的 Key Vault 都會自動部署診斷設定，將 AuditEvent 日誌傳送至中央 Management Log Analytics 工作區。
+question: 應在合規性計畫中設定哪些 Azure Policy 效果？
+options:
+- id: a
+  text: 在 Tenant Root Group 指派 Azure RBAC Contributor
+- id: b
+  text: 在兩項原則上都使用 Audit，但不進行補救
+- id: c
+  text: 在 Allowed locations 上停用原則，在診斷設定上使用 Deny
+- id: d
+  text: 在 Allowed locations 原則上使用 Deny，並在診斷設定原則上使用 DeployIfNotExists
+explanation:
+  correct: Deny 會在部署時阻止於非 EU 區域進行部署；DeployIfNotExists 則會透過 Managed Identity 自動佈建缺少的診斷設定。
+  wrong:
+    a: RBAC Contributor 控制誰可以部署資源，但無法限制資源區域，也無法自動路由日誌。
+    b: Audit 只會記錄不合規情況，無法阻止部署至非 EU 區域，也不會部署缺少的診斷設定。
+    c: 停用區域檢查會違反資料落地要求，而對診斷設定使用 Deny 也不會自動部署設定。

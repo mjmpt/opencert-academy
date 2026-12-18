@@ -1,0 +1,20 @@
+id: ghc-q-0037
+exam: github-copilot
+lang: ja
+scenario: 開発者が現在閉じている`services/types.ts`で定義された`InvoiceConfig`インターフェースを使って、`services/invoice.ts`内に関数を書いています。Copilotはインライン補完でプロパティ名をよく間違えます。
+question: インライン補完のコンテキストをすぐに改善できるエディター操作はどれですか？
+options:
+- id: a
+  text: '`services/types.ts`を隣のエディタータブで開き、Copilotが定義を読み取れるようにする'
+- id: b
+  text: '`services/types.ts`を`.copilotignore`に名前変更する'
+- id: c
+  text: VS Codeの設定でNext Edit Suggestionsを無効にする
+- id: d
+  text: システムターミナルで`copilot update`を実行する
+explanation:
+  correct: CopilotはIDEで隣接する開いたタブからコンテキストを取得します。関連するインターフェースや型のファイルを開くと、インライン補完で正確なフィールド名やシグネチャを使えるようになります。
+  wrong:
+    b: ファイル名を変更するとTypeScriptのimportが壊れます。また、`.copilotignore`にしても効果はありません。
+    c: Next Edit Suggestionsを無効にすると編集予測が減るだけで、閉じたファイルの型情報は補われません。
+    d: Copilot CLIを更新しても、閉じたエディターファイルがIDEのインライン補完に渡されることはありません。

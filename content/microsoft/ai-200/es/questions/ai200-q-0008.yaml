@@ -1,0 +1,20 @@
+id: ai200-q-0008
+exam: ai-200
+lang: es
+scenario: Necesita probar una nueva revisión de una imagen de Container App en producción con el 15 % del tráfico HTTP activo, mientras mantiene el 85 % en la revisión estable y proporciona a QA una URL dedicada para realizar pruebas directas.
+question: ¿Cómo debe configurar Container App?
+options:
+- id: a
+  text: Usar el modo de revisión única y adjuntar dos etiquetas a la revisión activa
+- id: b
+  text: Usar una regla de escalado HTTP con concurrentRequests establecido en 15
+- id: c
+  text: Implementar dos entornos de Container Apps separados dentro de la misma red virtual
+- id: d
+  text: Habilitar el modo de varias revisiones, asignar ponderaciones de tráfico de 85/15 y agregar una etiqueta a la revisión canary
+explanation:
+  correct: El modo de varias revisiones mantiene ambas revisiones activas simultáneamente para que pueda dividir las ponderaciones de tráfico, cuya suma debe ser 100 %, y asignar una URL de etiqueta para las pruebas directas de QA.
+  wrong:
+    a: El modo de revisión única ejecuta solo una revisión activa a la vez y no puede dividir el tráfico entre dos revisiones.
+    b: Las reglas de escalado controlan el número de réplicas por revisión, no el enrutamiento porcentual del tráfico entre revisiones.
+    c: Los entornos separados aíslan las aplicaciones por completo en lugar de dividir el tráfico de entrada entre revisiones de una misma aplicación.

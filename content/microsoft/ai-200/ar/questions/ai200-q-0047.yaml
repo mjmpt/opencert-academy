@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: ar
+scenario: تستدعي Azure Function التي يتم تشغيلها عبر HTTP سير عمل LLM يستغرق 5 دقائق. وحتى بعد ضبط functionTimeout على 00:10:00 في host.json، يظل المتصلون يتلقون أخطاء انتهاء المهلة HTTP 502/504 بعد نحو 230 ثانية.
+question: لماذا تظل مهلة طلب HTTP تنتهي، وما التصميم الصحيح؟
+options:
+- id: a
+  text: اضبط maxConcurrentCalls على 100 في host.json لزيادة حد مقبس HTTP
+- id: b
+  text: لا يدعم host.json قيمة functionTimeout تتجاوز 00:03:00 في أي خطة
+- id: c
+  text: يفرض موازن تحميل HTTP الأمامي في Azure مهلة خمول قدرها 230 ثانية؛ أرجع HTTP 202 Accepted فورًا، وعالِج المهمة عبر Service Bus أو Durable Functions
+- id: d
+  text: أضف deployment slot في خطة Consumption لتجاوز حدود HTTP
+explanation:
+  correct: تنتهي مهلة طلبات HTTP الخاملة عند دخول Azure بعد 230 ثانية بغض النظر عن functionTimeout؛ يجب أن تُمرّر مسارات العمل الطويلة المهمة إلى Service Bus أو Durable Functions وتُرجع 202 Accepted.
+  wrong:
+    a: يتحكم maxConcurrentCalls في تزامن رسائل Service Bus، وليس في مهلة موازن تحميل HTTP البالغة 230 ثانية.
+    b: تدعم Consumption مهلة تصل إلى 00:10:00، وتدعم Premium/Dedicated مهلًا أطول للمشغّلات التي تعمل في الخلفية، لكن ذلك لا يتيح انتظار HTTP متزامنًا يتجاوز 230 ثانية.
+    d: لا تدعم Consumption deployment slots، كما أن الخانات لا تمدد مهلة HTTP البالغة 230 ثانية.

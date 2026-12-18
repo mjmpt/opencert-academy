@@ -1,0 +1,20 @@
+id: sc100-q-0053
+exam: sc-100
+lang: zh-hant
+scenario: 在新客戶金融入口網站的設計階段，架構師想要在工程團隊撰寫應用程式程式碼之前，找出設計層級的授權缺陷和信任邊界風險。
+question: 設計審查關卡應要求採用哪項做法？
+options:
+- id: a
+  text: 對涵蓋每個信任邊界的 Data Flow Diagrams 執行 STRIDE threat modeling
+- id: b
+  text: 在正式環境上線後執行外部網路連接埠掃描
+- id: c
+  text: 在建置伺服器上部署 Azure Update Manager
+- id: d
+  text: 增加 Azure SQL DTU 容量
+explanation:
+  correct: 在 Data Flow Diagrams 上執行 STRIDE threat modeling，可在開始實作之前找出 Spoofing、Tampering、Repudiation、Information Disclosure、DoS 和 Elevation of Privilege 等設計缺陷。
+  wrong:
+    b: 上線後的連接埠掃描無法偵測應用程式商業邏輯或授權架構缺陷。
+    c: Update Manager 會修補 OS 套件，不會檢查軟體架構的信任邊界。
+    d: 擴增 SQL 運算資源無法處理架構安全威脅。

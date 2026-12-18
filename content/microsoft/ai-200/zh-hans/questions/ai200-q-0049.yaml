@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: zh-hans
+scenario: 合规要求：即使管理员帐户遭到入侵，在 90 天软删除保留期结束之前，也无法永久销毁生产 Azure Key Vault 中已删除的机密。
+question: Key Vault 的哪个功能可以强制执行此保证？
+options:
+- id: a
+  text: 清除保护
+- id: b
+  text: 不使用 RBAC 的保管库访问策略
+- id: c
+  text: 在 SecretClient 中固定机密版本 ID
+- id: d
+  text: 将 retention-days 设为 7
+explanation:
+  correct: 清除保护会阻止永久删除软删除的密钥保管库和机密，直到保留期结束；启用后无法禁用。
+  wrong:
+    b: 旧式访问策略无法阻止拥有较高权限的用户清除软删除项目。
+    c: 在客户端代码中固定版本无法防止保管库对象被清除。
+    d: 将保留天数缩短为 7 天会减少恢复时间，而不是阻止提前清除。

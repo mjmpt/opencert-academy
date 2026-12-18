@@ -1,0 +1,20 @@
+id: ai200-q-0053
+exam: ai-200
+lang: ko
+scenario: Python 서비스가 prod label 아래의 Key Vault reference(OpenAI:ApiKey)와 함께 Azure App Configuration을 사용합니다. 앱의 managed identity에 App Configuration Data Reader 역할이 있지만, OpenAI:ApiKey를 확인할 때 설정 로드가 실패합니다.
+question: Key Vault reference 확인에 실패한 이유는 무엇인가요?
+options:
+- id: a
+  text: 앱의 managed identity에 대상 Key Vault의 Key Vault Secrets User 역할도 필요합니다
+- id: b
+  text: App Configuration이 secret 값을 내부적으로 복사할 수 있도록 Key Vault Administrator 역할을 부여해야 합니다
+- id: c
+  text: Key Vault reference는 prod 같은 환경 label과 함께 사용할 수 없습니다
+- id: d
+  text: Key Vault reference가 확인되기 전에 Sentinel 키를 삭제해야 합니다
+explanation:
+  correct: App Configuration에는 secret URI 포인터만 저장됩니다. Python provider는 앱 자체 자격 증명을 사용해 Key Vault에서 secret을 직접 확인하므로 Key Vault Secrets User 역할이 필요합니다.
+  wrong:
+    b: App Configuration은 Key Vault의 일반 텍스트 secret을 프록시하거나 복사하지 않습니다.
+    c: Key Vault reference는 일반 설정과 마찬가지로 prod 같은 label과 함께 사용할 수 있습니다.
+    d: Sentinel 키는 동적 새로 고침을 제어하며 Key Vault reference 확인을 차단하지 않습니다.

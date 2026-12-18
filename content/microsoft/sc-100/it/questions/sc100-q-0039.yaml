@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: it
+scenario: Uno stabilimento manifatturiero utilizza PLC legacy e HMI SCADA che comunicano tramite Modbus e S7comm. L'ingegneria dello stabilimento vieta l'installazione di agent endpoint e l'esecuzione di probe attivi per la ricerca di vulnerabilità all'interno delle reti OT di Livello 1 e Livello 2.
+question: Come dovresti progettare il rilevamento degli asset OT/ICS e il monitoraggio delle minacce?
+options:
+- id: a
+  text: Installare Microsoft Defender for Endpoint direttamente sui PLC
+- id: b
+  text: Pianificare scansioni attive delle porte con Nmap e Nessus ogni notte nella subnet dei PLC
+- id: c
+  text: Distribuire sensori OT di Microsoft Defender for IoT in modalità passiva, collegati a porte SPAN in sola ricezione o a network TAP, che instradano i dati di telemetria tramite un proxy DMZ di Livello 3.5
+- id: d
+  text: Collegare direttamente le porte di gestione dei PLC di Livello 1 agli IP pubblici di Azure
+explanation:
+  correct: I sensori OT di Defender for IoT eseguono ispezioni approfondite dei pacchetti (Deep Packet Inspection) interamente passive tramite porte SPAN/TAP, senza inviare pacchetti attivi né installare agent sui PLC fragili, e inviano i dati tramite un proxy DMZ di Livello 3.5.
+  wrong:
+    a: I PLC utilizzano firmware proprietario e non possono ospitare agent EDR per Windows/Linux.
+    b: Le scansioni attive delle porte mandano spesso in crash i PLC legacy e interrompono le operazioni fisiche dello stabilimento.
+    d: Esporre i controller OT di Livello 1 direttamente a Internet viola la segmentazione del modello Purdue.

@@ -1,0 +1,20 @@
+id: sc300-q-0006
+exam: sc-300
+lang: pt-br
+scenario: A equipe de segurança quer armazenar o nível de habilitação confidencial de cada funcionário no objeto de usuário do Microsoft Entra, de forma que User Administrators e Global Administrators padrão não possam visualizá-lo, e depois fazer referência a ele em condições de Azure Storage ABAC.
+question: Qual recurso você deve implementar?
+options:
+- id: a
+  text: Atributos de extensão do diretório emitidos em tokens SAML
+- id: b
+  text: Atributos de segurança personalizados com as funções Attribute Assignment Reader e Administrator
+- id: c
+  text: Prefixos de política de nomenclatura de grupos do Microsoft 365
+- id: d
+  text: Regras dinâmicas de associação de dispositivos
+explanation:
+  correct: Os atributos de segurança personalizados ficam ocultos por padrão, inclusive para Global Administrators, a menos que sejam atribuídas funções de atributo, e dão suporte a Azure ABAC em blobs do Azure Storage.
+  wrong:
+    a: Atributos de extensão do diretório podem ser lidos por administradores padrão do diretório e não oferecem isolamento de funções no nível do atributo nem suporte a Azure Storage ABAC.
+    c: Políticas de nomenclatura de grupos formatam os nomes de exibição dos grupos, não armazenam metadados confidenciais de usuários.
+    d: Regras dinâmicas de dispositivo avaliam propriedades de dispositivos para associação a grupos, não armazenam níveis de habilitação de usuários.

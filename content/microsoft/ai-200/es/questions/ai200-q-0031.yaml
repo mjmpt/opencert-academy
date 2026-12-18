@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: es
+scenario: Una caché de Azure Managed Redis configurada con la política de desalojo volatile-lru empieza a devolver errores OOM command not allowed en llamadas SET, aunque rara vez se lean las claves antiguas.
+question: ¿Qué causó los errores OOM y cómo se corrigen?
+options:
+- id: a
+  text: El módulo RediSearch solo permite 100 claves en modo volatile-lru
+- id: b
+  text: La persistencia AOF se ejecutó en los shards primarios y llenó la memoria; deshabilite TLS
+- id: c
+  text: Se escribieron claves sin TTL, por lo que volatile-lru no puede desalojarlas; establezca expiraciones EX o cambie a allkeys-lru
+- id: d
+  text: Los clientes usaron el puerto 10000 en lugar del 6379
+explanation:
+  correct: volatile-lru solo desaloja claves que tienen una expiración (TTL) establecida; cuando las claves no tienen TTL, la memoria se llena y las escrituras fallan, a menos que establezca TTL o cambie a allkeys-lru.
+  wrong:
+    a: RediSearch no limita las cachés a 100 claves.
+    b: La persistencia AOF escribe registros en disco en los shards de réplica y no impide el desalojo debido a TLS.
+    d: El puerto 10000 es el puerto TLS correcto de Azure Managed Redis y no provoca errores OOM.

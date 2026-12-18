@@ -1,0 +1,20 @@
+id: ai200-q-0059
+exam: ai-200
+lang: zh-hans
+scenario: 一个 worker Function 在处理 Service Bus 消息时抛出异常。你需要追溯到 rag-gateway 中的确切 API 请求，并检查 Log Analytics 中 Cosmos DB 的 429 限流日志。
+question: 哪两种机制可以实现端到端关联并查看 PaaS 限流情况？
+options:
+- id: a
+  text: 针对每次 Cosmos DB item 读取都查询 AzureActivity
+- id: b
+  text: 按 HTTP Port 80 关联行，并等待 Cosmos DB 日志自动流入 AppDependencies
+- id: c
+  text: 按 OperationId 筛选并联合 Application Insights 表，同时配置指向 Log Analytics workspace 的 Cosmos DB Azure Diagnostic Settings
+- id: d
+  text: 禁用 OpenTelemetry context propagation，让每个服务生成唯一的 OperationId
+explanation:
+  correct: OperationId 可关联 AppRequests、AppDependencies 和 AppExceptions 中的所有服务环节；此外，必须在 Cosmos DB 等 PaaS 资源上配置 Diagnostic Settings，才能将数据平面和 429 日志发送到 Log Analytics。
+  wrong:
+    a: AzureActivity 跟踪的是 ARM 控制平面操作，不是数据平面的 RU 限流。
+    b: Cosmos DB 内部的 429 诊断详情需要配置 Diagnostic Settings，仅靠 AppDependencies 无法获取。
+    d: 为每个服务生成唯一的 OperationId 会彻底破坏分布式关联。

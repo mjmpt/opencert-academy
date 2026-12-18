@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: id
+scenario: Tabel vektor PostgreSQL Anda telah berkembang menjadi 30 juta embedding berdimensi 1536, jauh melebihi RAM server yang tersedia, dan kueri HNSW kini mengalami latensi tinggi akibat I/O disk.
+question: Ekstensi pengindeksan Azure Database for PostgreSQL mana yang dirancang untuk beban kerja vektor skala besar yang melebihi kapasitas RAM?
+options:
+- id: a
+  text: pg_diskann menggunakan indeks DiskANN
+- id: b
+  text: GIN dengan jsonb_path_ops
+- id: c
+  text: IVFFlat yang dibuat pada tabel kosong dengan probes diatur ke 1
+- id: d
+  text: Pemindaian cosine berurutan tanpa indeks
+explanation:
+  correct: Ekstensi pg_diskann dari Microsoft menggunakan pengindeksan graf terkuantisasi yang dioptimalkan untuk SSD (DiskANN) untuk mempertahankan recall tinggi dan latensi rendah saat dataset vektor melebihi kapasitas RAM.
+  wrong:
+    b: Indeks GIN digunakan untuk JSONB dan token pencarian teks, bukan vektor float berdimensi tinggi.
+    c: Membangun IVFFlat pada tabel kosong merusak pengelompokan, dan probes=1 menghasilkan recall yang buruk.
+    d: Pemindaian berurutan membaca setiap baris di disk dan menjadi sangat lambat pada 30 juta baris.

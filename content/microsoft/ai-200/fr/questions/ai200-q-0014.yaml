@@ -1,0 +1,20 @@
+id: ai200-q-0014
+exam: ai-200
+lang: fr
+scenario: Un Pod AKS a planté et a été remplacé par un nouveau Pod ReplicaSet il y a deux heures ; kubectl logs ne permet donc plus d’accéder au conteneur terminé. Container Insights est activé sur le cluster.
+question: Quelles tables Log Analytics faut-il interroger avec KQL pour examiner l’ancienne sortie du conteneur et les événements d’avertissement Kubernetes ?
+options:
+- id: a
+  text: ContainerAppConsoleLogs_CL et AppRequests
+- id: b
+  text: ContainerLogV2 et KubeEvents
+- id: c
+  text: AzureActivity et AppDependencies
+- id: d
+  text: Perf et Usage uniquement
+explanation:
+  correct: Azure Monitor Container Insights stocke stdout/stderr des conteneurs AKS dans ContainerLogV2 et les événements d’avertissement et d’information du cluster Kubernetes dans KubeEvents.
+  wrong:
+    a: ContainerAppConsoleLogs_CL est propre à Azure Container Apps, et non à AKS.
+    c: AzureActivity suit les opérations du plan de contrôle ARM, pas stdout des Pods ni les événements kubelet.
+    d: Perf enregistre les compteurs de performances de l’hôte et ne stocke ni les journaux stdout des conteneurs ni les raisons d’éviction des Pods.

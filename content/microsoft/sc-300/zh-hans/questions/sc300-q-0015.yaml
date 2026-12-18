@@ -1,0 +1,16 @@
+id: sc300-q-0015
+exam: sc-300
+lang: zh-hans
+scenario: "安全团队要求 Microsoft Entra ID Protection 能够对照暗网泄露数据检测员工凭据泄露，同时确保即使本地域控制器脱机，云登录仍能继续工作。"
+question: "必须启用哪种混合身份验证方法？"
+options:
+  - { id: a, text: "仅 AD FS 联合身份验证" }
+  - { id: b, text: "仅直通身份验证 (PTA)" }
+  - { id: c, text: "密码哈希同步 (Password Hash Synchronization, PHS)" }
+  - { id: d, text: "直接 SAML 联合身份验证" }
+explanation:
+  correct: "密码哈希同步在 Entra ID 中存储哈希的哈希，从而同时实现断网容灾和 ID Protection 泄露凭据检测。"
+  wrong:
+    a: "AD FS 在本地中断时会失效，且除非同时启用 PHS，否则不提供泄露凭据检测。"
+    b: "PTA 需要与本地域控制器保持实时连接，且其本身不提供泄露凭据检测。"
+    d: "直接 SAML 联合身份验证适用于外部 B2B 合作伙伴，而非内部混合 AD 身份验证。"

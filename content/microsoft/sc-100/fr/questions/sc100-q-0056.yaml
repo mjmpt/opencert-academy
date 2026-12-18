@@ -1,0 +1,16 @@
+id: sc100-q-0056
+exam: sc-100
+lang: fr
+scenario: "Un développeur supprime une Azure App Service hébergeant un site promotionnel saisonnier (promo.contoso.com) tout en oubliant de supprimer l'enregistrement DNS CNAME pointant vers l'ancien nom d'hôte azurewebsites.net."
+question: "Quel risque de sécurité du cycle de vie applicatif cette erreur crée-t-elle, et quel service Microsoft Defender le signale ?"
+options:
+  - { id: a, text: "Détournement de route BGP dans ExpressRoute, détecté par Purview DLP" }
+  - { id: b, text: "Falsification de Kerberos Golden Ticket, détectée par Windows LAPS" }
+  - { id: c, text: "Dépassement d'enclave SQL Server Always Encrypted, détecté par Azure Backup" }
+  - { id: d, text: "Prise de contrôle de sous-domaine par Dangling DNS, détectée par Microsoft Defender for App Service et Defender EASM" }
+explanation:
+  correct: "Laisser un CNAME DNS pointer vers une App Service supprimée permet à un attaquant d'enregistrer le même nom azurewebsites.net et de détourner promo.contoso.com ; Defender for App Service et Defender EASM détectent les enregistrements Dangling DNS."
+  wrong:
+    a: "Le routage BGP ne concerne pas les noms d'hôtes CNAME orphelins."
+    b: "Les Golden Tickets affectent l'authentification Kerberos sur site, et non les enregistrements web CNAME publics."
+    c: "Les enclaves Always Encrypted protègent la mémoire SQL, sans rapport avec le DNS d'une App Service supprimée."

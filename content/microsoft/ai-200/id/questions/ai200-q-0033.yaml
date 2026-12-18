@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: id
+scenario: Anda menerapkan cache semantik LLM di Azure Managed Redis. Seorang engineer awalnya menggunakan KNN 1 tanpa memeriksa skor kemiripan, sehingga pertanyaan yang sama sekali tidak berkaitan mendapatkan jawaban cache dari pengguna sebelumnya.
+question: Pola kueri mana yang mencegah cache hit keliru dan memastikan isolasi tenant?
+options:
+- id: a
+  text: Gunakan VECTOR_RANGE dengan ambang jarak yang ketat dan pre-filter @tenant TAG dengan DIALECT 2
+- id: b
+  text: Tingkatkan KNN 1 menjadi KNN 10 lalu pilih item terakhir yang dikembalikan
+- id: c
+  text: Jalankan KEYS * sebelum setiap pencarian cache semantik
+- id: d
+  text: Ubah metrik jarak dari COSINE menjadi L2 dengan DIALECT 1
+explanation:
+  correct: VECTOR_RANGE hanya mengembalikan kecocokan dalam radius jarak yang ketat. Gabungkan dengan filter @tenant TAG dan DIALECT 2 agar prompt yang tidak berkaitan dan respons tenant lain tidak dikembalikan.
+  wrong:
+    b: KNN 10 tetap mengembalikan entri jauh yang tidak berkaitan jika tidak ada prompt serupa di cache.
+    c: KEYS * memblokir loop perintah Redis dan tidak menghitung jarak vektor.
+    d: DIALECT 1 menolak sintaks kueri vektor berparameter, dan mengganti metrik tanpa ambang tetap memungkinkan kecocokan keliru.

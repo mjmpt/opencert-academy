@@ -1,0 +1,20 @@
+id: ghc-q-0022
+exam: github-copilot
+lang: ko
+scenario: 팀은 저장소의 모든 Copilot 상호작용에 엄격한 오류 처리 규칙이 자동으로 적용되도록 하고, 엔지니어가 REST endpoint를 검토할 때 수동으로 호출할 수 있는 재사용 가능한 checklist template도 원합니다.
+question: 팀은 어떤 두 파일을 저장소에 커밋해야 하나요?
+options:
+- id: a
+  text: 자동 표준에는 `.github/prompts/*.prompt.md`를, 필요할 때 호출하는 template에는 `.copilotignore`를 사용합니다
+- id: b
+  text: 자동 표준에는 `.github/copilot-instructions.md`를, 필요할 때 호출하는 template에는 `.github/prompts/*.prompt.md`를 사용합니다
+- id: c
+  text: 자동 IDE 적용에는 `README.md`를, 검토 checklist에는 `audit.log`를 사용합니다
+- id: d
+  text: 개인 프로필의 지침만 사용합니다. 저장소에는 prompt template을 둘 수 없습니다
+explanation:
+  correct: '`.github/copilot-instructions.md`는 항상 적용되는 저장소 사용자 지정 지침을 자동으로 제공하고, `.github/prompts/*.prompt.md`는 특정 작업에 수동으로 호출하는 독립형 prompt 파일을 정의합니다.'
+  wrong:
+    a: prompt 파일은 필요할 때 수동으로 호출하며, `.copilotignore`는 prompt 파일이나 제외 기능이 아닙니다.
+    c: '`README.md`는 자동으로 적용되는 Copilot 지침 파일이 아니며, audit log는 거버넌스 이벤트를 기록합니다.'
+    d: 저장소는 `.github/copilot-instructions.md`와 `.github/prompts/*.prompt.md`를 모두 기본적으로 지원합니다.

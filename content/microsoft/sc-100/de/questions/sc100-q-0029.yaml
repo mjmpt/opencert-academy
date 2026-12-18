@@ -1,0 +1,16 @@
+id: sc100-q-0029
+exam: sc-100
+lang: de
+scenario: "Eine Bank betreibt 300 hybride Windows- und Linux-Server, die über Azure Arc verbunden sind. Compliance-Prüfer verlangen eine fortlaufende Validierung von CIS-Einstellungen auf Betriebssystemebene (wie deaktivierter SSH-Root-Login und Windows-Kennwortkomplexität) innerhalb der Gastbetriebssysteme aus Azure Policy heraus."
+question: "Welche Funktion ermöglicht es Azure Policy, Einstellungen innerhalb von Gast-VMs zu prüfen und durchzusetzen?"
+options:
+  - { id: a, text: "Azure Machine Configuration (Guest Configuration) über Azure Arc" }
+  - { id: b, text: "Azure Network Security Group Flow Logs" }
+  - { id: c, text: "Microsoft Entra ID Protection" }
+  - { id: d, text: "Azure DDoS Network Protection" }
+explanation:
+  correct: "Azure Machine Configuration erweitert Azure Policy bis in Windows- und Linux-Gastbetriebssysteme auf Azure VMs und Azure-Arc-Servern, um Betriebssystem-Baselines zu prüfen und durchzusetzen."
+  wrong:
+    b: "NSG Flow Logs zeichnen VNet-Netzwerkmetadaten auf und keine Registry- oder SSH-Daemon-Einstellungen im Gastbetriebssystem."
+    c: "Entra ID Protection bewertet Benutzer- und Anmelderisiken in Microsoft Entra ID."
+    d: "DDoS Protection wehrt volumetrische Angriffe auf den Netzwerkverkehr ab."

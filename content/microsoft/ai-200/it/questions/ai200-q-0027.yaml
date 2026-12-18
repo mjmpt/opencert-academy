@@ -1,0 +1,20 @@
+id: ai200-q-0027
+exam: ai-200
+lang: it
+scenario: Azure Functions e Container Apps serverless aumentano fino a 80 repliche durante l'acquisizione dei dati ed esauriscono max_connections su Azure Database for PostgreSQL Flexible Server con livello General Purpose.
+question: Quale funzionalità integrata dovresti abilitare e a quale porta TCP dovrebbero connettersi le applicazioni?
+options:
+- id: a
+  text: Passa al livello Burstable per aumentare max_connections
+- id: b
+  text: Abilita PgBouncer integrato e continua a connetterti sulla porta 5432
+- id: c
+  text: Abilita PgBouncer integrato e connettiti sulla porta 6432
+- id: d
+  text: Disabilita la crittografia TLS sulla porta 5432
+explanation:
+  correct: L'abilitazione di PgBouncer integrato, disponibile nei livelli General Purpose e Memory Optimized, multiplexa le connessioni client sulla porta 6432 su un pool più piccolo di backend PostgreSQL.
+  wrong:
+    a: Il livello Burstable ha limiti di connessione inferiori e non supporta PgBouncer integrato.
+    b: La porta 5432 si connette direttamente a PostgreSQL e bypassa il pooling di PgBouncer.
+    d: Disabilitare TLS non risolve l'esaurimento delle connessioni e viene rifiutato per impostazione predefinita.

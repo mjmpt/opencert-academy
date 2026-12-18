@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: ar
+scenario: تحتاج خدمة ذكاء اصطناعي إلى ذاكرة تخزين مؤقت Azure Managed Redis تتجاوز 1 TB لتخزين متجهات ميزات المستخدمين؛ إذ يجري الوصول باستمرار إلى 15% من المفاتيح، بينما تمثل المفاتيح التاريخية الباردة 85%، ويُقبل تفاوت طفيف في زمن التأخير عند الأطراف لخفض التكلفة.
+question: أي فئة من Azure Managed Redis تناسب نمط الوصول هذا؟
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: يخزّن Flash Optimized نحو 20% من البيانات في RAM و80% على وحدات تخزين NVMe flash، ويستهدف مجموعات البيانات الكبيرة جدًا ذات البيانات الساخنة والباردة بتكلفة أقل لكل GB.
+  wrong:
+    a: تحتفظ Balanced بكل البيانات في RAM بنسبة ذاكرة إلى vCPU تبلغ 4:1، وبتكلفة أعلى للمجموعات متعددة التيرابايت ذات البيانات الباردة.
+    c: تعظّم Compute Optimized عدد vCPU والأجزاء لكل GB في RAM لتحقيق معدل نقل هائل، بدلًا من توفير سعة تخزين NVMe.
+    d: تحتفظ Memory Optimized بكل البيانات في RAM مع عدد أقل من vCPU لكل GB، بدلًا من نقل القيم الباردة إلى NVMe flash.

@@ -1,0 +1,20 @@
+id: ghc-q-0040
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora quer que o Copilot implemente um mecanismo complexo de descontos que siga regras estritas de arredondamento e acúmulo de cupons sem interpretar mal a descrição em prosa.
+question: De acordo com a documentação de prompt engineering do GitHub, como os testes unitários podem servir como contexto eficaz de prompt antes da implementação?
+options:
+- id: a
+  text: Executar o conjunto de testes em produção antes de escrever o código
+- id: b
+  text: Excluir os arquivos de teste existentes antes de criar o prompt para que o Copilot ignore as regras antigas de arredondamento
+- id: c
+  text: Colocar todas as asserções de teste em `.github/copilot-instructions.md` em vez de em um executor de testes
+- id: d
+  text: Gerar ou escrever primeiro os testes unitários como exemplos executáveis e, em seguida, pedir ao Copilot que implemente a função para satisfazer esses testes
+explanation:
+  correct: 'O GitHub documenta o uso de testes unitários como exemplos concretos: escreva ou gere os testes unitários primeiro e, em seguida, peça ao Copilot que implemente a função descrita por eles.'
+  wrong:
+    a: Os testes verificam o código localmente e em CI antes que ele chegue à produção.
+    b: Remover os testes elimina contexto e verificação valiosos.
+    c: Os testes unitários pertencem a arquivos de teste executados pelo executor de testes, não ao texto das instruções personalizadas.

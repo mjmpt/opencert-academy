@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: es
+scenario: Agrega una nueva suscripción a un tema de Azure Service Bus y crea un CorrelationFilter que busca region='eu'. Sin embargo, siguen llegando a la suscripción mensajes con region='us'.
+question: ¿Por qué se siguen entregando mensajes que no coinciden con el filtro?
+options:
+- id: a
+  text: Los filtros de correlación buscan coincidencias de subcadenas en vez de igualdad exacta
+- id: b
+  text: No se eliminó la regla $Default TrueFilter de la suscripción
+- id: c
+  text: La propiedad region se colocó en application_properties en vez de en el cuerpo JSON
+- id: d
+  text: Debe habilitarse la detección de duplicados para que se evalúen los filtros de correlación
+explanation:
+  correct: Las nuevas suscripciones incluyen una regla $Default (TrueFilter 1=1) que coincide con todos los mensajes; como las reglas se combinan con OR, debe eliminar $Default al agregar filtros personalizados.
+  wrong:
+    a: Los filtros de correlación realizan coincidencias rápidas de igualdad exacta, no de subcadenas.
+    c: Los filtros de Service Bus evalúan las propiedades del sistema y application_properties, nunca el cuerpo del mensaje JSON.
+    d: La detección de duplicados es independiente de las reglas de filtro de la suscripción.

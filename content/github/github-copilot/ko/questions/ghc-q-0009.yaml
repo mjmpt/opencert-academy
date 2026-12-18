@@ -1,0 +1,20 @@
+id: ghc-q-0009
+exam: github-copilot
+lang: ko
+scenario: 기술 문서 작성자가 TypeScript 코드 작성과 같은 VS Code 워크스페이스에서 Markdown 문서를 편집합니다. TypeScript에서는 인라인 제안을 활성화하고 Markdown 파일에서는 completions를 비활성화하려 합니다.
+question: IDE에서 GitHub Copilot을 어떻게 설정해야 하나요?
+options:
+- id: a
+  text: Copilot 상태 표시줄 아이콘이나 IDE 설정에서 Markdown 언어에 대해서만 completions를 비활성화합니다
+- id: b
+  text: Markdown 파일을 열 때마다 GitHub Copilot에서 로그아웃합니다
+- id: c
+  text: 조직 소유자에게 Copilot Business 좌석을 취소해 달라고 요청합니다
+- id: d
+  text: GitHub Copilot extension을 삭제하고 Markdown 지원이 없는 버전으로 다시 설치합니다
+explanation:
+  correct: 'IDE의 Copilot 상태 아이콘과 편집기 설정(예: github.copilot.enable)을 사용하면 다른 언어는 활성 상태로 두면서 특정 언어에 대한 completions를 비활성화할 수 있습니다.'
+  wrong:
+    b: 로그아웃하면 불필요하게 모든 언어에서 Copilot이 비활성화됩니다.
+    c: 좌석이 취소되면 조직 전체에서 Copilot에 접근할 수 없게 됩니다.
+    d: extension은 언어별 별도 설치 프로그램이 아니라 설정을 통해 언어별 동작을 관리합니다.

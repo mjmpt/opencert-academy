@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: pt-br
+scenario: Um worker do Service Bus recebe uma mensagem com JSON malformado que falha na validação do schema. Tentar novamente o mesmo conteúdo 10 vezes desperdiça recursos de computação antes que ele chegue à dead-letter queue.
+question: Como o worker deve lidar imediatamente com mensagens permanentemente malformadas?
+options:
+- id: a
+  text: Deixe LockDuration expirar naturalmente
+- id: b
+  text: Chame receiver.abandon_message(msg) em um loop contínuo
+- id: c
+  text: Chame receiver.complete_message(msg) e ignore o erro
+- id: d
+  text: Chame receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: Chamar dead_letter_message move uma mensagem poison que não pode ser processada diretamente para $DeadLetterQueue, com metadados de diagnóstico, sem desperdiçar tentativas de MaxDeliveryCount.
+  wrong:
+    a: Aguardar a expiração do lock atrasa o processamento e aciona ciclos completos de novas tentativas.
+    b: Abandonar a mensagem faz com que a mesma mensagem defeituosa seja tentada repetidamente até MaxDeliveryCount.
+    c: Concluir a mensagem a exclui silenciosamente, sem registro na dead-letter queue para auditoria ou reprocessamento.

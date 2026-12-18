@@ -1,0 +1,16 @@
+id: sc100-q-0025
+exam: sc-100
+lang: fr
+scenario: "Des ingénieurs d'identité Tier 0 travaillant à distance administrent actuellement Microsoft Entra ID et les abonnements Azure depuis une VM isolée exécutée sur leur ordinateur portable Windows d'entreprise standard, sur lequel ils consultent aussi Outlook et naviguent sur le web."
+question: "Pourquoi cette conception enfreint-elle les exigences Privileged Access Workstation (PAW) de Microsoft, et par quoi la remplacer ?"
+options:
+  - { id: a, text: "La compromission du système hôte standard exposé expose les frappes clavier et la mémoire de la VM d'administration ; déployez du matériel PAW dédié durci et joint à Entra, restreint via des filtres d'appareils Conditional Access" }
+  - { id: b, text: "Elle échoue uniquement parce que les VM ne peuvent pas se connecter en Wi-Fi ; passer à Ethernet résout le risque" }
+  - { id: c, text: "Les ordinateurs portables standard d'entreprise sont acceptables pour le Tier 0 tant que les utilisateurs effacent les cookies du navigateur chaque semaine" }
+  - { id: d, text: "Remplacer les PAW en autorisant l'accès Global Admin depuis des smartphones personnels BYOD" }
+explanation:
+  correct: "Les principes de source propre (clean-source) interdisent d'exécuter une VM d'administration à privilèges élevés sur un hôte exposé à privilèges inférieurs ; les administrateurs Tier 0 à distance ont besoin de matériel PAW dédié durci avec WDAC et des filtres d'appareils Conditional Access."
+  wrong:
+    b: "Le support réseau (Ethernet ou Wi-Fi) n'isole ni la mémoire hôte ni les enregistreurs de frappe vis-à-vis d'une VM d'administration."
+    c: "Effacer les cookies ne protège pas les jetons privilégiés contre les malwares sur le terminal ou le vidage d'identifiants."
+    d: "Les smartphones BYOD enfreignent l'isolation matérielle clean-source du Tier 0."

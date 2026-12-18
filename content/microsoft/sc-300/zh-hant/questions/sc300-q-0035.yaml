@@ -1,0 +1,20 @@
+id: sc300-q-0035
+exam: sc-300
+lang: zh-hant
+scenario: Azure 工程師已在 Azure VM 上擁有 Contributor 權限，並需要具備最低權限的 Azure RBAC 角色，以便將現有的 user-assigned managed identity 附加至該 VM，且不能建立或刪除 managed identity。
+question: 應指派哪個 Azure RBAC 角色？
+options:
+- id: a
+  text: Owner
+- id: b
+  text: Managed Identity Contributor
+- id: c
+  text: Managed Identity Operator
+- id: d
+  text: User Access Administrator
+explanation:
+  correct: Managed Identity Operator 可授予讀取現有 user-assigned managed identity 並將其指派給運算資源的權限，但不能建立或刪除 identity。
+  wrong:
+    a: Owner 授予完整的訂用帳戶或資源控制權，不符合最低權限原則。
+    b: Managed Identity Contributor 可建立和刪除 user-assigned managed identity。
+    d: User Access Administrator 管理 Azure RBAC 角色指派，不負責將 managed identity 指派給 VM。

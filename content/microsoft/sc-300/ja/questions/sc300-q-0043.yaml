@@ -1,0 +1,20 @@
+id: sc300-q-0043
+exam: sc-300
+lang: ja
+scenario: ある組織が Tenant A にアプリケーション登録を所有し、Tenant B のユーザーがそのアプリケーションを使用できるよう同意を付与します。
+question: Application オブジェクトと Service principal オブジェクトが存在する場所について、正しい説明はどれですか？
+options:
+- id: a
+  text: Application オブジェクトと Service principal はどちらも Tenant B にのみ存在する
+- id: b
+  text: Tenant A と Tenant B に、別々の Application オブジェクトが自動的に複製される
+- id: c
+  text: Application オブジェクトは Tenant A にのみ存在し、Service principal は Tenant A と Tenant B の両方に存在する
+- id: d
+  text: Tenant B に Application オブジェクトがあり、Tenant A には Service principal のみがある
+explanation:
+  correct: Application オブジェクトはホーム テナント (Tenant A) にのみ存在するグローバルな設計図であり、アプリが使用される各テナントにはローカルな Service principal インスタンスが作成されます。
+  wrong:
+    a: グローバルな Application オブジェクトは Tenant A に残ります。
+    b: Application オブジェクトが外部テナントに自動複製されることはありません。
+    d: Tenant A は Application オブジェクトを所有するホーム テナントです。

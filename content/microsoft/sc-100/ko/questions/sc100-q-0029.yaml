@@ -1,0 +1,20 @@
+id: sc100-q-0029
+exam: sc-100
+lang: ko
+scenario: '은행은 Azure Arc에 연결된 Windows 및 Linux 하이브리드 서버 300대를 운영합니다. 준수 감사자는 Azure Policy를 사용해 게스트 운영 체제 내부의 OS 수준 CIS 설정(예: SSH root 로그인 비활성화 및 Windows 암호 복잡성)을 지속적으로 검증해야 합니다.'
+question: Azure Policy가 게스트 VM 내부 설정을 감사하고 적용할 수 있게 하는 기능은 무엇인가요?
+options:
+- id: a
+  text: Azure Arc를 통한 Azure Machine Configuration (Guest Configuration)
+- id: b
+  text: Azure Network Security Group 흐름 로그
+- id: c
+  text: Microsoft Entra ID Protection
+- id: d
+  text: Azure DDoS Network Protection
+explanation:
+  correct: Azure Machine Configuration은 Azure VM 및 Azure Arc 서버의 Windows 및 Linux 게스트 운영 체제 내부까지 Azure Policy를 확장하여 OS 기준을 감사하고 적용합니다.
+  wrong:
+    b: NSG 흐름 로그는 VNet 네트워크 튜플 메타데이터를 기록하며, 게스트 OS의 레지스트리나 SSH 데몬 설정은 기록하지 않습니다.
+    c: Entra ID Protection은 Microsoft Entra ID의 사용자 및 로그인 위험을 평가합니다.
+    d: DDoS Protection은 대량 네트워크 트래픽 공격을 완화합니다.

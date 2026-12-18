@@ -1,0 +1,20 @@
+id: sc100-q-0048
+exam: sc-100
+lang: ko
+scenario: 한 기업이 인터넷에 노출된 SSL VPN Concentrator를 폐기하려 합니다. 관리 대상 원격 직원은 내부 SMB 공유, 사용자 지정 TCP ERP 포트, RDP 점프 호스트에 액세스해야 합니다. 또한 관리자는 광범위한 IP 액세스와 겹치는 RDP 점프 호스트에 더 엄격한 MFA 규칙을 적용하려고 합니다.
+question: ZTNA 아키텍처를 어떻게 설계해야 하나요?
+options:
+- id: a
+  text: 모든 원격 직원에게 Global Administrator 역할을 할당해 Quick Access를 관리하도록 합니다.
+- id: b
+  text: SMB 및 Raw TCP ERP 포트에 Microsoft Entra Application Proxy를 배포합니다.
+- id: c
+  text: 데이터센터 방화벽에서 모든 가정용 IP 주소에 대해 인바운드 TCP 3389를 엽니다.
+- id: d
+  text: 이중화된 아웃바운드 전용 Entra Private Network Connector를 배포하고, 기본 내부 서비스에는 Quick Access를 구성하며, RDP 점프 호스트에는 더 엄격한 Conditional Access를 적용하는 Per-App Access를 구성합니다.
+explanation:
+  correct: Entra Private Access는 아웃바운드 전용 Connector를 통해 모든 TCP/UDP 프로토콜을 지원합니다. IP/포트 범위가 겹치면 Per-App Access가 Quick Access보다 우선 적용되어 더 엄격한 MFA/PAW Conditional Access를 시행합니다.
+  wrong:
+    a: Global Admin을 부여하면 최소 권한 원칙을 완전히 위반합니다.
+    b: Entra Application Proxy는 HTTP/HTTPS 웹 애플리케이션만 지원하며 SMB나 임의의 TCP/RDP 포트는 지원하지 않습니다.
+    c: RDP 3389를 공개하면 무차별 대입 공격과 랜섬웨어 침해에 즉시 노출됩니다.

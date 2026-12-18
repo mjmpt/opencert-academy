@@ -1,0 +1,16 @@
+id: sc300-q-0041
+exam: sc-300
+lang: de
+scenario: "Ein internes Webportal, das in Ihrem Microsoft Entra-Mandanten registriert wird, soll von Ihren eigenen Mitarbeitenden sowie von B2B-Gastauftragnehmern genutzt werden, die bereits Gastkonten in Ihrem Verzeichnis besitzen."
+question: "Welche Option unter Unterstützte Kontotypen sollten Sie beim Registrieren der App auswählen?"
+options:
+  - { id: a, text: "Nur Konten in diesem Organisationsverzeichnis (Einzelmandant)" }
+  - { id: b, text: "Konten in einem beliebigen Organisationsverzeichnis (Mehrmandantenfähig)" }
+  - { id: c, text: "Konten in einem beliebigen Organisationsverzeichnis und persönliche Microsoft-Konten" }
+  - { id: d, text: "Nur persönliche Microsoft-Konten" }
+explanation:
+  correct: "B2B-Gäste authentifizieren sich über Gastkonten innerhalb Ihres Mandanten, daher sollten interne Apps für Mitarbeitende und B2B-Gäste eine Einzelmandanten-Registrierung verwenden."
+  wrong:
+    b: "Mehrmandantenfähig ist für SaaS-Produkte gedacht, die externe Entra-Organisationen ohne Gastkonten in Ihrem Mandanten bedienen."
+    c: "Das Hinzufügen externer Verzeichnisse und persönlicher Microsoft-Konten vergrößert die Authentifizierungs-Angriffsfläche unnötig."
+    d: "Nur persönliche Microsoft-Konten blockiert geschäftliche Entra-Mitarbeitende."

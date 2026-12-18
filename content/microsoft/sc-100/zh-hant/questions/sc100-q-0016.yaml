@@ -1,0 +1,20 @@
+id: sc100-q-0016
+exam: sc-100
+lang: zh-hant
+scenario: 某安全架構師希望每當建立高嚴重性 Sentinel 事件時，就自動加上標籤、指派給值班的 Tier 2 分析師，並以 Threat Intelligence 擴充資訊，接著張貼 Teams 卡片，請求分析師核准在周邊防火牆封鎖該 IP。
+question: 應使用哪組 Microsoft Sentinel SOAR 功能？
+options:
+- id: a
+  text: 每週五手動執行一次 KQL hunting query
+- id: b
+  text: 在 Management 訂用帳戶中設定 Azure Policy Deny 規則
+- id: c
+  text: Azure Update Manager Maintenance Configurations
+- id: d
+  text: 使用 Sentinel Automation Rule 執行同步分類和指派，並搭配使用 Managed Identity 進行擴充資訊查詢及 Teams 核准流程的 Logic Apps Playbook
+explanation:
+  correct: Sentinel Automation Rules 可執行快速分類動作（加上標籤、指派），並呼叫透過 Managed Identity 驗證的 Logic Apps Playbooks，以查詢外部擴充資訊及進行 Teams 人工作業核准。
+  wrong:
+    a: 每週手動執行查詢無法達成即時事件資訊擴充和回應 SLA。
+    b: Azure Policy 管理 ARM 資源部署，不管理 SOC 事件資訊擴充或防火牆封鎖作業。
+    c: Update Manager 用於協調 OS 修補程式安裝，不用於 SOAR 事件回應。

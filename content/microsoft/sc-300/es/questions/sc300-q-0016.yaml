@@ -1,0 +1,20 @@
+id: sc300-q-0016
+exam: sc-300
+lang: es
+scenario: Estás migrando un dominio verificado de AD FS a Password Hash Synchronization. Antes de cambiar todo el dominio a la autenticación administrada, debes probar la autenticación en la nube con un grupo de seguridad piloto de TI de 40 usuarios mientras los demás usuarios siguen usando AD FS.
+question: ¿Qué debes configurar primero?
+options:
+- id: a
+  text: Desinstalar Microsoft Entra Connect Sync e implementar Cloud Sync
+- id: b
+  text: Ejecutar Update-MgDomain para convertir el dominio inmediatamente a Managed
+- id: c
+  text: Eliminar de Active Directory la cuenta de equipo AZUREADSSOACC$
+- id: d
+  text: Habilitar Password Hash Synchronization en Connect Sync y agregar el grupo piloto a Staged rollout
+explanation:
+  correct: Staged rollout permite que grupos de seguridad específicos se autentiquen con Password Hash Synchronization en Entra ID mientras el DNS del dominio sigue federado con AD FS para los demás usuarios.
+  wrong:
+    a: Desinstalar Connect Sync interrumpe la sincronización híbrida y no es necesario para la implementación gradual.
+    b: Convertir el dominio a Managed cambia inmediatamente a todos los usuarios de ese dominio y omite la fase piloto.
+    c: AZUREADSSOACC$ admite el inicio de sesión único en el escritorio para clientes unidos al dominio, no la implementación gradual de AD FS.

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: ru
+scenario: Функция Azure должна запускаться только при создании блобов .pdf в контейнере raw-uploads учетной записи Azure Storage, игнорируя файлы .tmp и события удаления.
+question: Какие параметры подписки Event Grid отфильтруют ненужные события до вызова Function?
+options:
+- id: a
+  text: Изменить схему входных данных Event Grid в существующем системном разделе
+- id: b
+  text: Использовать SQL filter Service Bus для проверки двоичного содержимого PDF
+- id: c
+  text: Настроить перемещение недоставленных сообщений в контейнер raw-uploads без фильтра по subject
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated, subject-begins-with /blobServices/default/containers/raw-uploads/blobs/ и subject-ends-with .pdf
+explanation:
+  correct: Фильтры подписки Event Grid по типу события, префиксу subject и суффиксу subject отбрасывают события не для PDF и события не типа BlobCreated до вызова Azure Function.
+  wrong:
+    a: Схемы входных данных фиксируются при создании раздела и не фильтруют события BlobCreated для PDF.
+    b: Фильтры Service Bus не могут проверять двоичные данные PDF или непосредственно работать с системными разделами Storage.
+    c: Запись недоставленных сообщений обратно в отслеживаемый контейнер raw-uploads без фильтров может вызвать бесконечный цикл вызовов.

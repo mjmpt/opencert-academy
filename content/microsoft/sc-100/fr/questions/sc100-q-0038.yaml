@@ -1,0 +1,16 @@
+id: sc100-q-0038
+exam: sc-100
+lang: fr
+scenario: "Des consultants utilisent des smartphones personnels (BYOD) iOS et Android pour consulter Outlook et Microsoft Teams d'entreprise. Les employés refusent l'autorité d'effacement complet de l'appareil MDM sur leurs téléphones personnels, tandis que la politique de sécurité exige le chiffrement au niveau des applications, le blocage du copier-coller vers les applications personnelles et l'effacement sélectif des données d'entreprise."
+question: "Quelle architecture devez-vous recommander ?"
+options:
+  - { id: a, text: "Une inscription MDM Intune complète avec effacement d'usine automatisé activé" }
+  - { id: b, text: "Microsoft Intune App Protection Policies (MAM) appliquées via Conditional Access sans inscription MDM" }
+  - { id: c, text: "Le blocage de tous les appareils mobiles et le déploiement d'Azure Site Recovery" }
+  - { id: d, text: "La publication anonyme d'Outlook Web Access sans authentification" }
+explanation:
+  correct: "Les stratégies Intune App Protection Policies (MAM) protègent les données d'entreprise dans les applications mobiles approuvées par chiffrement, restrictions de copier-coller et effacement sélectif sans nécessiter d'inscription MDM complète."
+  wrong:
+    a: "L'inscription MDM complète va à l'encontre des attentes de confidentialité des utilisateurs et compromet l'adoption en scénario BYOD."
+    c: "Site Recovery protège le basculement des VM en cas de sinistre, et non les conteneurs de données mobiles."
+    d: "L'accès non authentifié expose la messagerie d'entreprise à toute personne sur Internet."

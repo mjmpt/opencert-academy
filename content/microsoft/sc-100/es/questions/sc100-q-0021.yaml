@@ -1,0 +1,20 @@
+id: sc100-q-0021
+exam: sc-100
+lang: es
+scenario: Una empresa quiere exigir que incluso un Global Administrator o Conditional Access Administrator activo supere una nueva comprobación FIDO2 resistente al phishing desde un PAW compatible, específicamente antes de modificar cualquier política de Conditional Access.
+question: ¿Qué control de Microsoft Entra aplica este requisito de elevación de autenticación en el nivel exacto de permisos?
+options:
+- id: a
+  text: Microsoft Entra Protected Actions vinculadas a un Authentication Context de Conditional Access
+- id: b
+  text: B2B Direct Connect para canales compartidos de Teams
+- id: c
+  text: Azure Policy AuditIfNotExists en cuentas de almacenamiento
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Protected Actions vincula un Authentication Context de Conditional Access directamente a permisos confidenciales del directorio de Entra, como crear o actualizar políticas de Conditional Access, y exige controles de elevación de autenticación antes de ejecutarlos.
+  wrong:
+    b: B2B Direct Connect habilita canales compartidos de Teams entre tenants con conexión mutua.
+    c: Azure Policy evalúa recursos de Azure ARM, no modificaciones de Conditional Access de Entra.
+    d: Communication Compliance inspecciona mensajes y texto de Copilot para detectar infracciones de las políticas.

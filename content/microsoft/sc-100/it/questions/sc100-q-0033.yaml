@@ -1,0 +1,20 @@
+id: sc100-q-0033
+exam: sc-100
+lang: it
+scenario: Un'organizzazione deve integrare 180 macchine virtuali VMware on-premises in Microsoft Defender for Cloud, affinché ricevano patching con Azure Update Manager, criteri di Azure Machine Configuration ed EDR di Defender for Endpoint da un unico control plane Azure.
+question: Quale servizio dovrebbe essere distribuito su queste VM on-premises usando un principal di onboarding con privilegi minimi?
+options:
+- id: a
+  text: Azure Arc-enabled servers usando un service principal con il ruolo Azure Connected Machine Onboarding assegnato
+- id: b
+  text: Un Azure Application Gateway WAF v2 all'interno della VLAN VMware
+- id: c
+  text: Un profilo Azure Front Door Premium
+- id: d
+  text: Service principal con il ruolo Subscription Owner assegnato a ogni utente delle VM
+explanation:
+  correct: Azure Arc-enabled servers proietta le VM non Azure in ARM per Update Manager, Machine Configuration, la registrazione AMA e Defender for Servers; per l'onboarding in blocco è sufficiente il ruolo minimo Azure Connected Machine Onboarding.
+  wrong:
+    b: Application Gateway è un bilanciatore del carico e WAF Layer 7 per il traffico web, non un piano di gestione di server ibridi.
+    c: Azure Front Door è un servizio globale di routing HTTP/S edge.
+    d: Assegnare Subscription Owner ai principal di onboarding viola il principio dei privilegi minimi.

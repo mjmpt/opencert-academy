@@ -1,0 +1,20 @@
+id: sc300-q-0018
+exam: sc-300
+lang: it
+scenario: Un'organizzazione di ingegneria soggetta a normative rilascia smart card X.509 da una PKI interna e vuole consentire agli utenti di accedere direttamente a Microsoft Entra ID con le smart card, senza distribuire o gestire server AD FS.
+question: Quale funzionalità è opportuno implementare?
+options:
+- id: a
+  text: Microsoft Entra Password Protection DC Agent
+- id: b
+  text: Microsoft Entra Certificate-Based Authentication (CBA) con CA attendibili e CRL HTTP pubbliche
+- id: c
+  text: Agenti Pass-through Authentication (PTA)
+- id: d
+  text: Group-based licensing
+explanation:
+  correct: Microsoft Entra CBA convalida direttamente i certificati client X.509 rispetto alle CA caricate e alle CRL HTTP accessibili, eliminando la necessità di AD FS federato.
+  wrong:
+    a: Password Protection blocca le password deboli sui domain controller AD e non autentica i certificati X.509.
+    c: PTA convalida le password AD, non i certificati delle smart card.
+    d: Group-based licensing assegna SKU e non configura i metodi di autenticazione.

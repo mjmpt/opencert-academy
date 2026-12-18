@@ -1,0 +1,20 @@
+id: sc300-q-0044
+exam: sc-300
+lang: ja
+scenario: カスタム Web API で、対話型ユーザーと呼び出し元のデーモン サービスの両方を、JWT の roles クレームに含まれるわかりやすいロール名で認可したいと考えています。また、200 グループのトークン超過制限を回避する必要があります。
+question: API の App registration で何を構成する必要がありますか？
+options:
+- id: a
+  text: すべてのセキュリティ グループをオプションのクレームとして出力する
+- id: b
+  text: ユーザー オブジェクトのカスタム セキュリティ属性
+- id: c
+  text: 会社のブランド設定のローカライズ文字列
+- id: d
+  text: Allowed member types を Both (Users/Groups and Applications) に設定したアプリ ロール
+explanation:
+  correct: Allowed member types を Both に設定したアプリ ロールを定義すると、Enterprise applications でユーザーやグループにロールを割り当て、呼び出し元のデーモンにアプリケーションのアクセス許可として付与できます。これにより、roles クレームにわかりやすいロール名が出力されます。
+  wrong:
+    a: すべてのセキュリティ グループを出力すると、ユーザーが 200 を超えるグループに属する場合にトークン超過が発生します。
+    b: カスタム セキュリティ属性が JWT または SAML トークンのクレームに出力されることはありません。
+    c: 会社のブランド設定はサインイン UI をカスタマイズするものであり、JWT の認可クレームには影響しません。

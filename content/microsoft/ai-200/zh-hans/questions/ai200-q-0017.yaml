@@ -1,0 +1,20 @@
+id: ai200-q-0017
+exam: ai-200
+lang: zh-hans
+scenario: Cosmos DB 容器存储 5 KB 的文档块，并运行查询 SELECT * FROM c WHERE c.tenantId = @t ORDER BY c.docType ASC, c.createdAt DESC。你想减少大型且未查询文本字段的写入 RU，同时修复多属性 ORDER BY 失败的问题。
+question: 应如何更改索引策略？
+options:
+- id: a
+  text: 默认排除 /*，仅包含已查询的元数据路径，并添加与 /docType ASC 和 /createdAt DESC 匹配的复合索引
+- id: b
+  text: 将整个容器的 indexingMode 设置为 none
+- id: c
+  text: 在 includedPaths 中保留 /*，并将帐户一致性更改为 Strong
+- id: d
+  text: 在 /docType 和 /createdAt 上分别创建两个单属性空间索引
+explanation:
+  correct: 排除 /* 并显式包含已查询的标量路径，可以大幅减少大型文本字段的写入 RU；多属性 ORDER BY 则需要匹配的复合索引。
+  wrong:
+    b: 将 indexingMode 设置为 none 会完全禁用 SQL 索引，因此 WHERE 和 ORDER BY 查询无法运行。
+    c: 保留 /* 会浪费写入 RU 来索引大型文本块；Strong 一致性会使读取 RU 翻倍，却不能提供复合排序能力。
+    d: 空间索引用于 GeoJSON 坐标，不用于多属性 ORDER BY 排序。

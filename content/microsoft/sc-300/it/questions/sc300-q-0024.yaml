@@ -1,0 +1,16 @@
+id: sc300-q-0024
+exam: sc-300
+lang: it
+scenario: "Un dipendente lascia la sede aziendale con un token di accesso attivo per SharePoint Online e si collega dall'indirizzo IP non attendibile di un bar. Un criterio di Conditional Access blocca l'accesso al di fuori delle Named locations attendibili su All cloud apps."
+question: "Quale funzionalità rifiuta il token di accesso memorizzato nella cache quasi in tempo reale quando cambia l'IP del client?"
+options:
+  - { id: a, text: "Raccolte di applicazioni di My Apps" }
+  - { id: b, text: "Criterio di scadenza dei gruppi" }
+  - { id: c, text: "Password writeback" }
+  - { id: d, text: "Applicazione rigorosa della posizione tramite Continuous Access Evaluation (CAE)" }
+explanation:
+  correct: "I servizi compatibili con CAE come SharePoint Online valutano immediatamente i cambi di posizione rispetto alle Named locations quando il criterio si applica a All cloud apps, rifiutando i token nella cache al di fuori delle reti attendibili."
+  wrong:
+    a: "Le raccolte di applicazioni organizzano le schede del portale My Apps."
+    b: "La scadenza dei gruppi gestisce il ciclo di vita dei gruppi Microsoft 365, non i controlli della posizione dei token."
+    c: "Password writeback sincronizza le reimpostazioni SSPR verso AD DS."

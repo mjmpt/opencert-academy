@@ -1,0 +1,20 @@
+id: ghc-q-0042
+exam: github-copilot
+lang: ja
+scenario: 開発者がCopilot ChatでKubernetes ingressの問題をデバッグし終え、同じIDEウィンドウでPythonの請求サービスのユニットテストを書く必要が出てきました。
+question: 開発者はCopilot Chatのスレッドをどう扱うべきですか？その理由も答えてください。
+options:
+- id: a
+  text: 同じスレッドを続け、CopilotにKubernetes YAMLのコンテキストをPythonのpytestフィクスチャに統合させる
+- id: b
+  text: 無関係なKubernetesの履歴を残すと焦点がぼやけ、AI creditの使用量も増えるため、`/new`または`/clear`で新しい会話を始める
+- id: c
+  text: ChatからKubernetesクラスタの状態を元に戻すために`/undo`を実行する
+- id: d
+  text: ファイルを選択せずにEdit modeに切り替え、同じプロンプトを5回繰り返す
+explanation:
+  correct: GitHubは、タスクを切り替えるときに新しい会話を始めることを推奨しています。スレッドが長いと無関係な履歴が再処理され、tokenとAI creditの使用量が増えるうえ、コンテキストが汚染されます。
+  wrong:
+    a: 無関係なKubernetesの履歴はPythonのテスト生成のコンテキストを汚染し、各ターンでtokenを無駄に消費します。
+    c: '`/undo`で元に戻せるのはローカルでCLIが編集したファイルであり、リモートのクラスタ状態やIDEのチャットトピックではありません。'
+    d: 空の作業対象でプロンプトを繰り返しても、古いチャット履歴はクリアされません。

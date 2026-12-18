@@ -1,0 +1,20 @@
+id: ai200-q-0028
+exam: ai-200
+lang: ja
+scenario: API が transaction pooling mode の PgBouncer 経由で PostgreSQL Flexible Server に接続し、ベクトルクエリの前に hnsw.ef_search = 100 を設定しています。ほかの tenant に変更後の ef_search 設定が引き継がれることがときどきあると、エンジニアが気づきました。
+question: transaction pooling を使う場合、クエリ調整パラメーターを安全に適用するにはどうすればよいですか？
+options:
+- id: a
+  text: pgbouncer.default_pool_size を max_connections より大きく設定する
+- id: b
+  text: HTTP リクエストごとに SET GLOBAL hnsw.ef_search = 100 を実行する
+- id: c
+  text: PgBouncer を statement pooling mode に切り替える
+- id: d
+  text: 調整コマンドとクエリをトランザクションで囲み、SET LOCAL hnsw.ef_search = 100 を使う
+explanation:
+  correct: SET LOCAL は現在のトランザクション中だけパラメーターを適用し、PgBouncer がバックエンド接続をプールに戻す前に自動的にリセットします。
+  wrong:
+    a: default_pool_size を max_connections より大きくすると、セッション設定を分離できるのではなく、バックエンド接続エラーが発生します。
+    b: セッションレベルの SET はプールされたバックエンド接続に残り、クライアント間で引き継がれます。この場合、SET GLOBAL は無効です。
+    c: statement pooling では複数ステートメントからなるトランザクションを実行できません。

@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: id
+scenario: Sebuah microservice embedding di Azure Kubernetes Service (AKS) memerlukan waktu 45 detik untuk memuat bobot model ke memori saat startup. Setelah deployment, Kubernetes berulang kali memulai ulang Pod dalam status CrashLoopBackOff sebelum inisialisasi selesai.
+question: Perubahan probe apa pada manifest Deployment yang memperbaiki restart prematur?
+options:
+- id: a
+  text: Hapus semua probe dan ubah ClusterIP menjadi LoadBalancer
+- id: b
+  text: Turunkan resources.limits.memory agar Pod melakukan boot lebih cepat
+- id: c
+  text: Tambahkan startupProbe yang mencakup waktu pemuatan model selama 45 detik sebelum livenessProbe berjalan
+- id: d
+  text: Pindahkan variabel lingkungan dari ConfigMap ke manifest Ingress
+explanation:
+  correct: startupProbe menonaktifkan pemeriksaan liveness dan readiness sampai container yang lambat dimuat melaporkan status sehat, sehingga mencegah restart liveness prematur.
+  wrong:
+    a: Menghapus probe mengarahkan lalu lintas pengguna ke Pod yang belum siap dan membuat proses yang macet tidak terdeteksi.
+    b: Menurunkan batas memori berisiko menyebabkan crash OOMKilled (kode keluar 137), bukan mempercepat pemuatan model.
+    d: Ingress menangani perutean HTTP Layer 7 dan tidak menyediakan variabel lingkungan Pod atau memengaruhi restart probe.

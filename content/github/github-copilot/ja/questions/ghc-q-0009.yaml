@@ -1,0 +1,20 @@
+id: ghc-q-0009
+exam: github-copilot
+lang: ja
+scenario: テクニカルライターが、TypeScriptコードを書くときと同じVS Codeワークスペース内でMarkdownドキュメントを編集しています。TypeScriptのインライン候補は有効にしたまま、Markdownファイルでは補完を無効にしたいと考えています。
+question: IDEでGitHub Copilotをどのように設定すればよいですか？
+options:
+- id: a
+  text: CopilotのステータスバーアイコンまたはIDE設定を使って、markdown言語のみ補完を無効にする
+- id: b
+  text: Markdownファイルを開くたびにGitHub Copilotからサインアウトする
+- id: c
+  text: 組織オーナーにCopilot Businessのシートを取り消してもらう
+- id: d
+  text: GitHub Copilot拡張機能を削除し、Markdown非対応版を再インストールする
+explanation:
+  correct: IDEのCopilotステータスアイコンとエディター設定（github.copilot.enableなど）のどちらでも、他の言語を有効にしたまま、特定の言語の補完を無効にできます。
+  wrong:
+    b: サインアウトすると、必要以上にすべての言語でCopilotが無効になります。
+    c: シートを取り消すと、組織全体でCopilotを利用できなくなります。
+    d: 拡張機能は、言語ごとに別のインストーラーを使うのではなく、設定によって言語ごとの動作を管理します。

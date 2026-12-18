@@ -1,0 +1,20 @@
+id: sc100-q-0014
+exam: sc-100
+lang: zh-hant
+scenario: 在商務電子郵件入侵調查期間，法律顧問要求提供加密和鑑識證據，以確認攻擊者是否透過 Graph API 或 IMAP 實際讀取特定機密電子郵件，並要求 Microsoft 365 稽核記錄保留 2 年。
+question: 安全作業架構必須納入哪種稽核功能？
+options:
+- id: a
+  text: Microsoft Purview Audit (Standard)，採用預設的 180 天保留期限
+- id: b
+  text: Microsoft Purview Audit (Premium)，包含 MailItemsAccessed 鑑識事件和延長稽核保留原則
+- id: c
+  text: 僅使用 Azure Activity Log 診斷設定
+- id: d
+  text: Windows LAPS 密碼擷取記錄
+explanation:
+  correct: Purview Audit (Premium) 提供 MailItemsAccessed 鑑識遙測，可判斷哪些郵件曾被讀取或同步，並提供預設 1 年的保留期限，也可透過附加元件延長至最多 10 年。
+  wrong:
+    a: Audit (Standard) 會保留記錄 180 天，且不包含智慧型 MailItemsAccessed 鑑識記錄。
+    c: Azure Activity Logs 會記錄 ARM 控制平面作業，不會記錄 Exchange 信箱項目的存取。
+    d: Windows LAPS 記錄追蹤 Windows 裝置上的本機系統管理員密碼讀取。

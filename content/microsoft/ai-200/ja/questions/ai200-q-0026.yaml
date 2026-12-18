@@ -1,0 +1,20 @@
+id: ai200-q-0026
+exam: ai-200
+lang: ja
+scenario: Memory Optimized の Azure Database for PostgreSQL Flexible Server で大規模な pgvector HNSW インデックスを構築すると、ディスクにスピルして数時間かかります。また、そのまま実行すると同時書き込みがブロックされます。
+question: 本番環境の書き込みをブロックせずに HNSW の構築を高速化する方法はどれですか？
+options:
+- id: a
+  text: CPU クレジットを貯めるために Burstable compute tier にダウングレードする
+- id: b
+  text: セッションの maintenance_work_mem を高く（例：2 GB）設定し、CREATE INDEX CONCURRENTLY を実行する
+- id: c
+  text: INSERT 操作中に hnsw.ef_search を 1000 に設定する
+- id: d
+  text: ストレージを Premium SSD v2 から標準バックアップに切り替える
+explanation:
+  correct: maintenance_work_mem を増やすと、HNSW グラフの構築をメモリ内で行えます。また、CREATE INDEX CONCURRENTLY を使えば、構築中も同時に挿入や更新を行えます。
+  wrong:
+    a: Burstable tier は CPU クレジットに依存し、RAM も少ないため、大規模な HNSW の構築がさらに遅くなります。
+    c: hnsw.ef_search は SELECT クエリの精度を調整する設定で、インデックス作成時のメモリには影響しません。
+    d: バックアップ用ストレージは稼働中の HNSW グラフ構築を高速化しません。Premium SSD v2 は独立した IOPS がより高速です。

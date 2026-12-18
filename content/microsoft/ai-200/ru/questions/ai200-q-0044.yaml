@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: ru
+scenario: Для Python Function App требуются бессерверная тарификация со снижением числа экземпляров до нуля, интеграция с частной виртуальной сетью для подключения к Azure Database for PostgreSQL, 2048 MB памяти на экземпляр и всегда готовые экземпляры для HTTP group.
+question: Какой план размещения Azure Functions отвечает всем этим требованиям?
+options:
+- id: a
+  text: Классический план Consumption
+- id: b
+  text: Управляемые функции Static Web Apps
+- id: c
+  text: План Basic App Service Dedicated без автомасштабирования
+- id: d
+  text: План Flex Consumption
+explanation:
+  correct: Flex Consumption поддерживает бессерверную работу со снижением числа экземпляров до нуля, интеграцию с VNet, выбор объёма памяти (512, 2048 или 4096 MB) и всегда готовые экземпляры для каждой группы.
+  wrong:
+    a: Классический Consumption не поддерживает интеграцию с VNet, выбор объёма памяти 2048 MB и всегда готовые экземпляры.
+    b: Управляемые функции Static Web Apps не поддерживают пользовательскую интеграцию с VNet для PostgreSQL или настройки всегда готовых экземпляров Flex объёмом 2048 MB.
+    c: Планы App Service Dedicated не уменьшают число экземпляров до нуля.

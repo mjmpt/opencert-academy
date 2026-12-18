@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: it
+scenario: Una tabella PostgreSQL ha un indice HNSW creato con vector_cosine_ops. Una query RAG filtra con WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, ma restituisce solo 2 righe per un tenant piccolo, anche se ne esistono 50.
+question: Perché la query restituisce meno di 5 righe e come puoi migliorare il recall?
+options:
+- id: a
+  text: Ricrea l'indice come IVFFlat su una tabella vuota prima di inserire righe
+- id: b
+  text: L'operatore <=> calcola la distanza L2 invece della distanza coseno; passa l'indice a vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 limita il numero di scansioni dell'indice prima del controllo di tenant_id
+- id: d
+  text: L'indice HNSW applica il filtro dopo aver esaminato i candidati ef_search; aumenta hnsw.ef_search con SET LOCAL all'interno della transazione oppure abilita le scansioni iterative dell'indice
+explanation:
+  correct: Gli indici ANN esaminano i vicini globali più prossimi, fino a ef_search, prima di filtrare per tenant_id; aumentando hnsw.ef_search (con ambito limitato tramite SET LOCAL) o usando scansioni iterative, la ricerca si estende finché non trova le 5 corrispondenze richieste da LIMIT 5.
+  wrong:
+    a: Creare IVFFlat su una tabella vuota produce cluster k-means degeneri e peggiora il recall.
+    b: <=> è l'operatore di distanza coseno e si abbina correttamente a vector_cosine_ops; passare a vector_l2_ops disabiliterebbe l'uso dell'indice.
+    c: LIMIT 5 limita le righe in output dopo il filtro WHERE, non è la causa principale dei risultati mancanti; un valore ef_search basso riduce troppo il pool di candidati.

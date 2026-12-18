@@ -1,0 +1,20 @@
+id: sc100-q-0016
+exam: sc-100
+lang: ja
+scenario: セキュリティアーキテクトは、新たに作成される重大度の高い Sentinel インシデントすべてに自動でタグを付け、オンコールの Tier 2 アナリストに割り当て、Threat Intelligence で情報を付加してから、境界ファイアウォールで IP をブロックする承認を求める Teams カードを投稿したいと考えています。
+question: どの Microsoft Sentinel SOAR 機能の組み合わせを使用すべきですか？
+options:
+- id: a
+  text: 毎週金曜日に手動で実行する KQL ハンティングクエリ
+- id: b
+  text: Management サブスクリプション内の Azure Policy Deny ルール
+- id: c
+  text: Azure Update Manager の Maintenance Configurations
+- id: d
+  text: 同期的なトリアージと割り当てを行う Sentinel Automation Rule と、Managed Identity を使って情報を付加し Teams で承認を求める Logic Apps Playbook
+explanation:
+  correct: Sentinel Automation Rules は、タグ付けや割り当てなどの迅速なトリアージ処理を実行し、Managed Identity で認証する Logic Apps Playbook を呼び出して、外部情報の付加と Teams での人による承認を行います。
+  wrong:
+    a: 週次の手動クエリでは、リアルタイムのインシデント情報付加や対応 SLA を満たせません。
+    b: Azure Policy が制御するのは ARM リソースのデプロイであり、SOC のインシデント情報付加やファイアウォールでのブロックではありません。
+    c: Update Manager が管理するのは OS のパッチ適用であり、SOAR によるインシデント対応ではありません。

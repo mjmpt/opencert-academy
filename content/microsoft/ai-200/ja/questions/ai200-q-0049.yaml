@@ -1,0 +1,20 @@
+id: ai200-q-0049
+exam: ai-200
+lang: ja
+scenario: コンプライアンス要件として、管理者アカウントが侵害された場合でも、本番環境の Azure Key Vault 内で削除されたシークレットを、90 日間の soft-delete retention window が終了する前に完全削除できないようにする必要があります。
+question: この要件を強制する Key Vault の機能はどれですか？
+options:
+- id: a
+  text: Purge protection
+- id: b
+  text: RBAC を使用しない vault access policy
+- id: c
+  text: SecretClient で secret version ID を固定する
+- id: d
+  text: retention-days を 7 に設定する
+explanation:
+  correct: Purge protection は、retention period が終了するまで、soft-deleted の vault と secret の完全削除を防ぎます。有効化後は無効にできません。
+  wrong:
+    b: 従来の access policy を使用しても、特権を持つユーザーによる soft-deleted 項目の purge は防げません。
+    c: クライアントコードで version を固定しても、vault 内のオブジェクトが purge されるのを防げません。
+    d: retention days を 7 に短縮すると復旧可能期間が短くなり、早期 purge の防止にはなりません。

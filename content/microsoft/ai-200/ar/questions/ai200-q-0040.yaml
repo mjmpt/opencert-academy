@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: ar
+scenario: ينبغي أن تعمل Azure Function فقط عند إنشاء ملفات .pdf داخل حاوية raw-uploads في حساب Azure Storage، مع تجاهل ملفات .tmp وعمليات الحذف.
+question: ما إعدادات اشتراك Event Grid التي تستبعد الأحداث غير المرغوب فيها قبل استدعاء Function؟
+options:
+- id: a
+  text: استخدم تغيير مخطط إدخال Event Grid في موضوع نظام موجود
+- id: b
+  text: استخدم Service Bus SQL filter لفحص محتوى ملف PDF الثنائي
+- id: c
+  text: اضبط نقل الرسائل غير المعالجة إلى حاوية raw-uploads من دون أي مرشح subject
+- id: d
+  text: included-event-types Microsoft.Storage.BlobCreated، وsubject-begins-with /blobServices/default/containers/raw-uploads/blobs/، وsubject-ends-with .pdf
+explanation:
+  correct: تستبعد مرشحات نوع الحدث في اشتراك Event Grid، إلى جانب مرشحات بادئة subject واللاحقة، الأحداث التي لا تخص ملفات PDF أو لا تخص BlobCreated قبل استدعاء Azure Function.
+  wrong:
+    a: تكون مخططات الإدخال ثابتة عند إنشاء الموضوع، ولا ترشّح ملفات PDF من أحداث BlobCreated.
+    b: لا تستطيع مرشحات Service Bus فحص حمولات PDF الثنائية أو موضوعات نظام Storage مباشرةً.
+    c: قد تؤدي كتابة الرسائل غير المعالجة مجددًا إلى حاوية raw-uploads الخاضعة للمراقبة من دون مرشحات إلى حلقات استدعاء لا نهائية.

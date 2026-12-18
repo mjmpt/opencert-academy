@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: ar
+scenario: تقرأ حاوية مخصصة في App Service مفتاح API من إعداد تطبيق يستند إلى مرجع Key Vault. وبعد تدوير السر في Key Vault، يستمر App Service في إرجاع قيمة السر السابقة.
+question: ما السبب الأرجح في URI لمرجع Key Vault؟
+options:
+- id: a
+  text: قيمة WEBSITES_PORT هي 443 بدلًا من 80
+- id: b
+  text: للهوية المُدارة لتطبيق الويب دور Key Vault Secrets User بدلًا من Contributor
+- id: c
+  text: يتضمن SecretUri معرّف إصدار محددًا للسر مكوّنًا من 32 حرفًا
+- id: d
+  text: يبدأ اسم إعداد التطبيق بـ APPINSIGHTS_
+explanation:
+  correct: يؤدي تضمين معرّف إصدار السر في SecretUri إلى تثبيت App Service على ذلك الإصدار تحديدًا. ويتيح حذف الإصدار لـ App Service حل أحدث إصدار مُمكّن تلقائيًا.
+  wrong:
+    a: يتحكم WEBSITES_PORT بتوجيه HTTP للحاوية، ولا يؤثر في حل مراجع Key Vault.
+    b: يُعد Key Vault Secrets User دور مستوى البيانات الصحيح ذا أقل امتيازات لحل قيم الأسرار.
+    d: لا تثبّت أسماء الإعدادات إصدارات أسرار Key Vault.

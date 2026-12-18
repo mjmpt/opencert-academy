@@ -1,0 +1,20 @@
+id: sc300-q-0009
+exam: sc-300
+lang: zh-hant
+scenario: 某合規團隊希望確保外部 B2B 來賓只能檢視自己的使用者設定檔，且無法列舉 Microsoft Entra ID 中的其他使用者、群組或目錄成員資格。
+question: 應設定哪項 External collaboration 設定？
+options:
+- id: a
+  text: 將 Guest user access 設為僅限存取其自身目錄物件的屬性和成員資格
+- id: b
+  text: 將 Guest invite settings 設為允許組織中的任何人邀請來賓
+- id: c
+  text: 將來賓網域加入 Collaboration restrictions 允許清單
+- id: d
+  text: 為來賓啟用 Email one-time passcode
+explanation:
+  correct: 將來賓使用者的存取權限制為僅能檢視其自身目錄物件的屬性和成員資格，是限制最嚴格的設定，並可阻止列舉目錄。
+  wrong:
+    b: Guest invite settings 控制誰可以傳送邀請，不控制來賓可以讀取哪些目錄物件。
+    c: 網域允許清單會篩選可邀請的對象網域，不會控制來賓的讀取權限。
+    d: Email OTP 控制來賓的驗證備援方式，不控制目錄物件的可見性。

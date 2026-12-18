@@ -1,0 +1,16 @@
+id: sc300-q-0015
+exam: sc-300
+lang: de
+scenario: "Das Sicherheitsteam verlangt, dass Microsoft Entra ID Protection kompromittierte Mitarbeiteranmeldeinformationen anhand von Darknet-Datenlecks erkennt, während Cloud-Anmeldungen auch dann weiter funktionieren, wenn lokale Domänencontroller offline gehen."
+question: "Welche hybride Authentifizierungsmethode muss aktiviert sein?"
+options:
+  - { id: a, text: "Nur AD FS-Verbund" }
+  - { id: b, text: "Nur Pass-through Authentication (PTA)" }
+  - { id: c, text: "Password Hash Synchronization (PHS)" }
+  - { id: d, text: "Direkter SAML-Verbund" }
+explanation:
+  correct: "Password Hash Synchronization speichert einen Hash des Hashs in Entra ID und ermöglicht sowohl den Weiterbetrieb bei Ausfällen als auch die Erkennung kompromittierter Anmeldeinformationen durch ID Protection."
+  wrong:
+    a: "AD FS fällt bei lokalen Störungen aus und bietet keine Erkennung kompromittierter Anmeldeinformationen, sofern nicht zusätzlich PHS aktiviert ist."
+    b: "PTA erfordert eine aktive Verbindung zu lokalen Domänencontrollern und aktiviert allein keine Erkennung kompromittierter Anmeldeinformationen."
+    d: "Direkter SAML-Verbund gilt für externe B2B-Partner, nicht für die interne hybride AD-Authentifizierung."

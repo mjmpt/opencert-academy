@@ -1,0 +1,16 @@
+id: sc300-q-0031
+exam: sc-300
+lang: zh-hans
+scenario: "某组织在 Global Secure Access 中启用了 Microsoft 流量配置文件，并强制执行要求 Exchange Online 和 SharePoint Online 来自所有合规网络的条件访问策略。"
+question: "还必须启用哪项设置，以便 Entra 登录日志和 ID Protection 保留每位用户的实际公共 IP，而不是共享的 SSE 代理 IP？"
+options:
+  - { id: a, text: "企业状态漫游 (Enterprise State Roaming)" }
+  - { id: b, text: "直通身份验证 (Pass-through Authentication)" }
+  - { id: c, text: "源 IP 还原 (Source IP restoration)" }
+  - { id: d, text: "自定义安全属性" }
+explanation:
+  correct: "Global Secure Access 中的源 IP 还原功能会为 Microsoft Entra 登录日志、命名位置和 ID Protection 风险评估保留客户端的原始公共 IP 地址。"
+  wrong:
+    a: "企业状态漫游用于跨设备同步 Windows 设置。"
+    b: "直通身份验证在本地验证 AD 密码，与 SSE IP 转发无关。"
+    d: "自定义安全属性用于存储对象元数据，不会还原代理 IP 标头。"

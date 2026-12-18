@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: it
+scenario: Stai implementando una cache semantica LLM in Azure Managed Redis. Inizialmente un tecnico usa KNN 1 senza controllare i punteggi di similarità, facendo sì che domande del tutto estranee restituiscano risposte memorizzate nella cache da utenti precedenti.
+question: Quale schema di query evita i falsi riscontri e garantisce l'isolamento tra tenant?
+options:
+- id: a
+  text: Usa VECTOR_RANGE con una soglia di distanza ristretta e un pre-filtro @tenant TAG con DIALECT 2
+- id: b
+  text: Aumenta KNN 1 a KNN 10 e scegli l'ultimo elemento restituito
+- id: c
+  text: Esegui KEYS * prima di ogni ricerca nella cache semantica
+- id: d
+  text: Passa la metrica di distanza da COSINE a L2 con DIALECT 1
+explanation:
+  correct: VECTOR_RANGE restituisce solo i riscontri entro un raggio di distanza rigoroso; combinandolo con un filtro @tenant TAG e DIALECT 2, le richieste non correlate e le risposte degli altri tenant non vengono mai restituite.
+  wrong:
+    b: KNN 10 restituisce comunque voci distanti e non correlate se nella cache non esiste una richiesta simile.
+    c: KEYS * blocca il ciclo dei comandi Redis e non calcola la distanza vettoriale.
+    d: DIALECT 1 rifiuta la sintassi parametrizzata delle query vettoriali e cambiare metrica senza impostare una soglia consente comunque falsi positivi.

@@ -1,0 +1,20 @@
+id: sc100-q-0029
+exam: sc-100
+lang: zh-hant
+scenario: 某銀行透過 Azure Arc 連線 300 部混合式 Windows 和 Linux 伺服器。合規稽核人員要求使用 Azure Policy 持續驗證來賓作業系統內的 OS 層級 CIS 設定，例如停用 SSH root 登入和設定 Windows 密碼複雜度。
+question: 哪項功能可讓 Azure Policy 稽核並強制執行來賓 VM 內的設定？
+options:
+- id: a
+  text: 透過 Azure Arc 使用 Azure Machine Configuration (Guest Configuration)
+- id: b
+  text: Azure Network Security Group 流量記錄
+- id: c
+  text: Microsoft Entra ID Protection
+- id: d
+  text: Azure DDoS Network Protection
+explanation:
+  correct: Azure Machine Configuration 可將 Azure Policy 延伸至 Windows 和 Linux 來賓作業系統，適用於 Azure VM 和 Azure Arc 伺服器，並可稽核及強制執行 OS 基準設定。
+  wrong:
+    b: NSG 流量記錄會記錄 VNet 網路端點組合中繼資料，不會記錄來賓 OS 內的登錄或 SSH 伺服器設定。
+    c: Entra ID Protection 會評估 Microsoft Entra ID 中的使用者和登入風險。
+    d: DDoS Protection 可減輕大量網路流量攻擊。

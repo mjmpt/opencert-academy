@@ -1,0 +1,16 @@
+id: sc300-q-0044
+exam: sc-300
+lang: fr
+scenario: "Une API web personnalisée doit autoriser à la fois des utilisateurs interactifs et des services démons appelants à l'aide de noms de rôles propres dans la revendication roles du jeton JWT, tout en évitant la limite de dépassement de jeton de 200 groupes."
+question: "Que devez-vous configurer sur l'inscription d'application de l'API ?"
+options:
+  - { id: a, text: "Émettre tous les groupes de sécurité dans les revendications facultatives" }
+  - { id: b, text: "Des attributs de sécurité personnalisés sur les objets utilisateur" }
+  - { id: c, text: "Des chaînes localisées de personnalisation de la marque d'entreprise" }
+  - { id: d, text: "Des rôles d'application (App roles) avec types de membres autorisés définis sur Les deux (Utilisateurs/Groupes et Applications)" }
+explanation:
+  correct: "Définir des rôles d'application avec l'option Both (Utilisateurs/Groupes et Applications) permet d'attribuer des rôles aux utilisateurs ou groupes dans les applications d'entreprise et de les accorder comme autorisations d'application aux démons appelants, en émettant des revendications roles propres."
+  wrong:
+    a: "L'émission de tous les groupes de sécurité déclenche un dépassement de jeton lorsque les utilisateurs appartiennent à plus de 200 groupes."
+    b: "Les attributs de sécurité personnalisés ne sont jamais émis dans les revendications de jetons JWT ou SAML."
+    c: "La personnalisation de la marque d'entreprise modifie l'interface de connexion et n'affecte pas les revendications d'autorisation JWT."

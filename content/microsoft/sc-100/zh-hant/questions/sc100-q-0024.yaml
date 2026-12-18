@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: zh-hant
+scenario: 雲端安全團隊發現數百個 AWS IAM 角色、GCP 服務帳戶和 Azure Managed Identities 擁有從未實際使用的萬用字元權限，形成隱藏的跨雲端權限提升路徑。
+question: 哪項功能可探索 Azure、AWS 和 GCP 中未使用的權限，並產生符合最低權限原則的自訂原則？
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: 透過 Defender for Cloud Permissions Management / Entra Permissions Management 提供的 Cloud Infrastructure Entitlement Management (CIEM)
+explanation:
+  correct: CIEM（Microsoft Entra Permissions Management 和 Defender for Cloud Permissions Management）會計算 Azure、AWS 和 GCP 中的 Permission Creep Index，並根據 90 天的使用資料產生符合最低權限原則的原則。
+  wrong:
+    a: Windows LAPS 會輪替 Windows OS 端點上的本機系統管理員密碼。
+    b: Azure Bastion 可透過瀏覽器安全地連線至 VM，使用 RDP/SSH。
+    c: Safe Links 可保護電子郵件和 Teams URL，避免網路釣魚。

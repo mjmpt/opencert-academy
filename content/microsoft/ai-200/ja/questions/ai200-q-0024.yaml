@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: ja
+scenario: PostgreSQL テーブルに vector_cosine_ops を使った HNSW インデックスがあります。RAG クエリは WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5 でフィルターしますが、小規模な tenant に 50 行あるにもかかわらず、2 行しか返しません。
+question: クエリが 5 行未満しか返さないのはなぜですか。また、recall を向上させるにはどうすればよいですか？
+options:
+- id: a
+  text: テーブルが空の状態でインデックスを再構築し、IVFFlat を使う
+- id: b
+  text: <=> operator は cosine distance ではなく L2 distance を計算します。インデックスを vector_l2_ops に切り替えます
+- id: c
+  text: PostgreSQL の LIMIT 5 は tenant_id の確認前にインデックススキャン数を制限します
+- id: d
+  text: HNSW インデックスは ef_search の候補を調べた後にフィルターします。トランザクション内で SET LOCAL を使って hnsw.ef_search を大きくするか、iterative index scans を有効にします
+explanation:
+  correct: ANN インデックスは tenant_id でフィルターする前に、全体から ef_search 件の近傍候補を調べます。hnsw.ef_search を大きくする（SET LOCAL で適用範囲を限定する）か iterative scans を使うと、LIMIT 5 件に一致するまで検索を深められます。
+  wrong:
+    a: テーブルが空の状態で IVFFlat を作成すると、k-means クラスターが適切に形成されず、recall が低下します。
+    b: <=> は cosine distance operator で、vector_cosine_ops と正しく組み合わされています。vector_l2_ops に切り替えると、インデックスを利用できなくなります。
+    c: LIMIT 5 は WHERE フィルター後の出力行数を制限します。結果が少ない根本原因ではありません。ef_search が低いと候補が不足します。

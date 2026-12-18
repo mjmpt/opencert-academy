@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: ko
+scenario: 조직은 상시 Global Administrator 및 Azure Subscription Owner 할당을 없애면서 Conditional Access 또는 MFA 중단 시에도 긴급 액세스를 유지하려 합니다.
+question: 아키텍트는 어떤 설계를 해야 하나요?
+options:
+- id: a
+  text: 모든 IT 헬프데스크 구성원에게 영구 Global Administrator를 할당합니다.
+- id: b
+  text: 브레이크 글라스 계정을 포함한 모든 계정에 PIM 승인 및 Conditional Access를 적용합니다.
+- id: c
+  text: 관리자 할당을 Microsoft Entra PIM Eligible로 전환해 JIT 활성화를 적용하고, CA 및 PIM에서 제외된 모니터링 대상 클라우드 전용 브레이크 글라스 계정 두 개를 유지합니다.
+- id: d
+  text: 설정 후 모든 Global Administrator 계정을 삭제합니다.
+explanation:
+  correct: Entra PIM은 JIT Eligible 할당을 통해 상시 권한을 없애며, Conditional Access 및 PIM에서 제외된 클라우드 전용 긴급 브레이크 글라스 계정 두 개를 두면 ID 중단 중에도 테넌트를 복구할 수 있습니다.
+  wrong:
+    a: 헬프데스크에 상시 Global Admin 권한을 부여하면 최소 권한 원칙과 Enterprise Access Model 격리를 위반합니다.
+    b: 브레이크 글라스 계정에 CA 또는 PIM을 적용하면 정책 또는 MFA 중단 시 모든 관리자의 액세스가 차단될 수 있습니다.
+    d: 모든 Global Admin을 삭제하면 Control Plane 복구를 위해 테넌트를 관리할 수 없게 됩니다.

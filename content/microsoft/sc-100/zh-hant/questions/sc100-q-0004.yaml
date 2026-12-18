@@ -1,0 +1,20 @@
+id: sc100-q-0004
+exam: sc-100
+lang: zh-hant
+scenario: 某企業在 Azure、內部部署 VMware 叢集和 AWS EC2 上執行 Windows 和 Linux 伺服器。他們希望使用單一原生 Azure 服務來協調定期 OS 更新評估和排程修補維護時段，且不必維護舊版 Log Analytics Automation 帳戶。
+question: 你應該評估並建議哪個解決方案？
+options:
+- id: a
+  text: Microsoft Purview Data Lifecycle Management
+- id: b
+  text: Azure Site Recovery 復原計畫
+- id: c
+  text: Microsoft Defender External Attack Surface Management
+- id: d
+  text: Azure Update Manager 搭配 Azure Arc-enabled servers
+explanation:
+  correct: Azure Update Manager 可原生評估 OS 更新並排程修補，涵蓋 Azure VM 以及由 Azure Arc 啟用的混合式和多雲端伺服器，且不需要代理程式。
+  wrong:
+    a: Purview Data Lifecycle Management 負責管理 Microsoft 365 中文件的保留和刪除。
+    b: Azure Site Recovery 負責協調 VM 複寫和災害復原切換，不負責排程 OS 修補。
+    c: Defender EASM 由外而內探索面向網際網路的外部資產。

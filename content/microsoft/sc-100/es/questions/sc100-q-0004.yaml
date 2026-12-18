@@ -1,0 +1,16 @@
+id: sc100-q-0004
+exam: sc-100
+lang: es
+scenario: "Una empresa opera servidores Windows y Linux en Azure, clústeres de VMware locales y AWS EC2. Quiere un único servicio nativo de Azure para orquestar evaluaciones periódicas de actualizaciones del sistema operativo y ventanas programadas de mantenimiento de parches sin mantener cuentas heredadas de Log Analytics Automation."
+question: "¿Qué solución debe evaluar y recomendar?"
+options:
+  - { id: a, text: "Microsoft Purview Data Lifecycle Management" }
+  - { id: b, text: "Planes de recuperación de Azure Site Recovery" }
+  - { id: c, text: "Microsoft Defender External Attack Surface Management" }
+  - { id: d, text: "Azure Update Manager con Azure Arc-enabled servers" }
+explanation:
+  correct: "Azure Update Manager ofrece evaluación nativa sin agentes de actualizaciones del sistema operativo y aplicación de parches programada en Azure VMs y servidores híbridos y multinube habilitados para Azure Arc."
+  wrong:
+    a: "Purview Data Lifecycle Management regula la retención y eliminación de documentos en Microsoft 365."
+    b: "Azure Site Recovery orquesta la replicación de VMs y la conmutación por error ante desastres, no la programación de parches del sistema operativo."
+    c: "Defender EASM descubre activos externos orientados a Internet desde el exterior."

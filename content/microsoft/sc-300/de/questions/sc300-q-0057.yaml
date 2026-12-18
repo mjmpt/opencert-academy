@@ -1,0 +1,16 @@
+id: sc300-q-0057
+exam: sc-300
+lang: de
+scenario: "Ein Administrator konfiguriert PIM für Global Administrator mit aktivierter Option Genehmigung zur Aktivierung erforderlich. Ein berechtigter Benutzer reicht am Montag um 09:00 Uhr eine Aktivierungsanfrage ein, und beide benannten Genehmiger sind bis Dienstag um 11:00 Uhr nicht erreichbar."
+question: "Was geschieht mit der ausstehenden PIM-Aktivierungsanfrage?"
+options:
+  - { id: a, text: "Die Anfrage läuft nach dem nicht konfigurierbaren 24-Stunden-Genehmigungsfenster ab, und der Benutzer muss sie erneut einreichen" }
+  - { id: b, text: "Die Anfrage wird nach 24 Stunden automatisch genehmigt" }
+  - { id: c, text: "Die Anfrage bleibt 7 Tage lang ausstehend, bis sich ein Genehmiger anmeldet" }
+  - { id: d, text: "PIM schaltet den Benutzer automatisch auf Dauerhaft aktiv um" }
+explanation:
+  correct: "Ausstehende PIM-Aktivierungsgenehmigungsanfragen laufen nach einem nicht konfigurierbaren 24-Stunden-Zeitfenster automatisch ab, sodass der berechtigte Benutzer eine neue Anfrage einreichen muss."
+  wrong:
+    b: "PIM genehmigt abgelaufene Anfragen niemals automatisch."
+    c: "PIM-Genehmigungsanfragen bleiben keine 7 Tage lang offen."
+    d: "PIM stuft eine nicht genehmigte Anfrage niemals auf Dauerhaft aktiv hoch."

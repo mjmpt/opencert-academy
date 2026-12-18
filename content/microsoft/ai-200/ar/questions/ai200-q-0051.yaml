@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: ar
+scenario: تريد إنشاء Azure Function مؤتمتة لتدوير بيانات اعتماد مخزنة في Key Vault قبل 30 يومًا من تاريخ expires_on، من دون الاستعلام الدوري عن Key Vault بواسطة مؤقّت.
+question: ما نوع حدث Event Grid ودور RBAC في Key Vault اللذان تحتاج إليهما Function التدوير؟
+options:
+- id: a
+  text: حدث Microsoft.Storage.BlobCreated ودور Contributor
+- id: b
+  text: حدث Microsoft.KeyVault.SecretExpired ودور Key Vault Secrets User
+- id: c
+  text: حدث Microsoft.KeyVault.SecretNearExpiry ودور Key Vault Secrets Officer
+- id: d
+  text: حدث Microsoft.KeyVault.SecretNearExpiry ودور Reader
+explanation:
+  correct: يصدر Key Vault حدث SecretNearExpiry قبل 30 يومًا من expires_on، وتحتاج Function التدوير إلى دور Key Vault Secrets Officer، بالإضافة إلى أذونات المشغّل المستهدف، لكتابة إصدار السر الجديد.
+  wrong:
+    a: لا يراقب حدث Storage BlobCreated بيانات انتهاء الصلاحية في Key Vault، كما أن دور Contributor لا يتيح كتابة الأسرار عبر مستوى البيانات.
+    b: يصدر SecretExpired بعد انتهاء الصلاحية فقط، ودور Key Vault Secrets User للقراءة فقط ولا يتيح استدعاء set_secret.
+    d: لا يتيح دور Reader قراءة قيم الأسرار في Key Vault أو كتابتها.

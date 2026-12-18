@@ -1,0 +1,20 @@
+id: sc300-q-0058
+exam: sc-300
+lang: zh-hant
+scenario: 雲端平台團隊希望工程師能透過單一 PIM 要求，同時啟用 Application Administrator Microsoft Entra 角色和 Key Vault Secrets Officer Azure RBAC 角色。
+question: 哪項設定符合此需求？
+options:
+- id: a
+  text: Create a dynamic security group and onboard it to PIM for Groups
+- id: b
+  text: Create a cloud-only role-assignable security group (isAssignableToRole = true), assign both roles to it, and onboard it to PIM for Groups
+- id: c
+  text: Create an on-premises AD synced security group and onboard it to PIM for Groups
+- id: d
+  text: Assign both roles permanently active in Roles & admins
+explanation:
+  correct: PIM for Groups 可讓啟用單一群組時一併取得多個 Entra 角色和 Azure RBAC 角色，但該群組必須是僅限雲端的指派式群組，而非動態群組；若要指派 Entra 角色，建立群組時必須將 isAssignableToRole 設為 true。
+  wrong:
+    a: Dynamic groups 不受 PIM for Groups 支援，也不適用於 Entra 角色指派。
+    c: PIM for Groups 不支援與內部部署同步的群組。
+    d: 永久啟用指派違反即時授權的最低權限原則。

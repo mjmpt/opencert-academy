@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: zh-hant
+scenario: AI service 需要使用超過 1 TB 的 Azure Managed Redis cache 來儲存 user feature vectors，其中 15% 的 keys 會持續頻繁存取，85% 是冷資料歷史 keys；為了降低成本，可以接受些微的尾端延遲變化。
+question: 哪個 Azure Managed Redis tier 適合此存取模式？
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: Flash Optimized 將約 20% 的資料存放在 RAM，80% 存放在 NVMe flash storage，適用於超大型 hot/cold 資料集，且每 GB 成本較低。
+  wrong:
+    a: Balanced 將所有資料保留在 RAM，memory-to-vCPU ratio 為 4:1；對多 TB 的冷資料集而言，成本較高。
+    c: Compute Optimized 在 RAM 中提供每 GB 最高的 vCPU 和 shards 數量，適合極高吞吐量，而非 NVMe storage 容量需求。
+    d: Memory Optimized 將所有資料保留在 RAM，每 GB 的 vCPUs 較少，不會將冷資料分層存放至 NVMe flash。

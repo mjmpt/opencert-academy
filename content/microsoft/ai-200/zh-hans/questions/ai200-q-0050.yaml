@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: zh-hans
+scenario: 高吞吐量 Python API 在每个传入的 HTTP 路由处理程序中调用 SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key')，导致 Key Vault 返回 429 限流响应。
+question: 应该如何修改应用中的机密检索方式？
+options:
+- id: a
+  text: 将 DefaultAzureCredential 替换为硬编码的 SAS 令牌
+- id: b
+  text: 复用单例 SecretClient，并在内存中按 TTL 缓存机密值；省略版本参数，以便在刷新时获取轮换后的机密
+- id: c
+  text: 在每个请求中传入明确的机密版本 GUID
+- id: d
+  text: 在 Key Vault 上禁用软删除
+explanation:
+  correct: 在内存中按 TTL 缓存机密（并在身份验证错误时强制刷新），同时复用 SecretClient，可以避免每个请求都调用 Key Vault，从而消除 429 限流。
+  wrong:
+    a: Key Vault 使用 Entra ID 令牌，而不是 SAS 令牌；更改身份验证类型并不能消除请求速率限制。
+    c: 每个请求都调用 get_secret 仍会触发 429 限流，而固定版本会阻止应用获取轮换后的机密。
+    d: 软删除是必需的，与 API 速率限制无关。

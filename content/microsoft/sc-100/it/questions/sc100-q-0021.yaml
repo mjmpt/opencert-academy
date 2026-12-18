@@ -1,0 +1,20 @@
+id: sc100-q-0021
+exam: sc-100
+lang: it
+scenario: Un'azienda vuole imporre che anche un Global Administrator o un Conditional Access Administrator con privilegi attivi debba superare una nuova verifica FIDO2 resistente al phishing da una PAW conforme, specificamente prima di modificare qualsiasi criterio di Conditional Access.
+question: Quale controllo di Microsoft Entra applica questo requisito di verifica aggiuntiva al livello esatto delle autorizzazioni?
+options:
+- id: a
+  text: Microsoft Entra Protected Actions associate a un Conditional Access Authentication Context
+- id: b
+  text: B2B Direct Connect per i canali condivisi di Teams
+- id: c
+  text: Azure Policy AuditIfNotExists sugli account di archiviazione
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Protected Actions associa un Conditional Access Authentication Context direttamente alle autorizzazioni sensibili della directory Entra, come la creazione o l'aggiornamento dei criteri di Conditional Access, imponendo controlli di verifica aggiuntiva prima dell'esecuzione.
+  wrong:
+    b: B2B Direct Connect abilita i canali condivisi di Teams tra tenant con connessione reciproca.
+    c: Azure Policy valuta le risorse Azure ARM, non le modifiche a Conditional Access di Entra.
+    d: Communication Compliance esamina i messaggi e il testo di Copilot per rilevare violazioni dei criteri.

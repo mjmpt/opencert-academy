@@ -1,0 +1,20 @@
+id: sc100-q-0055
+exam: sc-100
+lang: ja
+scenario: あるフィンテックの API プラットフォームは、AKS マイクロサービスの前段に Azure API Management (APIM) を Internal VNet モードで配置しています。一般顧客は HTTPS で API を呼び出します。セキュリティ要件は、JWT OAuth クレームの一元的な検証、ユーザーごとのレート制限、OWASP Layer 7 攻撃のブロック、API の異常監視です。
+question: すべての要件を満たすアーキテクチャはどれですか？
+options:
+- id: a
+  text: APIM を削除し、AKS のノードポートを Public IP 経由で直接公開する
+- id: b
+  text: APIM を External public モードで公開し、Detection-only WAF を使用して、Ocp-Apim-Subscription-Key ヘッダーのみに依存する
+- id: c
+  text: Internal APIM の前段に Azure Application Gateway WAF v2 を Prevention モードで配置し、APIM で validate-azure-ad-token および rate-limit-by-key ポリシーを適用して、Defender for APIs を有効にする
+- id: d
+  text: APIM での JWT 検証を無効にし、クライアントシークレットをブラウザーの JavaScript に保存する
+explanation:
+  correct: Application Gateway WAF v2 の Prevention モードは、Internal VNet の APIM の前段で L7 の OWASP 攻撃をブロックします。APIM ポリシーは Entra JWT の検証とレート制限を適用し、Defender for APIs は API Top 10 の脅威を検出します。
+  wrong:
+    a: AKS のノードポートをパブリックに公開すると、L7 WAF と API 管理の両方がなくなります。
+    b: Detection-only WAF は攻撃をブロックしません。また、静的なサブスクリプションキーは OAuth JWT による ID 検証の代わりにはなりません。
+    d: JWT チェックを無効にし、クライアントシークレットをクライアント側の JavaScript に置くと、認証が完全に破綻します。

@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: zh-hans
+scenario: 使用 kubectl apply 应用 AKS Deployment 和 ClusterIP Service manifest。所有 Pod 均显示为 Running 和 Ready，但通过 Service 发出的请求失败，并且 kubectl get endpoints 显示 <none>。
+question: 你应首先检查 manifest 中的什么？
+options:
+- id: a
+  text: ConfigMap 值是否经过 base64 编码
+- id: b
+  text: ACR 保留策略是否设置为 7 天
+- id: c
+  text: az aks get-credentials 是否使用了 --admin
+- id: d
+  text: Service.spec.selector 是否与 Deployment 中 Pod 模板的标签匹配
+explanation:
+  correct: Kubernetes Service 只会为 Ready 且标签与 Service.spec.selector 匹配的 Pod 填充端点；Ready Pod 的端点为空，说明可能是 selector 不匹配。
+  wrong:
+    a: ConfigMap 存储纯文本键值，不控制 Service 与 Pod 之间的标签选择。
+    b: ACR 保留策略不会影响已运行 Pod 的 Kubernetes Service 端点发现。
+    c: kubectl 凭据控制客户端对 API 的访问，不控制集群内 kube-proxy 的端点匹配。

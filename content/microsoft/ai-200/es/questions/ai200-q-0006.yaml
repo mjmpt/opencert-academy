@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: es
+scenario: Implementa un contenedor personalizado de FastAPI que escucha en el puerto 8000 en Azure App Service en Linux. Las solicitudes fallan con HTTP 502 Bad Gateway porque las comprobaciones de inicio del contenedor no se completan correctamente.
+question: ¿Qué configuración de la aplicación de App Service corrige la discrepancia de puertos?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: Al establecer WEBSITES_PORT=8000, se indica a App Service que dirija el tráfico HTTP entrante y las comprobaciones de estado de inicio al puerto 8000 dentro del contenedor personalizado.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT controla el tiempo de espera del inicio en segundos (máximo 1800), no el puerto TCP de escucha.
+    c: DOCKER_CUSTOM_PORT no es una configuración válida de App Service para contenedores personalizados.
+    d: FUNCTIONS_WORKER_PORT no existe como configuración de puerto para contenedores personalizados de App Service.

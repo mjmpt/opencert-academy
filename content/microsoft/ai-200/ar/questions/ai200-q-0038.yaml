@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: ar
+scenario: تضيف اشتراكًا جديدًا إلى موضوع Azure Service Bus، وتنشئ CorrelationFilter يطابق region='eu'. لكن الرسائل التي تحمل region='us' ما زالت تصل إلى الاشتراك.
+question: لماذا ما زالت الرسائل غير المطابقة تُسلّم إلى الاشتراك؟
+options:
+- id: a
+  text: تستخدم مرشحات Correlation مطابقة جزئية للنص بدلًا من المساواة التامة
+- id: b
+  text: لم تُحذف قاعدة $Default TrueFilter من الاشتراك
+- id: c
+  text: وُضعت خاصية region في application_properties بدلًا من متن JSON
+- id: d
+  text: يجب تمكين كشف التكرارات قبل تقييم مرشحات Correlation
+explanation:
+  correct: تتضمن الاشتراكات الجديدة قاعدة $Default (TrueFilter 1=1) التي تطابق جميع الرسائل؛ وبما أن القواعد تُدمج باستخدام OR، يجب حذف $Default عند إضافة مرشحات مخصصة.
+  wrong:
+    a: تستخدم مرشحات Correlation مطابقة سريعة للمساواة التامة، لا المطابقة الجزئية للنص.
+    c: تقيّم مرشحات Service Bus خصائص النظام وapplication_properties، ولا تقيّم متن رسالة JSON مطلقًا.
+    d: كشف التكرارات مستقل عن قواعد تصفية الاشتراكات.

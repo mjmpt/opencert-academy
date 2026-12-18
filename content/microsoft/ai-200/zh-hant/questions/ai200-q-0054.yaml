@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: zh-hant
+scenario: 工程師在 Azure App Configuration 中更新五個互相關聯的 RAG 調校設定，並希望執行中的 Python 容器能以原子方式套用全部五項變更，在編輯期間不重新啟動，也不讀取到部分更新的內容。
+question: 應如何在 azure-appconfiguration-provider 中設定動態重新整理？
+options:
+- id: a
+  text: 將五項設定放進單一 Key Vault secret，然後重新啟動容器
+- id: b
+  text: 在 refresh_on 中註冊單一 WatchKey('Sentinel')，先更新全部五項設定，最後遞增 Sentinel
+- id: c
+  text: 在每個傳入的 HTTP 路由處理常式中呼叫 load()，且不使用快取
+- id: d
+  text: 移除所有標籤並使用 local.settings.json
+explanation:
+  correct: 透過 refresh_on 監看 sentinel key，可確保只有在所有編輯完成並更新 Sentinel 後，config.refresh() 才會重新載入整批設定。
+  wrong:
+    a: 重新啟動容器不符合零重新啟動的動態重新整理需求，而且將 Key Vault 用於非機密設定並不恰當。
+    c: 每個 HTTP 要求都呼叫 load()，會對 App Configuration 造成嚴重延遲和節流。
+    d: local.settings.json 是 Azure Functions 本機開發檔案，不是即時的分散式設定存放區。

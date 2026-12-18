@@ -1,0 +1,20 @@
+id: sc300-q-0036
+exam: sc-300
+lang: zh-hant
+scenario: Azure Function 使用 system-assigned managed identity，並需要 Microsoft Graph User.Read.All application permission，以便在夜間查詢部門屬性。
+question: 如何將 Microsoft Graph application permissions 授予 managed identity？
+options:
+- id: a
+  text: 開啟 App registrations，找到 managed identity，然後按一下 Grant admin consent
+- id: b
+  text: 為 User.Read.All 設定 user consent permission classification
+- id: c
+  text: 在訂用帳戶範圍指派 Security Reader Azure RBAC 角色
+- id: d
+  text: 透過 Microsoft Graph PowerShell 或 API，將 Graph appRoleAssignment 直接指派給 managed identity 的 service principal
+explanation:
+  correct: managed identity 不會出現在 App registrations 中；必須透過 PowerShell 或 Graph API，將 application permission 以 appRoleAssignment 授予 managed identity 的 service principal。
+  wrong:
+    a: managed identity 在 App registrations 頁面中沒有對應的 App registration 物件。
+    b: user consent classification 管理互動式使用者的委派權限，不適用於 managed identity application role。
+    c: 訂用帳戶上的 Azure RBAC 角色不會授予 Microsoft Graph 目錄權限。

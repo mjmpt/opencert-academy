@@ -1,0 +1,20 @@
+id: ai200-q-0033
+exam: ai-200
+lang: ko
+scenario: Azure Managed Redis에서 LLM 의미 캐시를 구현하고 있습니다. 한 엔지니어가 유사도 점수를 확인하지 않고 처음에 KNN 1을 사용해, 이전 사용자의 답변이 완전히 관련 없는 질문에도 반환됩니다.
+question: 잘못된 캐시 적중을 방지하고 테넌트 격리를 보장하는 쿼리 패턴은 무엇인가요?
+options:
+- id: a
+  text: VECTOR_RANGE에 엄격한 거리 임계값을 사용하고 DIALECT 2와 함께 @tenant TAG 사전 필터를 적용합니다
+- id: b
+  text: KNN 1을 KNN 10으로 늘리고 반환된 마지막 항목을 선택합니다
+- id: c
+  text: 의미 캐시를 조회할 때마다 KEYS *를 실행합니다
+- id: d
+  text: 거리 측정 기준을 COSINE에서 L2로 바꾸고 DIALECT 1을 사용합니다
+explanation:
+  correct: VECTOR_RANGE는 엄격한 거리 반경 안에 있는 일치 항목만 반환합니다. 이를 @tenant TAG 필터 및 DIALECT 2와 결합하면 관련 없는 프롬프트나 다른 테넌트의 응답이 반환되지 않습니다.
+  wrong:
+    b: 캐시에 유사한 프롬프트가 없으면 KNN 10도 거리가 먼 관련 없는 항목을 반환합니다.
+    c: KEYS *는 Redis 명령 처리 루프를 차단하며 벡터 거리를 계산하지 않습니다.
+    d: DIALECT 1은 매개변수화된 벡터 쿼리 구문을 지원하지 않으며, 임계값 없이 측정 기준만 바꾸면 잘못된 결과가 계속 발생할 수 있습니다.

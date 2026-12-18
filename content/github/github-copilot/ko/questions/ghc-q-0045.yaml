@@ -1,0 +1,20 @@
+id: ghc-q-0045
+exam: github-copilot
+lang: ko
+scenario: 개발자가 긴 순차적 `if/elif/else` 체인과 한 글자 매개변수 이름(`a`, `b`, `c`)이 가득한 Python 모듈을 넘겨받았습니다. 이로 인해 유지보수 중 오류가 발생하기 쉽습니다.
+question: Copilot Chat은 동작을 바꾸지 않고 가독성을 어떻게 개선할 수 있나요?
+options:
+- id: a
+  text: 매개변수에 설명적인 이름을 붙이고 순차적인 `if/elif` 체인을 dictionary mapping으로 바꾸되 정확한 반환값 유지하기
+- id: b
+  text: 모든 오류 처리 분기를 삭제해 함수가 세 줄 이내가 되게 하기
+- id: c
+  text: Chat에서 Python 모듈을 컴파일된 기계어로 변환하기
+- id: d
+  text: 함수 이름을 숫자 해시로 바꾸기
+explanation:
+  correct: GitHub의 가독성 cookbook은 Copilot에 설명적인 변수 및 매개변수 이름을 제안하고 순차적인 `if/elif` 체인을 dictionary lookup으로 단순화하되 모든 반환값을 보존하도록 요청하는 방법을 보여줍니다.
+  wrong:
+    b: 오류 분기를 제거하면 기능 동등성이 깨지고 감지하기 어려운 버그가 발생합니다.
+    c: Copilot은 Chat에서 원시 컴파일 바이너리를 출력하는 대신 소스 코드와 문서 작성을 지원합니다.
+    d: 숫자 해시는 가독성을 개선하는 대신 유지보수성을 떨어뜨립니다.

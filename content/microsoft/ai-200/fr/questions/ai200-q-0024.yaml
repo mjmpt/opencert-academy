@@ -1,0 +1,20 @@
+id: ai200-q-0024
+exam: ai-200
+lang: fr
+scenario: Une table PostgreSQL possède un index HNSW créé avec vector_cosine_ops. Une requête RAG filtre avec WHERE tenant_id = $1 ORDER BY embedding <=> $2 LIMIT 5, mais ne renvoie que 2 lignes pour un petit tenant alors qu’il en existe 50.
+question: Pourquoi la requête renvoie-t-elle moins de 5 lignes, et comment améliorer le rappel ?
+options:
+- id: a
+  text: Reconstruisez l’index en IVFFlat sur une table vide avant d’insérer des lignes
+- id: b
+  text: L’opérateur <=> calcule la distance L2 au lieu de la distance cosinus ; remplacez l’index par vector_l2_ops
+- id: c
+  text: PostgreSQL LIMIT 5 limite le nombre de scans d’index avant la vérification de tenant_id
+- id: d
+  text: L’index HNSW applique le filtre après avoir examiné les candidats ef_search ; augmentez hnsw.ef_search avec SET LOCAL dans la transaction ou activez les scans d’index itératifs
+explanation:
+  correct: Les index ANN examinent les voisins globaux les plus proches jusqu’à ef_search avant d’appliquer le filtre tenant_id ; augmenter hnsw.ef_search (avec SET LOCAL pour limiter sa portée) ou utiliser les scans itératifs permet d’explorer plus de résultats jusqu’à trouver les 5 correspondances demandées par LIMIT.
+  wrong:
+    a: Créer un index IVFFlat sur une table vide produit des clusters k-means dégénérés et un rappel plus faible.
+    b: <=> est l’opérateur de distance cosinus et s’associe correctement à vector_cosine_ops ; passer à vector_l2_ops désactiverait l’utilisation de l’index.
+    c: LIMIT 5 limite le nombre de lignes de sortie après le filtre WHERE ; ce n’est pas la cause première des résultats manquants, car une valeur ef_search trop basse réduit le pool de candidats.

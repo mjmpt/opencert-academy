@@ -1,0 +1,20 @@
+id: ai200-q-0011
+exam: ai-200
+lang: it
+scenario: Un microservizio di embedding su Azure Kubernetes Service (AKS) impiega 45 secondi per caricare in memoria i pesi del modello all'avvio. Dopo la distribuzione, Kubernetes riavvia ripetutamente il Pod con stato CrashLoopBackOff prima che l'inizializzazione sia completata.
+question: Quale modifica alle probe nel manifest Deployment risolve i riavvii prematuri?
+options:
+- id: a
+  text: Rimuovere tutte le probe e impostare ClusterIP su LoadBalancer
+- id: b
+  text: Ridurre resources.limits.memory per velocizzare l'avvio del Pod
+- id: c
+  text: Aggiungere una startupProbe che copra i 45 secondi di caricamento del modello prima dell'esecuzione di livenessProbe
+- id: d
+  text: Spostare le variabili d'ambiente da un ConfigMap a un manifest Ingress
+explanation:
+  correct: Una startupProbe disabilita i controlli delle probe liveness e readiness finché il container a caricamento lento non segnala di essere in stato healthy, impedendo riavvii prematuri causati da liveness.
+  wrong:
+    a: Rimuovere le probe invia il traffico utente ai Pod non pronti e impedisce di rilevare i processi bloccati.
+    b: Ridurre i limiti di memoria rischia di causare arresti anomali OOMKilled (codice di uscita 137), anziché velocizzare il caricamento del modello.
+    d: Ingress gestisce il routing HTTP di Layer 7 e non fornisce variabili d'ambiente ai Pod né influisce sui riavvii causati dalle probe.

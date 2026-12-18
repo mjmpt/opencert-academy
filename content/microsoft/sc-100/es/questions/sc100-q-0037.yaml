@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: es
+scenario: Los empleados trabajan de forma remota con portátiles Windows 11 unidos a Microsoft Entra, nativos de la nube y sin conectividad directa con Active Directory local. El equipo de TI necesita que la cuenta de administrador local de cada portátil tenga una contraseña única y compleja que se rote automáticamente después de cada uso para soporte.
+question: ¿Qué solución debería especificar?
+options:
+- id: a
+  text: Windows LAPS con copia de seguridad en Microsoft Entra ID y administración mediante directivas de Intune con restablecimiento posterior a la autenticación
+- id: b
+  text: Microsoft LAPS de 2015, heredado, que almacena contraseñas en texto sin cifrar en AD DS local
+- id: c
+  text: Una contraseña compartida codificada de forma fija en la imagen de Windows Autopilot
+- id: d
+  text: Eliminar todas las cuentas locales y deshabilitar el inicio de sesión de Entra ID
+explanation:
+  correct: Windows LAPS moderno admite la copia de seguridad directa de contraseñas únicas de administrador local en Microsoft Entra ID mediante directivas de Intune y la rotación automática de contraseñas después de la autenticación.
+  wrong:
+    b: LAPS heredado requiere conectividad directa con AD DS local y no puede hacer copias de seguridad en Entra ID.
+    c: Las contraseñas compartidas codificadas de forma fija permiten el movimiento lateral Pass-the-Hash con facilidad en toda la flota.
+    d: Eliminar las cuentas de recuperación sin conexión impide la resolución local de problemas cuando falla la conectividad de red.

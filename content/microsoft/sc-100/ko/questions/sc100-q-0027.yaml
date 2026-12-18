@@ -1,0 +1,20 @@
+id: sc100-q-0027
+exam: sc-100
+lang: ko
+scenario: 법률 준수 담당자는 GDPR, HIPAA 및 ISO 27001 규제 조항을 Microsoft 365 기술 제어에 매핑하고, Microsoft의 제3자 데이터센터 감사 인증을 상속하며, 내부 개선 진행 상황을 추적해야 합니다.
+question: 이 기능을 직접 제공하는 Microsoft 서비스는 무엇인가요?
+options:
+- id: a
+  text: Azure Application Gateway WAF
+- id: b
+  text: Microsoft Entra Private Access
+- id: c
+  text: Microsoft Purview Compliance Manager
+- id: d
+  text: Azure Update Manager
+explanation:
+  correct: Microsoft Purview Compliance Manager는 사전 작성된 평가 템플릿을 제공하고, Microsoft가 관리하는 상속 제어와 고객의 개선 조치를 함께 추적하며, 제어 테스트를 자동화합니다.
+  wrong:
+    a: Azure WAF는 웹 공격을 탐지하기 위해 Layer 7 HTTP 트래픽을 검사합니다.
+    b: Entra Private Access는 비공개 애플리케이션에 대한 ZTNA 연결을 제공합니다.
+    d: Azure Update Manager는 VM 및 Arc 서버 전반의 OS 패치 적용을 자동화합니다.

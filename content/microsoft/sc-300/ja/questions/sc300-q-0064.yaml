@@ -1,0 +1,20 @@
+id: sc300-q-0064
+exam: sc-300
+lang: ja
+scenario: Identity Secure Scoreで、組織が承認済みのサードパーティ製IDベンダーを通じてすでに適用しているMicrosoft Entra ID Protectionの制御を有効にするよう、改善アクションが推奨されています。CISOは、この代替制御がIdentity Secure Scoreのパーセンテージに正確に反映されることを望んでいます。
+question: Security Administratorは、その改善アクションに対して何を行う必要がありますか？
+options:
+- id: a
+  text: テナントから改善アクションを削除する
+- id: b
+  text: Service Support Administratorを割り当てると、すべてのアクションが自動的にCompletedとしてマークされる
+- id: c
+  text: Identity Secure Scoreがサードパーティベンダーのアプライアンスを自動的に検査するまで7日間待つ
+- id: d
+  text: 改善アクションの状態をResolved through third party（サードパーティを通じて解決済み）またはResolved through alternate mitigation（代替の緩和策を通じて解決済み）に変更する
+explanation:
+  correct: Security Administrator（またはSharePoint Administrator、Global Administrator）は、改善アクションの状態をResolved through third partyまたはResolved through alternate mitigationに設定できます。これにより、Identity Secure Scoreに正確なセキュリティ態勢の評価が反映されます。
+  wrong:
+    a: 組み込みの改善アクションをIdentity Secure Scoreから削除することはできません。
+    b: Service Support AdministratorはIdentity Secure Scoreへの読み取り専用アクセス権を持ち、改善アクションの状態を更新できません。
+    c: Microsoft Entraは、外部のサードパーティベンダーの構成を自動的に検査できません。

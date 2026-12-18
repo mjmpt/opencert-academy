@@ -1,0 +1,16 @@
+id: sc300-q-0017
+exam: sc-300
+lang: de
+scenario: "Ein neuer Remote-Mitarbeiter muss einen FIDO2-Hardware-Sicherheitsschlüssel und Microsoft Authenticator einrichten, ohne jemals ein dauerhaftes Kennwort zu erhalten."
+question: "Welche Anmeldeinformation sollte ein Authentication Administrator für die Registrierung am ersten Tag ausstellen?"
+options:
+  - { id: a, text: "Einen einmalig verwendbaren Temporären Zugriffspass (TAP)" }
+  - { id: b, text: "Einen SMS-Einmalcode über das veraltete benutzerbezogene MFA" }
+  - { id: c, text: "Eine Sicherheitsfrage, die in SSPR festgelegt wurde" }
+  - { id: d, text: "Einen dauerhaften geheimen Clientschlüssel in einer App-Registrierung" }
+explanation:
+  correct: "Ein Temporärer Zugriffspass (TAP) ist ein zeitlich begrenzter Passcode (einmalig oder mehrfach verwendbar), der eine starke Authentifizierung erfüllt, damit Benutzer kennwortlose Methoden wie FIDO2 einrichten können."
+  wrong:
+    b: "SMS ermöglicht kein sauberes Onboarding für kennwortlose Verfahren und ist eine Phishing-anfällige ältere Methode."
+    c: "Sicherheitsfragen funktionieren nur für SSPR, nicht für eine starke Anmeldeauthentifizierung oder FIDO2-Registrierung."
+    d: "Geheime Clientschlüssel authentifizieren Anwendungen, keine menschlichen Benutzer."

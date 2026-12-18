@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: ko
+scenario: 엔지니어들이 Azure App Configuration에서 서로 관련된 RAG 튜닝 설정 5개를 업데이트합니다. 실행 중인 Python 컨테이너가 재시작 없이 업데이트 중간에 일부만 읽지 않고 5개 변경 사항을 원자적으로 적용하도록 하려고 합니다.
+question: azure-appconfiguration-provider에서 동적 새로 고침을 어떻게 구성해야 하나요?
+options:
+- id: a
+  text: 설정 5개를 Key Vault secret 하나에 넣고 컨테이너를 재시작합니다
+- id: b
+  text: refresh_on에 WatchKey('Sentinel') 하나를 등록하고, 설정 5개를 모두 업데이트한 다음 마지막으로 Sentinel을 증가시킵니다
+- id: c
+  text: 수신되는 모든 HTTP 경로 처리기에서 캐싱 없이 load()를 호출합니다
+- id: d
+  text: 모든 label을 제거하고 local.settings.json을 사용합니다
+explanation:
+  correct: refresh_on을 통해 sentinel 키를 감시하면 모든 편집이 완료되고 Sentinel이 업데이트된 후에만 config.refresh()가 전체 설정 묶음을 다시 로드합니다.
+  wrong:
+    a: 컨테이너를 재시작하면 재시작 없는 동적 새로 고침 요구사항에 맞지 않으며, secret이 아닌 설정에 Key Vault를 잘못 사용하게 됩니다.
+    c: HTTP 요청마다 load()를 호출하면 App Configuration에 심한 지연과 throttling이 발생합니다.
+    d: local.settings.json은 Azure Functions의 로컬 개발용 파일이며, 실시간 분산 설정 저장소가 아닙니다.

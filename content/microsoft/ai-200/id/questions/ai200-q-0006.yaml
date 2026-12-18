@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: id
+scenario: Anda menerapkan custom container FastAPI yang mendengarkan pada port 8000 ke Azure App Service di Linux. Permintaan gagal dengan HTTP 502 Bad Gateway karena pemeriksaan startup container gagal.
+question: Application setting App Service mana yang memperbaiki ketidakcocokan port?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: Mengatur WEBSITES_PORT=8000 mengarahkan lalu lintas HTTP masuk dan pemeriksaan kesehatan startup App Service ke port 8000 di dalam custom container.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT mengatur batas waktu startup dalam detik (maksimal 1800), bukan port TCP yang digunakan untuk mendengarkan.
+    c: DOCKER_CUSTOM_PORT bukan application setting App Service yang valid untuk konfigurasi custom container.
+    d: FUNCTIONS_WORKER_PORT bukan application setting port custom container App Service.

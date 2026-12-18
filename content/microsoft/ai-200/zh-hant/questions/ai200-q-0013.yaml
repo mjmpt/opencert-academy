@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: zh-hant
+scenario: 新部署的 Azure Container Apps 修訂版本停留在 Activating 狀態，且應用程式主控台記錄沒有任何輸出。
+question: 哪個命令可以顯示平台映像檔提取、密碼繫結或探針失敗的原因？
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: Container Apps 系統記錄（--type system / ContainerAppSystemLogs_CL）會記錄平台生命週期事件，例如 ACR 提取失敗、Key Vault 參考錯誤及探針失敗。
+  wrong:
+    b: 主控台記錄（--type console）只會在容器開始執行後擷取 stdout/stderr。
+    c: 列出 ACR 存放庫無法顯示 Container Apps 啟用錯誤。
+    d: kubectl 的目標是 AKS 叢集，而不是受控 Azure Container Apps。

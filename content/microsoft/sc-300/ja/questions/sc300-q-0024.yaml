@@ -1,0 +1,20 @@
+id: sc300-q-0024
+exam: sc-300
+lang: ja
+scenario: 従業員が有効な SharePoint Online アクセス トークンを持ったまま会社オフィスを離れ、信頼されていないコーヒーショップの IP アドレスから接続します。Conditional Access ポリシーは All cloud apps を対象とし、信頼済み Named locations の外からのアクセスをブロックします。
+question: クライアントの IP アドレスが変わった際、キャッシュ済みアクセス トークンをほぼリアルタイムで拒否する機能はどれですか？
+options:
+- id: a
+  text: My Apps のアプリケーション コレクション
+- id: b
+  text: グループの有効期限ポリシー
+- id: c
+  text: パスワード ライトバック
+- id: d
+  text: Continuous Access Evaluation (CAE) の厳格な場所の適用
+explanation:
+  correct: SharePoint Online などの CAE 対応サービスは、All cloud apps を対象とする場合、Named locations に照らして場所の変更を即座に評価し、信頼済みネットワーク外ではキャッシュ済みトークンを拒否します。
+  wrong:
+    a: アプリケーション コレクションは My Apps ポータルのタブを整理します。
+    b: グループの有効期限は Microsoft 365 グループのライフサイクルを管理するもので、トークンの場所確認には使用しません。
+    c: パスワード ライトバックは SSPR によるリセットを AD DS に同期します。

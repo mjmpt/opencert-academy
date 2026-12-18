@@ -1,0 +1,20 @@
+id: sc100-q-0016
+exam: sc-100
+lang: zh-hans
+scenario: 某安全架构师希望每个新建的高严重性 Sentinel 事件都能自动添加标记、分配给值班 Tier 2 分析人员，并使用 Threat Intelligence 进行丰富，然后发布 Teams 卡片，请求分析人员批准在边界防火墙上阻止该 IP。
+question: 应使用哪些 Microsoft Sentinel SOAR 功能组合？
+options:
+- id: a
+  text: 每周五手动运行一次 KQL 搜寻查询
+- id: b
+  text: 在 Management 订阅中添加 Azure Policy Deny 规则
+- id: c
+  text: Azure Update Manager Maintenance Configurations
+- id: d
+  text: 使用 Sentinel Automation Rule 执行同步分诊和分配，并使用通过 Managed Identity 进行身份验证的 Logic Apps Playbook 来丰富事件和请求 Teams 审批
+explanation:
+  correct: Sentinel Automation Rules 可快速执行分诊操作（添加标记、分配事件），并调用通过 Managed Identity 进行身份验证的 Logic Apps Playbook，以进行外部数据丰富和请求 Teams 中的人为审批。
+  wrong:
+    a: 每周手动运行查询会错过实时事件丰富和响应 SLA。
+    b: Azure Policy 管理 ARM 资源部署，不负责 SOC 事件丰富或防火墙阻止操作。
+    c: Update Manager 用于协调 OS 修补，不用于 SOAR 事件响应。

@@ -1,0 +1,20 @@
+id: sc100-q-0009
+exam: sc-100
+lang: ko
+scenario: 기업 아키텍처 위원회가 구독 관리 그룹, 태그 지정, 포트폴리오 전반의 보안 기준선을 표준화하는 데 Microsoft Cloud Adoption Framework (CAF)를 적용할지, 핵심 결제 API 하나를 검토하는 데 Azure Well-Architected Framework (WAF)를 적용할지 논의하고 있습니다.
+question: CAF와 WAF를 함께 적용하는 방법으로 무엇을 권장해야 합니까?
+options:
+- id: a
+  text: CAF로 포트폴리오 랜딩 존과 플랫폼 기준선을 관리하고, WAF Security pillar 검토로 개별 워크로드를 평가합니다
+- id: b
+  text: WAF는 다중 구독 관리 그룹에만 사용하고 CAF는 C# 코드 린트에만 사용합니다
+- id: c
+  text: 모든 구독에서 Azure Policy를 WAF 수동 체크리스트로 대체합니다
+- id: d
+  text: CAF는 사용 중단 시에만 적용하고 WAF는 온-프레미스 서버에만 적용합니다
+explanation:
+  correct: CAF는 조직의 클라우드 환경, 운영 모델, Azure 랜딩 존 계층 구조를 관리합니다. WAF (SE:01~SE:12)는 개별 워크로드에 대한 보안 및 아키텍처 절충 검토를 안내합니다.
+  wrong:
+    b: 이 선택지는 CAF(플랫폼 및 포트폴리오)와 WAF(워크로드)의 아키텍처 범위를 서로 뒤바꿉니다.
+    c: 수동 체크리스트는 Azure Policy처럼 플랫폼 가드레일을 대규모로 적용할 수 없습니다.
+    d: CAF는 전략부터 관리와 거버넌스까지 클라우드 수명 주기 전체를 다룹니다.

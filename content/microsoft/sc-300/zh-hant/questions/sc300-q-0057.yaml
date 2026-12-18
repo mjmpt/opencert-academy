@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: zh-hant
+scenario: 管理員為 Global Administrator 設定 PIM，並啟用 Require approval to activate。符合資格的使用者在星期一上午 9:00 提交啟用要求，而兩位指定核准者都要到星期二上午 11:00 才能處理。
+question: 待處理的 PIM 啟用要求會如何處理？
+options:
+- id: a
+  text: The request expires after the non-configurable 24-hour approval window, and the user must resubmit
+- id: b
+  text: The request auto-approves after 24 hours
+- id: c
+  text: The request remains pending for 7 days until an approver signs in
+- id: d
+  text: PIM automatically switches the user to Permanent Active
+explanation:
+  correct: 待處理的 PIM 啟用核准要求會在固定且無法設定的 24 小時期限後自動到期，符合資格的使用者必須重新提交要求。
+  wrong:
+    b: PIM 不會自動核准已到期的要求。
+    c: PIM 核准要求不會維持開啟 7 天。
+    d: PIM 不會將未核准的要求轉為 Permanent Active。

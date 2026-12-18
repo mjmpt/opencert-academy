@@ -1,0 +1,20 @@
+id: ghc-q-0007
+exam: github-copilot
+lang: es
+scenario: Una desarrolladora le pide a Copilot que implemente una función para calcular impuestos y también genere las pruebas unitarias en un solo paso. Las pruebas pasan, pero QA descubre que el límite entre tramos impositivos es incorrecto en producción.
+question: ¿Qué provocó este fallo de validación y cómo puede evitarlo la desarrolladora?
+options:
+- id: a
+  text: Copilot ignora los archivos de prueba de Python, a menos que estén en la raíz del repositorio
+- id: b
+  text: Las pruebas unitarias generadas por Copilot siempre fallan al ejecutarse en GitHub Actions
+- id: c
+  text: Las pruebas generadas por IA pueden basarse en la misma suposición equivocada que el código, a menos que las personas verifiquen las aserciones con los requisitos
+- id: d
+  text: Al habilitar el filtrado de código público se eliminan los operadores matemáticos de las aserciones de pruebas unitarias
+explanation:
+  correct: Si Copilot genera tanto la implementación como las pruebas a partir de una especificación ambigua, las pruebas pueden validar un comportamiento defectuoso; los desarrolladores deben verificar las aserciones con los requisitos reales del negocio.
+  wrong:
+    a: El descubrimiento de pruebas depende de la configuración del ejecutor de pruebas, no de que Copilot ignore los subdirectorios.
+    b: Las pruebas generadas por Copilot se ejecutan normalmente en CI una vez configuradas para el ejecutor del proyecto.
+    d: La coincidencia con código público comprueba si hay similitudes sustanciales con código de repositorios públicos; no elimina operadores aritméticos.

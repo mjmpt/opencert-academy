@@ -1,0 +1,20 @@
+id: sc100-q-0032
+exam: sc-100
+lang: pt-br
+scenario: A liderança de segurança quer acompanhar com a maior eficiência as melhorias no Cloud Secure Score. Atualmente, o Control A tem 98 de 100 recursos em conformidade (vale no máximo 4 pontos) e o Control B tem 0 de 10 recursos em conformidade (vale no máximo 8 pontos).
+question: Como o Cloud Secure Score recompensa a correção de todos os recursos não íntegros restantes no Control B em comparação com a correção de 1 recurso no Control A?
+options:
+- id: a
+  text: O Secure Score mede apenas as configurações de spam do M365 Exchange Online
+- id: b
+  text: O Secure Score concede 10 pontos fixos por VM individual, independentemente da conclusão do controle
+- id: c
+  text: O Secure Score diminui quando os recursos do Control B são corrigidos
+- id: d
+  text: A conclusão da correção de todos os recursos não íntegros no Control B concede seus 8 pontos completos, enquanto a conclusão parcial do Control A proporciona um ganho mínimo
+explanation:
+  correct: O Secure Score do Defender for Cloud atribui peso a cada Security Control proporcionalmente à quantidade de recursos íntegros em relação ao total de recursos aplicáveis, recompensando a correção completa de controles com peso elevado.
+  wrong:
+    a: O Cloud Secure Score avalia controles de infraestrutura do Azure, AWS e GCP em relação ao MCSB.
+    b: Os pontos são concedidos proporcionalmente a cada Security Control, e não a uma taxa fixa por VM individual.
+    c: A correção de recursos não íntegros aumenta o Secure Score, em vez de diminuí-lo.

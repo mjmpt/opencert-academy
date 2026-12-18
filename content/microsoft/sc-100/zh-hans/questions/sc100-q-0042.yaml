@@ -1,0 +1,20 @@
+id: sc100-q-0042
+exam: sc-100
+lang: zh-hans
+scenario: 一家公司正在构建 Azure IoT Hub 部署，以连接 100,000 台智能现场网关。安全要求禁止在设备固件中嵌入共享对称 SAS 密钥。
+question: 设备应如何安全地进行身份验证和大规模预配？
+options:
+- id: a
+  text: 在全部 100,000 台设备上共享一个 IoT Hub iothubowner 连接字符串
+- id: b
+  text: 使用 Azure IoT Hub Device Provisioning Service (DPS)，通过每台设备专属的 X.509 证书或 TPM 2.0 证明进行预配
+- id: c
+  text: 让所有设备通过未加密的 HTTP 端口 80 连接，不使用 TLS
+- id: d
+  text: 配置设备通过交互式浏览器 MFA 进行身份验证
+explanation:
+  correct: IoT Hub DPS 使用唯一的硬件根 TPM 2.0 或 X.509 证书自动执行设备群的零接触预配，无需使用共享对称密钥。
+  wrong:
+    a: 共享 iothubowner 字符串会让一台遭到入侵的设备能够控制整个 IoT Hub。
+    c: 未加密的 HTTP 会使设备遥测数据和凭据面临被截获的风险。
+    d: 无头现场 IoT 设备无法完成交互式用户浏览器 MFA。

@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: id
+scenario: Aplikasi RAG menyimpan atribut dokumen yang fleksibel seperti departemen, wilayah, dan tag di PostgreSQL, serta sering memfilter kueri menggunakan predikat containment.
+question: Kombinasi tipe kolom dan indeks mana yang memberikan pemfilteran metadata tercepat?
+options:
+- id: a
+  text: Kolom TEXT dengan indeks B-tree dan LIKE '%department%'
+- id: b
+  text: Kolom JSON dengan indeks HNSW
+- id: c
+  text: Kolom JSONB dengan indeks GIN dan operator containment @>
+- id: d
+  text: Kolom BYTEA dengan indeks hash parsial
+explanation:
+  correct: JSONB menyimpan JSON biner yang telah diurai, mendukung pengindeksan GIN, dan mempercepat kueri containment @>, sehingga menghindari pemindaian seluruh tabel yang disebabkan oleh LIKE dengan wildcard di awal.
+  wrong:
+    a: LIKE dengan wildcard di awal seperti '%...%' tidak dapat menggunakan indeks B-tree standar.
+    b: JSON biasa tidak mendukung indeks GIN, dan HNSW digunakan untuk kemiripan vektor, bukan atribut JSON.
+    d: Kolom BYTEA yang buram tidak dapat mengindeks containment key-value JSON.

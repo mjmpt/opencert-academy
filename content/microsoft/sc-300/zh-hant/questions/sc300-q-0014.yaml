@@ -1,0 +1,20 @@
+id: sc300-q-0014
+exam: sc-300
+lang: zh-hant
+scenario: 收購子公司後，某組織需要將子公司 Active Directory 樹系中的 1,200 位使用者同步至現有的公司 Microsoft Entra 租用戶。兩個 AD 樹系之間沒有網路路由或信任，也不需要為子公司同步混合式裝置。
+question: 應在子公司樹系中部署哪種同步解決方案？
+options:
+- id: a
+  text: 部署第二部作用中的 Microsoft Entra Connect Sync 伺服器，並以相同租用戶為目標
+- id: b
+  text: 使用輕量型佈建代理程式部署 Microsoft Entra Cloud Sync
+- id: c
+  text: 部署 Pass-through Authentication 代理程式，但不進行目錄同步
+- id: d
+  text: 使用 AD FS 同盟，但不佈建使用者
+explanation:
+  correct: Microsoft Entra Cloud Sync 原生支援彼此沒有信任或網路連線的 Active Directory 樹系，並使用由雲端管理的輕量型佈建代理程式。
+  wrong:
+    a: Microsoft Entra Connect Sync 在每個租用戶中只允許一部作用中的同步伺服器，而且需要能透過網路連線至各樹系。
+    c: PTA 只會驗證密碼，不會將使用者物件或屬性同步至 Entra ID。
+    d: AD FS 負責驗證，不負責佈建彼此無連線的樹系中的使用者。

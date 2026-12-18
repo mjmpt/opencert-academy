@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: it
+scenario: Uno sviluppatore che lavora su un laptop senza Docker daemon locale deve creare un'immagine container Linux da un Dockerfile locale e inviarla direttamente ad Azure Container Registry.
+question: Quale comando svolge queste operazioni in un unico passaggio?
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build esegue un quick task in ACR Tasks che carica il contesto di build, crea l'immagine in Azure e la invia al registry senza richiedere un Docker daemon locale.
+  wrong:
+    a: az acr login --expose-token stampa un token di accesso Entra per l'accesso al registry, ma non crea né invia un'immagine Docker.
+    b: az acr config retention update configura i criteri di pulizia dei manifest senza tag.
+    c: az acr manifest list-metadata esamina i manifest di immagini esistenti, anziché crearne di nuovi.

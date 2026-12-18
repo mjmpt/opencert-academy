@@ -1,0 +1,16 @@
+id: sc300-q-0010
+exam: sc-300
+lang: fr
+scenario: "Un partenaire B2B externe dont le compte a déjà été invité et doté d'autorisations SharePoint et Teams a changé d'entreprise et utilise désormais une nouvelle adresse e-mail professionnelle. Vous devez conserver intactes toutes les autorisations existantes et tout l'historique Teams."
+question: "Que devez-vous faire dans le centre d'administration Microsoft Entra ?"
+options:
+  - { id: a, text: "Supprimer le compte invité et envoyer une nouvelle invitation B2B" }
+  - { id: b, text: "Mettre à jour l'adresse e-mail de l'invité et sélectionner Reset redemption status" }
+  - { id: c, text: "Convertir la propriété UserType du compte invité de Guest à Member" }
+  - { id: d, text: "Activer B2B direct connect dans Default cross-tenant settings" }
+explanation:
+  correct: "Reset redemption status conserve l'Object ID existant de l'invité, ses appartenances aux groupes et ses autorisations tout en envoyant un nouveau lien d'invitation à l'adresse e-mail mise à jour."
+  wrong:
+    a: "La suppression et la recréation de l'invité génèrent un nouvel Object ID et détruisent les autorisations et l'historique de conversation existants."
+    c: "La modification de UserType ne met pas à jour l'adresse e-mail d'authentification externe et ne relie pas la nouvelle identité du partenaire."
+    d: "B2B direct connect s'applique aux canaux partagés Teams sans objets invité et ne corrige pas l'adresse e-mail d'un invité existant."

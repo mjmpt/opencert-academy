@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: es
+scenario: Un desarrollador empaqueta una carpeta .venv local de macOS que contiene numpy y pydantic-core en un archivo zip y la implementa en una Function App de Python en Linux sin compilación remota, lo que provoca errores de importación al iniciar.
+question: ¿Cómo debería implementar el equipo las dependencias de Python correctamente?
+options:
+- id: a
+  text: Copiar local.settings.json en la raíz del paquete zip
+- id: b
+  text: Incluir requirements.txt sin binarios locales de macOS e implementar con compilación remota (--build-remote true o func azure functionapp publish)
+- id: c
+  text: Cambiar el nombre de host.json a requirements.txt
+- id: d
+  text: Cambiar FUNCTIONS_WORKER_RUNTIME a dotnet-isolated
+explanation:
+  correct: La compilación remota (Oryx) compila y resuelve wheels compatibles con Linux a partir de requirements.txt en Azure, en vez de enviar binarios nativos incompatibles de macOS o Windows.
+  wrong:
+    a: local.settings.json es solo para desarrollo local y no compila paquetes de Python para Linux.
+    c: host.json configura el comportamiento de las extensiones del runtime y no puede sustituir a requirements.txt.
+    d: Cambiar el runtime del worker a dotnet-isolated interrumpe la ejecución de Python.

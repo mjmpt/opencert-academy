@@ -1,0 +1,16 @@
+id: sc100-q-0002
+exam: sc-100
+lang: fr
+scenario: "Une organisation protège ses machines virtuelles Azure et ses bases de données SQL de production avec Azure Backup dans un coffre Recovery Services. La direction veut s'assurer que même si un attaquant compromet un compte Subscription Owner, il ne puisse pas raccourcir la rétention des sauvegardes ni désactiver la suppression réversible."
+question: "Quelle conception architecturale empêche un Subscription Owner compromis d'altérer les points de restauration ?"
+options:
+  - { id: a, text: "Activer la réplication continue d'Azure Site Recovery vers une région secondaire appairée" }
+  - { id: b, text: "Configurer un coffre immuable verrouillé (Locked Immutable Vault) avec Always-on Soft Delete et Multi-user authorization à l'aide d'un Resource Guard dans un abonnement distinct" }
+  - { id: c, text: "Déplacer le coffre Recovery Services dans le même groupe de ressources que les VM de production et attribuer le rôle RBAC Reader" }
+  - { id: d, text: "Activer les clés de chiffrement gérées par Microsoft sur le coffre Recovery Services" }
+explanation:
+  correct: "Un coffre immuable verrouillé empêche de raccourcir la rétention ou de supprimer les points de restauration, Always-on Soft Delete ne peut pas être désactivé et un Resource Guard situé dans une frontière de privilèges distincte impose l'autorisation multi-utilisateurs."
+  wrong:
+    a: "Site Recovery réplique immédiatement les suppressions et le chiffrement par ransomware, et ne protège pas les stratégies de rétention des sauvegardes."
+    c: "Un Subscription Owner contourne les autorisations au niveau du groupe de ressources, sauf séparation via un Resource Guard dans une autre frontière de privilèges."
+    d: "Les clés de chiffrement par défaut protègent le stockage au repos, mais ne bloquent pas les opérations du plan de contrôle sur la rétention ou la suppression."

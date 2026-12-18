@@ -1,0 +1,20 @@
+id: ghc-q-0012
+exam: github-copilot
+lang: ko
+scenario: 개발자가 조직 소유 저장소에서 Copilot Business를 사용하고 있습니다. 관리자는 `/secrets/**`에 대해 콘텐츠 제외를 설정했습니다. 개발자는 제외된 TypeScript 파일에서 매개변수 유형을 추론해 Copilot Chat이 제외되지 않은 호출 코드를 편집하는 데 활용하는 것을 발견했습니다.
+question: 이런 일이 발생할 수 있는 이유는 무엇이며, 콘텐츠 제외의 어떤 점을 보여 주나요?
+options:
+- id: a
+  text: 콘텐츠 제외는 Copilot Free 요금제에만 적용되며 Copilot Business에는 적용되지 않습니다.
+- id: b
+  text: 개발자가 Neovim을 사용할 때만 제외 설정이 인라인 완성을 비활성화합니다.
+- id: c
+  text: 제외 설정은 JavaScript 파일만 차단하고 TypeScript 인터페이스는 무시합니다.
+- id: d
+  text: IDE 언어 서버가 제외된 파일의 심볼 유형과 호버 메타데이터를 간접적으로 제공할 수 있습니다.
+explanation:
+  correct: GitHub 문서에 따르면 콘텐츠 제외는 파일 시스템 보안 경계가 아닙니다. 또한 IDE가 제외된 파일에서 유형 정의 및 호버 메타데이터와 같은 의미 정보를 간접적으로 전달할 수 있습니다.
+  wrong:
+    a: 콘텐츠 제외는 Copilot Free가 아닌 Copilot Business 및 Copilot Enterprise 기능입니다.
+    b: Neovim은 콘텐츠 제외를 지원하지 않지만 VS Code, Visual Studio, JetBrains IDE는 지원합니다.
+    c: 콘텐츠 제외는 대소문자를 구분하지 않는 fnmatch 경로 패턴을 사용해 지원되는 언어 전반에 적용됩니다.

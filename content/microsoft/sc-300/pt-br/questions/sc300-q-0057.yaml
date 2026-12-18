@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: pt-br
+scenario: Um administrador configura PIM para a função Global Administrator com Require approval to activate habilitado. Um usuário elegível envia uma solicitação de ativação às 9h de segunda-feira, e os dois aprovadores designados estarão indisponíveis até terça-feira, às 11h.
+question: O que acontece com a solicitação de ativação do PIM pendente?
+options:
+- id: a
+  text: A solicitação expira após o período de aprovação não configurável de 24 horas, e o usuário precisa enviá-la novamente
+- id: b
+  text: A solicitação é aprovada automaticamente após 24 horas
+- id: c
+  text: A solicitação permanece pendente por 7 dias até que um aprovador entre
+- id: d
+  text: O PIM muda automaticamente o usuário para Permanent Active
+explanation:
+  correct: As solicitações pendentes de aprovação de ativação do PIM expiram automaticamente após um período não configurável de 24 horas, exigindo que o usuário elegível envie uma nova solicitação.
+  wrong:
+    b: O PIM nunca aprova automaticamente solicitações expiradas.
+    c: As solicitações de aprovação do PIM não permanecem abertas por 7 dias.
+    d: O PIM nunca promove uma solicitação não aprovada para Permanent Active.

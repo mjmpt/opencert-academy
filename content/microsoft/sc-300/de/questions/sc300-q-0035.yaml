@@ -1,0 +1,16 @@
+id: sc300-q-0035
+exam: sc-300
+lang: de
+scenario: "Ein Azure-Ingenieur besitzt bereits die Rolle Contributor für einen virtuellen Azure-Computer und benötigt die Azure RBAC-Rolle mit den geringsten Rechten, um diesem virtuellen Computer eine vorhandene benutzerseitig zugewiesene verwaltete Identität zuzuweisen, ohne verwaltete Identitäten erstellen oder löschen zu können."
+question: "Welche Azure RBAC-Rolle sollten Sie zuweisen?"
+options:
+  - { id: a, text: "Owner" }
+  - { id: b, text: "Managed Identity Contributor" }
+  - { id: c, text: "Managed Identity Operator" }
+  - { id: d, text: "User Access Administrator" }
+explanation:
+  correct: "Managed Identity Operator gewährt die Berechtigung, vorhandene benutzerseitig zugewiesene verwaltete Identitäten zu lesen und Compute-Ressourcen zuzuweisen, ohne Identitäten zu erstellen oder zu löschen."
+  wrong:
+    a: "Owner gewährt vollständige Kontrolle über Abonnement oder Ressource und verstößt gegen das Prinzip der geringsten Rechte."
+    b: "Managed Identity Contributor ermöglicht das Erstellen und Löschen benutzerseitig zugewiesener verwalteter Identitäten."
+    d: "User Access Administrator verwaltet Azure RBAC-Rollenzuweisungen statt des Zuweisens verwalteter Identitäten zu VMs."

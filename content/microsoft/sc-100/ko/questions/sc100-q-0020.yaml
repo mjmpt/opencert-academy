@@ -1,0 +1,20 @@
+id: sc100-q-0020
+exam: sc-100
+lang: ko
+scenario: 공격자가 피싱을 통해 직원의 OAuth access token을 탈취하고 SOC가 사용자 계정을 비활성화하고 암호를 재설정한 직후인 10분 뒤 외부 클라우드 VPS에서 해당 토큰을 재사용하려고 합니다.
+question: CAE를 지원하는 서비스가 60분 토큰 만료를 기다리지 않고 탈취된 토큰을 거의 실시간으로 거부하도록 하는 Microsoft Entra 기능은 무엇인가요?
+options:
+- id: a
+  text: Azure Storage Soft Delete 사용
+- id: b
+  text: Conditional Access Sign-in Frequency를 30일로 설정
+- id: c
+  text: 기존 Active Directory Group Policy 암호 기록
+- id: d
+  text: 엄격한 위치 적용을 포함한 Continuous Access Evaluation (CAE)
+explanation:
+  correct: Continuous Access Evaluation (CAE)은 중요한 철회 이벤트(계정 비활성화, 암호 재설정, 높은 사용자 위험)를 전달하고 엄격한 IP 위치 변경을 거의 실시간으로 평가하므로 표준 JWT 만료를 기다리지 않습니다.
+  wrong:
+    a: Storage Soft Delete는 Blob이 삭제되지 않도록 보호하며 클라우드 ID bearer token은 보호하지 않습니다.
+    b: Sign-in frequency를 30일로 늘리면 세션 수명이 길어지며 토큰 중간 철회가 발생하지 않습니다.
+    c: 온프레미스 GPO 암호 기록은 이미 발급된 클라우드 OAuth bearer token을 철회하지 않습니다.

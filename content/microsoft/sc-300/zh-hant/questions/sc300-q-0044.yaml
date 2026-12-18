@@ -1,0 +1,20 @@
+id: sc300-q-0044
+exam: sc-300
+lang: zh-hant
+scenario: 自訂 Web API 需要授權互動式使用者和呼叫端 Daemon 服務，並在 JWT 的 roles 宣告中使用清楚的角色名稱，以避免觸及 200 組群組的權杖溢位限制。
+question: 應在 API 的 App registration 中設定什麼？
+options:
+- id: a
+  text: Emit all security groups in optional claims
+- id: b
+  text: Custom security attributes on user objects
+- id: c
+  text: Company branding localized strings
+- id: d
+  text: App roles with Allowed member types set to Both (Users/Groups and Applications)
+explanation:
+  correct: 定義 Allowed member types 設為 Both 的 App roles，即可在 Enterprise applications 中將角色指派給使用者或群組，也可將其授予呼叫端 Daemon 作為 Application permissions，並發出清楚的 roles 宣告。
+  wrong:
+    a: 發出所有安全性群組會在使用者所屬群組超過 200 個時觸發權杖溢位。
+    b: Custom security attributes 絕不會以 JWT 或 SAML 權杖宣告的形式發出。
+    c: Company branding 會自訂登入介面，不會影響 JWT 授權宣告。

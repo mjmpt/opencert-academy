@@ -1,0 +1,20 @@
+id: sc300-q-0028
+exam: sc-300
+lang: es
+scenario: Una empresa adquiere licencias Microsoft Entra Workload ID Premium para proteger las identidades de aplicaciones automatizadas frente a filtraciones de credenciales e inicios de sesión no autorizados desde centros de datos.
+question: ¿Qué identidades de cargas de trabajo están cubiertas por las detecciones de riesgo de ID Protection y las directivas de Conditional Access para identidades de cargas de trabajo?
+options:
+- id: a
+  text: Grupos de seguridad dinámicos y unidades administrativas
+- id: b
+  text: Únicamente identidades administradas de Azure asignadas por el sistema y por el usuario
+- id: c
+  text: Únicamente cuentas de servicio administradas de grupo (gMSA) locales
+- id: d
+  text: Entidades de servicio de aplicaciones de un solo tenant y de varios tenants, excluidas las identidades administradas
+explanation:
+  correct: Las detecciones de riesgo de identidades de cargas de trabajo de Microsoft Entra ID Protection y Conditional Access se aplican a las entidades de servicio de aplicaciones; las identidades administradas de Azure quedan fuera del ámbito.
+  wrong:
+    a: Los grupos y las unidades administrativas son contenedores de directorio, no identidades de cargas de trabajo que se autentican.
+    b: Las identidades administradas tienen credenciales administradas por Azure y actualmente están excluidas de las detecciones de riesgo de cargas de trabajo de ID Protection.
+    c: Las gMSA se autentican en AD DS local, no en las directivas de cargas de trabajo de Entra ID Protection.

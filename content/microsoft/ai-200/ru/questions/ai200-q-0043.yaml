@@ -1,0 +1,20 @@
+id: ai200-q-0043
+exam: ai-200
+lang: ru
+scenario: HTTP-triggered Azure Function вызывает затратный конвейер создания embedding в Azure OpenAI. Вы хотите, чтобы вызывающие передавали заголовок x-functions-key без передачи host master key.
+question: Какой уровень авторизации следует указать в @app.route?
+options:
+- id: a
+  text: func.AuthLevel.ANONYMOUS
+- id: b
+  text: func.AuthLevel.ADMIN
+- id: c
+  text: func.AuthLevel.FUNCTION
+- id: d
+  text: Для HTTP triggers параметр auth_level не поддерживается
+explanation:
+  correct: AuthLevel.FUNCTION требует ключ для конкретной функции или ключ узла, не раскрывая привилегированный административный ключ _master.
+  wrong:
+    a: ANONYMOUS разрешает публичные запросы без аутентификации и проверки ключа.
+    b: ADMIN требует ключ узла _master, предназначенный для административных API среды выполнения.
+    d: auth_level представляет собой стандартный параметр @app.route в модели Python v2.

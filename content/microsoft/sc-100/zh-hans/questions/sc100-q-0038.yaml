@@ -1,0 +1,20 @@
+id: sc100-q-0038
+exam: sc-100
+lang: zh-hans
+scenario: 顾问使用个人自带设备（BYOD）的 iOS 和 Android 智能手机查看公司 Outlook 和 Microsoft Teams。员工不接受在个人手机上启用完整 MDM 设备擦除权限，但安全策略要求对应用级数据进行加密、阻止向个人应用复制和粘贴，并支持选择性擦除公司数据。
+question: 应推荐哪种架构？
+options:
+- id: a
+  text: 通过 Intune 完整注册 MDM，并启用自动恢复出厂设置
+- id: b
+  text: 通过 Conditional Access 强制实施 Microsoft Intune App Protection Policies（MAM），且无需注册 MDM
+- id: c
+  text: 阻止所有移动设备并部署 Azure Site Recovery
+- id: d
+  text: 匿名发布 Outlook Web Access，且不要求身份验证
+explanation:
+  correct: Intune App Protection Policies（MAM）可在获批的移动应用中保护公司数据，提供加密、复制和粘贴限制以及选择性擦除，无需完整注册 MDM。
+  wrong:
+    a: 完整注册 MDM 不符合用户对隐私的预期，也无法满足 BYOD 场景中的用户接受度要求。
+    c: Site Recovery 用于 VM 灾难恢复切换，而不是保护移动设备上的数据容器。
+    d: 未经身份验证的访问会让互联网上的任何人都能访问公司电子邮件。

@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: es
+scenario: Un trabajador de Service Bus extrae un mensaje con JSON mal formado que no supera la validación del esquema. Volver a intentar procesar la misma carga útil 10 veces desperdicia recursos de cómputo antes de que llegue a la cola de mensajes no entregados.
+question: ¿Cómo debe gestionar el trabajador de inmediato los mensajes mal formados de forma permanente?
+options:
+- id: a
+  text: Deje que LockDuration caduque de forma natural
+- id: b
+  text: Llame a receiver.abandon_message(msg) en un bucle cerrado
+- id: c
+  text: Llame a receiver.complete_message(msg) e ignore el error
+- id: d
+  text: Llame a receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: Llamar a dead_letter_message mueve directamente un mensaje poison que no se puede procesar a $DeadLetterQueue con metadatos de diagnóstico, sin desperdiciar reintentos de MaxDeliveryCount.
+  wrong:
+    a: Esperar a que caduque el bloqueo ralentiza el procesamiento y activa ciclos de reintentos completos.
+    b: Abandonar el mensaje vuelve a intentar procesar el mismo mensaje defectuoso una y otra vez, hasta alcanzar MaxDeliveryCount.
+    c: Completar el mensaje lo elimina silenciosamente sin dejar registro en la cola de mensajes no entregados para auditoría o reproducción.

@@ -1,0 +1,20 @@
+id: sc100-q-0054
+exam: sc-100
+lang: it
+scenario: Un'organizzazione vuole una visibilità unificata sui segreti Git esposti, sulle dipendenze open source vulnerabili e sulle configurazioni errate di IaC nei repository GitHub e Azure DevOps, con mappatura diretta alle risorse cloud interessate in Azure.
+question: Quale funzionalità fornisce questa integrazione della sicurezza dal codice al cloud?
+options:
+- id: a
+  text: Microsoft Purview Records Management
+- id: b
+  text: Microsoft Defender for Cloud DevOps Security con connettori GitHub e Azure DevOps
+- id: c
+  text: Azure Bastion Standard
+- id: d
+  text: Microsoft Entra Verified ID
+explanation:
+  correct: Defender for Cloud DevOps Security si connette a GitHub, Azure DevOps e GitLab per mostrare il livello di sicurezza dei repository, abilitare annotazioni nelle PR e mappare direttamente i risultati relativi al codice ai percorsi di attacco nel cloud.
+  wrong:
+    a: Purview Records Management gestisce la conservazione legale e lo scarto dei documenti.
+    c: Azure Bastion protegge l'accesso interattivo alla console delle VM.
+    d: Entra Verified ID rilascia credenziali verificabili decentralizzate.

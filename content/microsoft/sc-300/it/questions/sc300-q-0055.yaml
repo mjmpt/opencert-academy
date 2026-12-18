@@ -1,0 +1,20 @@
+id: sc300-q-0055
+exam: sc-300
+lang: it
+scenario: Un'organizzazione vuole che i revisori di un Access review trimestrale per un'applicazione aziendale ricevano suggerimenti automatici di negazione per ogni utente che non ha effettuato l'accesso al tenant negli ultimi 30 giorni.
+question: Che cosa occorre abilitare nelle impostazioni di Access review?
+options:
+- id: a
+  text: Solo User-to-group affiliation helper
+- id: b
+  text: Testo localizzato di Company branding
+- id: c
+  text: 'Decision helpers: No sign-in within 30 days'
+- id: d
+  text: Entra Password Protection smart lockout
+explanation:
+  correct: Abilitando il suggerimento No sign-in within 30 days vengono mostrate raccomandazioni automatiche di approvazione o negazione basate sull'inattività dell'utente negli accessi.
+  wrong:
+    a: User-to-group affiliation segnala gli utenti anomali rispetto ai gruppi di pari, non l'inattività negli accessi per 30 giorni.
+    b: Company branding modifica la schermata di accesso, non le raccomandazioni di Access review.
+    d: Smart lockout protegge dagli attacchi di forza bruta e non fornisce raccomandazioni agli Access review.

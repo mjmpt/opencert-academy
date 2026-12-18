@@ -1,0 +1,20 @@
+id: ghc-q-0019
+exam: github-copilot
+lang: ko
+scenario: 개발자가 직접 선택한 특정 TypeScript 파일 세 개를 빠르게 변경하려 합니다. 다른 폴더를 자율적으로 검색하거나 터미널 명령을 실행하지 않도록 엄격히 제어하면서 파일별 diff를 검토하고 싶습니다.
+question: 이 작업에 가장 적합한 Copilot IDE 워크플로는 무엇인가요?
+options:
+- id: a
+  text: 초안 pull request에 대한 Copilot code review
+- id: b
+  text: 이슈에서 시작하는 Copilot cloud agent
+- id: c
+  text: 선별한 작업 파일 집합을 사용하는 Edit mode (Copilot Edits)
+- id: d
+  text: Copilot CLI의 Autopilot mode
+explanation:
+  correct: Edit mode (Copilot Edits)를 사용하면 작업 파일 집합을 지정하고 프롬프트를 제출한 다음 파일별로 제안된 diff를 수락하거나 거부할 수 있어 엄격하게 제어할 수 있습니다.
+  wrong:
+    a: Copilot code review는 에디터에서 여러 파일을 편집하는 기능이 아니라 기존 diff를 검토합니다.
+    b: Cloud agent는 클라우드 환경에서 비동기적으로 실행되어 브랜치와 PR을 생성합니다.
+    d: Autopilot mode는 여러 단계를 자율적으로 수행하는 터미널 워크플로를 실행합니다.

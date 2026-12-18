@@ -1,0 +1,16 @@
+id: sc100-q-0003
+exam: sc-100
+lang: es
+scenario: "Una empresa está desarrollando una estrategia de mitigación de ransomware tras revisar Microsoft Security Best Practices. El presupuesto y el personal solo permiten una implementación por fases en copias de seguridad, identidad y controles de endpoints."
+question: "¿Qué controles debe priorizar primero el arquitecto para neutralizar la capacidad de extorsión del ransomware?"
+options:
+  - { id: a, text: "Implementar Jupyter notebooks personalizados de Microsoft Sentinel para la búsqueda de amenazas a largo plazo" }
+  - { id: b, text: "Reemplazar todos los certificados TLS 1.2 por certificados EV respaldados por hardware" }
+  - { id: c, text: "Configurar copias de seguridad inmutables y aisladas y proteger el acceso con privilegios de Tier 0 antes del ajuste granular de hosts" }
+  - { id: d, text: "Migrar sitios web estáticos de marketing de Azure Storage a Azure Front Door" }
+explanation:
+  correct: "La guía de ransomware de Microsoft prioriza proteger primero los planos de recuperación BCDR (copias de seguridad inmutables) y asegurar el acceso con privilegios para que los atacantes no puedan destruir las opciones de recuperación ni escalar privilegios en el inquilino."
+  wrong:
+    a: "Los notebooks de búsqueda respaldan la madurez de SecOps, pero no impiden la eliminación de copias de seguridad ni el compromiso de Tier 0."
+    b: "Las actualizaciones de certificados TLS no detienen el robo de credenciales ni el cifrado por ransomware."
+    d: "Los sitios estáticos de marketing tienen baja prioridad frente a la supervivencia de BCDR y el aislamiento de identidades con privilegios."

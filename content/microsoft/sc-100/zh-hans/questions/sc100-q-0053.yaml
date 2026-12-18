@@ -1,0 +1,20 @@
+id: sc100-q-0053
+exam: sc-100
+lang: zh-hans
+scenario: 在设计新的客户金融门户时，架构师希望在工程团队编写应用程序代码之前，识别设计层面的授权缺陷和信任边界风险。
+question: 设计评审阶段应强制执行哪项实践？
+options:
+- id: a
+  text: 针对覆盖每个信任边界的数据流图进行 STRIDE 威胁建模
+- id: b
+  text: 在生产环境上线后运行外部网络端口扫描
+- id: c
+  text: 在生成服务器上部署 Azure Update Manager
+- id: d
+  text: 增加 Azure SQL DTU 容量
+explanation:
+  correct: 针对数据流图开展 STRIDE 威胁建模，可以在开始实施前发现设计缺陷，包括欺骗、篡改、抵赖、信息泄露、拒绝服务和权限提升。
+  wrong:
+    b: 上线后进行端口扫描无法发现应用程序业务逻辑或授权架构缺陷。
+    c: Update Manager 用于修补 OS 软件包，不会评审软件架构中的信任边界。
+    d: 扩展 SQL 计算能力无法解决架构安全威胁。

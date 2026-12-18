@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: ru
+scenario: Высокопроизводительный Python API вызывает SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') в каждом обработчике входящего HTTP-запроса, из-за чего Key Vault возвращает ответы 429 с ограничением частоты запросов.
+question: Как следует изменить получение secret в приложении?
+options:
+- id: a
+  text: Заменить DefaultAzureCredential на жёстко заданный SAS token
+- id: b
+  text: Повторно использовать singleton SecretClient, хранить значение secret в памяти с TTL и не указывать параметр version, чтобы после обновления кэша получать новые версии
+- id: c
+  text: Передавать явный GUID версии secret при каждом запросе
+- id: d
+  text: Отключить soft-delete в Key Vault
+explanation:
+  correct: Кэширование secret в памяти с TTL (и принудительным обновлением при ошибках аутентификации) и повторное использование SecretClient устраняют вызовы Key Vault для каждого запроса и ответы 429 с ограничением частоты запросов.
+  wrong:
+    a: Key Vault использует токены Entra ID, а не SAS tokens. Тип аутентификации не устраняет ограничение частоты запросов.
+    c: Вызов get_secret для каждого запроса по-прежнему приводит к ответам 429, а закрепление версии блокирует получение обновлений secret.
+    d: Soft-delete обязателен и не связан с ограничениями частоты запросов API.

@@ -1,0 +1,20 @@
+id: sc300-q-0038
+exam: sc-300
+lang: ja
+scenario: あるエンタープライズ アプリケーションで Assignment required? が Yes に設定され、親グループ SG-All-Engineering が割り当てられています。SG-All-Engineering 内のネストされたセキュリティ グループ SG-QA-Team のメンバーが、アプリケーションに割り当てられていないというエラーを受け取ると報告しています。
+question: SG-QA-Team のメンバーがブロックされるのはなぜですか？また、どのように解決すべきですか？
+options:
+- id: a
+  text: SAML 証明書の有効期限が切れているため、新しい署名証明書をアップロードする
+- id: b
+  text: エンタープライズ アプリの割り当てではネストされたグループのメンバーシップが評価されないため、SG-QA-Team を直接割り当てるか、Dynamic User グループを使用する
+- id: c
+  text: Properties で Visible to users? を No に設定する
+- id: d
+  text: アプリを My Apps のアプリケーション コレクションに追加する
+explanation:
+  correct: Microsoft Entra のエンタープライズ アプリケーションの割り当ては、ネストされたグループには継承されません。子グループを直接割り当てるか、Dynamic User グループを使用する必要があります。
+  wrong:
+    a: 証明書の有効期限切れでは、署名エラーがすべてのユーザーに発生します。ネストされたグループのメンバーだけに割り当てエラーが発生する原因にはなりません。
+    c: Visible to users? は My Apps のタイルを非表示にする設定であり、ネストされたグループの評価には影響しません。
+    d: アプリケーション コレクションは My Apps のタブを整理する機能であり、アクセス許可は付与しません。

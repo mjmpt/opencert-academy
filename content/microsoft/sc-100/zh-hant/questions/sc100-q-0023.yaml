@@ -1,0 +1,20 @@
+id: sc100-q-0023
+exam: sc-100
+lang: zh-hant
+scenario: 某組織希望取消常設的 Global Administrator 和 Azure Subscription Owner 指派，同時在 Conditional Access 或 MFA 中斷時保留緊急存取能力。
+question: 架構師應設計什麼方案？
+options:
+- id: a
+  text: 為每位 IT 服務台成員指派永久 Global Administrator 權限
+- id: b
+  text: 讓所有帳戶，包括緊急存取帳戶，都必須通過 PIM 核准和 Conditional Access
+- id: c
+  text: 將管理員指派轉換為 Microsoft Entra PIM Eligible，採用 JIT 啟用，並維護兩個受監控且排除於 CA 和 PIM 之外的僅限雲端緊急存取帳戶
+- id: d
+  text: 設定完成後刪除所有 Global Administrator 帳戶
+explanation:
+  correct: Entra PIM 透過 JIT Eligible 指派消除常設權限；同時，維護兩個排除於 Conditional Access 和 PIM 之外的僅限雲端緊急存取帳戶，可確保身分識別服務中斷時仍能復原租用戶。
+  wrong:
+    a: 讓服務台人員持有常設 Global Admin 權限違反最低權限原則和 Enterprise Access Model 隔離要求。
+    b: 若緊急存取帳戶也受 CA 或 PIM 管制，政策或 MFA 中斷時可能導致所有管理員都無法登入。
+    d: 刪除所有 Global Admin 帳戶會使租用戶無法進行 Control Plane 復原管理。

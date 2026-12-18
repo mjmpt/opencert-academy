@@ -1,0 +1,20 @@
+id: ghc-q-0032
+exam: github-copilot
+lang: ja
+scenario: セキュリティエンジニアがGitHub Copilotのプロンプトパイプラインを監査し、プロンプトハッキングによるシステム内部情報の抽出を防ぐ仕組みと、応答の表示前にXSSやSQL injectionを検出する仕組みを確認しています。
+question: Copilotのパイプラインで、この2つの役割を担うコンポーネントはどれですか？
+options:
+- id: a
+  text: 監査ログがHTTPS送信前にプロンプトハッキングをブロックし、ローカルのgit hooksがXSSをフィルタリングする
+- id: b
+  text: ローカルIDEのeslintがプロンプトハッキングをブロックし、GitHub Actionsがすべてのキー入力時にXSSをブロックする
+- id: c
+  text: クライアントのブラウザーキャッシュがSQL injectionを除去し、DNSファイアウォールがプロンプト操作を除去する
+- id: d
+  text: GitHub所有のAzureテナント内にある受信プロキシフィルターがプロンプト操作をブロックし、送信時の後処理がコード品質についてXSSとSQL injectionをチェックする
+explanation:
+  correct: 受信プロンプトは、プロンプトハッキングをブロックするGitHub所有のMicrosoft Azureテナント内のプロキシフィルターを通過します。送信時の後処理では、応答の有害性、XSSやSQLiに関する品質問題、公開コードとの一致をチェックします。
+  wrong:
+    a: 監査ログはエンタープライズのイベントを受動的に記録します。git hooksはcommitまたはpush時にのみ実行されます。
+    b: ESLintとGitHub ActionsはローカルまたはCIで実行されます。Copilotのリアルタイムなプロキシや後処理パイプラインの中で動作するものではありません。
+    c: ブラウザーキャッシュやDNSファイアウォールは、LLMのプロンプトの意味や生成されたSQLi、XSSを検査しません。

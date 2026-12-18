@@ -1,0 +1,16 @@
+id: sc100-q-0039
+exam: sc-100
+lang: fr
+scenario: "Une usine de fabrication exploite des automates PLC hérités et des IHM SCADA communiquant sur Modbus et S7comm. L'ingénierie industrielle interdit d'installer des agents sur les terminaux ou de lancer des sondes actives de vulnérabilité dans les réseaux OT de niveau 1 et de niveau 2."
+question: "Comment devez-vous concevoir la découverte des actifs OT/ICS et la surveillance des menaces ?"
+options:
+  - { id: a, text: "Installer des agents Windows Microsoft Defender for Endpoint directement sur les automates PLC" }
+  - { id: b, text: "Planifier des scans de ports actifs nocturnes Nmap et Nessus sur le sous-réseau des automates PLC" }
+  - { id: c, text: "Déployer des capteurs OT passifs Microsoft Defender for IoT connectés à des ports SPAN en réception seule ou à des TAP réseau acheminant la télémétrie via un proxy DMZ de niveau 3.5" }
+  - { id: d, text: "Connecter directement les ports d'administration des automates PLC de niveau 1 à des IP publiques Azure" }
+explanation:
+  correct: "Les capteurs OT Defender for IoT effectuent une inspection approfondie des paquets 100 % passive via des ports SPAN ou TAP sans envoyer de paquets actifs ni installer d'agents sur des automates fragiles, en remontant les données via un proxy DMZ de niveau 3.5."
+  wrong:
+    a: "Les automates PLC exécutent un firmware propriétaire et ne peuvent pas héberger d'agents EDR Windows ou Linux."
+    b: "Le scan de ports actif fait fréquemment planter les automates PLC hérités et interrompt les opérations physiques de l'usine."
+    d: "Exposer directement les contrôleurs OT de niveau 1 sur Internet enfreint la segmentation du modèle de Purdue."

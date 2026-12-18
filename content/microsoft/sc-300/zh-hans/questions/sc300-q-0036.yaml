@@ -1,0 +1,20 @@
+id: sc300-q-0036
+exam: sc-300
+lang: zh-hans
+scenario: Azure Function 使用系统分配的托管身份，需要 Microsoft Graph User.Read.All 应用程序权限，以便在夜间查询部门属性。
+question: 如何向托管身份授予 Microsoft Graph 应用程序权限？
+options:
+- id: a
+  text: 打开 App registrations，找到该托管身份，然后单击 Grant admin consent
+- id: b
+  text: 为 User.Read.All 配置用户同意权限分类
+- id: c
+  text: 在订阅范围内分配 Security Reader Azure RBAC 角色
+- id: d
+  text: 通过 Microsoft Graph PowerShell 或 API 将 Graph appRoleAssignment 直接分配给托管身份的服务主体
+explanation:
+  correct: 托管身份不会显示在 App registrations 下；必须通过 PowerShell 或 Graph API，将 appRoleAssignment 授予托管身份的服务主体，才能授予 Microsoft Graph 应用程序权限。
+  wrong:
+    a: 托管身份在 App registrations 窗格中没有对应的 App registration 对象。
+    b: 用户同意权限分类适用于交互式用户委派权限，不适用于托管身份应用程序角色。
+    c: 订阅上的 Azure RBAC 角色不会授予 Microsoft Graph 目录权限。

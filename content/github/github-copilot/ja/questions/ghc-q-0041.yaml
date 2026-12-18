@@ -1,0 +1,20 @@
+id: ghc-q-0041
+exam: github-copilot
+lang: ja
+scenario: 開発者がCopilot ChatにC++モジュールのレビューを依頼したところ、厳密なメモリ安全性や可読性に関するフィードバックではなく、一般的で表面的な助言が返ってきました。
+question: GitHubのベストプラクティスにあるプロンプトエンジニアリング手法のうち、Copilotに専門家レベルのレビュー基準を意識させるものはどれですか？
+options:
+- id: a
+  text: コード品質と効率性を重視するSenior C++ Developerなど、具体的なペルソナを割り当てる
+- id: b
+  text: '`Suggestions matching public code`をAllowに設定する'
+- id: c
+  text: コンパイル済みの実行バイナリをChatに貼り付ける
+- id: d
+  text: リポジトリのインデックス作成を無効にする
+explanation:
+  correct: GitHubのベストプラクティスでは、Copilot Chatに具体的なペルソナ（たとえば品質、可読性、効率性を重視するSenior C++ Developer）として振る舞うよう指示することが推奨されています。
+  wrong:
+    b: 公開コードとの一致設定は重複チェックを制御するもので、コードレビューの深さには影響しません。
+    c: 実行バイナリはChatが読み取れるソースコードのコンテキストではありません。
+    d: インデックス作成を無効にすると、レビュー品質が上がるのではなく、役立つワークスペースのコンテキストが失われます。

@@ -1,0 +1,20 @@
+id: sc300-q-0050
+exam: sc-300
+lang: zh-hans
+scenario: 目录所有者希望将为 Marketing catalog 中现有资源创建访问包的权限委派给团队负责人，但不允许团队负责人向该目录添加任意租户组或 SharePoint 站点。
+question: 应该为团队负责人分配哪种 entitlement management 角色？
+options:
+- id: a
+  text: Identity Governance Administrator
+- id: b
+  text: Access package manager
+- id: c
+  text: Catalog owner
+- id: d
+  text: User Administrator
+explanation:
+  correct: Access package managers 可以使用已添加到该目录的资源创建和配置访问包及策略，但不能添加新资源。
+  wrong:
+    a: Identity Governance Administrator 对所有目录和资源拥有租户范围的权限。
+    c: Catalog owners 可以在目录中添加和移除任意资源。
+    d: User Administrator 不是委派的目录访问包角色，无法管理 entitlement catalogs。

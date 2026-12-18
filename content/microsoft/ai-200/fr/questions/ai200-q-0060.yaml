@@ -1,0 +1,20 @@
+id: ai200-q-0060
+exam: ai-200
+lang: fr
+scenario: Une équipe d’exploitation veut envoyer immédiatement des notifications, évaluées toutes les minutes, à une liste de diffusion de permanence et à un webhook lorsque DeadletteredMessages de Service Bus dépasse zéro. Elle souhaite aussi une alerte distincte lorsque la latence p95 RAG personnalisée dépasse 3 secondes.
+question: Quelle configuration des alertes Azure Monitor convient le mieux ?
+options:
+- id: a
+  text: Une requête KQL manuelle exécutée une fois par semaine par un ingénieur
+- id: b
+  text: Une alerte Activity Log sur le nombre de messages dead-letter de Service Bus, sans Action Group
+- id: c
+  text: Deux alertes Log Search interrogeant AzureActivity toutes les 60 minutes
+- id: d
+  text: Une alerte Metric sur DeadletteredMessages de Service Bus et une alerte Log Search avec KQL sur AppRequests, toutes deux reliées à un Action Group
+explanation:
+  correct: Les alertes de métrique évaluent rapidement les compteurs numériques de la plateforme, tels que DeadletteredMessages, avec une fréquence d’une minute. Les alertes Log Search évaluent les requêtes KQL sur les centiles d’AppRequests, et les Action Groups envoient les notifications et les requêtes aux webhooks.
+  wrong:
+    a: Les requêtes manuelles hebdomadaires ne détectent pas les incidents de production à temps.
+    b: Les alertes Activity Log surveillent les opérations de gestion ARM plutôt que le nombre de messages, et les alertes sans Action Group n’envoient aucune notification.
+    c: AzureActivity ne contient ni le nombre de messages des files Service Bus ni la latence d’AppRequests.

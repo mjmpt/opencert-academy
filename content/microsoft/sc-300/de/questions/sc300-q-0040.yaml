@@ -1,0 +1,16 @@
+id: sc300-q-0040
+exam: sc-300
+lang: de
+scenario: "Ein Administrator erstellt im Portal Meine Apps eine neue Anwendungssammlung namens Finance Apps und fügt Salesforce der Sammlung hinzu, obwohl Marketing-Benutzer Salesforce nicht zugewiesen sind."
+question: "Was sieht ein Marketing-Benutzer im Portal Meine Apps?"
+options:
+  - { id: a, text: "Der Marketing-Benutzer erhält über die Sammlung automatisch Zugriff auf Salesforce" }
+  - { id: b, text: "Der Marketing-Benutzer sieht Salesforce nur, wenn Zuweisung erforderlich? auf Ja steht" }
+  - { id: c, text: "Der Marketing-Benutzer kann alle Mandantensammlungen durchsuchen und App-Zuweisungen außer Kraft setzen" }
+  - { id: d, text: "Die Sammlung filtert nur Apps, denen der Benutzer bereits zugewiesen ist, sodass Salesforce für nicht zugewiesene Marketing-Benutzer weder Zugriff gewährt noch erscheint" }
+explanation:
+  correct: "Anwendungssammlungen organisieren und filtern Kacheln in Meine Apps für Anwendungen, für deren Zugriff ein Benutzer bereits autorisiert ist; das Hinzufügen einer App zu einer Sammlung gewährt niemals neue Berechtigungen."
+  wrong:
+    a: "Sammlungen gewähren keine Anwendungsberechtigungen oder Rollenzuweisungen."
+    b: "Zuweisung erforderlich? = Ja blockiert nicht zugewiesene Benutzer beim Zugriff auf Salesforce."
+    c: "Sammlungen setzen niemals Benutzer- oder Gruppenzuweisungen einer Unternehmensanwendung außer Kraft."

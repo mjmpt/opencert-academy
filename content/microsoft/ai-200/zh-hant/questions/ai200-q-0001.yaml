@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: zh-hant
+scenario: AI 平台團隊需要具備 Azure Private Link 連線能力，並能在 East US 2 和 West Europe 之間進行異地複寫的私人容器儲存空間。
+question: 您應佈建哪個 Azure Container Registry 服務層級？
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Azure Container Registry 的 Premium 層級提供 Private Link 私人端點、異地複寫、內容信任，以及未標記資訊清單保留原則。
+  wrong:
+    b: Standard 支援單一區域的正式環境工作負載，但不包含 Private Link 或異地複寫。
+    c: Basic 適用於小型開發／測試工作負載，不具備 Private Link 和異地複寫。
+    d: Consumption 是 Azure Functions 和 Container Apps 的無伺服器方案，不是 ACR SKU。

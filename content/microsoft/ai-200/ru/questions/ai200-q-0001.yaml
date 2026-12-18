@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: ru
+scenario: Команде AI-платформы требуется приватное хранилище контейнеров с подключением через Azure Private Link и георепликацией между East US 2 и West Europe.
+question: Какой уровень службы Azure Container Registry следует развернуть?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Уровень Premium в Azure Container Registry предоставляет приватные конечные точки Private Link, георепликацию, доверие к содержимому и политики хранения манифестов без тегов.
+  wrong:
+    b: Standard поддерживает производственные рабочие нагрузки в одном регионе, но не включает Private Link или георепликацию.
+    c: Basic предназначен для небольших рабочих нагрузок разработки и тестирования и не поддерживает Private Link или георепликацию.
+    d: Consumption представляет собой бессерверный план для Azure Functions и Container Apps, а не SKU ACR.

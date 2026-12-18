@@ -1,0 +1,20 @@
+id: ai200-q-0054
+exam: ai-200
+lang: ar
+scenario: يحدّث المهندسون خمسة إعدادات مترابطة لضبط RAG في Azure App Configuration، ويريدون أن تلتقط حاويات Python قيد التشغيل التغييرات الخمسة معًا وبشكل ذري، من دون إعادة تشغيل أو قراءات جزئية أثناء التحرير.
+question: كيف ينبغي إعداد التحديث الديناميكي في azure-appconfiguration-provider؟
+options:
+- id: a
+  text: ضع الإعدادات الخمسة كلها داخل سر واحد في Key Vault، ثم أعد تشغيل الحاويات
+- id: b
+  text: سجّل WatchKey('Sentinel') واحدًا في refresh_on، وحدّث الإعدادات الخمسة كلها أولًا، ثم زد قيمة Sentinel أخيرًا
+- id: c
+  text: استدعِ load() داخل معالج كل مسار HTTP وارد من دون تخزين مؤقت
+- id: d
+  text: أزل جميع التسميات واستخدم local.settings.json
+explanation:
+  correct: تضمن مراقبة مفتاح Sentinel عبر refresh_on أن يعيد config.refresh() تحميل مجموعة الإعدادات بأكملها فقط بعد اكتمال جميع التعديلات وتحديث Sentinel.
+  wrong:
+    a: تخالف إعادة تشغيل الحاويات شرط التحديث الديناميكي من دون إعادة تشغيل، كما أنها تستخدم Key Vault على نحو غير مناسب لإعدادات غير سرية.
+    c: يؤدي استدعاء load() مع كل طلب HTTP إلى زيادة كبيرة في زمن الاستجابة وطلبات App Configuration.
+    d: يُعد local.settings.json ملف تطوير محليًا لـ Azure Functions، وليس مخزن إعدادات موزعًا مباشرًا.

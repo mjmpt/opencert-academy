@@ -1,0 +1,20 @@
+id: sc300-q-0055
+exam: sc-300
+lang: fr
+scenario: Une organisation veut que les réviseurs d’une Access review trimestrielle d’une application d’entreprise voient des recommandations automatisées de refus pour tout utilisateur qui ne s’est pas connecté au tenant au cours des 30 derniers jours.
+question: Que devez-vous activer dans les paramètres de l’Access review ?
+options:
+- id: a
+  text: User-to-group affiliation helper uniquement
+- id: b
+  text: Texte localisé Company branding
+- id: c
+  text: 'Decision helpers: No sign-in within 30 days'
+- id: d
+  text: Entra Password Protection smart lockout
+explanation:
+  correct: L’activation de l’aide à la décision No sign-in within 30 days affiche des recommandations automatisées d’approbation ou de refus selon l’inactivité de connexion de l’utilisateur.
+  wrong:
+    a: User-to-group affiliation signale les utilisateurs atypiques par rapport à leur groupe de pairs, mais ne détecte pas l’inactivité de connexion sur 30 jours.
+    b: Company branding modifie l’écran de connexion, pas les recommandations d’Access review.
+    d: Smart lockout protège contre les tentatives de connexion par force brute et n’alimente pas les recommandations d’Access review.

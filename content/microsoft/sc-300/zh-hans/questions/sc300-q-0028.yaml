@@ -1,0 +1,16 @@
+id: sc300-q-0028
+exam: sc-300
+lang: zh-hans
+scenario: "某公司购买了 Microsoft Entra Workload ID Premium 许可证，以保护自动化应用程序标识免受凭据泄露和未经授权的数据中心登录侵害。"
+question: "ID Protection 风险检测和条件访问工作负载标识策略覆盖哪些工作负载标识？"
+options:
+  - { id: a, text: "动态安全组和管理单元" }
+  - { id: b, text: "仅限系统分配和用户分配的 Azure 托管标识" }
+  - { id: c, text: "仅限本地组托管服务账户 (gMSA)" }
+  - { id: d, text: "单租户和多租户应用程序服务主体（不包括托管标识）" }
+explanation:
+  correct: "Microsoft Entra ID Protection 工作负载标识检测和条件访问适用于应用程序服务主体；Azure 托管标识不在适用范围内。"
+  wrong:
+    a: "组和管理单元是目录容器，不是进行身份验证的工作负载标识。"
+    b: "托管标识使用由 Azure 管理的凭据，目前被排除在 ID Protection 工作负载风险检测之外。"
+    c: "gMSA 针对本地 AD DS Windows 服务器进行身份验证，不适用 Entra ID Protection 工作负载策略。"

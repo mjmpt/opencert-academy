@@ -1,0 +1,20 @@
+id: sc300-q-0062
+exam: sc-300
+lang: zh-hans
+scenario: SOC 分析师打开 Log Analytics，调查 Azure DevOps service principal 在夜间身份验证失败的原因，但查询 SigninLogs 表时没有找到该 service principal 的任何记录。
+question: 分析师应该在 Log Analytics 中查询哪个表，并启用哪个诊断类别？
+options:
+- id: a
+  text: AuditLogs 表 / AuditLogs 类别
+- id: b
+  text: AADServicePrincipalSignInLogs 表 / ServicePrincipalSignInLogs 类别
+- id: c
+  text: AADNonInteractiveUserSignInLogs 表 / NonInteractiveUserSignInLogs 类别
+- id: d
+  text: AADProvisioningLogs 表 / ProvisioningLogs 类别
+explanation:
+  correct: Service principal 身份验证记录在独立于交互式用户 SigninLogs 的位置，位于 ServicePrincipalSignInLogs 类别和 Log Analytics 的 AADServicePrincipalSignInLogs 表中。
+  wrong:
+    a: AuditLogs 记录目录对象变更，而不是令牌登录尝试。
+    c: AADNonInteractiveUserSignInLogs 跟踪人类用户帐户的后台令牌刷新，不记录 service principal 的活动。
+    d: AADProvisioningLogs 记录 SCIM 和 HR 用户或组的预配事件。

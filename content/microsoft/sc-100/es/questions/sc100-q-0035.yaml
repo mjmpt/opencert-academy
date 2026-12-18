@@ -1,0 +1,20 @@
+id: sc100-q-0035
+exam: sc-100
+lang: es
+scenario: Un arquitecto de seguridad quiere que los ejecutivos y los ingenieros hagan un seguimiento del progreso medible hacia la protección contra ransomware y Zero Trust en endpoints, identidades, cargas de trabajo en la nube y superficies externas, dentro del portal de Microsoft Defender.
+question: ¿Qué característica de Microsoft Security Exposure Management agrega métricas entre dominios y el progreso de reducción de la superficie de ataque en torno a estos objetivos?
+options:
+- id: a
+  text: Hojas de cálculo estáticas de Excel enviadas por correo electrónico cada mes
+- id: b
+  text: Solo la protección contra la eliminación de Azure Key Vault
+- id: c
+  text: Security Initiatives junto con las vistas Attack Path y Exposure Insights
+- id: d
+  text: Niveles de Azure Storage Lifecycle Management
+explanation:
+  correct: Security Initiatives de Microsoft Security Exposure Management evalúa y sigue el progreso hacia temas de riesgo concretos, como la protección contra ransomware, Zero Trust y EASM, en Enterprise Exposure Graph.
+  wrong:
+    a: Las hojas de cálculo estáticas no incluyen telemetría en tiempo real de Enterprise Exposure Graph.
+    b: La protección contra la eliminación de Key Vault protege las claves frente a la eliminación, pero no mide las iniciativas de exposición en todo el entorno.
+    d: Las reglas de Storage Lifecycle trasladan blobs entre los niveles Hot, Cool y Archive.

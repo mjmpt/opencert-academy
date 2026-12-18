@@ -1,0 +1,20 @@
+id: ghc-q-0005
+exam: github-copilot
+lang: es
+scenario: Una desarrolladora usa Copilot Chat para generar una nueva función auxiliar de autenticación y, de inmediato, le pregunta en el mismo hilo si el código tiene errores de seguridad, sin ejecutar las herramientas automatizadas de CI.
+question: ¿Qué debería hacer primero el equipo para validar el código generado por IA?
+options:
+- id: a
+  text: Ejecutar pruebas automatizadas, compilar y usar herramientas de análisis estático como CodeQL y Dependabot
+- id: b
+  text: Confiar en el código si la respuesta del chat incluye comentarios detallados en línea
+- id: c
+  text: Deshabilitar las reglas de protección de rama para que los pull requests asistidos por IA se integren más rápido
+- id: d
+  text: Confiar únicamente en la confirmación de Copilot Chat dentro de la misma sesión
+explanation:
+  correct: 'GitHub recomienda comenzar la validación con comprobaciones funcionales deterministas: compilar, ejecutar pruebas automatizadas y usar herramientas de análisis estático y de dependencias, como CodeQL y Dependabot.'
+  wrong:
+    b: Los comentarios plausibles no garantizan la corrección ni la seguridad en tiempo de ejecución.
+    c: Las reglas de protección de rama exigen comprobaciones y aprobaciones humanas, y no deberían deshabilitarse.
+    d: GitHub advierte que no se debe confiar únicamente en Copilot Chat para realizar un análisis de seguridad exhaustivo.

@@ -1,0 +1,20 @@
+id: ai200-q-0040
+exam: ai-200
+lang: ja
+scenario: Azure Function は Azure Storage account の raw-uploads container 内で .pdf blob が作成されたときだけ実行し、.tmp file と削除イベントは無視する必要があります。
+question: Function の呼び出し前に不要な event を filter する Event Grid subscription の設定はどれですか？
+options:
+- id: a
+  text: 既存の system topic で Event Grid input schema を変更する
+- id: b
+  text: PDF の binary body を調べる Service Bus SQL filter
+- id: c
+  text: subject filter を設定せず、dead-lettering の送信先を raw-uploads container にする
+- id: d
+  text: included-event-types を Microsoft.Storage.BlobCreated に設定し、subject-begins-with に /blobServices/default/containers/raw-uploads/blobs/ を、subject-ends-with に .pdf を指定する
+explanation:
+  correct: Event Grid subscription の event-type filter と subject prefix および suffix filter により、BlobCreated 以外の event や PDF 以外の event が Azure Function の呼び出し前に除外されます。
+  wrong:
+    a: input schema は topic の作成時に固定されるもので、BlobCreated の PDF を filter する機能ではありません。
+    b: Service Bus filter は PDF の binary payload や Storage system topic を直接調べられません。
+    c: filter なしで dead-letter を監視対象の raw-uploads container に書き戻すと、無限の呼び出し loop が発生する可能性があります。

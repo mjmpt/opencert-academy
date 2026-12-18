@@ -1,0 +1,20 @@
+id: ghc-q-0056
+exam: github-copilot
+lang: es
+scenario: Un administrador del repositorio abre **Repository Settings > Copilot > Content exclusion** en un repositorio propiedad de una organización y ve un cuadro gris con `"*.pem"` que no tiene botones para editar ni eliminar.
+question: ¿Por qué esa regla es de solo lectura en la configuración del repositorio?
+options:
+- id: a
+  text: El repositorio pertenece a una cuenta personal y no a una organización
+- id: b
+  text: GitHub solo permite editar los patrones `.pem` mediante archivos `.copilotignore`
+- id: c
+  text: Las exclusiones de contenido se bloquean permanentemente 24 horas después de crearlas
+- id: d
+  text: Se hereda de la configuración de exclusión de contenido de la organización o empresa matriz, que los administradores del repositorio no pueden anular
+explanation:
+  correct: Las reglas heredadas de una organización o empresa matriz aparecen en cuadros grises de solo lectura en la página Content exclusion del repositorio, para que los administradores del repositorio no puedan debilitar las exclusiones de nivel superior.
+  wrong:
+    a: Los repositorios personales no tienen configuración de exclusión de contenido a nivel de repositorio.
+    b: GitHub no usa `.copilotignore`; los propietarios de la organización editan las reglas de nivel organizativo en Organization Settings.
+    c: Los propietarios de la organización pueden actualizar las exclusiones de la organización en cualquier momento.

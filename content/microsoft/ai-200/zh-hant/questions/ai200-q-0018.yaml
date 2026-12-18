@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: zh-hant
+scenario: 多區域 AI 聊天應用程式使用 Azure Cosmos DB for NoSQL。使用者在提交新訊息後，必須能立即在後續讀取中看到自己提交的訊息，同時維持 1x 的讀取 RU 費用。
+question: 哪個一致性層級符合這兩項需求？
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: Session 一致性（預設值）可在用戶端工作階段內保證讀取自己的寫入，且讀取 RU 費用為 1x。
+  wrong:
+    a: Strong 一致性會使讀取 RU 加倍，並禁止多區域寫入。
+    c: Bounded Staleness 也會因為多副本仲裁讀取而使讀取 RU 費用加倍。
+    d: Eventual 一致性的讀取 RU 費用為 1x，但無法保證使用者能立即讀取自己寫入的內容。

@@ -1,0 +1,20 @@
+id: ai200-q-0058
+exam: ai-200
+lang: ru
+scenario: Вы хотите группировать количество ошибок в AppTraces по пользовательскому атрибуту OpenTelemetry tenant.id, который хранится в столбце dynamic Properties в формате JSON.
+question: Почему summarize count() by Properties['tenant.id'] завершается ошибкой и как ее исправить?
+options:
+- id: a
+  text: AppTraces не может хранить пользовательские атрибуты spans или журналов
+- id: b
+  text: Properties['tenant.id'] возвращает значение типа dynamic. Преобразуйте его с помощью tostring(Properties['tenant.id']) перед группировкой
+- id: c
+  text: Перед extend нужно использовать render timechart
+- id: d
+  text: Заменить Properties на ContainerLogV2
+explanation:
+  correct: Для группировки summarize в KQL требуются скалярные типы, а не значения dynamic. Преобразование с помощью tostring(Properties['tenant.id']) позволяет использовать значение для группировки.
+  wrong:
+    a: AppTraces автоматически записывает пользовательские атрибуты в столбец Properties в формате JSON.
+    c: render timechart должен находиться в конце конвейера, а не перед extend.
+    d: ContainerLogV2 хранит необработанные строки stdout контейнера, а не структурированные данные Application Insights AppTraces.

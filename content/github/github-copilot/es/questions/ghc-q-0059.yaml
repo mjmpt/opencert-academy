@@ -1,0 +1,20 @@
+id: ghc-q-0059
+exam: github-copilot
+lang: es
+scenario: Detrás de una VPN corporativa y un proxy HTTP, las sugerencias de código en línea fallan en VS Code. El comando `curl --verbose -x http://proxy.corp:8080 -i -L https://copilot-proxy.githubusercontent.com/_ping` falla con un error de revocación del certificado y solo funciona al añadir `--insecure`.
+question: ¿Cuál es la causa raíz y cómo se debe corregir?
+options:
+- id: a
+  text: Mantener `--insecure` habilitado permanentemente en producción porque los endpoints de Copilot usan certificados autofirmados que no son de confianza
+- id: b
+  text: Las sugerencias de GitHub Copilot requieren tráfico HTTP por el puerto 80; desactiva HTTPS en VS Code
+- id: c
+  text: El almacén de confianza de la estación de trabajo no contiene el certificado CA raíz o intermedio del proxy corporativo; instala correctamente el certificado CA corporativo en lugar de dejar desactivadas las comprobaciones TLS
+- id: d
+  text: Probar `api.githubcopilot.com/_ping` y eliminar la URL del proxy de la configuración del sistema operativo
+explanation:
+  correct: Cuando una prueba con `curl` falla en la validación o revocación del certificado y solo funciona con `--insecure`, el cliente no confía en la CA del proxy que inspecciona el tráfico TLS; instala correctamente el certificado CA corporativo en lugar de omitir las comprobaciones SSL.
+  wrong:
+    a: Omitir permanentemente la verificación del certificado expone los tokens y el código al riesgo de ataques de intermediario.
+    b: Copilot requiere HTTPS por el puerto 443, nunca HTTP sin cifrar.
+    d: '`api.githubcopilot.com/_ping` prueba la conectividad de Chat, mientras que `copilot-proxy.githubusercontent.com/_ping` prueba las sugerencias de código; ninguna de las dos pruebas resuelve el problema de una CA de proxy que no es de confianza.'

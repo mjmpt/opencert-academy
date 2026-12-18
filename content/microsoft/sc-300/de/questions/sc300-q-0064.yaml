@@ -1,0 +1,16 @@
+id: sc300-q-0064
+exam: sc-300
+lang: de
+scenario: "Im Identity Secure Score empfiehlt eine Verbesserungsaktion das Aktivieren eines Microsoft Entra ID-Schutzsteuerelements, das Ihre Organisation bereits über einen genehmigten Identitätsanbieter eines Drittanbieters durchsetzt. Der CISO möchte, dass der Prozentwert des Identity Secure Score diese ausgleichende Maßnahme genau widerspiegelt."
+question: "Was sollte ein Security Administrator bei dieser Verbesserungsaktion tun?"
+options:
+  - { id: a, text: "Die Verbesserungsaktion aus dem Mandanten löschen" }
+  - { id: b, text: "Service Support Administrator zuweisen, wodurch automatisch alle Aktionen als Abgeschlossen markiert werden" }
+  - { id: c, text: "7 Tage warten, bis Identity Secure Score Drittanbieter-Appliances automatisch überprüft" }
+  - { id: d, text: "Den Status der Verbesserungsaktion auf Durch Drittanbieter behoben (oder Durch alternative Risikominderung behoben) ändern" }
+explanation:
+  correct: "Security Administrators (oder SharePoint/Global Administrators) können den Status einer Verbesserungsaktion auf Durch Drittanbieter behoben oder Durch alternative Risikominderung behoben setzen, sodass Identity Secure Score eine genaue Sicherheitsbewertung gutschreibt."
+  wrong:
+    a: "Integrierte Verbesserungsaktionen können nicht aus Identity Secure Score gelöscht werden."
+    b: "Service Support Administrator hat nur Lesezugriff auf Identity Secure Score und kann den Status von Verbesserungsaktionen nicht aktualisieren."
+    c: "Microsoft Entra kann Konfigurationen externer Drittanbieter nicht automatisch prüfen."

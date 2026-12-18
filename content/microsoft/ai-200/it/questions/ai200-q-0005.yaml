@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: it
+scenario: Un Dockerfile del servizio AI inizia con FROM myacr.azurecr.io/base/python-ml:3.11. Per motivi di sicurezza, l'immagine dell'applicazione deve essere ricreata ed eseguire automaticamente pytest ogni volta che l'immagine di base riceve patch di sicurezza per il sistema operativo.
+question: Che cosa dovresti configurare in Azure Container Registry?
+options:
+- id: a
+  text: Un ACR Task con più passaggi e il trigger di aggiornamento dell'immagine di base abilitato
+- id: b
+  text: Un criterio Premium di conservazione dei manifest senza tag
+- id: c
+  text: Uno slot di distribuzione di App Service con scambio automatico abilitato
+- id: d
+  text: Un comando az acr build eseguito una sola volta in uno script shell locale
+explanation:
+  correct: Un ACR Task persistente con più passaggi e trigger per l'immagine di base abilitati monitora l'immagine specificata in FROM, ricrea l'immagine, esegue il passaggio del container di test e la invia al registry solo se i test hanno esito positivo.
+  wrong:
+    b: I criteri di conservazione eliminano i vecchi manifest senza tag e non attivano la ricreazione delle immagini.
+    c: Gli slot di distribuzione di App Service gestiscono gli scambi delle app Web in esecuzione, non la ricreazione delle immagini container quando vengono applicate patch all'immagine di base upstream.
+    d: az acr build è un quick task manuale e non mantiene un trigger che monitora le immagini di base upstream.

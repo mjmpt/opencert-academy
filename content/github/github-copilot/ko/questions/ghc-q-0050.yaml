@@ -1,0 +1,20 @@
+id: ghc-q-0050
+exam: github-copilot
+lang: ko
+scenario: 프런트엔드 팀이 `/api/product/{id}`를 가져오는 React product-details component를 만들고 있으며, 실제 production backend에 연결하지 않고 데이터 렌더링과 API 오류 상태를 모두 검증하는 자동화된 end-to-end browser test가 필요합니다.
+question: 팀은 Copilot에 이러한 E2E test를 작성하도록 어떻게 요청해야 하나요?
+options:
+- id: a
+  text: '`README.md`에 inline ghost text를 사용해 수동 클릭 단계를 문서화하기'
+- id: b
+  text: Playwright(또는 Cypress/Selenium)를 지정하고 `#file`로 기존 test 파일을 참조하며 성공 및 오류 사례의 API response를 mock하도록 지시하기
+- id: c
+  text: mock 없이 Playwright를 실제 production checkout database에 직접 연결하기
+- id: d
+  text: '`copilot init`을 사용해 CSS 파일에서 Playwright assertion을 자동 생성하기'
+explanation:
+  correct: GitHub의 E2E testing cookbook은 Playwright 같은 test framework를 지정하고, `#file`로 예시 test를 참조하며, API response를 mock해 동적 DOM 상태를 검증하는 방법을 보여줍니다.
+  wrong:
+    a: README의 수동 단계로는 CI에서 자동화된 E2E 검증을 실행할 수 없습니다.
+    c: E2E component test는 실제 production 데이터 대신 API endpoint를 mock하거나 격리된 test fixture를 사용해야 합니다.
+    d: '`copilot init`은 custom instruction 파일을 생성하며 Playwright E2E test suite를 만들지는 않습니다.'

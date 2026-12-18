@@ -1,0 +1,20 @@
+id: ai200-q-0001
+exam: ai-200
+lang: it
+scenario: Un team AI platform ha bisogno di uno storage privato per container con connettività Azure Private Link e replica geografica tra East US 2 e West Europe.
+question: Quale livello di servizio di Azure Container Registry dovresti predisporre?
+options:
+- id: a
+  text: Premium
+- id: b
+  text: Standard
+- id: c
+  text: Basic
+- id: d
+  text: Consumption
+explanation:
+  correct: Il livello Premium di Azure Container Registry aggiunge endpoint privati Private Link, replica geografica, content trust e criteri di conservazione dei manifest senza tag.
+  wrong:
+    b: Standard supporta i carichi di lavoro di produzione in una singola area geografica, ma non include Private Link né la replica geografica.
+    c: Basic è pensato per carichi di lavoro di sviluppo e test di piccole dimensioni e non include Private Link né la replica geografica.
+    d: Consumption è un piano serverless per Azure Functions e Container Apps, non uno SKU di ACR.

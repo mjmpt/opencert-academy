@@ -1,0 +1,20 @@
+id: sc100-q-0021
+exam: sc-100
+lang: zh-hant
+scenario: 某公司希望規定，即使是作用中的 Global Administrator 或 Conditional Access Administrator，在修改任何 Conditional Access 原則之前，也必須先從合規 PAW 通過新的抗網路釣魚 FIDO2 驗證。
+question: 哪項 Microsoft Entra 控制項能在精確的權限層級強制執行此步驟升級要求？
+options:
+- id: a
+  text: Microsoft Entra Protected Actions，繫結至 Conditional Access Authentication Context
+- id: b
+  text: 適用於 Teams 共用頻道的 B2B Direct Connect
+- id: c
+  text: 針對儲存體帳戶使用 Azure Policy AuditIfNotExists
+- id: d
+  text: Microsoft Purview Communication Compliance
+explanation:
+  correct: Protected Actions 會將 Conditional Access Authentication Context 直接附加至敏感的 Entra 目錄權限，例如建立或更新 Conditional Access 原則，並在執行前強制套用步驟升級控制項。
+  wrong:
+    b: B2B Direct Connect 可啟用跨租用戶 Teams 共用頻道的互連。
+    c: Azure Policy 會評估 Azure ARM 資源，不會評估 Entra Conditional Access 修改。
+    d: Communication Compliance 會檢查訊息和 Copilot 文字是否違反原則。

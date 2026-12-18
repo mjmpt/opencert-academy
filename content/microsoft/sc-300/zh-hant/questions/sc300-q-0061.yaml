@@ -1,0 +1,20 @@
+id: sc300-q-0061
+exam: sc-300
+lang: zh-hant
+scenario: 執行 Microsoft Entra ID P2 的組織，為符合法規要求，必須將所有 Sign-in 和 Audit logs 保留 3 年，並存放在成本最低的不可變封存中，同時也要能使用 KQL 互動式查詢最近 90 天的資料。
+question: 應設定哪兩個 Diagnostic settings 目的地？
+options:
+- id: a
+  text: 封存至 Azure Storage account（用於低成本保存 3 年以符合法規要求），並傳送至 Log Analytics workspace（用於 KQL 查詢最近 90 天的資料）
+- id: b
+  text: 僅限 Azure Event Hubs
+- id: c
+  text: 僅限 Log Analytics workspace，且保留 7 天
+- id: d
+  text: 依賴 Microsoft Entra 入口網站的預設保留期限
+explanation:
+  correct: Azure Storage 可提供成本最低的長期法規遵循封存，而 Log Analytics 可支援互動式 KQL 查詢，以及 Azure Monitor 警示和活頁簿。
+  wrong:
+    b: Event Hubs 會即時將記錄串流至外部 SIEM，但不提供 3 年儲存空間或原生 KQL。
+    c: Log Analytics 僅保留 7 天，無法滿足 3 年和 90 天的要求。
+    d: Microsoft Entra ID P2 的預設保留期限僅為 30 天。

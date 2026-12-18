@@ -1,0 +1,20 @@
+id: ai200-q-0025
+exam: ai-200
+lang: pt-br
+scenario: Sua tabela vetorial PostgreSQL cresceu para 30 milhões de embeddings com 1536 dimensões, muito além da RAM disponível no servidor, e as consultas HNSW agora sofrem com alta latência de E/S em disco.
+question: Qual extensão de indexação do Azure Database for PostgreSQL foi projetada para cargas de trabalho vetoriais em grande escala que excedem a RAM?
+options:
+- id: a
+  text: pg_diskann usando um índice DiskANN
+- id: b
+  text: GIN com jsonb_path_ops
+- id: c
+  text: IVFFlat criado em uma tabela vazia com probes definido como 1
+- id: d
+  text: Varredura sequencial de cosseno sem índice
+explanation:
+  correct: A extensão pg_diskann da Microsoft usa indexação de grafos quantizados otimizada para SSD (DiskANN) para manter alto recall e baixa latência quando os conjuntos de dados vetoriais excedem a RAM.
+  wrong:
+    b: Índices GIN são para JSONB e tokens de pesquisa de texto, não para vetores float de alta dimensionalidade.
+    c: Criar IVFFlat em uma tabela vazia prejudica o clustering, e probes=1 resulta em recall baixo.
+    d: Varreduras sequenciais leem todas as linhas em disco e ficam proibitivamente lentas com 30 milhões de linhas.

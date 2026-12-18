@@ -1,0 +1,20 @@
+id: ai200-q-0030
+exam: ai-200
+lang: ko
+scenario: AI 서비스에서 1 TB가 넘는 Azure Managed Redis 캐시가 필요합니다. 사용자 feature vector 중 15%는 지속적으로 액세스되고 85%는 오래된 기록으로 거의 액세스되지 않으며, 비용 절감을 위해 약간의 tail latency 변동은 허용할 수 있습니다.
+question: 이 액세스 패턴에 적합한 Azure Managed Redis tier는 무엇인가요?
+options:
+- id: a
+  text: Balanced
+- id: b
+  text: Flash Optimized
+- id: c
+  text: Compute Optimized
+- id: d
+  text: Memory Optimized
+explanation:
+  correct: Flash Optimized는 데이터의 약 20%를 RAM에, 80%를 NVMe flash storage에 저장하며, 대규모 hot/cold 데이터 세트에 낮은 GB당 비용을 제공합니다.
+  wrong:
+    a: Balanced는 모든 데이터를 RAM에 보관하고 memory-to-vCPU 비율이 4:1이므로 수 테라바이트 규모의 cold 데이터 세트에는 비용이 더 높습니다.
+    c: Compute Optimized는 NVMe 스토리지 용량보다 극한의 처리량을 위해 RAM에서 GB당 vCPU와 shard 수를 극대화합니다.
+    d: Memory Optimized는 모든 데이터를 RAM에 보관하고 GB당 vCPU 수를 줄이며, cold 값을 NVMe flash로 계층화하지 않습니다.

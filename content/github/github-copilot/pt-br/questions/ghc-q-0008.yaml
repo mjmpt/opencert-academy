@@ -1,0 +1,20 @@
+id: ghc-q-0008
+exam: github-copilot
+lang: pt-br
+scenario: Uma equipe de plataforma corporativa quer operar o GitHub Copilot de forma responsável em 40 microsserviços, aplicando padrões de codificação consistentes, responsabilização humana nos pull requests e visibilidade de auditoria de longo prazo por mais de 180 dias.
+question: Qual combinação de práticas alcança os três objetivos operacionais?
+options:
+- id: a
+  text: Desativar o CodeQL nos workflows do cloud agent e medir o sucesso da equipe estritamente pelo número de linhas inline aceitas
+- id: b
+  text: Criar um arquivo local .copilotignore, habilitar --allow-all em CI e consultar logs locais do IDE no log de auditoria corporativo
+- id: c
+  text: Tratar os resumos de pull request do Copilot como aprovação legal e estender a retenção do log de auditoria do GitHub para cinco anos nas configurações da UI
+- id: d
+  text: Armazenar regras em .github/copilot-instructions.md, exigir aprovações humanas de PR por meio de rulesets e transmitir logs de auditoria para um SIEM
+explanation:
+  correct: Instruções personalizadas com controle de versão padronizam as orientações, rulesets de branch aplicam a revisão humana e a transmissão dos logs de auditoria para um SIEM preserva os eventos por mais tempo que o período de retenção de 180 dias do GitHub.
+  wrong:
+    a: Desativar o CodeQL enfraquece a validação, e a contagem bruta de linhas aceitas não mede a qualidade nem a segurança do código.
+    b: As exclusões de conteúdo do GitHub não são controladas por .copilotignore, --allow-all enfraquece o princípio do menor privilégio e os prompts do IDE local não aparecem nos logs de auditoria.
+    c: Os resumos de PR não substituem a aprovação humana, e o GitHub retém os logs de auditoria por 180 dias, a menos que sejam transmitidos externamente.

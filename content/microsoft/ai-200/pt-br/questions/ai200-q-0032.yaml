@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: pt-br
+scenario: Você implanta um cluster Azure Managed Redis para uma API de busca de produtos com IA e, em seguida, tenta executar FT.CREATE para definir um índice vetorial, mas recebe um erro de comando desconhecido.
+question: Por que FT.CREATE falhou?
+options:
+- id: a
+  text: A persistência RDB precisa ser desativada antes de executar FT.CREATE
+- id: b
+  text: FT.CREATE só funciona pela porta não criptografada 6379
+- id: c
+  text: RediSearch indexa apenas Redis Strings, não Hashes nem JSON
+- id: d
+  text: A busca vetorial requer o módulo RediSearch, que precisa ser habilitado ao criar a instância Azure Managed Redis
+explanation:
+  correct: RediSearch (e RedisJSON, se você armazenar JSON) precisa ser habilitado durante o provisionamento do Azure Managed Redis, pois não é possível adicionar módulos a um cluster em execução já existente.
+  wrong:
+    a: A persistência RDB é compatível com RediSearch e não impede FT.CREATE.
+    b: Azure Managed Redis usa a porta TLS 10000 para todos os comandos, inclusive FT.CREATE.
+    c: RediSearch indexa Redis Hashes (ON HASH) e documentos Redis JSON (ON JSON).

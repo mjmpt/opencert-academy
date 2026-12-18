@@ -1,0 +1,20 @@
+id: sc300-q-0064
+exam: sc-300
+lang: zh-hans
+scenario: 在 Identity Secure Score 中，某项改进操作建议启用一项 Microsoft Entra ID Protection 控件，而组织已经通过经批准的第三方身份供应商实施该控件。CISO 希望 Identity Secure Score 百分比准确反映这一补偿性控件。
+question: 安全管理员应如何处理该改进操作？
+options:
+- id: a
+  text: 从租户中删除该改进操作
+- id: b
+  text: 分配 Service Support Administrator，该角色会自动将所有操作标记为 Completed
+- id: c
+  text: 等待 7 天，让 Identity Secure Score 自动检查第三方供应商设备
+- id: d
+  text: 将改进操作状态更改为 Resolved through third party（通过第三方解决）或 Resolved through alternate mitigation（通过其他缓解措施解决）
+explanation:
+  correct: 安全管理员（或 SharePoint 管理员/全局管理员）可以将改进操作的状态设为 Resolved through third party 或 Resolved through alternate mitigation，使 Identity Secure Score 准确计入安全态势分数。
+  wrong:
+    a: 无法从 Identity Secure Score 中删除内置改进操作。
+    b: Service Support Administrator 对 Identity Secure Score 具有只读访问权限，无法更新改进操作状态。
+    c: Microsoft Entra 无法自动检查外部第三方供应商的配置。

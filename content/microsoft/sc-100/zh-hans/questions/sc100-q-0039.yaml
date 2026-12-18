@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: zh-hans
+scenario: 某制造工厂运行使用 Modbus 和 S7comm 通信的旧式 PLC 和 SCADA HMI。工厂工程团队禁止在 Level 1 和 Level 2 OT 网络中安装终端代理或运行主动漏洞探测。
+question: 应如何设计 OT/ICS 资产发现和威胁监控？
+options:
+- id: a
+  text: 直接在 PLC 上安装 Microsoft Defender for Endpoint Windows 代理
+- id: b
+  text: 每晚在 PLC 子网中安排 Nmap 和 Nessus 主动端口扫描
+- id: c
+  text: 部署被动式 Microsoft Defender for IoT OT 传感器，将其连接到仅接收流量的 SPAN 端口或网络 TAP，并通过 Level 3.5 DMZ 代理路由遥测数据
+- id: d
+  text: 将 Level 1 PLC 管理端口直接连接到公开 Azure IP 地址
+explanation:
+  correct: Defender for IoT OT 传感器通过 SPAN/TAP 端口执行 100% 被动式深度数据包检测，不发送主动数据包，也不在脆弱的 PLC 上安装代理，并通过 Level 3.5 DMZ 代理报告数据。
+  wrong:
+    a: PLC 使用专有固件，无法托管 Windows/Linux EDR 代理。
+    b: 主动端口扫描经常会使旧式 PLC 崩溃，并中断工厂的物理运行。
+    d: 将 Level 1 OT 控制器直接暴露到互联网违反 Purdue Model 分段原则。

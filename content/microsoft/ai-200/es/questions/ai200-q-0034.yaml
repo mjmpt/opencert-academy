@@ -1,0 +1,20 @@
+id: ai200-q-0034
+exam: ai-200
+lang: es
+scenario: Una instancia de Azure Managed Redis almacena embeddings calculados del catálogo de productos que tardan tres horas en regenerarse. Quiere que la caché se recupere automáticamente si fallan tanto los nodos primarios como los de réplica.
+question: ¿Qué configuración protege esos embeddings contra el desalojo silencioso y la pérdida de datos?
+options:
+- id: a
+  text: Establezca maxmemory-policy en allkeys-lru y deshabilite la persistencia
+- id: b
+  text: Habilite la persistencia RDB o AOF y establezca maxmemory-policy en noeviction
+- id: c
+  text: Use volatile-lru con TTL de 60 segundos y sin persistencia
+- id: d
+  text: Cambie a una caché de desarrollo no agrupada en clúster y sin alta disponibilidad
+explanation:
+  correct: Las instantáneas RDB o la persistencia AOF reconstruyen los datos de la caché después de fallos catastróficos, mientras que noeviction evita que Redis elimine silenciosamente los vectores del catálogo cuando hay presión de memoria.
+  wrong:
+    a: allkeys-lru desaloja silenciosamente los vectores almacenados cuando se llena la memoria, y deshabilitar la persistencia hace que se pierda todo en caso de fallo.
+    c: Los TTL de 60 segundos hacen que los embeddings caduquen cada minuto, sin recuperación desde una copia de respaldo.
+    d: Deshabilitar la alta disponibilidad reduce la disponibilidad y no conserva los datos en disco.

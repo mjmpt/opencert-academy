@@ -1,0 +1,20 @@
+id: sc100-q-0041
+exam: sc-100
+lang: zh-hans
+scenario: 某组织在 Azure Kubernetes Service (AKS) 和 Azure Container Registry (ACR) 上运行微服务。审计人员指出了三项风险：管理员仍在下载本地管理员 kubeconfig，绕过 Entra MFA；Pod 会拉取 Docker Hub 上的公共映像；机密以 base64 编码的形式存储在 etcd 中。
+question: 哪组 AKS 和 ACR 控件可以修复这三项问题？
+options:
+- id: a
+  text: 启用 Entra ID + Kubernetes RBAC，并使用 --disable-local-accounts 禁用本地帐户；通过 Azure Policy 强制实施允许的注册表，将其指向专用 ACR；使用 Key Vault CSI Driver + Entra Workload ID 挂载机密
+- id: b
+  text: 启用 ACR Admin 用户帐户，并在 Pod 环境变量中共享其密码
+- id: c
+  text: '使用 privileged: true 和 hostNetwork: true 运行所有容器'
+- id: d
+  text: 允许匿名拉取 Docker Hub 映像，并每周轮换本地 kubeconfig
+explanation:
+  correct: 禁用本地帐户可在 kubectl 上强制执行 Entra MFA/PIM；AKS 的 Azure Policy 可阻止从专用 ACR 以外的不可信注册表拉取映像；Entra Workload ID + Key Vault CSI Driver 可避免在 etcd 中存储明文机密。
+  wrong:
+    b: 启用 ACR Admin 用户并将凭据注入环境变量会暴露静态机密。
+    c: 启用特权的容器和主机网络会导致攻击者立即逃逸到节点。
+    d: 允许从任意公共注册表拉取映像并使用本地 kubeconfig，会留下供应链和 MFA 绕过漏洞。

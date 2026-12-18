@@ -1,0 +1,20 @@
+id: sc100-q-0039
+exam: sc-100
+lang: es
+scenario: Una planta de fabricación opera PLC y HMI SCADA heredados que se comunican mediante Modbus y S7comm. El equipo de ingeniería de planta prohíbe instalar agentes de endpoint o ejecutar sondeos activos de vulnerabilidades dentro de las redes OT de nivel 1 y nivel 2.
+question: ¿Cómo debería diseñar la detección de activos OT/ICS y la supervisión de amenazas?
+options:
+- id: a
+  text: Instalar agentes de Microsoft Defender for Endpoint para Windows directamente en los PLC
+- id: b
+  text: Programar análisis activos de puertos con Nmap y Nessus cada noche en toda la subred de PLC
+- id: c
+  text: Implementar sensores OT pasivos de Microsoft Defender for IoT conectados a puertos SPAN de solo recepción o a network TAP, y enrutar la telemetría a través de un proxy DMZ de nivel 3.5
+- id: d
+  text: Conectar directamente los puertos de administración de PLC de nivel 1 a direcciones IP públicas de Azure
+explanation:
+  correct: Los sensores OT de Defender for IoT realizan inspección profunda de paquetes 100 % pasiva mediante puertos SPAN o TAP, sin enviar paquetes activos ni instalar agentes en PLC frágiles, y notifican a través de un proxy DMZ de nivel 3.5.
+  wrong:
+    a: Los PLC ejecutan firmware propietario y no pueden alojar agentes EDR de Windows/Linux.
+    b: El análisis activo de puertos suele bloquear los PLC heredados e interrumpir las operaciones físicas de la planta.
+    d: Exponer directamente a Internet los controladores OT de nivel 1 infringe la segmentación del modelo Purdue.

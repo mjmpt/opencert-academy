@@ -1,0 +1,20 @@
+id: ai200-q-0038
+exam: ai-200
+lang: fr
+scenario: Vous ajoutez un nouvel abonnement à une rubrique Azure Service Bus et créez un CorrelationFilter correspondant à region='eu'. Cependant, des messages dont la région est 'us' arrivent quand même dans l’abonnement.
+question: Pourquoi des messages qui ne correspondent pas au filtre sont-ils tout de même livrés à l’abonnement ?
+options:
+- id: a
+  text: Les filtres de corrélation effectuent une recherche de sous-chaîne au lieu d’une égalité exacte
+- id: b
+  text: La règle $Default TrueFilter n’a pas été supprimée de l’abonnement
+- id: c
+  text: La propriété region a été placée dans application_properties au lieu du corps JSON
+- id: d
+  text: La détection des doublons doit être activée avant l’évaluation des filtres de corrélation
+explanation:
+  correct: Les nouveaux abonnements incluent une règle $Default (TrueFilter 1=1) qui correspond à tous les messages ; comme les règles sont combinées avec OR, vous devez supprimer $Default lorsque vous ajoutez des filtres personnalisés.
+  wrong:
+    a: Les filtres de corrélation effectuent une correspondance rapide et exacte par égalité, pas une recherche de sous-chaîne.
+    c: Les filtres Service Bus évaluent les propriétés système et application_properties, jamais le corps du message JSON.
+    d: La détection des doublons est indépendante des règles de filtrage des abonnements.

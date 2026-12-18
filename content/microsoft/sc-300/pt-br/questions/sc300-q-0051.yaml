@@ -1,0 +1,20 @@
+id: sc300-q-0051
+exam: sc-300
+lang: pt-br
+scenario: Uma organização colabora com um parceiro fabricante por meio de access packages do entitlement management. A política exige que, assim que a última atribuição de access package de um funcionário do fabricante expirar, a conta de convidado B2B seja imediatamente bloqueada para entrar e excluída 30 dias depois.
+question: Onde você configura esse comportamento de limpeza automatizada?
+options:
+- id: a
+  text: Em Identity > Protection > Authentication methods > Registration campaign
+- id: b
+  text: Em Identity > External Identities > External collaboration settings
+- id: c
+  text: Em Identity governance > Entitlement management > Settings > Manage the lifecycle of external users
+- id: d
+  text: Em Enterprise applications > Admin consent settings
+explanation:
+  correct: As configurações de ciclo de vida de usuários externos do entitlement management bloqueiam automaticamente a entrada quando o último access package expira e removem o usuário externo após o número de dias configurado.
+  wrong:
+    a: As campanhas de registro incentivam a configuração de MFA/passkey, não o desprovisionamento de convidados.
+    b: As configurações de colaboração externa controlam convites e permissões de leitura de convidados, não a exclusão automática após a expiração.
+    d: As configurações de consentimento do administrador controlam solicitações de aprovação do OAuth.

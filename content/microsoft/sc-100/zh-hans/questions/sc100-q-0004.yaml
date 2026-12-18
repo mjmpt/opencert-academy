@@ -1,0 +1,20 @@
+id: sc100-q-0004
+exam: sc-100
+lang: zh-hans
+scenario: 某企业在 Azure、本地 VMware 群集和 AWS EC2 上运行 Windows 和 Linux 服务器。他们希望使用一个 Azure 原生服务来协调定期 OS 更新评估和计划的补丁维护时段，而无需维护旧版 Log Analytics Automation 帐户。
+question: 你应评估并推荐哪种解决方案？
+options:
+- id: a
+  text: Microsoft Purview Data Lifecycle Management
+- id: b
+  text: Azure Site Recovery 恢复计划
+- id: c
+  text: Microsoft Defender External Attack Surface Management
+- id: d
+  text: Azure Update Manager 与 Azure Arc-enabled servers
+explanation:
+  correct: Azure Update Manager 可通过原生无代理方式，对 Azure VM 以及由 Azure Arc-enabled servers 管理的混合云和多云服务器进行 OS 更新评估和计划补丁部署。
+  wrong:
+    a: Purview Data Lifecycle Management 管理 Microsoft 365 中文档的保留和删除。
+    b: Azure Site Recovery 协调 VM 复制和灾难故障转移，不负责安排 OS 补丁部署。
+    c: Defender EASM 从外部视角发现面向互联网的资产。

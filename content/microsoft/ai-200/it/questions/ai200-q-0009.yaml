@@ -1,0 +1,20 @@
+id: ai200-q-0009
+exam: ai-200
+lang: it
+scenario: Un team di progettazione distribuisce in Azure Container Apps un worker in background che crea embedding di PDF, con minReplicas impostato su 0 per ridurre i costi durante la notte.
+question: Quale configurazione delle regole di scalabilità consente al worker di ridursi a zero repliche quando è inattivo e di aumentare nuovamente quando arriva del lavoro?
+options:
+- id: a
+  text: Una regola di scalabilità KEDA personalizzata azure-servicebus che monitora la profondità della coda
+- id: b
+  text: Una regola di scalabilità basata sull'utilizzo della memoria impostata all'80%
+- id: c
+  text: Una regola di scalabilità basata sull'utilizzo della CPU impostata al 70%
+- id: d
+  text: Nessuna regola di scalabilità configurata nella revisione
+explanation:
+  correct: Gli scaler KEDA personalizzati, come azure-servicebus, e le regole HTTP e TCP possono ridurre il numero di repliche a zero e riattivare il servizio quando arrivano eventi.
+  wrong:
+    b: Anche le regole di scalabilità della memoria non possono ridurre o aumentare il numero di repliche da zero.
+    c: Le regole di scalabilità della CPU non possono ridurre o aumentare il numero di repliche da zero, perché quando non ci sono repliche non sono disponibili dati di telemetria della CPU.
+    d: Senza regole di scalabilità per un worker in background, Container Apps non aumenta automaticamente il numero di repliche da zero quando arrivano messaggi in coda.

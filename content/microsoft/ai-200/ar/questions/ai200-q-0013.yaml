@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: ar
+scenario: يبقى إصدار Azure Container Apps منشور حديثًا عالقًا في حالة Activating، ولا تُرجع سجلات وحدة التحكم للتطبيق أي أسطر.
+question: ما الأمر الذي يعرض سبب فشل سحب صورة المنصة أو ربط السر أو probe؟
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: تسجل سجلات النظام في Container Apps ‏(--type system / ContainerAppSystemLogs_CL) أحداث دورة حياة المنصة، مثل إخفاقات سحب الصور من ACR وأخطاء مراجع Key Vault وإخفاقات probes.
+  wrong:
+    b: تلتقط سجلات وحدة التحكم ‏(--type console) بيانات stdout/stderr فقط بعد بدء تشغيل الحاوية.
+    c: لا يعرض سرد مستودعات ACR أخطاء تنشيط Container Apps.
+    d: يستهدف kubectl مجموعات AKS، وليس Azure Container Apps المُدارة.

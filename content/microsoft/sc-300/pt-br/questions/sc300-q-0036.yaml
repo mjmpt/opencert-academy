@@ -1,0 +1,20 @@
+id: sc300-q-0036
+exam: sc-300
+lang: pt-br
+scenario: Uma Azure Function usa uma identidade gerenciada atribuída pelo sistema e precisa da permissão de aplicativo Microsoft Graph User.Read.All para consultar atributos de departamento durante a noite.
+question: Como você concede permissões de aplicativo do Microsoft Graph a uma identidade gerenciada?
+options:
+- id: a
+  text: Abra App registrations, localize a identidade gerenciada e clique em Grant admin consent
+- id: b
+  text: Configure uma classificação de permissão de consentimento do usuário para User.Read.All
+- id: c
+  text: Atribua a função RBAC Security Reader no escopo da assinatura
+- id: d
+  text: Atribua o Graph appRoleAssignment diretamente à entidade de serviço da identidade gerenciada usando Microsoft Graph PowerShell ou API
+explanation:
+  correct: As identidades gerenciadas não aparecem em App registrations; as permissões de aplicativo do Microsoft Graph devem ser concedidas por meio de appRoleAssignment à entidade de serviço da identidade gerenciada, usando PowerShell ou a Graph API.
+  wrong:
+    a: As identidades gerenciadas não têm um objeto de registro de aplicativo na interface App registrations.
+    b: As classificações de consentimento do usuário regem permissões delegadas interativas de usuários, não funções de aplicativo de identidades gerenciadas.
+    c: As funções RBAC do Azure em uma assinatura não concedem permissões de diretório do Microsoft Graph.

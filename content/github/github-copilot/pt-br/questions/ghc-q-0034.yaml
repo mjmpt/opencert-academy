@@ -1,0 +1,20 @@
+id: ghc-q-0034
+exam: github-copilot
+lang: pt-br
+scenario: Durante o ciclo de vida de uma sugestão de código, uma resposta de saída contém uma função de 200 caracteres que corresponde de perto a um repositório público do GitHub, e a política da organização bloqueia sugestões que correspondam a código público.
+question: O que acontece com essa sugestão antes de chegar ao editor da IDE?
+options:
+- id: a
+  text: Ela aparece em texto vermelho e um arquivo de licença GPL é criado automaticamente no espaço de trabalho
+- id: b
+  text: Ela é truncada ou descartada durante o pós-processamento de saída e não é exibida para a desenvolvedora
+- id: c
+  text: Ela ignora o pós-processamento e é gravada diretamente no log de auditoria empresarial
+- id: d
+  text: A função é convertida automaticamente em um script Python
+explanation:
+  correct: Quando o bloqueio de correspondências com código público está ativado, o pós-processamento de saída descarta ou trunca sugestões que correspondam ou sejam muito semelhantes a código público do GitHub, com cerca de 150 caracteres ou mais.
+  wrong:
+    a: O Copilot não destaca sugestões bloqueadas em vermelho nem cria arquivos de licença automaticamente.
+    c: A política de bloqueio impede que a correspondência seja entregue e não grava código da IDE nos logs de auditoria.
+    d: O filtro de código público nunca aciona silenciosamente uma tradução de linguagem.

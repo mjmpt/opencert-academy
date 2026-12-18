@@ -1,0 +1,16 @@
+id: sc100-q-0013
+exam: sc-100
+lang: fr
+scenario: "Un SOC trie actuellement les alertes des terminaux et de messagerie dans Microsoft Defender XDR tout en enquêtant sur les alertes de pare-feu Palo Alto et AWS CloudTrail dans Microsoft Sentinel. Les analystes perdent du temps à basculer entre deux portails et des incidents dupliqués."
+question: "Quel changement architectural unifie la gestion des incidents, Advanced Hunting et l'investigation inter-domaines dans une console unique ?"
+options:
+  - { id: a, text: "Intégrer l'espace de travail Microsoft Sentinel dans la plateforme unifiée d'opérations de sécurité du portail Microsoft Defender" }
+  - { id: b, text: "Décommissionner Microsoft Defender XDR et ingérer uniquement les journaux syslog bruts des pare-feu dans Azure Storage" }
+  - { id: c, text: "Exporter les alertes Sentinel vers une liste SharePoint chaque matin" }
+  - { id: d, text: "Déployer un espace de travail Log Analytics distinct par service sans accès de requête inter-espaces" }
+explanation:
+  correct: "La connexion de Microsoft Sentinel au portail Microsoft Defender offre une file d'incidents unifiée, des chronologies d'entités combinées et un Advanced Hunting KQL unifié sur la télémétrie SIEM et XDR."
+  wrong:
+    b: "Décommissionner Defender XDR supprime la détection approfondie sur les terminaux, l'identité et la messagerie ainsi que l'interruption automatique des attaques."
+    c: "Les listes SharePoint manuelles rompent la corrélation en temps réel et les SLA de réponse."
+    d: "Multiplier les espaces de travail aggrave la fragmentation et bloque la corrélation unifiée."

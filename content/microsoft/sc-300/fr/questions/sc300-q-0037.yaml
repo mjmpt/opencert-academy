@@ -1,0 +1,16 @@
+id: sc300-q-0037
+exam: sc-300
+lang: fr
+scenario: "Des employés à distance doivent accéder depuis un navigateur à une application web IIS interne qui utilise l'authentification Windows intégrée (IWA), sans ouvrir de ports entrants sur le pare-feu ni déployer de client VPN."
+question: "Quelle fonctionnalité Microsoft Entra devez-vous déployer ?"
+options:
+  - { id: a, text: "Microsoft Entra Application Proxy avec Kerberos Constrained Delegation (KCD)" }
+  - { id: b, text: "Microsoft Entra Cloud Sync" }
+  - { id: c, text: "Authentification unique (SSO) basée sur un mot de passe" }
+  - { id: d, text: "Synchronisation interlocataire (Cross-tenant synchronization)" }
+explanation:
+  correct: "Microsoft Entra Application Proxy utilise des connecteurs de réseau privé uniquement sortants et KCD pour fournir la pré-authentification Entra et le SSO IWA aux applications HTTP/HTTPS internes sans aucun port entrant sur le pare-feu."
+  wrong:
+    b: "Cloud Sync synchronise les utilisateurs et groupes AD vers Entra ID ; il ne relaie pas les applications web."
+    c: "Le SSO basé sur un mot de passe rejoue les mots de passe de formulaire sur des pages de connexion SaaS et ne publie pas d'applications IIS internes à travers les pare-feu."
+    d: "La synchronisation interlocataire provisionne des utilisateurs B2B entre locataires Entra."

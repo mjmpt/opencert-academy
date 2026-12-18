@@ -1,0 +1,20 @@
+id: sc300-q-0064
+exam: sc-300
+lang: ko
+scenario: Identity Secure Score에서 개선 작업이 Microsoft Entra ID Protection 제어를 사용하도록 설정하라고 권장합니다. 그러나 조직은 이미 승인된 타사 ID 공급업체를 통해 해당 제어를 적용하고 있습니다. CISO는 이 보완 제어가 Identity Secure Score 백분율에 정확히 반영되기를 원합니다.
+question: Security Administrator는 해당 개선 작업에서 무엇을 해야 합니까?
+options:
+- id: a
+  text: 테넌트에서 개선 작업 삭제
+- id: b
+  text: Service Support Administrator를 할당하여 모든 작업을 자동으로 Completed로 표시
+- id: c
+  text: Identity Secure Score가 타사 공급업체 어플라이언스를 자동으로 검사하도록 7일간 대기
+- id: d
+  text: 개선 작업 상태를 Resolved through third party 또는 Resolved through alternate mitigation으로 변경
+explanation:
+  correct: Security Administrator(또는 SharePoint Administrator나 Global Administrator)는 개선 작업의 상태를 Resolved through third party 또는 Resolved through alternate mitigation으로 설정할 수 있으며, 이를 통해 Identity Secure Score에 정확한 보안 태세 점수가 반영됩니다.
+  wrong:
+    a: 기본 제공 개선 작업은 Identity Secure Score에서 삭제할 수 없습니다.
+    b: Service Support Administrator는 Identity Secure Score에 대한 읽기 전용 액세스 권한만 있으므로 개선 작업 상태를 업데이트할 수 없습니다.
+    c: Microsoft Entra는 외부 타사 공급업체의 구성을 자동으로 검사할 수 없습니다.

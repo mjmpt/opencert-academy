@@ -1,0 +1,16 @@
+id: sc100-q-0010
+exam: sc-100
+lang: it
+scenario: "Un'azienda che sta migrando 50 carichi di lavoro su Azure esegue attualmente tutto in un'unica sottoscrizione in cui i team applicativi detengono diritti Contributor sul firewall centrale e sull'area di lavoro Log Analytics. Lei sta progettando una topologia di landing zone Azure."
+question: "Dove dovrebbero risiedere l'Azure Firewall centrale, il DDoS Protection Plan e l'area di lavoro Log Analytics?"
+options:
+  - { id: a, text: "All'interno del gruppo di risorse di ciascuna landing zone applicativa affinché i team di prodotto li controllino" }
+  - { id: b, text: "All'interno di sottoscrizioni Platform dedicate (Connectivity e Management) sotto il gruppo di gestione Platform" }
+  - { id: c, text: "All'interno del gruppo di gestione Sandbox per risparmiare sulle licenze" }
+  - { id: d, text: "All'interno della sottoscrizione Identity insieme ai controller di dominio" }
+explanation:
+  correct: "Le landing zone Azure isolano il networking hub condiviso (Azure Firewall, DDoS Plan) nella sottoscrizione Platform Connectivity e la telemetria centrale (Log Analytics, Sentinel) nella sottoscrizione Platform Management."
+  wrong:
+    a: "Collocare controlli di sicurezza condivisi nelle sottoscrizioni applicative consente ai Contributor dei carichi di lavoro di modificare i firewall o eliminare i log."
+    c: "Le sottoscrizioni Sandbox sono ambienti non di produzione isolati senza connettività aziendale."
+    d: "La sottoscrizione Platform Identity è riservata esclusivamente ai servizi di directory principali come i controller di dominio AD DS."

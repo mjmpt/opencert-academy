@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: ja
+scenario: Python Function App には、サーバーレスの scale-to-zero 課金、Azure Database for PostgreSQL へのプライベートな仮想ネットワーク統合、インスタンスあたり 2048 MB、HTTP グループ向けの always-ready インスタンスが必要です。
+question: これらの要件をすべて満たす Azure Functions のホスティングプランはどれですか？
+options:
+- id: a
+  text: Classic Consumption plan
+- id: b
+  text: Static Web Apps managed functions
+- id: c
+  text: autoscale を設定しない Basic App Service Dedicated plan
+- id: d
+  text: Flex Consumption plan
+explanation:
+  correct: Flex Consumption はサーバーレスの scale-to-zero、VNet 統合、選択可能なメモリサイズ（512、2048、4096 MB）、グループごとの always-ready インスタンスをサポートします。
+  wrong:
+    a: Classic Consumption は VNet 統合、2048 MB のメモリ選択、always-ready インスタンスをサポートしません。
+    b: Static Web Apps managed functions は、カスタム VNet による PostgreSQL 統合や 2048 MB の Flex always-ready 設定をサポートしません。
+    c: Dedicated App Service plan は scale-to-zero に対応していません。

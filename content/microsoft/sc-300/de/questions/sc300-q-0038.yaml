@@ -1,0 +1,16 @@
+id: sc300-q-0038
+exam: sc-300
+lang: de
+scenario: "Bei einer Unternehmensanwendung ist Zuweisung erforderlich? auf Ja festgelegt, und sie ist der übergeordneten Gruppe SG-All-Engineering zugewiesen. Mitglieder der verschachtelten Sicherheitsgruppe SG-QA-Team innerhalb von SG-All-Engineering melden eine Fehlermeldung, dass sie der Anwendung nicht zugewiesen seien."
+question: "Warum werden Mitglieder von SG-QA-Team blockiert, und wie sollten Sie dies beheben?"
+options:
+  - { id: a, text: "SAML-Zertifikate sind abgelaufen; ein neues Signaturzertifikat hochladen" }
+  - { id: b, text: "Verschachtelte Gruppenmitgliedschaften werden bei Zuweisungen von Unternehmensanwendungen nicht ausgewertet; SG-QA-Team direkt zuweisen oder eine dynamische Benutzergruppe verwenden" }
+  - { id: c, text: "Unter Eigenschaften die Option Für Benutzer sichtbar? auf Nein setzen" }
+  - { id: d, text: "Die App zu einer Anwendungssammlung in Meine Apps hinzufügen" }
+explanation:
+  correct: "Zuweisungen von Microsoft Entra-Unternehmensanwendungen werden nicht auf verschachtelte Gruppen vererbt; Sie müssen untergeordnete Gruppen direkt zuweisen oder eine dynamische Benutzergruppe verwenden."
+  wrong:
+    a: "Ein abgelaufenes Zertifikat erzeugt bei allen Benutzern einen Signaturfehler, keinen Fehler wegen fehlender Zuweisung nur für Mitglieder verschachtelter Gruppen."
+    c: "Für Benutzer sichtbar? blendet lediglich die Kachel in Meine Apps aus und löst die Auswertung verschachtelter Gruppen nicht."
+    d: "Anwendungssammlungen organisieren Registerkarten in Meine Apps und gewähren keine Berechtigungen."

@@ -1,0 +1,20 @@
+id: sc300-q-0045
+exam: sc-300
+lang: es
+scenario: Un equipo de seguridad quiere mantener de forma continua la detección de shadow IT en portátiles Windows y macOS remotos, y bloquear sitios de almacenamiento en la nube no autorizados en esos endpoints sin implementar recopiladores de registros de firewall.
+question: ¿Qué integración debe habilitar en Microsoft Defender for Cloud Apps?
+options:
+- id: a
+  text: Microsoft Defender for Endpoint integration with Enforce app access
+- id: b
+  text: Manual firewall Snapshot reports only
+- id: c
+  text: Microsoft Entra Connect Health
+- id: d
+  text: Linked enterprise applications in My Apps
+explanation:
+  correct: La integración de Defender for Cloud Apps con Microsoft Defender for Endpoint transmite telemetría continua de detección de endpoints y aplica de forma nativa los bloqueos de aplicaciones no autorizadas.
+  wrong:
+    b: Los informes Snapshot requieren cargas manuales de registros y no pueden bloquear continuamente el tráfico de los endpoints.
+    c: Connect Health supervisa AD DS, AD FS y Connect Sync locales, no la detección de shadow IT en endpoints.
+    d: Los mosaicos vinculados en My Apps no detectan ni bloquean el tráfico web de shadow IT.

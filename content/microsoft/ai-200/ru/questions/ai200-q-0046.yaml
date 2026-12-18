@@ -1,0 +1,20 @@
+id: ai200-q-0046
+exam: ai-200
+lang: ru
+scenario: Разработчик включает локальную папку .venv для macOS с numpy и pydantic-core в zip-архив и отправляет его в Linux Python Function App без remote build, из-за чего при запуске возникают ошибки импорта.
+question: Как команде правильно развернуть зависимости Python?
+options:
+- id: a
+  text: Скопировать local.settings.json в корень zip-пакета
+- id: b
+  text: Добавить requirements.txt без локальных бинарных файлов macOS и развернуть приложение с remote build (--build-remote true или func azure functionapp publish)
+- id: c
+  text: Переименовать host.json в requirements.txt
+- id: d
+  text: Изменить FUNCTIONS_WORKER_RUNTIME на dotnet-isolated
+explanation:
+  correct: Remote build (Oryx) собирает и устанавливает совместимые с Linux wheels из requirements.txt в Azure, вместо отправки несовместимых нативных бинарных файлов macOS или Windows.
+  wrong:
+    a: local.settings.json предназначен только для локальной разработки и не собирает пакеты Python для Linux.
+    c: host.json настраивает поведение расширений среды выполнения и не может заменить requirements.txt.
+    d: Переход на dotnet-isolated нарушит выполнение Python.

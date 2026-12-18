@@ -1,0 +1,20 @@
+id: ai200-q-0003
+exam: ai-200
+lang: fr
+scenario: Les développeurs poussent souvent des builds mis à jour avec la balise dev vers un Azure Container Registry Premium, laissant des centaines de gigaoctets de manifestes orphelins sans balise.
+question: Comment supprimer automatiquement les manifestes sans balise datant de plus de 14 jours ?
+options:
+- id: a
+  text: Définir le mode de géoréplication sur lecture seule dans les régions secondaires
+- id: b
+  text: Verrouiller la balise dev avec write-enabled défini sur false
+- id: c
+  text: Activer une stratégie de rétention des manifestes sans balise, définie sur 14 jours, dans le registre Premium
+- id: d
+  text: Désactiver la signature Content Trust dans le registre
+explanation:
+  correct: ACR Premium prend en charge une stratégie de rétention UntaggedManifests qui supprime automatiquement les manifestes sans balise après le nombre de jours configuré.
+  wrong:
+    a: La géoréplication gère la disponibilité régionale et ne supprime pas les manifestes orphelins.
+    b: Le verrouillage d’une balise empêche le remplacement ou la suppression de l’image balisée, mais ne nettoie pas les manifestes qui ont été désassociés auparavant.
+    d: Content Trust contrôle la vérification des signatures des images, pas le nettoyage du stockage selon leur cycle de vie.

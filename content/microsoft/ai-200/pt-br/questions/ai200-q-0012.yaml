@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: pt-br
+scenario: Você aplica um manifesto Deployment e um manifesto de Service ClusterIP no AKS com kubectl apply. Todos os Pods aparecem como Running e Ready, mas as solicitações pelo Service falham e kubectl get endpoints mostra <none>.
+question: O que você deve verificar primeiro nos manifestos?
+options:
+- id: a
+  text: Se os valores de ConfigMap estão codificados em base64
+- id: b
+  text: Se a política de retenção do ACR está definida como 7 dias
+- id: c
+  text: Se az aks get-credentials usou --admin
+- id: d
+  text: Se Service.spec.selector corresponde aos rótulos do template do Pod no Deployment
+explanation:
+  correct: Um Kubernetes Service preenche os endpoints somente com Pods Ready cujos rótulos correspondem a Service.spec.selector. Endpoints vazios em Pods Ready indicam uma incompatibilidade de seletor.
+  wrong:
+    a: ConfigMaps armazenam chaves em texto simples e não controlam a seleção de rótulos entre Service e Pod.
+    b: As políticas de retenção do ACR não afetam a descoberta de endpoints do Kubernetes Service para Pods já em execução.
+    c: As credenciais do kubectl controlam o acesso do cliente à API, não a correspondência de endpoints feita pelo kube-proxy dentro do cluster.

@@ -1,0 +1,20 @@
+id: ai200-q-0013
+exam: ai-200
+lang: it
+scenario: Una revisione appena distribuita di Azure Container Apps rimane bloccata nello stato Activating e i log della console dell'applicazione non restituiscono righe.
+question: Quale comando mostra il motivo di un errore di pull dell'immagine, associazione dei secret o delle probe della piattaforma?
+options:
+- id: a
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type system
+- id: b
+  text: az containerapp logs show --name my-app --resource-group rg-ai --type console
+- id: c
+  text: az acr repository list --name myacr
+- id: d
+  text: kubectl get endpoints -n default
+explanation:
+  correct: I log di sistema di Container Apps (--type system / ContainerAppSystemLogs_CL) registrano eventi del ciclo di vita della piattaforma, come errori di pull da ACR, errori dei riferimenti a Key Vault e problemi delle probe.
+  wrong:
+    b: I log della console (--type console) acquisiscono solo stdout/stderr dopo l'avvio del container.
+    c: Elencare i repository ACR non mostra gli errori di attivazione di Container Apps.
+    d: kubectl si rivolge ai cluster AKS, non ad Azure Container Apps gestito.

@@ -1,0 +1,16 @@
+id: sc100-q-0018
+exam: sc-100
+lang: fr
+scenario: "Une entreprise déploie 40 agents d'IA autonomes sur Copilot Studio et des applications Azure personnalisées. Actuellement, tous les agents partagent un même secret standard d'Entra App Registration, sans parrain désigné ni stratégie Conditional Access spécifique aux agents."
+question: "Quelle architecture Microsoft Entra devez-vous concevoir pour gouverner ces agents d'IA ?"
+options:
+  - { id: a, text: "Créer 40 comptes utilisateurs Active Directory sur site synchronisés avec des mots de passe sans expiration" }
+  - { id: b, text: "Adopter Microsoft Entra Agent ID avec des Agent Identity Blueprints, des parrains humains attribués, une portée OAuth OBO et Conditional Access for Agent Identities" }
+  - { id: c, text: "Intégrer un même nom d'utilisateur et mot de passe Global Administrator dans le prompt de chaque agent" }
+  - { id: d, text: "Désactiver Conditional Access sur l'ensemble du tenant afin que les agents ne rencontrent jamais d'erreurs de jeton" }
+explanation:
+  correct: "Microsoft Entra Agent ID fournit des identités d'agents dédiées dérivées de blueprints avec des parrains humains, une portée déléguée OBO, des stratégies d'inactivité et des règles Conditional Access ciblant les agents à risque."
+  wrong:
+    a: "Les comptes utilisateurs AD sur site ne disposent ni de la filiation des agent blueprints, ni de la sémantique OBO/MCP, ni de l'évaluation du risque des agents."
+    c: "Intégrer des identifiants Global Admin dans les prompts crée un risque immédiat de compromission à l'échelle du tenant."
+    d: "Désactiver Conditional Access supprime l'évaluation des stratégies Zero Trust sur tout le tenant."

@@ -1,0 +1,16 @@
+id: sc300-q-0010
+exam: sc-300
+lang: zh-hans
+scenario: "一位已受邀并获得 SharePoint 和 Teams 权限的外部 B2B 合作伙伴更换了公司，现使用新的企业电子邮件地址。您必须完整保留其所有现有权限和 Teams 历史记录。"
+question: "您应在 Microsoft Entra 管理中心执行什么操作？"
+options:
+  - { id: a, text: "删除该来宾账户并发送新的 B2B 邀请" }
+  - { id: b, text: "更新该来宾的电子邮件地址并选择“重置兑换状态”(Reset redemption status)" }
+  - { id: c, text: "将该来宾账户的 UserType 从 Guest 转换为 Member" }
+  - { id: d, text: "在默认跨租户设置中启用“B2B 直接连接”(B2B direct connect)" }
+explanation:
+  correct: "重置兑换状态会保留现有来宾对象 ID、组成员身份和权限，同时向更新后的电子邮件地址发送新的邀请链接。"
+  wrong:
+    a: "删除并重新创建来宾会生成新的对象 ID，并销毁现有权限和聊天历史记录。"
+    c: "更改 UserType 不会更新外部身份验证电子邮件或重新链接合作伙伴标识。"
+    d: "B2B 直接连接适用于无来宾对象的 Teams 共享频道，无法修复现有来宾的电子邮件地址。"

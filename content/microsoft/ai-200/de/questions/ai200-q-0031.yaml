@@ -1,0 +1,20 @@
+id: ai200-q-0031
+exam: ai-200
+lang: de
+scenario: Ein Azure Managed Redis-Cache mit der Eviction Policy volatile-lru gibt bei SET-Aufrufen zunehmend Fehler vom Typ „OOM command not allowed“ zurück, obwohl ältere Schlüssel selten gelesen werden.
+question: Was hat die OOM-Fehler verursacht, und wie beheben Sie das Problem?
+options:
+- id: a
+  text: Das RediSearch-Modul erlaubt im Modus volatile-lru nur 100 Schlüssel
+- id: b
+  text: AOF-Persistenz lief auf primären Shards und füllte den Speicher; deaktivieren Sie TLS
+- id: c
+  text: Schlüssel wurden ohne TTLs geschrieben, daher kann volatile-lru sie nicht entfernen; setzen Sie EX-Ablaufzeiten oder wechseln Sie zu allkeys-lru
+- id: d
+  text: Clients verwendeten Port 10000 statt 6379
+explanation:
+  correct: volatile-lru entfernt nur Schlüssel, für die eine Ablaufzeit (TTL) festgelegt ist. Fehlen TTLs, füllt sich der Speicher und Schreibvorgänge schlagen fehl. Legen Sie TTLs fest oder wechseln Sie zu allkeys-lru.
+  wrong:
+    a: RediSearch begrenzt Caches nicht auf 100 Schlüssel.
+    b: AOF-Persistenz schreibt Protokolle auf Replikat-Shards auf die Festplatte und verhindert die Eviction nicht aufgrund von TLS.
+    d: Port 10000 ist der korrekte TLS-Port von Azure Managed Redis und verursacht keine OOM-Fehler.

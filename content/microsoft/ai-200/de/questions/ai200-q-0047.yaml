@@ -1,0 +1,20 @@
+id: ai200-q-0047
+exam: ai-200
+lang: de
+scenario: Eine HTTP-ausgelöste Azure Function ruft einen LLM-Workflow auf, dessen Ausführung 5 Minuten dauert. Obwohl functionTimeout in host.json auf 00:10:00 gesetzt wurde, erhalten Clients nach etwa 230 Sekunden weiterhin HTTP-502/504-Timeouts.
+question: Warum läuft die HTTP-Anforderung weiterhin in einen Timeout, und wie sieht die richtige Architektur aus?
+options:
+- id: a
+  text: Setzen Sie maxConcurrentCalls in host.json auf 100, um das HTTP-Socket-Limit zu verlängern
+- id: b
+  text: host.json unterstützt in allen Plänen für functionTimeout höchstens den Wert 00:03:00
+- id: c
+  text: Der HTTP-Load-Balancer von Azure erzwingt ein Idle-Timeout von 230 Sekunden. Geben Sie sofort HTTP 202 Accepted zurück und verarbeiten Sie den Auftrag über Service Bus oder Durable Functions
+- id: d
+  text: Fügen Sie im Consumption-Plan einen Bereitstellungsslot hinzu, um HTTP-Einschränkungen zu umgehen
+explanation:
+  correct: Unabhängig von functionTimeout laufen in Azure am HTTP-Eingang inaktive HTTP-Anforderungen nach 230 Sekunden in einen Timeout. Bei langen Workflows muss die Verarbeitung an Service Bus oder Durable Functions übergeben und 202 Accepted zurückgegeben werden.
+  wrong:
+    a: maxConcurrentCalls steuert die Parallelität von Service Bus-Nachrichten und nicht das 230-Sekunden-Timeout des HTTP-Load-Balancers.
+    b: Consumption unterstützt bis zu 00:10:00. Premium und Dedicated unterstützen längere Timeouts für Hintergrundtrigger, nicht jedoch synchrone HTTP-Wartezeiten über 230 Sekunden hinaus.
+    d: Consumption unterstützt keine Bereitstellungsslots, und Slots verlängern das HTTP-Timeout von 230 Sekunden nicht.

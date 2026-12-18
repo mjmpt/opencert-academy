@@ -1,0 +1,20 @@
+id: sc300-q-0022
+exam: sc-300
+lang: ja
+scenario: Conditional Access ポリシーで、テナント全体の IMAP、POP3、SMTP AUTH などのレガシ認証クライアントをブロックしつつ、最新のブラウザーと Outlook モバイル クライアントは許可する必要があります。
+question: Grant を Block access に設定した Conditional Access ポリシーでは、どの条件を対象にすべきですか？
+options:
+- id: a
+  text: 'Device platforms: Android and iOS'
+- id: b
+  text: 'Client apps: Exchange ActiveSync clients and Other clients'
+- id: c
+  text: 'Locations: Any location'
+- id: d
+  text: 'Filter for devices: device.isCompliant -eq False'
+explanation:
+  correct: Client apps の Exchange ActiveSync clients と Other clients は、MFA をサポートしないレガシ認証プロトコルに一致します。
+  wrong:
+    a: Device platforms はオペレーティング システムを対象とするため、最新の Outlook モバイル アプリもブロックされます。
+    c: クライアント アプリのフィルターなしで Any location をブロックすると、最新のブラウザーからのサインインもブロックされます。
+    d: デバイス フィルターは、認証プロトコルの種類ではなくデバイスの準拠状態を評価します。

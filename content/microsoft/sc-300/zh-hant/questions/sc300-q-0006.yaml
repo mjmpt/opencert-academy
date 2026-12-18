@@ -1,0 +1,20 @@
+id: sc300-q-0006
+exam: sc-300
+lang: zh-hant
+scenario: 資安部門希望將每位員工的機密安全許可等級存放在其 Microsoft Entra 使用者物件上，使標準 User Administrator 和 Global Administrator 無法檢視，並在之後於 Azure Storage ABAC 條件中參照該資料。
+question: 應實作哪項功能？
+options:
+- id: a
+  text: 在 SAML 權杖中輸出的目錄擴充屬性
+- id: b
+  text: 搭配 Attribute Assignment Reader 和 Administrator 角色使用自訂安全性屬性
+- id: c
+  text: Microsoft 365 群組命名原則前綴
+- id: d
+  text: 動態裝置成員資格規則
+explanation:
+  correct: Custom security attributes 預設為隱藏，即使是 Global Administrator 也無法檢視，除非獲指派屬性角色；此外，它們也支援 Azure Storage blob 的 Azure ABAC。
+  wrong:
+    a: 目錄擴充屬性可供標準目錄系統管理員讀取，且不提供屬性層級的角色隔離或 Azure Storage ABAC 支援。
+    c: 群組命名原則用於設定群組顯示名稱格式，不用於儲存機密使用者中繼資料。
+    d: 動態裝置規則會評估裝置屬性以決定群組成員資格，不用於儲存使用者安全許可資料。

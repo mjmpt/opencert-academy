@@ -1,0 +1,20 @@
+id: sc100-q-0016
+exam: sc-100
+lang: ko
+scenario: 보안 설계자는 새로 생성되는 모든 심각도 높음 Sentinel 인시던트에 자동으로 태그를 지정하고, 당직 Tier 2 분석가에게 할당하고, Threat Intelligence로 보강한 뒤, 경계 방화벽에서 IP 차단을 요청하는 분석가 승인용 Teams 카드를 게시하려고 합니다.
+question: 어떤 Microsoft Sentinel SOAR 기능 조합을 사용해야 하나요?
+options:
+- id: a
+  text: 매주 금요일 수동으로 실행하는 KQL hunting 쿼리
+- id: b
+  text: Management 구독 내 Azure Policy Deny 규칙
+- id: c
+  text: Azure Update Manager Maintenance Configurations
+- id: d
+  text: 동기식 분류 및 할당을 수행하는 Sentinel Automation Rule과 Managed Identity로 인증하는 Logic Apps Playbook을 사용해 보강 및 Teams 승인을 처리합니다.
+explanation:
+  correct: Sentinel Automation Rules는 태그 지정과 할당 같은 빠른 분류 작업을 수행하고, Managed Identity로 인증하는 Logic Apps Playbooks를 호출해 외부 보강과 Teams를 통한 담당자 승인 절차를 처리합니다.
+  wrong:
+    a: 매주 수동으로 실행하는 쿼리는 실시간 인시던트 보강과 대응 SLA를 충족하지 못합니다.
+    b: Azure Policy는 ARM 리소스 배포를 관리하며 SOC 인시던트 보강이나 방화벽 차단은 처리하지 않습니다.
+    c: Update Manager는 OS 패치를 조정하며 SOAR 인시던트 대응은 처리하지 않습니다.

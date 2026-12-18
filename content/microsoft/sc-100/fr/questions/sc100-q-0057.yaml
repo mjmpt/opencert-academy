@@ -1,0 +1,16 @@
+id: sc100-q-0057
+exam: sc-100
+lang: fr
+scenario: "Un sous-traitant de la défense provisionne un compte Azure Storage pour des données de télémétrie de conception classifiées et doit s'assurer que les données au repos sont chiffrées deux fois à l'aide de deux implémentations cryptographiques totalement indépendantes (CMK au niveau du service plus chiffrement au niveau de l'infrastructure de stockage sous-jacente)."
+question: "Quelle contrainte de conception s'applique lors de la configuration d'Azure Infrastructure Encryption ?"
+options:
+  - { id: a, text: "Infrastructure encryption doit être activé lors de la création du Storage Account et ne peut pas être activé rétroactivement sur un compte existant" }
+  - { id: b, text: "Infrastructure encryption peut être activé et désactivé dynamiquement à tout moment sur les Storage Accounts existants" }
+  - { id: c, text: "Infrastructure encryption remplace le chiffrement TLS 1.2 en transit" }
+  - { id: d, text: "Infrastructure encryption impose de désactiver Key Vault Soft Delete" }
+explanation:
+  correct: "Azure Storage Infrastructure Encryption assure un double chiffrement au repos (couche service et couche plateforme de stockage) et doit être activé au moment de la création du Storage Account."
+  wrong:
+    b: "Les Storage Accounts existants ne peuvent pas activer Infrastructure Encryption sur place ; les données doivent être migrées vers un compte nouvellement créé."
+    c: "Infrastructure encryption protège les données au repos, tandis que TLS 1.2+ protège les données en transit."
+    d: "Key Vault Soft Delete et Purge Protection sont obligatoires lors de l'association de CMK avec Key Vault."

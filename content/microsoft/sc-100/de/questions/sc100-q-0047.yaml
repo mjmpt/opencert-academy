@@ -1,0 +1,16 @@
+id: sc100-q-0047
+exam: sc-100
+lang: de
+scenario: "Ein Angreifer nutzt Adversary-in-the-Middle-Phishing (AiTM), um das gültige Microsoft-365-Sitzungstoken eines Benutzers zu stehlen, und versucht es von einem externen Cloud-VPS aus wiederzuverwenden."
+question: "Welche Kontrolle aus Global Secure Access und Conditional Access blockiert das gestohlene Sitzungstoken sofort, weil sich der Angreifer außerhalb des Tunnelclients von Global Secure Access befindet?"
+options:
+  - { id: a, text: "Die Token-Lebensdauer auf 90 Tage verlängern" }
+  - { id: b, text: "Dem Benutzer eine User-Assigned Managed Identity zuweisen" }
+  - { id: c, text: "Microsoft Entra Internet Access Microsoft Traffic Profile kombiniert mit einer Conditional-Access-Richtlinie, die All Compliant Network-Standorte erfordert" }
+  - { id: d, text: "Continuous Access Evaluation deaktivieren" }
+explanation:
+  correct: "Die Anforderung von Compliant Network in Conditional Access stellt sicher, dass Anfragen an Microsoft 365 und Entra sofort abgelehnt werden, sofern sie nicht über den authentifizierten Global-Secure-Access-Kanal laufen."
+  wrong:
+    a: "Längere Token-Lebensdauern vergrößern die Zeitfenster für eine Wiederverwendung, statt externe Token-Nutzung zu stoppen."
+    b: "Managed Identities gelten für Azure-Compute-Ressourcen und nicht für menschliche Browsersitzungen."
+    d: "Das Deaktivieren von CAE verlangsamt den Widerruf kompromittierter Sitzungen."

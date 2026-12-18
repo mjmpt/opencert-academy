@@ -1,0 +1,20 @@
+id: ai200-q-0057
+exam: ai-200
+lang: ja
+scenario: Log Analytics の AppRequests に対して KQL クエリを実行し、過去6時間の rag-gateway サービスについて、5分間隔の95パーセンタイル遅延と失敗数を測定したいと考えています。
+question: パフォーマンスと精度のベストプラクティスに沿った KQL スニペットはどれですか？
+options:
+- id: a
+  text: AppRequests | where TimeGenerated > ago(6h) | where AppRoleName == 'rag-gateway' | summarize P95=percentile(DurationMs, 95), Failures=countif(Success == false) by bin(TimeGenerated, 5m)
+- id: b
+  text: AppRequests | summarize avg(DurationMs) by Url | where TimeGenerated > ago(6h)
+- id: c
+  text: AppRequests | where AppRoleName contains 'rag' | summarize min(DurationMs)
+- id: d
+  text: AppTraces | where Message contains 'gateway' | summarize count()
+explanation:
+  correct: 最初に TimeGenerated と正確な AppRoleName で絞り込むとクエリの処理効率が上がります。percentile(DurationMs, 95)、countif(Success == false)、bin(TimeGenerated, 5m) により、テール遅延とエラーを正確に把握できます。
+  wrong:
+    b: summarize の後では TimeGenerated が失われるため、その後に指定した where フィルターは機能しません。また、avg() では p95 のテールスパイクを把握できません。
+    c: contains は == や has より遅い部分文字列検索を行います。また、min() ではテール遅延を把握できません。
+    d: AppTraces に保存されるのはログメッセージであり、HTTP リクエストの DurationMs や Success フィールドではありません。

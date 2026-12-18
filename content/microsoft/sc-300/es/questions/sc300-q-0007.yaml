@@ -1,0 +1,20 @@
+id: sc300-q-0007
+exam: sc-300
+lang: es
+scenario: Una organización agregó 40 empleados nuevos a un grupo de seguridad configurado para la asignación de licencias de Microsoft 365 E5 basada en grupos, pero 15 usuarios tienen errores de licencia en la pestaña Licenses del grupo.
+question: ¿Qué dos problemas suelen causar errores de asignación de licencias basada en grupos para usuarios nuevos?
+options:
+- id: a
+  text: Los usuarios aún no han registrado una passkey FIDO2
+- id: b
+  text: Falta el logotipo de Company branding o el dominio personalizado no está verificado
+- id: c
+  text: Falta el atributo UsageLocation del usuario o hay planes de servicio en conflicto con una licencia directa existente
+- id: d
+  text: El grupo de seguridad usa pertenencia dinámica de usuarios en lugar de pertenencia asignada
+explanation:
+  correct: La asignación de licencias basada en grupos requiere que cada usuario tenga un valor en UsageLocation y falla cuando un paquete incluye un plan de servicio en conflicto con otra licencia asignada.
+  wrong:
+    a: El registro de métodos de autenticación es independiente de la asignación de licencias.
+    b: La marca y los dominios personalizados no impiden la asignación de licencias de Microsoft 365.
+    d: Los grupos de seguridad dinámicos de usuarios son totalmente compatibles con la asignación de licencias basada en grupos.

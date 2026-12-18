@@ -1,0 +1,20 @@
+id: ghc-q-0023
+exam: github-copilot
+lang: ja
+scenario: プラットフォームチームは、2つのアーキテクチャリポジトリ、インシデントノート、設計ドキュメントをまとめた、常に最新のナレッジベースを作りたいと考えています。新入社員が根拠に基づく質問をでき、ファイルの変更に合わせて内容が同期されるようにしたいと考えています。
+question: このワークフロー向けに設計されたGitHub Copilotの機能はどれですか？
+options:
+- id: a
+  text: Next Edit Suggestions
+- id: b
+  text: Copilot CLI `/undo`
+- id: c
+  text: Copilot Spaces
+- id: d
+  text: Copilot REST API `/billing/seats`
+explanation:
+  correct: Copilot Spacesでは、リポジトリ、コード、PR、issue、ノート、アップロードしたファイルを、同期可能で共有できるコンテキストとして整理し、根拠に基づく回答を得られます。
+  wrong:
+    a: Next Edit Suggestionsは、編集中のコードファイル内で次に行う編集を予測します。
+    b: '`/undo`は、ローカルのCLI編集と会話のターンを元に戻します。'
+    d: '`/billing/seats`は、シートの割り当てを確認するための組織向けREST APIエンドポイントです。'

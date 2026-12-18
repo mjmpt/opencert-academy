@@ -1,0 +1,20 @@
+id: ai200-q-0044
+exam: ai-200
+lang: id
+scenario: Python Function App memerlukan penagihan serverless dengan scale-to-zero, integrasi virtual network privat ke Azure Database for PostgreSQL, 2048 MB per instance, dan instance always-ready untuk grup HTTP-nya.
+question: Hosting plan Azure Functions mana yang memenuhi semua persyaratan ini?
+options:
+- id: a
+  text: Classic Consumption plan
+- id: b
+  text: Static Web Apps managed functions
+- id: c
+  text: Basic App Service Dedicated plan tanpa autoscale
+- id: d
+  text: Flex Consumption plan
+explanation:
+  correct: Flex Consumption mendukung serverless scale-to-zero, integrasi VNet, pilihan ukuran memori (512, 2048, atau 4096 MB), dan instance always-ready per grup.
+  wrong:
+    a: Classic Consumption tidak mendukung integrasi VNet, pilihan memori 2048 MB, atau instance always-ready.
+    b: Static Web Apps managed functions tidak mendukung integrasi VNet kustom ke PostgreSQL atau kontrol always-ready Flex 2048 MB.
+    c: App Service Dedicated plan tidak melakukan scale-to-zero.

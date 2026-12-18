@@ -1,0 +1,20 @@
+id: sc100-q-0040
+exam: sc-100
+lang: pt-br
+scenario: Um aplicativo Web em execução no Azure App Service é protegido pelo Azure Front Door com o Azure WAF habilitado. Revisores de segurança descobrem que os clientes podem contornar as proteções do WAF acessando diretamente o nome do host *.azurewebsites.net.
+question: Quais controles do App Service impedem invasores de contornar o WAF do Azure Front Door?
+options:
+- id: a
+  text: Mover o App Service para uma assinatura Sandbox
+- id: b
+  text: Habilitar implantações por FTPS na porta 21 em todos os IPs públicos
+- id: c
+  text: Desabilitar o redirecionamento para HTTPS obrigatório no App Service
+- id: d
+  text: Restringir o acesso de entrada ao App Service a AzureFrontDoor.Backend e exigir correspondência exata do cabeçalho X-Azure-FDID (ou usar uma origem Private Link), além de desabilitar a autenticação básica de FTP/SCM
+explanation:
+  correct: Filtrar o tráfego de entrada tanto pela etiqueta de serviço AzureFrontDoor.Backend quanto pelo cabeçalho X-Azure-FDID exclusivo do locatário (ou usar uma origem Private Link com o Front Door Premium) impede que invasores contornem o WAF diretamente ou por meio do Front Door de outro locatário.
+  wrong:
+    a: Assinaturas Sandbox não impedem o contorno direto da origem pública.
+    b: Manter FTP/FTPS aberto cria um vetor de ataque com credenciais legadas fora do WAF.
+    c: Desabilitar HTTPS expõe cookies de sessão e tráfego em texto simples.

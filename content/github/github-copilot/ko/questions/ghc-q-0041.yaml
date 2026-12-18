@@ -1,0 +1,20 @@
+id: ghc-q-0041
+exam: github-copilot
+lang: ko
+scenario: 개발자가 Copilot Chat에 C++ 모듈 검토를 요청했지만, 엄격한 memory-safety 및 가독성 피드백 대신 일반적이고 피상적인 조언을 받았습니다.
+question: GitHub 모범 사례에서 Copilot이 전문가 수준의 검토 기준에 집중하도록 하는 prompt engineering 기법은 무엇인가요?
+options:
+- id: a
+  text: 코드 품질과 효율성에 중점을 둔 Senior C++ Developer처럼 구체적인 페르소나 지정
+- id: b
+  text: '`Suggestions matching public code`를 Allow로 설정'
+- id: c
+  text: 컴파일된 바이너리 실행 파일을 Chat에 붙여넣기
+- id: d
+  text: repository indexing 비활성화
+explanation:
+  correct: GitHub 모범 사례는 Copilot Chat에 특정 페르소나로 응답하도록 지시할 것을 권장합니다. 예를 들어 품질, 가독성, 효율성을 중시하는 Senior C++ Developer로 지정할 수 있습니다.
+  wrong:
+    b: 공개 코드 일치 설정은 중복 검사를 제어하며 코드 검토의 깊이와는 관련이 없습니다.
+    c: 바이너리 실행 파일은 Chat이 읽을 수 있는 소스 코드 맥락이 아닙니다.
+    d: 인덱싱을 비활성화하면 검토 품질이 향상되는 대신 유용한 workspace 맥락이 사라집니다.

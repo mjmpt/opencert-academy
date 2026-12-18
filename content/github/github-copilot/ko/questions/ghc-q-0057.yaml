@@ -1,0 +1,20 @@
+id: ghc-q-0057
+exam: github-copilot
+lang: ko
+scenario: 조직에서 오픈 소스 샌드박스의 `Suggestions matching public code = Allow`를 활성화했고, 개발자가 IntelliJ IDEA에서 정렬 도우미 제안을 수락했습니다. 나중에 법무 검토에서 일치한 공개 저장소와 라이선스를 확인해야 합니다.
+question: 개발자는 일치하는 URL과 라이선스 태그를 어디서 찾을 수 있나요?
+options:
+- id: a
+  text: JetBrains IDE 로그 파일(`idea.log`)에서 `[Public Code References]`를 검색합니다
+- id: b
+  text: 엔터프라이즈 audit log에서 `action:copilot.public_code_snippet`을 조회합니다
+- id: c
+  text: '`~/.copilot/session-state/`에서 `.license` 사이드카 파일을 확인합니다'
+- id: d
+  text: '`copilot workflow run license-check`를 실행합니다'
+explanation:
+  correct: 일치하는 공개 코드를 허용했거나 `Block` 모드를 지원하지 않는 경우, JetBrains IDE와 같은 지원 IDE는 `idea.log`에 `[Public Code References]` 항목을 기록합니다. 여기에는 파일 위치, 일치하는 GitHub URL, 라이선스 태그가 포함됩니다.
+  wrong:
+    b: 엔터프라이즈 audit log에는 개별 IDE 코드 제안이나 공개 코드 참조 일치 항목이 기록되지 않습니다.
+    c: '`~/.copilot/session-state/`는 로컬 CLI 또는 앱 세션 기록을 저장하며, JetBrains IDE의 공개 코드 로그 항목을 저장하지 않습니다.'
+    d: IDE 인라인 제안을 수락한 경우 실행할 수 있는 기본 제공 `copilot workflow run license-check` 명령은 없습니다.

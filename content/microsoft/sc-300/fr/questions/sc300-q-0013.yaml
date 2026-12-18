@@ -1,0 +1,16 @@
+id: sc300-q-0013
+exam: sc-300
+lang: fr
+scenario: "Une entreprise dispose d'un serveur Microsoft Entra Connect Sync principal et déploie un second serveur pour la reprise après sinistre afin que toutes les règles de synchronisation soient importées et évaluées sans exporter de modifications en double vers Microsoft Entra ID."
+question: "Comment devez-vous configurer le second serveur Connect Sync ?"
+options:
+  - { id: a, text: "Activer Staging mode sur le second serveur" }
+  - { id: b, text: "Exécuter le second serveur en mode actif-actif en ciblant la même OU" }
+  - { id: c, text: "Installer simultanément Microsoft Entra Cloud Sync sur la même OU" }
+  - { id: d, text: "Désactiver le service ADSync sur le serveur principal" }
+explanation:
+  correct: "Staging mode importe et exécute localement les règles de synchronisation sans exporter de modifications vers Microsoft Entra ID ni AD DS, assurant ainsi un basculement sûr."
+  wrong:
+    b: "Un seul serveur Connect Sync actif à la fois peut exporter vers un locataire."
+    c: "Connect Sync et Cloud Sync ne doivent jamais se chevaucher sur la même OU ou les mêmes utilisateurs."
+    d: "La désactivation du serveur principal arrête toute synchronisation d'annuaire au lieu de créer un basculement passif."

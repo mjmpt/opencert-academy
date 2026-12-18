@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: fr
+scenario: Trois microservices Python exportent des spans OpenTelemetry vers la même ressource Application Insights. Dans Application Map, les trois services fusionnent en un seul nœud anonyme, et l’échantillonnage interrompt les traces entre services.
+question: Quelles sont les deux corrections qui résolvent la séparation dans Application Map et préservent l’échantillonnage distribué ?
+options:
+- id: a
+  text: Tout consigner au niveau Debug dans ContainerAppSystemLogs_CL
+- id: b
+  text: Définir le même APPINSIGHTS_INSTRUMENTATIONKEY et désactiver les en-têtes traceparent
+- id: c
+  text: Utiliser un échantillonnage head aléatoire et indépendant pour chaque service, sans propagation du parent
+- id: d
+  text: Définir un OTEL_SERVICE_NAME distinct pour chaque microservice et utiliser l’échantillonnage parent-based via sampling_ratio
+explanation:
+  correct: OTEL_SERVICE_NAME définit cloud_RoleName (AppRoleName) pour que chaque service apparaisse comme un nœud distinct dans Application Map. L’échantillonnage parent-based respecte la décision d’échantillonnage en amont propagée via traceparent.
+  wrong:
+    a: Les journaux système ne renseignent pas les nœuds de service d’Application Map et ne corrigent pas l’échantillonnage OTel défectueux.
+    b: La désactivation de traceparent rompt la corrélation des traces distribuées entre les services.
+    c: Un échantillonnage indépendant et non coordonné supprime les spans enfants dont les parents ont été conservés, ce qui crée des traces incomplètes.

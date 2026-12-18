@@ -1,0 +1,20 @@
+id: sc100-q-0036
+exam: sc-100
+lang: ja
+scenario: ハイブリッド企業が、Azure と AWS にまたがって Windows Server と Red Hat Enterprise Linux サーバーを運用しています。要件には、File Integrity Monitoring（FIM）、Just-In-Time（JIT）VM アクセス、EDR 保護、ノードあたり 1 日 500 MB の無料セキュリティログ取り込みが含まれます。
+question: サーバーに関する 4 つすべての要件を満たす Microsoft Defender for Cloud のプランはどれですか？
+options:
+- id: a
+  text: Microsoft Defender for Office 365 Plan 1
+- id: b
+  text: Microsoft Defender for Servers Plan 1
+- id: c
+  text: Foundational CSPM のみ
+- id: d
+  text: Microsoft Defender for Servers Plan 2
+explanation:
+  correct: Defender for Servers Plan 2 には、MDE Plan 2 の EDR に加えて、File Integrity Monitoring、JIT VM アクセス、Adaptive Application Controls、エージェントレススキャン、ノードあたり 1 日 500 MB の無料セキュリティログ取り込みが含まれます。
+  wrong:
+    a: Defender for Office 365 はメールやコラボレーションワークスペースを保護するもので、OS サーバーは保護しません。
+    b: Defender for Servers Plan 1 は MDE Plan 2 の EDR と脆弱性管理を提供しますが、FIM、JIT、1 日 500 MB のログ取り込み特典は含みません。
+    c: Foundational CSPM は、ランタイム EDR、FIM、JIT アクセスをデプロイしません。

@@ -1,0 +1,20 @@
+id: sc300-q-0039
+exam: sc-300
+lang: zh-hans
+scenario: 安全团队希望员工只能自行同意来自已验证 Microsoft 合作伙伴的 OAuth 应用，这些应用仅请求基本配置文件权限（openid、User.Read）；任何其他 OAuth 应用请求都必须进入可审计的审核队列。
+question: 应在 Enterprise applications > Consent and permissions 下配置哪两项设置？
+options:
+- id: a
+  text: 允许用户同意所有应用，并禁用 Admin consent 设置
+- id: b
+  text: 将 Mail.Read 和 Files.ReadWrite.All 添加到 Low 权限分类
+- id: c
+  text: 选择 Allow user consent for apps from verified publishers，并将其限定为所选权限；对低影响范围分类，同时启用 Admin consent workflow
+- id: d
+  text: 为所有员工分配 Application Developer
+explanation:
+  correct: 将用户同意范围限制为已验证发布者和管理员分类的 Low 权限，同时启用 Admin consent workflow，可以阻止恶意同意请求钓鱼，并将未经批准的请求提交给审核者。
+  wrong:
+    a: 允许用户同意所有应用，会让未经验证的应用也能请求邮箱和文件访问权限。
+    b: 将 Mail.Read 或 Files.ReadWrite.All 归类为 Low，会让用户暴露敏感数据给外部应用。
+    d: Application Developer 授予应用注册权限，不用于管理 OAuth 同意。

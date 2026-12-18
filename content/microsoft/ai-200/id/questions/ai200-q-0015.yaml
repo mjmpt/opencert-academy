@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: id
+scenario: Chat API sering mengambil satu dokumen pesan berukuran 1 KB dari Azure Cosmos DB for NoSQL saat id dokumen dan partition key sessionId diketahui.
+question: Metode Python azure-cosmos mana yang meminimalkan konsumsi RU dan latensi?
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item melakukan point read langsung menggunakan id dan partition_key, dengan biaya sekitar 1 RU untuk item berukuran 1 KB, serta melewati SQL query engine.
+  wrong:
+    a: Kueri SQL lintas partisi menjangkau setiap partisi fisik dan mengonsumsi RU jauh lebih banyak.
+    b: query_items_change_feed membaca aliran perubahan secara kronologis, bukan mencari satu item.
+    d: read_all_items memindai setiap item dalam container.

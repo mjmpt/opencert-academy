@@ -1,0 +1,20 @@
+id: ghc-q-0022
+exam: github-copilot
+lang: ja
+scenario: チームは、リポジトリ内でのすべてのCopilotとのやり取りに、厳格なエラー処理規約を自動的に適用したいと考えています。また、RESTエンドポイントのレビュー時にエンジニアが手動で呼び出せる、再利用可能なチェックリストテンプレートも用意したいと考えています。
+question: チームはどの2つのファイルをリポジトリにコミットすべきですか？
+options:
+- id: a
+  text: 自動適用する規約には`.github/prompts/*.prompt.md`を、必要に応じて使うテンプレートには`.copilotignore`を使用する
+- id: b
+  text: 自動適用する規約には`.github/copilot-instructions.md`を、必要に応じて使うテンプレートには`.github/prompts/*.prompt.md`を使用する
+- id: c
+  text: IDEで自動適用するには`README.md`を、レビュー用チェックリストには`audit.log`を使用する
+- id: d
+  text: プロンプトテンプレートをリポジトリのファイルに保存することはできないため、各開発者の個人用指示だけを使う
+explanation:
+  correct: '`.github/copilot-instructions.md`は、常時適用されるリポジトリ向けカスタム指示を自動的に提供します。一方、`.github/prompts/*.prompt.md`は、特定のタスクで手動呼び出しする独立したプロンプトファイルを定義します。'
+  wrong:
+    a: プロンプトファイルは手動で呼び出すものであり、常時適用されるものではありません。また、`.copilotignore`はプロンプトや除外のための仕組みではありません。
+    c: '`README.md`はCopilotの自動指示ファイルではなく、監査ログはガバナンスイベントを記録するものです。'
+    d: リポジトリでは`.github/copilot-instructions.md`と`.github/prompts/*.prompt.md`の両方を標準で利用できます。

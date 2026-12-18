@@ -1,0 +1,20 @@
+id: sc300-q-0053
+exam: sc-300
+lang: es
+scenario: Configuras una Access review para todos los grupos de Microsoft 365 con usuarios invitados y asignas a los propietarios de los grupos como revisores. Varios grupos no tienen propietarios asignados.
+question: ¿Qué configuración garantiza que los grupos sin propietario también se revisen correctamente?
+options:
+- id: a
+  text: Especificar Fallback reviewers al crear la Access review
+- id: b
+  text: Deshabilitar Auto apply results to resource
+- id: c
+  text: Establecer If reviewers don't respond en Approve access
+- id: d
+  text: Convertir los grupos en grupos con membresía dinámica
+explanation:
+  correct: Configurar Fallback reviewers garantiza que cualquier grupo sin propietario se asigne automáticamente a los revisores designados de seguridad o gobernanza.
+  wrong:
+    b: Deshabilitar Auto apply impide la limpieza y no asigna a nadie para revisar los grupos sin propietario.
+    c: Aprobar automáticamente las solicitudes sin respuesta anula la atestación de invitados cuando un grupo no tiene propietario.
+    d: Los grupos dinámicos no pueden aplicar las eliminaciones de acceso revisadas manualmente.

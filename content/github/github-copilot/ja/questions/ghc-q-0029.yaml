@@ -1,0 +1,20 @@
+id: ghc-q-0029
+exam: github-copilot
+lang: ja
+scenario: コンプライアンス担当者が、Copilot Businessを使う開発者について、VS Codeのインライン補完とGitHub.comのCopilot Chatでプロンプトと提案がどのくらいの期間保持されるのかを確認しています。
+question: Copilot Businessでのデフォルトの保持動作はどれですか？
+options:
+- id: a
+  text: IDEのインライン提案は配信直後に破棄され、GitHub.comのチャットではプロンプトと提案が最長28日間保持される
+- id: b
+  text: IDEのインライン提案とGitHub.comのチャットは、どちらも基盤モデルのトレーニング用に永久に保持される
+- id: c
+  text: IDEのインライン提案は監査ログに180日間保存され、GitHub.comのチャットは直ちに破棄される
+- id: d
+  text: モデルはブラウザー内でオフライン実行されるため、どちらの画面でもプロンプトはネットワーク経由で送信されない
+explanation:
+  correct: Copilot BusinessおよびEnterpriseでは、IDEのコード提案用プロンプトは提案が返された時点で破棄され、モデルのトレーニングには使われません。一方、GitHub.comとMobileのCopilotでは、デフォルトでプロンプトと提案が最長28日間保持されます。
+  wrong:
+    b: BusinessおよびEnterpriseのプロンプトは、GitHubの基盤モデルのトレーニングには使われません。
+    c: 監査ログにIDEのプロンプトは保存されません。Webチャットの履歴は直ちに破棄されるのではなく、最長28日間保持されます。
+    d: CopilotはHTTPS経由で、ホストされたCopilotエンドポイントにプロンプトを送信します。

@@ -1,0 +1,20 @@
+id: sc300-q-0019
+exam: sc-300
+lang: ko
+scenario: Microsoft Entra에 가입된 Windows 11 노트북에서 Windows Hello for Business를 사용해 인증하는 사용자가 내부 엔터프라이즈 PKI를 배포하지 않고 온-프레미스 SMB 파일 공유와 Azure Files에 SSO로 액세스해야 합니다.
+question: 어떤 Windows Hello for Business 신뢰 모델을 배포해야 합니까?
+options:
+- id: a
+  text: 레거시 NTLM 통과 인증
+- id: b
+  text: 온-프레미스 Enterprise Root CA를 사용하는 Certificate trust
+- id: c
+  text: Microsoft Entra Kerberos를 사용하는 Cloud Kerberos trust
+- id: d
+  text: SSPR을 사용하는 SMS OTP
+explanation:
+  correct: Cloud Kerberos trust는 Microsoft Entra Kerberos를 클라우드 KDC로 사용해 온-프레미스 SMB 공유와 Azure Files용 부분 Kerberos TGT를 발급하므로 내부 PKI가 필요하지 않습니다.
+  wrong:
+    a: NTLM은 Windows Hello for Business Kerberos SSO를 제공하지 않습니다.
+    b: Certificate trust를 사용하려면 사용자 및 DC 인증서를 발급하는 엔터프라이즈 PKI를 배포하고 유지 관리해야 합니다.
+    d: SMS OTP와 SSPR은 SMB 파일 공유용 Kerberos 티켓을 발급하지 않습니다.

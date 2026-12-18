@@ -1,0 +1,20 @@
+id: sc300-q-0011
+exam: sc-300
+lang: es
+scenario: Dos empresas independientes que usan Microsoft Entra ID quieren que sus empleados colaboren en canales compartidos de Microsoft Teams sin crear objetos de usuario invitado en los directorios de la otra empresa.
+question: ¿Qué configuración se requiere?
+options:
+- id: a
+  text: Habilitar Cross-tenant synchronization en ambos tenants
+- id: b
+  text: Configurar la federación directa SAML 2.0 entre los dos tenants de Entra
+- id: c
+  text: Habilitar B2B direct connect en la configuración organizativa de acceso entre tenants de ambos tenants
+- id: d
+  text: Invitar en bloque a todos los usuarios asociados con UserType establecido en Member
+explanation:
+  correct: B2B direct connect establece confianza mutua para los canales compartidos de Teams sin crear objetos de invitado, y debe habilitarse en la configuración de acceso entrante y saliente entre tenants.
+  wrong:
+    a: Cross-tenant synchronization aprovisiona objetos de usuario en el tenant de destino y está dirigida a organizaciones multitenant que pertenecen a una misma empresa.
+    b: La federación directa está pensada para proveedores de identidad SAML/WS-Fed que no sean Entra, no para canales compartidos de Teams entre tenants de Entra.
+    d: Las invitaciones en bloque crean objetos de usuario externo en el directorio.

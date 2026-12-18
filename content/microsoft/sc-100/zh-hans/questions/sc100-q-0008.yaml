@@ -1,0 +1,20 @@
+id: sc100-q-0008
+exam: sc-100
+lang: zh-hans
+scenario: 某 SaaS 公司的一名开发人员意外地将服务主体密钥提交到了 GitHub 仓库。该仓库用于部署生产 Azure 资源。公司希望以此为契机强化软件供应链安全。
+question: 哪两项架构变更可以消除 GitHub Actions 中存储的 Azure 凭据，并阻止今后提交密钥？
+options:
+- id: a
+  text: 将密钥移到公开的 GitHub Gist，并禁用分支保护
+- id: b
+  text: 在开发人员的家用路由器上启用 Azure Bastion
+- id: c
+  text: 将服务主体密钥转换为共享 Storage Account SAS token
+- id: d
+  text: 为 GitHub Actions 配置 Workload Identity Federation (OIDC)，并启用 Secret Scanning Push Protection
+explanation:
+  correct: Workload Identity Federation (OIDC) 可彻底移除 CI 管道中的静态 Azure 密钥，而 GitHub Advanced Security Push Protection 会在包含密钥的提交进入仓库历史记录之前将其拦截。
+  wrong:
+    a: 将密钥移到 Gist 会使凭据暴露于公众。
+    b: Azure Bastion 用于保护对 Azure VNet 的 RDP 和 SSH 访问，不用于管理 Git 提交中的密钥。
+    c: SAS token 也是可能泄露的静态凭据，并且可能绕过 Entra 审计。

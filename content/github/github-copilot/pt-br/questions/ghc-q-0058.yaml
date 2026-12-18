@@ -1,0 +1,20 @@
+id: ghc-q-0058
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora abre um arquivo no VS Code e percebe que o Copilot para de oferecer sugestões inline nele, embora continue sugerindo código em outros arquivos. Na barra de status, o ícone do Copilot tem uma linha diagonal sobre ele.
+question: O que esse indicador na barra de status significa e como verificar a causa?
+options:
+- id: a
+  text: A assinatura do Copilot da desenvolvedora expirou; execute `copilot update` imediatamente
+- id: b
+  text: O arquivo é abrangido por uma regra de exclusão de conteúdo; passe o cursor sobre o ícone para ver uma dica que identifica a configuração responsável
+- id: c
+  text: O arquivo contém um erro de sintaxe; desative o compilador TypeScript
+- id: d
+  text: O proxy corporativo bloqueou `api.githubcopilot.com`; ative `--insecure` nas configurações
+explanation:
+  correct: Quando um arquivo corresponde a uma regra de exclusão de conteúdo do repositório ou da organização, o ícone do Copilot na barra de status exibe uma linha diagonal sobre ele. Ao passar o cursor sobre o ícone, uma dica mostra qual configuração aplicou a exclusão.
+  wrong:
+    a: Uma licença expirada afeta todos os arquivos, não apenas um arquivo com o indicador de exclusão.
+    c: Erros de sintaxe não exibem uma linha diagonal de exclusão sobre o ícone do Copilot.
+    d: Falhas de proxy impedem conexões globalmente, em vez de marcar um arquivo específico como conteúdo excluído.

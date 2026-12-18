@@ -1,0 +1,16 @@
+id: sc100-q-0010
+exam: sc-100
+lang: es
+scenario: "Una empresa que migra 50 cargas de trabajo a Azure ejecuta actualmente todo en una única suscripción donde los equipos de aplicaciones tienen permisos de Contributor sobre el firewall central y el Log Analytics workspace. Usted está diseñando una topología de Azure landing zone."
+question: "¿Dónde deben residir Azure Firewall central, el DDoS Protection Plan y el Log Analytics workspace?"
+options:
+  - { id: a, text: "Dentro de cada grupo de recursos de application landing zone para que los equipos de producto los controlen" }
+  - { id: b, text: "Dentro de suscripciones dedicadas de Platform (Connectivity y Management) bajo el grupo de administración Platform" }
+  - { id: c, text: "Dentro del grupo de administración Sandbox para ahorrar en licencias" }
+  - { id: d, text: "Dentro de la suscripción Identity junto con los controladores de dominio" }
+explanation:
+  correct: "Las Azure landing zones aíslan las redes centrales del hub (Azure Firewall, DDoS Plan) en la suscripción Platform Connectivity y la telemetría central (Log Analytics, Sentinel) en la suscripción Platform Management."
+  wrong:
+    a: "Colocar controles de seguridad compartidos en suscripciones de aplicaciones permite a los Contributors de cargas de trabajo alterar firewalls o eliminar registros."
+    c: "Las suscripciones Sandbox son entornos aislados que no son de producción y carecen de conectividad corporativa."
+    d: "La suscripción Platform Identity está reservada estrictamente para servicios de directorio principales, como los controladores de dominio de AD DS."

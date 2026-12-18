@@ -1,0 +1,20 @@
+id: ai200-q-0055
+exam: ai-200
+lang: ja
+scenario: Azure Application Insights を対象とする新しい Python FastAPI マイクロサービスに、OpenTelemetry を使った分散トレーシングを追加します。
+question: Microsoft が推奨する OpenTelemetry 計測方法に該当するパッケージと初期化呼び出しはどれですか？
+options:
+- id: a
+  text: トレースコンテキストヘッダーを付けずに、未加工の HTTP ログを stdout に書き込む
+- id: b
+  text: opencensus-ext-azure をインストールし、Instrumentation Key のみを渡す
+- id: c
+  text: azure-monitor-opentelemetry をインストールし、起動時に APPLICATIONINSIGHTS_CONNECTION_STRING を使って configure_azure_monitor() を呼び出す
+- id: d
+  text: アプリケーションの計測の代わりに、ACR の診断設定を使用する
+explanation:
+  correct: 接続文字列を使って configure_azure_monitor() で構成する Azure Monitor OpenTelemetry Distro（azure-monitor-opentelemetry）は、Python 向けの標準的な OTel 統合方法です。
+  wrong:
+    a: 通常の stdout ログには W3C traceparent による相関情報がないため、HTTP や Service Bus をまたいだトレースを関連付けられません。
+    b: OpenCensus は廃止された旧方式です。また、Instrumentation Key のみを使う方法は非推奨となっており、接続文字列が推奨されています。
+    d: ACR の診断設定で取得できるのはレジストリのイベントであり、FastAPI コードの span や依存関係ではありません。

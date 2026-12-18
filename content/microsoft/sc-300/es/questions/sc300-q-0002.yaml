@@ -1,0 +1,20 @@
+id: sc300-q-0002
+exam: sc-300
+lang: es
+scenario: Un tenant del sector sanitario coloca las cuentas ejecutivas y las cuentas de emergencia en un contenedor para que ni siquiera los User Administrators y Global Administrators de todo el tenant puedan modificar esas cuentas, salvo que se les asigne un rol explícitamente dentro de ese contenedor.
+question: ¿Qué debería configurar?
+options:
+- id: a
+  text: Una unidad administrativa dinámica
+- id: b
+  text: Una unidad administrativa de administración restringida
+- id: c
+  text: Un rol personalizado de Microsoft Entra con ámbito de directorio
+- id: d
+  text: Un grupo de seguridad al que se puedan asignar roles
+explanation:
+  correct: Las unidades administrativas de administración restringida impiden que los administradores de todo el directorio, incluidos los Global Administrators sin un rol explícito en esa AU, modifiquen los objetos protegidos.
+  wrong:
+    a: Las unidades administrativas dinámicas estándar delegan permisos, pero no impiden que los administradores de todo el tenant modifiquen los objetos.
+    c: Los roles personalizados conceden permisos; no bloquean a los Global Administrators existentes de todo el tenant.
+    d: Los grupos a los que se pueden asignar roles permiten asignar roles a un grupo, pero no protegen los objetos de sus miembros frente a los administradores del tenant.

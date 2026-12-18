@@ -1,0 +1,20 @@
+id: ghc-q-0033
+exam: github-copilot
+lang: pt-br
+scenario: Uma desenvolvedora usa o Copilot Chat em diferentes superfícies e pergunta como o Copilot escolhe um modelo de IA quando ela deixa o seletor em `Auto`, em vez de escolher manualmente um modelo de raciocínio ou de baixa latência.
+question: Como o Copilot escolhe o modelo com a seleção automática de modelo e o Copilot Fusion?
+options:
+- id: a
+  text: O Copilot seleciona modelos permitidos ou direciona a solicitação entre eles conforme a tarefa, com base na superfície, no plano e nas políticas do administrador
+- id: b
+  text: O Copilot sempre executa o maior modelo de raciocínio, independentemente das políticas de modelos da organização
+- id: c
+  text: O Copilot baixa os pesos completos do modelo de fundação para o laptop e faz inferência offline pela CPU
+- id: d
+  text: O Copilot ignora todas as listas de modelos permitidos da empresa e seleciona primeiro modelos experimentais em prévia
+explanation:
+  correct: A seleção automática de modelo e o Copilot Fusion escolhem modelos e padrões de execução adequados à tarefa, respeitando a elegibilidade do plano, o suporte da superfície e as políticas do administrador.
+  wrong:
+    b: As políticas do administrador determinam quais modelos podem ser usados tanto pelos usuários quanto pela seleção automática de modelo.
+    c: O Copilot faz inferência por meio de endpoints hospedados, em vez de baixar os pesos dos modelos de fundação para os laptops.
+    d: Os modelos desativados pelas políticas da empresa ou da organização são excluídos da seleção automática de modelo.

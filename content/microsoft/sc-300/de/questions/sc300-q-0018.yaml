@@ -1,0 +1,16 @@
+id: sc300-q-0018
+exam: sc-300
+lang: de
+scenario: "Eine regulierte Ingenieurorganisation gibt X.509-Smartcards über eine interne PKI aus und möchte, dass sich Benutzer direkt mit ihren Smartcards bei Microsoft Entra ID anmelden, ohne AD FS-Server bereitzustellen oder zu warten."
+question: "Welche Funktion sollten Sie implementieren?"
+options:
+  - { id: a, text: "Microsoft Entra Password Protection DC Agent" }
+  - { id: b, text: "Microsoft Entra Zertifikatbasierte Authentifizierung (CBA) mit vertrauenswürdigen Zertifizierungsstellen und öffentlichen HTTP-CRLs" }
+  - { id: c, text: "Pass-through Authentication (PTA)-Agents" }
+  - { id: d, text: "Gruppenbasierte Lizenzierung" }
+explanation:
+  correct: "Microsoft Entra CBA validiert X.509-Clientzertifikate direkt anhand hochgeladener Zertifizierungsstellen und erreichbarer HTTP-Sperrlisten (CRLs), wodurch ein AD FS-Verbund überflüssig wird."
+  wrong:
+    a: "Password Protection blockiert schwache Kennwörter auf AD-Domänencontrollern und authentifiziert keine X.509-Zertifikate."
+    c: "PTA validiert AD-Kennwörter, keine Smartcard-Zertifikate."
+    d: "Gruppenbasierte Lizenzierung weist SKUs zu und konfiguriert keine Authentifizierungsmethoden."

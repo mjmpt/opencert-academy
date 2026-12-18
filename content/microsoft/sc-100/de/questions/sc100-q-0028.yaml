@@ -1,0 +1,16 @@
+id: sc100-q-0028
+exam: sc-100
+lang: de
+scenario: "Ein europäisches Fintech-Unternehmen muss sicherstellen, dass Entwickler keine Azure-Ressourcen außerhalb von EU-Regionen bereitstellen können und jeder neu erstellte Key Vault automatisch Diagnoseeinstellungen anlegt, die AuditEvent-Protokolle an den zentralen Management-Log-Analytics-Workspace senden."
+question: "Welche Azure-Policy-Effekte sollten in der Compliance-Initiative konfiguriert werden?"
+options:
+  - { id: a, text: "Azure RBAC Contributor auf der Tenant Root Group zuweisen" }
+  - { id: b, text: "Audit für beide Richtlinien ohne Behebung" }
+  - { id: c, text: "Disabled bei Allowed locations und Deny bei den Diagnoseeinstellungen" }
+  - { id: d, text: "Deny bei der Richtlinie Allowed locations und DeployIfNotExists bei der Richtlinie für Diagnoseeinstellungen" }
+explanation:
+  correct: "Deny blockiert Bereitstellungen außerhalb der EU bereits bei der Annahme, während DeployIfNotExists fehlende Diagnoseeinstellungen automatisch über eine Managed Identity bereitstellt."
+  wrong:
+    a: "RBAC Contributor steuert, wer bereitstellen darf, regelt aber keine regionalen Beschränkungen oder automatische Protokollweiterleitung."
+    b: "Audit protokolliert Verstöße, ohne Bereitstellungen außerhalb der EU zu verhindern oder fehlende Diagnoseeinstellungen anzulegen."
+    c: "Das Deaktivieren der Standortprüfung verletzt die Datenresidenz, und Deny bei Diagnoseeinstellungen stellt diese nicht automatisch bereit."

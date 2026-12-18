@@ -1,0 +1,20 @@
+id: sc100-q-0008
+exam: sc-100
+lang: ko
+scenario: 한 SaaS 회사의 개발자가 프로덕션 Azure 리소스를 배포하는 데 사용하는 GitHub 리포지토리에 실수로 서비스 주체 암호를 커밋한 뒤, 회사가 소프트웨어 공급망을 강화하려 합니다.
+question: GitHub Actions에서 저장된 Azure 자격 증명을 없애고 향후 비밀 정보 커밋을 차단하는 아키텍처 변경 두 가지는 무엇입니까?
+options:
+- id: a
+  text: 암호를 공개 GitHub Gist로 옮기고 브랜치 보호를 사용하지 않도록 설정합니다
+- id: b
+  text: 개발자의 홈 라우터에서 Azure Bastion을 사용하도록 설정합니다
+- id: c
+  text: 서비스 주체 암호를 공유 Storage Account SAS 토큰으로 변환합니다
+- id: d
+  text: GitHub Actions에서 Workload Identity Federation (OIDC)을 구성하고 Secret Scanning Push Protection을 사용하도록 설정합니다
+explanation:
+  correct: Workload Identity Federation (OIDC)은 CI 파이프라인에서 정적 Azure 비밀 정보를 완전히 없애며, GitHub Advanced Security Push Protection은 비밀 정보가 포함된 커밋이 리포지토리 기록에 들어가기 전에 차단합니다.
+  wrong:
+    a: 비밀 정보를 Gist로 옮기면 자격 증명이 공개됩니다.
+    b: Azure Bastion은 Azure VNet에 대한 RDP 및 SSH 액세스를 보호하며 Git 커밋 관리는 수행하지 않습니다.
+    c: SAS 토큰도 유출될 수 있는 정적 자격 증명이며 Entra 감사 로그를 우회할 수 있습니다.

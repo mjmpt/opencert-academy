@@ -1,0 +1,20 @@
+id: ghc-q-0057
+exam: github-copilot
+lang: ja
+scenario: 組織がオープンソースのサンドボックスで`Suggestions matching public code = Allow`を有効にし、開発者がIntelliJ IDEAでソート用ヘルパーの提案を採用します。後日、法務レビューで、一致した公開リポジトリとライセンスを確認することになりました。
+question: 開発者は、一致したURLとライセンスタグをどこで確認できますか？
+options:
+- id: a
+  text: JetBrains IDEのログファイル（`idea.log`）で`[Public Code References]`を検索する
+- id: b
+  text: Enterprise audit logで`action:copilot.public_code_snippet`を検索する
+- id: c
+  text: '`~/.copilot/session-state/`にある`.license`サイドカーファイルを確認する'
+- id: d
+  text: '`copilot workflow run license-check`を実行する'
+explanation:
+  correct: public codeとの一致が許可されている場合（または`Block`モードがサポートされていない場合）、JetBrains IDEなどの対応IDEは、ファイルの場所、一致したGitHub URL、ライセンスタグを含む`[Public Code References]`の記録を`idea.log`に出力します。
+  wrong:
+    b: Enterprise audit logには、IDEでの個々のコード提案やpublic codeの参照一致は記録されません。
+    c: '`~/.copilot/session-state/`にはローカルのCLIまたはアプリのセッション記録が保存されます。JetBrains IDEのpublic codeログ記録は保存されません。'
+    d: IDEのインライン提案を採用した場合に使える、組み込みの`copilot workflow run license-check`コマンドはありません。

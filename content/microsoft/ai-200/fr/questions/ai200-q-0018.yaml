@@ -1,0 +1,20 @@
+id: ai200-q-0018
+exam: ai-200
+lang: fr
+scenario: Une application de chat IA multirégion utilise Azure Cosmos DB for NoSQL. Les utilisateurs doivent toujours voir immédiatement leurs propres nouveaux messages lors des lectures suivantes, tout en conservant des frais de lecture de 1x RU.
+question: Quel niveau de cohérence répond aux deux exigences ?
+options:
+- id: a
+  text: Strong
+- id: b
+  text: Session
+- id: c
+  text: Bounded Staleness
+- id: d
+  text: Eventual
+explanation:
+  correct: La cohérence Session, définie par défaut, garantit la lecture de ses propres écritures au sein d’une session client et coûte 1x RU en lecture.
+  wrong:
+    a: La cohérence Strong coûte 2x RU en lecture et interdit les écritures multirégion.
+    c: Bounded Staleness coûte également 2x RU en lecture en raison des lectures par quorum de plusieurs réplicas.
+    d: La cohérence Eventual coûte 1x RU en lecture, mais ne garantit pas que les utilisateurs reliront immédiatement leurs propres écritures.

@@ -1,0 +1,16 @@
+id: sc300-q-0032
+exam: sc-300
+lang: zh-hans
+scenario: "一名安全工程师希望使用 Microsoft Entra Internet Access 为所有远程 Windows 11 Microsoft Entra 已加入笔记本电脑阻止赌博和恶意软件 Web 类别，同时通过条件访问仅对承包商额外阻止社交网络类别。"
+question: "该工程师应如何构建 Global Secure Access 配置？"
+options:
+  - { id: a, text: "在 Microsoft Entra 已注册的 Windows 设备上部署 Global Secure Access 客户端以使用 Internet Access" }
+  - { id: b, text: "配置带有 Kerberos 约束委派的应用程序代理连接器组" }
+  - { id: c, text: "将这些 Web 类别添加到 Microsoft Entra 密码保护自定义禁用列表" }
+  - { id: d, text: "创建 Web 内容筛选策略，将其附加到基线 (Baseline) 和关联条件访问的安全配置文件，并启用 Internet 访问流量转发配置文件" }
+explanation:
+  correct: "Microsoft Entra Internet Access 使用分组到安全配置文件中的 Web 内容筛选策略（作为基线配置文件分配，或在条件访问会话控制中动态关联）。"
+  wrong:
+    a: "在 Microsoft Entra 已注册的 Windows 设备上仅支持 Private Access；Internet Access 需要 Entra 已加入或混合已加入的 Windows 设备。"
+    b: "应用程序代理发布入站内部 Web 应用，不筛选出站 Internet 类别。"
+    c: "密码保护用于阻止弱用户密码，不阻止出站 Web 类别。"

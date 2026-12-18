@@ -1,0 +1,20 @@
+id: ai200-q-0006
+exam: ai-200
+lang: fr
+scenario: Vous déployez un conteneur personnalisé FastAPI qui écoute sur le port 8000 vers Azure App Service sur Linux. Les requêtes échouent avec l’erreur HTTP 502 Bad Gateway parce que les sondes de démarrage du conteneur échouent.
+question: Quel paramètre d’application App Service corrige le décalage de port ?
+options:
+- id: a
+  text: WEBSITES_CONTAINER_START_TIME_LIMIT=8000
+- id: b
+  text: WEBSITES_PORT=8000
+- id: c
+  text: DOCKER_CUSTOM_PORT=8000
+- id: d
+  text: FUNCTIONS_WORKER_PORT=8000
+explanation:
+  correct: Définir WEBSITES_PORT=8000 indique à App Service d’acheminer le trafic HTTP entrant et les sondes de contrôle d’intégrité du démarrage vers le port 8000 dans le conteneur personnalisé.
+  wrong:
+    a: WEBSITES_CONTAINER_START_TIME_LIMIT définit le délai d’expiration du démarrage en secondes (1800 au maximum), et non le port TCP d’écoute.
+    c: DOCKER_CUSTOM_PORT n’est pas un paramètre de configuration valide pour un conteneur personnalisé App Service.
+    d: FUNCTIONS_WORKER_PORT n’existe pas comme paramètre de port pour les conteneurs personnalisés App Service.

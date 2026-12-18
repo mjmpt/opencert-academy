@@ -1,0 +1,20 @@
+id: sc300-q-0028
+exam: sc-300
+lang: ko
+scenario: 회사가 자격 증명 유출 및 무단 데이터 센터 로그인을 방지하기 위해 Microsoft Entra Workload ID Premium 라이선스를 구입했습니다.
+question: ID Protection 위험 탐지와 Conditional Access 워크로드 ID 정책이 적용되는 워크로드 ID는 무엇인가요?
+options:
+- id: a
+  text: 동적 보안 그룹 및 관리 단위
+- id: b
+  text: 시스템 할당 및 사용자 할당 Azure 관리 ID만 해당
+- id: c
+  text: 온-프레미스 Group Managed Service Accounts (gMSAs)만 해당
+- id: d
+  text: 단일 테넌트 및 다중 테넌트 애플리케이션 서비스 주체이며, 관리 ID는 제외됩니다
+explanation:
+  correct: Microsoft Entra ID Protection 워크로드 ID 탐지 및 Conditional Access는 애플리케이션 서비스 주체에 적용되며 Azure 관리 ID는 범위에 포함되지 않습니다.
+  wrong:
+    a: 그룹과 관리 단위는 디렉터리 컨테이너이며 인증하는 워크로드 ID가 아닙니다.
+    b: 관리 ID는 Azure에서 관리하는 자격 증명을 사용하며 현재 ID Protection 워크로드 위험 탐지에서 제외됩니다.
+    c: gMSA는 온-프레미스 AD DS에 대해 인증하며 Entra ID Protection 워크로드 정책 대상이 아닙니다.

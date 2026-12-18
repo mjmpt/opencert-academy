@@ -1,0 +1,20 @@
+id: ai200-q-0005
+exam: ai-200
+lang: zh-hant
+scenario: AI 服務的 Dockerfile 以 FROM myacr.azurecr.io/base/python-ml:3.11 為起始映像。安全性要求每當基礎映像收到 OS 安全性修補程式時，應用程式映像就自動重新建置並執行 pytest。
+question: 您應在 Azure Container Registry 中設定什麼？
+options:
+- id: a
+  text: 啟用基礎映像更新觸發程序的多步驟 ACR Task
+- id: b
+  text: Premium 未標記資訊清單保留原則
+- id: c
+  text: 啟用自動交換的 App Service 部署位置
+- id: d
+  text: 在本機 shell 指令碼中執行一次性 az acr build 命令
+explanation:
+  correct: 啟用基礎映像觸發程序的持續性多步驟 ACR Task 會監視 FROM 映像的更新、重新建置映像、執行測試容器步驟，並且只在測試成功時推送映像。
+  wrong:
+    b: 保留原則會清理舊的未標記資訊清單，不會觸發映像重新建置。
+    c: App Service 部署位置用於管理執行中的 Web 應用程式交換，不會在上游基礎映像收到修補程式時重新建置容器映像。
+    d: az acr build 是手動快速工作，不會持續執行監視上游基礎映像的觸發程序。

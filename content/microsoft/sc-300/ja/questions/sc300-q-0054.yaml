@@ -1,0 +1,20 @@
+id: sc300-q-0054
+exam: sc-300
+lang: ja
+scenario: 会社は、オンプレミス Active Directory と同期されるセキュリティ グループで、Auto apply results を有効にした四半期ごとの Access review を構成しました。レビュアーは10人を拒否しましたが、レビューの完了後もその10人はメンバーのままです。
+question: 10人が自動的に削除されなかったのはなぜですか？
+options:
+- id: a
+  text: Access reviews は Microsoft 365 グループのみをサポートし、セキュリティ グループはサポートしない
+- id: b
+  text: Auto apply はオンプレミス Active Directory と同期されたグループのメンバーシップを変更できない
+- id: c
+  text: Auto apply は60日後にのみユーザーを削除する
+- id: d
+  text: レビュアーに Global Administrator の権限がなかった
+explanation:
+  correct: 同期されたセキュリティ グループの権限の源はオンプレミス AD DS であるため、Microsoft Entra の Access reviews はメンバーシップの削除を自動的に書き戻せません。
+  wrong:
+    a: クラウドで管理される Microsoft Entra セキュリティ グループでは、Auto apply を問題なく使用できます。
+    c: Auto apply はレビューの完了時に実行され、60日後に実行されるわけではありません。
+    d: Auto apply の実行にレビュアーの Global Administrator 権限は必要ありません。

@@ -1,0 +1,20 @@
+id: sc300-q-0017
+exam: sc-300
+lang: zh-hant
+scenario: 新到職的遠端員工需要註冊 FIDO2 硬體安全性金鑰和 Microsoft Authenticator，且從未取得永久密碼。
+question: Authentication Administrator 應為其核發哪種認證，以便在第一天完成註冊？
+options:
+- id: a
+  text: 一次性 Temporary Access Pass (TAP)
+- id: b
+  text: 透過舊版 per-user MFA 傳送的 SMS 一次性密碼
+- id: c
+  text: 在 SSPR 中設定的安全性問題
+- id: d
+  text: App registration 上的永久 client secret
+explanation:
+  correct: Temporary Access Pass (TAP) 是有時效的密碼，可設定為單次或多次使用；它能滿足強式驗證要求，讓使用者可以開始註冊 FIDO2 等無密碼驗證方法。
+  wrong:
+    b: SMS 無法順利啟動無密碼註冊流程，而且屬於可遭網路釣魚的舊式方法。
+    c: 安全性問題僅適用於 SSPR，不能用於強式登入驗證或 FIDO2 註冊。
+    d: Client secret 用於驗證應用程式，不用於驗證人類使用者。

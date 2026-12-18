@@ -1,0 +1,20 @@
+id: sc300-q-0055
+exam: sc-300
+lang: es
+scenario: Una organización quiere que los revisores de una Access review trimestral de una aplicación empresarial vean sugerencias automatizadas de Deny para cualquier usuario que no haya iniciado sesión en el tenant durante los últimos 30 días.
+question: ¿Qué debería habilitar en la configuración de Access review?
+options:
+- id: a
+  text: Solo User-to-group affiliation helper
+- id: b
+  text: Company branding localized text
+- id: c
+  text: 'Decision helpers: No sign-in within 30 days'
+- id: d
+  text: Entra Password Protection smart lockout
+explanation:
+  correct: Al habilitar el asistente de decisión No sign-in within 30 days, se muestran recomendaciones automatizadas de Approve o Deny basadas en la inactividad de inicio de sesión del usuario.
+  wrong:
+    a: User-to-group affiliation identifica valores atípicos entre grupos de pares, no la inactividad de inicio de sesión durante 30 días.
+    b: Company branding afecta la pantalla de inicio de sesión, no las recomendaciones de Access review.
+    d: Smart lockout protege contra ataques de fuerza bruta al iniciar sesión y no proporciona recomendaciones a Access review.

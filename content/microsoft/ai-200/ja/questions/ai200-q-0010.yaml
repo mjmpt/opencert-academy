@@ -1,0 +1,20 @@
+id: ai200-q-0010
+exam: ai-200
+lang: ja
+scenario: Container App のリビジョンには、messageCount を 10、minReplicas を 0、maxReplicas を 15 に設定した azure-servicebus KEDA ルールがあります。CPU ルールと HTTP ルールがない状態で、キューにアクティブなメッセージがちょうど 80 件到着しました。
+question: クールダウン期間に入る前に、KEDA は何レプリカを目標としますか？
+options:
+- id: a
+  text: 1 レプリカ
+- id: b
+  text: 8 レプリカ
+- id: c
+  text: 10 レプリカ
+- id: d
+  text: 15 レプリカ
+explanation:
+  correct: azure-servicebus KEDA スケーラーでは、messageCount はレプリカあたりの目標メッセージ数を指定します。80 件のメッセージを 1 レプリカあたり 10 件で割ると、maxReplicas である 15 の範囲内で目標は 8 レプリカになります。
+  wrong:
+    a: KEDA は合計 1 レプリカずつ増やすのではなく、目標比率に合わせてスケールします。
+    c: 10 はレプリカ数ではなく、レプリカあたりの messageCount しきい値です。
+    d: 15 は maxReplicas の上限であり、メッセージが 150 件以上の場合にのみ到達します。

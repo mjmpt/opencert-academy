@@ -1,0 +1,20 @@
+id: ai200-q-0056
+exam: ai-200
+lang: zh-hant
+scenario: 三個 Python 微服務將 OpenTelemetry span 匯出至同一個 Application Insights 資源。在 Application Map 上，三個服務合併成一個匿名節點，而且取樣導致跨服務追蹤中斷。
+question: 哪兩項修正可分開呈現 Application Map 節點，並維持分散式取樣的完整性？
+options:
+- id: a
+  text: 將所有內容以 Debug 層級記錄到 ContainerAppSystemLogs_CL
+- id: b
+  text: 為所有服務設定相同的 APPINSIGHTS_INSTRUMENTATIONKEY，並停用 traceparent 標頭
+- id: c
+  text: 各服務使用隨機且互不相關的 head sampling，不傳遞 parent
+- id: d
+  text: 為每個微服務設定不同的 OTEL_SERVICE_NAME，並透過 sampling_ratio 使用 parent-based sampling
+explanation:
+  correct: OTEL_SERVICE_NAME 會設定 cloud_RoleName（AppRoleName），讓每個服務在 Application Map 上顯示為個別節點；parent-based sampling 則會遵循 traceparent 傳遞的上游取樣決策。
+  wrong:
+    a: 系統記錄不會產生 Application Map 服務節點，也無法修正中斷的 OTel 取樣。
+    b: 停用 traceparent 會中斷分散式追蹤關聯。
+    c: 互不協調的獨立取樣會捨棄父 span 已保留的子 span，造成追蹤片段不完整。

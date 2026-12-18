@@ -1,0 +1,20 @@
+id: ai200-q-0041
+exam: ai-200
+lang: zh-hant
+scenario: Event Grid 訂用帳戶會將自訂 CloudEvents 傳遞至合作夥伴 webhook，但 webhook 偶爾會因維護而離線，或在其結構描述變更時回傳 HTTP 400。
+question: Event Grid 預設如何處理傳遞失敗？如何避免遺失無法傳遞的事件？
+options:
+- id: a
+  text: Event Grid 會以指數退避方式重試暫時性錯誤，最長 24 小時；400 錯誤會立即進入 dead-letter，且必須設定 Blob Storage deadletter-endpoint 才能保留這些錯誤
+- id: b
+  text: Event Grid 會自動將失敗事件儲存在內建的 $DeadLetterQueue 子佇列中，保留 14 天
+- id: c
+  text: Event Grid 會每隔 10 秒重試 400 Bad Request 錯誤，無限期持續，直到手動取消
+- id: d
+  text: Event Grid 會自動改用 Service Bus 佇列，無須設定
+explanation:
+  correct: Event Grid 會以指數退避方式重試暫時性失敗，最長 24 小時（最多 30 次），但不會重試 400/404 設定錯誤；除非設定 Blob Storage deadletter-endpoint，否則會丟棄 dead-letter 事件。
+  wrong:
+    b: $DeadLetterQueue 是 Service Bus 功能；除非設定 Blob container endpoint，否則 Event Grid 會丟棄 dead-letter 事件。
+    c: 400 和 404 等設定錯誤不會重試。
+    d: 若未設定 Service Bus 佇列，Event Grid 不會自動切換至該佇列。

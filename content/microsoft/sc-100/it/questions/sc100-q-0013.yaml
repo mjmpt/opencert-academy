@@ -1,0 +1,16 @@
+id: sc100-q-0013
+exam: sc-100
+lang: it
+scenario: "Attualmente un SOC effettua il triage degli avvisi di endpoint ed email in Microsoft Defender XDR mentre esamina gli avvisi dei firewall Palo Alto e di AWS CloudTrail in Microsoft Sentinel. Gli analisti perdono tempo spostandosi tra due portali separati e gestendo incidenti duplicati."
+question: "Quale modifica architetturale unifica la gestione degli incidenti, l'Advanced Hunting e l'indagine cross-dominio in un'unica console?"
+options:
+  - { id: a, text: "Integrare l'area di lavoro Microsoft Sentinel nella piattaforma unificata di operazioni di sicurezza all'interno del portale Microsoft Defender" }
+  - { id: b, text: "Dismettere Microsoft Defender XDR e acquisire solo i syslog grezzi dei firewall in Azure Storage" }
+  - { id: c, text: "Esportare ogni mattina gli avvisi di Sentinel in un elenco SharePoint" }
+  - { id: d, text: "Distribuire un'area di lavoro Log Analytics separata per reparto senza accesso alle query cross-workspace" }
+explanation:
+  correct: "Collegare Microsoft Sentinel al portale Microsoft Defender offre un'unica coda unificata degli incidenti, sequenze temporali combinate delle entità e Advanced Hunting KQL unificato sulla telemetria SIEM e XDR."
+  wrong:
+    b: "Dismettere Defender XDR rimuove il rilevamento approfondito su endpoint, identità ed email e l'interruzione automatica degli attacchi."
+    c: "Gli elenchi SharePoint manuali compromettono la correlazione in tempo reale e gli SLA di risposta."
+    d: "Separare le aree di lavoro aggrava la frammentazione e blocca la correlazione unificata."

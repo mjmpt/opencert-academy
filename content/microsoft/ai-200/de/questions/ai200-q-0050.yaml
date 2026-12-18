@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: de
+scenario: Eine Python-API mit hohem Durchsatz ruft in jedem eingehenden HTTP-Routenhandler SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') auf. Daraufhin gibt Key Vault 429-Drosselungsantworten zurück.
+question: Wie sollten Sie den Abruf von Geheimnissen in der Anwendung anpassen?
+options:
+- id: a
+  text: Wechseln Sie von DefaultAzureCredential zu einem fest codierten SAS-Token
+- id: b
+  text: Verwenden Sie eine einzelne SecretClient-Instanz erneut, speichern Sie den Geheimniswert mit einer TTL im Arbeitsspeicher zwischen und lassen Sie das Versionsargument weg, damit Rotationen beim Aktualisieren berücksichtigt werden
+- id: c
+  text: Übergeben Sie bei jeder Anforderung eine explizite Secret-Versions-GUID
+- id: d
+  text: Deaktivieren Sie Soft-Delete für den Key Vault
+explanation:
+  correct: Durch das Zwischenspeichern des Geheimniswerts im Arbeitsspeicher mit einer TTL (sowie erzwungener Aktualisierung bei Authentifizierungsfehlern) und die Wiederverwendung von SecretClient entfallen Key Vault-Aufrufe pro Anforderung und 429-Drosselungen werden vermieden.
+  wrong:
+    a: Key Vault verwendet Entra ID-Tokens statt SAS-Tokens. Der Authentifizierungstyp verhindert keine Drosselung aufgrund von Anforderungslimits.
+    c: Wenn get_secret bei jeder Anforderung aufgerufen wird, kommt es weiterhin zu 429-Drosselungen. Das Anheften einer Version verhindert zudem, dass Aktualisierungen durch Rotationen übernommen werden.
+    d: Soft-Delete ist obligatorisch und hat nichts mit API-Ratenlimits zu tun.

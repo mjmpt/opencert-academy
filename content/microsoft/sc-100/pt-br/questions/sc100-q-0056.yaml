@@ -1,0 +1,20 @@
+id: sc100-q-0056
+exam: sc-100
+lang: pt-br
+scenario: Um desenvolvedor exclui um Azure App Service que hospeda um site de promoção sazonal (promo.contoso.com), mas se esquece de remover o registro DNS CNAME que aponta para o nome de host azurewebsites.net antigo.
+question: Que risco de segurança do ciclo de vida do aplicativo esse erro cria, e qual serviço Microsoft Defender o sinaliza?
+options:
+- id: a
+  text: Sequestro de rota BGP dentro do ExpressRoute, detectado por Purview DLP
+- id: b
+  text: Falsificação de Golden Ticket Kerberos, detectada por Windows LAPS
+- id: c
+  text: Transbordamento de enclave do SQL Server Always Encrypted, detectado por Azure Backup
+- id: d
+  text: Sequestro de subdomínio por DNS pendente, detectado por Microsoft Defender for App Service e Defender EASM
+explanation:
+  correct: Deixar um CNAME DNS apontando para um App Service excluído permite que um invasor registre o mesmo nome azurewebsites.net e sequestre promo.contoso.com; Defender for App Service e Defender EASM detectam registros DNS pendentes.
+  wrong:
+    a: O roteamento BGP não tem relação com nomes de host CNAME órfãos.
+    b: Golden Tickets afetam a autenticação Kerberos local, não registros CNAME de sites públicos.
+    c: Enclaves Always Encrypted protegem a memória SQL e não têm relação com o DNS de um App Service excluído.

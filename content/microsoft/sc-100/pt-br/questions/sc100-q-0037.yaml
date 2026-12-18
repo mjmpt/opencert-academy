@@ -1,0 +1,20 @@
+id: sc100-q-0037
+exam: sc-100
+lang: pt-br
+scenario: Funcionários trabalham remotamente em laptops Windows 11 cloud-native ingressados no Microsoft Entra, sem line-of-sight para o Active Directory local. A TI precisa que a conta de administrador local de cada laptop tenha uma senha única e complexa, rotacionada automaticamente após cada uso pelo suporte.
+question: Qual solução você deve especificar?
+options:
+- id: a
+  text: Windows LAPS com backup no Microsoft Entra ID e gerenciamento por política do Intune com redefinição pós-autenticação
+- id: b
+  text: Microsoft LAPS legado de 2015, armazenando senhas em texto sem formatação no AD DS local
+- id: c
+  text: Uma senha compartilhada e codificada diretamente na imagem do Windows Autopilot
+- id: d
+  text: Remover todas as contas locais e desabilitar a entrada no Entra ID
+explanation:
+  correct: O Windows LAPS moderno permite fazer backup de senhas únicas de administrador local diretamente no Microsoft Entra ID por meio de políticas do Intune e rotacioná-las automaticamente após a autenticação.
+  wrong:
+    b: O LAPS legado requer line-of-sight para o AD DS local e não pode fazer backup no Entra ID.
+    c: Senhas compartilhadas e codificadas permitem movimento lateral trivial por Pass-the-Hash em toda a frota.
+    d: Remover contas de recuperação offline impede a solução de problemas local quando a conectividade de rede falha.

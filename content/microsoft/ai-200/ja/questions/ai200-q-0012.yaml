@@ -1,0 +1,20 @@
+id: ai200-q-0012
+exam: ai-200
+lang: ja
+scenario: AKS に Deployment と ClusterIP Service のマニフェストを kubectl apply で適用しました。すべての Pod は Running かつ Ready ですが、Service 経由のリクエストが失敗し、kubectl get endpoints の結果は <none> です。
+question: マニフェストのどの点を最初に確認すべきですか？
+options:
+- id: a
+  text: ConfigMap の値が base64 でエンコードされているかどうか
+- id: b
+  text: ACR の保持ポリシーが 7 日に設定されているかどうか
+- id: c
+  text: az aks get-credentials で --admin を使用したかどうか
+- id: d
+  text: Service.spec.selector が Deployment の Pod テンプレートのラベルと一致しているかどうか
+explanation:
+  correct: Kubernetes Service は、Ready であり、かつラベルが Service.spec.selector と一致する Pod に対してのみ endpoints を設定します。Ready の Pod があるのに endpoints が空の場合、selector の不一致が考えられます。
+  wrong:
+    a: ConfigMap にはプレーンテキストのキーが格納されます。Service と Pod のラベル選択には関与しません。
+    b: ACR の保持ポリシーは、実行中の Pod に対する Kubernetes Service の endpoint 検出には影響しません。
+    c: kubectl の認証情報は、クライアントからの API アクセスを制御します。クラスター内の kube-proxy による endpoint の照合には関与しません。

@@ -1,0 +1,20 @@
+id: ai200-q-0035
+exam: ai-200
+lang: ar
+scenario: يتلقى عامل OCR مهام PDF من قائمة انتظار Azure Service Bus، قيمة LockDuration فيها 60 ثانية. تستغرق معالجة ملفات PDF المعقدة عادةً 150 ثانية، ما يؤدي إلى تسليم الرسائل مكررًا ثم نقلها في النهاية إلى قائمة الرسائل غير المعالجة.
+question: ما الإعداد الذي ينبغي ضبطه في عامل Python ServiceBusClient؟
+options:
+- id: a
+  text: بدّل وضع الاستقبال إلى ReceiveAndDelete
+- id: b
+  text: اخفض MaxDeliveryCount من 10 إلى 1
+- id: c
+  text: استخدم وضع PeekLock وسجّل الرسائل في AutoLockRenewer مع مدة تجديد قصوى تبلغ 300 ثانية
+- id: d
+  text: استدعِ abandon_message كل 30 ثانية أثناء استمرار المعالجة
+explanation:
+  correct: يؤدي استخدام PeekLock مع AutoLockRenewer إلى تمديد قفل الرسالة تلقائيًا في الخلفية أثناء اكتمال معالجة OCR الطويلة، ما يمنع انتهاء القفل والتسليم المكرر.
+  wrong:
+    a: يزيل ReceiveAndDelete الرسالة فور تسليمها، لذا يؤدي التعطل إلى فقدان المهام نهائيًا.
+    b: يؤدي خفض MaxDeliveryCount إلى إرسال المهام إلى قائمة الرسائل غير المعالجة بسرعة أكبر.
+    d: يحرر abandon_message القفل فورًا ويعيد المهمة إلى قائمة الانتظار ليعالجها عامل آخر.

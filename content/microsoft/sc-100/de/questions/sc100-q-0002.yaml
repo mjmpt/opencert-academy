@@ -1,0 +1,16 @@
+id: sc100-q-0002
+exam: sc-100
+lang: de
+scenario: "Ein Unternehmen schützt produktive Azure VMs und SQL-Datenbanken mit Azure Backup in einem Recovery Services Vault. Die Geschäftsleitung möchte sicherstellen, dass selbst bei Kompromittierung eines Subscription-Owner-Kontos kein Angreifer die Aufbewahrungsdauer von Sicherungen verkürzen oder Soft Delete deaktivieren kann."
+question: "Welches Architekturdesign verhindert, dass ein kompromittierter Subscription Owner Wiederherstellungspunkte manipuliert?"
+options:
+  - { id: a, text: "Kontinuierliche Replikation von Azure Site Recovery in eine gepaarte sekundäre Region aktivieren" }
+  - { id: b, text: "Gesperrten Immutable Vault mit Always-on Soft Delete und Multi-User Authorization über einen Resource Guard in einem separaten Abonnement konfigurieren" }
+  - { id: c, text: "Den Recovery Services Vault in dieselbe Ressourcengruppe wie die produktiven VMs verschieben und RBAC Reader zuweisen" }
+  - { id: d, text: "Von Microsoft verwaltete Verschlüsselungsschlüssel im Recovery Services Vault aktivieren" }
+explanation:
+  correct: "Ein gesperrter Immutable Vault verhindert das Verkürzen der Aufbewahrung und das Löschen von Wiederherstellungspunkten, Always-on Soft Delete lässt sich nicht deaktivieren, und ein Resource Guard in einer separaten Berechtigungsgrenze erzwingt Multi-User Authorization."
+  wrong:
+    a: "Site Recovery repliziert Löschungen und Ransomware-Verschlüsselung sofort und schützt keine Backup-Aufbewahrungsrichtlinien."
+    c: "Ein Subscription Owner überschreibt Berechtigungen auf Ressourcengruppenebene, sofern keine Trennung über einen Resource Guard in einer anderen Berechtigungsgrenze besteht."
+    d: "Standardmäßige Verschlüsselungsschlüssel schützen Daten im Ruhezustand, blockieren aber keine Control-Plane-Vorgänge für Aufbewahrung oder Löschung."

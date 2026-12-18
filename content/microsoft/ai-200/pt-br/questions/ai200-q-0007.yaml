@@ -1,0 +1,20 @@
+id: ai200-q-0007
+exam: ai-200
+lang: pt-br
+scenario: Um contêiner personalizado do App Service lê uma chave de API de uma configuração do aplicativo respaldada por uma referência do Key Vault. Quando o secret é rotacionado no Key Vault, o App Service continua resolvendo o valor anterior do secret.
+question: Qual é a causa mais provável na URI da referência do Key Vault?
+options:
+- id: a
+  text: WEBSITES_PORT está definido como 443 em vez de 80
+- id: b
+  text: A managed identity do web app tem a função Key Vault Secrets User em vez de Contributor
+- id: c
+  text: A SecretUri inclui um GUID de versão específico de 32 caracteres do secret
+- id: d
+  text: O nome da configuração do aplicativo começa com APPINSIGHTS_
+explanation:
+  correct: Incluir um ID de versão do secret em SecretUri fixa o App Service naquela versão específica; omitir a versão permite que o App Service resolva automaticamente a versão habilitada mais recente.
+  wrong:
+    a: WEBSITES_PORT controla o encaminhamento HTTP do contêiner e não afeta a resolução de referências do Key Vault.
+    b: Key Vault Secrets User é a função de plano de dados com menor privilégio adequada para resolver valores de secrets.
+    d: Os nomes das configurações não fixam as versões dos secrets do Key Vault.

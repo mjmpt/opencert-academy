@@ -1,0 +1,20 @@
+id: sc300-q-0058
+exam: sc-300
+lang: ja
+scenario: クラウド プラットフォーム チームは、エンジニアが1つの PIM 要求で Application Administrator Microsoft Entra ロールと Key Vault Secrets Officer Azure RBAC ロールの両方をアクティブ化できるようにしたいと考えています。
+question: この要件を満たす構成はどれですか？
+options:
+- id: a
+  text: 動的セキュリティ グループを作成して、PIM for Groups に登録する
+- id: b
+  text: クラウド専用のロール割り当て可能なセキュリティ グループ（isAssignableToRole = true）を作成し、両方のロールを割り当ててから、PIM for Groups に登録する
+- id: c
+  text: オンプレミス AD と同期されたセキュリティ グループを作成して、PIM for Groups に登録する
+- id: d
+  text: Roles & admins で両方のロールを Permanent Active に割り当てる
+explanation:
+  correct: PIM for Groups では、クラウド専用で、割り当て型（動的ではない）のグループに Entra ロールと Azure RBAC ロールを割り当てることで、1回のグループ アクティブ化で両方を付与できます。Entra ロールを割り当てる場合は、グループの作成時に isAssignableToRole = true を指定する必要があります。
+  wrong:
+    a: 動的グループは PIM for Groups でサポートされず、Entra ロールの割り当てにも使用できません。
+    c: オンプレミスと同期されたグループは PIM for Groups でサポートされません。
+    d: Permanent Active の割り当ては、Just-in-time の最小特権の原則に反します。

@@ -1,0 +1,16 @@
+id: sc300-q-0015
+exam: sc-300
+lang: fr
+scenario: "L'équipe de sécurité exige que Microsoft Entra ID Protection détecte les identifiants d'employés divulgués dans les fuites du dark web tout en maintenant les connexions cloud opérationnelles même si les contrôleurs de domaine locaux deviennent indisponibles."
+question: "Quelle méthode d'authentification hybride doit être activée ?"
+options:
+  - { id: a, text: "Fédération AD FS uniquement" }
+  - { id: b, text: "Pass-through Authentication (PTA) uniquement" }
+  - { id: c, text: "Password Hash Synchronization (PHS)" }
+  - { id: d, text: "Fédération SAML directe" }
+explanation:
+  correct: "Password Hash Synchronization stocke un hachage du hachage dans Entra ID, permettant à la fois la continuité en cas de panne locale et la détection d'identifiants divulgués par ID Protection."
+  wrong:
+    a: "AD FS échoue lors des pannes locales et ne fournit pas de détection d'identifiants divulgués sauf si PHS est également activé."
+    b: "PTA nécessite une connectivité active aux contrôleurs de domaine locaux et n'active pas à elle seule la détection d'identifiants divulgués."
+    d: "La fédération SAML directe s'applique aux partenaires B2B externes, pas à l'authentification AD hybride interne."

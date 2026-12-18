@@ -1,0 +1,20 @@
+id: ai200-q-0004
+exam: ai-200
+lang: zh-hant
+scenario: 開發人員使用沒有本機 Docker daemon 的筆記型電腦，需要從本機 Dockerfile 建置 Linux 容器映像，並直接推送至 Azure Container Registry。
+question: 哪個命令可以一步完成？
+options:
+- id: a
+  text: az acr login --expose-token
+- id: b
+  text: az acr config retention update --registry myacr --status enabled
+- id: c
+  text: az acr manifest list-metadata --registry myacr --name rag-api
+- id: d
+  text: az acr build --registry myacr --image rag-api:1.0 .
+explanation:
+  correct: az acr build 會在 ACR Tasks 中執行快速工作，將建置內容上傳至 Azure、在 Azure 建置映像，並推送至 registry，無需本機 Docker daemon。
+  wrong:
+    a: az acr login --expose-token 會輸出用於 registry 登入的 Entra 存取權杖，但不會建置或推送 Dockerfile。
+    b: az acr config retention update 用於設定未標記資訊清單清理原則。
+    c: az acr manifest list-metadata 用於檢查現有映像資訊清單，不會建置新映像。

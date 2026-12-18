@@ -1,0 +1,20 @@
+id: ghc-q-0013
+exam: github-copilot
+lang: ja
+scenario: リポジトリ管理者が、組織所有のリポジトリで `/infra/prod/` 以下のすべてのファイルを除外し、リポジトリ内のすべての場所にある `.cfg` ファイルも除外したいと考えています。
+question: 管理者は、どこにどの形式でルールを追加すればよいですか？
+options:
+- id: a
+  text: GitHub.com の Repository Settings > Copilot > Content exclusion に fnmatch パスパターンを追加する
+- id: b
+  text: 正規表現構文を使った `.copilotignore` ファイルをデフォルトブランチのルートにコミットする
+- id: c
+  text: 各開発者のローカルな `settings.json` で `http.proxyStrictSSL` ルールを設定する
+- id: d
+  text: '`Do Not Read` 見出しを付けて、ディレクトリパスを `.github/copilot-instructions.md` に追加する'
+explanation:
+  correct: リポジトリのコンテンツ除外は GitHub.com の Repository Settings > Copilot > Content exclusion で設定し、大文字と小文字を区別しない fnmatch パターン表記を使用します。
+  wrong:
+    b: GitHub Copilot のコンテンツ除外は GitHub のリポジトリまたは組織の設定で管理します。`.copilotignore` ファイルでは管理しません。
+    c: プロキシの SSL 設定は TLS 接続を管理するもので、リポジトリのパスを除外する機能ではありません。
+    d: カスタムインストラクションはプロンプトの動作を導くもので、クライアントやサーバー側のコンテンツ除外を強制するものではありません。

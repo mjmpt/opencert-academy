@@ -1,0 +1,20 @@
+id: ai200-q-0032
+exam: ai-200
+lang: ar
+scenario: تنشر مجموعة Azure Managed Redis لواجهة برمجة تطبيقات للبحث عن المنتجات بالذكاء الاصطناعي، ثم تحاول تشغيل FT.CREATE لتعريف فهرس متجهات، فتتلقى خطأ يفيد بأن الأمر غير معروف.
+question: لماذا فشل FT.CREATE؟
+options:
+- id: a
+  text: يجب تعطيل استمرارية RDB قبل تشغيل FT.CREATE
+- id: b
+  text: لا يعمل FT.CREATE إلا عبر المنفذ غير المشفر 6379
+- id: c
+  text: لا يفهرس RediSearch إلا Redis Strings، وليس Hashes أو JSON
+- id: d
+  text: يتطلب البحث عن المتجهات وحدة RediSearch، ويجب تمكينها عند إنشاء مثيل Azure Managed Redis
+explanation:
+  correct: يجب تمكين RediSearch (وRedisJSON إذا كنت تخزّن بيانات JSON) أثناء توفير Azure Managed Redis، إذ لا يمكن إضافة الوحدات إلى مجموعة قائمة قيد التشغيل.
+  wrong:
+    a: تتوافق استمرارية RDB مع RediSearch ولا تمنع FT.CREATE.
+    b: يستخدم Azure Managed Redis منفذ TLS 10000 لجميع الأوامر، بما فيها FT.CREATE.
+    c: يفهرس RediSearch مستندات Redis Hashes (ON HASH) ومستندات Redis JSON (ON JSON).

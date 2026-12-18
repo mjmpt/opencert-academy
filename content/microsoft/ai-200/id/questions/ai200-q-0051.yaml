@@ -1,0 +1,20 @@
+id: ai200-q-0051
+exam: ai-200
+lang: id
+scenario: Anda ingin Azure Function otomatis merotasi kredensial yang disimpan di Key Vault 30 hari sebelum tanggal expires_on tanpa melakukan polling Key Vault dengan timer.
+question: Jenis event Event Grid dan peran RBAC Key Vault apa yang diperlukan Rotation Function?
+options:
+- id: a
+  text: Event Microsoft.Storage.BlobCreated dan peran Contributor
+- id: b
+  text: Event Microsoft.KeyVault.SecretExpired dan peran Key Vault Secrets User
+- id: c
+  text: Event Microsoft.KeyVault.SecretNearExpiry dan peran Key Vault Secrets Officer
+- id: d
+  text: Event Microsoft.KeyVault.SecretNearExpiry dan peran Reader
+explanation:
+  correct: Key Vault memancarkan SecretNearExpiry 30 hari sebelum expires_on, dan Rotation Function memerlukan Key Vault Secrets Officer (serta izin operator target) untuk menulis versi secret yang baru.
+  wrong:
+    a: BlobCreated dari Storage tidak memantau metadata kedaluwarsa Key Vault, dan Contributor tidak dapat menulis secret di data plane.
+    b: SecretExpired hanya dipicu setelah kedaluwarsa, dan Key Vault Secrets User bersifat hanya baca serta tidak dapat memanggil set_secret.
+    d: Reader tidak dapat membaca atau menulis nilai secret Key Vault.

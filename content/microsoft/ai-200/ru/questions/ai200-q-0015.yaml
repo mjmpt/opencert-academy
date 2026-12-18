@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: ru
+scenario: Chat API часто получает один документ сообщения размером 1 KB из Azure Cosmos DB for NoSQL, когда известны и идентификатор документа, и ключ секции sessionId.
+question: Какой метод Python azure-cosmos минимизирует расход RU и задержку?
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item выполняет прямое чтение элемента по id и partition_key, расходуя примерно 1 RU для элемента размером 1 KB и обходя SQL query engine.
+  wrong:
+    a: SQL-запросы по нескольким секциям выполняются во всех физических секциях и расходуют значительно больше RU.
+    b: query_items_change_feed читает поток изменений в хронологическом порядке, а не выполняет поиск одного элемента.
+    d: read_all_items сканирует все элементы контейнера.

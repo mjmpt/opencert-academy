@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: ja
+scenario: 5 つの Azure Virtual Machine Scale Sets に、Azure Key Vault 1 つへの同一の読み取り専用アクセス許可が必要です。5 つの個別の RBAC 割り当てを作成したり、シークレットを管理したりせずに実現するには、どの ID の種類を構成すべきですか？
+question: どの ID の種類を構成すべきですか？
+options:
+- id: a
+  text: 5 つすべてのスケール セットにアタッチする、単一の user-assigned managed identity
+- id: b
+  text: 5 つの system-assigned managed identities
+- id: c
+  text: MFA の対象外にした共有の人間用ユーザー アカウント
+- id: d
+  text: オンプレミスの Group Managed Service Account (gMSA)
+explanation:
+  correct: user-assigned managed identity は独立した Azure リソースです。Azure Key Vault で一度承認すれば、複数のコンピューティング リソースで共有できます。
+  wrong:
+    b: system-assigned identity は各リソースに 1 対 1 で割り当てられるため、RBAC の割り当てが 5 つ必要です。
+    c: 人間用のユーザー アカウントを、複数のワークロードで共有するサービス アカウントとして使用してはいけません。
+    d: gMSA はオンプレミスの AD DS Windows サーバー向けであり、複数のスケール セットにまたがる Azure Key Vault RBAC には使用しません。

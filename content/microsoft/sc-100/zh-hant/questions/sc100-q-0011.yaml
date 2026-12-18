@@ -1,0 +1,20 @@
+id: sc100-q-0011
+exam: sc-100
+lang: zh-hant
+scenario: 在 Azure landing zone 架構中，內部業務應用程式位於 Corp 訂用帳戶，面向客戶的 Web 入口網站則位於 Online 訂用帳戶。安全性原則要求內部 Corp 工作負載絕不可取得公用 IP 位址。
+question: 哪種治理機制可在團隊部署新的 Corp 訂用帳戶時，一致地強制執行此要求？
+options:
+- id: a
+  text: 將 Azure RBAC Reader 指派給 Corp 訂用帳戶中的所有開發人員
+- id: b
+  text: 每季寄電子郵件提醒訂用帳戶擁有者不要建立公用 IP
+- id: c
+  text: 將具 Deny 效果的 Azure Policy 指派給 Corp 管理群組，並以 Microsoft.Network/publicIPAddresses 為目標
+- id: d
+  text: 在 Management 訂用帳戶上啟用 Microsoft Defender for Storage
+explanation:
+  correct: 在 Corp 管理群組指派 Deny Azure Policy，會自動繼承至所有現有和未來的 Corp 訂用帳戶，並在 ARM 部署時封鎖公用 IP 的建立。
+  wrong:
+    a: 在全域指派 Reader 會阻止團隊部署合法的內部工作負載。
+    b: 手動寄送電子郵件無法防止自動化 CI/CD 管線中的設定錯誤。
+    d: Defender for Storage 不會管理 Virtual Network 公用 IP 的佈建。

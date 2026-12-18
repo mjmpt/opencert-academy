@@ -1,0 +1,20 @@
+id: ai200-q-0050
+exam: ai-200
+lang: id
+scenario: Python API ber-throughput tinggi memanggil SecretClient(vault_url, DefaultAzureCredential()).get_secret('llm-key') di dalam setiap handler route HTTP yang masuk, sehingga muncul respons throttling 429 dari Key Vault.
+question: Bagaimana sebaiknya Anda mengubah pengambilan secret di aplikasi?
+options:
+- id: a
+  text: Ganti DefaultAzureCredential dengan SAS token yang di-hardcode
+- id: b
+  text: Gunakan kembali SecretClient singleton, cache nilai secret di memori dengan TTL, dan hilangkan argumen version agar rotasi diterapkan saat refresh
+- id: c
+  text: Teruskan GUID versi secret secara eksplisit pada setiap permintaan
+- id: d
+  text: Nonaktifkan soft-delete pada Key Vault
+explanation:
+  correct: Melakukan caching secret di memori dengan TTL (serta memaksa refresh saat terjadi error autentikasi) dan menggunakan kembali SecretClient menghilangkan panggilan Key Vault per permintaan dan throttling 429.
+  wrong:
+    a: Key Vault menggunakan token Entra ID, bukan SAS token, dan jenis autentikasi tidak menghilangkan throttling batas laju permintaan.
+    c: Memanggil get_secret pada setiap permintaan tetap memicu throttling 429, dan menetapkan versi akan menghalangi pembaruan rotasi.
+    d: Soft-delete wajib diaktifkan dan tidak terkait dengan batas laju API.

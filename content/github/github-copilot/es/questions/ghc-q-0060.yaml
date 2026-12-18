@@ -1,0 +1,20 @@
+id: ghc-q-0060
+exam: github-copilot
+lang: es
+scenario: Una desarrolladora bifurca un repositorio propiedad de una organización a su cuenta personal de GitHub para hacer pruebas, y el equipo de seguridad observa que Copilot sigue ofreciendo sugerencias en línea dentro de `secrets.json`, aunque el repositorio original de la organización tenía una exclusión de contenido a nivel de repositorio para `secrets.json`.
+question: ¿Por qué la exclusión de contenido a nivel de repositorio no bloqueó las sugerencias en su bifurcación personal?
+options:
+- id: a
+  text: Las bifurcaciones personales copian automáticamente las reglas de la organización después de 28 días
+- id: b
+  text: Las exclusiones de contenido nunca admiten patrones comodín ni patrones de nombres de archivo como `secrets.json`
+- id: c
+  text: Las exclusiones de contenido solo se aplican a Copilot code review y nunca afectan a las sugerencias en línea del IDE
+- id: d
+  text: Las exclusiones de contenido a nivel de repositorio solo se aplican a repositorios propiedad de organizaciones que tengan Copilot habilitado, no a repositorios personales
+explanation:
+  correct: Las exclusiones de contenido a nivel de repositorio solo se aplican a repositorios propiedad de una organización que tenga Copilot habilitado, no a repositorios personales, a menos que una exclusión a nivel organizativo cubra la licencia de Copilot que la organización asignó a la desarrolladora.
+  wrong:
+    a: Las bifurcaciones personales no heredan la configuración de Copilot a nivel de repositorio del repositorio de origen de una organización.
+    b: '`secrets.json` es un patrón de nombre de archivo válido de fnmatch para las exclusiones de contenido de GitHub.'
+    c: Las exclusiones de contenido suprimen las sugerencias en línea del IDE, así como el contexto de chat y Copilot code review en los clientes compatibles.

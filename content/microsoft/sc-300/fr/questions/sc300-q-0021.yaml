@@ -1,0 +1,16 @@
+id: sc300-q-0021
+exam: sc-300
+lang: fr
+scenario: "Un administrateur crée une nouvelle stratégie Conditional Access exigeant des appareils conformes pour Microsoft 365 et souhaite mesurer combien de connexions en production seraient bloquées sur 7 jours avant d'affecter le moindre utilisateur."
+question: "Quel état de stratégie et quel outil de rapport devez-vous utiliser ?"
+options:
+  - { id: a, text: "Définir la stratégie en mode Report-only et consulter le classeur Conditional Access Insights and Reporting" }
+  - { id: b, text: "Définir la stratégie sur On et demander aux utilisateurs de signaler les erreurs au support informatique" }
+  - { id: c, text: "Activer Security Defaults simultanément avec la stratégie" }
+  - { id: d, text: "Définir la stratégie sur Off et inspecter les journaux Audit logs" }
+explanation:
+  correct: "Le mode Report-only évalue les connexions réelles en production sans bloquer les utilisateurs, tout en consignant l'impact dans les journaux Sign-in logs et dans le classeur Conditional Access Insights and Reporting."
+  wrong:
+    b: "Activer directement une nouvelle stratégie sur On risque de bloquer les utilisateurs en production avant toute validation."
+    c: "Security Defaults ne peut pas fonctionner simultanément avec des stratégies Conditional Access."
+    d: "Une stratégie définie sur Off n'est pas évaluée lors des connexions et ne produit aucune télémétrie d'impact."

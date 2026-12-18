@@ -1,0 +1,20 @@
+id: ghc-q-0024
+exam: github-copilot
+lang: ja
+scenario: エンタープライズ管理者がエンタープライズレベルで「Copilot in the cloud」をDisabledに設定し、そのエンタープライズ内の組織オーナーが「Copilot in GitHub Mobile」をEnabledに設定しました。
+question: その組織のメンバーがCopilot in GitHub Mobileを使おうとすると、どうなりますか？
+options:
+- id: a
+  text: 子ポリシーが親のクラウドポリシーを上書きするため、Copilot in GitHub Mobileを使用できる
+- id: b
+  text: エンタープライズ設定は、各ユーザーがローカルIDEをリセットした後にのみ有効になる
+- id: c
+  text: Copilot Freeアカウントの場合に限り、Copilot in GitHub Mobileを使用できる
+- id: d
+  text: 「Copilot in the cloud」と「Copilot in GitHub Mobile」の両方を有効にする必要があるため、Copilot in GitHub Mobileを使用できない
+explanation:
+  correct: '`Copilot in GitHub Mobile`は`Copilot in the cloud`の子ポリシーです。モバイル機能を使うには両方のポリシーで許可されている必要があり、エンタープライズでDisabledに設定された項目を組織が上書きすることはできません。'
+  wrong:
+    a: 組織の設定でエンタープライズのDisabledポリシーを上書きすることはできません。また、子ポリシーを有効にするには親ポリシーも有効である必要があります。
+    b: GitHub.comとMobileのエンタープライズポリシーは、ローカルIDEの再起動ではなく、GitHubのポリシー評価を通じて適用されます。
+    c: Enterprise管理者が割り当てたBusinessまたはEnterpriseのシートを持つユーザーには、エンタープライズポリシーが適用されます。Copilot Freeは適用されません。

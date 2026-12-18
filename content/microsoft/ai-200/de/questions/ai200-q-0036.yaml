@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: de
+scenario: Ein Service-Bus-Worker empfängt eine Nachricht mit fehlerhaftem JSON, das die Schema-Validierung nicht besteht. Es kostet unnötig Rechenleistung, dieselbe Nachricht zehnmal zu wiederholen, bevor sie in der Dead-Letter-Warteschlange landet.
+question: Wie sollte der Worker dauerhaft fehlerhafte Nachrichten sofort behandeln?
+options:
+- id: a
+  text: Lassen Sie LockDuration auf natürliche Weise ablaufen
+- id: b
+  text: Rufen Sie receiver.abandon_message(msg) in einer engen Schleife auf
+- id: c
+  text: Rufen Sie receiver.complete_message(msg) auf und ignorieren Sie den Fehler
+- id: d
+  text: Rufen Sie receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...) auf
+explanation:
+  correct: dead_letter_message verschiebt eine nicht verarbeitbare Poison Message direkt in die Warteschlange $DeadLetterQueue und fügt Diagnosemetadaten hinzu. So werden unnötige Wiederholungen bis zum Erreichen von MaxDeliveryCount vermieden.
+  wrong:
+    a: Wenn Sie auf den Ablauf der Sperre warten, verlangsamt sich die Verarbeitung und es werden vollständige Wiederholungszyklen ausgelöst.
+    b: Durch abandon wird dieselbe fehlerhafte Nachricht bis zum Erreichen von MaxDeliveryCount wiederholt verarbeitet.
+    c: Durch das Abschließen wird die Nachricht stillschweigend gelöscht. Es gibt keinen Eintrag in der Dead-Letter-Warteschlange für Prüfung oder erneute Verarbeitung.

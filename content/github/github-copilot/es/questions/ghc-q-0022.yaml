@@ -1,0 +1,20 @@
+id: ghc-q-0022
+exam: github-copilot
+lang: es
+scenario: Un equipo quiere que todas las interacciones con Copilot en un repositorio sigan automáticamente convenciones estrictas de manejo de errores. También quiere una plantilla de lista de verificación reutilizable y disponible bajo demanda, que los ingenieros invoquen manualmente al revisar endpoints REST.
+question: ¿Qué par de archivos debería incluir el equipo en el repositorio?
+options:
+- id: a
+  text: .github/prompts/*.prompt.md para los estándares automáticos y .copilotignore para la plantilla bajo demanda
+- id: b
+  text: .github/copilot-instructions.md para los estándares automáticos y .github/prompts/*.prompt.md para la plantilla bajo demanda
+- id: c
+  text: README.md para aplicar automáticamente las reglas en el IDE y audit.log para las listas de verificación de revisión
+- id: d
+  text: Solo instrucciones personales en el perfil de cada desarrollador, porque los archivos del repositorio no pueden contener plantillas de prompts
+explanation:
+  correct: '`.github/copilot-instructions.md` proporciona automáticamente instrucciones personalizadas permanentes para el repositorio, mientras que `.github/prompts/*.prompt.md` define archivos de prompt independientes que se invocan manualmente para tareas específicas.'
+  wrong:
+    a: Los archivos de prompt se invocan manualmente, no están siempre activos, y `.copilotignore` no es un mecanismo de prompts ni de exclusión.
+    c: README.md no es un archivo de instrucciones automáticas de Copilot, y los registros de auditoría registran eventos de gobernanza.
+    d: Los repositorios admiten de forma nativa tanto `.github/copilot-instructions.md` como `.github/prompts/*.prompt.md`.

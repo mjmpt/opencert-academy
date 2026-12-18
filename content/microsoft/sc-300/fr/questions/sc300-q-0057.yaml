@@ -1,0 +1,20 @@
+id: sc300-q-0057
+exam: sc-300
+lang: fr
+scenario: Un administrateur configure PIM pour le rôle Global Administrator et active Require approval to activate. Un utilisateur éligible soumet une demande d’activation lundi à 9 h. Les deux approbateurs désignés sont indisponibles jusqu’au mardi à 11 h.
+question: Que devient la demande d’activation PIM en attente ?
+options:
+- id: a
+  text: La demande expire au terme du délai d’approbation de 24 heures, qui n’est pas configurable, et l’utilisateur doit la soumettre à nouveau
+- id: b
+  text: La demande est approuvée automatiquement après 24 heures
+- id: c
+  text: La demande reste en attente pendant 7 jours jusqu’à ce qu’un approbateur se connecte
+- id: d
+  text: PIM fait automatiquement passer l’utilisateur à l’état Permanent Active
+explanation:
+  correct: Les demandes d’approbation d’activation PIM en attente expirent automatiquement au terme d’un délai de 24 heures non configurable. L’utilisateur éligible doit alors soumettre une nouvelle demande.
+  wrong:
+    b: PIM n’approuve jamais automatiquement les demandes expirées.
+    c: Les demandes d’approbation PIM ne restent pas ouvertes pendant 7 jours.
+    d: PIM ne transforme jamais une demande non approuvée en attribution Permanent Active.

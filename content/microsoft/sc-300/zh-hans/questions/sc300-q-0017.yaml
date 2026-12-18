@@ -1,0 +1,16 @@
+id: sc300-q-0017
+exam: sc-300
+lang: zh-hans
+scenario: "一名新入职的远程员工需要注册 FIDO2 硬件安全密钥和 Microsoft Authenticator，且全程不接收永久密码。"
+question: "Authentication Administrator 应为该员工的第一天注册颁发哪种凭据？"
+options:
+  - { id: a, text: "一次性使用的临时访问通行证 (Temporary Access Pass, TAP)" }
+  - { id: b, text: "通过旧版按用户 MFA 发送的短信一次性密码" }
+  - { id: c, text: "在 SSPR 中设置的密保问题" }
+  - { id: d, text: "App registration 上的永久客户端机密" }
+explanation:
+  correct: "临时访问通行证 (TAP) 是一种限时通行码（支持单次或多次使用），可满足强身份验证要求，帮助用户引导注册 FIDO2 等无密码方法。"
+  wrong:
+    b: "短信无法顺畅引导无密码入职，且属于容易遭受钓鱼攻击的旧版方法。"
+    c: "密保问题仅适用于 SSPR，不能用于强登录身份验证或 FIDO2 注册。"
+    d: "客户端机密用于对应用程序进行身份验证，而非人类用户。"

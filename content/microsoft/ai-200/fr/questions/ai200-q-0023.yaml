@@ -1,0 +1,20 @@
+id: ai200-q-0023
+exam: ai-200
+lang: fr
+scenario: Une application RAG stocke des attributs de document flexibles tels que le département, la région et les tags dans PostgreSQL et filtre souvent les requêtes à l’aide de prédicats de containment.
+question: Quelle combinaison de type de colonne et d’index offre le filtrage des métadonnées le plus rapide ?
+options:
+- id: a
+  text: Colonne TEXT avec un index B-tree et LIKE '%department%'
+- id: b
+  text: Colonne JSON avec un index HNSW
+- id: c
+  text: Colonne JSONB avec un index GIN et l’opérateur de containment @>
+- id: d
+  text: Colonne BYTEA avec un index hash partiel
+explanation:
+  correct: JSONB stocke du JSON binaire analysé, compatible avec l’indexation GIN, qui accélère les requêtes de containment @> et évite les scans complets de table causés par LIKE avec un caractère générique en tête.
+  wrong:
+    a: LIKE '%...%' avec un caractère générique en tête ne peut pas utiliser un index B-tree standard.
+    b: Le type JSON simple ne prend pas en charge les index GIN, et HNSW sert à la similarité vectorielle, pas aux attributs JSON.
+    d: Les colonnes BYTEA opaques ne peuvent pas indexer le containment de paires clé-valeur JSON.

@@ -1,0 +1,16 @@
+id: sc300-q-0061
+exam: sc-300
+lang: de
+scenario: "Eine Organisation mit Microsoft Entra ID P2 muss alle Anmelde- und Überwachungsprotokolle zur Einhaltung gesetzlicher Vorschriften 3 Jahre lang im kostengünstigsten unveränderlichen Archiv aufbewahren und gleichzeitig die letzten 90 Tage interaktiv mit KQL abfragen können."
+question: "Welche zwei Ziele für Diagnoseeinstellungen sollten Sie konfigurieren?"
+options:
+  - { id: a, text: "In einem Azure Storage-Konto archivieren (für kostengünstige 3-Jahres-Compliance) und an einen Log Analytics-Arbeitsbereich senden (für 90-Tage-KQL-Abfragen)" }
+  - { id: b, text: "Nur Azure Event Hubs" }
+  - { id: c, text: "Nur Log Analytics-Arbeitsbereich mit 7 Tagen Aufbewahrung" }
+  - { id: d, text: "Auf die Standardaufbewahrung des Microsoft Entra-Portals verlassen" }
+explanation:
+  correct: "Azure Storage bietet das kostengünstigste Langzeit-Compliance-Archiv, während Log Analytics interaktive KQL-Abfragen sowie Azure Monitor-Warnungen und -Arbeitsmappen ermöglicht."
+  wrong:
+    b: "Event Hubs streamt Protokolle in Echtzeit an externe SIEMs und bietet weder eine 3-Jahres-Speicherung noch natives KQL."
+    c: "Eine 7-tägige Log Analytics-Aufbewahrung verfehlt die 3-Jahres- und die 90-Tage-Anforderung."
+    d: "Die Standardaufbewahrung in Microsoft Entra ID P2 beträgt nur 30 Tage."

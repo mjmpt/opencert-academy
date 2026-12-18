@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: ar
+scenario: تسحب خدمة معالجة رسائل Service Bus رسالة تحتوي على JSON غير صالح يفشل في اجتياز التحقق من المخطط. إن إعادة محاولة معالجة الحمولة نفسها 10 مرات تهدر موارد الحوسبة قبل نقلها إلى قائمة الرسائل غير المعالجة.
+question: كيف ينبغي للخدمة التعامل فورًا مع الرسائل المشوّهة بشكل دائم؟
+options:
+- id: a
+  text: دع LockDuration ينتهي تلقائيًا
+- id: b
+  text: استدعِ receiver.abandon_message(msg) في حلقة متواصلة
+- id: c
+  text: استدعِ receiver.complete_message(msg) وتجاهل الخطأ
+- id: d
+  text: استدعِ receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: ينقل استدعاء dead_letter_message الرسالة غير القابلة للمعالجة مباشرةً إلى $DeadLetterQueue مع بيانات وصفية تشخيصية، من دون إهدار محاولات MaxDeliveryCount.
+  wrong:
+    a: يؤدي انتظار انتهاء القفل إلى إبطاء المعالجة وإطلاق دورات إعادة المحاولة كاملة.
+    b: تعيد عملية التخلي عن الرسالة المحاولة للرسالة المعطوبة نفسها مرارًا حتى بلوغ MaxDeliveryCount.
+    c: يؤدي إكمال الرسالة إلى حذفها بصمت من دون تسجيلها في قائمة الرسائل غير المعالجة للتدقيق أو إعادة التشغيل.

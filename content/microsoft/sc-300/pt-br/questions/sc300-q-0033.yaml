@@ -1,0 +1,20 @@
+id: sc300-q-0033
+exam: sc-300
+lang: pt-br
+scenario: Uma frota de cinco Azure Virtual Machine Scale Sets precisa das mesmas permissões somente de leitura para um único Azure Key Vault, sem criar cinco atribuições RBAC separadas nem gerenciar segredos.
+question: Qual tipo de identidade você deve configurar?
+options:
+- id: a
+  text: Uma única identidade gerenciada atribuída pelo usuário anexada aos cinco conjuntos de dimensionamento
+- id: b
+  text: Cinco identidades gerenciadas atribuídas pelo sistema
+- id: c
+  text: Uma conta de usuário humana compartilhada, excluída da MFA
+- id: d
+  text: Uma Group Managed Service Account (gMSA) local
+explanation:
+  correct: Uma identidade gerenciada atribuída pelo usuário é um recurso autônomo do Azure que pode ser autorizado uma vez no Key Vault e compartilhado entre vários recursos de computação.
+  wrong:
+    b: As identidades atribuídas pelo sistema têm uma relação de 1 para 1 com cada recurso, exigindo cinco atribuições RBAC separadas.
+    c: Contas de usuário humanas nunca devem ser usadas como contas de serviço compartilhadas para cargas de trabalho.
+    d: As gMSAs se aplicam a servidores Windows locais com AD DS, não ao RBAC do Azure Key Vault entre conjuntos de dimensionamento.

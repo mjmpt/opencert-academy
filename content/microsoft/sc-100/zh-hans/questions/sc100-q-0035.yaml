@@ -1,0 +1,20 @@
+id: sc100-q-0035
+exam: sc-100
+lang: zh-hans
+scenario: 某安全架构师希望高管和工程师能够在 Microsoft Defender 门户中跟踪勒索软件防护和零信任方面的可衡量进展，覆盖终端、身份、云工作负载和外部攻击面。
+question: Microsoft Security Exposure Management 中的哪项功能会汇总跨域指标和攻击面缩减进展，并围绕这些目标进行跟踪？
+options:
+- id: a
+  text: 每月通过电子邮件发送静态 Excel 电子表格
+- id: b
+  text: 仅启用 Azure Key Vault Purge Protection
+- id: c
+  text: 结合 Attack Path 和 Exposure Insights 视图使用 Security Initiatives
+- id: d
+  text: Azure Storage Lifecycle Management 分层
+explanation:
+  correct: Microsoft Security Exposure Management 中的 Security Initiatives 会利用 Enterprise Exposure Graph，评估并跟踪勒索软件防护、零信任和 EASM 等具体风险主题的进展。
+  wrong:
+    a: 静态电子表格不包含 Enterprise Exposure Graph 的实时遥测数据。
+    b: Key Vault Purge Protection 可防止密钥被删除，但无法衡量跨整个资产范围的暴露管理计划。
+    d: Storage Lifecycle 规则会在 Hot、Cool 和 Archive 层之间移动 blob。

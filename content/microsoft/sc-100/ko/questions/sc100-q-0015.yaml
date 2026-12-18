@@ -1,0 +1,20 @@
+id: sc100-q-0015
+exam: sc-100
+lang: ko
+scenario: SOC는 장기 유효 AWS IAM 사용자 액세스 키를 Azure에 저장하지 않고 AWS CloudTrail 및 GuardDuty 로그를 Microsoft Sentinel로 수집해야 합니다.
+question: Sentinel AWS connector는 어떻게 인증해야 하나요?
+options:
+- id: a
+  text: CloudTrail S3 버킷을 HTTPS를 통해 공개적으로 읽을 수 있게 설정합니다.
+- id: b
+  text: AWS root 계정 액세스 키를 만들고 Sentinel workbook에 붙여 넣습니다.
+- id: c
+  text: 교차 계정 OIDC/STS AssumeRole 신뢰 및 SQS/S3 수집 파이프라인으로 구성된 AWS IAM role을 사용합니다.
+- id: d
+  text: AWS VPC 안에 Azure Bastion host를 배포해 RDP로 로그를 가져옵니다.
+explanation:
+  correct: Microsoft Sentinel AWS connector는 STS AssumeRole 신뢰 및 External ID를 사용하는 IAM Role로, SQS를 통해 S3의 암호화된 CloudTrail 및 GuardDuty 로그를 읽으며 정적 IAM 사용자 키는 사용하지 않습니다.
+  wrong:
+    a: 공개 S3 버킷은 민감한 클라우드 감사 추적을 인터넷에 노출합니다.
+    b: root 액세스 키는 최소 권한 원칙에 위배되며 피해 범위가 치명적으로 커질 위험이 있습니다.
+    d: Azure Bastion은 Azure VM에 대화형 RDP/SSH를 제공하며 AWS 로그를 수집하지 않습니다.

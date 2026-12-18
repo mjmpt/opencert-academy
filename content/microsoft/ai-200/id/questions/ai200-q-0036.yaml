@@ -1,0 +1,20 @@
+id: ai200-q-0036
+exam: ai-200
+lang: id
+scenario: Worker Service Bus mengambil pesan berisi JSON yang tidak valid dan gagal dalam validasi skema. Mencoba ulang payload yang sama sebanyak 10 kali membuang-buang komputasi sebelum pesan masuk ke dead-letter queue.
+question: Bagaimana worker harus segera menangani pesan yang formatnya memang tidak valid?
+options:
+- id: a
+  text: Biarkan LockDuration kedaluwarsa secara alami
+- id: b
+  text: Panggil receiver.abandon_message(msg) dalam loop ketat
+- id: c
+  text: Panggil receiver.complete_message(msg) dan abaikan error
+- id: d
+  text: Panggil receiver.dead_letter_message(msg, reason='InvalidPayload', error_description=...)
+explanation:
+  correct: Pemanggilan dead_letter_message langsung memindahkan pesan poison yang tidak dapat diproses ke $DeadLetterQueue dengan metadata diagnostik, tanpa membuang percobaan ulang MaxDeliveryCount.
+  wrong:
+    a: Menunggu lock kedaluwarsa memperlambat pemrosesan dan memicu siklus percobaan ulang penuh.
+    b: Abandon akan mencoba ulang pesan rusak yang sama berkali-kali hingga mencapai MaxDeliveryCount.
+    c: Menyelesaikan pesan akan menghapusnya tanpa catatan di dead-letter queue untuk audit atau pemutaran ulang.

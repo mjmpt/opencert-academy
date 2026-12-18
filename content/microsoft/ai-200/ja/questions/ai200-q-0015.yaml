@@ -1,0 +1,20 @@
+id: ai200-q-0015
+exam: ai-200
+lang: ja
+scenario: チャット API が、ドキュメント ID とパーティションキー sessionId の両方がわかっている場合に、Azure Cosmos DB for NoSQL から 1 KB のメッセージドキュメントを頻繁に取得します。
+question: RU 消費量とレイテンシを最小限に抑える Python azure-cosmos のメソッドはどれですか？
+options:
+- id: a
+  text: container.query_items('SELECT * FROM c WHERE c.id = @id', enable_cross_partition_query=True)
+- id: b
+  text: container.query_items_change_feed(start_time='Beginning')
+- id: c
+  text: container.read_item(item=message_id, partition_key=session_id)
+- id: d
+  text: container.read_all_items()
+explanation:
+  correct: read_item は id と partition_key を使って point read を直接実行します。1 KB のアイテムなら約 1 RU で、SQL クエリエンジンを経由しません。
+  wrong:
+    a: クロスパーティション SQL クエリはすべての物理パーティションに対して実行され、RU 消費量が大幅に増えます。
+    b: query_items_change_feed は、1 件のアイテムを検索するのではなく、変更を時系列で読み取ります。
+    d: read_all_items はコンテナー内のすべてのアイテムをスキャンします。

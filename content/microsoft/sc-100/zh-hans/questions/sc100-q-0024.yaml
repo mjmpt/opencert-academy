@@ -1,0 +1,20 @@
+id: sc100-q-0024
+exam: sc-100
+lang: zh-hans
+scenario: 云安全团队发现，数百个 AWS IAM roles、GCP service accounts 和 Azure Managed Identities 拥有实际从未使用过的通配符权限，从而形成隐蔽的跨云特权升级路径。
+question: 哪项功能可以发现 Azure、AWS 和 GCP 中未使用的权限，并综合生成最小特权自定义策略？
+options:
+- id: a
+  text: Windows LAPS
+- id: b
+  text: Azure Bastion Standard SKU
+- id: c
+  text: Microsoft Defender for Office 365 Safe Links
+- id: d
+  text: 通过 Defender for Cloud Permissions Management / Entra Permissions Management 实现的 Cloud Infrastructure Entitlement Management (CIEM)
+explanation:
+  correct: CIEM（Microsoft Entra Permissions Management 和 Defender for Cloud Permissions Management）会根据 Azure、AWS 和 GCP 的 90 天使用数据计算 Permission Creep Index，并生成最小特权策略。
+  wrong:
+    a: Windows LAPS 会轮换 Windows OS 终端上的本地管理员密码。
+    b: Azure Bastion 可为连接到 VM 的基于浏览器的 RDP/SSH 会话提供安全保护。
+    c: Safe Links 可保护电子邮件和 Teams URL，防范网络钓鱼。

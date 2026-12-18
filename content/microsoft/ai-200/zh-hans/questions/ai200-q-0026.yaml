@@ -1,0 +1,20 @@
+id: ai200-q-0026
+exam: ai-200
+lang: zh-hans
+scenario: 在 Memory Optimized Azure Database for PostgreSQL Flexible Server 上构建大型 pgvector HNSW 索引时，构建过程会溢出到磁盘并耗时数小时；如果直接运行，还会阻塞并发写入。
+question: 哪种方法可以在不阻塞生产写入的情况下加快 HNSW 构建？
+options:
+- id: a
+  text: 降级到 Burstable 计算层，以积累 CPU credits
+- id: b
+  text: 提高会话的 maintenance_work_mem（例如设置为 2 GB），并运行 CREATE INDEX CONCURRENTLY
+- id: c
+  text: 在 INSERT 操作期间将 hnsw.ef_search 设置为 1000
+- id: d
+  text: 将存储从 Premium SSD v2 切换到标准备份
+explanation:
+  correct: 提高 maintenance_work_mem 可让 HNSW 图在内存中构建；CREATE INDEX CONCURRENTLY 允许在构建期间继续执行并发插入和更新。
+  wrong:
+    a: Burstable 层使用 CPU credits 且 RAM 较少，会让大型 HNSW 构建变得更慢。
+    c: hnsw.ef_search 用于调整 SELECT 查询的准确度，而非索引创建时的内存使用量。
+    d: 备份存储不会加快正在进行的 HNSW 图构建；Premium SSD v2 提供更快且独立的 IOPS。
