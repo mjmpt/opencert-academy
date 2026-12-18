@@ -7,11 +7,10 @@ options:
   - { id: a, text: "训练一个新的基础模型" }
   - { id: b, text: "构建一个多代理工作流" }
   - { id: c, text: "用发票文本微调一个聊天模型" }
-  - { id: d, text: "使用用于文档的预构建 Foundry Tool" }
-answer: [d]
+  - { id: d, text: "Document Intelligence 的 prebuilt-invoice 模型" }
 explanation:
-  correct: "当任务常见且字段固定时，预构建的 Foundry Tool 比通用模型更简单、更便宜，也更可预测。"
+  correct: "该模型可提取付款到期日、应付金额等字段，并以结构化 JSON 数据的形式返回结果。"
   wrong:
-    a: "对于常见的固定任务，这种做法既慢又昂贵。"
+    a: "发票模型已能提取这些字段，无需训练新的基础模型。"
     b: "编排会增加该任务并不需要的复杂性。"
     c: "当存在预构建工具时，微调并不是首选。"

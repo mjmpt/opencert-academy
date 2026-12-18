@@ -7,11 +7,10 @@ options:
   - { id: a, text: "Ein neues Foundation Model trainieren" }
   - { id: b, text: "Einen Multi-Agenten-Workflow aufbauen" }
   - { id: c, text: "Ein Chat-Modell auf Rechnungstext feinabstimmen" }
-  - { id: d, text: "Ein vorgefertigtes Foundry Tool für Dokumente" }
-answer: [d]
+  - { id: d, text: "Das Modell prebuilt-invoice in Document Intelligence" }
 explanation:
-  correct: "Wenn die Aufgabe üblich und fest vorgegeben ist, ist ein vorgefertigtes Foundry Tool einfacher, günstiger und besser vorhersagbar als ein allgemeines Modell."
+  correct: "Es extrahiert Felder wie das Fälligkeitsdatum und den fälligen Betrag und gibt sie als strukturierte JSON-Daten zurück."
   wrong:
-    a: "Das ist für eine übliche, feste Aufgabe langsam und teuer."
+    a: "Für Felder, die das Rechnungsmodell bereits extrahiert, ist kein neues Foundation Model nötig."
     b: "Die Orchestrierung bringt eine Komplexität mit, die die Aufgabe nicht braucht."
     c: "Die Feinabstimmung ist nicht die erste Wahl, wenn ein vorgefertigtes Tool existiert."

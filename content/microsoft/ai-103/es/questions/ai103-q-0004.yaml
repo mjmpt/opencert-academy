@@ -7,10 +7,10 @@ options:
   - { id: a, text: "Entrenar un nuevo modelo fundacional" }
   - { id: b, text: "Construir un flujo de trabajo multiagente" }
   - { id: c, text: "Hacer fine-tuning a un modelo de chat con texto de facturas" }
-  - { id: d, text: "Una Foundry Tool preconstruida para documentos" }
+  - { id: d, text: "El modelo prebuilt-invoice de Document Intelligence" }
 explanation:
-  correct: "Cuando la tarea es común y fija, una Foundry Tool preconstruida es más simple, económica y predecible que un modelo general."
+  correct: "Extrae campos como la fecha de vencimiento y el importe adeudado y los devuelve como datos JSON estructurados."
   wrong:
-    a: "Esto es lento y costoso para una tarea común y fija."
+    a: "No hace falta entrenar un modelo fundacional para campos que el modelo de facturas ya extrae."
     b: "La orquestación agrega complejidad que la tarea no necesita."
     c: "El fine-tuning no es la primera opción cuando existe una herramienta preconstruida."

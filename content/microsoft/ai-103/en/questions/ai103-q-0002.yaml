@@ -6,24 +6,24 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "A finance team compares two ways to run an open model from the catalog. One bills by tokens used, the other bills by the hours a virtual machine runs."
+scenario: "A finance team compares two ways to run an open model from the catalog. One bills by tokens used, the other bills by virtual machine core-hours."
 question: "Which pairing is correct?"
 options:
-  - { id: a, text: "Managed compute bills by tokens, serverless bills by VM hours" }
-  - { id: b, text: "Serverless bills by tokens, managed compute bills by VM hours" }
+  - { id: a, text: "Managed compute bills by tokens, serverless bills by VM core-hours" }
+  - { id: b, text: "Serverless bills by tokens, managed compute bills by VM core-hours" }
   - { id: c, text: "Both bill only by storage used" }
   - { id: d, text: "Both bill by a flat monthly fee" }
 answer: [b]
 explanation:
-  correct: "Serverless deployments bill by tokens. Managed compute deployments run on virtual machines and bill by VM hours."
+  correct: "Here the serverless API bills by tokens. Managed compute bills for the core-hours used on dedicated virtual machines."
   wrong:
     a: "The pairing is reversed."
     c: "Neither option bills only by storage."
-    d: "Neither uses a flat monthly fee as described in the overview."
+    d: "Neither pricing model in this comparison charges a flat monthly fee."
 sources:
   - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/foundry-models-overview
     title: "Microsoft Foundry Models overview"
-    checked: 2026-12-06
+    checked: 2026-12-18
     expect: ["managed compute", "serverless"]
 review:
   expert: { by: "", date: "" }
