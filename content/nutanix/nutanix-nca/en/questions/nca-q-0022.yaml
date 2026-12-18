@@ -1,0 +1,31 @@
+id: nca-q-0022
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operator reviews a Prism Central view for three clusters and must confirm which cluster's NCI tier applies to a capacity change."
+question: "What should the operator verify?"
+options:
+  - { id: a, text: "The NCI edition and entitlement assigned to the specific target cluster" }
+  - { id: b, text: "The combined license tier displayed for all registered clusters" }
+  - { id: c, text: "The NCI edition of the cluster with the most storage" }
+  - { id: d, text: "The license assigned to the Prism Central VM only" }
+answer: [a]
+explanation:
+  correct: "Nutanix states that NCI editions are determined at the cluster level. Confirm the entitlement for the cluster that receives the change."
+  wrong:
+    b: "A multi-cluster view does not make cluster-level editions one shared tier."
+    c: "Another cluster's edition does not establish the entitlement for the target cluster."
+    d: "The question concerns the NCI edition for a specific cluster, not a Prism Central VM license."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["NCI editions are determined at the cluster level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

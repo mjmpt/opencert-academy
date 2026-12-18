@@ -1,0 +1,31 @@
+id: vcfadm-q-0019
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A change ticket proposes a vSAN cluster for a remote office, but the ESX hosts, device eligibility, uplinks, datastore policy, and capacity owner are not identified. The application owner asks the administrator to create the datastore during the change window anyway."
+question: "What is the best response?"
+options:
+  - { id: a, text: "Create the cluster with the available disks and check capacity after production VMs are moved" }
+  - { id: b, text: "Pause deployment and complete the hardware, network, capacity, policy, and ownership plan" }
+  - { id: c, text: "Claim every device that is visible in vCenter to maximize raw capacity" }
+  - { id: d, text: "Skip the health review because a successful datastore creation proves the design" }
+answer: [b]
+explanation:
+  correct: "vSAN deployment depends on a verified compute, device, network, capacity, policy, and operations design. Complete those checks before creating production storage."
+  wrong:
+    a: "Checking capacity after moving production VMs exposes the service to an avoidable capacity problem."
+    c: "Device visibility does not mean every disk is eligible or approved for vSAN."
+    d: "Datastore creation does not prove that the hosts, network, devices, and policies are healthy."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha, select the esx image", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0021
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator changes a vSAN VM policy to increase resilience for several production disks. The policy task completes, but the affected VMs still show noncompliance and cluster free space is low."
+question: "What is the best next action?"
+options:
+  - { id: a, text: "Tell the owner protection is active because the policy task completed" }
+  - { id: b, text: "Check the policy compliance details, capacity, and resynchronization before confirming protection" }
+  - { id: c, text: "Apply the policy to every VM so vSAN can distribute data automatically" }
+  - { id: d, text: "Disable health checks until the object status changes" }
+answer: [b]
+explanation:
+  correct: "The task completing does not establish object compliance. Review capacity and resynchronization and resolve the cause of noncompliance before claiming that protection is active."
+  wrong:
+    a: "The noncompliant state shows that the desired policy state has not been achieved."
+    c: "Applying a policy broadly can increase demand and does not resolve capacity or topology constraints."
+    d: "Disabling health checks hides the issue instead of correcting it."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/06/12/modernize-with-virtualized-storage/
+    title: "Modernize with Virtualized Storage"
+    checked: 2026-12-18
+    expect: ["policies are not static", "tolerance of a single failure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

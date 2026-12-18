@@ -1,0 +1,31 @@
+id: az802-q-0043
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A help desk operator may restart the Print Spooler on selected servers but must not run arbitrary PowerShell. The operator already has a domain account."
+question: "How can the administrator delegate the restart without granting general PowerShell access?"
+options:
+  - { id: a, text: "A JEA endpoint whose role capability exposes only the approved service restart command" }
+  - { id: b, text: "Add the operator to local Administrators on every server" }
+  - { id: c, text: "Grant the operator unrestricted PowerShell Remoting access" }
+  - { id: d, text: "Create a GPO that starts the service at every boot" }
+answer: [a]
+explanation:
+  correct: "JEA role capabilities define the commands exposed in a restricted PowerShell session, allowing the service restart task without general admin rights."
+  wrong:
+    b: "Local Administrators grants broad control over the server and is more privilege than the task requires."
+    c: "Unrestricted remoting exposes the full command surface instead of limiting the delegated task."
+    d: "A startup GPO changes service behavior at boot but does not let the operator perform an approved on-demand restart."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/jea/role-capabilities
+    title: JEA Role Capabilities (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["role capability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

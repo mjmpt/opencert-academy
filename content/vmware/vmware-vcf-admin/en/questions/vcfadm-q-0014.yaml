@@ -1,0 +1,31 @@
+id: vcfadm-q-0014
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A workload owner requests resilient storage for a new VCF workload domain. The ticket gives a capacity estimate but does not state whether the service must tolerate a device, host, or site failure."
+question: "What should the administrator clarify before selecting a datastore and policy?"
+options:
+  - { id: a, text: "Which failure scope and recovery objective the service must meet" }
+  - { id: b, text: "Which storage type has the largest raw capacity number" }
+  - { id: c, text: "Whether every VM can use the same policy regardless of workload" }
+  - { id: d, text: "Which datastore is already mounted on a single host" }
+answer: [a]
+explanation:
+  correct: "A device, host, and site failure represent different scopes. The service objective must identify which event to tolerate before the storage architecture and policy can be chosen."
+  wrong:
+    b: "Raw capacity does not establish which failure or recovery behavior the workload needs."
+    c: "Policies should reflect workload requirements. A single policy is not assumed to suit every VM."
+    d: "Visibility from one host does not establish cluster-wide access or workload suitability."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+    title: "Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["modernize storage with vmware vsan", "vmfs and nfs datastore types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

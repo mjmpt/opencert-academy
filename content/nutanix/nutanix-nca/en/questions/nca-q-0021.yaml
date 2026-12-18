@@ -1,0 +1,31 @@
+id: nca-q-0021
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A licensing review finds that two clusters under Prism Central have different NCI tiers, and one cluster's term license has expired."
+question: "What should the administrator verify first?"
+options:
+  - { id: a, text: "Each cluster's assigned edition, capacity, and current license term" }
+  - { id: b, text: "Whether all cluster licenses can be treated as one shared pool regardless of cluster tier" }
+  - { id: c, text: "Whether the expired term can be ignored because Prism Central is running" }
+  - { id: d, text: "Whether the physical switches have matching VLAN names" }
+answer: [a]
+explanation:
+  correct: "NCI editions are determined at the cluster level, and licenses must be renewed for continued software and support access. Verify each cluster's entitlement and term."
+  wrong:
+    b: "NCI edition and license scope must be reviewed at the cluster level, not assumed to be interchangeable across clusters."
+    c: "Prism Central availability does not establish that an expired cluster license is valid."
+    d: "Switch VLAN names do not establish license edition, capacity, or term."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure (NCI)"
+    checked: 2026-12-18
+    expect: ["NCI editions are determined at the cluster level", "term licenses"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

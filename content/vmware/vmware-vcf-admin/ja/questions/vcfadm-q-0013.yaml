@@ -1,0 +1,16 @@
+id: vcfadm-q-0013
+exam: vmware-vcf-admin
+lang: ja
+scenario: "開発チームは Kubernetes YAML でサービスを申請し、コンテナワークロードと並行して VM も使いたいと考えています。プラットフォームチームは vSphere Supervisor を承認し、厳選した VM テンプレートを Content Library に保管しています。"
+question: "この要望に最も適した VCF 機能はどれですか。"
+options:
+  - { id: a, text: "VirtualMachine リソースと Content Library テンプレートを使う VM Service" }
+  - { id: b, text: "管理されていない vSphere テンプレートを各 ESX ホストにコピーする" }
+  - { id: c, text: "VM プロビジョニング申請として適用するホストイメージ" }
+  - { id: d, text: "ホスト修復時に VM を作成するクラスターのベースライン" }
+explanation:
+  correct: "VCF 9 の VM Service は、vSphere Supervisor を通じて Kubernetes ネイティブな VM のプロビジョニングと管理を提供します。VirtualMachine リソースと Content Library のテンプレートを使います。"
+  wrong:
+    b: "管理されていないテンプレートをホストへコピーしても、求められる Kubernetes ワークフローや統制されたライフサイクルは得られません。"
+    c: "ホストイメージは ESX ソフトウェアを定義するもので、VM のプロビジョニング申請ではありません。"
+    d: "クラスターのライフサイクル管理ベースラインは、アプリケーション利用者向けの VM を作成しません。"

@@ -1,0 +1,43 @@
+id: nca-q-0048
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The software update task completed, but the application owner has not checked service behavior.
+question: What should the change record say about the application’s status?
+options:
+- id: a
+  text: Close the change once the LCM task reports success.
+- id: b
+  text: Record platform status. Await the agreed application validation.
+- id: c
+  text: Repeat the update to confirm that the target version was applied.
+- id: d
+  text: Clear alerts first, then notify the application owner.
+answer:
+- b
+explanation:
+  correct: Task completion confirms the operation status, not application behavior. Keep the service validation step open.
+  wrong:
+    a: LCM success reports the platform task result, not application acceptance.
+    c: Repeating a successful update adds risk and does not test the application.
+    d: Clearing alerts does not replace the agreed service validation.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

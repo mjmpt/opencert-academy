@@ -1,0 +1,39 @@
+id: az802-q-0025
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Linux guest's administrator can use the Hyper-V console, but an OpenSSH connection to the guest IP from the management workstation fails. The VM's heartbeat reports normally."
+question: "Which checks will help isolate this connection failure?"
+options:
+  - { id: a, text: "Disable the heartbeat service because it blocks SSH connections." }
+  - { id: b, text: "Verify the guest address and route, SSH daemon, firewall rules, and credentials." }
+  - { id: c, text: "Enable Windows PowerShell Direct in the Linux guest." }
+  - { id: d, text: "Create a private virtual switch because SSH does not use a network." }
+answer: [b]
+explanation:
+  correct: "SSH access depends on network reachability, the Linux SSH service, firewall policy, and valid authentication. Heartbeat does not establish SSH connectivity."
+  wrong:
+    a: "Heartbeat reports basic guest operating status and does not block SSH."
+    c: "PowerShell Direct is a Windows guest management feature, not the Linux SSH management path."
+    d: "This connection requires a usable IP path. A private switch alone cannot connect an external workstation to the guest."
+sources:
+  - url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-802
+    title: Study guide for Exam AZ-802 (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["SSH Direct for Linux guests"]
+  - url: https://documentation.ubuntu.com/server/how-to/security/openssh-server/
+    title: OpenSSH server (Ubuntu Server documentation)
+    checked: 2026-12-18
+    expect: ["OpenSSH server", "SSH keys"]
+  - url: https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/linux/troubleshoot-ssh-connection
+    title: Troubleshoot SSH connection issues to an Azure VM (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["sshd.service"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

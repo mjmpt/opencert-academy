@@ -1,0 +1,20 @@
+id: vcfadm-q-0070
+exam: vmware-vcf-admin
+lang: ja
+scenario: Event-driven Compliance Service が本番 Host 上の予期しない File 変更を検知しました。承認済み Change Record は見つからず、進行中の Security Investigation に関係する可能性があります。
+question: 自動修復で現在の状態を上書きする前に、管理者がすべきことは何ですか。
+options:
+- id: a
+  text: Incident Process に従って必要な Evidence を保全し、Security Operations と連携する。
+- id: b
+  text: Finding を直ちに抑制し、何も記録しない。
+- id: c
+  text: Alert を防ぐため全 Host Security Control を無効にする。
+- id: d
+  text: Review していない同じ Script を Fleet の全 Host に適用する。
+explanation:
+  correct: 不審な変更は Evidence かもしれません。修復で状態を上書きする前に、必要な保全を行い Incident Response と連携します。
+  wrong:
+    b: Finding の抑制は監査可能性を失わせ、変更原因も調査しません。
+    c: 広範な Control を無効にすると Risk が高まり、有用な監視も失われます。
+    d: 未レビューの Fleet-wide 修復は影響範囲を広げ、Evidence を消す可能性があります。

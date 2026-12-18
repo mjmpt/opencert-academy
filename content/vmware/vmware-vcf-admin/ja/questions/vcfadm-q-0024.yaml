@@ -1,0 +1,16 @@
+id: vcfadm-q-0024
+exam: vmware-vcf-admin
+lang: ja
+scenario: "同じプロジェクト内に別々の VPC を使うアプリケーションチームが 2 つあります。両 VPC 間の統制された経路と外部 API への接続が必要です。"
+question: "VPC Gateway 間の共有接続点になるコンポーネントはどれですか。"
+options:
+  - { id: a, text: "Transit Gateway" }
+  - { id: b, text: "各 VPC のサブネット" }
+  - { id: c, text: "vSphere Distributed Switch" }
+  - { id: d, text: "各 ESX ホストの VMkernel アダプター" }
+explanation:
+  correct: "Transit Gateway はプロジェクト内の VPC Gateway を接続し、外部ネットワークへの接続を集約できます。"
+  wrong:
+    b: "サブネットは VPC 内の IP 範囲を定義します。VPC 間の共有ゲートウェイではありません。"
+    c: "vDS はホストの仮想ネットワークを物理アップリンクに接続し、VPC ルーティング境界を担いません。"
+    d: "VMkernel アダプターはホストサービス用で、VPC Gateway 同士を接続しません。"

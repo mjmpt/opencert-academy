@@ -1,0 +1,31 @@
+id: vcfadm-q-0038
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A developer's PVC remains Pending. The Supervisor is Running, but the namespace recently changed its storage policy."
+question: "Which evidence should be checked first to locate the provisioning failure?"
+options:
+  - { id: a, text: "The pod's application log and external DNS record" }
+  - { id: b, text: "Whether the load balancer's virtual IP is externally advertised" }
+  - { id: c, text: "PVC events, StorageClass, namespace policy access, quota, and backing datastore capacity" }
+  - { id: d, text: "The vSphere Distributed Switch MTU on every host" }
+answer: [c]
+explanation:
+  correct: "A Pending PVC indicates a provisioning path to inspect, including the claim events, StorageClass, namespace policy, quota, and storage capacity."
+  wrong:
+    a: "Application logs and DNS are not the first evidence for a claim that has not provisioned."
+    b: "Load balancer advertisement does not determine storage claim provisioning."
+    d: "A network MTU issue is not the first check for a Pending storage claim, especially after a policy change."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["persistentvolumeclaim (pvc)", "storage policies", "capacity caps"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

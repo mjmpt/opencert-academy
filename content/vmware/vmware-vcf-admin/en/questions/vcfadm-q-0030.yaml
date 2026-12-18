@@ -1,0 +1,31 @@
+id: vcfadm-q-0030
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A private application subnet must reach an approved package repository. The repository should see a stable translated source address."
+question: "Which VPC service should the administrator assess for this outbound address translation?"
+options:
+  - { id: a, text: "Source NAT (SNAT)" }
+  - { id: b, text: "DHCP relay" }
+  - { id: c, text: "vDefend Distributed Firewall only" }
+  - { id: d, text: "A vSphere DRS rule" }
+answer: [a]
+explanation:
+  correct: "SNAT translates the source address for outbound access from private networks. A separate firewall policy may still be needed to allow the flow."
+  wrong:
+    b: "DHCP relay integrates with an external DHCP server and does not translate packet addresses."
+    c: "DFW filters workload traffic. It is not the NAT function."
+    d: "DRS rules manage workload placement, not network address translation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["source nat (snat) for outbound access from private networks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

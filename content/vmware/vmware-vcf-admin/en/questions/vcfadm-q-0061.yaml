@@ -1,0 +1,31 @@
+id: vcfadm-q-0061
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A dashboard shows low average host CPU for the last hour. An application owner reports a two-minute slowdown at 10:15, but the dashboard ends at 10:00."
+question: "Which action produces the strongest next evidence?"
+options:
+  - { id: a, text: "Use the same object scope and incident time range to compare VM, host, datastore, and network metrics" }
+  - { id: b, text: "Conclude that infrastructure is healthy because the hourly CPU average is low" }
+  - { id: c, text: "Increase the CPU alert threshold so the dashboard turns green" }
+  - { id: d, text: "Export the dashboard without changing its time range and attach it to the incident" }
+answer: [a]
+explanation:
+  correct: "The current dashboard excludes the event. Align time range and scope across related metrics, and check units and collection freshness."
+  wrong:
+    b: "An average outside the reported interval cannot rule out a short event or another resource constraint."
+    c: "Changing a threshold does not investigate the incident and may hide a useful signal."
+    d: "An export preserves evidence that does not cover the reported slowdown."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

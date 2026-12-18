@@ -1,0 +1,40 @@
+# Facts checked against the VMware Certification page and VCF 9.0 exam guide on 2026-12-18.
+exams:
+  - id: vmware-vcf-admin
+    vendor: VMware
+    name: "VMware Certified Professional: VMware Cloud Foundation Administrator"
+    code: 2V0-17.25
+    version: "2V0-17.25 Exam Guide, November 2026"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "The Broadcom certification page lists English and Japanese."
+    question_count: "60 items"
+    question_types: [multiple choice, multiple selection]
+    duration_minutes: 135
+    passing_score: "300 (scaled)"
+    aliases: [VCP-VCF Administrator, VCP-VCF Admin, VCF 9, vSphere, ESXi]
+    practice: { questions: 60, minutes: 135, percent: true, pass: 70, estimated: [pass], note: "The 70% practice target is an editorial estimate. Broadcom reports a scaled passing score of 300 and does not provide a percentage conversion in the exam guide." }
+    price_usd: "250"
+    retirement: not stated
+    level: professional
+    checked: 2026-12-18
+    version_notes: "The exam guide lists no testable objectives in Sections 1, 3, or 5. Tested sections are VCF Fundamentals and Deploy, Configure, and Operate."
+    sources:
+      - https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-administrator
+      - https://docs.broadcom.com/doc/vmware-cloud-foundation-administrator-exam-guide
+    domains:
+      - id: vmware-vcf-admin-2
+        name: VMware Cloud Foundation Fundamentals
+        objectives:
+          - { id: vmware-vcf-admin-2.1, name: "Explain private cloud principles, use cases, and value" }
+          - { id: vmware-vcf-admin-2.2, name: Deploy and manage compute components and virtual machines }
+          - { id: vmware-vcf-admin-2.3, name: Configure vSphere storage and vSAN }
+          - { id: vmware-vcf-admin-2.4, name: Configure virtual networking components and services }
+          - { id: vmware-vcf-admin-2.5, name: Explain vSphere Supervisor and administer VKS }
+      - id: vmware-vcf-admin-4
+        name: Deploy, Configure, and Operate VMware Cloud Foundation
+        objectives:
+          - { id: vmware-vcf-admin-4.1, name: Deploy and configure VCF }
+          - { id: vmware-vcf-admin-4.2, name: Manage VCF }
+          - { id: vmware-vcf-admin-4.3, name: Monitor and operate VCF }
+          - { id: vmware-vcf-admin-4.4, name: Consume and automate VCF services }

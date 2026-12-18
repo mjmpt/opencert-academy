@@ -1,0 +1,31 @@
+id: nca-q-0010
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application owner requests a new VM but has not specified its operating system image, network, or storage needs."
+question: "What should the administrator do before deploying the VM?"
+options:
+  - { id: a, text: "Confirm the workload owner, image, network, storage, and resource requirements" }
+  - { id: b, text: "Copy the settings from the largest VM in the cluster" }
+  - { id: c, text: "Create the VM with a default network and change it after production traffic arrives" }
+  - { id: d, text: "Increase the cluster's CPU allocation before collecting the request details" }
+answer: [a]
+explanation:
+  correct: "A VM request should identify its owner, image, network, storage, and resource requirements before deployment. This gives the administrator enough context to select an appropriate configuration."
+  wrong:
+    b: "The largest VM may serve a different workload. Copying its settings without checking requirements can waste resources or miss dependencies."
+    c: "An unspecified network can prevent access or violate the intended placement. Confirm settings before production use."
+    d: "Increasing cluster CPU does not resolve an incomplete VM request and may not address the workload's needs."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["creating and managing virtual machines (VMs)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

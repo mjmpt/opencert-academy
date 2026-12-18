@@ -13,6 +13,11 @@
 #   2026-08-31), AI-102 (retired), AZ-400 (retires 2027-02-01).
 checked: 2026-11-23
 sources:
+  # Infrastructure catalogs checked 2026-12-18.
+  Veeam: https://www.veeam.com/support/training/vmce-certification.html
+  VMware: https://www.broadcom.com/support/education/vmware/certification
+  Citrix: https://www.citrix.com/training-and-certifications
+  Nutanix: https://www.nutanix.com/support-services/training-certification/certifications
   Linux Professional Institute: https://www.lpi.org/our-certifications/devops-overview/
   Redis: https://redis.io/certifications/developer/
   Scrum.org: https://www.scrum.org/assessments/professional-scrum-master-i-certification
@@ -70,7 +75,8 @@ adjacent:
 
 certs:
   # Microsoft (role-based: fundamentals, associate, expert)
-  - { id: ms-az900, vendor: Microsoft, code: AZ-900, name: "Azure Fundamentals", level: 1, domains: [cloud], exam: az-900, next: [ms-az104, ms-sc900], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" }
+  - { id: ms-az900, vendor: Microsoft, code: AZ-900, name: "Azure Fundamentals", level: 1, domains: [cloud], exam: az-900, next: [ms-az104, ms-az802, ms-sc900], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-fundamentals/" }
+  - { id: ms-az802, vendor: Microsoft, code: AZ-802, name: "Windows Server Administrator Associate", level: 2, domains: [cloud, networking], exam: az-802, next: [ms-az104], url: "https://learn.microsoft.com/en-us/credentials/certifications/windows-server-hybrid-administrator/" }
   - { id: ms-az700, vendor: Microsoft, code: AZ-700, name: "Azure Network Engineer Associate", level: 2, domains: [networking, cloud], exam: az-700, url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/" }
   - { id: ms-az104, vendor: Microsoft, code: AZ-104, name: "Azure Administrator Associate", level: 2, domains: [cloud], exam: az-104, next: [ms-az305, ms-sc300], url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-administrator/" }
   - { id: ms-az305, vendor: Microsoft, code: AZ-305, name: "Azure Solutions Architect Expert", level: 4, domains: [cloud], exam: az-305, prereq: "Microsoft lists one prerequisite certification.", url: "https://learn.microsoft.com/en-us/credentials/certifications/azure-solutions-architect/" }
@@ -236,3 +242,28 @@ certs:
 
   # Scrum.org
   - { id: scrum-psmi, vendor: "Scrum.org", code: "PSM I", name: "Professional Scrum Master I (PSM I)", level: 1, domains: [business, development], exam: psm-i, url: "https://www.scrum.org/assessments/professional-scrum-master-i-certification" }
+
+  # Infrastructure paths checked 2026-12-18. Both VMware administrator VCPs
+  # are professional credentials. Arrows suggest a study sequence.
+  - { id: vm-vvf, vendor: VMware, code: 2V0-16.25, name: "VMware Certified Professional: VMware vSphere Foundation Administrator", level: 3, domains: [cloud], next: [vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vvf-administrator" }
+  - { id: vm-vcf, vendor: VMware, code: 2V0-17.25, name: "VMware Certified Professional: VMware Cloud Foundation Administrator", level: 3, domains: [cloud], exam: vmware-vcf-admin, next: [vm-vcap-admin], url: "https://www.broadcom.com/support/education/vmware/certification/vcp-vcf-administrator" }
+  - { id: vm-vcap-admin, vendor: VMware, code: 3V0-11.26, name: "VMware Certified Advanced Professional: VMware Cloud Foundation Administrator", level: 4, domains: [cloud], url: "https://www.broadcom.com/support/education/vmware/certification/vcap-vcf-administrator9" }
+
+  # Citrix publishes tracks and levels. These labels describe the study path.
+  - { id: ctx-euc2, vendor: Citrix, name: "EUC Associate", level: 2, domains: [cloud], next: [ctx-euc3], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-euc3, vendor: Citrix, name: "EUC Professional", level: 3, domains: [cloud], next: [ctx-euc4], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-euc4, vendor: Citrix, name: "EUC Expert", level: 4, domains: [cloud], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-netscaler2, vendor: Citrix, name: "NetScaler Associate", level: 2, domains: [networking], next: [ctx-netscaler3], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-netscaler3, vendor: Citrix, name: "NetScaler Professional", level: 3, domains: [networking], next: [ctx-netscaler4], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-netscaler4, vendor: Citrix, name: "NetScaler Expert", level: 4, domains: [networking], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-security2, vendor: Citrix, name: "Security Associate", level: 2, domains: [security], next: [ctx-security3], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-security3, vendor: Citrix, name: "Security Professional", level: 3, domains: [security], next: [ctx-security4], url: "https://www.citrix.com/training-and-certifications" }
+  - { id: ctx-security4, vendor: Citrix, name: "Security Expert", level: 4, domains: [security], url: "https://www.citrix.com/training-and-certifications" }
+
+  - { id: ntx-nca, vendor: Nutanix, code: NCA, name: "Nutanix Certified Associate", level: 2, domains: [cloud], exam: nutanix-nca, next: [ntx-ncp], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-associate" }
+  - { id: ntx-ncp, vendor: Nutanix, code: NCP-MCI, name: "Nutanix Certified Professional: Multicloud Infrastructure", level: 3, domains: [cloud], next: [ntx-ncm], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-professional-multicloud-infrastructure" }
+  - { id: ntx-ncm, vendor: Nutanix, code: NCM-MCI, name: "Nutanix Certified Master: Multicloud Infrastructure", level: 4, domains: [cloud], url: "https://www.nutanix.com/support-services/training-certification/certifications/certification-details-ncm-mci" }
+
+  # Veeam Data Platform training and certification requirements, 2026-12-18.
+  - { id: veeam-engineer, vendor: Veeam, code: VMCE+, name: "Veeam Certified Engineer+", level: 3, domains: [cloud, security], next: [veeam-security], prereq: "Complete the required VMCE+ training before scheduling the exam.", url: "https://www.veeam.com/support/training/vmce-certification.html" }
+  - { id: veeam-security, vendor: Veeam, code: VMCSE, name: "Veeam Certified Security Expert", level: 4, domains: [security, cloud], prereq: "Hold VMCE+ and complete the Enterprise Data Security training.", url: "https://www.veeam.com/support/training/vmce-certification.html" }

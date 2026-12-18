@@ -1,0 +1,16 @@
+id: nca-q-0008
+exam: nutanix-nca
+lang: ja
+scenario: "チームは初回クラスター展開用に工場出荷状態のノードを受け取りました。ノードを構成し、初期クラスターを作成する必要があります。"
+question: "この初期展開に関連する Nutanix ツールはどれですか。"
+options:
+  - { id: a, text: "Foundation" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Nutanix Cluster Check" }
+  - { id: d, text: "NCM Cost Governance" }
+explanation:
+  correct: "Nutanix は Foundation と Foundation Central を初期展開用のツールとして挙げています。"
+  wrong:
+    b: "Nutanix Move はワークロード移行を支援し、初期クラスター展開には使用しません。"
+    c: "Nutanix Cluster Check は健全性チェックを実行します。"
+    d: "NCM Cost Governance はコスト可視化と配賦の機能を提供します。"

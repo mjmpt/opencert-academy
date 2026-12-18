@@ -1,0 +1,31 @@
+id: az802-q-0049
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "The on-premises DNS server hosts contoso.com as an AD-integrated primary zone. It must resolve names in cloud.contoso.net using two reachable DNS servers hosted on Azure VMs, while other external names continue through normal forwarders."
+question: "How can the administrator route only cloud.contoso.net queries to the two DNS server VMs?"
+options:
+  - { id: a, text: "A conditional forwarder for cloud.contoso.net pointing to the two DNS server VMs" }
+  - { id: b, text: "A second primary zone named cloud.contoso.net with no records" }
+  - { id: c, text: "A server-level forwarder that sends every query to Azure" }
+  - { id: d, text: "A stub zone for contoso.com" }
+answer: [a]
+explanation:
+  correct: "A conditional forwarder targets only the cloud.contoso.net namespace and leaves other queries to the general resolver path."
+  wrong:
+    b: "An empty primary zone would make the server authoritative for that name without the required records, preventing the desired forwarding behavior."
+    c: "A server-level forwarder affects general unresolved queries, not just the cloud namespace."
+    d: "A stub zone for contoso.com is the wrong namespace and does not specifically forward cloud.contoso.net queries."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/dns/forwarding
+    title: DNS Forwarding and Fallback in Windows Server (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["conditional forwarder routes queries for a specific DNS namespace"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

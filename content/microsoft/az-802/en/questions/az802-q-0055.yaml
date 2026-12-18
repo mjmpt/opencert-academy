@@ -1,0 +1,31 @@
+id: az802-q-0055
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows user authenticates to an Azure SMB file share with a Kerberos identity. The user has a share-level Azure RBAC role but receives access denied when opening a department folder."
+question: "Which permission layer should the administrator inspect next?"
+options:
+  - { id: a, text: "The Windows ACL on the department folder and its parent directories" }
+  - { id: b, text: "The DNS TTL for the file share record only" }
+  - { id: c, text: "The Azure File Sync cloud tiering threshold" }
+  - { id: d, text: "The storage account key rotation schedule" }
+answer: [a]
+explanation:
+  correct: "Azure Files requires share-level authorization and directory or file ACLs. A share role grants entry to the share but does not automatically grant access to every folder."
+  wrong:
+    b: "DNS resolution is not the next authorization layer when the user has already reached the share and received an access-denied response."
+    c: "Cloud tiering controls local cache behavior and does not grant folder permissions."
+    d: "The user is authenticating with Kerberos. Rotating the storage account key does not fix a missing ACL."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-authorization-overview
+    title: Azure Files authorization and access control (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["share level", "Windows ACLs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

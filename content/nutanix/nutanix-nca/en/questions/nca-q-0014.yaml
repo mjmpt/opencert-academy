@@ -1,0 +1,30 @@
+id: nca-q-0014
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A test VM can reach its gateway but cannot reach the test database. The VM is attached to the intended virtual network. Select TWO checks that best narrow the fault."
+question: "Which two checks should the administrator perform?"
+options:
+  - { id: a, text: "Verify the guest's address and route against the approved network plan" }
+  - { id: b, text: "Review whether the required source and destination are permitted by network policy" }
+  - { id: c, text: "Increase the VM's memory allocation" }
+  - { id: d, text: "Move the VM to a production network without approval" }
+answer: [a, b]
+explanation:
+  correct: "The VM reaches its gateway, so verify guest addressing and routing, then confirm that policy permits the required communication to the database."
+  wrong:
+    c: "Memory allocation does not diagnose a network path failure."
+    d: "Moving the VM without approval can breach isolation and does not identify the failing route or policy."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["software-defined firewalls, microsegmentation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

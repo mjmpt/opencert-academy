@@ -1,0 +1,31 @@
+id: az802-q-0056
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team is replacing an on-premises file server with Azure Files. Users should continue to use domain identities, and administrators must not distribute the storage account key."
+question: "Which access approach should the team configure for SMB shares?"
+options:
+  - { id: a, text: "Enable a supported identity-based Kerberos source, assign share-level permissions, and configure Windows ACLs" }
+  - { id: b, text: "Put the storage account key in a logon script for all users" }
+  - { id: c, text: "Use NFS identity authentication with the Windows ACL model" }
+  - { id: d, text: "Grant Contributor on the Azure subscription and rely on inherited file access" }
+answer: [a]
+explanation:
+  correct: "Azure Files SMB supports identity-based authentication through supported directory sources. Authorization still requires share-level access and directory/file ACLs."
+  wrong:
+    b: "A storage account key is a broad credential and should not be distributed as routine user authentication."
+    c: "The cited identity-based Kerberos authentication applies to SMB shares. Azure Files does not support identity-based authentication for NFS shares in this model."
+    d: "Subscription Contributor is broader than needed and does not itself configure the share and Windows ACL authorization layers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/files/storage-files-active-directory-overview
+    title: Azure Files identity-based authentication overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["use identity-based authentication", "share-level", "file-level"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

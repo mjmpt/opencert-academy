@@ -1,0 +1,20 @@
+id: vcfadm-q-0075
+exam: vmware-vcf-admin
+lang: ja
+scenario: Provider は本番 VPC に接続する VM Catalog Item を公開しました。Consumer は選択できますが、デプロイ後に必要な DNS Resolver へ到達できません。チームは Catalog に項目が見えることを確認済みです。
+question: Provider は次に何を検証すべきですか。
+options:
+- id: a
+  text: Network Service 構成と、デプロイ済み VM の実際の Routing および DNS 経路
+- id: b
+  text: Catalog の説明に正しいマーケティング名称が使われているか
+- id: c
+  text: Organization Quota が Image File より大きいか
+- id: d
+  text: VM Image がすべての Organization に割り当てられているか
+explanation:
+  correct: Catalog の選択肢だけで Routing や DNS は提供されません。Network Service とデプロイ後の実際の経路を検証します。
+  wrong:
+    b: 説明文では Network 接続性を構成できません。
+    c: Quota 容量は DNS または Routing の依存関係を解決しません。
+    d: Content を広く割り当てても Network 経路は直らず、不要な公開になることがあります。

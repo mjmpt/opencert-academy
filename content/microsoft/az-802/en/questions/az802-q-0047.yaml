@@ -1,0 +1,31 @@
+id: az802-q-0047
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-2.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A runbook must tag servers in one resource group nightly. The organization prohibits embedded credentials."
+question: "What is the preferred identity design?"
+options:
+  - { id: a, text: "Assign a managed identity to the Automation account and grant it only the required resource-group role" }
+  - { id: b, text: "Store a user password in an encrypted-looking runbook variable" }
+  - { id: c, text: "Use the subscription owner’s access token in the script" }
+  - { id: d, text: "Create a public inbound endpoint and authenticate by source IP" }
+answer: [a]
+explanation:
+  correct: "A managed identity provides an identity for the runbook without embedding a user password. Scope its role to the required resource group."
+  wrong:
+    b: "A runbook variable is not a substitute for secure identity-based authentication and storing reusable passwords adds credential risk."
+    c: "A subscription owner token is excessive privilege and should not be embedded in automation."
+    d: "Source IP filtering does not authenticate the runbook to Azure Resource Manager."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/automation/automation-runbook-types
+    title: Azure Automation runbook types (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["PowerShell"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

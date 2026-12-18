@@ -1,0 +1,44 @@
+id: nca-q-0029
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An LCM update stopped after a component operation failed.
+question: What should the operator do before retrying?
+options:
+- id: a
+  text: Repeat the failed update task with the same selections.
+- id: b
+  text: Inspect the task, refresh inventory, then use recovery guidance.
+- id: c
+  text: Clear the alert and assume the component was unchanged.
+- id: d
+  text: Start another update to restore the cluster to a stable state.
+answer:
+- b
+explanation:
+  correct: A partial task may have changed state. Preserve its identifier and error, inspect the current inventory, and use
+    supported recovery guidance before retrying.
+  wrong:
+    a: A failed partial task may already have changed one component, so blind repetition can worsen or obscure the state.
+    c: Clearing the alert does not show whether the component changed or whether the underlying failure remains.
+    d: An unrelated update will not diagnose or recover the failed component and adds another variable.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

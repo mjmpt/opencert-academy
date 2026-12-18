@@ -1,0 +1,44 @@
+id: nca-q-0054
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: During a change window, Prism Central shows alerts on two clusters shortly after a shared management task.
+question: What should the operator compare first?
+options:
+- id: a
+  text: Open separate incidents because the alerts appeared on two clusters.
+- id: b
+  text: Compare task times, cluster scope, and shared dependencies first.
+- id: c
+  text: Clear alerts on the smaller cluster before reviewing task history.
+- id: d
+  text: Treat the highest-severity alert as the shared root cause.
+answer:
+- b
+explanation:
+  correct: A shared task may affect more than one managed cluster. Compare its timing and scope with the event records before
+    deciding whether the alerts share a cause.
+  wrong:
+    a: Separate cases can split evidence for a shared management event. Compare timing and scope first.
+    c: Clearing alerts can remove evidence, and alert count does not set review priority.
+    d: Severity can guide triage, but it does not prove a shared root cause.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

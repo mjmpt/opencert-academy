@@ -1,0 +1,31 @@
+id: nca-q-0012
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator must manage VMs across several registered clusters and needs to confirm which Prism management scope covers multiple Prism Elements."
+question: "Which management plane should the administrator use for this multi-cluster view?"
+options:
+  - { id: a, text: "Prism Central" }
+  - { id: b, text: "A guest operating system console" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Foundation" }
+answer: [a]
+explanation:
+  correct: "Prism Central is the management plane that helps manage multiple Prism Element cluster controllers. Prism Element is used for single-cluster operations."
+  wrong:
+    b: "A guest OS console manages the operating system inside one VM, not multiple Nutanix clusters."
+    c: "Nutanix Move supports workload migration, not multi-cluster VM management."
+    d: "Foundation supports initial deployment tasks, not ongoing multi-cluster management."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nutanix-prism
+    title: "Nutanix Prism"
+    checked: 2026-12-18
+    expect: ["Prism Element is for single cluster operations", "Prism Central management plane"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

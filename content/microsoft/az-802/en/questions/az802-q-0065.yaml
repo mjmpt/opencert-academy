@@ -1,0 +1,44 @@
+id: az802-q-0065
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-6.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A help desk audit finds that all branch servers share one local administrator password in a deployment script."
+question: "Which control directly addresses password reuse while keeping emergency retrieval auditable?"
+options:
+- id: a
+  text: Enable SmartScreen for the help desk browser
+- id: b
+  text: Create an inbound firewall rule for the deployment subnet
+- id: c
+  text: Enable System Insights on each branch server
+- id: d
+  text: Deploy Windows LAPS with a scoped password retrieval group and verify rotation
+answer:
+- d
+explanation:
+  correct: Windows LAPS manages and rotates local administrator passwords, and delegated directory permissions can restrict
+    retrieval.
+  wrong:
+    a: SmartScreen helps protect supported user experiences from untrusted content, not local administrator credentials.
+    b: A firewall exception does not change a reused local password and may widen access.
+    c: System Insights analyzes local historical data and does not manage account secrets.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/identity/laps/laps-overview
+  title: Windows LAPS overview (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Windows Local Administrator Password Solution
+  - Active Directory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

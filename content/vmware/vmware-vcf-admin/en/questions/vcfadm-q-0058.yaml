@@ -1,0 +1,31 @@
+id: vcfadm-q-0058
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet configuration report shows a DNS resolver value that differs between east and west VCF instances. The network design specifies separate regional resolvers."
+question: "What should the administrator do before treating the difference as configuration drift?"
+options:
+  - { id: a, text: "Replace both values with one resolver immediately" }
+  - { id: b, text: "Confirm the approved regional design and compare each value with its instance baseline" }
+  - { id: c, text: "Delete the DNS configuration from the west instance" }
+  - { id: d, text: "Change the environment tags to match the resolver address" }
+answer: [b]
+explanation:
+  correct: "A difference can be an intentional regional exception. Compare the values against the approved design and baseline before remediation."
+  wrong:
+    a: "Replacing a valid regional value can break name resolution."
+    c: "Deleting DNS does not determine whether the difference is approved."
+    d: "Environment tags do not validate or remediate DNS configuration."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["configuration management", "fleet management helps build, manage and scale your private cloud infrastructure"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0006
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1, vmware-vcf-admin-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator is preparing to import a development cluster into a VCF instance. The ticket names a source vCenter and ESX hosts, but lists no destination domain, application validation owner, or plan for monitoring after the change."
+question: "Which action best reduces change risk?"
+options:
+  - { id: a, text: "Proceed with import because the source cluster and hosts are identified" }
+  - { id: b, text: "Convert the vCenter to the management domain and use the same ticket" }
+  - { id: c, text: "Resolve the target domain and owners, verify prerequisites, then record post-change checks" }
+  - { id: d, text: "Move the development workloads before choosing the target VCF instance" }
+answer: [c]
+explanation:
+  correct: "The change needs a defined target, responsible owners, supported prerequisites, and validation steps before the workflow starts."
+  wrong:
+    a: "Identifying the source inventory alone does not identify where the cluster will be managed or how service health will be checked."
+    b: "Convergence has a different purpose and cannot be selected without confirming the desired VCF role."
+    d: "Moving workloads does not resolve the missing target design or post-change responsibilities."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["deployment pathways", "each workload domain is built with its own vcenter server"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

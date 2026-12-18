@@ -1,0 +1,43 @@
+id: nca-q-0046
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The approved change covers one AOS patch, while the LCM plan includes multiple components.
+question: How can the operator keep the LCM change within its approved scope?
+options:
+- id: a
+  text: Check each component and dependency against the approved scope.
+- id: b
+  text: Apply the full LCM plan because it was generated automatically.
+- id: c
+  text: Remove the dependencies so only the requested component is updated.
+- id: d
+  text: Install packages manually to avoid reviewing the generated plan.
+answer:
+- a
+explanation:
+  correct: Compare the plan with the approved scope and review dependencies before selecting the execution set.
+  wrong:
+    b: An automatically generated plan does not authorize work beyond the approved change scope.
+    c: Removing dependencies may break the supported update sequence.
+    d: Manual installation bypasses the plan’s dependency and compatibility review.
+sources:
+- url: https://www.nutanix.com/products/life-cycle-manager
+  title: Nutanix Life Cycle Manager
+  checked: '2026-12-18'
+  expect:
+  - automatically identifies available updates
+  - automated dependency management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

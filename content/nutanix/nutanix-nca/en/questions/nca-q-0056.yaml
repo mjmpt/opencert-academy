@@ -1,0 +1,43 @@
+id: nca-q-0056
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The issue recurs after a support bundle was already uploaded.
+question: What is the best follow-up?
+options:
+- id: a
+  text: Upload another bundle before checking the earlier collection task.
+- id: b
+  text: Update the case with recurrence details. Collect again if needed.
+- id: c
+  text: Post the old bundle publicly to ask the community for help.
+- id: d
+  text: Replace the earlier bundle without recording the recurrence.
+answer:
+- b
+explanation:
+  correct: Reference the existing case and document the new event. Collect again only as needed through supported steps.
+  wrong:
+    a: Check the earlier task and case before uploading duplicate diagnostic data.
+    c: A public forum is not an approved path for potentially sensitive diagnostics.
+    d: Replacing the earlier bundle erases useful history about the recurrence.
+sources:
+- url: https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399
+  title: Running Nutanix Cluster Check & Log Collector using Prism Web Console
+  checked: '2026-12-18'
+  expect:
+  - Log Collector
+  - Collect Logs starting now
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

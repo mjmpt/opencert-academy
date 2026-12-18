@@ -1,0 +1,30 @@
+id: vcfadm-q-0043
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "VCF Installer reports that the management domain deployment completed. VCF Operations does not show the expected instance inventory."
+question: "Which two checks are appropriate before adding a workload domain? Select two."
+options:
+  - { id: a, text: "Verify management component health and registration" }
+  - { id: b, text: "Create the workload domain and expect inventory to register automatically later" }
+  - { id: c, text: "Check management connectivity and the VCF Operations fleet view" }
+  - { id: d, text: "Disable inventory collection to hide the missing components" }
+answer: [a, c]
+explanation:
+  correct: "The management components and their registration should be verified before scaling the instance. Check connectivity and the operations inventory view."
+  wrong:
+    b: "Scaling a partially registered platform makes the management issue harder to isolate."
+    d: "Hiding inventory does not repair registration or management connectivity."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["a single instance of vcf operations and a single instance of vcf automation", "single management domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

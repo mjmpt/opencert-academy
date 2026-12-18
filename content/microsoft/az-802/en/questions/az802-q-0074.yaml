@@ -1,0 +1,43 @@
+id: az802-q-0074
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A server reports a Kerberos logon failure after its time source changed."
+question: "Which pair of checks should precede password resets?"
+options:
+- id: a
+  text: Check the Recycle Bin and System Insights retention interval
+- id: b
+  text: Run disk initialization and turn off Windows Firewall
+- id: c
+  text: Check w32tm source and status, then verify DNS and service SPN resolution
+- id: d
+  text: Reinstall Azure Monitor Agent and clear the update cache
+answer:
+- c
+explanation:
+  correct: Kerberos depends on time, DNS, and the correct SPN. These checks address likely prerequisites before changing credentials.
+  wrong:
+    a: Recycle Bin and System Insights retention do not explain Kerberos time skew or SPN mapping.
+    b: Disk initialization is destructive and a firewall change does not correct authentication metadata.
+    d: Agent reinstall and cache deletion do not diagnose time, DNS, or service identity.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/security/kerberos/kerberos-authentication-overview
+  title: Kerberos authentication overview (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Kerberos
+  - ticket
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

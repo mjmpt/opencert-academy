@@ -1,0 +1,16 @@
+id: nca-q-0001
+exam: nutanix-nca
+lang: ja
+scenario: "Nutanix Cloud Infrastructure 環境の各ノードにストレージを提供するソフトウェア層を特定するよう、プラットフォーム確認チケットで依頼されました。"
+question: "管理者はどのコンポーネントを特定すべきですか。"
+options:
+  - { id: a, text: "スケールアウト型ストレージ技術の AOS" }
+  - { id: b, text: "仮想マシンを実行するハイパーバイザーの AHV" }
+  - { id: c, text: "管理インターフェースの Prism" }
+  - { id: d, text: "健全性アラートとサポート情報を提供する Insights" }
+explanation:
+  correct: "Nutanix は AOS を HCI を実現するスケールアウト型ストレージ技術と説明しています。プラットフォームのソフトウェアストレージ層を提供します。"
+  wrong:
+    b: "AHV は仮想化層で、VM を実行します。AOS はソフトウェアストレージ層を提供します。"
+    c: "Prism は管理インターフェースです。管理者はプラットフォームリソースを確認、管理できます。"
+    d: "Insights はアラートとサポート情報を提供します。ストレージ層ではありません。"

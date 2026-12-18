@@ -1,0 +1,31 @@
+id: az802-q-0028
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.2, az802-3.2.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Administrators need browser-based RDP to a private Windows VM. The security team does not want a public IP address or directly exposed RDP port on that VM."
+question: "Which service best fits this access requirement?"
+options:
+  - { id: a, text: "Azure Bastion" }
+  - { id: b, text: "A permanent NSG allow rule from Any to RDP" }
+  - { id: c, text: "JIT VM access with a permanently open management port" }
+  - { id: d, text: "A public IP attached to the VM NIC" }
+answer: [a]
+explanation:
+  correct: "Azure Bastion provides browser-based RDP or SSH access to the VM's private address without requiring a public IP on the VM."
+  wrong:
+    b: "A broad permanent allow rule exposes RDP and does not match the requirement."
+    c: "JIT opens a port temporarily on request and does not provide the requested browser-based private access path."
+    d: "The design explicitly avoids a public IP on the VM."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/networking/design-guide/developer-admin-access
+    title: Developer and admin access to Azure VMs (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["No public IP required on the VM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

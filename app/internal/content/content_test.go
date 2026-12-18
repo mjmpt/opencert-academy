@@ -142,6 +142,7 @@ func TestCheckSourceURLVendorDomains(t *testing.T) {
 	allowed := []string{
 		"https://scrum.org/",
 		"https://www.scrumguides.org/scrum-guide.html",
+		"https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399",
 		"https://istqb.org/",
 		"https://sjsi.org/",
 		"https://www.isaca.org/resources",
@@ -163,6 +164,7 @@ func TestCheckSourceURLVendorDomains(t *testing.T) {
 	}
 
 	rejected := []string{
+		"https://next.nutanix.com/how-it-works-22/other-post",
 		"https://scrum.org.example.com/",
 		"https://scrumguides.org.evil.test/",
 		"https://istqb.org.attacker.test/",

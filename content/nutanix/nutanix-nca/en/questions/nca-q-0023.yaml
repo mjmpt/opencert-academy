@@ -1,0 +1,30 @@
+id: nca-q-0023
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-3.1]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service owner requires a cluster design with the stronger of the available redundancy settings and enough headroom to operate through maintenance. Select TWO checks before approving the design."
+question: "Which two checks are appropriate?"
+options:
+  - { id: a, text: "Confirm the configured redundancy option matches the service requirement" }
+  - { id: b, text: "Review usable capacity and failure-domain placement for the planned maintenance" }
+  - { id: c, text: "Assume any redundancy setting protects against a site outage without a recovery design" }
+  - { id: d, text: "Use the total raw disk capacity as the amount available to the workload" }
+answer: [a, b]
+explanation:
+  correct: "Confirm the configured redundancy option against the required failure tolerance and review usable capacity and placement before maintenance."
+  wrong:
+    c: "Cluster redundancy does not replace a site recovery design. Verify the failure type that the configuration addresses."
+    d: "Raw disk capacity is not the same as capacity available to workloads after protection and allocation needs."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci-edge
+    title: "Nutanix Cloud Infrastructure (NCI) Edge"
+    checked: 2026-12-18
+    expect: ["Tunable Redundancy Factor with choice of RF2 or RF3", "Built-in data replication and recovery"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

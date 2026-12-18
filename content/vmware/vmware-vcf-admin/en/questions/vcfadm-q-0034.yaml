@@ -1,0 +1,31 @@
+id: vcfadm-q-0034
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator is preparing Supervisor activation using a workflow that requires a supported vSphere cluster and VKS node images."
+question: "Which prerequisite pair should be verified before activation?"
+options:
+  - { id: a, text: "A Kubernetes workload namespace and a pod security label" }
+  - { id: b, text: "HA and DRS on the target cluster, plus a subscribed Content Library with node images" }
+  - { id: c, text: "A VM template and an application Helm chart only" }
+  - { id: d, text: "An external router BGP session and a VKS application service" }
+answer: [b]
+explanation:
+  correct: "The cited workflow requires cluster services such as HA and DRS and a Content Library to provide Kubernetes node images."
+  wrong:
+    a: "Workload namespace configuration occurs as part of service consumption and does not replace cluster and image prerequisites."
+    c: "A VM template and Helm chart do not provide the vSphere cluster prerequisites or VKS node images."
+    d: "A BGP session and application service are not the stated activation prerequisite pair."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+    title: "Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart"
+    checked: 2026-12-18
+    expect: ["vSphere high availability (ha) and distributed resource scheduler (drs)", "a content library"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

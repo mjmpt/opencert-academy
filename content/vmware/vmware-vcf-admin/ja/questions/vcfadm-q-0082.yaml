@@ -1,0 +1,20 @@
+id: vcfadm-q-0082
+exam: vmware-vcf-admin
+lang: ja
+scenario: アプリケーションチームは、Kubernetes Cluster を Platform のセルフサービス機能として利用したいと考えています。管理者は Provision 後に外部 Inventory へ各 Cluster を登録する処理も必要です。
+question: Platform Service と外部 Integration を適切に分ける設計はどれですか。
+options:
+- id: a
+  text: 対応する Supervisor ベースの Kubernetes Service で Cluster Lifecycle を管理し、Event Subscription と権限を限定した Workflow で Inventory 登録を行う。
+- id: b
+  text: 汎用 VM Image Catalog Item だけで Kubernetes Cluster を構築し、Lifecycle Integration は省略する。
+- id: c
+  text: Consumer に Provider Administrator 権限を与え、任意の Kubernetes Software をインストールさせる。
+- id: d
+  text: Content Library を Cluster Control Plane として使い、説明欄に Inventory Credential を保存する。
+explanation:
+  correct: 対応する Supervisor Service が Platform 統合 Cluster Lifecycle を管理します。Event-driven Extensibility は別の外部登録処理を限定権限で実行できます。
+  wrong:
+    b: 汎用 VM Item は Supervisor Service Lifecycle を提供せず、必要な登録処理も行いません。
+    c: Provider Administrator 権限は過剰で、統制されたセルフサービスを迂回します。
+    d: Content Library は Kubernetes Control Plane ではなく、Credential を説明欄に保存してはいけません。

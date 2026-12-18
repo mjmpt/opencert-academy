@@ -1,0 +1,31 @@
+id: az802-q-0017
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A VM is configured for Dynamic Memory and is scheduled for an operating system upgrade. The installer requires more memory than the configured startup value, even though the maximum is high."
+question: "Which setting must the administrator review first?"
+options:
+  - { id: a, text: "Minimum RAM, because it defines the temporary installer limit" }
+  - { id: b, text: "Maximum RAM, because it is always assigned during guest boot" }
+  - { id: c, text: "Startup RAM, because that is the memory available during installation and upgrade" }
+  - { id: d, text: "Smart Paging, because it guarantees physical RAM at all times" }
+answer: [c]
+explanation:
+  correct: "The guest uses the configured Startup RAM amount during OS installation or upgrade, even when Dynamic Memory is enabled."
+  wrong:
+    a: "Minimum RAM describes the minimum allocated after startup, not the initial installation amount."
+    b: "Maximum RAM is an upper bound and is not the amount assigned at boot."
+    d: "Smart Paging uses disk temporarily under specific restart conditions and does not guarantee physical RAM."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/dynamic-memory
+    title: Hyper-V Dynamic Memory Overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["amount of memory that's available to the virtual machine during the installation and upgrade process", "Startup RAM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

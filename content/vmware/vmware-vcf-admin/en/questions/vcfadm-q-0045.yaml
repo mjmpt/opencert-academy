@@ -1,0 +1,30 @@
+id: vcfadm-q-0045
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF 9 operator needs to add hosts to a workload domain and expand its network pool. VCF SSO and vCenter Server Linking are configured for that workload domain."
+question: "Which two task-to-interface mappings match the cited VCF 9 guidance? Select two."
+options:
+  - { id: a, text: "Commission or decommission workload domain hosts through vCenter" }
+  - { id: b, text: "Deploy a new workload domain from each ESX host's DCUI" }
+  - { id: c, text: "Manage network pool operations through vCenter" }
+  - { id: d, text: "Run every host and network task from the VCF Operations license page" }
+answer: [a, c]
+explanation:
+  correct: "The VCF 9 Day 2 article places host commissioning and network pool operations in vCenter, while workload domain deployment starts in VCF Operations."
+  wrong:
+    b: "A new workload domain is not deployed independently from the ESX host DCUI."
+    d: "The license page is not the interface for host commission or network pool tasks."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/09/18/10-vmware-cloud-foundation-9-enhancements-simplifying-your-day-2-operations/
+    title: "10 VMware Cloud Foundation 9.0 Enhancements: Simplifying Your Day 2 Operations"
+    checked: 2026-12-18
+    expect: ["host commissioning and decommissioning for existing or new workload domains", "creation and expansion of clusters is performed through vcenter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

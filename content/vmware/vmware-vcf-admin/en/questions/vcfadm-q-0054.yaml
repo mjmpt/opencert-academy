@@ -1,0 +1,31 @@
+id: vcfadm-q-0054
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator must patch multiple VCF components during a limited maintenance window and has a VCF Operations lifecycle plan available."
+question: "What should be reviewed before execution?"
+options:
+  - { id: a, text: "The target versions, dependency sequence, prechecks, reboot steps, and affected workload domains" }
+  - { id: b, text: "Only the size of the software package" }
+  - { id: c, text: "Whether every cluster can run at maximum parallelism" }
+  - { id: d, text: "The number of administrators currently signed in" }
+answer: [a]
+explanation:
+  correct: "A lifecycle plan should be reviewed as a dependency workflow, including target versions, order, prechecks, reboots, and workload impact."
+  wrong:
+    b: "Package size does not establish a valid upgrade path or safe sequence."
+    c: "Maximum parallelism may exceed capacity or application constraints."
+    d: "The session count does not define component dependencies or workload maintenance requirements."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["unifying day 2 tasks under a single vcf operations ui", "orchestrating upgrades"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

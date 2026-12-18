@@ -1,0 +1,31 @@
+id: vcfadm-q-0032
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator is explaining the relationship between Supervisor and a team’s VKS cluster to a developer."
+question: "Which description correctly separates the two control planes?"
+options:
+  - { id: a, text: "Supervisor is the application cluster. VKS is its namespace" }
+  - { id: b, text: "VKS replaces vCenter and directly owns the ESX hosts" }
+  - { id: c, text: "Supervisor exposes platform services. A VKS cluster has its own Kubernetes control plane and worker nodes" }
+  - { id: d, text: "Supervisor is a Content Library used to distribute Kubernetes images" }
+answer: [c]
+explanation:
+  correct: "Supervisor is the vSphere-integrated platform control plane. VKS is a workload cluster provisioned through that platform, with its own Kubernetes control plane and workers."
+  wrong:
+    a: "Supervisor and a VKS cluster are separate control plane layers, not a cluster and its namespace."
+    b: "VKS does not replace vCenter or directly take ownership of ESX hosts."
+    d: "A Content Library distributes images and is a prerequisite for cluster provisioning, not the Supervisor."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+    title: "VMware Cloud Foundation 9.0: Purpose-Built for App Modernization"
+    checked: 2026-12-18
+    expect: ["the vsphere supervisor, an embedded runtime", "container management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

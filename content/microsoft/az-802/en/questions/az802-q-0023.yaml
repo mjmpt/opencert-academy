@@ -1,0 +1,31 @@
+id: az802-q-0023
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.11]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A virtual network appliance must receive tagged traffic for VLANs 100, 120, and 130 through one VM adapter. The physical switch path is configured to carry those VLANs."
+question: "Which VM adapter mode should the administrator configure?"
+options:
+  - { id: a, text: "Access mode with VLAN ID 100 only" }
+  - { id: b, text: "Private switch mode" }
+  - { id: c, text: "Trunk mode with the approved native VLAN and allowed VLAN list" }
+  - { id: d, text: "SET mode with three physical adapters" }
+answer: [c]
+explanation:
+  correct: "A VM adapter in trunk mode can carry multiple configured VLANs to an appliance that handles those tags."
+  wrong:
+    a: "Access mode assigns the adapter to one VLAN and does not meet the multi-VLAN requirement."
+    b: "Private is a virtual switch reachability type, not a VLAN mode for a VM adapter."
+    d: "SET combines physical host adapters within the virtual switch and does not configure guest VLAN tagging."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/deploy/configure-virtual-local-areal-networks-for-hyper-v
+    title: Configure virtual local area networks for Hyper-V (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Configure the virtual network adapter in trunk mode by using the Set-VMNetworkAdapterVlan cmdlet"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

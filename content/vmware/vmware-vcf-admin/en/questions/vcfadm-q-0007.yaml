@@ -1,0 +1,45 @@
+id: vcfadm-q-0007
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An administrator is adding a host to a vCenter 9.0 workload cluster. The host runs ESX 7.0. The host responds to
+  management network checks, and the change window is open.
+question: What must happen before this host can join the vCenter 9.0 cluster?
+options:
+- id: a
+  text: Add the host because network reachability confirms compatibility
+- id: b
+  text: Upgrade or reinstall the host to a supported ESX version before adding it
+- id: c
+  text: Create a second vCenter 9.0 to manage only this host
+- id: d
+  text: Add the host and use a baseline to correct compatibility afterward
+answer:
+- b
+explanation:
+  correct: VCF 9 vSphere guidance states that vCenter 9.0 does not manage ESX 7.0 or earlier. The host must be on a supported
+    version before it joins the cluster.
+  wrong:
+    a: Network reachability does not establish version compatibility.
+    c: A second vCenter does not make an unsupported host version compatible.
+    d: A baseline does not resolve the unsupported vCenter and ESX version relationship.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+  title: What's New with vSphere in VMware Cloud Foundation 9.0?
+  checked: 2026-12-18
+  expect:
+  - vcenter 9.0 does not support managing esx 7.0 or earlier
+  - the minimum supported esx version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

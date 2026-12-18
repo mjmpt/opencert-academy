@@ -1,0 +1,20 @@
+id: vcfadm-q-0067
+exam: vmware-vcf-admin
+lang: ja
+scenario: Database VM で書き込み Latency が上がりました。vSAN Cluster Dashboard には Capacity Trend が見えますが、相関する Health Finding はありません。複数 VM で同じ予定 Workload Peak 中に Latency が上がっています。
+question: 次に取るべき運用対応はどれですか。
+options:
+- id: a
+  text: 障害 Component と断定する前に、影響 Workload を Baseline と比較し、Demand と Capacity Trend を調べる。
+- id: b
+  text: Dashboard Signal を消すため Database Storage Policy を直ちに変更する。
+- id: c
+  text: Owner や Recovery 要件を確認せず最大の Virtual Disk を削除する。
+- id: d
+  text: Cluster Health Finding がないため Latency を無視する。
+explanation:
+  correct: Performance、Health、Capacity は別々の View です。修復を選ぶ前に Latency と Workload 動作、Capacity Trend を関連付けます。
+  wrong:
+    b: Workload と Availability 要件を理解せず Policy を変更すると保護動作を変える可能性があります。
+    c: Disk 削除は破壊的操作であり、Owner 承認と影響確認が必要です。
+    d: Health Finding がないからといって Workload Latency が許容範囲とは限りません。

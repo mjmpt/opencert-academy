@@ -1,0 +1,20 @@
+id: vcfadm-q-0078
+exam: vmware-vcf-admin
+lang: ja
+scenario: 開発者の VM は承認済み Sandbox Network に接続されていますが、制限対象の本番 Endpoint に到達できます。Organization Membership と Project の割り当ては正しいようです。
+question: 意図した Network 境界を検証する次の手順として最も適切なのはどれですか。
+options:
+- id: a
+  text: デプロイ済み VM から有効な Routing と Firewall Policy を確認し、許可通信と禁止通信の両方を試す。
+- id: b
+  text: Sandbox Network の名前を変更し、本番に似ないようにする。
+- id: c
+  text: Development Project の Quota を増やす。
+- id: d
+  text: 経路を明確にするため本番 Network を Development Project に公開する。
+explanation:
+  correct: Network 名と接続だけでは、許可される通信は定まりません。実際の Route と Firewall 動作を、許可・拒否する通信の両方で検証します。
+  wrong:
+    b: 名前を変えても Routing や通信制御は変わりません。
+    c: Quota はリソース容量を管理し、Network 到達性は管理しません。
+    d: 制限 Network を公開するとアクセス範囲が広がり、Policy の不具合は直りません。

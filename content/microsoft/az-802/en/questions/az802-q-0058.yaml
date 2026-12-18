@@ -1,0 +1,31 @@
+id: az802-q-0058
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users need one stable path to department shares on two Windows file servers. The administrator changes which server should serve the Finance folder based on the client's site."
+question: "Which technology provides the logical path and target referral?"
+options:
+  - { id: a, text: "DFS Namespaces" }
+  - { id: b, text: "DFS Replication alone" }
+  - { id: c, text: "FSRM file screening" }
+  - { id: d, text: "SMB Direct" }
+answer: [a]
+explanation:
+  correct: "DFS Namespaces provide logical paths and referrals to folder targets, allowing the namespace to remain stable while target selection changes."
+  wrong:
+    b: "DFS Replication synchronizes folder content but does not itself create the logical namespace path and referral."
+    c: "FSRM screening controls or monitors file types, not client path selection."
+    d: "SMB Direct accelerates SMB over RDMA-capable adapters and does not provide namespace referrals."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/file-server-smb-overview
+    title: SMB file sharing for Windows and Windows Server (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["DFS Namespaces manages the namespace and referrals"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

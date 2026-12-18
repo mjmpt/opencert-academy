@@ -1,0 +1,47 @@
+id: nca-q-0025
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The host cannot enter maintenance mode because capacity is insufficient.
+question: What is the safest next action?
+options:
+- id: a
+  text: Replace the failed adapter after confirming the change window.
+- id: b
+  text: Power off the host and rely on HA to restart its VMs.
+- id: c
+  text: Restore capacity, then retry supported maintenance.
+- id: d
+  text: Remove the VM placement constraint and retry maintenance.
+answer:
+- c
+explanation:
+  correct: AHV host maintenance requires checking cluster state and workload movement. A failed transition is a reason to
+    investigate the constraint, not bypass it.
+  wrong:
+    a: The failed adapter does not prove that the cluster can tolerate the additional maintenance impact. Check health and
+      capacity before work begins.
+    b: Powering off bypasses the maintenance workflow and risks an avoidable interruption, especially while capacity is already
+      constrained.
+    d: Removing a placement restriction does not create capacity or establish that the remaining hosts can safely carry the
+      VM.
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: '2026-12-18'
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - If a physical host fails, its VMs are automatically restarted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

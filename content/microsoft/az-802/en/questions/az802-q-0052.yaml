@@ -1,0 +1,31 @@
+id: az802-q-0052
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A printer must continue using DHCP but should receive the same address after lease renewal. Its network adapter was replaced yesterday."
+question: "How should the administrator restore the printer’s reserved address?"
+options:
+  - { id: a, text: "Verify the printer’s current DHCP client identifier and update its reservation to that identifier" }
+  - { id: b, text: "Create an A record only and leave the old reservation unchanged" }
+  - { id: c, text: "Exclude the entire subnet from the scope" }
+  - { id: d, text: "Assign the printer a static address inside the active dynamic pool" }
+answer: [a]
+explanation:
+  correct: "A reservation maps a client identifier to an address. Replacing the adapter can change the identifier, so verify and update it."
+  wrong:
+    b: "A DNS A record does not control the address DHCP leases, and the stale reservation may no longer match the printer."
+    c: "Excluding the entire subnet prevents DHCP clients from receiving leases."
+    d: "A static address inside the dynamic pool risks a duplicate address conflict."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/networking/technologies/dhcp/dhcp-scopes
+    title: DHCP scopes (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["reservation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

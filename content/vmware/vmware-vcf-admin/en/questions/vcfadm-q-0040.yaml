@@ -1,0 +1,45 @@
+id: vcfadm-q-0040
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The infrastructure team is ordering servers for a new VCF 9.0 deployment with a vSAN management cluster. It will
+  install a new vCenter. No existing environment will be converged or imported.
+question: Under the initial VCF 9.0 deployment guidance, how many hosts must the team budget for at a minimum?
+options:
+- id: a
+  text: Two
+- id: b
+  text: Four
+- id: c
+  text: Six
+- id: d
+  text: Three
+answer:
+- b
+explanation:
+  correct: The new deployment path requires four management cluster hosts. The team must also check workload sizing and resilience
+    requirements before placing the order.
+  wrong:
+    a: Two hosts can be relevant when converging an existing vCenter with NFS or VMFS on FC. This is a new vSAN deployment.
+    c: Six could provide additional capacity. The initial deployment requirements set a lower minimum.
+    d: Three vSAN-ready nodes are listed for convergence or import of an existing environment. The team is creating a new
+      management cluster.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+  title: Deployment Pathways for VMware Cloud Foundation 9
+  checked: 2026-12-18
+  expect:
+  - a new vcf 9 deployment requires a minimum of 4 hosts for the management cluster
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

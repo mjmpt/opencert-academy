@@ -1,0 +1,19 @@
+id: vcfadm-q-0051
+exam: vmware-vcf-admin
+lang: ja
+scenario: 組織はOktaをVCF 9のIDプロバイダーとして使い、対応VCFコンポーネントで一貫したサインオンを希望しています。
+question: VCF 9 Operations記事で説明される集中IDモデルに合う記述を2つ選択してください。
+options:
+- id: a
+  text: VCF OperationsはVCFとFleetのvCenterインスタンス全体でシングルサインオンを提供できる
+- id: b
+  text: プロバイダー認証後、すべての利用者にFleet管理者権限が自動付与される
+- id: c
+  text: 記事はOktaを対応IDソリューションに挙げている
+- id: d
+  text: 利用者をグループへ追加後、IDプロバイダー到達性は不要になる
+explanation:
+  correct: 記事はVCFとFleetのvCenterインスタンス全体のSSOを説明し、対応IDソリューションにOktaを挙げています。ロール割当は別の認可判断です。
+  wrong:
+    b: SSOは利用者を認証しますが、Fleet管理者認可を自動的に付与しません。
+    d: 認証にはプロバイダー接続性とサービス健全性が引き続き必要です。

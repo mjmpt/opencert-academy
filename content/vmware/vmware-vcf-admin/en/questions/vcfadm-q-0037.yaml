@@ -1,0 +1,30 @@
+id: vcfadm-q-0037
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A platform operator is preparing a VKS cluster upgrade to a supported release. The cluster currently uses nearly all its namespace quota."
+question: "Which two actions should be completed before applying the new desired version? Select two."
+options:
+  - { id: a, text: "Confirm the target image and source-to-target upgrade path are supported" }
+  - { id: b, text: "Remove the namespace quota so all teams can use unlimited capacity" }
+  - { id: c, text: "Check quota and capacity for replacement or upgrade resources, and review workload disruption" }
+  - { id: d, text: "Delete persistent volume claims to guarantee node replacement" }
+answer: [a, c]
+explanation:
+  correct: "The operator should confirm release compatibility and ensure quota, capacity, and workload readiness for the lifecycle operation."
+  wrong:
+    b: "Removing governance limits is not a safe capacity plan and may affect other workloads."
+    d: "Deleting claims risks data loss and is not a routine prerequisite for a VKS cluster upgrade."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["patch and upgrade kubernetes versions independently", "resource boundaries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

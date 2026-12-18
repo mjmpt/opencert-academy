@@ -1,0 +1,47 @@
+id: vcfadm-q-0016
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An organization upgrades to VCF 9.0. Its OSA all-flash cluster remains supported and meets the application's capacity
+  and resilience needs. A new ESA server design is being evaluated, but its storage controller has not been checked against
+  the compatibility guide.
+question: How should the team plan the storage architecture for this upgrade?
+options:
+- id: a
+  text: Replace the OSA cluster immediately because VCF 9.0 requires ESA
+- id: b
+  text: Keep the supported OSA cluster and validate the full ESA hardware configuration before selecting it
+- id: c
+  text: Deploy ESA on the proposed servers because the architecture name confirms compatibility
+- id: d
+  text: Apply the OSA policy to ESA without reviewing its rules
+answer:
+- b
+explanation:
+  correct: OSA all-flash support continues, while hybrid OSA clusters were deprecated in VCF 9.0. ESA has different hardware
+    requirements. Keep the supported design and validate the proposed server, devices, controller, and firmware before choosing
+    ESA.
+  wrong:
+    a: VCF 9.0 does not require replacing supported OSA all-flash clusters with ESA.
+    c: An architecture label does not prove that the server configuration is supported.
+    d: Storage policy rules and compliance must be reviewed for the target architecture.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2026/10/16/why-vsan-esa-only-supports-nvme-solid-state-storage-devices/
+  title: Why vSAN ESA Only Supports NVMe Solid State Storage Devices
+  checked: 2026-12-18
+  expect:
+  - support of vsan osa on all-flash configurations continues
+  - deprecation of hybrid clusters in vsan osa was announced in the vcf 9.0 release notes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

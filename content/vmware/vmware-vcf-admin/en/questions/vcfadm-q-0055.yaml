@@ -1,0 +1,30 @@
+id: vcfadm-q-0055
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF Operations update plan passes prechecks, but the application owner has not confirmed database failover and the latest component backup is older than planned."
+question: "Which two actions should the change lead take before proceeding? Select two."
+options:
+  - { id: a, text: "Confirm backup and recovery readiness and define a service health test with the database owner" }
+  - { id: b, text: "Start the update because passed prechecks guarantee workload availability" }
+  - { id: c, text: "Set stop conditions and identify who can approve continuation or recovery" }
+  - { id: d, text: "Disable all health checks to prevent the workflow from stopping" }
+answer: [a, c]
+explanation:
+  correct: "Prechecks do not replace backup readiness, application-owner validation, or explicit stop and recovery decisions."
+  wrong:
+    b: "Passing infrastructure prechecks does not guarantee application availability or successful recovery."
+    d: "Disabling health checks removes important stop signals."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["orchestrating upgrades", "automated upgrades across multiple clusters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

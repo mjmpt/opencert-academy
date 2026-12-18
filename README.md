@@ -4,7 +4,7 @@
 
 **For offline study**, save a course from its page while online. Your browser keeps the course and your progress on this device. Use the website for current courses. GitHub releases contain older versions.
 
-The catalog covers cloud, networking, security, AI, software development and business certifications. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
+The catalog covers cloud, virtualization, networking, security, AI, software development and business certifications. Every lesson and every practice question is written from public vendor documentation, mapped to the official exam objectives and linked to its sources. No exam dumps, no recalled questions, no paywall for learning.
 
 ![Landing page](docs/screenshots/home.png)
 
@@ -39,9 +39,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 100 current courses and one retired course across 27 vendor catalogs |
-| Lessons | 11,537 including 3,305 English originals |
-| Practice questions | 34,904 across all course languages |
+| Courses | 103 current courses and one retired course across 29 vendor catalogs |
+| Lessons | 11,703 including 3,403 English originals |
+| Practice questions | 35,265 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -62,8 +62,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Juniper | [Junos, Associate (JNCIA-Junos)](content/juniper/jncia-junos/en/intro.md), [Mist AI, Associate (JNCIA-MistAI)](content/juniper/jncia-mistai/en/intro.md), [Enterprise Routing and Switching, Specialist (JNCIS-ENT)](content/juniper/jncis-ent/en/intro.md), [Security, Specialist (JNCIS-SEC)](content/juniper/juniper-jncis-sec/en/intro.md) |
 | Linux Foundation | [CBA](content/linux-foundation/cba/en/intro.md), [CCA](content/linux-foundation/cilium-cca/en/intro.md), [CKA](content/linux-foundation/cka/en/intro.md), [CKAD](content/linux-foundation/ckad/en/intro.md), [CKS](content/linux-foundation/cks/en/intro.md), [OTCA](content/linux-foundation/cncf-otca/en/intro.md), [CNPA](content/linux-foundation/cnpa/en/intro.md), [CNPE](content/linux-foundation/cnpe/en/intro.md), [CGOA](content/linux-foundation/gitops-cgoa/en/intro.md), [ICA](content/linux-foundation/istio-ica/en/intro.md), [KCA](content/linux-foundation/kca/en/intro.md), [KCNA](content/linux-foundation/kcna/en/intro.md), [KCSA](content/linux-foundation/kubernetes-kcsa/en/intro.md), [LFCS](content/linux-foundation/lfcs/en/intro.md), [PCA](content/linux-foundation/pca-prom/en/intro.md) |
 | Linux Professional Institute | [DevOps Tools Engineer](content/lpi/lpi-devops-200/en/intro.md), [Web Development Essentials](content/lpi/lpi-web/en/intro.md) |
-| Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md) |
+| Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-802 (Windows Server and Hyper-V)](content/microsoft/az-802/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md) |
 | NVIDIA | [NCA-AIIO](content/nvidia/nca-aiio/en/intro.md), [NCA-GENL](content/nvidia/nca-genl/en/intro.md) |
+| Nutanix | [NCA 7.5](content/nutanix/nutanix-nca/en/intro.md) |
 | Oracle | [Java Foundations](content/oracle/oracle-1z0-811/en/intro.md), [Java SE 25 Developer Professional](content/oracle/oracle-1z0-831/en/intro.md) |
 | PMI | [PMP](content/pmi/pmp/en/intro.md) |
 | PeopleCert | [ITIL Foundation (Version 5)](content/peoplecert/itil5f/en/intro.md) |
@@ -74,6 +75,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Salesforce | [Salesforce Certified Platform Administrator](content/salesforce/sf-admin/en/intro.md) |
 | Scrum.org | [PSM I](content/scrum-org/psm-i/en/intro.md) |
 | ServiceNow | [Certified System Administrator (CSA)](content/servicenow/snow-csa/en/intro.md) |
+| VMware | [2V0-17.25 (VMware Cloud Foundation Administrator)](content/vmware/vmware-vcf-admin/en/intro.md) |
+
+The [certification paths](https://opencertacademy.org/en/paths/) also link to vendor training and certifications. The Citrix map groups EUC, NetScaler and Security by experience level. Citrix lists available exams through Webassessor after sign-in. Veeam lists training requirements for VMCE+ and VMCSE on its certification page.
 
 Each English lesson follows one depth standard (`docs/content-depth.md`): a real admin scenario, the concepts, how it works in practice, common traps, the exam focus and a summary, at 1,100 words or more. A checkpoint quiz follows every three lessons.
 

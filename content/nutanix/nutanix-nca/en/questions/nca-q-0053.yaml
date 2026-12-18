@@ -1,0 +1,43 @@
+id: nca-q-0053
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The affected VM moved during the incident and now runs elsewhere.
+question: What should the incident timeline include?
+options:
+- id: a
+  text: Record only the VM’s current host in the incident timeline.
+- id: b
+  text: Record both hosts, migration time, and related events.
+- id: c
+  text: Record only the VM display name and its current status.
+- id: d
+  text: Save the migration task without the incident time window.
+answer:
+- b
+explanation:
+  correct: Both placements matter when correlating symptoms with host events. Keep the migration time in context.
+  wrong:
+    a: The current host omits the VM’s placement when the incident began.
+    c: A display name alone does not show the infrastructure path or migration history.
+    d: Without the incident interval, the task cannot be compared with the symptom timing.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

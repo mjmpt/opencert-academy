@@ -1,0 +1,31 @@
+id: vcfadm-q-0060
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator has onboarded a second VCF instance into the intended fleet. The installer reports success, but the shared operations view shows only the first instance. What is the best next step?"
+question: "What should the operator verify first?"
+options:
+  - { id: a, text: "Reconcile registration, connectivity, and collection state for the second instance before changing the deployment topology" }
+  - { id: b, text: "Deploy another operations instance immediately because each VCF instance must always have its own" }
+  - { id: c, text: "Assume the instance is monitored because the installer completed successfully" }
+  - { id: d, text: "Grant every operator a fleet-wide administrator role so inventory becomes visible" }
+answer: [a]
+explanation:
+  correct: "A successful deployment does not prove that the expected inventory is registered or reporting. Check onboarding, reachability, and collection before changing architecture."
+  wrong:
+    b: "The fleet design may use shared operations management. Confirm intended topology and integration before duplicating services."
+    c: "Installer completion is distinct from inventory registration and current operational data."
+    d: "Visibility and authorization are separate. Broad privileges are not a troubleshooting step for missing inventory."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: vcfadm-q-0015
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF 9 workload uses vVols and is scheduled for a platform upgrade. The storage team proposes deleting the old datastore as soon as the upgrade completes because vVols are deprecated."
+question: "What should the administrator do first?"
+options:
+  - { id: a, text: "Confirm workload dependencies and plan a supported migration before changing the datastore" }
+  - { id: b, text: "Delete the datastore because deprecation means existing data is unsupported" }
+  - { id: c, text: "Move the VM disks to any host-local datastore without reviewing recovery needs" }
+  - { id: d, text: "Keep the datastore mounted indefinitely without checking the product lifecycle" }
+answer: [a]
+explanation:
+  correct: "Deprecation is a lifecycle status, not permission to remove existing data without a migration plan. Verify dependencies and supported migration requirements."
+  wrong:
+    b: "Deprecation does not establish that existing data can be deleted without review."
+    c: "An arbitrary host-local datastore may not meet the VM's availability, capacity, or recovery needs."
+    d: "The dependency still needs a lifecycle and support review."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/announcing-availability-of-vsan-9-0/
+    title: "Modernize Storage with VMware vSAN in VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["vvols will be deprecated beginning with vvf/vcf 9.0", "external storage options with vmfs and nfs datastore types"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az802-q-0026
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.2, az802-3.2.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A workload must tolerate a datacenter outage in a region that supports availability zones. The application can run two instances and replicate its data."
+question: "Which placement design best addresses the stated failure domain?"
+options:
+  - { id: a, text: "Place both VMs in one availability set in one datacenter." }
+  - { id: b, text: "Deploy redundant instances across availability zones and configure application data recovery." }
+  - { id: c, text: "Resize one VM to a larger size." }
+  - { id: d, text: "Use a single VM with a managed disk." }
+answer: [b]
+explanation:
+  correct: "Availability zones are physically separate locations within a region and can protect redundant application instances from loss of one datacenter."
+  wrong:
+    a: "An availability set distributes within a datacenter and does not protect against datacenter-wide loss."
+    c: "Resizing changes one VM's compute capacity, not its failure-domain redundancy."
+    d: "A managed disk does not make one VM or application instance highly available by itself."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/virtual-machines/availability
+    title: Availability options for Azure Virtual Machines (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["physically separate zone"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

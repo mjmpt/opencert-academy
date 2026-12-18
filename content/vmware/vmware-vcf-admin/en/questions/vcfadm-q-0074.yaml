@@ -1,0 +1,31 @@
+id: vcfadm-q-0074
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization has a production project and a sandbox project. The provider has assigned a region and an organization quota. During a test, an Engineering user can select Finance's production network. The quota has not been reached."
+question: "Which control should the administrators investigate first?"
+options:
+  - { id: a, text: "Project membership and network entitlements or policies" }
+  - { id: b, text: "The organization's resource quota" }
+  - { id: c, text: "The region name" }
+  - { id: d, text: "The organization catalog item's description" }
+answer: [a]
+explanation:
+  correct: "A quota governs capacity, not network authorization. Project membership and network entitlements or policies determine the consumer's eligible network choices."
+  wrong:
+    b: "The scenario states capacity is available. A quota does not isolate traffic or authorize a network."
+    c: "A region describes provider supply and does not by itself correct a project-level entitlement."
+    d: "A description does not enforce network access."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+    title: "VMware Cloud Foundation Automation: All Apps Organization Configurations"
+    checked: 2026-12-18
+    expect: ["networking plumbing is in place", "org admin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

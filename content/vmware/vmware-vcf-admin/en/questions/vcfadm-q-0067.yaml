@@ -1,0 +1,31 @@
+id: vcfadm-q-0067
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A database VM reports increased write latency. A vSAN cluster dashboard shows a capacity trend, but no correlated health finding. Several VMs show higher latency during the same scheduled workload peak."
+question: "What is the best next operational step?"
+options:
+  - { id: a, text: "Compare the affected workloads with their baseline and review demand and capacity trends before attributing the symptom to a failed component." }
+  - { id: b, text: "Change the database storage policy immediately to clear the dashboard signal." }
+  - { id: c, text: "Delete the largest virtual disk without checking its owner or recovery requirements." }
+  - { id: d, text: "Ignore the latency because the cluster has no health finding." }
+answer: [a]
+explanation:
+  correct: "Performance, health, and capacity are separate views. Correlate latency with workload behavior and capacity trends before selecting a remediation."
+  wrong:
+    b: "A policy change without understanding workload and availability requirements may alter protection behavior."
+    c: "Deleting a disk is destructive and requires owner approval and impact review."
+    d: "The absence of a health finding does not prove that the workload's latency is acceptable."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/07/holistic-views-for-vsan-clusters-using-vcf-operations/
+    title: "Holistic Views for vSAN Clusters using VCF Operations"
+    checked: 2026-12-18
+    expect: ["time-based performance metrics", "storage monitoring and analysis"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

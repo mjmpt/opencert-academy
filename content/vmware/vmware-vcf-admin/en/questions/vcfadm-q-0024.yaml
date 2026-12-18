@@ -1,0 +1,31 @@
+id: vcfadm-q-0024
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two application teams have separate VPCs in the same project. They need a controlled route between the VPCs and an external API connection."
+question: "Which component provides the shared connection point between the VPC gateways?"
+options:
+  - { id: a, text: "A Transit Gateway" }
+  - { id: b, text: "A subnet on each VPC" }
+  - { id: c, text: "A vSphere Distributed Switch" }
+  - { id: d, text: "A VMkernel adapter on each ESX host" }
+answer: [a]
+explanation:
+  correct: "A Transit Gateway connects VPC Gateways within a project and can aggregate connectivity toward external networks."
+  wrong:
+    b: "Subnets define IP ranges inside a VPC. They are not the shared gateway between VPCs."
+    c: "The vDS connects host virtual networking with physical uplinks, not VPC routing boundaries."
+    d: "A VMkernel adapter supports host services and does not connect VPC gateways."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["a shared gateway that facilitates interoperability between multiple vpcs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

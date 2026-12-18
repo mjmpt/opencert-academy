@@ -1,0 +1,31 @@
+id: vcfadm-q-0036
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator can select a Content Library while creating a VKS cluster, but the approved Kubernetes version is not available in the image list."
+question: "What should be checked first?"
+options:
+  - { id: a, text: "Whether the namespace has a public subnet" }
+  - { id: b, text: "Whether the subscribed Content Library has synchronized the node image for that release" }
+  - { id: c, text: "Whether the workload has a Kubernetes Service of type LoadBalancer" }
+  - { id: d, text: "Whether the cluster has a VM Service manifest" }
+answer: [b]
+explanation:
+  correct: "VKS cluster provisioning uses Kubernetes node images available through the Content Library. Check its subscription and image synchronization state."
+  wrong:
+    a: "Subnet access mode does not make an unavailable release image appear in the library."
+    c: "An application Service is configured inside a workload cluster and does not provide the node image."
+    d: "VM Service manifests define virtual machines, not VKS node images."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/12/11/simplifying-kubernetes-deployment-with-vmware-vsphere-kubernetes-service-quickstart/
+    title: "Simplifying Kubernetes Deployment with VMware vSphere Kubernetes Service Quickstart"
+    checked: 2026-12-18
+    expect: ["the vks cluster needs a content library", "kubernetes release images"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

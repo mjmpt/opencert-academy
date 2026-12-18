@@ -1,0 +1,20 @@
+id: vcfadm-q-0079
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization Quota には余裕がありますが、未承認 Network を指定した Consumer Request が Policy に拒否されました。Project Owner は管理者に Quota を増やすよう求めています。
+question: 管理者は何を説明すべきですか。
+options:
+- id: a
+  text: Quota は総容量を制御し、Policy は利用可能な Network など Request 条件を制御する。
+- id: b
+  text: Quota が Network 認可を制御するため、増やせば Request が通る。
+- id: c
+  text: Consumer を Provider Administrator にする必要がある。
+- id: d
+  text: Network が許可されていると Catalog Item の説明に記載する。
+explanation:
+  correct: Policy 拒否は Request の適格性に関するものです。利用可能な Quota を増やしても、Policy が許可する Network は変わりません。
+  wrong:
+    b: Quota はリソース使用量を制限し、Network 認可の代わりにはなりません。
+    c: Provider Administrator 権限は過剰で、Policy 条件と関係ありません。
+    d: 説明文では Access Control を強制できず、Policy も変更されません。

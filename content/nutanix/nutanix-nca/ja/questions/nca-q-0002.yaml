@@ -1,0 +1,16 @@
+id: nca-q-0002
+exam: nutanix-nca
+lang: ja
+scenario: "変更チケットで、Nutanix の Web 管理画面から VM の健全性とクラスターリソースを確認するよう、運用担当者に依頼されました。"
+question: "Prism の役割を正しく説明しているものはどれですか。"
+options:
+  - { id: a, text: "ホスト上でゲスト OS をスケジュールするハイパーバイザー" }
+  - { id: b, text: "コンピュート、ストレージ、ネットワークを管理するインターフェース" }
+  - { id: c, text: "VM ディスクを提供する分散ストレージソフトウェア" }
+  - { id: d, text: "プラットフォーム間で VM を移行するユーティリティ" }
+explanation:
+  correct: "Prism は Nutanix プラットフォームの管理インターフェースです。AHV は Prism を通じて管理され、Prism はインフラストラクチャリソースの可視性と制御も提供します。"
+  wrong:
+    a: "AHV がハイパーバイザーです。Prism はプラットフォームの管理機能を提供します。"
+    c: "AOS がソフトウェアストレージ技術を提供します。Prism は管理インターフェースです。"
+    d: "Nutanix Move が移行ツールです。Prism の管理機能とは別です。"

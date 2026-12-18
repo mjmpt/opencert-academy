@@ -1,0 +1,31 @@
+id: vcfadm-q-0075
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider publishes a VM catalog item attached to a production VPC. Consumers can select it, but deployments cannot reach the required DNS resolver. The team has verified that the catalog entry is visible."
+question: "What should the provider validate next?"
+options:
+  - { id: a, text: "The network service configuration and actual routing and DNS path for the deployment" }
+  - { id: b, text: "Whether the catalog description uses the correct marketing name" }
+  - { id: c, text: "Whether the organization quota is larger than the image file" }
+  - { id: d, text: "Whether the VM image is allocated to every organization" }
+answer: [a]
+explanation:
+  correct: "A catalog choice does not provide routing or DNS by itself. Validate the network service and the deployed workload's actual path."
+  wrong:
+    b: "The description does not configure network connectivity."
+    c: "Quota capacity does not fix a DNS or routing dependency."
+    d: "Broad content allocation does not repair the network path and may expose content unnecessarily."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/02/vmware-virtual-private-cloud/
+    title: "VMware Virtual Private Cloud in VMware Cloud Foundation 9.0: A New Era of Private Cloud Networking"
+    checked: 2026-12-18
+    expect: ["virtual private cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

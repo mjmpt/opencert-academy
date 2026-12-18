@@ -1,0 +1,44 @@
+id: az802-q-0077
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A member server reports that its domain trust is broken. It can reach a domain controller, and DNS and time checks are healthy."
+question: "Which targeted test should the administrator run before disjoining the computer?"
+options:
+- id: a
+  text: Run Test-ComputerSecureChannel -Verbose from an administrative PowerShell session
+- id: b
+  text: Restore SYSVOL authoritatively on the PDC Emulator
+- id: c
+  text: Enable Protected Users for the computer account
+- id: d
+  text: Run Active Directory Recycle Bin restore on the computer object
+answer:
+- a
+explanation:
+  correct: Test-ComputerSecureChannel tests the member computer secure channel and can guide a targeted repair before a domain
+    leave and rejoin.
+  wrong:
+    b: Authoritative SYSVOL recovery addresses Group Policy replication, not the member secure channel.
+    c: Protected Users is for selected user identities and does not repair a computer trust.
+    d: Recycle Bin restores deleted directory objects and is not a secure channel test.
+sources:
+- url: https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/test-computersecurechannel
+  title: Test-ComputerSecureChannel (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Test-ComputerSecureChannel
+  - secure channel
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

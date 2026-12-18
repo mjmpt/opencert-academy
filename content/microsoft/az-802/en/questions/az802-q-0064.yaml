@@ -1,0 +1,44 @@
+id: az802-q-0064
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-6.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A software team reports that a required signed utility would be blocked by a newly drafted application control policy. No enforcement has started."
+question: "What should the administrator do next?"
+options:
+- id: a
+  text: Add a wildcard path rule for the entire temporary directory and enforce immediately
+- id: b
+  text: Keep the policy in audit mode, review the event, add a narrowly scoped trusted rule, and retest before enforcement
+- id: c
+  text: Turn off Windows Firewall so the utility can download and run
+- id: d
+  text: Place the utility publisher account in Protected Users
+answer:
+- b
+explanation:
+  correct: Audit mode reveals policy impact without blocking the utility. A scoped rule and a retest preserve the execution-control
+    goal while validating the exception.
+  wrong:
+    a: A wildcard path in a writable location can permit untrusted code, and immediate enforcement risks an outage.
+    c: Firewall policy controls network traffic and does not authorize executable code.
+    d: Protected Users changes authentication protections for accounts and has no role in application allow rules.
+sources:
+- url: https://learn.microsoft.com/en-us/windows/security/application-security/application-control/app-control-for-business/appcontrol
+  title: App Control for Business documentation (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - App Control for Business
+  - Windows Defender Application Control
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

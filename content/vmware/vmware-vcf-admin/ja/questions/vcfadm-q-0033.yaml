@@ -1,0 +1,19 @@
+id: vcfadm-q-0033
+exam: vmware-vcf-admin
+lang: ja
+scenario: プラットフォーム管理者はVKSとVM Serviceを利用する開発グループ向けにセルフサービス名前空間を準備します。
+question: vSphere Namespace境界で設定する管理策を2つ選択してください。
+options:
+- id: a
+  text: 開発グループのアクセスロールを割り当てる
+- id: b
+  text: すべてのアプリケーションPodにKubernetesラベルを設定する
+- id: c
+  text: ストレージポリシーとリソースクォータを割り当てる
+- id: d
+  text: 各Pod内のコンテナイメージ取得を承認する
+explanation:
+  correct: vSphere Namespaceでは利用者アクセス、ストレージポリシー、CPU/メモリ/ストレージなどのリソース境界を管理者が設定します。
+  wrong:
+    b: Podラベルはワークロードクラスタ内で管理するKubernetesメタデータです。
+    d: イメージ取得動作はKubernetesワークロードで構成し、vSphereリソース境界ではありません。

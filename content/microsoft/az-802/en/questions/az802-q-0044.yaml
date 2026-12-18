@@ -1,0 +1,31 @@
+id: az802-q-0044
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An administrator uses Enter-PSSession to connect to Server A. A command on Server A then reads a file from Server B using the administrator identity, but authentication to the share fails."
+question: "Which remote authentication issue explains the failure on the file server?"
+options:
+  - { id: a, text: "The PowerShell remoting second-hop credential delegation design" }
+  - { id: b, text: "The RDP listener on Server A" }
+  - { id: c, text: "The DNS server’s forward lookup zone only" }
+  - { id: d, text: "The local Windows Firewall profile on the administrator workstation" }
+answer: [a]
+explanation:
+  correct: "PowerShell remoting does not automatically delegate the caller credential from the first remote host to a second resource. Review a supported scoped delegation approach."
+  wrong:
+    b: "The command already reached Server A. An RDP listener is unrelated to Server A authenticating to Server B."
+    c: "DNS could affect name resolution, but the stated failure is the unforwarded credential in a second hop."
+    d: "The workstation firewall does not control Server A’s outbound authentication to the share on Server B."
+sources:
+  - url: https://learn.microsoft.com/en-us/powershell/scripting/security/remoting/ps-remoting-second-hop
+    title: Making the second hop in PowerShell Remoting (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["second hop"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

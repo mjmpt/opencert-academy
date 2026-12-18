@@ -1,0 +1,31 @@
+id: az802-q-0014
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator needs an interactive PowerShell prompt in a supported VM that is running on the current Hyper-V host. The administrator is signed in to the host as a Hyper-V administrator and has guest credentials."
+question: "Which command starts the interactive PowerShell Direct session by VM name?"
+options:
+  - { id: a, text: "Enter-PSSession -VMName 'App-02'" }
+  - { id: b, text: "New-VMSwitch -Name 'App-02' -SwitchType Internal" }
+  - { id: c, text: "Connect-VMNetworkAdapter -VMName 'App-02'" }
+  - { id: d, text: "Start-VM -Name 'App-02' -Session" }
+answer: [a]
+explanation:
+  correct: "Enter-PSSession -VMName starts an interactive PowerShell Direct session to the specified local VM."
+  wrong:
+    b: "New-VMSwitch creates a virtual switch and does not open a guest PowerShell session."
+    c: "Connect-VMNetworkAdapter manages a VM's network adapter connection, not a PowerShell session."
+    d: "Start-VM starts a VM. It does not accept a session parameter for PowerShell Direct."
+sources:
+  - url: https://learn.microsoft.com/en-us/virtualization/hyper-v-on-windows/user-guide/powershell-direct
+    title: Manage Windows Virtual Machines with PowerShell Direct (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Enter-PSSession -VMName"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

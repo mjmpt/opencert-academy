@@ -1,0 +1,20 @@
+id: vcfadm-q-0026
+exam: vmware-vcf-admin
+lang: ja
+scenario: あるアプリケーショングループは分離されたセルフサービスサブネットを必要としています。同じVCF環境の別ワークロードは既存の物理VLANへ接続したままにします。
+question: 正しい設計上の説明はどれですか。
+options:
+- id: a
+  text: VCF 9は既存のvSphere VDS VLANネットワークとVPC利用を併用できる
+- id: b
+  text: VCF 9のネットワークを使うには、既存VLANワークロードをすべてVPCへ移行する必要がある
+- id: c
+  text: VPCサブネットは物理VLANであり、同じスイッチ構成が必要である
+- id: d
+  text: VPC分離によってすべてのサブネットアドレスが物理ルーターへ自動広告される
+explanation:
+  correct: VCF 9はVPCネットワークと既存のvSphere VDS VLAN設計の互換性を保ちます。分離と接続要件に基づいて選びます。
+  wrong:
+    b: 資料は既存VLANネットワークとの互換性を説明しており、必須移行とは述べていません。
+    c: VPCサブネットは論理ネットワーク構成要素であり、物理VLANと同じではありません。
+    d: 外部到達性はアクセスモードと外部接続構成に依存します。

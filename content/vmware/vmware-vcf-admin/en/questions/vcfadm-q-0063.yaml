@@ -1,0 +1,31 @@
+id: vcfadm-q-0063
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations policy flags a configuration mismatch on a newly onboarded workload domain. Discovery is still running, and the domain's inventory is incomplete."
+question: "What should the administrator do before remediating the finding?"
+options:
+  - { id: a, text: "Confirm policy scope, inventory freshness, and the expected baseline for the intended objects" }
+  - { id: b, text: "Disable the policy fleet-wide so the warning disappears" }
+  - { id: c, text: "Apply the policy value to every domain, including documented exceptions" }
+  - { id: d, text: "Treat the finding as proof that the domain caused an outage" }
+answer: [a]
+explanation:
+  correct: "A finding can reflect stale or incomplete discovery, incorrect scope, or a legitimate exception. Verify what was evaluated before changing production configuration."
+  wrong:
+    b: "Global suppression hides valid findings and does not resolve the underlying condition."
+    c: "Approved environment differences should be evaluated against their intended baseline, not overwritten blindly."
+    d: "A policy deviation does not by itself prove service impact or causation."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

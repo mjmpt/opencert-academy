@@ -1,0 +1,45 @@
+id: vcfadm-q-0035
+exam: vmware-vcf-admin
+exam_version: 2V0-17.25 Exam Guide, November 2026
+objective_ids:
+- vmware-vcf-admin-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The platform team runs VCF 9.0. Developers already use Kubernetes manifests for their application. They also need
+  to provision a virtual machine for a legacy component through the Supervisor API.
+question: Which capability lets the developers describe that virtual machine as a Kubernetes resource?
+options:
+- id: a
+  text: VM Service custom resources
+- id: b
+  text: A VKS workload cluster node pool
+- id: c
+  text: A Kubernetes PersistentVolumeClaim
+- id: d
+  text: An NSX distributed firewall policy
+answer:
+- a
+explanation:
+  correct: VM Service exposes custom resource definitions through vSphere Supervisor. The team can declare a VM through the
+    Kubernetes API and manage its lifecycle there.
+  wrong:
+    b: Node pools supply workers for a Kubernetes cluster. They do not model an independently managed application VM.
+    c: A claim requests persistent storage. It does not define the virtual machine that will use that storage.
+    d: A firewall policy controls traffic between workloads. It cannot create a VM through Supervisor.
+sources:
+- url: https://blogs.vmware.com/cloud-foundation/2025/07/16/vmware-cloud-foundation-9-0-purpose-built-for-app-modernization/
+  title: VMware Cloud Foundation 9.0 for application modernization
+  checked: '2026-12-18'
+  expect:
+  - VM Service in VCF 9.0
+  - Custom Resource Definitions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

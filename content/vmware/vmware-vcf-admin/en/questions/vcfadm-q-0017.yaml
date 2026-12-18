@@ -1,0 +1,31 @@
+id: vcfadm-q-0017
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team is planning a new vSAN cluster for a reporting service. The proposed servers have ESA-capable devices according to a vendor presentation, but the firmware, controller, and policy behavior have not been checked."
+question: "What should the team do before ordering the servers?"
+options:
+  - { id: a, text: "Verify the complete server, device, controller, and firmware combination against current VMware support information" }
+  - { id: b, text: "Order the hardware and check whether vCenter accepts it after delivery" }
+  - { id: c, text: "Select ESA based on its name and copy policies from an OSA cluster" }
+  - { id: d, text: "Ignore the hardware list because the workload only needs moderate read performance" }
+answer: [a]
+explanation:
+  correct: "Architecture support depends on the full hardware configuration, not only a device name or performance estimate. Validate compatibility and policy behavior before purchase."
+  wrong:
+    b: "Checking after delivery may discover an incompatibility only after the hardware has been purchased."
+    c: "The architecture label does not validate support, and OSA policy rules should not be copied without review."
+    d: "Moderate workload performance does not remove hardware support requirements."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/12/18/upgrading-vmware-cloud-foundation-5-2-to-9-0-the-top-10-questions-answered/
+    title: "Upgrading VMware Cloud Foundation 5.2 to 9.0: The Top 10 Questions Answered"
+    checked: 2026-12-18
+    expect: ["hardware requirements for the vsan express storage architecture (esa) are significantly different", "check hardware and firmware compatibility with 9.0"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

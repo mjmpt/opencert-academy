@@ -1,0 +1,31 @@
+id: vcfadm-q-0080
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An organization publishes a shared VM image to three projects. A security review finds that one project uses an outdated image, but no team is named as its owner and the catalog item has no retirement process."
+question: "Which governance action should the organization take first?"
+options:
+  - { id: a, text: "Assign an accountable content owner and define the review, update, and retirement lifecycle for the image." }
+  - { id: b, text: "Increase the organization quota so the old image can remain available." }
+  - { id: c, text: "Rename the image to show that security reviewed it." }
+  - { id: d, text: "Grant project users edit access to every shared library." }
+answer: [a]
+explanation:
+  correct: "A managed artifact needs a clear owner and lifecycle. The team can then review affected projects, replace the outdated version, and retire it through a controlled process."
+  wrong:
+    b: "Quota does not correct image governance or lifecycle."
+    c: "A name cannot establish review status or update responsibility."
+    d: "Broad edit access increases drift and does not create accountable ownership."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["content hub", "content libraries"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

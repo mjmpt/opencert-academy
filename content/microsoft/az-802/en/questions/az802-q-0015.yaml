@@ -1,0 +1,31 @@
+id: az802-q-0015
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer uses VMConnect to administer a Windows VM and wants clipboard and selected host-drive sharing for an interactive repair."
+question: "Which connection mode should the engineer enable?"
+options:
+  - { id: a, text: "Enhanced Session Mode" }
+  - { id: b, text: "PowerShell Direct" }
+  - { id: c, text: "Hyper-V Replica" }
+  - { id: d, text: "Private virtual switch" }
+answer: [a]
+explanation:
+  correct: "Enhanced Session Mode provides an interactive VMConnect session with options such as clipboard and file sharing."
+  wrong:
+    b: "PowerShell Direct is a host-to-guest PowerShell command channel and does not provide the requested VMConnect resource redirection."
+    c: "Hyper-V Replica provides VM replication for disaster recovery, not an interactive device-sharing session."
+    d: "A private switch controls guest network connectivity and does not provide clipboard or host-drive sharing."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/enhanced-session-mode
+    title: Share devices with Hyper-V Windows virtual machines (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Shared clipboard", "File sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

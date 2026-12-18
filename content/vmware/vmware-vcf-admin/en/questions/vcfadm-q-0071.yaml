@@ -1,0 +1,31 @@
+id: vcfadm-q-0071
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider has allocated a region quota to a new organization. The organization administrator must create two application projects, add project users, and publish approved images. The provider asks to preserve its control of shared capacity."
+question: "Which responsibility split best matches the VCF Automation service model?"
+options:
+  - { id: a, text: "The provider prepares shared infrastructure and allocations, while the organization administrator configures projects and approved tenant content." }
+  - { id: b, text: "The organization administrator takes ownership of all provider infrastructure after the first project is created." }
+  - { id: c, text: "Consumers create regions and set provider quotas when requesting a virtual machine." }
+  - { id: d, text: "The provider must create every project user and approve every ordinary deployment request." }
+answer: [a]
+explanation:
+  correct: "The provider retains shared infrastructure and capacity control. The organization administrator manages delegated tenant configuration within the allocation."
+  wrong:
+    b: "Creating a project does not transfer ownership of provider infrastructure."
+    c: "Consumers consume approved services. Region and quota configuration belong to provider administration."
+    d: "This removes delegated organization administration and can make the provider a bottleneck."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+    title: "VMware Cloud Foundation Automation: All Apps Organization Configurations"
+    checked: 2026-12-18
+    expect: ["region quota has been allocated", "org admin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

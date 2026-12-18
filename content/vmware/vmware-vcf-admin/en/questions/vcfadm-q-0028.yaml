@@ -1,0 +1,31 @@
+id: vcfadm-q-0028
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An administrator chooses centralized external connectivity for a VPC. The network team has provided BGP peer information and an external IP block."
+question: "Which component forwards the Transit Gateway traffic toward the physical routers in this design?"
+options:
+  - { id: a, text: "A Tier-0 gateway hosted on NSX Edge VMs" }
+  - { id: b, text: "A VPC subnet with public access mode" }
+  - { id: c, text: "A vSphere DRS cluster" }
+  - { id: d, text: "A DHCP relay" }
+answer: [a]
+explanation:
+  correct: "Centralized external connectivity forwards Transit Gateway traffic to a Tier-0 gateway on NSX Edge VMs, which connects to the physical network."
+  wrong:
+    b: "The subnet access mode does not replace the Tier-0 external connectivity path in this centralized design."
+    c: "DRS manages VM placement, not network forwarding."
+    d: "A DHCP relay handles address service requests, not northbound routing."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/25/vpc-centralized-network-connectivity-with-guided-edge-deployment/
+    title: "VCF 9.0 Networking: VPC Centralized Network Connectivity with Guided Edge Deployment"
+    checked: 2026-12-18
+    expect: ["the transit gateway forwards traffic to a tier-0 gateway"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

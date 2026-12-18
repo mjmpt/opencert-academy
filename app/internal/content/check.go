@@ -20,6 +20,9 @@ import (
 // AllowedSourceDomains are the vendor and standards domains a source URL may use.
 // A subdomain of any entry is also accepted.
 var AllowedSourceDomains = []string{
+	// VMware Cloud Foundation and Nutanix infrastructure documentation.
+	"www.broadcom.com", "docs.broadcom.com",
+	"blogs.vmware.com", "www.nutanix.com",
 	"learn.microsoft.com", "azure.microsoft.com", "microsoft.com",
 	"aws.amazon.com", "docs.aws.amazon.com",
 	"cloud.google.com", "services.google.com", "support.google.com",
@@ -397,10 +400,11 @@ func checkSourceURL(raw string) string {
 	if u.Scheme != "https" {
 		return "must use https"
 	}
-	// These upstream projects publish their documentation on GitHub.
-	// Only the specific project pages are approved, not user content elsewhere.
+	// These pages share a host with user-generated content.
+	// Approve only the reviewed project pages and the Nutanix employee guide.
 	switch raw {
-	case "https://github.com/cncf/curriculum/blob/main/cks/README.md",
+	case "https://next.nutanix.com/how-it-works-22/running-nutanix-cluster-check-log-collector-using-prism-web-console-37399",
+		"https://github.com/cncf/curriculum/blob/main/cks/README.md",
 		"https://github.com/actions/runner-images/blob/main/README.md",
 		"https://github.com/SELinuxProject/selinux-notebook/blob/main/src/policy_config_files.md",
 		"https://github.com/GoogleContainerTools/distroless":

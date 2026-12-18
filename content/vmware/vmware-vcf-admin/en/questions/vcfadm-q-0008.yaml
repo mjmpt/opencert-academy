@@ -1,0 +1,31 @@
+id: vcfadm-q-0008
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team is preparing an existing baseline-managed ESX 8.x cluster for an upgrade to ESX 9. The hosts are currently visible and managed by vCenter."
+question: "Which lifecycle change is required before upgrading the cluster?"
+options:
+  - { id: a, text: "Transition the cluster to image-based lifecycle management" }
+  - { id: b, text: "Keep the baseline and add a separate image for each host" }
+  - { id: c, text: "Remove the hosts from vCenter and patch them outside the cluster" }
+  - { id: d, text: "Create a second cluster but retain baseline management for the upgrade" }
+answer: [a]
+explanation:
+  correct: "VMware states that baseline-managed ESX 8.x systems must transition to image-based management to upgrade to ESX 9."
+  wrong:
+    b: "The baseline lifecycle model must transition before ESX 9 upgrade. Adding per-host images does not preserve the supported cluster lifecycle model."
+    c: "Removing hosts from management is not the documented lifecycle transition and bypasses cluster management."
+    d: "A new cluster does not make baseline management the required model for vSphere 9."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/23/vsphere-in-vcf-9-0-whats-new/
+    title: "What's New with vSphere in VMware Cloud Foundation 9.0?"
+    checked: 2026-12-18
+    expect: ["must be transitioned to image-based in order to upgrade to esx 9", "new clusters and hosts automatically use image-based lifecycle management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

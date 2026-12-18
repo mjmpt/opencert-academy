@@ -1,0 +1,30 @@
+id: vcfadm-q-0025
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.4]
+type: multi
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VCF 9 project requires a centralized external connection for VPC traffic. The design calls for routing through NSX Edge VMs to a physical router."
+question: "Which two statements describe this design? Select two."
+options:
+  - { id: a, text: "A Tier-0 gateway provides the connection from the Transit Gateway toward the physical network" }
+  - { id: b, text: "The Transit Gateway maps directly to a VLAN shared across ESX hosts without Edge VMs" }
+  - { id: c, text: "The physical network team must coordinate the uplinks, VLANs, and routing parameters" }
+  - { id: d, text: "VPC subnets need no IP blocks because NSX Edge assigns every address automatically" }
+answer: [a, c]
+explanation:
+  correct: "In centralized connectivity, the Transit Gateway forwards traffic to a Tier-0 gateway hosted on NSX Edge VMs. The design also requires physical uplink and routing coordination."
+  wrong:
+    b: "Mapping directly to a shared VLAN without Edge VMs describes the distributed external connection model."
+    d: "The design requires IP blocks to be allocated for VPC networking. The article does not say Edge automatically supplies every address."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/25/vpc-centralized-network-connectivity-with-guided-edge-deployment/
+    title: "VCF 9.0 Networking: VPC Centralized Network Connectivity with Guided Edge Deployment"
+    checked: 2026-12-18
+    expect: ["the transit gateway forwards traffic to a tier-0 gateway", "coordination with the physical networking team is essential"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

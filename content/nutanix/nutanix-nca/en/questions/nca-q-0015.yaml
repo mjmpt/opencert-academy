@@ -1,0 +1,31 @@
+id: nca-q-0015
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team needs to keep test VMs isolated from production while allowing each tier to reach its own application services."
+question: "Which approach best meets the stated requirement?"
+options:
+  - { id: a, text: "Use the designed separate networks and apply policy for the required service paths" }
+  - { id: b, text: "Place both tiers on one broad network and rely on VM names for separation" }
+  - { id: c, text: "Disable all routing for both tiers" }
+  - { id: d, text: "Attach the test VMs to production and block only their DNS queries" }
+answer: [a]
+explanation:
+  correct: "Separate networks and scoped policy match the requirement for tier isolation with controlled access to each tier's services."
+  wrong:
+    b: "VM names do not enforce network separation or access policy."
+    c: "Disabling all routing would prevent access to the required application services."
+    d: "Blocking DNS does not isolate the test tier from other production traffic."
+sources:
+  - url: https://www.nutanix.com/products/ahv
+    title: "Nutanix AHV"
+    checked: 2026-12-18
+    expect: ["microsegmentation"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

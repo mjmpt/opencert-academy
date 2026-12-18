@@ -1,0 +1,31 @@
+id: nca-q-0006
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is planning to migrate supported VMs from a source environment to Nutanix and wants an orchestrated workflow for preparation and validation."
+question: "Which tool best matches this migration task?"
+options:
+  - { id: a, text: "Nutanix Move" }
+  - { id: b, text: "NCM Cost Governance" }
+  - { id: c, text: "Nutanix Database Service" }
+  - { id: d, text: "Nutanix Cluster Check" }
+answer: [a]
+explanation:
+  correct: "Nutanix Move supports an orchestrated workflow to prepare, validate, and migrate workloads to Nutanix destinations."
+  wrong:
+    b: "NCM Cost Governance addresses financial visibility and cost allocation, not VM migration."
+    c: "Nutanix Database Service addresses database lifecycle operations, not general VM migration."
+    d: "Nutanix Cluster Check runs health checks. It is not a migration tool."
+sources:
+  - url: https://www.nutanix.com/blog/flexible-vm-migrations-to-the-nutanix-cloud-platform-with-move-directpath
+    title: "Flexible VM Migrations to the Nutanix Cloud Platform with Move DirectPath"
+    checked: 2026-12-18
+    expect: ["orchestrated workflow that helps prepare, validate, and migrate workloads"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

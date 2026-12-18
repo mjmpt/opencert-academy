@@ -1,0 +1,20 @@
+id: vcfadm-q-0038
+exam: vmware-vcf-admin
+lang: ja
+scenario: 開発者のPVCがPendingのままです。SupervisorはRunningですが、最近名前空間のストレージポリシーを変更しました。
+question: プロビジョニング失敗箇所を特定するため、最初にどの証拠を確認しますか。
+options:
+- id: a
+  text: Podのアプリケーションログと外部DNSレコード
+- id: b
+  text: ロードバランサー仮想IPが外部広告されているか
+- id: c
+  text: PVCイベント、StorageClass、名前空間のポリシーアクセス、クォータ、基盤データストア容量
+- id: d
+  text: すべてのホストのvSphere Distributed Switch MTU
+explanation:
+  correct: PVC Pendingはプロビジョニング経路を調べる必要があります。Claimイベント、StorageClass、名前空間ポリシー、クォータ、ストレージ容量を確認します。
+  wrong:
+    a: プロビジョニング前のClaimに対し、アプリケーションログとDNSは最初の確認対象ではありません。
+    b: ロードバランサー広告はストレージClaimプロビジョニングを決めません。
+    d: 特にポリシー変更後にPendingのストレージClaimがある場合、ネットワークMTUは最初に確認する項目ではありません。

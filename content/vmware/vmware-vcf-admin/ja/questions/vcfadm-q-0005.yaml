@@ -1,0 +1,16 @@
+id: vcfadm-q-0005
+exam: vmware-vcf-admin
+lang: ja
+scenario: "変更チケットは既存 vCenter 環境を VCF に Converge するよう求めています。ホスト名はありますが、移行元環境を Management Domain と Workload Domain のどちらにするか記載されていません。"
+question: "ワークフローの開始前に管理者が行うことは何ですか。"
+options:
+  - { id: a, text: "Import を開始し、ホストが表示された後で対象ドメインを選択する" }
+  - { id: b, text: "意図する役割、移行元 vCenter、対象 VCF インスタンス、現在の前提条件を確認する" }
+  - { id: c, text: "両方の環境が同じホストを所有できるよう、2 台目の vCenter を作る" }
+  - { id: d, text: "クラスターが健全なら Converge と Import は同じだとみなす" }
+explanation:
+  correct: "展開ワークフローを実行する前に、チームは意図する VCF 上の役割を明確にし、移行元、移行先、前提条件を確認します。"
+  wrong:
+    a: "対象の役割を確認せず開始すると、誤った配置の恐れがあり、設計情報の不足も解決しません。"
+    c: "この方法で一つのホストを 2 台の vCenter が共有インベントリとして管理することはできません。"
+    d: "移行元クラスターが健全でも、Converge と Import の結果は異なります。"

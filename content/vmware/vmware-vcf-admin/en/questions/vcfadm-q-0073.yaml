@@ -1,0 +1,31 @@
+id: vcfadm-q-0073
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A provider offers capacity from one region to two organizations. Finance requests a production project, while Engineering requests a sandbox. The provider needs a per-tenant consumption ceiling but retains ownership of shared infrastructure."
+question: "Which construct should the provider use to bound each organization's allocated resource consumption?"
+options:
+  - { id: a, text: "An organization quota" }
+  - { id: b, text: "A project name" }
+  - { id: c, text: "A catalog description" }
+  - { id: d, text: "A user role that grants provider administration" }
+answer: [a]
+explanation:
+  correct: "A quota represents a capacity allocation or ceiling for an organization. Provider ownership of shared infrastructure remains separate."
+  wrong:
+    b: "A project organizes work but does not itself impose a tenant capacity ceiling."
+    c: "A description informs consumers but does not enforce resource allocation."
+    d: "Provider administrator access grants broad operations and is not a capacity limit."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/11/07/vmware-cloud-foundation-automation-all-apps-organization-configurations/
+    title: "VMware Cloud Foundation Automation: All Apps Organization Configurations"
+    checked: 2026-12-18
+    expect: ["region quota has been allocated", "org admin"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

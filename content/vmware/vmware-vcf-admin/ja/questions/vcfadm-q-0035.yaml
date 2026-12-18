@@ -1,0 +1,20 @@
+id: vcfadm-q-0035
+exam: vmware-vcf-admin
+lang: ja
+scenario: プラットフォームチームは VCF 9.0 を運用しています。開発者は Kubernetes マニフェストを使ってアプリケーションを管理しており、既存のコンポーネントを実行する仮想マシンも Supervisor API 経由で作成したいと考えています。
+question: 仮想マシンを Kubernetes リソースとして定義するには、どの機能を使いますか。
+options:
+- id: a
+  text: VM Service のカスタムリソース
+- id: b
+  text: VKS ワークロードクラスターのノードプール
+- id: c
+  text: Kubernetes の PersistentVolumeClaim
+- id: d
+  text: NSX の分散ファイアウォールポリシー
+explanation:
+  correct: VM Service は vSphere Supervisor 経由でカスタムリソース定義を公開します。Kubernetes API を使って VM を宣言し、ライフサイクルを管理できます。
+  wrong:
+    b: ノードプールは Kubernetes クラスターにワーカーノードを提供します。独立して管理するアプリケーション VM の定義には使いません。
+    c: このリソースは永続ストレージを要求します。それを使う仮想マシンの定義は含みません。
+    d: ファイアウォールポリシーはワークロード間の通信を制御します。Supervisor 経由で VM を作成する機能はありません。

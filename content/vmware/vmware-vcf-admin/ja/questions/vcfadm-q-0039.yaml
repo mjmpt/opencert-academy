@@ -1,0 +1,20 @@
+id: vcfadm-q-0039
+exam: vmware-vcf-admin
+lang: ja
+scenario: ワーカーノード交換後、VKSのPVCはBoundですがPodがボリュームをマウントできません。
+question: ストレージ経路に沿った次の調査として最適なものはどれですか。
+options:
+- id: a
+  text: イベントを確認せずPVCを削除して再作成する
+- id: b
+  text: Pod/CSIイベント、ノード接続、基盤VM/ホスト状態、データストア経路を調べる
+- id: c
+  text: VPCサブネットをプライベートからパブリックへ変更する
+- id: d
+  text: すべての名前空間のCPUクォータを増やす
+explanation:
+  correct: Bind済みClaimのマウント失敗はプロビジョニング後の問題です。CSIとPodイベントを確認し、次にノード接続とvSphereストレージ経路を調べます。
+  wrong:
+    a: Claim削除はデータを危険にさらし、マウント失敗の原因を特定しません。
+    c: サブネットアクセスモードはボリューム接続またはマウントの問題を解決しません。
+    d: CPUクォータはボリュームのマウント経路障害を解決しません。

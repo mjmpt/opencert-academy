@@ -1,0 +1,31 @@
+id: vcfadm-q-0039
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A VKS PVC is Bound, but the pod fails to mount the volume after a worker node replacement."
+question: "Which next investigation best follows the storage path?"
+options:
+  - { id: a, text: "Delete the PVC and recreate it before checking any events" }
+  - { id: b, text: "Inspect pod and CSI events, node attachment, backing VM and host state, and datastore path" }
+  - { id: c, text: "Change the VPC subnet from private to public" }
+  - { id: d, text: "Increase CPU quota for every namespace" }
+answer: [b]
+explanation:
+  correct: "A bound claim with a mount failure is past provisioning. Inspect CSI and pod events, then the node attachment and vSphere storage path."
+  wrong:
+    a: "Deleting a claim risks data and does not diagnose the mount failure."
+    c: "Subnet access mode does not correct a volume attachment or mount issue."
+    d: "CPU quota does not resolve a volume mount path problem."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/08/13/operationalizing-vmware-cloud-foundation-control-plane-for-kubernetes-workloads/
+    title: "Operationalizing VMware Cloud Foundation Control Plane for Kubernetes Workloads"
+    checked: 2026-12-18
+    expect: ["cloud native storage (cns)", "first class disk (fcd)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: nca-q-0004
+exam: nutanix-nca
+lang: ja
+scenario: "財務チームは予算を作成し、事業部門にコストを配賦するため、インフラストラクチャの費用を把握したいと考えています。"
+question: "この依頼に最も適した Nutanix の機能領域はどれですか。"
+options:
+  - { id: a, text: "NCM Cost Governance" }
+  - { id: b, text: "AHV" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "NUS" }
+explanation:
+  correct: "NCM Cost Governance は Nutanix 環境のコスト可視化と財務上の説明責任を支援し、予算策定やチャージバックにも利用できます。"
+  wrong:
+    b: "AHV は VM を実行するハイパーバイザーです。コストガバナンスは提供しません。"
+    c: "Nutanix Move はワークロード移行を支援します。コストガバナンスの機能ではありません。"
+    d: "NUS はストレージサービスを提供します。コスト報告とチャージバックの機能ではありません。"

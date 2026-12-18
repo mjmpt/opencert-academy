@@ -1,0 +1,31 @@
+id: nca-q-0008
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team has factory-prepared nodes for a first cluster deployment. It needs to configure the nodes and establish the initial cluster."
+question: "Which Nutanix tool is associated with this initial deployment task?"
+options:
+  - { id: a, text: "Foundation" }
+  - { id: b, text: "Nutanix Move" }
+  - { id: c, text: "Nutanix Cluster Check" }
+  - { id: d, text: "NCM Cost Governance" }
+answer: [a]
+explanation:
+  correct: "Nutanix identifies Foundation and Foundation Central as tools for initial deployment."
+  wrong:
+    b: "Nutanix Move supports workload migration, not initial cluster deployment."
+    c: "Nutanix Cluster Check runs health checks."
+    d: "NCM Cost Governance provides cost visibility and allocation capabilities."
+sources:
+  - url: https://www.nutanix.com/library/datasheets/nci
+    title: "Nutanix Cloud Infrastructure"
+    checked: 2026-12-18
+    expect: ["Foundation and Foundation Central for initial deployment"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,44 @@
+id: az802-q-0075
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An OU was accidentally deleted this morning. Active Directory Recycle Bin was enabled last year."
+question: "Which recovery method best preserves object attributes and memberships?"
+options:
+- id: a
+  text: Create a new OU with the same name and wait for replication
+- id: b
+  text: Restore the deleted OU from Active Directory Recycle Bin and verify representative child objects and group memberships
+- id: c
+  text: Perform an authoritative SYSVOL synchronization
+- id: d
+  text: Restore the entire forest from a system state backup
+answer:
+- b
+explanation:
+  correct: Recycle Bin can restore objects deleted after it was enabled and preserves their attributes, including linked group
+    memberships.
+  wrong:
+    a: Creating a new OU does not restore the deleted objects or their attributes.
+    c: SYSVOL synchronization repairs Group Policy file replication, not deleted AD directory objects.
+    d: A forest restore is unnecessarily broad for an eligible deleted OU.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/get-started/adac/active-directory-recycle-bin?tabs=powershell
+  title: Enable and use Active Directory Recycle Bin (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - isn't enabled by default
+  - only restore AD DS items that were deleted after Active Directory Recycle Bin is enabled
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

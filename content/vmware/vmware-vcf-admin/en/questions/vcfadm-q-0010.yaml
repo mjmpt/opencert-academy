@@ -1,0 +1,31 @@
+id: vcfadm-q-0010
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application team asks for a new vSphere cluster with DRS and HA. The proposed hosts use different uplink layouts, and the change record does not list the required VLANs or storage paths."
+question: "What should the administrator do before creating the cluster?"
+options:
+  - { id: a, text: "Use the settings from another cluster and reconcile differences after deployment" }
+  - { id: b, text: "Confirm the workload design, host readiness, physical network paths, and storage requirements" }
+  - { id: c, text: "Enable HA first because it will correct missing network and storage configuration" }
+  - { id: d, text: "Create the cluster with one host, then add all remaining hosts without validation" }
+answer: [b]
+explanation:
+  correct: "Cluster settings depend on workload requirements and host, network, and storage readiness. Confirm those dependencies before the production change."
+  wrong:
+    a: "Copying settings without checking the design can leave unsupported or incomplete host connectivity."
+    c: "HA does not configure physical network paths or storage access."
+    d: "Adding hosts without validating their configuration can create an inconsistent cluster."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/15/vcf-edge-9-0-single-host-edge-site-deployment/
+    title: "VCF Edge 9.0: Single Host Edge Site Deployment"
+    checked: 2026-12-18
+    expect: ["enable drs and ha", "provide the name for vds and configure the adapter"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

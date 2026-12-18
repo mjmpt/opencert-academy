@@ -1,0 +1,31 @@
+id: vcfadm-q-0079
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization has capacity available under its quota, but a consumer's request for an unapproved network is rejected by a policy. The project owner asks the administrator to increase the quota."
+question: "What should the administrator explain?"
+options:
+  - { id: a, text: "Quota governs aggregate capacity, while policy governs request conditions such as eligible network choices." }
+  - { id: b, text: "Quota controls network authorization, so increasing it should allow the request." }
+  - { id: c, text: "The consumer must be made a provider administrator." }
+  - { id: d, text: "The catalog item's description should be changed to state that the network is allowed." }
+answer: [a]
+explanation:
+  correct: "A policy denial concerns request eligibility. Increasing an available quota does not change the network options allowed by policy."
+  wrong:
+    b: "Quota limits resource consumption and does not replace network authorization."
+    c: "Provider administrator privileges are excessive and unrelated to the policy condition."
+    d: "A description does not enforce access or modify policy."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/unified-cloud-consumption-experience-with-vcf-9-0/
+    title: "Private Cloud Redefined: Deliver a Unified Cloud Consumption Experience with VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["policy as code"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

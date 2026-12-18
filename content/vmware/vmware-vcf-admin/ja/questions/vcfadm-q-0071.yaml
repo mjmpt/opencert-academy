@@ -1,0 +1,21 @@
+id: vcfadm-q-0071
+exam: vmware-vcf-admin
+lang: ja
+scenario: Provider は新しい Organization に Region Quota を割り当てました。Organization Administrator は2つのアプリケーション Project を作成し、Project User を追加して、承認済み Image を公開する必要があります。Provider
+  は共有容量の制御を維持するよう求めています。
+question: VCF Automation のサービスモデルに最も合う責任分担はどれですか。
+options:
+- id: a
+  text: Provider が共有インフラと割り当てを準備し、Organization Administrator が Project と承認済みテナントコンテンツを構成する。
+- id: b
+  text: 最初の Project を作成した後、Organization Administrator がすべての Provider インフラを所有する。
+- id: c
+  text: Consumer が仮想マシンを申請するときに Region を作成し、Provider Quota を設定する。
+- id: d
+  text: Provider がすべての Project User を作成し、通常のデプロイ申請を毎回承認する。
+explanation:
+  correct: Provider は共有インフラと容量の制御を保持します。Organization Administrator は割り当ての範囲内で委任されたテナント構成を管理します。
+  wrong:
+    b: Project を作成しても Provider インフラの所有者は変わりません。
+    c: Consumer は承認済みサービスを利用します。Region と Quota の構成は Provider 管理者の責任です。
+    d: この構成では Organization 管理者への委任がなくなり、Provider がボトルネックになる可能性があります。

@@ -1,0 +1,20 @@
+id: vcfadm-q-0060
+exam: vmware-vcf-admin
+lang: ja
+scenario: 運用者は2つ目の VCF Instance を予定した Fleet にオンボーディングしました。Installer は成功を示しますが、共通 Operations ビューには最初の Instance しか表示されません。次に行う最適な対応はどれですか。
+question: 運用者が最初に確認すべきことは何ですか。
+options:
+- id: a
+  text: デプロイ Topology を変更する前に、2つ目の Instance の登録、接続性、収集状態を照合する
+- id: b
+  text: 各 VCF Instance は必ず専用 Operations を持つため、直ちにもう1つデプロイする
+- id: c
+  text: Installer が成功したので Instance は監視されているとみなす
+- id: d
+  text: Inventory を表示させるため全運用者に Fleet 全体の Administrator 権限を与える
+explanation:
+  correct: デプロイ成功は、期待する Inventory が登録されて最新状態を報告している証拠ではありません。構成を変える前にオンボーディング、到達性、収集状態を確認します。
+  wrong:
+    b: Fleet 設計では共通 Operations を使う場合があります。重複デプロイの前に意図した Topology と統合状態を確認します。
+    c: Installer の完了と Inventory 登録および最新の運用データは別です。
+    d: 可視性と認可は別の問題です。広い権限の付与は Inventory 欠落の調査方法ではありません。

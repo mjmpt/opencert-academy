@@ -1,0 +1,20 @@
+id: vcfadm-q-0030
+exam: vmware-vcf-admin
+lang: ja
+scenario: プライベートアプリケーションサブネットから承認済みパッケージリポジトリへ接続します。リポジトリ側では安定した変換後送信元アドレスを確認できる必要があります。
+question: この送信元アドレス変換のために管理者が検討すべきVPCサービスはどれですか。
+options:
+- id: a
+  text: Source NAT（SNAT）
+- id: b
+  text: DHCPリレー
+- id: c
+  text: vDefend Distributed Firewallのみ
+- id: d
+  text: vSphere DRSルール
+explanation:
+  correct: SNATはプライベートネットワークからの外向き接続で送信元アドレスを変換します。通信許可には別途ファイアウォールポリシーが必要な場合があります。
+  wrong:
+    b: DHCPリレーは外部DHCPサーバーと連携する機能で、パケットのアドレスを変換しません。
+    c: DFWはワークロード通信をフィルタリングします。NAT機能ではありません。
+    d: DRSルールはワークロードの配置を管理し、ネットワークアドレス変換は行いません。

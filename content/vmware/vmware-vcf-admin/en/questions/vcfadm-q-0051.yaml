@@ -1,0 +1,30 @@
+id: vcfadm-q-0051
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An organization uses Okta as an identity provider for VCF 9 and wants consistent sign-on across supported VCF components."
+question: "Which two statements fit the centralized identity model described in the VCF 9 operations article? Select two."
+options:
+  - { id: a, text: "VCF Operations can provide single sign-on across VCF and a fleet of vCenter instances" }
+  - { id: b, text: "Authentication through the provider automatically grants every user fleet administrator rights" }
+  - { id: c, text: "The article lists Okta among supported identity solutions" }
+  - { id: d, text: "Identity provider reachability is unnecessary after a user is added to a group" }
+answer: [a, c]
+explanation:
+  correct: "The article describes SSO across VCF and fleet vCenter instances and lists Okta among supported identity solutions. Role assignment remains a separate authorization decision."
+  wrong:
+    b: "SSO authenticates the user. It does not automatically grant fleet administrator authorization."
+    d: "Provider connectivity and service health remain dependencies for authentication."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["single sign-on across vcf and fleet of vcenter instances", "okta"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

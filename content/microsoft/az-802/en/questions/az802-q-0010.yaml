@@ -1,0 +1,31 @@
+id: az802-q-0010
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.14, az802-3.1.9]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A VM must restart automatically on another local node if its current Hyper-V host fails. The nodes can use shared clustered storage."
+question: "Which capability most directly meets this local high availability requirement?"
+options:
+  - { id: a, text: "Hyper-V failover clustering" }
+  - { id: b, text: "Hyper-V Replica to a remote host" }
+  - { id: c, text: "A standard checkpoint" }
+  - { id: d, text: "A private virtual switch" }
+answer: [a]
+explanation:
+  correct: "A failover cluster can restart an affected highly available VM on another node using shared clustered storage."
+  wrong:
+    b: "Replica is a disaster recovery technology that requires failover initiation, rather than local automatic restart after a node failure."
+    c: "A checkpoint records a VM state but does not provide node failover."
+    d: "A private switch controls VM network connectivity and does not provide compute availability."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview
+    title: Hyper-V Replica overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["A Hyper-V failover cluster provides local high availability"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

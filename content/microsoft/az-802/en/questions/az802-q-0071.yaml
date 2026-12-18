@@ -1,0 +1,43 @@
+id: az802-q-0071
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A capacity analyst wants a local Windows Server trend forecast and does not need centralized cross-host queries."
+question: "Which feature best matches the requirement?"
+options:
+- id: a
+  text: Azure Activity Log alert on VM restart events
+- id: b
+  text: System Insights using its local performance and system event data sources
+- id: c
+  text: Windows LAPS password history
+- id: d
+  text: A Windows Firewall connection security rule
+answer:
+- b
+explanation:
+  correct: System Insights collects local data sources and supports local analysis and prediction capabilities.
+  wrong:
+    a: Activity Log alerts detect Azure resource operations and do not provide local server capacity forecasts.
+    c: LAPS manages local administrator passwords, not capacity trends.
+    d: A connection security rule governs IPsec communication, not performance history.
+sources:
+- url: https://learn.microsoft.com/en-us/windows-server/manage/system-insights/data-sources
+  title: System Insights data sources (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Performance counters
+  - System events
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

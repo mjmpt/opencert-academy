@@ -1,0 +1,20 @@
+id: vcfadm-q-0029
+exam: vmware-vcf-admin
+lang: ja
+scenario: エンタープライズ管理者がVPC接続用のアドレスを予約します。一部の外部範囲はTier-0から広告し、他のアドレスはプロジェクト内Transit Gatewayだけで使います。
+question: これらのIPブロックについて正しい説明はどれですか。
+options:
+- id: a
+  text: VPC外部IPブロックは物理ネットワークと重複させず、BGPで広告できる
+- id: b
+  text: プライベートTransit Gatewayブロックは常に外部ルーターへ広告する
+- id: c
+  text: 外部IPブロックはアプリケーションVMのDHCPリースで割り当てる
+- id: d
+  text: プロジェクトのTransit Gatewayブロックは、すべてのVPCサブネットと同じ範囲を使う必要がある
+explanation:
+  correct: VCF外部IPブロックは物理ネットワークの他の範囲と重複させません。Tier-0はBGPを通じて外部ルーターへ広告できます。プライベートTransit Gatewayブロックはプロジェクト内の範囲で、外部へ広告しません。
+  wrong:
+    b: プライベートTransit Gateway IPはTransit Gatewayのプロジェクト内に限定され、外部へ広告されません。
+    c: 外部IPブロックはVPCネットワーク用に事前割り当てします。VMのDHCPリースプールではありません。
+    d: 2つのブロックは範囲と目的が異なるため、同一と仮定してはいけません。

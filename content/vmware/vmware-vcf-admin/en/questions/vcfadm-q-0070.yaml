@@ -1,0 +1,31 @@
+id: vcfadm-q-0070
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An event-driven compliance service flags an unexpected file change on a production host. No approved change record is found, and the change may be relevant to an active security investigation."
+question: "What should the administrator do before an automated remediation overwrites the current state?"
+options:
+  - { id: a, text: "Follow the incident process to preserve required evidence and coordinate with security operations." }
+  - { id: b, text: "Immediately suppress the finding and make no record." }
+  - { id: c, text: "Disable all host security controls to prevent further alerts." }
+  - { id: d, text: "Apply the same unreviewed script to every host in the fleet." }
+answer: [a]
+explanation:
+  correct: "A suspicious change may be evidence. Preserve it as required and coordinate the incident response before remediation overwrites state."
+  wrong:
+    b: "Suppressing the finding loses auditability and does not investigate the change."
+    c: "Disabling broad controls increases risk and destroys useful monitoring."
+    d: "Fleet-wide unreviewed remediation can cause wider impact and erase evidence."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/11/04/announcing-vmware-compliance-and-configuration-management-for-continuous-enforcement-across-workloads/
+    title: "Announcing VMware Compliance and Configuration Management for Continuous Enforcement Across Workloads"
+    checked: 2026-12-18
+    expect: ["unauthorized file changes", "auto-remediates"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

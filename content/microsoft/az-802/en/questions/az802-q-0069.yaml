@@ -1,0 +1,45 @@
+id: az802-q-0069
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Windows Server experiences a 20-second disk latency spike every morning, but interactive monitoring misses it."
+question: "Which action best captures evidence for the next occurrence?"
+options:
+- id: a
+  text: Create and schedule a Performance Monitor data collector set with disk, memory, CPU, and network counters at a suitable
+    interval
+- id: b
+  text: Open Task Manager after the reporting window and record current CPU
+- id: c
+  text: Create an Azure activity log alert for every disk counter
+- id: d
+  text: Enable every VM Insights process and dependency table for all servers
+answer:
+- a
+explanation:
+  correct: A scheduled collector set records counters over the interval when the issue occurs and produces historical data
+    for analysis.
+  wrong:
+    b: A later live snapshot cannot show a transient spike that has already ended.
+    c: Azure activity logs report Azure resource operations, not guest disk latency time series.
+    d: Process and dependency collection does not replace targeted counter capture and expands collection unnecessarily.
+sources:
+- url: https://learn.microsoft.com/en-us/troubleshoot/windows-server/support-tools/troubleshoot-issues-performance-monitor
+  title: Troubleshoot issues using Performance Monitor (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Data Collector Sets
+  - Logman.exe create counter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: nca-q-0060
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An application owner approved a VM resource change to reduce report latency. The change is complete.
+question: Which comparison best shows whether the change helped?
+options:
+- id: a
+  text: Compare aligned metrics and confirm application behavior.
+- id: b
+  text: Check only that the VM is powered on after the resource change.
+- id: c
+  text: Compare measurements with different units and time periods.
+- id: d
+  text: Make another resource change before measuring the first one.
+answer:
+- a
+explanation:
+  correct: Use aligned before and after measures and service owner validation.
+  wrong:
+    b: Power state does not show whether the application’s latency improved.
+    c: Different units and time periods do not support a reliable before-and-after comparison.
+    d: A second change before measurement prevents isolating the first change’s effect.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

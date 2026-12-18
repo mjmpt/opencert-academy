@@ -1,0 +1,31 @@
+id: az802-q-0040
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.4, az802-1.4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Finance users need a mapped network drive to appear when they sign in. The administrator wants to target the setting to a security group."
+question: "Which Group Policy feature should be used?"
+options:
+  - { id: a, text: "A forest trust" }
+  - { id: b, text: "Group Policy Preferences with item-level targeting" }
+  - { id: c, text: "An enforced domain link that applies to all users" }
+  - { id: d, text: "A site link schedule" }
+answer: [b]
+explanation:
+  correct: "Group Policy Preferences supports drive mappings and item-level targeting for selected users or groups."
+  wrong:
+    a: "A forest trust connects authentication boundaries and does not create drive mappings."
+    c: "An enforced domain-wide link is broader than the finance-only requirement."
+    d: "A site link schedule controls replication between sites."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-preferences
+    title: Group Policy preferences in Windows (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["mapping a network drive"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,43 @@
+id: nca-q-0051
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: The change owner accepts a remaining health warning.
+question: What should accompany the exception?
+options:
+- id: a
+  text: Document the owner, risk, monitoring plan, and stop condition.
+- id: b
+  text: Hide the warning so it does not appear during the change.
+- id: c
+  text: Record that the operator personally accepts the remaining risk.
+- id: d
+  text: Leave no record because the owner approved the exception verbally.
+answer:
+- a
+explanation:
+  correct: An exception needs explicit ownership, risk description, monitoring, and a stop condition.
+  wrong:
+    b: Hiding the warning removes visibility without documenting or reducing the risk.
+    c: An exception needs an accountable change owner, not personal acceptance by the operator.
+    d: Record the owner’s approval and the conditions attached to it.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - Health Monitoring & Diagnostics
+  - real-time monitoring and advanced analytics
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

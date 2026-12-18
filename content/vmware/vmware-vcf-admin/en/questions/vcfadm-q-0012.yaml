@@ -1,0 +1,31 @@
+id: vcfadm-q-0012
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team uses separate hand-maintained templates for each development team. Patch levels vary, and no process assigns a VM owner or expiration date."
+question: "Which improvement best addresses both provisioning and lifecycle control?"
+options:
+  - { id: a, text: "Create more templates so each team can maintain its own image and VM inventory" }
+  - { id: b, text: "Use an approved image and governed provisioning workflow, then assign owners and review dates" }
+  - { id: c, text: "Keep the templates and let users store local administrator passwords in request notes" }
+  - { id: d, text: "Stop tracking VM owners because the template records who created the image" }
+answer: [b]
+explanation:
+  correct: "A standardized approved image and governed workflow reduce image drift. Explicit VM ownership and review dates make deployed systems manageable through their lifecycle."
+  wrong:
+    a: "More separately maintained templates increase patching and review overhead without establishing VM ownership."
+    c: "Request notes are not an approved place to store credentials and do not provide lifecycle ownership."
+    d: "The image creator is not necessarily the owner of every VM deployed from that image."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/08/21/modern-vm-provisioning-on-vmware-cloud-foundation-9-0/
+    title: "Modern VM Provisioning on VMware Cloud Foundation 9.0"
+    checked: 2026-12-18
+    expect: ["templates have a tendency of proliferating", "there is no life-cycle management included with the template method"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

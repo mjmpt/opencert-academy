@@ -1,0 +1,43 @@
+id: nca-q-0043
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The change request names a host but does not list its VMs.
+question: What should the administrator do before maintenance?
+options:
+- id: a
+  text: Ask the hardware team to shut down the host when they arrive.
+- id: b
+  text: Review placement, migration limits, health, and capacity.
+- id: c
+  text: Move every VM to another cluster before checking compatibility.
+- id: d
+  text: Disable HA so VMs remain on the host during the repair.
+answer:
+- b
+explanation:
+  correct: Hardware work must be coordinated with workload movement and remaining cluster capacity.
+  wrong:
+    a: Powering off skips the supported maintenance transition and may interrupt workloads.
+    c: An unrelated cluster may not support these VMs. Validate compatibility and dependencies before any move.
+    d: Disabling HA removes a recovery feature and does not resolve placement or capacity concerns.
+sources:
+- url: https://www.nutanix.com/products/ahv
+  title: Nutanix AHV
+  checked: '2026-12-18'
+  expect:
+  - VMs can be moved between hosts in a cluster
+  - If a physical host fails, its VMs are automatically restarted
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

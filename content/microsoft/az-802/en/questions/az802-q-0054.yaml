@@ -1,0 +1,31 @@
+id: az802-q-0054
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company wants a central Azure file share while branch users continue accessing files through local Windows file servers. Less-used files should consume less local disk while retaining their paths."
+question: "Which design best meets the requirement?"
+options:
+  - { id: a, text: "Azure File Sync with Azure file share cloud endpoints, Windows Server endpoints, and cloud tiering" }
+  - { id: b, text: "Mount the Azure file share directly on every client and remove all local file servers" }
+  - { id: c, text: "Create a DFS namespace without a cloud endpoint" }
+  - { id: d, text: "Use an Azure managed disk as a shared SMB folder" }
+answer: [a]
+explanation:
+  correct: "Azure File Sync synchronizes Windows Server endpoints with a central Azure file share, and cloud tiering can cache frequently accessed content locally while retaining the namespace."
+  wrong:
+    b: "Direct mounting removes the requested local Windows file server cache and is a different client access design."
+    c: "DFS Namespaces provide logical paths and referrals but do not synchronize data to Azure Files."
+    d: "A managed disk is block storage for a VM, not an SMB share synchronized with branch servers."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/storage/file-sync/file-sync-introduction
+    title: What is Azure File Sync? (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["cloud tiering", "central Azure file share"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

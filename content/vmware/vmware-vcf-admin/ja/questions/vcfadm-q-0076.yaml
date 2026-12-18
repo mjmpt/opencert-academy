@@ -1,0 +1,20 @@
+id: vcfadm-q-0076
+exam: vmware-vcf-admin
+lang: ja
+scenario: Organization は共有 Content Library を使っています。Provider は新しい承認済み Image を追加しましたが、Organization Administrator はテストが完了するまで Finance の本番 Project だけで利用したいと考えています。
+question: 要求に最も適した方法はどれですか。
+options:
+- id: a
+  text: 対象 Organization と Project の範囲に Content を割り当てるか公開し、アクセスを広げる前にデプロイを検証する。
+- id: b
+  text: すべての vCenter に Image をコピーし、直ちに全 Organization に公開する。
+- id: c
+  text: Finance だけが Image を見られるように Region Quota を変更する。
+- id: d
+  text: Image 名に Finance を含める。名前で Project Access を制御できる。
+explanation:
+  correct: Content の割り当てと Catalog 公開を意図したテナントおよび Project の範囲に合わせます。利用可能な範囲を広げる前に Image を検証します。
+  wrong:
+    b: 広範な複製と公開は依頼された範囲を超え、不整合な Copy を作る可能性があります。
+    c: Quota はリソース容量を制御し、Content の可視性や認可を制御しません。
+    d: 名前は項目を説明するだけで、Access Control は強制しません。

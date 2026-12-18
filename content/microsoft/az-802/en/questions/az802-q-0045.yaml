@@ -1,0 +1,31 @@
+id: az802-q-0045
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-2.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Windows Server in a hosting provider must appear in Azure Resource Manager so the team can assign Azure governance and supported extensions without moving the machine."
+question: "How should the team register the existing server for Azure management?"
+options:
+  - { id: a, text: "Onboard it as an Azure Arc-enabled server with the Connected Machine agent" }
+  - { id: b, text: "Install Azure Bastion on the server" }
+  - { id: c, text: "Join it to an Azure VM Scale Set" }
+  - { id: d, text: "Create a DNS conditional forwarder for the provider domain" }
+answer: [a]
+explanation:
+  correct: "Azure Arc-enabled servers represents machines outside Azure as Azure resources, and the Connected Machine agent connects the server."
+  wrong:
+    b: "Bastion is a remote access service and does not create an Azure resource representation for the server."
+    c: "A VM Scale Set manages Azure VM instances. It does not onboard a hosted physical or virtual machine."
+    d: "DNS forwarding can resolve names but does not connect a machine to Azure Arc."
+sources:
+  - url: https://learn.microsoft.com/en-us/azure/azure-arc/servers/overview
+    title: Azure Arc-enabled servers overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Connected Machine agent"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

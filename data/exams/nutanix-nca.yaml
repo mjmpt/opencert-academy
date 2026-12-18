@@ -1,0 +1,55 @@
+# Facts checked on 2026-12-18 against Nutanix's NCA certification page and NCA 7.5 blueprint.
+exams:
+  - id: nutanix-nca
+    vendor: Nutanix
+    name: "Nutanix Certified Associate (NCA)"
+    code: "NCA 7.5"
+    version: "NCA 7.5"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "Nutanix lists English and Japanese. The current certification page links English and Japanese blueprint guides. Checked 2026-12-18."
+    question_count: 50
+    question_types: [multiple choice, multiple response]
+    duration_minutes: 90
+    passing_score: "3000 on a scaled range of 1000 to 6000"
+    aliases: ["Nutanix Certified Associate", "NCA", "AHV", "Nutanix Prism"]
+    practice: { questions: 50, minutes: 90, scale_min: 1000, scale_max: 6000, pass: 3000, note: "Practice scores approximate the vendor scale. Nutanix uses a formula specific to each exam version." }
+    price_usd: "$100 per attempt"
+    retirement: "not stated"
+    level: associate
+    checked: 2026-12-18
+    sources:
+      - https://www.nutanix.com/support-services/training-certification/certifications/certification-details-nutanix-certified-associate
+      - https://www.nutanix.com/content/dam/nutanix/en/resources/datasheets/ds-ebg-nca.pdf
+      - https://www.nutanix.com/content/dam/nutanix/ja/resources/datasheets/ds-ebg-nca-jp.pdf
+    domains:
+      - id: nca-1
+        name: Recognize Nutanix Solutions and Tools
+        weight: "not stated"
+        objectives:
+          - { id: nca-1.1, name: "Recognize Nutanix solutions, use cases, and features of Nutanix Cloud Infrastructure (NCI) Technologies" }
+          - { id: nca-1.2, name: "Recognize Nutanix solutions, use cases, and features of non-Nutanix Cloud Infrastructure (NCI) Technologies" }
+          - { id: nca-1.3, name: "Recognize the use cases and features of Nutanix tools" }
+      - id: nca-2
+        name: Describe Nutanix Platform Administration
+        weight: "not stated"
+        objectives:
+          - { id: nca-2.1, name: "Describe VM tasks" }
+          - { id: nca-2.2, name: "Identify virtual networking tasks" }
+          - { id: nca-2.3, name: "Discuss storage operations" }
+          - { id: nca-2.4, name: "Describe licensing tasks" }
+      - id: nca-3
+        name: Describe Cluster Configuration and Maintenance
+        weight: "not stated"
+        objectives:
+          - { id: nca-3.1, name: "Describe valid cluster options" }
+          - { id: nca-3.2, name: "Identify hardware maintenance tasks" }
+          - { id: nca-3.3, name: "Identify software maintenance tasks" }
+      - id: nca-4
+        name: Understand platform health and monitoring
+        weight: "not stated"
+        objectives:
+          - { id: nca-4.1, name: "Perform and interpret a health check" }
+          - { id: nca-4.2, name: "Review and interpret alerts and events" }
+          - { id: nca-4.3, name: "Leverage support functions" }
+          - { id: nca-4.4, name: "Review and interpret workload performance" }

@@ -1,0 +1,31 @@
+id: vcfadm-q-0066
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application VM times out when reaching an internal API. VCF Operations shows a healthy NSX transport node, but the application owner has not supplied the source port or destination details."
+question: "What should the administrator collect before changing network policy?"
+options:
+  - { id: a, text: "Source, destination, protocol, port, time window, and expected application response" }
+  - { id: b, text: "The total number of content libraries in the organization" }
+  - { id: c, text: "The organization's storage quota" }
+  - { id: d, text: "A list of every VM in the VCF fleet, regardless of tenant" }
+answer: [a]
+explanation:
+  correct: "A specific flow description lets the operator trace the path and inspect the relevant route and firewall scope. A healthy transport node does not prove that the application flow is permitted."
+  wrong:
+    b: "Content libraries do not identify the failing network flow."
+    c: "Storage quota does not explain network reachability."
+    d: "Broad inventory is unnecessary. Collect only authorized evidence needed for the incident."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2026/02/06/why-vcf-9-0-improves-it-operations-and-management/
+    title: "Why VCF 9.0 Improves IT Operations and Management"
+    checked: 2026-12-18
+    expect: ["network metrics and properties", "network operations"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

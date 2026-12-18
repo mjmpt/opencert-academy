@@ -1,0 +1,45 @@
+id: nca-q-0031
+exam: nutanix-nca
+exam_version: NCA 7.5
+objective_ids:
+- nca-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A pre-upgrade check reports a storage warning on a node that currently runs no application VMs. The change would
+  take another node offline.
+question: What should the change owner do before approving the outage?
+options:
+- id: a
+  text: Check how the warning affects resilience during the outage.
+- id: b
+  text: Approve the change if the remaining hosts have enough free memory.
+- id: c
+  text: Defer the warning until a VM is scheduled on the affected node.
+- id: d
+  text: Clear the finding after verifying that all VMs respond to a ping.
+answer:
+- a
+explanation:
+  correct: Assess the finding against the planned work, cluster resilience, and possible workload placement. An idle node
+    can still affect cluster safety.
+  wrong:
+    b: Free memory helps with VM placement. It says nothing about the cluster’s ability to tolerate another storage fault.
+    c: The node can contribute storage to other workloads even when it runs no application VMs.
+    d: A ping tests present connectivity. It cannot establish how the storage layer will behave when another node leaves service.
+sources:
+- url: https://www.nutanix.com/library/datasheets/nutanix-prism
+  title: Nutanix Prism
+  checked: '2026-12-18'
+  expect:
+  - customizable health checks
+  - Task and Event Logging
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

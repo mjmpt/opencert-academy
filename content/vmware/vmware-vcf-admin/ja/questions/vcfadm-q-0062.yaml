@@ -1,0 +1,20 @@
+id: vcfadm-q-0062
+exam: vmware-vcf-admin
+lang: ja
+scenario: 異なる Host 上の複数 VM で同じ時間帯に Latency が増加しました。Properties から、いずれも同じ Datastore を使用していることが分かります。Host CPU は安定し、Datastore Chart のデータは最新です。
+question: この証拠から導ける最適な結論はどれですか。
+options:
+- id: a
+  text: 共通 Datastore は有力な調査対象だが、原因確定には追加の Storage および Application 証拠が必要である
+- id: b
+  text: Datastore が根本原因だと証明されたので、すべての VM を直ちに移動する
+- id: c
+  text: Host CPU Metric が Infrastructure の関与を否定している
+- id: d
+  text: VM Properties に Datastore の現在の Latency が直接表示されている
+explanation:
+  correct: 共通 Datastore と時間の一致した症状は Storage の調査を支持しますが、相関だけで根本原因は確定しません。Properties は関係性を識別し、Metric は変化する測定値を示します。
+  wrong:
+    b: Storage や Application の証拠を確かめる前に全 VM を移動すると、追加リスクを招く可能性があり、相関だけでは正当化できません。
+    c: Host CPU が安定していても、Storage、Network、Guest、Application の原因は否定できません。
+    d: Properties は識別情報または構成を説明します。Latency は時間とともに変わる Metric です。

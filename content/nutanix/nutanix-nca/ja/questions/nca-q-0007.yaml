@@ -1,0 +1,16 @@
+id: nca-q-0007
+exam: nutanix-nca
+lang: ja
+scenario: "管理者は、既存クラスターの予定済みファームウェアおよびソフトウェア保守を準備しています。変更計画には、インベントリ、依存関係の確認、更新計画が含まれます。"
+question: "更新ワークフローにはどの Nutanix ツールを使用すべきですか。"
+options:
+  - { id: a, text: "Life Cycle Manager" }
+  - { id: b, text: "Foundation" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Nutanix Unified Storage" }
+explanation:
+  correct: "Life Cycle Manager はコンポーネントをインベントリ化し、依存関係の検証と更新計画を含む、対応ソフトウェアおよびファームウェアの更新を調整します。"
+  wrong:
+    b: "Foundation は初期展開作業を支援します。既存クラスターの定期的なライフサイクル更新用ではありません。"
+    c: "Nutanix Move はワークロード移行を支援します。"
+    d: "Nutanix Unified Storage はストレージサービスを提供します。"

@@ -1,0 +1,31 @@
+id: az802-q-0036
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.3, az802-1.3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An application owner needs five operators to administer a service. Membership changes frequently and access should be managed centrally."
+question: "How should the administrator assign the resource permissions?"
+options:
+  - { id: a, text: "Grant permissions individually to each user and track them in a spreadsheet" }
+  - { id: b, text: "Assign the permissions to a role group and manage approved membership" }
+  - { id: c, text: "Put the users in a new AD site" }
+  - { id: d, text: "Make all operators Domain Admins" }
+answer: [b]
+explanation:
+  correct: "A role group centralizes resource permissions and makes membership changes and reviews manageable."
+  wrong:
+    a: "Direct per-user permissions increase administrative overhead and make review harder."
+    c: "Sites represent network topology and do not assign application authorization."
+    d: "Domain Admins grants excessive forest-wide administrative privilege."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/plan/understanding-the-active-directory-logical-model
+    title: Understanding the Active Directory Logical Model (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["group memberships"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

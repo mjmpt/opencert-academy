@@ -1,0 +1,20 @@
+id: vcfadm-q-0031
+exam: vmware-vcf-admin
+lang: ja
+scenario: 管理者はvCenter Supervisor用のVPC接続を設計しています。デプロイをサポートするサービスルーターモードも選択します。
+question: 引用したVCFネットワークガイダンスで必要とされる集中型サービスモードはどれですか。
+options:
+- id: a
+  text: 集中型アクティブ/スタンバイ
+- id: b
+  text: 集中型アクティブ/アクティブのみ
+- id: c
+  text: Edge VMを使わない分散型外部接続
+- id: d
+  text: サービス対応表は同一なので任意のモード
+explanation:
+  correct: VCF接続の記事はvCenter Supervisorに集中型アクティブ/スタンバイが必要としています。
+  wrong:
+    b: アクティブ/アクティブはvCenter Supervisorの文書化された要件ではありません。
+    c: 必要なのは集中型アクティブ/スタンバイであり、Edgeを使わない分散型設計ではありません。
+    d: 記事のサービス対応は集中型モードによって異なります。

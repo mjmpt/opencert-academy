@@ -1,0 +1,31 @@
+id: vcfadm-q-0004
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.1, vmware-vcf-admin-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An operator has a supported vSphere environment managed by vCenter. The organization wants to add its clusters to an existing VCF instance as workload capacity."
+question: "Which pathway matches the requested outcome?"
+options:
+  - { id: a, text: "Import the vCenter deployment into the VCF instance as a workload domain" }
+  - { id: b, text: "Converge the existing vCenter deployment into the VCF management domain" }
+  - { id: c, text: "Deploy a new VCF instance and leave the existing inventory unassociated" }
+  - { id: d, text: "Expand the fleet by creating a separate VCF instance for the same cluster" }
+answer: [a]
+explanation:
+  correct: "Importing an existing vCenter deployment into a VCF instance adds the selected inventory as a workload domain, which matches the stated goal."
+  wrong:
+    b: "Convergence reuses the existing vCenter environment as a VCF management domain, which is a different target role."
+    c: "A new instance would not add this environment to the existing VCF instance."
+    d: "Creating another instance does not match the request to add workload capacity to the current instance."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/03/vcf-9-0-deployment-pathways/
+    title: "Deployment Pathways for VMware Cloud Foundation 9"
+    checked: 2026-12-18
+    expect: ["import a vcenter deployment into vcf", "workload domain"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

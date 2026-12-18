@@ -1,0 +1,31 @@
+id: az802-q-0012
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.14]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team is preparing to replicate highly available VMs from a primary Hyper-V cluster. They need a stable endpoint that can locate the VM as it moves between cluster nodes."
+question: "Which Hyper-V Replica component supports this cluster scenario?"
+options:
+  - { id: a, text: "Hyper-V Replica Broker" }
+  - { id: b, text: "Virtual switch extension" }
+  - { id: c, text: "Checkpoint chain" }
+  - { id: d, text: "Smart Paging" }
+answer: [a]
+explanation:
+  correct: "The Replica Broker is used when a Hyper-V host is a failover cluster node. It supports Replica for highly available VMs that can move between nodes."
+  wrong:
+    b: "A virtual switch extension augments networking and does not broker replication requests for clustered VMs."
+    c: "A checkpoint chain records VM disk state and does not provide cluster-aware replication redirection."
+    d: "Smart Paging is a VM memory feature and is unrelated to Replica cluster management."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/replication-overview
+    title: Hyper-V Replica overview (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["Hyper-V Replica Broker", "redirecting requests to the node where the VM is running"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,16 @@
+id: nca-q-0019
+exam: nutanix-nca
+lang: ja
+scenario: "管理者は Acropolis クラスターと別個の Prism Central アドオンにライセンスを適用する必要があります。"
+question: "それぞれどの管理範囲を使いますか。"
+options:
+  - { id: a, text: "クラスターには Prism Element、アドオンには Prism Central" }
+  - { id: b, text: "クラスターには Prism Central、アドオンには VM ゲストコンソール" }
+  - { id: c, text: "両方のライセンス操作に Nutanix Move" }
+  - { id: d, text: "クラスターには Foundation、アドオンには Prism Element" }
+explanation:
+  correct: "Nutanix の顧客チェックリストでは、Acropolis クラスターのライセンスには Prism Element、Prism Central アドオンには Prism Central を使うよう案内しています。"
+  wrong:
+    b: "文書化された範囲は、クラスターには Prism Element、アドオンには Prism Central です。ゲストコンソールはアドオンのライセンス管理画面ではありません。"
+    c: "Nutanix Move は移行ツールであり、ライセンス管理インターフェースではありません。"
+    d: "Foundation は初期展開を支援します。アドオンライセンスには Prism Central を使います。"

@@ -1,0 +1,31 @@
+id: az802-q-0021
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.7]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cluster administrator plans live migration of a Windows Server 2025 VM that has a GPU partition assigned. The team must estimate the migration impact."
+question: "Which behavior should the team include in its plan?"
+options:
+  - { id: a, text: "Migration uses the same path as VMs without GPUs and has no additional CPU impact." }
+  - { id: b, text: "Hyper-V falls back to TCP/IP with compression, which can increase host CPU use and migration time." }
+  - { id: c, text: "The GPU partition automatically changes into a dedicated DDA device during migration." }
+  - { id: d, text: "Live migration is unsupported for all GPU-partitioned VMs on Windows Server 2025." }
+answer: [b]
+explanation:
+  correct: "Microsoft documents that live migration with GPU partitioning falls back to TCP/IP with compression and can increase host CPU use and migration duration."
+  wrong:
+    a: "The documented migration path may use more CPU and take longer than a VM without a GPU partition."
+    c: "The assignment model does not convert from partitioning to DDA during migration."
+    d: "Windows Server 2025 supports live migration with GPU partitioning when the setup meets the requirements."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/gpu-partitioning
+    title: Partition and share GPUs with virtual machines on Hyper-V (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["live migration is supported with GPU partitioning", "TCP/IP with compression", "increasing the CPU utilization"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

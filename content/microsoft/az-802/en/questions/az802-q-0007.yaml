@@ -1,0 +1,31 @@
+id: az802-q-0007
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.10]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator is provisioning a new VM disk and the storage policy requires the recommended virtual disk format named in Windows disk management guidance."
+question: "Which file format should the administrator select?"
+options:
+  - { id: a, text: "VHDX" }
+  - { id: b, text: "VHD only, because it is the recommended format" }
+  - { id: c, text: "ISO" }
+  - { id: d, text: "VMDK" }
+answer: [a]
+explanation:
+  correct: "Microsoft's virtual disk management guidance identifies .vhdx as the recommended VHD file type."
+  wrong:
+    b: "The guidance recommends VHDX, not VHD."
+    c: "ISO is optical media image format, not the recommended virtual hard disk format in this guidance."
+    d: "VMDK is not the format named in the cited Windows virtual disk management guidance."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/disk-management/manage-virtual-hard-disks
+    title: Manage Virtual Hard Disks (VHD) (Microsoft Learn)
+    checked: 2026-12-18
+    expect: [".vhdx (recommended)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: az802-q-0003
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-3.1, az802-3.1.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A production checkpoint operation fails on a guest. The VM's configured checkpoint type is Production. The administrator must determine whether Hyper-V may still create a checkpoint."
+question: "What behavior does the Production setting allow?"
+options:
+  - { id: a, text: "Hyper-V can create a standard checkpoint as a fallback." }
+  - { id: b, text: "Hyper-V must save the guest memory before retrying VSS." }
+  - { id: c, text: "Hyper-V permanently disables checkpoint creation for the VM." }
+  - { id: d, text: "Hyper-V converts the VM checkpoint into an Azure Backup recovery point." }
+answer: [a]
+explanation:
+  correct: "Production permits a standard checkpoint fallback if production checkpoint creation fails. Use ProductionOnly to prevent that fallback."
+  wrong:
+    b: "Production checkpoints do not save memory, and this is not the documented fallback behavior."
+    c: "The Production setting does not permanently disable checkpoints."
+    d: "A Hyper-V checkpoint does not convert into an Azure Backup recovery point."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/virtualization/hyper-v/checkpoints
+    title: Using checkpoints (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["if the production checkpoint fails a standard checkpoint is being created"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

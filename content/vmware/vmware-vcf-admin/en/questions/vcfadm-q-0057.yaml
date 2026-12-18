@@ -1,0 +1,31 @@
+id: vcfadm-q-0057
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A platform team is standardizing tags for environment and owner across two VCF instances."
+question: "Which tag practice supports consistent inventory reporting without confusing classification and access control?"
+options:
+  - { id: a, text: "Allow each operator to create unique spellings for environment values" }
+  - { id: b, text: "Use a controlled vocabulary and treat tags as inventory labels, not permissions" }
+  - { id: c, text: "Grant VCF Operations administrator access to any object tagged production" }
+  - { id: d, text: "Tag only virtual disks and leave domains and clusters unclassified" }
+answer: [b]
+explanation:
+  correct: "A consistent vocabulary supports reporting. Tags classify inventory and should not be used as authorization controls."
+  wrong:
+    a: "Uncontrolled values create inconsistent reports and make audits harder."
+    c: "A tag does not automatically grant privileges."
+    d: "Leaving domains and clusters unclassified undermines the inventory scope needed for administration."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/07/28/planning-a-successful-vmware-cloud-foundation-9-0-deployment/
+    title: "Planning a Successful VMware Cloud Foundation 9.0 Deployment"
+    checked: 2026-12-18
+    expect: ["tag management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

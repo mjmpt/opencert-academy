@@ -1,0 +1,16 @@
+id: nca-q-0003
+exam: nutanix-nca
+lang: ja
+scenario: "アプリケーションチームから NCI 環境で仮想マシンがどこで動作するか質問されました。運用担当者はネイティブ仮想化コンポーネントの役割を説明します。"
+question: "VM を実行する仮想化層を提供するコンポーネントはどれですか。"
+options:
+  - { id: a, text: "AOS" }
+  - { id: b, text: "Insights" }
+  - { id: c, text: "AHV" }
+  - { id: d, text: "Life Cycle Manager" }
+explanation:
+  correct: "AHV は Nutanix のハイパーバイザーです。NCI に組み込まれ、プラットフォームのストレージ、ネットワーク、管理サービスと統合されています。"
+  wrong:
+    a: "AOS はソフトウェアストレージ技術を提供します。仮想化層ではありません。"
+    b: "Insights は管理対象インフラストラクチャのアラートとサポート情報を提供します。"
+    d: "Life Cycle Manager はライフサイクル更新を調整します。ゲスト VM は実行しません。"

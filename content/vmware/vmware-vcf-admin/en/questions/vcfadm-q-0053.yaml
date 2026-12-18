@@ -1,0 +1,30 @@
+id: vcfadm-q-0053
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: multi
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A service credential used by a VCF integration will expire soon. The credential is consumed by backup jobs and a monitoring integration."
+question: "Which two actions should be part of the rotation plan? Select two."
+options:
+  - { id: a, text: "Identify each consumer and update it through its supported credential mechanism" }
+  - { id: b, text: "Write the new password into the change ticket so every operator can retrieve it" }
+  - { id: c, text: "Use the approved secret store and test the backup and monitoring connections after rotation" }
+  - { id: d, text: "Disable expiration notifications for all fleet credentials" }
+answer: [a, c]
+explanation:
+  correct: "The plan must account for dependent consumers and validate them after rotation. Store the secret only in the approved credential system."
+  wrong:
+    b: "A general change ticket is not a secure secret store."
+    d: "Disabling notifications removes an operational signal instead of managing the expiring credential."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["password status and management functionalities", "updates, rotations, and expiration notifications"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

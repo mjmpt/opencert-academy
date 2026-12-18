@@ -1,0 +1,31 @@
+id: az802-q-0059
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-5.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Remote Windows 11 users need encrypted SMB access to an edge file server across the internet. The organization does not want to expose traditional SMB over TCP directly."
+question: "Which protocol option should the administrator evaluate, provided the server and certificate prerequisites are met?"
+options:
+  - { id: a, text: "SMB over QUIC using TLS 1.3" }
+  - { id: b, text: "SMB over TCP port 445 exposed to the internet" }
+  - { id: c, text: "DFS Replication over a public share" }
+  - { id: d, text: "An unauthenticated SMB guest session" }
+answer: [a]
+explanation:
+  correct: "SMB over QUIC uses QUIC with TLS 1.3 for supported secure SMB access over untrusted networks."
+  wrong:
+    b: "Microsoft recommends blocking inbound TCP 445 at perimeter firewalls rather than exposing it to the internet."
+    c: "DFS Replication moves folder content between servers. It is not the remote client SMB transport."
+    d: "Guest access removes identity-based authorization and does not provide the required secure access model."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/storage/file-server/smb-over-quic
+    title: SMB over QUIC (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["QUIC", "TLS 1.3"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

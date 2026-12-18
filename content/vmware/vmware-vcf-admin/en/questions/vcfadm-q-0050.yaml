@@ -1,0 +1,31 @@
+id: vcfadm-q-0050
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regional operator signs in through the fleet identity provider but receives an access denied message when opening a workload domain."
+question: "What should the administrator check first?"
+options:
+  - { id: a, text: "Whether the user needs a new password because authentication succeeded" }
+  - { id: b, text: "Whether the domain is missing a public IP address" }
+  - { id: c, text: "The user's group membership, mapped role, inherited permissions, and selected domain scope" }
+  - { id: d, text: "Whether all VCF instances should be placed in a single vCenter" }
+answer: [c]
+explanation:
+  correct: "A successful sign-in indicates authentication completed. Access denial points to authorization, group mapping, inherited permissions, or target scope."
+  wrong:
+    a: "A new password does not correct a workload-domain role mapping when authentication succeeded."
+    b: "A public IP is not an access-control prerequisite for opening the domain inventory."
+    d: "VCF instances are not collapsed into one vCenter to resolve a role assignment issue."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["single sign-on across vcf and fleet of vcenter instances", "identity source management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

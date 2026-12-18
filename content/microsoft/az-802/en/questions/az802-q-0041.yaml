@@ -1,0 +1,31 @@
+id: az802-q-0041
+exam: az-802
+exam_version: "Study guide updated 2026-10-19"
+objective_ids: [az802-1.4, az802-1.4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A server does not show the expected policy. The GPO is linked to its OU, but the administrator is unsure whether security filtering or inheritance affects application."
+question: "Which action provides the most useful first diagnostic evidence on the server?"
+options:
+  - { id: a, text: "Run gpresult and review resultant policy, then inspect GPO permissions, filtering, and event logs" }
+  - { id: b, text: "Add another enforced GPO without checking current scope" }
+  - { id: c, text: "Disable all domain policies" }
+  - { id: d, text: "Move the server into a different forest" }
+answer: [a]
+explanation:
+  correct: "Resultant policy reveals which GPOs applied. Scope, filtering, permissions, and logs help locate why an expected GPO is missing."
+  wrong:
+    b: "Adding another policy before diagnosing scope can deepen conflicts."
+    c: "Disabling all domain policies is disruptive and does not identify the cause."
+    d: "Changing forests is unrelated to routine Group Policy scope troubleshooting."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-server/identity/ad-ds/manage/group-policy/group-policy-processing
+    title: Group Policy processing for Windows (Microsoft Learn)
+    checked: 2026-12-18
+    expect: ["security filtering", "Windows Management Instrumentation (WMI) filters"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

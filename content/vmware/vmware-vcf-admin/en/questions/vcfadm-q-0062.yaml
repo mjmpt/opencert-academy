@@ -1,0 +1,31 @@
+id: vcfadm-q-0062
+exam: vmware-vcf-admin
+exam_version: "2V0-17.25 Exam Guide, November 2026"
+objective_ids: [vmware-vcf-admin-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Several VMs across different hosts show increased latency during the same interval. Their properties show that they use one datastore. Host CPU is stable, and the datastore chart is current."
+question: "Which conclusion is best supported by this evidence?"
+options:
+  - { id: a, text: "The shared datastore is a strong investigation lead, but additional storage and application evidence is needed to establish cause" }
+  - { id: b, text: "The datastore is proven to be the root cause, so move every VM immediately" }
+  - { id: c, text: "The host CPU metric proves there is no infrastructure contribution" }
+  - { id: d, text: "The VM properties show current datastore latency directly" }
+answer: [a]
+explanation:
+  correct: "The common datastore and time-aligned symptoms support investigating storage, but correlation alone does not establish root cause. Properties identify relationships, while metrics show changing measurements."
+  wrong:
+    b: "Moving all VMs before validating storage and application evidence may create additional risk and is not justified by correlation alone."
+    c: "Stable host CPU does not rule out storage, network, guest, or application causes."
+    d: "Properties describe identity or configuration. Latency is a time-varying metric."
+sources:
+  - url: https://blogs.vmware.com/cloud-foundation/2025/06/17/modern-infrastructure-operations-vcf-9-0/
+    title: "Operations in VMware Cloud Foundation 9.0: The Modern Way to Build and Manage Your Private Cloud"
+    checked: 2026-12-18
+    expect: ["a vcf fleet is a new vcf 9.0 term", "multiple instances of vcf can be deployed"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,42 @@
+id: az802-q-0072
+exam: az-802
+exam_version: Study guide updated 2026-10-19
+objective_ids:
+- az802-7.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Users can reach a web server by IP address but the application hostname resolves to an old address."
+question: "What should the administrator investigate first?"
+options:
+- id: a
+  text: Reinstall the Azure VM Agent
+- id: b
+  text: Reset the server secure channel
+- id: c
+  text: Initialize the server data disk
+- id: d
+  text: Query the configured DNS server with Resolve-DnsName and compare the record with the server current address
+answer:
+- d
+explanation:
+  correct: The distinction between working IP access and stale hostname resolution points to DNS records or resolver behavior.
+  wrong:
+    a: The VM Agent handles Azure guest management and does not correct a stale DNS answer.
+    b: A secure channel reset addresses a computer trust relationship, not hostname record correctness.
+    c: Disk initialization is unrelated and risks data loss.
+sources:
+- url: https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname
+  title: Resolve-DnsName (DnsClient) (Microsoft Learn)
+  checked: '2026-12-18'
+  expect:
+  - Resolve-DnsName
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

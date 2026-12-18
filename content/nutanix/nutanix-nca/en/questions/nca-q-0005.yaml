@@ -1,0 +1,31 @@
+id: nca-q-0005
+exam: nutanix-nca
+exam_version: "NCA 7.5"
+objective_ids: [nca-1.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An application requires a storage service and its design specifies shared file access for multiple clients."
+question: "Which Nutanix solution should the administrator investigate for the storage requirement?"
+options:
+  - { id: a, text: "Nutanix Unified Storage" }
+  - { id: b, text: "Nutanix Database Service" }
+  - { id: c, text: "Nutanix Kubernetes Platform" }
+  - { id: d, text: "Nutanix Move" }
+answer: [a]
+explanation:
+  correct: "Nutanix Unified Storage provides file, object, and block storage services. The stated shared file access requirement points to its file use case."
+  wrong:
+    b: "Nutanix Database Service supports database lifecycle operations, not general shared file storage."
+    c: "Nutanix Kubernetes Platform supports Kubernetes operations. It is not the storage service requested here."
+    d: "Nutanix Move supports workload migration. It does not provide file shares."
+sources:
+  - url: https://www.nutanix.com/products/cloud-platform
+    title: "Nutanix Cloud Platform"
+    checked: 2026-12-18
+    expect: ["Nutanix Unified Storage (NUS)", "file, objects, and block storage"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

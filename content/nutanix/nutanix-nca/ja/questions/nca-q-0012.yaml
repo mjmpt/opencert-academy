@@ -1,0 +1,16 @@
+id: nca-q-0012
+exam: nutanix-nca
+lang: ja
+scenario: "管理者は複数の登録済みクラスターの VM を管理しています。複数の Prism Element を対象にする管理範囲を確認する必要があります。"
+question: "この複数クラスターのビューにはどの管理プレーンを使いますか。"
+options:
+  - { id: a, text: "Prism Central" }
+  - { id: b, text: "ゲスト OS コンソール" }
+  - { id: c, text: "Nutanix Move" }
+  - { id: d, text: "Foundation" }
+explanation:
+  correct: "Prism Central は複数の Prism Element クラスターコントローラーを管理する管理プレーンです。Prism Element は単一クラスターの運用に使います。"
+  wrong:
+    b: "ゲスト OS コンソールは一つの VM 内の OS を管理し、複数の Nutanix クラスターは管理しません。"
+    c: "Nutanix Move はワークロード移行を支援し、複数クラスターの VM 管理ではありません。"
+    d: "Foundation は初期展開作業を支援し、継続的な複数クラスター管理ではありません。"
