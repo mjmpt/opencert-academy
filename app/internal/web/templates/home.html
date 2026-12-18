@@ -129,7 +129,7 @@
         <h3 class="vg-h" id="{{.Slug}}-h"><span>{{.Name}}</span><small>{{$.T "home.courses_n" (len .Items)}}</small></h3>
         <ol class="index card-grid">
         {{range .Items}}
-          <li{{if has .Langs $.Lang}} data-native{{end}} data-level="{{.Info.LevelBand}}"{{with .Exam.Aliases}} data-aliases="{{range $i, $a := .}}{{if $i}} {{end}}{{$a}}{{end}}"{{end}}{{if .Domains}} data-domains="{{range $i, $d := .Domains}}{{if $i}} {{end}}{{$d}}{{end}}"{{end}}>{{template "ixrow" (dict2 $ .)}}</li>
+          <li{{if has .Langs $.Lang}} data-native{{end}} data-level="{{.Info.LevelBand}}"{{with .Exam.Aliases}} data-aliases="{{join . " "}}"{{end}}{{if .Domains}} data-domains="{{range $i, $d := .Domains}}{{if $i}} {{end}}{{$d}}{{end}}"{{end}}>{{template "ixrow" (dict2 $ .)}}</li>
         {{end}}
         </ol>
       </section>

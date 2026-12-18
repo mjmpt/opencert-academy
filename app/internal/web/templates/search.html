@@ -23,7 +23,7 @@
 </div>
 {{end}}
 
-{{define "hit"}}{{$p := .P}}{{$h := .X}}<li><a href="{{$p.L (print "/exams/" $h.Exam.ID "/")}}">
+{{define "hit"}}{{$p := .P}}{{$h := .X}}<li{{with $h.Exam.Aliases}} data-aliases="{{join . " "}}"{{end}}><a href="{{$p.L (print "/exams/" $h.Exam.ID "/")}}">
   <span class="ix-code">{{if known $h.Exam.Code}}{{$h.Exam.Code}}{{else}}{{upper $h.Exam.ID}}{{end}}</span>
   <span class="ix-main"><b>{{$h.Exam.Name}}</b><small>{{$h.Exam.Vendor}} · {{$h.Info.Level}}</small>{{if $h.Info.Summary}}<span class="ix-sum"{{if ne $h.Info.Lang $p.Lang}} lang="{{htmllang $h.Info.Lang}}" dir="{{langdir $h.Info.Lang}}"{{end}}>{{$h.Info.Summary}}</span>{{end}}</span>
   <span class="ix-facts"></span>

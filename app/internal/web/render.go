@@ -44,10 +44,11 @@ type Page struct {
 
 // paletteItem is one row of the search palette: a course a learner can open.
 type paletteItem struct {
-	ID     string
-	Code   string // exam code where known, otherwise the uppercased exam ID
-	Name   string
-	Vendor string
+	ID      string
+	Code    string // exam code where known, otherwise the uppercased exam ID
+	Name    string
+	Vendor  string
+	Aliases string `json:",omitempty"`
 }
 
 // supportPages are the templates on which the support reminder may appear:
@@ -113,7 +114,7 @@ func (s *Server) buildPalette() []paletteItem {
 		if Known(e.Code) {
 			code = e.Code.String()
 		}
-		items = append(items, paletteItem{ID: e.ID, Code: code, Name: e.Name, Vendor: e.Vendor})
+		items = append(items, paletteItem{ID: e.ID, Code: code, Name: e.Name, Vendor: e.Vendor, Aliases: strings.Join(e.Aliases, " ")})
 	}
 	return items
 }
@@ -144,7 +145,7 @@ func (s *Server) parseTemplates() error {
 		"addf":     func(a, b float64) float64 { return a + b },
 		"sub":      func(a, b int) int { return a - b },
 		"mod":      func(a, b int) int { return a % b },
-		"lower":    strings.ToLower,
+		"join":     strings.Join,
 		"pct": func(a, b int) int {
 			if b == 0 {
 				return 0

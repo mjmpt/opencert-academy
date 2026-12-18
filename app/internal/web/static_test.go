@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"testing"
 
@@ -208,5 +209,12 @@ func TestStaticPalette(t *testing.T) {
 	_, script := c.get("/static/app.js")
 	if !strings.Contains(script, `"ID":"az-900"`) || strings.Contains(script, "/*OCA_PALETTE*/") {
 		t.Fatal("missing exported palette")
+	}
+	if !regexp.MustCompile(`"ID":"az-802"[^}]*"Aliases":"[^"]*HyperV`).MatchString(script) {
+		t.Error("shared palette lacks the Windows Server aliases")
+	}
+	_, search := c.get("/en/search/")
+	if !regexp.MustCompile(`data-aliases="[^"]*HyperV[^"]*"><a href="/en/exams/az-802/"`).MatchString(search) {
+		t.Error("static search lacks the Windows Server aliases")
 	}
 }

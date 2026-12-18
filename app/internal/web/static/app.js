@@ -472,7 +472,20 @@
   };
   var simForm = document.getElementById("simform");
   if (simForm) initSim(simForm);
-  window.OCA = { pager: initPager, sim: initSim };
+  // Match every query word against the course text and its registry aliases.
+  function courseMatcher(query) {
+    function normalize(text) {
+      return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+    }
+    var terms = normalize(query).split(/\s+/).filter(Boolean);
+    return function (row) {
+      if (!terms.length) return true;
+      var text = row.getAttribute("data-pal-text") || row.textContent;
+      var hay = normalize(text + " " + (row.getAttribute("data-aliases") || ""));
+      return terms.every(function (term) { return hay.indexOf(term) >= 0; });
+    };
+  }
+  window.OCA = { pager: initPager, sim: initSim, courseMatcher: courseMatcher };
 
   // ---------- support reminder ----------
   // A small card in the corner, never a blocking dialog. It counts only time
@@ -544,8 +557,7 @@
     var activeDomain = "all";
     var showingEl = document.querySelector("[data-showing]");
     var filterCatalog = function () {
-      var q = catInput ? catInput.value.trim().toLowerCase() : "";
-      var terms = q ? q.split(/\s+/) : [];
+      var matches = courseMatcher(catInput ? catInput.value : "");
       var activeVendor = vendorSelect ? vendorSelect.value : "all";
       var activeLevel = levelSelect ? levelSelect.value : "all";
       var totalShown = 0;
@@ -560,16 +572,13 @@
         for (var i = 0; i < rows.length; i++) {
           var row = rows[i];
           var band = row.getAttribute("data-level") || "intermediate";
-          var hay = ((row.textContent || "") + " " + (row.getAttribute("data-aliases") || "")).toLowerCase();
           var ok = activeLevel === "all" || band === activeLevel;
           if (nativeOnly && !row.hasAttribute("data-native")) ok = false;
           if (ok && activeDomain !== "all") {
             var doms = (row.getAttribute("data-domains") || "").split(/\s+/);
             if (doms.indexOf(activeDomain) < 0) ok = false;
           }
-          for (var j = 0; ok && j < terms.length; j++) {
-            if (hay.indexOf(terms[j]) < 0) { ok = false; break; }
-          }
+          if (ok) ok = matches(row);
           row.hidden = !ok;
           if (ok) shown++;
         }
@@ -748,7 +757,7 @@
         button.type = "button";
         button.setAttribute("data-pal-item", "");
         button.setAttribute("data-href", root + encodeURIComponent(exam.ID) + "/");
-        button.setAttribute("data-pal-text", [exam.Code, exam.Name, exam.Vendor].join(" ").toLowerCase());
+        button.setAttribute("data-pal-text", [exam.Code, exam.Name, exam.Vendor, exam.Aliases].join(" "));
         button.setAttribute("aria-selected", "false");
         ["Code", "Name", "Vendor"].forEach(function (key) {
           var span = doc.createElement("span");
@@ -775,13 +784,10 @@
       vis[active].scrollIntoView({ block: "nearest" });
     }
     function applyFilter() {
-      var q = (input.value || "").trim().toLowerCase();
-      var terms = q ? q.split(/\s+/) : [];
+      var matches = window.OCA.courseMatcher(input.value);
       var any = false;
       items.forEach(function (b, i) {
-        var hay = b.getAttribute("data-pal-text") || "";
-        var ok = true;
-        terms.forEach(function (t) { if (hay.indexOf(t) < 0) { ok = false; } });
+        var ok = matches(b);
         rows[i].hidden = !ok;
         if (ok) { any = true; }
       });
