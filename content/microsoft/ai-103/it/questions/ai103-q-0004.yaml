@@ -7,11 +7,10 @@ options:
   - { id: a, text: "Addestrare un nuovo foundation model" }
   - { id: b, text: "Costruire un workflow multi-agente" }
   - { id: c, text: "Eseguire il fine-tuning di un modello di chat sul testo delle fatture" }
-  - { id: d, text: "Un Foundry Tool predefinito per i documenti" }
-answer: [d]
+  - { id: d, text: "Il modello prebuilt-invoice di Document Intelligence" }
 explanation:
-  correct: "Quando il compito è comune e fisso, un Foundry Tool predefinito è più semplice, meno costoso e più prevedibile di un modello generico."
+  correct: "Estrae campi come la data di scadenza e l’importo dovuto e li restituisce come dati JSON strutturati."
   wrong:
-    a: "È lento e costoso per un compito comune e fisso."
+    a: "Non serve addestrare un foundation model per campi che il modello per le fatture estrae già."
     b: "L'orchestrazione aggiunge una complessità che il compito non richiede."
     c: "Il fine-tuning non è la prima scelta quando esiste già uno strumento predefinito."

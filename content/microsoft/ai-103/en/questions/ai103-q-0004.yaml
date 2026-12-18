@@ -12,18 +12,22 @@ options:
   - { id: a, text: "Train a new foundation model" }
   - { id: b, text: "Build a multi-agent workflow" }
   - { id: c, text: "Fine-tune a chat model on invoice text" }
-  - { id: d, text: "A prebuilt Foundry Tool for documents" }
+  - { id: d, text: "The prebuilt-invoice model in Document Intelligence" }
 answer: [d]
 explanation:
-  correct: "When the task is common and fixed, a prebuilt Foundry Tool is simpler, cheaper and more predictable than a general model."
+  correct: "It extracts fields such as the due date and amount due and returns them as structured JSON."
   wrong:
-    a: "This is slow and costly for a common, fixed task."
+    a: "Training a foundation model is unnecessary for fields the invoice model already extracts."
     b: "Orchestration adds complexity the task does not need."
     c: "Fine-tuning is not the first choice when a prebuilt tool exists."
 sources:
+  - url: https://learn.microsoft.com/en-us/azure/ai-services/document-intelligence/prebuilt/invoice?view=doc-intel-4.0.0
+    title: "Document Intelligence invoice model"
+    checked: 2026-12-18
+    expect: ["prebuilt-invoice", "amount due"]
   - url: https://learn.microsoft.com/en-us/azure/foundry/concepts/capabilities
     title: "Microsoft Foundry product and capability map"
-    checked: 2026-12-06
+    checked: 2026-12-18
     expect: ["Foundry Models", "Evaluations"]
 review:
   expert: { by: "", date: "" }

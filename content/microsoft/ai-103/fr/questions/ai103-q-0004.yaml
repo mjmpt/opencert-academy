@@ -7,11 +7,10 @@ options:
   - { id: a, text: "Entraîner un nouveau modèle de fondation" }
   - { id: b, text: "Construire un flux de travail multi-agents" }
   - { id: c, text: "Affiner un modèle de conversation sur le texte des factures" }
-  - { id: d, text: "Un Foundry Tool prêt à l'emploi pour les documents" }
-answer: [d]
+  - { id: d, text: "Le modèle prebuilt-invoice de Document Intelligence" }
 explanation:
-  correct: "Lorsque la tâche est courante et fixe, un Foundry Tool prêt à l'emploi est plus simple, moins coûteux et plus prévisible qu'un modèle général."
+  correct: "Il extrait des champs comme la date d’échéance et le montant dû et les renvoie sous forme de données JSON structurées."
   wrong:
-    a: "C'est lent et coûteux pour une tâche courante et fixe."
+    a: "Il est inutile d’entraîner un modèle de fondation pour des champs que le modèle de factures extrait déjà."
     b: "L'orchestration ajoute une complexité dont la tâche n'a pas besoin."
     c: "Le réglage fin n'est pas le premier choix lorsqu'un outil prêt à l'emploi existe."
