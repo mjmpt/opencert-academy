@@ -1,0 +1,20 @@
+id: pcd-q-0001
+exam: gcp-pcd
+lang: ja
+scenario: 保険会社は、需要が急増する小規模なHTTP見積もりAPIを運用しています。Kubernetesクラスタを保守せずに拡張でき、リクエストの状態は外部データベースに保存できます。別のスケジュール処理はレコードの照合後に終了します。
+question: 2つのワークロードの契約に最も合う基盤の組み合わせはどれですか。
+options:
+- id: a
+  text: APIをGKE Deployment、バッチをworker poolで実行する
+- id: b
+  text: どちらも最小インスタンス数を設定したCloud Run serviceで実行する
+- id: c
+  text: どちらもCompute Engine仮想マシンで実行する
+- id: d
+  text: APIをCloud Run service、バッチをCloud Run jobで実行する
+explanation:
+  correct: Cloud Run serviceはHTTPリクエストを処理し、受信量に合わせて拡張します。Cloud Run jobは処理を完了して終了するタスクに合います。外部データベースに共有状態を置くと、置き換え可能なインスタンスに状態を依存させずに済みます。
+  wrong:
+    a: GKEはAPIを実行できますが、シナリオにないKubernetes運用が増えます。worker poolは常時稼働するバックグラウンド処理向けであり、完了するスケジュール処理には合いません。
+    b: Cloud Run serviceはAPIに適していますが、バッチ処理は完了して終了する契約です。その処理にはjobが適しています。
+    c: Compute Engineで両方を実行できますが、ホスト制御の要件がないシナリオでは、VMのライフサイクルとOSの作業をチームが多く担うことになります。

@@ -1,0 +1,43 @@
+id: pcd-q-0011
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Cloud Run service needs one API password at runtime. Developers currently pass it as a Docker build argument, leaving it in image layers.
+question: What should the team change?
+options:
+- id: a
+  text: Store the credential in Secret Manager and grant the runtime service account access to that secret
+- id: b
+  text: Commit the password to a private source repository
+- id: c
+  text: Bake the password into a new image and restrict image download to developers
+- id: d
+  text: Give the runtime service account project Owner so it can retrieve any secret
+answer:
+- a
+explanation:
+  correct: Secret Manager stores versioned credentials separately from code and supports narrow IAM access.
+  wrong:
+    b: Private repositories still retain credentials in history and expose them to source readers.
+    c: Restricting image downloads does not remove the secret from the artifact or support safe rotation.
+    d: Project Owner is broader than the one secret access required.
+sources:
+- url: https://cloud.google.com/secret-manager/docs/overview
+  title: Secret Manager overview
+  checked: '2026-12-19'
+  expect:
+  - secret version
+  - Manage access to secrets
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

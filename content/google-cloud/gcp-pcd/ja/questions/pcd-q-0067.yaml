@@ -1,0 +1,20 @@
+id: pcd-q-0067
+exam: gcp-pcd
+lang: ja
+scenario: Cloud Run アプリケーションがBigQueryを呼び出す必要があります。
+question: 本番環境でクライアントライブラリはどのIDを使うべきですか？
+options:
+- id: a
+  text: Project Owner権限を持つCloud Build サービスアカウント
+- id: b
+  text: Application Default Credentials経由の専用実行時の環境サービスアカウント
+- id: c
+  text: プロジェクト APIが有効なので認証なしのリクエスト
+- id: d
+  text: ソースにコミットされた開発者のダウンロード済みサービスアカウントの鍵
+explanation:
+  correct: ADCは関連付けられたサービスアカウントなど、実行時の環境に適した認証情報を使用します。
+  wrong:
+    a: ビルド IDと実行時のIDは分けるべきであり、Owner権限も過剰です。
+    c: API有効化だけでは呼び出し元の認証や認可になりません。
+    d: コミットされた鍵は長期シークレットであり、デプロイ認証情報として不適切です。

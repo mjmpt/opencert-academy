@@ -118,6 +118,7 @@ certs:
   - { id: g-net, short: "Cloud Network Engineer", vendor: Google Cloud, name: "Professional Cloud Network Engineer", level: 3, domains: [networking, cloud], exam: google-cloud-network-engineer, url: "https://cloud.google.com/learn/certification/cloud-network-engineer" }
   - { id: g-de, short: "Data Engineer", vendor: Google Cloud, name: "Professional Data Engineer", level: 3, domains: [ai], exam: gcp-pde, url: "https://cloud.google.com/learn/certification" }
   - { id: g-mle, short: "ML Engineer", vendor: Google Cloud, name: "Professional Machine Learning Engineer", level: 3, domains: [ai], exam: gcp-pmle, url: "https://cloud.google.com/learn/certification" }
+  - { id: g-pcd, vendor: "Google Cloud", name: "Professional Cloud Developer", level: 3, domains: [cloud, development], exam: gcp-pcd, url: "https://cloud.google.com/learn/certification/cloud-developer" }
   - { id: g-pcdb, vendor: "Google Cloud", name: "Professional Cloud Database Engineer", level: 3, domains: [cloud, ai], exam: gcp-pcdb, url: "https://cloud.google.com/learn/certification/cloud-database-engineer" }
 
   # Cisco (support technician, associate, professional, expert)

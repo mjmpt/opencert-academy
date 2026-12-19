@@ -1,0 +1,43 @@
+id: pcd-q-0030
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Build pipeline must run unit tests, build a container, and publish it to Artifact Registry.
+question: How should the image be declared for Cloud Build output handling?
+options:
+- id: a
+  text: Build on a developer laptop and upload a mutable latest tag
+- id: b
+  text: Store the image inside a Cloud Storage text file and deploy it from there
+- id: c
+  text: Build the image and list its destination under the build configuration images field
+- id: d
+  text: Push with an explicit docker push command and omit the image output declaration
+answer:
+- c
+explanation:
+  correct: Cloud Build can publish images listed in the images field after the build completes.
+  wrong:
+    a: A laptop build is less repeatable and a mutable tag is not an immutable release identity.
+    b: Cloud Storage is not the container image repository in this design.
+    d: The explicit push path can omit Cloud Build output handling and provenance generation.
+sources:
+- url: https://cloud.google.com/build/docs/building/build-containers
+  title: Build container images with Cloud Build
+  checked: '2026-12-19'
+  expect:
+  - Dockerfile
+  - images field
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

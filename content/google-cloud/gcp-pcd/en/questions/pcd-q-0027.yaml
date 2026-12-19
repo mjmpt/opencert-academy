@@ -1,0 +1,43 @@
+id: pcd-q-0027
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A code assistant suggests retrying every API exception without a limit.
+question: What is the correct engineering response?
+options:
+- id: a
+  text: Accept the suggestion because generated code follows common patterns
+- id: b
+  text: Review the code, classify transient errors, cap attempts, and test idempotency before merging
+- id: c
+  text: Paste production tokens into the assistant to get more accurate code
+- id: d
+  text: Disable all tests so the generated code can be deployed sooner
+answer:
+- b
+explanation:
+  correct: Generated code requires review and tests; retry rules must match documented errors and operation safety.
+  wrong:
+    a: Generated code can make incorrect assumptions and remains the developer’s responsibility.
+    c: Production tokens and secrets should not be pasted into prompts.
+    d: Tests are needed to validate generated changes, especially failure behavior.
+sources:
+- url: https://cloud.google.com/gemini/docs/codeassist/overview
+  title: Gemini Code Assist overview
+  checked: '2026-12-19'
+  expect:
+  - Gemini Code Assist
+  - code completions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

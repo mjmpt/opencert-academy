@@ -1,0 +1,43 @@
+id: pcd-q-0051
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An application needs to stop receiving Service traffic while recovering from a temporary local overload, but the process should not restart.
+question: Which probe should fail?
+options:
+- id: a
+  text: Readiness probe
+- id: b
+  text: Liveness probe
+- id: c
+  text: A kubelet process check that deletes the Pod
+- id: d
+  text: Startup probe
+answer:
+- a
+explanation:
+  correct: Readiness failure removes the Pod from ready Service endpoints without requiring a restart.
+  wrong:
+    b: Liveness failure can cause the container to restart.
+    c: Deleting the Pod is not the probe behavior needed for temporary recovery.
+    d: Startup probes cover application initialization.
+sources:
+- url: https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/
+  title: Kubernetes probes
+  checked: '2026-12-19'
+  expect:
+  - readiness probe
+  - liveness probe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

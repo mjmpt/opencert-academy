@@ -1,0 +1,43 @@
+id: pcd-q-0040
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer needs to test application request serialization against a local service-shaped API, but not production IAM.
+question: Which test environment is most appropriate?
+options:
+- id: a
+  text: Only a live production project
+- id: b
+  text: A mock that bypasses the client library entirely
+- id: c
+  text: A snapshot assertion with no client request
+- id: d
+  text: A supported local emulator, followed by separate cloud integration tests for IAM
+answer:
+- d
+explanation:
+  correct: An emulator can exercise local service-shaped requests; cloud tests are still required for IAM and managed behavior.
+  wrong:
+    a: Production is not an appropriate development test target.
+    b: Bypassing the client avoids validating its request construction.
+    c: A snapshot does not test serialization or client behavior.
+sources:
+- url: https://cloud.google.com/firestore/docs/emulator
+  title: Firestore emulator
+  checked: '2026-12-19'
+  expect:
+  - in-memory emulator
+  - Google Cloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

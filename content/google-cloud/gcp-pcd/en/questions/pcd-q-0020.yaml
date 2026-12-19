@@ -1,0 +1,43 @@
+id: pcd-q-0020
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A shipment service reads the latest committed status immediately after updating it. The architect is comparing Firestore reads with a distributed relational transaction service.
+question: Which statement is supported by the documented consistency models?
+options:
+- id: a
+  text: Firestore provides strongly consistent reads, while Spanner provides external consistency for transactions
+- id: b
+  text: BigQuery provides the transactional consistency required for each status update
+- id: c
+  text: Both services require the application to wait for an arbitrary replication delay before reading its own write
+- id: d
+  text: Cloud Storage object listing is the recommended consistency model for relational updates
+answer:
+- a
+explanation:
+  correct: Firestore documents strong consistency for reads, and Spanner documents external consistency for transactions.
+  wrong:
+    b: BigQuery is not the online transactional service in this scenario.
+    c: This incorrectly asserts a required arbitrary delay for the named services.
+    d: Object listing is not a relational transaction model.
+sources:
+- url: https://cloud.google.com/firestore/native/docs/understand-reads-writes-scale
+  title: Firestore reads and writes at scale
+  checked: '2026-12-19'
+  expect:
+  - strong consistency
+  - latest version of the data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

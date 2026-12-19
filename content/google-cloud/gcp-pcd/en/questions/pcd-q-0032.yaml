@@ -1,0 +1,43 @@
+id: pcd-q-0032
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A release policy requires proof that an image came from the approved repository and builder.
+question: Which evidence should the pipeline validate?
+options:
+- id: a
+  text: A vulnerability scan result alone
+- id: b
+  text: The service account name embedded in the container environment
+- id: c
+  text: A mutable image tag and the developer’s statement
+- id: d
+  text: Cloud Build provenance for the exact image digest
+answer:
+- d
+explanation:
+  correct: Provenance records verifiable build information such as source and builder for an artifact.
+  wrong:
+    a: Scanning checks known vulnerabilities, not which source and builder produced the image.
+    b: An environment variable does not attest to the artifact build process.
+    c: A tag and statement do not provide verifiable build lineage.
+sources:
+- url: https://cloud.google.com/build/docs/securing-builds/generate-validate-build-provenance
+  title: Generate and validate build provenance
+  checked: '2026-12-19'
+  expect:
+  - Build provenance is a collection of verifiable data
+  - images field
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

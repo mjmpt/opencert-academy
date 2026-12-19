@@ -1,0 +1,43 @@
+id: pcd-q-0066
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A create request times out after the server may have committed it. The API supports idempotency keys.
+question: What should the client use on retry?
+options:
+- id: a
+  text: The same idempotency key for the same logical operation
+- id: b
+  text: A new random key for every attempt
+- id: c
+  text: No key and a new resource name
+- id: d
+  text: A longer timeout and unlimited concurrent retries
+answer:
+- a
+explanation:
+  correct: Reusing the same key allows the API to identify retries of the same logical create.
+  wrong:
+    b: A new key can create a second resource.
+    c: A new resource name explicitly changes the operation and risks duplication.
+    d: Longer timeouts and concurrent retries amplify load and do not resolve ambiguity.
+sources:
+- url: https://cloud.google.com/storage/docs/retry-strategy
+  title: Retry strategy
+  checked: '2026-12-19'
+  expect:
+  - exponential backoff
+  - idempotent
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

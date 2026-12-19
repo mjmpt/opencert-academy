@@ -1,0 +1,42 @@
+id: pcd-q-0005
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer needs to calculate multi-year sales trends across billions of purchase events. The application also serves current order status to customers with low latency.
+question: Which design separates the analytical workload from online order serving?
+options:
+- id: a
+  text: Use a Memorystore cache as the only durable source for orders and sales history
+- id: b
+  text: Store event rows in Cloud Storage and use object listing as the analytical query engine
+- id: c
+  text: Use BigQuery for large aggregations and a transactional datastore for current order requests
+- id: d
+  text: Send all customer status requests to BigQuery because it stores the events
+answer:
+- c
+explanation:
+  correct: BigQuery is built for analytics over large datasets. A separate transactional store can serve current order lookups according to the online application's access and latency requirements.
+  wrong:
+    a: Memorystore is an in-memory data store used for patterns such as caching. It should not be treated as the only durable record for orders and history.
+    b: Cloud Storage stores objects. Listing objects does not provide the analytical query model needed for multi-year aggregations.
+    d: BigQuery contains the analytical events, but that alone does not make it the right low-latency transactional serving path.
+sources:
+- url: https://cloud.google.com/bigquery/docs/introduction
+  title: BigQuery overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - cloud-based data warehouse
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

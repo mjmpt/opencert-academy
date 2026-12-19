@@ -1,0 +1,43 @@
+id: pcd-q-0038
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A unit test passes, but the team needs to confirm that its deployed service account can publish to the test topic.
+question: Which test is required?
+options:
+- id: a
+  text: A test using a developer identity with project Editor
+- id: b
+  text: A cloud integration test that invokes the service using its runtime identity
+- id: c
+  text: A second unit test with a mock that always returns success
+- id: d
+  text: A source formatter check
+answer:
+- b
+explanation:
+  correct: A real integration test using the runtime identity validates the actual IAM and service configuration.
+  wrong:
+    a: A developer identity with broad access masks missing runtime permissions.
+    c: A mock does not verify the cloud permission boundary.
+    d: Formatting checks do not call Pub/Sub or validate authorization.
+sources:
+- url: https://cloud.google.com/docs/cloud-approach-to-change
+  title: Google Cloud approach to change
+  checked: '2026-12-19'
+  expect:
+  - unit tests
+  - integration tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

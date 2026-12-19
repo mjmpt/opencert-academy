@@ -1,0 +1,20 @@
+id: pcd-q-0026
+exam: gcp-pcd
+lang: ja
+scenario: チームは個別に設定したノートパソコンでなくマネージドワークステーションを使い、すべての開発者に同じIDE ツールと非公開依存関係アクセスを提供したいと考えています。
+question: 最も適したサービスはどれですか。
+options:
+- id: a
+  text: すべてのビルド用にCloud Shellを常設full IDE環境として使う
+- id: b
+  text: Artifact Registryを対話型editorとして使う
+- id: c
+  text: 開発者ごとにスケジュールを作るCloud Schedulerを使う
+- id: d
+  text: 標準ワークステーション設定のCloud Workstationsを使う
+explanation:
+  correct: Cloud Workstationsはチーム向けマネージド開発環境を一貫して設定できます。
+  wrong:
+    a: Cloud Shellは対話タスクに使えますが記載された標準化永続的なチームワークステーションではありません。
+    b: Artifact Registryは成果物を保存しIDE ワークスペースは提供しません。
+    c: Cloud Schedulerはスケジュールでジョブを開始し開発環境ではありません。

@@ -1,0 +1,43 @@
+id: pcd-q-0058
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Run application connects to Cloud SQL and scales to several instances. Each instance currently creates a fresh connection for every request.
+question: What should the team change?
+options:
+- id: a
+  text: Use the documented connector path and a bounded per-instance connection pool
+- id: b
+  text: Open unlimited connections so Cloud Run can scale freely
+- id: c
+  text: Embed the developer database password in the image
+- id: d
+  text: Use a BigQuery client for transactional order writes
+answer:
+- a
+explanation:
+  correct: A documented connection path and bounded pool protect database access as instances scale.
+  wrong:
+    b: Unlimited connections can exhaust the database connection budget.
+    c: Credentials should not be embedded in the image.
+    d: BigQuery is an analytics warehouse, not the online transaction store.
+sources:
+- url: https://cloud.google.com/sql/docs/mysql/connect-run
+  title: Connect Cloud Run to Cloud SQL
+  checked: '2026-12-19'
+  expect:
+  - Cloud SQL Auth Proxy
+  - Cloud Run
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

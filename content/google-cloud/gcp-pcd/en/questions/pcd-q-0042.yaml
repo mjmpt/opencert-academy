@@ -1,0 +1,43 @@
+id: pcd-q-0042
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A private Cloud Run service is called by one internal service account.
+question: Which least-privilege role should the caller receive on the target service?
+options:
+- id: a
+  text: Cloud Run Invoker
+- id: b
+  text: Project Owner
+- id: c
+  text: Storage Object Viewer
+- id: d
+  text: Cloud Run Admin
+answer:
+- a
+explanation:
+  correct: The caller needs the Cloud Run Invoker role to invoke the private service.
+  wrong:
+    b: Project Owner is excessive and grants unrelated project administration.
+    c: Storage Object Viewer grants object read access, not service invocation.
+    d: Admin can manage the service and is broader than invocation.
+sources:
+- url: https://cloud.google.com/run/docs/authenticating/overview
+  title: Cloud Run authentication overview
+  checked: '2026-12-19'
+  expect:
+  - Cloud Run Invoker role
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

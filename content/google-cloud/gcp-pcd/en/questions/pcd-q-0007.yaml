@@ -1,0 +1,43 @@
+id: pcd-q-0007
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A reconciliation container runs as a Cloud Run job. It writes the report, starts an HTTP server, and waits until the task times out.
+question: How should the developer signal completion?
+options:
+- id: a
+  text: Return HTTP 200 on the configured port
+- id: b
+  text: Set the task timeout to the expected report duration
+- id: c
+  text: Exit with zero after success and a nonzero code on failure
+- id: d
+  text: Write a success message and wait for shutdown
+answer:
+- c
+explanation:
+  correct: Cloud Run jobs use process exit status to distinguish success from failure. The container can exit once it has persisted the report.
+  wrong:
+    a: An HTTP response completes a request to a service. The job still has a running process.
+    b: A timeout terminates the task as a failure and can interrupt a slow write.
+    d: A log entry records progress but leaves the task running.
+sources:
+- url: https://cloud.google.com/run/docs/container-contract
+  title: Cloud Run container runtime contract
+  checked: '2026-12-19'
+  expect:
+  - exit code 0
+  - non-zero exit code
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

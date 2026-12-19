@@ -1,0 +1,43 @@
+id: pcd-q-0054
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A client currently calls a Pod IP directly. Rolling updates change Pod addresses and break the client.
+question: Which Kubernetes object should provide a stable target?
+options:
+- id: a
+  text: A namespace with no Service
+- id: b
+  text: A Service selecting the application Pods
+- id: c
+  text: A ConfigMap containing the last Pod IP
+- id: d
+  text: A readiness probe on each client
+answer:
+- b
+explanation:
+  correct: A Service provides a stable network abstraction for selected Pods.
+  wrong:
+    a: A namespace organizes names but does not create a network endpoint.
+    c: A ConfigMap with an ephemeral IP becomes stale during rescheduling.
+    d: A probe reports health but does not provide service discovery.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/service
+  title: Kubernetes Services in GKE
+  checked: '2026-12-19'
+  expect:
+  - Service
+  - Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

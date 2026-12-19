@@ -1,0 +1,43 @@
+id: pcd-q-0018
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A mobile application frequently reads a customer profile with a flexible set of fields. Each profile is retrieved as one unit, while activity history can grow without bound.
+question: Which Firestore schema is most suitable?
+options:
+- id: a
+  text: Keep bounded profile fields in a document and store unbounded activity records in a subcollection
+- id: b
+  text: Store each profile field in an unrelated bucket object
+- id: c
+  text: Use a BigQuery table as the primary low-latency profile store
+- id: d
+  text: Append all activity to one ever-growing profile document
+answer:
+- a
+explanation:
+  correct: Firestore documents and collections support document-oriented reads, while a subcollection separates growing child records.
+  wrong:
+    b: Object storage does not support the application’s document queries and update behavior.
+    c: BigQuery is designed for analytical queries rather than primary low-latency application reads.
+    d: An ever-growing document couples large history reads and writes to the profile record.
+sources:
+- url: https://cloud.google.com/firestore/docs/data-model
+  title: Firestore data model
+  checked: '2026-12-19'
+  expect:
+  - organized into collections
+  - key-value pairs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

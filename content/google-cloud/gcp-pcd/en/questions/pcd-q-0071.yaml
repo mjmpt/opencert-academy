@@ -1,0 +1,43 @@
+id: pcd-q-0071
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An observability assistant suggests increasing Cloud Run maximum instances during an outage. Database connections are already at their limit.
+question: What should the operator do?
+options:
+- id: a
+  text: Disable database connection limits
+- id: b
+  text: Paste production credentials into the assistant for a better answer
+- id: c
+  text: Verify the suggestion against database and service telemetry before changing capacity
+- id: d
+  text: Apply the recommendation immediately because the assistant can inspect alerts
+answer:
+- c
+explanation:
+  correct: AI assistance can suggest hypotheses, but operators must verify capacity effects against telemetry.
+  wrong:
+    a: Removing limits can worsen the outage and does not address the capacity mismatch.
+    b: Credentials must not be shared with a prompt tool.
+    d: Generated recommendations can be incomplete or wrong and may amplify downstream pressure.
+sources:
+- url: https://cloud.google.com/stackdriver/docs
+  title: Google Cloud Observability overview
+  checked: '2026-12-19'
+  expect:
+  - Google Cloud Observability
+  - Cloud Monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

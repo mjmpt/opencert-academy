@@ -1,0 +1,20 @@
+id: pcd-q-0034
+exam: gcp-pcd
+lang: ja
+scenario: Cloud Build ステップがコンテナイメージを公開します。
+question: 対象 Artifact Registry リポジトリへ書き込みアクセスを持つべきIDはどれですか。
+options:
+- id: a
+  text: Unauthenticated アプリケーション呼び出し元
+- id: b
+  text: Project Owner権限を持つ全開発者
+- id: c
+  text: 必要リポジトリに範囲した専用ビルドサービスアカウント
+- id: d
+  text: プロジェクト内すべてのCloud Run 実行時の環境アカウント
+explanation:
+  correct: 成果物公開にはビルダー IDの範囲付き書き込みアクセスが必要です。
+  wrong:
+    a: Unauthenticated 呼び出し元は成果物を公開するべきではありません。
+    b: Ownerはプロジェクト全体に過剰な権限を付与します。
+    d: 実行時のIDはデプロイイメージを読み取りまたは利用し、通常リポジトリ書き込みアクセスは不要です。

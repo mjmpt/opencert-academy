@@ -1,0 +1,43 @@
+id: pcd-q-0048
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Run receiver processes a task delivered by an authenticated queue.
+question: Which identities should be configured separately?
+options:
+- id: a
+  text: Make the service public so identities are not needed
+- id: b
+  text: Use one developer credential for both delivery and runtime data access
+- id: c
+  text: The runtime identity needs Invoker on itself, and the queue needs database Owner
+- id: d
+  text: The queue caller identity needs Invoker, while the receiver runtime identity needs downstream resource access
+answer:
+- d
+explanation:
+  correct: The caller invokes the receiver; the runtime identity accesses the receiver’s downstream resources.
+  wrong:
+    a: Public invocation removes the intended authentication boundary.
+    b: A human credential should not replace workload identities.
+    c: These permissions are assigned to the wrong actors and Owner is excessive.
+sources:
+- url: https://cloud.google.com/run/docs/authenticating/overview
+  title: Cloud Run authentication overview
+  checked: '2026-12-19'
+  expect:
+  - Cloud Run Invoker role
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

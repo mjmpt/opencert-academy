@@ -1,0 +1,43 @@
+id: pcd-q-0002
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform group runs dozens of containerized services. Teams need Kubernetes APIs, custom scheduling, sidecars, and shared cluster policies. The group accepts responsibility for configuring workload resources and cluster capacity.
+question: Which platform best fits these requirements?
+options:
+- id: a
+  text: Compute Engine because containers cannot run on managed services
+- id: b
+  text: GKE because the workloads depend on Kubernetes control and primitives
+- id: c
+  text: Cloud Run jobs because custom scheduling is only available to jobs
+- id: d
+  text: Cloud Run services because every container workload needs an HTTP endpoint
+answer:
+- b
+explanation:
+  correct: GKE is a managed Kubernetes implementation and supports deploying and operating containerized applications at scale. The need for Kubernetes APIs and workload primitives justifies accepting its wider configuration surface.
+  wrong:
+    a: Compute Engine can host containers, but the scenario requires Kubernetes APIs. GKE supplies a managed Kubernetes platform for that requirement.
+    c: Cloud Run jobs are run-to-completion tasks. They do not provide the Kubernetes scheduling and controller model described.
+    d: Cloud Run can run containers, but the statement that every container needs an HTTP endpoint is false. The scenario specifically requires Kubernetes control and custom scheduling.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+  title: GKE overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - GKE overview
+  - containerized applications at scale
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

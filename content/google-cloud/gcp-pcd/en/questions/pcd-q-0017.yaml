@@ -1,0 +1,43 @@
+id: pcd-q-0017
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A support ticket contains an unexpired Cloud Storage signed URL for a private image. The ticket is visible to a contractor who has no bucket IAM role.
+question: Why should the team redact the URL immediately?
+options:
+- id: a
+  text: The contractor can use the signature to list every object
+- id: b
+  text: The URL exposes the signing account’s private key
+- id: c
+  text: The link grants permanent bucket access
+- id: d
+  text: Anyone with the URL can use it within its signed scope while valid
+answer:
+- d
+explanation:
+  correct: The signature authorizes the specified request for a limited time. An unintended recipient can use the same URL.
+  wrong:
+    a: The signature covers a specific request. Changing the resource or operation changes what must be signed.
+    b: A signature can authorize a request without disclosing the private key used to sign it.
+    c: The signature has a validity period and does not create a permanent IAM binding.
+sources:
+- url: https://cloud.google.com/storage/docs/access-control/signed-urls
+  title: Signed URLs for Cloud Storage
+  checked: '2026-12-19'
+  expect:
+  - time-limited access
+  - Anyone in possession of the signed URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

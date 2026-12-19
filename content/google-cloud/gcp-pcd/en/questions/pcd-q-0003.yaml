@@ -1,0 +1,49 @@
+id: pcd-q-0003
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An online claims portal serves users in several continents. The service runs in two regions, and the team wants a common internet entry point that can route HTTP requests and move traffic away from unhealthy regional backends.
+question: Which design element addresses the global traffic entry and regional backend selection?
+options:
+- id: a
+  text: A regional internal passthrough load balancer in each region
+- id: b
+  text: A global external Application Load Balancer with healthy regional backends
+- id: c
+  text: Cloud Run session affinity between instances in both regions
+- id: d
+  text: A single-zone Compute Engine instance group with autoscaling
+answer:
+- b
+explanation:
+  correct: A global external Application Load Balancer provides an internet-facing global entry point and can route requests among regional backends based on health and routing configuration.
+  wrong:
+    a: Regional internal load balancers are for internal access and do not provide the requested common external global HTTP entry point.
+    c: Session affinity routes a client's sequential requests to an instance. It does not create a global entry point or provide cross-region failover.
+    d: A single-zone group does not meet the two-region requirement and does not provide global HTTP routing.
+sources:
+- url: https://cloud.google.com/load-balancing/docs/load-balancing-overview
+  title: Cloud Load Balancing overview (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - single anycast IP address
+  - automatic multi-region failover
+  - Layer 7-based load balancing
+- url: https://cloud.google.com/run/docs/configuring/session-affinity
+  title: Set session affinity for services (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - route sequential requests from a client to the same Cloud Run revision instance
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

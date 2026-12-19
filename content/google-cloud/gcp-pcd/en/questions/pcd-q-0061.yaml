@@ -1,0 +1,43 @@
+id: pcd-q-0061
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A client may retry an object upload after a timeout. The retry must not overwrite an object another request created at the same path.
+question: What should the write include?
+options:
+- id: a
+  text: A request to disable object versioning for all buckets
+- id: b
+  text: A generation-match precondition for create-only behavior
+- id: c
+  text: A public-read ACL on the bucket
+- id: d
+  text: A random new object name for every retry
+answer:
+- b
+explanation:
+  correct: A create-only generation precondition prevents overwriting an object that already exists.
+  wrong:
+    a: Versioning configuration does not replace an operation precondition.
+    c: Public ACLs do not control overwrite concurrency and expose data.
+    d: Random names create duplicate logical objects on retry.
+sources:
+- url: https://cloud.google.com/storage/docs/objects
+  title: Objects in Cloud Storage
+  checked: '2026-12-19'
+  expect:
+  - Objects are immutable
+  - object name
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

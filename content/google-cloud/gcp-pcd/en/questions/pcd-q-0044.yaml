@@ -1,0 +1,43 @@
+id: pcd-q-0044
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new API route is public, but each customer must only read records belonging to its own account.
+question: Which control should enforce this rule?
+options:
+- id: a
+  text: Rely only on the Cloud Run public endpoint setting
+- id: b
+  text: Allow access when the caller knows the record ID
+- id: c
+  text: Authenticate the user and perform record-level authorization in the application
+- id: d
+  text: Use a request rate limit as the customer identity check
+answer:
+- c
+explanation:
+  correct: The application must enforce the authenticated user authorization for each requested record.
+  wrong:
+    a: Public or private invocation controls endpoint reachability, not per-customer record access.
+    b: Record IDs are not credentials and must not act as authorization.
+    d: Rate limits control request volume, not identity or ownership.
+sources:
+- url: https://cloud.google.com/api-gateway/docs/about-api-gateway
+  title: About API Gateway
+  checked: '2026-12-19'
+  expect:
+  - well-defined REST API
+  - authorization
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

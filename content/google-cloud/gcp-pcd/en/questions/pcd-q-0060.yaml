@@ -1,0 +1,43 @@
+id: pcd-q-0060
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Billing and dispatch must each receive every order event and maintain independent backlog state.
+question: Which Pub/Sub design fits?
+options:
+- id: a
+  text: Store messages in a database table without a consumer checkpoint
+- id: b
+  text: Use one subscription shared by both so each receives every message
+- id: c
+  text: Publish directly to one Cloud Run service that calls both systems synchronously
+- id: d
+  text: Create a separate subscription for each independent consumer
+answer:
+- d
+explanation:
+  correct: Each independent consumer group needs its own subscription to receive its own copy and manage delivery state.
+  wrong:
+    a: A table without explicit delivery state is an ad hoc queue with unclear retry semantics.
+    b: Subscribers on one subscription compete for messages rather than both receiving each message.
+    c: Synchronous fan-out couples the publisher response to both consumers.
+sources:
+- url: https://cloud.google.com/pubsub/docs/pubsub_overview
+  title: Pub/Sub overview
+  checked: '2026-12-19'
+  expect:
+  - asynchronous and scalable messaging service
+  - decouples services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

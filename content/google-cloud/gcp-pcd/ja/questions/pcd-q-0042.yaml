@@ -1,0 +1,20 @@
+id: pcd-q-0042
+exam: gcp-pcd
+lang: ja
+scenario: 非公開 Cloud Runサービスを、1つの内部サービスアカウントから呼び出します。
+question: 対象サービスを呼び出すために必要な最小限のロールはどれですか。
+options:
+- id: a
+  text: Cloud Run Invoker
+- id: b
+  text: Project Owner
+- id: c
+  text: Storage Object Viewer
+- id: d
+  text: Cloud Run Admin
+explanation:
+  correct: 非公開サービスを呼び出すには、呼び出し元にCloud Run Invoker ロールが必要です。
+  wrong:
+    b: Project Ownerは過剰な権限で、関係のないプロジェクト管理も許可します。
+    c: Storage Object Viewerはオブジェクトの読み取り権限であり、サービスの呼び出し権限ではありません。
+    d: Adminはサービスを管理でき、呼び出しだけに必要な権限より広範です。

@@ -1,0 +1,43 @@
+id: pcd-q-0024
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A developer wants to test Firestore request serialization locally without writing fixtures into a shared project.
+question: Which approach is appropriate?
+options:
+- id: a
+  text: Use a fake service account key with a public project
+- id: b
+  text: Assume the emulator proves production IAM and quota behavior
+- id: c
+  text: Use the production project but delete all records after each test
+- id: d
+  text: Run the Firestore emulator and keep separate cloud integration tests for IAM and managed behavior
+answer:
+- d
+explanation:
+  correct: The emulator supports local development tests, while real cloud tests are still needed for IAM and managed-service behavior.
+  wrong:
+    a: A public project and fake key do not provide a valid or secure test environment.
+    b: An emulator is not a full replica of production IAM, quotas, or service configuration.
+    c: Deleting shared records is unsafe and can affect other developers.
+sources:
+- url: https://cloud.google.com/firestore/docs/emulator
+  title: Firestore emulator
+  checked: '2026-12-19'
+  expect:
+  - in-memory emulator
+  - Google Cloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

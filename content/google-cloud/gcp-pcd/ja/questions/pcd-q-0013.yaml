@@ -1,0 +1,20 @@
+id: pcd-q-0013
+exam: gcp-pcd
+lang: ja
+scenario: 非公開 Cloud Run 受信側は1つの内部のサービスからだけ呼び出しを受け取ります。実行時のIDは別途Cloud Storage バケットを読みます。
+question: 適切なIAM 設定はどれですか。
+options:
+- id: a
+  text: 両サービスアカウントへプロジェクト Editorを付与する
+- id: b
+  text: Unauthenticated 呼び出しを許可しソース IPだけ確認する
+- id: c
+  text: 呼び出し元サービスアカウントに受信側のCloud Run Invokerを付与し、実行時の環境サービスアカウントには必要なバケットアクセスだけを付与する
+- id: d
+  text: 実行時の環境サービスアカウントへInvoker、すべての呼び出し元へストレージ Adminを付与する
+explanation:
+  correct: 呼び出し元は受信側の呼び出し権限が必要で、受信側実行時のIDは別にデータへアクセスします。
+  wrong:
+    a: Editorは呼び出しとオブジェクトアクセス双方に過剰な権限です。
+    b: IP 確認は呼び出し元を認証せずサービスを公開にします。
+    d: 権限の付与先が誤っておりストレージ Adminも必要範囲より広すぎます。

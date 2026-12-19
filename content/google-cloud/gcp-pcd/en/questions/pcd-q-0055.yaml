@@ -1,0 +1,43 @@
+id: pcd-q-0055
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A container is frequently terminated after its memory use rises with larger input files.
+question: Which configuration should the team review?
+options:
+- id: a
+  text: Only the HPA CPU target
+- id: b
+  text: Measured memory requests and limits plus input-size behavior
+- id: c
+  text: Only the Kubernetes Service selector
+- id: d
+  text: Cloud Run traffic percentage
+answer:
+- b
+explanation:
+  correct: Memory limits can cause container termination, and resource values should reflect measured workload needs.
+  wrong:
+    a: CPU autoscaling targets do not explain a memory limit termination.
+    c: A Service selector controls traffic targets, not memory consumption.
+    d: Cloud Run traffic splitting is unrelated to GKE container memory.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/deployment
+  title: GKE Deployments
+  checked: '2026-12-19'
+  expect:
+  - Deployment
+  - Pods
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

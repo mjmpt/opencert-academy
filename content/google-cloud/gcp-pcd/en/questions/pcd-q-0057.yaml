@@ -1,0 +1,43 @@
+id: pcd-q-0057
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A rollout shows new Pods as Running, but the application has not loaded its configuration and cannot serve requests.
+question: Which state should the Service use to avoid routing traffic too early?
+options:
+- id: a
+  text: Pod readiness
+- id: b
+  text: Pod phase Running alone
+- id: c
+  text: Node Ready only
+- id: d
+  text: Deployment object created
+answer:
+- a
+explanation:
+  correct: A readiness probe determines whether a Pod should receive Service traffic.
+  wrong:
+    b: Running indicates the container is executing, not that it is ready to serve.
+    c: Node readiness only indicates node health.
+    d: A Deployment object can exist while its Pods are not ready.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/troubleshooting/crashloopbackoff-events
+  title: Troubleshoot CrashLoopBackOff events in GKE
+  checked: '2026-12-19'
+  expect:
+  - CrashLoopBackOff
+  - liveness probe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

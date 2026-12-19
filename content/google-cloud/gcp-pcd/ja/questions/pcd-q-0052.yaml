@@ -1,0 +1,20 @@
+id: pcd-q-0052
+exam: gcp-pcd
+lang: ja
+scenario: HPA 対象は平均CPU 使用率を使いますが、DeploymentにCPU リクエストがありません。
+question: チームは最初に何を修正すべきですか？
+options:
+- id: a
+  text: HPAの最大レプリカ数を無制限に増やす
+- id: b
+  text: ポートを増やしたKubernetes Serviceを作成する
+- id: c
+  text: コンテナに実測に基づくCPU リクエストを宣言する
+- id: d
+  text: CPU リクエストを設定せずメモリ上限だけを追加する
+explanation:
+  correct: CPU 使用率対象の計算はリソースリクエストに依存します。
+  wrong:
+    a: 無制限の最大は下流依存関係を過負荷にする可能性があり、指標入力の欠落も解消しません。
+    b: Service ポートはHPAのリソース計算に影響しません。
+    d: メモリ上限は対象が使うCPU リクエストの代わりになりません。

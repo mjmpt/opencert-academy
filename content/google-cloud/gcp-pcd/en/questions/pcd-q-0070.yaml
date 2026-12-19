@@ -1,0 +1,43 @@
+id: pcd-q-0070
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team has many repeated exceptions and wants to group similar errors before inspecting an individual occurrence.
+question: Which service is designed for this?
+options:
+- id: a
+  text: Error Reporting
+- id: b
+  text: Cloud Storage lifecycle management
+- id: c
+  text: Artifact Registry
+- id: d
+  text: Cloud Scheduler
+answer:
+- a
+explanation:
+  correct: Error Reporting groups recurring exceptions for investigation.
+  wrong:
+    b: Lifecycle management transitions or deletes objects.
+    c: Artifact Registry stores build artifacts.
+    d: Scheduler starts jobs on a schedule.
+sources:
+- url: https://cloud.google.com/error-reporting/docs
+  title: Error Reporting documentation
+  checked: '2026-12-19'
+  expect:
+  - aggregates and displays errors
+  - root causes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

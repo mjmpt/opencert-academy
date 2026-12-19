@@ -1,0 +1,43 @@
+id: pcd-q-0031
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A staging image passed tests, but a mutable tag was later moved to a different image before production deployment.
+question: What should the release use?
+options:
+- id: a
+  text: The immutable image digest that passed staging
+- id: b
+  text: A new image rebuilt from the same commit without retesting
+- id: c
+  text: The tag name alone because it was used in the test report
+- id: d
+  text: The newest image found in the repository
+answer:
+- a
+explanation:
+  correct: A digest identifies the exact image content that passed validation.
+  wrong:
+    b: Rebuilding may change build inputs and produces a distinct artifact that was not tested.
+    c: A mutable tag can point to different content over time.
+    d: Repository recency does not establish that the image was approved.
+sources:
+- url: https://cloud.google.com/artifact-registry/docs/docker/pushing-and-pulling
+  title: Push and pull images
+  checked: '2026-12-19'
+  expect:
+  - retrieve container images
+  - Docker or Podman
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

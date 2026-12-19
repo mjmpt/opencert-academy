@@ -1,0 +1,20 @@
+id: pcd-q-0047
+exam: gcp-pcd
+lang: ja
+scenario: サービスは安定した公開 REST 契約を持ち、トラフィック管理と認可を設定できるマネージド APIの窓口を必要としています。
+question: この役割に設計された製品はどれですか？
+options:
+- id: a
+  text: API Gateway
+- id: b
+  text: Cloud Scheduler
+- id: c
+  text: Cloud Runジョブ
+- id: d
+  text: Cloud Storage バケット
+explanation:
+  correct: API Gatewayは、対応するREST API向けのマネージド窓口と関連制御を提供します。
+  wrong:
+    b: Cloud Schedulerは定期的な時刻に処理を起動します。
+    c: Cloud Runジョブは完了して終了する有限の処理を実行します。
+    d: バケットはオブジェクトを保存するもので、API 経路を管理しません。

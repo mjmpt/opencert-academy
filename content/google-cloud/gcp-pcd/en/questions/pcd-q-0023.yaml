@@ -1,0 +1,43 @@
+id: pcd-q-0023
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses envelope encryption for exported records. Application data is encrypted with a data key, and a managed service protects that data key.
+question: Which key relationship describes envelope encryption?
+options:
+- id: a
+  text: A service account password encrypts the data key and replaces IAM authorization
+- id: b
+  text: The application stores the plaintext data key beside every unencrypted record
+- id: c
+  text: The key encryption key encrypts each user request while the data key authenticates the workload
+- id: d
+  text: A data encryption key encrypts the data, and a key encryption key protects the data key
+answer:
+- d
+explanation:
+  correct: Envelope encryption uses a DEK for data and a KEK to protect the DEK.
+  wrong:
+    a: A service account password is not an encryption key-management design.
+    b: Storing a plaintext DEK defeats the key-wrapping protection.
+    c: The roles are reversed and keys do not authenticate workload identity.
+sources:
+- url: https://cloud.google.com/kms/docs/envelope-encryption
+  title: Envelope encryption
+  checked: '2026-12-19'
+  expect:
+  - data encryption key
+  - key encryption key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

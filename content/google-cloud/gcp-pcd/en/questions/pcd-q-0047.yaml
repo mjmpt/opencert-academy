@@ -1,0 +1,43 @@
+id: pcd-q-0047
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A service has a stable public REST contract and needs a managed API front door with traffic management and authorization configuration.
+question: Which product is designed for this role?
+options:
+- id: a
+  text: API Gateway
+- id: b
+  text: Cloud Scheduler
+- id: c
+  text: Cloud Run job
+- id: d
+  text: Cloud Storage bucket
+answer:
+- a
+explanation:
+  correct: API Gateway provides a managed front door for supported REST APIs and related controls.
+  wrong:
+    b: Cloud Scheduler starts work on a recurring time schedule.
+    c: A Cloud Run job performs finite work to completion.
+    d: A bucket stores objects and does not manage API routes.
+sources:
+- url: https://cloud.google.com/api-gateway/docs/about-api-gateway
+  title: About API Gateway
+  checked: '2026-12-19'
+  expect:
+  - well-defined REST API
+  - traffic management, authorization, and monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

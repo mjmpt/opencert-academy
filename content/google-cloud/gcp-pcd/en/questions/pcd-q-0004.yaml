@@ -1,0 +1,43 @@
+id: pcd-q-0004
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A payments platform must update related account records transactionally. It also needs horizontal scale and strong consistency across a distributed database. The team is comparing managed Google Cloud data stores.
+question: Which datastore best matches the stated transaction and consistency requirements?
+options:
+- id: a
+  text: Cloud Storage, using object metadata to update related account records
+- id: b
+  text: BigQuery, using analytical queries as the transaction interface
+- id: c
+  text: Spanner, using relational transactions and its documented consistency model
+- id: d
+  text: Firestore, because a document database always provides relational joins across records
+answer:
+- c
+explanation:
+  correct: Spanner supports relational transactions and external consistency for distributed workloads. The stated requirement is transactional and consistency-sensitive.
+  wrong:
+    a: Cloud Storage holds objects and metadata. It does not provide relational transactions across account records.
+    b: BigQuery is an analytics data platform. It is not the application transaction interface described in this scenario.
+    d: Firestore is document-oriented. The option makes an unsupported claim about relational joins and does not identify the stated distributed relational transaction requirement.
+sources:
+- url: https://cloud.google.com/spanner/docs/transactions
+  title: Transactions overview (Spanner, Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - all operations in a transaction are atomic
+  - external consistency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

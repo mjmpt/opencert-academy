@@ -1,0 +1,43 @@
+id: pcd-q-0050
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A new Pod needs several minutes to load its model before it can serve.
+question: Which Kubernetes probe should delay readiness and liveness checks during initialization?
+options:
+- id: a
+  text: A service account token probe
+- id: b
+  text: Startup probe
+- id: c
+  text: Readiness probe only
+- id: d
+  text: Liveness probe only
+answer:
+- b
+explanation:
+  correct: A startup probe protects slow initialization by delaying readiness and liveness checks until startup succeeds.
+  wrong:
+    a: A service account token is not a Kubernetes health probe type.
+    c: Readiness controls traffic eligibility after startup and does not replace startup protection.
+    d: Liveness detects a stuck container and may restart it; it should not be used as the startup delay.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/troubleshooting/crashloopbackoff-events
+  title: Troubleshoot CrashLoopBackOff events in GKE
+  checked: '2026-12-19'
+  expect:
+  - CrashLoopBackOff
+  - liveness probe
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

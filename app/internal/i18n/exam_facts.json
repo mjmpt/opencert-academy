@@ -221,6 +221,9 @@
   "DVA-C03, in use beginning 2026-12-01": {
     "*": "DVA-C03 (2026-12-01)"
   },
+  "English exam guide PDF, no version number or date printed": {
+    "ja": "英語版試験ガイド PDF（版番号と日付の記載なし）"
+  },
   "English exam guide PDF, no version number or date printed (guide mentions securing AI workloads and Gemini Enterprise Agent Platform)": {
     "ja": "AI ワークロード、Gemini Enterprise Agent Platform"
   },

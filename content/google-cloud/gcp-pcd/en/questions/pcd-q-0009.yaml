@@ -1,0 +1,43 @@
+id: pcd-q-0009
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A SaaS team is testing a new Cloud Run revision. It wants to limit initial user exposure and move all traffic back quickly if errors rise.
+question: Which release control should the team use?
+options:
+- id: a
+  text: Deploy the revision and immediately route all traffic to it
+- id: b
+  text: Keep the old revision artifact but do not configure revision traffic
+- id: c
+  text: Send a small percentage of traffic to the new revision, compare telemetry, and increase only after review
+- id: d
+  text: Replace the service URL with a new endpoint and ask users to choose
+answer:
+- c
+explanation:
+  correct: Cloud Run supports gradual traffic rollout among revisions and can route traffic back to a prior revision.
+  wrong:
+    a: A full cutover exposes every request before the team evaluates the candidate.
+    b: Keeping an artifact without routing control does not limit candidate exposure.
+    d: A second URL pushes version selection to clients and does not provide a centrally managed traffic split.
+sources:
+- url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+  title: Rollouts, rollbacks, and traffic migration
+  checked: '2026-12-19'
+  expect:
+  - Gradual roll out for revisions
+  - percentages must add up to 100
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

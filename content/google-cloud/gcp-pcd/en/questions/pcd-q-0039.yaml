@@ -1,0 +1,43 @@
+id: pcd-q-0039
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Build integration test creates a temporary Pub/Sub subscription and then fails.
+question: What should the pipeline do?
+options:
+- id: a
+  text: Run cleanup for test-owned resources after both success and failure
+- id: b
+  text: Reuse the production subscription for the next test
+- id: c
+  text: Delete all subscriptions in the project
+- id: d
+  text: Skip cleanup so the failed resource remains available forever
+answer:
+- a
+explanation:
+  correct: Integration test resources should be isolated and cleaned up even after failure.
+  wrong:
+    b: Production resources should not be test fixtures.
+    c: Deleting unrelated project resources is unsafe.
+    d: Persistent leftovers create cost and contaminate future tests.
+sources:
+- url: https://cloud.google.com/build/docs/overview
+  title: Cloud Build overview
+  checked: '2026-12-19'
+  expect:
+  - build config file
+  - Cloud Build executes your build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

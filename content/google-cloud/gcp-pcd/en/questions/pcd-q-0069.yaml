@@ -1,0 +1,43 @@
+id: pcd-q-0069
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A latency percentile rises across all requests, and the on-call team needs to locate the slow dependency in one request.
+question: Which signal should it inspect next?
+options:
+- id: a
+  text: Only the Cloud Run revision count
+- id: b
+  text: An Error Reporting group with no occurrence context
+- id: c
+  text: A distributed trace linked by the request trace ID
+- id: d
+  text: A deployment tag without request spans
+answer:
+- c
+explanation:
+  correct: A trace shows spans and timing across the request path and dependencies.
+  wrong:
+    a: Revision count is not dependency timing evidence.
+    b: An aggregate error group may not explain a slow successful request.
+    d: A release tag alone does not show where request time was spent.
+sources:
+- url: https://cloud.google.com/trace/docs/trace-context
+  title: Trace context
+  checked: '2026-12-19'
+  expect:
+  - trace context
+  - trace ID
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

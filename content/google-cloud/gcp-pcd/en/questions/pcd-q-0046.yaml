@@ -1,0 +1,43 @@
+id: pcd-q-0046
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API uses a long processing task that regularly exceeds the request deadline. The caller only needs an execution identifier.
+question: What should the service do?
+options:
+- id: a
+  text: Keep the HTTP request open indefinitely
+- id: b
+  text: Move the task into a Cloud Run health probe
+- id: c
+  text: Retry the same request synchronously from the client until it finishes
+- id: d
+  text: Persist or enqueue the work, return an execution identifier, and process asynchronously
+answer:
+- d
+explanation:
+  correct: A durable asynchronous handoff avoids keeping the user request open for long-running work.
+  wrong:
+    a: An unbounded request can exhaust connection and client resources.
+    b: Health probes should not perform business processing.
+    c: Repeated synchronous calls do not model durable background execution.
+sources:
+- url: https://cloud.google.com/tasks/docs/dual-overview
+  title: Cloud Tasks overview
+  checked: '2026-12-19'
+  expect:
+  - Cloud Tasks
+  - outside of your main application flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

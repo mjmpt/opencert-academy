@@ -1,0 +1,43 @@
+id: pcd-q-0019
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An analyst previews an unclustered BigQuery table with SELECT * LIMIT 100. The query still processes large payload columns that the analyst never reads.
+question: Which change reduces the bytes scanned for this preview?
+options:
+- id: a
+  text: Sort by timestamp before applying the limit
+- id: b
+  text: Hide payload columns in the result viewer
+- id: c
+  text: Lower the result limit to ten rows
+- id: d
+  text: Select only the identifiers and timestamps needed
+answer:
+- d
+explanation:
+  correct: Explicit projection excludes the payload columns from the read. A row limit alone does not provide that saving.
+  wrong:
+    a: Sorting can add work and still requests every payload column.
+    b: The viewer hides data after the query has already read it.
+    c: Returning fewer rows does not restrict which columns the scan reads.
+sources:
+- url: https://cloud.google.com/bigquery/docs/best-practices-performance-compute
+  title: Optimize query computation
+  checked: '2026-12-19'
+  expect:
+  - Control projection
+  - SELECT * EXCEPT
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

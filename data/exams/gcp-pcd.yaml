@@ -1,0 +1,111 @@
+# Google Cloud Professional Cloud Developer. Exam facts checked on 2026-12-19.
+# Google does not print a guide version, exam code, passing score, or retirement date.
+exams:
+  - id: gcp-pcd
+    vendor: Google Cloud
+    name: "Professional Cloud Developer"
+    code: "not stated (Google identifies the exam by certification name)"
+    version: "English exam guide PDF, no version number or date printed"
+    target_for_content: true
+    exam_languages: [en, ja]
+    language_notes: "The certification page lists English and Japanese. No additional exam languages are confirmed there."
+    question_count: "50-60"
+    question_types: [multiple choice]
+    duration_minutes: 120
+    passing_score: "not stated"
+    aliases: ["Google Cloud Developer", "Cloud Developer", "PCD"]
+    practice: { questions: 60, minutes: 120, percent: true, pass: 70, estimated: [questions, pass], note: "Google states 50-60 questions and 2 hours but does not publish a passing score. Each practice exam draws 60 questions from a pool of 72. The 70% practice target is an OCA estimate, not Google's scoring rule." }
+    price_usd: "$200 (plus tax where applicable)"
+    retirement: "not stated on the current certification page or exam guide"
+    status: live
+    level: professional
+    checked: 2026-12-19
+    notes: "Google lists no prerequisites and recommends 3+ years of industry experience, including 1+ years designing and managing solutions using Google Cloud. Certification validity is 2 years."
+    sources:
+      - https://cloud.google.com/learn/certification/cloud-developer
+      - https://services.google.com/fh/files/misc/professional_cloud_developer_exam_guide_english.pdf
+    domains:
+      - id: gcp-pcd-1
+        name: "Design highly scalable, secure, and reliable cloud-native applications"
+        weight: "~32%"
+        objectives:
+          - id: gcp-pcd-1.1
+            name: "Design high-performing applications and APIs"
+            skills:
+              - { id: gcp-pcd-1.1.1, name: "Choose compute platforms for workload requirements" }
+              - { id: gcp-pcd-1.1.2, name: "Design container, geographic distribution, load balancing, session affinity, and caching choices" }
+              - { id: gcp-pcd-1.1.3, name: "Create APIs and apply rate limiting, authentication, and observability" }
+              - { id: gcp-pcd-1.1.4, name: "Integrate asynchronous services and event-driven components" }
+              - { id: gcp-pcd-1.1.5, name: "Set resource requirements and optimize cost and utilization" }
+              - { id: gcp-pcd-1.1.6, name: "Plan data replication, failover, and traffic splitting" }
+              - { id: gcp-pcd-1.1.7, name: "Orchestrate services with managed workflow and scheduling tools" }
+          - id: gcp-pcd-1.2
+            name: "Design secure applications"
+            skills:
+              - { id: gcp-pcd-1.2.1, name: "Apply retention and organization policies" }
+              - { id: gcp-pcd-1.2.2, name: "Protect services, identify and remediate vulnerabilities, and secure software artifacts" }
+              - { id: gcp-pcd-1.2.3, name: "Manage secrets, credentials, encryption keys, and workload identity" }
+              - { id: gcp-pcd-1.2.4, name: "Authenticate applications and service-to-service requests" }
+              - { id: gcp-pcd-1.2.5, name: "Apply least-privilege service account access and secure network communication" }
+          - id: gcp-pcd-1.3
+            name: "Store and access data"
+            skills:
+              - { id: gcp-pcd-1.3.1, name: "Choose storage and database services for data shape, volume, and performance" }
+              - { id: gcp-pcd-1.3.2, name: "Design structured and unstructured data schemas" }
+              - { id: gcp-pcd-1.3.3, name: "Account for consistency and replication behavior" }
+              - { id: gcp-pcd-1.3.4, name: "Grant object access with signed URLs and deliver data to analytics and AI workloads" }
+      - id: gcp-pcd-2
+        name: "Build and test applications"
+        weight: "~23%"
+        objectives:
+          - id: gcp-pcd-2.1
+            name: "Set up a development environment"
+            skills:
+              - { id: gcp-pcd-2.1.1, name: "Emulate Google Cloud services for local development and unit tests" }
+              - { id: gcp-pcd-2.1.2, name: "Use Cloud SDK, Cloud Code, Gemini Cloud Assist, Cloud Shell, and Cloud Workstations" }
+              - { id: gcp-pcd-2.1.3, name: "Configure IDE integrations and AI-assisted development tools" }
+          - id: gcp-pcd-2.2
+            name: "Build applications"
+            skills:
+              - { id: gcp-pcd-2.2.1, name: "Build and store application containers with Cloud Build and Artifact Registry" }
+              - { id: gcp-pcd-2.2.2, name: "Configure and validate build provenance" }
+          - id: gcp-pcd-2.3
+            name: "Test applications"
+            skills:
+              - { id: gcp-pcd-2.3.1, name: "Write and run unit tests, including appropriate AI coding assistance" }
+              - { id: gcp-pcd-2.3.2, name: "Run automated integration tests in Cloud Build" }
+      - id: gcp-pcd-3
+        name: "Configure cloud-native applications for deployment"
+        weight: "~24%"
+        objectives:
+          - id: gcp-pcd-3.1
+            name: "Deploy applications to Cloud Run"
+            skills:
+              - { id: gcp-pcd-3.1.1, name: "Deploy an application from source code" }
+              - { id: gcp-pcd-3.1.2, name: "Invoke services and configure event triggers and receivers" }
+              - { id: gcp-pcd-3.1.3, name: "Version, expose, and secure application APIs" }
+          - id: gcp-pcd-3.2
+            name: "Deploy containers to GKE"
+            skills:
+              - { id: gcp-pcd-3.2.1, name: "Deploy and configure containerized applications" }
+              - { id: gcp-pcd-3.2.2, name: "Configure Kubernetes health checks and horizontal autoscaling" }
+      - id: gcp-pcd-4
+        name: "Integrate applications with Google Cloud services"
+        weight: "~21%"
+        objectives:
+          - id: gcp-pcd-4.1
+            name: "Integrate applications with data and storage services"
+            skills:
+              - { id: gcp-pcd-4.1.1, name: "Manage datastore connections and read or write application data" }
+              - { id: gcp-pcd-4.1.2, name: "Publish and consume data with messaging services" }
+          - id: gcp-pcd-4.2
+            name: "Consume Google Cloud APIs"
+            skills:
+              - { id: gcp-pcd-4.2.1, name: "Enable services and call APIs with supported clients and protocols" }
+              - { id: gcp-pcd-4.2.2, name: "Batch, filter, paginate, cache, and retry API requests appropriately" }
+              - { id: gcp-pcd-4.2.3, name: "Use service accounts for Cloud API calls" }
+          - id: gcp-pcd-4.3
+            name: "Troubleshoot and observe applications"
+            skills:
+              - { id: gcp-pcd-4.3.1, name: "Instrument and diagnose applications with metrics, logs, and traces" }
+              - { id: gcp-pcd-4.3.2, name: "Use Error Reporting, trace IDs, and AI-assisted observability" }

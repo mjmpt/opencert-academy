@@ -1,0 +1,43 @@
+id: pcd-q-0014
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company places sensitive Cloud Storage projects behind a service perimeter. A developer says the perimeter replaces IAM grants.
+question: Which statement correctly describes the controls?
+options:
+- id: a
+  text: The perimeter encrypts data and removes the need for IAM
+- id: b
+  text: The perimeter grants object read access to every user inside the organization
+- id: c
+  text: The perimeter restricts supported service access paths, while IAM still grants principals resource permissions
+- id: d
+  text: The perimeter automatically blocks every possible internet data transfer
+answer:
+- c
+explanation:
+  correct: VPC Service Controls add boundaries for supported Google Cloud services and complement IAM authorization.
+  wrong:
+    a: Perimeters do not encrypt data or replace IAM policy.
+    b: A perimeter is not a grant of object permissions.
+    d: Service perimeters cover supported service paths, not every possible exfiltration channel.
+sources:
+- url: https://cloud.google.com/vpc-service-controls/docs/overview
+  title: VPC Service Controls overview
+  checked: '2026-12-19'
+  expect:
+  - service perimeter
+  - data exfiltration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

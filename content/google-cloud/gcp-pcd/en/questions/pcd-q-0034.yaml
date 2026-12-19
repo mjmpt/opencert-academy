@@ -1,0 +1,43 @@
+id: pcd-q-0034
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Build step publishes a container image.
+question: Which identity should receive write access to the target Artifact Registry repository?
+options:
+- id: a
+  text: The unauthenticated application caller
+- id: b
+  text: All developers with project Owner
+- id: c
+  text: The dedicated build service account, scoped to the required repository
+- id: d
+  text: Every Cloud Run runtime account in the project
+answer:
+- c
+explanation:
+  correct: The builder identity needs scoped write access to publish the artifact.
+  wrong:
+    a: An unauthenticated caller should not publish artifacts.
+    b: Owner grants excessive project-wide authority.
+    d: Runtime identities read or use deployed images and do not generally need repository write access.
+sources:
+- url: https://cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts
+  title: Configure a user-specified service account
+  checked: '2026-12-19'
+  expect:
+  - service account
+  - least privilege
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

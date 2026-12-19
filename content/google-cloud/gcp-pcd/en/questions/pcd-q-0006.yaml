@@ -1,0 +1,43 @@
+id: pcd-q-0006
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A delivery portal lets an authorized customer download one proof-of-delivery image without creating a Google account. The application should grant access only for the time needed to complete the download.
+question: What should the application provide after checking the customer's entitlement?
+options:
+- id: a
+  text: A BigQuery dataset link because signed URLs require a user account
+- id: b
+  text: The bucket's service account key embedded in the portal page
+- id: c
+  text: A signed URL for the specific Cloud Storage object with a limited expiration
+- id: d
+  text: A permanent public IAM binding on the entire bucket
+answer:
+- c
+explanation:
+  correct: A signed URL can grant time-limited access to a specific Cloud Storage resource. The application should authorize the customer before issuing it and protect the URL as a bearer capability.
+  wrong:
+    a: BigQuery is for analytics, not object download. A signed URL can be used by a person who does not have a Google account.
+    b: A service account key is a credential, not a customer download mechanism. Exposing it would grant broader access than the requested object permission.
+    d: A permanent public bucket binding exposes more data and lasts beyond the requested download window.
+sources:
+- url: https://cloud.google.com/storage/docs/access-control/signed-urls
+  title: Signed URLs (Cloud Storage, Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - time-limited access
+  - Anyone in possession of the signed URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

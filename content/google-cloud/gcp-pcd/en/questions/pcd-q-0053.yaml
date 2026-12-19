@@ -1,0 +1,43 @@
+id: pcd-q-0053
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: HPA requests more replicas, but new Pods remain Pending because nodes have no available CPU.
+question: Which capacity mechanism should be checked?
+options:
+- id: a
+  text: Pub/Sub message ordering
+- id: b
+  text: The Deployment’s image tag only
+- id: c
+  text: Cloud Run revision traffic splitting
+- id: d
+  text: Cluster or node capacity scaling, separately from HPA replica scaling
+answer:
+- d
+explanation:
+  correct: HPA changes Pod replica count; cluster capacity must provide nodes where those Pods can run.
+  wrong:
+    a: Message ordering does not affect scheduler capacity.
+    b: An image tag does not create node resources.
+    c: Revision traffic splitting controls Cloud Run, not GKE node placement.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/horizontalpodautoscaler
+  title: Horizontal Pod Autoscaling in GKE
+  checked: '2026-12-19'
+  expect:
+  - Horizontal Pod Autoscaling
+  - resource requests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

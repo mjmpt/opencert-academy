@@ -1,0 +1,20 @@
+id: pcd-q-0049
+exam: gcp-pcd
+lang: ja
+scenario: チームはKubernetes Deployment、Service、プローブ、コントローラを使いたい一方、クラスタインフラの管理をGoogleに任せたいと考えています。
+question: どのGKE モードが最も適していますか？
+options:
+- id: a
+  text: Cloud Runジョブ
+- id: b
+  text: Autopilot
+- id: c
+  text: 管理対象外のノードプールを使うStandard
+- id: d
+  text: Compute Engine マネージドインスタンスグループ
+explanation:
+  correct: GKE AutopilotはKubernetes ワークロードを実行しつつ、クラスタインフラの管理をより多く担います。
+  wrong:
+    a: Cloud RunジョブはKubernetes APIやコントローラを提供しません。
+    c: Standardはより多くの制御を提供しますが、ノード管理の責任も増えます。
+    d: マネージドインスタンスグループはVM グループであり、GKE クラスタモードではありません。
