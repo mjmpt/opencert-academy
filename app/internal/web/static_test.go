@@ -1,6 +1,7 @@
 package web
 
 import (
+	"encoding/json"
 	"io"
 	"log/slog"
 	"os"
@@ -67,6 +68,50 @@ func TestStaticPages(t *testing.T) {
 	_, body := c.get("/ar/exams/clf-c02/practice/")
 	if !strings.Contains(body, "/data/q/ar/clf-c02.json") {
 		t.Error("ar practice page does not load the Arabic question file")
+	}
+}
+
+func TestSharedLessonAssets(t *testing.T) {
+	c := staticEnv(t).client()
+	const root = "/en/exams/az-900/lessons/"
+	_, first := c.get(root + "az900-l-1.1/")
+	_, second := c.get(root + "az900-l-1.2/")
+	for _, inline := range []string{`data-i18n=`, `class="osec"`, `id="tpl-icons"`} {
+		if strings.Contains(first, inline) {
+			t.Errorf("repeated markup %s", inline)
+		}
+	}
+	for _, want := range []string{`class="prose"`, `data-outline-fallback href="/en/exams/az-900/"`, `class="kc"`} {
+		if !strings.Contains(second, want) {
+			t.Errorf("missing lesson content %s", want)
+		}
+	}
+	asset := func(name string) string {
+		t.Helper()
+		path := regexp.MustCompile(`/static/[0-9a-f]{12}-` + regexp.QuoteMeta(name)).FindString(first)
+		if path == "" || !strings.Contains(second, path) {
+			t.Fatalf("lessons do not share a versioned %s", name)
+		}
+		resp, body := c.get(path)
+		if resp.StatusCode != 200 {
+			t.Fatalf("%s returned %d", path, resp.StatusCode)
+		}
+		return body
+	}
+	if ui := asset("ui-en.js"); !strings.Contains(ui, `"lesson.complete_next":`) || !strings.Contains(ui, `"palette.label":`) {
+		t.Error("missing shared labels")
+	}
+	if icons := asset("icons.svg"); !strings.Contains(icons, `id="logo"`) || !strings.Contains(icons, `id="check"`) {
+		t.Error("missing shared icons")
+	}
+	asset("static.js")
+	js := asset("outline-en-az-900.js")
+	var rows []outlineRow
+	if err := json.Unmarshal([]byte(strings.TrimSuffix(strings.TrimPrefix(js, "window.ocaOutline="), ";\n")), &rows); err != nil {
+		t.Fatal(err)
+	}
+	if len(rows) < 3 || rows[0].Section == "" || rows[0].Module == "" || rows[0].Title == "" || rows[2].ID != "az900-l-1.2" || !rows[2].Check {
+		t.Error("incomplete course outline")
 	}
 }
 
@@ -147,7 +192,7 @@ func TestPathsHref(t *testing.T) {
 }
 
 // TestStaticExport writes the whole site and checks that every internal link
-// resolves. It takes about half a minute and 300 MB, so it runs only when
+// resolves. It writes the full catalog, so it runs only when
 // OCA_TEST_EXPORT=1 (the Pages workflow runs the same check on every build).
 func TestStaticExport(t *testing.T) {
 	if os.Getenv("OCA_TEST_EXPORT") != "1" {
@@ -188,6 +233,37 @@ func TestStaticExport(t *testing.T) {
 		}
 		if !strings.Contains(string(page), "Content-Security-Policy") || !strings.Contains(string(page), `class="disclaimer"`) {
 			t.Errorf("%s missing CSP or trademark disclaimer", file)
+		}
+	}
+	// Saved courses must include the outline and, for untranslated courses,
+	// the dictionary of the fallback language under the same base path.
+	for _, lang := range i18n.Supported {
+		data, err := os.ReadFile(filepath.Join(out, "data/c", lang+".json"))
+		if err != nil {
+			t.Fatal(err)
+		}
+		var courses map[string]staticCourse
+		if err := json.Unmarshal(data, &courses); err != nil {
+			t.Fatal(err)
+		}
+		for id, course := range courses {
+			native := lang
+			if len(course.Lessons) > 0 && strings.HasPrefix(course.Lessons[0][2], "/b/en/") {
+				native = "en"
+			}
+			if native != lang && course.UI != "/b"+srv.asset("ui-"+native+".js") {
+				t.Fatalf("%s/%s missing fallback dictionary", lang, id)
+			}
+			if course.Outline != "/b"+srv.asset("outline-"+native+"-"+id+".js") {
+				t.Fatalf("%s/%s incorrect outline", lang, id)
+			}
+			for _, url := range []string{course.Outline, course.UI} {
+				if url != "" {
+					if _, err := os.Stat(filepath.Join(out, strings.TrimPrefix(url, "/b/"))); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
 		}
 	}
 	security, err := os.ReadFile(filepath.Join(out, ".well-known/security.txt"))

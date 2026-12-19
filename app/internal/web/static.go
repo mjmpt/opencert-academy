@@ -106,7 +106,7 @@ func (p *Page) JSONT(keys ...string) string {
 // StaticCSP is the meta Content-Security-Policy of the static pages.
 func (p *Page) StaticCSP() string { return staticCSP }
 
-// staticKeys are the strings every static page hands to static.js.
+// staticKeys are the shared labels in each browser dictionary.
 var staticKeys = []string{
 	"static.remind_h", "static.remind_p", "static.save", "static.later", "static.saved",
 	"static.nostore_h", "static.nostore_p", "static.risk_h", "static.risk_p", "static.progress",
@@ -114,10 +114,10 @@ var staticKeys = []string{
 	"course.done_of", "course.continue", "course.start", "course.continue_with", "course.start_with",
 	"course.all_done", "course.all_done_p", "search.none", "theme.label",
 	"course.week_label", "course.week_goal", "home.card_pct",
+	"lesson.kc_title", "course.min", "lesson.finish_h", "lesson.finish_p", "lesson.finish_last",
+	"lesson.complete_next", "lesson.complete", "lesson.completed", "lesson.done_p", "lesson.next", "lesson.undo",
+	"palette.label", "palette.placeholder", "palette.empty", "palette.move", "palette.open", "palette.anywhere",
 }
-
-// StaticI18n is the JSON of staticKeys for this page's language.
-func (p *Page) StaticI18n() string { return p.JSONT(staticKeys...) }
 
 // practiceKeys are the strings the practice page needs to build a simulation
 // and its result in the browser.
@@ -194,7 +194,6 @@ func (s *Server) practiceStatic(w http.ResponseWriter, r *http.Request) {
 	}
 	p.D["exam"] = e
 	p.D["qlang"] = qlang
-	p.D["i18n"] = p.JSONT(practiceKeys...)
 	// The pager controls differ between the modes; both are on the page and
 	// static.js takes the one it needs.
 	for _, m := range []string{"exam", "learn"} {
@@ -271,11 +270,13 @@ type staticCourse struct {
 	Href    string      `json:"h"`
 	Lessons [][3]string `json:"l"` // id, title, page
 	Langs   []string    `json:"langs"`
+	Outline string      `json:"outline,omitempty"`
+	UI      string      `json:"ui,omitempty"`
 	QSrc    string      `json:"q,omitempty"` // question file
 }
 
 var (
-	linkAttr = regexp.MustCompile(`(\s(?:href|src|action|data-href|data-src)=")(/[^"]*)"`)
+	linkAttr = regexp.MustCompile(`(\s(?:href|src|action|data-href|data-src|data-icons)=")(/[^"]*)"`)
 	lessonRe = regexp.MustCompile(`^/([a-z-]+)/exams/([^/]+)/lessons/(.*)$`)
 	cssURL   = regexp.MustCompile(`url\("/`)
 )
@@ -490,6 +491,14 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 				}
 				sc.QSrc = base + "/data/q/" + ql + "/" + e.ID + ".json"
 			}
+			nativeLang := l
+			if !native[l][e.ID] {
+				nativeLang = "en"
+			}
+			sc.Outline = base + s.asset("outline-"+nativeLang+"-"+e.ID+".js")
+			if nativeLang != l {
+				sc.UI = base + s.asset("ui-"+nativeLang+".js")
+			}
 			idx[e.ID] = sc
 		}
 		if err := writeJSON("data/c/"+l+".json", idx); err != nil {
@@ -497,6 +506,11 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 		}
 	}
 
+	for name, b := range s.shared {
+		if err := write("static/"+s.assetFile(name), b); err != nil {
+			return res, err
+		}
+	}
 	// Static assets. The stylesheet's font URLs carry the base path.
 	err := fs.WalkDir(staticFS, "static", func(p string, d fs.DirEntry, err error) error {
 		if err != nil || d.IsDir() {
@@ -515,7 +529,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			// every page.
 			return write("sw.js", bytes.ReplaceAll(b, []byte("__BASE__"), []byte(base)))
 		}
-		return write("static/"+name, b)
+		return write("static/"+s.assetFile(name), b)
 	})
 	if err != nil {
 		return res, err
@@ -579,7 +593,7 @@ func (s *Server) rootPage(base string) []byte {
 		`<link rel="icon" href="` + base + `/static/icon.svg" type="image/svg+xml">` +
 		`<link rel="stylesheet" href="` + base + `/static/style.css?v=` + s.assets["style.css"] + `">` +
 		`<script src="` + base + `/static/boot.js?v=` + s.assets["boot.js"] + `"></script>` +
-		`<script src="` + base + `/static/static.js?v=` + s.assets["static.js"] + `" defer></script></head>` +
+		`<script src="` + base + s.asset("static.js") + `" defer></script></head>` +
 		`<body data-root-langs><main class="wrap page"><h1>OpenCert Academy</h1><ul class="langpick">`)
 	for _, l := range i18n.Supported {
 		fmt.Fprintf(&b, `<li><a href="%s/%s/" lang="%s" dir="%s" data-lang="%s">%s</a></li>`, base, l, i18n.HTMLLang(l), i18n.Dir(l), l, i18n.Name(l))

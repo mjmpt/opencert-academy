@@ -2,6 +2,18 @@ package main
 
 import "testing"
 
+func TestPagesSpace(t *testing.T) {
+	for size, want := range map[int64]string{
+		590_860_000:   "GitHub Pages estimate: 409.1 MB left of 1 GB",
+		1_000_000_000: "GitHub Pages estimate: 0.0 MB left of 1 GB",
+		1_001_900_000: "GitHub Pages estimate: 1.9 MB over the 1 GB site limit",
+	} {
+		if got := pagesSpace(size); got != want {
+			t.Errorf("pagesSpace(%d) = %q, want %q", size, got, want)
+		}
+	}
+}
+
 func TestStaticURLs(t *testing.T) {
 	for _, base := range []string{"", "/opencert-academy", "/courses/preview"} {
 		if err := validateStaticURLs(base, "https://github.com/example/repo"); err != nil {

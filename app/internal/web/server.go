@@ -82,6 +82,7 @@ type Server struct {
 	// legalSHA holds the SHA-256 (hex) of each served legal Markdown file.
 	legalSHA map[string]string
 	palette  []paletteItem
+	shared   map[string][]byte // browser-only dictionaries and course outlines
 	assets   map[string]string // file name -> content hash for cache busting
 	mux      *http.ServeMux
 	pop      popularCache // "most popular" ranking, refreshed hourly
@@ -106,6 +107,11 @@ func New(cfg Config, lib *content.Library, st *store.Store, m mail.Mailer, breac
 	}
 	if err := s.parseTemplates(); err != nil {
 		return nil, err
+	}
+	if s.cfg.Static {
+		if err := s.sharedAssets(); err != nil {
+			return nil, err
+		}
 	}
 	s.routes()
 	return s, nil
@@ -541,6 +547,15 @@ func (s *Server) loadAssets() error {
 
 func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	name := r.PathValue("file")
+	if s.cfg.Static {
+		if _, key, ok := strings.Cut(name, "-"); ok && s.assetFile(key) == name {
+			name = key
+		}
+	}
+	if b, ok := s.shared[name]; ok {
+		http.ServeContent(w, r, name, time.Time{}, bytes.NewReader(b))
+		return
+	}
 	if _, ok := s.assets[name]; !ok {
 		http.NotFound(w, r)
 		return
@@ -562,7 +577,21 @@ func (s *Server) static(w http.ResponseWriter, r *http.Request) {
 	http.ServeFileFS(w, r, staticFS, "static/"+name)
 }
 
-func (s *Server) asset(name string) string { return "/static/" + name + "?v=" + s.assets[name] }
+// An older service worker evicts other versions of the same path. Keep
+// downloaded pages working by giving new browser scripts distinct paths.
+func (s *Server) assetFile(name string) string {
+	if s.cfg.Static && (name == "static.js" || s.shared[name] != nil) && s.assets[name] != "" {
+		return s.assets[name] + "-" + name
+	}
+	return name
+}
+
+func (s *Server) asset(name string) string {
+	if f := s.assetFile(name); f != name {
+		return "/static/" + f
+	}
+	return "/static/" + name + "?v=" + s.assets[name]
+}
 
 // ---- language helpers ----
 
