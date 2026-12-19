@@ -1,0 +1,22 @@
+id: ccnaauto-q-0082
+exam: ccna-auto
+lang: ja
+scenario: DockerfileがAPI token入りlocal `.env` をimage layerへCOPYし、後のinstructionでfileを削除しました。
+question: 適切な対応はどれですか？
+options:
+- id: a
+  text: scannerがsecretを除くようimageを公開する
+- id: b
+  text: token変数名を変えて同じDockerfileを再buildする
+- id: c
+  text: token漏えいとして更新し、build contextからsecretを除いてruntime注入する
+- id: d
+  text: 後のlayerで完全消去されたのでimageを使い続ける
+answer:
+- c
+explanation:
+  correct: 後続layerでfileを消してもsecretを復元できないとは限りません。tokenを更新しimage buildから除きます。
+  wrong:
+    a: 公開で露出が増え、scannerはtokenを失効させません。
+    b: 変数名変更ではlayer内の資格情報は削除されません。
+    d: 前のimage layerにはcopy内容が残ることがあります。

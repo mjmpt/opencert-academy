@@ -1,0 +1,42 @@
+id: ccnaauto-q-0012
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A branch onboarding project has approved requirements, a signed design gate, and a fixed maintenance window.
+question: Which planning characteristic most closely matches waterfall?
+options:
+- id: a
+  text: Plan major phases in sequence and make each formal handoff or approval visible
+- id: b
+  text: Limit work in progress continuously as the only planning activity
+- id: c
+  text: Remove testing from the plan and rely on a pilot after production deployment
+- id: d
+  text: Avoid documenting the scope because requirements should change every day
+answer:
+- a
+explanation:
+  correct: Waterfall organizes work into planned stages with dependencies and handoffs. Testing and review can still occur during implementation.
+  wrong:
+    b: Limiting work in progress is a Lean or Kanban practice, not the defining waterfall sequence.
+    c: Waterfall does not mean skipping validation.
+    d: Agile accommodates change but still uses goals, planning, and documentation.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/development-process/
+  title: Development process, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - Waterfall
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

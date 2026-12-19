@@ -1,0 +1,44 @@
+id: ccnaauto-q-0070
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.6
+- ccnaauto-3.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A RESTCONF PUT is intended to change one description leaf, but the request targets the parent interface resource.
+question: What is the main risk?
+options:
+- id: a
+  text: YANG keys are ignored by RESTCONF
+- id: b
+  text: A successful HTTP response guarantees the service is healthy
+- id: c
+  text: The request will automatically update every interface on every device
+- id: d
+  text: PUT may replace the target resource, so verify the operation semantics or use the documented partial update
+answer:
+- d
+explanation:
+  correct: PUT commonly replaces the selected resource; target the smallest resource and confirm exact RESTCONF behavior.
+  wrong:
+    a: Model list keys identify specific entries and remain important.
+    b: HTTP success does not prove operational health or intent.
+    c: A request's scope depends on its resource path and controller behavior, not an automatic fleet-wide rule.
+sources:
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - YANG models
+  - 'RESTCONF: XML/JSON'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

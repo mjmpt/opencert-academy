@@ -1,0 +1,43 @@
+id: ccnaauto-q-0042
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An HTTP response contains a status line, a `Content-Type` header, and a JSON body. The operator needs to determine whether the body should be decoded as JSON.
+question: Which response part identifies the media type?
+options:
+- id: a
+  text: The status code digits
+- id: b
+  text: The order of the response headers
+- id: c
+  text: The request method used earlier
+- id: d
+  text: The `Content-Type` header
+answer:
+- d
+explanation:
+  correct: Content-Type describes the response representation and helps the client choose a decoder.
+  wrong:
+    a: The status code indicates a broad result category, not the body media type.
+    b: Header order does not define the response media type.
+    c: The request method does not identify the returned media type.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-5/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET requests are in JSON format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: ccnaauto-q-0022
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer wants to test a routing-policy change without changing the shared main branch. A teammate is working on address validation at the same time.
+question: Which version-control feature best supports this parallel work?
+options:
+- id: a
+  text: A commit that automatically prevents overlapping edits
+- id: b
+  text: Separate branches that can be reviewed and then merged with conflict resolution and testing
+- id: c
+  text: A single shared working directory where each engineer overwrites the same files
+- id: d
+  text: A diff that deploys each branch directly to production
+answer:
+- b
+explanation:
+  correct: Branches isolate parallel changes. Merging later may still expose conflicts or interactions that require resolution and testing.
+  wrong:
+    a: Commits record snapshots but do not prevent overlapping edits.
+    c: A shared working directory makes concurrent edits difficult to isolate.
+    d: A diff displays changes and does not deploy them.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - multiple users can work on the same data model simultaneously
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

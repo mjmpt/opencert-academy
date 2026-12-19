@@ -1,0 +1,53 @@
+id: ccnaauto-q-0095
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.1
+- ccnaauto-6.2
+- ccnaauto-6.3
+- ccnaauto-6.4
+- ccnaauto-6.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The management API remains reachable, but users report that traffic between two VLANs fails after a route change.
+question: Which statement best explains why both observations can be true?
+options:
+- id: a
+  text: A VLAN automatically routes packets between its broadcast domains
+- id: b
+  text: Management-plane access can remain available while control or data-plane forwarding for user traffic is broken
+- id: c
+  text: A working API proves all VLAN gateways and routes are correct
+- id: d
+  text: A MAC address determines the Layer 3 route between VLANs
+answer:
+- b
+explanation:
+  correct: Management access and user forwarding rely on different network roles and paths.
+  wrong:
+    a: VLANs separate Layer 2 broadcast domains; Layer 3 routing is needed between them.
+    c: API reachability does not validate every route or forwarding path.
+    d: MAC learning is a Layer 2 function, not inter-VLAN routing.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html
+  title: Configuring Routing Between VLANs, Cisco IOS XE
+  checked: 2026-12-19
+  expect:
+  - broadcast domain
+  - Routers in VLAN topologies
+- url: https://blogs.cisco.com/networking/networking-demystified-the-modern-networking-stack
+  title: 'Networking Demystified: The Modern Networking Stack'
+  checked: 2026-12-19
+  expect:
+  - data plane
+  - management plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

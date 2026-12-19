@@ -1,0 +1,22 @@
+id: ccnaauto-q-0077
+exam: ccna-auto
+lang: ja
+scenario: workflowはcontroller、device API、Webexを使います。productionへ接続せず決定的testが必要です。
+question: 最適なtest設計はどれですか？
+options:
+- id: a
+  text: Pythonがstatus zeroで終了することだけ試す
+- id: b
+  text: 検証しない共通response fixtureを全platformで使う
+- id: c
+  text: unit testではAPI境界ごとにmockし、統合testでは承認済みsandboxを使う
+- id: d
+  text: すべてproduction書込み資格情報でtestする
+answer:
+- c
+explanation:
+  correct: 制御unit testで各契約を確認し、sandbox testでproduction影響なく実統合を試します。
+  wrong:
+    a: exit statusだけではAPI入力、出力、部分失敗を検証しません。
+    b: platform別schemaには別々の代表fixtureが必要です。
+    d: production writeはtest副作用で実基盤を危険にします。

@@ -1,0 +1,49 @@
+id: ccnaauto-q-0076
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A network API returns a task reference, while a Webex notification call fails with 429.
+question: What should the workflow do?
+options:
+- id: a
+  text: Report both steps complete because the network API accepted the request
+- id: b
+  text: Track the network task to completion and retry only the notification with bounded backoff
+- id: c
+  text: Ignore the task reference and increase parallel requests
+- id: d
+  text: Repeat the network write every time the notification fails
+answer:
+- b
+explanation:
+  correct: The platform steps are independent. Verify network completion and apply rate-aware retry to the failed notification only.
+  wrong:
+    a: An accepted task is not necessarily complete, and the notification failed.
+    c: Ignoring the task and increasing concurrency obscures status and may worsen rate limiting.
+    d: Repeating the write can duplicate or alter completed work.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET request to the task URL
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webex REST APIs
+  - Webhooks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

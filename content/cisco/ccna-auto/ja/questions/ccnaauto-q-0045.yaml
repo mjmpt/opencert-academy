@@ -1,0 +1,22 @@
+id: ccnaauto-q-0045
+exam: ccna-auto
+lang: ja
+scenario: Catalyst Centerの機器一覧要求が401を返しました。scriptはresource endpointへユーザー名とパスワードをBasic Authorization headerで送っています。
+question: 最初に確認することはどれですか？
+options:
+- id: a
+  text: serverが資格情報を受け取るようTLS検証を無効にする
+- id: b
+  text: passwordを二重にBase64 encodeしURLへ入れる
+- id: c
+  text: 文書化された認証手順でtokenを取得し、後続要求のX-Auth-Token headerに入れる
+- id: d
+  text: 資格情報が受け付けられるまで要求を高速で繰り返す
+answer:
+- c
+explanation:
+  correct: Catalyst Centerはtoken取得時にBasic資格情報を使い、後続API要求ではX-Auth-Tokenを使う方式を文書化しています。
+  wrong:
+    a: 証明書検証無効化は保護を弱め、header方式の誤りも直しません。
+    b: Base64は暗号化ではなく、URLに資格情報を置くべきではありません。
+    d: 未認証要求の反復はlockoutを招くことがあり、契約の誤りを直しません。

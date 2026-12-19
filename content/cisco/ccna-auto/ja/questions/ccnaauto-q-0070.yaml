@@ -1,0 +1,22 @@
+id: ccnaauto-q-0070
+exam: ccna-auto
+lang: ja
+scenario: RESTCONF PUTでdescription leafを一つ変える予定ですが、requestは親interface resourceを対象にしています。
+question: 主なriskはどれですか？
+options:
+- id: a
+  text: RESTCONFではYANG keyが無視される
+- id: b
+  text: HTTP成功応答でservice正常が保証される
+- id: c
+  text: 全deviceの全interfaceが自動更新される
+- id: d
+  text: PUTは対象resourceを置換する場合があるため、意味を確認し文書化partial updateを使う
+answer:
+- d
+explanation:
+  correct: PUTは選択resourceを置き換える場合があります。最小resourceを対象にし、RESTCONF動作を確認します。
+  wrong:
+    a: model list keyは特定entryを識別し、重要です。
+    b: HTTP成功だけでは運用healthや意図を証明しません。
+    c: 範囲はresource pathとcontroller動作で決まり、fleet全体に自動適用されるわけではありません。

@@ -1,0 +1,20 @@
+id: ccnaauto-q-0037
+exam: ccna-auto
+lang: ja
+scenario: Meraki APIがHTTP 403を返します。APIキーは受理されましたが、呼び出し側は操作を許可されていません。
+question: このステータスに合う対応はどれですか？
+options:
+- id: a
+  text: リソース作成が成功したとみなす
+- id: b
+  text: 要求が禁止されているため、呼び出し側の操作権限を確認する
+- id: c
+  text: 403は常に入力形式不正なのでJSON構文を変える
+- id: d
+  text: 403は要求過多なのでレート制限の待機を適用する
+explanation:
+  correct: Meraki APIリファレンスでは、403 Forbiddenは操作権限がないことを示します。
+  wrong:
+    a: 403は認可失敗であり、作成成功ではありません。
+    c: 400は不正要求や必須パラメーター欠落を示すことがあります。
+    d: 429がToo Many Requestsです。

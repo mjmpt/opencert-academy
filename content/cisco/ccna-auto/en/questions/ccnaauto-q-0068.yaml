@@ -1,0 +1,43 @@
+id: ccnaauto-q-0068
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring test reports packet loss after a network change, and a security alert appears in the same time window.
+question: What conclusion should the automation make?
+options:
+- id: a
+  text: Correlate timestamps and resource IDs, then investigate; timing alone does not prove the change caused the alert
+- id: b
+  text: Assume the monitoring result is a complete security incident record
+- id: c
+  text: Merge the monitoring and incident IDs because all Cisco IDs are global
+- id: d
+  text: Automatically remove the security policy that produced the alert
+answer:
+- a
+explanation:
+  correct: Monitoring and security observations provide separate evidence. Preserve their platform context and investigate before changing policy.
+  wrong:
+    b: A monitoring measurement is not a full incident analysis.
+    c: Identifiers are scoped to their products and should not be assumed globally unique.
+    d: Automatic policy removal can expand exposure and requires explicit authorization.
+sources:
+- url: https://developer.cisco.com/docs/cisco-xdr/introduction/
+  title: Introduction, Cisco XDR APIs
+  checked: 2026-12-19
+  expect:
+  - collects and correlates data
+  - custom integrations and automation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0096
+exam: ccna-auto
+lang: ja
+scenario: containerがAPI hostnameを解決しますが、文書化HTTPS serviceへのTCP接続がtimeoutします。hostはNATとfirewallを経由します。
+question: 次に調べることはどれですか？
+options:
+- id: a
+  text: API資格情報変更前にroute、変換後source、firewall policy、listener、return flowを追う
+- id: b
+  text: HTTPS標準serviceなので443は開いていると考える
+- id: c
+  text: DNS成功で認証失敗が証明されたのでAPI keyを更新する
+- id: d
+  text: route判明まで接続を無制限retryする
+answer:
+- a
+explanation:
+  correct: DNS解決とTCP到達性は別です。network経路、NAT、policy、listener、return flowを確認します。
+  wrong:
+    b: 標準portもblockされたりserviceが別portを使ったりします。
+    c: 要求はHTTP認証段階まで到達していません。
+    d: 無制限retryでは失敗hopが分からず負荷も増える場合があります。

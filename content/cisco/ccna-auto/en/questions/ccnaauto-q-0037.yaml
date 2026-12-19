@@ -1,0 +1,43 @@
+id: ccnaauto-q-0037
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Meraki API request receives HTTP 403. The API key is accepted, but the operation is not allowed for the caller.
+question: Which response best matches this status?
+options:
+- id: a
+  text: Assume the resource was created successfully
+- id: b
+  text: Check the caller's permission for the operation because the request is forbidden
+- id: c
+  text: Change the JSON syntax because 403 always means malformed input
+- id: d
+  text: Apply rate-limit backoff because 403 means too many requests
+answer:
+- b
+explanation:
+  correct: The Meraki API reference describes 403 Forbidden as a lack of permission to perform the action.
+  wrong:
+    a: A 403 is an authorization failure, not a successful create.
+    c: 400 commonly indicates an unacceptable request or missing parameter.
+    d: 429 is the too-many-requests status.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - Forbidden
+  - You lack permission
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

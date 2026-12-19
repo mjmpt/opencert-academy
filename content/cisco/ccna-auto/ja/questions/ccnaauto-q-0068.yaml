@@ -1,0 +1,22 @@
+id: ccnaauto-q-0068
+exam: ccna-auto
+lang: ja
+scenario: network変更後にmonitoring testがpacket lossを報告し、同じ時間帯にsecurity alertが出ました。
+question: 自動化が導くべき結論はどれですか？
+options:
+- id: a
+  text: timestampとresource IDを関連付けて調査し、時刻一致だけで変更がalertを起こしたと断定しない
+- id: b
+  text: monitoring結果を完全なsecurity incident recordと見なす
+- id: c
+  text: 全Cisco IDはglobalなのでmonitoring IDとincident IDを統合する
+- id: d
+  text: alertの原因policyを自動削除する
+answer:
+- a
+explanation:
+  correct: monitoringとsecurity観測は別の証拠です。platform文脈を保ち、policy変更前に調査します。
+  wrong:
+    b: monitoring測定はincident全体の分析ではありません。
+    c: IDは製品内の識別子であり、全体一意とは限りません。
+    d: policy自動削除は露出を広げるおそれがあり、明示承認が必要です。

@@ -1,0 +1,43 @@
+id: ccnaauto-q-0052
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduled Python inventory job occasionally hangs when the controller is slow to respond.
+question: Which client change most directly bounds the wait?
+options:
+- id: a
+  text: Remove response validation so the call returns sooner
+- id: b
+  text: Disable TLS verification
+- id: c
+  text: Retry the request forever
+- id: d
+  text: Set an explicit connect and read timeout on the requests call
+answer:
+- d
+explanation:
+  correct: An explicit timeout bounds how long the client waits for connection and response data.
+  wrong:
+    a: Schema validation occurs after the response and does not solve a stalled network call.
+    b: TLS verification protects server identity and does not set a wait limit.
+    c: Unbounded retries can make the job hang longer and overload the service.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-7/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - requests
+  - Catalyst Center APIs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

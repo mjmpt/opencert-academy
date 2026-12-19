@@ -1,0 +1,22 @@
+id: ccnaauto-q-0098
+exam: ccna-auto
+lang: ja
+scenario: remote APIは高latencyかつ断続packet lossがあります。client timeout後にPOSTが完了する場合があります。
+question: clientはnetwork制約をどう扱いますか？
+options:
+- id: a
+  text: timeoutならserverが変更を適用しなかったと考える
+- id: b
+  text: POSTを並行数を増やして連続retryする
+- id: c
+  text: 適切なtimeoutと上限付きbackoffを使い、write再送前にtaskまたはresource stateを照会する
+- id: d
+  text: timeoutを削除して無期限に待つ
+answer:
+- c
+explanation:
+  correct: latencyとlossには上限付きwaitとretryを使い、応答を失ってもwrite完了の場合があるため先に状態を調べます。
+  wrong:
+    a: 応答喪失前にserverが操作を適用した可能性があります。
+    b: 無制限並行は変更重複や輻輳悪化を招きます。
+    d: 待機無制限でautomationが停止し続けます。

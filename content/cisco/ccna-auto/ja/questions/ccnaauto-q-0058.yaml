@@ -1,0 +1,22 @@
+id: ccnaauto-q-0058
+exam: ccna-auto
+lang: ja
+scenario: controllerがnetwork policy展開を受け付けましたが、運用者はdevice適用済みか知る必要があります。
+question: 自動化が集めるべき証拠はどれですか？
+options:
+- id: a
+  text: 無関係compute platformの同じtask ID
+- id: b
+  text: 初回要求のHTTP statusだけ
+- id: c
+  text: task最終stateとdevice展開結果を調べ、関連状態を読み戻す
+- id: d
+  text: 展開前のpolicy名の画面
+answer:
+- c
+explanation:
+  correct: 受付と完了は別です。taskと結果device stateを検証します。
+  wrong:
+    a: task IDは発行platform内の識別子です。
+    b: 初回statusは作業受付だけを示す場合があります。
+    d: object存在だけでは展開を証明しません。

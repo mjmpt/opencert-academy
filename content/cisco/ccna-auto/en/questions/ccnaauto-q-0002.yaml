@@ -1,0 +1,42 @@
+id: ccnaauto-q-0002
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A controller exports a hostname as the scalar `on` in a YAML inventory. A later parser turns the value into a boolean and the automation rejects the record.
+question: What is the safest correction when the hostname must remain text?
+options:
+- id: a
+  text: Indent the hostname farther so YAML treats it as an XML element
+- id: b
+  text: Replace the hostname with null so all parsers preserve the intended text
+- id: c
+  text: Quote the hostname and verify how the selected YAML parser resolves the scalar
+- id: d
+  text: Remove the mapping key because YAML infers string types only for list items
+answer:
+- c
+explanation:
+  correct: Quoting makes the intended string explicit for the YAML parser and avoids relying on implicit scalar resolution.
+  wrong:
+    a: Indentation establishes structure; it does not turn YAML into XML.
+    b: Null represents an absent or null-like value, not the hostname.
+    d: YAML mappings can contain scalar string values, and the key is needed to identify the field.
+sources:
+- url: https://netascode.cisco.com/docs/guides/branch/03_understanding-nac/
+  title: Introduction to Cisco Network as Code
+  checked: 2026-12-19
+  expect:
+  - YAML as the primary format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

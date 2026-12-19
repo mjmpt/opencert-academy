@@ -1,0 +1,44 @@
+id: ccnaauto-q-0071
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.6
+- ccnaauto-3.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A device does not advertise the YANG module required by the automation, even though a neighboring model does.
+question: What should the client do?
+options:
+- id: a
+  text: Send the unsupported path repeatedly
+- id: b
+  text: Assume all IOS XE and NX-OS devices implement identical modules
+- id: c
+  text: Rename the module in the payload to match the hostname
+- id: d
+  text: Check the device release and capabilities, then select a supported model or stop safely
+answer:
+- d
+explanation:
+  correct: Model availability varies by platform and release; capability discovery should guide the operation.
+  wrong:
+    a: Repeated requests do not add device support.
+    b: Model support differs across platforms and software versions.
+    c: A module name is defined by the schema, not by device hostname.
+sources:
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - capabilities and models
+  - YANG models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

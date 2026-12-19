@@ -1,0 +1,22 @@
+id: ccnaauto-q-0087
+exam: ccna-auto
+lang: ja
+scenario: controllerが再利用routing policyを所有しています。teamはreview済みdesired-state file、CML topology test、rollout前後の再利用checkを計画します。
+question: 所有権と検証要件に最適な設計はどれですか？
+options:
+- id: a
+  text: 全deviceを直接変更し後のcontroller reconciliationで競合解消を任せる
+- id: b
+  text: lab構築前にreviewなしPython loopを全production deviceへ実行する
+- id: c
+  text: Terraform stateをnetwork動作testの代用にする
+- id: d
+  text: intentをversion管理し、所有policyにcontroller workflowを使い、CMLとpyATSで検証してCI/CDで段階展開をgateする
+answer:
+- d
+explanation:
+  correct: controller所有を維持し、IaC review、simulation、再利用network test、段階deliveryを組み合わせます。
+  wrong:
+    a: 所有権競合はdriftを起こし、直接変更が取り消される場合があります。
+    b: reviewやlab testなしのproduction全体scriptは不要なriskです。
+    c: resource stateはrouting動作やdevice healthを証明しません。

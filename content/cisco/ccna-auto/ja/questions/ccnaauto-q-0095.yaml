@@ -1,0 +1,22 @@
+id: ccnaauto-q-0095
+exam: ccna-auto
+lang: ja
+scenario: management APIへは接続できますが、route変更後に二つのVLAN間user trafficが失敗します。
+question: 両方の状況が起こり得る説明はどれですか？
+options:
+- id: a
+  text: VLANがbroadcast domain間packetを自動routingする
+- id: b
+  text: management-plane接続が維持されてもuser trafficのcontrol/data-plane転送は壊れる場合がある
+- id: c
+  text: APIが動けば全VLAN gatewayとrouteが正しいと証明される
+- id: d
+  text: MAC addressがVLAN間Layer 3 routeを決める
+answer:
+- b
+explanation:
+  correct: 管理アクセスとuser転送は異なるnetwork役割と経路を使います。
+  wrong:
+    a: VLANはLayer 2 broadcast domainを分離し、間にはLayer 3 routingが必要です。
+    c: API到達性は全routeやforwarding pathを検証しません。
+    d: MAC学習はLayer 2機能でありVLAN間routingではありません。

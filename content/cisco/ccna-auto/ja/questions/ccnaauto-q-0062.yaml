@@ -1,0 +1,22 @@
+id: ccnaauto-q-0062
+exam: ccna-auto
+lang: ja
+scenario: cloud管理compute accountはregional API endpointを使います。開発者が別regionのbase URLとkeyをcopyしました。
+question: 最も安全な次の対応はどれですか？
+options:
+- id: a
+  text: region差をなくすため要求署名を無効にする
+- id: b
+  text: runner用に秘密鍵をpublic repositoryへ置く
+- id: c
+  text: Cisco APIはglobal identityを共有するのでcopyしたkeyを使う
+- id: d
+  text: 対象accountとregion向けに文書化されたendpointと資格情報を使う
+answer:
+- d
+explanation:
+  correct: compute platform endpointと資格情報はaccountやregion固有の場合があり、service認証ガイドに従います。
+  wrong:
+    a: 文書化認証の省略ではendpoint選択を解決できません。
+    b: 署名用秘密情報は保護し、公開してはいけません。
+    c: 資格情報は全Cisco serviceやregionで共通ではありません。

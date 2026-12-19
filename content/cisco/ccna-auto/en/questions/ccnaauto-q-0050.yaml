@@ -1,0 +1,43 @@
+id: ccnaauto-q-0050
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Webex app needs to react when a new message is created without requesting the message list every few seconds.
+question: Which pattern best fits this requirement?
+options:
+- id: a
+  text: Treat a 204 response from an unrelated endpoint as the event
+- id: b
+  text: Register a webhook and verify, deduplicate, and process each notification safely
+- id: c
+  text: Send a synchronous GET continuously from every client
+- id: d
+  text: Use an RPC call that blocks until any user posts a message
+answer:
+- b
+explanation:
+  correct: A webhook sends a later notification when the configured event occurs and avoids constant polling.
+  wrong:
+    a: An unrelated response is not a message event and provides no event identity.
+    c: Continuous polling wastes requests and may hit rate limits.
+    d: The requirement is event notification, not a blocking procedure call.
+sources:
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webhooks
+  - REST APIs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

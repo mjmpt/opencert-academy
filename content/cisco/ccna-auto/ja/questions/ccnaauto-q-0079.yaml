@@ -1,0 +1,22 @@
+id: ccnaauto-q-0079
+exam: ccna-auto
+lang: ja
+scenario: legacy applicationには特定guest OSが必要です。別のstateless API workerはportable user-space dependencyを使い、branch siteで速く起動したいです。
+question: 最も適切なpackage選択はどれですか？
+options:
+- id: a
+  text: legacy OS境界にはVM、stateless workerにはcontainerを検討し、latencyや停止要件がある場合だけedgeへ配置する
+- id: b
+  text: containerとVMはbranch siteで動かないので両方bare metalにする
+- id: c
+  text: legacy OS用に独立kernelを含むと仮定してcontainerを使う
+- id: d
+  text: 展開形態でcloud所有が決まるため両方private cloudへ移す
+answer:
+- a
+explanation:
+  correct: VMはguest OS境界、containerはuser-space dependencyをpackageし、配置場所はworkload要件で選びます。
+  wrong:
+    b: hostが対応すればVMとcontainerもbranch siteで動作できます。
+    c: containerは独立guest kernelでなくhost kernelを共有します。
+    d: package形式とcloud所有方式は別の判断です。

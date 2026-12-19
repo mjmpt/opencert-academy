@@ -1,0 +1,47 @@
+id: ccnaauto-q-0033
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Several automation jobs call Meraki Dashboard for the same organization. One job begins receiving HTTP 429 responses after another job starts.
+question: What should the team check first?
+options:
+- id: a
+  text: Increase concurrency because each process has its own organization budget
+- id: b
+  text: Coordinate organization-wide API usage, reduce request concurrency, and follow the documented backoff guidance
+- id: c
+  text: Retry immediately without delay until a request succeeds
+- id: d
+  text: Change every request from GET to POST to bypass the rate limit
+answer:
+- b
+explanation:
+  correct: The documented Meraki rate budget is shared across API applications within an organization. Reduce pressure and apply the documented exponential backoff for 429 responses.
+  wrong:
+    a: The organization budget is shared across callers.
+    c: Immediate retries increase request pressure.
+    d: Changing an HTTP method does not bypass the rate limit and may change operation semantics.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/rate-limit/
+  title: Rate Limit, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - shared across all API applications
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - exponential backoff
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

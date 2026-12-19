@@ -1,0 +1,43 @@
+id: ccnaauto-q-0077
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A workflow spans a controller, a device API, and Webex. The team needs deterministic tests without contacting production.
+question: Which test design is best?
+options:
+- id: a
+  text: Test only that Python exits with status zero
+- id: b
+  text: Share one unvalidated response fixture across all platforms
+- id: c
+  text: Mock each API boundary for unit tests, then use an approved sandbox for integration tests
+- id: d
+  text: Run every test with production write credentials
+answer:
+- c
+explanation:
+  correct: Controlled unit tests validate each contract, and sandbox tests exercise the real integration without production impact.
+  wrong:
+    a: Exit status alone does not validate API inputs, outputs, or partial failures.
+    b: Platform-specific schemas need representative separate fixtures.
+    d: Production writes expose real infrastructure to test side effects.
+sources:
+- url: https://developer.cisco.com/docs/sandbox/
+  title: DevNet Sandbox
+  checked: 2026-12-19
+  expect:
+  - develop and test code against a real Cisco product API
+  - Sandboxes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

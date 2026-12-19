@@ -1,0 +1,42 @@
+id: ccnaauto-q-0008
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python inventory tool receives JSON with an `interfaces` array. The operator needs to check whether the array contains `GigabitEthernet0/1` before creating a change preview.
+question: Which interpretation of the parsed data is appropriate?
+options:
+- id: a
+  text: Convert every array element to a boolean before checking its name
+- id: b
+  text: Search the raw response text and treat any matching characters as proof of membership
+- id: c
+  text: Assume the parsed array is a Python dictionary keyed by array position
+- id: d
+  text: Read the JSON array as a Python list and compare its string values with the requested interface
+answer:
+- d
+explanation:
+  correct: JSON arrays map naturally to ordered Python sequences such as lists. Compare the parsed values, then validate the interface against the authoritative device inventory.
+  wrong:
+    a: Boolean conversion loses the interface identifiers.
+    b: Raw substring search can match unrelated text and ignores the parsed structure.
+    c: A JSON array is not an object with named members.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8259
+  title: 'RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format'
+  checked: 2026-12-19
+  expect:
+  - array is an ordered sequence
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

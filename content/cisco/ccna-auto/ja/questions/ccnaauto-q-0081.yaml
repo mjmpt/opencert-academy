@@ -1,0 +1,22 @@
+id: ccnaauto-q-0081
+exam: ccna-auto
+lang: ja
+scenario: CIは変更window報告用Python API clientをtestしimageをbuildします。testはproductionへ接続せず、承認後に同じartifactを昇格させます。
+question: 最適なpipeline設計はどれですか？
+options:
+- id: a
+  text: production endpointだけでtestし、mutable latest tagをdeployする
+- id: b
+  text: unit testはAPI応答をmockし、版付きimageをbuildしてlab検証後、同じdigestを昇格する
+- id: c
+  text: production tokenをDockerfileへ入れ、承認後に新imageを再buildする
+- id: d
+  text: EXPOSEをcontainer port公開commandとして使いruntime checkを省く
+answer:
+- b
+explanation:
+  correct: mockでunit動作を分離し、labで統合を試し、同じdigestを昇格して試験済みartifactを保ちます。
+  wrong:
+    a: productionはunit test依存に安全でなく、mutable tagでは不変buildを識別できません。
+    c: secretはimage layerに含めず、再buildすると未試験artifactになります。
+    d: EXPOSEはportを文書化するだけで、公開やruntime検証の代わりではありません。

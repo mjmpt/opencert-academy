@@ -1,0 +1,22 @@
+id: ccnaauto-q-0060
+exam: ccna-auto
+lang: ja
+scenario: 自動化jobはfirmware policy変更前にUCS server profileと関連付けを確認します。
+question: 適切なCisco platform modelはどれですか？
+options:
+- id: a
+  text: Webex message resource
+- id: b
+  text: profile設定の正本としてCatalyst Center device filter
+- id: c
+  text: Intersightのcompute infrastructureとprofile resource
+- id: d
+  text: Meraki webhook登録
+answer:
+- c
+explanation:
+  correct: IntersightはUCSを含む接続infrastructureと管理resourceのAPIを提供します。
+  wrong:
+    a: Webexはcollaboration resourceを扱い、UCS profileではありません。
+    b: Network inventoryはcompute profileの所有者ではありません。
+    d: Webhook subscriptionはcompute lifecycle APIではありません。

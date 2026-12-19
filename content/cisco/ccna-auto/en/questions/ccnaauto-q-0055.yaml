@@ -1,0 +1,43 @@
+id: ccnaauto-q-0055
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A developer needs a ready Cisco environment to test code against a real Catalyst Center API without using a production controller.
+question: Which DevNet resource best fits?
+options:
+- id: a
+  text: A Cisco blog post used as a live API endpoint
+- id: b
+  text: A personal access token pasted into source code
+- id: c
+  text: A DevNet Sandbox that provides the product and connection details for the reservation
+- id: d
+  text: A topology diagram with no running devices
+answer:
+- c
+explanation:
+  correct: A sandbox provides a ready-to-use Cisco environment for controlled API development and testing.
+  wrong:
+    a: A blog can provide context but is not a running environment or API endpoint.
+    b: Embedding credentials does not provide a test environment and exposes the secret.
+    d: A diagram can explain topology but cannot execute an integration.
+sources:
+- url: https://developer.cisco.com/docs/sandbox/
+  title: DevNet Sandbox
+  checked: 2026-12-19
+  expect:
+  - develop and test code against a real Cisco product API
+  - Sandboxes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

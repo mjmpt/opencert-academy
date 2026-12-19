@@ -1,0 +1,22 @@
+id: ccnaauto-q-0089
+exam: ccna-auto
+lang: ja
+scenario: IaC reviewに宣言modelによるrouting変更があります。CIは構文を検証しますが、network動作testと範囲承認がありません。
+question: 広範囲展開前に何を追加しますか？
+options:
+- id: a
+  text: 同じ構文checkをもう一つ追加する
+- id: b
+  text: batch sizeを増やし全失敗をretryするloop
+- id: c
+  text: 影響plan review、network assertion付きlab/simulation試験、承認gate、停止条件付き段階展開
+- id: d
+  text: policy ownerのcontrollerを迂回したdevice直接write
+answer:
+- c
+explanation:
+  correct: 構文検証だけでは範囲やnetwork動作は確認できません。試験、承認、段階展開を追加します。
+  wrong:
+    a: 構文check重複では運用動作を確認できません。
+    b: 並行数増加とretryは影響範囲を広げ危険な変更を再実行する場合があります。
+    d: ownerを迂回するとdesiredとobserved stateが不一致になります。

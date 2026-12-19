@@ -1,0 +1,22 @@
+id: ccnaauto-q-0048
+exam: ccna-auto
+lang: ja
+scenario: 運用者はcontroller resource pathから一台の機器表現を取得し、siteで一覧を絞り込みます。
+question: このAPI設計を最もよく表すinteraction modelはどれですか？
+options:
+- id: a
+  text: Webhook。clientがquery parameterを送るから
+- id: b
+  text: RPC。全HTTP要求はremote procedure callだから
+- id: c
+  text: 非同期。すべてのGETをpollする必要があるから
+- id: d
+  text: REST。resourceを指定し、HTTP methodと表現の意味を使うため
+answer:
+- d
+explanation:
+  correct: resource path、HTTP method、表現を使う点はresource指向RESTの特徴です。
+  wrong:
+    a: query parameterだけでclient要求がwebhookにはなりません。
+    b: HTTPは転送方式であり、それだけでresource interfaceがRPCになるわけではありません。
+    c: GETは同期応答できます。pollingは契約が後続taskを定義する場合だけ使います。

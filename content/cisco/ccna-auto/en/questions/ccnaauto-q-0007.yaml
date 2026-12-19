@@ -1,0 +1,43 @@
+id: ccnaauto-q-0007
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer needs a readable, version-controlled model for Meraki branch intent. The same model must later be checked against a schema before it reaches a controller.
+question: Which format and control best fit the stated workflow in Cisco Network as Code?
+options:
+- id: a
+  text: Use YAML for the model and validate its structure and values against a defined schema
+- id: b
+  text: Use XML because schema validation is unavailable for YAML
+- id: c
+  text: Use JSON and treat successful parsing as proof that all values are valid
+- id: d
+  text: Use plain text because structured formats cannot represent network intent
+answer:
+- a
+explanation:
+  correct: Cisco Network as Code uses YAML as its primary format and validates the data model against a schema before applying it.
+  wrong:
+    b: The Cisco model uses YAML and a schema validator.
+    c: Parsing checks syntax. Schema validation checks expected structure and constraints.
+    d: The workflow uses structured declarative data to represent intended configuration.
+sources:
+- url: https://netascode.cisco.com/docs/guides/branch/03_understanding-nac/
+  title: Introduction to Cisco Network as Code
+  checked: 2026-12-19
+  expect:
+  - YAML as the primary format
+  - pre-defined schema
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

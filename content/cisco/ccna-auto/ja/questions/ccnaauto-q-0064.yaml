@@ -1,0 +1,22 @@
+id: ccnaauto-q-0064
+exam: ccna-auto
+lang: ja
+scenario: Webex移行projectにREST APIとaccess tokenを説明するCisco DevNet guideがあります。
+question: 新統合の現在endpointとrequest fieldを定義するsourceはどれですか？
+options:
+- id: a
+  text: 対象操作とversionに対応する現在のWebex API reference
+- id: b
+  text: 似たresource名を持つCisco network controller API
+- id: c
+  text: REST操作を確認せずcopyした古いXML例
+- id: d
+  text: authorization scopeを省略するforum投稿
+answer:
+- a
+explanation:
+  correct: 正確なWebex操作、field、認可要件は現在の製品API referenceを使います。
+  wrong:
+    b: 別製品の類似名はWebex動作の根拠ではありません。
+    c: legacy XML例は新REST契約を定義しません。
+    d: 不完全なforum例は権威あるAPI文書ではありません。

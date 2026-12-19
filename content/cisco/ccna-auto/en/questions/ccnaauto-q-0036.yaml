@@ -1,0 +1,43 @@
+id: ccnaauto-q-0036
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API returns HTTP 202 after the automation submits a maintenance operation.
+question: What should the client conclude?
+options:
+- id: a
+  text: The operation failed because 202 is a server error
+- id: b
+  text: The resource was definitely created and the task is complete
+- id: c
+  text: The request was accepted, but the client may need to check a documented task for final completion
+- id: d
+  text: The response has no body because all successful responses use 204
+answer:
+- c
+explanation:
+  correct: A 202 Accepted response can indicate that work was queued. The API's documented completion mechanism determines the final result.
+  wrong:
+    a: 202 is a 2xx response, not a 5xx server error.
+    b: 201 commonly indicates resource creation; 202 does not by itself prove asynchronous work completed.
+    d: 204 is the no-content response; 202 may include operation details.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/errors-and-troubleshooting/
+  title: Security Cloud Control API response codes and errors
+  checked: 2026-12-19
+  expect:
+  - Accepted
+  - Action is queued
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

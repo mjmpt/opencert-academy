@@ -1,0 +1,22 @@
+id: ccnaauto-q-0093
+exam: ccna-auto
+lang: ja
+scenario: 自動化hostはlocal serverへ届きますがremote controllerには届きません。図ではhostがVLAN 20、default gateway、router、controller subnet手前のfirewallにあります。
+question: 図に沿う診断順序はどれですか？
+options:
+- id: a
+  text: host MACを変更しrouterがcontroller routeを学ぶと考える
+- id: b
+  text: VLANとlocal MAC学習を確認し、host prefix/gatewayを検証後、往復routeとfirewall policyを追う
+- id: c
+  text: local HTTPS成功で全remote管理経路も動くと考える
+- id: d
+  text: source VLANを無視しcontrollerのdata-plane routeだけ調べる
+answer:
+- b
+explanation:
+  correct: hopごとにLayer 2所属、host Layer 3設定、routing、security境界を確認します。
+  wrong:
+    a: MAC変更でrouting不備やroute設定は直りません。
+    c: local accessはremote到達性を証明しません。
+    d: source VLANやreturn pathが失敗原因の場合があります。

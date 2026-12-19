@@ -1,0 +1,22 @@
+id: ccnaauto-q-0097
+exam: ccna-auto
+lang: ja
+scenario: API clientが有効なserver certificateを拒否し、log時刻も不一致でmanagement hostからSNMP pollも失敗します。
+question: 症状に最も適した確認はどれですか？
+options:
+- id: a
+  text: DNS recordをport 123へ変更しSNMPをHTTPSで送る
+- id: b
+  text: NTP到達性とclock、TLS trust/hostname、文書化SNMP UDP 161経路とpolicyを確認する
+- id: c
+  text: TLS検証を無効にして全UDP portを開ける
+- id: d
+  text: 一つの資格情報の問題と決めつけAPI tokenをSNMPに流用する
+answer:
+- b
+explanation:
+  correct: 時刻は証明書検証とlog相関に影響し、SNMP pollには別protocolとport要件があります。
+  wrong:
+    a: アドレスレコードは名前とアドレスを対応付けます。変更してもSNMPクライアントの使用ポートは設定できません。
+    c: 広範囲accessと検証無効化は対象診断なしにsecurityを弱めます。
+    d: SNMPとAPI認証は別方式です。

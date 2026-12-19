@@ -1,0 +1,49 @@
+id: ccnaauto-q-0092
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-5.8
+- ccnaauto-5.9
+- ccnaauto-5.10
+- ccnaauto-5.11
+- ccnaauto-5.12
+- ccnaauto-5.13
+- ccnaauto-5.14
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A sequence diagram shows an API caller receiving a task ID, polling status, then updating a ticket. The Bash wrapper continues to the ticket update even if polling returns failure.
+question: What review finding is most important?
+options:
+- id: a
+  text: The sequence diagram proves the Ansible target group is correct
+- id: b
+  text: The wrapper must stop or branch on task failure so downstream reporting does not claim success
+- id: c
+  text: The ticket update should be repeated until the network task succeeds
+- id: d
+  text: The task ID should be placed in a YANG leaf regardless of the model
+answer:
+- b
+explanation:
+  correct: The sequence and shell flow need a failure branch before dependent reporting proceeds.
+  wrong:
+    a: A call sequence does not establish inventory target scope.
+    c: Repeating an unrelated ticket write does not fix a failed network task.
+    d: A task ID belongs in the workflow state unless the model explicitly defines such a leaf.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/ansible/
+  title: Ansible, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - Playbooks specify a list of tasks
+  - Inventory is the representation of information about hosts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

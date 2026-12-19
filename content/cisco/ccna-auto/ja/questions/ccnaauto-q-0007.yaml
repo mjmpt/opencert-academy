@@ -1,0 +1,20 @@
+id: ccnaauto-q-0007
+exam: ccna-auto
+lang: ja
+scenario: エンジニアは、Meraki拠点の意図を読みやすく、バージョン管理可能なモデルにする必要があります。コントローラーへ渡す前にスキーマ検証も行います。
+question: Cisco Network as Codeのワークフローに合う形式と制御はどれですか？
+options:
+- id: a
+  text: モデルにはYAMLを使い、定義済みスキーマで構造と値を検証する
+- id: b
+  text: YAMLではスキーマ検証ができないため、XMLを使う
+- id: c
+  text: JSONを使い、解析成功をすべての値が正しい証明とみなす
+- id: d
+  text: 構造化形式ではネットワークの意図を表せないため、プレーンテキストを使う
+explanation:
+  correct: Cisco Network as Codeは主な形式としてYAMLを使い、適用前にデータモデルをスキーマで検証します。
+  wrong:
+    b: CiscoのモデルはYAMLとスキーマ検証を使います。
+    c: 解析は構文を検査します。スキーマ検証は構造と制約を確認します。
+    d: このワークフローは、意図する設定を構造化宣言データで表します。

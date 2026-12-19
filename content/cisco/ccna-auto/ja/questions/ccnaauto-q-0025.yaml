@@ -1,0 +1,20 @@
+id: ccnaauto-q-0025
+exam: ccna-auto
+lang: ja
+scenario: エンジニアはテンプレートとテストをstageしました。commit前に次のcommitへ入る内容を確認します。
+question: 現在commitとstage済み変更の差を表示するコマンドはどれですか？
+options:
+- id: a
+  text: '`git push`'
+- id: b
+  text: '`git switch -c`'
+- id: c
+  text: '`git diff --cached`'
+- id: d
+  text: '`git clone`'
+explanation:
+  correct: '`git diff --cached` はstage済み内容と現在commitを比較します。'
+  wrong:
+    a: pushはローカルcommitをリモートへ共有します。
+    b: '`-c` 付きswitchはブランチを作成して切り替えます。'
+    d: cloneはリポジトリのローカルコピーを作ります。

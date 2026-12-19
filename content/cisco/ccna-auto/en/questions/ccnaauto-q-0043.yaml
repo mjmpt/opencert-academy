@@ -1,0 +1,43 @@
+id: ccnaauto-q-0043
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Catalyst Center POST request returns a task identifier in the response. The automation is about to report the configuration change as complete.
+question: What should the client do first?
+options:
+- id: a
+  text: Follow the documented task reference and check its final status
+- id: b
+  text: Ignore the body because a 2xx response always proves the task completed
+- id: c
+  text: Repeat the POST until the body becomes empty
+- id: d
+  text: Treat the task identifier as an HTTP header name
+answer:
+- a
+explanation:
+  correct: Catalyst Center uses task-based responses for PUT, POST, and DELETE. The client must inspect the task result before reporting completion.
+  wrong:
+    b: A successful acceptance response can precede task completion.
+    c: Repeating the POST can duplicate a state-changing operation.
+    d: A task identifier in the body is data, not a header name.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-5/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET request to the task URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

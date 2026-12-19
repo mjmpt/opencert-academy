@@ -1,0 +1,55 @@
+id: ccnaauto-q-0087
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-5.1
+- ccnaauto-5.2
+- ccnaauto-5.3
+- ccnaauto-5.4
+- ccnaauto-5.5
+- ccnaauto-5.6
+- ccnaauto-5.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A controller owns a reusable routing policy. The team wants a reviewed desired-state file, a CML topology test, and reusable pre/post checks before rollout.
+question: Which design best fits the ownership and validation needs?
+options:
+- id: a
+  text: Change every device directly and let a later controller reconciliation resolve conflicts
+- id: b
+  text: Run an unreviewed Python loop against all production devices before building a lab
+- id: c
+  text: Use Terraform state as a substitute for network behavior tests
+- id: d
+  text: Version the intent, use the controller workflow for its owned policy, validate in CML with pyATS, then gate staged rollout in CI/CD
+answer:
+- d
+explanation:
+  correct: This preserves the controller as owner while combining IaC review, simulation, reusable network tests, and staged delivery.
+  wrong:
+    a: Competing ownership creates drift and can undo the direct changes.
+    b: A production-wide script without review or lab testing creates unnecessary risk.
+    c: Resource state does not prove routing behavior or device health.
+sources:
+- url: https://developer.cisco.com/docs/pyats/introduction/
+  title: Cisco pyATS and Genie
+  checked: 2026-12-19
+  expect:
+  - data-driven and reusable testing
+  - YAML-driven test runner engine
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - automated test and build system
+  - version control system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

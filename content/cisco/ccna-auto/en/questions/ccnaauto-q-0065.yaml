@@ -1,0 +1,43 @@
+id: ccnaauto-q-0065
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A collaboration bot receives a duplicate webhook for the same message event.
+question: How should the receiver avoid posting the same follow-up twice?
+options:
+- id: a
+  text: Validate the event and deduplicate by the provider's event identifier before processing
+- id: b
+  text: Treat the event as an API key rotation request
+- id: c
+  text: Disable authentication so retries are not delayed
+- id: d
+  text: Trust every callback and post a reply immediately
+answer:
+- a
+explanation:
+  correct: Webhook delivery can repeat, so verify the source and use the documented event identity to deduplicate.
+  wrong:
+    b: A collaboration event is not a credential rotation operation.
+    c: Authentication protects the callback and should not be disabled.
+    d: Blind processing can create duplicate messages.
+sources:
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webhooks
+  - events
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

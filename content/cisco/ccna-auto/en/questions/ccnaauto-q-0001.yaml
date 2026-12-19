@@ -1,0 +1,42 @@
+id: ccnaauto-q-0001
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An inventory service sends a JSON object with device, site, and enabled fields. A developer plans to read the device name by taking the first property because it appears first in today's sample.
+question: What should the developer do instead?
+options:
+- id: a
+  text: Sort the object keys and assume the device field will then appear first
+- id: b
+  text: Use the byte offset of the first value because JSON fixes property positions
+- id: c
+  text: Find the device value by its key because JSON object member order does not define its meaning
+- id: d
+  text: Convert the object to an array because JSON objects cannot hold named fields
+answer:
+- c
+explanation:
+  correct: A JSON object is an unordered collection of name and value pairs. The program should retrieve the value using the device key.
+  wrong:
+    a: Sorting keys imposes an application-specific order and does not make the first key the device field.
+    b: JSON defines structure by syntax and names, not fixed byte positions.
+    d: JSON objects are specifically used for named members.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc8259
+  title: 'RFC 8259: The JavaScript Object Notation (JSON) Data Interchange Format'
+  checked: 2026-12-19
+  expect:
+  - object is an unordered collection
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

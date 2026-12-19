@@ -1,0 +1,20 @@
+id: ccnaauto-q-0024
+exam: ccna-auto
+lang: ja
+scenario: 開発者は変更前にチームのネットワーク自動化リポジトリのローカルコピーを作ろうとしています。
+question: 最初に実行するGit操作はどれですか？
+options:
+- id: a
+  text: 承認済みリポジトリURLを使って `git clone` を実行する
+- id: b
+  text: 作業ディレクトリ初期化のため `git rm` を実行する
+- id: c
+  text: ローカルリポジトリ作成に `git diff` を実行する
+- id: d
+  text: プロジェクト履歴を取得するため `git push` を実行する
+explanation:
+  correct: '`git clone` は既存リポジトリのローカルコピーを作り、リモート参照を設定します。'
+  wrong:
+    b: rmは追跡ファイルの削除をstageします。
+    c: diffは変更を表示し、リポジトリを作りません。
+    d: pushはローカルcommitをリモートへ送ります。

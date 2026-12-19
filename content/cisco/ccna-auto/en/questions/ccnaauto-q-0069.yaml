@@ -1,0 +1,44 @@
+id: ccnaauto-q-0069
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.6
+- ccnaauto-3.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An IOS XE device advertises support for a YANG module. The engineer needs to read an interface's configured and operational values.
+question: Which approach best matches a model-driven interface?
+options:
+- id: a
+  text: Use the documented NETCONF or RESTCONF operation and the supported YANG path
+- id: b
+  text: Assume an XML response defines the YANG schema
+- id: c
+  text: Guess a path from the CLI command and send it as a DNS name
+- id: d
+  text: Use an unrelated Webex resource path
+answer:
+- a
+explanation:
+  correct: YANG defines the data model, while NETCONF or RESTCONF carries requests using supported paths.
+  wrong:
+    b: XML is an encoding, not the schema itself.
+    c: CLI syntax does not define a YANG resource path, and DNS is not the management protocol.
+    d: Webex resources do not represent IOS XE interface state.
+sources:
+- url: https://developer.cisco.com/docs/ios-xe-voip/
+  title: Programmability Guide for Cisco IOS XE
+  checked: 2026-12-19
+  expect:
+  - NETCONF and RESTCONF
+  - YANG data models
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

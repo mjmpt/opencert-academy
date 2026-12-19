@@ -1,0 +1,42 @@
+id: ccnaauto-q-0003
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An XML response contains `status` elements from two namespaces. A text search finds both, but the job needs the status under the device's operational state.
+question: How should the parser select the intended value?
+options:
+- id: a
+  text: Strip all tags and use the first word that follows status
+- id: b
+  text: Traverse the parsed document using the expected path and namespace
+- id: c
+  text: Convert the response to JSON without defining a mapping for the namespaces
+- id: d
+  text: Take the last matching text token because XML orders namespaces by priority
+answer:
+- b
+explanation:
+  correct: XML consumers should use document structure and namespace information to identify the element in the intended vocabulary and location.
+  wrong:
+    a: Removing tags discards the structure needed to distinguish the two values.
+    c: A format conversion cannot infer which same-named element the application intends.
+    d: Document order does not define namespace priority.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc7303
+  title: 'RFC 7303: XML Media Types'
+  checked: 2026-12-19
+  expect:
+  - Extensible Markup Language (XML)
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

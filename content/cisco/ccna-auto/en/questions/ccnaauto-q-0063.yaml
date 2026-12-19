@@ -1,0 +1,43 @@
+id: ccnaauto-q-0063
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An integration should post a change notice to a Webex space using a bot identity.
+question: What should the developer verify before posting?
+options:
+- id: a
+  text: The space ID is also a valid Meraki organization ID
+- id: b
+  text: The token is included in the message body for traceability
+- id: c
+  text: The message endpoint belongs to the Catalyst Center API
+- id: d
+  text: The bot has the required scope and is a member of the intended space
+answer:
+- d
+explanation:
+  correct: Webex authorization and space membership determine whether the bot can act in the intended collaboration resource.
+  wrong:
+    a: Resource identifiers are scoped to their issuing service.
+    b: Tokens are secrets and should never be placed in message content.
+    c: Webex and Catalyst Center are separate API platforms.
+sources:
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webex REST APIs
+  - access token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0055
+exam: ccna-auto
+lang: ja
+scenario: 開発者はproduction controllerを使わず、実際のCatalyst Center APIでcodeを試すCisco環境を求めています。
+question: 最も適したDevNet resourceはどれですか？
+options:
+- id: a
+  text: 稼働API endpointとしてCisco blogを使う
+- id: b
+  text: 個人access tokenをsource codeへ貼る
+- id: c
+  text: 製品環境と予約時の接続情報を提供するDevNet Sandbox
+- id: d
+  text: deviceが動作しないtopology図
+answer:
+- c
+explanation:
+  correct: Sandboxは制御されたAPI開発と試験向けにすぐ使えるCisco環境を提供します。
+  wrong:
+    a: blogは背景説明にはなりますが、稼働環境やAPI endpointではありません。
+    b: 資格情報埋込は試験環境にならずsecretを露出します。
+    d: 図はtopologyを説明できますがintegrationを実行できません。

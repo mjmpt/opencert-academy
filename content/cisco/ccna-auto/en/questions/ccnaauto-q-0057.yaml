@@ -1,0 +1,43 @@
+id: ccnaauto-q-0057
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator needs to inventory campus devices and deploy a controller-managed network policy.
+question: Which API owner is the best starting point?
+options:
+- id: a
+  text: A compute profile API because switches and servers are both infrastructure
+- id: b
+  text: A Webex message endpoint that happens to accept JSON
+- id: c
+  text: The network management platform that owns the campus inventory and policy workflow
+- id: d
+  text: A local shell command on an unrelated application host
+answer:
+- c
+explanation:
+  correct: Use the platform that owns the network resources and documented policy workflow.
+  wrong:
+    a: A compute API manages its own resource model, not campus network policy.
+    b: JSON support does not make a collaboration endpoint the network resource owner.
+    d: An unrelated host command does not provide the controller's inventory or workflow.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Quickstart, Cisco Catalyst Center SDK
+  checked: 2026-12-19
+  expect:
+  - CatalystCenterAPI
+  - API operations using simple terms aligned with the API docs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

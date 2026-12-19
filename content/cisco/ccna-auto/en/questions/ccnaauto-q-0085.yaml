@@ -1,0 +1,47 @@
+id: ccnaauto-q-0085
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.8
+- ccnaauto-4.9
+- ccnaauto-4.10
+- ccnaauto-4.11
+- ccnaauto-4.12
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Bash launch script starts a web application. DNS resolves its service name, but clients cannot connect through the load balancer.
+question: Which troubleshooting and operational approach is most appropriate?
+options:
+- id: a
+  text: Remove tests and let each operator launch the app differently
+- id: b
+  text: Open every inbound port and trust all forwarded headers
+- id: c
+  text: Assume DNS success proves the backend is reachable and print secrets to the terminal
+- id: d
+  text: Check the listener, firewall flow, proxy and load-balancer health, and script exit status; make the setup repeatable and report health
+answer:
+- d
+explanation:
+  correct: DNS, transport, policy, and backend health are separate. A safe Bash setup should check failures and support repeatable operations.
+  wrong:
+    a: Removing feedback and standard setup works against reliable DevOps practice.
+    b: Broad access and untrusted forwarding headers increase risk.
+    c: Name resolution does not prove a port is reachable, and secrets should not be printed.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/security_internet_access_and_communication_ports.pdf
+  title: Security, Internet Access, and Communication Ports, Cisco
+  checked: 2026-12-19
+  expect:
+  - DNS
+  - HTTPS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

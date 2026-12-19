@@ -1,0 +1,52 @@
+id: ccnaauto-q-0096
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.6
+- ccnaauto-6.7
+- ccnaauto-6.8
+- ccnaauto-6.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A container resolves the API hostname, but a TCP connection to the documented HTTPS service times out. The host is connected through NAT and a firewall.
+question: What should be checked next?
+options:
+- id: a
+  text: Trace the selected route, translated source, firewall policy, listener, and return flow before changing API credentials
+- id: b
+  text: Assume port 443 is open because HTTPS is a standard service
+- id: c
+  text: Rotate the API key because DNS resolution proves authentication failed
+- id: d
+  text: Retry the connection without a limit to discover the route
+answer:
+- a
+explanation:
+  correct: DNS resolution is separate from TCP reachability. Inspect the network path, NAT, policy, listener, and return flow.
+  wrong:
+    b: A standard port may still be blocked or the service may use another port.
+    c: The request has not reached HTTP authentication yet.
+    d: Unbounded retries do not identify the failing hop and can add load.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/security_internet_access_and_communication_ports.pdf
+  title: Security, Internet Access, and Communication Ports, Cisco
+  checked: 2026-12-19
+  expect:
+  - HTTPS
+  - DNS
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - bandwidth and latency
+  - reducing the volume of data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

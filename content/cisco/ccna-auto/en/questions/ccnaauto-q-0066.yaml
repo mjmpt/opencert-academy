@@ -1,0 +1,43 @@
+id: ccnaauto-q-0066
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A security integration must list organizations and manage supported product integrations through a Cisco security platform.
+question: Which API should the developer investigate?
+options:
+- id: a
+  text: Cisco Security Cloud Control API and its platform resource documentation
+- id: b
+  text: A Webex message API
+- id: c
+  text: A device CLI command copied into a DNS query
+- id: d
+  text: A Catalyst Center inventory API assumed to own security organizations
+answer:
+- a
+explanation:
+  correct: Security Cloud Control documents organization and integrated-product management through its API.
+  wrong:
+    b: Webex manages collaboration resources, not Security Cloud Control organizations.
+    c: A CLI command in a DNS query is not a security management API operation.
+    d: A network inventory endpoint does not become the owner of another platform's resources.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/
+  title: Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - Manage organizations
+  - security platform
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

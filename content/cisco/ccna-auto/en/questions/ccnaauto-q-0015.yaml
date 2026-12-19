@@ -1,0 +1,42 @@
+id: ccnaauto-q-0015
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Two automation scripts contain identical code that validates a device hostname. A policy change requires updating the same rule in both places.
+question: Which code organization most directly reduces the chance that the scripts drift apart?
+options:
+- id: a
+  text: Place the rule in a global variable that is modified by each script at runtime
+- id: b
+  text: Combine the scripts into one function that also deploys device configuration
+- id: c
+  text: Copy the rule into a third script and let each operator choose a copy
+- id: d
+  text: Move the rule into a focused function or module and have both scripts call the shared implementation
+answer:
+- d
+explanation:
+  correct: A shared function or module provides one implementation for both callers and one place to update.
+  wrong:
+    a: Mutable global state makes behavior less predictable and does not centralize the rule safely.
+    b: Combining responsibilities adds coupling and hides side effects.
+    c: A third copy increases duplication.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/languages-and-environments/
+  title: Languages and Environments, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - modularity supports using commands like pip
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

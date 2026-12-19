@@ -1,0 +1,42 @@
+id: ccnaauto-q-0031
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Meraki webhook receiver receives the same delivery again after its first acknowledgement was delayed. The event would create a ticket.
+question: How should the receiver avoid duplicate tickets?
+options:
+- id: a
+  text: Discard all event identifiers before storing the payload
+- id: b
+  text: Delay every acknowledgement until an operator finishes the ticket
+- id: c
+  text: Assume webhook retries always contain new events
+- id: d
+  text: Use a stable event identifier to detect prior processing and make ticket creation idempotent
+answer:
+- d
+explanation:
+  correct: Retry delivery can repeat a logical event. A stable identifier and idempotent downstream operation prevent duplicate effects.
+  wrong:
+    a: Removing identifiers makes duplicate detection harder.
+    b: Long work before acknowledgement can cause timeouts and more retries.
+    c: Retries may resend a delivery that the sender did not observe as successful.
+sources:
+- url: https://developer.cisco.com/meraki/webhooks/introduction/
+  title: Meraki webhooks and sample webhook schemas
+  checked: 2026-12-19
+  expect:
+  - retries it up to two times
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

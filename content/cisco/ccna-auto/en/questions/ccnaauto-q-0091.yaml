@@ -1,0 +1,49 @@
+id: ccnaauto-q-0091
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-5.8
+- ccnaauto-5.9
+- ccnaauto-5.10
+- ccnaauto-5.11
+- ccnaauto-5.12
+- ccnaauto-5.13
+- ccnaauto-5.14
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A NETCONF reply contains `<ok/>`, but the unified diff changes a YANG list entry and the post-change sequence diagram has no read-back step.
+question: What evidence is still needed before the change can be reported successful?
+options:
+- id: a
+  text: Only confirm that XML is well formed
+- id: b
+  text: Assume `<ok/>` proves the requested service is healthy
+- id: c
+  text: Ignore the missing read-back because the diff was reviewed
+- id: d
+  text: Validate the list key and resulting model state, then check the intended operational behavior
+answer:
+- d
+explanation:
+  correct: A protocol success and reviewed text do not prove the correct resource or operational result; read back and validate.
+  wrong:
+    a: Well-formed XML does not confirm the intended device object or behavior.
+    b: '`<ok/>` indicates protocol processing, not service health.'
+    c: Review does not replace post-change verification.
+sources:
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - YANG models
+  - 'NETCONF: XML'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

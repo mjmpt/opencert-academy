@@ -1,0 +1,22 @@
+id: ccnaauto-q-0071
+exam: ccna-auto
+lang: ja
+scenario: 隣接modelは対応するのに、deviceは自動化に必要なYANG moduleを通知しません。
+question: clientはどうすべきですか？
+options:
+- id: a
+  text: 未対応pathを何度も送る
+- id: b
+  text: 全IOS XEとNX-OSが同じmoduleを実装すると仮定する
+- id: c
+  text: payload内module名をhostnameへ置換する
+- id: d
+  text: device releaseとcapabilityを確認し、対応modelを選ぶか安全に停止する
+answer:
+- d
+explanation:
+  correct: model対応はplatformとreleaseで異なり、capability検出が操作を決めます。
+  wrong:
+    a: 要求反復でdevice対応は増えません。
+    b: model対応はplatformとsoftware版で異なります。
+    c: module名はschemaが定め、hostnameで決まりません。

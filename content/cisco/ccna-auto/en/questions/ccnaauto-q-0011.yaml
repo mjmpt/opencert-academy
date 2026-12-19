@@ -1,0 +1,43 @@
+id: ccnaauto-q-0011
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: The unit suite passes with fixed API fixtures, but the live staging controller returns a different field type and rejects the workflow.
+question: What testing gap does this result show?
+options:
+- id: a
+  text: The controller response should be accepted without validation to preserve compatibility
+- id: b
+  text: Unit tests did not verify the integration contract, so a controlled integration test is also needed
+- id: c
+  text: The team should remove unit tests because only live tests provide useful evidence
+- id: d
+  text: The failing integration proves the local test fixtures should copy production credentials
+answer:
+- b
+explanation:
+  correct: Unit tests cover isolated logic with controlled inputs. A test against a controlled integration environment checks the real component contract.
+  wrong:
+    a: Unexpected types must be validated rather than silently accepted.
+    c: Unit tests still provide fast, focused checks for local logic.
+    d: Credentials are not needed to reproduce a response shape and should not be copied into fixtures.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/test/
+  title: Test, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - continuous testing during development
+  - acceptance testing before going to production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0047
+exam: ccna-auto
+lang: ja
+scenario: 有効token発行後の要求が403を返しました。同じtokenでinventoryを読めますが、要求操作は共有controller policyを変更します。
+question: 次に行う最適な確認はどれですか？
+options:
+- id: a
+  text: token roleと書き込み操作に必要な権限を確認する
+- id: b
+  text: 並行数を増やして書込みを再試行する
+- id: c
+  text: 期限切れと決めつけtoken取得を繰り返す
+- id: d
+  text: 書込みが認可されるようtokenをURLへ移す
+answer:
+- a
+explanation:
+  correct: 有効なidentityでも個別操作の権限がない場合があります。documented roleを確認し、必要な権限だけ付与します。
+  wrong:
+    b: 再試行や並行数で権限は増えず、変更を重複させることがあります。
+    c: 期限切れや無効資格情報は別の失敗であり、証拠は操作権限を示しています。
+    d: 資格情報の置き場所は権限を与えず、URL内secretは漏えいする可能性があります。

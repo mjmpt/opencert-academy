@@ -1,0 +1,22 @@
+id: ccnaauto-q-0075
+exam: ccna-auto
+lang: ja
+scenario: 変更scriptはCatalyst Centerからdeviceを読み、次にWebexへstatusを投稿します。
+question: API callをどう構成しますか？
+options:
+- id: a
+  text: Webex message IDをCatalyst Center device IDとして使う
+- id: b
+  text: Catalyst Center tokenをWebex endpointへ送る
+- id: c
+  text: platform別の文書化clientと資格情報を使い、必要な結果だけ渡す
+- id: d
+  text: 検証せず両serviceに一つのresponse schemaを使う
+answer:
+- c
+explanation:
+  correct: 各platformは認証、resource ID、schemaが異なるため境界を明示します。
+  wrong:
+    a: IDは発行platform内の識別子です。
+    b: 資格情報はplatform固有でありservice間で流用しません。
+    d: API schemaが異なるため個別に検証します。

@@ -1,0 +1,20 @@
+id: ccnaauto-q-0023
+exam: ccna-auto
+lang: ja
+scenario: APIトークンを含むcommitがリモートへpushされました。エンジニアは新しいcommitでトークンを削除し、安全か確認しています。
+question: チームはどう対応すべきですか？
+options:
+- id: a
+  text: ブランチ名を変えれば以前のcommitにアクセスできないと考える
+- id: b
+  text: トークン露出として扱い、失効または更新し、承認済みの履歴削除手順に従う
+- id: c
+  text: commitメッセージを非公開にしてトークンを有効のままにする
+- id: d
+  text: 最新版にトークンがないため安全と判断する
+explanation:
+  correct: 後のcommitで削除しても以前の履歴には秘密が残る場合があります。認証情報を更新し、露出履歴への承認済み対応を行います。
+  wrong:
+    a: ブランチ名変更でcommitオブジェクトは消えません。
+    c: commitメッセージは内容中の認証情報を保護しません。
+    d: 秘密は履歴に残り、すでに複製された可能性もあります。

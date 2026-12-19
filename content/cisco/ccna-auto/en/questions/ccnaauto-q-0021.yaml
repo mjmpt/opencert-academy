@@ -1,0 +1,43 @@
+id: ccnaauto-q-0021
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.7
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A routing template change caused an outage. The team needs to identify when the incorrect value entered the repository and compare it with the previous version.
+question: Which version-control capability helps most directly?
+options:
+- id: a
+  text: Commit history and diffs that show recorded changes and their authors
+- id: b
+  text: A repository clone that automatically restores all production devices
+- id: c
+  text: A local editor's undo stack, which is shared with every operator
+- id: d
+  text: A branch name that guarantees the configuration was approved
+answer:
+- a
+explanation:
+  correct: Repository history and diffs help locate and compare recorded changes. Deployment records and device state are still needed to establish what reached production.
+  wrong:
+    b: A clone does not change device state.
+    c: An editor undo stack is local and is not a shared repository audit trail.
+    d: A branch name does not prove that a review or approval occurred.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - track changes
+  - revert changes to the data model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

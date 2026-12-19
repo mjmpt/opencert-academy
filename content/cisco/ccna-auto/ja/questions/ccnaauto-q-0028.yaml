@@ -1,0 +1,20 @@
+id: ccnaauto-q-0028
+exam: ccna-auto
+lang: ja
+scenario: エンジニアはMeraki APIで一組織の機器一覧を取得します。リクエストには組織識別子とAPI認証情報が必要です。
+question: 文書化された操作に合うリクエスト構成はどれですか？
+options:
+- id: a
+  text: GETを使うが、文書化されたヘッダーではなくJSONボディに認証情報を入れる
+- id: b
+  text: 認証情報をURLクエリに入れ、組織パス値なしでPOSTする
+- id: c
+  text: 組織スコープのパスへGETを送り、文書化されたBearer認証ヘッダーを付ける
+- id: d
+  text: DELETEを使い、Acceptヘッダーに組織識別子を入れる
+explanation:
+  correct: 文書化されたリクエストは組織スコープのパスにGETを使い、Authorization Bearerヘッダーを付けます。
+  wrong:
+    a: 認証方式はJSONボディではなくヘッダーです。
+    b: エンドポイントはGET操作で、認証情報をURLに置くべきではありません。
+    d: DELETEはリソースを削除し、Acceptヘッダーは組織を識別しません。

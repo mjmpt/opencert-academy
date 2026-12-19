@@ -1,0 +1,22 @@
+id: ccnaauto-q-0083
+exam: ccna-auto
+lang: ja
+scenario: API parserのunit testは開発者PCで成功しますが、optional fieldが省略される応答でcontainer serviceが失敗します。
+question: 最も有効なcoverage改善はどれですか？
+options:
+- id: a
+  text: testを省略してproduction errorを無限retryする
+- id: b
+  text: optional field欠落と不正応答fixtureを追加してCIで試験し、build imageをlab検証する
+- id: c
+  text: Docker imageを開発者home directoryに依存させる
+- id: d
+  text: 現在の開発応答でparserが例外を出さないことだけassertする
+answer:
+- b
+explanation:
+  correct: 代表fixtureでschema境界を試し、CIで繰り返し確認し、lab実行でpackage runtimeも検証します。
+  wrong:
+    a: 無制限retryではparseを検証できずproduction負荷を増やします。
+    c: 展開artifactは開発者local fileへ依存させません。
+    d: 現在応答一つではoptionalや不正caseを確認できません。

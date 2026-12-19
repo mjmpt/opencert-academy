@@ -1,0 +1,43 @@
+id: ccnaauto-q-0045
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Catalyst Center request for a device list returns 401. The script sends a Basic Authorization header with a username and password to the resource endpoint.
+question: What should the engineer check first?
+options:
+- id: a
+  text: Disable TLS verification so the server accepts the credentials
+- id: b
+  text: Base64-encode the password twice and put it in the URL
+- id: c
+  text: Use the documented authentication flow to obtain a token, then send it in the X-Auth-Token header
+- id: d
+  text: Repeat the request rapidly until the credentials are accepted
+answer:
+- c
+explanation:
+  correct: Catalyst Center documents Basic credentials for obtaining a token and X-Auth-Token for later API requests.
+  wrong:
+    a: Disabling certificate verification weakens protection and does not correct the header scheme.
+    b: Base64 is not encryption, and credentials should not be placed in a URL.
+    d: Repeated unauthorized requests can trigger lockout and do not fix the request contract.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-7/authentication/
+  title: Authentication, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - X-Auth-Token
+  - token-based authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

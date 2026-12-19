@@ -1,0 +1,22 @@
+id: ccnaauto-q-0059
+exam: ccna-auto
+lang: ja
+scenario: read-only inventory APIは動きますが、同じaccountのpolicy writeは403になります。
+question: 何を確認しますか？
+options:
+- id: a
+  text: inventory応答にhostnameがあるか
+- id: b
+  text: clientがcontrollerのDNS照会をできるか
+- id: c
+  text: 別platformがaccount tokenを受け付けるか
+- id: d
+  text: account roleがその操作の文書化されたwrite権限を持つか
+answer:
+- d
+explanation:
+  correct: read権限はwrite認可を意味しません。roleを操作の必須権限と照合します。
+  wrong:
+    a: inventory fieldはpolicy変更権限を与えません。
+    b: inventory成功でAPI到達性は示され、DNSは認可問題ではありません。
+    c: 資格情報はplatform固有で、この応答は現在のAPIに関するものです。

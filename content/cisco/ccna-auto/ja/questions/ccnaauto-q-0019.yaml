@@ -1,0 +1,20 @@
+id: ccnaauto-q-0019
+exam: ccna-auto
+lang: ja
+scenario: 選択したネットワークイベントが起きると、プラットフォームが登録済みリスナーの運用エンドポイントへREST通知を送ります。
+question: どのパターン関係を表していますか？
+options:
+- id: a
+  text: 同期関数呼び出しでリスナーの後続処理完了まで保証される
+- id: b
+  text: イベント発生元が選択イベントの発生時に、購読observerへ通知する
+- id: c
+  text: クラスが全イベント利用者からデータを継承する
+- id: d
+  text: viewがすべてのcontroller状態を直接所有して描画する
+explanation:
+  correct: 登録リスナーはイベント発生元から通知を購読します。Observerに似た関係です。
+  wrong:
+    a: 通知はリスナーの後続処理完了まで保証しません。
+    c: 継承はイベント購読とは関係ありません。
+    d: これはイベント購読でもMVCの状態所有でもありません。

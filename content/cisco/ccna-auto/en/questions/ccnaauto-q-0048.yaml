@@ -1,0 +1,43 @@
+id: ccnaauto-q-0048
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An operator wants to retrieve one device representation from a controller resource path and filter the collection by site.
+question: Which interaction model best describes this API design?
+options:
+- id: a
+  text: Webhook, because the client sends a query parameter
+- id: b
+  text: RPC, because every HTTP request is a remote procedure call
+- id: c
+  text: Asynchronous, because every GET must be polled
+- id: d
+  text: REST, because the request addresses a resource and uses HTTP method and representation semantics
+answer:
+- d
+explanation:
+  correct: A resource path, HTTP method, and representation are characteristic of a resource-oriented REST interface.
+  wrong:
+    a: A query parameter does not make a client request a webhook.
+    b: HTTP is a transport and does not by itself make a resource interface RPC.
+    c: A GET can return synchronously; polling is used only when the contract defines a later task.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET requests are in JSON format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

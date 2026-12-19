@@ -1,0 +1,22 @@
+id: ccnaauto-q-0052
+exam: ccna-auto
+lang: ja
+scenario: controller応答が遅い時、定期実行のPython inventory jobが停止したようになります。
+question: 待機時間を直接制限するclient変更はどれですか？
+options:
+- id: a
+  text: 早く戻るようresponse検証を削除する
+- id: b
+  text: TLS検証を無効にする
+- id: c
+  text: 要求を無限に再試行する
+- id: d
+  text: requests callに接続と読取の明示timeoutを設定する
+answer:
+- d
+explanation:
+  correct: 明示timeoutは接続と応答dataをclientが待つ時間を制限します。
+  wrong:
+    a: schema検証は応答後に行うためnetwork停滞を解決しません。
+    b: TLS検証はserver identityを保護し、待機上限は設定しません。
+    c: 無制限retryはjobをさらに長く停止させ、service負荷を増やします。

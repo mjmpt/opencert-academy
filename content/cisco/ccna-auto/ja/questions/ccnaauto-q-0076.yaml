@@ -1,0 +1,22 @@
+id: ccnaauto-q-0076
+exam: ccna-auto
+lang: ja
+scenario: network APIがtask参照を返し、Webex通知要求は429で失敗しました。
+question: workflowはどうすべきですか？
+options:
+- id: a
+  text: network APIが受け付けたため両段階を完了と報告する
+- id: b
+  text: network task完了を追跡し、通知だけを上限付きbackoffで再試行する
+- id: c
+  text: task参照を無視し並行要求を増やす
+- id: d
+  text: 通知が失敗するたびnetwork writeを繰り返す
+answer:
+- b
+explanation:
+  correct: platform段階は独立です。network完了を検証し、失敗通知だけrate制御付きで再試行します。
+  wrong:
+    a: 受付taskは未完了の場合があり、通知も失敗しています。
+    c: task無視と並行増加は状態を不明にし、rate制限を悪化させる場合があります。
+    d: write再送で完了済み作業が重複または変更されます。

@@ -1,0 +1,42 @@
+id: ccnaauto-q-0029
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Catalyst Center devices-list API returns a response body. The analyst needs every device for an audit, but the operation documents query parameters for filtering and result limits.
+question: What should the client author verify before reporting the inventory?
+options:
+- id: a
+  text: Repeat the same request indefinitely until the response is empty
+- id: b
+  text: Put the filter names in an undocumented request body because query parameters are optional
+- id: c
+  text: Assume one response always contains every device and skip checking the schema
+- id: d
+  text: Follow the documented filtering and pagination behavior and validate the response before deciding the result is complete
+answer:
+- d
+explanation:
+  correct: The API documentation defines supported query and limit behavior. The client must use that contract and validate completeness for the task.
+  wrong:
+    a: Repeating the same request does not necessarily advance through pages and can waste API capacity.
+    b: Optional query parameters remain query parameters when documented that way.
+    c: A limited response can omit later pages, and the schema still needs validation.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/devices/
+  title: Devices, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - Using query params it is possible to filter the results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ccnaauto-q-0042
+exam: ccna-auto
+lang: ja
+scenario: HTTP応答にステータス行、`Content-Type` ヘッダー、JSONボディがあります。オペレーターはボディをJSON解析してよいか確認します。
+question: メディアタイプを示す応答部分はどれですか？
+options:
+- id: a
+  text: ステータスコードの数字
+- id: b
+  text: 応答ヘッダーの順番
+- id: c
+  text: 先に使用したリクエストメソッド
+- id: d
+  text: '`Content-Type` ヘッダー'
+explanation:
+  correct: Content-Typeは応答表現を示し、デコーダーを選ぶ助けになります。
+  wrong:
+    a: ステータスコードは大まかな結果分類を示し、ボディ形式ではありません。
+    b: ヘッダー順で応答メディアタイプは決まりません。
+    c: 要求メソッドは返却メディアタイプを示しません。

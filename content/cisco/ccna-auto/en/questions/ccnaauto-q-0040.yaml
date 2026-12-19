@@ -1,0 +1,43 @@
+id: ccnaauto-q-0040
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An API request returns 403 Forbidden. The token is current and the response says the caller lacks permission for the operation.
+question: What is the best next step?
+options:
+- id: a
+  text: Retry rapidly until the API accepts the operation
+- id: b
+  text: Check the caller's authorization scope and request the least privilege required
+- id: c
+  text: Change the base URL without checking the API environment or resource
+- id: d
+  text: Keep rotating the token because 403 always means authentication is invalid
+answer:
+- b
+explanation:
+  correct: The response identifies insufficient permission, which is an authorization issue. Check the operation scope and required role.
+  wrong:
+    a: Retrying does not grant authorization and can add load.
+    c: Change the URL only if evidence shows the target host or path is wrong.
+    d: 401 more commonly indicates missing or invalid credentials; this response says access is not allowed.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - Forbidden
+  - You lack permission
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

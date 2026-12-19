@@ -1,0 +1,46 @@
+id: ccnaauto-q-0083
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.4
+- ccnaauto-4.5
+- ccnaauto-4.6
+- ccnaauto-4.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A unit test for an API parser passes on the developer laptop, but the service fails in a container because the controller response sometimes omits an optional field.
+question: Which improvement gives the best coverage?
+options:
+- id: a
+  text: Skip tests and retry every production error indefinitely
+- id: b
+  text: Add fixtures for the absent optional field and malformed response, run tests in CI, then verify the built image in a lab
+- id: c
+  text: Make the Docker image depend on the developer's home directory
+- id: d
+  text: Assert only that the parser does not raise on the developer's current response
+answer:
+- b
+explanation:
+  correct: Representative fixtures test schema boundaries, CI makes the check repeatable, and lab execution validates the packaged runtime.
+  wrong:
+    a: Unbounded retries do not validate parsing and can overload production.
+    c: A deployment artifact should not depend on a developer's local files.
+    d: One current response misses optional and malformed cases.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - automated test and build system
+  - version control system
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,52 @@
+id: ccnaauto-q-0081
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.4
+- ccnaauto-4.5
+- ccnaauto-4.6
+- ccnaauto-4.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: CI tests a Python API client and builds an image for a change-window report. The test should not contact production, and the same artifact must be promoted after approval.
+question: Which pipeline design is best?
+options:
+- id: a
+  text: Test only the live production endpoint, then deploy the mutable latest tag
+- id: b
+  text: Mock API responses for unit tests, build a versioned image, validate it in a lab, then promote the same digest
+- id: c
+  text: Put a production token in the Dockerfile and rebuild a new image after approval
+- id: d
+  text: Use EXPOSE as the command that publishes the container port and skips runtime checks
+answer:
+- b
+explanation:
+  correct: Mocks isolate unit behavior, lab testing checks integration, and promoting one digest preserves the tested artifact.
+  wrong:
+    a: Production is not a safe unit-test dependency, and a mutable tag does not identify an immutable build.
+    c: Secrets do not belong in image layers, and rebuilding creates an untested artifact.
+    d: EXPOSE documents a port; it does not publish it or replace runtime verification.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/cicd/
+  title: CI/CD, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - automated test and build system
+  - version control system
+- url: https://developer.cisco.com/codeexchange/github/repo/CiscoTestAutomation/pyats-docker/
+  title: pyATS Dockerfile and Scripts
+  checked: 2026-12-19
+  expect:
+  - Dockerfiles and scripts
+  - specific version of pyATS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

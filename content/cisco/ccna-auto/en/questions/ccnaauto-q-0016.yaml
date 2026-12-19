@@ -1,0 +1,42 @@
+id: ccnaauto-q-0016
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team is building a small script that reads inventory, applies a few pure validation functions, and prints a report. It has no persistent device state or shared object behavior.
+question: Which design choice is the clearest starting point?
+options:
+- id: a
+  text: Create a base class and several subclasses for every dictionary in the input
+- id: b
+  text: Use focused functions and modules without adding a class hierarchy that has no useful state
+- id: c
+  text: Move all functions into a single global namespace and rely on naming conventions
+- id: d
+  text: Place all logic in a class constructor that contacts devices as it runs
+answer:
+- b
+explanation:
+  correct: Functions and modules suit focused operations and file-level organization. A class is useful when related state and behavior form a meaningful object.
+  wrong:
+    a: A hierarchy adds complexity without a stateful behavior need.
+    c: A module provides namespaces that help show where functionality belongs.
+    d: Object creation should not hide network access or side effects.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/languages-and-environments/
+  title: Languages and Environments, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - Support for object-oriented constructs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

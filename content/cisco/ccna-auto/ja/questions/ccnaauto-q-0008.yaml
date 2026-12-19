@@ -1,0 +1,20 @@
+id: ccnaauto-q-0008
+exam: ccna-auto
+lang: ja
+scenario: Pythonのインベントリツールは、interfaces配列を含むJSONを受け取ります。変更プレビューを作る前に、`GigabitEthernet0/1` があるか確認します。
+question: 解析済みデータをどう解釈すべきですか？
+options:
+- id: a
+  text: 名前を調べる前に、配列の各要素を真偽値に変換する
+- id: b
+  text: 生レスポンス内を検索し、一致した文字があれば存在するとみなす
+- id: c
+  text: 配列は位置をキーにするPython辞書だと仮定する
+- id: d
+  text: JSON配列をPythonのリストとして読み、文字列値を指定されたインターフェイスと比較する
+explanation:
+  correct: JSON配列はPythonのリストなど順序付きのシーケンスに対応します。解析値を比較した後、信頼できる機器インベントリと照合します。
+  wrong:
+    a: 真偽値への変換でインターフェイス識別子が失われます。
+    b: 生テキストの部分一致は別の文字列に一致することがあり、構造も無視します。
+    c: JSON配列は名前付きメンバーを持つオブジェクトではありません。

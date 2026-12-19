@@ -1,0 +1,22 @@
+id: ccnaauto-q-0086
+exam: ccna-auto
+lang: ja
+scenario: delivery pipelineでunit testとapplication scanを行い、firewallとreverse proxyの背後へdeployし、API資格情報はruntime注入します。
+question: 信頼できるDevOps releaseを最も支援する実践はどれですか？
+options:
+- id: a
+  text: 全環境で同じ資格情報にするためimageへsecretを入れる
+- id: b
+  text: DevOpsは制御なしの継続deployなのでreviewを省く
+- id: c
+  text: review済みartifactを昇格し、secret scopeを絞り、proxy/firewall経路を検証し、展開後feedbackを監視する
+- id: d
+  text: feedbackを速くするためsecurity checkを無効化する
+answer:
+- c
+explanation:
+  correct: DevOpsは自動化と頻繁なfeedbackを、変更riskに合う制御と組み合わせます。
+  wrong:
+    a: secretは環境別にし、imageに焼き込まずruntimeで供給します。
+    b: DevOpsでreviewや適切な承認gateがなくなるわけではありません。
+    d: security check除去は安全なfeedbackでなくriskを隠します。

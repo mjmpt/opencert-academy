@@ -1,0 +1,42 @@
+id: ccnaauto-q-0005
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A parsed device record has the expected keys and value types. The interface name is well formed, but it does not exist on the device in the approved inventory.
+question: Which check is still required before generating a configuration change?
+options:
+- id: a
+  text: Resolve the interface against an authoritative inventory or device API and stop if it is absent
+- id: b
+  text: Repeat the JSON parse until the interface appears in the document
+- id: c
+  text: Convert the interface name to an integer and compare its numeric range
+- id: d
+  text: Skip validation because type checks prove that the interface exists
+answer:
+- a
+explanation:
+  correct: Type and shape checks do not prove that a referenced resource exists. Cross-check operational references against an authoritative source before acting.
+  wrong:
+    b: Re-parsing unchanged input cannot establish whether the interface exists.
+    c: An interface identifier is not necessarily a number, and conversion would lose its meaning.
+    d: A string can be well formed while referring to a nonexistent interface.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Cisco Catalyst Center API quickstart
+  checked: 2026-12-19
+  expect:
+  - parsed and represented in Python using dictionaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

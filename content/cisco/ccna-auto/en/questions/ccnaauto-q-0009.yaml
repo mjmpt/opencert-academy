@@ -1,0 +1,42 @@
+id: ccnaauto-q-0009
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer starts a TDD cycle for a function that rejects a device with an active maintenance blocker.
+question: What should happen before the developer writes the implementation?
+options:
+- id: a
+  text: Write and run a test for the expected rejection, then confirm it fails for the intended reason
+- id: b
+  text: Deploy a change to a production device and inspect the result manually
+- id: c
+  text: Skip the failing test because TDD requires tests to pass at every moment
+- id: d
+  text: Write a test that copies the current implementation line by line
+answer:
+- a
+explanation:
+  correct: TDD begins with a test for the desired behavior and a red result before the implementation is changed.
+  wrong:
+    b: TDD does not require production changes to discover expected behavior.
+    c: The initial failing test is an expected part of the red, green, refactor cycle.
+    d: A test should express observable behavior, not duplicate implementation details.
+sources:
+- url: https://blogs.cisco.com/networking/moving-towards-a-culture-of-systemic-software-quality-at-cisco
+  title: Moving Towards a Culture of Systemic Software Quality at Cisco
+  checked: 2026-12-19
+  expect:
+  - write the tests first
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

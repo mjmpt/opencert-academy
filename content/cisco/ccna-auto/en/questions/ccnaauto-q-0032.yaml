@@ -1,0 +1,42 @@
+id: ccnaauto-q-0032
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Meraki webhook receiver validates a request, then runs a slow enrichment query before returning an HTTP response. The publisher retries while the query is still running.
+question: Which receiver design best prevents unnecessary duplicate work?
+options:
+- id: a
+  text: Increase the enrichment query time so the publisher waits longer
+- id: b
+  text: Return success before validating or storing any event data
+- id: c
+  text: Persist or enqueue the validated event, return within the documented response window, and process it asynchronously
+- id: d
+  text: Block the receiver until an operator approves the enrichment result
+answer:
+- c
+explanation:
+  correct: The receiver should durably accept responsibility for the event and acknowledge within the sender's documented limit. Slow work can run after acknowledgement.
+  wrong:
+    a: The receiver cannot assume the publisher will extend its timeout.
+    b: Acknowledging before safe acceptance risks losing the event.
+    d: Human approval is not suitable for the quick acknowledgement path.
+sources:
+- url: https://developer.cisco.com/meraki/webhooks/introduction/
+  title: Meraki webhooks and sample webhook schemas
+  checked: 2026-12-19
+  expect:
+  - respond in under 2 seconds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

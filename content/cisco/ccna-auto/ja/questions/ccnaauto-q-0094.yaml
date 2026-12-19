@@ -1,0 +1,22 @@
+id: ccnaauto-q-0094
+exam: ccna-auto
+lang: ja
+scenario: 図はlocal frameを転送するswitch、prefix間経路を選ぶrouter、flowを制御するfirewall、設定状態を集めるcontrollerを示します。
+question: 役割の正しい解釈はどれですか？
+options:
+- id: a
+  text: firewallが全hostのMACを割り当てcontrollerが全user packetを転送する
+- id: b
+  text: Management plane接続でdata planeのuser traffic転送も証明される
+- id: c
+  text: switchはlocal Layer 2転送、routerはpacket routing、firewallはpolicy、controllerはmanagement機能を担う
+- id: d
+  text: routerは全applicationのDNSを行いswitchがAPI userを認可する
+answer:
+- c
+explanation:
+  correct: 製品が複数機能を統合しても、各componentには異なる論理役割があります。
+  wrong:
+    a: 一般的なfirewallやcontrollerの役割ではありません。
+    b: 管理接続とdata転送は異なるplaneです。
+    d: DNSとAPI認可はrouterやswitchの基本転送とは別機能です。

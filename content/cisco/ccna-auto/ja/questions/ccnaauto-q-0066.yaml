@@ -1,0 +1,22 @@
+id: ccnaauto-q-0066
+exam: ccna-auto
+lang: ja
+scenario: security統合はCisco security platformでorganization一覧と対応product integrationを管理します。
+question: 開発者が調べるべきAPIはどれですか？
+options:
+- id: a
+  text: Cisco Security Cloud Control APIとplatform resource文書
+- id: b
+  text: Webex message API
+- id: c
+  text: DNS queryへcopyしたdevice CLI command
+- id: d
+  text: security organizationも所有すると仮定したCatalyst Center inventory API
+answer:
+- a
+explanation:
+  correct: Security Cloud Control APIはorganizationと統合productの管理を文書化しています。
+  wrong:
+    b: Webexはcollaboration resourceを扱い、Security Cloud Control organizationではありません。
+    c: DNS query内CLI commandはsecurity管理API操作ではありません。
+    d: Network inventory endpointが別platform resourceを所有するわけではありません。

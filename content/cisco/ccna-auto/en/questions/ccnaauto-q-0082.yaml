@@ -1,0 +1,46 @@
+id: ccnaauto-q-0082
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.4
+- ccnaauto-4.5
+- ccnaauto-4.6
+- ccnaauto-4.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Dockerfile copies a local `.env` file containing an API token into an image layer. A later instruction deletes the file.
+question: What is the correct response?
+options:
+- id: a
+  text: Publish the image so scanners can remove the secret
+- id: b
+  text: Rename the token variable and rebuild the same Dockerfile
+- id: c
+  text: Treat the token as exposed, rotate it, exclude secrets from the build context, and inject it at runtime
+- id: d
+  text: Keep the image because the later layer permanently erased the token
+answer:
+- c
+explanation:
+  correct: Deleting a file in a later layer does not ensure the secret is unrecoverable; rotate and remove it from the image build.
+  wrong:
+    a: Publishing expands exposure and scanners do not revoke the token.
+    b: Renaming does not remove a credential already embedded in a layer.
+    d: Earlier image layers can preserve copied content.
+sources:
+- url: https://developer.cisco.com/codeexchange/github/repo/CiscoTestAutomation/pyats-docker/
+  title: pyATS Dockerfile and Scripts
+  checked: 2026-12-19
+  expect:
+  - Dockerfiles and scripts
+  - Docker image
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0063
+exam: ccna-auto
+lang: ja
+scenario: 統合はbot identityでWebex spaceへ変更通知を投稿します。
+question: 投稿前に何を確認しますか？
+options:
+- id: a
+  text: space IDがMeraki organization IDとしても有効なこと
+- id: b
+  text: 追跡用にtokenをmessage bodyへ含めること
+- id: c
+  text: message endpointがCatalyst Center APIに属すること
+- id: d
+  text: botに必要scopeがあり、対象spaceのmemberであること
+answer:
+- d
+explanation:
+  correct: Webex認可とspace membershipでbotが対象collaboration resourceへ操作できるか決まります。
+  wrong:
+    a: resource IDは発行service内の識別子です。
+    b: tokenはsecretでありmessage本文に含めません。
+    c: WebexとCatalyst Centerは別API platformです。
