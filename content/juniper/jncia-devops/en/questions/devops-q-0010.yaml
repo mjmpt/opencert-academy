@@ -1,0 +1,31 @@
+id: devops-q-0010
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer needs to experiment with a Junos RPC and inspect the request, response, and equivalent shell command."
+question: "Which Junos feature provides a graphical interface for trying RPC calls and showing equivalent cURL?"
+options:
+  - { id: a, text: "NETCONF candidate database" }
+  - { id: b, text: "XPath namespace resolver" }
+  - { id: c, text: "Junos Snapshot Administrator" }
+  - { id: d, text: "REST API Explorer" }
+answer: [d]
+explanation:
+  correct: "The REST API Explorer lets an operator test RPC calls, inspect request and response data, and view equivalent cURL."
+  wrong:
+    a: "The candidate database stores configuration state and does not provide this graphical API experiment."
+    b: "An XPath resolver would select XML nodes and is not the Junos REST testing interface described."
+    c: "JSNAPy captures and evaluates Junos snapshots rather than providing the REST API Explorer."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["REST API Explorer", "equivalent cURL request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

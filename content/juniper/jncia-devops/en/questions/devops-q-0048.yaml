@@ -1,0 +1,31 @@
+id: devops-q-0048
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer adds a nested list to a YAML inventory but uses inconsistent indentation, changing which device owns the interface list."
+question: "What should the author do before allowing the job to use the file?"
+options:
+  - { id: a, text: "Convert every list item to an XPath expression" }
+  - { id: b, text: "Parse the file and verify its structure against the expected schema" }
+  - { id: c, text: "Remove the nested data because YAML cannot represent lists" }
+  - { id: d, text: "Start connections and use device responses to infer the intended nesting" }
+answer: [b]
+explanation:
+  correct: "Parsing and schema validation reveal whether indentation produced the intended nested structure."
+  wrong:
+    a: "XPath is for selecting XML data and does not repair YAML nesting."
+    c: "YAML can represent lists and nested structures."
+    d: "The inventory should be validated before network connections begin."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

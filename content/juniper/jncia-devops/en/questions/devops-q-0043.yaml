@@ -1,0 +1,31 @@
+id: devops-q-0043
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PyEZ configuration table definition is stored in a file, and a reviewer wants to identify its serialization format."
+question: "Which format does Juniper document for PyEZ configuration Table definitions?"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "YAML" }
+  - { id: c, text: "cURL" }
+  - { id: d, text: "XPath" }
+answer: [b]
+explanation:
+  correct: "Junos PyEZ configuration Table definitions are formatted using YAML."
+  wrong:
+    a: "NETCONF is used to communicate with a device, not to serialize the Table definition."
+    c: "cURL is a client tool for URL requests, not a table definition format."
+    d: "XPath expressions can appear within a definition but are not the definition's serialization format."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-tables-config-defining.html
+    title: "Define Junos PyEZ Configuration Tables"
+    checked: 2026-12-19
+    expect: ["Tables are formatted using YAML", "Configuration scope"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0046
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator must run a device workflow repeatedly and wants failed steps tied to a specific stage."
+question: "Which design best supports that requirement?"
+options:
+  - { id: a, text: "Combine all commands into one shell line and report only its exit code" }
+  - { id: b, text: "Use explicit workflow stages with separate validation, application, and verification outcomes" }
+  - { id: c, text: "Store terminal output as a YAML inventory file" }
+  - { id: d, text: "Run the workflow as an administrator without collecting per-device results" }
+answer: [b]
+explanation:
+  correct: "Explicit stages and outcomes make failures diagnosable and the workflow repeatable."
+  wrong:
+    a: "A single exit code hides which stage and device failed."
+    c: "Terminal output is not a substitute for structured inventory or workflow state."
+    d: "Broad privilege does not improve error visibility or per-device reporting."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "DevOps culture, practices, and tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

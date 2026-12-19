@@ -1,0 +1,31 @@
+id: devops-q-0060
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer uses the REST API Explorer to test an RPC, then wants a shell command that reproduces the HTTP request."
+question: "Which output can the Explorer display to help construct that command?"
+options:
+  - { id: a, text: "An equivalent cURL request" }
+  - { id: b, text: "A JSNAPy YAML test file for the RPC" }
+  - { id: c, text: "A NETCONF session converted into an XPath document" }
+  - { id: d, text: "A PyEZ exception traceback with stored credentials" }
+answer: [a]
+explanation:
+  correct: "The Explorer displays the equivalent cURL request for the API operation."
+  wrong:
+    b: "JSNAPy tests are separate from the REST Explorer output."
+    c: "NETCONF sessions and XPath documents are not the equivalent HTTP request output."
+    d: "The Explorer does not generate exception tracebacks or store credentials."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["equivalent cURL request", "response body"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0027
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A monitoring application receives XML from a Junos RPC and needs to locate the `oper-status` element for a particular interface."
+question: "Which expression language should it use to select that element?"
+options:
+  - { id: a, text: "XPath" }
+  - { id: b, text: "YAML" }
+  - { id: c, text: "JSON" }
+  - { id: d, text: "Jinja2" }
+answer: [a]
+explanation:
+  correct: "XPath selects nodes within XML documents."
+  wrong:
+    b: "YAML is a serialization format rather than an XML query language."
+    c: "JSON is a separate serialization format and is not an XML selector."
+    d: "Jinja2 generates text from templates; it does not select XML response nodes."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

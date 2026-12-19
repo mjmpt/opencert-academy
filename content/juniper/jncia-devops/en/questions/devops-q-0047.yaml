@@ -1,0 +1,31 @@
+id: devops-q-0047
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A client sends a Junos management request and wants to distinguish the protocol from the data representation."
+question: "Which statement correctly describes NETCONF and XML?"
+options:
+  - { id: a, text: "NETCONF serializes YAML files, while XML replaces the device account" }
+  - { id: b, text: "NETCONF and XML are both Python automation frameworks" }
+  - { id: c, text: "NETCONF is an XML selector, while XML sends HTTP requests" }
+  - { id: d, text: "NETCONF carries structured management operations, while XML represents structured data" }
+answer: [d]
+explanation:
+  correct: "NETCONF is a management protocol, and XML is a structured data representation used in Junos management."
+  wrong:
+    a: "NETCONF does not serialize YAML and XML does not replace device authentication."
+    b: "Neither NETCONF nor XML is a Python framework."
+    c: "XPath selects XML nodes, while cURL or HTTP clients send URL requests."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["NETCONF and the Junos XML APIs", "Junos PyEZ"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

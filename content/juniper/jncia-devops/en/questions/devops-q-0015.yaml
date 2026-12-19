@@ -1,0 +1,31 @@
+id: devops-q-0015
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Junos REST API request must submit an XML payload in its HTTP body."
+question: "Which method and body format should the client use?"
+options:
+  - { id: a, text: "GET with an XML payload" }
+  - { id: b, text: "POST with the XML input data" }
+  - { id: c, text: "OPTIONS with an XPath expression" }
+  - { id: d, text: "HEAD with a YAML document" }
+answer: [b]
+explanation:
+  correct: "Juniper documents POST for a request that includes XML data in the request body."
+  wrong:
+    a: "GET can submit RPC commands but POST is required to include XML data in the body."
+    c: "OPTIONS and XPath do not provide the required RPC request body."
+    d: "HEAD does not submit the RPC input, and YAML is not the stated body format."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["POST is required", "XML data in the request body"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

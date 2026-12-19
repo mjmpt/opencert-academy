@@ -1,0 +1,31 @@
+id: devops-q-0031
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation job is scheduled by several operators. The team needs to know which inputs and code revision produced each device change."
+question: "Which record best supports later review?"
+options:
+  - { id: a, text: "The approved code revision, input version, planned diff, and per-device verification report" }
+  - { id: b, text: "The shared account password and an approximate run date" }
+  - { id: c, text: "A screenshot of the first device's terminal after the batch" }
+  - { id: d, text: "A list of target hostnames without the job output" }
+answer: [a]
+explanation:
+  correct: "A traceable run links the approved automation and inputs to the planned change and observed results."
+  wrong:
+    b: "Passwords must not be stored in change evidence, and an approximate date is insufficient."
+    c: "One screenshot does not show which revision or input was used or report all devices."
+    d: "A target list alone does not establish what happened on those devices."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["DevOps culture, practices, and tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

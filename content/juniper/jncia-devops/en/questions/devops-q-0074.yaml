@@ -1,0 +1,29 @@
+id: devops-q-0074
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A maintenance job must compare device state before and after a window, then evaluate predefined conditions."
+question: "Which JSNAPy operation matches this workflow?"
+options:
+  - { id: a, text: "REST GET" }
+  - { id: b, text: "Check" }
+  - { id: c, text: "Config load" }
+  - { id: d, text: "Jinja render" }
+answer: [b]
+explanation:
+  correct: "A JSNAPy check operation compares snapshots based on configured test conditions."
+  wrong:
+    a: "REST GET sends an HTTP RPC request."
+    c: "Config load prepares configuration data."
+    d: "Jinja renders content from a template."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/task/automation-junos-snapshot-python-using-on-single-device.html
+    title: "Using Junos Snapshot Administrator in Python"
+    checked: 2026-12-19
+    expect: ["compare two snapshots", "capture a snapshot and immediately evaluate it"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

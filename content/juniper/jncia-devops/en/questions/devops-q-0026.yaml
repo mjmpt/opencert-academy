@@ -1,0 +1,31 @@
+id: devops-q-0026
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automation framework successfully opens sessions to 30 routers, but the job submits a configuration with an incorrect interface name."
+question: "Which control would best catch this mistake before the configuration is loaded?"
+options:
+  - { id: a, text: "Increase the number of concurrent connections" }
+  - { id: b, text: "Validate requested interfaces against device facts and display a plan before mutation" }
+  - { id: c, text: "Store the configuration in JSON instead of YAML" }
+  - { id: d, text: "Retry the same configuration on every device until it succeeds" }
+answer: [b]
+explanation:
+  correct: "A pre-change validation and plan can expose invalid target values before configuration is loaded."
+  wrong:
+    a: "Connection concurrency does not validate configuration targets."
+    c: "Changing serialization formats does not establish that an interface exists."
+    d: "Repeating an invalid request will not correct the interface name."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

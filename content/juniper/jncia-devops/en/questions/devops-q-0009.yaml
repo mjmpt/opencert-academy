@@ -1,0 +1,31 @@
+id: devops-q-0009
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PyEZ job opens sessions to many devices. Some runs fail, and the next run sees refused connections."
+question: "Which change most directly reduces the risk of leaving unnecessary management sessions open?"
+options:
+  - { id: a, text: "Increase the job's permissions so sessions close automatically" }
+  - { id: b, text: "Store a copy of every response and leave sessions open for later inspection" }
+  - { id: c, text: "Use XPath to terminate NETCONF sessions after parsing the response" }
+  - { id: d, text: "Close each device session in a cleanup block that runs after success or failure" }
+answer: [d]
+explanation:
+  correct: "Guaranteed cleanup closes sessions even when an operation raises an error."
+  wrong:
+    a: "Permissions do not replace session cleanup logic."
+    b: "Keeping sessions open can consume connection capacity and is not required for preserving response data."
+    c: "XPath selects XML nodes and does not terminate a NETCONF session."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-connection-errors-troubleshooting.html
+    title: "Troubleshoot Junos PyEZ Connection Errors"
+    checked: 2026-12-19
+    expect: ["number of connections exceeds the limit", "NETCONF is not enabled on the device"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

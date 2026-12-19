@@ -1,0 +1,31 @@
+id: devops-q-0036
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation job is idempotent and uses the correct desired configuration, but its inventory includes a router outside the approved maintenance group."
+question: "What is the best control to prevent the out-of-scope change?"
+options:
+  - { id: a, text: "Rely on idempotence to prevent an unauthorized target from changing" }
+  - { id: b, text: "Run the job twice so the desired state is consistent" }
+  - { id: c, text: "Use a different JSON indentation style" }
+  - { id: d, text: "Validate target membership against the approved scope before opening sessions" }
+answer: [d]
+explanation:
+  correct: "Target scope must be validated before the job connects; idempotence does not authorize or limit targets."
+  wrong:
+    a: "Idempotence limits repeat effects but does not prevent an unauthorized device from being changed."
+    b: "A second run repeats the out-of-scope target."
+    c: "Formatting does not establish whether a target is approved."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

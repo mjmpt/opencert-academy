@@ -1,0 +1,31 @@
+id: devops-q-0037
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PyEZ client receives a structured Junos XML reply and must extract one interface's name and status."
+question: "Which approach preserves the relationship between the two values?"
+options:
+  - { id: a, text: "Sort the name and status lists alphabetically and combine them" }
+  - { id: b, text: "Read the first name element and the last status element" }
+  - { id: c, text: "Read both child values from the same selected physical-interface element" }
+  - { id: d, text: "Convert both values to strings and discard their parent element" }
+answer: [c]
+explanation:
+  correct: "Reading children under the same parent keeps each interface's status associated with its own name."
+  wrong:
+    a: "Sorting independent values can associate the wrong status with an interface."
+    b: "The first and last nodes may represent different physical interfaces."
+    d: "String conversion does not preserve the XML tree relationship."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XML concepts and syntax", "XPath concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

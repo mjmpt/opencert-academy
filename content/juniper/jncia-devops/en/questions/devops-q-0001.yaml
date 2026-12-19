@@ -1,0 +1,31 @@
+id: devops-q-0001
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator must update one setting on 40 routers and report which devices did not reach the requested state."
+question: "Which workflow best supports a controlled, repeatable change?"
+options:
+  - { id: a, text: "Copy the full configuration to every router and retry the batch until no errors appear" }
+  - { id: b, text: "Run the CLI command on every router and record only the first successful result" }
+  - { id: c, text: "Validate inventory, review a narrow plan, apply the change, then verify each device" }
+  - { id: d, text: "Use a shared administrator account and treat successful login as change verification" }
+answer: [c]
+explanation:
+  correct: "A controlled workflow validates targets, reviews intended scope, applies the change, and verifies each device."
+  wrong:
+    a: "A full configuration copy is broader than a one-setting request, and retries do not prove the target state."
+    b: "Recording only one result hides partial failures across the fleet."
+    d: "A login does not verify a change, and a shared administrator identity is broader than needed."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation frameworks", "Automation APIs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

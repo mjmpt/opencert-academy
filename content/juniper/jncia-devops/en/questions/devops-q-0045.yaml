@@ -1,0 +1,31 @@
+id: devops-q-0045
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A client sends one GET request to a Junos REST API endpoint and receives the requested RPC information in JSON."
+question: "Which statement about GET and POST is correct for Junos REST API RPCs?"
+options:
+  - { id: a, text: "GET and POST have identical requirements for request bodies and multiple RPCs" }
+  - { id: b, text: "GET is only for configuration changes, while POST is only for status queries" }
+  - { id: c, text: "POST must be used whenever the response format is JSON" }
+  - { id: d, text: "GET can submit one RPC, while POST is needed for multiple RPCs or XML request data" }
+answer: [d]
+explanation:
+  correct: "Juniper documents GET for a single RPC and POST when multiple RPCs or XML input data are required."
+  wrong:
+    a: "POST is required for the stated multiple-RPC and XML-body cases."
+    b: "The methods are not divided by a simple read versus write distinction in the documented RPC behavior."
+    c: "The requested response format does not alone require POST."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["GET and POST can be used", "execute multiple RPCs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

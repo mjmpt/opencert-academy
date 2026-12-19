@@ -1,0 +1,31 @@
+id: devops-q-0050
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer is documenting where a REST API request failed. The client received an HTTP response, but no Junos data was parsed."
+question: "Which additional evidence does the REST API Explorer display that can help diagnose the request?"
+options:
+  - { id: a, text: "A Junos user class definition and password reset token" }
+  - { id: b, text: "A YAML inventory schema and PyEZ exception hierarchy" }
+  - { id: c, text: "Request and response headers and bodies" }
+  - { id: d, text: "A candidate configuration commit history from every device" }
+answer: [c]
+explanation:
+  correct: "The Explorer displays request headers, response headers, request body, and response body."
+  wrong:
+    a: "The Explorer does not provide account administration or password reset tokens."
+    b: "It is an API testing interface, not an inventory or exception reference tool."
+    d: "It does not aggregate configuration commit history across a fleet."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["request header", "response header", "response body"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

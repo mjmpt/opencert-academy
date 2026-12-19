@@ -1,0 +1,31 @@
+id: devops-q-0044
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to compare a post-maintenance snapshot against a pre-maintenance snapshot without applying explicit pass criteria."
+question: "Which JSNAPy operation reports differences between snapshots without test conditions?"
+options:
+  - { id: a, text: "REST" }
+  - { id: b, text: "Diff" }
+  - { id: c, text: "Snapcheck" }
+  - { id: d, text: "XPath" }
+answer: [b]
+explanation:
+  correct: "JSNAPy's diff operation shows differences between snapshots without specifying test conditions."
+  wrong:
+    a: "REST is a separate Junos management interface."
+    c: "Snapcheck takes a snapshot and compares it against predefined test conditions."
+    d: "XPath selects nodes and does not compare the snapshot files by itself."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/task/automation-junos-snapshot-python-using-on-single-device.html
+    title: "Using Junos Snapshot Administrator in Python"
+    checked: 2026-12-19
+    expect: ["compare two snapshots", "capture a snapshot and immediately evaluate it"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

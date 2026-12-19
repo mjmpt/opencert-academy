@@ -1,0 +1,29 @@
+id: devops-q-0071
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team is considering an automation platform for a task that only runs against three lab devices once a quarter."
+question: "Which factor should guide whether the team adopts a larger framework?"
+options:
+  - { id: a, text: "Whether it can use a shared administrator account across every device" }
+  - { id: b, text: "Whether it removes the need to validate input data" }
+  - { id: c, text: "Whether reusable controls justify the maintenance and operational cost for this workflow" }
+  - { id: d, text: "Whether the platform uses the newest interface styling" }
+answer: [c]
+explanation:
+  correct: "Tool selection should match workflow needs and account for ownership and maintenance overhead."
+  wrong:
+    a: "Shared broad credentials increase risk."
+    b: "A framework does not remove input validation."
+    d: "Interface styling does not determine operational fit."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "Automation frameworks"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

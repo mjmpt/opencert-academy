@@ -1,0 +1,31 @@
+id: devops-q-0054
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A PyEZ job needs only interface descriptions but its configuration Table can also modify resources."
+question: "What should the developer do for a retrieval-only requirement?"
+options:
+  - { id: a, text: "Define the Table with get scope so it retrieves the specified data only" }
+  - { id: b, text: "Use a Jinja2 template to retrieve configuration from the device" }
+  - { id: c, text: "Define it with set scope because set is read-only" }
+  - { id: d, text: "Replace the Table with a NETCONF commit operation" }
+answer: [a]
+explanation:
+  correct: "A `get` Table retrieves data, while a `set` Table can retrieve and configure resources."
+  wrong:
+    b: "A Jinja2 template generates content and is not the retrieval scope for a configuration Table."
+    c: "A `set` Table includes configuration capability."
+    d: "A commit operation applies configuration and is unnecessary for retrieval."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-tables-config-defining.html
+    title: "Define Junos PyEZ Configuration Tables"
+    checked: 2026-12-19
+    expect: ["get property can only retrieve", "set property define configuration resources"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

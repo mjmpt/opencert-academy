@@ -1,0 +1,31 @@
+id: devops-q-0068
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A team stores a device inventory in YAML and an API returns a JSON response. Both inputs feed the same change job."
+question: "What should the job do so the workflow handles both inputs consistently?"
+options:
+  - { id: a, text: "Skip validation for JSON because it is a strict format" }
+  - { id: b, text: "Parse each format and validate both against the same internal schema" }
+  - { id: c, text: "Treat every YAML value as a string and every JSON value as trusted" }
+  - { id: d, text: "Use XPath to convert both formats into device commands" }
+answer: [b]
+explanation:
+  correct: "The workflow should normalize parsed input and apply the same required-field and type checks regardless of source format."
+  wrong:
+    a: "Valid JSON syntax does not guarantee values match the job's schema or operational constraints."
+    c: "Implicit type assumptions and trust based on format can hide invalid input."
+    d: "XPath selects XML nodes and does not convert YAML or JSON to configuration commands."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

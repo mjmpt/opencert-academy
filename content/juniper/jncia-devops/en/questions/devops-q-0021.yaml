@@ -1,0 +1,31 @@
+id: devops-q-0021
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A configuration job changed some devices before a management network outage. The operator must resume it with the same approved target values."
+question: "Which design makes rerunning the job more predictable?"
+options:
+  - { id: a, text: "Skip device verification and mark every attempted target complete" }
+  - { id: b, text: "Append the requested configuration to every device on each run" }
+  - { id: c, text: "Replace the complete active configuration so each device has identical text" }
+  - { id: d, text: "Compare current state with desired state and change only devices that still differ" }
+answer: [d]
+explanation:
+  correct: "Comparing current and desired state allows compliant devices to remain unchanged while outstanding devices receive the intended update."
+  wrong:
+    a: "Attempting a device does not prove that the target state was reached."
+    b: "Appending on every run can create repeated configuration statements."
+    c: "Replacing a complete configuration is broader than the intended change and may remove unrelated settings."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation frameworks", "DevOps culture, practices, and tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

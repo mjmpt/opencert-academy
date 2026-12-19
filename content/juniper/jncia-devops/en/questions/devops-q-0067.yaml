@@ -1,0 +1,31 @@
+id: devops-q-0067
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A network engineer needs an XPath expression to select an element from XML returned by a Junos operation."
+question: "What is XPath's role in this workflow?"
+options:
+  - { id: a, text: "It serializes the configuration as JSON" }
+  - { id: b, text: "It selects nodes from the XML document" }
+  - { id: c, text: "It authenticates the NETCONF session" }
+  - { id: d, text: "It commits the candidate configuration" }
+answer: [b]
+explanation:
+  correct: "XPath expressions select elements or attributes from an XML tree."
+  wrong:
+    a: "JSON is a separate serialization format."
+    c: "Authentication uses the configured management account and session mechanism."
+    d: "XPath is a query language and does not commit configuration."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

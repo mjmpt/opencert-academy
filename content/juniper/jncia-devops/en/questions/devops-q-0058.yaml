@@ -1,0 +1,31 @@
+id: devops-q-0058
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API response contains a `devices` array with one object per router. A second response has a string in that field."
+question: "How should the client handle the second response if the schema requires an array?"
+options:
+  - { id: a, text: "Continue because both values are valid JSON types" }
+  - { id: b, text: "Convert the string to YAML and assume the schema is satisfied" }
+  - { id: c, text: "Treat every character in the string as one device object" }
+  - { id: d, text: "Reject the value as a schema mismatch before starting device operations" }
+answer: [d]
+explanation:
+  correct: "The value is valid JSON syntax but violates the application's required array shape."
+  wrong:
+    a: "Parsing succeeds, but validation against the expected schema still fails."
+    b: "Changing serialization formats does not correct the schema mismatch."
+    c: "A string's characters are not device objects and cannot substitute for the array."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

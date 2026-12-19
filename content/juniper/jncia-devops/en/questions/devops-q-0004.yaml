@@ -1,0 +1,31 @@
+id: devops-q-0004
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PyEZ report job can read interface status but must not modify device configuration."
+question: "Which account design best limits the impact of a defect in the job?"
+options:
+  - { id: a, text: "Use the network administrator's account so the script can recover from any error" }
+  - { id: b, text: "Use a dedicated Junos account with only the permissions needed to retrieve status" }
+  - { id: c, text: "Use an account with full permissions and disable logging during the run" }
+  - { id: d, text: "Use an account without a password because NETCONF supplies authentication" }
+answer: [b]
+explanation:
+  correct: "Junos user permissions are enforced for PyEZ operations, so a dedicated read-only account limits the report job's access."
+  wrong:
+    a: "A report job does not need broad configuration rights."
+    c: "Disabling logs reduces visibility and full permissions exceed the task's needs."
+    d: "NETCONF does not remove the need for an authenticated Junos account."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["user account access privileges are enforced", "Junos PyEZ"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

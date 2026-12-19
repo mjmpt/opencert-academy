@@ -1,0 +1,31 @@
+id: devops-q-0069
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An engineer uses JSNAPy to compare device state before and after maintenance and needs a test to confirm a numeric value remained within bounds."
+question: "Which component should express the expected evaluation criteria?"
+options:
+  - { id: a, text: "A cURL command that rewrites the snapshot output" }
+  - { id: b, text: "A JSNAPy test condition applied to the selected snapshot data" }
+  - { id: c, text: "A JSON comment attached to the NETCONF session" }
+  - { id: d, text: "A Jinja2 loop that changes the device value during comparison" }
+answer: [b]
+explanation:
+  correct: "JSNAPy test conditions define how selected values in a snapshot or snapshot comparison are evaluated."
+  wrong:
+    a: "cURL sends URL requests and does not define JSNAPy evaluation criteria."
+    c: "JSON comments are not standard data and do not define a JSNAPy test."
+    d: "Jinja2 renders template content and should not mutate device state during verification."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/concept/automation-junos-snapshot-python-operators-summary.html
+    title: "Junos Snapshot Administrator in Python Test Operators Summary"
+    checked: 2026-12-19
+    expect: ["test operators", "Test if the XML element value is within a given numeric range"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

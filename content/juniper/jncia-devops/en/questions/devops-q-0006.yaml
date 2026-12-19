@@ -1,0 +1,31 @@
+id: devops-q-0006
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation job timed out after sending a configuration commit request. The operator cannot tell whether the device applied the change."
+question: "What should the operator do before retrying the change?"
+options:
+  - { id: a, text: "Disable error handling so the framework does not stop future tasks" }
+  - { id: b, text: "Assume the timeout rolled back the candidate configuration" }
+  - { id: c, text: "Repeat the commit immediately on all devices in the inventory" }
+  - { id: d, text: "Reconnect and read the device's current state against the desired configuration" }
+answer: [d]
+explanation:
+  correct: "A timeout does not establish whether the device committed. Read current state before retrying so the workflow can avoid duplicate or unintended operations."
+  wrong:
+    a: "Disabling error handling hides the state the operator needs to resolve."
+    b: "A client timeout does not prove that the device rolled back the operation."
+    c: "The first request may have succeeded, so blind retrying can repeat effects."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation frameworks", "DevOps culture, practices, and tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

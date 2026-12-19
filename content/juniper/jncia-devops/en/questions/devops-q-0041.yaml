@@ -1,0 +1,31 @@
+id: devops-q-0041
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet task reports a successful overall exit code even though two devices timed out before verification."
+question: "How should the reporting logic change?"
+options:
+  - { id: a, text: "Track each target's outcome and keep unresolved devices separate from verified devices" }
+  - { id: b, text: "Retry the complete fleet without reading device state" }
+  - { id: c, text: "Count every attempted device as verified when the batch ends" }
+  - { id: d, text: "Drop the timed-out devices from the report to preserve a clean summary" }
+answer: [a]
+explanation:
+  correct: "A batch report should preserve each target's state and distinguish unknown outcomes from verified results."
+  wrong:
+    b: "Blind retries can repeat successful operations and do not resolve the uncertainty."
+    c: "An attempt does not establish that the requested state was reached."
+    d: "Omitting unresolved targets creates a misleading completion report."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["DevOps culture, practices, and tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

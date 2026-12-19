@@ -1,0 +1,31 @@
+id: devops-q-0064
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet monitoring script encounters a refused connection from several Junos devices after a parallel scan."
+question: "Besides NETCONF availability, which condition does Juniper identify as a possible cause?"
+options:
+  - { id: a, text: "The REST API Explorer is configured to return XML" }
+  - { id: b, text: "The Jinja2 template uses a variable list" }
+  - { id: c, text: "The number of NETCONF connections exceeds the permitted limit" }
+  - { id: d, text: "The JSON response contains an array instead of an object" }
+answer: [c]
+explanation:
+  correct: "Juniper notes that refused PyEZ connections can occur when the number of connections exceeds the limit."
+  wrong:
+    a: "REST response format does not determine PyEZ NETCONF session capacity."
+    b: "Template variables are used after a client has prepared configuration data."
+    d: "JSON structure does not cause a network connection to be refused."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-connection-errors-troubleshooting.html
+    title: "Troubleshoot Junos PyEZ Connection Errors"
+    checked: 2026-12-19
+    expect: ["number of connections exceeds the limit", "default is 75"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0035
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer used the REST API Explorer to test a Junos RPC. The request succeeded, but the service job uses different credentials and a separate network path."
+question: "What should the team do before relying on the job in production?"
+options:
+  - { id: a, text: "Skip response parsing because the Explorer showed a successful request once" }
+  - { id: b, text: "Assume the interactive Explorer result proves the scheduled job will work" }
+  - { id: c, text: "Use an administrator password in the job so it matches the Explorer session" }
+  - { id: d, text: "Test the client with its actual identity and network path, and validate the returned Junos operation result" }
+answer: [d]
+explanation:
+  correct: "Interactive success does not prove the scheduled client's credentials, path, or RPC result. Test the actual job conditions."
+  wrong:
+    a: "The automation must inspect each response rather than rely on an earlier manual experiment."
+    b: "The job can differ in identity, network path, TLS, timeout, or permissions."
+    c: "Production automation should use appropriate limited credentials, not default to a broad administrator account."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["request header", "response body"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

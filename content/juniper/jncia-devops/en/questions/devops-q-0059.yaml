@@ -1,0 +1,31 @@
+id: devops-q-0059
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A JSNAPy after-maintenance check returns a missing XML node for an expected routing neighbor. The test file has `ignore-null` enabled."
+question: "What is the risk of leaving that setting enabled without reviewing the test?"
+options:
+  - { id: a, text: "The tool may skip a test whose missing value should have caused investigation" }
+  - { id: b, text: "The XPath expression is converted into a Jinja2 template" }
+  - { id: c, text: "The device automatically recreates the neighbor configuration" }
+  - { id: d, text: "The NETCONF session switches to read-write mode" }
+answer: [a]
+explanation:
+  correct: "JSNAPy can skip tests for absent XPath nodes when `ignore-null` is set, which may hide missing required data."
+  wrong:
+    b: "The flag does not convert an XPath expression into a template."
+    c: "The flag affects test evaluation and does not change device configuration."
+    d: "Skipping a test does not change the NETCONF session's permissions."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/concept/automation-junos-snapshot-python-operators-summary.html
+    title: "Junos Snapshot Administrator in Python Test Operators Summary"
+    checked: 2026-12-19
+    expect: ["ignore-null", "skips tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

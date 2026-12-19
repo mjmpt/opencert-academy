@@ -1,0 +1,31 @@
+id: devops-q-0062
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Junos automation developer is deciding where to run Python code that uses PyEZ for remote device management."
+question: "Which statement is correct?"
+options:
+  - { id: a, text: "The code must run on every interface that returns XML" }
+  - { id: b, text: "The client can run on a management host; Python is not required on the managed device" }
+  - { id: c, text: "The managed device must run a local YAML interpreter for PyEZ" }
+  - { id: d, text: "The client must run inside the Junos NETCONF server process" }
+answer: [b]
+explanation:
+  correct: "Junos PyEZ runs as a remote client and uses NETCONF and Junos XML APIs; Python is not required on the managed device."
+  wrong:
+    a: "Interfaces do not execute the management client."
+    c: "YAML serialization does not require a device-side interpreter for remote PyEZ management."
+    d: "The PyEZ application does not run inside the NETCONF service process."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["Python is not required on the managed devices", "Junos PyEZ utilizes NETCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

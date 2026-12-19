@@ -1,0 +1,31 @@
+id: devops-q-0002
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A script receives XML from a Junos RPC and needs to select the operational status for interface ge-0/0/4."
+question: "Which technology is used to select matching elements from the XML response?"
+options:
+  - { id: a, text: "cURL" }
+  - { id: b, text: "NETCONF" }
+  - { id: c, text: "XPath" }
+  - { id: d, text: "YAML" }
+answer: [c]
+explanation:
+  correct: "XPath expressions select nodes in an XML document."
+  wrong:
+    a: "cURL sends URL requests and does not define XML selection paths."
+    b: "NETCONF carries structured management operations; it is not the XML node selector."
+    d: "YAML is a data serialization format and is not an XPath query."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["NETCONF and the Junos XML APIs", "XML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0008
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A developer needs a machine-readable HTTP response from the Junos REST API and the existing application already parses JSON."
+question: "Which response format should the developer request when the operation supports it?"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "JSON" }
+  - { id: c, text: "Jinja2" }
+  - { id: d, text: "XPath" }
+answer: [b]
+explanation:
+  correct: "The Junos REST API can return information in JSON when supported by the operation."
+  wrong:
+    a: "NETCONF is a management protocol, not the requested REST response representation."
+    c: "Jinja2 is a template engine, not a response serialization format for this API request."
+    d: "XPath selects nodes from XML and is not a response format."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/concept/rest-api-overview.html
+    title: "Understanding the REST API"
+    checked: 2026-12-19
+    expect: ["JSON", "retrieve configuration information"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

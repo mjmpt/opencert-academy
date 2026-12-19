@@ -1,0 +1,31 @@
+id: devops-q-0020
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Junos client needs to submit two RPCs in one request and include XML input data."
+question: "Which statement about the request method is correct?"
+options:
+  - { id: a, text: "HEAD is required when the response format is XML" }
+  - { id: b, text: "POST is required for multiple RPCs or XML in the request body" }
+  - { id: c, text: "GET is required because RPCs only retrieve information" }
+  - { id: d, text: "OPTIONS is required when the caller uses cURL" }
+answer: [b]
+explanation:
+  correct: "Juniper documents POST when a request executes multiple RPCs or includes XML data in the request body."
+  wrong:
+    a: "The response format does not make HEAD the required method."
+    c: "GET can submit a single RPC, but it does not meet the stated multiple-RPC and XML-body case."
+    d: "cURL can send HTTP requests using the documented methods; it does not require OPTIONS."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["POST is required", "execute multiple RPCs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

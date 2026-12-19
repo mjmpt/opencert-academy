@@ -1,0 +1,29 @@
+id: devops-q-0076
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A fleet task reports 24 successful commits, but the ticket covers 25 routers. One target was unreachable."
+question: "Which completion statement is accurate?"
+options:
+  - { id: a, text: "The unreachable router should be removed from the ticket without notice" }
+  - { id: b, text: "The task is partially complete, with one unresolved target requiring follow-up" }
+  - { id: c, text: "The full batch should be repeated without checking the other devices" }
+  - { id: d, text: "The change is complete because most commits succeeded" }
+answer: [b]
+explanation:
+  correct: "The report must identify the unreachable target as unresolved rather than claiming full completion."
+  wrong:
+    a: "Changing scope requires an explicit decision."
+    c: "Blindly repeating the batch may affect devices already changed."
+    d: "Success on 24 devices does not establish state on the remaining router."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["automation tools and best practices", "Automation frameworks"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

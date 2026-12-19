@@ -1,0 +1,29 @@
+id: devops-q-0073
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A program reads an API field `port: 0011` as the integer 11, but the upstream system treats it as an exact identifier."
+question: "What input contract prevents this loss of formatting?"
+options:
+  - { id: a, text: "Define it as a number and add zeroes during report formatting" }
+  - { id: b, text: "Define the field as a string and validate its exact value after parsing" }
+  - { id: c, text: "Remove the field from the schema and infer it from device state" }
+  - { id: d, text: "Treat every digit-only value as a Boolean" }
+answer: [b]
+explanation:
+  correct: "An identifier that must preserve leading zeroes should be represented and validated as text."
+  wrong:
+    a: "Reformatting a number guesses the original value."
+    c: "Removing the field changes the task."
+    d: "A digit-only identifier is not a Boolean."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

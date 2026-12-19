@@ -1,0 +1,31 @@
+id: devops-q-0053
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API returns `null` for an optional field, while another device omits that field entirely."
+question: "How should the client handle these values?"
+options:
+  - { id: a, text: "Treat both values as an empty string without checking the task" }
+  - { id: b, text: "Apply the input contract and distinguish explicit null from an absent key" }
+  - { id: c, text: "Convert both values to integer zero before validation" }
+  - { id: d, text: "Assume both values mean that the device is healthy" }
+answer: [b]
+explanation:
+  correct: "Null and an absent key are different JSON conditions and should be handled according to the schema."
+  wrong:
+    a: "A default empty string can hide an invalid or semantically different value."
+    c: "Integer conversion is inappropriate unless the schema defines the field as numeric."
+    d: "Neither condition establishes device health."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

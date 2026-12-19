@@ -1,0 +1,31 @@
+id: devops-q-0028
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An inventory contains a description with a quotation mark, and the job must export the resulting data as JSON."
+question: "How should the program produce valid JSON?"
+options:
+  - { id: a, text: "Convert the values to YAML comments before export" }
+  - { id: b, text: "Concatenate each value between quotation marks" }
+  - { id: c, text: "Pass the values to a JSON serialization library" }
+  - { id: d, text: "Replace JSON with XPath and remove punctuation" }
+answer: [c]
+explanation:
+  correct: "A serializer handles escaping and syntax for values that contain special characters."
+  wrong:
+    a: "YAML comments are not JSON data and would omit the values."
+    b: "Manual concatenation can produce invalid JSON when values contain quotes or backslashes."
+    d: "XPath is a selector for XML data and does not serialize JSON."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

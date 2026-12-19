@@ -1,0 +1,31 @@
+id: devops-q-0025
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A client needs to submit two Junos RPC calls as part of one API request, with no XML body."
+question: "Which method is required for executing multiple RPCs in one request?"
+options:
+  - { id: a, text: "GET" }
+  - { id: b, text: "OPTIONS" }
+  - { id: c, text: "HEAD" }
+  - { id: d, text: "POST" }
+answer: [d]
+explanation:
+  correct: "Juniper documents POST when a request executes multiple RPCs."
+  wrong:
+    a: "GET can submit one RPC, but POST is required for multiple RPCs."
+    b: "OPTIONS is not the documented method for executing the RPCs."
+    c: "HEAD does not submit the RPC operations."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["POST is required", "execute multiple RPCs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

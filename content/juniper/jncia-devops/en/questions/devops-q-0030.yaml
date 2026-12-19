@@ -1,0 +1,31 @@
+id: devops-q-0030
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An API request returns HTTP success, but the Junos response body says the RPC operation failed."
+question: "How should the automation report the result?"
+options:
+  - { id: a, text: "Treat the response as a NETCONF authentication failure" }
+  - { id: b, text: "Report an RPC operation failure after inspecting the response body" }
+  - { id: c, text: "Retry with a different XPath expression without reading the body" }
+  - { id: d, text: "Report success because the HTTP request returned a response" }
+answer: [b]
+explanation:
+  correct: "HTTP transport success does not prove that the Junos RPC succeeded; the client must inspect the response payload."
+  wrong:
+    a: "An RPC operation error is not automatically an authentication failure."
+    c: "An XPath selection change does not resolve an RPC error that should first be diagnosed from the payload."
+    d: "The response body reports that the operation failed."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/concept/rest-api-overview.html
+    title: "Understanding the REST API"
+    checked: 2026-12-19
+    expect: ["execute remote procedure calls", "GET and POST requests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

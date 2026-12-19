@@ -1,0 +1,31 @@
+id: devops-q-0038
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A YAML inventory has a required device key missing, but the job defaults the value to an empty string and begins processing."
+question: "How should the job handle this input?"
+options:
+  - { id: a, text: "Use the first device in inventory as a replacement" }
+  - { id: b, text: "Convert the file to JSON and retry without validation" }
+  - { id: c, text: "Reject it during validation before making any device connection" }
+  - { id: d, text: "Treat the blank value as an alias for every device" }
+answer: [c]
+explanation:
+  correct: "Required fields should be validated before the job uses inventory to select or contact targets."
+  wrong:
+    a: "Substituting another target changes the requested scope without approval."
+    b: "Changing serialization formats does not correct a missing required field."
+    d: "An empty value is not a valid device identity."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

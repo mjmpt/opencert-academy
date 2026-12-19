@@ -1,0 +1,31 @@
+id: devops-q-0070
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API developer must review an RPC request and response with a graphical Junos tool before writing an automated client."
+question: "Which feature helps the developer choose the HTTP method and output format while testing the RPC?"
+options:
+  - { id: a, text: "Junos PyEZ configuration Table" }
+  - { id: b, text: "YAML parser" }
+  - { id: c, text: "REST API Explorer" }
+  - { id: d, text: "JSNAPy snapshot check" }
+answer: [c]
+explanation:
+  correct: "The REST API Explorer provides method and output-format controls for testing RPC calls."
+  wrong:
+    a: "A PyEZ Table maps data to fields and does not choose REST request methods."
+    b: "A YAML parser reads serialized data and does not issue RPC requests."
+    d: "JSNAPy evaluates device snapshots and does not provide the REST API testing interface."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["output format", "REST API Explorer"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
