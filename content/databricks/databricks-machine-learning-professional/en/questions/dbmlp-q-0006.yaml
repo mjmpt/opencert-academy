@@ -1,0 +1,43 @@
+id: dbmlp-q-0006
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A churn label is recorded at 10:00. An activity feature has values at 09:45 and 10:10.
+question: Which value belongs in the training row?
+options:
+- id: a
+  text: Use 10:10 because it is closest
+- id: b
+  text: Use 09:45, the latest value available before the label time
+- id: c
+  text: Average the two values
+- id: d
+  text: Use the latest table value regardless of time
+explanation:
+  correct: Point-in-time joins select the latest matching feature value before the label timestamp and avoid future-data leakage.
+  wrong:
+    a: 10:10 occurs after the label and leaks future information into training.
+    c: Averaging includes a future value and does not preserve the observed state.
+    d: The latest table value may be after the label and introduce leakage.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+  title: Point-in-time feature joins
+  checked: '2026-12-19'
+  expect:
+  - Point-in-time correctness
+  - latest feature values prior to the timestamps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

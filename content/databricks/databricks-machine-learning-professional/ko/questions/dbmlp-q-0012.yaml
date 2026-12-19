@@ -1,0 +1,20 @@
+id: dbmlp-q-0012
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: Databricks 외부의 사기 규칙 서비스가 최신 고객 특징이 필요하지만 Databricks 모델 엔드포인트는 호출하지 않습니다.
+question: 어떤 온라인 특징 제공 패턴이 적절합니까?
+options:
+- id: a
+  text: Spark DataFrame을 공유 로컬 파일로 게시합니다.
+- id: b
+  text: 각 요청에서 오프라인 학습 테이블을 직접 조회합니다.
+- id: c
+  text: feature serving endpoint로 등록된 특징 사양을 제공합니다.
+- id: d
+  text: 거래마다 모델을 재학습합니다.
+explanation:
+  correct: feature serving endpoint는 모델 서빙을 사용하지 않는 외부 애플리케이션에 등록된 온라인 특징을 제공합니다.
+  wrong:
+    a: 로컬 파일은 관리되는 온라인 특징 조회 경로가 아닙니다.
+    b: 오프라인 테이블은 오프라인 용도이며 온라인 제공 패턴이 아닙니다.
+    d: 요청마다 재학습하는 것은 특징 제공이 아니며 요청 지연 시간도 충족하지 못합니다.

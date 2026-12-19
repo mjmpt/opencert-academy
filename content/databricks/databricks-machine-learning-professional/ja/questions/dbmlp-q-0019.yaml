@@ -1,0 +1,20 @@
+id: dbmlp-q-0019
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 融資monitorの全体品質は許容範囲ですが、コンプライアンス担当は融資チャネルごとの指標と、閾値を超えた際の通知を求めています。
+question: どの設計が適切ですか？
+options:
+- id: a
+  text: sliceを削除して全体指標だけ保存する
+- id: b
+  text: 融資チャネルごとに別の本番モデルを作る
+- id: c
+  text: チャネルsliceを設定し、該当指標の閾値でalertを出す
+- id: d
+  text: 全体指標だけをtraining lossと比較する
+explanation:
+  correct: monitoringは指定sliceごとに指標を計算でき、条件を満たす指標でalert通知を構成できます。
+  wrong:
+    a: sliceをなくすとチャネル固有の差が見えません。
+    b: slice指標計算のためにチャネル別モデルを作る必要はありません。
+    d: training lossは本番監視alertの代用ではありません。

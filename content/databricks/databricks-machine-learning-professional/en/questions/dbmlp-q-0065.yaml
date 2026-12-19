@@ -1,0 +1,43 @@
+id: dbmlp-q-0065
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An MLflow experiment compares three model families, each with several feature sets. Reviewers need a family-level summary and per-feature-set run results.
+question: Which tracking hierarchy provides both?
+options:
+- id: a
+  text: One run total with all metrics overwritten
+- id: b
+  text: A separate experiment for every individual metric
+- id: c
+  text: Only child runs with no shared parent
+- id: d
+  text: A parent run for each family and nested child runs for the feature-set trials
+explanation:
+  correct: A parent run groups related nested runs while each child preserves the parameters and metrics for a trial.
+  wrong:
+    a: Overwriting one run erases prior trial measurements.
+    b: Creating experiments per metric fragments results by measurement rather than experiment.
+    c: Without a parent, related trials are not grouped under their model family.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ray/ray-mlflow
+  title: Integrate MLflow and Ray
+  checked: '2026-12-19'
+  expect:
+  - Create a parent run
+  - Create child runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

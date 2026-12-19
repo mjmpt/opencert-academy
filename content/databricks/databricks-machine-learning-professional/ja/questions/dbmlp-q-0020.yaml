@@ -1,0 +1,20 @@
+id: dbmlp-q-0020
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: release後にserving endpointがtimeoutしました。
+question: traffic増加、request遅延、error増加のどれかを調べるには何を最初に確認しますか？
+options:
+- id: a
+  text: training notebookのmodel feature importance
+- id: b
+  text: model registryの説明とtraining tag
+- id: c
+  text: training tableの最新snapshot profile
+- id: d
+  text: latency、request rate、error rateなどの組み込みendpoint health metrics
+explanation:
+  correct: serving endpoint metricsにはlatency、request rate、error rateがあり、endpoint healthの診断に使えます。
+  wrong:
+    a: feature importanceはendpoint trafficやservice errorを説明しません。
+    b: registry metadataに現在のserving latencyやrequest failureは表示されません。
+    c: training tableのsnapshotはserving endpoint healthを報告しません。

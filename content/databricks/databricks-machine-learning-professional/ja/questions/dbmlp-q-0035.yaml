@@ -1,0 +1,20 @@
+id: dbmlp-q-0035
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: grouped model scoring関数がSparkの期待する列と異なる結果を返します。
+question: grouped pandas APIの契約に合わせる変更はどれですか？
+options:
+- id: a
+  text: 各行にPython dictionaryを返す
+- id: b
+  text: 宣言済みoutput schemaに合うpandas DataFrameを返す
+- id: c
+  text: 希望するschemaに合わせてmaxRecordsPerBatchを設定する
+- id: d
+  text: 行の代わりにMLflow model objectを返す
+explanation:
+  correct: grouped applyInPandasではoutput schemaを宣言し、それに合うpandas DataFrameを返します。
+  wrong:
+    a: row dictionaryはgrouped pandas DataFrameの戻り値契約を満たしません。
+    c: maxRecordsPerBatchはgrouped resultの列名や型を制御しません。
+    d: grouped functionは変換データを返し、model artifactではありません。

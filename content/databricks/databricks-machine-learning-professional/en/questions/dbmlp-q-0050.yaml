@@ -1,0 +1,43 @@
+id: dbmlp-q-0050
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An application team has workspace authentication and a deployed model endpoint. It needs to send a JSON request and receive a prediction without opening a notebook.
+question: Which method should it use?
+options:
+- id: a
+  text: Call the serving endpoint REST API with the request payload
+- id: b
+  text: Read the model’s MLflow artifact directory over a file path
+- id: c
+  text: Start a Spark training job for every application request
+- id: d
+  text: Open the model registry page and export its metric chart
+explanation:
+  correct: The Model Serving endpoint exposes a REST API for applications to send inputs and receive predictions.
+  wrong:
+    b: An artifact path retrieves model files but is not the serving request interface.
+    c: A training job is not the model inference API and adds unnecessary work per request.
+    d: Registry charts show model metadata and metrics, not predictions for a request.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-quickstart
+  title: Model Serving quickstart
+  checked: '2026-12-19'
+  expect:
+  - REST API
+  - endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

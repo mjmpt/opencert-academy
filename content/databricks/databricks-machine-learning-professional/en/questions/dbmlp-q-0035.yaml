@@ -1,0 +1,43 @@
+id: dbmlp-q-0035
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A grouped model-scoring function returns different columns than Spark expects.
+question: Which change makes its result conform to the grouped pandas API contract?
+options:
+- id: a
+  text: Return a Python dictionary for each row
+- id: b
+  text: Return a pandas DataFrame matching the declared output schema
+- id: c
+  text: Set maxRecordsPerBatch to the desired schema
+- id: d
+  text: Return an MLflow model object instead of rows
+explanation:
+  correct: Grouped applyInPandas requires a declared output schema and a returned pandas DataFrame that conforms to it.
+  wrong:
+    a: A row dictionary does not replace the grouped pandas DataFrame result contract.
+    c: maxRecordsPerBatch controls neither column names nor output types for grouped results.
+    d: The grouped function returns transformed data, not a model artifact.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - StructType
+  - output DataFrame
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

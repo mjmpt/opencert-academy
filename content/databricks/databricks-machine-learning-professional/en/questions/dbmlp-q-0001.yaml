@@ -1,0 +1,39 @@
+id: dbmlp-q-0001
+exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids: [dbmlp-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claims team trains a classifier on a distributed Spark DataFrame. Its preprocessing learns category mappings from training data, and those mappings must be applied to later scoring batches.
+question: What should the engineer do after fitting the preprocessing and classifier stages?
+options:
+- id: a
+  text: Save the fitted PipelineModel and load it for later transformations.
+- id: b
+  text: Recreate each preprocessing stage from defaults for every scoring batch.
+- id: c
+  text: Fit the pipeline again on each scoring batch before generating predictions.
+- id: d
+  text: Save only the final classifier and rebuild category mappings from current rows.
+answer: [a]
+explanation:
+  correct: A fitted PipelineModel contains the learned transformer stages and classifier, so it applies the same category mapping to later rows.
+  wrong:
+    b: Recreating the stages does not preserve the mapping learned from training data.
+    c: Fitting on scoring data can change learned mappings and mixes inference data into training behavior.
+    d: Saving only the classifier omits fitted preprocessing required to construct its input features.
+sources:
+- url: https://www.databricks.com/learn/certification/machine-learning-professional
+  title: Databricks Certified Machine Learning Professional
+  checked: '2026-12-19'
+  expect: ["Databricks Certified Machine Learning Professional"]
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect: ["pyspark.ml.connect", "Pipeline"]
+review:
+  expert: { by: '', date: '' }
+  second: { by: '', date: '' }
+status: draft

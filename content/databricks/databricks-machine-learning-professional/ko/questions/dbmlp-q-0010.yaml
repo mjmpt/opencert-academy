@@ -1,0 +1,20 @@
+id: dbmlp-q-0010
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 모델은 단일 accelerator에 들어가지만 학습 데이터가 커서 처리가 느립니다. 모델을 복제하고 작업자마다 다른 데이터 배치를 처리할 수 있습니다.
+question: 어떤 방식입니까?
+options:
+- id: a
+  text: FSDP 또는 DeepSpeed로 모델 상태를 작업자 간에 분할합니다
+- id: b
+  text: 전체 데이터를 작업자마다 복사하는 수직 확장
+- id: c
+  text: 예제를 줄이는 단일 노드 학습
+- id: d
+  text: 모델을 복제하고 서로 다른 데이터 분할을 처리하는 데이터 병렬화
+explanation:
+  correct: 단일 GPU에 들어가지 않는 모델에는 데이터 병렬화 대신 FSDP 또는 DeepSpeed를 고려하는 것이 문서의 지침입니다.
+  wrong:
+    a: 계층을 나누는 것은 모델 병렬화이며 모델이 단일 accelerator에 들어가면 불필요합니다.
+    b: 데이터 복사는 계산을 분산하지 않고 메모리 부담을 늘릴 수 있습니다.
+    c: 예제를 줄이면 분산 전략 적용이 아니라 작업 자체가 바뀝니다.

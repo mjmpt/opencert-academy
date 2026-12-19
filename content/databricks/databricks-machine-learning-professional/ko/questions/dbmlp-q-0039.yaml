@@ -1,0 +1,20 @@
+id: dbmlp-q-0039
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 등록된 Feature View로 모델을 학습했습니다. 배포 시 특징 계보와 추론 자동 조회가 필요합니다.
+question: 학습 모델을 패키징할 때 무엇을 사용해야 합니까?
+options:
+- id: a
+  text: 원시 estimator를 Python pickle로만 저장합니다.
+- id: b
+  text: TrainingSet과 함께 FeatureEngineeringClient.log_model로 모델을 기록합니다.
+- id: c
+  text: 학습 DataFrame을 CSV로 내보내 엔드포인트 옆에 둡니다.
+- id: d
+  text: 학습 세트를 만들기 전에 모델을 등록합니다.
+explanation:
+  correct: Feature Engineering client와 TrainingSet으로 기록하면 특징 계보를 캡처하고 자동 조회를 지원합니다.
+  wrong:
+    a: 원시 pickle은 설명된 Feature Store 메타데이터를 연결하지 않습니다.
+    c: CSV는 특징 계보나 온라인 조회 동작을 보존하지 않습니다.
+    d: 모델 특징 종속성을 기록하려면 기록 시 TrainingSet을 전달해야 합니다.

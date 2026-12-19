@@ -1,0 +1,20 @@
+id: dbmlp-q-0030
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 仕入先移行後にカテゴリ特徴量の分布が変化しました。
+question: 承認済み学習参照と比べてdriftを定量化するにはどのmonitor出力を使いますか？
+options:
+- id: a
+  text: baseline参照付きのdrift metrics table
+- id: b
+  text: 参照なしのprofile metrics tableだけ
+- id: c
+  text: 現在modelのserving build log
+- id: d
+  text: modelのtraining parameter
+explanation:
+  correct: drift metrics tableはdrift統計を示し、baseline tableを指定すると参照値との比較ができます。
+  wrong:
+    b: profile metricはdata特性の要約ですが、要求されたbaseline drift比較ではありません。
+    c: build logは環境構築情報で、feature分布driftではありません。
+    d: training parameterは観測されたfeature分布変化を測定しません。

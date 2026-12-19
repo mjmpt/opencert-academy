@@ -1,0 +1,20 @@
+id: dbmlp-q-0028
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: live prediction品質が合意済み閾値を下回りalertが発火しました。再学習jobは候補を3つ生成しました。
+question: 最も安全な昇格ルールはどれですか？
+options:
+- id: a
+  text: 作成timestampが最新の候補を昇格する
+- id: b
+  text: すべての候補をdeployし、後から比較する
+- id: c
+  text: 合意済みmetricで候補を評価し、基準を通過した最良候補だけ昇格する
+- id: d
+  text: validation結果に関係なくtraining scoreが最大のmodelを選ぶ
+explanation:
+  correct: 基準に対する候補評価で昇格を決定し、品質checkを通過した場合だけdeployします。
+  wrong:
+    a: 作成時刻の新しさは品質要件を満たす証拠ではありません。
+    b: 比較前に全versionを昇格すると未検証候補を本番trafficへ公開します。
+    d: training scoreだけでは過学習の可能性があり、holdout品質を示しません。

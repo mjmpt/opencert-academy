@@ -1,0 +1,43 @@
+id: dbmlp-q-0055
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A data scientist must compare confusion matrices from candidate runs after the notebook cluster is terminated.
+question: Where should the matrices be stored?
+options:
+- id: a
+  text: Print them only in notebook output
+- id: b
+  text: Log them as artifacts on each MLflow run
+- id: c
+  text: Save them to a driver-local temporary directory
+- id: d
+  text: Add each image to the model’s parameter list
+explanation:
+  correct: MLflow artifacts persist run-associated files such as plots for later inspection.
+  wrong:
+    a: Notebook output may not be retained as a structured experiment artifact.
+    c: Driver-local temporary files can disappear with the cluster and are not associated with a run.
+    d: Parameters are scalar configuration values, not image storage.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/tracking
+  title: MLflow tracking
+  checked: '2026-12-19'
+  expect:
+  - artifacts
+  - runs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

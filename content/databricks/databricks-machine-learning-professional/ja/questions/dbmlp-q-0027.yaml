@@ -1,0 +1,20 @@
+id: dbmlp-q-0027
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: チームはプロジェクトの構成を統一し、MLflowの実験とサービングエンドポイントをソース管理下のバンドルで定義したいと考えています。
+question: この2つのリソースをバンドルのどこに宣言しますか？
+options:
+- id: a
+  text: operatorが手動設定するnotebook widget
+- id: b
+  text: project fileとともにbundle configurationのresourceとして定義する
+- id: c
+  text: registered model versionのtagだけに記録する
+- id: d
+  text: 共通project定義なしでworkspaceを分ける
+explanation:
+  correct: bundleはsource fileとともにMLflow experimentやModel Serving endpointをresourceとして記述できます。
+  wrong:
+    a: notebook widgetは永続的なsource controlled workspace resourceを定義しません。
+    c: model tagではexperimentやendpointを作成できません。
+    d: 共通定義のないworkspace分割ではdeploymentを標準化できません。

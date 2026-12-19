@@ -1,0 +1,43 @@
+id: dbmlp-q-0068
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team has separate development and production workspaces. It needs to verify that integration tests use temporary assets and cannot overwrite production models.
+question: What should staging use?
+options:
+- id: a
+  text: The same production catalog with a naming prefix only
+- id: b
+  text: A personal schema shared across every project
+- id: c
+  text: A staging catalog and environment scoped for testing
+- id: d
+  text: The developer’s local filesystem as the test registry
+explanation:
+  correct: A separate staging environment and catalog isolate test models and tables from production assets.
+  wrong:
+    a: A naming prefix does not isolate permissions or writes from production.
+    b: A shared personal schema does not provide an environment-specific boundary.
+    d: A local filesystem is not the governed staging registry for Databricks workflows.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - staging environment
+  - production
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

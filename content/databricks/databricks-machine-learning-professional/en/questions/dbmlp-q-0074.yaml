@@ -1,0 +1,43 @@
+id: dbmlp-q-0074
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team packages a custom PyFunc model that reads a vocabulary file during inference. The model works in the training notebook but fails when loaded by the serving endpoint.
+question: What should the team change in the model package?
+options:
+- id: a
+  text: Log the vocabulary as a model artifact and load it through the PyFunc context
+- id: b
+  text: Store the vocabulary only on the training cluster's local disk
+- id: c
+  text: Add the vocabulary to an endpoint traffic split configuration
+- id: d
+  text: Grant the serving endpoint permission to read the developer's home directory
+explanation:
+  correct: A custom PyFunc model should package files it needs for inference as logged artifacts and load them from the model context.
+  wrong:
+    b: A cluster-local file is not part of the deployed model artifact and may not exist in the serving environment.
+    c: Traffic split controls routing between served entities; it does not package model files.
+    d: A developer home directory is not a reproducible or appropriate runtime dependency for a deployed model.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+  title: Package custom Python code for Model Serving
+  checked: '2026-12-19'
+  expect:
+  - context.artifacts
+  - Package artifacts with the model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

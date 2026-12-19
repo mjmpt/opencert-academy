@@ -1,0 +1,20 @@
+id: dbmlp-q-0061
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 決済gatewayは各transactionの承認前に不正利用判断を返す必要があります。1requestごとにfeatureを送り即時応答を求めます。
+question: どのscore方式が適切ですか？
+options:
+- id: a
+  text: 夜間batch inference job
+- id: b
+  text: streaming table refresh後の手動export
+- id: c
+  text: 毎分scheduleしたnotebook job
+- id: d
+  text: 低latencyのModel Serving endpoint
+explanation:
+  correct: real-time servingはrequest中の低latency判断にREST endpointを提供します。
+  wrong:
+    a: 夜間batch出力は承認時に判断を返せません。
+    b: refreshと手動exportはrequest-time inference interfaceではありません。
+    c: scheduled notebookは必要な同期応答を提供しません。

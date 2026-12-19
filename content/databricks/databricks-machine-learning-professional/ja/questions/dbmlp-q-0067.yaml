@@ -1,0 +1,20 @@
+id: dbmlp-q-0067
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Databricks外部のrules engineがDatabricks featureを必要としますが、登録modelは呼び出しません。
+question: どのendpoint typeでfeatureを公開しますか？
+options:
+- id: a
+  text: model prediction requestが必要なmodel endpoint
+- id: b
+  text: online feature retrieval用のfeature serving endpoint
+- id: c
+  text: Delta tableへ書き込むbatch inference job
+- id: d
+  text: MLflow experiment tracking URI
+explanation:
+  correct: feature serving endpointはrules engineなどDatabricks外部consumerへonline featureを提供します。
+  wrong:
+    a: model endpointはmodel inference用で、このconsumerはmodelを呼びません。
+    c: batch inferenceはrequest時のfeature retrievalを満たしません。
+    d: experiment tracking URIはfeature serving interfaceではありません。

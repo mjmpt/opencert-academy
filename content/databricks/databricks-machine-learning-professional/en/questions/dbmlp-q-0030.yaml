@@ -1,0 +1,43 @@
+id: dbmlp-q-0030
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A categorical feature’s distribution changes after a supplier migration. The team wants to quantify drift relative to the approved training reference.
+question: Which monitor output should it use?
+options:
+- id: a
+  text: The drift metrics table with a baseline reference
+- id: b
+  text: The profile metric table only, without any reference
+- id: c
+  text: Serving build logs for the current model
+- id: d
+  text: The model’s training parameters
+explanation:
+  correct: The drift metrics table reports drift statistics and can compare against a provided baseline table.
+  wrong:
+    b: Profile metrics summarize data properties but are not the baseline drift comparison requested.
+    c: Build logs describe environment setup, not feature-distribution drift.
+    d: Training parameters do not measure changes in observed feature distributions.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - drift metrics table
+  - baseline table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

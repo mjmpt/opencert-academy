@@ -1,0 +1,43 @@
+id: dbmlp-q-0032
+exam: databricks-machine-learning-professional
+lang: en
+scenario: Product labels become available two days after each prediction. Analysts need to measure weekly model quality trends once labels arrive.
+question: Which data source is most useful?
+options:
+- id: a
+  text: Endpoint build logs and dependency output
+- id: b
+  text: Serving latency metrics only
+- id: c
+  text: The inference table joining recorded predictions with later ground-truth labels
+- id: d
+  text: The feature table snapshot from model training
+explanation:
+  correct: Inference tables retain request and response data that analysts can compare with ground truth for performance trends.
+  wrong:
+    a: Build logs diagnose deployment construction rather than predictive quality.
+    b: Latency measures endpoint health, not the correctness of predictions.
+    d: A training feature snapshot does not contain later production predictions and labels.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-requests-responses
+  title: Log requests and responses on custom model serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - inference table
+  - requests and responses
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

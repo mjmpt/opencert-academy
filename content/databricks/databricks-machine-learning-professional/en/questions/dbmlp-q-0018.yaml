@@ -1,0 +1,43 @@
+id: dbmlp-q-0018
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A fraud team wants to detect changes from an approved reference distribution, not just compare adjacent weeks.
+question: How should the monitor be configured?
+options:
+- id: a
+  text: Compare only the latest window with the immediately previous window
+- id: b
+  text: Provide a baseline table and inspect drift metrics against it
+- id: c
+  text: Disable the profile and manually compare endpoint logs
+- id: d
+  text: Use training accuracy as a substitute for feature distribution analysis
+explanation:
+  correct: A baseline lets drift metrics compare current data with the selected reference distribution.
+  wrong:
+    a: Comparing successive windows answers a different question and may not reflect the approved reference.
+    c: Unstructured log review is not the configured data profile.
+    d: Training accuracy does not measure changes in input feature distributions.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - drift metrics table
+  - baseline table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

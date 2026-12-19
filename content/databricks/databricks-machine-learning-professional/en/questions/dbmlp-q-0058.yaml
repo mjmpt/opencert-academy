@@ -1,0 +1,43 @@
+id: dbmlp-q-0058
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A staging test writes temporary models and tables. The team must keep development experiments separate and avoid modifying production assets.
+question: How should the lifecycle environments be organized?
+options:
+- id: a
+  text: Use separate development, staging, and production environments with appropriately scoped catalogs
+- id: b
+  text: Use one production catalog for all experiments and temporary test writes
+- id: c
+  text: Copy production tables into a personal notebook folder for each run
+- id: d
+  text: Register every development model directly as production
+explanation:
+  correct: Separate environments and scoped catalogs isolate temporary staging assets and production resources.
+  wrong:
+    b: Using production for experiments risks overwriting live assets.
+    c: Personal folder copies do not provide managed environment isolation or lineage.
+    d: Development models require validation before production promotion.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - own catalog
+  - development environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

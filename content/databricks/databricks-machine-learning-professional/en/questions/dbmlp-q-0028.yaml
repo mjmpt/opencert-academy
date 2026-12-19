@@ -1,0 +1,43 @@
+id: dbmlp-q-0028
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An alert fires because live prediction quality fell below the agreed threshold. The retraining job produces three candidates.
+question: What is the safest promotion rule?
+options:
+- id: a
+  text: Promote the candidate with the latest creation timestamp
+- id: b
+  text: Promote all candidates and compare them after deployment
+- id: c
+  text: Evaluate candidates against the agreed metric and promote only a passing best candidate
+- id: d
+  text: Choose the model with the highest training score regardless of validation results
+explanation:
+  correct: Candidate evaluation against defined criteria should determine promotion; deployment is gated on passing quality checks.
+  wrong:
+    a: Recency does not show that a model meets quality requirements.
+    b: Promoting all versions before comparison exposes production traffic to unvalidated candidates.
+    d: Training score alone can overfit and does not establish held-out quality.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/gcp/en/lakehouse-architecture/deployment-guide/observability
+  title: 'Phase 9: Design observability strategy'
+  checked: '2026-12-19'
+  expect:
+  - Rollback procedures
+  - performance thresholds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

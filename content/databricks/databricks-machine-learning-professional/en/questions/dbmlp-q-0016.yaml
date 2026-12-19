@@ -1,0 +1,43 @@
+id: dbmlp-q-0016
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A monitoring job detects sustained decline in the deployed model’s measured quality. The release process must retrain, compare a candidate with the current version, and block promotion if it performs worse.
+question: Which workflow is appropriate?
+options:
+- id: a
+  text: Promote the newest model whenever a monitor refresh completes
+- id: b
+  text: Retrain on every metric fluctuation and replace the endpoint immediately
+- id: c
+  text: Choose a candidate using training loss alone and ignore production quality
+- id: d
+  text: Trigger retraining from the alert, evaluate the candidate against defined criteria, then gate promotion
+explanation:
+  correct: A monitoring signal can trigger a retraining workflow, but candidate evaluation and a promotion gate should decide whether it replaces the current model.
+  wrong:
+    a: A completed refresh does not establish that the newest model is better.
+    b: Reacting to every fluctuation causes unnecessary retraining and skips candidate validation.
+    c: Training loss alone does not establish production performance.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/gcp/en/lakehouse-architecture/deployment-guide/observability
+  title: 'Phase 9: Design observability strategy'
+  checked: '2026-12-19'
+  expect:
+  - Rollback procedures
+  - performance thresholds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

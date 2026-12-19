@@ -1,0 +1,43 @@
+id: dbmlp-q-0072
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A model’s predictions are accurate in offline evaluation, but customers report slow responses and intermittent failures.
+question: Which monitoring sources should the team combine to investigate both issues?
+options:
+- id: a
+  text: Training accuracy and the model registry tags
+- id: b
+  text: Feature table snapshot statistics only
+- id: c
+  text: Inference table records plus endpoint latency and error metrics
+- id: d
+  text: Nested MLflow runs without serving telemetry
+explanation:
+  correct: Inference tables help analyze requests, responses, and model quality; endpoint metrics expose latency and errors.
+  wrong:
+    a: Training accuracy and tags do not diagnose production requests or endpoint health.
+    b: Feature snapshot statistics alone do not measure response time or failures.
+    d: Training runs do not provide serving telemetry for current endpoint behavior.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/gcp/en/machine-learning/model-serving/monitor-diagnose-endpoints
+  title: Monitor Model Serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - error rate
+  - inference table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

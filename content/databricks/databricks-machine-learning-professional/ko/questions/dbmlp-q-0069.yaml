@@ -1,0 +1,20 @@
+id: dbmlp-q-0069
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 코드 변경으로 결정적인 특징 정규화 함수 출력이 달라졌습니다.
+question: 비용이 큰 스테이징 워크플로 전에 알려진 입력의 출력 변화를 감지하는 가장 직접적인 검사는 무엇입니까?
+options:
+- id: a
+  text: 프로덕션 엔드포인트 카나리
+- id: b
+  text: 모든 모델 파이프라인 통합 실행
+- id: c
+  text: 전체 데이터 drift 모니터 새로 고침
+- id: d
+  text: 예상 결과를 단언하는 단위 테스트
+explanation:
+  correct: 단위 테스트는 더 광범위한 통합 테스트 전에 격리 함수 출력을 예상 동작과 비교합니다.
+  wrong:
+    a: 카나리는 배포이지 배포 전 함수 테스트가 아닙니다.
+    b: 전체 통합 실행은 직접 검사보다 범위가 넓고 비용이 큽니다.
+    c: drift 모니터는 데이터 동작을 평가하지 결정적 함수 출력을 검증하지 않습니다.

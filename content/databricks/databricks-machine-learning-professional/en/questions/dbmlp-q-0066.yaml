@@ -1,0 +1,43 @@
+id: dbmlp-q-0066
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A loan outcome timestamp is used as the label observation time. An account balance feature has several earlier updates and one later correction.
+question: Which value should training use?
+options:
+- id: a
+  text: The latest balance update before the label timestamp
+- id: b
+  text: The later correction because it is the most accurate
+- id: c
+  text: The latest balance currently in the source table
+- id: d
+  text: The average of all balance versions
+explanation:
+  correct: Point-in-time correctness uses the latest feature value available before the label timestamp.
+  wrong:
+    b: A correction written later was not available at the label observation time.
+    c: The current value may include future information.
+    d: Averaging later versions leaks data and does not represent the historical state.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+  title: Point-in-time feature joins
+  checked: '2026-12-19'
+  expect:
+  - latest known feature values
+  - timestamp
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbmlp-q-0033
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 旧versionをrollback可能な状態で保ちつつ、新modelへ本番requestの一部だけを送る必要があります。
+question: どのstrategyですか？
+options:
+- id: a
+  text: 一度に全trafficを切り替えるBlue-green cutover
+- id: b
+  text: live requestのないoffline batch validation
+- id: c
+  text: 新model deploy前に旧versionを置き換える
+- id: d
+  text: served entity間でtrafficを分割するCanary rollout
+explanation:
+  correct: Canary rolloutは現行versionを維持しながら新served entityへ一部trafficを送ります。
+  wrong:
+    a: Blue-green cutoverは小割合から徐々に試すのではなくtrafficを一括切替します。
+    b: offline validationではlive serving trafficでmodelを試しません。
+    c: 旧versionを削除するとrollout中のrollback先がなくなります。

@@ -1,0 +1,44 @@
+id: dbmlp-q-0005
+exam: databricks-machine-learning-professional
+lang: en
+scenario: Analysts must reproduce a model run and inspect its evaluation chart.
+question: What should the MLflow run record?
+options:
+- id: a
+  text: Parameters, metrics, and the chart as an artifact
+- id: b
+  text: Only the model name in a notebook
+- id: c
+  text: Metrics in a dashboard with no run association
+- id: d
+  text: The chart in driver logs and parameters in comments
+explanation:
+  correct: MLflow runs record parameters and metrics and store files such as charts as artifacts.
+  wrong:
+    b: A model name alone omits settings, measurements, and evaluation output.
+    c: A dashboard without run-linked records does not preserve experiment details.
+    d: Logs and comments are not structured, run-associated experiment records.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/tracking
+  title: MLflow tracking
+  checked: '2026-12-19'
+  expect:
+  - parameters
+  - metrics
+  - artifacts
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

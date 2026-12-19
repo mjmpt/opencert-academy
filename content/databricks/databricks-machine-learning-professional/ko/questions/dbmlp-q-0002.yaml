@@ -1,0 +1,20 @@
+id: dbmlp-q-0002
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 소매업체는 새 고객을 매일 점수화합니다. 학습에는 fit된 StringIndexer와 Assembler를 로지스틱 회귀 전에 사용했습니다.
+question: 배치 작업은 무엇을 로드해야 합니까?
+options:
+- id: a
+  text: 기본 단계로 구성된 새 Estimator 파이프라인
+- id: b
+  text: 전처리와 분류기를 포함하는 fit된 PipelineModel
+- id: c
+  text: 로지스틱 회귀 계수만
+- id: d
+  text: 점수화 행에서 fit한 새 인덱서
+explanation:
+  correct: fit된 PipelineModel은 학습 매핑과 분류기를 보존해 일관되게 변환합니다.
+  wrong:
+    a: 기본 단계에는 학습된 범주 매핑이 없습니다.
+    c: 계수만으로는 전처리 변환이 빠집니다.
+    d: 배치마다 fit하면 번호가 달라질 수 있고 추론 데이터로 학습하게 됩니다.

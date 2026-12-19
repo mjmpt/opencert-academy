@@ -1,0 +1,20 @@
+id: dbmlp-q-0029
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: sensor readingごとにtimestampを持つoperations tableがあります。
+question: 連続する時間windowごとにquality metricを見たい場合、どのprofileを選びますか？
+options:
+- id: a
+  text: sensor featureがあるのでInference profile
+- id: b
+  text: 全rowを一括処理するSnapshot profile
+- id: c
+  text: すべてのtableに暗黙modelがあるためInference profile
+- id: d
+  text: timestamp列を使うTime series profile
+explanation:
+  correct: Time series profileはtimestamp付きtableの時間windowごとにdata quality metricを計算します。
+  wrong:
+    a: Inference profileは予測や任意の正解labelを含むrequest log向けです。
+    b: Snapshot profileはtable概要であり時間window分析ではありません。
+    c: feature列があるだけではinference tableになりません。

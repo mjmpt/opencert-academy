@@ -1,0 +1,43 @@
+id: dbmlp-q-0023
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A training label table has entity keys and an observation timestamp. A feature table stores changing values over time.
+question: Which lookup configuration preserves the value available at each observation?
+options:
+- id: a
+  text: Use the timestamp as a regular primary lookup key
+- id: b
+  text: Set timestamp_lookup_key to the observation-time column
+- id: c
+  text: Join to the newest feature row without a time condition
+- id: d
+  text: Use the current online value for every historical label
+explanation:
+  correct: A timestamp lookup key lets the feature client select the latest matching feature value before each observation time.
+  wrong:
+    a: Treating time as a regular entity key does not express an as-of lookup.
+    c: An unbounded latest-row join can use values written after the observation.
+    d: Current online values may postdate historical labels and cause leakage.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+  title: Point-in-time feature joins
+  checked: '2026-12-19'
+  expect:
+  - timestamp_lookup_key
+  - latest feature values prior
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

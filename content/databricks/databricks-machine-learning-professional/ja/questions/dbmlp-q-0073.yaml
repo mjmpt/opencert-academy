@@ -1,0 +1,20 @@
+id: dbmlp-q-0073
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 決済リスクendpointに、検証済みの候補modelと現行versionがあります。release担当者は最初の影響を限定し、実requestで両versionを比較したいと考えています。
+question: このrolloutに最も適したdeployment controlはどれですか？
+options:
+- id: a
+  text: すべてのrequestを候補modelに送り、以前のmodel artifactをstorageに保持する
+- id: b
+  text: 現行と候補のserved entity間でtraffic splitを設定する
+- id: c
+  text: endpointを複製し、clientにmodel versionを選ばせる
+- id: d
+  text: endpoint動作を測定する前にmodel registry aliasを置き換える
+explanation:
+  correct: traffic splitは制御された割合のrequestを各served entityへ送り、両versionを利用可能に保ちながら段階的に公開できます。
+  wrong:
+    a: artifactの保持だけでは候補に送られるtrafficを制限できず、段階的なrolloutにもなりません。
+    c: endpointを分けるとmodel選択を各clientに委ねることになり、endpoint上の一元的なsplitにはなりません。
+    d: registry aliasの変更だけではendpointのtraffic配分や実trafficでの比較は設定されません。

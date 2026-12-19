@@ -1,0 +1,20 @@
+id: dbmlp-q-0005
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 分析担当者はmodel runを再現し、評価グラフを確認する必要があります。
+question: MLflow runに何を記録しますか？
+options:
+- id: a
+  text: パラメーター、メトリクス、グラフをartifactとして保存する
+- id: b
+  text: notebook内にモデル名だけを記録する
+- id: c
+  text: runに紐付けずdashboardへメトリクスを置く
+- id: d
+  text: driverログにグラフ、コメントにパラメーターを書く
+explanation:
+  correct: MLflow runにはパラメーターとメトリクスを記録し、グラフなどをartifactとして保存できます。
+  wrong:
+    b: モデル名だけでは設定や測定値、評価出力が記録されません。
+    c: runに紐付かないdashboardではexperimentの詳細を保持できません。
+    d: ログとコメントは構造化されたrun記録ではありません。

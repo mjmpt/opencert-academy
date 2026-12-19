@@ -1,0 +1,20 @@
+id: dbmlp-q-0003
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 보험사는 보험 지역별로 보정 곡선을 fit합니다. 일부 지역은 다른 지역보다 행이 훨씬 많습니다.
+question: 그룹화된 pandas 함수에서 관리해야 할 위험은 무엇입니까?
+options:
+- id: a
+  text: 각 그룹이 독립 pandas 호출로 자동 분할됩니다.
+- id: b
+  text: 처리 전에 모든 그룹이 드라이버로 수집됩니다.
+- id: c
+  text: 한 그룹의 모든 행이 메모리에 로드되므로 편향된 그룹이 작업자 메모리를 소진할 수 있습니다.
+- id: d
+  text: maxRecordsPerBatch가 그룹별 행 수를 제한합니다.
+explanation:
+  correct: grouped applyInPandas는 그룹 전체를 메모리에 로드합니다. 편향된 대형 그룹은 작업자 메모리를 소진할 수 있습니다.
+  wrong:
+    a: 그룹은 그룹 단위로 처리하며 독립 호출로 자동 분할되지 않습니다.
+    b: 이 분산 API는 모든 행을 드라이버에 수집하지 않습니다.
+    d: maxRecordsPerBatch는 그룹 데이터에 적용되지 않습니다.

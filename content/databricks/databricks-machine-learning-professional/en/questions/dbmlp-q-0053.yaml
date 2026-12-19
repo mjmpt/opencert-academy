@@ -1,0 +1,43 @@
+id: dbmlp-q-0053
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A tuning run will be reviewed later. The reviewer needs each trial’s hyperparameters and validation score.
+question: Which integration should the training objective use?
+options:
+- id: a
+  text: Only the study’s final best parameter dictionary
+- id: b
+  text: A text file with parameter values and no metrics
+- id: c
+  text: A single metric after the whole study completes
+- id: d
+  text: Log trial parameters and metrics to MLflow during the search
+explanation:
+  correct: Recording trial parameters and metrics in MLflow keeps the search results attributable and comparable.
+  wrong:
+    a: The final parameter dictionary omits the other trial outcomes.
+    b: A text file without metrics is not enough to compare model quality.
+    c: Logging only after the study hides intermediate trial records.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ai-runtime/examples/tutorials/sgc-xgboost-optuna-tuning
+  title: Optuna XGBoost example
+  checked: '2026-12-19'
+  expect:
+  - Optuna
+  - MLflow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

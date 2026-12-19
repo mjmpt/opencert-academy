@@ -1,0 +1,20 @@
+id: dbmlp-q-0062
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: grouped trainingは一部の大きなcustomer groupだけ失敗し、他のkeyは正常です。
+question: 最初に何を調べますか？
+options:
+- id: a
+  text: group skewにより巨大groupがworker memoryを超える
+- id: b
+  text: numeric featureを含められないSpark schema
+- id: c
+  text: driverが全groupを自動collectする
+- id: d
+  text: MLflowが複数keyの追跡を拒否する
+explanation:
+  correct: grouped applyInPandasはgroup全体をmemoryに読み込むため、偏った大groupがworker memoryを使い切る場合があります。
+  wrong:
+    b: 一部の大groupだけ失敗する現象はnumeric schema一般の問題ではありません。
+    c: grouped APIはSparkで処理され、全groupをdriverへ自動collectしません。
+    d: MLflow trackingはgroup実行時のworker memory failureを説明しません。

@@ -1,0 +1,43 @@
+id: dbmlp-q-0015
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A platform team must define an endpoint as reviewed source code and deploy equivalent settings to dev and prod.
+question: Which approach should it use?
+options:
+- id: a
+  text: Create the endpoint manually in each workspace and record settings in a ticket
+- id: b
+  text: Use a notebook cell to update production after each experiment
+- id: c
+  text: Define the endpoint resource in a Declarative Automation Bundle and deploy it to each target
+- id: d
+  text: Store endpoint settings only in an MLflow run
+explanation:
+  correct: A bundle describes the endpoint as configuration and can deploy the same project definition to separate targets.
+  wrong:
+    a: Manual changes are hard to review and reproduce across workspaces.
+    b: A notebook cell does not provide the requested reviewed resource definition.
+    d: An MLflow run tracks experiment information but does not define the serving resource.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-bundles
+  title: Deploy a serving endpoint with Declarative Automation Bundles
+  checked: '2026-12-19'
+  expect:
+  - databricks bundle deploy
+  - --target dev
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: dbmlp-q-0034
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A client application must request predictions from a registered custom model without importing its Python environment.
+question: Which interface should the deployment expose?
+options:
+- id: a
+  text: A Model Serving endpoint that the client queries through its API
+- id: b
+  text: A notebook attached to the training cluster
+- id: c
+  text: The model artifact directory on a shared volume
+- id: d
+  text: The MLflow experiment page with downloadable metrics
+explanation:
+  correct: A serving endpoint exposes the deployed model through an API that client applications can query.
+  wrong:
+    b: A notebook requires interactive execution and is not the application serving interface.
+    c: An artifact directory is not a prediction API and does not provide serving compute.
+    d: An experiment page exposes tracking records, not model inference.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-quickstart
+  title: Model Serving quickstart
+  checked: '2026-12-19'
+  expect:
+  - REST API
+  - predictions
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

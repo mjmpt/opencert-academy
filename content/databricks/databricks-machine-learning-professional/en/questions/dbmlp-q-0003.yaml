@@ -1,0 +1,43 @@
+id: dbmlp-q-0003
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An insurer fits a calibration curve for each policy region. Some regions have many more rows than others.
+question: What risk must the engineer manage when using a grouped pandas function?
+options:
+- id: a
+  text: Each group is automatically split across independent pandas calls
+- id: b
+  text: Every group is collected to the driver before processing
+- id: c
+  text: All rows for one group load into memory, so skew can exhaust worker memory
+- id: d
+  text: maxRecordsPerBatch caps the number of rows in each group
+explanation:
+  correct: Grouped applyInPandas loads a whole group into memory. A skewed, oversized group can exhaust its worker.
+  wrong:
+    a: Groups are processed as groups, not automatically split into independent calls.
+    b: All rows are not collected to the driver by this distributed API.
+    d: maxRecordsPerBatch does not apply to grouped data.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - groupBy().applyInPandas()
+  - All data for a group is loaded into memory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

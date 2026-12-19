@@ -1,0 +1,20 @@
+id: dbmlp-q-0058
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: staging testはtemporary modelとtableを書き込みます。development experimentを分け、本番assetの変更を避ける必要があります。
+question: environmentをどう構成しますか？
+options:
+- id: a
+  text: scopeを分けたcatalogを使うdevelopment、staging、production環境
+- id: b
+  text: すべてのexperimentと一時test writeにproduction catalogを使う
+- id: c
+  text: 各run用にproduction tableをpersonal notebook folderへcopyする
+- id: d
+  text: development modelをすべて直接productionとして登録する
+explanation:
+  correct: 環境とcatalogを分けるとtemporary staging assetと本番resourceを隔離できます。
+  wrong:
+    b: experimentでproductionを使うと稼働assetを書き換える危険があります。
+    c: personal folder copyではmanaged environment isolationやlineageがありません。
+    d: development modelはproduction昇格前にvalidationが必要です。

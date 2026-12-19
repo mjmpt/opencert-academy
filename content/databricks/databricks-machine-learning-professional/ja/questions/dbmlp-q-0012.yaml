@@ -1,0 +1,20 @@
+id: dbmlp-q-0012
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Databricks外部の不正利用ルールサービスが最新の顧客特徴量を必要としますが、Databricksのmodel endpointは呼び出しません。
+question: どのオンライン特徴量方式を使いますか？
+options:
+- id: a
+  text: Spark DataFrameを共有ローカルファイルとして公開する
+- id: b
+  text: 各要求でoffline学習テーブルを直接照会する
+- id: c
+  text: feature serving endpointを通じて登録済み特徴仕様を提供する
+- id: d
+  text: 取引ごとにモデルを再学習する
+explanation:
+  correct: feature serving endpointはmodel servingを使わない外部アプリへ登録済みオンライン特徴量を提供します。
+  wrong:
+    a: ローカルファイルは管理されたオンライン特徴量照会経路ではありません。
+    b: offlineテーブルはオフライン用途であり、オンライン提供方式ではありません。
+    d: 要求ごとの再学習は特徴量提供ではなく、要求時レイテンシにも対応できません。

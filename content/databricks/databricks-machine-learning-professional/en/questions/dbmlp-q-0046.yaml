@@ -1,0 +1,43 @@
+id: dbmlp-q-0046
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team has no stable historical reference because the product changed its schema last quarter. It still wants to detect changes from one recent observation window to the next.
+question: Which drift comparison should it use?
+options:
+- id: a
+  text: Compare successive time windows
+- id: b
+  text: Compare every window to the retired schema snapshot
+- id: c
+  text: Use endpoint latency as the feature drift measure
+- id: d
+  text: Disable drift analysis until a fixed baseline exists
+explanation:
+  correct: Drift metrics can compare data across successive time windows when a baseline is not the selected reference.
+  wrong:
+    b: The retired schema snapshot may not be a valid reference for current feature definitions.
+    c: Latency is endpoint health, not a feature distribution test.
+    d: A baseline is not necessary to compare successive windows.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - drift metrics table
+  - time windows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

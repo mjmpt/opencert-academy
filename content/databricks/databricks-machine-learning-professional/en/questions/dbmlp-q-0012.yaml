@@ -1,0 +1,43 @@
+id: dbmlp-q-0012
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A fraud rules service outside Databricks needs current customer features, but it does not call a Databricks model endpoint.
+question: Which online feature pattern is appropriate?
+options:
+- id: a
+  text: Publish a Spark DataFrame as a shared local file
+- id: b
+  text: Make the service query the offline training table for each request
+- id: c
+  text: Serve the registered feature specification through a feature serving endpoint
+- id: d
+  text: Retrain the model for every transaction
+explanation:
+  correct: A feature serving endpoint makes registered online features available to external applications that do not use model serving.
+  wrong:
+    a: A local file is not a managed online feature lookup path.
+    b: The offline table is for offline use and does not provide the intended online serving pattern.
+    d: Retraining per request is not feature serving and cannot meet request-time latency.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Feature Serving
+  - automatic feature lookup
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

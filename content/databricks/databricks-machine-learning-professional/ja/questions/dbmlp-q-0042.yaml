@@ -1,0 +1,20 @@
+id: dbmlp-q-0042
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: model training functionが大規模datasetを使い時間がかかります。CIでは毎pull requestで高価な全学習をせずpipeline integrationを確認します。
+question: integration coverageを保ちつつ費用を減らす方法はどれですか？
+options:
+- id: a
+  text: staging integration runで小さなdatasetか少ないiterationを使う
+- id: b
+  text: pipeline testをすべて削除しrelease後だけ検証する
+- id: c
+  text: 各unit testで本番規模の全trainingを行う
+- id: d
+  text: integration testをformat checkに置き換える
+explanation:
+  correct: staging integration testではdata量やtraining iterationを減らし、時間と費用を抑えられます。
+  wrong:
+    b: pipeline testを削除するとintegration coverageが失われます。
+    c: unit testごとに本番規模の学習を行うのは不必要に高価です。
+    d: format checkではpipeline componentの連携を検証できません。

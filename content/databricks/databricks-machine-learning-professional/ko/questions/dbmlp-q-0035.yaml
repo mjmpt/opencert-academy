@@ -1,0 +1,20 @@
+id: dbmlp-q-0035
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 그룹 모델 점수화 함수가 Spark 예상과 다른 열을 반환합니다.
+question: 그룹 pandas API 계약에 맞추려면 어떻게 해야 합니까?
+options:
+- id: a
+  text: 각 행마다 Python 사전을 반환합니다.
+- id: b
+  text: 선언된 출력 스키마에 맞는 pandas DataFrame을 반환합니다.
+- id: c
+  text: 원하는 스키마에 맞춰 maxRecordsPerBatch를 설정합니다.
+- id: d
+  text: 행 대신 MLflow 모델 객체를 반환합니다.
+explanation:
+  correct: grouped applyInPandas는 출력 스키마를 선언하고 이에 맞는 pandas DataFrame을 반환해야 합니다.
+  wrong:
+    a: 행 사전은 그룹 pandas DataFrame 반환 계약을 대체하지 못합니다.
+    c: maxRecordsPerBatch는 그룹 결과의 열 이름이나 유형을 제어하지 않습니다.
+    d: 그룹 함수는 변환 데이터를 반환하며 모델 아티팩트가 아닙니다.

@@ -1,0 +1,43 @@
+id: dbmlp-q-0062
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A grouped training task fails only for a few large customer groups. The rest of the keys complete normally.
+question: What should the engineer investigate first?
+options:
+- id: a
+  text: Group skew causing an oversized group to exceed worker memory
+- id: b
+  text: A Spark schema that cannot contain numeric features
+- id: c
+  text: The driver automatically collecting all groups
+- id: d
+  text: MLflow refusing to track multiple keys
+explanation:
+  correct: Grouped applyInPandas loads a whole group in memory, so a few skewed large groups can exhaust worker memory.
+  wrong:
+    b: The failure affecting only a few large groups is consistent with group-size skew, not numeric schema generally.
+    c: The grouped API processes data in Spark and does not inherently collect all groups to the driver.
+    d: MLflow tracking does not explain worker memory failures during grouped execution.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - All data for a group is loaded into memory
+  - skewed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

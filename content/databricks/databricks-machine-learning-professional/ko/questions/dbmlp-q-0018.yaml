@@ -1,0 +1,20 @@
+id: dbmlp-q-0018
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 사기 팀은 인접 주간 비교가 아니라 승인된 기준 분포와의 변화를 감지하려 합니다.
+question: 모니터를 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 최신 구간과 직전 구간만 비교합니다.
+- id: b
+  text: 기준 테이블을 제공하고 기준 대비 drift 지표를 확인합니다.
+- id: c
+  text: 프로파일을 끄고 엔드포인트 로그를 수동 비교합니다.
+- id: d
+  text: 학습 정확도를 특징 분포 분석의 대체물로 사용합니다.
+explanation:
+  correct: 기준을 지정하면 drift 지표가 현재 데이터를 선택한 참조 분포와 비교합니다.
+  wrong:
+    a: 연속 구간 비교는 다른 질문에 답하며 승인된 기준을 반영하지 않을 수 있습니다.
+    c: 비구조화 로그 검토는 구성된 데이터 프로파일이 아닙니다.
+    d: 학습 정확도는 입력 특징 분포 변화를 측정하지 않습니다.

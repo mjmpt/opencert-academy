@@ -1,0 +1,20 @@
+id: dbmlp-q-0053
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 튜닝 실행은 나중에 검토됩니다. 검토자는 각 trial의 하이퍼파라미터와 검증 점수가 필요합니다.
+question: 학습 objective가 어떤 통합을 사용해야 합니까?
+options:
+- id: a
+  text: 연구의 최종 최고 매개변수 사전만 사용
+- id: b
+  text: 매개변수 값만 있는 텍스트 파일
+- id: c
+  text: 연구 종료 후 단일 지표
+- id: d
+  text: 검색 중 trial 매개변수와 지표를 MLflow에 기록
+explanation:
+  correct: trial 매개변수와 지표를 MLflow에 기록하면 결과를 trial별로 연결해 비교할 수 있습니다.
+  wrong:
+    a: 최고 매개변수만으로는 다른 trial 결과가 빠집니다.
+    b: 지표 없는 텍스트 파일로 모델 품질을 비교하기 어렵습니다.
+    c: 종료 후에만 기록하면 중간 trial 기록이 없습니다.

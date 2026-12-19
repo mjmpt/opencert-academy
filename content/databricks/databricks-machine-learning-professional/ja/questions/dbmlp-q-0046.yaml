@@ -1,0 +1,20 @@
+id: dbmlp-q-0046
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: schemaが前四半期に変わったため安定した過去referenceがありません。
+question: 直近windowから次のwindowへの変化を検出するには、どのdrift比較を使いますか？
+options:
+- id: a
+  text: 連続するtime windowを比較する
+- id: b
+  text: すべてのwindowをretired schema snapshotと比較する
+- id: c
+  text: endpoint latencyをfeature driftとして使う
+- id: d
+  text: 固定baselineができるまでdrift分析を無効にする
+explanation:
+  correct: baselineを使わない場合、drift metricsは連続time window間のdataを比較できます。
+  wrong:
+    b: 廃止schema snapshotは現在のfeature定義に対する有効なreferenceとは限りません。
+    c: latencyはendpoint healthで、feature分布検定ではありません。
+    d: baselineがなくても連続window比較は可能です。

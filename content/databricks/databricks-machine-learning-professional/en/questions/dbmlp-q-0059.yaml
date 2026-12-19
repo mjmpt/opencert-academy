@@ -1,0 +1,43 @@
+id: dbmlp-q-0059
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A real-time model needs a serving endpoint, but full-scale load testing is too costly for every pull request.
+question: What is a reasonable integration test in staging?
+options:
+- id: a
+  text: Skip endpoint tests and inspect code statically
+- id: b
+  text: Send a small representative request or batch to a temporary staging endpoint
+- id: c
+  text: Run a full production traffic replay for every unit test
+- id: d
+  text: Point tests at the production endpoint during low traffic
+explanation:
+  correct: A temporary staging endpoint with small requests can verify serving integration at lower cost than full-scale load testing.
+  wrong:
+    a: Static review alone does not exercise endpoint integration.
+    c: Full traffic replay for each unit test is excessive and tests a different scope.
+    d: Tests should not use the production endpoint as their staging target.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - small batch jobs or requests
+  - temporary endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

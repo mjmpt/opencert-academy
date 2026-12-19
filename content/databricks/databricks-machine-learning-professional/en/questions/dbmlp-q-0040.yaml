@@ -1,0 +1,43 @@
+id: dbmlp-q-0040
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A clickstream feature must be continuously updated as source events arrive, then used in a training set with event-time correctness.
+question: Which Feature View source is designed for incoming event streams?
+options:
+- id: a
+  text: A static snapshot copied into a notebook
+- id: b
+  text: A request source populated only by the caller at inference time
+- id: c
+  text: A Stream source with managed ingestion into a Delta table
+- id: d
+  text: A model endpoint response table used as feature definition
+explanation:
+  correct: A Stream source ingests incoming events into a managed table that can be used for training and point-in-time joins.
+  wrong:
+    a: A copied snapshot does not keep pace with arriving events.
+    b: RequestSource represents caller-provided inference inputs, not an incoming feature event stream.
+    d: Endpoint responses are outputs and do not define the source feature computation.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/train-with-declarative-features
+  title: Train models with Feature Views
+  checked: '2026-12-19'
+  expect:
+  - Stream
+  - ingestion pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

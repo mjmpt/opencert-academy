@@ -1,0 +1,20 @@
+id: dbmlp-q-0036
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Optuna searchが広い探索空間を調べています。trialの多くは序盤から成績が悪くcluster時間を消費します。
+question: 完了前に有望でないtrialを止める機能はどれですか？
+options:
+- id: a
+  text: 全trialを最初から再起動するscheduler
+- id: b
+  text: MLflow artifact loggingだけ
+- id: c
+  text: 中間trial結果に基づくpruning strategy
+- id: d
+  text: metric評価を省略する固定random seed
+explanation:
+  correct: Optuna pruningは中間結果を使って有望でないtrialを停止し、弱い構成にかかる時間を減らせます。
+  wrong:
+    a: trialを再起動すると作業が増え、性能の低い構成を止めません。
+    b: artifact loggingは出力記録でありtrial停止を判断しません。
+    d: random seedは再現性を制御するもので、metric評価やpruningの代替ではありません。

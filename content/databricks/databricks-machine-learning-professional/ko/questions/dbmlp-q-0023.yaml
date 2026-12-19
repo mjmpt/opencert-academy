@@ -1,0 +1,20 @@
+id: dbmlp-q-0023
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 학습 레이블 테이블에 엔터티 키와 관측 타임스탬프가 있습니다. 특징 테이블의 값은 시간에 따라 변합니다.
+question: 각 관측 시점에 이용 가능한 값을 보존하는 설정은 무엇입니까?
+options:
+- id: a
+  text: 타임스탬프를 일반 기본 조회 키로 사용합니다.
+- id: b
+  text: 관측 시각 열을 timestamp_lookup_key로 지정합니다.
+- id: c
+  text: 시간 조건 없이 최신 특징 행에 조인합니다.
+- id: d
+  text: 모든 과거 레이블에 현재 온라인 값을 사용합니다.
+explanation:
+  correct: 타임스탬프 조회 키를 사용하면 각 관측 시점 이전의 최신 일치 특징 값을 선택합니다.
+  wrong:
+    a: 시간을 일반 엔터티 키로 취급해도 as-of 조회를 표현하지 못합니다.
+    c: 시간 조건 없는 최신 행 조인은 관측 후 값을 가져올 수 있습니다.
+    d: 현재 온라인 값은 과거 레이블보다 늦어 누출을 일으킬 수 있습니다.

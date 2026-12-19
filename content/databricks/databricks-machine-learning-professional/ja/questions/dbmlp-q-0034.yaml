@@ -1,0 +1,20 @@
+id: dbmlp-q-0034
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: クライアントアプリケーションは、Python環境を読み込まずに登録済みのカスタムモデルから予測を取得する必要があります。
+question: どのインターフェイスを公開しますか？
+options:
+- id: a
+  text: clientがAPI queryするModel Serving endpoint
+- id: b
+  text: training clusterに接続するnotebook
+- id: c
+  text: shared volume上のmodel artifact directory
+- id: d
+  text: metricをdownloadするMLflow experiment page
+explanation:
+  correct: serving endpointはdeploy済みmodelをAPI経由で公開し、client applicationがqueryできます。
+  wrong:
+    b: notebookは対話実行が必要で、application serving interfaceではありません。
+    c: artifact directoryはprediction APIではなくserving computeも提供しません。
+    d: experiment pageはtracking記録を示し、推論を提供しません。

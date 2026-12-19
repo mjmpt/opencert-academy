@@ -1,0 +1,20 @@
+id: dbmlp-q-0045
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: event-time列のないstaticな顧客参照tableがあります。ownerは各refresh後にtable全体のsummary statisticを見たいと考えています。
+question: どのprofileが適切ですか？
+options:
+- id: a
+  text: 将来scoreされる可能性があるためInference profile
+- id: b
+  text: 架空timestampを使うTime series profile
+- id: c
+  text: monitoring用prediction列だけを追加したInference profile
+- id: d
+  text: table全体のdata qualityを見るSnapshot profile
+explanation:
+  correct: Snapshot profileはtime-seriesでもrequest logでもないtable向けで、refreshごとに全tableを処理します。
+  wrong:
+    a: 後でscoreする可能性があってもreference tableはinference logになりません。
+    b: 架空の時刻列は実際のevent-time動作を示しません。
+    c: 人工prediction列を加えてもinference tableにはなりません。

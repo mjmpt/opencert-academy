@@ -1,0 +1,20 @@
+id: dbmlp-q-0052
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: groupが不要で各rowへ個別にpandas互換変換を適用します。
+question: key group全体を関数へ読み込まずに処理するpandas Function APIはどれですか？
+options:
+- id: a
+  text: groupBy().applyInPandas()
+- id: b
+  text: driver上でlocal pandasへ変換する
+- id: c
+  text: map pandas function API
+- id: d
+  text: 2つのkey datasetをjoinするcogrouped map
+explanation:
+  correct: map function APIはgrouped split-apply-combineではなくDataFrame batchへpandas functionを適用します。
+  wrong:
+    a: grouped applyInPandasはgroup全体を読み込み、group単位の処理向けです。
+    b: driver変換では分散処理が失われます。
+    d: cogrouped mapはkey group同士の処理向けで、独立partition用ではありません。

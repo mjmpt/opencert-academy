@@ -1,0 +1,43 @@
+id: dbmlp-q-0024
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A model was logged with the Feature Engineering client and its feature lineage was captured. At real-time inference, the application sends entity keys rather than every stored feature value.
+question: Which behavior should the team expect?
+options:
+- id: a
+  text: It retrains missing features from the request
+- id: b
+  text: It reads all offline history and returns a batch file
+- id: c
+  text: It can look up registered feature values automatically as part of model serving
+- id: d
+  text: It requires clients to query the training notebook directly
+explanation:
+  correct: Models logged through the Feature Engineering client can carry feature metadata for automatic lookup during serving.
+  wrong:
+    a: Serving does not retrain features from each request.
+    b: Offline history and batch-file output are not the described online inference flow.
+    d: Clients call the serving interface rather than a training notebook.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - automatic feature lookup built in
+  - feature serving endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

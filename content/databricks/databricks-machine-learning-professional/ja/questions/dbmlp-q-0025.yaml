@@ -1,0 +1,20 @@
+id: dbmlp-q-0025
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: CIでsource変更によりmodel feature変換のunit testが失敗しました。
+question: deployment pipelineはどうすべきですか？
+options:
+- id: a
+  text: 本番へ進め、monitoringに任せる
+- id: b
+  text: temporary aliasでmodelを登録する
+- id: c
+  text: codeがcompileしたためtestを省略する
+- id: d
+  text: integrationまたは本番deploy前に変更をrejectする
+explanation:
+  correct: unit testに失敗した場合、CI workflowはpull requestをrejectし、不具合のある変更が進むのを防ぎます。
+  wrong:
+    a: deploy後の監視はdeploy前の失敗testの代わりになりません。
+    b: registry aliasを使ってもtest failureは修正されません。
+    c: compile成功だけでは変換処理の正しさは確認できません。

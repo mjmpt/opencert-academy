@@ -1,0 +1,43 @@
+id: dbmlp-q-0036
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An Optuna search explores a large space. Many trials perform poorly early and consume cluster time.
+question: Which Optuna behavior can stop unpromising trials before completion?
+options:
+- id: a
+  text: A scheduler that restarts every trial from scratch
+- id: b
+  text: MLflow artifact logging alone
+- id: c
+  text: A pruning strategy based on intermediate trial results
+- id: d
+  text: A fixed random seed that skips metric evaluation
+explanation:
+  correct: Optuna pruning can stop unpromising trials using intermediate results, reducing time spent on weak configurations.
+  wrong:
+    a: Restarting trials increases work and does not stop poor configurations.
+    b: Artifact logging records outputs but does not decide whether a trial should stop.
+    d: A random seed controls reproducibility and does not replace metric evaluation or pruning.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ai-runtime/examples/tutorials/sgc-xgboost-optuna-tuning
+  title: Optuna XGBoost example
+  checked: '2026-12-19'
+  expect:
+  - pruning
+  - trial
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

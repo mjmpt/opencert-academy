@@ -1,0 +1,20 @@
+id: dbmlp-q-0049
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: releaseでは本番相当の環境を2つ用意します。新環境を検証し、割合を段階的に増やさずreadiness確認後に全trafficを切り替えたいです。
+question: どのstrategyが適切ですか？
+options:
+- id: a
+  text: traffic割合を少しずつ増やすCanary rollout
+- id: b
+  text: 恒久的にtrafficを分割するA/B testing
+- id: c
+  text: 現在serving中modelをその場で置き換える
+- id: d
+  text: 検証後にtrafficを制御切替するBlue-green deployment
+explanation:
+  correct: Blue-greenは並行環境を保ち、新環境の検証後にtrafficを切り替えます。
+  wrong:
+    a: Canaryはreadiness後の全切替ではなくtrafficを段階的に増やします。
+    b: A/B testは指定の一括切替ではなく分割trafficを比較します。
+    c: in-place replacementではrollback可能な並行環境を維持できません。

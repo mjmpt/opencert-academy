@@ -1,0 +1,44 @@
+id: dbmlp-q-0052
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team applies a pandas-compatible transformation to every row independently and does not need groups.
+question: Which pandas Function API form avoids loading an entire key group into a function?
+options:
+- id: a
+  text: groupBy().applyInPandas()
+- id: b
+  text: A local pandas conversion on the driver
+- id: c
+  text: A map pandas function API
+- id: d
+  text: A cogrouped map that joins two keyed datasets
+explanation:
+  correct: A map function API applies a pandas function to DataFrame batches without grouped split-apply-combine semantics.
+  wrong:
+    a: Grouped applyInPandas loads a whole group and is intended for group-specific logic.
+    b: Driver conversion loses distributed processing.
+    d: Cogrouped map is for operations across paired groups, not independent row partitions.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - Grouped map
+  - Map
+  - Cogrouped map
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

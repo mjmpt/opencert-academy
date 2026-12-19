@@ -1,0 +1,20 @@
+id: dbmlp-q-0056
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 返済labelは6月10日に観測され、対応account featureは6月12日に更新されました。学習dataにはlabel観測時点で利用可能な情報が必要です。
+question: joinは何を返しますか？
+options:
+- id: a
+  text: 新しい6月12日の値
+- id: b
+  text: feature tableで現在最新の値
+- id: c
+  text: すべてのtime-series featureをnullにする
+- id: d
+  text: 6月10日より前の最新対応値、なければnull
+explanation:
+  correct: point-in-time joinはlabel timestampより前の最新対応featureを使い、なければnullです。
+  wrong:
+    a: 6月12日はlabelより後で未来情報が漏えいします。
+    b: 現在値は過去観測後の可能性があります。
+    d: 有効な過去featureがあれば破棄すべきではありません。

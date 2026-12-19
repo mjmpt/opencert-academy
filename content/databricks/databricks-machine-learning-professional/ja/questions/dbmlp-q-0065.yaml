@@ -1,0 +1,20 @@
+id: dbmlp-q-0065
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: MLflow experimentでmodel familyを3種類比較し、各familyに複数feature setがあります。reviewerはfamily summaryとfeature setごとの結果を確認します。
+question: どのtracking hierarchyが適切ですか？
+options:
+- id: a
+  text: 全metricを上書きする単一run
+- id: b
+  text: 個々のmetricごとに別experiment
+- id: c
+  text: 共有parentなしのchild runだけ
+- id: d
+  text: familyごとにparent runを作りfeature set trialをnested childにする
+explanation:
+  correct: parent runは関連childをまとめ、各childはtrial parameterとmetricを保持します。
+  wrong:
+    a: 単一runを上書きすると以前のtrial測定値が消えます。
+    b: metricごとにexperimentを分けると結果が実験単位で分断されます。
+    c: parentがなければ関連trialをmodel familyごとにまとめられません。

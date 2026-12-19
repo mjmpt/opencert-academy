@@ -1,0 +1,20 @@
+id: dbmlp-q-0006
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 解約ラベルは10:00に記録されます。活動特徴量には09:45と10:10の値があります。
+question: 学習行にはどちらを使いますか？
+options:
+- id: a
+  text: 最も近い10:10を使う
+- id: b
+  text: ラベル時刻より前の最新値である09:45を使う
+- id: c
+  text: 2つの値を平均する
+- id: d
+  text: 時刻に関係なくテーブルの最新値を使う
+explanation:
+  correct: point-in-time joinはラベル時刻より前の最新特徴量を選び、未来データの漏えいを防ぎます。
+  wrong:
+    a: 10:10はラベルより後で、未来情報が学習へ漏れます。
+    c: 平均には未来の値が含まれ、記録時点の状態を再現できません。
+    d: テーブルの最新値がラベル時刻より後の場合、情報漏えいを起こします。

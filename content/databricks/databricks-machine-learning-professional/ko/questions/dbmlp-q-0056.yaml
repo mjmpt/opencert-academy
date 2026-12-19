@@ -1,0 +1,20 @@
+id: dbmlp-q-0056
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 상환 레이블은 6월 10일에 관측됐고 일치하는 계정 특징은 6월 12일에 갱신됐습니다. 학습 데이터는 레이블 관측 당시 이용 가능한 정보를 나타내야 합니다.
+question: 조인은 무엇을 반환해야 합니까?
+options:
+- id: a
+  text: 더 최신인 6월 12일 값
+- id: b
+  text: 특징 테이블의 현재 최신 값
+- id: c
+  text: 모든 시계열 특징에 null
+- id: d
+  text: 6월 10일 이전의 최신 일치 값 또는 없으면 null
+explanation:
+  correct: 시점 조인은 레이블 타임스탬프 이전의 최신 일치 특징 값을 사용하며 없으면 null입니다.
+  wrong:
+    a: 6월 12일은 레이블 이후이므로 미래 정보가 누출됩니다.
+    b: 현재 값은 과거 관측 이후일 수 있습니다.
+    d: 유효한 과거 특징이 있으면 버리면 안 됩니다.

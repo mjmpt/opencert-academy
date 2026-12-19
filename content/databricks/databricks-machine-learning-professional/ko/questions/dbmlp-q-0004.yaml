@@ -1,0 +1,20 @@
+id: dbmlp-q-0004
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 분산 작업자에서 Optuna trial을 실행하며 비교를 위해 각 trial을 하나의 실험에 연결해야 합니다.
+question: 어떤 추적 패턴을 사용해야 합니까?
+options:
+- id: a
+  text: 각 작업자가 공유 텍스트 파일에 지표를 기록합니다.
+- id: b
+  text: 튜닝 후 선택된 모델만 기록합니다.
+- id: c
+  text: 작업자마다 서로 무관한 MLflow 실험을 시작합니다.
+- id: d
+  text: 상위 MLflow 실행과 trial별 중첩 하위 실행을 사용합니다.
+explanation:
+  correct: 중첩 MLflow 실행은 각 trial 기록을 하나의 상위 튜닝 실행에 연결합니다.
+  wrong:
+    a: 공유 파일은 충돌할 수 있고 구조화된 기록도 제공하지 않습니다.
+    b: 최종 모델만 기록하면 비교에 필요한 trial 이력이 사라집니다.
+    c: 무관한 실험은 하나의 튜닝 작업으로 비교하기 어렵습니다.

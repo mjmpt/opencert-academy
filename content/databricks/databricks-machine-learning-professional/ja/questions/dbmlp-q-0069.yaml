@@ -1,0 +1,20 @@
+id: dbmlp-q-0069
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: code変更で決定的なfeature normalization関数の結果が変わりました。
+question: 高価なstaging workflow前に既知inputで出力変化を検出する直接的なcheckはどれですか？
+options:
+- id: a
+  text: production endpoint canary
+- id: b
+  text: 全model pipelineのintegration run
+- id: c
+  text: full data drift monitor refresh
+- id: d
+  text: 期待結果をassertするunit test
+explanation:
+  correct: unit testは広いintegration test前にisolated functionの出力を期待動作と比較します。
+  wrong:
+    a: canaryはdeployであり事前のfunction testではありません。
+    b: full integrationは直接checkより範囲が広く高価です。
+    c: drift monitorはdata動向を評価し、決定的関数出力を検証しません。

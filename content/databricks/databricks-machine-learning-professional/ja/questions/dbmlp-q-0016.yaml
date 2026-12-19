@@ -1,0 +1,20 @@
+id: dbmlp-q-0016
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 監視jobがデプロイ済みモデルの品質低下を継続的に検出しました。再学習し、候補を現行版と比較し、性能が低ければ昇格を止めるrelease processが必要です。
+question: どのworkflowが適切ですか？
+options:
+- id: a
+  text: monitor更新ごとに最新モデルを昇格する
+- id: b
+  text: メトリクスが少し変わるたびに再学習して即時置き換える
+- id: c
+  text: training lossだけで候補を選び、本番品質を無視する
+- id: d
+  text: alertを再学習の起点にし、候補を基準と比較してから昇格を判定する
+explanation:
+  correct: 監視signalは再学習を起動できますが、候補評価と昇格gateで現行モデルを置き換えるか決めます。
+  wrong:
+    a: 更新完了だけでは最新モデルが優れていると判断できません。
+    b: わずかな変化ごとに反応すると不要な再学習となり候補検証も省かれます。
+    c: training lossだけでは本番性能を確認できません。

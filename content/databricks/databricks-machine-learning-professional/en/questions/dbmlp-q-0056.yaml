@@ -1,0 +1,43 @@
+id: dbmlp-q-0056
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A repayment label is observed on June 10. The matching account feature was updated June 12. The training dataset must represent information available when the label was observed.
+question: What should the join return?
+options:
+- id: a
+  text: The June 12 value because it is newer
+- id: b
+  text: The latest value currently in the feature table
+- id: c
+  text: Null for every time-series feature
+- id: d
+  text: The latest matching value before June 10, or null if none exists
+explanation:
+  correct: A point-in-time join uses the latest matching feature value before the label timestamp, or null if none exists.
+  wrong:
+    a: June 12 is after the label and leaks future information.
+    b: The current value may be later than the historical observation.
+    d: A valid earlier feature may exist and should not be discarded.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/time-series
+  title: Point-in-time feature joins
+  checked: '2026-12-19'
+  expect:
+  - latest feature values prior
+  - timestamp key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

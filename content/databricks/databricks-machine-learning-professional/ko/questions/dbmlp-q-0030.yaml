@@ -1,0 +1,20 @@
+id: dbmlp-q-0030
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 공급업체 전환 후 범주형 특징의 분포가 달라졌습니다.
+question: 승인된 학습 기준과 비교해 drift를 정량화하려면 어떤 모니터 출력을 사용해야 합니까?
+options:
+- id: a
+  text: 기준 참조가 있는 drift 지표 테이블
+- id: b
+  text: 기준이 없는 프로파일 지표 테이블만
+- id: c
+  text: 현재 모델의 서빙 빌드 로그
+- id: d
+  text: 모델 학습 매개변수
+explanation:
+  correct: drift 지표 테이블은 drift 통계를 제공하고 기준 테이블이 있으면 참조 값과 비교할 수 있습니다.
+  wrong:
+    b: 프로파일 지표는 데이터 속성을 요약하지만 요청된 기준 drift 비교는 아닙니다.
+    c: 빌드 로그는 환경 구성 정보이지 특징 분포 drift가 아닙니다.
+    d: 학습 매개변수는 관측된 특징 분포 변화를 측정하지 않습니다.

@@ -1,0 +1,20 @@
+id: dbmlp-q-0004
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 分散worker上でOptunaのtrialを実行し、比較のため各trialを1つのexperimentに紐付けます。
+question: どの追跡方法を使いますか？
+options:
+- id: a
+  text: 各workerが共有テキストファイルへ記録する
+- id: b
+  text: チューニング後に選択モデルだけを記録する
+- id: c
+  text: 各workerで無関係なMLflow experimentを開始する
+- id: d
+  text: 親MLflow runを作り、trialごとに子runをネストする
+explanation:
+  correct: ネストしたMLflow runは各trialの記録を1つの親チューニングrunに紐付けます。
+  wrong:
+    a: 共有ファイルは競合する可能性があり、構造化記録にもなりません。
+    b: 最終モデルだけでは比較に必要なtrial履歴が失われます。
+    c: 無関係なexperimentでは1つの作業として比較しにくくなります。

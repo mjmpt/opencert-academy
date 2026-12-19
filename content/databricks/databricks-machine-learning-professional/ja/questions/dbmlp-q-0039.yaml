@@ -1,0 +1,20 @@
+id: dbmlp-q-0039
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 登録済みFeature Viewでmodelを学習しました。deploy時にfeature lineageと推論時の自動lookupが必要です。
+question: 学習済みmodelをpackagingするとき何を使いますか？
+options:
+- id: a
+  text: raw estimatorをPython pickleだけで保存する
+- id: b
+  text: TrainingSetとともにFeatureEngineeringClient.log_modelでmodelを記録する
+- id: c
+  text: training DataFrameをCSVにしてendpointの隣に置く
+- id: d
+  text: training setを作る前にmodelを登録する
+explanation:
+  correct: Feature Engineering clientとTrainingSetでlogするとfeature lineageを記録し、自動lookupを支援します。
+  wrong:
+    a: raw pickleでは説明されたFeature Store metadataが付与されません。
+    c: CSVではfeature lineageやonline lookup動作は保持されません。
+    d: modelのfeature依存関係を記録するにはTrainingSetをlog時に渡します。

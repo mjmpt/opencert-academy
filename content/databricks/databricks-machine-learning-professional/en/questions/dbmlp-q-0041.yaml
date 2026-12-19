@@ -1,0 +1,43 @@
+id: dbmlp-q-0041
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A change passed unit and integration tests in staging. The team uses a controlled release process where production updates begin only after approval of a release branch.
+question: What should happen next?
+options:
+- id: a
+  text: Deploy the development branch directly to production
+- id: b
+  text: Skip version control and edit the production job
+- id: c
+  text: Re-run only local notebook cells and mark the release complete
+- id: d
+  text: Create the release branch that triggers the production deployment workflow
+explanation:
+  correct: After tests pass, creating a release branch can trigger the controlled production stage in the documented lifecycle.
+  wrong:
+    a: Direct deployment from development bypasses the stated release control.
+    b: Editing production outside version control is not the documented CI/CD lifecycle.
+    c: Local notebook execution does not trigger the release deployment process.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - release branch
+  - production stage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

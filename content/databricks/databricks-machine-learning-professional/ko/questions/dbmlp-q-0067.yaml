@@ -1,0 +1,20 @@
+id: dbmlp-q-0067
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: Databricks 외부의 규칙 엔진에 Databricks 특징이 필요하지만 등록된 ML 모델을 호출하지 않습니다.
+question: 어떤 엔드포인트 유형이 해당 특징을 제공해야 합니까?
+options:
+- id: a
+  text: 모델 예측 요청이 필요한 모델 엔드포인트
+- id: b
+  text: 온라인 특징 조회용 feature serving endpoint
+- id: c
+  text: Delta 테이블에 기록하는 배치 추론 작업
+- id: d
+  text: MLflow 실험 추적 URI
+explanation:
+  correct: feature serving endpoint는 규칙 엔진 같은 Databricks 외부 소비자에게 온라인 특징을 제공합니다.
+  wrong:
+    a: 모델 엔드포인트는 모델 추론용이며 이 소비자는 모델을 호출하지 않습니다.
+    c: 배치 추론은 요청 시점 특징 조회를 제공하지 않습니다.
+    d: 실험 추적 URI는 특징 서빙 인터페이스가 아닙니다.
