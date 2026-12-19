@@ -79,9 +79,19 @@ func (p *Page) TN(key string, n int) string {
 	}
 	return i18n.T(p.Lang, key, n)
 }
-func (p *Page) Dir() string          { return i18n.Dir(p.Lang) }
-func (p *Page) HTMLLang() string     { return i18n.HTMLLang(p.Lang) }
-func (p *Page) Langs() []string      { return i18n.Supported }
+func (p *Page) Dir() string      { return i18n.Dir(p.Lang) }
+func (p *Page) HTMLLang() string { return i18n.HTMLLang(p.Lang) }
+func (p *Page) Langs() []string  { return i18n.Supported }
+
+// Only advertise existing translations to search engines. The language
+// menu still offers every interface language, including English fallback.
+func (p *Page) Alternates() []string {
+	if langs, ok := p.D["lessonLangs"].([]string); ok {
+		return langs
+	}
+	return p.Langs()
+}
+
 func (p *Page) L(path string) string { return "/" + p.Lang + path }
 
 // Fact shows a registry value. The registry marks unknown values with English
@@ -139,6 +149,7 @@ func (s *Server) page(r *http.Request, titleKey string) *Page {
 func (s *Server) parseTemplates() error {
 	funcs := template.FuncMap{
 		"asset":    s.asset,
+		"browser":  func() bool { return s.cfg.Static },
 		"objName":  s.lib.ObjectiveName,
 		"examFact": i18n.ExamFact,
 		"add":      func(a, b int) int { return a + b },
@@ -188,9 +199,25 @@ func (s *Server) parseTemplates() error {
 		if name == "layout" {
 			continue
 		}
-		t, err := template.New("").Funcs(funcs).ParseFS(templateFS, "templates/layout.html", p)
-		if err != nil {
-			return err
+		t := template.New("").Funcs(funcs)
+		for _, file := range []string{"templates/layout.html", p} {
+			b, err := templateFS.ReadFile(file)
+			if err != nil {
+				return err
+			}
+			// Remove only the template's indentation before parsing. Never
+			// minify the rendered HTML: lesson code and tables need whitespace.
+			src := string(b)
+			if s.cfg.Static {
+				lines := strings.Split(src, "\n")
+				for i, line := range lines {
+					lines[i] = strings.TrimLeft(line, " \t")
+				}
+				src = strings.Join(lines, "\n")
+			}
+			if _, err := t.New(file).Parse(src); err != nil {
+				return err
+			}
 		}
 		s.tmpl[name] = t
 	}

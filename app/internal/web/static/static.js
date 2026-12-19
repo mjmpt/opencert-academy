@@ -26,7 +26,7 @@
   } catch (e) { store = null; }
 
   var parse = function (s) { try { return JSON.parse(s); } catch (e) { return null; } };
-  var T = parse(doc.body && doc.body.getAttribute("data-i18n")) || {};
+  var T = window.ocaText || {};
   var fmt = function (s) {
     var a = Array.prototype.slice.call(arguments, 1), i = 0;
     return String(s).replace(/%([%ds])/g, function (m, c) { return c === "%" ? "%" : String(a[i++]); });
@@ -39,9 +39,13 @@
     return e;
   };
   var icon = function (name) {
-    var tpl = doc.getElementById("tpl-icons");
-    var s = tpl && tpl.content.querySelector('[data-i="' + name + '"] svg');
-    return s ? s.cloneNode(true) : doc.createTextNode("");
+    var ns = "http://www.w3.org/2000/svg", svg = doc.createElementNS(ns, "svg");
+    svg.setAttribute("class", /^(arrow|back|play)$/.test(name) ? "i flip-rtl" : "i");
+    svg.setAttribute("aria-hidden", "true");
+    var use = doc.createElementNS(ns, "use");
+    use.setAttribute("href", doc.body.dataset.icons + "#" + name);
+    svg.appendChild(use);
+    return svg;
   };
   var tagLang = function (e, l) {
     if (!l || l === pageLang) return e;
@@ -277,11 +281,12 @@
       offBtn.disabled = true;
       getIndex().then(function (idx) {
         var c = idx[ex];
-        if (!c) throw new Error("course");
+        if (!c || !c.outline) throw new Error("course");
         var urls = [c.h, c.h + "practice/", base + "/404.html", base + "/" + pageLang + "/", base + "/" + pageLang + "/my/", base + "/" + pageLang + "/progress/"];
         if (c.q) urls.push(c.q);
         c.l.forEach(function (l) { urls.push(l[2]); });
-        var assets = [];
+        var assets = [doc.body.dataset.icons, c.outline];
+        if (c.ui) assets.push(c.ui);
         doc.querySelectorAll('link[rel="stylesheet"], link[rel="preload"], script[src]').forEach(function (n) { assets.push(n.href || n.src); });
         ["inter-var.woff2", "jbmono-var.woff2", "icon.svg"].forEach(function (f) { assets.push(base + "/static/" + f); });
         urls.push(base + "/data/c/" + pageLang + ".json");
@@ -383,8 +388,86 @@
   }
 
   // ---------- lesson page: mark done, undo ----------
+  // Each lesson loads the same small, deferred outline as its neighbours.
+  // Leave the course link in place if that file isn't available.
+  function showOutline(rows, lessonID) {
+    var fallback = doc.querySelector("[data-outline-fallback]");
+    if (!fallback || !rows || !rows.length) return;
+    var outline = fallback.parentNode, tree = doc.createDocumentFragment();
+    var section, list, current;
+    rows.forEach(function (row) {
+      if (row.section) {
+        section = el("div", "osec");
+        section.appendChild(el("h3", "", row.section));
+        tree.appendChild(section);
+      }
+      if (row.number) {
+        var group = el("div", "omod"), title = el("p");
+        title.append(el("span", "", row.number), row.module);
+        list = el("ol");
+        group.append(title, list);
+        section.appendChild(group);
+      }
+      var item = el("li"), link = el("a"), label = el("span", "", row.title);
+      item.dataset.lesson = row.id;
+      link.href = fallback.getAttribute("href") + "lessons/" + encodeURIComponent(row.id) + "/";
+      if (row.id === lessonID) {
+        link.setAttribute("aria-current", "page");
+        current = link;
+      }
+      tagLang(label, row.lang);
+      if (row.check) {
+        var check = el("em", "cp");
+        check.title = T["lesson.kc_title"];
+        check.appendChild(icon("check"));
+        label.append(" ", check);
+      }
+      link.append(el("span", "st"), label, el("small", "", fmt(T["course.min"], row.min)));
+      item.appendChild(link);
+      list.appendChild(item);
+    });
+    if (!current) return;
+    fallback.replaceWith(tree);
+    if (outline.open && outline.scrollHeight > outline.clientHeight) {
+      outline.scrollTop = current.offsetTop - outline.clientHeight / 3;
+    }
+  }
+
+  function completionControls(box) {
+    var next = !box.hasAttribute("data-last");
+    function block(state) {
+      var row = el("div");
+      row.dataset.when = state;
+      box.appendChild(row);
+      return row;
+    }
+    block("todo").append(el("b", "", T["lesson.finish_h"]),
+      el("p", "", T[next ? "lesson.finish_p" : "lesson.finish_last"]));
+    var mark = el("button", "btn");
+    mark.type = "button";
+    mark.dataset.mark = "";
+    mark.append(icon("check"), T[next ? "lesson.complete_next" : "lesson.complete"]);
+    block("todo").appendChild(mark);
+    var badge = el("span", "done-mark");
+    badge.append(icon("check"), T["lesson.completed"]);
+    block("done").append(badge, el("p", "", T["lesson.done_p"]));
+    var actions = block("done");
+    if (next) {
+      var link = el("a", "btn");
+      link.href = box.dataset.href;
+      link.append(T["lesson.next"] + " ", icon("arrow"));
+      actions.appendChild(link);
+    }
+    var undo = el("button", "undo", T["lesson.undo"]);
+    undo.type = "button";
+    undo.dataset.unmark = "";
+    actions.appendChild(undo);
+  }
+
   var comp = doc.querySelector("[data-complete]");
+  if (comp) showOutline(window.ocaOutline, comp.dataset.lesson);
   if (comp && store) {
+    completionControls(comp);
     var lx = comp.getAttribute("data-complete"), lid = comp.getAttribute("data-lesson");
     var paintLesson = function () {
       var d = P.done[lx] || {}, on = !!d[lid];
@@ -400,7 +483,7 @@
         if (x) k++;
       });
       var pb = doc.querySelector("[data-pb]");
-      if (pb) {
+      if (pb && items.length) {
         var s = pb.querySelector("span"), pr = pb.querySelector("progress");
         if (s) s.textContent = fmt(tr(null, "course.done_of"), k, items.length);
         if (pr) { pr.value = k; pr.textContent = pct(k, items.length) + "%"; }
@@ -711,7 +794,7 @@
   }
 
   function practice(root) {
-    var D = parse(root.getAttribute("data-i18n")) || {};
+    var D = T;
     var t = function (k) { return tr(D, k); };
     var body = root.querySelector("[data-practice-body]");
     var msg = function (text) {

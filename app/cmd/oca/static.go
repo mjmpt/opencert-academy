@@ -91,6 +91,7 @@ func runStatic(args []string) error {
 		return err
 	}
 	fmt.Printf("static site: %d pages, %d files, %.1f MB in %s (%s)\n", res.Pages, res.Files, float64(res.Bytes)/1e6, *out, time.Since(start).Round(time.Second))
+	fmt.Println(pagesSpace(res.Bytes))
 	if len(res.Missing) > 0 {
 		for i, m := range res.Missing {
 			if i == 20 {
@@ -102,6 +103,17 @@ func runStatic(args []string) error {
 		return fmt.Errorf("%d internal links lead nowhere", len(res.Missing))
 	}
 	return nil
+}
+
+// Show growth on each local and CI build. GitHub counts the published site,
+// so measure the files before compression. Use decimal units throughout.
+// https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits
+func pagesSpace(size int64) string {
+	const limit = 1_000_000_000
+	if size > limit {
+		return fmt.Sprintf("GitHub Pages estimate: %.1f MB over the 1 GB site limit", float64(size-limit)/1e6)
+	}
+	return fmt.Sprintf("GitHub Pages estimate: %.1f MB left of 1 GB", float64(limit-size)/1e6)
 }
 
 // base is inserted into HTML, CSS and the worker script. Require one clean

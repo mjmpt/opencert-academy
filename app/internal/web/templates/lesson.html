@@ -11,6 +11,9 @@
 <div class="wrap player">
   <details class="outline" open>
     <summary>{{.T "course.content"}} <small>{{.T "lesson.pos" .D.pos $total}}</small></summary>
+    {{if .Static}}
+    <a data-outline-fallback href="{{.L (print "/exams/" $e.ID "/")}}">{{.T "course.content"}}</a>
+    {{else}}
     {{range $c.Sections}}{{if .Lessons}}
     <div class="osec">
       <h3>{{$.T "course.section"}} {{.Number}} · {{.Domain.Name}}</h3>
@@ -31,6 +34,7 @@
       {{end}}{{end}}
     </div>
     {{end}}{{end}}
+    {{end}}
   </details>
 
   <article class="lesson">
@@ -100,15 +104,7 @@
     {{if .Static}}
     {{/* static.js marks the lesson in the browser and shows one of the two
          states; without JavaScript nothing is saved, so both stay hidden. */}}
-    <div class="complete" data-complete="{{$e.ID}}" data-lesson="{{$l.ID}}" data-title="{{$l.Title}}" data-href="{{with .D.next}}{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}{{else}}{{.L (print "/exams/" $e.ID "/")}}{{end}}" hidden>
-      <div data-when="todo"><b>{{.T "lesson.finish_h"}}</b><p>{{if .D.next}}{{.T "lesson.finish_p"}}{{else}}{{.T "lesson.finish_last"}}{{end}}</p></div>
-      <div data-when="todo"><button type="button" class="btn" data-mark>{{template "icon" "check"}}{{if .D.next}}{{.T "lesson.complete_next"}}{{else}}{{.T "lesson.complete"}}{{end}}</button></div>
-      <div data-when="done"><span class="done-mark">{{template "icon" "check"}}{{.T "lesson.completed"}}</span><p>{{.T "lesson.done_p"}}</p></div>
-      <div data-when="done">
-        {{with .D.next}}<a class="btn" href="{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}">{{$.T "lesson.next"}} {{template "icon" "arrow"}}</a>{{end}}
-        <button type="button" class="undo" data-unmark>{{.T "lesson.undo"}}</button>
-      </div>
-    </div>
+    <div class="complete" data-complete="{{$e.ID}}" data-lesson="{{$l.ID}}" data-href="{{with .D.next}}{{$.L (print "/exams/" $e.ID "/lessons/" .ID "/")}}{{else}}{{.L (print "/exams/" $e.ID "/")}}{{end}}"{{if not .D.next}} data-last{{end}} hidden></div>
     {{else}}
     <div class="complete">
       {{if .User}}

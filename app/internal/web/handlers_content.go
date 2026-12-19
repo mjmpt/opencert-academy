@@ -355,6 +355,9 @@ func (s *Server) lessonPage(w http.ResponseWriter, r *http.Request) {
 	n, _ := courseStats(c, done)
 	p.D["exam"] = e
 	p.D["lesson"] = l
+	if p.Static {
+		p.D["lessonLangs"] = s.lib.CourseLangs(e.ID)
+	}
 	p.D["course"] = c
 	p.D["section"] = sec
 	p.D["module"] = mod
