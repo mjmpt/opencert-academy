@@ -1,0 +1,20 @@
+id: dbmlp-q-0062
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 그룹 학습이 일부 큰 고객 그룹에서만 실패하고 다른 키는 정상 완료됩니다.
+question: 먼저 무엇을 조사해야 합니까?
+options:
+- id: a
+  text: 그룹 편향으로 대형 그룹이 작업자 메모리를 초과함
+- id: b
+  text: 숫자 특징을 포함할 수 없는 Spark 스키마
+- id: c
+  text: 드라이버가 모든 그룹을 자동 수집함
+- id: d
+  text: MLflow가 여러 키 추적을 거부함
+explanation:
+  correct: grouped applyInPandas는 그룹 전체를 메모리에 로드하므로 편향된 대형 그룹이 작업자 메모리를 소진할 수 있습니다.
+  wrong:
+    b: 일부 대형 그룹만 실패하는 현상은 숫자 스키마의 일반적 문제와 맞지 않습니다.
+    c: 그룹 API는 Spark에서 처리되며 모든 그룹을 드라이버로 자동 수집하지 않습니다.
+    d: MLflow 추적은 그룹 실행 중 작업자 메모리 실패를 설명하지 않습니다.

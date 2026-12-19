@@ -1,0 +1,43 @@
+id: dbmlp-q-0042
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A model training function is slow and uses a large dataset. CI needs to check pipeline integration on every pull request without running the full expensive training workload.
+question: How can the team reduce test cost while keeping integration coverage?
+options:
+- id: a
+  text: Use a small dataset or fewer iterations for the staging integration run
+- id: b
+  text: Remove all pipeline tests and validate only after release
+- id: c
+  text: Run the full production-scale training job for every unit test
+- id: d
+  text: Replace integration tests with a code formatting check
+explanation:
+  correct: Staging integration tests can use smaller data or fewer training iterations to trade some fidelity for lower time and cost.
+  wrong:
+    b: Removing all pipeline tests loses integration coverage.
+    c: Full production-scale training for each unit test is unnecessarily expensive.
+    d: Formatting checks do not verify pipeline components work together.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - unit tests
+  - small subsets of data
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

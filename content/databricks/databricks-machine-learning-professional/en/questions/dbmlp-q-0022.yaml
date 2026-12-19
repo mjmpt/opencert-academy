@@ -1,0 +1,43 @@
+id: dbmlp-q-0022
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team has a custom Python predictor that is not covered by a built-in MLflow flavor. It must register the model in Unity Catalog and expose predictions to an application.
+question: Which packaging and access path should it choose?
+options:
+- id: a
+  text: Save a Python file to a shared volume and let callers import it
+- id: b
+  text: Log the model with the MLflow PyFunc flavor, register it in Unity Catalog, and query its serving endpoint
+- id: c
+  text: Store a notebook URL in the registry and ask clients to run it
+- id: d
+  text: Convert each request to a batch training job
+explanation:
+  correct: A custom model can be packaged as an MLflow PyFunc model, governed in Unity Catalog, and queried through Model Serving.
+  wrong:
+    a: A shared file does not create a versioned, governed serving model or API.
+    c: A notebook URL is not a registered model artifact or serving interface.
+    d: Batch training is not a request-time inference interface.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-quickstart
+  title: Model Serving quickstart
+  checked: '2026-12-19'
+  expect:
+  - REST API
+  - Unity Catalog
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

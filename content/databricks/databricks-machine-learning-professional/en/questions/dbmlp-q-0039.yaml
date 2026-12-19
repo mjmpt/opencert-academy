@@ -1,0 +1,43 @@
+id: dbmlp-q-0039
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A model is trained from registered Feature Views. At deployment, the team needs lineage to those features and automatic lookup for inference.
+question: Which step should it use when packaging the trained model?
+options:
+- id: a
+  text: Save the raw estimator with Python pickle only
+- id: b
+  text: Log the model with FeatureEngineeringClient.log_model using its TrainingSet
+- id: c
+  text: Export the training DataFrame as a CSV next to the endpoint
+- id: d
+  text: Register a model before building its training set
+explanation:
+  correct: Logging with the Feature Engineering client and TrainingSet captures feature lineage and supports automatic feature lookup.
+  wrong:
+    a: Raw pickle does not attach the Feature Store metadata described.
+    c: A CSV does not preserve feature lineage or provide online lookup behavior.
+    d: The training set should be used when logging so the model captures its feature dependencies.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/train-with-declarative-features
+  title: Train models with Feature Views
+  checked: '2026-12-19'
+  expect:
+  - create_training_set
+  - log_model
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

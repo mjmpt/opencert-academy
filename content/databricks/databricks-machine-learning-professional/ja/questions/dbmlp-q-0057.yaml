@@ -1,0 +1,20 @@
+id: dbmlp-q-0057
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: recommendation modelはrequest時点の最新user preferenceが必要です。featureはDatabricksで計算されonline endpointで使います。
+question: 必要な準備は何ですか？
+options:
+- id: a
+  text: clientが毎requestでhistorical source tableをqueryする
+- id: b
+  text: 最新preferenceをnotebook variableへ保存する
+- id: c
+  text: preferenceをmodel registry descriptionへ追加する
+- id: d
+  text: featureをOnline Feature Storeへsyncし適切なendpoint経由で提供する
+explanation:
+  correct: online workflowではOnline Feature Storeへfeature値を公開し、低レイテンシservingとlookupに使います。
+  wrong:
+    a: client側source queryは意図されたonline serving経路を迂回します。
+    b: notebook variableは永続feature storageではありません。
+    c: registry descriptionはquery可能なonline feature値を保存しません。

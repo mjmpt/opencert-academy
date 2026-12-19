@@ -1,0 +1,20 @@
+id: dbmlp-q-0010
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: モデルは1台のacceleratorに収まりますが、データが大きく処理に時間がかかります。モデルを複製し、workerごとに別のデータバッチを処理できます。
+question: どの方式ですか？
+options:
+- id: a
+  text: FSDPまたはDeepSpeedでmodel stateをworker間にshardする
+- id: b
+  text: 全データを各workerへコピーする垂直スケーリング
+- id: c
+  text: 例数を減らした単一ノード学習
+- id: d
+  text: モデルを複製し、別々のデータ分割を処理するdata parallelism
+explanation:
+  correct: 単一GPUに収まらないmodelでは、data parallelismではなくFSDPまたはDeepSpeedを検討するのが公式の案内です。
+  wrong:
+    a: 層を分割するのはmodel parallelismで、モデルが1台に収まる場合は不要です。
+    b: データのコピーは計算を分散せず、メモリ負荷を増やす場合があります。
+    c: 例数の削減は分散方式の適用ではなく、ワークロードを変更します。

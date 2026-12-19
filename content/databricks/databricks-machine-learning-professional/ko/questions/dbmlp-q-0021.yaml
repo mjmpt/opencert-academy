@@ -1,0 +1,20 @@
+id: dbmlp-q-0021
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 새 custom model 버전에 프로덕션 트래픽 5%를 보내고 나머지는 기존 버전에서 계속 제공하려 합니다.
+question: 어떤 롤아웃 방식이 이를 지원합니까?
+options:
+- id: a
+  text: 하나의 엔드포인트에 두 served entity를 두고 트래픽을 분할합니다.
+- id: b
+  text: 새 버전 결과를 모으기 전에 기존 버전을 교체합니다.
+- id: c
+  text: 요청마다 엔드포인트를 만들고 클라이언트에서 무작위 선택합니다.
+- id: d
+  text: 후보를 배치 작업으로 실행해 온라인 동작을 추정합니다.
+explanation:
+  correct: 하나의 엔드포인트는 여러 custom model served entity를 제공하고 단계적 롤아웃을 위해 트래픽 비율을 지정할 수 있습니다.
+  wrong:
+    b: 기존 버전을 먼저 교체하면 실시간 비교가 없어지고 롤아웃 위험이 커집니다.
+    c: 요청마다 엔드포인트를 만드는 것은 안정적인 관리형 트래픽 분할이 아닙니다.
+    d: 배치 결과만으로 온라인 요청 트래픽에서 후보 동작을 측정할 수 없습니다.

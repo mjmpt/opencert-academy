@@ -1,0 +1,20 @@
+id: dbmlp-q-0005
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 분석가는 모델 실행을 재현하고 평가 차트를 확인해야 합니다.
+question: MLflow 실행에 무엇을 기록해야 합니까?
+options:
+- id: a
+  text: 매개변수, 지표, 차트를 아티팩트로 저장합니다.
+- id: b
+  text: 노트북에 모델 이름만 기록합니다.
+- id: c
+  text: 실행 연결 없이 대시보드에 지표를 둡니다.
+- id: d
+  text: 드라이버 로그에 차트를, 주석에 매개변수를 둡니다.
+explanation:
+  correct: MLflow 실행은 매개변수와 지표를 기록하고 차트 같은 파일을 아티팩트로 저장합니다.
+  wrong:
+    b: 모델 이름만으로는 설정, 측정값 및 평가 결과를 기록하지 못합니다.
+    c: 실행에 연결되지 않은 대시보드는 실험 세부 정보를 보존하지 않습니다.
+    d: 로그와 주석은 구조화된 실행 연결 기록이 아닙니다.

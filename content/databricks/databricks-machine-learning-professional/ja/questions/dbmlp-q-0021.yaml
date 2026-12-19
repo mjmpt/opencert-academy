@@ -1,0 +1,20 @@
+id: dbmlp-q-0021
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 新しいcustom model versionへ本番trafficの5%を送り、残りは現行版で提供したいと考えています。
+question: どのrollout方式が使えますか？
+options:
+- id: a
+  text: 1つのendpointに2つのserved entityを置きtrafficを分割する
+- id: b
+  text: 新versionの結果を集める前に現行版を置き換える
+- id: c
+  text: requestごとにendpointを作りclient側でランダム選択する
+- id: d
+  text: candidateをbatch jobで実行しオンライン挙動を推定する
+explanation:
+  correct: 1つのendpointは複数のcustom model served entityを持ち、段階的rollout用にtraffic比率を指定できます。
+  wrong:
+    b: 現行版を先に置き換えると並行比較ができずrolloutリスクが上がります。
+    c: requestごとのendpoint作成は安定した管理traffic splitではありません。
+    d: batch結果だけではオンラインrequest trafficでの候補挙動を測れません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0060
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: bundleはjob定義とともにserving endpointを管理します。
+question: endpoint resourceはどこに宣言しますか？
+options:
+- id: a
+  text: training runがlogするMLflow metric
+- id: b
+  text: endpoint web UIだけ
+- id: c
+  text: bundle configurationのresources mapping
+- id: d
+  text: feature table schema comment
+explanation:
+  correct: bundle resources mappingではModel Serving endpointやjobなどを定義します。
+  wrong:
+    a: MLflow metricは実験結果でありdeployment resource定義ではありません。
+    b: UIだけのresourceはbundle source configurationに表現されません。
+    d: schema commentではserving endpointを構成できません。

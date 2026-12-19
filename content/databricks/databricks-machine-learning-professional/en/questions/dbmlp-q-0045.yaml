@@ -1,0 +1,43 @@
+id: dbmlp-q-0045
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A static customer reference table has no event-time column. The owner wants summary statistics across the full table after each refresh.
+question: Which profile is appropriate?
+options:
+- id: a
+  text: Inference profile because customers may later be scored
+- id: b
+  text: Time series profile using an invented timestamp
+- id: c
+  text: Inference profile with a prediction column added only for monitoring
+- id: d
+  text: Snapshot profile for the table’s overall data quality
+explanation:
+  correct: Snapshot profiling is intended for other tables without time-series or inference request-log structure and processes the complete table on refresh.
+  wrong:
+    a: Scoring potential does not make a reference table an inference log.
+    b: An invented time column does not represent actual event-time behavior.
+    c: Adding an artificial prediction column does not turn the source into an inference table.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - Snapshot
+  - complete table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

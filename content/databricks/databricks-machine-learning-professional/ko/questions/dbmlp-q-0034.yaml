@@ -1,0 +1,20 @@
+id: dbmlp-q-0034
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 클라이언트 애플리케이션이 Python 환경을 가져오지 않고 등록된 사용자 지정 모델에 예측을 요청해야 합니다.
+question: 어떤 인터페이스를 노출해야 합니까?
+options:
+- id: a
+  text: 클라이언트가 API로 질의하는 Model Serving 엔드포인트
+- id: b
+  text: 학습 클러스터에 연결된 노트북
+- id: c
+  text: 공유 볼륨의 모델 아티팩트 디렉터리
+- id: d
+  text: 지표를 다운로드하는 MLflow 실험 페이지
+explanation:
+  correct: 서빙 엔드포인트는 배포 모델을 API로 노출해 클라이언트 애플리케이션이 질의할 수 있습니다.
+  wrong:
+    b: 노트북은 대화형 실행이 필요하며 애플리케이션 서빙 인터페이스가 아닙니다.
+    c: 아티팩트 디렉터리는 예측 API나 서빙 컴퓨팅을 제공하지 않습니다.
+    d: 실험 페이지는 추적 기록을 보여줄 뿐 추론을 제공하지 않습니다.

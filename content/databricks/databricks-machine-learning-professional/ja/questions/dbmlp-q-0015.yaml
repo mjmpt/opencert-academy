@@ -1,0 +1,20 @@
+id: dbmlp-q-0015
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: platformチームはendpointをreview可能なsource codeで定義し、同じ設定をdevとprodへ展開したいと考えています。
+question: どの方法が適切ですか？
+options:
+- id: a
+  text: 各workspaceで手動作成し、設定をticketに記録する
+- id: b
+  text: 実験後にnotebookからprodを更新する
+- id: c
+  text: Declarative Automation Bundleにendpoint resourceを定義し各targetへdeployする
+- id: d
+  text: endpoint設定をMLflow runだけに保存する
+explanation:
+  correct: bundleはendpointを構成として記述し、同じproject定義を複数targetへdeployできます。
+  wrong:
+    a: 手動変更はworkspace間でreviewや再現が難しくなります。
+    b: notebook操作はreview済みresource定義を提供しません。
+    d: MLflow runは実験を追跡しますがserving resource定義ではありません。

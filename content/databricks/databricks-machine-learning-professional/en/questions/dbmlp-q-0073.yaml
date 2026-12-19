@@ -1,0 +1,43 @@
+id: dbmlp-q-0073
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A payment risk endpoint has a validated candidate model and a stable current version. The release owner wants to limit initial exposure and compare both versions under live requests.
+question: Which deployment control best supports this rollout?
+options:
+- id: a
+  text: Route all requests to the candidate and keep the previous model artifact in storage
+- id: b
+  text: Configure a traffic split between the current and candidate served entities
+- id: c
+  text: Duplicate the endpoint and ask clients to choose a model version
+- id: d
+  text: Replace the model registry alias before measuring endpoint behavior
+explanation:
+  correct: A traffic split can send a controlled share of requests to each served entity, which supports gradual exposure while both versions remain available.
+  wrong:
+    a: Keeping an artifact does not limit traffic sent to the candidate or establish a gradual rollout.
+    c: A separate endpoint shifts model selection to every client and does not provide a centrally managed split on the endpoint.
+    d: Changing a registry alias does not itself configure endpoint traffic allocation or provide live comparison.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - traffic split
+  - served entity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

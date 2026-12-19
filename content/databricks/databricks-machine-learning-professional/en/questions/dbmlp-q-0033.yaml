@@ -1,0 +1,43 @@
+id: dbmlp-q-0033
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A new model must receive a small share of production requests while the old version remains available for rollback.
+question: Which strategy is this?
+options:
+- id: a
+  text: Blue-green cutover that switches all traffic at once
+- id: b
+  text: Offline batch validation with no live requests
+- id: c
+  text: Replacing the old version before deploying the new one
+- id: d
+  text: Canary rollout using traffic splitting between served entities
+explanation:
+  correct: A canary rollout sends a limited share of traffic to a new served entity while keeping the current version available.
+  wrong:
+    a: A full blue-green cutover switches traffic rather than gradually sampling a small share.
+    b: Offline validation does not exercise the model under live serving traffic.
+    c: Removing the old version removes the rollback target during rollout.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - gradually roll out
+  - Traffic splitting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

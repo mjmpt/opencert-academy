@@ -1,0 +1,43 @@
+id: dbmlp-q-0025
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A source change breaks a model feature transformation unit test in CI.
+question: What should the deployment pipeline do?
+options:
+- id: a
+  text: Continue to production and rely on monitoring
+- id: b
+  text: Register the model with a temporary alias
+- id: c
+  text: Skip testing because the code compiled
+- id: d
+  text: Reject the change before it proceeds to integration or production deployment
+explanation:
+  correct: The documented CI workflow rejects a pull request when unit tests fail, preventing the broken change from advancing.
+  wrong:
+    a: Monitoring after deployment does not replace a failed pre-deployment test.
+    b: A registry alias does not fix a failing code test.
+    c: Successful compilation does not show that transformation behavior is correct.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - If unit tests fail
+  - pull request is rejected
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

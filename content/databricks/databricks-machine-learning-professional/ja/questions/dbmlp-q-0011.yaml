@@ -1,0 +1,20 @@
+id: dbmlp-q-0011
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 特徴量windowをalgorithmごとに評価します。
+question: algorithmを比較し、各windowのtrialもまとめて確認したい場合、MLflow trackingをどう構成しますか？
+options:
+- id: a
+  text: algorithmごとに親runを作り、window trialを子runとしてネストする
+- id: b
+  text: 特徴量windowごとに無関係なexperimentを作る
+- id: c
+  text: 全runに同じ名前を付け、以前のメトリクスを上書きする
+- id: d
+  text: trialメトリクスをnotebook出力だけに保存する
+explanation:
+  correct: 親runは関連するネストrunをまとめ、子runは各window trialのメトリクスを保持します。
+  wrong:
+    b: experimentを分けると関連trialが分散して比較しにくくなります。
+    c: メトリクスを上書きするとtrial比較に必要な履歴が失われます。
+    d: notebook出力は構造化されたrun追跡ではなく、experiment記録として保持されない場合があります。

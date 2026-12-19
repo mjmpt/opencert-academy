@@ -1,0 +1,20 @@
+id: dbmlp-q-0072
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: offline evaluationでは予測が正確ですが、顧客から応答遅延と断続failureの報告があります。
+question: 両方を調査するにはどのmonitoring sourceを組み合わせますか？
+options:
+- id: a
+  text: training accuracyとmodel registry tag
+- id: b
+  text: feature table snapshot statisticだけ
+- id: c
+  text: inference table記録とendpoint latency、error metric
+- id: d
+  text: serving telemetryなしのnested MLflow run
+explanation:
+  correct: inference tableはrequest、response、model quality分析に使え、endpoint metricはlatencyとerrorを示します。
+  wrong:
+    a: training accuracyやtagでは本番requestやendpoint healthを診断できません。
+    b: feature snapshotだけでは応答時間やfailureを測定できません。
+    d: training runには現在のendpoint動作を示すserving telemetryがありません。

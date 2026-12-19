@@ -1,0 +1,44 @@
+id: dbmlp-q-0017
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A Unity Catalog table contains one row per model request, including timestamp, input features, prediction, and a ground-truth label that arrives later.
+question: Which profiling type supports model performance analysis over time?
+options:
+- id: a
+  text: Inference profile on the request table
+- id: b
+  text: Snapshot profile on the feature table
+- id: c
+  text: Time series profile on the model registry
+- id: d
+  text: Snapshot profile on the serving endpoint resource
+explanation:
+  correct: Inference profiling is designed for request records with inputs, predictions, and optional labels, and analyzes performance over time.
+  wrong:
+    b: A snapshot profile summarizes a table and does not model request-level predictions and labels over time.
+    c: A model registry is not the time-series request dataset described.
+    d: The endpoint resource is not a request table for table profiling.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - Time series
+  - Snapshot
+  - Inference
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbmlp-q-0064
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Spark ML trainingはexecutor memoryには余裕がありますが、dataset partitionが多く時間がかかります。algorithmは分散実行に対応しています。
+question: 何を評価しますか？
+options:
+- id: a
+  text: jobを大型driverへ移し全partitionをcollectする
+- id: b
+  text: 全featureを単一scalarへ減らす
+- id: c
+  text: worker capacityを追加して対応する分散学習を使う
+- id: d
+  text: 未学習modelをserving endpointへdeployする
+explanation:
+  correct: 水平worker capacityは対応するtraining処理をdataset全体へ分散できます。
+  wrong:
+    a: 全partitionをdriverにcollectすると分散実行経路がなくなります。
+    b: 全featureをscalarに減らすと学習問題そのものが変わります。
+    d: 未学習modelでは有効な予測を提供できません。

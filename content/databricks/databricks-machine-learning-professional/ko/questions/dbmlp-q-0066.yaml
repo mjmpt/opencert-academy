@@ -1,0 +1,20 @@
+id: dbmlp-q-0066
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 대출 결과 타임스탬프가 레이블 관측 시각입니다. 계정 잔액 특징에는 과거 업데이트 여러 개와 나중 수정 값이 있습니다.
+question: 학습에 어떤 값을 사용해야 합니까?
+options:
+- id: a
+  text: 레이블 타임스탬프 이전의 최신 잔액 업데이트
+- id: b
+  text: 더 정확하므로 나중 수정 값
+- id: c
+  text: 원본 테이블의 현재 최신 잔액
+- id: d
+  text: 모든 잔액 버전의 평균
+explanation:
+  correct: 시점 정확성은 레이블 타임스탬프 전에 이용 가능한 최신 특징 값을 사용합니다.
+  wrong:
+    b: 나중 수정은 레이블 관측 시점에 이용 가능하지 않았습니다.
+    c: 현재 값에는 미래 정보가 있을 수 있습니다.
+    d: 나중 값의 평균은 누출이며 과거 상태를 나타내지 않습니다.

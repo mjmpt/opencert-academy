@@ -1,0 +1,43 @@
+id: dbmlp-q-0031
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A healthcare model has stable overall precision, but performance falls for one care facility. Analysts need to isolate that facility’s rows and notify its owner if precision crosses a floor.
+question: What should they configure?
+options:
+- id: a
+  text: A single global metric and a monthly manual report
+- id: b
+  text: A facility slice with a metric-based alert
+- id: c
+  text: A new model endpoint for every facility before measuring the slice
+- id: d
+  text: A dashboard filter that does not persist in monitor metrics
+explanation:
+  correct: A slice computes metrics for a defined subset, and an alert can notify on a selected metric condition.
+  wrong:
+    a: A global metric can hide facility-specific performance changes.
+    c: Separate endpoints are not needed to calculate facility-specific monitoring metrics.
+    d: A dashboard-only filter is not the configured monitor slice and alert.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/data-governance/unity-catalog/data-quality-monitoring/data-profiling/monitor-alerts
+  title: Profile alerts
+  checked: '2026-12-19'
+  expect:
+  - profile metrics table
+  - drift metrics table
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: dbmlp-q-0022
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 기본 제공 MLflow flavor가 지원하지 않는 사용자 지정 Python predictor가 있습니다. Unity Catalog에 등록하고 애플리케이션에서 예측을 호출해야 합니다.
+question: 어떤 패키징 및 접근 경로가 적절합니까?
+options:
+- id: a
+  text: Python 파일을 공유 볼륨에 두고 호출자가 가져오게 합니다.
+- id: b
+  text: MLflow PyFunc로 모델을 기록하고 Unity Catalog에 등록한 뒤 serving endpoint를 질의합니다.
+- id: c
+  text: 노트북 URL을 레지스트리에 저장하고 클라이언트가 실행하게 합니다.
+- id: d
+  text: 각 요청을 배치 학습 작업으로 바꿉니다.
+explanation:
+  correct: 사용자 지정 모델을 MLflow PyFunc로 패키징하고 Unity Catalog에서 관리한 뒤 Model Serving으로 질의할 수 있습니다.
+  wrong:
+    a: 공유 파일은 버전 관리되고 거버넌스되는 모델 API를 만들지 않습니다.
+    c: 노트북 URL은 등록 모델 아티팩트나 서빙 인터페이스가 아닙니다.
+    d: 배치 학습은 요청 시점 추론 인터페이스가 아닙니다.

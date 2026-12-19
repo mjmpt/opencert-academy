@@ -1,0 +1,20 @@
+id: dbmlp-q-0017
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Unity Catalog tableにmodel requestごとの行があり、timestamp、入力特徴量、予測、後から届く正解ラベルがあります。
+question: 時間経過に沿うmodel performance分析にはどのprofileが適切ですか？
+options:
+- id: a
+  text: request tableにInference profileを設定する
+- id: b
+  text: feature tableにSnapshot profileを設定する
+- id: c
+  text: model registryにTime series profileを設定する
+- id: d
+  text: serving endpoint resourceにSnapshot profileを設定する
+explanation:
+  correct: Inference profileは入力、予測、任意のlabelを含むrequest記録向けで、時間経過に沿うperformanceを分析します。
+  wrong:
+    b: Snapshot profileはtable概要を出しますが、requestごとの予測やlabelを時間軸で扱いません。
+    c: model registryは記述された時間系列のrequest datasetではありません。
+    d: endpoint resourceはtable profilingのrequest tableではありません。

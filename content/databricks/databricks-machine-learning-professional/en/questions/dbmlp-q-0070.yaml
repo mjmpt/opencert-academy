@@ -1,0 +1,43 @@
+id: dbmlp-q-0070
+exam: databricks-machine-learning-professional
+lang: en
+scenario: The same endpoint bundle should deploy model version 2 to staging and version 3 to production without maintaining two copies of the endpoint definition.
+question: What bundle feature supports this?
+options:
+- id: a
+  text: Manually edit the bundle file and discard the staging version
+- id: b
+  text: Create a second unrelated endpoint resource file
+- id: c
+  text: Deploy the production target first, then change production to staging
+- id: d
+  text: Pass a target-specific variable for the model version
+explanation:
+  correct: Bundle variables can supply a model version for a particular target without duplicating the endpoint definition.
+  wrong:
+    a: Discarding a staging configuration removes the single reusable definition.
+    b: A second resource file duplicates configuration and can drift.
+    c: Changing production to staging after deployment reverses the intended target separation.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/model-serving-bundles
+  title: Deploy a serving endpoint with Declarative Automation Bundles
+  checked: '2026-12-19'
+  expect:
+  - --var
+  - model_version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

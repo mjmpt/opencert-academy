@@ -1,0 +1,20 @@
+id: dbmlp-q-0059
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: real-time modelにはserving endpointが必要ですが、全pull requestで大規模load testは高価です。
+question: stagingで現実的なintegration testはどれですか？
+options:
+- id: a
+  text: endpoint testを省きstatic code確認だけにする
+- id: b
+  text: temporary staging endpointへ小さな代表requestまたはbatchを送る
+- id: c
+  text: 各unit testで本番traffic全体をreplayする
+- id: d
+  text: 低traffic時にproduction endpointへtestする
+explanation:
+  correct: temporary staging endpointへの小requestでserving integrationを確認でき、大規模load testより費用を抑えられます。
+  wrong:
+    a: static reviewだけではendpoint integrationは実行されません。
+    c: 各unit testで全traffic replayは過剰で、異なる範囲のtestです。
+    d: staging testをproduction endpointへ向けるべきではありません。

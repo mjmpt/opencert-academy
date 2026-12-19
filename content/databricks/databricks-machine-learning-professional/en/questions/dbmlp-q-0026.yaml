@@ -1,0 +1,43 @@
+id: dbmlp-q-0026
+exam: databricks-machine-learning-professional
+lang: en
+scenario: Feature transformation unit tests pass. A release must also verify that feature tables, training, inference, and monitoring work together in a staging environment.
+question: Which test is needed?
+options:
+- id: a
+  text: An integration test that runs the connected pipeline components in staging
+- id: b
+  text: A unit test for a single Python helper only
+- id: c
+  text: A production smoke test against live customer requests
+- id: d
+  text: A model metric comparison without executing the pipeline
+explanation:
+  correct: Integration tests validate that pipeline components function correctly together in a production-like staging environment.
+  wrong:
+    b: A unit test covers an isolated function and does not verify component integration.
+    c: Live production requests are not the staging integration environment.
+    d: Comparing a metric without pipeline execution misses integration failures.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - Integration tests run all pipelines
+  - feature engineering, model training, inference, and monitoring
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

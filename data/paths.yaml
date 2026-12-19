@@ -187,7 +187,8 @@ certs:
   - { id: nv-genl, short: "GenAI LLMs, Associate", vendor: NVIDIA, code: NCA-GENL, name: "NVIDIA-Certified Associate: Generative AI LLMs", level: 2, domains: [ai], exam: nca-genl, url: "https://www.nvidia.com/en-us/learn/certification/generative-ai-llm-associate/" }
   - { id: nv-aiio, short: "AI Infra and Ops, Associate", vendor: NVIDIA, code: NCA-AIIO, name: "NVIDIA-Certified Associate: AI Infrastructure and Operations", level: 2, domains: [ai, cloud], exam: nca-aiio, url: "https://www.nvidia.com/en-us/learn/certification/ai-infrastructure-operations-associate/" }
 
-  # Databricks (associate)
+  # Databricks
+  - { id: dbx-mlp, short: "Machine Learning Professional", vendor: Databricks, name: "Databricks Certified Machine Learning Professional", level: 3, domains: [ai, development], exam: databricks-machine-learning-professional, url: "https://www.databricks.com/learn/certification/machine-learning-professional" }
   - { id: dbx-genai, short: "GenAI Engineer, Associate", vendor: Databricks, name: "Databricks Certified Generative AI Engineer Associate", level: 2, domains: [ai, development], exam: dbx-genai, url: "https://www.databricks.com/learn/certification/genai-engineer-associate" }
   - { id: dbx-dea, vendor: "Databricks", name: "Databricks Certified Data Engineer Associate", level: 2, domains: [ai, cloud], exam: databricks-data-engineer-associate, url: "https://www.databricks.com/learn/certification/data-engineer-associate" }
 

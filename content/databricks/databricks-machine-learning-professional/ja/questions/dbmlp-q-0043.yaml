@@ -1,0 +1,20 @@
+id: dbmlp-q-0043
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: bundleにendpointと複数workspace targetを定義しています。releaseではprodを変えずdev設定をdeployする必要があります。
+question: どの操作を実行しますか？
+options:
+- id: a
+  text: test前にproduction endpointを手動編集する
+- id: b
+  text: bundleをdev targetへdeployする
+- id: c
+  text: production targetでbundle destroyを実行する
+- id: d
+  text: notebook実行ごとに共有endpointを変更する
+explanation:
+  correct: dev targetでdeployするとbundle設定を開発環境へ適用し、本番前に検証できます。
+  wrong:
+    a: 手動編集ではreview済みsource設定を一貫して適用できません。
+    c: productionをdestroyする操作はdev検証ではありません。
+    d: notebook編集は管理されたbundle deployではありません。

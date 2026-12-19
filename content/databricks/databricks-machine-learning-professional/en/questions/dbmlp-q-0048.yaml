@@ -1,0 +1,43 @@
+id: dbmlp-q-0048
+exam: databricks-machine-learning-professional
+lang: en
+scenario: Endpoint requests are fast, but the deployment is close to exhausting its compute capacity during peak traffic.
+question: Which built-in metrics help the team inspect resource pressure?
+options:
+- id: a
+  text: The training dataset label distribution
+- id: b
+  text: Feature lookup lineage and training version
+- id: c
+  text: CPU and memory usage metrics
+- id: d
+  text: The MLflow experiment artifact count
+explanation:
+  correct: Built-in endpoint monitoring reports CPU and memory usage alongside request and latency metrics.
+  wrong:
+    a: Training label distribution does not show serving compute consumption.
+    b: Feature lineage does not measure current resource pressure.
+    d: Artifact count is unrelated to serving endpoint capacity.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/gcp/en/machine-learning/model-serving/monitor-diagnose-endpoints
+  title: Monitor Model Serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - CPU usage
+  - memory usage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

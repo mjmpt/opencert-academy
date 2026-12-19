@@ -1,0 +1,20 @@
+id: dbmlp-q-0052
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 그룹이 필요하지 않고 각 행에 독립적으로 pandas 호환 변환을 적용합니다.
+question: 전체 키 그룹을 함수에 로드하지 않는 pandas Function API 형식은 무엇입니까?
+options:
+- id: a
+  text: groupBy().applyInPandas()
+- id: b
+  text: 드라이버에서 로컬 pandas로 변환
+- id: c
+  text: map pandas function API
+- id: d
+  text: 두 키 데이터셋을 조인하는 cogrouped map
+explanation:
+  correct: map function API는 그룹 split-apply-combine이 아니라 DataFrame 배치에 pandas 함수를 적용합니다.
+  wrong:
+    a: grouped applyInPandas는 그룹 전체를 로드하며 그룹별 작업용입니다.
+    b: 드라이버 변환은 분산 처리를 잃습니다.
+    d: cogrouped map은 키 그룹 쌍 작업용이지 독립 파티션 변환용이 아닙니다.

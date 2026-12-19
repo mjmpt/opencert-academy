@@ -1,0 +1,20 @@
+id: dbmlp-q-0065
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: MLflow 실험에서 모델 계열 세 가지를 비교하고 각 계열에 특징 세트 여러 개가 있습니다. 검토자는 계열 요약과 특징 세트별 결과가 필요합니다.
+question: 어떤 추적 계층이 두 요구를 충족합니까?
+options:
+- id: a
+  text: 모든 지표를 덮어쓰는 실행 하나
+- id: b
+  text: 개별 지표마다 별도 실험
+- id: c
+  text: 공유 상위 실행이 없는 하위 실행만
+- id: d
+  text: 계열별 상위 실행과 특징 세트 trial별 중첩 하위 실행
+explanation:
+  correct: 상위 실행은 관련 하위 실행을 묶고 각 하위 실행은 trial 매개변수와 지표를 보존합니다.
+  wrong:
+    a: 단일 실행을 덮어쓰면 이전 trial 측정값이 사라집니다.
+    b: 지표별로 실험을 나누면 결과가 실험 단위로 분산됩니다.
+    c: 상위 실행이 없으면 관련 trial을 모델 계열별로 묶을 수 없습니다.

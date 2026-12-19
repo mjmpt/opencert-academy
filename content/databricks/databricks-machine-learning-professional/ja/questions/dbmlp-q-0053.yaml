@@ -1,0 +1,20 @@
+id: dbmlp-q-0053
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: tuning runを後でreviewします。reviewerは各trialのhyperparameterとvalidation scoreを確認したいです。
+question: training objectiveはどのintegrationを使いますか？
+options:
+- id: a
+  text: studyのbest parameter dictionaryだけ
+- id: b
+  text: parameter値だけのtext file
+- id: c
+  text: study完了後の単一metric
+- id: d
+  text: search中にtrial parameterとmetricをMLflowへ記録する
+explanation:
+  correct: trial parameterとmetricをMLflowへ記録すると、結果を各trialへ紐付けて比較できます。
+  wrong:
+    a: best parameterだけでは他trialの結果が欠けます。
+    b: metricのないtext fileだけではmodel qualityを比較できません。
+    c: 完了後だけのlogでは途中trialのrecordが残りません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0025
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: CI에서 소스 변경으로 모델 특징 변환 단위 테스트가 실패했습니다.
+question: 배포 파이프라인은 어떻게 해야 합니까?
+options:
+- id: a
+  text: 모니터링에 맡기고 프로덕션으로 진행합니다.
+- id: b
+  text: 임시 별칭으로 모델을 등록합니다.
+- id: c
+  text: 코드가 컴파일됐으므로 테스트를 건너뜁니다.
+- id: d
+  text: 통합 또는 프로덕션 배포 전에 변경을 거부합니다.
+explanation:
+  correct: 단위 테스트가 실패하면 CI 워크플로는 pull request를 거부해 결함 변경이 진행되지 않도록 합니다.
+  wrong:
+    a: 배포 후 모니터링은 배포 전 테스트 실패를 대체하지 않습니다.
+    b: 레지스트리 별칭은 테스트 실패를 해결하지 않습니다.
+    c: 컴파일 성공만으로 변환 동작의 정확성을 확인하지 못합니다.

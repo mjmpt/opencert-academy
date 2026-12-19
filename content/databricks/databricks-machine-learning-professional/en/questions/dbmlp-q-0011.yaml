@@ -1,0 +1,43 @@
+id: dbmlp-q-0011
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A feature engineering investigation evaluates several feature windows for each algorithm. The team wants to compare algorithms and inspect their window trials together.
+question: How should it organize MLflow tracking?
+options:
+- id: a
+  text: Use one parent run per algorithm and nested child runs for feature-window trials
+- id: b
+  text: Create an unrelated experiment for every feature window
+- id: c
+  text: Log all runs under one name and overwrite previous metrics
+- id: d
+  text: Save trial metrics only in notebook output
+explanation:
+  correct: A parent run can group related nested runs, while child runs retain metrics for each feature-window trial.
+  wrong:
+    b: Separate experiments scatter related trials and make comparison less direct.
+    c: Overwriting metrics removes the history needed to compare trials.
+    d: Notebook output is not structured run tracking and may not persist as an experiment record.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/mlflow/tracking
+  title: MLflow tracking
+  checked: '2026-12-19'
+  expect:
+  - runs
+  - experiments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

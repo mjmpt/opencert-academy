@@ -1,0 +1,43 @@
+id: dbmlp-q-0009
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A vision team has a training job that exceeds one GPU worker’s memory and compute capacity. The model framework supports splitting work across workers.
+question: Which scaling direction should the team evaluate?
+options:
+- id: a
+  text: Vertical scaling only, by giving the same worker more CPU cores
+- id: b
+  text: Keep one worker and reduce the input data permanently
+- id: c
+  text: Horizontal scaling across multiple workers, using supported distributed training
+- id: d
+  text: Move inference to a serving endpoint and leave training unchanged
+explanation:
+  correct: Horizontal scaling adds workers and can distribute supported training work when one worker is insufficient.
+  wrong:
+    a: More CPU cores alone may not overcome the single worker’s GPU memory limit.
+    b: Permanently reducing data changes the training problem rather than scaling the supported job.
+    d: Changing inference deployment does not address the training bottleneck.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/lakehouse-architecture/performance-efficiency/best-practices
+  title: Best practices for performance efficiency
+  checked: '2026-12-19'
+  expect:
+  - Scale horizontally by adding or removing nodes
+  - multiple machines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

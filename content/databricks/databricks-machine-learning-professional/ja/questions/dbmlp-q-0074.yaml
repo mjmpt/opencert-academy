@@ -1,0 +1,20 @@
+id: dbmlp-q-0074
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: チームが推論時にvocabulary fileを読むcustom PyFunc modelをpackageしました。training notebookでは動きますが、serving endpointでloadすると失敗します。
+question: model packageをどのように変更すべきですか？
+options:
+- id: a
+  text: vocabularyをmodel artifactとしてlogし、PyFunc contextからloadする
+- id: b
+  text: vocabularyをtraining clusterのlocal diskだけに保存する
+- id: c
+  text: vocabularyをendpoint traffic split設定に追加する
+- id: d
+  text: serving endpointにdeveloperのhome directoryを読む権限を与える
+explanation:
+  correct: custom PyFunc modelは推論で必要なfileをlog済みartifactとしてpackageし、model contextから読み込みます。
+  wrong:
+    b: cluster local fileはdeployed model artifactに含まれず、serving環境に存在しない場合があります。
+    c: traffic splitはserved entity間のroutingを制御し、model fileをpackageしません。
+    d: developerのhome directoryは再現可能なruntime dependencyではなく、適切な配布方法でもありません。

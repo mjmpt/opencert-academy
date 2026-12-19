@@ -1,0 +1,43 @@
+id: dbmlp-q-0071
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A monitoring alert reports that the current model misses its minimum service-quality threshold. A newly trained candidate has not completed validation.
+question: What should the automation do while validation runs?
+options:
+- id: a
+  text: Immediately replace the current model with the unvalidated candidate
+- id: b
+  text: Keep the current deployment and block candidate promotion until evaluation passes
+- id: c
+  text: Disable monitoring so the candidate can serve all traffic
+- id: d
+  text: Promote both models without measuring endpoint behavior
+explanation:
+  correct: Promotion and rollback decisions should follow defined performance thresholds; an unvalidated candidate should not replace the current deployment.
+  wrong:
+    a: An unvalidated replacement risks introducing a worse model before evidence is available.
+    c: Stopping monitoring removes the signal needed to judge production health.
+    d: Promoting both without measuring behavior provides no quality gate.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/gcp/en/lakehouse-architecture/deployment-guide/observability
+  title: 'Phase 9: Design observability strategy'
+  checked: '2026-12-19'
+  expect:
+  - rollback
+  - performance thresholds
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

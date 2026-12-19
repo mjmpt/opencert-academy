@@ -1,0 +1,43 @@
+id: dbmlp-q-0002
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A retailer scores a daily batch of new customers. Training used a fitted StringIndexer and assembler before logistic regression.
+question: What should the batch job load?
+options:
+- id: a
+  text: A fresh estimator pipeline with default stages
+- id: b
+  text: The fitted PipelineModel containing preprocessing and classifier
+- id: c
+  text: Only the logistic regression coefficients
+- id: d
+  text: A new indexer fit on the scoring rows
+explanation:
+  correct: The fitted PipelineModel preserves the training mappings and classifier for consistent transformation.
+  wrong:
+    a: Default stages have not learned category mappings.
+    c: The coefficients alone omit the preprocessing transformations.
+    d: Fitting on each scoring batch can change category indices and learns from inference data.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - pyspark.ml.connect
+  - Pipeline
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

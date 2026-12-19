@@ -1,0 +1,20 @@
+id: dbmlp-q-0009
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 이미지 팀의 학습 작업이 단일 GPU 작업자의 메모리와 연산 용량을 초과합니다. 프레임워크는 작업자 간 분할을 지원합니다.
+question: 어떤 확장을 검토해야 합니까?
+options:
+- id: a
+  text: 동일 작업자의 CPU 코어만 늘리는 수직 확장
+- id: b
+  text: 작업자 하나를 유지하고 입력 데이터를 영구적으로 줄이기
+- id: c
+  text: 지원되는 분산 학습으로 여러 작업자에 수평 확장
+- id: d
+  text: 추론을 serving endpoint로 옮기고 학습은 그대로 두기
+explanation:
+  correct: 단일 작업자로 부족하면 수평 확장으로 작업자를 추가해 지원되는 학습 작업을 분산할 수 있습니다.
+  wrong:
+    a: CPU 코어만 늘려서는 단일 작업자의 GPU 메모리 제한을 해결하지 못할 수 있습니다.
+    b: 데이터를 영구적으로 줄이는 것은 작업 확장이 아니라 학습 문제를 바꿉니다.
+    d: 추론 배포를 바꿔도 학습 병목은 해결되지 않습니다.

@@ -1,0 +1,20 @@
+id: dbmlp-q-0038
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 위험 팀은 AUC와 사용자 지정 false-negative 비용 지표로 모델을 비교해야 합니다.
+question: 실행별로 조회 가능한 실험 기록을 만들려면 무엇을 해야 합니까?
+options:
+- id: a
+  text: 관련 매개변수와 두 지표를 각 MLflow 실행에 기록합니다.
+- id: b
+  text: 사용자 지정 지표를 stdout에만 출력합니다.
+- id: c
+  text: AUC는 MLflow에, false-negative 비용은 별도 스프레드시트에 저장합니다.
+- id: d
+  text: 모델 아티팩트만 기록하고 배포 후 모든 지표를 계산합니다.
+explanation:
+  correct: 실행에 연결된 MLflow 지표와 매개변수는 모델 비교를 구조화하고 각 실행에 귀속합니다.
+  wrong:
+    b: stdout은 실행에 연결된 구조화 지표가 아닙니다.
+    c: 스프레드시트와 MLflow에 기록을 나누면 재현성과 비교성이 떨어집니다.
+    d: 아티팩트만으로는 후보 선택에 필요한 지표가 없습니다.

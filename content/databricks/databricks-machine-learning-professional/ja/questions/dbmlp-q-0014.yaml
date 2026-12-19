@@ -1,0 +1,20 @@
+id: dbmlp-q-0014
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: pull requestで特徴量変換関数を変更しました。
+question: workflow全体を実行せず、期待する列と値を素早く確認したい場合、最初のgateとして何を実施しますか？
+options:
+- id: a
+  text: 代表入力と期待出力を使うunit test
+- id: b
+  text: 本番へデプロイしてendpointを監視する
+- id: c
+  text: 本番データセット全体で学習を実行する
+- id: d
+  text: リリース後にdashboardを手動確認する
+explanation:
+  correct: unit testは小さな関数の期待結果を素早く確認し、その後のpipeline統合テストへ進めます。
+  wrong:
+    b: 本番デプロイは隔離テストではなく、未検証コードを利用者へ公開します。
+    c: 単一の決定的な変換関数の確認に全学習処理は不要です。
+    d: リリース後の確認では利用者に影響した後に問題を検出します。

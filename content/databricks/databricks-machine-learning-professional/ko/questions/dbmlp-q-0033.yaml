@@ -1,0 +1,20 @@
+id: dbmlp-q-0033
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 기존 버전을 롤백 가능하게 유지하면서 새 모델에 프로덕션 요청 일부만 보내야 합니다.
+question: 어떤 전략입니까?
+options:
+- id: a
+  text: 모든 트래픽을 한 번에 전환하는 블루-그린 전환
+- id: b
+  text: 실시간 요청이 없는 오프라인 배치 검증
+- id: c
+  text: 새 모델 배포 전에 기존 버전을 교체
+- id: d
+  text: served entity 간 트래픽을 나누는 카나리 롤아웃
+explanation:
+  correct: 카나리 롤아웃은 기존 버전을 유지하면서 새 served entity에 일부 트래픽을 보냅니다.
+  wrong:
+    a: 블루-그린 전환은 일부 트래픽을 점진적으로 보내지 않고 트래픽을 전환합니다.
+    b: 오프라인 검증은 실시간 서빙 트래픽에서 모델을 시험하지 않습니다.
+    c: 기존 버전을 제거하면 롤아웃 중 롤백 대상이 없어집니다.

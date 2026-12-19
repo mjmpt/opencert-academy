@@ -1,0 +1,20 @@
+id: dbmlp-q-0043
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 번들은 하나의 엔드포인트와 별도 작업 영역 대상을 정의합니다. 프로덕션을 변경하지 않고 개발 구성을 배포해야 합니다.
+question: 운영자는 무엇을 실행해야 합니까?
+options:
+- id: a
+  text: 테스트 전에 프로덕션 엔드포인트를 수동 편집합니다.
+- id: b
+  text: 번들을 개발 대상으로 배포합니다.
+- id: c
+  text: 프로덕션 대상에서 bundle destroy를 실행합니다.
+- id: d
+  text: 노트북 실행마다 공유 엔드포인트를 변경합니다.
+explanation:
+  correct: 개발 대상으로 배포하면 번들 구성을 개발 환경에 적용해 프로덕션 전에 검증할 수 있습니다.
+  wrong:
+    a: 수동 편집은 검토된 소스 구성을 일관되게 적용하지 않습니다.
+    c: 프로덕션을 제거하는 것은 개발 검증 단계가 아닙니다.
+    d: 노트북 편집은 통제된 번들 배포가 아닙니다.

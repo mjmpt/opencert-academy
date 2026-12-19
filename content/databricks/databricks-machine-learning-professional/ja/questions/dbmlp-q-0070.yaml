@@ -1,0 +1,20 @@
+id: dbmlp-q-0070
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 同じendpoint bundleからstagingにはmodel version 2、productionにはversion 3をdeployし、endpoint definitionを複製したくありません。
+question: どのbundle機能を使いますか？
+options:
+- id: a
+  text: bundle fileを手動編集しstaging versionを捨てる
+- id: b
+  text: 無関係なendpoint resource fileを2つ目に作る
+- id: c
+  text: production targetを先にdeployし、その後productionをstagingへ変更する
+- id: d
+  text: model versionにtarget別variableを渡す
+explanation:
+  correct: bundle variableを使うとendpoint定義を重複させずtargetごとにmodel versionを指定できます。
+  wrong:
+    a: staging設定を捨てると再利用可能な単一定義が失われます。
+    b: resource fileを複製すると設定が分岐しやすくなります。
+    c: productionをstagingへ変更するのはtarget分離要件に反します。

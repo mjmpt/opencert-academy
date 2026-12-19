@@ -1,0 +1,20 @@
+id: dbmlp-q-0063
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: rare-event classifierのtuning trialを比較します。accuracyでは不十分なのでprecision-recall曲線下面積をranking metricにします。
+question: 各trialでどうすれば比較できますか？
+options:
+- id: a
+  text: driver consoleだけに出力する
+- id: b
+  text: trialに紐付くMLflow runへmetricをlogする
+- id: c
+  text: metricをmodel parameter名に置き換える
+- id: d
+  text: cluster init scriptへ保存する
+explanation:
+  correct: 各trial runに評価metricを記録するとtuning結果を比較できます。
+  wrong:
+    a: console出力は構造化されたrun metricではありません。
+    c: parameter名ではcandidate品質を測定できません。
+    d: init scriptはcluster setup用でtrial評価dataの保存先ではありません。

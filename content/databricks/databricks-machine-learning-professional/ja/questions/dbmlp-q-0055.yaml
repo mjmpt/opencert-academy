@@ -1,0 +1,20 @@
+id: dbmlp-q-0055
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: notebook cluster停止後もcandidate runのconfusion matrixを比較したいです。
+question: matrixをどこに保存しますか？
+options:
+- id: a
+  text: notebook outputだけにprintする
+- id: b
+  text: 各MLflow runのartifactとしてlogする
+- id: c
+  text: driver local temporary directoryへ保存する
+- id: d
+  text: 各imageをmodel parameter listへ追加する
+explanation:
+  correct: MLflow artifactはplotのようなrun関連fileを保持し、後から確認できます。
+  wrong:
+    a: notebook outputは構造化experiment artifactとして保持されるとは限りません。
+    c: driver local fileはcluster終了で消える可能性がありrunにも紐付きません。
+    d: parameterはscalar設定値でimage保存先ではありません。

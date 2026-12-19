@@ -1,0 +1,20 @@
+id: dbmlp-q-0041
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: stagingでunit testとintegration testに通りました。承認済みrelease branchの後にだけ本番更新を始める管理release processがあります。
+question: 次に何をしますか？
+options:
+- id: a
+  text: development branchを直接本番へdeployする
+- id: b
+  text: version controlを省いてproduction jobを編集する
+- id: c
+  text: local notebookだけを再実行してrelease完了にする
+- id: d
+  text: release branchを作成してproduction deployment workflowを起動する
+explanation:
+  correct: test通過後にrelease branchを作成すると、管理されたproduction stageを起動できます。
+  wrong:
+    a: developmentから直接deployすると指定されたrelease controlを迂回します。
+    b: version control外でproduction編集するのはCI/CD lifecycleではありません。
+    c: local notebook実行ではrelease deployment processは起動しません。

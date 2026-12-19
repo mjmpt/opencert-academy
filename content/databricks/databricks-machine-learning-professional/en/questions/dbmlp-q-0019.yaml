@@ -1,0 +1,43 @@
+id: dbmlp-q-0019
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A lending monitor shows acceptable aggregate quality, but the compliance team requires separate metrics for each loan channel and an alert when any channel crosses a threshold.
+question: Which design meets the request?
+options:
+- id: a
+  text: Remove slice dimensions so only the aggregate metric is stored
+- id: b
+  text: Create a separate production model for every loan channel
+- id: c
+  text: Configure channel slices and use an alert on the relevant metric threshold
+- id: d
+  text: Compare only the overall metric to the training loss
+explanation:
+  correct: Monitoring can compute metrics for specified slices, and alerts can notify stakeholders when selected metrics meet a condition.
+  wrong:
+    a: Removing slices hides channel-specific differences.
+    b: A separate model per channel is not required to calculate sliced metrics.
+    d: Training loss is not a substitute for a production monitoring alert.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - slices
+  - alert
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

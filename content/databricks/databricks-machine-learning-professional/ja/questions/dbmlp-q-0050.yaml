@@ -1,0 +1,20 @@
+id: dbmlp-q-0050
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: application teamはworkspace認証とdeploy済みmodel endpointを持っています。
+question: notebookを開かずJSON requestを送りpredictionを受け取る方法はどれですか？
+options:
+- id: a
+  text: request payloadを付けてserving endpoint REST APIを呼ぶ
+- id: b
+  text: file pathでmodelのMLflow artifact directoryを読む
+- id: c
+  text: application requestごとにSpark training jobを開始する
+- id: d
+  text: model registry pageを開いてmetric chartをexportする
+explanation:
+  correct: Model Serving endpointはapplicationがinputを送りpredictionを受け取るREST APIを提供します。
+  wrong:
+    b: artifact pathでmodel fileを取得できますがserving request interfaceではありません。
+    c: training jobはinference APIではなく、requestごとに不要な処理を増やします。
+    d: registry chartはmetadataとmetricを示し、requestへのpredictionではありません。

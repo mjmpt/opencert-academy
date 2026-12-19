@@ -1,0 +1,20 @@
+id: dbmlp-q-0007
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 소매업체는 수천 개 제품 지역별로 수요 모델을 학습합니다. 각 그룹에는 개별 모델을 학습할 충분한 관측값이 있지만 모든 행을 하나의 드라이버로 모을 수는 없습니다.
+question: Spark에서 그룹별 모델을 학습하는 데 가장 적합한 방법은 무엇입니까?
+options:
+- id: a
+  text: pandas Function API로 그룹 파티션을 처리하고 그룹별 모델 결과를 반환합니다.
+- id: b
+  text: 모든 행을 드라이버로 수집하고 Python 반복문에서 그룹별 모델을 학습합니다.
+- id: c
+  text: 전역 모델 하나를 학습하고 평가 전에 그룹 식별자를 제거합니다.
+- id: d
+  text: 그룹마다 클러스터를 시작하고 전체 데이터 세트를 드라이버에 복사합니다.
+explanation:
+  correct: 그룹화된 pandas Function API는 Spark 파티션에 걸쳐 그룹별 학습을 병렬화할 수 있습니다.
+  wrong:
+    b: 모든 데이터를 드라이버로 모으면 분산 처리의 이점을 잃고 메모리를 초과할 수 있습니다.
+    c: 전역 모델은 그룹별 모델이라는 요구 사항을 충족하지 않습니다.
+    d: 그룹마다 클러스터를 시작하면 조정 및 데이터 복사 비용이 생기며 드라이버 수집 문제도 해결하지 못합니다.

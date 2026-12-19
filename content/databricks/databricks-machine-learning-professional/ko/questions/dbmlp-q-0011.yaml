@@ -1,0 +1,20 @@
+id: dbmlp-q-0011
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 특징 window를 알고리즘별로 평가합니다.
+question: 알고리즘을 비교하면서 각 window trial을 함께 살펴보려면 MLflow 추적을 어떻게 구성해야 합니까?
+options:
+- id: a
+  text: 알고리즘마다 상위 실행을 만들고 window trial을 중첩 하위 실행으로 구성합니다.
+- id: b
+  text: 특징 window마다 무관한 실험을 만듭니다.
+- id: c
+  text: 모든 실행을 같은 이름으로 기록하고 이전 지표를 덮어씁니다.
+- id: d
+  text: trial 지표를 노트북 출력에만 저장합니다.
+explanation:
+  correct: 상위 실행은 관련된 중첩 실행을 묶고 하위 실행은 각 window trial 지표를 보존합니다.
+  wrong:
+    b: 실험을 분리하면 관련 trial이 흩어져 비교하기 어렵습니다.
+    c: 지표를 덮어쓰면 trial 비교에 필요한 이력이 사라집니다.
+    d: 노트북 출력은 구조화된 실행 추적이 아니며 실험 기록으로 남지 않을 수 있습니다.

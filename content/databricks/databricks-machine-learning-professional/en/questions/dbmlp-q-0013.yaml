@@ -1,0 +1,43 @@
+id: dbmlp-q-0013
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A model change passed local development. Before deployment, the team needs a production-like workspace for pipeline and serving integration tests.
+question: Where should those tests run?
+options:
+- id: a
+  text: In the production workspace against live customer tables
+- id: b
+  text: In the developer notebook without pipeline execution
+- id: c
+  text: In the model registry by changing the model alias
+- id: d
+  text: In a staging environment that mirrors production closely
+explanation:
+  correct: Staging is the lifecycle stage for testing pipeline code and integration across feature, training, inference, and serving components.
+  wrong:
+    a: Production is for release, and testing against live customer tables risks affecting production.
+    b: A registry alias does not execute integration tests.
+    c: A developer notebook alone does not provide a production-like integration environment.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/mlops/mlops-workflow
+  title: MLOps workflows on Databricks
+  checked: '2026-12-19'
+  expect:
+  - staging environment
+  - production stage
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

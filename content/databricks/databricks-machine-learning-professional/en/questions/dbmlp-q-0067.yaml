@@ -1,0 +1,43 @@
+id: dbmlp-q-0067
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An externally hosted rules engine needs features from Databricks but does not invoke a registered ML model.
+question: Which endpoint type should expose those features?
+options:
+- id: a
+  text: A model endpoint that requires a model prediction request
+- id: b
+  text: A feature serving endpoint for online feature retrieval
+- id: c
+  text: A batch inference job writing a Delta table
+- id: d
+  text: An MLflow experiment tracking URI
+explanation:
+  correct: Feature serving endpoints make online features available to external consumers such as rules engines.
+  wrong:
+    a: Model endpoints are for model inference, which this consumer does not call.
+    c: Batch inference does not meet request-time feature retrieval.
+    d: An experiment tracking URI is not a feature serving interface.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Feature Serving endpoint
+  - outside of Databricks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

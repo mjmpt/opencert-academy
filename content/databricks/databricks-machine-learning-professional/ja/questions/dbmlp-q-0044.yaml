@@ -1,0 +1,20 @@
+id: dbmlp-q-0044
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 再学習pipelineはoffline accuracyが上がったcandidateを見つけましたが、安全workflowで必要な最小recallをvalidationで下回りました。
+question: deployment gateはどうすべきですか？
+options:
+- id: a
+  text: offline accuracyが上がったので昇格する
+- id: b
+  text: recall下限を考慮せずcanaryへ昇格する
+- id: c
+  text: 必要thresholdを失敗したため昇格を止める
+- id: d
+  text: metric thresholdをtraining lossに置き換える
+explanation:
+  correct: 昇格は定義済み品質thresholdに従い、必要値を下回るcandidateはdeployしません。
+  wrong:
+    a: 1つのmetric改善は必須の安全条件を無効にしません。
+    b: canaryもdeployであり、厳格な要件を無視する理由になりません。
+    d: training lossは合意済みvalidation metricの代わりになりません。

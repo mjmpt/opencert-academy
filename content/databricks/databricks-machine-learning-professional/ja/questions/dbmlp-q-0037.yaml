@@ -1,0 +1,20 @@
+id: dbmlp-q-0037
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 単一nodeのtraining jobがmemory-boundで、algorithmはmodelをworker間に分割できません。compute policyではより大きなmachineを使えます。
+question: どのscalingを先に試しますか？
+options:
+- id: a
+  text: 全training dataを1 workerに置いたままworkerを追加する
+- id: b
+  text: framework非対応なのにmodel layerをworker間で分ける
+- id: c
+  text: feature computationをserving endpointへ移す
+- id: d
+  text: training nodeを垂直スケーリングしてmemoryを増やす
+explanation:
+  correct: 垂直スケーリングは単一training nodeのresourceを増やし、memory制約に対応します。
+  wrong:
+    a: algorithmが処理を分散できなければworker追加だけでは効果がありません。
+    b: 非対応のmodel parallelismが動作すると想定できません。
+    c: serving endpoint配置ではtraining nodeのmemoryは増えません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0008
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: OptunaのobjectiveをRay worker全体で実行します。
+question: trial記録をまとめつつ、trialごとに比較したい場合はどうしますか？
+options:
+- id: a
+  text: Ray workerごとに独立したexperimentを作る
+- id: b
+  text: 親runを開始し、各trialをネストした子runとして記録する
+- id: c
+  text: stdoutへ書き、最終モデルだけを記録する
+- id: d
+  text: 1つのrunのパラメーターをtrialごとに上書きする
+explanation:
+  correct: 親runとネストした子runを使うと、trialをまとめて管理しながら個別に確認できます。
+  wrong:
+    a: 別experimentでは1つのチューニング作業としてtrialをまとめられません。
+    c: 最終モデルだけではtrialごとの比較記録が失われます。
+    d: パラメーターを上書きすると以前のtrial値が失われます。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0018
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 不正利用チームは隣接する週の比較ではなく、承認済み参照分布からの変化を検出したいと考えています。
+question: monitorをどう構成しますか？
+options:
+- id: a
+  text: 最新windowと直前windowだけを比較する
+- id: b
+  text: baseline tableを指定しdrift metricsで比較する
+- id: c
+  text: profileを無効にしてendpoint logを手動比較する
+- id: d
+  text: training accuracyを特徴量分布分析の代わりに使う
+explanation:
+  correct: baselineを使うとdrift metricsは現在データを選択した参照分布と比較できます。
+  wrong:
+    a: 連続window比較は異なる問いに答え、承認済み参照と一致しない場合があります。
+    c: 非構造化log確認は設定済みdata profileではありません。
+    d: training accuracyは入力特徴量分布の変化を測定しません。

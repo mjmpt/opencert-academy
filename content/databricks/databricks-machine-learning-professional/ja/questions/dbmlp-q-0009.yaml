@@ -1,0 +1,20 @@
+id: dbmlp-q-0009
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 画像チームの学習ジョブは1台のGPU workerのメモリと計算能力を超えています。フレームワークはworker間分割に対応しています。
+question: どのスケーリングを検討しますか？
+options:
+- id: a
+  text: 同じworkerのCPUコアだけを増やす垂直スケーリング
+- id: b
+  text: 1台のworkerを維持し、入力データを恒久的に減らす
+- id: c
+  text: 対応する分散学習を使い複数workerへ水平スケーリングする
+- id: d
+  text: 推論をserving endpointへ移し、学習はそのままにする
+explanation:
+  correct: 1台のworkerで不足する場合、水平スケーリングでworkerを追加し、対応する学習処理を分散できます。
+  wrong:
+    a: CPUコアの追加だけでは単一workerのGPUメモリ制限を超えられない場合があります。
+    b: データを恒久的に減らすのは学習問題を変えるだけで、ジョブのスケーリングではありません。
+    d: 推論の配置変更は学習のボトルネックを解決しません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0051
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 新しいDelta rowを毎時scoreするjobで、fit済み前処理を再利用する必要があります。
+question: 各batchに何を行いますか？
+options:
+- id: a
+  text: 入力rowでpipelineを再fitする
+- id: b
+  text: fit済みpipeline modelをloadしbatchをtransformする
+- id: c
+  text: classifier stageだけを適用する
+- id: d
+  text: 現在batchからfeature indexを作り直す
+explanation:
+  correct: fit済みmodelで各batchをtransformすると学習済みstageを再利用し一貫した推論になります。
+  wrong:
+    a: 入力ごとの再fitは前処理を変え、推論データからmappingを学習します。
+    c: classifierだけではfit済み前処理を実行できません。
+    d: indexを別々に作ると学習時とcategoryが一致しない場合があります。

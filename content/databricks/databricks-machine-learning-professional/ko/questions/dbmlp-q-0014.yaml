@@ -1,0 +1,20 @@
+id: dbmlp-q-0014
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: pull request에서 특징 변환 함수를 변경했습니다.
+question: 전체 워크플로를 실행하지 않고 예상 열과 값을 빠르게 확인하려면 첫 번째 게이트로 무엇을 해야 합니까?
+options:
+- id: a
+  text: 대표 입력과 예상 출력을 사용하는 단위 테스트
+- id: b
+  text: 프로덕션 배포 후 엔드포인트 모니터링
+- id: c
+  text: 프로덕션 데이터 전체로 학습 실행
+- id: d
+  text: 릴리스 후 대시보드를 수동 검토
+explanation:
+  correct: 단위 테스트는 작은 함수의 예상 결과를 빠르게 확인한 뒤 파이프라인 통합 테스트로 진행하게 합니다.
+  wrong:
+    b: 프로덕션 배포는 격리 테스트가 아니며 미검증 코드를 사용자에게 노출합니다.
+    c: 단일 결정적 변환 함수를 검증하는 데 전체 학습 실행은 필요하지 않습니다.
+    d: 릴리스 후 검토는 사용자가 영향을 받은 뒤 문제를 발견합니다.

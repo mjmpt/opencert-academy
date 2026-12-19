@@ -1,0 +1,43 @@
+id: dbmlp-q-0029
+exam: databricks-machine-learning-professional
+lang: en
+scenario: An operations table contains one row per sensor reading and a timestamp column. The team wants quality metrics across successive time windows.
+question: Which profile type should it choose?
+options:
+- id: a
+  text: Inference profile because the rows contain sensor features
+- id: b
+  text: Snapshot profile because all table rows are processed together
+- id: c
+  text: Inference profile because every table has an implicit model
+- id: d
+  text: Time series profile using the timestamp column
+explanation:
+  correct: Time series profiling computes data quality metrics across time-based windows for timestamped table data.
+  wrong:
+    a: Inference profiling is for request logs with predictions and optional ground-truth labels.
+    b: Snapshot profiling summarizes a table rather than time-based windows.
+    c: A table is not an inference table just because it has features.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/sap/en/data-profiling
+  title: Monitor data and AI assets with data profiling
+  checked: '2026-12-19'
+  expect:
+  - time series dataset
+  - timestamp column
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

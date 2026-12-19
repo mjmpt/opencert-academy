@@ -1,0 +1,20 @@
+id: dbmlp-q-0048
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: endpoint requestは速いものの、peak traffic時にdeployment compute capacityが逼迫します。
+question: resource pressureの確認に役立つ組み込みmetricはどれですか？
+options:
+- id: a
+  text: training datasetのlabel分布
+- id: b
+  text: feature lookup lineageとtraining version
+- id: c
+  text: CPUとmemory usage metric
+- id: d
+  text: MLflow experiment artifact数
+explanation:
+  correct: 組み込みendpoint monitoringはrequestやlatencyに加えてCPUとmemory usageを示します。
+  wrong:
+    a: training label分布はserving compute消費を示しません。
+    b: feature lineageは現在のresource pressureを測りません。
+    d: artifact数はendpoint capacityと関係ありません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0038
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: risk teamはAUCとcustom false-negative cost metricでmodelを比較します。
+question: run単位でquery可能にするにはどのexperiment記録が必要ですか？
+options:
+- id: a
+  text: 各MLflow runへ関連parameterと両metricを記録する
+- id: b
+  text: custom metricをstdoutだけに表示する
+- id: c
+  text: AUCはMLflow、false-negative costは別spreadsheetへ保存する
+- id: d
+  text: model artifactだけをlogし、deploy後に全metricを計算する
+explanation:
+  correct: runに紐付けたMLflow metricとparameterは、model比較を構造化し各runに帰属させます。
+  wrong:
+    b: stdoutはrunへ紐付いた構造化metricではありません。
+    c: spreadsheetとMLflowに記録を分けると再現性と比較性が下がります。
+    d: artifactだけでは候補選定に必要なmetricがありません。

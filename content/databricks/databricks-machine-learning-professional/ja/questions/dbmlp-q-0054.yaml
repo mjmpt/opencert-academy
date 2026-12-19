@@ -1,0 +1,20 @@
+id: dbmlp-q-0054
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: neural modelが1 workerのaccelerator memoryに収まりません。frameworkはmodel componentをworker間に分割できます。
+question: どのparallelismを評価しますか？
+options:
+- id: a
+  text: FSDPまたはDeepSpeedでmodel stateをworker間にshardする
+- id: b
+  text: 各workerへmodel全体を複製するData parallelism
+- id: c
+  text: worker resourceを変えない垂直scaling
+- id: d
+  text: model layerをdriverにcollectするpandas UDF
+explanation:
+  correct: 単一GPUに収まらないmodelでは、data parallelismではなくFSDPまたはDeepSpeedを検討するのが公式の案内です。
+  wrong:
+    b: Data parallelismはmodel全体を複製するため単一workerのmodel memory制約を解消しません。
+    c: resourceを増やさない垂直scalingでは容量は増えません。
+    d: driverへlayerを集めてもmodel stateは分散されません。

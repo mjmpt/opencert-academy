@@ -1,0 +1,20 @@
+id: dbmlp-q-0040
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: clickstream featureをsource event到着に合わせて継続更新し、event timeを考慮してtraining setに使います。
+question: どのFeature View sourceがevent streamに適しますか？
+options:
+- id: a
+  text: notebookへコピーしたstatic snapshot
+- id: b
+  text: 推論時にcallerだけが設定するrequest source
+- id: c
+  text: Delta tableへmanaged ingestionするStream source
+- id: d
+  text: feature定義に使うmodel endpoint response table
+explanation:
+  correct: Stream sourceは到着eventをmanaged tableへ取り込み、学習やpoint-in-time joinに使えます。
+  wrong:
+    a: コピーsnapshotは到着eventに追随しません。
+    b: RequestSourceは推論時caller入力でありfeature event streamではありません。
+    d: endpoint responseは出力でありsource feature計算の定義ではありません。

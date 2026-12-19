@@ -1,0 +1,43 @@
+id: dbmlp-q-0037
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A single-node training job is memory-bound, and the algorithm does not support splitting the model across workers. The compute policy allows a larger machine.
+question: Which scaling option should be tested first?
+options:
+- id: a
+  text: Add workers while keeping all training data on one worker
+- id: b
+  text: Partition the model layers across workers even though the framework lacks support
+- id: c
+  text: Move feature computation to a serving endpoint
+- id: d
+  text: Vertically scale the training node to provide more memory
+explanation:
+  correct: Vertical scaling increases resources available to the single training node, matching the memory-bound constraint.
+  wrong:
+    a: Adding workers does not help if the training algorithm cannot distribute its work.
+    b: Unsupported model parallelism cannot be assumed to work.
+    c: Serving endpoint placement does not increase training-node memory.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - distributed training
+  - Spark ML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

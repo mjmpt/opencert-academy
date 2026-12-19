@@ -1,0 +1,20 @@
+id: dbmlp-q-0054
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 신경망 모델이 단일 작업자의 accelerator 메모리에 들어가지 않습니다. 프레임워크는 모델 구성요소를 작업자 간 분할할 수 있습니다.
+question: 어떤 병렬화 설계를 검토해야 합니까?
+options:
+- id: a
+  text: FSDP 또는 DeepSpeed로 모델 상태를 작업자 간에 분할합니다
+- id: b
+  text: 각 작업자에 전체 모델을 복제하는 데이터 병렬화
+- id: c
+  text: 작업자 리소스를 바꾸지 않는 수직 확장
+- id: d
+  text: 모델 계층을 드라이버에 수집하는 pandas UDF
+explanation:
+  correct: 단일 GPU에 들어가지 않는 모델에는 데이터 병렬화 대신 FSDP 또는 DeepSpeed를 고려하는 것이 문서의 지침입니다.
+  wrong:
+    b: 데이터 병렬화는 전체 모델을 복제하므로 단일 작업자 모델 메모리 제한을 해결하지 못합니다.
+    c: 리소스를 늘리지 않는 수직 확장은 용량을 늘리지 않습니다.
+    d: 드라이버에 계층을 수집해도 모델 상태가 분산되지 않습니다.

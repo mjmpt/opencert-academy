@@ -1,0 +1,20 @@
+id: dbmlp-q-0027
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 프로젝트 번들을 표준화하며 소스 제어 정의에 MLflow 실험과 서빙 엔드포인트를 모두 포함해야 합니다.
+question: 어떤 번들 기능을 사용해야 합니까?
+options:
+- id: a
+  text: 운영자가 수동 설정하는 노트북 위젯
+- id: b
+  text: 프로젝트 파일과 함께 번들 구성의 리소스로 선언
+- id: c
+  text: 등록 모델 버전의 태그에만 기록
+- id: d
+  text: 공유 프로젝트 정의 없이 작업 영역을 분리
+explanation:
+  correct: 번들은 소스 파일과 함께 MLflow 실험 및 Model Serving 엔드포인트를 리소스로 정의할 수 있습니다.
+  wrong:
+    a: 노트북 위젯은 영구적이고 소스 제어되는 작업 영역 리소스를 정의하지 않습니다.
+    c: 모델 태그는 실험이나 엔드포인트를 만들지 않습니다.
+    d: 공통 정의 없는 작업 영역 분리는 배포를 표준화하지 않습니다.

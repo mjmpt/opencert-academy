@@ -1,0 +1,43 @@
+id: dbmlp-q-0054
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A neural model is too large for one worker’s accelerator memory. The framework supports partitioning model components across workers.
+question: Which parallelism design should the team evaluate?
+options:
+- id: a
+  text: Use FSDP or DeepSpeed to shard model state across workers
+- id: b
+  text: Data parallelism with a full model copy on every worker
+- id: c
+  text: Vertical scaling without changing worker resources
+- id: d
+  text: A pandas UDF that collects model layers on the driver
+explanation:
+  correct: For models that do not fit in one GPU, the documented guidance is to consider FSDP or DeepSpeed instead of data parallelism.
+  wrong:
+    b: Data parallelism replicates the full model, which does not resolve a single-worker model-memory limit.
+    c: Vertical scaling without resource change does not add capacity.
+    d: Collecting layers on the driver does not distribute model state.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/ai-runtime/examples/gpu-ddp
+  title: Distributed Data Parallel (DDP) training
+  checked: '2026-12-19'
+  expect:
+  - For larger models that don't fit in single GPU memory
+  - FSDP or DeepSpeed
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

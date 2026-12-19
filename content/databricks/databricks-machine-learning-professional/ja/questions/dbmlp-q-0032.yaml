@@ -1,0 +1,20 @@
+id: dbmlp-q-0032
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 商品labelは予測の2日後に届きます。
+question: label到着後に週ごとのmodel quality推移を測るにはどのdata sourceが有用ですか？
+options:
+- id: a
+  text: endpoint build logとdependency output
+- id: b
+  text: serving latency metricだけ
+- id: c
+  text: 記録済み予測と後から届いた正解labelを関連付けるinference table
+- id: d
+  text: model training時のfeature table snapshot
+explanation:
+  correct: inference tableにはrequestとresponseが残り、後から得た正解labelと比較してperformance推移を分析できます。
+  wrong:
+    a: build logはdeploy構築の診断用で、予測品質ではありません。
+    b: latencyはendpoint healthを測り、予測の正しさは測りません。
+    d: 学習時snapshotには本番予測と後日labelが含まれません。

@@ -1,0 +1,20 @@
+id: dbmlp-q-0064
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: Spark ML 학습은 executor 메모리가 충분하지만 데이터셋 파티션이 많아 느립니다. 알고리즘은 분산 실행을 지원합니다.
+question: 어떤 선택을 검토해야 합니까?
+options:
+- id: a
+  text: 작업을 더 큰 드라이버로 옮기고 모든 파티션을 수집합니다.
+- id: b
+  text: 모든 특징을 하나의 스칼라로 줄입니다.
+- id: c
+  text: 작업자 용량을 추가하고 지원되는 분산 학습을 사용합니다.
+- id: d
+  text: 학습되지 않은 모델을 서빙 엔드포인트에 배포합니다.
+explanation:
+  correct: 수평 작업자 용량은 지원되는 학습 작업을 데이터셋에 분산할 수 있습니다.
+  wrong:
+    a: 모든 파티션을 드라이버에 모으면 분산 실행 경로가 사라집니다.
+    b: 모든 특징을 스칼라 하나로 줄이면 학습 문제가 달라집니다.
+    d: 학습되지 않은 모델은 유효한 예측을 제공할 수 없습니다.

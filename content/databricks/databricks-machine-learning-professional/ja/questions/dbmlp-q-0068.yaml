@@ -1,0 +1,20 @@
+id: dbmlp-q-0068
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: developmentとproduction workspaceを分けています。integration testはtemporary assetを使いproduction modelを上書きできないようにしたいです。
+question: stagingには何を使いますか？
+options:
+- id: a
+  text: prefixだけ異なる同じproduction catalog
+- id: b
+  text: 全projectで共有するpersonal schema
+- id: c
+  text: test専用にscopeを分けたstaging catalogとenvironment
+- id: d
+  text: test registryとしてdeveloper local filesystem
+explanation:
+  correct: staging environmentとcatalogを分けるとtest modelやtableをproduction assetから隔離できます。
+  wrong:
+    a: 名前prefixだけでは権限や書き込みがproductionから隔離されません。
+    b: 共有personal schemaではenvironment境界を作れません。
+    d: local filesystemはDatabricks workflowの統制staging registryではありません。

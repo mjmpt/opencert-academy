@@ -1,0 +1,43 @@
+id: dbmlp-q-0060
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A bundle must manage a serving endpoint along with its job definition.
+question: Where should the endpoint resource be declared?
+options:
+- id: a
+  text: As an MLflow metric logged by a training run
+- id: b
+  text: In the endpoint’s web UI only
+- id: c
+  text: In the bundle configuration resources mapping
+- id: d
+  text: In a feature table schema comment
+explanation:
+  correct: The bundle resources mapping defines resources such as Model Serving endpoints and jobs.
+  wrong:
+    a: An MLflow metric records an experiment result, not a deployment resource definition.
+    b: A UI-only resource is not represented by the bundle source configuration.
+    d: A schema comment does not configure a serving endpoint.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/dev-tools/bundles/resources
+  title: Declarative Automation Bundles resources
+  checked: '2026-12-19'
+  expect:
+  - resources mapping
+  - Model serving endpoints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

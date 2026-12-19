@@ -1,0 +1,20 @@
+id: dbmlp-q-0047
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 不正利用monitorでcard-presentとonline transactionのfalse-positive rateを別々に比べたいです。週次でどちらかが上限を超えたらoperationsへ通知します。
+question: 何を設定しますか？
+options:
+- id: a
+  text: 全体metricだけを使い分析担当者が手動filterする
+- id: b
+  text: transaction channelごとのsliceを定義し各slice metricにalertを設定する
+- id: c
+  text: 2つ目のmodelを作りendpoint request記録をやめる
+- id: d
+  text: metricをnotebook variableだけに保存する
+explanation:
+  correct: sliceは指定部分集合のmetricを計算し、alertはそのmetricを条件と照合できます。
+  wrong:
+    a: 手動filterでは要求された週次alertを保持できません。
+    c: 2つ目のmodelだけではslice metricやalertは作られません。
+    d: notebook variableは永続monitoring metricではありません。

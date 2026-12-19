@@ -1,0 +1,20 @@
+id: dbmlp-q-0060
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 번들은 작업 정의와 함께 서빙 엔드포인트를 관리해야 합니다.
+question: 엔드포인트 리소스를 어디에 선언해야 합니까?
+options:
+- id: a
+  text: 학습 실행이 기록하는 MLflow 지표
+- id: b
+  text: 엔드포인트 웹 UI에만
+- id: c
+  text: 번들 구성의 resources 매핑
+- id: d
+  text: 특징 테이블 스키마 주석
+explanation:
+  correct: 번들 resources 매핑은 Model Serving 엔드포인트와 작업 같은 리소스를 정의합니다.
+  wrong:
+    a: MLflow 지표는 실험 결과이지 배포 리소스 정의가 아닙니다.
+    b: UI에만 있는 리소스는 번들 소스 구성에 표현되지 않습니다.
+    d: 스키마 주석은 서빙 엔드포인트를 구성하지 않습니다.

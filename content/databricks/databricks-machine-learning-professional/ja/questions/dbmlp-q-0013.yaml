@@ -1,0 +1,20 @@
+id: dbmlp-q-0013
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: モデル変更は開発環境で通りました。デプロイ前に本番に近いworkspaceでpipelineとservingの統合テストが必要です。
+question: どこで実行しますか？
+options:
+- id: a
+  text: 本番workspaceで顧客テーブルを使う
+- id: b
+  text: pipelineを実行せず開発者notebookだけで行う
+- id: c
+  text: model registryでaliasを変更する
+- id: d
+  text: 本番に近いstaging環境で行う
+explanation:
+  correct: stagingはfeature、training、inference、servingを含むpipeline codeの統合テスト段階です。
+  wrong:
+    a: 本番はリリース用で、顧客テーブルでの試験は本番に影響する危険があります。
+    b: registry aliasの変更では統合テストを実行できません。
+    c: 開発者notebookだけでは本番相当の統合環境になりません。

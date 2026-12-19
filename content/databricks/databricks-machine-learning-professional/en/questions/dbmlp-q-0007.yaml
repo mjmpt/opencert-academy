@@ -1,0 +1,44 @@
+id: dbmlp-q-0007
+exam: databricks-machine-learning-professional
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A retailer trains separate demand models for thousands of product regions. Each group has enough
+  observations for a local model, but collecting all rows on one driver is not viable.
+question: Which approach best uses Spark to train a separate model per group?
+options:
+- id: a
+  text: Use a pandas Function API to process group partitions and return group model results.
+- id: b
+  text: Collect every row to the driver and fit one model per group in a Python loop.
+- id: c
+  text: Fit one global model and discard the group identifier before evaluation.
+- id: d
+  text: Start one cluster for each group and copy its full dataset to the driver.
+answer:
+- a
+explanation:
+  correct: Grouped pandas Function APIs can parallelize group-specific training across Spark partitions.
+  wrong:
+    b: Collecting all data to the driver defeats distributed processing and can exceed driver memory.
+    c: A global model does not meet the stated requirement for separate group models.
+    d: One cluster per group adds coordination and data-copy costs without solving driver collection.
+sources:
+- url: https://docs.databricks.com/aws/en/pandas/pandas-function-apis
+  title: pandas function APIs
+  checked: '2026-12-19'
+  expect:
+  - groupBy().applyInPandas()
+  - All data for a group is loaded into memory
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

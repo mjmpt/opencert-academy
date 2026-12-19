@@ -1,0 +1,43 @@
+id: dbmlp-q-0064
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A Spark ML training run has sufficient memory on each executor but is slow because the dataset has many partitions and the training algorithm supports distributed execution.
+question: Which option should the team evaluate?
+options:
+- id: a
+  text: Move the job to a single larger driver and collect all partitions
+- id: b
+  text: Reduce every feature to a single scalar
+- id: c
+  text: Add worker capacity and use supported distributed training
+- id: d
+  text: Deploy the untrained model to a serving endpoint
+explanation:
+  correct: Horizontal worker capacity can distribute supported training work across the dataset.
+  wrong:
+    a: Collecting all partitions at the driver removes the distributed execution path.
+    b: Reducing all features to one scalar changes the learning problem.
+    d: An untrained model cannot serve valid predictions.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- c
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/train-model/distributed-training/distributed-ml-for-spark-connect
+  title: Train Spark ML models on Databricks Connect with pyspark.ml.connect
+  checked: '2026-12-19'
+  expect:
+  - distributed training
+  - Spark ML
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

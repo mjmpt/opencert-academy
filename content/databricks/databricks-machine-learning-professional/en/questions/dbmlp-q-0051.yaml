@@ -1,0 +1,43 @@
+id: dbmlp-q-0051
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A scoring job processes new Delta rows each hour and must reuse the model’s fitted preprocessing.
+question: What should the job do with each new batch?
+options:
+- id: a
+  text: Fit a new pipeline on the incoming rows
+- id: b
+  text: Load the fitted pipeline model and transform the batch
+- id: c
+  text: Apply only the classifier stage
+- id: d
+  text: Rebuild feature indices from the current batch
+explanation:
+  correct: Transforming each batch with the fitted model reuses the learned pipeline stages for consistent inference.
+  wrong:
+    a: Fitting again on incoming rows changes preprocessing and uses inference data to learn mappings.
+    c: The classifier alone cannot perform the fitted preprocessing stages.
+    d: Rebuilding indices separately can make categories inconsistent with training.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- b
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - Batch inference
+  - Real-time serving
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

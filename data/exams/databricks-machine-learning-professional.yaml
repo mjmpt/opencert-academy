@@ -1,0 +1,54 @@
+# Facts checked on 2026-12-19 against the live certification page and its linked September 2025 exam guide.
+exams:
+  - id: databricks-machine-learning-professional
+    vendor: Databricks
+    name: "Databricks Certified Machine Learning Professional"
+    code: "not stated"
+    version: "Exam published September 30, 2025; guide updated September 30, 2025"
+    target_for_content: true
+    exam_languages: [en, ja, ko]
+    language_notes: "The current certification page lists English, Japanese and Korean. Its linked exam guide still says English only, so the page and guide differ on language availability."
+    question_count: "59 scored; up to 10 unscored items may be included"
+    question_types: [multiple-choice]
+    duration_minutes: 120
+    passing_score: "not published; set by statistical analysis"
+    aliases: ["Databricks Machine Learning Professional", "Databricks Certified ML Professional"]
+    practice: { questions: 59, minutes: 120, percent: true, pass: 70, estimated: [pass], note: "The simulation uses the 59 scored questions and omits optional unscored items. OpenCert Academy estimates the practice target." }
+    price_usd: "200 (plus applicable taxes)"
+    retirement: not stated
+    level: professional
+    checked: 2026-12-19
+    sources:
+      - https://www.databricks.com/learn/certification/machine-learning-professional
+      - https://www.databricks.com/sites/default/files/2026-10/databricks-certified-machine-learning-professional-exam-guide-august.pdf
+    notes: "No prerequisite is stated. Databricks recommends at least one year of experience performing the machine learning tasks in the exam guide. Certification is valid for two years and recertification requires the current exam. Online or test-center delivery. No test aids are allowed."
+    domains:
+      - id: dbmlp-1
+        name: Model Development
+        weight: "44%"
+        objectives:
+          - { id: dbmlp-1.1, name: Select Spark ML for a workload and construct, tune, evaluate, and score Spark ML pipelines for batch, streaming, or real-time use cases. }
+          - { id: dbmlp-1.2, name: Scale distributed training and group-specific training with Spark ML, pandas Function APIs, or UDFs. }
+          - { id: dbmlp-1.3, name: Perform distributed hyperparameter tuning with Optuna or Ray and integrate experiment tracking with MLflow. }
+          - { id: dbmlp-1.4, name: Choose vertical or horizontal scaling and data or model parallelism for a machine learning workload. }
+          - { id: dbmlp-1.5, name: Track complex experiments with nested MLflow runs, custom metrics, parameters, artifacts, and real-time feature engineering. }
+          - { id: dbmlp-1.6, name: Ensure point-in-time correctness and build automated feature pipelines with the FeatureEngineeringClient. }
+          - { id: dbmlp-1.7, name: Configure online feature tables, streaming feature computation, and on-demand feature serving. }
+      - id: dbmlp-2
+        name: MLOps
+        weight: "44%"
+        objectives:
+          - { id: dbmlp-2.1, name: Design model lifecycle pipelines and map Databricks features to lifecycle activities across environments. }
+          - { id: dbmlp-2.2, name: Implement unit and integration testing for machine learning functions and end-to-end pipelines. }
+          - { id: dbmlp-2.3, name: Design scalable ML environments and define model serving, MLflow experiment, and registered model assets with Declarative Automation Bundles. }
+          - { id: dbmlp-2.4, name: Automate model retraining from drift or performance alerts and select the best candidate model. }
+          - { id: dbmlp-2.5, name: Configure Lakehouse Monitoring for snapshot, time-series, and inference tables and select suitable data and monitoring features. }
+          - { id: dbmlp-2.6, name: Detect and assess numerical or categorical drift against a baseline or successive time windows using statistical tests. }
+          - { id: dbmlp-2.7, name: Build monitoring pipelines with custom metrics, granular feature slices, and stakeholder alerts. }
+          - { id: dbmlp-2.8, name: Evaluate model performance trends from inference tables and monitor endpoint health metrics. }
+      - id: dbmlp-3
+        name: Model Deployment
+        weight: "12%"
+        objectives:
+          - { id: dbmlp-3.1, name: Compare blue-green and canary deployment strategies and implement a model rollout with Databricks Model Serving. }
+          - { id: dbmlp-3.2, name: Register and deploy custom PyFunc models, log artifacts in Unity Catalog, and query models through supported APIs or interfaces. }

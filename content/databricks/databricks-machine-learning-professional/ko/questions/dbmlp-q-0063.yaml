@@ -1,0 +1,20 @@
+id: dbmlp-q-0063
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 희귀 이벤트 분류기의 튜닝 trial을 비교합니다. 정확도는 적절하지 않아 정밀도-재현율 곡선 아래 면적을 순위 지표로 사용합니다.
+question: trial 비교에 이 지표를 어떻게 제공해야 합니까?
+options:
+- id: a
+  text: 드라이버 콘솔에만 출력합니다.
+- id: b
+  text: trial과 연결된 MLflow 실행에 지표를 기록합니다.
+- id: c
+  text: 지표를 모델 매개변수 이름으로 바꿉니다.
+- id: d
+  text: 클러스터 초기화 스크립트에 저장합니다.
+explanation:
+  correct: 각 trial 실행에 평가 지표를 기록하면 튜닝 결과를 비교할 수 있습니다.
+  wrong:
+    a: 콘솔 출력은 구조화된 실행 지표가 아닙니다.
+    c: 매개변수 이름은 후보 품질을 측정하지 않습니다.
+    d: 초기화 스크립트는 클러스터 설정용이지 trial 평가 데이터 저장용이 아닙니다.

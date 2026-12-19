@@ -1,0 +1,20 @@
+id: dbmlp-q-0024
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: Feature Engineering clientでlogしたmodelにはfeature lineageがあります。
+question: リアルタイム推論でアプリが全feature値ではなくentity keyを送信する場合、何を期待できますか？
+options:
+- id: a
+  text: requestから不足featureを再学習する
+- id: b
+  text: offline履歴をすべて読みbatch fileを返す
+- id: c
+  text: model servingの一部として登録feature値を自動lookupできる
+- id: d
+  text: clientがtraining notebookを直接queryする必要がある
+explanation:
+  correct: Feature Engineering client経由でlogしたmodelはfeature metadataを持ち、serving時に自動lookupできます。
+  wrong:
+    a: servingはrequestごとにfeatureを再学習しません。
+    b: offline履歴とbatch file出力は説明されたonline inferenceではありません。
+    d: clientはtraining notebookではなくserving interfaceを呼び出します。

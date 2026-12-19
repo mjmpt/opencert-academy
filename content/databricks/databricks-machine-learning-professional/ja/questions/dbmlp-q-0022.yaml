@@ -1,0 +1,20 @@
+id: dbmlp-q-0022
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 組み込みMLflow flavorにないcustom Python predictorを持っています。Unity Catalogに登録し、アプリから予測を呼び出す必要があります。
+question: どのpackagingとaccess方法が適切ですか？
+options:
+- id: a
+  text: Python fileをshared volumeへ置き、callerにimportさせる
+- id: b
+  text: MLflow PyFuncとしてlogし、Unity Catalogに登録してserving endpointへqueryする
+- id: c
+  text: notebook URLをregistryへ保存し、clientに実行させる
+- id: d
+  text: 各requestをbatch training jobに変換する
+explanation:
+  correct: custom modelをMLflow PyFuncとしてpackagingし、Unity Catalogで管理し、Model Servingからqueryできます。
+  wrong:
+    a: 共有fileではversion管理された統制モデルやAPIができません。
+    c: notebook URLは登録model artifactやserving interfaceではありません。
+    d: batch trainingはrequest時の推論interfaceではありません。

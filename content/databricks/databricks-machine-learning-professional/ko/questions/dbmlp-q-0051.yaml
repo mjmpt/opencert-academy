@@ -1,0 +1,20 @@
+id: dbmlp-q-0051
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 새 Delta 행을 매시간 점수화하고 학습된 전처리를 재사용해야 합니다.
+question: 각 새 배치에서 무엇을 해야 합니까?
+options:
+- id: a
+  text: 입력 행에서 파이프라인을 다시 fit합니다.
+- id: b
+  text: fit된 파이프라인 모델을 로드하고 배치를 변환합니다.
+- id: c
+  text: 분류기 단계만 적용합니다.
+- id: d
+  text: 현재 배치에서 특징 인덱스를 다시 만듭니다.
+explanation:
+  correct: fit된 모델로 각 배치를 변환하면 학습된 단계를 재사용해 일관된 추론을 합니다.
+  wrong:
+    a: 입력마다 다시 fit하면 전처리가 달라지고 추론 데이터로 매핑을 학습합니다.
+    c: 분류기만으로 fit된 전처리를 실행할 수 없습니다.
+    d: 인덱스를 따로 만들면 학습 시 범주와 달라질 수 있습니다.

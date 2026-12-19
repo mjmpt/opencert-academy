@@ -1,0 +1,20 @@
+id: dbmlp-q-0026
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: feature transformationのunit testは通りました。release前にstagingでfeature table、training、inference、monitoringの連携を確認します。
+question: どのtestが必要ですか？
+options:
+- id: a
+  text: stagingで接続されたpipeline componentを実行するintegration test
+- id: b
+  text: 単一Python helperだけを確認するunit test
+- id: c
+  text: 顧客requestを使う本番smoke test
+- id: d
+  text: pipelineを実行せずmodel metricだけを比較する
+explanation:
+  correct: integration testは本番に近いstaging環境でpipeline componentが連携して動くことを確認します。
+  wrong:
+    b: unit testは単一関数を対象とし、component連携は確認しません。
+    c: 本番requestはstaging統合環境ではありません。
+    d: pipelineを実行しないmetric比較では連携障害を見落とします。

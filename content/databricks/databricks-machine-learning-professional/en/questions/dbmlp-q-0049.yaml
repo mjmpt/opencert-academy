@@ -1,0 +1,43 @@
+id: dbmlp-q-0049
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A release requires two complete production environments. The team validates the new environment, then wants to move all traffic after a readiness check instead of ramping percentages.
+question: Which strategy best matches this plan?
+options:
+- id: a
+  text: Canary rollout with traffic increasing in small percentages
+- id: b
+  text: A/B testing with a permanent split
+- id: c
+  text: In-place replacement of the currently serving model
+- id: d
+  text: Blue-green deployment with a controlled traffic switch
+explanation:
+  correct: Blue-green keeps parallel environments and switches traffic after the new environment is validated.
+  wrong:
+    a: A canary ramps traffic gradually rather than switching all traffic after readiness.
+    b: A/B testing retains split traffic for comparison instead of the stated switch.
+    c: An in-place replacement does not keep a parallel rollback-ready environment.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - A/B tests
+  - current version
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

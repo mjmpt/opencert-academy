@@ -1,0 +1,20 @@
+id: dbmlp-q-0023
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 学習label tableにはentity keyと観測時刻があります。特徴量tableは時刻とともに値が変わります。
+question: 各観測時に利用可能だった値を保つ設定はどれですか？
+options:
+- id: a
+  text: timestampを通常のprimary lookup keyにする
+- id: b
+  text: 観測時刻列をtimestamp_lookup_keyに設定する
+- id: c
+  text: 時刻条件なしで最新feature行にjoinする
+- id: d
+  text: すべての過去labelに現在のonline値を使う
+explanation:
+  correct: timestamp lookup keyにより、各観測時刻より前の最新の対応特徴量を選択できます。
+  wrong:
+    a: 時刻を通常entity keyにしてもas-of lookupは表現できません。
+    c: 無条件の最新行joinでは観測後の値が使われる場合があります。
+    d: 現在のonline値は過去labelより後で、情報漏えいを起こす可能性があります。

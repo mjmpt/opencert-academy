@@ -1,0 +1,20 @@
+id: dbmlp-q-0071
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: monitoring alertは現行modelがservice quality下限を満たさないと報告しました。新candidateはまだvalidation中です。
+question: validation中にautomationはどうすべきですか？
+options:
+- id: a
+  text: 未検証candidateで直ちに現行modelを置き換える
+- id: b
+  text: 現行deploymentを維持し評価を通過するまでcandidate昇格を止める
+- id: c
+  text: monitoringを停止してcandidateへ全trafficを送る
+- id: d
+  text: endpoint動作を測定せず両modelを昇格する
+explanation:
+  correct: 昇格とrollbackは性能thresholdに従い、未検証candidateを現行deploymentと置き換えません。
+  wrong:
+    a: 証拠が得られる前の置き換えは品質が悪化する危険があります。
+    c: monitoring停止は本番healthを判断するsignalを失わせます。
+    d: 測定なしの昇格ではquality gateになりません。

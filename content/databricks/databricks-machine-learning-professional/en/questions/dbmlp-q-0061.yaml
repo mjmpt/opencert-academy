@@ -1,0 +1,43 @@
+id: dbmlp-q-0061
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A payment gateway needs a fraud decision before it authorizes each transaction. It sends one feature record per request and expects a response immediately.
+question: Which scoring pattern fits?
+options:
+- id: a
+  text: A nightly batch inference job
+- id: b
+  text: A streaming table refresh followed by manual export
+- id: c
+  text: A notebook job scheduled every minute
+- id: d
+  text: A low-latency Model Serving endpoint
+explanation:
+  correct: Real-time serving exposes a REST endpoint for low-latency decisions during a request.
+  wrong:
+    a: Nightly batch output cannot return a decision during authorization.
+    b: A refresh and manual export is not a request-time inference interface.
+    c: A scheduled notebook does not provide the required synchronous response.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/concepts/ml-lifecycle
+  title: Machine learning lifecycle
+  checked: '2026-12-19'
+  expect:
+  - Real-time serving
+  - REST endpoint
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

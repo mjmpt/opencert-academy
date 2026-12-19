@@ -1,0 +1,20 @@
+id: dbmlp-q-0003
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 保険会社は保険地域ごとに補正曲線をfitします。一部地域の行数は他よりかなり多くなります。
+question: グループ化したpandas関数で管理すべきリスクは何ですか？
+options:
+- id: a
+  text: 各グループが自動的に複数の独立したpandas呼び出しに分割される
+- id: b
+  text: 処理前に全グループがdriverへ集められる
+- id: c
+  text: 1グループの全行がメモリへ読み込まれ、偏りでworkerのメモリを使い切る可能性がある
+- id: d
+  text: maxRecordsPerBatchが各グループの行数を制限する
+explanation:
+  correct: grouped applyInPandasはグループ全体をメモリへ読み込みます。偏った大規模グループはworkerのメモリを使い切る可能性があります。
+  wrong:
+    a: グループはグループ単位で処理され、独立呼び出しに自動分割されません。
+    b: この分散APIは全行をdriverに集めません。
+    d: maxRecordsPerBatchはグループデータには適用されません。

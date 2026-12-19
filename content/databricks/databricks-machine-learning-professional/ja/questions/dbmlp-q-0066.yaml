@@ -1,0 +1,20 @@
+id: dbmlp-q-0066
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: loan outcome timestampがlabel観測時刻です。account balance featureには複数の過去更新と後日の修正値があります。
+question: trainingにはどの値を使いますか？
+options:
+- id: a
+  text: label timestampより前の最新balance update
+- id: b
+  text: 最も正確なので後日の修正値
+- id: c
+  text: source tableの現在最新balance
+- id: d
+  text: 全balance versionの平均
+explanation:
+  correct: point-in-time correctnessではlabel timestampより前に利用可能な最新feature値を使います。
+  wrong:
+    b: 後日の修正はlabel観測時には利用できません。
+    c: 現在値に未来情報が含まれる可能性があります。
+    d: 後日の値の平均は情報漏えいとなり過去状態を表しません。

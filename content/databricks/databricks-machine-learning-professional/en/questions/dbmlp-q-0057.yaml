@@ -1,0 +1,43 @@
+id: dbmlp-q-0057
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A recommendation model needs the latest user preferences at request time. The features are computed in Databricks and must be available to an online endpoint.
+question: Which preparation step is needed?
+options:
+- id: a
+  text: Query the historical source table from the client for every request
+- id: b
+  text: Save the latest preferences in a notebook variable
+- id: c
+  text: Add the preferences to the model registry description
+- id: d
+  text: Sync the features to an Online Feature Store and serve them through the appropriate endpoint
+explanation:
+  correct: Online workflows publish feature values to an Online Feature Store for low-latency serving and lookup.
+  wrong:
+    a: A client-side source query bypasses the intended online serving path.
+    b: Notebook variables are not durable feature storage.
+    c: Registry descriptions do not store queryable online feature values.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-1.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/feature-store/online-workflows
+  title: Use features in online workflows
+  checked: '2026-12-19'
+  expect:
+  - Online Feature Store
+  - sync
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

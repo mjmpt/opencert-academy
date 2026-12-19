@@ -1,0 +1,44 @@
+id: dbmlp-q-0020
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A serving endpoint started timing out after a release. The team needs to determine whether traffic volume rose, requests slowed, or errors increased.
+question: Which data should it inspect first?
+options:
+- id: a
+  text: Model feature importance from the training notebook
+- id: b
+  text: The model registry description and training tags
+- id: c
+  text: The latest snapshot profile of the training table
+- id: d
+  text: Built-in endpoint health metrics for latency, request rate, and error rate
+explanation:
+  correct: Serving endpoint metrics expose latency, request rate, and error rate for diagnosing endpoint health.
+  wrong:
+    a: Feature importance does not explain endpoint traffic or service errors.
+    b: Registry metadata does not show current serving latency or request failures.
+    c: A training-table snapshot does not report serving endpoint health.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-2.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+answer:
+- d
+sources:
+- url: https://docs.databricks.com/gcp/en/machine-learning/model-serving/monitor-diagnose-endpoints
+  title: Monitor Model Serving endpoints
+  checked: '2026-12-19'
+  expect:
+  - latency
+  - request rate
+  - error rate
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

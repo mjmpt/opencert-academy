@@ -1,0 +1,43 @@
+id: dbmlp-q-0021
+exam: databricks-machine-learning-professional
+lang: en
+scenario: A team wants to send 5% of production traffic to a new custom model version while the existing version continues to serve the rest.
+question: Which rollout mechanism supports this?
+options:
+- id: a
+  text: Two served entities on one endpoint with a traffic split
+- id: b
+  text: Replace the existing version before collecting any new-version results
+- id: c
+  text: Create one endpoint per request and choose randomly in the client
+- id: d
+  text: Run the candidate as a batch job and infer online behavior
+explanation:
+  correct: An endpoint can host multiple custom model served entities and assign a traffic percentage to each for a gradual rollout.
+  wrong:
+    b: Replacing the current version removes the live comparison and increases rollout risk.
+    c: A new endpoint per request is not a stable managed traffic split.
+    d: Batch results do not directly measure the candidate under online request traffic.
+exam_version: Exam published September 30, 2025; guide updated September 30, 2025
+objective_ids:
+- dbmlp-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+answer:
+- a
+sources:
+- url: https://docs.databricks.com/aws/en/machine-learning/model-serving/serve-multiple-models-to-serving-endpoint
+  title: Serve multiple models to a model serving endpoint
+  checked: '2026-12-19'
+  expect:
+  - Traffic can be split
+  - gradually roll out
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

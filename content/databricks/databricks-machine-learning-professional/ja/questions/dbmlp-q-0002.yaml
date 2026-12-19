@@ -1,0 +1,20 @@
+id: dbmlp-q-0002
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 小売業者は新規顧客を毎日スコアリングします。学習ではfit済みStringIndexerとAssemblerをロジスティック回帰の前に使いました。
+question: バッチジョブは何を読み込むべきですか？
+options:
+- id: a
+  text: デフォルトステージの新しいEstimatorパイプライン
+- id: b
+  text: 前処理と分類器を含むfit済みPipelineModel
+- id: c
+  text: ロジスティック回帰の係数だけ
+- id: d
+  text: スコアリング行でfitした新しいIndexer
+explanation:
+  correct: fit済みPipelineModelは学習した対応関係と分類器を保ち、一貫した変換を行えます。
+  wrong:
+    a: デフォルトステージはカテゴリ対応関係を学習していません。
+    c: 係数だけでは前処理変換が欠けています。
+    d: スコアリングバッチごとのfitは番号を変える可能性があり、推論データから学習してしまいます。

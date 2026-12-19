@@ -1,0 +1,20 @@
+id: dbmlp-q-0031
+exam: databricks-machine-learning-professional
+lang: ja
+scenario: 医療model全体のprecisionは安定していますが、ある施設で低下しています。分析担当者はその施設の行を分け、precisionが下限を下回れば責任者へ通知したいと考えています。
+question: 何を設定しますか？
+options:
+- id: a
+  text: 全体metricだけと月次手動report
+- id: b
+  text: 施設sliceとmetric条件のalert
+- id: c
+  text: sliceを測る前に施設ごとに新endpointを作る
+- id: d
+  text: monitor metricに保存されないdashboard filter
+explanation:
+  correct: sliceは定義済み部分集合のmetricを計算し、alertは選択metricの条件を通知できます。
+  wrong:
+    a: 全体metricでは施設固有の性能変化が隠れます。
+    c: 施設別monitoring metricのためにendpointを分ける必要はありません。
+    d: dashboard filterだけではmonitor sliceやalert設定になりません。

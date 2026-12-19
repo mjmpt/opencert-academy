@@ -1,0 +1,20 @@
+id: dbmlp-q-0061
+exam: databricks-machine-learning-professional
+lang: ko
+scenario: 결제 게이트웨이는 각 거래 승인 전에 사기 결정을 반환해야 합니다. 요청마다 특징 레코드 하나를 보내고 즉시 응답을 기대합니다.
+question: 어떤 점수화 패턴이 적절합니까?
+options:
+- id: a
+  text: 야간 배치 추론 작업
+- id: b
+  text: 스트리밍 테이블 새로 고침 후 수동 내보내기
+- id: c
+  text: 매분 예약된 노트북 작업
+- id: d
+  text: 저지연 Model Serving 엔드포인트
+explanation:
+  correct: 실시간 서빙은 요청 중 저지연 결정을 위한 REST 엔드포인트를 제공합니다.
+  wrong:
+    a: 야간 배치 출력은 승인 시점에 결정을 반환할 수 없습니다.
+    b: 새로 고침 후 수동 내보내기는 요청 시점 추론 인터페이스가 아닙니다.
+    c: 예약 노트북은 필요한 동기 응답을 제공하지 않습니다.
