@@ -1,6 +1,6 @@
 # OpenCert Academy
 
-[Study at OpenCert Academy](https://opencertacademy.org/) for free in your browser. Choose a certification and language, read lessons and take timed practice exams. No account or installation is required.
+[OpenCert Academy](https://opencertacademy.org/) offers free, multilingual IT certification courses. Choose an exam, follow its objectives through worked examples, and test yourself with timed practice questions. Each lesson and question links to official documentation. You can study without an account and keep your progress on your device.
 
 **For offline study**, save a course from its page while online. Your browser keeps the course and your progress on this device. Use the website for current courses. GitHub releases contain older versions.
 
@@ -17,7 +17,7 @@ OpenCert Academy aims to be the honest, free option:
 - **Free to learn.** Lessons, checkpoint quizzes and timed practice exams cost nothing.
 - **Private, no account.** Progress stays in your browser. No sign-in, no email, no cloud, no tracking.
 - **Works offline.** Save a course in the browser and study it without a connection.
-- **Course languages.** Choose your language in the site menu. Where translations are available, use the catalog language filter to find them. Each course page lists study languages and vendor exam languages separately.
+- **Course languages.** Choose your language in the site menu. Where translations are available, use the catalog language filter to find them. Each course page lists active study and exam languages separately. When a vendor withdraws an exam language, saved links to published lessons and practice questions stay available. The archive notice gives the last exam date.
 - **Traceable content.** Every item names an exam objective ID and at least one official documentation URL. A link checker fetches those URLs and confirms the expected phrases are still there.
 
 ## Use it in your browser

@@ -6,6 +6,7 @@ import (
 	"strings"
 	"testing"
 
+	"opencertacademy.com/oca/internal/content"
 	"opencertacademy.com/oca/internal/i18n"
 )
 
@@ -130,15 +131,60 @@ func TestVendorStudyLanguages(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, e := range lib.Registry.Exams {
-		langs := lib.CourseLangs(e.ID)
+		langs := lib.ActiveCourseLangs(e.ID)
 		for _, l := range e.NormalizedLanguages() {
-			// Italian SAA-C03 retires after 2026-12-31. The catalog intentionally
-			// lists the exam language without advertising an unfinished course.
-			if e.ID == "saa-c03" && l == "it" {
+			if e.ArchivedLanguages[l] != "" {
+				if slices.Contains(langs, l) {
+					t.Errorf("%s still promotes %s", e.ID, l)
+				}
 				continue
 			}
 			if !slices.Contains(langs, l) || !i18n.IsSupported(l) {
 				t.Errorf("%s: vendor language %s missing from study languages or UI", e.ID, l)
+			}
+		}
+	}
+}
+
+func TestArchivedAWSLanguages(t *testing.T) {
+	lib, err := testLibrary()
+	if err != nil {
+		t.Fatal(err)
+	}
+	c := staticEnv(t).client()
+	for id, langs := range map[string][]string{
+		"clf-c02":                {"de", "it"},
+		"aws-devops-pro":         {"ko"},
+		"aws-security-specialty": {"es", "pt-br", "zh-hans"},
+		"saa-c03":                {"it"},
+	} {
+		e := lib.Exam(id)
+		if e == nil || !e.TargetForContent || !slices.Contains(lib.ActiveCourseLangs(id), "en") {
+			t.Fatalf("%s missing active English course", id)
+		}
+		for _, lang := range langs {
+			if e.ArchivedLanguages[lang] != "2026-12-31" || slices.Contains(lib.ActiveCourseLangs(id), lang) {
+				t.Errorf("%s %s archive status", id, lang)
+			}
+			for _, raw := range e.ActiveExamLanguages() {
+				if content.NormalizeLang(raw) == lang {
+					t.Errorf("%s still offers %s", id, lang)
+				}
+			}
+			path := "/" + lang + "/exams/" + id + "/"
+			_, body := c.get(path)
+			if !strings.Contains(body, "data-archived-lang") || !strings.Contains(body, "2026-12-31") {
+				t.Errorf("%s missing archive date", path)
+			}
+			if id == "saa-c03" {
+				continue
+			} // Italian was never published.
+			if !slices.Contains(lib.CourseLangs(id), lang) {
+				t.Errorf("%s lost study content", path)
+			}
+			_, practice := c.get(path + "practice/?mode=learn")
+			if !strings.Contains(practice, "/data/q/"+lang+"/"+id+".json") {
+				t.Errorf("%s missing practice bank", path)
 			}
 		}
 	}

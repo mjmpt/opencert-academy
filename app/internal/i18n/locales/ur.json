@@ -96,6 +96,7 @@
   "course.modules": "%d ماڈیولز",
   "course.total_min": "اسباق کے %d منٹ",
   "course.exam_time": "%d منٹ کا امتحان",
+  "course.archived": "مطالعے کا محفوظ مواد۔ اس زبان میں امتحان کی آخری تاریخ %s ہے۔",
   "course.progress": "آپ کی پیش رفت",
   "course.done_of": "%d مکمل، کل %d اسباق",
   "course.continue_with": "جاری رکھیں",

@@ -480,7 +480,7 @@ func (s *Server) Export(out, base string, logf func(string, ...any)) (ExportResu
 			}
 			info := s.courseInfo(e.ID, l)
 			sc := staticCourse{Name: e.Name, Vendor: e.Vendor, Level: info.Level, Href: base + "/" + l + "/exams/" + e.ID + "/",
-				Langs: s.lib.CourseLangs(e.ID)}
+				Langs: s.lib.ActiveCourseLangs(e.ID)}
 			for _, ls := range c.Lessons {
 				sc.Lessons = append(sc.Lessons, [3]string{ls.ID, ls.Title, base + lessonPage("/"+l+"/exams/"+e.ID+"/lessons/"+ls.ID+"/")})
 			}

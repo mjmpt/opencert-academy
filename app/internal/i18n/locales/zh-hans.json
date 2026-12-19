@@ -96,6 +96,7 @@
   "course.modules": "%d 个模块",
   "course.total_min": "课时共 %d 分钟",
   "course.exam_time": "考试 %d 分钟",
+  "course.archived": "课程存档。此语言版本的最后考试日期为 %s。",
   "course.progress": "你的进度",
   "course.done_of": "已完成 %d / %d 节课",
   "course.continue_with": "继续学习",

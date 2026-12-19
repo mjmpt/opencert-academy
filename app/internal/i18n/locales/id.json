@@ -96,6 +96,7 @@
   "course.modules": "%d modul",
   "course.total_min": "%d mnt materi",
   "course.exam_time": "Ujian %d mnt",
+  "course.archived": "Arsip belajar. Tanggal terakhir ujian dalam bahasa ini adalah %s.",
   "course.progress": "Kemajuan Anda",
   "course.done_of": "%d dari %d pelajaran selesai",
   "course.continue_with": "Lanjutkan dengan",

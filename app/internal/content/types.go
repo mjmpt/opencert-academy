@@ -38,22 +38,23 @@ type Registry struct {
 }
 
 type Exam struct {
-	ID               string   `yaml:"id"`
-	Vendor           string   `yaml:"vendor"`
-	Name             string   `yaml:"name"`
-	Code             Text     `yaml:"code"`
-	Version          string   `yaml:"version"`
-	TargetForContent bool     `yaml:"target_for_content"`
-	ExamLanguages    []string `yaml:"exam_languages"`
-	LanguageNotes    string   `yaml:"language_notes"`
-	QuestionCount    Text     `yaml:"question_count"`
-	DurationMinutes  Text     `yaml:"duration_minutes"`
-	PassingScore     Text     `yaml:"passing_score"`
-	Retirement       Text     `yaml:"retirement"`
-	VersionNotes     string   `yaml:"version_notes"`
-	Checked          Text     `yaml:"checked"`
-	Sources          []string `yaml:"sources"`
-	Domains          []Domain `yaml:"domains"`
+	ID                string            `yaml:"id"`
+	Vendor            string            `yaml:"vendor"`
+	Name              string            `yaml:"name"`
+	Code              Text              `yaml:"code"`
+	Version           string            `yaml:"version"`
+	TargetForContent  bool              `yaml:"target_for_content"`
+	ExamLanguages     []string          `yaml:"exam_languages"`
+	ArchivedLanguages map[string]string `yaml:"archived_languages"` // canonical language to last test date
+	LanguageNotes     string            `yaml:"language_notes"`
+	QuestionCount     Text              `yaml:"question_count"`
+	DurationMinutes   Text              `yaml:"duration_minutes"`
+	PassingScore      Text              `yaml:"passing_score"`
+	Retirement        Text              `yaml:"retirement"`
+	VersionNotes      string            `yaml:"version_notes"`
+	Checked           Text              `yaml:"checked"`
+	Sources           []string          `yaml:"sources"`
+	Domains           []Domain          `yaml:"domains"`
 	// Aliases are other names people type for the exam ("Azure Fundamentals",
 	// "AZ900"). Search also matches the code, ID, name and vendor.
 	Aliases []string `yaml:"aliases"`

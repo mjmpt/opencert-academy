@@ -7,7 +7,7 @@
   </div>
   <progress class="readbar" data-readbar value="0" max="1000" hidden aria-hidden="true"></progress>
 </div>
-
+{{with index $e.ArchivedLanguages .Lang}}<p class="notice" data-archived-lang>{{$.T "course.archived" .}}</p>{{end}}
 <div class="wrap player">
   <details class="outline" open>
     <summary>{{.T "course.content"}} <small>{{.T "lesson.pos" .D.pos $total}}</small></summary>

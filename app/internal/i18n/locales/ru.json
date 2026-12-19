@@ -96,6 +96,7 @@
   "course.modules": "Модулей: %d",
   "course.total_min": "%d мин уроков",
   "course.exam_time": "Экзамен %d мин",
+  "course.archived": "Архив курса. Последняя дата экзамена на этом языке %s.",
   "course.progress": "Ваш прогресс",
   "course.done_of": "Пройдено уроков: %d из %d",
   "course.continue_with": "Продолжить с урока",

@@ -96,6 +96,7 @@
   "course.modules": "%dモジュール",
   "course.total_min": "レッスン合計%d分",
   "course.exam_time": "試験時間%d分",
+  "course.archived": "学習用アーカイブです。この言語での試験最終日は %s です。",
   "course.progress": "学習の進捗",
   "course.done_of": "%d / %d レッスン完了",
   "course.continue_with": "続きから学習",

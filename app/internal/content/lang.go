@@ -83,3 +83,30 @@ func contentPathLang(path string) string {
 	}
 	return ""
 }
+
+// ActiveExamLanguages keeps the vendor's regional labels in the facts panel.
+func (e *Exam) ActiveExamLanguages() []string {
+	var active []string
+	for _, raw := range e.ExamLanguages {
+		if e.ArchivedLanguages[NormalizeLang(raw)] == "" {
+			active = append(active, raw)
+		}
+	}
+	return active
+}
+
+// ActiveCourseLangs filters discovery only. Keep the complete CourseLangs
+// for bookmarked lessons, offline copies and saved practice attempts.
+func (lib *Library) ActiveCourseLangs(id string) []string {
+	e := lib.Exam(id)
+	if e == nil {
+		return nil
+	}
+	var active []string
+	for _, lang := range lib.CourseLangs(id) {
+		if e.ArchivedLanguages[lang] == "" {
+			active = append(active, lang)
+		}
+	}
+	return active
+}
