@@ -1,0 +1,43 @@
+id: ccnaauto-q-0053
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A device-list endpoint returns a valid JSON page containing 100 items and a next-page cursor. The report must include every matching device.
+question: What should the client do?
+options:
+- id: a
+  text: Increase the page size by guessing an undocumented parameter
+- id: b
+  text: Repeat the same request without using the cursor
+- id: c
+  text: Follow the documented cursor until the API indicates there are no more pages
+- id: d
+  text: Treat the first valid JSON page as the full inventory
+answer:
+- c
+explanation:
+  correct: A cursor signals that the collection is paginated; follow the documented continuation mechanism to completion.
+  wrong:
+    a: Undocumented parameters can be rejected or return unpredictable results.
+    b: Repeating the same page does not advance through the collection.
+    d: A valid response can still be only one page of the result set.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-7/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - GET requests are in JSON format
+  - task-based response architecture
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

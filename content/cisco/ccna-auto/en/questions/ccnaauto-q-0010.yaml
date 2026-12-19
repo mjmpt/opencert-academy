@@ -1,0 +1,42 @@
+id: ccnaauto-q-0010
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A function that evaluates maintenance eligibility is difficult to test because it also opens a controller session and sends configuration commands.
+question: Which design change most directly makes the decision logic suitable for a unit test?
+options:
+- id: a
+  text: Separate the pure eligibility decision from the component that connects to the controller
+- id: b
+  text: Combine parsing, eligibility, and deployment in one function
+- id: c
+  text: Remove assertions so the test cannot fail when the controller is offline
+- id: d
+  text: Make the unit test connect to a production controller for every input case
+answer:
+- a
+explanation:
+  correct: Separating decision logic from network side effects allows controlled inputs to test the rule without changing or contacting a device.
+  wrong:
+    b: Combining responsibilities increases dependencies and makes isolated tests harder.
+    c: Without assertions, the test does not verify expected behavior.
+    d: Production access is unnecessary for a unit test and risks unintended changes.
+sources:
+- url: https://developer.cisco.com/docs/pyats/introduction/
+  title: Introduction to pyATS and Genie
+  checked: 2026-12-19
+  expect:
+  - data-driven and reusable testing
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

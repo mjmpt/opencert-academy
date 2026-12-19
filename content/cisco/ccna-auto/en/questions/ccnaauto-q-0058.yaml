@@ -1,0 +1,43 @@
+id: ccnaauto-q-0058
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A controller reports that it accepted a network policy deployment, but the operator needs to know whether the devices applied it.
+question: Which evidence should the automation collect?
+options:
+- id: a
+  text: The same task ID from an unrelated compute platform
+- id: b
+  text: Only the HTTP status from the initial request
+- id: c
+  text: The task's terminal state and device deployment results, then a read-back of the relevant state
+- id: d
+  text: A screenshot of the policy name before deployment
+answer:
+- c
+explanation:
+  correct: Acceptance is distinct from completion. Verify the task and the resulting device state.
+  wrong:
+    a: Task identifiers are scoped to their issuing platform.
+    b: The initial status may only show that work was accepted.
+    d: An object existing does not prove deployment.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET request to the task URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

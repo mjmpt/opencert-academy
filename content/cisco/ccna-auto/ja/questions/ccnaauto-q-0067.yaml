@@ -1,0 +1,22 @@
+id: ccnaauto-q-0067
+exam: ccna-auto
+lang: ja
+scenario: tokenでsecurity organization dataは読めますが、userやroleを変更できません。
+question: 文書化access modelに最も合う説明はどれですか？
+options:
+- id: a
+  text: 割り当てroleは情報照会を許しても管理変更は許さない場合がある
+- id: b
+  text: read成功後は上限なくwriteを再試行すべき
+- id: c
+  text: 不足権限を得るためtokenをURLへ送る
+- id: d
+  text: 有効なBearer tokenには必ずadministrator権限がある
+answer:
+- a
+explanation:
+  correct: Security Cloud Controlではroleがkeyで実行できるAPI操作を決めます。
+  wrong:
+    b: write反復でrole権限は増えず副作用が起きる場合があります。
+    c: 資格情報の置き場所でroleは変わらず、URL secretは漏えいする可能性があります。
+    d: Bearer形式はadministrator権限を意味しません。

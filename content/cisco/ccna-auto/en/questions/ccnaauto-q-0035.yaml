@@ -1,0 +1,42 @@
+id: ccnaauto-q-0035
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A controller returns a device inventory in multiple documented pages. The fourth page request fails after three pages were saved. The audit report is about to be generated.
+question: How should the job report its result?
+options:
+- id: a
+  text: Mark the run incomplete and report the partial count until the missing page is safely retrieved
+- id: b
+  text: Report the three saved pages as the complete organization inventory
+- id: c
+  text: Repeat the first page indefinitely without recording the failure
+- id: d
+  text: Drop the page count and describe the run as successful because each saved page parsed
+answer:
+- a
+explanation:
+  correct: A run is complete only after every required page is retrieved and validated. Preserve partial progress but do not label it a complete inventory.
+  wrong:
+    b: The fourth page may contain required records.
+    c: Repeating the first page does not retrieve the missing page and hides the failure.
+    d: Valid pages do not prove that the entire result set was collected.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/devices/
+  title: Devices, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - Using query params it is possible to filter the results
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

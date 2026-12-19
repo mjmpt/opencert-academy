@@ -1,0 +1,55 @@
+id: ccnaauto-q-0090
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-5.8
+- ccnaauto-5.9
+- ccnaauto-5.10
+- ccnaauto-5.11
+- ccnaauto-5.12
+- ccnaauto-5.13
+- ccnaauto-5.14
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An Ansible playbook targets a broad host group, runs a shell wrapper, and sends a RESTCONF update. Its diff also removes a condition.
+question: What should a reviewer do first?
+options:
+- id: a
+  text: Approve because YAML parses successfully
+- id: b
+  text: Ignore the diff context because only added lines can change behavior
+- id: c
+  text: Assume the shell wrapper stops on every error and the RESTCONF path is valid
+- id: d
+  text: Trace effective inventory scope and condition changes, inspect the model path, and verify failure handling before execution
+answer:
+- d
+explanation:
+  correct: Scope, flow, model path, and error behavior must be understood; syntax validity alone is insufficient.
+  wrong:
+    a: Parsing checks syntax but does not prove target scope or operational safety.
+    b: Removed conditions and context can widen behavior.
+    c: Bash failure behavior and model support need inspection.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/ansible/
+  title: Ansible, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - Playbooks specify a list of tasks
+  - Inventory is the representation of information about hosts
+- url: https://developer.cisco.com/docs/cisco-netconf-and-rest-device-management-api-documentation/
+  title: Cisco NETCONF and REST Device Management API Documentation
+  checked: 2026-12-19
+  expect:
+  - YANG models
+  - 'NETCONF: XML'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ccnaauto-q-0049
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A controller accepts a configuration POST and returns a task URL before devices finish applying the change.
+question: What should the client do next?
+options:
+- id: a
+  text: Report success as soon as the POST returns any 2xx status
+- id: b
+  text: Treat the task URL as a webhook callback to the client
+- id: c
+  text: Repeat the POST until the task URL disappears
+- id: d
+  text: Poll the documented task resource at a bounded interval and verify its terminal state
+answer:
+- d
+explanation:
+  correct: The task reference separates request acceptance from completion. The client must inspect final status using the documented task operation.
+  wrong:
+    a: A 2xx acceptance response may not mean that device deployment completed.
+    b: A returned task URL is a resource to query, not necessarily a callback endpoint.
+    c: Repeating a write can create duplicate work and is not the task-status mechanism.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - task-based response architecture
+  - GET request to the task URL
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

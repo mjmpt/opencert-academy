@@ -1,0 +1,42 @@
+id: ccnaauto-q-0024
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.8
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A developer wants a local copy of the team's network automation repository before making a change.
+question: Which Git operation should the developer use first?
+options:
+- id: a
+  text: Run `git clone` with the approved repository URL
+- id: b
+  text: Run `git rm` to initialize the working directory
+- id: c
+  text: Run `git diff` to create the local repository
+- id: d
+  text: Run `git push` to download the project history
+answer:
+- a
+explanation:
+  correct: '`git clone` creates a local copy of an existing repository and configures a remote reference.'
+  wrong:
+    b: Remove stages a tracked file deletion.
+    c: Diff displays changes and does not create a repository.
+    d: Push sends local commits to a remote.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - complete copy of the repository
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

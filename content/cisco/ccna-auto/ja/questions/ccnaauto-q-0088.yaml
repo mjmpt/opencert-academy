@@ -1,0 +1,22 @@
+id: ccnaauto-q-0088
+exam: ccna-auto
+lang: ja
+scenario: teamはAPI-backed cloud resourceを作り、service intentに沿ってnetwork deviceを設定し、既存toolにない独自validationを実行します。
+question: 最も適切なtool分担はどれですか？
+options:
+- id: a
+  text: pyATSはnetwork test frameworkなので全cloud resourceをprovisionする
+- id: b
+  text: 適するresource lifecycleにTerraform、network設定にNSOまたはAnsible、独自validationに試験済みPython API scriptを使う
+- id: c
+  text: cloud resource、network変更、validationを一つのraw CLI commandで行う
+- id: d
+  text: 全操作をBashで行い全stateをcommand historyへ保存する
+answer:
+- b
+explanation:
+  correct: 宣言的provisioning、network orchestrationまたはtask、限定custom validationとresourceに合わせtoolを選びます。
+  wrong:
+    a: pyATSはnetwork試験とautomationが中心で、全cloud lifecycle用ではありません。
+    c: raw command一つでは適切なlifecycle、validation、複数platform制御を提供しません。
+    d: command historyは管理されたinfrastructure stateでも安全なsecret保管でもありません。

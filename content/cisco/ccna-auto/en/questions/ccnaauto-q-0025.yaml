@@ -1,0 +1,42 @@
+id: ccnaauto-q-0025
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.8
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer staged a template and a test but wants to verify exactly what will enter the next commit before recording it.
+question: Which command displays the staged changes relative to the current commit?
+options:
+- id: a
+  text: '`git push`'
+- id: b
+  text: '`git switch -c`'
+- id: c
+  text: '`git diff --cached`'
+- id: d
+  text: '`git clone`'
+answer:
+- c
+explanation:
+  correct: '`git diff --cached` compares staged content with the current commit.'
+  wrong:
+    a: Push shares local commits with a remote.
+    b: Switch with `-c` creates and checks out a branch.
+    d: Clone creates a local copy of a repository.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - track changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

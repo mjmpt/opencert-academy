@@ -1,0 +1,22 @@
+id: ccnaauto-q-0090
+exam: ccna-auto
+lang: ja
+scenario: Ansible playbookは広いhost groupを対象にshell wrapperを実行し、RESTCONF updateを送ります。diffでは条件も削除されています。
+question: review担当者が最初に行うことはどれですか？
+options:
+- id: a
+  text: YAML parse成功なのでapproveする
+- id: b
+  text: 追加行だけが挙動変更するのでdiff contextを無視する
+- id: c
+  text: shell wrapperは全errorで停止しRESTCONF pathも有効と仮定する
+- id: d
+  text: effective inventory範囲と条件変更を追い、model pathを調べ、実行前に失敗処理を確認する
+answer:
+- d
+explanation:
+  correct: 範囲、flow、model path、error動作の理解が必要で、構文有効だけでは不十分です。
+  wrong:
+    a: parseは構文確認であり対象範囲や安全性を証明しません。
+    b: 削除条件とcontextが挙動範囲を広げる場合があります。
+    c: Bash失敗動作とmodel対応を調査する必要があります。

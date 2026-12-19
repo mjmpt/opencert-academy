@@ -1,0 +1,22 @@
+id: ccnaauto-q-0072
+exam: ccna-auto
+lang: ja
+scenario: エンジニアはCatalyst Center操作の必須fieldと応答schemaを正確に調べる必要があります。
+question: 最初に参照するDevNet resourceはどれですか？
+options:
+- id: a
+  text: 正しいCatalyst Center版のAPI操作reference
+- id: b
+  text: API操作詳細のないsandbox予約ページ
+- id: c
+  text: endpointと版が不明なcode sample
+- id: d
+  text: 別controller版向けcommunity回答
+answer:
+- a
+explanation:
+  correct: API referenceがparameter、応答形式、版固有動作を定義します。
+  wrong:
+    b: sandboxは環境を提供しますがendpoint referenceの代わりではありません。
+    c: 版不明sampleは稼働controllerと一致しない場合があります。
+    d: community回答は古い可能性があり、操作契約ではありません。

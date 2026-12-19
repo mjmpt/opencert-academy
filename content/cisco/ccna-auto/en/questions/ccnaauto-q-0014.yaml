@@ -1,0 +1,42 @@
+id: ccnaauto-q-0014
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team has short iterations, but every change waits five weeks for the same security review. Engineers propose adding more iterations to improve delivery speed.
+question: Which response best applies lean thinking?
+options:
+- id: a
+  text: Increase the number of simultaneous changes so reviewers receive more work at once
+- id: b
+  text: Remove all security review because lean work avoids approvals
+- id: c
+  text: Treat the delay as solved because the team already uses iterations
+- id: d
+  text: Make the queue visible and examine whether earlier review of small design slices can reduce waiting without removing required controls
+answer:
+- d
+explanation:
+  correct: Lean looks for flow constraints and waste. Making the queue visible can help reduce avoidable waiting while preserving controls needed to protect the network.
+  wrong:
+    a: More work in progress can increase queues and waiting.
+    b: Lean does not require removing safeguards that manage operational risk.
+    c: An iterative schedule does not remove a separate review bottleneck.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-devops.html
+  title: What is DevOps?
+  checked: 2026-12-19
+  expect:
+  - DevOps is an approach that focuses on integration and collaboration
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: ccnaauto-q-0043
+exam: ccna-auto
+lang: ja
+scenario: Catalyst CenterのPOST応答にタスク識別子があり、自動化は設定変更を完了と報告しようとしています。
+question: クライアントは先に何をすべきですか？
+options:
+- id: a
+  text: 文書化されたタスク参照をたどり、最終ステータスを確認する
+- id: b
+  text: 2xx応答は必ず処理完了を示すためボディを無視する
+- id: c
+  text: ボディが空になるまでPOSTを繰り返す
+- id: d
+  text: タスク識別子をHTTPヘッダー名として扱う
+explanation:
+  correct: Catalyst CenterのPUT、POST、DELETEはタスク応答を使います。完了と報告する前にタスク結果を確認します。
+  wrong:
+    b: 成功受付後にタスク処理が続く場合があります。
+    c: POSTを繰り返すと状態変更が重複する可能性があります。
+    d: ボディのタスク識別子はデータであり、ヘッダー名ではありません。

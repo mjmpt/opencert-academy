@@ -1,0 +1,22 @@
+id: ccnaauto-q-0054
+exam: ccna-auto
+lang: ja
+scenario: Catalyst Center SDK method名は機器onboarding依頼に合いそうですが、controllerは最近upgradeされています。
+question: methodを使う前に何を確認しますか？
+options:
+- id: a
+  text: method名にonboardingがあるかだけを見る
+- id: b
+  text: SDK packageとcontrollerの版対応を確認し、method signatureとAPI操作を照合する
+- id: c
+  text: 個人の本番tokenで動くか確認する
+- id: d
+  text: SDKがAPI認可を省略できるか確認する
+answer:
+- b
+explanation:
+  correct: SDK対応範囲とmethod動作は版付きです。互換性を確認し、SDK referenceとAPI操作を照合します。
+  wrong:
+    a: 似た名前だけでは必要な挙動やparameterを保証しません。
+    c: 個人tokenで本番試験するのは安全でなく、版対応の根拠にもなりません。
+    d: SDKでもAPI認証と認可は必要です。

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0065
+exam: ccna-auto
+lang: ja
+scenario: collaboration botが同じmessage eventの重複webhookを受信しました。
+question: 後続投稿の重複をどう防ぎますか？
+options:
+- id: a
+  text: eventを検証し、処理前にproviderのevent IDで重複排除する
+- id: b
+  text: eventをAPI key更新要求として扱う
+- id: c
+  text: retryを遅らせないよう認証を無効にする
+- id: d
+  text: callbackをすべて信頼し、すぐ返信する
+answer:
+- a
+explanation:
+  correct: webhookは重複配信されるため送信元を検証し、文書化event identityで重複排除します。
+  wrong:
+    b: collaboration eventは資格情報更新操作ではありません。
+    c: 認証はcallback保護に必要であり無効化しません。
+    d: 無条件処理はmessage重複を作る場合があります。

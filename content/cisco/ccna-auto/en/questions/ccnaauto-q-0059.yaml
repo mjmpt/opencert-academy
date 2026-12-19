@@ -1,0 +1,43 @@
+id: ccnaauto-q-0059
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A read-only inventory API works, but a policy write returns 403 for the same account.
+question: What should be checked?
+options:
+- id: a
+  text: Whether the inventory response includes a hostname
+- id: b
+  text: Whether the client can query DNS for the controller
+- id: c
+  text: Whether a different platform accepts the account's token
+- id: d
+  text: Whether the account role grants the documented write permission for that operation
+answer:
+- d
+explanation:
+  correct: Read access does not imply write authorization. Compare the role with the operation's required permissions.
+  wrong:
+    a: An inventory field does not grant permission to modify a policy.
+    b: A successful inventory call shows the API is reachable; DNS is not the permission issue.
+    c: Credentials are platform-specific and this response concerns the current API.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/authentication/
+  title: Authentication, Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - permissions granted by the role
+  - API keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

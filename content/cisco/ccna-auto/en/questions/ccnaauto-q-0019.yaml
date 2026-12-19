@@ -1,0 +1,42 @@
+id: ccnaauto-q-0019
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.6
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A platform sends a REST notification to an operations endpoint when a selected network event occurs. The endpoint was registered as a listener.
+question: Which pattern relationship does this describe?
+options:
+- id: a
+  text: A synchronous function call guarantees the listener has completed all later work
+- id: b
+  text: An event source notifies a subscribed observer when the selected event occurs
+- id: c
+  text: A class inherits its data from every event consumer
+- id: d
+  text: A view directly owns and renders all controller state
+answer:
+- b
+explanation:
+  correct: A registered listener subscribes to notifications from an event source, which is an Observer-like relationship.
+  wrong:
+    a: A notification does not guarantee completion of later listener work.
+    c: Inheritance is unrelated to event subscription.
+    d: This describes neither event subscription nor MVC state ownership.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/event-management/
+  title: Event Management, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - subscribed by a notification listener
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

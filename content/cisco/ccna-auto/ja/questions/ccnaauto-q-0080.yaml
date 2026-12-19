@@ -1,0 +1,22 @@
+id: ccnaauto-q-0080
+exam: ccna-auto
+lang: ja
+scenario: 会社は機密処理をprivate環境に残し、burst分析にpublic cloudを使い、低latency componentをdevice近くで動かします。
+question: このarchitectureはどう分類しますか？
+options:
+- id: a
+  text: 場所でpackageが決まるためbare-metal展開
+- id: b
+  text: public cloudを一部使うと全所有方式が変わるためpublic cloudのみ
+- id: c
+  text: hybrid cloudはimage形式を示すためcontainer展開
+- id: d
+  text: workload別に配置を選び、edge componentを含むhybrid cloud構成
+answer:
+- d
+explanation:
+  correct: privateとpublic環境を接続したhybrid構成で、device近傍componentはedge配置パターンです。
+  wrong:
+    a: bare metalは実行形態でありcloud所有modelではありません。
+    b: public cloud利用でもprivate環境は残ります。
+    c: hybrid cloudは接続環境を示しcontainer形式ではありません。

@@ -1,0 +1,43 @@
+id: ccnaauto-q-0038
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A request to create a network object returns HTTP 409. The operator suspects another workflow created the object first.
+question: What should the client do before retrying the create request?
+options:
+- id: a
+  text: Treat 409 as a DNS failure and change the resolver
+- id: b
+  text: Inspect the current resource and use the API's documented conflict handling
+- id: c
+  text: Assume 409 means the server is temporarily unavailable
+- id: d
+  text: Repeat the identical create request in a tight loop
+answer:
+- b
+explanation:
+  correct: 409 Conflict indicates a conflict with existing state. Inspect the resource and follow the API's documented behavior before deciding whether to update or stop.
+  wrong:
+    a: A DNS failure occurs before an HTTP response is received.
+    c: A server availability problem is represented by a 5xx response, not generally 409.
+    d: A repeated identical request may continue to conflict and create unnecessary load.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/errors-and-troubleshooting/
+  title: Security Cloud Control API response codes and errors
+  checked: 2026-12-19
+  expect:
+  - '409'
+  - Conflict
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

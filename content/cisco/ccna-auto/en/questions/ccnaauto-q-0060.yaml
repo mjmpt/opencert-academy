@@ -1,0 +1,43 @@
+id: ccnaauto-q-0060
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An automation job must inspect a UCS server profile and its association before changing firmware policy.
+question: Which Cisco platform model is the appropriate starting point?
+options:
+- id: a
+  text: A Webex message resource
+- id: b
+  text: A Catalyst Center device-list filter as the source of profile settings
+- id: c
+  text: Intersight's compute infrastructure and profile resources
+- id: d
+  text: A Meraki webhook registration
+answer:
+- c
+explanation:
+  correct: Intersight exposes APIs for connected infrastructure including UCS and its management resources.
+  wrong:
+    a: Webex manages collaboration resources, not UCS profiles.
+    b: Network inventory does not define compute profile ownership.
+    d: A webhook subscription is not a compute lifecycle API.
+sources:
+- url: https://developer.cisco.com/docs/intersight/
+  title: Intersight API Overview
+  checked: 2026-12-19
+  expect:
+  - Cisco UCS
+  - physical and virtual infrastructure
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

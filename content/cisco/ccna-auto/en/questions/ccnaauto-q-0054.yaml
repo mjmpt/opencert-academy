@@ -1,0 +1,43 @@
+id: ccnaauto-q-0054
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Catalyst Center SDK method name appears to match a device-onboarding request, but the installed controller was upgraded recently.
+question: What should the developer verify before using the method?
+options:
+- id: a
+  text: Only whether the method name contains the word onboarding
+- id: b
+  text: SDK package and controller version support, then the method signature and documented operation
+- id: c
+  text: Whether the method works against a personal production token
+- id: d
+  text: Whether the SDK can skip API authorization
+answer:
+- b
+explanation:
+  correct: SDK coverage and method behavior are versioned. Confirm compatibility and compare the SDK reference with the API operation.
+  wrong:
+    a: A similar name does not prove that the method has the needed behavior or parameters.
+    c: Production testing with a personal token is unsafe and does not establish version support.
+    d: An SDK does not remove API authentication or authorization requirements.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Quickstart, Cisco Catalyst Center SDK
+  checked: 2026-12-19
+  expect:
+  - CatalystCenterAPI
+  - API operations using simple terms aligned with the API docs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

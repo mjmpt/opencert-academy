@@ -1,0 +1,43 @@
+id: ccnaauto-q-0023
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A commit containing an API token was pushed to a remote repository. The engineer removes the token in a new commit and asks whether the credential is safe.
+question: What should the team do?
+options:
+- id: a
+  text: Rename the branch so earlier commits cannot be accessed
+- id: b
+  text: Treat the token as exposed, revoke or rotate it, and follow the secret-removal process for repository history
+- id: c
+  text: Keep the token active but mark the commit message as private
+- id: d
+  text: Assume the token is safe because the latest version no longer contains it
+answer:
+- b
+explanation:
+  correct: A later deletion does not remove a secret from earlier commits. Rotate the credential and use the approved process to handle exposed repository history.
+  wrong:
+    a: Renaming a branch does not erase the commit object.
+    c: A commit message does not protect a credential stored in repository content.
+    d: The secret can remain in repository history and may already have been copied.
+sources:
+- url: https://netascode.cisco.com/docs/guides/branch/02_understanding-iac/
+  title: Infrastructure as Code Fundamentals, Network as Code
+  checked: 2026-12-19
+  expect:
+  - Version Control
+  - track changes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

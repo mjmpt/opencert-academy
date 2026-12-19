@@ -1,0 +1,43 @@
+id: ccnaauto-q-0064
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Webex migration project has a Cisco DevNet guide that describes using a REST API and access tokens.
+question: Which source should define the current endpoint and request fields for the new integration?
+options:
+- id: a
+  text: The current Webex API reference for the exact operation and version
+- id: b
+  text: A Cisco network controller API with a similar resource name
+- id: c
+  text: An old XML example copied without checking the REST operation
+- id: d
+  text: A forum post that omits the authorization scope
+answer:
+- a
+explanation:
+  correct: Use the current product API reference for the precise Webex operation, fields, and authorization requirements.
+  wrong:
+    b: A similar name in another product does not define Webex behavior.
+    c: A legacy XML sample does not define the new REST contract.
+    d: An incomplete forum example is not authoritative API documentation.
+sources:
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - newer Webex REST APIs
+  - Getting Started with the Webex API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

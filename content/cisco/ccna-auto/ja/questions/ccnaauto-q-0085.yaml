@@ -1,0 +1,22 @@
+id: ccnaauto-q-0085
+exam: ccna-auto
+lang: ja
+scenario: Bash起動scriptがweb applicationを立ち上げます。DNSはservice名を解決しますが、clientはload balancer経由で接続できません。
+question: 最も適切な診断と運用方法はどれですか？
+options:
+- id: a
+  text: testを外しoperatorごとに異なる起動方法にする
+- id: b
+  text: 全inbound portを開け、全forwarded headerを信頼する
+- id: c
+  text: DNS成功でbackend到達性も証明されたと考えsecretをterminalへ表示する
+- id: d
+  text: listener、firewall flow、proxyとload balancer health、script exit statusを確認し、setupを反復可能にしてhealthを報告する
+answer:
+- d
+explanation:
+  correct: DNS、transport、policy、backend healthは別です。安全なBash setupは失敗確認と反復運用を支援します。
+  wrong:
+    a: feedbackと標準setupの削除は信頼できるDevOpsに逆行します。
+    b: 広範囲accessと未検証forwarding headerはriskを高めます。
+    c: 名前解決はport到達を証明せず、secretを表示してはいけません。

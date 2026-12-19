@@ -1,0 +1,22 @@
+id: ccnaauto-q-0053
+exam: ccna-auto
+lang: ja
+scenario: 機器一覧endpointが100件を含む有効なJSON pageとnext-page cursorを返しました。報告には一致する全機器が必要です。
+question: clientはどうすべきですか？
+options:
+- id: a
+  text: 未文書化parameterを推測してpage sizeを増やす
+- id: b
+  text: cursorを使わず同じ要求を繰り返す
+- id: c
+  text: APIが残りなしを示すまで文書化cursorをたどる
+- id: d
+  text: 最初の有効JSON pageを全inventoryとして扱う
+answer:
+- c
+explanation:
+  correct: cursorはcollectionがページ分割された合図です。文書化された継続方法で最後まで取得します。
+  wrong:
+    a: 未文書化parameterは拒否または予測不能な結果になる場合があります。
+    b: 同じpageを再要求してもcollectionの次へ進みません。
+    d: 有効応答でも結果集合の1pageだけの場合があります。

@@ -1,0 +1,46 @@
+id: ccnaauto-q-0097
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.6
+- ccnaauto-6.7
+- ccnaauto-6.8
+- ccnaauto-6.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An API client rejects a valid server certificate, its logs have inconsistent timestamps, and SNMP polling from the management host also fails.
+question: Which checks best address these symptoms?
+options:
+- id: a
+  text: Change the DNS record to port 123 and send SNMP over HTTPS
+- id: b
+  text: Check NTP reachability and clock, TLS trust and hostname, and the documented SNMP UDP 161 path and policy
+- id: c
+  text: Disable TLS verification and open every UDP port
+- id: d
+  text: Assume the symptoms share one credential and reuse the API token for SNMP
+answer:
+- b
+explanation:
+  correct: Time affects certificate validation and log correlation; SNMP polling has its own protocol and port requirements.
+  wrong:
+    a: An address record maps a name to an address. Changing that record cannot set the port used by an SNMP client.
+    c: Broad access and disabled verification weaken security without targeted diagnosis.
+    d: SNMP and API authentication are separate mechanisms.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/security/firepower/70/configuration/guide/fpmc-config-guide-v70/security_internet_access_and_communication_ports.pdf
+  title: Security, Internet Access, and Communication Ports, Cisco
+  checked: 2026-12-19
+  expect:
+  - Synchronize time
+  - SNMP polling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

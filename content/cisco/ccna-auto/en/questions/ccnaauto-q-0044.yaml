@@ -1,0 +1,43 @@
+id: ccnaauto-q-0044
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: 'A device-list GET returns status 200 and a body with `Content-Type: application/json`. The decoded object has a `response` field whose value is an empty array.'
+question: What is the best interpretation?
+options:
+- id: a
+  text: The empty array proves the HTTP connection failed
+- id: b
+  text: The client should parse the empty array as an asynchronous task URL
+- id: c
+  text: The response is invalid because all successful GET requests must return a non-empty array
+- id: d
+  text: The request may have succeeded with no matching devices, so validate the query scope and expected response schema
+answer:
+- d
+explanation:
+  correct: A 200 with a valid JSON collection can represent an empty result. Check the filter and organization scope before treating it as an error.
+  wrong:
+    a: The status and valid body show that an HTTP response was received.
+    b: A collection is not a task reference unless the API schema says so.
+    c: An API can return an empty collection when no resources match.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/getting-started/
+  title: Getting Started, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - result contains no devices
+  - JSON object containing the key
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

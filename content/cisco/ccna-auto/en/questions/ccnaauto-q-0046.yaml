@@ -1,0 +1,43 @@
+id: ccnaauto-q-0046
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A ThousandEyes integration runs unattended and needs an organization-managed production credential. A developer proposes using their personal OAuth token because it works in a browser test.
+question: Which action best follows the API guidance?
+options:
+- id: a
+  text: Reuse the Catalyst Center token because Cisco platforms share credentials
+- id: b
+  text: Use a scoped API key for the production integration and store it securely at runtime
+- id: c
+  text: Commit the personal token so the scheduled job can read it
+- id: d
+  text: Send the token as a query parameter so it is easier to rotate
+answer:
+- b
+explanation:
+  correct: The ThousandEyes guidance distinguishes organization API keys for production automation from user OAuth tokens used for testing, and credentials must be protected.
+  wrong:
+    a: Tokens are service-specific and cannot be assumed to work across products.
+    c: A personal token is not an appropriate production secret and source control exposes it.
+    d: URLs are commonly logged and are not a safe place for credentials.
+sources:
+- url: https://developer.cisco.com/docs/thousandeyes/authentication/
+  title: Authentication, ThousandEyes API
+  checked: 2026-12-19
+  expect:
+  - API Key for production integrations
+  - Store the credential securely
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

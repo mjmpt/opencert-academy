@@ -123,6 +123,7 @@ certs:
   # Cisco (support technician, associate, professional, expert)
   - { id: c-ccst-net, vendor: Cisco, code: CCST, name: "CCST Networking", level: 1, domains: [networking], exam: ccst-net, next: [c-ccna], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
   - { id: c-ccst-cyber, vendor: Cisco, code: CCST, name: "CCST Cybersecurity", level: 1, domains: [security], next: [c-cbrops], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
+  - { id: c-ccna-auto, vendor: Cisco, code: 200-901, name: "CCNA Automation", level: 2, domains: [networking, development], exam: ccna-auto, url: "https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnaauto.html" }
   - { id: c-ccna, vendor: Cisco, code: "200-301", name: "CCNA", level: 2, domains: [networking], exam: ccna-v2, next: [c-ccnp-ent, c-ccnp-sec], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html" }
   - { id: c-cbrops, vendor: Cisco, code: "200-201", name: "CCNA Cybersecurity", level: 2, domains: [security], exam: cbrops, next: [c-ccnp-cyber], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/index.html" }
   - { id: c-ccnp-ent, vendor: Cisco, name: "CCNP Enterprise", level: 3, domains: [networking], next: [c-ccie-ent], url: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html" }

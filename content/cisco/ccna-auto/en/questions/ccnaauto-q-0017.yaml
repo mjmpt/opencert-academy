@@ -1,0 +1,42 @@
+id: ccnaauto-q-0017
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A module named `inventory` contains record parsing. A separate `api_client` module retrieves controller responses, and the main script coordinates the workflow.
+question: What is the main benefit of this organization?
+options:
+- id: a
+  text: The inventory module automatically validates every possible controller response
+- id: b
+  text: Python no longer needs to resolve imports when modules have different names
+- id: c
+  text: Each module has a clearer responsibility and callers can reuse the parsing logic through its namespace
+- id: d
+  text: Splitting files causes all network side effects to become unit tested
+answer:
+- c
+explanation:
+  correct: Modules separate related definitions and expose a namespace such as `inventory.parse_record` for reuse.
+  wrong:
+    a: The module only applies the validation logic that its code defines.
+    b: Python still resolves imports according to the project and runtime environment.
+    d: File separation alone does not provide tests or remove side effects.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/languages-and-environments/
+  title: Languages and Environments, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - modules for use in Python programs
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

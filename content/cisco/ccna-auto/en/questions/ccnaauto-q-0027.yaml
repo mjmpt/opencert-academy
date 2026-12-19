@@ -1,0 +1,42 @@
+id: ccnaauto-q-0027
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API reference lists `GET /organizations/:organizationId/devices` to retrieve devices for one Meraki organization.
+question: How should the client use the documented path?
+options:
+- id: a
+  text: Replace the organization placeholder with a validated organization identifier and send a GET request
+- id: b
+  text: Use DELETE because the path contains a specific organization identifier
+- id: c
+  text: Send the literal colon placeholder because it is a required part of every URL
+- id: d
+  text: Move the organization identifier into the body without checking the endpoint definition
+answer:
+- a
+explanation:
+  correct: The colon notation marks a path parameter. The client supplies the real identifier and uses the documented GET method.
+  wrong:
+    b: The operation documents GET for retrieving the list.
+    c: The colon notation is a documentation placeholder.
+    d: The endpoint defines the identifier in its path, and the GET request does not require a body here.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/getting-started/
+  title: Getting Started, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - GET /organizations/:organizationId/devices
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: ccnaauto-q-0020
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.6
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A device event listener sometimes processes the same notification twice and once receives it after the device has recovered. The handler can trigger a routing change.
+question: What safeguard is most important before allowing the handler to modify the network?
+options:
+- id: a
+  text: Let the view execute the routing command before checking the event
+- id: b
+  text: Assume every notification is current and unique because it came from the platform
+- id: c
+  text: Validate current device state and make the action idempotent and authorized, with an audit record
+- id: d
+  text: Remove event identifiers so repeated notifications cannot be detected
+answer:
+- c
+explanation:
+  correct: Delayed or duplicate events can lead to unsafe repeated action. Confirm current state, enforce authorization, and make processing safely repeatable and auditable.
+  wrong:
+    a: Presentation code should not bypass validation and change controls.
+    b: Event delivery does not inherently guarantee freshness or uniqueness.
+    d: Event identifiers help detect duplicate processing.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/event-management/
+  title: Event Management, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - asynchronous notification
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

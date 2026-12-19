@@ -1,0 +1,22 @@
+id: ccnaauto-q-0078
+exam: ccna-auto
+lang: ja
+scenario: 工場collectorはWAN停止中にsensorへ応答し、eventをbufferし、回線復旧後に中央serviceへfleet分析を送ります。
+question: 要件に最も合う設計はどれですか？
+options:
+- id: a
+  text: WAN常時利用を仮定し全機能をpublic cloudだけで動かす
+- id: b
+  text: sensor近くで収集し、上限付きlocal bufferを永続化して、接続回復後に中央cloud serviceと同期する
+- id: c
+  text: 永続storageなしのcontainerを使い、切断中eventを破棄する
+- id: d
+  text: 遠隔siteのbare metal collectorに遠隔監視と復旧を設けない
+answer:
+- b
+explanation:
+  correct: Edge処理は停止中のlocal応答を支え、接続回復後に中央cloud serviceが全体処理できます。
+  wrong:
+    a: cloudのみではlocal停止要件を満たしません。
+    c: 永続化しないcontainer bufferはinstance再起動で失われる場合があります。
+    d: bare metalでも遠隔運用と復旧が必要です。

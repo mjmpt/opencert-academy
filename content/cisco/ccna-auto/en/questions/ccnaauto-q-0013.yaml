@@ -1,0 +1,43 @@
+id: ccnaauto-q-0013
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Operators discover that the first branch pilot lacks a required validation step. The team can still change its backlog before onboarding the remaining sites.
+question: Which agile characteristic is most useful here?
+options:
+- id: a
+  text: Freeze every requirement before any pilot and reject all new evidence
+- id: b
+  text: Deliver in small increments and use feedback to adjust the next planned work
+- id: c
+  text: Delay operator review until the full system is deployed to all branches
+- id: d
+  text: Skip acceptance criteria so the team can call each increment complete
+answer:
+- b
+explanation:
+  correct: Agile methods use increments and feedback to adapt the plan as the team learns.
+  wrong:
+    a: Freezing requirements would ignore relevant pilot evidence.
+    c: Frequent review is useful precisely because it exposes issues before the whole rollout.
+    d: Teams still need clear outcomes and acceptance criteria.
+sources:
+- url: https://developer.cisco.com/docs/network-automation-delivery-model/development-process/
+  title: Development process, Network Automation Delivery Model
+  checked: 2026-12-19
+  expect:
+  - flexibility
+  - changing environment
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

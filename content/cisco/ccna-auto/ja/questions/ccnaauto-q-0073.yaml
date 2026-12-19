@@ -1,0 +1,22 @@
+id: ccnaauto-q-0073
+exam: ccna-auto
+lang: ja
+scenario: 学習者はlab hardwareを買わず、Cisco product resourceの設定と照会を練習したいと考えています。
+question: 最も適したresourceはどれですか？
+options:
+- id: a
+  text: 製品taskのないport一覧
+- id: b
+  text: 別teamからcopyした本番API key
+- id: c
+  text: lab手順のないsource code style guide
+- id: d
+  text: product workflowを案内するDevNet Learning Lab
+answer:
+- d
+explanation:
+  correct: Guided learning labはproduct workflowの学習と実習を目的とします。
+  wrong:
+    a: port一覧は求める設定実習を案内しません。
+    b: 資格情報は学習resourceではなく、借用してはいけません。
+    c: style guideに実機product練習はありません。

@@ -1,0 +1,53 @@
+id: ccnaauto-q-0084
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.8
+- ccnaauto-4.9
+- ccnaauto-4.10
+- ccnaauto-4.11
+- ccnaauto-4.12
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Flask service takes a user-supplied device ID, queries a database, and renders the device name. It runs behind a reverse proxy and accepts browser session writes.
+question: Which combined control set is best?
+options:
+- id: a
+  text: Use parameterized queries, context-aware output encoding, CSRF tokens, scoped runtime secrets, and trusted proxy configuration
+- id: b
+  text: Concatenate SQL, trust the device ID as authorization, and store the API key in the URL
+- id: c
+  text: Rely on CORS alone for CSRF and expose the backend listener publicly
+- id: d
+  text: Disable TLS verification and print session tokens in Bash logs
+answer:
+- a
+explanation:
+  correct: The controls address injection, XSS, CSRF, secret handling, and safe proxy boundaries.
+  wrong:
+    b: String-built SQL risks injection, IDs do not authorize access, and URL secrets can leak.
+    c: CORS alone is not CSRF protection, and direct backend exposure bypasses the proxy boundary.
+    d: Disabling TLS and logging tokens exposes credentials.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/authentication/
+  title: Authentication, Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - API keys, passwords, secrets, and tokens
+  - Never share your credentials
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-devops.html
+  title: What Is DevOps? Cisco
+  checked: 2026-12-19
+  expect:
+  - CI/CD supports the objective
+  - frequent incremental updating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

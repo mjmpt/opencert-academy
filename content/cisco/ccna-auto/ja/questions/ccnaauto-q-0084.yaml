@@ -1,0 +1,22 @@
+id: ccnaauto-q-0084
+exam: ccna-auto
+lang: ja
+scenario: Flask serviceはuser指定device IDでdatabaseを照会し、device名をrenderします。reverse proxyの背後でbrowser session writeを受け付けます。
+question: 最適な統合controlはどれですか？
+options:
+- id: a
+  text: parameterized query、context別output encoding、CSRF token、scope付きruntime secret、trusted proxy設定を使う
+- id: b
+  text: SQLを連結しdevice IDを認可として信頼し、API keyをURLに置く
+- id: c
+  text: CSRF対策をCORSだけに頼りbackend listenerを公開する
+- id: d
+  text: TLS検証を無効にしBash logへsession tokenを出す
+answer:
+- a
+explanation:
+  correct: これらの制御はinjection、XSS、CSRF、secret保護、proxy境界に対処します。
+  wrong:
+    b: 文字列SQLはinjection危険があり、IDは認可でなくURL secretは漏えいします。
+    c: CORSだけではCSRF対策にならずbackend直公開はproxy境界を迂回します。
+    d: TLS無効化とtoken loggingは資格情報を露出します。

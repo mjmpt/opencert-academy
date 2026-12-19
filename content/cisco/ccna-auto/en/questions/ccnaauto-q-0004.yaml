@@ -1,0 +1,42 @@
+id: ccnaauto-q-0004
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Python program successfully parses an API response into a dictionary. The change ticket requires `enabled` to be a boolean, but the response contains the string `false`.
+question: What should the program do before using the value?
+options:
+- id: a
+  text: Validate the parsed type and reject or explicitly convert the value according to the data contract
+- id: b
+  text: Ignore the field because dictionaries cannot represent boolean values
+- id: c
+  text: Execute the string as Python so it becomes a boolean
+- id: d
+  text: Assume successful parsing means the response meets every application requirement
+answer:
+- a
+explanation:
+  correct: Parsing checks syntax and creates values. Application validation must check the expected type and allowed meaning before acting.
+  wrong:
+    b: Python dictionaries can store boolean values.
+    c: Untrusted input must not be executed. Use an explicit, constrained conversion if the contract allows it.
+    d: A syntactically valid response can still violate the application's schema.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Cisco Catalyst Center API quickstart
+  checked: 2026-12-19
+  expect:
+  - parsed and represented in Python using dictionaries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

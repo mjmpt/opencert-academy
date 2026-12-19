@@ -1,0 +1,42 @@
+id: ccnaauto-q-0026
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.8
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pull request has a merge conflict because two branches changed overlapping lines in a branch template. Both changes may be needed.
+question: What should the engineer do before completing the merge?
+options:
+- id: a
+  text: Inspect both changes, construct the intended combined configuration, then test and review the resolution
+- id: b
+  text: Remove both branches because Git cannot merge files with overlapping edits
+- id: c
+  text: Delete the conflict markers and keep whichever side appears first
+- id: d
+  text: Push the conflicted file directly to production so the device chooses a valid version
+answer:
+- a
+explanation:
+  correct: A merge conflict requires a deliberate resolution based on the intended result. Test and review the combined content before completing integration.
+  wrong:
+    b: Git can complete a merge after a person resolves conflicting content.
+    c: Choosing a side without understanding the change can discard required behavior.
+    d: A conflicted file must be resolved and approved before deployment.
+sources:
+- url: https://netascode.cisco.com/docs/labs/vxlan/reference/understanding-git
+  title: A brief look at Git, Network as Code
+  checked: 2026-12-19
+  expect:
+  - changes can be merged together
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: ccnaauto-q-0028
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer needs to retrieve one organization's device list using the Meraki API. The request requires an organization identifier and an API credential.
+question: Which request construction matches the documented operation?
+options:
+- id: a
+  text: Use GET but place the API credential in the JSON body instead of the documented header
+- id: b
+  text: Use POST with the credential in the URL query string and omit the organization path value
+- id: c
+  text: Use GET on the organization devices path and send the documented Bearer credential header
+- id: d
+  text: Use DELETE and put the organization identifier in the Accept header
+answer:
+- c
+explanation:
+  correct: The documented request uses GET on the organization-scoped path and an Authorization Bearer header.
+  wrong:
+    a: The documented authentication mechanism uses a header, not a JSON body.
+    b: The endpoint is a GET operation, and credentials should not be placed in the URL.
+    d: DELETE removes a resource and the Accept header does not identify the organization.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/getting-started/
+  title: Getting Started, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - 'Authorization: Bearer'
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

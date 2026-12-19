@@ -1,0 +1,22 @@
+id: ccnaauto-q-0046
+exam: ccna-auto
+lang: ja
+scenario: 無人実行のThousandEyes統合には組織管理の本番資格情報が必要です。開発者はブラウザー試験で動く個人OAuth tokenを使おうとしています。
+question: API guidanceに最も沿う対応はどれですか？
+options:
+- id: a
+  text: Cisco platformは資格情報を共有するのでCatalyst Center tokenを使う
+- id: b
+  text: 本番統合には権限を絞ったAPI keyを使い、実行時に安全に保管する
+- id: c
+  text: 定期jobが読めるよう個人tokenをcommitする
+- id: d
+  text: 更新しやすくするためtokenをquery parameterに入れる
+answer:
+- b
+explanation:
+  correct: ThousandEyes guidanceは本番自動化向け組織API keyと、試験用user OAuth tokenを区別し、資格情報保護を求めています。
+  wrong:
+    a: tokenはservice固有で、製品間で使えるとは限りません。
+    c: 個人tokenは本番secretに適さず、source controlで露出します。
+    d: URLは一般にlogへ記録され、資格情報の安全な場所ではありません。

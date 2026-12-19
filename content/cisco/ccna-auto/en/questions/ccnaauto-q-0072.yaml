@@ -1,0 +1,43 @@
+id: ccnaauto-q-0072
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer needs the exact required fields and response schema for a Catalyst Center device operation.
+question: Which DevNet resource should be consulted first?
+options:
+- id: a
+  text: The API operation reference for the correct Catalyst Center version
+- id: b
+  text: A sandbox reservation page without API operation details
+- id: c
+  text: A code sample whose endpoint and version are not identified
+- id: d
+  text: A community answer for a different controller release
+answer:
+- a
+explanation:
+  correct: The API reference defines operation parameters, response shape, and version-specific behavior.
+  wrong:
+    b: A sandbox provides an environment but does not replace the endpoint reference.
+    c: An unversioned sample may not match the deployed controller.
+    d: A community answer can be stale and is not the operation contract.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Quickstart, Cisco Catalyst Center SDK
+  checked: 2026-12-19
+  expect:
+  - API operations using simple terms aligned with the API docs
+  - CatalystCenterAPI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

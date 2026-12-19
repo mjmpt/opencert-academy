@@ -1,0 +1,43 @@
+id: ccnaauto-q-0074
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A sandbox test succeeds, and an engineer proposes applying the same change to production without checking account, version, or target mapping.
+question: What is the best review response?
+options:
+- id: a
+  text: Treat the sandbox as client-mechanics evidence, then verify production version, scope, approvals, and target IDs
+- id: b
+  text: Reuse the sandbox credential in production
+- id: c
+  text: Skip the API reference because the sandbox accepted the request
+- id: d
+  text: Assume sandbox and production are identical in all settings
+answer:
+- a
+explanation:
+  correct: A sandbox helps test behavior but does not prove production identity, authorization, targets, or configuration.
+  wrong:
+    b: Credentials should be scoped to their intended environment.
+    c: A successful test does not replace the versioned API contract.
+    d: Environment versions and configuration can differ.
+sources:
+- url: https://developer.cisco.com/docs/sandbox/
+  title: DevNet Sandbox
+  checked: 2026-12-19
+  expect:
+  - develop and test code against a real Cisco product API
+  - reservation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

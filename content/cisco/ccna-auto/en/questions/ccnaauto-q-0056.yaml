@@ -1,0 +1,43 @@
+id: ccnaauto-q-0056
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A quickstart example omits pagination, timeout handling, and certificate checks. A team wants to reuse it for a scheduled production workflow.
+question: What is the best approach?
+options:
+- id: a
+  text: Disable certificate validation to match the shortest example
+- id: b
+  text: Copy it unchanged because Cisco examples always include every production safeguard
+- id: c
+  text: Use the example to learn client initialization, then add documented production controls and tests
+- id: d
+  text: Print the access token so operators can debug failures
+answer:
+- c
+explanation:
+  correct: Quickstarts illustrate use, while production code must add the documented timeout, TLS, pagination, and error handling it needs.
+  wrong:
+    a: TLS verification should remain enabled and properly configured.
+    b: Examples may omit safeguards to focus on the core interaction.
+    d: Tokens are secrets and should be redacted from logs.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Quickstart, Cisco Catalyst Center SDK
+  checked: 2026-12-19
+  expect:
+  - CatalystCenterAPI
+  - credentials as environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

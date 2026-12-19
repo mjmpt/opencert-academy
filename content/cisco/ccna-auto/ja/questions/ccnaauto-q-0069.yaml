@@ -1,0 +1,22 @@
+id: ccnaauto-q-0069
+exam: ccna-auto
+lang: ja
+scenario: IOS XE deviceがYANG module対応を通知しました。エンジニアはinterfaceの設定値と運用値を読み取ります。
+question: Model-driven interfaceに最も合う方法はどれですか？
+options:
+- id: a
+  text: 対応YANG pathを使い、文書化NETCONFまたはRESTCONF操作を行う
+- id: b
+  text: XML応答がYANG schemaを定義すると考える
+- id: c
+  text: CLI commandからpathを推測しDNS nameとして送る
+- id: d
+  text: 無関係なWebex resource pathを使う
+answer:
+- a
+explanation:
+  correct: YANGがdata modelを定義し、NETCONFやRESTCONFが対応pathで要求を運びます。
+  wrong:
+    b: XMLはencodingでありschemaそのものではありません。
+    c: CLI構文はYANG resource pathを定義せず、DNSは管理protocolではありません。
+    d: Webex resourceはIOS XE interface状態を表しません。

@@ -1,0 +1,48 @@
+id: ccnaauto-q-0039
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An unfiltered Catalyst Center device-list request returns 200. Adding a hostname filter returns 400 with a message about a missing or invalid parameter.
+question: What should the operator check first?
+options:
+- id: a
+  text: Rotate the API key because 400 indicates an expired credential
+- id: b
+  text: Increase request concurrency because 400 indicates throttling
+- id: c
+  text: Change the method to DELETE because the filtered request failed
+- id: d
+  text: Compare the filter name, value, and encoding with the documented device-list operation
+answer:
+- d
+explanation:
+  correct: A 400 with a parameter message points to the request definition. The documented Catalyst Center devices guide identifies hostname as a filter.
+  wrong:
+    a: 401 is commonly associated with missing or invalid authentication.
+    b: 429 indicates too many requests.
+    c: The task is to retrieve a list, so changing to DELETE would alter the operation.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/devices/
+  title: Devices, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - hostname
+  - device list
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - missing a required parameter
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

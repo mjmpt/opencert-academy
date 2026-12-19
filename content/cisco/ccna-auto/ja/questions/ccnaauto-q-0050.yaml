@@ -1,0 +1,22 @@
+id: ccnaauto-q-0050
+exam: ccna-auto
+lang: ja
+scenario: Webex appはmessage一覧を数秒ごとに照会せず、新規message作成時に反応する必要があります。
+question: 最も適したpatternはどれですか？
+options:
+- id: a
+  text: 無関係endpointの204応答をeventと見なす
+- id: b
+  text: webhookを登録し、通知を検証、重複排除して安全に処理する
+- id: c
+  text: すべてのclientから同期GETを連続送信する
+- id: d
+  text: userが投稿するまでblockするRPC callを使う
+answer:
+- b
+explanation:
+  correct: webhookは設定event発生時に後続通知を送り、継続pollingを避けます。
+  wrong:
+    a: 無関係応答はmessage eventでもevent identityでもありません。
+    c: 継続pollingは要求を浪費しrate制限に達する場合があります。
+    d: 必要なのはevent通知であり、blockする手続きcallではありません。

@@ -1,0 +1,49 @@
+id: ccnaauto-q-0075
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A change script reads a device through Catalyst Center and then posts a status to Webex.
+question: How should the integration organize the API calls?
+options:
+- id: a
+  text: Use the Webex message ID as the Catalyst Center device ID
+- id: b
+  text: Send the Catalyst Center token to the Webex endpoint
+- id: c
+  text: Use separate documented clients and credentials for each platform, then pass only the needed result between them
+- id: d
+  text: Use one response schema for both services without validation
+answer:
+- c
+explanation:
+  correct: Each platform has its own authentication, resource IDs, and schema; keep those boundaries explicit.
+  wrong:
+    a: Identifiers are scoped to their issuing platform.
+    b: Credentials are platform-specific and should not be reused across services.
+    d: Different API schemas require separate validation.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/quickstart/
+  title: Quickstart, Cisco Catalyst Center SDK
+  checked: 2026-12-19
+  expect:
+  - CatalystCenterAPI
+  - API operations using simple terms aligned with the API docs
+- url: https://developer.cisco.com/docs/webex-meetings/xml-to-rest-migration-guide/
+  title: Webex Meetings XML to REST Migration Guide
+  checked: 2026-12-19
+  expect:
+  - Webex REST APIs
+  - access token
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

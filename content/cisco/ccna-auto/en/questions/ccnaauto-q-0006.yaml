@@ -1,0 +1,43 @@
+id: ccnaauto-q-0006
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A log collector stores full parsed payloads after an automation failure. Some records include API credentials and personal information.
+question: What is the best change to the failure handling?
+options:
+- id: a
+  text: Discard all errors and retry the same payload without recording the outcome
+- id: b
+  text: Convert the payload to XML because XML values cannot contain secrets
+- id: c
+  text: Log the record identifier and validation reason, redact sensitive fields, and retain the original in controlled storage
+- id: d
+  text: Print every field so an operator can see the credentials that caused the failure
+answer:
+- c
+explanation:
+  correct: Useful diagnostics identify the failed record and rule while limiting sensitive data in logs. Original evidence can be retained in access-controlled storage.
+  wrong:
+    a: Silent retries hide persistent data problems and provide no audit trail.
+    b: Secrets can appear in any data format. Converting formats does not protect them.
+    d: Logging credentials increases exposure and is not needed to identify the failed rule.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/authorization/
+  title: Cisco Meraki Dashboard API authentication
+  checked: 2026-12-19
+  expect:
+  - Treat your API key like a password
+  - Store it in environment variables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

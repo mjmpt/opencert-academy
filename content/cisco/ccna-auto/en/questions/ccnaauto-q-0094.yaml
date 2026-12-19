@@ -1,0 +1,47 @@
+id: ccnaauto-q-0094
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.1
+- ccnaauto-6.2
+- ccnaauto-6.3
+- ccnaauto-6.4
+- ccnaauto-6.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A diagram shows a switch forwarding local frames, a router choosing paths between prefixes, a firewall enforcing allowed flows, and a controller collecting configuration status.
+question: Which interpretation of the roles is correct?
+options:
+- id: a
+  text: The firewall assigns every host a MAC address and the controller forwards all user packets
+- id: b
+  text: Management-plane access proves that the data plane forwards user traffic correctly
+- id: c
+  text: The switch handles local Layer 2 forwarding, the router routes packets, the firewall applies policy, and the controller uses management functions
+- id: d
+  text: The router performs DNS for every application and the switch authorizes API users
+answer:
+- c
+explanation:
+  correct: The components have distinct logical roles, even when products combine more than one function.
+  wrong:
+    a: These are not the firewall or controller's general roles.
+    b: Management access and data forwarding are different planes.
+    d: DNS and API authorization are separate from basic router and switch forwarding.
+sources:
+- url: https://blogs.cisco.com/networking/networking-demystified-the-modern-networking-stack
+  title: 'Networking Demystified: The Modern Networking Stack'
+  checked: 2026-12-19
+  expect:
+  - data plane
+  - management plane
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

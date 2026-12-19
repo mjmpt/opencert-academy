@@ -1,0 +1,43 @@
+id: ccnaauto-q-0034
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Meraki API request receives HTTP 403. The API key is accepted, but the operator cannot read the requested resource.
+question: What is the most appropriate next step?
+options:
+- id: a
+  text: Apply exponential backoff because 403 indicates too many requests
+- id: b
+  text: Repeat the request with the same permissions until the resource appears
+- id: c
+  text: Check the credential's permissions for the operation and request the least privilege needed
+- id: d
+  text: Disable TLS verification because authorization failures are certificate errors
+answer:
+- c
+explanation:
+  correct: The Meraki error reference describes 403 as a permission problem. Check authorization and request the minimum required access.
+  wrong:
+    a: 429 is the rate-limit response; 403 indicates insufficient permission.
+    b: Repeating the same unauthorized request will not grant access.
+    d: TLS verification does not correct an authorization decision.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - Forbidden
+  - You lack permission
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

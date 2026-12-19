@@ -1,0 +1,20 @@
+id: ccnaauto-q-0018
+exam: ccna-auto
+lang: ja
+scenario: ダッシュボードは、同じ機器インベントリを表形式と拠点別表示で見せます。
+question: MVCのどの役割が共有アプリケーションデータを所有しますか？
+options:
+- id: a
+  text: 画面表示中だけデータを保存するcontroller
+- id: b
+  text: すべてのmodelとviewを置き換えるイベントリスナー
+- id: c
+  text: 独立した権威コピーを持つ各view
+- id: d
+  text: 異なるviewで使うアプリケーション状態を表すmodel
+explanation:
+  correct: modelはアプリケーション状態を表し、複数のviewで再利用できます。
+  wrong:
+    a: controllerは入力と操作を調整し、modelが状態を持ちます。
+    b: イベントリスナーはイベントに反応しますが、MVCの責務を置き換えません。
+    c: 独立コピーは更新後に不整合を起こすことがあります。

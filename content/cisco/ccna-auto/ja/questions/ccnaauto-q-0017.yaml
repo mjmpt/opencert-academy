@@ -1,0 +1,20 @@
+id: ccnaauto-q-0017
+exam: ccna-auto
+lang: ja
+scenario: '`inventory` モジュールにレコード解析があり、`api_client` はコントローラー応答を取得します。メインスクリプトが全体を調整します。'
+question: この構成の主な利点は何ですか？
+options:
+- id: a
+  text: inventoryモジュールがすべてのコントローラー応答を自動検証する
+- id: b
+  text: モジュール名が異なるとPythonはimportを解決しなくてよい
+- id: c
+  text: 各モジュールの責務が明確になり、名前空間から解析ロジックを再利用できる
+- id: d
+  text: ファイル分割によってネットワーク副作用がすべて単体テストされる
+explanation:
+  correct: モジュールは関連定義を分け、`inventory.parse_record` のような名前空間で再利用できます。
+  wrong:
+    a: モジュールは定義された検証ロジックだけを実行します。
+    b: Pythonはプロジェクトと実行環境に従って引き続きimportを解決します。
+    d: ファイル分割だけではテストは追加されず、副作用もなくなりません。

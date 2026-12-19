@@ -1,0 +1,22 @@
+id: ccnaauto-q-0091
+exam: ccna-auto
+lang: ja
+scenario: NETCONF replyは `<ok/>` ですが、unified diffはYANG list entryを変更し、変更後sequence diagramにread-backがありません。
+question: 成功報告前に不足している証拠はどれですか？
+options:
+- id: a
+  text: XMLがwell-formedなことだけ確認する
+- id: b
+  text: '`<ok/>` がservice正常を証明すると考える'
+- id: c
+  text: diffをreviewしたのでread-backを省略する
+- id: d
+  text: list keyと結果model stateを検証し、意図した運用動作も確認する
+answer:
+- d
+explanation:
+  correct: protocol成功とtext reviewだけではresourceや運用結果を証明せず、読み戻して検証します。
+  wrong:
+    a: 整形式XMLでも対象device objectや動作は確認できません。
+    b: '`<ok/>` はprotocol処理結果でありservice healthではありません。'
+    c: reviewは変更後検証の代わりになりません。

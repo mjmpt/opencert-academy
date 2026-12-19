@@ -1,0 +1,42 @@
+id: ccnaauto-q-0018
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-1.6
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A dashboard must show the same device inventory as a table and as a per-site view.
+question: Which MVC responsibility should own the shared application data?
+options:
+- id: a
+  text: The controller, which should store the data only while rendering a screen
+- id: b
+  text: The event listener, which replaces every model and view
+- id: c
+  text: Each view, which should maintain an independent authoritative copy
+- id: d
+  text: The model, which represents application state used by different views
+answer:
+- d
+explanation:
+  correct: The model represents application state and can be reused by multiple views.
+  wrong:
+    a: The controller coordinates input and operations, while the model owns the application state.
+    b: An event listener can react to events but does not replace MVC responsibilities.
+    c: Independent copies can become inconsistent after an update.
+sources:
+- url: https://developer.cisco.com/site/svm/documents/svm-ios-framework/
+  title: Cisco StadiumVision Mobile iOS framework
+  checked: 2026-12-19
+  expect:
+  - reuse the same model for different views
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

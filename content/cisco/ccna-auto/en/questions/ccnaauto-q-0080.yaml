@@ -1,0 +1,45 @@
+id: ccnaauto-q-0080
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.1
+- ccnaauto-4.2
+- ccnaauto-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A company keeps sensitive processing in its private environment, uses public cloud for burst analytics, and runs a low-latency component near devices.
+question: How should this architecture be classified?
+options:
+- id: a
+  text: Bare-metal deployment, because location defines packaging
+- id: b
+  text: Public cloud only, because any public cloud use changes all ownership
+- id: c
+  text: A container deployment, because hybrid cloud describes an image format
+- id: d
+  text: A hybrid cloud arrangement with an edge component, where each workload's placement is chosen separately
+answer:
+- d
+explanation:
+  correct: Private and public environments are connected in a hybrid design, and the device-adjacent component follows an edge placement pattern.
+  wrong:
+    a: Bare metal is a runtime form, not a cloud ownership model.
+    b: Using public cloud capacity does not eliminate a private environment.
+    c: Hybrid cloud describes connected environments, not a container format.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - Benefits of edge computing
+  - improves real-time responsiveness
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

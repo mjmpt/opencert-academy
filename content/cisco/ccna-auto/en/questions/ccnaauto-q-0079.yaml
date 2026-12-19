@@ -1,0 +1,45 @@
+id: ccnaauto-q-0079
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.1
+- ccnaauto-4.2
+- ccnaauto-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A legacy application needs a particular guest operating system. A separate stateless API worker uses portable user-space dependencies and should start quickly at branch sites.
+question: Which packaging choice is most appropriate?
+options:
+- id: a
+  text: Consider a VM for the legacy OS boundary and a container for the stateless worker, with edge placement only where latency or outage needs it
+- id: b
+  text: Use bare metal for both because containers and VMs cannot run at branch sites
+- id: c
+  text: Use one container for the legacy OS and assume it contains its own kernel
+- id: d
+  text: Move both workloads to private cloud because deployment form determines cloud ownership
+answer:
+- a
+explanation:
+  correct: VMs provide a guest OS boundary, containers package user-space dependencies, and placement follows workload needs.
+  wrong:
+    b: VMs and containers can run at branch sites when supported by the host.
+    c: A container shares the host kernel rather than containing an independent guest kernel.
+    d: Packaging and cloud ownership are separate decisions.
+sources:
+- url: https://developer.cisco.com/docs/intersight/
+  title: Intersight API Overview
+  checked: 2026-12-19
+  expect:
+  - physical and virtual infrastructure
+  - Cisco UCS
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

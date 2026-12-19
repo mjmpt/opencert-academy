@@ -1,0 +1,42 @@
+id: ccnaauto-q-0030
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A ticket service needs to learn about a controller event without asking the controller for updates every minute. The controller supports subscriptions to event notifications.
+question: Which integration pattern best matches the requirement?
+options:
+- id: a
+  text: Poll the same endpoint continuously even though event subscription is available
+- id: b
+  text: Send a DELETE request to the controller each time the ticket service starts
+- id: c
+  text: Have the ticket service expose a GET request that the controller never calls
+- id: d
+  text: Register a webhook endpoint so the controller sends a callback when the selected event occurs
+answer:
+- d
+explanation:
+  correct: A webhook sends a callback to a registered listener after a subscribed event, avoiding continuous polling for that notification.
+  wrong:
+    a: Polling repeatedly requests updates and does not use the available event callback.
+    b: Deleting a resource does not subscribe to notifications.
+    c: The callback receiver must be called by the event publisher, typically with the documented method and payload.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/event-management/
+  title: Event Management, Cisco Catalyst Center API
+  checked: 2026-12-19
+  expect:
+  - webhook callback
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

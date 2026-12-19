@@ -1,0 +1,43 @@
+id: ccnaauto-q-0051
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.9
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python client filters Catalyst Center devices by hostname, and a hostname can contain spaces or reserved URL characters.
+question: How should the client construct the request?
+options:
+- id: a
+  text: Pass the filter through requests.get params so the library encodes the query
+- id: b
+  text: Concatenate the raw hostname onto the URL string
+- id: c
+  text: Put the hostname and token together in the URL path
+- id: d
+  text: Send the hostname as a JSON body on every GET without checking the API contract
+answer:
+- a
+explanation:
+  correct: The requests params argument encodes query values and keeps query construction separate from the path.
+  wrong:
+    b: Raw concatenation can mishandle spaces and reserved characters.
+    c: Credentials and filters should not be combined in a URL path.
+    d: Use the parameter location documented for the operation; a GET body is not implied.
+sources:
+- url: https://developer.cisco.com/docs/catalyst-center/2-3-7-7/api-quick-start/
+  title: API Quick Start, Cisco Catalyst Center
+  checked: 2026-12-19
+  expect:
+  - requests
+  - GET requests are in JSON format
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

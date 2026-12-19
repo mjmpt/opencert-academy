@@ -1,0 +1,22 @@
+id: ccnaauto-q-0049
+exam: ccna-auto
+lang: ja
+scenario: controllerが設定POSTを受け付け、device適用完了前にtask URLを返しました。
+question: clientは次に何をすべきですか？
+options:
+- id: a
+  text: POSTが2xxならすぐ成功を報告する
+- id: b
+  text: task URLをclientへのwebhook callbackと見なす
+- id: c
+  text: task URLが消えるまでPOSTを繰り返す
+- id: d
+  text: 適切な間隔で文書化task resourceをpollし、最終状態を検証する
+answer:
+- d
+explanation:
+  correct: task参照は要求受付と完了を分けます。文書化されたtask操作で最終statusを調べます。
+  wrong:
+    a: 2xxの受付応答はdevice展開完了を意味しないことがあります。
+    b: 返されたtask URLは照会するresourceであり、callback endpointとは限りません。
+    c: write再送で作業が重複する場合があり、task状態確認の方法ではありません。

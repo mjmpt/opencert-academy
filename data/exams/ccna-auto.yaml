@@ -1,0 +1,107 @@
+# Cisco CCNA Automation exam facts checked against Cisco sources on 2026-12-19.
+exams:
+  - id: ccna-auto
+    vendor: Cisco
+    name: "CCNA Automation: Automating Networks Using Cisco Platforms"
+    code: 200-901 CCNAAUTO
+    version: "v1.1"
+    target_for_content: true
+    exam_languages: [en, ja]
+    question_count: not stated
+    duration_minutes: 120
+    passing_score: "not stated"
+    aliases: ["CCNA Automation", "CCNAAUTO", "200-901"]
+    practice: { questions: 60, minutes: 120, scale_min: 0, scale_max: 100, pass: 70, estimated: [questions, pass], note: "Cisco publishes a pass/fail result but does not publish a question count or numeric passing score. Practice values are planning estimates, not Cisco exam facts." }
+    price_usd: 300
+    retirement: not stated
+    level: associate
+    checked: 2026-12-19
+    sources:
+      - https://www.cisco.com/site/us/en/learn/training-certifications/exams/ccnaauto.html
+      - https://learningcontent.cisco.com/documents/marketing/exam-topics/200-901-CCNAAUTO_v.1.1.pdf
+    domains:
+      - id: ccnaauto-1
+        name: Software Development and Design
+        weight: "15%"
+        objectives:
+          - { id: ccnaauto-1.1, name: "Compare data formats: XML, JSON, and YAML" }
+          - { id: ccnaauto-1.2, name: "Describe parsing common data formats to Python data structures" }
+          - { id: ccnaauto-1.3, name: "Describe test-driven development" }
+          - { id: ccnaauto-1.4, name: "Compare agile, lean, and waterfall methods" }
+          - { id: ccnaauto-1.5, name: "Explain functions, classes, and modules" }
+          - { id: ccnaauto-1.6, name: "Explain MVC and Observer design patterns" }
+          - { id: ccnaauto-1.7, name: "Explain version control benefits" }
+          - { id: ccnaauto-1.8, name: "Use Git clone, add/remove, commit, push/pull, branch, merge, and diff operations" }
+      - id: ccnaauto-2
+        name: Understanding and Using APIs
+        weight: "20%"
+        objectives:
+          - { id: ccnaauto-2.1, name: "Construct a REST API request using API documentation" }
+          - { id: ccnaauto-2.2, name: "Describe webhook usage patterns" }
+          - { id: ccnaauto-2.3, name: "Describe constraints when consuming APIs" }
+          - { id: ccnaauto-2.4, name: "Explain common HTTP response codes for REST APIs" }
+          - { id: ccnaauto-2.5, name: "Troubleshoot an API problem using response code, request, and documentation" }
+          - { id: ccnaauto-2.6, name: "Interpret HTTP response code, headers, and body" }
+          - { id: ccnaauto-2.7, name: "Use basic, custom token, and API key authentication" }
+          - { id: ccnaauto-2.8, name: "Compare REST, RPC, synchronous, and asynchronous API styles" }
+          - { id: ccnaauto-2.9, name: "Construct a Python REST API client using requests" }
+      - id: ccnaauto-3
+        name: Cisco Platforms and Development
+        weight: "15%"
+        objectives:
+          - { id: ccnaauto-3.1, name: "Construct Python scripts using a Cisco SDK and its documentation" }
+          - { id: ccnaauto-3.2, name: "Describe Cisco network management platforms and APIs" }
+          - { id: ccnaauto-3.3, name: "Describe Cisco compute management platforms and APIs" }
+          - { id: ccnaauto-3.4, name: "Describe Cisco collaboration platforms and APIs" }
+          - { id: ccnaauto-3.5, name: "Describe Cisco security platforms and APIs" }
+          - { id: ccnaauto-3.6, name: "Describe IOS XE and NX-OS device APIs and dynamic interfaces" }
+          - { id: ccnaauto-3.7, name: "Choose Cisco DevNet resources for a scenario" }
+          - { id: ccnaauto-3.8, name: "Apply YANG, RESTCONF, and NETCONF concepts in Cisco environments" }
+          - { id: ccnaauto-3.9, name: "Construct code for documented Cisco API tasks across network platforms and Webex" }
+      - id: ccnaauto-4
+        name: Application Deployment and Security
+        weight: "15%"
+        objectives:
+          - { id: ccnaauto-4.1, name: "Describe edge computing benefits" }
+          - { id: ccnaauto-4.2, name: "Compare private cloud, public cloud, hybrid cloud, and edge deployment models" }
+          - { id: ccnaauto-4.3, name: "Describe virtual machine, bare metal, and container deployments" }
+          - { id: ccnaauto-4.4, name: "Describe CI/CD pipeline components for application deployment" }
+          - { id: ccnaauto-4.5, name: "Construct a Python unit test" }
+          - { id: ccnaauto-4.6, name: "Interpret a Dockerfile" }
+          - { id: ccnaauto-4.7, name: "Use Docker images in a local development environment" }
+          - { id: ccnaauto-4.8, name: "Describe secret protection, encryption, and data handling risks" }
+          - { id: ccnaauto-4.9, name: "Explain firewall, DNS, load balancer, and reverse proxy roles" }
+          - { id: ccnaauto-4.10, name: "Describe common OWASP threats including XSS, SQL injection, and CSRF" }
+          - { id: ccnaauto-4.11, name: "Use Bash for files, directories, and environment variables" }
+          - { id: ccnaauto-4.12, name: "Describe DevOps principles" }
+      - id: ccnaauto-5
+        name: Infrastructure and Automation
+        weight: "20%"
+        objectives:
+          - { id: ccnaauto-5.1, name: "Describe model-driven programmability for infrastructure automation" }
+          - { id: ccnaauto-5.2, name: "Compare controller-level and device-level management" }
+          - { id: ccnaauto-5.3, name: "Describe network simulation and test tools such as Cisco Modeling Labs and pyATS" }
+          - { id: ccnaauto-5.4, name: "Describe CI/CD pipelines for infrastructure automation" }
+          - { id: ccnaauto-5.5, name: "Describe infrastructure as code" }
+          - { id: ccnaauto-5.6, name: "Describe Ansible, Terraform, and Cisco NSO" }
+          - { id: ccnaauto-5.7, name: "Identify workflows automated by Python scripts using Cisco APIs" }
+          - { id: ccnaauto-5.8, name: "Interpret Ansible playbooks for common system administration tasks" }
+          - { id: ccnaauto-5.9, name: "Interpret Bash automation workflows" }
+          - { id: ccnaauto-5.10, name: "Interpret RESTCONF and NETCONF query results" }
+          - { id: ccnaauto-5.11, name: "Interpret basic YANG models" }
+          - { id: ccnaauto-5.12, name: "Interpret unified diffs" }
+          - { id: ccnaauto-5.13, name: "Describe code review benefits and practices" }
+          - { id: ccnaauto-5.14, name: "Interpret sequence diagrams containing API calls" }
+      - id: ccnaauto-6
+        name: Network Fundamentals
+        weight: "15%"
+        objectives:
+          - { id: ccnaauto-6.1, name: "Describe MAC addresses and VLANs" }
+          - { id: ccnaauto-6.2, name: "Describe IP addresses, routes, prefixes, and gateways" }
+          - { id: ccnaauto-6.3, name: "Describe switches, routers, firewalls, and load balancers" }
+          - { id: ccnaauto-6.4, name: "Interpret basic network topology diagrams" }
+          - { id: ccnaauto-6.5, name: "Describe management, data, and control planes" }
+          - { id: ccnaauto-6.6, name: "Describe DHCP, DNS, NAT, SNMP, and NTP" }
+          - { id: ccnaauto-6.7, name: "Recognize common protocol port values" }
+          - { id: ccnaauto-6.8, name: "Diagnose connectivity issues involving NAT, blocked ports, proxies, and VPNs" }
+          - { id: ccnaauto-6.9, name: "Explain network constraints on applications" }

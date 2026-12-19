@@ -1,0 +1,46 @@
+id: ccnaauto-q-0098
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.6
+- ccnaauto-6.7
+- ccnaauto-6.8
+- ccnaauto-6.9
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A remote API has high latency and intermittent packet loss. A POST may complete after the client times out.
+question: How should the client handle the network constraint?
+options:
+- id: a
+  text: Assume timeout means the server did not apply the change
+- id: b
+  text: Retry the POST continuously with higher concurrency
+- id: c
+  text: Use a suitable timeout and bounded backoff, then query task or resource state before repeating the write
+- id: d
+  text: Remove the timeout and wait forever
+answer:
+- c
+explanation:
+  correct: Latency and loss require bounded waits and retries; a timed-out write may have completed, so inspect state first.
+  wrong:
+    a: The server may have applied the operation before the response was lost.
+    b: Unbounded concurrency can duplicate changes and worsen congestion.
+    d: An unlimited wait can leave automation stuck indefinitely.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - bandwidth and latency
+  - reduces latency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: ccnaauto-q-0067
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A token can read security organization data but cannot modify users or roles.
+question: Which explanation best matches the documented access model?
+options:
+- id: a
+  text: The assigned role may permit information requests but not administrative modifications
+- id: b
+  text: A read response means the client should retry the write without a limit
+- id: c
+  text: The user should send the token in the URL to gain the missing privilege
+- id: d
+  text: Any valid bearer token has administrator privileges
+answer:
+- a
+explanation:
+  correct: Security Cloud Control roles determine which API operations a key may execute.
+  wrong:
+    b: Repeated writes do not grant role permissions and can create side effects.
+    c: Credential placement does not change the assigned role and URL secrets can leak.
+    d: Bearer token syntax does not imply administrator permission.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/authentication/
+  title: Authentication, Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - permissions granted by the role
+  - cannot create or modify organizations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,47 @@
+id: ccnaauto-q-0086
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.8
+- ccnaauto-4.9
+- ccnaauto-4.10
+- ccnaauto-4.11
+- ccnaauto-4.12
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A delivery pipeline runs unit tests, scans an application, deploys behind a firewall and reverse proxy, and injects API credentials at runtime.
+question: Which practice best supports a reliable DevOps release?
+options:
+- id: a
+  text: Put the secret in the image so every environment has the same credential
+- id: b
+  text: Skip review because DevOps means continuous deployment without controls
+- id: c
+  text: Promote a reviewed artifact, scope secrets, validate proxy and firewall paths, and monitor feedback after deployment
+- id: d
+  text: Disable security checks to shorten feedback time
+answer:
+- c
+explanation:
+  correct: DevOps combines automation and frequent feedback with controls matched to the change risk.
+  wrong:
+    a: Secrets should be environment-scoped and supplied at runtime, not baked into images.
+    b: DevOps does not remove review or appropriate approval gates.
+    d: Removing security checks hides risk rather than improving safe feedback.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-devops.html
+  title: What Is DevOps? Cisco
+  checked: 2026-12-19
+  expect:
+  - CI/CD supports the objective
+  - frequent incremental updating
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

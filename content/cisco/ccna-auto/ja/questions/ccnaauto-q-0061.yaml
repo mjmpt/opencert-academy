@@ -1,0 +1,22 @@
+id: ccnaauto-q-0061
+exam: ccna-auto
+lang: ja
+scenario: 二つのserver profileがfirmware policyを共有しています。一台だけのためpolicyを変更したいと考えています。
+question: 変更前に何を確認しますか？
+options:
+- id: a
+  text: API応答がJSONか
+- id: b
+  text: 共有policyに関連する全profileと影響範囲
+- id: c
+  text: network controllerに利用可能VLANがあるか
+- id: d
+  text: policy名にserver hostnameが入っているかだけ
+answer:
+- b
+explanation:
+  correct: 共有policy変更は指定serverだけでなく関連profile全体に影響することがあります。
+  wrong:
+    a: JSON形式は変更範囲を示しません。
+    c: VLANはcompute policy依存関係を特定しません。
+    d: policy labelだけでは参照resourceを特定できません。

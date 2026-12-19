@@ -1,0 +1,45 @@
+id: ccnaauto-q-0078
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-4.1
+- ccnaauto-4.2
+- ccnaauto-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A factory collector must react to sensors during a WAN outage, buffer events, and send fleet analytics to a central service when the link returns.
+question: Which design best matches the requirements?
+options:
+- id: a
+  text: Run every function only in a public cloud and assume the WAN is always available
+- id: b
+  text: Run collection near the sensors, persist a bounded local buffer, and synchronize with a central cloud service when connected
+- id: c
+  text: Use a container without persistent storage and discard events during disconnection
+- id: d
+  text: Place the collector on bare metal at a remote site but omit remote monitoring and recovery
+answer:
+- b
+explanation:
+  correct: Edge processing supports local response during outages, while a central cloud service can handle fleet-wide work after synchronization.
+  wrong:
+    a: A cloud-only design cannot meet the local outage requirement.
+    c: An unpersisted container buffer can be lost when the instance restarts.
+    d: Bare metal does not remove the need for remote operations and recovery.
+sources:
+- url: https://www.cisco.com/site/us/en/learn/topics/computing/what-is-edge-computing.html
+  title: What Is Edge Computing? Cisco
+  checked: 2026-12-19
+  expect:
+  - reduces latency
+  - high-bandwidth connectivity
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

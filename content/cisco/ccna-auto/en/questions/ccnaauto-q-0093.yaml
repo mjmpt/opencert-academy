@@ -1,0 +1,53 @@
+id: ccnaauto-q-0093
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-6.1
+- ccnaauto-6.2
+- ccnaauto-6.3
+- ccnaauto-6.4
+- ccnaauto-6.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An automation host reaches a local server but not a remote controller. The diagram shows the host in VLAN 20, a default gateway, a router, and a firewall before the controller subnet.
+question: Which diagnostic sequence best follows the topology?
+options:
+- id: a
+  text: Change the host MAC address and assume the router will learn the controller route
+- id: b
+  text: Check VLAN and local MAC learning, verify host prefix and gateway, then trace routes and firewall policy in both directions
+- id: c
+  text: Assume successful local HTTPS proves every routed management path works
+- id: d
+  text: Check only the controller's data-plane route and ignore the source VLAN
+answer:
+- b
+explanation:
+  correct: A hop-by-hop trace checks Layer 2 membership, host Layer 3 settings, routing, and security boundaries.
+  wrong:
+    a: Changing a MAC does not repair routing or establish a route.
+    c: Local access does not prove remote reachability.
+    d: The source VLAN and return path can cause the failure.
+sources:
+- url: https://www.cisco.com/c/en/us/td/docs/routers/ios-xe/lan-wan/lan-wan/m_lsw-conf-rout-vlan.html
+  title: Configuring Routing Between VLANs, Cisco IOS XE
+  checked: 2026-12-19
+  expect:
+  - broadcast domain
+  - logically segmented
+- url: https://www.cisco.com/c/en/us/support/docs/ip/routing-information-protocol-rip/13788-3.html
+  title: Configure IP Addresses and Unique Subnets for New Users
+  checked: 2026-12-19
+  expect:
+  - subnet mask
+  - network portion and host portion
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

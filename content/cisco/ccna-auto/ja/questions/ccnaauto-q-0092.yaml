@@ -1,0 +1,22 @@
+id: ccnaauto-q-0092
+exam: ccna-auto
+lang: ja
+scenario: sequence diagramはAPI callerがtask IDを受け取り、statusをpollし、その後ticket更新すると示します。poll失敗でもBash wrapperはticket更新へ進みます。
+question: 最も重要なreview指摘はどれですか？
+options:
+- id: a
+  text: sequence diagramでAnsible対象groupが正しいと証明できる
+- id: b
+  text: task失敗ならwrapperは停止または分岐し、後続報告が成功を示さないようにする
+- id: c
+  text: network task成功までticket updateを繰り返す
+- id: d
+  text: modelにかかわらずtask IDをYANG leafに入れる
+answer:
+- b
+explanation:
+  correct: 依存報告の前にsequenceとshell flowで失敗分岐を設けます。
+  wrong:
+    a: call sequenceだけではinventory対象範囲を示しません。
+    c: 無関係ticket write反復はnetwork task失敗を直しません。
+    d: task IDはmodelが明示的にleafを定義しない限りworkflow stateに属します。

@@ -1,0 +1,22 @@
+id: ccnaauto-q-0057
+exam: ccna-auto
+lang: ja
+scenario: 運用者はcampus deviceをinventoryし、controller管理network policyを展開します。
+question: 最初に使うAPI所有者はどれですか？
+options:
+- id: a
+  text: switchとserverはどちらも基盤なのでcompute profile API
+- id: b
+  text: JSONを受け取るWebex message endpoint
+- id: c
+  text: campus inventoryとpolicy workflowを所有するnetwork管理platform
+- id: d
+  text: 無関係なapplication hostのlocal shell command
+answer:
+- c
+explanation:
+  correct: network resourceと文書化policy workflowを所有するplatformを使います。
+  wrong:
+    a: compute APIは自身のresource modelを管理し、campus network policyではありません。
+    b: JSON対応でもcollaboration endpointがnetwork ownerにはなりません。
+    d: 無関係host commandはcontroller inventoryやworkflowを提供しません。

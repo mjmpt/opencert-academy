@@ -1,0 +1,22 @@
+id: ccnaauto-q-0056
+exam: ccna-auto
+lang: ja
+scenario: Quickstart例にはpagination、timeout、証明書確認がありません。teamは定期本番workflowで再利用したいと考えています。
+question: 最適な対応はどれですか？
+options:
+- id: a
+  text: 最短例に合わせ証明書検証を無効にする
+- id: b
+  text: Cisco例は全本番安全策を含むため変更せずcopyする
+- id: c
+  text: client初期化を学ぶ出発点にし、本番に必要な文書化制御とtestを加える
+- id: d
+  text: 障害診断用にaccess tokenを表示する
+answer:
+- c
+explanation:
+  correct: Quickstartは基本的な利用を示すため、本番codeには必要なtimeout、TLS、pagination、error処理を追加します。
+  wrong:
+    a: TLS検証は有効にし、適切に設定します。
+    b: 中心的操作に絞り、安全策を省略する例もあります。
+    d: tokenはsecretなのでlogから除きます。

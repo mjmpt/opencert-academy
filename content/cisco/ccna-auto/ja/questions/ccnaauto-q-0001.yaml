@@ -1,0 +1,20 @@
+id: ccnaauto-q-0001
+exam: ccna-auto
+lang: ja
+scenario: インベントリサービスは、device、site、enabledを持つJSONオブジェクトを送信します。開発者は、今日のサンプルで最初に表示されたため、最初のプロパティを使って機器名を読み取ろうとしています。
+question: 開発者は代わりに何をすべきですか？
+options:
+- id: a
+  text: キーを並べ替え、deviceが先頭になると仮定する
+- id: b
+  text: JSONでは値の位置が固定されるため、先頭値のバイト位置を使う
+- id: c
+  text: JSONオブジェクトのメンバー順は意味を定義しないため、キーを使ってdeviceの値を取得する
+- id: d
+  text: JSONオブジェクトは名前付きフィールドを持てないため、配列に変換する
+explanation:
+  correct: JSONオブジェクトは名前と値の順不同な組み合わせです。deviceキーを使って値を取得します。
+  wrong:
+    a: キーの並べ替えはアプリ固有の順番を作るだけで、deviceを先頭にはしません。
+    b: JSONは固定バイト位置ではなく、構文と名前で構造を定義します。
+    d: JSONオブジェクトは名前付きメンバーを表すために使います。

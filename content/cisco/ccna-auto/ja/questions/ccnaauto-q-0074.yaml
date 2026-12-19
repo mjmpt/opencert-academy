@@ -1,0 +1,22 @@
+id: ccnaauto-q-0074
+exam: ccna-auto
+lang: ja
+scenario: sandbox試験が成功し、エンジニアはaccount、版、対象対応を確認せずproductionへ同じ変更を行おうとしています。
+question: 最適なreview回答はどれですか？
+options:
+- id: a
+  text: sandbox結果はclient動作の根拠とし、本番版、範囲、承認、対象IDを検証する
+- id: b
+  text: sandbox資格情報をproductionで再利用する
+- id: c
+  text: sandboxが受け付けたのでAPI referenceを省略する
+- id: d
+  text: sandboxとproductionは全設定が同一と仮定する
+answer:
+- a
+explanation:
+  correct: sandboxは動作試験に役立ちますが、本番identity、認可、対象、設定を証明しません。
+  wrong:
+    b: 資格情報は意図した環境に限定します。
+    c: 試験成功でも版付きAPI契約の確認は必要です。
+    d: 環境の版と設定が異なる場合があります。

@@ -1,0 +1,43 @@
+id: ccnaauto-q-0062
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A cloud-managed compute account uses a regional API endpoint. A developer copies the base URL and key from a different region.
+question: What is the safest next action?
+options:
+- id: a
+  text: Disable request signing to remove regional differences
+- id: b
+  text: Place the private key in a public repository for the runner
+- id: c
+  text: Reuse the copied key because Cisco APIs share one global identity
+- id: d
+  text: Use the endpoint and credential documented for the target account and region
+answer:
+- d
+explanation:
+  correct: Compute platform endpoints and credentials can be account or region specific; follow that service's authentication guide.
+  wrong:
+    a: Removing documented authentication does not solve endpoint selection.
+    b: Private signing material must be protected and never published.
+    c: Credentials are not universal across Cisco services or regions.
+sources:
+- url: https://developer.cisco.com/docs/intersight/
+  title: Intersight API Overview
+  checked: 2026-12-19
+  expect:
+  - Cisco UCS
+  - cloud-based RESTful API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

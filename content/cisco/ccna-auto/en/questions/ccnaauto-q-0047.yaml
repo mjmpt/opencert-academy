@@ -1,0 +1,43 @@
+id: ccnaauto-q-0047
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A request returns 403 after a valid token was issued. The same token can read inventory, but the requested operation changes a shared controller policy.
+question: What is the best next step?
+options:
+- id: a
+  text: Check the token role and required permission for this write operation
+- id: b
+  text: Retry the write with increasing concurrency
+- id: c
+  text: Assume the token expired and repeatedly acquire new tokens
+- id: d
+  text: Move the token into the URL so the write request is authorized
+answer:
+- a
+explanation:
+  correct: A valid identity may lack authorization for a particular operation. Check the documented role and grant only the needed permission.
+  wrong:
+    b: More retries or concurrency do not add permission and can create repeated changes.
+    c: An expired or invalid credential is a different failure; the evidence points to operation permission.
+    d: Credential placement does not grant authorization and URL secrets can leak.
+sources:
+- url: https://developer.cisco.com/docs/security-cloud-control/authentication/
+  title: Authentication, Cisco Security Cloud Control API
+  checked: 2026-12-19
+  expect:
+  - permissions granted by the role
+  - API keys
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

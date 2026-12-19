@@ -1,0 +1,55 @@
+id: ccnaauto-q-0088
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-5.1
+- ccnaauto-5.2
+- ccnaauto-5.3
+- ccnaauto-5.4
+- ccnaauto-5.5
+- ccnaauto-5.6
+- ccnaauto-5.7
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team must create API-backed cloud resources, configure network devices to match a service intent, and run a custom validation that no existing tool provides.
+question: Which tool allocation is most appropriate?
+options:
+- id: a
+  text: Use pyATS to provision every cloud resource because it is a network test framework
+- id: b
+  text: Use Terraform for suitable resource lifecycle, NSO or Ansible for network configuration as appropriate, and a tested Python API script for the custom validation
+- id: c
+  text: Use a single raw CLI command for cloud resources, network changes, and validation
+- id: d
+  text: Use Bash for every operation and store all state in command history
+answer:
+- b
+explanation:
+  correct: 'Select tools by resource and operation: declarative provisioning, network orchestration or tasks, and focused custom validation.'
+  wrong:
+    a: pyATS focuses on network testing and automation, not every cloud resource lifecycle.
+    c: A single raw command does not provide suitable lifecycle, validation, or cross-platform controls.
+    d: Command history is not controlled infrastructure state or safe credential storage.
+sources:
+- url: https://developer.cisco.com/docs/nx-os/ansible/
+  title: Ansible, Open NX-OS
+  checked: 2026-12-19
+  expect:
+  - playbooks, a server configuration file, and an inventory file
+  - state-driven resource model
+- url: https://developer.cisco.com/docs/pyats/introduction/
+  title: Cisco pyATS and Genie
+  checked: 2026-12-19
+  expect:
+  - data-driven and reusable testing
+  - test framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

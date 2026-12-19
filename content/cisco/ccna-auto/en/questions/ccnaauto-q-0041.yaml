@@ -1,0 +1,42 @@
+id: ccnaauto-q-0041
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-2.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A configuration POST times out before the client receives an HTTP status. The operator does not know whether the controller applied the change.
+question: What should the client do before sending the same write again?
+options:
+- id: a
+  text: Assume no change occurred because no status code was received
+- id: b
+  text: Query the resource or operation status using the documented method, then retry only if safe
+- id: c
+  text: Repeat the POST in an unbounded loop
+- id: d
+  text: Treat the timeout as HTTP 429 and wait one second
+answer:
+- b
+explanation:
+  correct: A timeout does not prove that the server failed to process a write. Check current resource or task state before retrying to avoid duplicate effects.
+  wrong:
+    a: The server may have applied the operation before the response was lost.
+    c: An unbounded retry can repeat a state-changing operation.
+    d: A transport timeout is not an HTTP 429 response.
+sources:
+- url: https://developer.cisco.com/meraki/api-v1/errors/
+  title: Errors, Meraki Dashboard API v1
+  checked: 2026-12-19
+  expect:
+  - APIs return response codes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

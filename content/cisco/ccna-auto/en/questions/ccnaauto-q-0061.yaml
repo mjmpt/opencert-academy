@@ -1,0 +1,43 @@
+id: ccnaauto-q-0061
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Two server profiles reference one firmware policy. An engineer wants to modify the policy for a single server.
+question: What should be checked before the change?
+options:
+- id: a
+  text: Whether the API response is JSON
+- id: b
+  text: All profiles attached to the shared policy and the scope of its effect
+- id: c
+  text: Whether the network controller has an available VLAN
+- id: d
+  text: Only whether the policy name contains the server hostname
+answer:
+- b
+explanation:
+  correct: Changing a shared policy can affect every associated profile, not only the named server.
+  wrong:
+    a: JSON format says nothing about change scope.
+    c: A VLAN does not identify compute policy dependencies.
+    d: A policy label does not establish which resources reference it.
+sources:
+- url: https://developer.cisco.com/docs/intersight/
+  title: Intersight API Overview
+  checked: 2026-12-19
+  expect:
+  - management information model
+  - resource collections
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

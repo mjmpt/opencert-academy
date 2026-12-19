@@ -1,0 +1,43 @@
+id: ccnaauto-q-0073
+exam: ccna-auto
+exam_version: v1.1
+objective_ids:
+- ccnaauto-3.7
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A learner wants guided practice configuring and querying Cisco product resources without buying lab hardware.
+question: Which resource best fits?
+options:
+- id: a
+  text: A port list with no product task
+- id: b
+  text: A production API key copied from another team
+- id: c
+  text: A source-code style guide with no lab steps
+- id: d
+  text: A DevNet Learning Lab that guides the product workflow
+answer:
+- d
+explanation:
+  correct: A guided learning lab is intended to teach and practice a product workflow.
+  wrong:
+    a: A port list does not guide the requested configuration practice.
+    b: A credential is not a learning resource and should not be borrowed.
+    c: A style guide does not provide hands-on product exercises.
+sources:
+- url: https://developer.cisco.com/docs/sandbox/
+  title: DevNet Sandbox
+  checked: 2026-12-19
+  expect:
+  - Learn how to configure a product
+  - Sandboxes
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

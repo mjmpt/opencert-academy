@@ -1,0 +1,22 @@
+id: ccnaauto-q-0051
+exam: ccna-auto
+lang: ja
+scenario: Python clientがCatalyst Center機器をhostnameで絞ります。hostnameに空白や予約URL文字が含まれる場合があります。
+question: 要求をどのように組み立てますか？
+options:
+- id: a
+  text: requests.getのparamsへfilterを渡し、libraryにquery encodeさせる
+- id: b
+  text: 生hostnameをURL文字列へ連結する
+- id: c
+  text: hostnameとtokenをURL pathへ一緒に入れる
+- id: d
+  text: 契約を確認せず全GETのJSON bodyへhostnameを送る
+answer:
+- a
+explanation:
+  correct: requestsのparams引数がquery値をencodeし、pathから分離して構築します。
+  wrong:
+    b: 生連結は空白や予約文字の扱いを誤る場合があります。
+    c: 資格情報とfilterをURL pathに混ぜてはいけません。
+    d: 操作仕様でparameter位置を確認し、GET bodyが必要と決めつけないでください。
