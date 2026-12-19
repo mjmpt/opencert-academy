@@ -1,0 +1,43 @@
+id: pcd-q-0010
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A legal team classifies finalized reports as records that must not be deleted for a fixed minimum period. Temporary upload fragments should expire after a shorter period.
+question: Which storage design best expresses these two requirements?
+options:
+- id: a
+  text: Grant the application Owner so it can decide which objects to retain
+- id: b
+  text: Apply a retention policy to finalized records and a scoped lifecycle deletion rule to temporary objects
+- id: c
+  text: Set one lifecycle delete rule on the entire bucket and ignore record class
+- id: d
+  text: Make the bucket public and rely on object names to prevent deletion
+answer:
+- b
+explanation:
+  correct: Retention protects records for a required period, while lifecycle rules can automate temporary object deletion.
+  wrong:
+    a: Project ownership is not a retention control and grants excessive permissions.
+    c: A bucket-wide rule can delete finalized records and fails to distinguish their retention requirement.
+    d: Public access changes visibility and does not enforce retention.
+sources:
+- url: https://cloud.google.com/storage/docs/bucket-lock
+  title: Bucket Lock
+  checked: '2026-12-19'
+  expect:
+  - retention policy
+  - Bucket Lock
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

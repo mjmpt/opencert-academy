@@ -1,0 +1,43 @@
+id: pcd-q-0029
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Local tests pass using an engineer’s credentials, but the deployed workload receives permission denied from Cloud Storage.
+question: Which test best exposes the difference?
+options:
+- id: a
+  text: Run an integration test using the workload service account and test bucket
+- id: b
+  text: Rerun the same local test without changing identity
+- id: c
+  text: Make the bucket public to confirm that the code path works
+- id: d
+  text: Give the production workload the engineer’s user credentials
+answer:
+- a
+explanation:
+  correct: A cloud integration test with the intended workload identity validates deployed IAM behavior.
+  wrong:
+    b: Repeating with the same identity does not test the runtime grant.
+    c: Public access hides an IAM configuration error and weakens security.
+    d: Human credentials should not be copied into a workload.
+sources:
+- url: https://cloud.google.com/docs/authentication/application-default-credentials
+  title: Application Default Credentials
+  checked: '2026-12-19'
+  expect:
+  - Application Default Credentials
+  - service account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

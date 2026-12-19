@@ -1,0 +1,43 @@
+id: pcd-q-0068
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An engineer needs to find all failed requests for a route and connect one request to its dependency calls.
+question: Which instrumentation helps?
+options:
+- id: a
+  text: A metric label containing each customer ID
+- id: b
+  text: A CPU average without request-level context
+- id: c
+  text: One free-text log line with the full request body
+- id: d
+  text: Structured logs with route and trace ID, plus propagated trace context
+answer:
+- d
+explanation:
+  correct: Structured fields and trace context make the request searchable and connect it to distributed spans.
+  wrong:
+    a: Per-customer metric labels create high cardinality and privacy concerns.
+    b: A CPU average does not identify a request or dependency path.
+    c: Full bodies may expose sensitive data and are hard to query reliably.
+sources:
+- url: https://cloud.google.com/logging/docs/structured-logging
+  title: Structured logging
+  checked: '2026-12-19'
+  expect:
+  - structured logging
+  - trace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

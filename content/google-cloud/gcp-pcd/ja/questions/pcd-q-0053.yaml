@@ -1,0 +1,20 @@
+id: pcd-q-0053
+exam: gcp-pcd
+lang: ja
+scenario: HPAがレプリカを増やしましたが、ノードにCPUの空きがなく、新しいPodはPendingのままです。
+question: どの容量管理の仕組みを確認すべきですか？
+options:
+- id: a
+  text: Pub/Sub メッセージ順序保証
+- id: b
+  text: デプロイのイメージタグだけ
+- id: c
+  text: Cloud Run リビジョントラフィック分割
+- id: d
+  text: HPAによるレプリカスケーリングとは別に、クラスタまたはノード容量スケーリングを確認する
+explanation:
+  correct: HPAはPod レプリカ数を変更しますが、Podを配置できるノード容量は別に必要です。
+  wrong:
+    a: メッセージ順序保証はスケジューラの容量に影響しません。
+    b: イメージタグを変えてもノードリソースは増えません。
+    c: リビジョントラフィック分割はCloud Runの制御であり、GKE ノード配置には関係しません。

@@ -1,0 +1,43 @@
+id: pcd-q-0035
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Docker build context contains local credentials and a large test-data directory that the runtime does not need.
+question: What should the team do?
+options:
+- id: a
+  text: Exclude those paths with a reviewed .dockerignore and inspect final image contents
+- id: b
+  text: Store the credentials in a private image tag
+- id: c
+  text: Grant runtime access to the developer’s home directory
+- id: d
+  text: Copy the entire repository into every image layer
+answer:
+- a
+explanation:
+  correct: A controlled build context prevents unnecessary files and credentials from entering the image.
+  wrong:
+    b: Tags do not protect secrets embedded in image layers.
+    c: A developer directory is not a valid or reproducible runtime dependency.
+    d: Copying everything increases size and can leak local data.
+sources:
+- url: https://cloud.google.com/build/docs/building/build-containers
+  title: Build container images with Cloud Build
+  checked: '2026-12-19'
+  expect:
+  - Dockerfile
+  - build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

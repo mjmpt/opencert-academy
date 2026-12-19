@@ -1,0 +1,43 @@
+id: pcd-q-0043
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Storage object-finalized event should start a Cloud Run handler without making the upload request wait for processing.
+question: Which design is appropriate?
+options:
+- id: a
+  text: Expose the receiver publicly and accept any POST request
+- id: b
+  text: Route the supported storage event through Eventarc to an authenticated Cloud Run receiver
+- id: c
+  text: Poll the bucket from every mobile client
+- id: d
+  text: Call the processor synchronously from the uploader and wait for completion
+answer:
+- b
+explanation:
+  correct: Eventarc routes supported events to destinations and decouples processing from the uploader request.
+  wrong:
+    a: An unauthenticated receiver allows arbitrary callers to submit work.
+    c: Client polling does not provide a managed event delivery path and increases client complexity.
+    d: Synchronous processing couples user latency to the processor and its dependencies.
+sources:
+- url: https://cloud.google.com/eventarc/docs/overview
+  title: Eventarc overview
+  checked: '2026-12-19'
+  expect:
+  - event-driven architectures
+  - destinations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

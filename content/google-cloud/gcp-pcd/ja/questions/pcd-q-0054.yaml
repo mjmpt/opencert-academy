@@ -1,0 +1,20 @@
+id: pcd-q-0054
+exam: gcp-pcd
+lang: ja
+scenario: クライアントがPod IPを直接呼び出しています。ローリングアップデートでPod アドレスが変わるとクライアントが失敗します。
+question: 安定した接続先を提供するKubernetes オブジェクトはどれですか？
+options:
+- id: a
+  text: Serviceを持たない名前空間
+- id: b
+  text: アプリケーション Podをセレクタで選ぶService
+- id: c
+  text: 最後のPod IPを保存したConfigMap
+- id: d
+  text: 各クライアント上のレディネスプローブ
+explanation:
+  correct: Serviceは選択されたPod群に対する安定したネットワーク抽象化を提供します。
+  wrong:
+    a: 名前空間は名前を整理しますが、ネットワークエンドポイントは作りません。
+    c: 再スケジュールでPod IPが変わるとConfigMapの値が古くなります。
+    d: プローブは正常性を示すもので、サービス検出を提供しません。

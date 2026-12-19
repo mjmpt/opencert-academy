@@ -1,0 +1,20 @@
+id: pcd-q-0006
+exam: gcp-pcd
+lang: ja
+scenario: 配送ポータルでは、認可された顧客がGoogleアカウントを作らずに配達証明画像を1枚ダウンロードできます。ダウンロードに必要な期間だけアクセスを付与します。
+question: 顧客の権利を確認した後、アプリケーションは何を提供しますか。
+options:
+- id: a
+  text: signed URLにはユーザーアカウントが必要なのでBigQuery datasetリンク
+- id: b
+  text: portalページに埋め込んだbucketのservice account key
+- id: c
+  text: 対象Cloud Storage object用に有効期限を限定したsigned URL
+- id: d
+  text: bucket全体への恒久的なpublic IAM binding
+explanation:
+  correct: signed URLは特定のCloud Storage resourceへの期限付きアクセスを許可できます。発行前にアプリケーションで顧客を認可し、bearer権限としてURLを保護します。
+  wrong:
+    a: BigQueryは分析向けであり、objectダウンロードには使いません。signed URLはGoogleアカウントを持たない人も使用できます。
+    b: service account keyは顧客のダウンロード方式ではなくcredentialです。公開すると求められたobject権限より広いアクセスを与えます。
+    d: 恒久的なpublic bucket bindingは対象期間後も含めて、要求より多くのデータを公開します。

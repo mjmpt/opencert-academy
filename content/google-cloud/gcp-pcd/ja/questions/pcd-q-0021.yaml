@@ -1,0 +1,20 @@
+id: pcd-q-0021
+exam: gcp-pcd
+lang: ja
+scenario: 企業はアプリケーションデータを顧客が管理する鍵で暗号化し、外部サービス用API 認証情報も保存します。
+question: 2要件に合う組み合わせはどれですか。
+options:
+- id: a
+  text: トランザクションデータベースにSecret Manager、APIのパスワード保存にCloud KMSを使う
+- id: b
+  text: マネージド鍵操作にCloud KMS、API 認証情報にSecret Managerを使う
+- id: c
+  text: 鍵とパスワードを両方コンテナイメージの環境変数に保存する
+- id: d
+  text: 暗号化鍵にCloud Storage オブジェクト ACL、パスワード vaultにIAMを使う
+explanation:
+  correct: Cloud KMSは暗号化用の鍵を管理し、Secret ManagerはAPI 鍵などのバージョン付き認証情報を保存します。
+  wrong:
+    a: Serviceの役割が逆であり、どちらもデータベースの代替ではありません。
+    c: コンテナイメージは適切なシークレット保存先ではなくローテーションも難しくします。
+    d: ACLとIAMはアクセスを制御しますが暗号化用の鍵やシークレット値を保存しません。

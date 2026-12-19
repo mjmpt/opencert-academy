@@ -1,0 +1,43 @@
+id: pcd-q-0033
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A container scan reports a critical vulnerable package, while provenance confirms the approved builder.
+question: What should the deployment gate conclude?
+options:
+- id: a
+  text: Allow deployment because trusted provenance proves the package is safe
+- id: b
+  text: Grant the image broader runtime permissions
+- id: c
+  text: Delete the scan result and redeploy the same digest
+- id: d
+  text: Block promotion until the vulnerability is remediated or an approved exception is recorded
+answer:
+- d
+explanation:
+  correct: Provenance and scanning answer different questions; a critical finding still needs remediation or a documented exception.
+  wrong:
+    a: Trusted build origin does not mean dependencies have no vulnerabilities.
+    b: Runtime IAM does not fix a vulnerable package.
+    c: Deleting evidence does not remediate the package or make the artifact safe.
+sources:
+- url: https://cloud.google.com/artifact-analysis/docs/container-scanning-overview
+  title: Container scanning overview
+  checked: '2026-12-19'
+  expect:
+  - vulnerability scanning
+  - Artifact Registry
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

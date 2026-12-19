@@ -1,0 +1,43 @@
+id: pcd-q-0037
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A service receives the same order request twice after a client timeout. The business operation must not create duplicate orders.
+question: What should the test verify?
+options:
+- id: a
+  text: The handler acknowledges before writing any durable state
+- id: b
+  text: The idempotency key causes both requests to resolve to one logical order
+- id: c
+  text: The second request always creates a new order with a new identifier
+- id: d
+  text: The client waits indefinitely until a response arrives
+answer:
+- b
+explanation:
+  correct: An idempotency key lets the application safely handle repeated requests after ambiguous timeouts.
+  wrong:
+    a: Acknowledging before durable state can lose the operation.
+    c: Creating a second order violates the required duplicate protection.
+    d: An unbounded wait does not resolve retries and can exhaust client resources.
+sources:
+- url: https://cloud.google.com/docs/cloud-approach-to-change
+  title: Google Cloud approach to change
+  checked: '2026-12-19'
+  expect:
+  - unit tests
+  - integration tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

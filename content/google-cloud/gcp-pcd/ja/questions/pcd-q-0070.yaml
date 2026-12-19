@@ -1,0 +1,20 @@
+id: pcd-q-0070
+exam: gcp-pcd
+lang: ja
+scenario: チームには繰り返し発生する例外が多数あり、個別の発生を調べる前に類似エラーをグループ化したいと考えています。
+question: この用途向けのサービスはどれですか？
+options:
+- id: a
+  text: Error Reporting
+- id: b
+  text: Cloud Storage ライフサイクル管理
+- id: c
+  text: Artifact Registry
+- id: d
+  text: Cloud Scheduler
+explanation:
+  correct: Error Reportingは繰り返し発生する例外をグループ化して調査を支援します。
+  wrong:
+    b: ライフサイクル管理はオブジェクトを移行または削除します。
+    c: Artifact Registryはビルド成果物を保存します。
+    d: スケジューラはスケジュールに従ってジョブを起動します。

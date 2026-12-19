@@ -1,0 +1,20 @@
+id: pcd-q-0056
+exam: gcp-pcd
+lang: ja
+scenario: PodからGoogle Cloud APIを呼び出しますが、サービスアカウントのJSON鍵をマウントしたくありません。
+question: プラットフォームはどのID パターンを使うべきですか？
+options:
+- id: a
+  text: 対象 APIへの匿名のアクセスを許可する
+- id: b
+  text: Kubernetes ワークロードに紐付けたGKE Workload Identity Federationを使う
+- id: c
+  text: すべてのPodに広いプロジェクトアクセスを持つノードサービスアカウントを使う
+- id: d
+  text: サービスアカウントの鍵をConfigMapに保存する
+explanation:
+  correct: GKE ワークロード IDは長期サービスアカウントの鍵を配布せずにワークロード IDを提供します。
+  wrong:
+    a: Google Cloud APIには認証済みIDと認可が必要です。
+    c: ノード単位の広いIDは、そのノード上の全ワークロードに過剰な権限を露出します。
+    d: ConfigMapは安全なシークレット保存先ではなく、鍵も長期認証情報です。

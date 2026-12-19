@@ -1,0 +1,43 @@
+id: pcd-q-0062
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team stores customer session state only in a Cloud Run instance filesystem.
+question: What is the primary reliability problem?
+options:
+- id: a
+  text: Cloud Run automatically replicates local files to every instance
+- id: b
+  text: A service endpoint makes local files persistent
+- id: c
+  text: The filesystem is shared with the Cloud SQL database
+- id: d
+  text: Instances are disposable and local writes do not provide durable shared state
+answer:
+- d
+explanation:
+  correct: Cloud Run instances can stop or scale in; local container writes are not durable storage.
+  wrong:
+    a: Local files are not automatically replicated across instances.
+    b: An endpoint provides network access, not filesystem persistence.
+    c: The local filesystem is separate from the database.
+sources:
+- url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  title: What is Cloud Run
+  checked: '2026-12-19'
+  expect:
+  - disposable
+  - doesn't persist
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

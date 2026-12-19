@@ -1,0 +1,43 @@
+id: pcd-q-0056
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Pod must call Google Cloud APIs without a mounted service account JSON key.
+question: Which identity pattern should the platform use?
+options:
+- id: a
+  text: Grant anonymous access to the target API
+- id: b
+  text: Workload Identity Federation for GKE bound to the Kubernetes workload
+- id: c
+  text: Use the node service account with broad project access for every Pod
+- id: d
+  text: Store a service account key in a ConfigMap
+answer:
+- b
+explanation:
+  correct: Workload Identity for GKE provides workload identity without distributing long-lived service account keys.
+  wrong:
+    a: Google Cloud APIs require authenticated identities and authorization.
+    c: A broad node identity exposes privileges to every workload on the node.
+    d: ConfigMaps are not secure secret stores and the key is long-lived.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/how-to/workload-identity
+  title: Workload Identity Federation for GKE
+  checked: '2026-12-19'
+  expect:
+  - Workload Identity Federation
+  - Kubernetes service account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

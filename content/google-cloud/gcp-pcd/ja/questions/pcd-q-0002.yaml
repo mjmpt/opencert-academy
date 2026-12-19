@@ -1,0 +1,20 @@
+id: pcd-q-0002
+exam: gcp-pcd
+lang: ja
+scenario: プラットフォームチームは、数十個のコンテナサービスを運用しています。各チームにはKubernetes API、独自スケジューリング、サイドカー、共有クラスタポリシーが必要です。プラットフォームチームはワークロードの設定とクラスタ容量の管理を担います。
+question: これらの要件に最も合う基盤はどれですか。
+options:
+- id: a
+  text: マネージドサービスではコンテナを実行できないのでCompute Engineを使う
+- id: b
+  text: Kubernetesの制御とプリミティブが必要なのでGKEを使う
+- id: c
+  text: 独自スケジューリングを使えるのはCloud Run jobだけなのでjobを使う
+- id: d
+  text: すべてのコンテナにHTTPエンドポイントが必要なのでCloud Run serviceを使う
+explanation:
+  correct: GKEはマネージドなKubernetes実装で、コンテナアプリケーションを大規模にデプロイ、運用できます。Kubernetes APIとワークロード機能が必要なため、より多くの構成責任を担う選択が要件に合います。
+  wrong:
+    a: Compute Engineでもコンテナを実行できますが、シナリオはKubernetes APIを必要としています。GKEはそのためのマネージドKubernetes基盤です。
+    c: Cloud Run jobは完了して終了するタスク向けです。ここで求められているKubernetesのスケジューリングおよびcontrollerモデルは提供しません。
+    d: Cloud Runはコンテナを実行できますが、すべてのコンテナにHTTPエンドポイントが必要という説明は誤りです。このシナリオではKubernetesの制御とスケジューリングが必要です。

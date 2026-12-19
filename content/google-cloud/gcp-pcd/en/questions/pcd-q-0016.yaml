@@ -1,0 +1,43 @@
+id: pcd-q-0016
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An order service must atomically record a debit and credit across globally distributed account records, while preserving externally consistent transaction order.
+question: Which datastore best fits this requirement?
+options:
+- id: a
+  text: Spanner with a transaction covering both account updates
+- id: b
+  text: Memorystore cache entries with eventual persistence
+- id: c
+  text: Cloud Storage objects with lifecycle rules
+- id: d
+  text: BigQuery tables queried after each update
+answer:
+- a
+explanation:
+  correct: Spanner supports atomic transactions and external consistency for distributed relational workloads.
+  wrong:
+    b: A cache is not a durable transactional source of truth for account balances.
+    c: Object storage does not provide a multi-record relational transaction.
+    d: BigQuery is an analytical warehouse, not the transaction system for each account update.
+sources:
+- url: https://cloud.google.com/spanner/docs/transactions
+  title: Spanner transactions overview
+  checked: '2026-12-19'
+  expect:
+  - all operations in a transaction are atomic
+  - external consistency
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

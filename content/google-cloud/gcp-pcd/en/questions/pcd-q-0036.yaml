@@ -1,0 +1,43 @@
+id: pcd-q-0036
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A function calculates an eligibility score and reads Cloud SQL.
+question: Which test should verify boundary values without requiring a live database?
+options:
+- id: a
+  text: A unit test of the pure scoring function with values below, at, and above its threshold
+- id: b
+  text: A manual review of one successful response
+- id: c
+  text: An end-to-end test that provisions production records for every input
+- id: d
+  text: A load test that measures only network throughput
+answer:
+- a
+explanation:
+  correct: Unit tests isolate business logic and can deterministically check boundary values without cloud infrastructure.
+  wrong:
+    b: One successful example misses boundary behavior and regressions.
+    c: Production provisioning is unnecessary and risks changing real records.
+    d: A network load test does not check the eligibility rule.
+sources:
+- url: https://cloud.google.com/docs/cloud-approach-to-change
+  title: Google Cloud approach to change
+  checked: '2026-12-19'
+  expect:
+  - unit tests
+  - integration tests
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

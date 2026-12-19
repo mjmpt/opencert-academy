@@ -1,0 +1,44 @@
+id: pcd-q-0001
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: An insurer has a small HTTP quote API with bursty demand. It must scale without the team maintaining a Kubernetes cluster, and each request can store state in an external database. A separate scheduled batch process exits after reconciling records.
+question: Which platform choice best matches both workload contracts?
+options:
+- id: a
+  text: Run the API as a GKE Deployment and the batch as a worker pool
+- id: b
+  text: Run both workloads as Cloud Run services with minimum instances
+- id: c
+  text: Run both workloads as Compute Engine virtual machines
+- id: d
+  text: Run the API as a Cloud Run service and the batch as a Cloud Run job
+answer:
+- d
+explanation:
+  correct: A Cloud Run service handles HTTP requests and scales with incoming work. A Cloud Run job fits a task that runs to completion. The external database keeps shared application state outside replaceable instances.
+  wrong:
+    a: GKE can run the API but adds Kubernetes operations that the scenario does not require. A worker pool is intended for always-on background workloads, not a finite scheduled batch.
+    b: A Cloud Run service is suitable for the API, but the batch contract is run to completion. A job models that contract directly.
+    c: Compute Engine can run both programs, but it leaves more VM lifecycle and operating system work to the team without a requirement for host control.
+sources:
+- url: https://cloud.google.com/run/docs/overview/what-is-cloud-run
+  title: What is Cloud Run (Google Cloud)
+  checked: 2026-12-19
+  expect:
+  - Service
+  - Job
+  - Executes parallelizable tasks
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

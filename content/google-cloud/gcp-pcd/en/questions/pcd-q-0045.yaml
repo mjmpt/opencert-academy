@@ -1,0 +1,43 @@
+id: pcd-q-0045
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A release owner wants to send 5% of service requests to a candidate revision while retaining 95% on the current revision.
+question: What must be true of the traffic allocation?
+options:
+- id: a
+  text: The split should be applied as a Cloud Scheduler cron expression
+- id: b
+  text: The old revision must be deleted after the split is set
+- id: c
+  text: The configured revision percentages must total 100%
+- id: d
+  text: The candidate must receive 100% before the previous revision can remain deployed
+answer:
+- c
+explanation:
+  correct: Cloud Run revision traffic percentages must add up to 100 percent.
+  wrong:
+    a: Scheduler runs tasks on a schedule and does not configure revision traffic allocation.
+    b: The old revision can remain available for rollback.
+    d: A canary split can send a limited share to the candidate while retaining the current revision.
+sources:
+- url: https://cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration
+  title: Rollouts, rollbacks, and traffic migration
+  checked: '2026-12-19'
+  expect:
+  - percentages must add up to 100
+  - traffic splitting
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

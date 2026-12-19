@@ -1,0 +1,43 @@
+id: pcd-q-0041
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A Python API needs a managed HTTPS endpoint and the source build path supports its dependencies. The release must create a traceable Cloud Run revision.
+question: Which deployment approach fits?
+options:
+- id: a
+  text: Copy source to a long-running VM and start it manually
+- id: b
+  text: Run the API as a Cloud Run job that exits after each request
+- id: c
+  text: Deploy from the reviewed source revision through a controlled build and verify the resulting revision
+- id: d
+  text: Create a GKE cluster with no deployment manifest
+answer:
+- c
+explanation:
+  correct: Cloud Run supports source deployment through a build process and creates a revision for the service configuration.
+  wrong:
+    a: A manual VM deployment is not the stated managed request-serving path and weakens repeatability.
+    b: A job runs finite tasks to completion, not a persistent request-serving API.
+    d: A cluster without declared workloads does not deploy the API.
+sources:
+- url: https://cloud.google.com/run/docs/deploying-source-code
+  title: Deploy from source to Cloud Run
+  checked: '2026-12-19'
+  expect:
+  - deploy from source
+  - Cloud Build
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: pcd-q-0015
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A Cloud Run service stores encryption credentials and needs to reach a private database. The security team wants to restrict inbound callers and outbound routes.
+question: Which plan applies the controls at the correct layers?
+options:
+- id: a
+  text: Use a service perimeter as the only ingress, IAM, and network control
+- id: b
+  text: Use a private database IP as the only caller authentication check
+- id: c
+  text: Set ingress to all and grant the runtime account access to every VPC resource
+- id: d
+  text: Restrict Cloud Run ingress, authorize caller identities with IAM, and configure VPC egress for the private database path
+answer:
+- d
+explanation:
+  correct: Ingress limits network reachability, IAM authorizes principals, and VPC egress provides the required private route.
+  wrong:
+    a: A service perimeter is not a replacement for ingress, IAM, and VPC networking.
+    b: A destination IP does not authenticate a caller, and it says nothing about application authorization.
+    c: Broad ingress and VPC access exceed the stated trust boundary.
+sources:
+- url: https://cloud.google.com/run/docs/securing/ingress
+  title: Restrict Cloud Run ingress
+  checked: '2026-12-19'
+  expect:
+  - network ingress settings
+  - Cloud Run services
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

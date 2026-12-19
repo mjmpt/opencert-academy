@@ -1,0 +1,20 @@
+id: pcd-q-0004
+exam: gcp-pcd
+lang: ja
+scenario: 決済プラットフォームでは、関連するアカウントレコードをトランザクションで更新する必要があります。また、水平方向に拡張でき、分散データベース全体で強い一貫性を必要としています。チームはGoogle Cloudのマネージドデータストアを比較しています。
+question: 示されたトランザクションと一貫性の要件に最も合うデータストアはどれですか。
+options:
+- id: a
+  text: object metadataを使って関連アカウントレコードを更新するCloud Storage
+- id: b
+  text: 分析クエリをトランザクションインターフェースにするBigQuery
+- id: c
+  text: リレーショナルトランザクションと文書化された一貫性モデルを使うSpanner
+- id: d
+  text: ドキュメントDBは常にレコード間のリレーショナル結合を提供するためFirestore
+explanation:
+  correct: Spannerは分散ワークロード向けのリレーショナルトランザクションとexternal consistencyをサポートします。シナリオはトランザクションと一貫性を重視しています。
+  wrong:
+    a: Cloud Storageはobjectとmetadataを保持しますが、アカウントレコード間のリレーショナルトランザクションは提供しません。
+    b: BigQueryは分析データプラットフォームです。このシナリオで求められているアプリケーションのトランザクション処理には使いません。
+    d: Firestoreはdocument指向です。この選択肢はリレーショナル結合について根拠のない説明をしており、分散リレーショナルトランザクション要件にも対応していません。

@@ -1,0 +1,20 @@
+id: pcd-q-0005
+exam: gcp-pcd
+lang: ja
+scenario: 小売企業は数十億件の購入イベントから複数年の売上傾向を集計する必要があります。同時に、顧客向けアプリケーションでは最新の注文状態を低遅延で提供します。
+question: 分析処理とオンライン注文参照を分ける設計はどれですか。
+options:
+- id: a
+  text: 注文と売上履歴の唯一の永続データとしてMemorystore cacheを使う
+- id: b
+  text: イベントをCloud Storageに保存し、object listingを分析query engineとして使う
+- id: c
+  text: 大規模集計にBigQueryを使い、注文要求にはトランザクションDBを使う
+- id: d
+  text: イベントを保存しているので顧客状態要求もすべてBigQueryに送る
+explanation:
+  correct: BigQueryは大規模データの分析向けです。別のトランザクションストアを使えば、オンラインアプリケーションの検索と遅延要件に合う注文参照を処理できます。
+  wrong:
+    a: Memorystoreはcacheなどに使うインメモリデータストアです。注文と履歴の唯一の永続記録として扱うべきではありません。
+    b: Cloud Storageはobjectを保存します。object listingは複数年の集計に必要な分析query modelを提供しません。
+    d: BigQueryに分析イベントがあることだけでは、低遅延のトランザクション処理に適した経路とは限りません。

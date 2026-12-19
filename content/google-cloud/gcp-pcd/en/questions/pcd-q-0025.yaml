@@ -1,0 +1,43 @@
+id: pcd-q-0025
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An engineer is about to inspect a Cloud Run service from Cloud Shell. Several projects are available in the active account.
+question: What should the engineer do first?
+options:
+- id: a
+  text: Run the command and infer the target project from its output
+- id: b
+  text: Change the project to production by default for all shell sessions
+- id: c
+  text: Confirm the active account and project before running the inspection command
+- id: d
+  text: Use the service account attached to the Cloud Run revision as the Cloud Shell user
+answer:
+- c
+explanation:
+  correct: Cloud Shell uses an account and project context, so confirming both avoids operating on the wrong environment.
+  wrong:
+    a: The command may inspect or change the wrong project before output is available.
+    b: Production should not be the default target for every task.
+    d: The runtime service account and interactive developer identity are separate principals.
+sources:
+- url: https://cloud.google.com/shell/docs/overview
+  title: Cloud Shell overview
+  checked: '2026-12-19'
+  expect:
+  - interactive shell environment
+  - Google Cloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,43 @@
+id: pcd-q-0022
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An organization must restrict creation of resources in unapproved regions. It also needs to ensure only a small runtime group can read a customer bucket.
+question: Which control combination is appropriate?
+options:
+- id: a
+  text: Use IAM on the bucket to prevent all resource creation in other regions
+- id: b
+  text: Use a service perimeter to grant the runtime group object read permission
+- id: c
+  text: Use an organization policy constraint for permitted locations and IAM for bucket readers
+- id: d
+  text: Use a lifecycle rule to limit resource creation and bucket reads
+answer:
+- c
+explanation:
+  correct: Organization policy constrains resource configurations across the hierarchy; IAM grants principals access to the bucket.
+  wrong:
+    a: Bucket IAM does not impose an organization-wide resource location constraint.
+    b: A service perimeter is not an IAM permission grant for object reads.
+    d: Lifecycle rules govern object actions, not resource creation locations or principals.
+sources:
+- url: https://cloud.google.com/resource-manager/docs/organization-policy/overview
+  title: Organization Policy overview
+  checked: '2026-12-19'
+  expect:
+  - organization policy constraints
+  - constraints
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

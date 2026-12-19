@@ -1,0 +1,43 @@
+id: pcd-q-0026
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A team wants identical IDE tooling and access to private dependencies for every developer, with managed workstations rather than locally configured laptops.
+question: Which service is the closest fit?
+options:
+- id: a
+  text: Cloud Shell as the permanent full IDE environment for every build
+- id: b
+  text: Artifact Registry as an interactive editor
+- id: c
+  text: Cloud Scheduler with a separate schedule for each developer
+- id: d
+  text: Cloud Workstations with a standardized workstation configuration
+answer:
+- d
+explanation:
+  correct: Cloud Workstations provides managed development environments that can be configured consistently for a team.
+  wrong:
+    a: Cloud Shell supports interactive tasks but is not the described standardized persistent team workstation.
+    b: Artifact Registry stores artifacts and does not provide an IDE workspace.
+    c: Cloud Scheduler starts jobs on a schedule and is not a development environment.
+sources:
+- url: https://cloud.google.com/workstations/docs/overview
+  title: Cloud Workstations overview
+  checked: '2026-12-19'
+  expect:
+  - Cloud Workstations
+  - development environments
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

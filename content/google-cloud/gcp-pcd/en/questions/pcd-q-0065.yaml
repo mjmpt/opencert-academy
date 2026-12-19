@@ -1,0 +1,43 @@
+id: pcd-q-0065
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A batch API call succeeds overall but one item in its response reports invalid input.
+question: What should the client do?
+options:
+- id: a
+  text: Treat the entire batch as successful
+- id: b
+  text: Record the failed item and retry only eligible transient failures
+- id: c
+  text: Retry the entire batch indefinitely
+- id: d
+  text: Disable response parsing and submit every item again
+answer:
+- b
+explanation:
+  correct: Batch responses can contain per-item outcomes; retry only failures that are safe and transient.
+  wrong:
+    a: The item-level failure means not all operations succeeded.
+    c: Repeated full-batch retries can duplicate already successful operations.
+    d: Ignoring per-item results loses failure visibility and can repeat side effects.
+sources:
+- url: https://cloud.google.com/apis/docs/client-libraries-explained
+  title: Client libraries explained
+  checked: '2026-12-19'
+  expect:
+  - client libraries
+  - API
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

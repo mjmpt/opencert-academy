@@ -1,0 +1,43 @@
+id: pcd-q-0072
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A team uses trace sampling, so some requests have no retained trace.
+question: Which additional telemetry helps diagnose broad trends?
+options:
+- id: a
+  text: A single weekly average with no labels
+- id: b
+  text: Raw customer payloads stored in error messages
+- id: c
+  text: Only the trace dashboard
+- id: d
+  text: Metrics and structured logs with correlation fields
+answer:
+- d
+explanation:
+  correct: Metrics and logs provide broader evidence when an individual trace was not retained.
+  wrong:
+    a: A single aggregate can hide tail behavior and incident timing.
+    b: Sensitive payload logging creates privacy and security risks.
+    c: Sampling means a trace is not available for every request.
+sources:
+- url: https://cloud.google.com/logging/docs/structured-logging
+  title: Structured logging
+  checked: '2026-12-19'
+  expect:
+  - structured logging
+  - trace
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

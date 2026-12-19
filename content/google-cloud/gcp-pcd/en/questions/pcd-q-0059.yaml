@@ -1,0 +1,43 @@
+id: pcd-q-0059
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A subscriber processes a Pub/Sub message, commits the order update, then times out before acknowledging. The message is delivered again.
+question: How should the consumer avoid a duplicate order update?
+options:
+- id: a
+  text: Use the stable event ID as an idempotency key and recognize the completed operation
+- id: b
+  text: Assume the message is delivered once and create another order
+- id: c
+  text: Disable all retries for the subscription
+- id: d
+  text: Acknowledge every message before processing it
+answer:
+- a
+explanation:
+  correct: Stable event IDs let the consumer recognize and safely handle redelivery.
+  wrong:
+    b: At-least-once delivery can repeat a message, so a duplicate side effect is possible.
+    c: Disabling retries does not solve the ambiguous commit and can lose messages.
+    d: Acknowledging before durable processing can lose the work.
+sources:
+- url: https://cloud.google.com/pubsub/docs/subscription-overview
+  title: Subscription overview
+  checked: '2026-12-19'
+  expect:
+  - at-least-once delivery
+  - ordering guarantees
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

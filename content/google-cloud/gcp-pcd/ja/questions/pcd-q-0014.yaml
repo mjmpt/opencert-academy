@@ -1,0 +1,20 @@
+id: pcd-q-0014
+exam: gcp-pcd
+lang: ja
+scenario: 企業が機密Cloud Storage プロジェクトをサービス境界内に置きました。開発者は境界がIAM 付与を置き換えると主張しています。
+question: 制御を正しく説明している文はどれですか。
+options:
+- id: a
+  text: 境界はデータを暗号化しIAMを不要にする
+- id: b
+  text: 境界は組織内の全ユーザーへオブジェクト読み取りアクセスを付与する
+- id: c
+  text: 境界は対応サービスへのアクセス経路を制限し、IAMは引き続きプリンシパルへリソース権限を付与する
+- id: d
+  text: 境界はあらゆるインターネットデータ転送を自動ブロックする
+explanation:
+  correct: VPC Service Controlsは対応Google Cloud サービスへ境界を追加しIAM 認可を補完します。
+  wrong:
+    a: 境界はデータを暗号化せずIAM ポリシーも置き換えません。
+    b: 境界はオブジェクト権限を付与しません。
+    d: Service 境界は対応サービス経路を対象とし、あらゆる持ち出し経路を含みません。

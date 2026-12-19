@@ -1,0 +1,20 @@
+id: pcd-q-0012
+exam: gcp-pcd
+lang: ja
+scenario: 外部の CI ランナーがサービスをGoogle Cloudへデプロイします。パイプラインは現在長期有効サービスアカウントの鍵を保存しています。組織はCI IDプロバイダとの連携に対応しています。
+question: 鍵露出を最も減らす認証方式はどれですか。
+options:
+- id: a
+  text: Service アカウント鍵を各ランナーへコピーし年1回ローテーションする
+- id: b
+  text: 承認リポジトリとリリースブランチに条件を絞ったWorkload Identity Federationを設定する
+- id: c
+  text: デプロイサービスアカウントを公開に権限借用可能にする
+- id: d
+  text: CI チームで共有する開発者ユーザー認証情報を使う
+explanation:
+  correct: Workload Identity Federationは信頼済み外部IDと短期認証情報を交換し、制限属性条件で信頼関係を狭めます。
+  wrong:
+    a: 長期鍵はランナーに保管しても再利用可能な認証情報のままです。
+    c: 公開権限借用は信頼関係境界をなくし意図しない呼び出し元へアクセスを与えます。
+    d: 共有人間の IDでは監査上の帰属が弱まりワークロード IDにもなりません。

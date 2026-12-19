@@ -1,0 +1,43 @@
+id: pcd-q-0067
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Run application needs to call BigQuery.
+question: Which identity should the client library use in production?
+options:
+- id: a
+  text: The Cloud Build service account with project Owner
+- id: b
+  text: The service’s dedicated runtime service account through Application Default Credentials
+- id: c
+  text: An unauthenticated request because the project API is enabled
+- id: d
+  text: A developer’s downloaded service account key committed with the source
+answer:
+- b
+explanation:
+  correct: ADC uses credentials appropriate to the runtime, such as the attached service account.
+  wrong:
+    a: Build identity and runtime identity should be separated, and Owner is excessive.
+    c: API enablement does not authenticate or authorize a caller.
+    d: A committed key is a long-lived secret and not an appropriate deployment credential.
+sources:
+- url: https://cloud.google.com/docs/authentication/application-default-credentials
+  title: Application Default Credentials
+  checked: '2026-12-19'
+  expect:
+  - Application Default Credentials
+  - service account
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

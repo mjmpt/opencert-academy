@@ -1,0 +1,20 @@
+id: pcd-q-0057
+exam: gcp-pcd
+lang: ja
+scenario: 段階的な展開中の新しいPodはRunningですが、アプリケーションはまだ設定を読み込んでおらず、リクエストを処理できません。
+question: Serviceが早すぎるトラフィックの振り分けを避けるには、どの状態を使うべきですか？
+options:
+- id: a
+  text: Pod 準備状況
+- id: b
+  text: Pod 段階がRunningであることだけ
+- id: c
+  text: ノード準備完了だけ
+- id: d
+  text: デプロイオブジェクトが作成済みであること
+explanation:
+  correct: レディネスプローブはPodがService トラフィックを受け取るべきかを判定します。
+  wrong:
+    b: Runningはコンテナが実行中であることを示しますが、リクエストを処理できる準備ができたことは示しません。
+    c: ノード準備完了が示すのはノードの正常性だけです。
+    d: デプロイオブジェクトが存在していても、Podが準備完了とは限りません。

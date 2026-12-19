@@ -39,9 +39,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 115 current courses and one retired course across 29 vendor catalogs |
-| Lessons | 13,282 including 3,715 English originals |
-| Practice questions | 38,789 across all course languages |
+| Courses | 116 current courses and one retired course across 29 vendor catalogs |
+| Lessons | 13,362 including 3,755 English originals |
+| Practice questions | 38,933 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -54,7 +54,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | Databricks | [Databricks Certified Data Engineer Associate](content/databricks/databricks-data-engineer-associate/en/intro.md), [Databricks Certified Generative AI Engineer Associate](content/databricks/dbx-genai/en/intro.md), [Databricks Certified Machine Learning Professional](content/databricks/databricks-machine-learning-professional/en/intro.md) |
 | GitHub | [GH-200](content/github/github-actions/en/intro.md), [GH-100](content/github/github-admin/en/intro.md), [GH-300](content/github/github-copilot/en/intro.md), [GH-900](content/github/github-foundations/en/intro.md) |
 | Google | [Generative AI Leader](content/google/gcp-gail/en/intro.md) |
-| Google Cloud | [Associate Cloud Engineer](content/google-cloud/gcp-ace/en/intro.md), [Cloud Digital Leader](content/google-cloud/gcp-cdl/en/intro.md), [Professional Cloud Architect](content/google-cloud/gcp-pca/en/intro.md), [Professional Cloud Database Engineer](content/google-cloud/gcp-pcdb/en/intro.md), [Professional Cloud Security Engineer](content/google-cloud/gcp-pcse/en/intro.md), [Professional Data Engineer](content/google-cloud/gcp-pde/en/intro.md), [Professional Machine Learning Engineer](content/google-cloud/gcp-pmle/en/intro.md), [Professional Cloud DevOps Engineer](content/google-cloud/google-cloud-devops-pro/en/intro.md), [Professional Cloud Network Engineer](content/google-cloud/google-cloud-network-engineer/en/intro.md), [Associate Data Practitioner](content/google-cloud/google-data-practitioner/en/intro.md) |
+| Google Cloud | [Professional Cloud Developer](content/google-cloud/gcp-pcd/en/intro.md), [Associate Cloud Engineer](content/google-cloud/gcp-ace/en/intro.md), [Cloud Digital Leader](content/google-cloud/gcp-cdl/en/intro.md), [Professional Cloud Architect](content/google-cloud/gcp-pca/en/intro.md), [Professional Cloud Database Engineer](content/google-cloud/gcp-pcdb/en/intro.md), [Professional Cloud Security Engineer](content/google-cloud/gcp-pcse/en/intro.md), [Professional Data Engineer](content/google-cloud/gcp-pde/en/intro.md), [Professional Machine Learning Engineer](content/google-cloud/gcp-pmle/en/intro.md), [Professional Cloud DevOps Engineer](content/google-cloud/google-cloud-devops-pro/en/intro.md), [Professional Cloud Network Engineer](content/google-cloud/google-cloud-network-engineer/en/intro.md), [Associate Data Practitioner](content/google-cloud/google-data-practitioner/en/intro.md) |
 | HPE Aruba Networking | [HPE3-U01](content/hpe/hpe3-u01/en/intro.md), [HPE6-A85](content/hpe/hpe6-a85/en/intro.md), [HPE6-A86](content/hpe/hpe6-a86/en/intro.md) |
 | HashiCorp | [HashiCorp Certified: Terraform Associate (004)](content/hashicorp/terraform-004/en/intro.md), [HashiCorp Certified: Terraform Authoring & Operations Advanced](content/hashicorp/terraform-advanced/en/intro.md), [HashiCorp Certified: Vault Operations Advanced](content/hashicorp/vault-advanced/en/intro.md), [HashiCorp Certified: Vault Associate](content/hashicorp/vault-associate/en/intro.md) |
 | ISC2 | [CC](content/isc2/isc2-cc/en/intro.md), [CCSP](content/isc2/isc2-ccsp/en/intro.md), [CGRC](content/isc2/isc2-cgrc/en/intro.md), [CISSP](content/isc2/isc2-cissp/en/intro.md), [SSCP](content/isc2/isc2-sscp/en/intro.md) |

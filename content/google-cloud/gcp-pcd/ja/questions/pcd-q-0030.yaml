@@ -1,0 +1,20 @@
+id: pcd-q-0030
+exam: gcp-pcd
+lang: ja
+scenario: Cloud Build パイプラインで単体テスト、コンテナビルド、Artifact Registryへの公開を行います。
+question: Cloud Build 出力処理のためイメージをどのように宣言しますか。
+options:
+- id: a
+  text: 開発者ノートパソコンでビルドし変更可能な latest タグをアップロードする
+- id: b
+  text: Cloud Storage テキストファイル内にイメージを保存してそこからデプロイする
+- id: c
+  text: イメージをビルドしビルド設定のimagesフィールドへ送信先を列挙する
+- id: d
+  text: 明示的なdocker pushコマンドでプッシュしイメージ出力宣言を省く
+explanation:
+  correct: ビルド完了後、Cloud Buildはimagesフィールドに列挙されたイメージを公開できます。
+  wrong:
+    a: ノートパソコンビルドは再現性が下がり変更可能なタグは不変のリリース IDではありません。
+    b: この設計ではCloud Storageはコンテナイメージリポジトリではありません。
+    d: 明示プッシュ経路ではCloud Build 出力処理と来歴生成を省く場合があります。

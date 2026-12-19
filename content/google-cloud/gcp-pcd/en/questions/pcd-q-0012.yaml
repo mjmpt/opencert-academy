@@ -1,0 +1,43 @@
+id: pcd-q-0012
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An external CI runner deploys a service to Google Cloud. The pipeline currently stores a long-lived service account key. The organization supports federation with the CI identity provider.
+question: Which authentication approach best reduces key exposure?
+options:
+- id: a
+  text: Copy the service account key into each runner and rotate it once per year
+- id: b
+  text: Configure Workload Identity Federation with conditions restricted to the approved repository and release branch
+- id: c
+  text: Make the deployment service account publicly impersonable
+- id: d
+  text: Use a developer user credential shared by the CI team
+answer:
+- b
+explanation:
+  correct: Workload Identity Federation exchanges trusted external identity for short-lived credentials; restrictive attribute conditions narrow trust.
+  wrong:
+    a: A long-lived key remains a reusable credential even if stored on the runner.
+    c: Public impersonation removes the trust boundary and grants unintended callers access.
+    d: A shared human identity weakens audit attribution and is not a workload identity.
+sources:
+- url: https://cloud.google.com/iam/docs/workload-identity-federation
+  title: Workload Identity Federation
+  checked: '2026-12-19'
+  expect:
+  - Workload Identity Federation
+  - short-lived credentials
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

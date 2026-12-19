@@ -1,0 +1,43 @@
+id: pcd-q-0064
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An API list response includes a nextPageToken. The export job needs all records.
+question: What should it do?
+options:
+- id: a
+  text: Pass the token as the next request pageToken until no token is returned
+- id: b
+  text: Stop after writing the current page to avoid duplicates
+- id: c
+  text: Increment a numeric offset even though the API uses tokens
+- id: d
+  text: Increase page size once and assume every result is in the first response
+answer:
+- a
+explanation:
+  correct: The client follows the opaque continuation token until the API indicates the result set is complete.
+  wrong:
+    b: Stopping after one page omits records.
+    c: Offsets are not the API contract when it provides page tokens.
+    d: The server may return more results than fit in the initial response.
+sources:
+- url: https://cloud.google.com/storage/docs/json_api/v1/objects/list
+  title: Cloud Storage Objects list API
+  checked: '2026-12-19'
+  expect:
+  - pageToken
+  - nextPageToken
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

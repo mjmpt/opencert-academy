@@ -1,0 +1,43 @@
+id: pcd-q-0028
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A Cloud Shell command should only inspect a service, while a production rollout must be reviewed and repeatable.
+question: Which workflow fits?
+options:
+- id: a
+  text: Use shell history as the production change record and skip code review
+- id: b
+  text: Allow every developer to deploy from a personal workstation using Owner access
+- id: c
+  text: Use Cloud Shell for read-only inspection and a source-controlled release pipeline for production changes
+- id: d
+  text: Manually change production and update source control only if a later deployment fails
+answer:
+- c
+explanation:
+  correct: Cloud Shell is useful for interactive cloud tasks, while repeatable production changes should use reviewed automation.
+  wrong:
+    a: Shell history is not a reliable reviewed deployment record.
+    b: Owner access is excessive and personal deploys reduce traceability.
+    d: A manual change that is not represented in source creates drift and is difficult to reproduce.
+sources:
+- url: https://cloud.google.com/shell/docs/overview
+  title: Cloud Shell overview
+  checked: '2026-12-19'
+  expect:
+  - interactive shell environment
+  - Google Cloud CLI
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

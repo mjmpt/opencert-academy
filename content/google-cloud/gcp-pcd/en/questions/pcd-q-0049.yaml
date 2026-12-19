@@ -1,0 +1,43 @@
+id: pcd-q-0049
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-3.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A team wants Kubernetes Deployments, Services, probes, and controllers, but would prefer Google to manage more cluster infrastructure.
+question: Which GKE mode is the closer fit?
+options:
+- id: a
+  text: Cloud Run jobs
+- id: b
+  text: Autopilot
+- id: c
+  text: Standard with unmanaged node pools
+- id: d
+  text: Compute Engine managed instance groups
+answer:
+- b
+explanation:
+  correct: GKE Autopilot manages more of the cluster infrastructure while supporting Kubernetes workloads.
+  wrong:
+    a: Cloud Run jobs do not provide Kubernetes APIs and controllers.
+    c: Standard gives the team more control and node management responsibility.
+    d: Managed instance groups are VM groups, not GKE cluster mode.
+sources:
+- url: https://cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview
+  title: GKE overview
+  checked: '2026-12-19'
+  expect:
+  - GKE overview
+  - containerized applications at scale
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

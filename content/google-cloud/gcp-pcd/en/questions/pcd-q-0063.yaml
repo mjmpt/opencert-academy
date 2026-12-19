@@ -1,0 +1,43 @@
+id: pcd-q-0063
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A client library authenticates successfully, but API calls fail because the service is disabled in the target project.
+question: What must the operator do?
+options:
+- id: a
+  text: Replace the client library with a shell command that uses a browser cookie
+- id: b
+  text: Enable the API in a developer project only
+- id: c
+  text: Grant Project Owner to the client and leave the API disabled
+- id: d
+  text: Enable the required API in the project and separately verify IAM permissions
+answer:
+- d
+explanation:
+  correct: APIs are enabled per project, and the calling principal still needs authorization.
+  wrong:
+    a: Browser cookies are not an application authentication mechanism.
+    b: The target workload project must have the API enabled.
+    c: Owner does not replace service enablement and is broader than needed.
+sources:
+- url: https://cloud.google.com/apis/docs/getting-started
+  title: Getting started with Google Cloud APIs
+  checked: '2026-12-19'
+  expect:
+  - enabling services
+  - exploring client libraries
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

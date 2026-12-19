@@ -1,0 +1,43 @@
+id: pcd-q-0013
+exam: gcp-pcd
+exam_version: English exam guide PDF, no version number or date printed
+objective_ids:
+- gcp-pcd-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A private Cloud Run receiver should accept calls from one internal service only. Its runtime identity separately reads a Cloud Storage bucket.
+question: Which IAM configuration is appropriate?
+options:
+- id: a
+  text: Grant both service accounts Project Editor
+- id: b
+  text: Allow unauthenticated invocation and check only the source IP
+- id: c
+  text: Grant the caller service account Cloud Run Invoker on the receiver and grant the runtime service account only the bucket access it needs
+- id: d
+  text: Grant the runtime service account Invoker and grant every caller Storage Admin
+answer:
+- c
+explanation:
+  correct: The caller needs permission to invoke the receiver; the receiver runtime identity separately accesses its data.
+  wrong:
+    a: Editor is excessively broad for both invocation and object access.
+    b: An IP check does not authenticate the caller and makes the service public.
+    d: These permissions are assigned to the wrong identities and Storage Admin is broader than required.
+sources:
+- url: https://cloud.google.com/run/docs/authenticating/overview
+  title: Cloud Run authentication overview
+  checked: '2026-12-19'
+  expect:
+  - Cloud Run Invoker role
+  - authentication
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
