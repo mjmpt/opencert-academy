@@ -1,0 +1,31 @@
+id: devops-q-0052
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A client has an XML response with several physical interfaces and needs to select the element for ge-0/0/7."
+question: "What should the XPath query use to narrow the selection?"
+options:
+  - { id: a, text: "A cURL method that rewrites the response element" }
+  - { id: b, text: "A predicate that matches the interface name under the physical-interface element" }
+  - { id: c, text: "A JSON array index over the NETCONF session" }
+  - { id: d, text: "A YAML comment naming the desired interface" }
+answer: [b]
+explanation:
+  correct: "An XPath predicate can narrow the matching XML element by its interface name."
+  wrong:
+    a: "cURL sends an HTTP request and does not rewrite XML nodes for XPath."
+    c: "JSON array indexing does not select nodes in the XML response."
+    d: "A YAML comment has no effect on XML selection."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

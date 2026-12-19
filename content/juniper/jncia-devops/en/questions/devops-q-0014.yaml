@@ -1,0 +1,31 @@
+id: devops-q-0014
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer uses PyEZ to load a Jinja2 configuration template for three interfaces."
+question: "Which values should the engineer provide to the PyEZ Config utility for a template file?"
+options:
+  - { id: a, text: "An XPath expression and a JSON response body" }
+  - { id: b, text: "An HTTP method and a REST API Explorer URL" }
+  - { id: c, text: "The template path and a dictionary containing the required template variables" }
+  - { id: d, text: "A JSNAPy snapshot name and an ignore-null flag" }
+answer: [c]
+explanation:
+  correct: "PyEZ uses `template_path` to identify a Jinja2 template file and `template_vars` to provide its values."
+  wrong:
+    a: "XPath and a JSON response do not identify a Jinja2 template and its input variables."
+    b: "HTTP methods and Explorer URLs apply to REST requests, not template rendering."
+    d: "Those are associated with JSNAPy snapshot testing, not PyEZ template loading."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-program-configuration-data-loading.html
+    title: "Use Junos PyEZ Config Utility to Configure Junos Devices"
+    checked: 2026-12-19
+    expect: ["template_path", "template_vars"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

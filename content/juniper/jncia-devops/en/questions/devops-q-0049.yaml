@@ -1,0 +1,31 @@
+id: devops-q-0049
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Junos PyEZ Table definition should retrieve selected configuration but must not change device state."
+question: "Which scope should the Table use?"
+options:
+  - { id: a, text: "`set`, because set prevents all configuration changes" }
+  - { id: b, text: "`template_path`, because it restricts a Table to read-only data" }
+  - { id: c, text: "`POST`, because the Table should not configure a device" }
+  - { id: d, text: "`get`, because a get Table only retrieves the specified configuration data" }
+answer: [d]
+explanation:
+  correct: "A configuration Table with `get` only retrieves data; a `set` Table can retrieve and configure resources."
+  wrong:
+    a: "A `set` Table supports configuration as well as retrieval."
+    b: "`template_path` identifies a Jinja2 template file for configuration loading."
+    c: "POST is an HTTP method and is not the scope property for a PyEZ Table."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-tables-config-defining.html
+    title: "Define Junos PyEZ Configuration Tables"
+    checked: 2026-12-19
+    expect: ["get property can only retrieve", "set property define configuration resources"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

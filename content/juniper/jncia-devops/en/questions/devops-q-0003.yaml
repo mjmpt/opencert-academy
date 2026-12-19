@@ -1,0 +1,31 @@
+id: devops-q-0003
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An API returns JSON, while an engineer maintains a human-edited list of Junos devices. The job must reject a missing interface before connecting."
+question: "What should the automation do first with each input record?"
+options:
+  - { id: a, text: "Validate required fields and types against the job's input contract" }
+  - { id: b, text: "Convert the JSON response to YAML because JSON cannot represent lists" }
+  - { id: c, text: "Convert every field to a string and use empty values when data is missing" }
+  - { id: d, text: "Begin device sessions and use connection errors to find malformed records" }
+answer: [a]
+explanation:
+  correct: "Validate required fields and types before opening device sessions. Serialization syntax alone does not establish that the values are suitable for the operation."
+  wrong:
+    b: "JSON can represent lists, and converting formats does not validate the data."
+    c: "Implicit conversion and defaults can hide missing or incorrectly typed values."
+    d: "Malformed input should be rejected before network connections begin."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

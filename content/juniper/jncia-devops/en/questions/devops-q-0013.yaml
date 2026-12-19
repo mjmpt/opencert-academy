@@ -1,0 +1,31 @@
+id: devops-q-0013
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A job reads the YAML record `circuit: 00123`, but a parser converts the value to the integer 123. The circuit identifier must retain its leading zeroes."
+question: "What should the inventory author do?"
+options:
+  - { id: a, text: "Quote the identifier as a string and validate its parsed type" }
+  - { id: b, text: "Allow the script to restore zeroes based on the identifier's length" }
+  - { id: c, text: "Convert every circuit identifier to JSON before parsing" }
+  - { id: d, text: "Remove the field from the schema so the parser ignores it" }
+answer: [a]
+explanation:
+  correct: "Quoting the value and validating its type preserves it as a literal string identifier."
+  wrong:
+    b: "Guessing the original value can produce an incorrect identifier."
+    c: "Changing serialization formats does not restore lost leading zeroes or validate the desired type."
+    d: "The job needs the identifier, so omitting it makes the input incomplete."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

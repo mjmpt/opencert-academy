@@ -1,0 +1,31 @@
+id: devops-q-0011
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A network team plans to modify a shared automation script. A production run is scheduled for the next change window."
+question: "Which practice best makes the production change traceable and reviewable?"
+options:
+  - { id: a, text: "Track revisions, review the code and target data, and identify the approved version used for the run" }
+  - { id: b, text: "Edit the production script in place and save the previous version only if a problem occurs" }
+  - { id: c, text: "Commit the device password next to the script so any operator can reproduce the run" }
+  - { id: d, text: "Skip testing because the production change manager will inspect the final device configuration" }
+answer: [a]
+explanation:
+  correct: "Version history and review make the automation and target data traceable to the approved production run."
+  wrong:
+    b: "Editing in place removes a clear history and risks changing a run that is being prepared."
+    c: "Credentials should not be committed with code."
+    d: "Post-change review does not replace testing and pre-change validation."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["DevOps culture, practices, and tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

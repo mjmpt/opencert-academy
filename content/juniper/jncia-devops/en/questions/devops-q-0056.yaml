@@ -1,0 +1,31 @@
+id: devops-q-0056
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operator must run a scheduled read-only report on 300 devices but does not need a change approval workflow."
+question: "Which design choice best fits the task while keeping the system manageable?"
+options:
+  - { id: a, text: "Use an interactive terminal and paste commands manually to all devices" }
+  - { id: b, text: "Grant full configuration access because the task runs on a schedule" }
+  - { id: c, text: "Use a small, maintained script with validated inventory, limited access, and per-device results" }
+  - { id: d, text: "Adopt several orchestration platforms before testing the report requirements" }
+answer: [c]
+explanation:
+  correct: "A focused script can suit a read-only report if it validates targets, uses limited access, and records each result."
+  wrong:
+    a: "Manual repetition is difficult to scale and report consistently."
+    b: "A read-only report does not require configuration privileges."
+    d: "Multiple frameworks add operational overhead without addressing a stated need."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

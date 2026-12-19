@@ -1,0 +1,31 @@
+id: devops-q-0034
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A JSNAPy test skips a required interface check because the selected XML node is absent and `ignore-null` is enabled."
+question: "What should the engineer do if that interface must always be present?"
+options:
+  - { id: a, text: "Treat the missing node as a failure and investigate the response or device state" }
+  - { id: b, text: "Keep ignoring the node because skipped tests count as passing" }
+  - { id: c, text: "Replace the test with a Jinja2 template" }
+  - { id: d, text: "Assume the interface is healthy because the snapshot was collected" }
+answer: [a]
+explanation:
+  correct: "If the node is required, a missing value should not be hidden by `ignore-null`; investigate the absent data."
+  wrong:
+    b: "Skipping a required test hides an important condition and does not prove it passed."
+    c: "A template renders content and does not resolve a missing snapshot element."
+    d: "Successful collection does not prove that the required interface data exists."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/concept/automation-junos-snapshot-python-operators-summary.html
+    title: "Junos Snapshot Administrator in Python Test Operators Summary"
+    checked: 2026-12-19
+    expect: ["ignore-null", "skips tests"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

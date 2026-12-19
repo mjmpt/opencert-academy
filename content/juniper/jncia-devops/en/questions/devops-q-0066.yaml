@@ -1,0 +1,31 @@
+id: devops-q-0066
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation job is scheduled to configure routers in two regions, but the approved change covers only the west region."
+question: "What should the operator verify before running the job?"
+options:
+  - { id: a, text: "The job can retry failures without displaying a plan" }
+  - { id: b, text: "The framework can connect to the largest possible number of routers" }
+  - { id: c, text: "The task uses JSON instead of YAML" }
+  - { id: d, text: "The target inventory matches the approved region and the plan shows only those devices" }
+answer: [d]
+explanation:
+  correct: "Validate target membership and review the plan so execution stays within the approved scope."
+  wrong:
+    a: "Retries do not replace scope review and can repeat an out-of-scope change."
+    b: "Connection capacity does not prove that the correct region was selected."
+    c: "The serialization format does not determine target authorization."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "Automation frameworks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

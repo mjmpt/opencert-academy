@@ -1,0 +1,31 @@
+id: devops-q-0024
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A maintenance team needs to compare selected Junos device snapshots and evaluate test conditions after a change."
+question: "Which tool is designed for this snapshot-based verification?"
+options:
+  - { id: a, text: "XPath" }
+  - { id: b, text: "REST API Explorer" }
+  - { id: c, text: "Jinja2" }
+  - { id: d, text: "JSNAPy" }
+answer: [d]
+explanation:
+  correct: "JSNAPy captures and audits runtime snapshots and can compare or evaluate them against test criteria."
+  wrong:
+    a: "XPath selects nodes from XML but does not manage snapshots and tests."
+    b: "REST API Explorer is used to experiment with RPC calls through the Junos REST API."
+    c: "Jinja2 renders content from templates and variables."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-snapshot/snapshot-python/topics/concept/automation-junos-snapshot-python-overview.html
+    title: "Junos Snapshot Administrator in Python Overview"
+    checked: 2026-12-19
+    expect: ["capture and audit runtime environment snapshots", "compare two snapshots"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

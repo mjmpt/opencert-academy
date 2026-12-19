@@ -39,9 +39,9 @@ Clearing site data removes saved courses and progress. A progress backup restore
 
 | Catalog | Coverage |
 |---|---|
-| Courses | 112 current courses and one retired course across 29 vendor catalogs |
-| Lessons | 13,078 including 3,619 English originals |
-| Practice questions | 38,293 across all course languages |
+| Courses | 113 current courses and one retired course across 29 vendor catalogs |
+| Lessons | 13,106 including 3,647 English originals |
+| Practice questions | 38,371 across all course languages |
 | Course languages | 14 including English, Arabic, Chinese (Simplified and Traditional), French, German, Indonesian, Italian, Japanese, Korean, Polish, Portuguese (Brazil), Russian and Spanish |
 | Interface languages | 17, including right-to-left Arabic and Urdu |
 
@@ -59,7 +59,7 @@ Clearing site data removes saved courses and progress. A progress backup restore
 | HashiCorp | [HashiCorp Certified: Terraform Associate (004)](content/hashicorp/terraform-004/en/intro.md), [HashiCorp Certified: Terraform Authoring & Operations Advanced](content/hashicorp/terraform-advanced/en/intro.md), [HashiCorp Certified: Vault Operations Advanced](content/hashicorp/vault-advanced/en/intro.md), [HashiCorp Certified: Vault Associate](content/hashicorp/vault-associate/en/intro.md) |
 | ISC2 | [CC](content/isc2/isc2-cc/en/intro.md), [CCSP](content/isc2/isc2-ccsp/en/intro.md), [CGRC](content/isc2/isc2-cgrc/en/intro.md), [CISSP](content/isc2/isc2-cissp/en/intro.md), [SSCP](content/isc2/isc2-sscp/en/intro.md) |
 | JS Institute | [JSA-41-01](content/js-institute/jsa/en/intro.md), [JSE-40-01](content/js-institute/jse/en/intro.md) |
-| Juniper | [Junos, Associate (JNCIA-Junos)](content/juniper/jncia-junos/en/intro.md), [Mist AI, Associate (JNCIA-MistAI)](content/juniper/jncia-mistai/en/intro.md), [Enterprise Routing and Switching, Specialist (JNCIS-ENT)](content/juniper/jncis-ent/en/intro.md), [Security, Specialist (JNCIS-SEC)](content/juniper/juniper-jncis-sec/en/intro.md) |
+| Juniper | [Automation and DevOps, Associate (JNCIA-DevOps)](content/juniper/jncia-devops/en/intro.md), [Junos, Associate (JNCIA-Junos)](content/juniper/jncia-junos/en/intro.md), [Mist AI, Associate (JNCIA-MistAI)](content/juniper/jncia-mistai/en/intro.md), [Enterprise Routing and Switching, Specialist (JNCIS-ENT)](content/juniper/jncis-ent/en/intro.md), [Security, Specialist (JNCIS-SEC)](content/juniper/juniper-jncis-sec/en/intro.md) |
 | Linux Foundation | [CBA](content/linux-foundation/cba/en/intro.md), [CCA](content/linux-foundation/cilium-cca/en/intro.md), [CKA](content/linux-foundation/cka/en/intro.md), [CKAD](content/linux-foundation/ckad/en/intro.md), [CKS](content/linux-foundation/cks/en/intro.md), [OTCA](content/linux-foundation/cncf-otca/en/intro.md), [CNPA](content/linux-foundation/cnpa/en/intro.md), [CNPE](content/linux-foundation/cnpe/en/intro.md), [CGOA](content/linux-foundation/gitops-cgoa/en/intro.md), [ICA](content/linux-foundation/istio-ica/en/intro.md), [KCA](content/linux-foundation/kca/en/intro.md), [KCNA](content/linux-foundation/kcna/en/intro.md), [KCSA](content/linux-foundation/kubernetes-kcsa/en/intro.md), [LFCS](content/linux-foundation/lfcs/en/intro.md), [PCA](content/linux-foundation/pca-prom/en/intro.md) |
 | Linux Professional Institute | [DevOps Tools Engineer](content/lpi/lpi-devops-200/en/intro.md), [Web Development Essentials](content/lpi/lpi-web/en/intro.md) |
 | Microsoft | [AI-103](content/microsoft/ai-103/en/intro.md), [AI-200](content/microsoft/ai-200/en/intro.md), [AI-300](content/microsoft/ai-300/en/intro.md), [AI-901](content/microsoft/ai-901/en/intro.md), [AZ-104](content/microsoft/az-104/en/intro.md), [AZ-305](content/microsoft/az-305/en/intro.md), [AZ-700](content/microsoft/az-700/en/intro.md), [AZ-802 (Windows Server and Hyper-V)](content/microsoft/az-802/en/intro.md), [AZ-900](content/microsoft/az-900/en/intro.md), [PL-300](content/microsoft/pl-300/en/intro.md), [SC-100](content/microsoft/sc-100/en/intro.md), [SC-200](content/microsoft/sc-200/en/intro.md), [SC-300](content/microsoft/sc-300/en/intro.md), [SC-500](content/microsoft/sc-500/en/intro.md), [SC-900](content/microsoft/sc-900/en/intro.md) |

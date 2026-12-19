@@ -153,6 +153,7 @@ certs:
 
   # Juniper (associate, specialist, professional, expert)
   - { id: j-jncia, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-Junos, name: "Junos, Associate", level: 1, domains: [networking], exam: jncia-junos, next: [j-jncis], url: "https://www.juniper.net/us/en/training/certification/tracks/junos.html" }
+  - { id: j-jncia-devops, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-DevOps, name: "Automation and DevOps, Associate", level: 1, domains: [networking, development], exam: jncia-devops, url: "https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321" }
   - { id: j-jncia-mistai, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIA-MistAI, name: "Mist AI, Associate", level: 1, domains: [networking, ai], exam: jncia-mistai, url: "https://networking-training.hpe.com/content/user_activity_info.aspx?id=14358" }
   - { id: j-jncis, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIS-ENT, name: "Enterprise Routing and Switching, Specialist", level: 2, domains: [networking], exam: jncis-ent, next: [j-jncip], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }
   - { id: j-jncip, vendor: "Juniper Networks (HPE Juniper Networking)", code: JNCIP-ENT, name: "Enterprise Routing and Switching, Professional", level: 3, domains: [networking], next: [j-jncie], url: "https://www.juniper.net/us/en/training/certification/tracks/enterprise-routing-switching.html" }

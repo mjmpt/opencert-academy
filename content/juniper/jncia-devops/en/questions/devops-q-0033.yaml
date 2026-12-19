@@ -1,0 +1,31 @@
+id: devops-q-0033
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An automation job accepts a JSON device list and must process each device in order."
+question: "Which JSON structure represents an ordered collection of records?"
+options:
+  - { id: a, text: "A Jinja2 block with no serialized values" }
+  - { id: b, text: "An array containing one object per device" }
+  - { id: c, text: "A single string containing all device names" }
+  - { id: d, text: "An XPath predicate over an XML root" }
+answer: [b]
+explanation:
+  correct: "JSON arrays represent ordered collections, with each device represented as an object."
+  wrong:
+    a: "A template block is not a serialized device inventory."
+    c: "A single string does not preserve structured records for each device."
+    d: "XPath is used to select XML nodes and is not a JSON data structure."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

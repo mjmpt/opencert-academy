@@ -1,0 +1,31 @@
+id: devops-q-0022
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A PyEZ program reports that a remote Junos connection was refused. The network path to the device is reachable."
+question: "Which cause should the engineer check first according to Juniper's PyEZ troubleshooting guidance?"
+options:
+  - { id: a, text: "Whether NETCONF over SSH is enabled on the device" }
+  - { id: b, text: "Whether an XPath expression selects an interface" }
+  - { id: c, text: "Whether the YAML inventory contains a comment" }
+  - { id: d, text: "Whether the REST API Explorer is open in a browser" }
+answer: [a]
+explanation:
+  correct: "Juniper identifies disabled NETCONF over SSH as the most likely cause of a refused remote PyEZ connection."
+  wrong:
+    b: "XPath selection occurs after an XML response and does not establish a session."
+    c: "Inventory comments do not enable the NETCONF management service."
+    d: "The REST API Explorer is separate from PyEZ's NETCONF connection."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-connection-errors-troubleshooting.html
+    title: "Troubleshoot Junos PyEZ Connection Errors"
+    checked: 2026-12-19
+    expect: ["NETCONF over SSH is not enabled", "connection was refused"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

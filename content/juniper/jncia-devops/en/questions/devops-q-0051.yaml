@@ -1,0 +1,31 @@
+id: devops-q-0051
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An automation job sends the requested change to 20 routers, but a peer review finds that the script also changes an unrelated setting."
+question: "Which step should be added before commit to catch this scope error?"
+options:
+  - { id: a, text: "Disable per-device logging to keep the job output short" }
+  - { id: b, text: "Convert the input file to JSON and commit immediately" }
+  - { id: c, text: "Use a larger automation framework with no additional validation" }
+  - { id: d, text: "Review the candidate diff against the approved plan and stop on unrelated changes" }
+answer: [d]
+explanation:
+  correct: "A candidate diff should be reviewed against the approved scope before the configuration is committed."
+  wrong:
+    a: "Reducing logs does not prevent or expose the unintended configuration change."
+    b: "Changing serialization formats does not validate the candidate, and immediate commit skips review."
+    c: "A framework does not replace change-scope validation."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation tools", "DevOps culture, practices, and tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

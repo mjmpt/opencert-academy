@@ -1,0 +1,31 @@
+id: devops-q-0063
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "An inventory file contains one device record and a list of four interface records."
+question: "Which JSON shape best represents this relationship?"
+options:
+  - { id: a, text: "A YAML comment followed by an empty JSON object" }
+  - { id: b, text: "Four separate JSON strings joined with commas outside an array" }
+  - { id: c, text: "A device object with an `interfaces` array containing four interface objects" }
+  - { id: d, text: "One XPath expression containing all five object values" }
+answer: [c]
+explanation:
+  correct: "A nested array represents the repeated interface objects associated with the device object."
+  wrong:
+    a: "A comment and empty object omit the device and interface records."
+    b: "Comma-separated strings outside an array do not form valid JSON structure."
+    d: "XPath is not a JSON structure."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

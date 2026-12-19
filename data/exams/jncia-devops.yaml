@@ -1,0 +1,54 @@
+# HPE Juniper Networking, exam JN0-224. Facts read on 2026-12-19 from the official HPE certification overview.
+exams:
+  - id: jncia-devops
+    vendor: HPE Juniper Networking
+    name: "Automation and DevOps, Associate (JNCIA-DevOps)"
+    code: JN0-224
+    version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+    target_for_content: true
+    exam_languages: [en]
+    language_notes: "The official certification overview says the exam is only provided in English."
+    question_count: "65"
+    question_types: [multiple choice]
+    duration_minutes: 90
+    passing_score: "to confirm (not stated in the certification overview)"
+    aliases: ["JNCIA-DevOps", "JN0-224", "Juniper Automation and DevOps Associate"]
+    practice: { questions: 65, minutes: 90, scale_min: 0, scale_max: 100, pass: 70, estimated: [pass], note: "OpenCert Academy uses a 70% practice target. HPE does not state the exam passing score on the certification overview." }
+    price_usd: "to confirm (not stated in the certification overview)"
+    retirement: not stated
+    level: associate
+    checked: 2026-12-19
+    sources:
+      - https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    notes: "The certification overview lists no prerequisite, Pearson VUE delivery, and three-year certification validity. Juniper publishes objectives without weights."
+    domains:
+      - id: devops-1
+        name: Junos Automation Stack and DevOps Concepts
+        weight: "not stated"
+        objectives:
+          - id: devops-1.1
+            name: "Identify concepts and general features of Junos Platform automation or DevOps: automation tools, automation frameworks, automation APIs, DevOps culture, practices, and tools"
+      - id: devops-2
+        name: NETCONF/XML API
+        weight: "not stated"
+        objectives:
+          - id: devops-2.1
+            name: "Identify concepts and general functionality of XML, the XML API, XPath, or NETCONF: XML concepts and syntax, XPath concepts and syntax, NETCONF concepts, XML API concepts and syntax"
+      - id: devops-3
+        name: Data Serialization
+        weight: "not stated"
+        objectives:
+          - id: devops-3.1
+            name: "Identify the concepts, benefits, or operation of data serialization: YAML and JSON"
+      - id: devops-4
+        name: Python/PyEZ
+        weight: "not stated"
+        objectives:
+          - id: devops-4.1
+            name: "Identify Python or PyEZ tools for automating Junos OS devices and networks: syntax and concepts, JSNAPy, Jinja2, RPCs, PyEZ exception handling, device status and configuration handling"
+      - id: devops-5
+        name: REST API
+        weight: "not stated"
+        objectives:
+          - id: devops-5.1
+            name: "Identify the concepts, benefits, or operation of the Junos REST API: Junos REST API, Junos REST API Explorer, cURL access for the REST API"

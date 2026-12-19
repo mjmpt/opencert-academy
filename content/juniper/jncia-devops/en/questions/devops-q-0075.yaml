@@ -1,0 +1,29 @@
+id: devops-q-0075
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A team enables the Junos REST API so an inventory platform can retrieve configuration data."
+question: "Where does Juniper document configuring the REST service in the Junos hierarchy?"
+options:
+  - { id: a, text: "Under `[edit system services rest]`" }
+  - { id: b, text: "Under `[edit interfaces netconf]`" }
+  - { id: c, text: "Under `[edit system login json]`" }
+  - { id: d, text: "Under `[edit protocols xpath]`" }
+answer: [a]
+explanation:
+  correct: "The REST API service is configured under the `[edit system services rest]` hierarchy."
+  wrong:
+    b: "The service is not configured under an interface NETCONF hierarchy."
+    c: "JSON is a data format, not this service hierarchy."
+    d: "XPath is a selector language, not a service hierarchy."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/concept/rest-api-overview.html
+    title: "Understanding the REST API"
+    checked: 2026-12-19
+    expect: ["[edit system services rest]", "REST-based interface"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0019
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A team runs a PyEZ script from a Linux management host to collect Junos device facts."
+question: "Where must Python run for this remote management task?"
+options:
+  - { id: a, text: "On the management host running the PyEZ client" }
+  - { id: b, text: "On the device's routing engine and nowhere else" }
+  - { id: c, text: "On every Junos device being managed" }
+  - { id: d, text: "Only on the NETCONF service process" }
+answer: [a]
+explanation:
+  correct: "The PyEZ client runs on the management host, and Python is not required on managed devices for remote use."
+  wrong:
+    b: "The remote client can run from a separate management host."
+    c: "Remote PyEZ management does not require Python on the Junos device."
+    d: "NETCONF is a device service, not the environment that runs the client program."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["Python is not required on the managed devices", "Junos PyEZ utilizes NETCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

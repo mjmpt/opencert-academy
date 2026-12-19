@@ -1,0 +1,31 @@
+id: devops-q-0017
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Python program needs to manage Junos devices without implementing NETCONF messages itself."
+question: "Which Juniper library is designed to provide this management functionality?"
+options:
+  - { id: a, text: "Junos PyEZ" }
+  - { id: b, text: "cURL" }
+  - { id: c, text: "XPath" }
+  - { id: d, text: "JSON" }
+answer: [a]
+explanation:
+  correct: "Junos PyEZ is a Python library that uses NETCONF and Junos XML APIs to manage devices."
+  wrong:
+    b: "cURL makes URL requests and is not the PyEZ library."
+    c: "XPath selects nodes from XML; it is not the Juniper Python management library."
+    d: "JSON is a data format, not a Juniper device management library."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["Junos PyEZ is a Python library", "NETCONF and the Junos XML APIs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

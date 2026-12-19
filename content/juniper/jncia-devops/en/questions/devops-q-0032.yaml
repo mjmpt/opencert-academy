@@ -1,0 +1,31 @@
+id: devops-q-0032
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A Junos automation client needs to communicate configuration operations over a standardized network management protocol."
+question: "Which protocol does PyEZ use for structured management operations?"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "Jinja2" }
+  - { id: c, text: "XPath" }
+  - { id: d, text: "YAML" }
+answer: [a]
+explanation:
+  correct: "NETCONF is the protocol used for structured network configuration operations."
+  wrong:
+    b: "Jinja2 renders template content and is not a management protocol."
+    c: "XPath selects XML nodes."
+    d: "YAML serializes data but does not transport device configuration operations."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-client-configuring.html
+    title: "Set Up Junos PyEZ Managed Nodes"
+    checked: 2026-12-19
+    expect: ["NETCONF and the Junos XML APIs", "Junos PyEZ utilizes NETCONF"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,29 @@
+id: devops-q-0078
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A JSON object has an unexpected key `interfase` instead of the required `interface`."
+question: "What should strict input validation do?"
+options:
+  - { id: a, text: "Ignore the schema and use the first interface found on the device" }
+  - { id: b, text: "Guess that `interfase` is the required interface field and continue" }
+  - { id: c, text: "Rename all keys based on string similarity" }
+  - { id: d, text: "Reject the record and report the unexpected or missing key before connecting" }
+answer: [d]
+explanation:
+  correct: "Strict validation catches misspelled or missing keys before they influence a device operation."
+  wrong:
+    a: "Selecting a different interface changes the requested operation."
+    b: "Guessing silently can target an unintended interface."
+    c: "Fuzzy renaming can change source meaning."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML", "JavaScript Object Notation (JSON)"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

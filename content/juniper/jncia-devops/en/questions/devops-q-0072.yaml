@@ -1,0 +1,29 @@
+id: devops-q-0072
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An XML API response has a default namespace, and a previously working XPath returns no nodes."
+question: "What should the engineer check?"
+options:
+  - { id: a, text: "Whether the XPath query accounts for the response namespace" }
+  - { id: b, text: "Whether the NETCONF user has configuration write permissions" }
+  - { id: c, text: "Whether the response contains a YAML comment" }
+  - { id: d, text: "Whether the response uses a JSON array" }
+answer: [a]
+explanation:
+  correct: "Namespace-qualified elements can require a namespace-aware XPath expression."
+  wrong:
+    b: "Write privileges do not fix XPath selection."
+    c: "YAML comments are unrelated to XML namespaces."
+    d: "The response is XML, not JSON."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft

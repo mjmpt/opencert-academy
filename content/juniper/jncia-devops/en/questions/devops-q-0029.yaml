@@ -1,0 +1,31 @@
+id: devops-q-0029
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A PyEZ application must request software information from a Junos device and parse the device's structured response."
+question: "What Junos automation mechanism does the application call to request the operation?"
+options:
+  - { id: a, text: "A YAML comment" }
+  - { id: b, text: "A Jinja2 loop" }
+  - { id: c, text: "A remote procedure call (RPC)" }
+  - { id: d, text: "A REST response header" }
+answer: [c]
+explanation:
+  correct: "Junos exposes operations through RPCs, which a client can invoke and parse."
+  wrong:
+    a: "A YAML comment is ignored by the data parser and does not invoke a device operation."
+    b: "A Jinja2 loop renders repeated text and does not request device operational information."
+    d: "A response header is returned metadata and is not the Junos RPC request."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/concept/rest-api-overview.html
+    title: "Understanding the REST API"
+    checked: 2026-12-19
+    expect: ["execute remote procedure calls", "Junos OS devices"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

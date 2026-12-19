@@ -1,0 +1,31 @@
+id: devops-q-0016
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations group must run the same approved task against different Junos sites, each with its own inventory and values."
+question: "Which capability most directly helps organize these repeated runs?"
+options:
+  - { id: a, text: "A REST response format that stores approved change tickets" }
+  - { id: b, text: "An XML parser that treats each site as a different document format" }
+  - { id: c, text: "A terminal session that replays the operator's previous screen output" }
+  - { id: d, text: "An automation framework that separates inventory, variables, and task steps" }
+answer: [d]
+explanation:
+  correct: "A framework can organize reusable tasks alongside site-specific inventory and values."
+  wrong:
+    a: "A response format does not manage inventories or tasks."
+    b: "XML parsing handles structured data, not reusable job organization."
+    c: "Replaying terminal output does not provide reviewed inputs and structured task handling."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation frameworks", "Automation tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

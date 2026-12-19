@@ -1,0 +1,31 @@
+id: devops-q-0039
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A PyEZ configuration job successfully loads a candidate, but the diff includes an unrelated routing policy change."
+question: "What should the operator do next?"
+options:
+  - { id: a, text: "Commit because the load operation completed without an exception" }
+  - { id: b, text: "Skip verification because the requested setting is also in the candidate" }
+  - { id: c, text: "Stop before commit and correct or discard the unexpected candidate change" }
+  - { id: d, text: "Increase the automation account permissions to accept the diff" }
+answer: [c]
+explanation:
+  correct: "An unexpected diff violates the approved scope and should be resolved before committing."
+  wrong:
+    a: "Successful load does not mean the candidate is limited to the intended change."
+    b: "The presence of the requested setting does not justify unrelated changes or skipping verification."
+    d: "Permissions do not make an unrelated configuration change safe."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos-pyez/junos-pyez-developer/topics/task/junos-pyez-program-configuration-data-loading.html
+    title: "Use Junos PyEZ Config Utility to Configure Junos Devices"
+    checked: 2026-12-19
+    expect: ["candidate configuration", "configuration data"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0023
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A configuration pipeline exchanges data with an API and needs a strict, interoperable object format."
+question: "Which format is commonly used for API request and response data?"
+options:
+  - { id: a, text: "NETCONF" }
+  - { id: b, text: "Jinja2" }
+  - { id: c, text: "JSON" }
+  - { id: d, text: "XPath" }
+answer: [c]
+explanation:
+  correct: "JSON is a data serialization format commonly used at API boundaries."
+  wrong:
+    a: "NETCONF is a management protocol, not the JSON data representation."
+    b: "Jinja2 is a template engine rather than the API data format."
+    d: "XPath selects nodes from XML and is not a serialized object format."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

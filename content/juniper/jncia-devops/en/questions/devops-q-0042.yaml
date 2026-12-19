@@ -1,0 +1,31 @@
+id: devops-q-0042
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A client needs to select the `oper-status` child belonging to a specific physical interface in an XML response."
+question: "Which approach should it use?"
+options:
+  - { id: a, text: "Use NETCONF to rename the status element in the response" }
+  - { id: b, text: "Use a REST API Explorer cURL command as the XML selector" }
+  - { id: c, text: "Use YAML indentation to identify the XML parent" }
+  - { id: d, text: "Use an XPath that selects the intended interface element and its status child" }
+answer: [d]
+explanation:
+  correct: "XPath selects the required XML nodes, including a child associated with the desired parent element."
+  wrong:
+    a: "NETCONF transports management requests and does not rename response nodes for the client."
+    b: "cURL sends an HTTP request but does not define XML node selection."
+    c: "YAML indentation does not select elements in an XML document."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0065
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A Junos REST API request needs to submit XML input in an HTTP body and execute an RPC."
+question: "Which method should the client use?"
+options:
+  - { id: a, text: "HEAD" }
+  - { id: b, text: "GET" }
+  - { id: c, text: "OPTIONS" }
+  - { id: d, text: "POST" }
+answer: [d]
+explanation:
+  correct: "POST is required when the client includes XML data in the request body."
+  wrong:
+    a: "HEAD does not submit the RPC input data."
+    b: "GET can submit RPC commands but does not meet the stated XML-body requirement."
+    c: "OPTIONS is not the documented method for an XML request body."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["POST is required", "XML data in the request body"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

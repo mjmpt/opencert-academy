@@ -1,0 +1,31 @@
+id: devops-q-0057
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A NETCONF request succeeds, and the client receives an XML document with interface entries."
+question: "Which technology should the client use to select a specific element from that response?"
+options:
+  - { id: a, text: "Jinja2" }
+  - { id: b, text: "cURL" }
+  - { id: c, text: "XPath" }
+  - { id: d, text: "JSNAPy" }
+answer: [c]
+explanation:
+  correct: "XPath selects nodes from an XML document."
+  wrong:
+    a: "Jinja2 generates text from a template and variable values."
+    b: "cURL makes URL requests and is not an XML selector."
+    d: "JSNAPy captures and evaluates Junos snapshots rather than serving as an XPath expression."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XML concepts and syntax", "XPath concepts and syntax"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

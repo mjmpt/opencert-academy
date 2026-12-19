@@ -1,0 +1,31 @@
+id: devops-q-0061
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A small network team runs a recurring task through a shared job platform. The job must use different target lists for lab and production."
+question: "Which framework feature is most useful for separating those environments?"
+options:
+  - { id: a, text: "An XPath that maps production to a lab router" }
+  - { id: b, text: "A JSON response format selected after the change is committed" }
+  - { id: c, text: "Separate inventories or environment-specific variables for each target group" }
+  - { id: d, text: "A single hard-coded device address in the script" }
+answer: [c]
+explanation:
+  correct: "Distinct inventory and variables allow the same reviewed task to target the intended environment."
+  wrong:
+    a: "XPath selects XML nodes and does not define environment inventory."
+    b: "Response formatting does not select the execution target group."
+    d: "A hard-coded address makes the task less reusable and risks targeting the wrong environment."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Automation frameworks", "Automation tools"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

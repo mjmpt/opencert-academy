@@ -1,0 +1,31 @@
+id: devops-q-0018
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to add comments to a human-edited inventory file that contains nested device and interface data."
+question: "Which format is designed to support comments in the data file?"
+options:
+  - { id: a, text: "A NETCONF RPC response" }
+  - { id: b, text: "An XPath expression" }
+  - { id: c, text: "YAML" }
+  - { id: d, text: "Standard JSON" }
+answer: [c]
+explanation:
+  correct: "YAML supports comments, which can help explain a human-maintained inventory."
+  wrong:
+    a: "A NETCONF RPC response is not a human-edited inventory format."
+    b: "XPath is a selection language for XML nodes, not an inventory serialization format."
+    d: "Standard JSON syntax does not include comments."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["Data Serialization", "YAML", "JavaScript Object Notation (JSON)"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: devops-q-0055
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer needs to inspect a Junos REST API request and its response before writing a client."
+question: "Which tool provides a graphical interface for testing RPC calls and viewing equivalent cURL?"
+options:
+  - { id: a, text: "JSNAPy" }
+  - { id: b, text: "Junos PyEZ configuration Table" }
+  - { id: c, text: "REST API Explorer" }
+  - { id: d, text: "XPath" }
+answer: [c]
+explanation:
+  correct: "The REST API Explorer can test RPC calls, show request and response data, and provide equivalent cURL."
+  wrong:
+    a: "JSNAPy captures and evaluates Junos snapshots."
+    b: "A PyEZ Table maps device data to fields and is not the REST Explorer interface."
+    d: "XPath selects XML nodes and does not provide a graphical API testing interface."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/example/rest-api-explorer-example.html
+    title: "Example: Using the REST API Explorer"
+    checked: 2026-12-19
+    expect: ["REST API Explorer", "equivalent cURL request"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

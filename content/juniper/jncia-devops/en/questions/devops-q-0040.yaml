@@ -1,0 +1,31 @@
+id: devops-q-0040
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-5.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineer wants to confirm which output formats are available when retrieving Junos configuration through REST."
+question: "Which set of formats does Juniper document for REST API retrieval?"
+options:
+  - { id: a, text: "Jinja2, Python, or cURL" }
+  - { id: b, text: "Only HTML rendered by REST API Explorer" }
+  - { id: c, text: "XML, ASCII plain text, or JSON" }
+  - { id: d, text: "YAML, XPath, or NETCONF" }
+answer: [c]
+explanation:
+  correct: "The Junos REST API supports retrieving configuration information in XML, ASCII plain text, or JSON."
+  wrong:
+    a: "Jinja2 is a template engine, Python is a language, and cURL is a client tool."
+    b: "The API can return structured formats and is not limited to Explorer HTML."
+    d: "XPath is a selector and NETCONF is a protocol; neither is an output data format in this list."
+sources:
+  - url: https://www.juniper.net/documentation/us/en/software/junos/rest-api/topics/concept/rest-api-overview.html
+    title: "Understanding the REST API"
+    checked: 2026-12-19
+    expect: ["retrieve configuration information in XML, ASCII", "JSON"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

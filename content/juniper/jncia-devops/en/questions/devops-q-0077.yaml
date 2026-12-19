@@ -1,0 +1,29 @@
+id: devops-q-0077
+exam: jncia-devops
+exam_version: "Junos 24.2, Python 3.8.10, PyEZ 2.6.3"
+objective_ids: [devops-2.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A NETCONF client receives XML but an XPath expression returns no matching interface node."
+question: "Which interpretation is safest?"
+options:
+  - { id: a, text: "The response must be JSON because XPath returned no nodes" }
+  - { id: b, text: "The NETCONF session has automatically committed a configuration change" }
+  - { id: c, text: "The interface is healthy because no error was raised" }
+  - { id: d, text: "The target may be absent, the XML structure may differ, or the XPath may be incorrect" }
+answer: [d]
+explanation:
+  correct: "An empty selection can reflect absent data, a changed response shape, or a query mismatch."
+  wrong:
+    a: "A failed XPath selection does not change response format."
+    b: "A read query does not automatically commit configuration."
+    c: "An empty selection does not prove a healthy state."
+sources:
+  - url: https://networking-training.hpe.com/content/user_activity_info.aspx?id=14321
+    title: "Automation and DevOps, Associate certification overview"
+    checked: 2026-12-19
+    expect: ["XPath concepts and syntax", "XML concepts and syntax"]
+review: { expert: { by: "", date: "" }, second: { by: "", date: "" } }
+status: draft
