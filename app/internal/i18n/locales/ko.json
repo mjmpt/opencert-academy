@@ -96,6 +96,7 @@
   "course.modules": "모듈 %d개",
   "course.total_min": "총 %d분 분량",
   "course.exam_time": "시험 시간 %d분",
+  "course.archived": "학습 자료 보관본입니다. 이 언어의 마지막 시험일은 %s입니다.",
   "course.progress": "학습 진도",
   "course.done_of": "%d / %d 강의 완료",
   "course.continue_with": "이어서 학습하기",

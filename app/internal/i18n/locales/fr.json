@@ -96,6 +96,7 @@
   "course.modules": "%d modules",
   "course.total_min": "%d min de leçons",
   "course.exam_time": "Examen de %d min",
+  "course.archived": "Archives du cours. La dernière date d’examen dans cette langue est le %s.",
   "course.progress": "Votre progression",
   "course.done_of": "%d leçons terminées sur %d",
   "course.continue_with": "Continuer avec",

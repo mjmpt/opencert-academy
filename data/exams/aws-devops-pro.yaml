@@ -8,6 +8,8 @@ exams:
     target_for_content: true
     version_notes: "AWS's current certification page links to the DOP-C02 guide. The Korean language exam is scheduled for retirement after 2026-12-31; the other listed language retirement status was not stated."
     exam_languages: [en, ja, ko, zh-hans]
+    # Last test dates checked on the AWS certification page 2026-12-19.
+    archived_languages: {ko: "2026-12-31"}
     language_notes: "AWS lists English, Japanese, Korean, and Simplified Chinese. Korean exam retirement is after 2026-12-31. Polish is not listed."
     question_count: "75 total: 65 scored and 10 unscored"
     question_types: [multiple choice, multiple response]

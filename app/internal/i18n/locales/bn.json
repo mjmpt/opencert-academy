@@ -96,6 +96,7 @@
   "course.modules": "%dটি মডিউল",
   "course.total_min": "পাঠের %d মিনিট",
   "course.exam_time": "%d মিনিটের পরীক্ষা",
+  "course.archived": "অধ্যয়ন সংরক্ষণাগার। এই ভাষায় পরীক্ষার শেষ তারিখ %s।",
   "course.progress": "আপনার অগ্রগতি",
   "course.done_of": "%dটি শেষ, মোট %dটি পাঠ",
   "course.continue_with": "চালিয়ে যান",

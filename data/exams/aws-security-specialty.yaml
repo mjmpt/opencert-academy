@@ -9,6 +9,8 @@ exams:
     target_for_content: true
     version_notes: "AWS states SCS-C03 began 2025-12-02. It replaces SCS-C02, separating Detection and Incident Response and revising domain boundaries and weights."
     exam_languages: [en, ja, ko, pt-br, zh-hans, es]
+    # Last test dates checked on the AWS certification page 2026-12-19.
+    archived_languages: {es: "2026-12-31", pt-br: "2026-12-31", zh-hans: "2026-12-31"}
     language_notes: "AWS lists English, Japanese, Korean, Portuguese (Brazil), Simplified Chinese, and Spanish (Latin America). Polish is not listed. AWS states Simplified Chinese, Latin American Spanish, and Brazilian Portuguese versions retire after 2026-12-31; checked 2026-12-12."
     question_count: "65 total: 50 scored and 15 unscored"
     question_types: [multiple choice, multiple response, ordering, matching]

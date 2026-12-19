@@ -63,7 +63,7 @@ func (s *Server) home(w http.ResponseWriter, r *http.Request) {
 			continue // registered exam whose course is not written yet: not listed
 		}
 		x := catalogEntry{Exam: e, Lessons: len(c.Lessons), Modules: c.ModuleCount(), Minutes: c.Minutes,
-			Questions: len(s.lib.QuestionPool(e.ID, s.cfg.AllowDrafts)), Langs: s.lib.CourseLangs(e.ID),
+			Questions: len(s.lib.QuestionPool(e.ID, s.cfg.AllowDrafts)), Langs: s.lib.ActiveCourseLangs(e.ID),
 			Info: s.courseInfo(e.ID, p.Lang)}
 		if s.lib.Paths != nil {
 			if pc := s.lib.Paths.ForExam(e.ID); pc != nil {
@@ -238,7 +238,7 @@ func (s *Server) examPage(w http.ResponseWriter, r *http.Request) {
 	n, next := courseStats(c, done)
 	p.D["exam"] = e
 	p.D["course"] = c
-	p.D["courseLangs"] = s.lib.CourseLangs(e.ID)
+	p.D["courseLangs"] = s.lib.ActiveCourseLangs(e.ID)
 	p.D["done"] = done
 	p.D["doneCount"] = n
 	p.D["continue"] = next
@@ -356,7 +356,7 @@ func (s *Server) lessonPage(w http.ResponseWriter, r *http.Request) {
 	p.D["exam"] = e
 	p.D["lesson"] = l
 	if p.Static {
-		p.D["lessonLangs"] = s.lib.CourseLangs(e.ID)
+		p.D["lessonLangs"] = s.lib.ActiveCourseLangs(e.ID)
 	}
 	p.D["course"] = c
 	p.D["section"] = sec

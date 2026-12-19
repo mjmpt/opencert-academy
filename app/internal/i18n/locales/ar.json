@@ -96,6 +96,7 @@
   "course.modules": "%d وحدات",
   "course.total_min": "%d دقيقة من الدروس",
   "course.exam_time": "اختبار مدته %d دقيقة",
+  "course.archived": "أرشيف الدراسة. آخر موعد للاختبار بهذه اللغة هو %s.",
   "course.progress": "تقدمك",
   "course.done_of": "أُنجز %d من %d دروس",
   "course.continue_with": "تابع مع",

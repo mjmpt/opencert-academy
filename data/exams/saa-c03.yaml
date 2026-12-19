@@ -8,6 +8,8 @@ exams:
     version: "exam guide revision 1.1 (2026-10-29)"
     target_for_content: true
     exam_languages: [en, fr-FR, it, ja, ko, pt-BR, es-419, es-ES, zh-Hans, zh-Hant]
+    # Last test dates checked on the AWS certification page 2026-12-19.
+    archived_languages: {it: "2026-12-31"}
     language_notes: "The Italian version retires after 2026-12-31."
     question_count: "65 (50 scored, 15 unscored)"
     question_types: [multiple choice, multiple response]

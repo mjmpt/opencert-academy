@@ -1,4 +1,5 @@
 {{define "content"}}{{$e := .D.exam}}
+{{with index $e.ArchivedLanguages .Lang}}<p class="notice" data-archived-lang>{{$.T "course.archived" .}}</p>{{end}}
 {{/* A practice exam on the static site. static.js reads ?mode= (a new
      attempt) or ?a= (an attempt kept in this browser), loads the exam's
      question file, and builds the simulation and later its result here. */}}
