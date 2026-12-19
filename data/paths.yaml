@@ -11,6 +11,8 @@
 #   vendor page says so.
 # Retired or retiring certifications are left out: Microsoft AZ-500 (retired
 #   2026-08-31), AI-102 (retired), AZ-400 (retires 2027-02-01).
+# AWS Advanced Networking Specialty closes 2026-12-31. Checked 2026-12-19.
+# https://aws.amazon.com/certification/certified-advanced-networking-specialty/
 checked: 2026-11-23
 sources:
   # Infrastructure catalogs checked 2026-12-18.
@@ -58,9 +60,9 @@ roles:
 # Adjacent skills: why a second area helps, and good first certifications in it.
 adjacent:
   - { from: cloud, to: security, certs: [ms-sc900, isc2-ccsp, aws-scs, g-sec] }
-  - { from: cloud, to: networking, certs: [ct-net, c-ccna, aws-ans, g-net] }
+  - { from: cloud, to: networking, certs: [ct-net, c-ccna, g-net] }
   - { from: networking, to: security, certs: [ct-sec, c-cbrops, h-aca-ns, c-ccnp-sec] }
-  - { from: networking, to: cloud, certs: [ms-az900, aws-clf, g-cdl, aws-ans] }
+  - { from: networking, to: cloud, certs: [ms-az900, aws-clf, g-cdl] }
   - { from: security, to: networking, certs: [ct-net, c-ccna, c-cbrops] }
   - { from: security, to: cloud, certs: [ms-sc900, aws-clf, isc2-ccsp, aws-scs] }
   - { from: security, to: ai, certs: [aws-aif, ms-ai901, g-genai] }
@@ -94,7 +96,7 @@ certs:
   # AWS (foundational, associate, professional, specialty)
   - { id: aws-clf, vendor: AWS, code: CLF-C02, name: "Cloud Practitioner", level: 1, domains: [cloud], exam: clf-c02, next: [aws-saa, aws-cloudops, aws-dev], url: "https://aws.amazon.com/certification/certified-cloud-practitioner/" }
   - { id: aws-aif, vendor: AWS, code: AIF-C01, name: "AI Practitioner", level: 1, domains: [ai], exam: aif-c01, next: [aws-mla, aws-dea], url: "https://aws.amazon.com/certification/certified-ai-practitioner/" }
-  - { id: aws-saa, vendor: AWS, code: SAA-C03, name: "Solutions Architect Associate", level: 2, domains: [cloud], exam: saa-c03, next: [aws-sap, aws-scs, aws-ans], url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
+  - { id: aws-saa, vendor: AWS, code: SAA-C03, name: "Solutions Architect Associate", level: 2, domains: [cloud], exam: saa-c03, next: [aws-sap, aws-scs], url: "https://aws.amazon.com/certification/certified-solutions-architect-associate/" }
   - { id: aws-cloudops, short: "CloudOps Engineer", vendor: AWS, code: SOA-C03, name: "CloudOps Engineer Associate", level: 2, domains: [cloud], exam: soa-c03, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-cloudops-engineer-associate/" }
   - { id: aws-dev, short: "Developer", vendor: AWS, code: DVA-C03, name: "Developer Associate", level: 2, domains: [cloud], exam: dva-c03, next: [aws-dop], url: "https://aws.amazon.com/certification/certified-developer-associate/" }
   - { id: aws-dea, short: "Data Engineer", vendor: AWS, code: DEA-C01, name: "Data Engineer Associate", level: 2, domains: [ai, cloud], exam: aws-data-engineer, url: "https://docs.aws.amazon.com/aws-certification/latest/data-engineer-associate-01/data-engineer-associate-01.html" }
@@ -103,7 +105,6 @@ certs:
   - { id: aws-dop, short: "DevOps Engineer Pro", vendor: AWS, code: DOP-C02, name: "DevOps Engineer Professional", level: 3, domains: [cloud, development], exam: aws-devops-pro, url: "https://aws.amazon.com/certification/certified-devops-engineer-professional/" }
   - { id: aws-genai, short: "GenAI Developer Pro", vendor: AWS, code: AIP-C01, name: "Generative AI Developer Professional", level: 3, domains: [ai], exam: aip-c01, url: "https://aws.amazon.com/certification/certified-generative-ai-developer-professional/" }
   - { id: aws-scs, short: "Security Specialty", vendor: AWS, code: SCS-C03, name: "Security Specialty", level: 3, domains: [security, cloud], exam: aws-security-specialty, url: "https://aws.amazon.com/certification/certified-security-specialty/" }
-  - { id: aws-ans, short: "Advanced Networking", vendor: AWS, name: "Advanced Networking Specialty", level: 3, domains: [networking, cloud], url: "https://aws.amazon.com/certification/certified-advanced-networking-specialty/" }
 
   # Google Cloud (foundational, associate, professional)
   - { id: g-cdl, vendor: Google Cloud, name: "Cloud Digital Leader", level: 1, domains: [cloud], exam: gcp-cdl, next: [g-ace], url: "https://cloud.google.com/learn/certification" }
