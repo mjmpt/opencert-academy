@@ -6,8 +6,8 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "The first logged artefact passes the happy example yet rejects a documented optional field at the endpoint."
-question: "What review step prevents inferred signatures from baking in accidents?"
+scenario: "The endpoint accepts the example used to log the model but rejects requests that omit an optional region field."
+question: "Which packaging step lets reviewers compare the declared schema with examples that include and omit region?"
 options:
   - { id: a, text: "Log the chain with a prompt and endpoint name, leaving packaging details implicit" }
   - { id: b, text: "Declare flavour, embedding model, retriever, dependencies, input examples, and signature completely" }
@@ -15,11 +15,11 @@ options:
   - { id: d, text: "Infer the signature from one happy run and ship it without contract review" }
 answer: [b]
 explanation:
-  correct: "A RAG artefact is complete only with its six elements. Flavour and signature form the serving contract, embedding and retriever stay bound to one vector space, and dependencies plus examples make it reproducible."
+  correct: "An example that always includes region can lead to a required field. Check the schema and test both request forms against the logged model."
   wrong:
-    a: "Implicit packaging leaves serving to rediscover flavour, dependencies, and call shapes expensively."
-    c: "Mismatched query and index vector spaces collapse retrieval after the swap."
-    d: "One happy run bakes accidental shapes and missing optionals into the client contract."
+    a: "A prompt and an endpoint name do not specify the model input schema."
+    c: "The embedding model does not set the input schema."
+    d: "One successful example can hide type mismatches or make optional fields appear required."
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow/models/
     title: "Log, load, and register MLflow models (Databricks docs)"
@@ -27,8 +27,12 @@ sources:
     expect: ["Python MLflow models", "Unity Catalog"]
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
     title: "Deploy custom models with Model Serving (Databricks docs)"
-    checked: 2026-12-10
-    expect: ["pyfunc", "Unity Catalog"]
+    checked: 2026-12-19
+    expect: ["custom Python code", "model signature", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+    title: "Package your model for Model Serving (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["pyfunc", "predict", "input example"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

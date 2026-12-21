@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: it
 scenario: Gli sviluppatori inviano spesso build aggiornate usando il tag dev a un Azure Container Registry Premium, lasciando centinaia di gigabyte di manifest senza tag orfani.
-question: Come puoi eliminare automaticamente i manifest senza tag più vecchi di 14 giorni?
+question: Per le prossime build, come si può pianificare l'eliminazione dei manifest Docker 14 giorni dopo la rimozione dell'ultimo tag?
 options:
 - id: a
   text: Impostare la modalità di replica geografica in sola lettura nelle aree secondarie
@@ -13,7 +13,7 @@ options:
 - id: d
   text: Disabilitare la firma content trust nel registry
 explanation:
-  correct: ACR Premium supporta un criterio di conservazione per UntaggedManifests che elimina automaticamente i manifest senza tag dopo il numero di giorni configurato.
+  correct: Con delete-enabled impostato su true, il criterio pianifica l'eliminazione quando il manifest Docker perde l'ultimo tag. Sono esclusi i manifest già privi di tag all'attivazione e i manifest OCI.
   wrong:
     a: La replica geografica gestisce la disponibilità regionale e non elimina i manifest orfani.
     b: Bloccare un tag impedisce di sovrascrivere o eliminare l'immagine a cui è associato, ma non ripulisce i manifest che in precedenza erano senza tag.

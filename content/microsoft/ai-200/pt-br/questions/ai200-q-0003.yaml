@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: pt-br
 scenario: Desenvolvedores enviam com frequência builds atualizados usando a tag dev para um Azure Container Registry Premium, deixando centenas de gigabytes de manifestos órfãos sem tags.
-question: Como você deve excluir automaticamente manifestos sem tags com mais de 14 dias?
+question: Para as próximas compilações, como agendar a exclusão de manifestos do Docker 14 dias após a remoção da última tag?
 options:
 - id: a
   text: Definir o modo de replicação geográfica como somente leitura nas regiões secundárias
@@ -13,7 +13,7 @@ options:
 - id: d
   text: Desabilitar a assinatura de content trust no registry
 explanation:
-  correct: O ACR Premium oferece suporte a uma política de retenção para UntaggedManifests que exclui automaticamente manifestos sem tags após o número de dias configurado.
+  correct: Com delete-enabled definido como true, a política agenda a exclusão quando o manifesto do Docker perde a última tag. Ela exclui do escopo os manifestos que já estavam sem tags na ativação e os manifestos OCI.
   wrong:
     a: A replicação geográfica gerencia a disponibilidade regional e não remove manifestos órfãos.
     b: Bloquear uma tag impede que a imagem marcada com ela seja sobrescrita ou excluída, em vez de limpar manifestos que já estão sem tags.

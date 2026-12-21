@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: es
 scenario: Los desarrolladores suelen insertar compilaciones actualizadas con la etiqueta dev en un Azure Container Registry Premium, lo que deja cientos de gigabytes de manifiestos huérfanos sin etiquetar.
-question: ¿Cómo debe eliminar automáticamente los manifiestos sin etiquetar que tengan más de 14 días?
+question: Para las próximas compilaciones, ¿cómo puede programar la eliminación de los manifiestos de Docker 14 días después de que pierdan su última etiqueta?
 options:
 - id: a
   text: Configurar el modo de replicación geográfica como de solo lectura en las regiones secundarias
@@ -13,7 +13,7 @@ options:
 - id: d
   text: Deshabilitar la firma de confianza de contenido en el registro
 explanation:
-  correct: ACR Premium admite una política de retención para UntaggedManifests que elimina automáticamente los manifiestos sin etiquetar después del número de días configurado.
+  correct: Con delete-enabled en true, la directiva programa la eliminación cuando el manifiesto de Docker pierde su última etiqueta. Excluye los manifiestos que ya no tenían etiquetas al activarla y los manifiestos OCI.
   wrong:
     a: La replicación geográfica gestiona la disponibilidad regional y no elimina los manifiestos huérfanos.
     b: Bloquear una etiqueta impide sobrescribir o eliminar la imagen etiquetada, en lugar de limpiar los manifiestos que ya no tienen etiqueta.

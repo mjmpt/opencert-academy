@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: ko
 scenario: 개발자가 Premium Azure Container Registry에 dev 태그를 사용해 업데이트된 빌드를 자주 푸시하여 태그가 없는 고아 매니페스트가 수백 GB 쌓이고 있습니다.
-question: 14일이 지난 태그 없는 매니페스트를 자동으로 삭제하려면 어떻게 해야 합니까?
+question: 향후 빌드에서 Docker 매니페스트의 마지막 태그가 제거된 후 14일이 지나면 삭제되도록 예약하려면 어떻게 해야 합니까?
 options:
 - id: a
   text: 보조 지역 전체에서 지역 복제 모드를 읽기 전용으로 설정합니다
@@ -13,7 +13,7 @@ options:
 - id: d
   text: 레지스트리에서 콘텐츠 신뢰 서명을 비활성화합니다
 explanation:
-  correct: Premium ACR은 UntaggedManifests 보존 정책을 지원하며, 구성한 일수가 지나면 태그 없는 매니페스트를 자동으로 삭제합니다.
+  correct: delete-enabled가 true이면 Docker 매니페스트의 마지막 태그가 제거될 때 정책이 삭제를 예약합니다. 정책을 활성화할 때 이미 태그가 없던 매니페스트와 OCI 매니페스트는 제외됩니다.
   wrong:
     a: 지역 복제는 지역 가용성을 관리하며 고아 매니페스트를 정리하지 않습니다.
     b: 태그를 잠그면 해당 태그가 지정된 이미지를 덮어쓰거나 삭제할 수 없게 됩니다. 이미 태그가 없는 매니페스트를 정리하는 기능은 아닙니다.

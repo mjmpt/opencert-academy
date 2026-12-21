@@ -14,8 +14,12 @@ sources:
     expect: ["Python MLflow models", "Unity Catalog"]
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
     title: "Deploy custom models with Model Serving (Databricks docs)"
-    checked: 2026-12-10
-    expect: ["pyfunc", "Unity Catalog"]
+    checked: 2026-12-19
+    expect: ["custom Python code", "model signature", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+    title: "Package your model for Model Serving (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["pyfunc", "predict", "input example"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

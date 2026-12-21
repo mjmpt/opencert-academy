@@ -1,7 +1,7 @@
 id: ai200-q-0002
 exam: ai-200
 lang: de
-scenario: Eine Azure Container App muss private Inference-Images aus Azure Container Registry abrufen, ohne Registry-Kennwörter in Umgebungsvariablen oder Secrets zu speichern.
+scenario: Eine Azure Container App muss private Inference-Images aus Azure Container Registry abrufen, ohne Registry-Kennwörter in Umgebungsvariablen oder Secrets zu speichern. Die Registry verwendet RBAC Registry Permissions und akzeptiert ARM-Token. Die App verwendet für den Imageabruf ihre verwaltete Identität.
 question: Welche Authentifizierungskonfiguration sollten Sie anwenden?
 options:
 - id: a
@@ -13,8 +13,8 @@ options:
 - id: d
   text: Führen Sie beim Start im Entrypoint-Skript des Containers az acr login aus
 explanation:
-  correct: Durch Zuweisung der RBAC-Rolle AcrPull an die verwaltete Identität des Workloads können Images kennwortlos aus ACR mithilfe von Microsoft Entra ID abgerufen werden.
+  correct: Durch Zuweisung der RBAC-Rolle AcrPull an die verwaltete Identität des Workloads können Images kennwortlos aus ACR mithilfe von Microsoft Entra ID abgerufen werden. Bei aktivierten ABAC-Repositoryberechtigungen gilt AcrPull nicht.
   wrong:
-    a: Das ACR-Administratorkonto verwendet gemeinsame statische Anmeldeinformationen ohne Auditierung pro Aufrufer und ist nur für Tests vorgesehen.
+    a: Das ACR-Administratorkonto würde hier ein Kennwort in einem App-Geheimnis erfordern. Das verletzt die Vorgabe.
     c: Contributor allein für die Steuerungsebene konfiguriert weder die Container-Pull-Identität der App noch entspricht es dem Prinzip der geringsten Berechtigungen.
     d: Container können während des Plattform-Image-Pulls keinen interaktiven az acr login-Befehl für den Docker-Daemon ausführen, bevor der Container überhaupt startet.

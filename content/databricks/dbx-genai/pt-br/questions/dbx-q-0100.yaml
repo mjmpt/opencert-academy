@@ -1,16 +1,16 @@
 id: dbx-q-0100
 exam: dbx-genai
 lang: pt-br
-scenario: "O primeiro artefato registrado passa no exemplo feliz, mas rejeita um campo opcional documentado no endpoint."
-question: "Que etapa de revisão evita que assinaturas inferidas consagrem acidentes?"
+scenario: "O endpoint aceita o exemplo usado ao salvar o modelo, mas rejeita solicitações que omitem o campo opcional region."
+question: "Qual etapa do empacotamento permite comparar o esquema declarado com exemplos com e sem o campo region?"
 options:
   - { id: a, text: "Registre a cadeia com um prompt e nome de endpoint, deixando detalhes de empacotamento implícitos" }
   - { id: b, text: "Declare flavour, modelo de embedding, recuperador, dependências, exemplos de entrada e assinatura completamente" }
   - { id: c, text: "Troque o modelo de embedding sozinho enquanto recuperador e índice mantêm o vínculo antigo" }
   - { id: d, text: "Infira a assinatura de uma única execução feliz e envie sem revisão de contrato" }
 explanation:
-  correct: "Um artefato RAG está completo apenas com seus seis elementos. Flavour e assinatura formam o contrato de serviço, embedding e recuperador permanecem vinculados a um único espaço vetorial, e dependências mais exemplos o tornam reproduzível."
+  correct: "Se o exemplo sempre incluir region, a inferência pode torná-lo obrigatório. Confira o esquema e teste os dois formatos no modelo salvo."
   wrong:
-    a: "Empacotamento implícito deixa o serviço redescobrir flavour, dependências e formatos de chamada de forma cara."
-    c: "Espaços vetoriais descompassados de consulta e índice colapsam a recuperação após a troca."
-    d: "Uma única execução feliz consagra formatos acidentais e opcionais ausentes no contrato do cliente."
+    a: "Esses dois valores não definem o esquema de entrada do modelo."
+    c: "Trocar o modelo de embedding não corrige o esquema de entrada."
+    d: "Um único exemplo pode ocultar divergências de tipo ou fazer campos opcionais parecerem obrigatórios."

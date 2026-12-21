@@ -2,7 +2,7 @@ id: dbx-q-0090
 exam: dbx-genai
 lang: pt-br
 scenario: "Campos opcionais de contexto são adivinhados pelo modelo, em vez de resolvidos antes da chamada."
-question: "Onde a resolução determinística de contexto deve viver no artefato?"
+question: "Qual abordagem permite determinar o contexto em código antes de chamar o modelo?"
 options:
   - { id: a, text: "Sirva células de notebook diretamente e deixe o endpoint reconstruir estado da cadeia da memória" }
   - { id: b, text: "Retorne texto bruto do modelo a partir de predict sem etapa de validação nem modelagem de saída" }
