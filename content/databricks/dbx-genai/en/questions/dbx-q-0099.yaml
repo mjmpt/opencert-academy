@@ -6,8 +6,8 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "Clients fail shape validation although the notebook chain ran successfully."
-question: "Which element failure explains client shape validation errors?"
+scenario: "The chain works in a notebook. The endpoint rejects requests because a client sends a string where the model expects a number."
+question: "Which packaging step records the input contract and examples for comparison with client requests?"
 options:
   - { id: a, text: "Log the chain with a prompt and endpoint name, leaving packaging details implicit" }
   - { id: b, text: "Swap the embedding model alone while the retriever and index keep the old binding" }
@@ -15,11 +15,11 @@ options:
   - { id: d, text: "Infer the signature from one happy run and ship it without contract review" }
 answer: [c]
 explanation:
-  correct: "A RAG artefact is complete only with its six elements. Flavour and signature form the serving contract, embedding and retriever stay bound to one vector space, and dependencies plus examples make it reproducible."
+  correct: "The signature specifies input types. Testing representative requests against the logged model exposes differences between the client payload and the declared schema."
   wrong:
-    a: "Implicit packaging leaves serving to rediscover flavour, dependencies, and call shapes expensively."
-    b: "Mismatched query and index vector spaces collapse retrieval after the swap."
-    d: "One happy run bakes accidental shapes and missing optionals into the client contract."
+    a: "A prompt and an endpoint name do not specify the model input schema."
+    b: "The embedding model does not set the input schema."
+    d: "One successful example can hide type mismatches or make optional fields appear required."
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow/models/
     title: "Log, load, and register MLflow models (Databricks docs)"
@@ -27,8 +27,12 @@ sources:
     expect: ["Python MLflow models", "Unity Catalog"]
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
     title: "Deploy custom models with Model Serving (Databricks docs)"
-    checked: 2026-12-10
-    expect: ["pyfunc", "Unity Catalog"]
+    checked: 2026-12-19
+    expect: ["custom Python code", "model signature", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+    title: "Package your model for Model Serving (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["pyfunc", "predict", "input example"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

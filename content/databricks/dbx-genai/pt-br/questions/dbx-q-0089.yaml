@@ -2,7 +2,7 @@ id: dbx-q-0089
 exam: dbx-genai
 lang: pt-br
 scenario: "Clientes recebem texto malformado, embora recuperação e geração se comportaram corretamente."
-question: "Qual etapa impõe o contrato de saída antes de clientes receberem resultados?"
+question: "Como empacotar a cadeia para validar e formatar cada resposta antes de devolvê-la?"
 options:
   - { id: a, text: "Empacote a cadeia como modelo pyfunc com pré-processamento, pós-processamento, assinatura e dependências" }
   - { id: b, text: "Sirva células de notebook diretamente e deixe o endpoint reconstruir estado da cadeia da memória" }

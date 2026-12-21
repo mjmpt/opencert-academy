@@ -7,7 +7,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: "Clients receive malformed text although retrieval and generation behaved correctly."
-question: "Which stage enforces the output contract before clients receive results?"
+question: "Which packaging approach lets the chain validate and format each response before returning it?"
 options:
   - { id: a, text: "Package the chain as a pyfunc model with pre processing, post processing, signature, and dependencies" }
   - { id: b, text: "Serve notebook cells directly and let the endpoint reconstruct chain state from memory" }
@@ -23,8 +23,12 @@ explanation:
 sources:
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
     title: "Deploy custom models with Model Serving (Databricks docs)"
-    checked: 2026-12-10
-    expect: ["pyfunc", "Unity Catalog"]
+    checked: 2026-12-19
+    expect: ["custom Python code", "model signature", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+    title: "Package your model for Model Serving (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["pyfunc", "predict", "input example"]
   - url: https://docs.databricks.com/aws/en/mlflow/models/
     title: "Log, load, and register MLflow models (Databricks docs)"
     checked: 2026-12-10

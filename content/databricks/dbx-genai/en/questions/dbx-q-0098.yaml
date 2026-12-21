@@ -6,8 +6,8 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: "Retrieval collapses after an embedding model change with no other edits."
-question: "Which binding fault explains retrieval collapse after the embedding swap?"
+scenario: "Search relevance drops after a team changes the query embedding model. The indexed document vectors are unchanged."
+question: "Which packaging step makes the embedding model and retriever binding explicit for review?"
 options:
   - { id: a, text: "Declare flavour, embedding model, retriever, dependencies, input examples, and signature completely" }
   - { id: b, text: "Log the chain with a prompt and endpoint name, leaving packaging details implicit" }
@@ -15,11 +15,11 @@ options:
   - { id: d, text: "Infer the signature from one happy run and ship it without contract review" }
 answer: [a]
 explanation:
-  correct: "A RAG artefact is complete only with its six elements. Flavour and signature form the serving contract, embedding and retriever stay bound to one vector space, and dependencies plus examples make it reproducible."
+  correct: "Recording the model and retriever identifies which encoder to check. Query and document vectors need a shared embedding space. Restoring the original query encoder lets the retriever compare vectors in the existing index."
   wrong:
-    b: "Implicit packaging leaves serving to rediscover flavour, dependencies, and call shapes expensively."
-    c: "Mismatched query and index vector spaces collapse retrieval after the swap."
-    d: "One happy run bakes accidental shapes and missing optionals into the client contract."
+    b: "Neither value determines how the query is encoded."
+    c: "Changing the query encoder alone can make its vectors incompatible with the indexed vectors."
+    d: "The signature describes the request format. It cannot align two embedding spaces."
 sources:
   - url: https://docs.databricks.com/aws/en/mlflow/models/
     title: "Log, load, and register MLflow models (Databricks docs)"
@@ -27,8 +27,16 @@ sources:
     expect: ["Python MLflow models", "Unity Catalog"]
   - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/custom-models
     title: "Deploy custom models with Model Serving (Databricks docs)"
-    checked: 2026-12-10
-    expect: ["pyfunc", "Unity Catalog"]
+    checked: 2026-12-19
+    expect: ["custom Python code", "model signature", "Unity Catalog"]
+  - url: https://docs.databricks.com/aws/en/machine-learning/model-serving/deploy-custom-python-code
+    title: "Package your model for Model Serving (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["pyfunc", "predict", "input example"]
+  - url: https://docs.databricks.com/gcp/en/agents/tutorials/ai-cookbook/fundamentals-inference-chain-rag
+    title: "RAG chain for inference (Databricks docs)"
+    checked: 2026-12-19
+    expect: ["same embedding model", "document chunks"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

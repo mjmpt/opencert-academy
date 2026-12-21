@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: id
 scenario: Developer sering mengirim build terbaru menggunakan tag dev ke Azure Container Registry Premium, sehingga ratusan gigabita manifest tanpa tag yang tidak lagi digunakan menumpuk.
-question: Bagaimana cara menghapus manifest tanpa tag yang berusia lebih dari 14 hari secara otomatis?
+question: Untuk build berikutnya, bagaimana Anda menjadwalkan penghapusan manifest Docker 14 hari setelah tag terakhirnya dilepas?
 options:
 - id: a
   text: Atur mode geo-replication menjadi hanya baca di seluruh wilayah sekunder
@@ -13,7 +13,7 @@ options:
 - id: d
   text: Nonaktifkan penandatanganan content trust di registry
 explanation:
-  correct: ACR Premium mendukung kebijakan retensi untuk UntaggedManifests yang otomatis menghapus manifest tanpa tag setelah jumlah hari yang dikonfigurasi.
+  correct: Jika delete-enabled bernilai true, kebijakan menjadwalkan penghapusan saat manifest Docker kehilangan tag terakhirnya. Manifest yang sudah tidak memiliki tag saat kebijakan diaktifkan dan manifest OCI tidak tercakup.
   wrong:
     a: Geo-replication mengelola ketersediaan regional dan tidak menghapus manifest yang tidak lagi digunakan.
     b: Mengunci tag mencegah penimpaan atau penghapusan image bertag tersebut, bukan membersihkan manifest yang sebelumnya sudah tanpa tag.

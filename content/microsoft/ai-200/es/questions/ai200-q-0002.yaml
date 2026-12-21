@@ -1,7 +1,7 @@
 id: ai200-q-0002
 exam: ai-200
 lang: es
-scenario: Una Azure Container App necesita extraer imágenes privadas de inferencia de Azure Container Registry sin almacenar contraseñas del registro en variables de entorno ni secretos.
+scenario: Una Azure Container App necesita extraer imágenes privadas de inferencia de Azure Container Registry sin almacenar contraseñas del registro en variables de entorno ni secretos. El registro usa RBAC Registry Permissions y acepta tokens destinados a ARM. La aplicación está configurada para extraer imágenes con su identidad administrada.
 question: ¿Qué configuración de autenticación debe aplicar?
 options:
 - id: a
@@ -13,8 +13,8 @@ options:
 - id: d
   text: Usar az acr login dentro del script de punto de entrada del contenedor al iniciarse
 explanation:
-  correct: La asignación del rol RBAC AcrPull a la identidad administrada de la carga de trabajo permite extraer imágenes de ACR sin contraseña mediante Microsoft Entra ID.
+  correct: La asignación del rol RBAC AcrPull a la identidad administrada de la carga de trabajo permite extraer imágenes de ACR sin contraseña mediante Microsoft Entra ID. AcrPull no se aplica en registros con permisos de repositorio basados en ABAC.
   wrong:
-    a: La cuenta de administrador de ACR usa credenciales estáticas compartidas sin auditoría por solicitante y está pensada únicamente para pruebas.
+    a: Guardar la contraseña del administrador de ACR en un secreto de Container Apps incumple el requisito.
     c: El rol Contributor del plano de control por sí solo no configura la identidad de extracción de contenedores en la aplicación ni respeta el principio de privilegios mínimos.
     d: Los contenedores no pueden ejecutar az acr login interactivo en el daemon de Docker durante la extracción de imágenes de la plataforma, antes incluso de que se inicie el contenedor.

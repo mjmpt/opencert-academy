@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: ja
 scenario: 開発者が Premium Azure Container Registry に dev タグを使って更新済みビルドを頻繁にプッシュするため、タグのない孤立したマニフェストが数百 GB 残っています。
-question: 14 日より古いタグなしマニフェストを自動的に削除するには、どうすればよいですか？
+question: 今後のビルドで、Docker マニフェストの最後のタグが外れてから 14 日後に削除されるようにするにはどうすればよいですか？
 options:
 - id: a
   text: セカンダリ リージョン間の geo-replication モードを読み取り専用に設定する
@@ -13,7 +13,7 @@ options:
 - id: d
   text: レジストリで content trust の署名を無効にする
 explanation:
-  correct: Premium ACR は UntaggedManifests の保持ポリシーに対応しており、設定した日数が経過するとタグなしマニフェストを自動的に削除します。
+  correct: delete-enabled が true の場合、Docker マニフェストの最後のタグが外れた時点でポリシーが削除を予約します。有効化の時点ですでにタグがなかったマニフェストと OCI マニフェストは対象外です。
   wrong:
     a: geo-replication はリージョン間の可用性を管理するもので、孤立したマニフェストは削除しません。
     b: タグをロックすると、そのタグが付いたイメージの上書きや削除が防止されます。以前にタグなしになったマニフェストはクリーンアップされません。

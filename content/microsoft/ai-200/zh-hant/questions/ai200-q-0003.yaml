@@ -2,7 +2,7 @@ id: ai200-q-0003
 exam: ai-200
 lang: zh-hant
 scenario: 開發人員經常使用 dev 標籤推送更新版本至 Premium Azure Container Registry，留下數百 GB 孤立的未標記資訊清單。
-question: 如何自動刪除超過 14 天的未標記資訊清單？
+question: 對於日後的組建，如何排程在 Docker 資訊清單失去最後一個標記 14 天後將其刪除？
 options:
 - id: a
   text: 將異地複寫模式設為次要區域的唯讀
@@ -13,7 +13,7 @@ options:
 - id: d
   text: 停用 registry 上的內容信任簽署
 explanation:
-  correct: Premium ACR 支援 UntaggedManifests 保留原則，可在設定的天數後自動刪除未標記資訊清單。
+  correct: 當 delete-enabled 為 true 時，原則會在 Docker 資訊清單失去最後一個標記時排程刪除。原則不適用於啟用時已無標記的資訊清單，也不支援 OCI 資訊清單。
   wrong:
     a: 異地複寫負責管理區域可用性，不會清除孤立的資訊清單。
     b: 鎖定標籤會防止覆寫或刪除該標籤所指向的映像，不會清理先前已成為未標記狀態的資訊清單。

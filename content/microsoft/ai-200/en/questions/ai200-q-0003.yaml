@@ -8,7 +8,7 @@ difficulty_target: medium
 origin: ai-draft
 lang: en
 scenario: Developers frequently push updated builds using the dev tag to a Premium Azure Container Registry, leaving hundreds of gigabytes of orphaned untagged manifests behind.
-question: How should you automatically delete untagged manifests older than 14 days?
+question: For future builds, how can you schedule deletion of Docker manifests 14 days after they lose their last tag?
 options:
 - id: a
   text: Set geo-replication mode to read-only across secondary regions
@@ -21,7 +21,7 @@ options:
 answer:
 - c
 explanation:
-  correct: Premium ACR supports a retention policy for UntaggedManifests that automatically deletes untagged manifests after the configured number of days.
+  correct: With delete-enabled set to true, the policy schedules deletion when a Docker manifest loses its last tag. It skips manifests already untagged at activation and does not support OCI manifests.
   wrong:
     a: Geo-replication manages regional availability and does not purge orphaned manifests.
     b: Locking a tag prevents overwriting or deleting that tagged image, rather than cleaning up previously untagged manifests.
@@ -29,7 +29,7 @@ explanation:
 sources:
 - url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-retention-policy
   title: Set a Retention Policy to Retain Untagged Manifests, Azure Container Registry (Microsoft Learn)
-  checked: '2026-12-18'
+  checked: '2026-12-21'
   expect:
   - retention policy
   - untagged manifests

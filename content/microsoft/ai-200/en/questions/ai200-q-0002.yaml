@@ -7,7 +7,7 @@ type: single
 difficulty_target: medium
 origin: ai-draft
 lang: en
-scenario: An Azure Container App needs to pull private inference images from Azure Container Registry without storing registry passwords in environment variables or secrets.
+scenario: An Azure Container App needs to pull private inference images from Azure Container Registry without storing registry passwords in environment variables or secrets. The registry uses RBAC Registry Permissions and accepts ARM audience tokens. The app is configured to pull images with its managed identity.
 question: Which authentication configuration should you apply?
 options:
 - id: a
@@ -21,9 +21,9 @@ options:
 answer:
 - b
 explanation:
-  correct: Assigning the AcrPull RBAC role to the workload managed identity enables passwordless image pulls from ACR using Microsoft Entra ID.
+  correct: Assigning the AcrPull RBAC role to the workload managed identity enables passwordless image pulls from ACR using Microsoft Entra ID. Registries with ABAC repository permissions do not honor AcrPull.
   wrong:
-    a: The ACR admin account uses shared static credentials without per-caller auditing and is intended only for testing.
+    a: Storing the ACR admin password in a Container Apps secret violates the passwordless requirement.
     c: Control-plane Contributor alone does not configure the container pull identity on the app or follow least privilege.
     d: Containers cannot run interactive az acr login against the Docker daemon during platform image pull before the container even starts.
 sources:
@@ -33,6 +33,14 @@ sources:
   expect:
   - managed identity
   - role-based access control
+- url: https://learn.microsoft.com/en-us/azure/container-apps/managed-identity-image-pull
+  title: Pull images with a managed identity in Azure Container Apps (Microsoft Learn)
+  checked: '2026-12-19'
+  expect: [ARM audience tokens, AcrPull]
+- url: https://learn.microsoft.com/en-us/azure/container-registry/container-registry-rbac-abac-repository-permissions
+  title: Azure ABAC repository permissions in Azure Container Registry (Microsoft Learn)
+  checked: '2026-12-19'
+  expect: [RBAC Registry Permissions, AcrPull, Container Registry Repository Reader]
 review:
   expert:
     by: ''
