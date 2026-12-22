@@ -1,0 +1,35 @@
+id: securityx-q-0099
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security analyst receives a sensitive campaign briefing from a peer ISAC marked TLP:AMBER+STRICT. A contracted managed security service provider (MSSP) asks the analyst to forward the full PDF briefing for their global client portal."
+question: "What is the correct handling decision under FIRST Traffic Light Protocol (TLP 2.0)?"
+options:
+  - { id: a, text: "Decline external forwarding and share the content strictly inside the recipient organization on a need-to-know basis" }
+  - { id: b, text: "Post the full briefing on a public blog so customers can apply mitigations quickly" }
+  - { id: c, text: "Upload the document to the MSSP global portal because any third-party vendor is automatically trusted" }
+  - { id: d, text: "Forward the briefing to all peer companies across the sector without removing the marking" }
+answer: [a]
+explanation:
+  correct: "TLP:AMBER+STRICT restricts sharing solely to members of the recipient organization on a need-to-know basis, excluding external clients and third-party multi-tenant portals unless explicitly authorized by the source."
+  wrong:
+    b: "Public posting corresponds to TLP:CLEAR, not TLP:AMBER+STRICT."
+    c: "Uploading restricted briefings to a global vendor portal violates the strict organizational boundary."
+    d: "Broad sector-peer distribution corresponds to TLP:GREEN, not TLP:AMBER+STRICT."
+sources:
+  - url: https://www.first.org/tlp/
+    title: "Traffic Light Protocol (TLP) (FIRST)"
+    checked: 2026-12-22
+    expect: ["Traffic Light Protocol"]
+  - url: https://csrc.nist.gov/pubs/sp/800/150/final
+    title: "NIST SP 800-150, Guide to Cyber Threat Information Sharing"
+    checked: 2026-12-22
+    expect: ["cyber threat information sharing"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

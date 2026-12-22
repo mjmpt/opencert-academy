@@ -1,0 +1,35 @@
+id: securityx-q-0072
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.7]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A company runs a single online root CA that signs end-entity TLS certificates, VPN certificates, and code-signing artifacts directly. Auditors flag the design as a single point of catastrophic trust failure."
+question: "Which PKI redesign best reduces the impact of an online CA compromise?"
+options:
+  - { id: a, text: "Extend end-entity TLS certificate lifetimes to ten years so the CA runs fewer signatures" }
+  - { id: b, text: "Grant every end-entity certificate both serverAuth and codeSigning EKU extensions" }
+  - { id: c, text: "Remove Subject Alternative Names and rely solely on legacy Common Name matching" }
+  - { id: d, text: "Move the root CA offline in an HSM and deploy separate online issuing CAs per use case" }
+answer: [d]
+explanation:
+  correct: "Keeping the root CA offline behind HSM quorum controls protects the trust anchor, while separate purpose-bound issuing CAs contain compromise so a breached TLS issuer cannot mint valid code-signing certificates."
+  wrong:
+    a: "Longer certificate lifetimes enlarge exposure windows if private keys are compromised."
+    b: "Broad multi-purpose EKU extensions violate least privilege and allow credential misuse across services."
+    c: "Modern TLS clients require SAN extensions for hostname validation and ignore legacy CN fields."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5280
+    title: "RFC 5280, Internet X.509 Public Key Infrastructure Certificate and CRL Profile"
+    checked: 2026-12-22
+    expect: ["certificate"]
+  - url: https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final
+    title: "NIST SP 800-57 Part 2 Rev. 1, Recommendation for Key Management: Best Practices"
+    checked: 2026-12-22
+    expect: ["key management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

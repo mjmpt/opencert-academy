@@ -1,0 +1,35 @@
+id: securityx-q-0059
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A fleet team seals full-disk encryption keys to TPM 2.0 Platform Configuration Registers (PCRs) on corporate servers. After an unplanned vendor firmware update, several servers refuse to release their disk keys automatically and prompt for recovery keys."
+question: "Why did the TPM withhold the sealed disk encryption keys?"
+options:
+  - { id: a, text: "The firmware update erased the manufacturer-installed Endorsement Key" }
+  - { id: b, text: "Measured boot automatically blocks the operating system kernel whenever firmware versions change" }
+  - { id: c, text: "The updated firmware produced a different PCR extend digest that no longer matched the sealed policy" }
+  - { id: d, text: "The self-encrypting drive disabled its inline Media Encryption Key during the reboot" }
+answer: [c]
+explanation:
+  correct: "PCR values are updated via one-way extend hashes during boot, so changed firmware alters the resulting digest and prevents the TPM from releasing secrets sealed to the prior PCR state."
+  wrong:
+    a: "Standard firmware updates do not erase the TPM Endorsement Key, which is permanently bound to the module."
+    b: "Measured boot records measurements without enforcing blocks on its own; key-release policy caused the recovery prompt."
+    d: "TPM PCR sealing controls key release regardless of whether host-based encryption or an SED is used."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows/security/hardware-security/tpm/trusted-platform-module-overview
+    title: "Trusted Platform Module overview (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["trusted platform module"]
+  - url: https://csrc.nist.gov/pubs/sp/800/193/final
+    title: "NIST SP 800-193, Platform Firmware Resiliency Guidelines"
+    checked: 2026-12-22
+    expect: ["firmware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

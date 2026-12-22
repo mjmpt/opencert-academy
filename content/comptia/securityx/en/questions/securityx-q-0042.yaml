@@ -1,0 +1,31 @@
+id: securityx-q-0042
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Following migration of an intranet web app to a new service account, users receive Kerberos failures and silently fall back to NTLM. Clock sync and network reachability to the KDC are healthy."
+question: "Which diagnostic step best identifies the misconfiguration?"
+options:
+  - { id: a, text: "Increase the maximum Kerberos clock skew limit from five minutes to thirty minutes" }
+  - { id: b, text: "Check for duplicate or missing Service Principal Names (SPNs) registered on the old and new accounts" }
+  - { id: c, text: "Enable legacy RC4 encryption across all domain controllers permanently" }
+  - { id: d, text: "Disable TLS certificate verification on internal web servers hosting the intranet" }
+answer: [b]
+explanation:
+  correct: "If the same SPN remains on the old account alongside the new account (or is missing altogether), the KDC cannot safely select a unique key to mint the service ticket."
+  wrong:
+    a: "Clock sync is already verified healthy, and widening skew tolerance weakens replay protection."
+    c: "Re-enabling weak legacy RC4 ciphers degrades security without solving duplicate SPN ambiguity."
+    d: "TLS certificate checking does not control Kerberos SPN uniqueness in the directory."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4120.html
+    title: "RFC 4120, The Kerberos Network Authentication Service (V5)"
+    checked: 2026-12-22
+    expect: ["Kerberos"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

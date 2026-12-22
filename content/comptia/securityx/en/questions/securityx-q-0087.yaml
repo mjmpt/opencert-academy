@@ -1,0 +1,35 @@
+id: securityx-q-0087
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company sets one flat threshold across all servers and laptops to flag outbound data spikes. Nightly database replication jobs and CI/CD build runners constantly trigger high-priority alerts while a quiet executive laptop exfiltrating moderate data stays below the limit."
+question: "How should the monitoring team redesign its baselining strategy?"
+options:
+  - { id: a, text: "Segment assets into comparable role cohorts and baseline each group over a full representative business cycle" }
+  - { id: b, text: "Raise the single global byte threshold until replication jobs stop generating alerts" }
+  - { id: c, text: "Calculate a single two-hour baseline during a Sunday maintenance window for all enterprise hosts" }
+  - { id: d, text: "Replace anomaly detection with static file-hash matching for all outbound network traffic" }
+answer: [a]
+explanation:
+  correct: "Grouping hosts with similar normal traffic profiles and observing full weekday, weekend, and batch cycles detects meaningful deviations accurately for both servers and workstations."
+  wrong:
+    b: "Raising one global threshold hides genuine anomalies on low-volume endpoints such as executive laptops."
+    c: "A short maintenance-window sample misrepresents normal business traffic and corrupts baseline accuracy."
+    d: "Static file hashes cannot detect unusual outbound volumes over encrypted network sessions."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "NIST SP 800-137, Information Security Continuous Monitoring"
+    checked: 2026-12-22
+    expect: ["continuous monitoring"]
+  - url: https://www.comptia.org/en-us/certifications/securityx/
+    title: "CompTIA SecurityX certification page"
+    checked: 2026-12-22
+    expect: ["SecurityX (V5) exam objectives summary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

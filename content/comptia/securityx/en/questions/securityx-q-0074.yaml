@@ -1,0 +1,35 @@
+id: securityx-q-0074
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An operations team wants to prevent unexpected public API outages caused by expired certificates while shrinking the blast radius of compromised keys by shortening certificate validity windows."
+question: "Which combination of standards and controls best achieves reliable automated certificate lifecycle management?"
+options:
+  - { id: a, text: "A shared calendar spreadsheet reviewed annually with ten-year certificates" }
+  - { id: b, text: "ACME-automated issuance and renewal with short-lived certificates, CAA DNS records, and expiry monitoring alerts" }
+  - { id: c, text: "Manual CSR emailing to one administrator who pastes private keys into chat tickets" }
+  - { id: d, text: "Turning on OCSP Must-Staple globally before configuring server stapling or backup responders" }
+answer: [b]
+explanation:
+  correct: "ACME (RFC 8555) automates issuance and renewal reliably for short-lived certificates, CAA DNS records restrict which public CAs may issue for the domain, and monitoring catches failed renewals before outage."
+  wrong:
+    a: "Manual spreadsheets and ten-year certificates invite forgotten expirations and prolonged key-compromise windows."
+    c: "Sending private keys over chat exposes credentials and fails repeatable audit governance."
+    d: "Enabling Must-Staple before stapling is operational triggers immediate client connection failures."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc8555
+    title: "RFC 8555, Automatic Certificate Management Environment (ACME)"
+    checked: 2026-12-22
+    expect: ["ACME"]
+  - url: https://csrc.nist.gov/pubs/sp/800/57/pt2/r1/final
+    title: "NIST SP 800-57 Part 2 Rev. 1, Recommendation for Key Management: Best Practices"
+    checked: 2026-12-22
+    expect: ["key management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0104
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a regulatory inquiry following a payment-system incident, opposing counsel asks how the organization proves that an exported log bundle and disk snapshot were never altered between collection and forensic review."
+question: "Which practice establishes defensible evidence integrity and chain of custody?"
+options:
+  - { id: a, text: "Email unhashed log files between analysts and analyze the original disk directly to save storage" }
+  - { id: b, text: "Compute SHA-256 hashes at capture, store originals in a restricted WORM vault, log every handler and UTC transfer, and inspect working copies" }
+  - { id: c, text: "Rename evidence files with the investigator initials and keep them on a shared team laptop" }
+  - { id: d, text: "Disable timestamps on archive records so files appear identical across different regional offices" }
+answer: [b]
+explanation:
+  correct: "Immediate cryptographic hashing, isolated immutable storage, complete transfer logs with UTC timestamps, and inspecting only verified working copies preserve an unbroken, verifiable chain of custody."
+  wrong:
+    a: "Unhashed email transfers and working directly on originals undermine evidentiary credibility and risk alteration."
+    c: "Shared laptops lack access control, tamper resistance, and verifiable custody logs."
+    d: "Removing timestamps destroys chronological sequence and prevents reliable audit verification."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/chain_of_custody
+    title: "Chain of custody (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["chain of custody"]
+  - url: https://www.rfc-editor.org/rfc/rfc3227
+    title: "RFC 3227, Guidelines for Evidence Collection and Archiving"
+    checked: 2026-12-22
+    expect: ["RFC 3227"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

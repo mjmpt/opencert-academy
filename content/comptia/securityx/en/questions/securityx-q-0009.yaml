@@ -1,0 +1,42 @@
+id: securityx-q-0009
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An internal review finds that a documented access approval control is well designed, but evidence is missing for several production changes. The security team proposes rewriting the policy.
+question: Which response best addresses the finding?
+options:
+- id: a
+  text: Redesign the control because missing records prove its design is unsuitable
+- id: b
+  text: Ask the auditor to infer approvals from the final system configuration
+- id: c
+  text: Close the finding because the policy already describes an approval step
+- id: d
+  text: Classify it as an operating or evidence gap and correct the execution process
+answer:
+- d
+explanation:
+  correct: The stated control design may be adequate, while evidence that the required approvals occurred is missing. The owner should verify the cause and improve execution or evidence capture.
+  wrong:
+    a: Missing evidence alone does not show that the control design is unsuitable.
+    b: A resulting configuration does not establish who approved a change or whether the approval followed the requirement.
+    c: A written policy does not prove that the control operated for the affected changes.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Assessing Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

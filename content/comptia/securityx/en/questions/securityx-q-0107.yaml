@@ -1,0 +1,35 @@
+id: securityx-q-0107
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Forensic snapshots are complete for two quarantined billing servers and the root-cause vulnerability has been identified. Management wants the service restored quickly without risking immediate re-compromise."
+question: "Which eradication and recovery sequence is most defensible?"
+options:
+  - { id: a, text: "Patch the flaw, rotate exposed credentials and tokens, rebuild servers from trusted golden images, restore verified clean backups, and monitor closely" }
+  - { id: b, text: "Re-enable the original servers on production VLANs immediately after deleting one suspicious file" }
+  - { id: c, text: "Restore yesterday's unverified backup onto the existing unpatched host while keeping old service passwords" }
+  - { id: d, text: "Rotate user passwords only, leaving compromised API keys, SSH certificates, and modified system binaries untouched" }
+answer: [a]
+explanation:
+  correct: "Fixing the root cause, rotating all exposed secrets, rebuilding from clean trusted images, validating immutable backups, and applying heightened monitoring eliminates persistence before returning to service."
+  wrong:
+    b: "Deleting one visible artifact does not remove hidden persistence or compromised system binaries."
+    c: "Restoring unverified data onto an unpatched host with unchanged credentials invites immediate re-entry."
+    d: "Leaving exposed API keys, certificates, or modified binaries intact undermines eradication completely."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations"
+    checked: 2026-12-22
+    expect: ["incident response"]
+  - url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+    title: "NIST SP 800-34 Rev. 1, Contingency Planning Guide"
+    checked: 2026-12-22
+    expect: ["Contingency Planning Guide"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

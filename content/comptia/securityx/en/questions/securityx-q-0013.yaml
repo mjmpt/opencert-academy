@@ -1,0 +1,42 @@
+id: securityx-q-0013
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.5
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An insurer approves an AI service for summarizing claim records. Staff begin including full customer files even though the summary needs only a few fields.
+question: Which change most directly reduces unnecessary disclosure?
+options:
+- id: a
+  text: Allow each employee to decide which customer records to include
+- id: b
+  text: Retain every prompt so the service owner can review them later
+- id: c
+  text: Define the minimum approved fields and block unrelated restricted data
+- id: d
+  text: Move the full records into a shared assistant workspace
+answer:
+- c
+explanation:
+  correct: Data minimization limits the information sent to the service to what the approved task needs. Classification and channel controls can help enforce the boundary.
+  wrong:
+    a: Unstructured discretion does not set a consistent data boundary for the approved use.
+    b: Keeping unnecessary sensitive prompts creates another collection and retention risk.
+    d: A shared workspace increases exposure and does not reduce the amount of data submitted.
+sources:
+- url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+  title: 'NIST Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile'
+  checked: 2026-12-19
+  expect:
+  - Generative Artificial Intelligence Profile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

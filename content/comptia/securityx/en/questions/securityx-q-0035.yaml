@@ -1,0 +1,31 @@
+id: securityx-q-0035
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A bank replaces its broad remote-access VPN with a Zero Trust access gateway. Management asks why authentication and posture signals travel separately from actual application traffic."
+question: "What is the primary security benefit of separating the control plane from the data plane?"
+options:
+  - { id: a, text: "It eliminates the need for TLS encryption on internal application connections" }
+  - { id: b, text: "It lets unauthenticated users discover internal server addresses before login" }
+  - { id: c, text: "It shields resources until authorized and supports mid-session revocation" }
+  - { id: d, text: "It replaces endpoint patching by filtering malformed packets at DNS resolvers" }
+answer: [c]
+explanation:
+  correct: "Control-plane decisions approve sessions before data-plane paths open, protecting resources from unauthenticated reachability and enabling rapid revocation if posture degrades."
+  wrong:
+    a: "Zero Trust requires encrypted communication on both control and data planes regardless of location."
+    b: "Keeping internal addresses hidden until authorization is a key benefit rather than letting users probe them first."
+    d: "Plane separation governs session authorization and does not replace OS patching."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

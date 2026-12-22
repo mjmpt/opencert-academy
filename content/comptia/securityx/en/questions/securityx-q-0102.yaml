@@ -1,0 +1,35 @@
+id: securityx-q-0102
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Mapping sector intelligence to high-level MITRE ATT&CK categories exposes two gaps: missing cloud object-storage data-plane read logs for sensitive customer records (low effort to enable) and a rare niche category with no business-critical assets exposed (high cost requiring three new hires)."
+question: "How should the security program prioritize funding and engineering work?"
+options:
+  - { id: a, text: "Fund the rare niche tooling first because it represents the highest purchase price on the roadmap" }
+  - { id: b, text: "Split budget evenly across every ATT&CK category regardless of asset exposure or threat relevance" }
+  - { id: c, text: "Pause both initiatives until an actual breach demonstrates which category fails first" }
+  - { id: d, text: "Enable the low-cost cloud data-plane logging gap immediately and prioritize relevant high-exposure choke points over niche tools" }
+answer: [d]
+explanation:
+  correct: "Prioritizing where high threat relevance, critical asset exposure, low current maturity, and strong risk-reduction-per-dollar intersect delivers the greatest practical defensive improvement."
+  wrong:
+    a: "High purchase cost on a low-relevance gap wastes scarce budget and staffing capacity."
+    b: "Equal allocation starves urgent high-exposure gaps to fund low-priority areas."
+    c: "Waiting for a breach turns preventable visibility failures into avoidable incidents."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-12-22
+    expect: ["ATT&CK"]
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-12-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

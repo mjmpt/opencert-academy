@@ -1,0 +1,42 @@
+id: securityx-q-0024
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A DLP policy is scheduled to block every document marked as controlled. A pilot review found that some approved engineering workflows use a controlled file in a managed collaboration workspace.
+question: What should the control owner do before enabling broad blocking?
+options:
+- id: a
+  text: Block all access to controlled files in every environment
+- id: b
+  text: Disable data classification because the pilot found an exception
+- id: c
+  text: Allow each employee to bypass the policy without recording a reason
+- id: d
+  text: Validate scope and rules with representative users, then define an approved exception path
+answer:
+- d
+explanation:
+  correct: The owner should confirm that the policy matches approved handling, test its impact, and provide a recorded exception process for legitimate work.
+  wrong:
+    a: A blanket block may stop approved work without addressing the specific sharing risk.
+    b: One policy mismatch does not make classification useless. The rule and scope need review.
+    c: Unrecorded bypasses weaken accountability and make the control ineffective.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

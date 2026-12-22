@@ -1,0 +1,42 @@
+id: securityx-q-0028
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A service certificate used for a partner integration expires next month. Its inventory has no named owner, and the relying service has not confirmed whether the certificate is used for client or server identity.
+question: What should the PKI owner do before renewing it?
+options:
+- id: a
+  text: Ignore the expiry because the integration currently works
+- id: b
+  text: Renew it with every available certificate extension to prevent future changes
+- id: c
+  text: Confirm the owner and intended use, then renew or replace it through the approved certificate process
+- id: d
+  text: Copy the certificate's private key to the partner for convenience
+answer:
+- c
+explanation:
+  correct: Certificate purpose and owner should be known before renewal. The approved process can issue the right certificate and preserve renewal and revocation accountability.
+  wrong:
+    a: An expired certificate can interrupt service and weakens lifecycle control.
+    b: Extensions should match the intended identity and use, not include every available attribute.
+    d: Private keys must remain protected under the organization's approved key handling process.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+  title: NIST SP 800-63-4, Digital Identity Guidelines
+  checked: 2026-12-19
+  expect:
+  - Digital Identity Guidelines
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

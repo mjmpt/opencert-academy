@@ -1,0 +1,31 @@
+id: securityx-q-0053
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A new IKEv2 IPsec site-to-site tunnel establishes Phase 1 and Phase 2 cleanly. Small ICMP pings cross the tunnel with zero loss, yet large HTTPS responses and file transfers stall indefinitely."
+question: "Which issue is most likely causing the stalls, and how should you resolve it?"
+options:
+  - { id: a, text: "IPsec encapsulation exceeded path MTU while fragmentation feedback was blocked; lower tunnel MTU or clamp TCP MSS" }
+  - { id: b, text: "UDP port 500 is blocked on the perimeter; switch Phase 1 to unencrypted plaintext mode" }
+  - { id: c, text: "The remote site lacks a valid SAML signing certificate; rotate the IdP metadata XML" }
+  - { id: d, text: "BGP RPKI validation dropped the private RFC 1918 route; disable firewall logging" }
+answer: [a]
+explanation:
+  correct: "Encapsulation overhead shrinks effective payload size. When ICMP Fragmentation Needed messages are dropped, Path MTU Discovery fails so small pings pass while full-sized TCP segments hang. Adjusting MTU or TCP MSS resolves it."
+  wrong:
+    b: "UDP 500 is already working since Phase 1 and Phase 2 established, and disabling encryption is unsafe."
+    c: "SAML certificates are unrelated to IPsec tunnel packet sizing."
+    d: "Public RPKI validation does not govern private tunnel MTU stalls."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/77/r1/final
+    title: "NIST SP 800-77 Rev. 1, Guide to IPsec VPNs"
+    checked: 2026-12-22
+    expect: ["IPsec VPNs"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0089
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cloud alert shows a large off-hours read against a production object storage bucket from an internal NAT address. Network traffic payloads are encrypted with TLS, and the cloud control-plane audit log shows no configuration changes during that hour."
+question: "Which analytical workflow best determines the exact actor and scope of the transfer?"
+options:
+  - { id: a, text: "Close the alert as benign because control-plane logs show no bucket policy modification" }
+  - { id: b, text: "Inspect only the endpoint firewall log on the analyst workstation that received the alert" }
+  - { id: c, text: "Pivot across storage data-plane logs, IdP token issuance, DNS and flow metadata, and host telemetry using shared join keys" }
+  - { id: d, text: "Enable unrestricted TLS decryption across all patient-data storage flows before reviewing existing logs" }
+answer: [c]
+explanation:
+  correct: "Joining cloud data-plane records, identity token events, network flow and DNS metadata, and originating host logs via session ID, principal, and UTC time establishes who acted and how much left."
+  wrong:
+    a: "Control-plane logs miss unauthorized reads inside existing buckets, which appear in data-plane telemetry."
+    b: "The analyst workstation did not originate the transfer and holds no evidence of the server session."
+    d: "Broad decryption introduces privacy and compliance exposure when existing metadata and plane logs answer the question."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/siem
+    title: "SIEM (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["security information and event management"]
+  - url: https://csrc.nist.gov/glossary/term/endpoint_detection_and_response
+    title: "Endpoint detection and response (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["endpoint"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

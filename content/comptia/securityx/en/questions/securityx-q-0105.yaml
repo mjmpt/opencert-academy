@@ -1,0 +1,35 @@
+id: securityx-q-0105
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SaaS provider runs short-lived Kubernetes pods that autoscale down within minutes after traffic spikes. During a previous incident, investigators arrived two hours later and found both the affected pod and its local node logs gone."
+question: "Which forensic readiness control most effectively prepares this environment before the next incident?"
+options:
+  - { id: a, text: "Require responders to SSH into every autoscaled pod manually before allowing cluster scale-down" }
+  - { id: b, text: "Store all incident snapshots inside the same production cloud account that hosts the compromised workload" }
+  - { id: c, text: "Stream runtime, API, and container logs off-host with immutable metadata tags and pre-stage cross-account locked snapshot storage" }
+  - { id: d, text: "Turn off automated cluster autoscaling permanently and archive logs only once per quarter" }
+answer: [c]
+explanation:
+  correct: "Streaming logs immediately off-host tagged with pod, namespace, and image digest preserves evidence past termination, while cross-account locked storage protects snapshots from compromised production roles."
+  wrong:
+    a: "Manual SSH intervention cannot keep pace with dynamic scaling and delays normal resilience operations."
+    b: "Storing forensic copies inside the compromised account leaves them exposed to tampering or deletion."
+    d: "Quarterly archiving leaves large visibility gaps and disabling autoscaling harms availability unnecessarily."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response"
+    checked: 2026-12-22
+    expect: ["forensic"]
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management"
+    checked: 2026-12-22
+    expect: ["log management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,42 @@
+id: securityx-q-0007
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A customer asks whether a provider's external assessment proves that every product and region is compliant. The report covers one hosted service during a defined quarter.
+question: What should the provider's security lead explain?
+options:
+- id: a
+  text: The provider should remove the assessment scope from its response
+- id: b
+  text: An external assessment automatically covers all company products
+- id: c
+  text: The customer can treat the report as a current certification
+- id: d
+  text: The report supports conclusions only for its stated scope and period
+answer:
+- d
+explanation:
+  correct: Assessment evidence is bounded by the service, environment, criteria, and period that were reviewed.
+  wrong:
+    a: Removing the boundary would make the statement less accurate, not more useful.
+    b: The report cannot establish evidence for products or regions outside its declared scope.
+    c: An assessment is not automatically a certification. Its method and output must be described accurately.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/a/r5/final
+  title: NIST SP 800-53A Rev. 5, Assessing Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Assessing Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

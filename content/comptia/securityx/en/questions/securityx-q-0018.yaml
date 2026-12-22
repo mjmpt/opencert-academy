@@ -1,0 +1,42 @@
+id: securityx-q-0018
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A credit union plans to replicate customer data to another region to improve recovery. The target region has different data residency commitments and a separate operations team.
+question: What is the best architecture decision process?
+options:
+- id: a
+  text: Review residency, access, keys, retention, dependencies, and tested failover before approval
+- id: b
+  text: Replicate first, then let operations decide who can access the copy
+- id: c
+  text: Assume replication is safe if the network connection is encrypted
+- id: d
+  text: Keep the data in the target region after failover without a return plan
+answer:
+- a
+explanation:
+  correct: Cross-region recovery changes data location, access, and operational dependencies. Owners should resolve those requirements and test the complete failover and return path before approval.
+  wrong:
+    b: Access must be defined and approved before sensitive data is replicated.
+    c: Encryption in transit does not address residency, authorized access, retention, keys, or recovery operations.
+    d: A return plan is needed to restore normal operations and preserve data consistency after failover.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

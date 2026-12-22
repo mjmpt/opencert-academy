@@ -1,0 +1,35 @@
+id: securityx-q-0077
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An engineering team is replacing legacy AES-ECB file encryption in a document storage service because identical header blocks produce visibly identical ciphertext patterns and tampering goes undetected."
+question: "Which mode and operational rule should the team adopt instead?"
+options:
+  - { id: a, text: "AES-256-GCM (AEAD) with a strictly unique nonce for every encryption operation under a given key" }
+  - { id: b, text: "AES-256-ECB with a static hardcoded initialization vector" }
+  - { id: c, text: "AES-256-CBC without any MAC or integrity verification tag" }
+  - { id: d, text: "AES-256-GCM reusing the same fixed nonce across files to simplify decryption" }
+answer: [a]
+explanation:
+  correct: "AES-256-GCM provides both confidentiality and authentication tag integrity in one AEAD construction, provided every encryption under the same key uses a unique nonce."
+  wrong:
+    b: "ECB leaks plaintext patterns regardless of key size and does not use initialization vectors effectively."
+    c: "Unauthenticated CBC does not detect tampering and can expose padding-oracle vulnerabilities."
+    d: "Reusing a nonce with the same AES-GCM key breaks both confidentiality and authentication integrity."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/38/d/final
+    title: "NIST SP 800-38D, Galois/Counter Mode (GCM) and GMAC"
+    checked: 2026-12-22
+    expect: ["Galois/Counter Mode"]
+  - url: https://csrc.nist.gov/pubs/fips/197/final
+    title: "FIPS 197, Advanced Encryption Standard (AES)"
+    checked: 2026-12-22
+    expect: ["advanced encryption standard"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

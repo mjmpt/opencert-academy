@@ -1,0 +1,20 @@
+id: securityx-q-0053
+exam: securityx
+lang: ja
+scenario: 新しいIKEv2 IPsec拠点間トンネルでフェーズ1とフェーズ2が正常に確立されました。小さなICMP pingはパケットロスなしで通過しますが、大きなHTTPS応答とファイル転送が無期限に停止します。
+question: 停止を引き起こしている最も可能性の高い問題と解決策はどれですか。
+options:
+- id: a
+  text: フラグメンテーション通知が遮断された状態でIPsecカプセル化がパスMTUを超過しているため、トンネルMTUを下げるかTCP MSSをクランプする
+- id: b
+  text: 境界でUDPポート500が遮断されているため、フェーズ1を未暗号化の平文モードへ切り替える
+- id: c
+  text: リモート拠点に有効なSAML署名証明書がないため、IdPメタデータXMLをローテーションする
+- id: d
+  text: BGPのRPKI検証がプライベートRFC 1918ルートを破棄しているため、ファイアウォールログを無効化する
+explanation:
+  correct: カプセル化のオーバーヘッドは実効ペイロードサイズを縮小させます。ICMP Fragmentation Neededメッセージが破棄されるとPath MTU Discoveryが失敗し、小さなpingは通る一方フルサイズのTCPセグメントが停止します。MTUまたはTCP MSSの調整で解消します。
+  wrong:
+    b: フェーズ1とフェーズ2がすでに確立しているためUDP 500は動作しており、暗号化無効化は安全ではありません。
+    c: SAML証明書はIPsecトンネルのパケットサイズとは無関係です。
+    d: パブリックRPKI検証はプライベートトンネルのMTU停止を制御しません。

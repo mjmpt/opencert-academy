@@ -1,0 +1,35 @@
+id: securityx-q-0061
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect wants to minimize the trusted computing base (TCB) for a cloud-hosted key-release broker while keeping the workload isolated from the parent virtual machine's shell, disk, and external network."
+question: "Which TEE deployment option best balances minimal TCB with strong isolated runtime boundaries?"
+options:
+  - { id: a, text: "A dedicated process enclave or stripped-down companion enclave communicating over a restricted local channel" }
+  - { id: b, text: "A general-purpose confidential VM running a full desktop OS, SSH daemon, and monitoring agents" }
+  - { id: c, text: "A standard virtual machine encrypted solely with volume-level AES-XTS storage encryption" }
+  - { id: d, text: "A multi-tenant container sharing the host kernel with seccomp left disabled" }
+answer: [a]
+explanation:
+  correct: "Process enclaves and stripped-down companion enclaves isolate only the sensitive component with no persistent storage or interactive shell, keeping the TCB significantly smaller than a full VM."
+  wrong:
+    b: "A full desktop OS and management daemons expand the TCB dramatically inside the enclave boundary."
+    c: "Volume encryption protects data at rest on disk rather than isolating active memory from the host hypervisor."
+    d: "Containers sharing a host kernel without strong isolation expose workload memory to host-level privilege escalation."
+sources:
+  - url: https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html
+    title: "What is AWS Nitro Enclaves?"
+    checked: 2026-12-22
+    expect: ["Nitro Enclaves"]
+  - url: https://spiffe.io/docs/latest/spiffe-about/overview/
+    title: "SPIFFE overview"
+    checked: 2026-12-22
+    expect: ["SPIFFE"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

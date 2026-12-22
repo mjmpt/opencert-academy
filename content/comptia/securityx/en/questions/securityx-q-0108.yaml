@@ -1,0 +1,35 @@
+id: securityx-q-0108
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cross-functional team closes a severe security incident during which out-of-band contact lists proved outdated, corporate chat could not be trusted, and legal notification clocks caused confusion across regional leads."
+question: "How should the Incident Commander run the post-incident review to produce lasting operational improvement?"
+options:
+  - { id: a, text: "Assign individual blame in an all-company memo and close the incident without updating playbooks" }
+  - { id: b, text: "Hold a blameless review within days of closure, document systemic gaps, and create owned, dated tickets to update playbooks, contacts, and detections" }
+  - { id: c, text: "Archive raw chat logs with no summary meeting because normal uptime has already returned" }
+  - { id: d, text: "Wait twelve months until the next annual audit before discussing lessons learned or testing out-of-band channels" }
+answer: [b]
+explanation:
+  correct: "A timely, blameless post-incident review encourages honest root-cause reporting and converts systemic findings into tracked engineering, playbook, and exercise improvements with accountable owners."
+  wrong:
+    a: "Blaming individuals discourages transparent reporting in future incidents and leaves systemic flaws unfixed."
+    c: "Skipping the review wastes operational evidence and repeats the same coordination failures later."
+    d: "Delaying review by a year loses critical details and leaves outdated contacts and controls exposed."
+sources:
+  - url: https://www.first.org/standards/frameworks/csirts/csirt_services_framework_v2.1
+    title: "CSIRT Services Framework version 2.1 (FIRST)"
+    checked: 2026-12-22
+    expect: ["csirt"]
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations"
+    checked: 2026-12-22
+    expect: ["incident response"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

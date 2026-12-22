@@ -1,0 +1,20 @@
+id: securityx-q-0098
+exam: securityx
+lang: ja
+scenario: 業界ISAC（Information Sharing and Analysis Center）は、加盟企業が構造化指標、関係性、確信度評価、取り扱いタグを認証付きHTTPS API経由で自動交換できるようにしたいと考えています。
+question: このアーキテクチャでSTIXとTAXIIはどのように責任を分担しますか。
+options:
+- id: a
+  text: TAXIIが指標をJSONグラフとして整形し、STIXが暗号化DNS名前解決を提供する
+- id: b
+  text: STIXがTLS証明書を置き換え、TAXIIが脆弱性のCVSSベーススコアを割り当てる
+- id: c
+  text: STIXとTAXIIはどちらも手動メール送信用の競合する独自表計算スキーマを定義する
+- id: d
+  text: STIXが構造化JSON表現を定義し、TAXIIがコレクション向けのHTTPSトランスポートプロトコルを定義する
+explanation:
+  correct: STIXは脅威インテリジェンスオブジェクト、関係性、メタデータをJSONで標準化し、TAXIIはSTIXバンドルを共有するための認証付きRESTful HTTPSプロトコルを提供します。
+  wrong:
+    a: 役割が逆になっており、どちらの標準もDNS名前解決プロトコルではありません。
+    b: STIXもTAXIIもPKI証明書を置き換えたりCVSS深刻度スコアを計算したりしません。
+    c: 両者は競合する表計算シートではなく、自動交換向けに設計された相互補完的なオープン標準です。

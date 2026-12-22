@@ -1,0 +1,35 @@
+id: securityx-q-0070
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A SOC builds an automated SOAR playbook that consumes threat-intelligence webhooks and isolates flagged endpoints. A malformed vendor feed suddenly flags 80 production servers within three minutes."
+question: "Which playbook control best limits damage from poisoned or noisy alert feeds?"
+options:
+  - { id: a, text: "Disable TLS certificate verification on the webhook listener to process alerts faster" }
+  - { id: b, text: "Enforce infrastructure exclusion lists, an hourly circuit-breaker cap, and human-in-the-loop approval before high-impact isolation" }
+  - { id: c, text: "Share a single global administrator API key across every SOAR connector for simpler troubleshooting" }
+  - { id: d, text: "Pass raw alert strings directly into a shell script to speed up containment execution" }
+answer: [b]
+explanation:
+  correct: "Exclusion lists protect core infrastructure, circuit breakers halt runaway containment loops automatically, and analyst approval gates prevent a noisy feed from shutting down production servers."
+  wrong:
+    a: "Disabling certificate verification weakens transport authenticity and allows spoofed alert injection."
+    c: "Shared admin keys violate least privilege and widen blast radius if a connector is compromised."
+    d: "Interpolating untrusted alert strings into shell commands introduces command-injection risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/security_orchestration_automation_and_response
+    title: "Security orchestration, automation and response (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["orchestration"]
+  - url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+    title: "Cybersecurity Incident and Vulnerability Response Playbooks (CISA)"
+    checked: 2026-12-22
+    expect: ["playbooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

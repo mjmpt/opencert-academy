@@ -1,0 +1,42 @@
+id: securityx-q-0010
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.4
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A design review for a payroll portal includes a cloud service and an export to an external processor. The diagram does not identify who owns the export or which data fields cross that boundary.
+question: What should the architect clarify first?
+options:
+- id: a
+  text: A detailed sequence of steps an unauthorized person could use
+- id: b
+  text: The business purpose, data flow, boundary, and responsible owners
+- id: c
+  text: A list of every tool available to the security team
+- id: d
+  text: An organization-wide risk score before defining the service scope
+answer:
+- b
+explanation:
+  correct: A threat model starts with system purpose, data, dependencies, boundaries, and owners so later control decisions fit the service.
+  wrong:
+    a: The review should identify defensive requirements without writing operational instructions for unauthorized access.
+    c: Tool inventories do not explain the service flow or who is accountable for it.
+    d: A risk score without a defined system and business context cannot guide a specific design decision.
+sources:
+- url: https://csrc.nist.gov/glossary/term/threat_modeling
+  title: NIST CSRC glossary, threat modeling
+  checked: 2026-12-19
+  expect:
+  - threat modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

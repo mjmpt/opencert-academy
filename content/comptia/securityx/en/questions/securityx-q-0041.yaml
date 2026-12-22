@@ -1,0 +1,35 @@
+id: securityx-q-0041
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After an ISP outage temporarily blocked UDP port 123 to headquarters, users in a remote branch office can no longer obtain Kerberos tickets or validate TOTP codes."
+question: "What is the root cause of both failures?"
+options:
+  - { id: a, text: "Clock skew exceeded protocol tolerance because NTP synchronization stopped" }
+  - { id: b, text: "The branch DNS server disabled recursive forwarding to public domains" }
+  - { id: c, text: "SAML metadata XML files expired across all branch workstations" }
+  - { id: d, text: "RADIUS shared secrets changed automatically during the link bounce" }
+answer: [a]
+explanation:
+  correct: "Both Kerberos ticket lifetimes and TOTP calculations depend on tight time synchronization (UDP port 123 NTP). Excessive clock skew causes immediate rejection of valid credentials."
+  wrong:
+    b: "Public DNS forwarding does not directly cause TOTP time-window validation failures."
+    c: "SAML XML metadata does not govern Kerberos tickets or local TOTP codes."
+    d: "RADIUS shared secrets do not rotate automatically on network interruptions."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4120.html
+    title: "RFC 4120, The Kerberos Network Authentication Service (V5)"
+    checked: 2026-12-22
+    expect: ["Kerberos"]
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4, Digital Identity Guidelines"
+    checked: 2026-12-22
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

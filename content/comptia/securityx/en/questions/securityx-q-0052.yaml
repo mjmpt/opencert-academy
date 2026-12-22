@@ -1,0 +1,31 @@
+id: securityx-q-0052
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After adding a second core firewall for redundancy without configuring state synchronization, long-lived database TCP connections begin resetting whenever return packets traverse the alternate firewall."
+question: "Which root cause explains these dropped database sessions?"
+options:
+  - { id: a, text: "DNSSEC signatures expired on the internal authoritative zone" }
+  - { id: b, text: "The database client presented an outdated SAML metadata XML file" }
+  - { id: c, text: "TCP keepalives forced the switches into 802.1X remediation VLANs" }
+  - { id: d, text: "Asymmetric routing delivers return packets to a firewall lacking the session state entry" }
+answer: [d]
+explanation:
+  correct: "When outbound and return packets cross different stateful firewalls without synchronized state tables, the second firewall treats mid-stream packets as invalid and drops or resets them."
+  wrong:
+    a: "DNSSEC validation failures affect domain lookups, not active TCP state tables."
+    b: "SAML metadata handles web SSO federation, not stateful packet tracking."
+    c: "TCP keepalives do not trigger 802.1X VLAN reassignment."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy"
+    checked: 2026-12-22
+    expect: ["Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

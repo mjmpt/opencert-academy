@@ -1,0 +1,42 @@
+id: securityx-q-0022
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A scheduling service cannot replace an unsupported component before the supplier's support date. The service owner proposes leaving the component in place without a review date because no incident has occurred.
+question: Which response best manages the remaining risk?
+options:
+- id: a
+  text: Wait until the next outage to decide whether a replacement is needed
+- id: b
+  text: Treat the absence of an incident as proof that the component is safe
+- id: c
+  text: Remove monitoring to avoid reporting expected support alerts
+- id: d
+  text: Obtain time-limited risk acceptance, define compensating controls, and set a migration trigger
+answer:
+- d
+explanation:
+  correct: A temporary exception needs an authorized owner, safeguards, an expiry or reassessment date, and a plan to remove the unsupported dependency.
+  wrong:
+    a: Waiting for an outage loses the time needed to validate a safe migration.
+    b: A quiet incident history does not establish that an unsupported component is acceptable.
+    c: Reducing monitoring removes useful visibility and does not lower the component's risk.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices
+  checked: 2026-12-19
+  expect:
+  - supply chain risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

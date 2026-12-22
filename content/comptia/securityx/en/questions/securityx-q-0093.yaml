@@ -1,0 +1,35 @@
+id: securityx-q-0093
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "After acquiring two regional brands, a company discovers forgotten DNS CNAME records pointing to deleted cloud apps and several legacy database administration ports still exposed to the public internet outside the manual scanner inventory."
+question: "Which sequence of actions best reduces the external attack surface sustainably?"
+options:
+  - { id: a, text: "Leave the DNS records active for SEO history and rely solely on annual external penetration tests" }
+  - { id: b, text: "Expand weekly patch windows on known servers without modifying public listeners or DNS governance" }
+  - { id: c, text: "Automate DNS, certificate, and cloud API discovery, retire dangling records, and move admin ports behind private Zero Trust access" }
+  - { id: d, text: "Run aggressive active port sweeps against unmanaged partner networks during peak customer traffic" }
+answer: [c]
+explanation:
+  correct: "Continuous automated discovery catches shadow and acquired assets, removing dangling DNS eliminates impersonation risk, and moving admin interfaces off the public internet permanently shrinks exposure."
+  wrong:
+    a: "Keeping dangling DNS records active invites domain hijacking and hides ongoing exposure between annual tests."
+    b: "Patching known hosts ignores unmanaged assets and leaves unnecessary public management ports reachable."
+    d: "Unauthorized aggressive scanning risks disrupting production services and violating partner agreements."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/attack_surface
+    title: "Attack surface (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["attack surface"]
+  - url: https://www.cisa.gov/news-events/directives/bod-23-01-improving-asset-visibility-and-vulnerability-detection-federal-networks
+    title: "CISA BOD 23-01, Improving Asset Visibility and Vulnerability Detection"
+    checked: 2026-12-22
+    expect: ["Asset Visibility"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

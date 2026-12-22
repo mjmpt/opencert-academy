@@ -1,0 +1,35 @@
+id: securityx-q-0031
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A global firm applies an organization-wide deny policy restricting all cloud API calls outside two European regions. Immediately afterward, identity administration and billing queries start failing across every child account."
+question: "Which adjustment fixes the outage while preserving data residency enforcement?"
+options:
+  - { id: a, text: "Remove the organization deny policy and rely on quarterly manual audits" }
+  - { id: b, text: "Move all child accounts into the management root account to bypass policies" }
+  - { id: c, text: "Exempt global control plane actions such as IAM and billing from the region condition" }
+  - { id: d, text: "Switch the policy to allow traffic only from European user IP addresses" }
+answer: [c]
+explanation:
+  correct: "Global services such as IAM, STS, organizations, and billing operate outside regional endpoints, so region-restriction policies must exempt them using explicit exclusions."
+  wrong:
+    a: "Removing the preventive policy drops automated enforcement and leaves unapproved regions open."
+    b: "Running workloads inside the management account violates blast-radius isolation and weakens governance."
+    d: "Restricting user source IP addresses does not prevent resources from being deployed into unapproved regions."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+    title: "AWS Well-Architected Framework, Security Pillar"
+    checked: 2026-12-22
+    expect: ["Security Pillar"]
+  - url: https://cloud.google.com/architecture/framework/security
+    title: "Google Cloud Architecture Framework, Security"
+    checked: 2026-12-22
+    expect: ["Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,20 @@
+id: securityx-q-0058
+exam: securityx
+lang: ja
+scenario: エンドポイント監査で、複数のノートPCがUEFI Secure Bootを通過しているにもかかわらず、数か月前にベンダーが署名証明書を失効させた古い脆弱なブートマネージャーを引き続き起動していることが判明しました。
+question: その失効済みブートマネージャーを遮断するために更新すべきUEFI Secure Bootデータベースはどれですか。
+options:
+- id: a
+  text: ファームウェアNVRAMに保存されたPlatform Key（PK）
+- id: b
+  text: Forbidden Signature Database（dbx）
+- id: c
+  text: Key Exchange Key（KEK）データベース
+- id: d
+  text: TPM Endorsement Key（EK）証明書ストア
+explanation:
+  correct: dbxデータベースは、以前に信頼された機関で署名されていてもUEFIファームウェアが実行を拒否しなければならない失効済み証明書とハッシュを保管します。
+  wrong:
+    a: PKは失効ブートローダーを列挙するのではなく、プラットフォーム所有者とファームウェア間の所有権を確立します。
+    c: KEKは署名データベースの更新を認可しますが、それ自体は禁止ブートマネージャーバイナリを列挙しません。
+    d: TPM EKはTPMチップが正規であることを証明するもので、UEFIブートローダー失効を強制しません。

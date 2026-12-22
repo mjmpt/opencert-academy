@@ -1,0 +1,42 @@
+id: securityx-q-0012
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.4
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A design team has listed many possible security concerns. It cannot tell which ones require a release blocker, which ones need monitoring, and which ones remain acceptable.
+question: Which addition makes the model most useful to the change board?
+options:
+- id: a
+  text: Replace the model with a list of threat framework names
+- id: b
+  text: Rank concerns by how technical their descriptions sound
+- id: c
+  text: Remove low-likelihood concerns without considering their impact
+- id: d
+  text: For each material concern, record impact, current safeguards, owner, response, and remaining evidence
+answer:
+- d
+explanation:
+  correct: The change board needs context and accountable actions. Linking impact, safeguards, response, owner, and evidence supports a defensible decision.
+  wrong:
+    a: Framework names do not show how the service is affected or what the team will do.
+    b: Technical wording does not indicate business impact or control priority.
+    c: A low-likelihood event can still deserve attention when its impact is high.
+sources:
+- url: https://csrc.nist.gov/glossary/term/threat_modeling
+  title: NIST CSRC glossary, threat modeling
+  checked: 2026-12-19
+  expect:
+  - threat modeling
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: securityx-q-0021
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A supplier reports that a software component may be affected by a product support change. The operations team has an SBOM, but it does not identify which deployed service uses the component.
+question: What should the service owner do next?
+options:
+- id: a
+  text: Close the notice because an SBOM already exists
+- id: b
+  text: Assume every service is affected and replace the component immediately
+- id: c
+  text: Link component records to product versions, deployments, owners, and supplier evidence
+- id: d
+  text: Delete the SBOM so the supplier cannot report additional changes
+answer:
+- c
+explanation:
+  correct: Component records must connect to versions, deployment context, and owners so the organization can scope the notice and choose a proportionate response.
+  wrong:
+    a: An SBOM helps identify dependencies but does not show whether a deployment is affected or what action is needed.
+    b: Immediate replacement without scoping and compatibility validation could interrupt dependent services.
+    d: Removing the component record makes future impact assessment harder and does not resolve the supplier issue.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices
+  checked: 2026-12-19
+  expect:
+  - supply chain risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: securityx-q-0008
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.3
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A company uses a cybersecurity framework to organize its program. A new customer contract introduces a specific evidence-retention requirement that is not represented in the current control crosswalk.
+question: What should the compliance owner do?
+options:
+- id: a
+  text: Record the contract requirement and map it to an owner, control, and evidence
+- id: b
+  text: Treat the framework as complete and decline to add a separate mapping
+- id: c
+  text: Replace the framework with the customer's full control catalog
+- id: d
+  text: Ask the evidence team to retain every record indefinitely
+answer:
+- a
+explanation:
+  correct: A framework organizes program outcomes, but the organization still records applicable contract terms and assigns controls and evidence to them.
+  wrong:
+    b: A framework does not automatically include every contract obligation.
+    c: Replacing a program with an unreviewed catalog may add unrelated requirements and leave ownership unclear.
+    d: Indefinite retention can conflict with privacy, legal, and data management obligations. The requirement's scope and period should be confirmed.
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: NIST Cybersecurity Framework
+  checked: 2026-12-19
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,20 @@
+id: securityx-q-0036
+exam: securityx
+lang: ja
+scenario: クラウドファースト企業が、分散配置された職員が利用するSaaSアプリケーション上でほぼ全業務を運用しており、従来のオンプレミスデータセンターサーバーを保有していません。
+question: この運用モデルに最も適合するNIST SP 800-207展開アプローチはどれですか。
+options:
+- id: a
+  text: 静的MACアドレステーブルを用いた物理スイッチポートロック
+- id: b
+  text: 全リモートノートPCを本社経由にする専用MPLS回線
+- id: c
+  text: 社内ベアメタルラック全体のハイパーバイザー専用仮想ファイアウォール
+- id: d
+  text: SaaS境界でユーザーと端末のポリシーを強制するEnhanced Identity Governance
+explanation:
+  correct: Enhanced Identity Governanceは、企業が基盤ネットワークを所有しないクラウドやSaaSアプリ境界において、ID、端末ポスチャ、ポリシーを中心にZero Trustアクセス判断を行います。
+  wrong:
+    a: スイッチポートセキュリティはキャンパスLAN機器向けであり、SaaSへ接続する分散リモート職員向けではありません。
+    b: クラウド向け通信を本社経由で折り返すと、アプリ別認可が増えないまま遅延が増えます。
+    c: ハイパーバイザーファイアウォールはベンダーホスト型SaaSではなく仮想化プライベートデータセンターを保護します。

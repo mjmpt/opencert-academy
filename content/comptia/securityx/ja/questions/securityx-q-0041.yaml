@@ -1,0 +1,20 @@
+id: securityx-q-0041
+exam: securityx
+lang: ja
+scenario: ISP障害によって本社向けUDPポート123が一時的に遮断された後、リモート支社のユーザーがKerberosチケットの取得とTOTPコード検証の双方に失敗するようになりました。
+question: 双方の障害の根本原因は何ですか。
+options:
+- id: a
+  text: NTP同期が停止したため、クロックスキューがプロトコルの許容範囲を超えた
+- id: b
+  text: 支社DNSサーバーがパブリックドメインへの再帰転送を無効化した
+- id: c
+  text: 全支社ワークステーションでSAMLメタデータXMLファイルの期限が切れた
+- id: d
+  text: リンク断続中にRADIUS共有シークレットが自動的に変更された
+explanation:
+  correct: Kerberosチケットの有効期間とTOTP計算はともに厳密な時刻同期（UDPポート123のNTP）に依存します。過度なクロックスキューにより有効な資格情報が即座に拒否されます。
+  wrong:
+    b: パブリックDNS転送はTOTP時間ウィンドウ検証失敗を直接引き起こしません。
+    c: SAML XMLメタデータはKerberosチケットやローカルTOTPコードを制御しません。
+    d: ネットワーク瞬断時にRADIUS共有シークレットが自動ローテーションされることはありません。

@@ -1,0 +1,42 @@
+id: securityx-q-0019
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A billing project requirement says only that adjustments must be secure. Developers need an acceptance criterion that can be reviewed before launch.
+question: Which requirement is the most useful?
+options:
+- id: a
+  text: The application should use the most secure available settings
+- id: b
+  text: All users should feel that the billing service is safe
+- id: c
+  text: A named operator and separate approver are recorded for each production adjustment
+- id: d
+  text: The team should resolve security concerns when they appear
+answer:
+- c
+explanation:
+  correct: This requirement names the actors and evidence needed for a production adjustment, so the team can implement and verify it.
+  wrong:
+    a: The phrase does not identify which settings apply or how the team will verify them.
+    b: User confidence is important, but the statement does not define a control or acceptance evidence.
+    d: This leaves timing, ownership, and release criteria undefined.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/218/final
+  title: NIST SP 800-218, Secure Software Development Framework
+  checked: 2026-12-19
+  expect:
+  - Secure Software Development Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,42 @@
+id: securityx-q-0004
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A clinic's scheduling system can be unavailable for several hours without interrupting urgent care. Its patient record service supports medication decisions and has a much shorter approved recovery window.
+question: How should the risk manager use this information?
+options:
+- id: a
+  text: Set the same recovery objective for both systems to simplify planning
+- id: b
+  text: Treat a successful daily backup as the recovery objective
+- id: c
+  text: Choose recovery order from the replacement cost of each server
+- id: d
+  text: Prioritize recovery objectives according to each service's business impact
+answer:
+- d
+explanation:
+  correct: Recovery requirements should reflect the business effect of disruption. The patient record service supports time-sensitive care and has a shorter approved window.
+  wrong:
+    a: A shared objective would ignore the different effects of downtime.
+    b: Backup frequency does not define how soon a service must return or prove restoration works.
+    c: Hardware replacement cost does not describe the impact to patient care or service dependencies.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-12-19
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

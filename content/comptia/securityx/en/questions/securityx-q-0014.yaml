@@ -1,0 +1,42 @@
+id: securityx-q-0014
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.5
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A claims assistant can read claim files, change claim status, and send customer messages. The pilot is intended only to draft summaries for representatives.
+question: Which configuration best matches the approved purpose?
+options:
+- id: a
+  text: Keep broad permissions so the assistant can complete future tasks
+- id: b
+  text: Grant read-only access to the required records and require a person to approve actions
+- id: c
+  text: Use a shared administrator identity to simplify the integration
+- id: d
+  text: Allow status updates but block only external messages
+answer:
+- b
+explanation:
+  correct: Read-only access to the minimum required records matches a summarization task. Human approval separates a draft from a consequential action.
+  wrong:
+    a: Permissions should match the current approved task, not possible future tasks.
+    c: A shared administrator identity grants excessive authority and weakens accountability.
+    d: Changing claim status is outside the approved purpose even if external messages are blocked.
+sources:
+- url: https://www.nist.gov/itl/ai-risk-management-framework
+  title: NIST AI Risk Management Framework
+  checked: 2026-12-19
+  expect:
+  - AI Risk Management Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

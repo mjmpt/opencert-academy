@@ -1,0 +1,31 @@
+id: securityx-q-0050
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A utility deploys EDR with automatic network isolation enabled across every endpoint, including control-room operator consoles and primary domain controllers. A false positive abruptly cuts off a primary operator console during shift peak."
+question: "Which EDR policy design prevents this outage while keeping strong protection?"
+options:
+  - { id: a, text: "Uninstall EDR agents from all servers and operator stations permanently" }
+  - { id: b, text: "Keep automated isolation on standard workstations, and require human approval before isolating critical infrastructure" }
+  - { id: c, text: "Disable tamper protection on every host so operators can terminate the agent anytime" }
+  - { id: d, text: "Suppress all high-severity EDR alerts originating from operator subnets" }
+answer: [b]
+explanation:
+  correct: "Critical availability systems such as OT consoles and domain controllers should route high-priority alerts for rapid analyst and operator review before network containment occurs."
+  wrong:
+    a: "Removing EDR entirely leaves high-value infrastructure blind to behavioral threats."
+    c: "Disabling tamper protection allows unauthorized actors or local mistakes to blind the agent."
+    d: "Suppressing alerts eliminates detection where compromise impact is highest."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-12-22
+    expect: ["Security and Privacy Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

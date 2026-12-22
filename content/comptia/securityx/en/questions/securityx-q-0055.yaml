@@ -1,0 +1,35 @@
+id: securityx-q-0055
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Following a partner's DNSSEC key rollover, corporate validating resolvers return `SERVFAIL` for the partner domain. A test query run with Checking Disabled (`+cd`) returns the expected IP address."
+question: "What does this diagnostic result indicate?"
+options:
+  - { id: a, text: "The partner web server firewall dropped all TCP port 443 traffic from the office" }
+  - { id: b, text: "Corporate resolvers lost physical routing to the internet gateway" }
+  - { id: c, text: "DNSSEC cryptographic chain validation failed, such as a mismatched DS record or expired RRSIG" }
+  - { id: d, text: "Internal Active Directory workstations lost their DHCP subnet leases" }
+answer: [c]
+explanation:
+  correct: "When normal queries return `SERVFAIL` while `+cd` returns records, basic DNS resolution works and the problem is specifically inside the DNSSEC validation chain (such as stale parent `DS` records or expired `RRSIG` signatures)."
+  wrong:
+    a: "TCP port 443 filtering occurs after DNS resolution and does not produce `SERVFAIL`."
+    b: "Complete routing loss would also prevent the `+cd` query from resolving records."
+    d: "DHCP lease loss prevents client networking broadly rather than affecting one signed partner domain."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/81/2/final
+    title: "NIST SP 800-81-2, Secure Domain Name System (DNS) Deployment Guide"
+    checked: 2026-12-22
+    expect: ["Secure Domain Name System"]
+  - url: https://www.rfc-editor.org/rfc/rfc9364.html
+    title: "RFC 9364, DNS Security Extensions (DNSSEC)"
+    checked: 2026-12-22
+    expect: ["DNSSEC"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

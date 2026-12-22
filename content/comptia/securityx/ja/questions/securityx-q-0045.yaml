@@ -1,0 +1,20 @@
+id: securityx-q-0045
+exam: securityx
+lang: ja
+scenario: 新しくデプロイしたLinux Webサービスが、標準のUnixファイル権限で読み取りが許可されているにもかかわらず `/srv/portal` 内のファイルを読み取れません。システムはSELinuxをenforcingモードで実行しています。
+question: システムエンジニアが取るべき対応はどれですか。
+options:
+- id: a
+  text: SELinux監査の拒否ログを確認し、`/srv/portal` に適切なファイルコンテキストラベルを適用する
+- id: b
+  text: カーネルブート構成内でSELinuxを恒久的に無効化する
+- id: c
+  text: "`/srv/portal` のファイル権限を全員書き込み可能に変更してホストを再起動する"
+- id: d
+  text: 閉じ込めプロファイルなしでWebサーバープロセスを直接rootで実行する
+explanation:
+  correct: SELinuxはUnixのDACビットとは独立して、セキュリティコンテキストラベルに基づきカーネルレベルの強制アクセス制御を適用します。ラベルを更新すれば強制モードを維持したままアクセスを修正できます。
+  wrong:
+    b: SELinuxを無効化するとサーバー上の全サービスからホスト閉じ込めが失われます。
+    c: 全員書き込み可能なDAC権限はリスクを広げるだけで、不足しているSELinux型ラベルを満たしません。
+    d: ネットワークサービスをroot実行するとアプリ欠陥時の影響が増大し、ポリシー拒否も解消しません。

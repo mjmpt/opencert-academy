@@ -1,0 +1,42 @@
+id: securityx-q-0025
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.3
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A monitoring dashboard shows a steady number of security alerts, but access review records show that one cloud audit source stopped reporting three days ago.
+question: Which control improvement best addresses this gap?
+options:
+- id: a
+  text: Increase alert volume targets so the dashboard shows more activity
+- id: b
+  text: Treat the stable alert count as evidence that all monitored systems are healthy
+- id: c
+  text: Track expected source coverage and alert on missing telemetry with a named owner
+- id: d
+  text: Remove the source from the monitoring inventory until it returns
+answer:
+- c
+explanation:
+  correct: Monitoring needs a defined expected source set, health checks, and an owner for missing data. Alert counts cannot show that every source is reporting.
+  wrong:
+    a: More alerts do not correct the loss of telemetry or establish coverage.
+    b: A stable count can hide a missing source and does not prove complete coverage.
+    d: Removing the source hides the gap rather than assigning restoration work.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

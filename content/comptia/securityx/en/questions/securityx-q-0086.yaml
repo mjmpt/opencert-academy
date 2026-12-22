@@ -1,0 +1,35 @@
+id: securityx-q-0086
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A SIEM correlation rule alerting on unusual privileged role changes fires 600 times per week because a staging vulnerability scanner triggers it during approved tests. A junior analyst proposes adding the entire administrator group to a permanent global allowlist."
+question: "What is the most defensible detection engineering response to reduce fatigue without creating blind spots?"
+options:
+  - { id: a, text: "Exclude the administrator group permanently so all future role changes bypass the rule" }
+  - { id: b, text: "Delete the rule entirely and rely on monthly manual spreadsheet reviews of privileged accounts" }
+  - { id: c, text: "Increase the alert severity to critical so analysts prioritize the scanner noise ahead of other tickets" }
+  - { id: d, text: "Deploy a scoped, expiring exception tied to the scanner subnet, target environment, and change ticket, then verify recall" }
+answer: [d]
+explanation:
+  correct: "Narrowly scoped exceptions with an owner, approved conditions, and expiration date suppress known benign activity while preserving detection recall against real misuse."
+  wrong:
+    a: "Globally excluding administrators eliminates monitoring for the highest-risk accounts permanently."
+    b: "Removing the rule and relying on monthly reviews introduces massive latency and false negatives."
+    c: "Raising severity on noisy alerts accelerates burnout and hides real incidents behind false alarms."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["false positive"]
+  - url: https://csrc.nist.gov/pubs/sp/800/94/final
+    title: "NIST SP 800-94, Guide to Intrusion Detection and Prevention Systems"
+    checked: 2026-12-22
+    expect: ["intrusion detection"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

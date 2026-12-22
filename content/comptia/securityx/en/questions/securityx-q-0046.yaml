@@ -1,0 +1,31 @@
+id: securityx-q-0046
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company deploys File Integrity Monitoring (FIM) on production servers, but keeps the reference hash database locally on each monitored host and receives thousands of unreviewed alerts during every patch cycle."
+question: "Which improvement makes the FIM program reliable and actionable?"
+options:
+  - { id: a, text: "Remove critical directories like `/etc` and System32 from monitoring scope" }
+  - { id: b, text: "Store baselines off-host in immutable storage and correlate expected changes with approved patch tickets" }
+  - { id: c, text: "Disable FIM alerting permanently whenever a patch cycle begins" }
+  - { id: d, text: "Grant standard application users write access to the local hash database" }
+answer: [b]
+explanation:
+  correct: "Off-host immutable baselines stop privileged local tampering from hiding edits, while change-ticket correlation distinguishes authorized patching from suspicious modifications."
+  wrong:
+    a: "Excluding core system paths defeats the primary purpose of integrity monitoring."
+    c: "Disabling alerts globally during patching creates blind spots for unauthorized changes."
+    d: "Letting application users modify the reference database undermines alert trustworthiness."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/123/final
+    title: "NIST SP 800-123, Guide to General Server Security"
+    checked: 2026-12-22
+    expect: ["Guide to General Server Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

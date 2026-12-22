@@ -1,0 +1,35 @@
+id: securityx-q-0029
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A logistics firm migrates its expense reporting from an internal server to a commercial SaaS platform. An operations lead assumes the vendor now owns every security task for the application."
+question: "Which responsibility remains with the customer in this SaaS deployment?"
+options:
+  - { id: a, text: "Configuring tenant access policies, user lifecycle, and data classification" }
+  - { id: b, text: "Patching the hypervisor and host operating system firmware" }
+  - { id: c, text: "Securing physical access controls at the vendor data center" }
+  - { id: d, text: "Applying security updates to the underlying application runtime" }
+answer: [a]
+explanation:
+  correct: "In a SaaS model, the customer remains accountable for tenant configuration, identity lifecycle, conditional access, integrations, and classifying stored data."
+  wrong:
+    b: "Hypervisor and host hardware maintenance are always owned by the cloud service provider."
+    c: "Physical data center security belongs to the cloud service provider across IaaS, PaaS, and SaaS."
+    d: "In SaaS, the provider operates and patches the application code and runtime infrastructure."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/145/final
+    title: "NIST SP 800-145, The NIST Definition of Cloud Computing"
+    checked: 2026-12-22
+    expect: ["The NIST Definition of Cloud Computing"]
+  - url: https://learn.microsoft.com/en-us/azure/security/fundamentals/shared-responsibility
+    title: "Microsoft Learn, Shared responsibility in the cloud"
+    checked: 2026-12-22
+    expect: ["Shared responsibility in the cloud"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

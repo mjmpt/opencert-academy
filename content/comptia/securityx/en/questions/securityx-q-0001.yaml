@@ -1,0 +1,47 @@
+id: securityx-q-0001
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A hospital audit found several copies of an access procedure, including an outdated version. Staff cannot tell which copy is approved.
+question: What should the security manager establish first?
+options:
+- id: a
+  text: A guideline that lets each manager choose a local access process
+- id: b
+  text: A larger document library with department-specific copies
+- id: c
+  text: A single controlled version with a named owner, approver, and review date
+- id: d
+  text: A training completion report to replace the access procedure
+answer:
+- c
+explanation:
+  correct: A controlled source with ownership and review metadata helps staff identify the current approved procedure and gives auditors a traceable record.
+  wrong:
+    a: Local discretion does not resolve which process is approved or required.
+    b: More copies increase the chance that staff use an obsolete version.
+    d: Training records show attendance, not the current steps for approving access.
+sources:
+- url: https://www.comptia.org/en-us/certifications/securityx/
+  title: CompTIA SecurityX certification page
+  checked: 2026-12-19
+  expect:
+  - SecurityX (V5) exam objectives summary
+- url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+  title: NIST SP 800-53 Rev. 5, Security and Privacy Controls
+  checked: 2026-12-19
+  expect:
+  - Security and Privacy Controls
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

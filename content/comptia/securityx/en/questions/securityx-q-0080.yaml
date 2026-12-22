@@ -1,0 +1,35 @@
+id: securityx-q-0080
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A retail company wants to shrink its PCI DSS audit scope across billing, reporting, and analytics platforms. Those downstream platforms must reference transactions reliably without holding readable card numbers or any value mathematically derivable back into a card number."
+question: "Which data protection mechanism best achieves this goal?"
+options:
+  - { id: a, text: "Transparent Data Encryption (TDE) enabled only on the analytics database disk files" }
+  - { id: b, text: "Dynamic data masking applied exclusively inside the customer support web portal" }
+  - { id: c, text: "Format-preserving encryption (FPE) distributing decryption keys to every downstream reporting server" }
+  - { id: d, text: "Vaulted tokenization replacing card numbers with random unrelated surrogates backed by an isolated token vault" }
+answer: [d]
+explanation:
+  correct: "Vaulted tokenization replaces primary account numbers with mathematically unrelated random tokens; downstream systems contain no key or algorithm capable of recovering card data, minimizing compliance scope."
+  wrong:
+    a: "TDE defends against offline disk theft, not live application access or compliance scope across downstream queries."
+    b: "Dynamic masking only alters display output and does not remove raw PAN values from underlying storage or analytics."
+    c: "Distributing FPE decryption keys leaves downstream servers inside scope because they can reverse ciphertexts mathematically."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/38/g/upd1/final
+    title: "NIST SP 800-38G Rev. 1, Methods for Format-Preserving Encryption"
+    checked: 2026-12-22
+    expect: ["format-preserving"]
+  - url: https://csrc.nist.gov/pubs/sp/800/175/b/r1/final
+    title: "NIST SP 800-175B Rev. 1, Guideline for Using Cryptographic Standards"
+    checked: 2026-12-22
+    expect: ["cryptographic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

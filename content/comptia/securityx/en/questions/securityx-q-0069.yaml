@@ -1,0 +1,35 @@
+id: securityx-q-0069
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A Linux engineering team pushes SSH hardening updates simultaneously to 500 production servers using an automated playbook. A syntax typo disables SSH across the entire fleet at once."
+question: "Which pair of automation safeguards would have prevented this fleet-wide outage?"
+options:
+  - { id: a, text: "Pre-replacement syntax validation (sshd -t) combined with progressive canary batching (serial limits) and health checks" }
+  - { id: b, text: "Running the playbook directly as root on all hosts in parallel to shorten the outage window" }
+  - { id: c, text: "Appending lines unconditionally with raw shell echo commands rather than using idempotent modules" }
+  - { id: d, text: "Disabling version control checks so emergency edits push directly from engineer laptops" }
+answer: [a]
+explanation:
+  correct: "Syntax validation rejects malformed configuration files before restarting the daemon, and progressive batching halts rollout on the first failing ring before the entire fleet is affected."
+  wrong:
+    b: "Higher parallelism maximizes blast radius when a defective configuration is pushed."
+    c: "Non-idempotent raw appends create duplicate directives and unpredictable configuration failures."
+    d: "Bypassing Git review increases the likelihood of typos reaching production."
+sources:
+  - url: https://docs.ansible.com/ansible/latest/getting_started/get_started_ansible.html
+    title: "Getting started with Ansible"
+    checked: 2026-12-22
+    expect: ["Ansible"]
+  - url: https://developer.hashicorp.com/terraform/docs
+    title: "Terraform documentation (HashiCorp)"
+    checked: 2026-12-22
+    expect: ["Terraform"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0090
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A vulnerability management team discovers thousands of open findings each month, exceeding available weekly patching capacity. Stakeholders ask why ranking solely by CVSS base score fails to target real business risk."
+question: "Which combination of factors best supports risk-based remediation prioritization?"
+options:
+  - { id: a, text: "Vendor release date, software license cost, and server hostname length" }
+  - { id: b, text: "Alphabetical CVE identifier order combined with operating system purchase date" }
+  - { id: c, text: "Total count of installed packages on a host regardless of service exposure" }
+  - { id: d, text: "Technical severity (CVSS), exploitation likelihood (EPSS), active exploitation status (KEV), exposure, and asset criticality" }
+answer: [d]
+explanation:
+  correct: "Combining CVSS severity with EPSS probability, CISA KEV confirmation, network reachability, and business criticality aligns scarce engineering capacity with the highest real-world risk."
+  wrong:
+    a: "Administrative purchase metadata does not measure threat likelihood, exposure, or business impact."
+    b: "Alphabetical ordering ignores severity, exploitation evidence, and asset sensitivity completely."
+    c: "Package count alone fails to show whether vulnerable software is reachable, active, or exploited."
+sources:
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-12-22
+    expect: ["Common Vulnerability Scoring System"]
+  - url: https://www.first.org/epss/
+    title: "Exploit Prediction Scoring System (FIRST)"
+    checked: 2026-12-22
+    expect: ["exploit prediction scoring system"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

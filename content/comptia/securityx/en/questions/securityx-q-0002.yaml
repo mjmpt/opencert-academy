@@ -1,0 +1,35 @@
+id: securityx-q-0002
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-1.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud service team changed a production setting during an outage. The emergency action restored service, but its asset record and normal change ticket are incomplete."
+question: "What is the best governance response after service is stable?"
+options:
+  - { id: a, text: "Close the incident and omit the change because the service recovered" }
+  - { id: b, text: "Record the change, impact, approver, test evidence, and follow-up review" }
+  - { id: c, text: "Restore the previous setting before documenting the outage" }
+  - { id: d, text: "Replace the asset inventory with a general change policy" }
+answer: [b]
+explanation:
+  correct: "An expedited change still needs a reliable record. The team should capture what changed, who authorized it, its impact, and the follow-up review."
+  wrong:
+    a: "Recovery does not remove the need to preserve an accurate change history."
+    c: "An automatic rollback could reintroduce the outage and would still leave the record incomplete."
+    d: "A policy describes direction, while the inventory and change record identify the affected service and action."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/securityx/
+    title: "CompTIA SecurityX certification page"
+    checked: 2026-12-19
+    expect: ["SecurityX (V5) exam objectives summary"]
+  - url: https://csrc.nist.gov/pubs/sp/800/37/r2/final
+    title: "NIST SP 800-37 Rev. 2, Risk Management Framework"
+    checked: 2026-12-19
+    expect: ["Risk Management Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

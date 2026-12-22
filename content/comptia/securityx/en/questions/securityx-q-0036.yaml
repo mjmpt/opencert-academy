@@ -1,0 +1,35 @@
+id: securityx-q-0036
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A cloud-first company runs nearly all business workflows inside SaaS applications accessed by distributed staff, while hosting no traditional on-premises data center servers."
+question: "Which NIST SP 800-207 deployment approach aligns best with this operating model?"
+options:
+  - { id: a, text: "Physical switch port locking using static MAC address tables" }
+  - { id: b, text: "Dedicated MPLS circuits routing every remote laptop through headquarters" }
+  - { id: c, text: "Hypervisor-only virtual firewalling across internal bare-metal racks" }
+  - { id: d, text: "Enhanced Identity Governance enforcing user and device policies at SaaS boundaries" }
+answer: [d]
+explanation:
+  correct: "Enhanced Identity Governance centers Zero Trust access decisions on identity, device posture, and policy at cloud or SaaS application edges where enterprises do not own the underlying network."
+  wrong:
+    a: "Switch port security applies to campus LAN hardware, not distributed remote staff reaching SaaS."
+    b: "Hairpinning cloud-bound traffic through headquarters adds latency without adding per-app authorization."
+    c: "Hypervisor firewalls protect virtualized private data centers rather than vendor-hosted SaaS apps."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+  - url: https://csrc.nist.gov/pubs/sp/800/207/a/final
+    title: "NIST SP 800-207A, A Zero Trust Architecture Model for Access Control in Cloud-Native Applications in Multi-Cloud Environments"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

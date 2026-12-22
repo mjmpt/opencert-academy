@@ -1,0 +1,35 @@
+id: securityx-q-0096
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A regulated hospital diagnostic analyzer cannot receive a vendor firmware patch for six months without losing clinical certification. Leadership asks for an approved compensating control strategy until the certified release arrives."
+question: "Which proposal satisfies defensible compensating control governance?"
+options:
+  - { id: a, text: "Mark the vulnerability permanently resolved because the network perimeter already runs a standard corporate firewall" }
+  - { id: b, text: "Isolate the analyzer on a strict VLAN allowing only required broker traffic, add continuous egress alerts, obtain executive sign-off, and set a six-month expiry" }
+  - { id: c, text: "Force-install an uncertified third-party firmware patch overnight to eliminate the vulnerability scanner alert" }
+  - { id: d, text: "Record a verbal exception with the clinic manager and defer monitoring until the next annual security audit" }
+answer: [b]
+explanation:
+  correct: "A valid compensating control mitigates the exact risk path (segmentation and enhanced alerting), documents residual risk with executive approval, and sets a mandatory review date tied to permanent remediation."
+  wrong:
+    a: "A generic perimeter firewall does not mitigate local lateral risk or justify closing an exposure permanently."
+    c: "Installing uncertified firmware violates clinical certification requirements and creates patient-safety risk."
+    d: "Verbal unmonitored exceptions lack accountability, evidence, verification, and expiration tracking."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/compensating_controls
+    title: "Compensating controls (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["compensating"]
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "NIST SP 800-128, Guide for Security-Focused Configuration Management"
+    checked: 2026-12-22
+    expect: ["configuration management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

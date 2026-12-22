@@ -1,0 +1,35 @@
+id: securityx-q-0081
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security team plans to deploy a Data Loss Prevention (DLP) policy to stop sensitive spreadsheets from leaving corporate email and cloud storage. Prior strict pilots disrupted legitimate finance workflows with false positives."
+question: "Which rollout sequence produces accurate protection with minimal business disruption?"
+options:
+  - { id: a, text: "Tune data classification rules in monitor mode, enable user coaching policy tips, and then enforce hard blocks for high-confidence violations" }
+  - { id: b, text: "Enable immediate hard blocking on all outbound attachments company-wide on day one" }
+  - { id: c, text: "Skip sensitivity labeling and block every email larger than 500 KB" }
+  - { id: d, text: "Log raw sensitive file contents in plain text inside an unrestricted SOC alert dashboard" }
+answer: [a]
+explanation:
+  correct: "Staged rollout validates classification accuracy in audit mode first, guides legitimate staff with coaching warnings next, and applies hard blocks only once high-confidence thresholds are tuned."
+  wrong:
+    b: "Skipping tuning leads to disruptive false positives that push users toward unmonitored shadow channels."
+    c: "File-size limits miss small high-sensitivity leaks while blocking legitimate business media."
+    d: "Copying raw matched secrets into alert logs creates a secondary unprotected exposure point."
+sources:
+  - url: https://learn.microsoft.com/en-us/purview/dlp-learn-about-dlp
+    title: "Learn about data loss prevention (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["data loss prevention"]
+  - url: https://csrc.nist.gov/pubs/sp/800/175/b/r1/final
+    title: "NIST SP 800-175B Rev. 1, Guideline for Using Cryptographic Standards"
+    checked: 2026-12-22
+    expect: ["cryptographic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

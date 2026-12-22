@@ -1,0 +1,42 @@
+id: securityx-q-0011
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A cloud migration changes the payroll provider's storage service and adds a support contractor. The threat model still describes the former storage design and internal support team.
+question: What is the best next step?
+options:
+- id: a
+  text: Keep the existing model until the annual review date
+- id: b
+  text: Add every available threat framework without changing the model
+- id: c
+  text: Remove the supplier from the model because it is not an employee
+- id: d
+  text: Update the data flow, trust boundaries, supplier roles, and control owners
+answer:
+- d
+explanation:
+  correct: A material architecture and support change alters dependencies and responsibility boundaries, so the model needs an event-driven update.
+  wrong:
+    a: Waiting for a calendar review leaves the release decision based on stale assumptions.
+    b: Adding frameworks does not correct outdated service flows or ownership.
+    c: A supplier that handles data or administers the service is a relevant dependency.
+sources:
+- url: https://www.nist.gov/cyberframework
+  title: NIST Cybersecurity Framework
+  checked: 2026-12-19
+  expect:
+  - Cybersecurity Framework
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

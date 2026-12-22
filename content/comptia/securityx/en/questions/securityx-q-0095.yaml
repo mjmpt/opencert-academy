@@ -1,0 +1,35 @@
+id: securityx-q-0095
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Two weeks after an operations team closed tickets claiming an OpenSSL update was installed across an autoscaled fleet, a compliance audit discovers that half of the fleet is still running the old library version."
+question: "Which verification failure most likely explains the regression, and how should the team prevent it?"
+options:
+  - { id: a, text: "Services were not restarted and base images were not rebuilt; require runtime checks, golden image updates, and authenticated rescans" }
+  - { id: b, text: "Unauthenticated external banner scans were skipped; rely solely on external port scans to close internal patch tickets" }
+  - { id: c, text: "Too many automated configuration rules ran at once; switch back to ad hoc manual console edits on live servers" }
+  - { id: d, text: "Tickets expired too slowly; automate immediate closure as soon as the package manager exits without error" }
+answer: [a]
+explanation:
+  correct: "Running daemons keep old libraries loaded until restarted, and autoscaling replaces patched nodes from unpatched images; authenticated rescans plus image rebuilds ensure fixes persist."
+  wrong:
+    b: "Unauthenticated banner scans miss internal library versions and fail to verify active runtime remediation."
+    c: "Manual live console edits accelerate configuration drift rather than maintaining hardened baselines."
+    d: "Closing tickets on installer exit alone skips verification of running memory state and future deployments."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/128/upd1/final
+    title: "NIST SP 800-128, Guide for Security-Focused Configuration Management"
+    checked: 2026-12-22
+    expect: ["configuration management"]
+  - url: https://www.cisecurity.org/cis-benchmarks
+    title: "CIS Benchmarks"
+    checked: 2026-12-22
+    expect: ["CIS Benchmarks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

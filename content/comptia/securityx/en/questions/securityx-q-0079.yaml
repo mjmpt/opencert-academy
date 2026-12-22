@@ -1,0 +1,35 @@
+id: securityx-q-0079
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A payment API upgrades to TLS 1.3 to achieve mandatory Perfect Forward Secrecy and faster handshakes. An architect reviews a proposal to turn on 0-RTT early data across all POST funds-transfer endpoints."
+question: "Why should the architect reject 0-RTT early data on those POST endpoints?"
+options:
+  - { id: a, text: "TLS 1.3 disables encryption entirely whenever 0-RTT resumption runs" }
+  - { id: b, text: "Enabling 0-RTT forces clients back to static RSA key exchange without PFS" }
+  - { id: c, text: "0-RTT early data lacks full built-in replay protection, allowing attackers to replay state-changing requests" }
+  - { id: d, text: "0-RTT prevents servers from presenting valid X.509 certificates to new clients" }
+answer: [c]
+explanation:
+  correct: "TLS 1.3 0-RTT data is susceptible to replay attacks unless carefully constrained, so it must be disabled on non-idempotent, state-changing operations like funds transfers."
+  wrong:
+    a: "0-RTT data is still encrypted using a pre-shared resumption key; the primary risk is replay."
+    b: "TLS 1.3 never allows static RSA key exchange regardless of whether 0-RTT is enabled."
+    d: "New full handshakes continue to present server certificates normally."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "NIST SP 800-52 Rev. 2, TLS Implementation Guidelines"
+    checked: 2026-12-22
+    expect: ["TLS"]
+  - url: https://csrc.nist.gov/pubs/sp/800/175/b/r1/final
+    title: "NIST SP 800-175B Rev. 1, Guideline for Using Cryptographic Standards"
+    checked: 2026-12-22
+    expect: ["cryptographic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft
