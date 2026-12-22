@@ -6,29 +6,37 @@ type: single
 difficulty_target: hard
 origin: ai-draft
 lang: en
-scenario: "After deploying RPKI Route Origin Validation on edge routers, a company begins announcing a legitimate `/24` subnet carved out of its `/22` block. Peers drop the `/24` route as `RPKI Invalid` because the published ROA specifies `maxLength: 22`."
+scenario: "In a training example using IPv6 documentation addresses, an edge router evaluates an approved `2001:db8:1234::/48` route under a covering `2001:db8:1200::/40` VRP. The VRP lists `maxLength: 40`, so the router assigns the route an `Invalid` state and its configured route policy rejects it."
 question: "Which action restores routing without weakening BGP origin validation?"
 options:
   - { id: a, text: "Disable RPKI validation permanently on all edge BGP peers" }
   - { id: b, text: "Announce the `/24` from a different unapproved Autonomous System Number" }
   - { id: c, text: "Stop publishing Route Origin Authorizations for the company's address space" }
-  - { id: d, text: "Update the published ROA to authorize the planned `/24` prefix length for the legitimate ASN" }
+  - { id: d, text: "Update the published ROA to authorize the planned `/48` prefix length for the legitimate ASN" }
 answer: [d]
 explanation:
-  correct: "RPKI classifies announcements more specific than `maxLength` as Invalid. Updating the ROA to explicitly match the intended `/24` prefix length restores propagation while continuing to block unauthorized origins."
+  correct: "The covering `/40` VRP does not permit this `/48`, so it cannot match. If the prefix and origin ASN are approved, updating the ROA to authorize the planned prefix length allows the route to match a VRP. RPKI supplies a validation state; the configured route policy determines whether to accept or reject it."
   wrong:
-    a: "Disabling ROV leaves edge routers exposed to prefix hijacks and accidental route leaks."
-    b: "Originating from an unauthorized ASN also produces `RPKI Invalid` outcomes."
-    c: "Deleting ROAs removes origin validation protection for the entire address block."
+    a: "Disabling validation removes useful origin state from the configured route policy and weakens the operator's protection."
+    b: "The covering VRP still does not match an unauthorized ASN, so the state remains `Invalid`."
+    c: "With no covering VRP, the route becomes `NotFound`, and configured policy decides how to handle that state."
 sources:
   - url: https://csrc.nist.gov/pubs/sp/800/189/final
     title: "NIST SP 800-189, Resilient Interdomain Traffic Exchange: BGP Security and DDoS Mitigation"
     checked: 2026-12-22
     expect: ["Resilient Interdomain Traffic Exchange"]
-  - url: https://www.rfc-editor.org/rfc/rfc6810.html
-    title: "RFC 6810, The Resource Public Key Infrastructure (RPKI) to Router Protocol"
+  - url: https://www.rfc-editor.org/rfc/rfc6811.html
+    title: "RFC 6811, BGP Prefix Origin Validation"
     checked: 2026-12-22
-    expect: ["Resource Public Key Infrastructure"]
+    expect: ["NotFound: No VRP Covers the Route Prefix", "Invalid: At least one VRP Covers the Route Prefix"]
+  - url: https://www.rfc-editor.org/rfc/rfc8481.html
+    title: "RFC 8481, Clarifications to BGP Origin Validation Based on RPKI"
+    checked: 2026-12-22
+    expect: ["policy MUST NOT be applied", "Set State, Don't Act"]
+  - url: https://www.rfc-editor.org/rfc/rfc3849.html
+    title: "RFC 3849, IPv6 Address Prefix Reserved for Documentation"
+    checked: 2026-12-22
+    expect: ["2001:DB8::/32", "reserved prefix for use in documentation"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }

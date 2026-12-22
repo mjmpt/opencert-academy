@@ -24,10 +24,22 @@ sources:
     title: "NIST SP 800-189, Resilient Interdomain Traffic Exchange: BGP Security and DDoS Mitigation"
     checked: 2026-12-22
     expect: ["Resilient Interdomain Traffic Exchange"]
-  - url: https://www.rfc-editor.org/rfc/rfc6810.html
-    title: "RFC 6810, The Resource Public Key Infrastructure (RPKI) to Router Protocol"
+  - url: https://www.rfc-editor.org/rfc/rfc8210.html
+    title: "RFC 8210, The Resource Public Key Infrastructure (RPKI) to Router Protocol, Version 1"
     checked: 2026-12-22
-    expect: ["Resource Public Key Infrastructure"]
+    expect: ["The Resource Public Key Infrastructure (RPKI) to Router Protocol", "trusted cache"]
+  - url: https://www.rfc-editor.org/rfc/rfc6811.html
+    title: "RFC 6811, BGP Prefix Origin Validation"
+    checked: 2026-12-22
+    expect: ["BGP Prefix Origin Validation", "NotFound: No VRP Covers the Route Prefix", "Invalid: At least one VRP Covers the Route Prefix"]
+  - url: https://www.rfc-editor.org/rfc/rfc8481.html
+    title: "RFC 8481, Clarifications to BGP Origin Validation Based on RPKI"
+    checked: 2026-12-22
+    expect: ["policy MUST NOT be applied", "Set State, Don't Act"]
+  - url: https://www.rfc-editor.org/rfc/rfc3849.html
+    title: "RFC 3849, IPv6 Address Prefix Reserved for Documentation"
+    checked: 2026-12-22
+    expect: ["2001:DB8::/32", "reserved prefix for use in documentation"]
 review:
   expert: { by: "", date: "" }
   second: { by: "", date: "" }
@@ -46,7 +58,7 @@ DNSSEC (RFC 9364 and NIST SP 800-81-2) adds cryptographic origin authentication 
 
 When DNSSEC breaks, validating resolvers intentionally return `SERVFAIL` to protect clients from unverified records. Common root causes include:
 
-- Broken DS-to-DNSKEY chain: during a Key Signing Key (KSK) rollover, the parent registrar holds an old `DS` record that no longer matches the child zone's active `DNSKEY`.
+- Broken `DS`-to-`DNSKEY` chain: during a Key Signing Key (KSK) rollover, the parent registrar holds an old `DS` record that no longer matches the child zone's active `DNSKEY`.
 - Expired `RRSIG` signatures: automated zone re-signing failed or clocks drifted past signature validity windows.
 - Missing UDP/TCP port 53 handling for large payloads: DNSSEC responses exceed classic 512-byte DNS limits. Firewalls blocking EDNS0 UDP sizes or TCP port 53 fallback cause validation timeouts.
 - Split-horizon misconfiguration: internal unsigned records conflict with public signed delegation caches.
@@ -81,7 +93,9 @@ Common operational challenges include:
 
 Interdomain routing relies on BGP, which historically trusted peers without cryptographic origin verification. NIST SP 800-189 recommends route filtering, prefix limits, RPKI Route Origin Validation (ROV), and control-plane protection to defend against accidental leaks and prefix hijacks.
 
-With RPKI (RFC 6810 describes the RPKI-to-Router protocol), routers fetch cryptographically signed Route Origin Authorizations (ROAs) mapping valid IP prefixes and maximum prefix lengths (`maxLength`) to authorized Autonomous System Numbers (ASNs). Each BGP route is classified as Valid, NotFound (no ROA published), or Invalid (prefix announced by an unauthorized ASN or more-specific than `maxLength`). Dropping Invalid routes prevents hijacks and misconfigurations, yet a legitimate route disappears instantly if an enterprise announces a more-specific `/24` while its ROA only authorizes `/22` with `maxLength 22`. Always coordinate subnet de-aggregation changes with ROA updates before publishing routes.
+With RPKI, resource holders publish signed Route Origin Authorizations (ROAs). Relying-party software validates the signed objects and builds a local set of Validated ROA Payloads (VRPs). RFC 8210 version 1 defines how routers receive prefix-origin data from a trusted cache. A route is `Valid` when at least one VRP covers its prefix, permits its prefix length through `maxLength`, and lists the route's origin Autonomous System Number (ASN). It is `NotFound` when no VRP covers the route prefix. It is `Invalid` when one or more VRPs cover the route prefix but none matches its length and origin ASN.
+
+These labels describe validation state. They do not decide whether a route is accepted or rejected. RFC 8481 says an operator's route policy must not act on the state without specific configuration. A locally configured policy may reject an `Invalid` route, so a legitimate announcement can disappear when its ROA does not authorize the announced prefix length or ASN. Confirm the intended prefix and origin before changing a ROA. Keep `maxLength` limited to planned announcements and monitor cache freshness.
 
 ### Network trust control troubleshooting comparison
 
@@ -90,7 +104,7 @@ With RPKI (RFC 6810 describes the RPKI-to-Router protocol), routers fetch crypto
 | DNSSEC | Resolver returns `SERVFAIL` | Mismatched `DS`/`DNSKEY`, expired `RRSIG`, blocked TCP/53 | Compare `dig +dnssec` against `dig +cd` |
 | 802.1X / NAC | Port stays unauthenticated or wrong VLAN | RADIUS secret mismatch, cert expiry, missing MAB profile | Inspect RADIUS reject code and port auth state |
 | Inline IPS | Benign business transfer dropped | Over-broad signature, asymmetric flow, buffer saturation | Correlate IPS signature ID and session timestamps |
-| BGP / RPKI ROV | Legitimate prefix dropped from RIB | ROA `maxLength` mismatch or stale RPKI cache | Check ROA entry, ASN origin, and RTR cache sync |
+| BGP / RPKI ROV | Configured route policy rejects a legitimate prefix | VRP origin or `maxLength` mismatch, stale cache, or unexpected local policy | Check the validation state, ROA/VRP, origin ASN, cache freshness, and route policy |
 
 ## How it works in practice
 
@@ -114,13 +128,13 @@ Second, on the access switch and RADIUS logs, conference phones fail EAP-TLS bec
 
 Third, IPS alert correlation identifies a single signature firing on legitimate ERP batch exports between two internal application hosts. The engineer adds a scoped suppression rule limited solely to that exact source IP, destination IP, port, and signature ID rather than turning off the entire rule set.
 
-Fourth, the regional BGP router logs show the missing `/24` prefix marked `RPKI Invalid` because the enterprise's published ROA specifies `203.0.113.0/22` with `maxLength: 22` (note: documentation prefix example). Updating the ROA in the RIR portal to permit the planned `/24` announcement restores routing cleanly while preserving ROV filtering against unauthorized origins.
+Fourth, consider a documentation example where a locally configured route policy rejects a missing `/48`. The router assigns it the `Invalid` state because the covering VRP is for `2001:db8:1200::/40` with `maxLength: 40`, so it does not authorize a more-specific `2001:db8:1234::/48`. RFC 3849 reserves these addresses for documentation. They must not be used for actual traffic or advertised globally. In a real change, the engineer first confirms the production prefix and origin ASN are approved. The resource holder then updates the ROA through its registry process to authorize that planned prefix length. The route can then match a VRP and the configured policy can accept it while continuing to reject unauthorized origins.
 
 ## Common pitfalls
 
 - Disabling DNSSEC validation globally across resolvers whenever a single partner domain returns `SERVFAIL`. Confirm the broken `DS` or expired `RRSIG` and fix the authoritative zone.
 - Switching enterprise switch ports straight to closed 802.1X enforcement without discovering printers, VoIP phones, and legacy IoT devices first.
-- Leaving `maxLength` overly narrow or overly wide in RPKI ROAs. Too narrow drops legitimate subnet announcements; overly wide weakens protection against sub-prefix hijacking.
+- Setting `maxLength` without matching the approved announcement plan. A value that is too narrow prevents a legitimate route from matching. An overly broad value authorizes more-specific announcements by the listed ASN than the plan requires.
 - Disabling entire IPS signature categories when one internal job causes a false positive. Write narrow, documented, time-bound exceptions instead.
 - Blocking TCP port 53 at egress firewalls, which breaks DNSSEC large-response fallback and causes intermittent validation failures.
 - Ignoring RPKI-to-Router cache freshness or RADIUS server failover pairs, creating single points of failure for core campus connectivity.
@@ -130,7 +144,7 @@ Fourth, the regional BGP router logs show the missing `/24` prefix marked `RPKI 
 - Troubleshoot DNSSEC `SERVFAIL` outcomes by checking `DS`, `DNSKEY`, `RRSIG` expiration, clock sync, and TCP/53 fallback.
 - Diagnose IEEE 802.1X authentication failures across supplicant certificates, RADIUS shared secrets, dynamic VLAN assignment, and MAB isolation for legacy devices.
 - Manage inline IDS/IPS trade-offs including false-positive tuning, fail-open versus fail-closed design, flow symmetry, and throughput bottlenecks.
-- Apply BGP security controls including route filtering, prefix limits, and RPKI Route Origin Validation (`Valid`, `Invalid`, `NotFound`) alongside ROA `maxLength` alignment.
+- Interpret RPKI Route Origin Validation states from covering VRPs, origin ASN, and `maxLength`, then apply the operator's configured route policy.
 - Use read-only protocol diagnostics to isolate cryptographic or policy failures before making targeted configuration changes.
 
 ## Summary
@@ -138,5 +152,5 @@ Fourth, the regional BGP router logs show the missing `/24` prefix marked `RPKI 
 - DNSSEC protects resolution integrity; `SERVFAIL` isolates broken `DS`/`DNSKEY` chains, expired signatures, or blocked TCP/53 fallback.
 - 802.1X/NAC troubleshooting separates supplicant certificates, RADIUS transport, dynamic VLAN attributes, and constrained MAB profiles.
 - Inline IPS requires phased monitor-to-block rollouts, narrow exception tuning, symmetric traffic visibility, and explicit failure modes.
-- RPKI Route Origin Validation blocks unauthorized BGP announcements, provided legitimate prefix announcements stay aligned with published ROAs.
+- RPKI assigns origin-validation states from validated VRPs. Operator-configured routing policy decides how to handle each state.
 - Preserve core trust controls while diagnosing exact root causes through targeted, reversible configuration fixes.
