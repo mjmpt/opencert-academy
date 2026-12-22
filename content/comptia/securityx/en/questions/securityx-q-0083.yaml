@@ -1,0 +1,35 @@
+id: securityx-q-0083
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A global retail company collects firewall, identity, and Linux logs from offices in four time zones. During a security review, analysts cannot align authentication events with outbound network flows because timestamps appear offset by several hours across regions."
+question: "Which telemetry pipeline standard best fixes the cross-region timeline mismatch?"
+options:
+  - { id: a, text: "Synchronize all hosts with authenticated NTP and normalize stored timestamps to UTC with ingestion time recorded" }
+  - { id: b, text: "Convert every remote device to send plaintext UDP syslog so packets arrive with lower latency" }
+  - { id: c, text: "Increase hot SIEM index retention from 30 days to 365 days across every branch collector" }
+  - { id: d, text: "Drop firewall events that lack a matching regional office street address field during parsing" }
+answer: [a]
+explanation:
+  correct: "Authenticated NTP synchronization (RFC 5905) keeps host clocks aligned, and normalizing to UTC with a separate ingestion timestamp preserves accurate event ordering across regions."
+  wrong:
+    b: "Plaintext UDP syslog removes transport security and risks silent packet loss without fixing clock skew."
+    c: "Longer retention keeps misaligned timestamps for more days instead of repairing event correlation."
+    d: "Dropping firewall records creates dangerous blind spots rather than standardizing time formats."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc5905
+    title: "RFC 5905, Network Time Protocol Version 4"
+    checked: 2026-12-22
+    expect: ["Network Time Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc5424
+    title: "RFC 5424, The Syslog Protocol"
+    checked: 2026-12-22
+    expect: ["syslog"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

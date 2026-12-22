@@ -1,0 +1,20 @@
+id: securityx-q-0034
+exam: securityx
+lang: ja
+scenario: アーキテクトがNIST SP 800-207のZero Trust設計図を確認しています。あるコンポーネントがID、端末健全性、脅威インテリジェンスの入力を使ってトラストアルゴリズムを実行し、判断結果を次へ渡しています。
+question: トラストアルゴリズムを実行する論理コンポーネントはどれですか。
+options:
+- id: a
+  text: Policy Enforcement Point（PEP）
+- id: b
+  text: Policy Engine（PE）
+- id: c
+  text: Continuous Diagnostics and Mitigation（CDM）エージェント
+- id: d
+  text: Policy Administrator（PA）
+explanation:
+  correct: Policy Engineはトラストアルゴリズムを実行し、企業リソースへのアクセスを許可、拒否、または失効させる最終判断を担います。
+  wrong:
+    a: PEPは指示に基づき接続の有効化、監視、終了を行うだけで、トラストアルゴリズムを評価しません。
+    c: CDMはアクセス判断を下すのではなく、エンドポイントコンプライアンスのテレメトリをPolicy Engineへ供給します。
+    d: PAはPEの判断後、主体とリソース間の通信経路を確立または遮断します。

@@ -1,0 +1,31 @@
+id: securityx-q-0045
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A newly deployed Linux web service cannot read files inside `/srv/portal` even though standard Unix file permissions allow read access. The system runs SELinux in enforcing mode."
+question: "What should the systems engineer do?"
+options:
+  - { id: a, text: "Review SELinux audit denials and apply the proper file-context label to `/srv/portal`" }
+  - { id: b, text: "Disable SELinux permanently inside the kernel boot configuration" }
+  - { id: c, text: "Change file permissions on `/srv/portal` to world-writable and restart the host" }
+  - { id: d, text: "Run the web server process directly as root without any confinement profile" }
+answer: [a]
+explanation:
+  correct: "SELinux enforces kernel-level Mandatory Access Control based on security context labels, independent of Unix DAC bits. Updating the label fixes access while keeping enforcement active."
+  wrong:
+    b: "Disabling SELinux removes host confinement across every service on the server."
+    c: "World-writable DAC permissions widen risk and do not satisfy missing SELinux type labels."
+    d: "Running network services as root increases impact of application flaws and does not fix policy denials."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/selinux.8.html
+    title: "Linux manual pages, selinux(8)"
+    checked: 2026-12-22
+    expect: ["SELinux"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

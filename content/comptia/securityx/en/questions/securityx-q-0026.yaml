@@ -1,0 +1,31 @@
+id: securityx-q-0026
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An insurer's contractor completes a short claims review. The identity provider account is disabled, but the contractor still has a local role in the claims service."
+question: "What should the identity owner do?"
+options:
+  - { id: a, text: "Remove the remaining service grant and verify deprovisioning evidence" }
+  - { id: b, text: "Leave the local role because the identity provider account is disabled" }
+  - { id: c, text: "Convert the local role into a shared claims account" }
+  - { id: d, text: "Keep the grant until the next annual access review" }
+answer: [a]
+explanation:
+  correct: "Deprovisioning must remove access at the resource as well as the identity provider. The owner should verify the remaining grant is gone and keep the evidence."
+  wrong:
+    b: "A local grant may still be usable through a separate path or integration."
+    c: "A shared account removes individual accountability and creates a new unmanaged identity."
+    d: "Waiting for an annual review leaves access after the business need has ended."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/63/4/final
+    title: "NIST SP 800-63-4, Digital Identity Guidelines"
+    checked: 2026-12-19
+    expect: ["Digital Identity Guidelines"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

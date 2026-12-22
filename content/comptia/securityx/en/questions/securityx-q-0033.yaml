@@ -1,0 +1,35 @@
+id: securityx-q-0033
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Twelve serverless receipt functions share one execution role granting full read and write access to every storage bucket. Separately, a containerized node allows pods to reach host-level instance metadata without session tokens."
+question: "Which remediation best reduces credential exposure across both workloads?"
+options:
+  - { id: a, text: "Assign dedicated least-privilege roles per function and enforce session-based metadata tokens with tight hop limits" }
+  - { id: b, text: "Embed static API keys in function packages and rotate them once per year" }
+  - { id: c, text: "Attach one read-only wildcard policy to all functions and block outbound HTTPS entirely" }
+  - { id: d, text: "Move the container workloads onto a shared root host account with persistent SSH tunnels" }
+answer: [a]
+explanation:
+  correct: "Individual execution roles isolate each function's blast radius, while session-oriented metadata services with restricted hop limits stop pods from retrieving host-level IAM credentials."
+  wrong:
+    b: "Static embedded keys increase leakage risk and defeat short-lived federated workload credentials."
+    c: "Wildcard policies still expose every bucket, and blocking all outbound HTTPS breaks legitimate API calls."
+    d: "Shared root accounts and persistent SSH tunnels sharply expand administrative risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/190/final
+    title: "NIST SP 800-190, Application Container Security Guide"
+    checked: 2026-12-22
+    expect: ["Application Container Security Guide"]
+  - url: https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+    title: "AWS IAM User Guide, Security best practices in IAM"
+    checked: 2026-12-22
+    expect: ["IAM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

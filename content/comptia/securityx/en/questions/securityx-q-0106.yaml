@@ -1,0 +1,35 @@
+id: securityx-q-0106
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A hospital confirms unauthorized activity confined to two non-clinical billing servers and a compromised billing support account. Clinical systems operate on separate isolated VLANs and show no signs of impact."
+question: "Which immediate containment strategy best halts spread while protecting patient care?"
+options:
+  - { id: a, text: "Disconnect all hospital WAN links and shut down every clinical network switch immediately" }
+  - { id: b, text: "Wait until next month's scheduled maintenance window before revoking the compromised account" }
+  - { id: c, text: "Post speculative details inside an unmoderated public forum to ask external users for advice" }
+  - { id: d, text: "Quarantine the two billing servers onto a restricted VLAN and disable the support account while revoking active tokens" }
+answer: [d]
+explanation:
+  correct: "Targeted short-term containment stops active spread from the confirmed systems and account immediately while keeping isolated clinical operations online safely."
+  wrong:
+    a: "A full network shutdown causes severe unnecessary disruption to patient safety when spread is localized."
+    b: "Delaying revocation leaves an active unauthorized account open for further expansion."
+    c: "Publicly sharing unverified internal incident details violates legal, privacy, and communications governance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/61/r3/final
+    title: "NIST SP 800-61 Rev. 3, Incident Response Recommendations"
+    checked: 2026-12-22
+    expect: ["incident response"]
+  - url: https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks
+    title: "Federal Government Cybersecurity Incident and Vulnerability Response Playbooks (CISA)"
+    checked: 2026-12-22
+    expect: ["playbooks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

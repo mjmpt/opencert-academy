@@ -1,0 +1,35 @@
+id: securityx-q-0073
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.7]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Privacy officers note that browsers making direct real-time revocation checks reveal every external website employees visit to each certificate authority's responder, while also slowing TLS handshakes."
+question: "Which revocation mechanism resolves both the latency overhead and the client privacy leak?"
+options:
+  - { id: a, text: "OCSP stapling where the web server caches and attaches a signed CA status response during the TLS handshake" }
+  - { id: b, text: "Hard-coded manual certificate pinning across all employee browsers without backup pins" }
+  - { id: c, text: "Disabling certificate expiration checks inside internal web proxies" }
+  - { id: d, text: "Extending CRL refresh intervals to twelve months for all public-facing websites" }
+answer: [a]
+explanation:
+  correct: "With OCSP stapling, the server fetches and attaches a fresh CA-signed status response inside the TLS handshake, eliminating per-client callbacks to the CA and removing extra handshake latency."
+  wrong:
+    b: "Static browser pinning without rotation safeguards risks severe outages during certificate replacement and does not replace revocation signaling."
+    c: "Ignoring expiration dates breaks fundamental X.509 trust validation."
+    d: "Annual CRL intervals leave revoked certificates accepted for far too long after compromise."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc6960
+    title: "RFC 6960, X.509 Internet Public Key Infrastructure Online Certificate Status Protocol"
+    checked: 2026-12-22
+    expect: ["Online Certificate Status Protocol"]
+  - url: https://www.rfc-editor.org/rfc/rfc5280
+    title: "RFC 5280, Internet X.509 Public Key Infrastructure Certificate and CRL Profile"
+    checked: 2026-12-22
+    expect: ["certificate"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

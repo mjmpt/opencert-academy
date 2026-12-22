@@ -1,0 +1,35 @@
+id: securityx-q-0103
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A responder suspects unauthorized activity on a production Linux server and must preserve digital evidence for an internal investigation governed by RFC 3227 principles. An administrator asks to reboot the host immediately to clear suspicious sessions."
+question: "Which evidence collection order preserves the most fragile artifacts first?"
+options:
+  - { id: a, text: "Capture volatile memory, active network connections, and process state before persistent disk images and cold archives" }
+  - { id: b, text: "Retrieve offline backup tapes first, then image the disk, and reboot before inspecting active memory" }
+  - { id: c, text: "Erase temporary filesystems first to free space before copying centralized remote SIEM records" }
+  - { id: d, text: "Install a full desktop office suite on the server to read raw logs locally before capturing network state" }
+answer: [a]
+explanation:
+  correct: "Under RFC 3227 order of volatility, fleeting runtime artifacts (memory, open sockets, routing tables, running processes) must be collected before durable disk volumes and archival copies."
+  wrong:
+    b: "Rebooting before capture destroys RAM, active sockets, and ephemeral session state permanently."
+    c: "Deleting temporary files tampers with potential evidence and violates preservation practice."
+    d: "Installing software modifies the target host unnecessarily and overwrites volatile evidence."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc3227
+    title: "RFC 3227, Guidelines for Evidence Collection and Archiving"
+    checked: 2026-12-22
+    expect: ["RFC 3227"]
+  - url: https://csrc.nist.gov/pubs/sp/800/86/final
+    title: "NIST SP 800-86, Guide to Integrating Forensic Techniques into Incident Response"
+    checked: 2026-12-22
+    expect: ["forensic"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

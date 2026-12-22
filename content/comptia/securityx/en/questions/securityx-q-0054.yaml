@@ -1,0 +1,35 @@
+id: securityx-q-0054
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After rolling out an outbound TLS inspection proxy with the corporate root CA pushed via OS policy, a specialized payment client fails TLS handshakes because it enforces certificate pinning and mutual TLS."
+question: "Which remediation preserves security for the rest of the enterprise?"
+options:
+  - { id: a, text: "Disable outbound TLS inspection across all corporate workstations permanently" }
+  - { id: b, text: "Configure a narrow, owner-approved inspection bypass solely for the verified payment endpoint" }
+  - { id: c, text: "Force the proxy to downgrade outbound traffic to TLS 1.0 without certificate checks" }
+  - { id: d, text: "Uninstall the corporate root CA from every browser and Linux server trust store" }
+answer: [b]
+explanation:
+  correct: "A documented, narrow bypass for the exact pinned or mTLS endpoint restores the payment client while preserving inspection coverage across general corporate traffic."
+  wrong:
+    a: "Turning off inspection globally removes visibility into unrelated traffic."
+    c: "Downgrading to TLS 1.0 and skipping validation introduces severe cryptographic weakness."
+    d: "Removing the corporate CA breaks TLS inspection for all other compliant clients."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/52/r2/final
+    title: "NIST SP 800-52 Rev. 2, Guidelines for the Selection, Configuration, and Use of Transport Layer Security (TLS) Implementations"
+    checked: 2026-12-22
+    expect: ["Transport Layer Security"]
+  - url: https://www.rfc-editor.org/rfc/rfc8446.html
+    title: "RFC 8446, The Transport Layer Security (TLS) Protocol Version 1.3"
+    checked: 2026-12-22
+    expect: ["Transport Layer Security"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0063
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During commissioning of a water treatment plant network, an aggressive port sweep freezes an older Modbus TCP controller and forces operators onto manual bypass controls."
+question: "How should the security team discover asset inventories and anomalous commands safely inside the live OT zone?"
+options:
+  - { id: a, text: "Increase scan thread timeouts slightly while continuing full TCP sweeps from the enterprise scanner" }
+  - { id: b, text: "Install standard corporate EDR agents directly on the PLC firmware" }
+  - { id: c, text: "Deploy passive network monitoring connected to SPAN ports or optical taps to inspect protocol traffic without injecting packets" }
+  - { id: d, text: "Disable the plant's safety instrumented system during weekly scanning windows" }
+answer: [c]
+explanation:
+  correct: "Passive monitoring observes real traffic from optical taps or unidirectional SPAN ports, building accurate inventories and flagging unauthorized protocol commands without sending destabilizing probes to legacy controllers."
+  wrong:
+    a: "Active probing still risks crashing fragile embedded TCP stacks on live controllers."
+    b: "PLCs lack the OS compatibility and hardware resources to support corporate EDR agents."
+    d: "Disabling a safety instrumented system introduces unacceptable physical safety risks."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    title: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    checked: 2026-12-22
+    expect: ["operational technology"]
+  - url: https://www.cisa.gov/topics/industrial-control-systems
+    title: "Industrial Control Systems (CISA)"
+    checked: 2026-12-22
+    expect: ["industrial control systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0047
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a Linux server hardening project, a team wants to prevent a custom network daemon from reading unrelated files owned by the same user account or accessing arbitrary ports, even if a software flaw occurs."
+question: "Which hardening measure directly enforces this kernel-level confinement?"
+options:
+  - { id: a, text: "Installing a monthly spreadsheet review of developer account passwords" }
+  - { id: b, text: "Enabling full-disk encryption without changing runtime process permissions" }
+  - { id: c, text: "Applying a Mandatory Access Control profile such as SELinux or AppArmor" }
+  - { id: d, text: "Setting the host's default Unix `umask` to permit group read access" }
+answer: [c]
+explanation:
+  correct: "Mandatory Access Control modules like SELinux (label-based) and AppArmor (path-based) restrict what files, capabilities, and sockets a process may access regardless of discretionary file ownership."
+  wrong:
+    a: "Password spreadsheets do not enforce runtime process confinement."
+    b: "Full-disk encryption protects data at rest when powered off, not while a running daemon is active."
+    d: "A permissive `umask` broadens default file access rather than confining a daemon."
+sources:
+  - url: https://man7.org/linux/man-pages/man8/selinux.8.html
+    title: "Linux manual pages, selinux(8)"
+    checked: 2026-12-22
+    expect: ["SELinux"]
+  - url: https://www.cisecurity.org/cis-benchmarks
+    title: "Center for Internet Security, CIS Benchmarks"
+    checked: 2026-12-22
+    expect: ["CIS Benchmarks"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0068
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud security team stores Terraform state files locally on engineer laptops and grants pull-request validation jobs full production administrator IAM rights."
+question: "Which hardening change addresses the highest immediate risks in this IaC pipeline?"
+options:
+  - { id: a, text: "Commit the state files directly into the public Git repository for team visibility" }
+  - { id: b, text: "Disable provider version pinning so builds always pull the newest upstream code silently" }
+  - { id: c, text: "Replace Terraform plan reviews with direct console edits during production releases" }
+  - { id: d, text: "Move state into an encrypted, locked remote backend with strict IAM and separate read-only plan roles from protected apply roles" }
+answer: [d]
+explanation:
+  correct: "State files often hold sensitive metadata and belong in an encrypted remote backend with locking and IAM controls; separating PR plan roles from protected apply roles enforces least privilege against untrusted pull requests."
+  wrong:
+    a: "Committing state files to Git risks exposing sensitive infrastructure attributes and secrets broadly."
+    b: "Unpinned providers introduce supply-chain and unexpected breaking-change risks."
+    c: "Manual console edits create unreviewed configuration drift and bypass version control."
+sources:
+  - url: https://developer.hashicorp.com/terraform/docs
+    title: "Terraform documentation (HashiCorp)"
+    checked: 2026-12-22
+    expect: ["Terraform"]
+  - url: https://slsa.dev/
+    title: "Supply-chain Levels for Software Artifacts (SLSA)"
+    checked: 2026-12-22
+    expect: ["SLSA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

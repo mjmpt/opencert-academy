@@ -1,0 +1,35 @@
+id: securityx-q-0062
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A power generation facility wants to forward plant telemetry continuously to an enterprise business analytics team without allowing corporate network hosts to initiate commands toward Level 1 PLCs."
+question: "Which architectural control in the Industrial DMZ best enforces this requirement?"
+options:
+  - { id: a, text: "A dual-homed database server wired simultaneously to the corporate LAN and the PLC subnet" }
+  - { id: b, text: "A hardware unidirectional gateway (data diode) replicating historian data outward to Level 3.5" }
+  - { id: c, text: "An authenticated active vulnerability scanner polling PLC registers from Level 4" }
+  - { id: d, text: "A shared corporate VPN pool allowing analysts direct RDP sessions to Level 2 HMIs" }
+answer: [b]
+explanation:
+  correct: "A hardware data diode physically permits traffic in only one direction so enterprise analysts receive replicated telemetry while inbound paths back into safety-critical control zones remain physically blocked."
+  wrong:
+    a: "Dual-homing bridges IT and OT directly, collapsing segmentation and creating a lateral movement path."
+    c: "Active scanning from IT crosses into the control zone and can destabilize legacy PLC network stacks."
+    d: "Direct RDP from corporate laptops to HMIs violates IDMZ session termination boundaries."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    title: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    checked: 2026-12-22
+    expect: ["operational technology"]
+  - url: https://www.cisa.gov/topics/industrial-control-systems
+    title: "Industrial Control Systems (CISA)"
+    checked: 2026-12-22
+    expect: ["industrial control systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

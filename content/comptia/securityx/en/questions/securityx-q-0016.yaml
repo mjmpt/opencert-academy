@@ -1,0 +1,42 @@
+id: securityx-q-0016
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A credit union wants to monitor selected network traffic and alert analysts. The proposed sensor is inline on the only path between customers and the portal.
+question: Which design change best matches a detection-only requirement while reducing service risk?
+options:
+- id: a
+  text: Configure the sensor to block all traffic it cannot classify
+- id: b
+  text: Use a passive monitoring feed and keep enforcement on the approved firewall path
+- id: c
+  text: Remove the firewall and let the sensor decide every access request
+- id: d
+  text: Place the sensor after the database so it can approve customer sessions
+answer:
+- b
+explanation:
+  correct: A passive feed allows observation and alerting without making the sensor a required inline component for customer transactions.
+  wrong:
+    a: Blocking unknown traffic changes the role to inline enforcement and can interrupt valid service.
+    c: A monitoring sensor is not a replacement for network policy or application authorization.
+    d: A sensor observes selected activity. It does not approve user sessions after data access.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+  title: NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems
+  checked: 2026-12-19
+  expect:
+  - Engineering Trustworthy Secure Systems
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

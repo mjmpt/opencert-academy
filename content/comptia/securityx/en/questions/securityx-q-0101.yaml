@@ -1,0 +1,35 @@
+id: securityx-q-0101
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A security architect wants to evaluate whether recent security investments actually cover the adversary objectives highlighted in sector threat briefings. An engineer marks one high-level MITRE ATT&CK tactic fully covered solely because an endpoint tool is listed in the annual software budget."
+question: "Why is that coverage rating unreliable, and how should the architect assess each priority category?"
+options:
+  - { id: a, text: "Ratings should rely only on vendor marketing brochures and total annual tool spend" }
+  - { id: b, text: "Ratings should count static blocked IP addresses rather than evaluating behavioral categories" }
+  - { id: c, text: "Ratings should separate telemetry visibility, tested detection capability, and preventive hardening across all in-scope assets" }
+  - { id: d, text: "Ratings should assume full protection automatically whenever one SIEM platform is deployed in headquarters" }
+answer: [c]
+explanation:
+  correct: "Scoring visibility, detection fidelity, and preventive controls separately across real deployed fleets reveals missing logs, silent audit-only rules, and unenforced hardening gaps."
+  wrong:
+    a: "Budget ownership does not prove agents are deployed, configured, or feeding usable telemetry."
+    b: "Static indicators expire quickly and do not verify durable behavioral defense coverage."
+    d: "Headquarters SIEM presence leaves regional, cloud, and uninstrumented assets invisible."
+sources:
+  - url: https://attack.mitre.org/
+    title: "MITRE ATT&CK"
+    checked: 2026-12-22
+    expect: ["ATT&CK"]
+  - url: https://attack.mitre.org/resources/
+    title: "MITRE ATT&CK Resources"
+    checked: 2026-12-22
+    expect: ["ATT&CK"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

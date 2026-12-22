@@ -1,0 +1,35 @@
+id: securityx-q-0097
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A utility subscribes to five expensive threat feeds that deliver high daily volumes of raw IP addresses, yet leadership reports that briefings never address actual utility risks and SOC analysts see no measurable improvement."
+question: "Which stage of the threat intelligence lifecycle should the program fix first to align collection with business decisions?"
+options:
+  - { id: a, text: "Dissemination, by emailing raw indicator spreadsheets to every department each morning" }
+  - { id: b, text: "Collection, by adding three more commercial feeds to maximize raw indicator volume" }
+  - { id: c, text: "Planning and direction, by defining clear Priority Intelligence Requirements with key stakeholders" }
+  - { id: d, text: "Processing, by converting every unvetted raw indicator directly into permanent firewall blocks" }
+answer: [c]
+explanation:
+  correct: "Planning and direction defines Priority Intelligence Requirements so subsequent collection, analysis, and dissemination stay focused on actionable decisions rather than raw noise."
+  wrong:
+    a: "Distributing raw spreadsheets overwhelms consumers without answering stakeholder questions."
+    b: "Buying more unguided feeds magnifies cost and duplication without resolving missing requirements."
+    d: "Auto-blocking unvetted feeds risks outages and skips necessary analysis and confidence scoring."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/150/final
+    title: "NIST SP 800-150, Guide to Cyber Threat Information Sharing"
+    checked: 2026-12-22
+    expect: ["cyber threat information sharing"]
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["threat"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

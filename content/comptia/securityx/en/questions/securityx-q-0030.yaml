@@ -1,0 +1,31 @@
+id: securityx-q-0030
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A company runs production workloads and stores cloud audit logs in the same public cloud account. An internal review flags that workload administrators could delete their own audit trail."
+question: "Which landing zone design change best addresses this audit finding?"
+options:
+  - { id: a, text: "Increase log retention inside the existing workload account storage bucket" }
+  - { id: b, text: "Stream logs to a dedicated security account with immutable storage policies" }
+  - { id: c, text: "Grant workload administrators read-only access to the management root billing console" }
+  - { id: d, text: "Disable multi-region logging so fewer administrators view audit records" }
+answer: [b]
+explanation:
+  correct: "Isolating immutable audit logs in a separate security account prevents workload administrators from altering or deleting evidence of their own actions."
+  wrong:
+    a: "Longer retention does not stop privileged accounts inside the same account from deleting or disabling logs."
+    c: "Billing console permissions do not separate log ownership or protect audit log integrity."
+    d: "Disabling multi-region logging creates blind spots in other regions rather than securing log integrity."
+sources:
+  - url: https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/welcome.html
+    title: "AWS Well-Architected Framework, Security Pillar"
+    checked: 2026-12-22
+    expect: ["Security Pillar"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

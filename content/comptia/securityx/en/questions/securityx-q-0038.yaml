@@ -1,0 +1,35 @@
+id: securityx-q-0038
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.6]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "During a temporary telemetry delay, a Zero Trust Policy Engine stops receiving device posture updates from a subset of managed laptops. Previously, a single missing signal terminated every active session immediately, causing widespread outages."
+question: "Which policy refinement best balances continuous verification with availability?"
+options:
+  - { id: a, text: "Disable all device posture checks permanently across every application tier" }
+  - { id: b, text: "Apply risk-tiered responses such as step-up MFA for medium risk and fail-closed only for high-value systems" }
+  - { id: c, text: "Treat internal corporate office IP addresses as permanently trusted regardless of telemetry" }
+  - { id: d, text: "Allow users to click a local prompt to suppress device compliance checks for thirty days" }
+answer: [b]
+explanation:
+  correct: "Proportionate adaptive controls prevent noisy single-signal glitches from halting routine work while keeping fail-closed enforcement where consequence of compromise is highest."
+  wrong:
+    a: "Removing posture verification eliminates a core tenet of Zero Trust."
+    c: "Network location never confers implicit trust in a Zero Trust Architecture."
+    d: "Long user-controlled suppressions let genuinely non-compliant endpoints stay connected undetected."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-12-22
+    expect: ["Security and Privacy Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

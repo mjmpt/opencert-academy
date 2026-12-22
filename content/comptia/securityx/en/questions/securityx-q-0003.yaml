@@ -1,0 +1,35 @@
+id: securityx-q-0003
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-1.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A technology group uses two governance frameworks and a compliance-tracking tool. Teams report duplicate control records and conflicting evidence dates."
+question: "Which change best improves the control program?"
+options:
+  - { id: a, text: "Retain every framework control as a separate task, even when evidence overlaps" }
+  - { id: b, text: "Replace framework mapping with a vendor tool's default control list" }
+  - { id: c, text: "Map applicable requirements to shared controls, owners, and reviewed evidence" }
+  - { id: d, text: "Allow each team to mark its own controls complete without a review rule" }
+answer: [c]
+explanation:
+  correct: "A reviewed crosswalk can connect applicable requirements to common controls while preserving clear ownership and evidence. The tool can track that mapping."
+  wrong:
+    a: "Duplicate tasks add workload and can leave inconsistent evidence for one shared control."
+    b: "A default list may not fit the organization's requirements or risk."
+    d: "Completion without a common evidence and review rule makes status difficult to trust."
+sources:
+  - url: https://www.comptia.org/en-us/certifications/securityx/
+    title: "CompTIA SecurityX certification page"
+    checked: 2026-12-19
+    expect: ["SecurityX (V5) exam objectives summary"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-12-19
+    expect: ["Security and Privacy Controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

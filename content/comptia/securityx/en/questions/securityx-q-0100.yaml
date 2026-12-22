@@ -1,0 +1,35 @@
+id: securityx-q-0100
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A threat intelligence team prepares its quarterly report for the board of directors to guide next year's cybersecurity budget. Last quarter, board members criticized the report for containing thousands of expiring file hashes and raw firewall IP entries."
+question: "Which intelligence tier and format best fits the board's decision-making needs?"
+options:
+  - { id: a, text: "Tactical intelligence delivered as a daily TAXII JSON stream of short-lived hashes and domains" }
+  - { id: b, text: "Strategic intelligence summarizing sector threat trends, business impact, and multi-year investment priorities" }
+  - { id: c, text: "Raw packet captures exported from perimeter firewalls without analytical commentary" }
+  - { id: d, text: "Unfiltered syslog entries showing blocked automated port scans from external networks" }
+answer: [b]
+explanation:
+  correct: "Strategic intelligence matches executive and board horizons by translating threat patterns into business risk, sector exposure, and resource allocation choices."
+  wrong:
+    a: "Tactical indicators serve SOC tooling and automated controls rather than board budget reviews."
+    c: "Packet captures provide low-level forensic detail unsuitable for executive governance."
+    d: "Unfiltered scan logs measure background internet noise rather than strategic enterprise risk."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/threat_intelligence
+    title: "Threat intelligence (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["threat"]
+  - url: https://www.comptia.org/en-us/certifications/securityx/
+    title: "CompTIA SecurityX certification page"
+    checked: 2026-12-22
+    expect: ["SecurityX (V5) exam objectives summary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

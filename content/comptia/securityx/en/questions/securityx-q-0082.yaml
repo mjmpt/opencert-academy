@@ -1,0 +1,35 @@
+id: securityx-q-0082
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A public health agency publishes aggregate regional disease trends derived from sensitive hospital records. Statisticians must ensure an analyst cannot infer whether a specific individual with a rare condition appears inside a small cohort query."
+question: "Which privacy-enhancing technique directly bounds single-record re-identification risk in aggregate query outputs?"
+options:
+  - { id: a, text: "Database Transparent Data Encryption (TDE) on the reporting server" }
+  - { id: b, text: "Differential privacy adding calibrated statistical noise to aggregate responses" }
+  - { id: c, text: "Replacing patient names with employee IDs while storing the lookup table in the same schema" }
+  - { id: d, text: "Dynamic data masking applied only to raw name strings while leaving exact rare counts exposed" }
+answer: [b]
+explanation:
+  correct: "Differential privacy injects mathematically calibrated noise into query results, bounding the confidence with which any analyst can determine whether a single individual's record contributed to an aggregate answer."
+  wrong:
+    a: "TDE protects stored disk blocks when offline and does not prevent statistical inference from live aggregate queries."
+    c: "Storing a mapping table creates pseudonymized data that remains easily re-identifiable."
+    d: "Exposing exact counts for small cohorts lets analysts infer individual presence even when names are masked."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/175/b/r1/final
+    title: "NIST SP 800-175B Rev. 1, Guideline for Using Cryptographic Standards"
+    checked: 2026-12-22
+    expect: ["cryptographic"]
+  - url: https://csrc.nist.gov/pubs/sp/800/186/final
+    title: "NIST SP 800-186, Recommendations for Discrete Logarithm-Based Cryptography"
+    checked: 2026-12-22
+    expect: ["elliptic curve"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

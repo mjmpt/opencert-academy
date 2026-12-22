@@ -1,0 +1,35 @@
+id: securityx-q-0058
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.4]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During an endpoint audit, engineers discover that several laptops pass UEFI Secure Boot, yet still launch an older vulnerable boot manager whose signing certificate was revoked by the vendor months ago."
+question: "Which UEFI Secure Boot database must be updated to block that revoked boot manager?"
+options:
+  - { id: a, text: "The Platform Key (PK) stored in firmware NVRAM" }
+  - { id: b, text: "The Forbidden Signature Database (dbx)" }
+  - { id: c, text: "The Key Exchange Key (KEK) database" }
+  - { id: d, text: "The TPM Endorsement Key (EK) certificate store" }
+answer: [b]
+explanation:
+  correct: "The dbx database stores revoked certificates and hashes that UEFI firmware must refuse to execute even when signed by a previously trusted authority."
+  wrong:
+    a: "The PK establishes ownership between the platform owner and firmware rather than enumerating revoked boot loaders."
+    c: "The KEK authorizes updates to the signature databases but does not itself list disallowed boot manager binaries."
+    d: "The TPM EK proves that a TPM chip is genuine and does not enforce UEFI boot-loader revocation."
+sources:
+  - url: https://learn.microsoft.com/en-us/windows-hardware/design/device-experiences/oem-secure-boot
+    title: "Secure Boot (Microsoft Learn)"
+    checked: 2026-12-22
+    expect: ["secure boot"]
+  - url: https://csrc.nist.gov/pubs/sp/800/193/final
+    title: "NIST SP 800-193, Platform Firmware Resiliency Guidelines"
+    checked: 2026-12-22
+    expect: ["firmware"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

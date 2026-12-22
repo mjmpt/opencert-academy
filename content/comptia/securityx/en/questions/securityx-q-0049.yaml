@@ -1,0 +1,31 @@
+id: securityx-q-0049
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An engineering team enforces hash-only application allowlisting across corporate laptops that receive weekly browser and office suite updates. Users face constant blocked updates and help desk tickets spike."
+question: "Which rule adjustment lowers operational overhead while maintaining strong allowlisting?"
+options:
+  - { id: a, text: "Switch vendor-signed applications to publisher certificate rules and retain hashes for unsigned utilities" }
+  - { id: b, text: "Permit any executable located inside a user's writable Downloads directory" }
+  - { id: c, text: "Disable application allowlisting entirely and turn off endpoint logging" }
+  - { id: d, text: "Pin every laptop to last year's browser version so file hashes stop changing" }
+answer: [a]
+explanation:
+  correct: "Publisher certificate rules trust updates signed by approved vendors (with product or minimum-version constraints), avoiding constant hash maintenance while keeping strict hashes for unsigned internal tools."
+  wrong:
+    b: "Allowing execution from user-writable folders largely defeats application allowlisting."
+    c: "Disabling allowlisting and logging removes both prevention and visibility."
+    d: "Freezing browser updates leaves high-risk vulnerabilities unpatched."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/167/final
+    title: "NIST SP 800-167, Guide to Application Whitelisting"
+    checked: 2026-12-22
+    expect: ["Application Whitelisting"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

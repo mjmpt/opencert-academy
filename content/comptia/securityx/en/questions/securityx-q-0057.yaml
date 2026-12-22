@@ -1,0 +1,35 @@
+id: securityx-q-0057
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.4]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A payment processing organization is replacing a software keystore that currently holds its enterprise root CA private key. Regulators require tamper-responsive hardware protection and identity-based officer authentication before any sensitive key operation runs."
+question: "Which hardware technology best meets this requirement?"
+options:
+  - { id: a, text: "A FIPS 140-3 Level 3 hardware security module (HSM) enforcing M-of-N quorum control" }
+  - { id: b, text: "A discrete TPM 2.0 chip mounted on the primary administrator laptop" }
+  - { id: c, text: "A self-encrypting drive (SED) installed in the CA database server" }
+  - { id: d, text: "UEFI Secure Boot configured with an updated dbx revocation list" }
+answer: [a]
+explanation:
+  correct: "A FIPS 140-3 Level 3 HSM protects shared, high-value CA keys inside a tamper-responsive boundary, enforces identity-based authentication, keeps private keys non-exportable, and supports M-of-N quorum governance."
+  wrong:
+    b: "A TPM binds identity and disk secrets to an individual endpoint rather than serving as a shared, tamper-responsive CA signing boundary."
+    c: "An SED encrypts stored blocks at rest on disk but does not enforce quorum-controlled cryptographic signing operations."
+    d: "UEFI Secure Boot verifies boot loaders before OS launch and does not provide key custody or signing services."
+sources:
+  - url: https://csrc.nist.gov/pubs/fips/140-3/final
+    title: "FIPS 140-3, Security Requirements for Cryptographic Modules"
+    checked: 2026-12-22
+    expect: ["cryptographic module"]
+  - url: https://docs.aws.amazon.com/cloudhsm/latest/userguide/overview.html
+    title: "AWS CloudHSM overview"
+    checked: 2026-12-22
+    expect: ["CloudHSM"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

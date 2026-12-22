@@ -1,0 +1,35 @@
+id: securityx-q-0091
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "Only one emergency change window is available tonight. Finding X affects an internet-facing identity gateway, carries a high CVSS base score, and appears on the CISA KEV catalog. Finding Y affects an air-gapped QA test tool with a critical CVSS base score, very low EPSS, and no known exploitation."
+question: "Which remediation decision should the security manager make first?"
+options:
+  - { id: a, text: "Prioritize Finding X tonight for emergency patching or containment and schedule Finding Y in normal maintenance" }
+  - { id: b, text: "Prioritize Finding Y tonight because its numerical CVSS base score is higher than Finding X" }
+  - { id: c, text: "Defer both findings equally until the next annual penetration test validates them" }
+  - { id: d, text: "Close Finding X as an accepted risk because its base score falls below the highest severity band" }
+answer: [a]
+explanation:
+  correct: "Confirmed active exploitation in CISA KEV combined with internet exposure on a tier-one identity gateway creates immediate business risk that far outweighs an isolated QA host."
+  wrong:
+    b: "Chasing a higher base score on an unreachable lab system leaves an actively exploited public gateway exposed."
+    c: "Waiting months to remediate a confirmed exploited internet-facing service invites compromise."
+    d: "Accepting risk on a KEV-listed identity gateway solely due to base score violates risk-based governance."
+sources:
+  - url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+    title: "Known Exploited Vulnerabilities Catalog (CISA)"
+    checked: 2026-12-22
+    expect: ["Known Exploited Vulnerabilities"]
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning"
+    checked: 2026-12-22
+    expect: ["patch"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

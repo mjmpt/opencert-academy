@@ -1,0 +1,35 @@
+id: securityx-q-0084
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An external audit finds that infrastructure administrators who manage production servers also hold delete permissions on the centralized cloud archive bucket storing security audit logs."
+question: "Which architectural change best preserves long-term log integrity and evidentiary reliability?"
+options:
+  - { id: a, text: "Compress raw logs into hourly password-protected archives inside the same production cloud account" }
+  - { id: b, text: "Separate log custody roles, apply WORM object locks in an isolated account, and store signed SHA-256 manifests" }
+  - { id: c, text: "Disable syslog forwarding over TLS and keep local read-only text logs on each production server" }
+  - { id: d, text: "Move all historical records into the hot SIEM index and remove automated cold archive exports" }
+answer: [b]
+explanation:
+  correct: "Separation of duties prevents server administrators from altering logs, WORM locks block premature deletion even by privileged roles, and signed hash manifests detect tampering."
+  wrong:
+    a: "Storing archives in the same account still exposes them to compromised production administrators."
+    c: "Keeping logs locally with plaintext transport leaves records vulnerable to host compromise and loss."
+    d: "Moving archives to hot storage raises costs sharply without enforcing immutability or role separation."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/92/final
+    title: "NIST SP 800-92, Guide to Computer Security Log Management"
+    checked: 2026-12-22
+    expect: ["log management"]
+  - url: https://www.comptia.org/en-us/certifications/securityx/
+    title: "CompTIA SecurityX certification page"
+    checked: 2026-12-22
+    expect: ["SecurityX (V5) exam objectives summary"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

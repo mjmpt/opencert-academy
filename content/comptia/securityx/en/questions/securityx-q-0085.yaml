@@ -1,0 +1,35 @@
+id: securityx-q-0085
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "During a planned SIEM indexer upgrade, a regional collector hits memory limits and silently discards incoming security events from core identity servers for 20 minutes. A subsequent vendor schema update also causes parsing failures that vanish without alerting."
+question: "Which pair of pipeline controls best prevents silent visibility loss in future incidents?"
+options:
+  - { id: a, text: "Switch collectors from TCP TLS to UDP transport and shorten retention of failed logs to zero days" }
+  - { id: b, text: "Route all debug application logs directly to the SIEM index to keep event volume consistently high" }
+  - { id: c, text: "Enable persistent disk-backed buffering for backpressure and send unparseable events to a monitored dead-letter queue" }
+  - { id: d, text: "Pause identity server log forwarding whenever SIEM maintenance windows exceed ten minutes" }
+answer: [c]
+explanation:
+  correct: "Disk-backed buffering absorbs downstream pauses without dropping records, and a monitored dead-letter queue captures schema changes so analysts notice parse failures immediately."
+  wrong:
+    a: "UDP drops packets silently under load, and zero retention deletes evidence of schema failures."
+    b: "Forwarding debug noise increases congestion and worsens indexer overload rather than preventing drops."
+    d: "Stopping identity telemetry creates complete monitoring blindness during high-risk maintenance changes."
+sources:
+  - url: https://docs.fluentbit.io/manual/concepts/data-pipeline
+    title: "Fluent Bit Data Pipeline Concepts"
+    checked: 2026-12-22
+    expect: ["pipeline"]
+  - url: https://opentelemetry.io/docs/collector/transforming-telemetry/
+    title: "OpenTelemetry Collector Transforming Telemetry"
+    checked: 2026-12-22
+    expect: ["telemetry"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

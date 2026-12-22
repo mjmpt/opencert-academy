@@ -141,7 +141,7 @@ certs:
   - { id: ct-cysa, vendor: CompTIA, name: "CySA+", level: 3, domains: [security], exam: cysa, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/" }
   - { id: ct-pentest, vendor: CompTIA, name: "PenTest+", level: 3, domains: [security], exam: pentestplus, next: [ct-secx], url: "https://www.comptia.org/en-us/certifications/pentest/" }
   - { id: ct-linux, vendor: CompTIA, code: XK0-006, name: "Linux+", level: 2, domains: [networking], exam: linuxplus, url: "https://www.comptia.org/en-us/certifications/linux/" }
-  - { id: ct-secx, vendor: CompTIA, name: "SecurityX", level: 4, domains: [security], url: "https://www.comptia.org/en-us/certifications/securityx/" }
+  - { id: ct-secx, vendor: CompTIA, code: CAS-005, name: "SecurityX", level: 4, domains: [security], exam: securityx, url: "https://www.comptia.org/en-us/certifications/securityx/" }
   - { id: ct-secai, vendor: CompTIA, code: CY0-001, name: "SecAI+", level: 3, domains: [security, ai], exam: secaiplus, url: "https://www.comptia.org/en-us/certifications/secai/" }
 
   # ISC2

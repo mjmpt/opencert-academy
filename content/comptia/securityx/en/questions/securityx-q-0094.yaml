@@ -1,0 +1,35 @@
+id: securityx-q-0094
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud-native retailer spins up and terminates hundreds of containers and temporary staging APIs every week. Quarterly spreadsheet-driven scans repeatedly miss newly exposed services created between audit cycles."
+question: "Which capability most directly closes this visibility gap?"
+options:
+  - { id: a, text: "Sending quarterly email reminders asking developers to update a shared spreadsheet before release" }
+  - { id: b, text: "Increasing the duration of the annual penetration test from five days to ten days" }
+  - { id: c, text: "Disabling container autoscaling permanently so asset IP addresses remain static all year" }
+  - { id: d, text: "Implementing continuous exposure management backed by automated API discovery, required owner tags, and CI/CD guardrails" }
+answer: [d]
+explanation:
+  correct: "Continuous exposure management keeps pace with ephemeral cloud workloads by discovering resources automatically, assigning ownership, and blocking unsafe public deployments before launch."
+  wrong:
+    a: "Manual spreadsheets decay rapidly in dynamic environments and fail to enforce accountability."
+    b: "An annual snapshot still leaves months of unmonitored exposure between testing windows."
+    c: "Halting autoscaling damages operational resilience and undermines cloud architecture without adding governance."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/137/final
+    title: "NIST SP 800-137, Information Security Continuous Monitoring"
+    checked: 2026-12-22
+    expect: ["continuous monitoring"]
+  - url: https://www.cisecurity.org/controls
+    title: "CIS Critical Security Controls"
+    checked: 2026-12-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

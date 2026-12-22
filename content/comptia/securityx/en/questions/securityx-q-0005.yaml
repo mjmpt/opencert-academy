@@ -1,0 +1,42 @@
+id: securityx-q-0005
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A hosted identity provider gives a favorable assurance report. The report covers the provider's general platform, but not the regional tenant that stores the processor's authentication logs.
+question: What should the risk owner do before treating the report as sufficient assurance?
+options:
+- id: a
+  text: Accept the report because it was issued by an independent assessor
+- id: b
+  text: Check the report scope, service coverage, date, exceptions, and missing evidence
+- id: c
+  text: Ask the provider to remove regional processing from its service description
+- id: d
+  text: Transfer the remaining risk to the identity provider through the contract
+answer:
+- b
+explanation:
+  correct: Assurance evidence must cover the service and environment the organization uses. The owner should review scope, recency, exceptions, and unresolved gaps.
+  wrong:
+    a: An independent report can still omit a service, environment, period, or control relevant to the customer.
+    c: Changing documentation does not provide evidence about the actual tenant or its controls.
+    d: Contract terms can assign duties, but they do not erase every operational or regulatory consequence for the customer.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/161/r1/upd1/final
+  title: NIST SP 800-161 Rev. 1, Cybersecurity Supply Chain Risk Management Practices
+  checked: 2026-12-19
+  expect:
+  - supply chain risk management
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

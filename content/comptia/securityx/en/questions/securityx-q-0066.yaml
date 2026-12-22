@@ -1,0 +1,35 @@
+id: securityx-q-0066
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.5]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A factory maintains an air-gapped quality-inspection workstation that has no network cables or wireless cards. Twice a month, contractors plug personal USB drives into the workstation to upload calibration updates."
+question: "Which safeguard best closes this gap without attaching the workstation to the corporate network?"
+options:
+  - { id: a, text: "Connect the workstation to guest Wi-Fi so contractors can email updates instead" }
+  - { id: b, text: "Disable direct USB access on the workstation and route updates through a logged malware-scanning transfer kiosk using controlled media" }
+  - { id: c, text: "Ask contractors verbally to scan their personal USB drives before arriving on site" }
+  - { id: d, text: "Remove the air gap completely and place the inspection workstation behind standard NAT" }
+answer: [b]
+explanation:
+  correct: "A controlled scanning kiosk with logged approvals and enterprise-owned transfer media verifies update files before they touch the isolated host, protecting the integrity of the air gap."
+  wrong:
+    a: "Guest Wi-Fi breaks the air gap entirely and exposes the specialized host to untrusted wireless networks."
+    c: "Verbal assurances cannot detect or prevent accidental malware transfers from personal media."
+    d: "Connecting directly to a routed network eliminates the air-gap isolation boundary."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    title: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    checked: 2026-12-22
+    expect: ["operational technology"]
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-12-22
+    expect: ["controls"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

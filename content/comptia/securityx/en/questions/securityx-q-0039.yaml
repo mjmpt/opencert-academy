@@ -1,0 +1,31 @@
+id: securityx-q-0039
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Right after an identity provider rotated its token-signing certificate, users cannot sign in to one SaaS expense app via SAML 2.0 while other federated apps keep working."
+question: "What is the most likely cause and proper fix?"
+options:
+  - { id: a, text: "The SaaS app stopped supporting HTTP-POST; disable assertion signatures permanently" }
+  - { id: b, text: "End-user browsers dropped the root CA; reinstall Windows on affected laptops" }
+  - { id: c, text: "The SaaS SP still trusts the old signing certificate; update its metadata with the new certificate" }
+  - { id: d, text: "The IdP clock drifted slightly; change user NameID values to plain usernames" }
+answer: [c]
+explanation:
+  correct: "SAML relies on matching token-signing certificates between the IdP and each SP. Staged rollover updates the SP metadata so both certificates are accepted before switching."
+  wrong:
+    a: "Disabling signature validation exposes the SP to forged assertions and violates basic federation security."
+    b: "Token-signing certificates are validated server-side by the SP, not by workstation OS reinstallations."
+    d: "Changing NameID formatting does not resolve a signature verification mismatch."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7522.html
+    title: "RFC 7522, Security Assertion Markup Language (SAML) 2.0 Profile for OAuth 2.0"
+    checked: 2026-12-22
+    expect: ["Security Assertion Markup Language"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,42 @@
+id: securityx-q-0027
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.4
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A partner integration receives an OAuth access token that grants access to several claims resources, although the integration only sends status updates for one service.
+question: What is the best access design change?
+options:
+- id: a
+  text: Increase the token lifetime so the integration needs fewer reviews
+- id: b
+  text: Limit the integration grant to its approved resource, action, and owner
+- id: c
+  text: Use a claims administrator's identity for all partner requests
+- id: d
+  text: Treat every token issued by the identity provider as valid for every service
+answer:
+- b
+explanation:
+  correct: The integration should receive only the permissions needed for its approved purpose, with a named owner and service boundary.
+  wrong:
+    a: A longer lifetime does not narrow permissions and can prolong access after a relationship changes.
+    c: A human administrator identity is too broad and prevents clear separation of the integration's authority.
+    d: A token must be evaluated for its issuer, audience, scope, and intended use.
+sources:
+- url: https://www.rfc-editor.org/rfc/rfc9700.html
+  title: RFC 9700, Best Current Practice for OAuth 2.0 Security
+  checked: 2026-12-19
+  expect:
+  - Best Current Practice
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

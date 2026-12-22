@@ -1,0 +1,31 @@
+id: securityx-q-0037
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.6]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A hospital must protect legacy imaging appliances that cannot accept endpoint firewall agents or modern SSO protocols. Clinical leadership requires zero downtime on patient rounds."
+question: "Which microsegmentation design provides the safest compensating control?"
+options:
+  - { id: a, text: "Isolate the appliances in a dedicated segment behind an identity-aware proxy with strict allowlists" }
+  - { id: b, text: "Leave the appliances on the flat corporate subnet and disable access logging" }
+  - { id: c, text: "Force-install third-party host agents onto the certified imaging appliances overnight" }
+  - { id: d, text: "Grant every clinical workstation direct outbound connectivity to vendor support ports" }
+answer: [a]
+explanation:
+  correct: "Placing agentless legacy devices inside isolated microsegments behind an inline Policy Enforcement Point adds modern authentication, TLS termination, and strict traffic filtering without touching the appliance OS."
+  wrong:
+    b: "Flat subnet placement exposes legacy gear to lateral movement from any compromised office endpoint."
+    c: "Installing unsupported agents risks device instability, voided certification, and patient care disruption."
+    d: "Open outbound rules widen exposure instead of narrowing approved flows around the protect surface."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

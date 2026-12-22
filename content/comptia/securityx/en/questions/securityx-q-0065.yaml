@@ -1,0 +1,35 @@
+id: securityx-q-0065
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.5]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A global office chain is deploying 200 smart HVAC sensors and IP cameras across publicly accessible hallways. The devices cannot run endpoint agents and vendor firmware updates arrive only quarterly."
+question: "Which control set best protects the enterprise network from compromised building IoT devices?"
+options:
+  - { id: a, text: "Segment devices into a dedicated IoT VLAN with unique identities, blocked peer-to-peer traffic, strict egress allowlists, and locked physical ports" }
+  - { id: b, text: "Place devices on the corporate user VLAN so existing proxy logs can inspect internet browsing" }
+  - { id: c, text: "Keep identical factory passwords on all cameras so facility technicians can swap failed units rapidly" }
+  - { id: d, text: "Allow unrestricted outbound connections from all sensors so future cloud telemetry services work automatically" }
+answer: [a]
+explanation:
+  correct: "Dedicated VLAN segmentation, unique credentials, disabled east-west traffic, strict egress allowlists, and physical port locks contain compromise blast radius on constrained IoT fleets."
+  wrong:
+    b: "Sharing the corporate user VLAN exposes workstations and internal servers to lateral movement from vulnerable devices."
+    c: "Shared default credentials enable rapid compromise across the entire fleet if one unit is accessed."
+    d: "Unrestricted outbound egress simplifies malware command-and-control or data exfiltration from IoT nodes."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/213/final
+    title: "NIST SP 800-213, IoT Device Cybersecurity Guidance"
+    checked: 2026-12-22
+    expect: ["IoT"]
+  - url: https://csrc.nist.gov/pubs/ir/8259/a/final
+    title: "NISTIR 8259A, IoT Device Cybersecurity Capability Core Baseline"
+    checked: 2026-12-22
+    expect: ["IoT"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

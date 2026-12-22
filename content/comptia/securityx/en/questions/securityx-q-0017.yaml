@@ -1,0 +1,31 @@
+id: securityx-q-0017
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A portal uses two application instances behind a load balancer. Both instances depend on one database and one identity service. The infrastructure team claims the service has no single point of failure."
+question: "What should the architect review next?"
+options:
+  - { id: a, text: "The recovery and failover behavior of the database and identity dependencies" }
+  - { id: b, text: "Whether each application instance has a different visual dashboard" }
+  - { id: c, text: "Whether the load balancer can replace the database during an outage" }
+  - { id: d, text: "Whether the portal can use the same session state after all dependencies fail" }
+answer: [a]
+explanation:
+  correct: "Redundant application instances do not remove single points of failure in shared identity and data services. Their availability and recovery paths need review."
+  wrong:
+    b: "Dashboard appearance does not change the service's dependency failure behavior."
+    c: "A load balancer routes requests among service instances. It does not replace a failed database."
+    d: "The service cannot safely assume that authoritative identity and data state remain valid when dependencies fail."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/160/v1/r1/final
+    title: "NIST SP 800-160 Vol. 1 Rev. 1, Engineering Trustworthy Secure Systems"
+    checked: 2026-12-19
+    expect: ["Engineering Trustworthy Secure Systems"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

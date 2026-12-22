@@ -1,0 +1,31 @@
+id: securityx-q-0051
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.3]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An administrator adds a new rule allowing a monitoring server to reach TCP port 9100 on an isolated subnet, placing the rule at the bottom of the firewall policy. Traffic continues to be dropped by an explicit deny-all rule above it."
+question: "Why is the new allow rule failing to match traffic?"
+options:
+  - { id: a, text: "Stateful firewalls only inspect UDP traffic on non-standard ports" }
+  - { id: b, text: "Monitoring agents require NAT translation even inside private subnets" }
+  - { id: c, text: "Rule evaluation stops at the first match, so the broader deny rule shadows the rule below it" }
+  - { id: d, text: "Explicit allow rules require disabling all logging before taking effect" }
+answer: [c]
+explanation:
+  correct: "Firewalls process policy rules sequentially top down; a broad deny positioned above a more specific allow shadows the lower rule so it is never evaluated."
+  wrong:
+    a: "Stateful firewalls inspect both TCP and UDP traffic across any port number."
+    b: "Routed internal monitoring traffic does not inherently require NAT."
+    d: "Logging does not prevent an allow rule from matching packets."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/41/r1/final
+    title: "NIST SP 800-41 Rev. 1, Guidelines on Firewalls and Firewall Policy"
+    checked: 2026-12-22
+    expect: ["Firewalls and Firewall Policy"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

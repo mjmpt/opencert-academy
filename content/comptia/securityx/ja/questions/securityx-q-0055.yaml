@@ -1,0 +1,20 @@
+id: securityx-q-0055
+exam: securityx
+lang: ja
+scenario: パートナーのDNSSEC鍵ロールオーバー後、企業の検証リゾルバーがパートナードメインに対して `SERVFAIL` を返します。検証無効化（`+cd`）付きのテストクエリでは期待するIPアドレスが返ります。
+question: この診断結果は何を示していますか。
+options:
+- id: a
+  text: パートナーのWebサーバーファイアウォールがオフィスからの全TCPポート443通信を破棄した
+- id: b
+  text: 企業リゾルバーがインターネットゲートウェイへの物理ルーティングを失った
+- id: c
+  text: DSレコード不一致や期限切れRRSIGなどDNSSEC暗号チェーン検証が失敗した
+- id: d
+  text: 社内Active DirectoryワークステーションがDHCPサブネットリースを失った
+explanation:
+  correct: 通常クエリが `SERVFAIL` を返し `+cd` がレコードを返す場合、基本DNS名前解決は機能しており、古い親 `DS` レコードや期限切れ `RRSIG` 署名などDNSSEC検証チェーン内部に問題があります。
+  wrong:
+    a: TCPポート443フィルタリングはDNS解決後に起きるため `SERVFAIL` は生成しません。
+    b: 完全なルーティング喪失であれば `+cd` クエリによる名前解決も失敗します。
+    d: DHCPリース喪失は単一の署名済みパートナードメインだけでなくクライアント通信全般を停止させます。

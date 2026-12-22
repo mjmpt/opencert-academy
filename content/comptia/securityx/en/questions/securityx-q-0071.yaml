@@ -1,0 +1,35 @@
+id: securityx-q-0071
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "A security automation webhook receives incident tickets over HTTPS from an external monitoring platform. Engineers want to confirm every inbound payload genuinely originated from that platform and was not replayed."
+question: "Which API integration control should engineers enforce?"
+options:
+  - { id: a, text: "Accept any JSON payload sent to an obscure URL path without authentication" }
+  - { id: b, text: "Embed a static plaintext password inside the webhook query string" }
+  - { id: c, text: "Validate HMAC-SHA256 request signatures and bounded timestamps before parsing payloads" }
+  - { id: d, text: "Suppress HTTP error logging so malformed webhook deliveries fail silently" }
+answer: [c]
+explanation:
+  correct: "Verifying an HMAC-SHA256 signature confirms message authenticity and integrity, while checking a fresh timestamp window prevents replay of previously captured webhook requests."
+  wrong:
+    a: "Security through URL obscurity does not authenticate callers or verify payload integrity."
+    b: "Secrets placed in query strings commonly leak into proxy logs, referer headers, and browser histories."
+    d: "Silent failures hide spoofing attempts and integration outages from SOC monitoring."
+sources:
+  - url: https://owasp.org/API-Security/
+    title: "OWASP API Security Project"
+    checked: 2026-12-22
+    expect: ["api security"]
+  - url: https://docs.sigstore.dev/
+    title: "Sigstore documentation"
+    checked: 2026-12-22
+    expect: ["Sigstore"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

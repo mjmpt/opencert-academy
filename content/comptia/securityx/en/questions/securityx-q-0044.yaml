@@ -1,0 +1,35 @@
+id: securityx-q-0044
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A contractor's directory account is disabled immediately upon contract completion, yet the contractor continues calling a REST API for several more hours using a previously issued stateless JWT access token."
+question: "Which design change best eliminates this post-offboarding access window?"
+options:
+  - { id: a, text: "Extend the access token lifetime to twenty-four hours so fewer logins occur" }
+  - { id: b, text: "Stop signing JWTs asymmetrically so resource servers skip signature checks" }
+  - { id: c, text: "Store all user roles inside an unsigned HTTP query parameter on every API call" }
+  - { id: d, text: "Shorten access token lifetimes, rotate refresh tokens, and enforce revocation checks on sensitive APIs" }
+answer: [d]
+explanation:
+  correct: "Because stateless JWTs remain valid locally until `exp`, short lifetimes paired with rotating refresh tokens and revocation or introspection checks limit residual access after disablement."
+  wrong:
+    a: "Longer lifetimes widen the exposure window after an account is disabled."
+    b: "Skipping signature validation allows anyone to forge arbitrary tokens."
+    c: "Unsigned query parameters can be altered freely by any client and leak in logs."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc7519.html
+    title: "RFC 7519, JSON Web Token (JWT)"
+    checked: 2026-12-22
+    expect: ["JSON Web Token"]
+  - url: https://www.rfc-editor.org/rfc/rfc9700.html
+    title: "RFC 9700, Best Current Practice for OAuth 2.0 Security"
+    checked: 2026-12-22
+    expect: ["Best Current Practice"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

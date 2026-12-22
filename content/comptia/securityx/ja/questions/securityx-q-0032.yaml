@@ -1,0 +1,20 @@
+id: securityx-q-0032
+exam: securityx
+lang: ja
+scenario: 小売チームが決済サービスとレポートサービスを別のKubernetesネームスペースへ分離しました。レビューの結果、レポート用Podから決済データベースPodへ依然として直接接続でき、一部のPodがrootで実行されていることが判明しました。
+question: 双方のギャップを閉じる統制の組み合わせはどれですか。
+options:
+- id: a
+  text: ネームスペース名を変更し、latestタグを使ってコンテナイメージを取得する
+- id: b
+  text: 双方のワークロードにcluster-adminロールを付与し、ノードのホストファイアウォールに依存する
+- id: c
+  text: レプリカ数を増やし、データベースパスワードを環境変数に保存する
+- id: d
+  text: デフォルト拒否のNetworkPolicyルールを適用し、restrictedのPod Security Standardsを強制する
+explanation:
+  correct: ネームスペースはデフォルトでPod間通信を遮断しないためNetworkPolicyで通信を制限し、restrictedのPod Security Standardでroot実行を防ぎます。
+  wrong:
+    a: ネームスペース名はネットワーク隔離を提供せず、変動タグはイメージの追跡性を低下させます。
+    b: 広範なcluster-adminロールはワークロードを隔離するどころか特権リスクを拡大します。
+    c: レプリカ増加は可用性にしか影響せず、平文環境変数はワークロードメタデータ内に秘密を露出させます。

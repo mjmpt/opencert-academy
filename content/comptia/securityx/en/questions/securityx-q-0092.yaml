@@ -1,0 +1,35 @@
+id: securityx-q-0092
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A risk analyst presents a vulnerability dashboard showing a newly scored flaw with an EPSS probability of 0.85 on a customer-facing API. A director mistakes the number for an 8.5 out of 10 severity impact score."
+question: "How should the analyst clarify what the EPSS value measures?"
+options:
+  - { id: a, text: "It measures the guaranteed financial loss in millions if the vulnerability affects a production host" }
+  - { id: b, text: "It estimates the likelihood of observed exploitation activity within the next 30 days, complementing CVSS impact" }
+  - { id: c, text: "It certifies that no preventive firewall rule or compensating control exists in the enterprise" }
+  - { id: d, text: "It replaces asset criticality tags by scoring how quickly the vendor publishes software updates" }
+answer: [b]
+explanation:
+  correct: "EPSS outputs a probability from 0 to 1 estimating 30-day exploitation likelihood; teams pair it with CVSS severity and local asset context to judge overall risk."
+  wrong:
+    a: "EPSS estimates exploitation probability rather than direct monetary damage."
+    c: "EPSS does not scan internal controls or measure an organization's unique firewall posture."
+    d: "EPSS does not replace internal criticality tiers or grade vendor patching cadence."
+sources:
+  - url: https://www.first.org/epss/
+    title: "Exploit Prediction Scoring System (FIRST)"
+    checked: 2026-12-22
+    expect: ["exploit prediction scoring system"]
+  - url: https://www.first.org/cvss/
+    title: "Common Vulnerability Scoring System (FIRST)"
+    checked: 2026-12-22
+    expect: ["Common Vulnerability Scoring System"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

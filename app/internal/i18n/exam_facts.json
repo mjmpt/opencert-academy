@@ -270,10 +270,16 @@
   "ICA curriculum released 2025-08-12": {
     "*": "ICA (2025-08-12)"
   },
+  "Maximum of 90": {
+    "ja": "最大 90 問"
+  },
   "No version identifier published on the current official pages checked": {
     "de": "Keine Versionsnummer veröffentlicht",
     "ja": "バージョン番号の公表なし",
     "zh-hans": "未公布版本号"
+  },
+  "Pass/fail only; no scaled score": {
+    "ja": "合否判定のみ。換算スコアなし"
   },
   "Professional Machine Learning Engineer exam guide with Gemini Enterprise Agent Platform": {
     "*": "Gemini Enterprise Agent Platform"
@@ -296,6 +302,9 @@
   },
   "V4 (CS0-004), launched 2026-06-23": {
     "*": "V4 (CS0-004) · 2026-06-23"
+  },
+  "V5 (CAS-005), exam objectives version 3.0": {
+    "ja": "V5（CAS-005）、試験範囲の版 3.0"
   },
   "V9 (N10-009), launched 2024-06-20": {
     "*": "V9 (N10-009) · 2024-06-20"

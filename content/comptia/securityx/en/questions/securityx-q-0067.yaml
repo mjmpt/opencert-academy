@@ -1,0 +1,35 @@
+id: securityx-q-0067
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "Platform engineers notice that developers occasionally deploy privileged Kubernetes pods manually, bypassing pull-request checks in CI."
+question: "Which policy-as-code control blocks non-compliant pods even if someone submits a manifest outside the normal CI pipeline?"
+options:
+  - { id: a, text: "A quarterly spreadsheet audit of running container names" }
+  - { id: b, text: "An Ansible playbook that edits developer laptops on Fridays" }
+  - { id: c, text: "A cluster admission controller such as Kyverno running policies in enforce mode" }
+  - { id: d, text: "A Terraform comment reminding engineers not to set privileged flags" }
+answer: [c]
+explanation:
+  correct: "An admission controller evaluates every Kubernetes API request before workloads schedule, enforcing policy consistently regardless of whether the request came from CI or manual CLI submission."
+  wrong:
+    a: "Quarterly manual audits detect violations far too late and do not prevent deployment."
+    b: "Endpoint configuration does not intercept requests sent directly to the Kubernetes API server."
+    d: "Comments have zero enforcement effect against manual or automated deployments."
+sources:
+  - url: https://kyverno.io/docs/introduction/
+    title: "Kyverno introduction"
+    checked: 2026-12-22
+    expect: ["Kyverno"]
+  - url: https://slsa.dev/
+    title: "Supply-chain Levels for Software Artifacts (SLSA)"
+    checked: 2026-12-22
+    expect: ["SLSA"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

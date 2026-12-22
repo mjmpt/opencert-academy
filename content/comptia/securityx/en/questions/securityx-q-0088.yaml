@@ -1,0 +1,35 @@
+id: securityx-q-0088
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.1]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "During a tabletop validation exercise, defenders verify that a newly tuned rule stopped firing on authorized patching scripts, yet it also failed to trigger when an unauthorized test modification ran against a critical configuration file."
+question: "Which detection outcome occurred during the unauthorized test modification?"
+options:
+  - { id: a, text: "True positive, because tuning lowered weekly alert volume" }
+  - { id: b, text: "False negative, because genuine unauthorized activity produced no alert" }
+  - { id: c, text: "False positive, because the test modification was simulated" }
+  - { id: d, text: "True negative, because no business outage happened during the test" }
+answer: [b]
+explanation:
+  correct: "A false negative occurs when a detection rule fails to alert on actual unauthorized activity, representing a monitoring blind spot that requires immediate tuning."
+  wrong:
+    a: "A true positive means the rule correctly fired on unauthorized activity, which did not happen."
+    c: "A false positive means the rule alerted erroneously on benign activity, not silence on an unauthorized test."
+    d: "A true negative means the rule correctly stayed silent during benign normal operations."
+sources:
+  - url: https://csrc.nist.gov/glossary/term/false_positive
+    title: "False positive (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["false positive"]
+  - url: https://prometheus.io/docs/alerting/latest/alertmanager/
+    title: "Prometheus Alertmanager Documentation"
+    checked: 2026-12-22
+    expect: ["alert"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

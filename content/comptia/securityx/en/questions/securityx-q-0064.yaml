@@ -1,0 +1,35 @@
+id: securityx-q-0064
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.5]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "A hospital relies on an FDA-cleared medical imaging appliance running an unsupported OS. Replacing the device requires 16 months of capital approval and re-certification. Auditors flag the missing patches and weak legacy TLS configuration."
+question: "Which response provides the most defensible combination of technical containment and governance?"
+options:
+  - { id: a, text: "Force an unapproved OS upgrade immediately to close the audit finding before vendor validation" }
+  - { id: b, text: "Issue an indefinite waiver signed by the IT helpdesk manager and leave the device on the corporate workstation VLAN" }
+  - { id: c, text: "Block the device completely from all clinical care networks with no interim transfer process" }
+  - { id: d, text: "Isolate the device behind a hardened TLS-terminating proxy with strict ACLs, offline allowlisting, monitoring, and a time-bound executive-signed risk exception tied to replacement funding" }
+answer: [d]
+explanation:
+  correct: "Layered compensating controls reduce likelihood and blast radius safely without breaking regulatory certification, while a time-bound executive-signed exception tracks residual risk and funded replacement milestones."
+  wrong:
+    a: "Applying unapproved OS modifications can void medical device certification and jeopardize patient safety."
+    b: "Indefinite waivers signed below the accountable business owner level leave unmonitored pivot points inside a flat VLAN."
+    c: "Unplanned disconnection disrupts patient care without providing an approved operational alternative."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final
+    title: "NIST SP 800-53 Rev. 5, Security and Privacy Controls"
+    checked: 2026-12-22
+    expect: ["controls"]
+  - url: https://csrc.nist.gov/pubs/sp/800/82/r3/final
+    title: "NIST SP 800-82 Rev. 3, Guide to Operational Technology (OT) Security"
+    checked: 2026-12-22
+    expect: ["operational technology"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

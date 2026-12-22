@@ -1,0 +1,35 @@
+id: securityx-q-0078
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.8]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A cloud storage application needs to encrypt 30 TB of customer invoices efficiently and rotate its central KMS master key annually without downloading and re-encrypting every invoice file."
+question: "Which encryption architecture solves both throughput and key-rotation requirements?"
+options:
+  - { id: a, text: "Send all 30 TB directly through the central KMS Encrypt API on every write and rotation" }
+  - { id: b, text: "Envelope encryption using local AES-256-GCM DEKs wrapped by a centralized KMS KEK with bound encryption context" }
+  - { id: c, text: "Encrypt every invoice with a single static AES key stored in a shared environment variable" }
+  - { id: d, text: "Store invoices in plaintext and rely solely on HTTPS during external downloads" }
+answer: [b]
+explanation:
+  correct: "Envelope encryption encrypts bulk data fast locally with per-object DEKs and wraps only those small DEKs under the KMS KEK; rotating the KEK requires re-wrapping tiny DEK envelopes rather than touching 30 TB of payload data."
+  wrong:
+    a: "Central KMS APIs enforce strict small payload limits (such as 4 KB) and are not built for bulk data transfer."
+    c: "A static key in environment variables lacks separation, creates a single point of compromise, and complicates rotation."
+    d: "TLS protects only data in transit and leaves stored files completely unprotected at rest."
+sources:
+  - url: https://docs.aws.amazon.com/kms/latest/developerguide/kms-cryptography.html
+    title: "AWS KMS cryptographic details"
+    checked: 2026-12-22
+    expect: ["envelope encryption"]
+  - url: https://csrc.nist.gov/pubs/sp/800/111/final
+    title: "NIST SP 800-111, Guide to Storage Encryption Technologies"
+    checked: 2026-12-22
+    expect: ["storage encryption"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

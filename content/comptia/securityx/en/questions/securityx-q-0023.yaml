@@ -1,0 +1,42 @@
+id: securityx-q-0023
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-2.3
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A manufacturer moves a collaboration service to a cloud provider. The provider manages the platform, while the manufacturer defines users, shared files, and external sharing.
+question: Which governance action best clarifies the security boundary?
+options:
+- id: a
+  text: Remove the service owner because the platform is managed
+- id: b
+  text: Treat all security settings as the provider's responsibility after migration
+- id: c
+  text: Keep the former on-premises access review without checking cloud roles
+- id: d
+  text: Document provider and customer responsibilities for identity, data, configuration, and evidence
+answer:
+- d
+explanation:
+  correct: A hybrid service needs an explicit responsibility split. The customer retains decisions about its identities, data, sharing, and required evidence.
+  wrong:
+    a: A managed service still needs a customer owner who can approve use and review the service relationship.
+    b: A managed platform does not automatically transfer customer configuration and data responsibilities.
+    c: An on-premises group review may not include cloud roles, integrations, or sharing settings.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/207/final
+  title: NIST SP 800-207, Zero Trust Architecture
+  checked: 2026-12-19
+  expect:
+  - Zero Trust Architecture
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

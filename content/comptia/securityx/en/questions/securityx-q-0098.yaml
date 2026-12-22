@@ -1,0 +1,35 @@
+id: securityx-q-0098
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-4.3]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A sector Information Sharing and Analysis Center (ISAC) wants member companies to exchange structured indicators, relationships, confidence ratings, and handling tags automatically over authenticated HTTPS APIs."
+question: "How do STIX and TAXII divide responsibilities in this architecture?"
+options:
+  - { id: a, text: "TAXII formats indicators as JSON graphs while STIX provides encrypted DNS resolution" }
+  - { id: b, text: "STIX replaces TLS certificates while TAXII assigns vulnerability CVSS base scores" }
+  - { id: c, text: "STIX and TAXII both define competing proprietary spreadsheet schemas for manual emailing" }
+  - { id: d, text: "STIX defines the structured JSON representation while TAXII defines the HTTPS transport protocol for collections" }
+answer: [d]
+explanation:
+  correct: "STIX standardizes threat intelligence objects, relationships, and metadata in JSON, while TAXII provides the authenticated RESTful HTTPS protocol used to share STIX bundles."
+  wrong:
+    a: "Their roles are reversed here, and neither standard serves as a DNS resolution protocol."
+    b: "Neither STIX nor TAXII replaces PKI certificates or calculates CVSS severity scores."
+    c: "Both are complementary open standards designed for automated exchange, not competing spreadsheets."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/150/final
+    title: "NIST SP 800-150, Guide to Cyber Threat Information Sharing"
+    checked: 2026-12-22
+    expect: ["cyber threat information sharing"]
+  - url: https://csrc.nist.gov/glossary/term/indicator_of_compromise
+    title: "Indicator of compromise (NIST CSRC glossary)"
+    checked: 2026-12-22
+    expect: ["indicator"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: securityx-q-0034
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.6]
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: "An architect reviews a NIST SP 800-207 Zero Trust design diagram. One component executes the trust algorithm using identity, device health, and threat intelligence inputs, then passes its decision onward."
+question: "Which logical component executes the trust algorithm?"
+options:
+  - { id: a, text: "Policy Enforcement Point (PEP)" }
+  - { id: b, text: "Policy Engine (PE)" }
+  - { id: c, text: "Continuous Diagnostics and Mitigation (CDM) agent" }
+  - { id: d, text: "Policy Administrator (PA)" }
+answer: [b]
+explanation:
+  correct: "The Policy Engine is responsible for running the trust algorithm and making the final decision to grant, deny, or revoke access to an enterprise resource."
+  wrong:
+    a: "The PEP enables, monitors, and terminates connections based on instructions; it does not evaluate the trust algorithm."
+    c: "CDM supplies endpoint compliance telemetry to the Policy Engine rather than making access decisions."
+    d: "The PA establishes or tears down the communication path between subject and resource after the PE decides."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/207/final
+    title: "NIST SP 800-207, Zero Trust Architecture"
+    checked: 2026-12-22
+    expect: ["Zero Trust Architecture"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,35 @@
+id: securityx-q-0040
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "An internal web portal using OpenID Connect suddenly rejects every newly issued ID token after an IdP key rollover, reporting that the token `kid` header cannot be verified."
+question: "Which issue should the engineering team check first?"
+options:
+  - { id: a, text: "Whether users changed their MFA phone numbers during the maintenance window" }
+  - { id: b, text: "Whether the database backup job exceeded its storage quota overnight" }
+  - { id: c, text: "Whether the portal lacks a static Kerberos keytab file for local domain logins" }
+  - { id: d, text: "Whether the portal holds a stale cached JWKS instead of refreshing from the discovery endpoint" }
+answer: [d]
+explanation:
+  correct: "OIDC relying parties validate JWT signatures using the public keys published at `jwks_uri`. Hard-coded or stale caches fail when a new `kid` is introduced."
+  wrong:
+    a: "MFA enrollment changes do not cause token signature `kid` lookup failures."
+    b: "Database backup quotas are unrelated to cryptographic key discovery."
+    c: "Kerberos keytabs are not used to validate OIDC JWT signatures."
+sources:
+  - url: https://learn.microsoft.com/en-us/entra/identity-platform/v2-protocols-oidc
+    title: "Microsoft Learn, OpenID Connect on the Microsoft identity platform"
+    checked: 2026-12-22
+    expect: ["OpenID Connect"]
+  - url: https://www.rfc-editor.org/rfc/rfc7519.html
+    title: "RFC 7519, JSON Web Token (JWT)"
+    checked: 2026-12-22
+    expect: ["JSON Web Token"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: securityx-q-0043
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.1]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "After directory controllers enforce LDAPS on TCP port 636, an internal HR application fails to bind using a hostname alias, while direct queries against the primary hostname succeed."
+question: "Which root cause explains this selective LDAPS failure?"
+options:
+  - { id: a, text: "LDAPS prohibits applications from querying user attributes over encrypted channels" }
+  - { id: b, text: "The HR application's OAuth refresh token exceeded its maximum character length" }
+  - { id: c, text: "The LDAPS server certificate lacks the hostname alias in its Subject Alternative Name (SAN)" }
+  - { id: d, text: "Port 636 automatically falls back to plaintext LDAP when an alias is supplied" }
+answer: [c]
+explanation:
+  correct: "TLS hostname validation requires the presented server certificate's SAN entries to match the exact hostname or alias requested by the client."
+  wrong:
+    a: "LDAPS encrypts standard directory bind and search operations normally."
+    b: "An LDAP bind failure over port 636 does not stem from OAuth refresh token length."
+    d: "TLS verification fails closed rather than silently downgrading to plaintext LDAP."
+sources:
+  - url: https://www.rfc-editor.org/rfc/rfc4511.html
+    title: "RFC 4511, Lightweight Directory Access Protocol (LDAP): The Protocol"
+    checked: 2026-12-22
+    expect: ["Lightweight Directory Access Protocol"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

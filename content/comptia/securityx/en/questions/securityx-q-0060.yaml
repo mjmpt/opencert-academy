@@ -1,0 +1,35 @@
+id: securityx-q-0060
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.4]
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: "Two research hospitals plan to run joint analytics inside a public cloud TEE. The key management service (KMS) must release decryption keys only to the exact approved enclave image, prevent replay of older valid attestation quotes, and avoid trusting host administrators with plaintext memory."
+question: "Which control combination provides the required assurance before KMS releases decryption keys?"
+options:
+  - { id: a, text: "Enable TLS 1.3 to the parent VM and verify only that the enclave image matches an unsigned filename" }
+  - { id: b, text: "Disable memory encryption inside the enclave so hypervisor agents can inspect workload health before key release" }
+  - { id: c, text: "Accept any cached attestation report generated during initial cluster commissioning to cut handshake latency" }
+  - { id: d, text: "Verify a freshly nonced hardware-signed attestation report against reproducible image digests with debug mode disabled" }
+answer: [d]
+explanation:
+  correct: "A freshly nonced quote signed by hardware keys proves both recency and platform identity; matching reproducible image measurements with debug disabled ensures the exact approved code runs inside encrypted memory."
+  wrong:
+    a: "TLS protects transit to the parent VM and an unsigned filename proves nothing about the actual code loaded inside the enclave."
+    b: "Disabling memory encryption exposes plaintext data to the hypervisor and defeats the confidential computing boundary."
+    c: "Accepting cached attestation reports allows replay of obsolete evidence from a compliant instance that is no longer running."
+sources:
+  - url: https://docs.aws.amazon.com/enclaves/latest/user/nitro-enclave.html
+    title: "What is AWS Nitro Enclaves?"
+    checked: 2026-12-22
+    expect: ["Nitro Enclaves"]
+  - url: https://cloud.google.com/confidential-computing/docs/confidential-computing-overview
+    title: "Confidential Computing overview (Google Cloud documentation)"
+    checked: 2026-12-22
+    expect: ["in use"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

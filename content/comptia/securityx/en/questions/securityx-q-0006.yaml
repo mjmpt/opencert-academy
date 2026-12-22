@@ -1,0 +1,42 @@
+id: securityx-q-0006
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An operations team reports that protected backups completed. During the quarterly recovery exercise, staff cannot access the backup console without the production identity service, which is also part of the outage scenario.
+question: Which improvement most directly addresses this recovery gap?
+options:
+- id: a
+  text: Document and test an independently controlled recovery access path
+- id: b
+  text: Increase the number of production backup jobs and retain their status emails
+- id: c
+  text: Lower the system's impact rating until the recovery exercise passes
+- id: d
+  text: Move the backup status report into the production identity tenant
+answer:
+- a
+explanation:
+  correct: The exercise exposed a dependency on the failed identity service. A separately controlled access path should be documented and tested as part of recovery.
+  wrong:
+    b: More jobs do not help if staff cannot reach the recovery environment during the same outage.
+    c: Changing an impact rating does not resolve the technical dependency or match the service's business needs.
+    d: Putting status information in the affected identity environment adds the same recovery dependency.
+sources:
+- url: https://csrc.nist.gov/pubs/sp/800/34/r1/upd1/final
+  title: NIST SP 800-34 Rev. 1, Contingency Planning Guide
+  checked: 2026-12-19
+  expect:
+  - Contingency Planning Guide
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

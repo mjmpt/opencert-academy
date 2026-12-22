@@ -1,0 +1,31 @@
+id: securityx-q-0048
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-3.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A certified manufacturing console cannot be rebooted to install an OS patch for sixty days without halting a regulated production line. The vendor has confirmed no hotfix exists."
+question: "How should the security team handle this system under risk-based patch governance?"
+options:
+  - { id: a, text: "Force an unscheduled reboot during production shift to keep patch metrics uniform" }
+  - { id: b, text: "Remove the host from the asset inventory until the sixty-day window closes" }
+  - { id: c, text: "Ignore the vulnerability until the next annual hardware refresh cycle" }
+  - { id: d, text: "Record a time-bound exception with compensating controls such as isolation and allowlisting" }
+answer: [d]
+explanation:
+  correct: "NIST SP 800-40 Rev. 4 supports documenting deferred patches with accountable approvals and compensating controls like strict network segmentation, allowlisting, and enhanced monitoring until maintenance occurs."
+  wrong:
+    a: "Unscheduled reboots on regulated production lines risk safety and severe availability outages."
+    b: "Hiding unpatched hosts from inventory eliminates visibility and breaks governance."
+    c: "Ignoring known exposure without compensating controls leaves unacceptable residual risk."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/40/r4/final
+    title: "NIST SP 800-40 Rev. 4, Guide to Enterprise Patch Management Planning"
+    checked: 2026-12-22
+    expect: ["Enterprise Patch Management"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

@@ -1,0 +1,31 @@
+id: securityx-q-0020
+exam: securityx
+exam_version: "V5 (CAS-005), exam objectives version 3.0"
+objective_ids: [securityx-2.2]
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: "A release pipeline runs required integration checks, but developers can also edit the pipeline definition and deploy directly to production without review."
+question: "Which improvement most directly strengthens release governance?"
+options:
+  - { id: a, text: "Protect pipeline changes, require review, and retain traceable approval and release records" }
+  - { id: b, text: "Allow direct deployment when a developer is certain the change is safe" }
+  - { id: c, text: "Remove integration tests so production deployment finishes faster" }
+  - { id: d, text: "Use a single shared administrator identity for all pipeline actions" }
+answer: [a]
+explanation:
+  correct: "Protected pipeline definitions and traceable review preserve the integrity of the release process and make approvals auditable."
+  wrong:
+    b: "Confidence is not a substitute for an approved review and release process."
+    c: "Removing a relevant check reduces evidence without addressing who can change or approve the pipeline."
+    d: "A shared administrator identity weakens least privilege and accountability."
+sources:
+  - url: https://csrc.nist.gov/pubs/sp/800/218/final
+    title: "NIST SP 800-218, Secure Software Development Framework"
+    checked: 2026-12-19
+    expect: ["Secure Software Development Framework"]
+review:
+  expert: { by: "", date: "" }
+  second: { by: "", date: "" }
+status: draft

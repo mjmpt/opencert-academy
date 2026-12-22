@@ -1,0 +1,42 @@
+id: securityx-q-0015
+exam: securityx
+exam_version: V5 (CAS-005), exam objectives version 3.0
+objective_ids:
+- securityx-1.5
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A pilot assistant produced a customer letter with an unsupported statement about a claim. A manager proposes expanding the pilot because staff completed the initial training.
+question: What should the security and business owners do before expanding use?
+options:
+- id: a
+  text: Expand access and rely on customer complaints to identify errors
+- id: b
+  text: Remove the review requirement because the model was trained on company material
+- id: c
+  text: Review the error, require source-based human checks, and confirm the workflow controls
+- id: d
+  text: Keep the output unchanged but add a general AI disclaimer to every letter
+answer:
+- c
+explanation:
+  correct: The unsupported statement is a control signal. Owners should assess its effect, verify drafts against authoritative records, and review whether users can detect and correct errors before expanding.
+  wrong:
+    a: Waiting for customer reports transfers preventable review risk to affected people.
+    b: Training data does not establish that each generated statement is accurate or appropriate.
+    d: A general disclaimer does not correct an inaccurate claim or provide the reviewer with evidence.
+sources:
+- url: https://www.nist.gov/publications/artificial-intelligence-risk-management-framework-generative-artificial-intelligence
+  title: 'NIST Artificial Intelligence Risk Management Framework: Generative Artificial Intelligence Profile'
+  checked: 2026-12-19
+  expect:
+  - Generative Artificial Intelligence Profile
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
