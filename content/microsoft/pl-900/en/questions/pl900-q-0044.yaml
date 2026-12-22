@@ -1,0 +1,47 @@
+id: pl900-q-0044
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: After a legacy ERP update moved a Save button, a desktop flow fails at runtime. The maker uses AI assistance to propose a repair and updated UI selector.
+question: What should the maker check before re-enabling the repaired desktop flow for unattended runs?
+options:
+- id: a
+  text: Check only that the repair prompt reads cleanly.
+- id: b
+  text: Grant local admin rights across all servers.
+- id: c
+  text: Disable logging so warnings stop appearing.
+- id: d
+  text: Test repaired selectors and check monitoring.
+answer:
+- d
+explanation:
+  correct: Interface-based automation is sensitive to UI changes, timing, and session state. Testing the repaired flow on sample data and confirming monitoring ensures safe unattended execution.
+  wrong:
+    a: Prompt spelling does not verify that the repaired UI element actually targets the intended button.
+    b: Broad admin rights expand blast radius if the automation clicks the wrong control or misbehaves.
+    c: Disabling logs blinds operators when future UI updates break the flow again.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create and modify desktop flows
+- url: https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
+  title: Introduction to desktop flows (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - desktop flows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

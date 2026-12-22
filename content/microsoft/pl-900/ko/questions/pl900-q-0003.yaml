@@ -1,0 +1,20 @@
+id: pl900-q-0003
+exam: pl-900
+lang: ko
+scenario: 한 건물에 여러 요청이 연결되고 각 요청은 한 건물에만 속합니다. 이를 어떤 데이터 요소로 표현하나요?
+question: 요구사항에 가장 적합한 선택지는 무엇인가요?
+options:
+- id: a
+  text: Connector 작업
+- id: b
+  text: 필터링된 보기
+- id: c
+  text: Form 레이블
+- id: d
+  text: 일대다 테이블 관계
+explanation:
+  correct: 일대다 관계는 한 건물과 여러 요청 행의 연결을 표현합니다.
+  wrong:
+    a: Connector는 서비스를 통합하며 테이블 간 관계를 나타내지 않습니다.
+    b: 보기는 표시할 데이터를 필터링하지만 연결 자체를 정의하지 않습니다.
+    c: Form은 행을 표시하거나 편집하지만 관계를 정의하지 않습니다.

@@ -1,0 +1,27 @@
+id: pl900-q-0031
+exam: pl-900
+lang: fr
+scenario: Un responsable des demandes de remboursement veut une application pilotée par modèle pour examiner
+  les demandes, les experts et les paiements. Au lieu de créer chaque table, relation, formulaire et vue
+  de zéro, le créateur commence par un plan généré par l'IA.
+question: Pourquoi l'approche assistée par l'IA commence-t-elle tout de même par le modèle de données
+  de l'application pilotée par modèle ?
+options:
+- id: a
+  text: Les formulaires, vues et menus sont dérivés de Dataverse.
+- id: b
+  text: Elle ne peut pas afficher de menus, graphiques ou tableaux de bord.
+- id: c
+  text: Elle stocke tous les enregistrements dans des cookies de navigateur.
+- id: d
+  text: L'IA génère uniquement des feuilles de style CSS personnalisées.
+explanation:
+  correct: Une application pilotée par modèle s'organise autour de son modèle de données Dataverse. La
+    génération et la validation préalables des tables et relations permettent à la plateforme d'afficher
+    des formulaires et des vues correspondants.
+  wrong:
+    b: Les applications pilotées par modèle comprennent nativement des plans de site, menus de navigation,
+      graphiques et tableaux de bord.
+    c: Les données sont stockées dans Dataverse, jamais dans les cookies du navigateur client.
+    d: Les applications pilotées par modèle mettent l'accent sur les composants dictés par le schéma plutôt
+      que sur des fichiers CSS personnalisés arbitraires.

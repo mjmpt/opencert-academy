@@ -1,0 +1,24 @@
+id: pl900-q-0025
+exam: pl-900
+lang: pt-br
+scenario: Técnicos de campo precisam de uma tela para tablet com identidade visual personalizada, captura pela câmera
+  e layout passo a passo, conectada a uma lista existente do SharePoint sem mover os dados para o Dataverse.
+question: Qual tipo de aplicativo Power Apps atende ao requisito?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Site do Power Pages
+- id: c
+  text: Canvas app
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Canvas apps começam com uma superfície de design em branco. O maker controla o layout, a navegação e
+    os controles e pode conectar fontes compatíveis, como SharePoint.
+  wrong:
+    a: Model-driven apps exigem um modelo de dados do Dataverse e geram a interface a partir de tabelas, formulários
+      e exibições.
+    b: Power Pages atende a sites voltados a usuários externos, não a um aplicativo interno para tablet de técnicos.
+    d: Desktop flow automatiza ações de interface em um computador, em vez de fornecer uma interface de aplicativo
+      personalizada para tablet.

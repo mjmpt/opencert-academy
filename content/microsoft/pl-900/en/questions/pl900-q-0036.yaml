@@ -1,0 +1,47 @@
+id: pl900-q-0036
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A procurement team automates purchase requests over a department spending limit. The flow must pause until a manager explicitly approves or rejects the request, then save the decision in the tracking record.
+question: Which flow capability should the maker configure for that decision step?
+options:
+- id: a
+  text: Send a one-way FYI email and mark the request approved immediately.
+- id: b
+  text: Post a reminder message in a public channel without capturing a response.
+- id: c
+  text: Run a scheduled timer that automatically approves every pending request after one hour.
+- id: d
+  text: Use a Power Automate approval action and branch on the returned outcome.
+answer:
+- d
+explanation:
+  correct: An approval action sends a formal decision request, waits for the approver's response, and lets subsequent actions record either approval or rejection accurately.
+  wrong:
+    a: A notification only informs someone; it does not capture a decision or represent an approved outcome.
+    b: A public channel post lacks structured response tracking and may expose request details unnecessarily.
+    c: Auto-approving on timeout bypasses financial control and ignores the required manager review.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe Power Automate use cases for approvals, Microsoft Teams, Outlook, SharePoint, Forms, and document automation
+- url: https://learn.microsoft.com/en-us/power-automate/modern-approvals
+  title: Create and test an approval workflow with Power Automate (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - approval
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

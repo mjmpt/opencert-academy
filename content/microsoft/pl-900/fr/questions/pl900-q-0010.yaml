@@ -1,0 +1,21 @@
+id: pl900-q-0010
+exam: pl-900
+lang: fr
+scenario: Un rapport hebdomadaire doit s'exécuter chaque lundi sans intervention d'une personne. Quel
+  modèle de flux convient ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Flux de bureau démarré par un utilisateur
+- id: b
+  text: Flux de cloud instantané
+- id: c
+  text: Déclencheur de courriel sans rapport
+- id: d
+  text: Flux de cloud planifié
+explanation:
+  correct: Un flux de cloud planifié s'exécute à une heure ou selon une récurrence définie.
+  wrong:
+    a: Un flux de bureau lancé par un utilisateur ne correspond pas à un rapport cloud planifié.
+    b: Un flux instantané doit être lancé par une personne.
+    c: Un courriel sans lien avec le rapport ne répond pas à l'exigence de planification hebdomadaire.

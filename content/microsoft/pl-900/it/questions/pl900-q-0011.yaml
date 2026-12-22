@@ -1,0 +1,23 @@
+id: pl900-q-0011
+exam: pl-900
+lang: it
+scenario: Un agente deve rispondere alle domande dei dipendenti sulle attuali politiche per i congedi.
+  Quale elemento fornisce il contesto alle risposte?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Visualizzazione di un’app basata su modello
+- id: b
+  text: Flusso cloud pianificato
+- id: c
+  text: Origini di conoscenza approvate
+- id: d
+  text: Gruppo di connettori
+explanation:
+  correct: Le origini di conoscenza consentono all’agente di consultare documenti selezionati e contenuti
+    dell’organizzazione.
+  wrong:
+    a: Una visualizzazione organizza i record e non configura le conoscenze dell’agente.
+    b: Un flusso automatizza un’attività in base a un orario, ma non fornisce all’agente il contenuto
+      delle politiche.
+    d: I gruppi di connettori disciplinano le integrazioni e non forniscono contenuti sulle politiche.

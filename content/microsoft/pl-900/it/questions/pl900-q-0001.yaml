@@ -1,0 +1,25 @@
+id: pl900-q-0001
+exam: pl-900
+lang: it
+scenario: Un team di assistenza ha bisogno di un’interfaccia per le attività e di un avviso automatico
+  dopo un’ispezione non superata. Quale combinazione è adatta?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Power Apps e Power Automate
+- id: b
+  text: Power Pages e Dataverse
+- id: c
+  text: Copilot Studio e Power Pages
+- id: d
+  text: Dataverse e una visualizzazione
+explanation:
+  correct: Power Apps può fornire l’interfaccia per le attività, mentre Power Automate può eseguire l’azione
+    successiva.
+  wrong:
+    b: Power Pages fornisce un sito web e Dataverse archivia i dati, ma nessuno dei due, da solo, offre
+      la combinazione richiesta.
+    c: Copilot Studio consente di creare agenti conversazionali e Power Pages consente di creare siti
+      web.
+    d: Dataverse archivia i record e le visualizzazioni li presentano. Non forniscono entrambe le funzioni
+      richieste.

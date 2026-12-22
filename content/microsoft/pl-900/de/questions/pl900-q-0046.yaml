@@ -1,0 +1,23 @@
+id: pl900-q-0046
+exam: pl-900
+lang: de
+scenario: Ein Team für Rechtsbetrieb erstellt einen internen Agenten für Reiserichtlinien. Ein Maker schlägt vor,
+  einen ungeprüften Archivordner mit Entwurfsmemos und abgelaufenen Richtlinien aus dem Jahr 2022 als Wissensquelle
+  hinzuzufügen.
+question: Welches Risiko entsteht durch das ungeprüfte Archiv?
+options:
+- id: a
+  text: Der Agent nimmt keine Nachrichten mehr in Microsoft Teams an.
+- id: b
+  text: Der Agent kann Antworten auf veraltete Entwürfe oder nicht autorisierte Inhalte stützen.
+- id: c
+  text: Wissensquellen löschen automatisch ältere SharePoint-Dokumente.
+- id: d
+  text: Weitere Dokumente verhindern, dass der Agent Anweisungen verwendet.
+explanation:
+  correct: Wenn Wissensquellen auf genehmigte, aktuelle und maßgebliche Materialien beschränkt sind, sinkt das Risiko
+    sicher formulierter Antworten aus überholten Entwürfen oder Inhalten außerhalb der Zielgruppe.
+  wrong:
+    a: Breite Quellen verschlechtern Qualität und Sicherheit der Antworten, unterbrechen aber nicht den Teams-Kanal.
+    c: Eine Wissensquelle liest Inhalte, löscht aber keine Quelldateien in SharePoint.
+    d: Agentenanweisungen gelten weiterhin, auch wenn schlecht abgegrenztes Wissen die fundierte Genauigkeit beeinträchtigt.

@@ -1,0 +1,21 @@
+id: pl900-q-0009
+exam: pl-900
+lang: pt-br
+scenario: Uma nova resposta do Forms deve iniciar imediatamente um fluxo de trabalho que crie um registro de acompanhamento.
+  Qual padrão de flow atende ao pedido?
+question: Qual tipo de flow deve ser escolhido?
+options:
+- id: a
+  text: Automated cloud flow
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Instant cloud flow
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Um Automated cloud flow começa quando ocorre um evento do serviço, como uma nova resposta de formulário.
+  wrong:
+    b: Um Scheduled flow começa com base em um horário ou recorrência.
+    c: Um Instant flow precisa ser iniciado por uma pessoa.
+    d: Um Desktop flow automatiza a interface do computador e não é necessário para esse evento de nuvem.

@@ -1,0 +1,23 @@
+id: pl900-q-0044
+exam: pl-900
+lang: pt-br
+scenario: Depois de uma atualização do ERP legado, o botão Save mudou de lugar e um Desktop flow falha durante a
+  execução. O maker usa assistência de IA para sugerir uma correção e um seletor de interface atualizado.
+question: O que o maker deve verificar antes de reativar o Desktop flow para execuções autônomas?
+options:
+- id: a
+  text: Verificar apenas se o prompt de correção está bem escrito.
+- id: b
+  text: Conceder direitos de administrador local em todos os servidores.
+- id: c
+  text: Desativar o registro para que os avisos parem de aparecer.
+- id: d
+  text: Testar os seletores corrigidos e verificar o monitoramento.
+explanation:
+  correct: A automação baseada em interface é sensível a alterações da interface, tempo e estado da sessão. Testar
+    o flow corrigido com dados de exemplo e confirmar o monitoramento ajuda a permitir uma execução autônoma segura.
+  wrong:
+    a: A ortografia do prompt não verifica se o elemento de interface corrigido aponta para o botão pretendido.
+    b: Direitos amplos de administrador aumentam o impacto caso a automação clique no controle errado ou se comporte
+      mal.
+    c: Desativar logs impede que operadores percebam quando futuras atualizações de interface quebram o flow.

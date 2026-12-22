@@ -1,0 +1,23 @@
+id: pl900-q-0036
+exam: pl-900
+lang: es
+scenario: Un equipo de compras automatiza solicitudes que superan el límite de gasto del departamento.
+  El flujo debe esperar hasta que un gerente apruebe o rechace la solicitud y luego guardar la decisión
+  en el registro de seguimiento.
+question: ¿Qué capacidad debe configurar el creador para este paso de decisión?
+options:
+- id: a
+  text: Enviar un correo informativo y marcar la solicitud como aprobada de inmediato
+- id: b
+  text: Publicar un recordatorio en un canal público sin registrar una respuesta
+- id: c
+  text: Ejecutar un temporizador programado que apruebe las solicitudes pendientes al cabo de una hora
+- id: d
+  text: Usar una acción de aprobación de Power Automate y ramificar según el resultado
+explanation:
+  correct: Una acción de aprobación envía una solicitud formal de decisión, espera la respuesta de la
+    persona aprobadora y permite que las acciones siguientes registren si se aprobó o rechazó.
+  wrong:
+    a: Un correo informativo no espera una decisión ni registra si el gerente aprobó o rechazó la solicitud.
+    b: Un recordatorio sin captura de respuesta no proporciona la decisión requerida para el registro.
+    c: Una aprobación automática por temporizador no espera la decisión explícita del gerente.

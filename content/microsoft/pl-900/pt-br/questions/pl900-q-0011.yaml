@@ -1,0 +1,21 @@
+id: pl900-q-0011
+exam: pl-900
+lang: pt-br
+scenario: Um agente precisa responder às perguntas dos funcionários com base nas políticas de licença mais recentes.
+  Qual elemento fundamenta as respostas?
+question: Qual opção atende ao requisito?
+options:
+- id: a
+  text: Exibição de um Model-driven app
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Fontes de conhecimento aprovadas
+- id: d
+  text: Grupo de connectors
+explanation:
+  correct: As fontes de conhecimento permitem que o agente consulte documentos selecionados e conteúdo da organização.
+  wrong:
+    a: Uma exibição organiza registros e não configura o conhecimento do agente.
+    b: Um flow automatiza trabalho em um horário, mas não fundamenta as respostas do agente.
+    d: Grupos de connectors governam integrações e não fornecem o conteúdo das políticas.

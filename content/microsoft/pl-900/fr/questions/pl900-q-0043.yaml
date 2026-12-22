@@ -1,0 +1,26 @@
+id: pl900-q-0043
+exam: pl-900
+lang: fr
+scenario: Un créateur de flux de bureau Power Automate doit lire des lignes d'un classeur Excel local
+  et exécuter un petit script PowerShell pour renommer des fichiers PDF exportés, mais ne connaît pas
+  la syntaxe exacte.
+question: Comment l'assistance IA des flux de bureau peut-elle accélérer la création ?
+options:
+- id: a
+  text: En répondant aux questions et en rédigeant des scripts
+- id: b
+  text: En contournant les règles d'authentification du système d'exploitation local
+- id: c
+  text: En migrant des applications Windows vers Dataverse
+- id: d
+  text: En supprimant les revues d'autorisation des scripts
+explanation:
+  correct: Les fonctionnalités d'IA des flux de bureau aident les créateurs avec des conseils pratiques,
+    des étapes proposées et des fragments de script générés en langage naturel, qu'ils peuvent examiner
+    et tester.
+  wrong:
+    b: L'assistance IA reste dans les limites autorisées et ne contourne pas l'authentification du système
+      d'exploitation.
+    c: Dataverse stocke des données structurées, pas des fichiers binaires d'applications Windows compilées.
+    d: Les scripts générés peuvent modifier ou supprimer des fichiers. Les créateurs doivent vérifier
+      les chemins et autorisations avant l'exécution.

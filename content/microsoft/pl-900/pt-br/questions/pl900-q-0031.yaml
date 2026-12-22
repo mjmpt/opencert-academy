@@ -1,0 +1,23 @@
+id: pl900-q-0031
+exam: pl-900
+lang: pt-br
+scenario: Uma gerente de sinistros quer um Model-driven app para revisar sinistros, reguladores e pagamentos. Em
+  vez de criar cada tabela, relacionamento, formulário e exibição do zero, o maker começa com um plano gerado por
+  IA.
+question: Por que a abordagem assistida por IA ainda começa pelo modelo de dados de um Model-driven app?
+options:
+- id: a
+  text: Formulários, exibições e menus derivam do Dataverse.
+- id: b
+  text: Eles não conseguem mostrar menus, gráficos ou dashboards.
+- id: c
+  text: Eles armazenam todos os registros em cookies do navegador.
+- id: d
+  text: A IA gera apenas folhas de estilo CSS personalizadas.
+explanation:
+  correct: Um Model-driven app é estruturado em torno do modelo de dados do Dataverse. Gerar e validar primeiro
+    as tabelas e os relacionamentos permite que a plataforma renderize formulários e exibições correspondentes.
+  wrong:
+    b: Model-driven apps incluem mapas do site, menus de navegação, gráficos e dashboards de forma nativa.
+    c: Os dados são armazenados no Dataverse, nunca em cookies do navegador do cliente.
+    d: Model-driven apps se concentram em componentes orientados por esquema, não em arquivos CSS arbitrários.

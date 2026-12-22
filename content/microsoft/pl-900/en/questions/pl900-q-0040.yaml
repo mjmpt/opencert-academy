@@ -1,0 +1,47 @@
+id: pl900-q-0040
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: A site coordinator wants a button on their phone that they can tap after finishing a safety walk to notify the facilities channel right away. The walk does not happen on a fixed schedule.
+question: Which trigger pattern matches this need?
+options:
+- id: a
+  text: Automated event trigger tied to a Friday calendar invite
+- id: b
+  text: Desktop UI trigger waiting for a workstation reboot
+- id: c
+  text: Scheduled trigger running every ten minutes all day
+- id: d
+  text: Instant trigger started manually by the coordinator
+answer:
+- d
+explanation:
+  correct: An instant cloud flow starts when a user explicitly invokes it, such as pressing a button after completing an ad hoc inspection.
+  wrong:
+    a: A calendar-based event does not align with unscheduled safety walks.
+    b: A workstation reboot has nothing to do with reporting a completed mobile safety walk.
+    c: Polling every ten minutes creates noisy or premature notifications unrelated to when the walk finishes.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe connector triggers and actions for cloud flows
+- url: https://learn.microsoft.com/en-us/power-automate/triggers-introduction
+  title: Triggers in Power Automate cloud flows (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Start triggers automatically, instantly or manually, or on a schedule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

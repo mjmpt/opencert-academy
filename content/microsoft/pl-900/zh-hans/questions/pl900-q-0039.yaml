@@ -1,0 +1,20 @@
+id: pl900-q-0039
+exam: pl-900
+lang: zh-hans
+scenario: 一位新制作者在 Power Automate 中创建云流，添加了用于新项目的 SharePoint 触发器，但在添加后续步骤之前就尝试保存。保存被拒绝。
+question: 云流至少需要哪些元素才能保存？
+options:
+- id: a
+  text: 至少两个审批步骤和一个桌面流
+- id: b
+  text: 至少一个触发器和一个操作
+- id: c
+  text: 三个连接器操作，不需要触发器
+- id: d
+  text: 一个 Dataverse 表和一个 Power Pages 网站
+explanation:
+  correct: 触发器启动云流，操作执行工作。Power Automate 要求云流至少包含一个触发器和一个操作才能保存。
+  wrong:
+    a: 审批和桌面流是可选功能，不是保存流所必需的最低条件。
+    c: 没有触发器定义流的启动条件，流就无法运行。
+    d: 云流可以使用多个连接器，不要求必须有 Dataverse 或 Power Pages。

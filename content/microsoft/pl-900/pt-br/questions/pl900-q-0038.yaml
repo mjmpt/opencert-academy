@@ -1,0 +1,24 @@
+id: pl900-q-0038
+exam: pl-900
+lang: pt-br
+scenario: Fornecedores enviam faturas PDF a uma caixa de correio compartilhada. A equipe financeira quer extrair
+  campos estruturados dos documentos recebidos, encaminhar exceções no Teams e inserir apenas itens aprovados em
+  um ERP desktop legado sem API.
+question: Qual desenho separa melhor as responsabilidades no Power Automate?
+options:
+- id: a
+  text: Inserir diretamente no ERP sem encaminhar exceções.
+- id: b
+  text: Usar apenas um Desktop flow para email, PDF e Teams.
+- id: c
+  text: Usar uma exibição do Dataverse para analisar PDFs e atualizar o ERP.
+- id: d
+  text: Usar Cloud flows para recebimento e Teams, e um Desktop flow para o ERP.
+explanation:
+  correct: Cloud flows para recebimento via connectors, automação de documentos e aprovações humanas reduzem a automação
+    frágil de interface, reservando o Desktop flow apenas para a interface do ERP legado.
+  wrong:
+    a: Ignorar o tratamento de exceções pode lançar registros financeiros incompletos ou incorretos no ERP.
+    b: Automatizar email, extração de documentos e Teams pela interface desktop acrescenta fragilidade quando há
+      connectors de nuvem.
+    c: Exibições apenas apresentam linhas de tabela. Não analisam PDFs nem operam um aplicativo desktop.

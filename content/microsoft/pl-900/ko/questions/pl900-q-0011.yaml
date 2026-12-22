@@ -1,0 +1,20 @@
+id: pl900-q-0011
+exam: pl-900
+lang: ko
+scenario: 에이전트는 최신 휴가 정책을 바탕으로 직원 질문에 답해야 합니다. 답변의 근거를 제공하는 요소는 무엇인가요?
+question: 요구사항을 충족하는 요소는 무엇인가요?
+options:
+- id: a
+  text: Model-driven app 보기
+- id: b
+  text: 예약된 cloud flow
+- id: c
+  text: 승인된 지식 원본
+- id: d
+  text: Connector 그룹
+explanation:
+  correct: 지식 원본을 통해 에이전트는 선택된 문서와 조직 콘텐츠를 참조할 수 있습니다.
+  wrong:
+    a: 보기는 레코드를 구성하며 에이전트의 지식 설정이 아닙니다.
+    b: Flow는 일정에 따라 작업을 자동화하지만 에이전트 답변의 근거를 제공하지 않습니다.
+    d: Connector 그룹은 통합을 관리하며 정책 콘텐츠를 제공하지 않습니다.

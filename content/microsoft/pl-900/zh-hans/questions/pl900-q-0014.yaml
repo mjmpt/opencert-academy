@@ -1,0 +1,20 @@
+id: pl900-q-0014
+exam: pl-900
+lang: zh-hans
+scenario: 零售运营团队希望 Power Automate 流读取 SharePoint 中的新事件，并将摘要发送到 Microsoft Teams，而不编写自定义 HTTP 集成代码。
+question: 哪项 Power Platform 功能可让流调用这两个服务中的操作？
+options:
+- id: a
+  text: Dataverse 视图
+- id: b
+  text: 表窗体
+- id: c
+  text: 管道
+- id: d
+  text: 连接器
+explanation:
+  correct: 连接器将应用和流与 SharePoint、Teams 等 Microsoft 或外部服务支持的触发器和操作连接起来。
+  wrong:
+    a: Dataverse 视图筛选并显示表中的行，不会将流连接到外部服务。
+    b: 表窗体提供在应用中查看或编辑记录的用户界面，不用于服务集成。
+    c: 管道在环境之间移动打包的解决方案，用于 ALM，不会在运行时调用 SharePoint 或 Teams 操作。

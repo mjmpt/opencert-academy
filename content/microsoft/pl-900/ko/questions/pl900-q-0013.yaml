@@ -1,0 +1,21 @@
+id: pl900-q-0013
+exam: pl-900
+lang: ko
+scenario: 한 지방자치단체의 차량 관리 부서는 차량, 정비 기록, 운전자 배정을 여러 스프레드시트에 저장합니다. 팀마다 내용이 달라지며 관리자는 앱에서 재사용할 수 있고 기본 유효성 검사 규칙이
+  있는 공유 데이터 서비스를 원합니다.
+question: 이 공유 데이터 계층을 제공하는 Microsoft Power Platform 서비스는 무엇인가요?
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse는 관계, 메타데이터, 재사용 가능한 서버 측 논리를 갖춘 테이블에 비즈니스 레코드를 구성하므로 여러 앱이 공유할 수 있습니다.
+  wrong:
+    a: Power Pages는 외부 사용자를 위한 웹 사이트를 만듭니다. Dataverse 데이터를 표시할 수 있지만 공유 데이터 플랫폼 자체는 아닙니다.
+    c: Power Automate는 서비스 전반에서 트리거와 작업을 실행합니다. 핵심 관계형 데이터 저장소가 아니라 작업 흐름을 자동화합니다.
+    d: Copilot Studio는 질문에 답하고 도구를 호출하는 대화형 에이전트를 만듭니다. 구조화된 앱 데이터베이스를 대체하지 않습니다.

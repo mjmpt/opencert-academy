@@ -1,0 +1,25 @@
+id: pl900-q-0044
+exam: pl-900
+lang: de
+scenario: Nach einem Update des älteren ERP wurde eine Speichern-Schaltfläche verschoben und ein Desktop flow schlägt
+  zur Laufzeit fehl. Der Maker nutzt KI-Unterstützung für einen Reparaturvorschlag und einen aktualisierten UI-Selektor.
+question: Was sollte der Maker prüfen, bevor er den reparierten Desktop flow wieder für unbeaufsichtigte Läufe aktiviert?
+options:
+- id: a
+  text: Nur prüfen, ob der Reparaturprompt gut formuliert ist.
+- id: b
+  text: Auf allen Servern lokale Administratorrechte vergeben.
+- id: c
+  text: Protokollierung deaktivieren, damit Warnungen nicht mehr erscheinen.
+- id: d
+  text: Reparierte Selektoren testen und Monitoring prüfen.
+explanation:
+  correct: Schnittstellenbasierte Automatisierung reagiert empfindlich auf UI-Änderungen, Zeitabläufe und Sitzungszustand.
+    Tests des reparierten Flows mit Beispieldaten und die Prüfung des Monitorings helfen, unbeaufsichtigte Ausführung
+    sicher zu machen.
+  wrong:
+    a: Die Formulierung des Prompts bestätigt nicht, dass das reparierte UI-Element tatsächlich die vorgesehene
+      Schaltfläche trifft.
+    b: Umfangreiche Administratorrechte vergrößern den möglichen Schaden, wenn die Automatisierung falsch klickt
+      oder sich fehlerhaft verhält.
+    c: Ohne Protokolle erkennen Betreiber nicht, wenn künftige UI-Updates den Flow erneut unterbrechen.

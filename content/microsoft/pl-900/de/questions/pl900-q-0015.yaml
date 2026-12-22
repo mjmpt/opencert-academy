@@ -1,0 +1,25 @@
+id: pl900-q-0015
+exam: pl-900
+lang: de
+scenario: Ein kleines Betriebsteam mit wenig Maker-Erfahrung möchte erste Datentabellen, App-Layouts und Workflow-Schritte
+  anhand von Beschreibungen in natürlicher Sprache schneller entwerfen und vor der Veröffentlichung weiterhin menschlich
+  prüfen.
+question: Welche Aussage beschreibt den geschäftlichen Nutzen von Copilot- und generativen KI-Funktionen in Power
+  Platform am besten?
+options:
+- id: a
+  text: Sie beseitigen Sicherheitsrollen und Berechtigungen.
+- id: b
+  text: Sie ersetzen Tests und Änderungsfreigaben.
+- id: c
+  text: Sie wandeln jede Desktop-App in eine Web-API um.
+- id: d
+  text: Sie helfen Makern, Lösungen in natürlicher Sprache zu entwerfen.
+explanation:
+  correct: Copilot- und generative KI-Funktionen helfen Makern, mit natürlichsprachigen Prompts schneller zu starten
+    und Entwürfe zu verbessern. Logik, Sicherheit und Genauigkeit müssen weiterhin geprüft werden.
+  wrong:
+    a: Sicherheitsrollen und Datenberechtigungen bleiben erforderlich. KI-Funktionen beseitigen keine Autorisierungskontrollen.
+    b: Generierte Komponenten sind Entwürfe. Teams müssen Verhalten testen, Datenregeln prüfen und Veröffentlichungen
+      genehmigen.
+    c: Generative KI wandelt beliebige Desktopprogramme nicht automatisch in unterstützte Web-APIs um.

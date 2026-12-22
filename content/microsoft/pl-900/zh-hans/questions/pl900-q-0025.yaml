@@ -1,0 +1,20 @@
+id: pl900-q-0025
+exam: pl-900
+lang: zh-hans
+scenario: 现场技术人员需要一个平板屏幕，具有自定义品牌、相机采集和分步布局，并连接现有 SharePoint 列表，且不将数据迁移到 Dataverse。
+question: 哪种 Power Apps 应用类型符合要求？
+options:
+- id: a
+  text: 模型驱动应用
+- id: b
+  text: Power Pages 网站
+- id: c
+  text: 画布应用
+- id: d
+  text: 桌面流
+explanation:
+  correct: 画布应用从空白设计区域开始，制作者可以控制屏幕布局、导航和控件，并连接 SharePoint 等受支持的数据源。
+  wrong:
+    a: 模型驱动应用需要 Dataverse 数据模型，并根据表、窗体和视图生成界面。
+    b: Power Pages 面向外部网站，不适合内部技术人员使用的平板应用。
+    d: 桌面流会自动执行计算机上的界面操作，而不是提供品牌化的平板应用界面。

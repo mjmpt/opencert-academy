@@ -1,0 +1,26 @@
+id: pl900-q-0037
+exam: pl-900
+lang: it
+scenario: Quando una nuova richiesta di inserimento viene salvata in un elenco SharePoint, le risorse
+  umane vogliono che il responsabile delle assunzioni riceva un avviso conciso in Microsoft Teams e un’e-mail
+  di conferma tramite Outlook.
+question: Quale approccio di Power Automate è adatto a questo flusso tra servizi?
+options:
+- id: a
+  text: Un flusso desktop che apre i browser ogni notte
+- id: b
+  text: Un’e-mail settimanale con esportazione manuale del foglio di calcolo
+- id: c
+  text: Un flusso cloud per SharePoint, Teams e Outlook
+- id: d
+  text: Un modulo pubblico Power Pages senza azioni
+explanation:
+  correct: SharePoint, Teams e Outlook dispongono tutti di connettori cloud supportati. Un flusso cloud
+    automatizzato può attivarsi all’aggiunta dell’elemento all’elenco e inviare subito entrambi gli avvisi.
+  wrong:
+    a: L’automazione dell’interfaccia desktop è superflua e fragile quando tutti e tre i servizi hanno
+      già connettori cloud.
+    b: Le esportazioni manuali settimanali introducono ritardi e attività ripetitive invece di automatizzare
+      l’evento.
+    d: Un sito pubblico non avvisa i responsabili delle assunzioni interni quando viene aggiunto un elemento
+      a un elenco SharePoint interno.

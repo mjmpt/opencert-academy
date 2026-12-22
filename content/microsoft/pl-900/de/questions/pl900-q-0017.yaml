@@ -1,0 +1,24 @@
+id: pl900-q-0017
+exam: pl-900
+lang: de
+scenario: Eine Analystin vergleicht Serviceanfragen in einer eigenständigen SQL-Tabelle mit ihrer Speicherung in
+  Microsoft Dataverse. Das Team möchte integrierte rollenbasierte Sicherheit, Formulare, Ansichten und wiederverwendbare
+  Validierung, ohne zuerst eine eigene Anwendungsebene zu erstellen.
+question: Was ist in diesem Szenario der wichtigste Vorteil von Dataverse gegenüber einer herkömmlichen Datenbank?
+options:
+- id: a
+  text: Es verhindert Beziehungen zwischen Entitäten.
+- id: b
+  text: Es speichert App-Daten nur auf lokalen Desktops.
+- id: c
+  text: Es umfasst Metadaten, Sicherheit und Geschäftslogik.
+- id: d
+  text: Es macht die Planung von Typen und Tabellenstruktur unnötig.
+explanation:
+  correct: Dataverse speichert nicht nur Zeilen, sondern bietet integrierte Metadaten, Beziehungen, Formulare, Ansichten,
+    rollenbasierte Sicherheit und serverseitige Geschäftslogik für Power Platform-Apps.
+  wrong:
+    a: Dataverse unterstützt 1:n- und n:m-Beziehungen zwischen Tabellen.
+    b: Dataverse ist eine cloudbasierte verwaltete Datenplattform, kein lokaler Desktopspeicher.
+    d: Maker müssen Tabellen, Datentypen von Spalten und Beziehungen weiterhin modellieren, damit die Daten konsistent
+      bleiben.

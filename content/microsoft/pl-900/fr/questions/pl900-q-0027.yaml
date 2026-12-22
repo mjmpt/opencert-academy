@@ -1,0 +1,26 @@
+id: pl900-q-0027
+exam: pl-900
+lang: fr
+scenario: Un analyste métier veut lancer un projet à plusieurs composants à partir d'une description écrite
+  du problème et d'un diagramme de processus, afin que l'IA propose ensemble les rôles utilisateurs, les
+  tables Dataverse, les applications et les flux avant la création des différents éléments.
+question: Quelle capacité Power Apps est conçue pour ce processus de planification de bout en bout ?
+options:
+- id: a
+  text: Agents de plan dans Power Apps
+- id: b
+  text: Modèles d'écran d'application canevas
+- id: c
+  text: Enregistreurs Power Automate pour ordinateur
+- id: d
+  text: Ensembles de choix de colonnes Dataverse
+explanation:
+  correct: Les plans et agents de plan analysent la description d'un problème métier pour ébaucher les
+    exigences, les rôles utilisateurs, un modèle de données Dataverse et les composants de solution recommandés.
+  wrong:
+    b: Les modèles canevas mettent en forme les écrans individuels d'une application au lieu de planifier
+      les rôles, tables, flux et agents.
+    c: Les enregistreurs de bureau capturent des clics dans une application Windows au lieu de générer
+      un plan de solution.
+    d: Les ensembles de choix définissent les valeurs autorisées d'une colonne, pas le plan d'ensemble
+      d'une solution composée de plusieurs services.

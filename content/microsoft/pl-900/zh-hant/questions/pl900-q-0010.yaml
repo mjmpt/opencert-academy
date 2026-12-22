@@ -1,0 +1,20 @@
+id: pl900-q-0010
+exam: pl-900
+lang: zh-hant
+scenario: 每週報告應在每週一自動執行，無需人員啟動。哪種流程模式適合？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 由使用者啟動的桌面流程
+- id: b
+  text: 即時雲端流程
+- id: c
+  text: 無關的電子郵件觸發程序
+- id: d
+  text: 排程雲端流程
+explanation:
+  correct: 排程雲端流程會在定義的時間或週期執行。
+  wrong:
+    a: 由使用者啟動的桌面流程不符合排程執行的雲端報告流程模式。
+    b: 即時雲端流程需要人員呼叫。
+    c: 無關的電子郵件不能滿足每週排程執行的要求。

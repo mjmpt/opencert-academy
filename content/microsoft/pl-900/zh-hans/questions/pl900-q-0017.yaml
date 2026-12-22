@@ -1,0 +1,20 @@
+id: pl900-q-0017
+exam: pl-900
+lang: zh-hans
+scenario: 分析师比较将服务工单存储在独立 SQL 表中与存储在 Microsoft Dataverse 中的差异。团队希望获得内置的基于角色的安全性、窗体、视图和可复用验证，而不想先构建自定义应用层。
+question: 在此场景中，Dataverse 相比传统数据库的关键优势是什么？
+options:
+- id: a
+  text: 它阻止定义实体之间的关系。
+- id: b
+  text: 它只在本地桌面存储应用数据。
+- id: c
+  text: 它包含元数据、安全性和业务逻辑。
+- id: d
+  text: 它消除了规划类型或表结构的需要。
+explanation:
+  correct: Dataverse 不仅存储行，还提供元数据、关系、窗体、视图、基于角色的安全性和服务器端业务逻辑，适用于 Power Platform 应用。
+  wrong:
+    a: Dataverse 支持表之间的一对多和多对多关系。
+    b: Dataverse 是托管的云数据平台，不是本地桌面存储。
+    d: 制作者仍需对表、列数据类型和关系进行建模，以保持数据一致。

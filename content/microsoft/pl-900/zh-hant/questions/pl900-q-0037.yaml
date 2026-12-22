@@ -1,0 +1,20 @@
+id: pl900-q-0037
+exam: pl-900
+lang: zh-hant
+scenario: SharePoint 清單中儲存新的入職請求後，HR 希望招聘經理在 Microsoft Teams 中收到簡短提醒，並透過 Outlook 收到確認電子郵件。
+question: 哪種 Power Automate 方法適合這種跨服務工作流程？
+options:
+- id: a
+  text: 每晚開啟瀏覽器的桌面流程
+- id: b
+  text: 每週手動匯出試算表並通過電子郵件傳送
+- id: c
+  text: 用於 SharePoint、Teams 和 Outlook 的雲端流程
+- id: d
+  text: 不執行任何動作的 Power Pages 公開表單
+explanation:
+  correct: SharePoint、Teams 和 Outlook 都有受支援的雲端連接器，因此自動化雲端流程可在新清單項建立時觸發並立即傳送兩條通知。
+  wrong:
+    a: 已有雲端連接器可用於這三個服務，因此不需要脆弱的桌面 UI 自動化。
+    b: 每週手動匯出會造成延遲和重複工作，無法自動回應事件。
+    d: 公開網站不會在內部 SharePoint 項目新增時通知內部招聘經理。

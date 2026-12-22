@@ -1,0 +1,20 @@
+id: pl900-q-0045
+exam: pl-900
+lang: zh-hant
+scenario: 設施團隊希望員工使用固定格式的五個資料行表單報告椅子損壞，每次填寫步驟完全相同，也不需要後續追問。
+question: 為甚麼標準應用程式或表單可能比 Copilot Studio 代理更適合？
+options:
+- id: a
+  text: 代理不能在 Microsoft Teams 中執行。
+- id: b
+  text: 表單無法寫入 Dataverse 或 SharePoint。
+- id: c
+  text: 固定錄入不需要額外的聊天互動。
+- id: d
+  text: 代理只能在匿名公開網站上執行。
+explanation:
+  correct: 代理最適合處理多種自然語言問題和引導式對話。對於固定且確定性的資料輸入，標準應用程式或表單通常更清楚、更易維護。
+  wrong:
+    a: Copilot Studio 支援將代理發佈到 Microsoft Teams。
+    b: Power Apps 表單可原生連線 Dataverse、SharePoint 和其他受支援的資料來源。
+    d: Copilot Studio 代理也常用於經過身分驗證的內部員工。

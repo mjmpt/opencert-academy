@@ -1,0 +1,47 @@
+id: pl900-q-0012
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: Agent sessions are high, but users report outdated answers after a policy update. What should the owner do?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Update approved knowledge and rerun representative evaluations
+- id: b
+  text: Treat session volume as proof that answers are correct
+- id: c
+  text: Add every document in the tenant
+- id: d
+  text: Disable evaluation because users are active
+answer:
+- a
+explanation:
+  correct: Keep knowledge current and evaluate answer behavior after source changes.
+  wrong:
+    b: Adoption volume does not measure accuracy or freshness.
+    c: Adding every document can expose unrelated or unapproved information.
+    d: Evaluation helps detect quality changes after release.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe agent evaluation
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/knowledge-add-bing-custom-search
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - Keep answers current with your organization's latest content
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: pl900-q-0028
+exam: pl-900
+lang: de
+scenario: Ein Frontend-Entwicklungsteam erstellt bereits Web-Apps mit React und TypeScript in Visual Studio Code
+  und Git. Es möchte die App unter Power Platform-Governance, Microsoft Entra-Anmeldung und vorhandenen Connector-Richtlinien
+  hosten.
+question: Welche Power Apps-Funktion richtet sich an dieses code-first Szenario?
+options:
+- id: a
+  text: Dataverse business rules
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: Scheduled cloud flows
+- id: d
+  text: Agentenauswertungssätze
+explanation:
+  correct: Power Apps code apps ermöglichen Entwicklern, benutzerdefinierte Web-Frontends in gängigen code-first
+    IDEs und Frameworks zu erstellen und innerhalb der Authentifizierung, Connectors und Governance von Power Platform
+    zu betreiben.
+  wrong:
+    a: Business rules definieren No-Code-Datensatzlogik in Dataverse und hosten keine benutzerdefinierten React-Web-Apps.
+    c: Scheduled cloud flows führen wiederkehrende Hintergrundaufgaben aus und hosten kein Frontend-Webframework.
+    d: Agentenauswertungssätze testen Antworten von Copilot Studio-Agenten und nicht benutzerdefinierte Entwickler-Web-Apps.

@@ -1,0 +1,23 @@
+id: pl900-q-0048
+exam: pl-900
+lang: pt-br
+scenario: Um agente de RH tem uma ferramenta configurada para enviar uma solicitação formal de cancelamento de férias
+  ao sistema de folha de pagamento. Durante o teste, uma mensagem vaga aciona a ferramenta antes que o usuário confirme
+  as datas.
+question: Qual controle preventivo trata desse problema antes da publicação?
+options:
+- id: a
+  text: Remover fontes de conhecimento para agilizar as ações.
+- id: b
+  text: Exigir confirmação e testar caminhos de recusa.
+- id: c
+  text: Publicar amplamente para que usuários testem ao vivo.
+- id: d
+  text: Ampliar permissões para editar períodos bloqueados.
+explanation:
+  correct: Ferramentas que executam ações precisam de escopos de permissão restritos, validação de entrada obrigatória,
+    confirmação do usuário antes de mudanças importantes e testes de caminhos incompletos ou recusados.
+  wrong:
+    a: Remover fontes de conhecimento não impede uma chamada de ferramenta sem confirmação.
+    c: Uma publicação ampla em produção expõe registros reais de folha de pagamento a cancelamentos prematuros.
+    d: Ampliar as permissões da ferramenta aumenta o dano de um envio acidental.

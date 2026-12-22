@@ -1,0 +1,24 @@
+id: pl900-q-0037
+exam: pl-900
+lang: es
+scenario: Cuando se guarda una nueva solicitud de incorporación en una lista de SharePoint, Recursos Humanos
+  quiere enviar al gerente de contratación un aviso breve en Microsoft Teams y un correo de confirmación
+  por Outlook.
+question: ¿Qué enfoque de Power Automate se ajusta al flujo entre servicios?
+options:
+- id: a
+  text: Un flujo de escritorio que abre navegadores por la noche
+- id: b
+  text: Un correo semanal de exportación manual de una hoja de cálculo
+- id: c
+  text: Un flujo de nube para SharePoint, Teams y Outlook
+- id: d
+  text: Un formulario público de Power Pages sin acciones
+explanation:
+  correct: SharePoint, Teams y Outlook tienen conectores de nube compatibles. Un flujo de nube automatizado
+    puede iniciarse cuando se agrega el elemento a la lista y enviar ambos avisos.
+  wrong:
+    a: Un flujo de escritorio que se ejecuta por la noche no responde de inmediato a la creación del elemento
+      en SharePoint.
+    b: Una exportación manual semanal no envía los avisos cuando se guarda una solicitud nueva.
+    d: Un formulario sin acciones no envía los avisos a Teams y Outlook.

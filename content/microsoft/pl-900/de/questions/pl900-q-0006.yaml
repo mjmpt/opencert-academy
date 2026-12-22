@@ -1,0 +1,22 @@
+id: pl900-q-0006
+exam: pl-900
+lang: de
+scenario: Maker dürfen keinen genehmigten internen Connector mit einem nicht genehmigten externen Connector kombinieren.
+  Welche Steuerung sollte der Administrator prüfen?
+question: Welche Steuerung erfüllt diese Anforderung?
+options:
+- id: a
+  text: Dataverse-Formular
+- id: b
+  text: Model-driven app-Ansicht
+- id: c
+  text: Geplanter Flow
+- id: d
+  text: Data Loss Prevention-Richtlinie
+explanation:
+  correct: Eine Data Loss Prevention-Richtlinie steuert Connector-Kombinationen und Datenverschiebungen im festgelegten
+    Geltungsbereich.
+  wrong:
+    a: Ein Formular ist eine Oberfläche für die Arbeit mit Datensätzen, keine Connector-Richtlinie.
+    b: Eine Ansicht steuert angezeigte Datensätze, nicht Connector-Kombinationen.
+    c: Ein geplanter Flow führt Automatisierungen aus und regelt nicht die Connector-Nutzung von Makern.

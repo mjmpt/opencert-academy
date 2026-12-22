@@ -1,0 +1,27 @@
+id: pl900-q-0031
+exam: pl-900
+lang: es
+scenario: Una gerente de reclamaciones quiere una aplicación basada en modelos para revisar reclamaciones,
+  peritos y pagos. En vez de crear desde cero todas las tablas, relaciones, formularios y vistas, el creador
+  inicia con un plan generado por IA.
+question: ¿Por qué el enfoque asistido por IA empieza con el modelo de datos para una aplicación basada
+  en modelos?
+options:
+- id: a
+  text: Los formularios, las vistas y los menús se derivan de Dataverse
+- id: b
+  text: No pueden mostrar menús, gráficos ni paneles
+- id: c
+  text: Almacenan todos los registros en cookies del navegador
+- id: d
+  text: La IA solo genera hojas de estilos CSS personalizadas
+explanation:
+  correct: Una aplicación basada en modelos se organiza alrededor de su modelo de datos de Dataverse.
+    Generar y validar las tablas y relaciones primero permite que la plataforma presente formularios y
+    vistas coherentes.
+  wrong:
+    b: Las aplicaciones basadas en modelos sí pueden usar vistas, gráficos y paneles. No es una limitación
+      del enfoque.
+    c: Los registros de Dataverse no se guardan todos en cookies del navegador.
+    d: La creación asistida por IA puede preparar elementos de datos y aplicaciones. No se limita a generar
+      hojas de estilos.

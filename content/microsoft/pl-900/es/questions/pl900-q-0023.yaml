@@ -1,0 +1,24 @@
+id: pl900-q-0023
+exam: pl-900
+lang: es
+scenario: Un administrador detecta que un flujo de aprobación dejó de publicar actualizaciones hace dos
+  horas. La dirección también pregunta qué entornos consumen más recursos en el inquilino.
+question: ¿Qué combinación de fuentes de supervisión responde a ambas preguntas?
+options:
+- id: a
+  text: Los colores del tema de la aplicación y los marcadores del navegador de un usuario
+- id: b
+  text: El diagrama del esquema de tablas y los valores de elección de una columna
+- id: c
+  text: El historial de ejecuciones del flujo y los análisis de uso de los entornos
+- id: d
+  text: El nombre visible de la solución y la transcripción del chat del creador
+explanation:
+  correct: El historial de ejecuciones muestra resultados y errores de ejecuciones individuales. Los análisis
+    de entornos e inquilinos presentan tendencias de inventario, capacidad y uso.
+  wrong:
+    a: Los colores del tema y los marcadores personales no indican el resultado de un flujo ni el consumo
+      de recursos por entorno.
+    b: El esquema de tablas describe datos. No muestra errores de ejecución ni tendencias de consumo de
+      recursos.
+    d: El nombre de una solución y un chat de creador no son informes de ejecución y capacidad.

@@ -1,0 +1,23 @@
+id: pl900-q-0023
+exam: pl-900
+lang: pt-br
+scenario: Um administrador percebe que um flow automatizado de aprovação parou de publicar atualizações há duas
+  horas. A liderança também pergunta quais ambientes consomem mais recursos no tenant.
+question: Qual combinação de fontes de monitoramento responde às duas perguntas com precisão?
+options:
+- id: a
+  text: Cores do tema do aplicativo e favoritos do navegador de um usuário
+- id: b
+  text: Diagrama de esquema da tabela e valores de escolha das colunas
+- id: c
+  text: Histórico de execução dos flows e análise de uso dos ambientes
+- id: d
+  text: Nome de exibição da solução e transcrição do chat do maker
+explanation:
+  correct: O histórico de execução dos flows mostra resultados e detalhes de erros de cada execução para solução
+    de problemas. As análises de ambiente e tenant informam inventário, capacidade e tendências de uso.
+  wrong:
+    a: Configurações de tema e favoritos não contêm logs de falha de execução nem métricas de uso do tenant.
+    b: Metadados de esquema descrevem a estrutura dos dados, não execuções de flow nem consumo de capacidade.
+    d: Nomes de exibição e transcrições de chat não são fontes oficiais de diagnóstico de execução ou telemetria
+      de uso.

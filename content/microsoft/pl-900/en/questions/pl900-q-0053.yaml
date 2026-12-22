@@ -1,0 +1,47 @@
+id: pl900-q-0053
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: During an evaluation run, an IT agent fails a test case that expects it to call a password-status tool. Instead, it replies with generic text from an FAQ article.
+question: Which diagnostic focus best helps the maker fix the failure?
+options:
+- id: a
+  text: Extend session retention to 360 days.
+- id: b
+  text: Trace activity to check tool selection.
+- id: c
+  text: Replace tests with one simple prompt.
+- id: d
+  text: Publish the failing build for traffic.
+answer:
+- b
+explanation:
+  correct: Tracing which knowledge or tool the agent chose reveals why capability selection skipped the password-status tool so the maker can clarify instructions or tool descriptions.
+  wrong:
+    a: Longer log retention keeps history longer but does not explain or fix wrong tool selection.
+    c: Removing failing test cases hides the defect instead of correcting agent behavior.
+    d: Deploying a known failing agent sends broken responses to live employees.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe agent evaluation
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server
+  title: Add an MCP server to your agent as a tool (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Review the list of tools that appear
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

@@ -1,0 +1,24 @@
+id: pl900-q-0053
+exam: pl-900
+lang: es
+scenario: Durante una evaluación, un agente de TI no supera un caso que espera que use una herramienta
+  de estado de contraseña. En su lugar, responde con texto general de un artículo de preguntas frecuentes.
+question: ¿Qué enfoque de diagnóstico ayuda más al creador a corregir el fallo?
+options:
+- id: a
+  text: Extender la retención de sesiones a 360 días
+- id: b
+  text: Rastrear la actividad para comprobar la selección de herramientas
+- id: c
+  text: Sustituir las pruebas por una sola solicitud sencilla
+- id: d
+  text: Publicar la compilación que falló para recibir tráfico
+explanation:
+  correct: Rastrear qué origen de conocimiento o herramienta eligió el agente ayuda a entender por qué
+    omitió la herramienta de estado de contraseña y a aclarar las instrucciones o la descripción de la
+    herramienta.
+  wrong:
+    a: La retención de sesiones no explica por qué el agente seleccionó una respuesta de conocimiento
+      en lugar de la herramienta.
+    c: Una sola solicitud sencilla no analiza ni reproduce el fallo de selección de herramientas.
+    d: Publicar una compilación fallida no es una forma controlada de diagnosticar la selección de herramientas.

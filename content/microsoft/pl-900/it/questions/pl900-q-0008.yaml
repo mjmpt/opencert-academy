@@ -1,0 +1,22 @@
+id: pl900-q-0008
+exam: pl-900
+lang: it
+scenario: Un team che gestisce casi esamina record correlati tramite moduli, visualizzazioni e dashboard.
+  Quale tipo di app è più adatto?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: App canvas con navigazione disegnata manualmente
+- id: b
+  text: App basata su modello
+- id: c
+  text: Sito Power Pages
+- id: d
+  text: Flusso desktop
+explanation:
+  correct: Le app basate su modello usano tabelle e componenti Dataverse per lavorare con record correlati.
+  wrong:
+    a: Un’app canvas può farlo, ma l’esperienza descritta, costruita attorno ai componenti e ai dati,
+      corrisponde alle app basate su modello.
+    c: Power Pages fornisce un’esperienza tramite sito web.
+    d: Un flusso desktop automatizza l’interfaccia di un computer e non è un’app per la gestione dei casi.

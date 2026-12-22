@@ -1,0 +1,24 @@
+id: pl900-q-0012
+exam: pl-900
+lang: es
+scenario: Las sesiones del agente son numerosas, pero los usuarios informan que las respuestas siguen
+  citando una política anterior. ¿Qué debe hacer el propietario?
+question: ¿Qué acción atiende mejor el problema?
+options:
+- id: a
+  text: Actualizar el conocimiento aprobado y repetir evaluaciones representativas
+- id: b
+  text: Tratar el volumen de sesiones como prueba de que las respuestas son correctas
+- id: c
+  text: Agregar todos los documentos del inquilino
+- id: d
+  text: Desactivar la evaluación porque hay usuarios activos
+explanation:
+  correct: El propietario debe mantener el conocimiento actualizado y evaluar el comportamiento de las
+    respuestas después de cambiar las fuentes.
+  wrong:
+    b: El volumen de sesiones muestra actividad, no exactitud. Las respuestas deben evaluarse contra las
+      fuentes vigentes.
+    c: Agregar todos los documentos puede incluir contenido desactualizado o fuera del público previsto.
+    d: La actividad de los usuarios no reemplaza la evaluación. Debe comprobarse si el agente responde
+      con el contenido actualizado.

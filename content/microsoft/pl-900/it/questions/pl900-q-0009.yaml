@@ -1,0 +1,23 @@
+id: pl900-q-0009
+exam: pl-900
+lang: it
+scenario: Una nuova risposta di Forms deve avviare subito un flusso di lavoro che crea un record di tracciamento.
+  Quale tipo di flusso è adatto?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Flusso cloud automatizzato
+- id: b
+  text: Flusso cloud pianificato
+- id: c
+  text: Flusso cloud istantaneo
+- id: d
+  text: Flusso desktop
+explanation:
+  correct: Un flusso cloud automatizzato si avvia quando si verifica un evento in un servizio, ad esempio
+    una nuova risposta a un modulo.
+  wrong:
+    b: Un flusso pianificato si avvia in base all’ora.
+    c: Un flusso istantaneo richiede che un utente lo avvii.
+    d: Un flusso desktop automatizza un’interfaccia del computer e non è necessario per questo evento
+      cloud.

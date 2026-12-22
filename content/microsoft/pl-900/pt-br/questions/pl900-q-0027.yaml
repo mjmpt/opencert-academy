@@ -1,0 +1,23 @@
+id: pl900-q-0027
+exam: pl-900
+lang: pt-br
+scenario: Uma analista de negócios quer iniciar um projeto de vários componentes a partir de uma descrição escrita
+  do problema e de um diagrama de processo, para que a IA proponha funções de usuário, tabelas do Dataverse, aplicativos
+  e flows em conjunto antes da criação de ativos individuais.
+question: Qual recurso do Power Apps foi criado para esse fluxo de planejamento de ponta a ponta?
+options:
+- id: a
+  text: Plan agents no Power Apps
+- id: b
+  text: Modelos de tela do Canvas app
+- id: c
+  text: Gravadores do Power Automate Desktop
+- id: d
+  text: Conjuntos de opções de colunas do Dataverse
+explanation:
+  correct: Plans e plan agents analisam a descrição de um problema de negócios para criar um rascunho conjunto de
+    requisitos, funções de usuário, modelo de dados do Dataverse e componentes de solução recomendados.
+  wrong:
+    b: Modelos de Canvas app formatam telas individuais, mas não planejam funções, tabelas, flows e agentes juntos.
+    c: Gravadores de desktop capturam cliques em um aplicativo Windows, em vez de gerar um plano de solução.
+    d: Conjuntos de opções definem valores permitidos em uma coluna, não um plano completo com vários serviços.

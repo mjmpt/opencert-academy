@@ -1,0 +1,22 @@
+id: pl900-q-0037
+exam: pl-900
+lang: pt-br
+scenario: Quando uma nova solicitação de integração é salva em uma lista do SharePoint, o RH quer enviar ao gerente
+  de contratação um alerta curto no Microsoft Teams e um email de confirmação pelo Outlook.
+question: Qual abordagem do Power Automate atende a esse fluxo entre serviços?
+options:
+- id: a
+  text: Um Desktop flow que abre navegadores todas as noites
+- id: b
+  text: Um email semanal com exportação manual de planilha
+- id: c
+  text: Um Cloud flow para SharePoint, Teams e Outlook
+- id: d
+  text: Um formulário público do Power Pages sem ações
+explanation:
+  correct: SharePoint, Teams e Outlook têm connectors de nuvem compatíveis. Um Automated cloud flow pode ser iniciado
+    pelo novo item da lista e enviar os dois alertas imediatamente.
+  wrong:
+    a: A automação da interface do desktop é desnecessária e frágil quando há connectors de nuvem para os três serviços.
+    b: Exportações semanais manuais geram atraso e trabalho repetitivo, em vez de automatizar o evento.
+    d: Um site público não notifica gerentes de contratação internos quando um item interno do SharePoint é adicionado.

@@ -1,0 +1,20 @@
+id: pl900-q-0009
+exam: pl-900
+lang: ar
+scenario: ينبغي أن تبدأ استجابة جديدة من Forms فورا سير عمل ينشئ سجل تتبع. ما نمط التدفق المناسب؟
+question: أي خيار يلائم المتطلب؟
+options:
+- id: a
+  text: Automated cloud flow
+- id: b
+  text: Scheduled cloud flow
+- id: c
+  text: Instant cloud flow
+- id: d
+  text: Desktop flow
+explanation:
+  correct: يبدأ التدفق السحابي التلقائي عند وقوع حدث في خدمة، مثل وصول استجابة نموذج جديدة.
+  wrong:
+    b: يبدأ التدفق المجدول بناء على الوقت.
+    c: يتطلب التدفق الفوري أن يستدعيه مستخدم.
+    d: يؤتمت تدفق سطح المكتب واجهة كمبيوتر وليس مطلوبا لهذا الحدث السحابي.

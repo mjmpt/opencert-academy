@@ -1,0 +1,20 @@
+id: pl900-q-0013
+exam: pl-900
+lang: zh-hans
+scenario: 市政车队办公室使用不同电子表格跟踪车辆、维护日志和驾驶员分配。不同团队保留的副本不一致，管理人员希望有一个共享数据服务供应用复用，并内置验证规则。
+question: 哪项 Microsoft Power Platform 服务可提供此共享数据层？
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse 将业务记录组织在具有关系、元数据和可供多个应用复用的服务器端逻辑的表中。
+  wrong:
+    a: Power Pages 用于创建面向外部用户的网站。它可以显示 Dataverse 数据，但并不是底层共享数据平台。
+    c: Power Automate 跨服务运行触发器和操作，用于自动执行工作流，而不是充当核心关系数据存储。
+    d: Copilot Studio 创建对话式智能体，用于回答问题和调用工具，不能替代结构化应用数据库。

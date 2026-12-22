@@ -1,0 +1,20 @@
+id: pl900-q-0034
+exam: pl-900
+lang: zh-hant
+scenario: 2026 年 12 月 22 日，某團隊需要保留通過 Power Apps vibe 預覽版建立的差旅申請應用程式，並希望在 12 月 31 日之後繼續使用它。
+question: 哪項動作符合當前產品生命週期？
+options:
+- id: a
+  text: 在 12 月 31 日之前繼續於 Vibe 中編輯應用程式。
+- id: b
+  text: 等待到 1 月 1 日，屆時 Vibe 存取會恢復。
+- id: c
+  text: 原樣發佈 Vibe 應用程式，將其作為永久應用程式使用。
+- id: d
+  text: 在 12 月 31 日前遷移或下載，並測試替代版本。
+explanation:
+  correct: Microsoft 表示 2026 年 12 月 1 日至 31 日期間無法在 Vibe 中編輯，且 12 月 31 日後將無法存取。團隊可在截止日期前遷移或下載應用程式，然後先測試替代版本。
+  wrong:
+    a: 2026 年 12 月 1 日至 31 日期間無法在 Vibe 中編輯應用程式。
+    b: Microsoft 表示 2026 年 12 月 31 日後 Vibe 應用程式存取結束，不會在 1 月恢復。
+    c: Power Apps Vibe 正在退役，因此不能把原應用程式當作永久的 Vibe 應用程式。

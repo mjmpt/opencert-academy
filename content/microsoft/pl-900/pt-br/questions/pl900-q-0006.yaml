@@ -1,0 +1,22 @@
+id: pl900-q-0006
+exam: pl-900
+lang: pt-br
+scenario: Makers não podem combinar um connector interno aprovado com um connector externo não aprovado. Qual controle
+  o administrador deve revisar?
+question: Qual controle atende ao requisito?
+options:
+- id: a
+  text: Formulário do Dataverse
+- id: b
+  text: Exibição de um Model-driven app
+- id: c
+  text: Flow agendado
+- id: d
+  text: Política de prevenção contra perda de dados
+explanation:
+  correct: Uma política de prevenção contra perda de dados governa as combinações de connectors e a movimentação
+    de dados dentro do escopo definido.
+  wrong:
+    a: Um formulário é uma interface para interagir com registros, não uma política de connectors.
+    b: Uma exibição controla os registros apresentados, não a combinação de connectors.
+    c: Um flow agendado executa automação, mas não governa o uso de connectors pelos makers.

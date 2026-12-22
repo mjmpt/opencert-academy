@@ -1,0 +1,25 @@
+id: pl900-q-0008
+exam: pl-900
+lang: es
+scenario: Un equipo de casos revisa registros relacionados mediante formularios, vistas y paneles. ¿Qué
+  tipo de aplicación se ajusta mejor?
+question: ¿Qué opción debe considerar el equipo?
+options:
+- id: a
+  text: Una aplicación de lienzo con navegación dibujada manualmente
+- id: b
+  text: Una aplicación basada en modelos
+- id: c
+  text: Un sitio de Power Pages
+- id: d
+  text: Un flujo de escritorio
+explanation:
+  correct: Las aplicaciones basadas en modelos usan tablas y componentes de Dataverse para trabajar con
+    registros relacionados.
+  wrong:
+    a: Una aplicación de lienzo permite diseñar una interfaz a medida, pero el escenario se centra en
+      formularios, vistas y datos relacionados.
+    c: Power Pages ofrece sitios web para interacciones empresariales externas. No es la mejor opción
+      para el trabajo interno descrito.
+    d: Un flujo de escritorio automatiza una interfaz de usuario. No ofrece el espacio de trabajo de revisión
+      solicitado.

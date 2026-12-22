@@ -1,0 +1,26 @@
+id: pl900-q-0026
+exam: pl-900
+lang: fr
+scenario: Un créateur propose une application pilotée par modèle pour gérer des contrats fournisseurs,
+  mais l'organisation stocke les contrats uniquement dans un partage de fichiers hérité et refuse de créer
+  des tables Dataverse.
+question: Pourquoi une application pilotée par modèle ne convient-elle pas dans ce contexte ?
+options:
+- id: a
+  text: Elle nécessite Dataverse comme modèle de données.
+- id: b
+  text: Elle ne fournit pas de sécurité par rôle sur les tables.
+- id: c
+  text: Elle ne peut pas afficher des listes d'enregistrements dans un navigateur.
+- id: d
+  text: Elle fonctionne uniquement sur les écrans de téléphone mobile.
+explanation:
+  correct: Les applications pilotées par modèle sont construites directement à partir des tables, relations,
+    formulaires, vues et tableaux de bord Dataverse. Sans Dataverse, cette architecture d'application
+    n'est pas prise en charge.
+  wrong:
+    b: Les applications pilotées par modèle s'intègrent à la sécurité Dataverse fondée sur les rôles.
+    c: Les applications pilotées par modèle sont adaptées aux vues de bureau dans le navigateur pour des
+      enregistrements structurés et associés.
+    d: Les applications pilotées par modèle s'adaptent aux navigateurs web et aux appareils mobiles, et
+      ne sont pas limitées aux téléphones.

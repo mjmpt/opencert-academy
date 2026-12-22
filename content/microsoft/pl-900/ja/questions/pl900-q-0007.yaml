@@ -1,0 +1,16 @@
+id: pl900-q-0007
+exam: pl-900
+lang: ja
+scenario: "倉庫スタッフは、商品の状態と数量を独自の手順で入力できるスマートフォン画面を必要としています。どのアプリタイプが適していますか。"
+question: "要件に最も適した選択肢はどれですか。"
+options:
+  - { id: a, text: "キャンバスアプリ" }
+  - { id: b, text: "モデル駆動型アプリ" }
+  - { id: c, text: "Power Pagesサイト" }
+  - { id: d, text: "Copilot Studioエージェント" }
+explanation:
+  correct: "キャンバスアプリを使用すると、作成者はワークフローに合わせて画面とコントロールを自由に設計できます。"
+  wrong:
+    b: "モデル駆動型アプリは、Dataverseのデータと関連レコードのコンポーネントを重視します。"
+    c: "Power PagesはWebサイトエクスペリエンスを提供します。"
+    d: "Copilot Studioは会話型エージェントを作成します。"

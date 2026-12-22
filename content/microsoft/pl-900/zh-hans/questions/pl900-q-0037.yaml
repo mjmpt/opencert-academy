@@ -1,0 +1,20 @@
+id: pl900-q-0037
+exam: pl-900
+lang: zh-hans
+scenario: SharePoint 列表中保存新的入职请求后，HR 希望招聘经理在 Microsoft Teams 中收到简短提醒，并通过 Outlook 收到确认邮件。
+question: 哪种 Power Automate 方法适合这种跨服务工作流？
+options:
+- id: a
+  text: 每晚打开浏览器的桌面流
+- id: b
+  text: 每周手动导出电子表格并通过邮件发送
+- id: c
+  text: 用于 SharePoint、Teams 和 Outlook 的云流
+- id: d
+  text: 不执行任何操作的 Power Pages 公共表单
+explanation:
+  correct: SharePoint、Teams 和 Outlook 都有受支持的云连接器，因此自动化云流可在新列表项创建时触发并立即发送两条通知。
+  wrong:
+    a: 已有云连接器可用于这三个服务，因此不需要脆弱的桌面 UI 自动化。
+    b: 每周手动导出会造成延迟和重复工作，无法自动响应事件。
+    d: 公共网站不会在内部 SharePoint 项目新增时通知内部招聘经理。

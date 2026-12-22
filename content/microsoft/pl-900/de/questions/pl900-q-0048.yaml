@@ -1,0 +1,22 @@
+id: pl900-q-0048
+exam: pl-900
+lang: de
+scenario: Ein HR-Agent verfügt über ein Tool, das im Abrechnungssystem einen formellen Antrag auf Stornierung von
+  Urlaub einreichen kann. Im Test löst eine vage Benutzeranfrage das Tool aus, bevor der Benutzer die Termine bestätigt.
+question: Welche Schutzmaßnahme behebt das Problem vor der Veröffentlichung?
+options:
+- id: a
+  text: Wissensquellen entfernen, damit Aktionen schneller laufen.
+- id: b
+  text: Bestätigung verlangen und Ablehnungspfade testen.
+- id: c
+  text: Den Agenten breit veröffentlichen und live testen lassen.
+- id: d
+  text: Berechtigungen auf gesperrte Zeiträume ausweiten.
+explanation:
+  correct: Tools, die Aktionen ausführen, benötigen eng begrenzte Berechtigungen, erforderliche Eingabevalidierung,
+    Benutzerbestätigung vor folgenreichen Änderungen und Tests für unvollständige oder abgelehnte Pfade.
+  wrong:
+    a: Das Entfernen von Wissensquellen verhindert keinen unbestätigten Toolaufruf.
+    c: Eine breite Liveveröffentlichung setzt echte Abrechnungsdaten vorzeitigen Stornierungen aus.
+    d: Erweiterte Toolberechtigungen erhöhen den Schaden einer versehentlichen Übermittlung.

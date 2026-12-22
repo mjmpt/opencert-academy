@@ -1,0 +1,26 @@
+id: pl900-q-0013
+exam: pl-900
+lang: it
+scenario: L’ufficio municipale che gestisce i veicoli registra mezzi, interventi di manutenzione e assegnazioni
+  degli autisti in fogli di calcolo distinti. I team mantengono copie incoerenti e i responsabili vogliono
+  un unico servizio dati condiviso che le app possano riutilizzare, con regole di convalida integrate.
+question: Quale servizio di Microsoft Power Platform fornisce questo livello dati condiviso?
+options:
+- id: a
+  text: Power Pages
+- id: b
+  text: Microsoft Dataverse
+- id: c
+  text: Power Automate
+- id: d
+  text: Copilot Studio
+explanation:
+  correct: Microsoft Dataverse organizza i record aziendali in tabelle con relazioni, metadati e logica
+    lato server riutilizzabile da più app.
+  wrong:
+    a: Power Pages crea siti web rivolti agli utenti esterni. Può mostrare dati Dataverse, ma non è la
+      piattaforma dati condivisa sottostante.
+    c: Power Automate esegue trigger e azioni tra servizi. Automatizza i flussi di lavoro, ma non funge
+      da archivio dati relazionale centrale.
+    d: Copilot Studio crea agenti conversazionali che rispondono alle domande e richiamano strumenti.
+      Non sostituisce un database strutturato per le app.

@@ -1,0 +1,21 @@
+id: pl900-q-0024
+exam: pl-900
+lang: zh-hans
+scenario: 一个部门将其应用、表和流打包在 Power Platform 解决方案中，并希望使用可重复、由管理员治理的方式，将经过测试的更改从开发环境提升到测试环境，再到生产环境，而不必手动导出
+  ZIP 文件。
+question: 哪项 Power Platform 功能支持这种分阶段部署路径？
+options:
+- id: a
+  text: Dataverse 查找列
+- id: b
+  text: DLP 连接器组
+- id: c
+  text: 画布应用库
+- id: d
+  text: Power Platform 管道
+explanation:
+  correct: 管道提供内置 ALM 部署路径，可在集中治理下将打包的解决方案通过已配置的环境阶段进行迁移。
+  wrong:
+    a: 查找列用于关联 Dataverse 表中的相关记录，不能部署解决方案。
+    b: DLP 策略限制制作者可以组合哪些连接器，不负责协调环境提升。
+    c: 库用于在画布应用屏幕上显示项目列表，与发布管理无关。

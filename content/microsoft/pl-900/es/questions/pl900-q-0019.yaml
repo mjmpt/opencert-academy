@@ -1,0 +1,26 @@
+id: pl900-q-0019
+exam: pl-900
+lang: es
+scenario: Tres aplicaciones de Power Apps actualizan la misma tabla Work Order de Dataverse. El gerente
+  de operaciones exige que cada vez que el estado cambie a Deferred se indique un motivo, independientemente
+  de la aplicación que envíe el cambio.
+question: ¿Dónde debe aplicar el creador este requisito para que se cumpla en las tres aplicaciones?
+options:
+- id: a
+  text: En la fórmula de visibilidad de un botón de una sola aplicación de lienzo
+- id: b
+  text: En el orden de clasificación de la vista de órdenes activas
+- id: c
+  text: En una hoja de cálculo personal para exportar métricas mensuales
+- id: d
+  text: Como lógica de negocio del lado del servidor en la tabla de Dataverse
+explanation:
+  correct: La lógica de negocio en la tabla se aplica a los registros escritos en esa tabla y evita duplicar
+    la regla en distintas pantallas de aplicaciones.
+  wrong:
+    a: Una fórmula de una pantalla solo controla esa aplicación. Las otras aplicaciones podrían guardar
+      el cambio sin el motivo.
+    b: El orden de una vista cambia la presentación de los registros, pero no exige un motivo al actualizar
+      una orden.
+    c: Una hoja de cálculo personal no aplica una regla en Dataverse cuando cualquiera de las tres aplicaciones
+      actualiza un registro.

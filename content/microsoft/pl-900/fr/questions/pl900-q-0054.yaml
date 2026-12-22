@@ -1,0 +1,27 @@
+id: pl900-q-0054
+exam: pl-900
+lang: fr
+scenario: Deux semaines après le lancement, le propriétaire RH met à jour le PDF sur les congés utilisé
+  comme source de connaissances et affine les instructions de transfert vers un humain.
+question: Que doit faire le propriétaire ensuite pour confirmer que l'agent répond toujours aux attentes
+  de qualité ?
+options:
+- id: a
+  text: Supposer que les réponses se sont améliorées sans effectuer de test.
+- id: b
+  text: Relancer la suite sur différents types d'instructions.
+- id: c
+  text: Supprimer la suite de tests après le premier lancement.
+- id: d
+  text: Désactiver le transfert vers un humain pour garder les conversations dans l'agent.
+explanation:
+  correct: La modification des sources de connaissances ou des instructions peut changer les réponses
+    dans de nombreux scénarios. Relancer la suite d'évaluation confirme le comportement attendu avant
+    la publication des changements.
+  wrong:
+    a: Les mises à jour des connaissances peuvent modifier les faits récupérés et interagir de façon inattendue
+      avec les instructions révisées.
+    c: Les suites d'évaluation sont des ressources de régression continues, pas des listes de contrôle
+      ponctuelles de lancement.
+    d: La suppression des chemins de transfert bloque les utilisateurs lorsque l'agent rencontre une demande
+      non prise en charge ou sensible.

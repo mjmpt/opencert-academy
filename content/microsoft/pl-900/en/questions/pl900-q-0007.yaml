@@ -1,0 +1,47 @@
+id: pl900-q-0007
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Warehouse staff need a phone screen with a custom sequence for entering item condition and quantity. Which app type fits?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Canvas app
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages site
+- id: d
+  text: Copilot Studio agent
+answer:
+- a
+explanation:
+  correct: A canvas app lets the maker tailor screens and controls around a workflow.
+  wrong:
+    b: A model-driven app emphasizes Dataverse data and related record components.
+    c: Power Pages provides website experiences.
+    d: Copilot Studio creates conversational agents.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe use cases for and capabilities of canvas apps
+- url: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - blank design surface
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

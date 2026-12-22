@@ -1,0 +1,24 @@
+id: pl900-q-0049
+exam: pl-900
+lang: it
+scenario: Un maker aggiorna le istruzioni e i collegamenti alle conoscenze di un agente di supporto IT
+  in Copilot Studio. I dipendenti che conversano con l’agente in Microsoft Teams continuano a ricevere
+  le vecchie risposte.
+question: Qual è il motivo più probabile per cui i dipendenti non vedono ancora il comportamento aggiornato?
+options:
+- id: a
+  text: Le modifiche in bozza scadono dopo cinque minuti se non vengono salvate.
+- id: b
+  text: Teams non può mostrare origini di conoscenza aggiornate.
+- id: c
+  text: Le modifiche restano in bozza finché non vengono pubblicate nei canali.
+- id: d
+  text: Gli utenti devono reinstallare Power Apps in locale.
+explanation:
+  correct: Le modifiche in bozza in Copilot Studio sono separate dall’agente attivo. Gli utenti nei canali
+    pubblicati, come Microsoft Teams, vedono gli aggiornamenti solo dopo che il maker pubblica di nuovo.
+  wrong:
+    a: Le modifiche salvate in bozza restano in Copilot Studio senza bisogno di esportarle.
+    b: Teams mostra le istruzioni e le conoscenze aggiornate dopo la pubblicazione della nuova versione
+      dell’agente.
+    d: Reinstallare Power Apps non incide su un agente di Copilot Studio pubblicato in Teams.

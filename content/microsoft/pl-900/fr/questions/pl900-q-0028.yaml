@@ -1,0 +1,27 @@
+id: pl900-q-0028
+exam: pl-900
+lang: fr
+scenario: Une équipe d'ingénierie front-end crée déjà des applications web en React et TypeScript avec
+  Visual Studio Code et Git. Elle souhaite héberger l'application sous la gouvernance Power Platform,
+  avec l'authentification Microsoft Entra et les stratégies de connecteurs existantes.
+question: Quelle capacité Power Apps cible ce scénario de développement avec du code ?
+options:
+- id: a
+  text: Règles métier Dataverse
+- id: b
+  text: Applications de code Power Apps
+- id: c
+  text: Flux de cloud planifiés
+- id: d
+  text: Suites d'évaluation d'agent
+explanation:
+  correct: Les applications de code Power Apps permettent aux développeurs de créer des interfaces web
+    personnalisées dans des environnements de développement et des frameworks de code standard, tout en
+    les exécutant avec l'authentification, les connecteurs et la gouvernance de Power Platform.
+  wrong:
+    a: Les règles métier définissent une logique sans code sur les enregistrements Dataverse au lieu d'héberger
+      des applications web personnalisées en React.
+    c: Les flux de cloud planifiés exécutent des tâches d'arrière-plan selon une récurrence au lieu d'héberger
+      une interface web.
+    d: Les suites d'évaluation testent les réponses d'agents Copilot Studio, et non les applications web
+      personnalisées destinées aux développeurs.

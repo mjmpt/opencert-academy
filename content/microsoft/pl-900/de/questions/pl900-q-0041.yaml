@@ -1,0 +1,23 @@
+id: pl900-q-0041
+exam: pl-900
+lang: de
+scenario: Ein Maker gibt der KI-Unterstützung in Power Automate den Prompt, das Betriebsteam in Teams zu benachrichtigen,
+  wenn ein SharePoint-Ticket mit hoher Priorität erstellt wird. Der Assistent erzeugt einen Flow-Entwurf mit Trigger,
+  Bedingung und Teams-Aktion.
+question: Was muss der Maker als Nächstes tun, bevor der Flow für Live-Tickets aktiviert wird?
+options:
+- id: a
+  text: Verbindungen, Website, Regeln und Kanal prüfen.
+- id: b
+  text: Den Trigger entfernen, damit Bedingungen endlos laufen.
+- id: c
+  text: Den Flow ohne Prüfung der Parameter aktivieren.
+- id: d
+  text: Den Flow anonymen externen Benutzern zum Bearbeiten freigeben.
+explanation:
+  correct: KI-Entwürfe schlagen eine Struktur vor. Der Maker muss Verbindungsreferenzen, Listenkennungen, die Prioritätsbedingung
+    und den Zielkanal in Teams konfigurieren und prüfen.
+  wrong:
+    b: Jeder Cloud-Flow benötigt einen gültigen Trigger, der die Ausführung startet.
+    c: Ungeprüfte Parameter und fehlende Verbindungen führen zu Laufzeitfehlern oder Meldungen an den falschen Ort.
+    d: Anonyme Bearbeitungsrechte legen Organisationsworkflows offen und verletzen die Zugriffsgovernance.

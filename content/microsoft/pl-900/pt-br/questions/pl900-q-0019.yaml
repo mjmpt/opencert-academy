@@ -1,0 +1,23 @@
+id: pl900-q-0019
+exam: pl-900
+lang: pt-br
+scenario: Três aplicativos Power Apps diferentes atualizam a mesma tabela Work Order do Dataverse. O gerente de
+  operações exige que, quando o status de uma ordem de serviço mudar para Deferred, seja informado o motivo, independentemente
+  do aplicativo usado.
+question: Onde o maker deve impor esse requisito para que ele se aplique de forma consistente aos três aplicativos?
+options:
+- id: a
+  text: Na fórmula de visibilidade de um botão em uma tela de Canvas app
+- id: b
+  text: Na ordem de classificação da exibição de ordens ativas
+- id: c
+  text: Em uma planilha pessoal usada para exportar métricas mensais
+- id: d
+  text: Como lógica de negócios do Dataverse no servidor, na tabela
+explanation:
+  correct: A lógica de negócios no nível da tabela do Dataverse é executada de forma consistente para registros
+    gravados nela, evitando a duplicação da regra em telas diferentes.
+  wrong:
+    a: A lógica colocada apenas em uma tela de Canvas app não protege os registros atualizados nos outros dois aplicativos.
+    b: Uma View controla quais registros e colunas aparecem e como são ordenados. Ela não valida valores de campos.
+    c: Uma planilha offline não impõe validação quando usuários gravam registros no Dataverse.

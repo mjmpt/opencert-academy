@@ -1,0 +1,22 @@
+id: pl900-q-0054
+exam: pl-900
+lang: de
+scenario: Zwei Wochen nach dem Start aktualisiert die HR-Verantwortliche das PDF mit Urlaubsrichtlinien, das als
+  Wissensquelle dient, und überarbeitet die Eskalationsanweisungen des Agenten.
+question: Was sollte sie als Nächstes tun, um die Qualitätsanforderungen weiterhin zu bestätigen?
+options:
+- id: a
+  text: Ohne Test annehmen, dass sich die Antworten verbessert haben.
+- id: b
+  text: Die Testreihe mit verschiedenen Prompttypen erneut ausführen.
+- id: c
+  text: Die Testreihe nach der ersten Veröffentlichung löschen.
+- id: d
+  text: Eskalation deaktivieren, damit alle Gespräche im Agenten bleiben.
+explanation:
+  correct: Aktualisierungen von Wissensquellen oder Anweisungen können Antworten in vielen Szenarien verändern.
+    Eine erneute Ausführung der Auswertungsreihe bestätigt das erwartete Verhalten vor der Veröffentlichung.
+  wrong:
+    a: Wissensänderungen können abgerufene Fakten ändern und unerwartet mit überarbeiteten Anweisungen zusammenwirken.
+    c: Auswertungsreihen sind laufende Regressionstests und keine einmaligen Checklisten für den Start.
+    d: Ohne Eskalationspfade bleiben Benutzer mit nicht unterstützten oder sensiblen Anfragen im Agenten stecken.

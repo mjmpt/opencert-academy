@@ -1,0 +1,23 @@
+id: pl900-q-0004
+exam: pl-900
+lang: es
+scenario: Un coordinador necesita una lista de solicitudes abiertas ordenada por antigüedad. ¿Qué componente
+  debe configurar el creador?
+question: ¿Qué opción se ajusta mejor a la tarea?
+options:
+- id: a
+  text: Una regla de negocio
+- id: b
+  text: Una relación
+- id: c
+  text: Una vista
+- id: d
+  text: Un conector
+explanation:
+  correct: Una vista puede seleccionar y presentar registros y columnas para una tarea de revisión.
+  wrong:
+    a: Una regla de negocio puede aplicar lógica a los datos del formulario, pero no está diseñada para
+      presentar una lista ordenada de registros.
+    b: Una relación conecta tablas y registros relacionados. No define una lista de solicitudes abiertas
+      ordenada por antigüedad.
+    d: Un conector permite que una aplicación o un flujo use un servicio. No configura la lista de registros.

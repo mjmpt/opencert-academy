@@ -1,0 +1,26 @@
+id: pl900-q-0021
+exam: pl-900
+lang: it
+scenario: Un team finanziario crea e modifica le app di fatturazione operative nell’ambiente predefinito
+  del tenant. Ieri, una modifica di prova ha interrotto i pagamenti reali ai fornitori durante l’orario
+  di lavoro.
+question: Quale pratica di governance evita più direttamente che le modifiche sperimentali interrompano
+  le operazioni in produzione?
+options:
+- id: a
+  text: Concedere a tutti i diritti di System Administrator.
+- id: b
+  text: Usare ambienti distinti per sviluppo, test e produzione.
+- id: c
+  text: Disabilitare la cronologia delle esecuzioni dei flussi per nascondere gli errori di test.
+- id: d
+  text: Aggiungere “Produzione” ai nomi visualizzati delle app operative.
+explanation:
+  correct: Gli ambienti dedicati isolano risorse, dati e accessi in base alla fase del ciclo di vita,
+    mantenendo gli esperimenti dei maker separati dai carichi di lavoro di produzione.
+  wrong:
+    a: Diritti amministrativi estesi aumentano il rischio di modifiche accidentali o non autorizzate nell’ambiente
+      operativo.
+    c: Nascondere la cronologia delle esecuzioni rimuove informazioni utili alla risoluzione dei problemi,
+      ma non evita le interruzioni in produzione.
+    d: Rinominare un’app non isola i suoi dati, le connessioni o le autorizzazioni dagli altri maker.

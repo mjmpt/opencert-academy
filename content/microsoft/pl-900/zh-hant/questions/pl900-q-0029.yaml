@@ -1,0 +1,20 @@
+id: pl900-q-0029
+exam: pl-900
+lang: zh-hant
+scenario: 沒有編程背景的部門協調員在 Power Apps 中建立設備借用畫布應用程式。他們希望先用日常語言描述要追蹤的項目，而不是手動放置控制項。
+question: 透過對話建立畫布應用程式時，Copilot 首先產生甚麼？
+options:
+- id: a
+  text: 包含範例資料列的 Dataverse 資料表草稿
+- id: b
+  text: 具有自訂網域的公開 Power Pages 網站
+- id: c
+  text: 已編譯的桌面可執行安裝程序
+- id: d
+  text: 阻止非業務連接器的 DLP 策略
+explanation:
+  correct: 使用自然語言和 Copilot 建立畫布應用程式時，Copilot 會先建議一個 Dataverse 資料表結構，其中包含支撐產生應用程式的資料行和範例資料列。
+  wrong:
+    b: 畫布應用程式建立中的 Copilot 不會註冊 DNS 域或建立外部 Power Pages 網站。
+    c: Power Apps 建置代管在雲中的業務應用程式，不產生獨立桌面可執行程序。
+    d: DLP 策略由管理員設定，不會由應用程式提示自動產生。

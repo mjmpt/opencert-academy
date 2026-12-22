@@ -1,0 +1,26 @@
+id: pl900-q-0026
+exam: pl-900
+lang: es
+scenario: Un creador propone una aplicación basada en modelos para administrar contratos de proveedores,
+  pero la organización almacena los contratos únicamente en un recurso compartido de archivos heredado
+  y se niega a crear tablas de Dataverse.
+question: ¿Por qué una aplicación basada en modelos no se ajusta a esta restricción?
+options:
+- id: a
+  text: Requiere Dataverse como modelo de datos
+- id: b
+  text: No admite seguridad basada en roles para las tablas
+- id: c
+  text: No puede mostrar listas de registros en un navegador
+- id: d
+  text: Solo funciona en pantallas de teléfonos móviles
+explanation:
+  correct: Las aplicaciones basadas en modelos se construyen sobre tablas, relaciones, formularios, vistas
+    y paneles de Dataverse. Sin Dataverse no se admite esa arquitectura de aplicación.
+  wrong:
+    b: La seguridad basada en roles es compatible con los datos de Dataverse. El obstáculo en este escenario
+      es que no se permite usar Dataverse.
+    c: Las aplicaciones basadas en modelos pueden presentar registros en el navegador; esa no es la restricción
+      descrita.
+    d: No están limitadas a pantallas de teléfono. La restricción es que el modelo de datos requerido
+      no está disponible.

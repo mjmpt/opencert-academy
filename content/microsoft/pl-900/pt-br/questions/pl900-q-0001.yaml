@@ -1,0 +1,21 @@
+id: pl900-q-0001
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de serviços precisa de uma interface para executar tarefas e de um alerta automático quando
+  uma inspeção falhar. Qual combinação atende ao pedido?
+question: Qual opção atende melhor ao requisito?
+options:
+- id: a
+  text: Power Apps e Power Automate
+- id: b
+  text: Power Pages e Dataverse
+- id: c
+  text: Copilot Studio e Power Pages
+- id: d
+  text: Dataverse e uma exibição
+explanation:
+  correct: Power Apps pode fornecer a interface da tarefa, enquanto Power Automate executa a ação de acompanhamento.
+  wrong:
+    b: Power Pages fornece um site e Dataverse armazena dados, mas nenhum dos dois, sozinho, fornece o par solicitado.
+    c: Copilot Studio cria agentes de conversa, e Power Pages cria sites.
+    d: Dataverse armazena registros e as exibições os apresentam. Eles não fornecem as duas funções pedidas.

@@ -1,0 +1,26 @@
+id: pl900-q-0032
+exam: pl-900
+lang: fr
+scenario: Un assistant d'IA crée une ébauche d'application pilotée par modèle pour l'intégration des ressources
+  humaines, avec une table Employé et une table Tâche. Un utilisateur de test, qui ne devrait voir que
+  les tâches de son service, peut actuellement ouvrir des enregistrements de toute l'entreprise.
+question: Que doit configurer le créateur pour corriger cette exposition avant la mise en service ?
+options:
+- id: a
+  text: Configurer des rôles de sécurité selon le principe du moindre privilège.
+- id: b
+  text: Retirer la table Tâche du tableau de bord.
+- id: c
+  text: Modifier le titre du formulaire pour masquer les services.
+- id: d
+  text: Supprimer les enregistrements d'exemple avant la mise en service.
+explanation:
+  correct: Les ébauches d'IA n'appliquent pas automatiquement les frontières de données de l'organisation.
+    Les rôles de sécurité Dataverse contrôlent les enregistrements que chaque utilisateur peut lire ou
+    modifier et doivent être testés avec de vrais comptes utilisateur.
+  wrong:
+    b: Masquer une table dans un graphique n'empêche pas les utilisateurs d'accéder aux enregistrements
+      sous-jacents.
+    c: Les titres des formulaires sont des étiquettes d'affichage et ne contrôlent pas l'accès.
+    d: La suppression des données d'exemple ne modifie pas les autorisations de rôle pour les lignes réelles
+      de production.

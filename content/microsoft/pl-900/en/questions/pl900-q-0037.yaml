@@ -1,0 +1,47 @@
+id: pl900-q-0037
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: When a new onboarding request is saved to a SharePoint list, HR wants the hiring manager to receive a concise alert in Microsoft Teams and a confirmation email through Outlook.
+question: Which Power Automate approach fits this cross-service workflow?
+options:
+- id: a
+  text: A desktop flow opening browsers nightly
+- id: b
+  text: A weekly manual spreadsheet export email
+- id: c
+  text: A cloud flow for SharePoint, Teams, and Outlook
+- id: d
+  text: A Power Pages public form with no actions
+answer:
+- c
+explanation:
+  correct: SharePoint, Teams, and Outlook all have supported cloud connectors, so an automated cloud flow can trigger on the new list item and send both alerts immediately.
+  wrong:
+    a: Desktop UI automation is unnecessary and fragile when cloud connectors already exist for all three services.
+    b: Manual weekly exports introduce delay and repetitive work instead of automating the event.
+    d: A public website does not notify internal hiring managers when an internal SharePoint item is added.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe Power Automate use cases for approvals, Microsoft Teams, Outlook, SharePoint, Forms, and document automation
+- url: https://learn.microsoft.com/en-us/power-automate/triggers-introduction
+  title: Triggers in Power Automate cloud flows (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Start triggers automatically, instantly or manually, or on a schedule
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

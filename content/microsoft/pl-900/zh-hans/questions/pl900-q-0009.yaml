@@ -1,0 +1,20 @@
+id: pl900-q-0009
+exam: pl-900
+lang: zh-hans
+scenario: 有新 Forms 回复时，应立即启动工作流并创建跟踪记录。哪种流模式适合？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 自动化云流
+- id: b
+  text: 计划云流
+- id: c
+  text: 即时云流
+- id: d
+  text: 桌面流
+explanation:
+  correct: 自动化云流会在服务事件发生时启动，例如收到新表单回复。
+  wrong:
+    b: 计划流根据时间启动。
+    c: 即时流需要用户主动调用。
+    d: 桌面流自动执行计算机界面，不适用于此云事件。

@@ -1,0 +1,26 @@
+id: pl900-q-0053
+exam: pl-900
+lang: it
+scenario: Durante una valutazione, un agente IT non supera un caso di test che si aspetta una chiamata
+  allo strumento per controllare lo stato della password. Invece, l’agente risponde con testo generico
+  tratto da un articolo di FAQ.
+question: Quale verifica diagnostica aiuta maggiormente il maker a correggere l’errore?
+options:
+- id: a
+  text: Estendere la conservazione delle sessioni a 360 giorni.
+- id: b
+  text: Tracciare l’attività per controllare la selezione dello strumento.
+- id: c
+  text: Sostituire i test con una singola richiesta semplice.
+- id: d
+  text: Pubblicare la compilazione non riuscita per ricevere traffico.
+explanation:
+  correct: Tracciare la conoscenza o lo strumento scelto dall’agente rivela perché la selezione delle
+    funzionalità ha ignorato lo strumento per lo stato della password. Il maker può quindi chiarire le
+    istruzioni o le descrizioni degli strumenti.
+  wrong:
+    a: Una conservazione più lunga mantiene la cronologia più a lungo, ma non spiega né corregge la selezione
+      errata dello strumento.
+    c: Rimuovere i casi di test non riusciti nasconde il difetto invece di correggere il comportamento
+      dell’agente.
+    d: Distribuire un agente noto come difettoso invia risposte errate ai dipendenti reali.

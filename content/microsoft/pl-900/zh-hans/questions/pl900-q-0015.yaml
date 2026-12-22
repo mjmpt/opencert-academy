@@ -1,0 +1,20 @@
+id: pl900-q-0015
+exam: pl-900
+lang: zh-hans
+scenario: 一支经验有限的小型运营团队希望根据自然语言描述，加快数据表、应用布局和工作流步骤的初步编写，同时在发布前保留人工审查。
+question: 哪项说法最能说明 Power Platform 中 Copilot 和生成式 AI 功能的业务价值？
+options:
+- id: a
+  text: 它们会移除安全角色和权限。
+- id: b
+  text: 它们会取代测试和变更审批。
+- id: c
+  text: 它们会把所有桌面应用转换为 Web API。
+- id: d
+  text: 它们能帮助制作者用自然语言起草解决方案。
+explanation:
+  correct: Copilot 和生成式 AI 功能让制作者能够从自然语言提示更快开始并迭代草稿，但制作者仍须审查逻辑、安全性和准确性。
+  wrong:
+    a: 安全角色和数据权限仍然必需。AI 功能不会移除授权控制。
+    b: 生成的组件只是草稿。团队仍需测试行为、验证数据规则并批准发布。
+    c: 生成式 AI 不会自动将任意桌面程序转换为受支持的 Web API。

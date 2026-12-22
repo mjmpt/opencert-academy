@@ -1,0 +1,20 @@
+id: pl900-q-0005
+exam: pl-900
+lang: zh-hant
+scenario: 使用者可以建立應用程式，卻無法讀取 Dataverse 記錄。最可能的解釋是甚麼？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 正式環境會阻止所有製作者存取資料
+- id: b
+  text: 必須將使用者新增到每個檢視表
+- id: c
+  text: 環境製作者存取權限不會自動授予 Dataverse 資料權限
+- id: d
+  text: 存取 Dataverse 必須使用連接器
+explanation:
+  correct: 環境角色和 Dataverse 安全角色的作用範圍不同。必須單獨授予資料存取權限。
+  wrong:
+    a: 環境屬於正式類型這一點，不能解釋為何缺少記錄權限。
+    b: 檢視表組織呈現內容，但不授予記錄權限。
+    d: Dataverse 應用程式存取 Dataverse 資料不需要外部連接器。

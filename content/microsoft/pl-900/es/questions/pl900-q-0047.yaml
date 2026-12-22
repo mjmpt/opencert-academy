@@ -1,0 +1,24 @@
+id: pl900-q-0047
+exam: pl-900
+lang: es
+scenario: Un equipo de TI planea conectar un servidor de Model Context Protocol (MCP) como herramienta
+  de un agente de Copilot Studio para consultar el estado de tickets e iniciar diagnósticos.
+question: ¿Qué paso de gobernanza debe completar antes de depender de ese servidor MCP?
+options:
+- id: a
+  text: Conectar cualquier servidor MCP público sin revisar quién lo opera
+- id: b
+  text: Posponer la revisión de herramientas hasta que alguien informe de una acción inesperada
+- id: c
+  text: Usar un servidor MCP de confianza y revisar la lista de herramientas que expone
+- id: d
+  text: Conceder al servidor privilegios de administrador para todo el inquilino
+explanation:
+  correct: Los creadores deben usar servidores MCP de confianza, comprobar quién los opera y cómo se autentican,
+    y revisar cuidadosamente las herramientas expuestas al conectarlos o actualizarlos.
+  wrong:
+    a: Que un servidor aparezca en una lista pública no demuestra que su operador sea de confianza ni
+      que sus herramientas sean adecuadas.
+    b: Revisar las herramientas después de una acción inesperada deja el riesgo sin controlar durante
+      el uso.
+    d: Conceder privilegios amplios al servidor es innecesario y no sustituye la revisión de las herramientas.

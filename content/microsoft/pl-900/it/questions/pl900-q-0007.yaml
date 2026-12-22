@@ -1,0 +1,21 @@
+id: pl900-q-0007
+exam: pl-900
+lang: it
+scenario: Gli addetti al magazzino hanno bisogno di una schermata per telefono con una sequenza personalizzata
+  per inserire le condizioni e la quantità degli articoli. Quale tipo di app è adatto?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: App canvas
+- id: b
+  text: App basata su modello
+- id: c
+  text: Sito Power Pages
+- id: d
+  text: Agente di Copilot Studio
+explanation:
+  correct: Un’app canvas consente al maker di adattare schermate e controlli a un flusso di lavoro.
+  wrong:
+    b: Un’app basata su modello mette in primo piano i dati Dataverse e i componenti per i record correlati.
+    c: Power Pages fornisce esperienze basate sul web.
+    d: Copilot Studio consente di creare agenti conversazionali.

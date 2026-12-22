@@ -1,0 +1,23 @@
+id: pl900-q-0030
+exam: pl-900
+lang: de
+scenario: Nachdem Copilot einen Entwurf für eine Geräteausgabetabelle und eine Canvas app erstellt hat, entdeckt
+  die Koordinatorin, dass in der Dataverse-Tabelle die Spalte Return Date und eine Condition-Auswahl fehlen.
+question: Welche Aktion nutzt Copilot, um die fehlenden Felder hinzuzufügen und die erzeugte Tabelle weiterhin prüfen
+  zu können?
+options:
+- id: a
+  text: Eingabesteuerelemente zur Canvas app hinzufügen und die Dataverse-Tabelle unverändert lassen.
+- id: b
+  text: Im Copilot-Bereich die Option Change verwenden, Spalten hinzufügen und dann die Tabelle prüfen.
+- id: c
+  text: Eine Dataverse-Ansicht so konfigurieren, dass die fehlenden Spalten erstellt werden.
+- id: d
+  text: Nach jeder Übermittlung eines Datensatzes einen Cloud-Flow zum Erstellen der Spalten verwenden.
+explanation:
+  correct: Der Copilot-Bereich kann Tabellenfelder anhand einer natürlichsprachigen Anforderung hinzufügen oder
+    ändern. Der Maker sollte das erzeugte Schema und die Beispieldaten vor dem Speichern prüfen.
+  wrong:
+    a: Canvas-Steuerelemente erfassen Eingaben, fügen der Dataverse-Tabelle aber keine dauerhaften Spalten hinzu.
+    c: Eine Ansicht zeigt ausgewählte Datensätze und vorhandene Spalten, ändert aber kein Tabellenschema.
+    d: Ein Cloud-Flow kann Datensätze verarbeiten. Hier soll jedoch das Schema im Erstellungsbereich geändert werden.

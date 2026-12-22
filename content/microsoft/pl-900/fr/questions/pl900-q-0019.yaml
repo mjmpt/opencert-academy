@@ -1,0 +1,27 @@
+id: pl900-q-0019
+exam: pl-900
+lang: fr
+scenario: Trois applications Power Apps différentes mettent à jour la même table Ordre de travail Dataverse.
+  Le responsable des opérations exige qu'un motif de report soit fourni chaque fois que le statut d'un
+  ordre devient « Reporté », quelle que soit l'application utilisée pour soumettre la modification.
+question: Où le créateur doit-il appliquer cette exigence pour qu'elle s'applique de façon cohérente dans
+  les trois applications ?
+options:
+- id: a
+  text: Dans la formule de visibilité d'un bouton sur l'écran d'une seule application canevas
+- id: b
+  text: Dans l'ordre de tri affiché de la vue des ordres de travail actifs
+- id: c
+  text: Dans une feuille de calcul personnelle servant à exporter les mesures mensuelles
+- id: d
+  text: Dans la logique métier Dataverse côté serveur sur la table
+explanation:
+  correct: La logique métier Dataverse au niveau de la table s'exécute de façon cohérente pour les enregistrements
+    écrits dans la table, ce qui évite de dupliquer les règles dans plusieurs écrans d'application.
+  wrong:
+    a: Une logique placée sur l'écran d'une seule application canevas ne protège pas les enregistrements
+      mis à jour depuis les deux autres applications.
+    b: Une vue contrôle les enregistrements et colonnes affichés, ainsi que leur tri. Elle ne valide pas
+      les valeurs des champs.
+    c: Une feuille de calcul hors ligne ne valide pas les données lorsque les utilisateurs écrivent des
+      enregistrements dans Dataverse.

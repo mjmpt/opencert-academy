@@ -1,0 +1,20 @@
+id: pl900-q-0003
+exam: pl-900
+lang: zh-hans
+scenario: 一栋建筑可以关联多条请求，而每条请求只属于一栋建筑。应使用哪种数据元素表示这一点？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 连接器操作
+- id: b
+  text: 筛选视图
+- id: c
+  text: 窗体标签
+- id: d
+  text: 一对多表关系
+explanation:
+  correct: 一对多关系表示一栋建筑可以关联多条请求记录。
+  wrong:
+    a: 连接器用于集成服务，并不表示表之间的关系。
+    b: 视图会筛选呈现内容，但不会定义关联。
+    c: 窗体用于呈现或编辑一条记录，但不会定义关系。

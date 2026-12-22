@@ -1,0 +1,20 @@
+id: pl900-q-0038
+exam: pl-900
+lang: zh-hant
+scenario: 供應商將 PDF 發票傳送到共用郵箱。財務團隊希望使用文件自動化擷取結構化資料行，在 Teams 中路由異常，並且只將已核准條目輸入到沒有 API 的舊版桌面 ERP。
+question: 哪種設計最能在 Power Automate 中區分各項職責？
+options:
+- id: a
+  text: 直接錄入 ERP 並停用異常路由。
+- id: b
+  text: 只使用桌面流程處理電子郵件、PDF 和 Teams。
+- id: c
+  text: 使用 Dataverse 檢視表解析 PDF 並更新 ERP。
+- id: d
+  text: 使用雲端流程處理接收和 Teams，使用桌面流程動作 ERP。
+explanation:
+  correct: 透過雲端流程處理連接器接收、文件自動化和人工核准，可減少易碎的 UI 自動化；桌面流程僅用於舊版 ERP 介面。
+  wrong:
+    a: 跳過異常處理可能會將不完整或錯誤的財務記錄寫入 ERP。
+    b: 當雲端連接器可用時，用桌面 UI 自動化處理電子郵件、文件擷取和 Teams 會增加不必要的脆弱性。
+    c: 檢視表只顯示資料表中的資料列，不能解析 PDF 或動作桌面應用程式。

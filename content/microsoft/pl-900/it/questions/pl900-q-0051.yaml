@@ -1,0 +1,24 @@
+id: pl900-q-0051
+exam: pl-900
+lang: it
+scenario: Un agente è pubblicato sia in Microsoft Teams sia in una pagina web interna. Il numero totale
+  delle sessioni è stabile, ma i dipendenti sulla pagina web inviano molte più reazioni negative rispetto
+  agli utenti di Teams.
+question: In che modo il proprietario dovrebbe analizzare il problema usando i dati di monitoraggio?
+options:
+- id: a
+  text: Fare la media dei due canali e ignorare i commenti.
+- id: b
+  text: Confrontare i canali ed esaminare le chat con valutazioni basse.
+- id: c
+  text: Disabilitare nelle impostazioni le reazioni negative.
+- id: d
+  text: Rinominare e ripubblicare l’agente senza leggere i registri.
+explanation:
+  correct: Esaminare le analisi specifiche dei canali insieme alle reazioni negative e alle trascrizioni
+    aiuta a capire se il problema riguarda il pubblico, l’autenticazione o le richieste di un solo canale.
+  wrong:
+    a: Unire i dati dei canali nasconde i problemi localizzati che riguardano gli utenti della pagina
+      web.
+    c: Rimuovere i feedback elimina informazioni diagnostiche senza migliorare i risultati per gli utenti.
+    d: Rinominare l’agente non risolve il problema sottostante delle conoscenze o del canale.

@@ -1,0 +1,21 @@
+id: pl900-q-0007
+exam: pl-900
+lang: pt-br
+scenario: A equipe do depósito precisa de uma tela de celular com uma sequência personalizada para informar o estado
+  e a quantidade dos itens. Qual tipo de aplicativo atende melhor?
+question: Qual tipo de aplicativo atende melhor ao requisito?
+options:
+- id: a
+  text: Canvas app
+- id: b
+  text: Model-driven app
+- id: c
+  text: Site do Power Pages
+- id: d
+  text: Agente do Copilot Studio
+explanation:
+  correct: Um Canvas app permite ao maker personalizar telas e controles para acompanhar um fluxo de trabalho.
+  wrong:
+    b: Um Model-driven app enfatiza dados do Dataverse e componentes relacionados a registros.
+    c: Power Pages fornece experiências de site.
+    d: Copilot Studio cria agentes de conversa.

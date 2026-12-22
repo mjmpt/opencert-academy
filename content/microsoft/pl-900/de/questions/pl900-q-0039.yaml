@@ -1,0 +1,22 @@
+id: pl900-q-0039
+exam: pl-900
+lang: de
+scenario: Ein neuer Maker erstellt in Power Automate einen Cloud-Flow, fügt einen SharePoint-Trigger für neue Elemente
+  hinzu und versucht sofort zu speichern, bevor er einen Folgeschritt ergänzt. Das Speichern schlägt fehl.
+question: Welche Mindestelemente braucht ein Cloud-Flow zum Speichern?
+options:
+- id: a
+  text: Mindestens zwei Genehmigungsschritte und einen Desktop flow
+- id: b
+  text: Mindestens einen Trigger und eine Aktion
+- id: c
+  text: Drei Connector-Aktionen ohne Trigger
+- id: d
+  text: Eine Dataverse-Tabelle und eine Power Pages-Website
+explanation:
+  correct: Ein Trigger startet einen Cloud-Flow, und Aktionen führen die Arbeit aus. Power Automate verlangt mindestens
+    einen Trigger und eine Aktion, bevor der Flow gespeichert werden kann.
+  wrong:
+    a: Genehmigungen und Desktop flows sind optionale Funktionen und keine Pflicht zum Speichern.
+    c: Ein Flow kann ohne Trigger, der den Start festlegt, nicht ausgeführt werden.
+    d: Cloud-Flows können viele Connectors ohne Dataverse oder Power Pages verwenden.

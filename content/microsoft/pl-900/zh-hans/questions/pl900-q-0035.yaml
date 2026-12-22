@@ -1,0 +1,20 @@
+id: pl900-q-0035
+exam: pl-900
+lang: zh-hans
+scenario: 会计文员将云电子表格中的发票总额复制到一款没有 API 或 Power Platform 连接器的旧版 Windows 计费程序中。
+question: 哪种 Power Automate 流适合自动执行此桌面用户界面交互？
+options:
+- id: a
+  text: 计划云流
+- id: b
+  text: 即时云流
+- id: c
+  text: 桌面流
+- id: d
+  text: Dataverse 业务规则
+explanation:
+  correct: 当没有受支持的云连接器或 API 时，桌面流可以自动执行与桌面应用程序之间的重复界面交互。
+  wrong:
+    a: 计划云流会按定时计划调用服务连接器，不能点击本地 Windows 应用中的控件。
+    b: 即时云流由用户按钮触发并运行云操作，不会点击本地桌面界面。
+    d: Dataverse 业务规则对表记录应用逻辑，不会操作旧版桌面软件。

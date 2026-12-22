@@ -1,0 +1,24 @@
+id: pl900-q-0045
+exam: pl-900
+lang: it
+scenario: Il team delle strutture vuole che i dipendenti segnalino sedie rotte usando un unico modulo
+  fisso con cinque campi, con gli stessi passaggi ogni volta e senza domande successive.
+question: Perché in questo caso un’app o un modulo standard potrebbe essere una scelta migliore di un
+  agente di Copilot Studio?
+options:
+- id: a
+  text: Gli agenti non possono funzionare in Microsoft Teams.
+- id: b
+  text: I moduli non possono scrivere in Dataverse o SharePoint.
+- id: c
+  text: L’inserimento fisso è più semplice senza una conversazione.
+- id: d
+  text: Gli agenti funzionano solo su siti pubblici anonimi.
+explanation:
+  correct: Gli agenti offrono più valore per domande formulate in modi diversi e conversazioni guidate.
+    Per l’inserimento fisso e deterministico dei dati, un’app o un modulo standard è spesso più chiaro
+    e semplice da mantenere.
+  wrong:
+    a: Copilot Studio supporta la pubblicazione degli agenti in Microsoft Teams.
+    b: I moduli di Power Apps si collegano in modo nativo a Dataverse, SharePoint e altre origini supportate.
+    d: Gli agenti di Copilot Studio servono spesso dipendenti interni con accesso autenticato.

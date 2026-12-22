@@ -1,0 +1,25 @@
+id: pl900-q-0015
+exam: pl-900
+lang: pt-br
+scenario: Uma pequena equipe de operações tem pouca experiência como maker e quer acelerar a elaboração inicial
+  de tabelas de dados, layouts de aplicativos e etapas de fluxo de trabalho a partir de descrições em linguagem
+  natural, mantendo a revisão humana antes do lançamento.
+question: Qual afirmação descreve melhor o valor de negócio dos recursos de Copilot e IA generativa no Power Platform?
+options:
+- id: a
+  text: Eles eliminam funções de segurança e permissões.
+- id: b
+  text: Eles substituem as etapas de teste e aprovação de mudanças.
+- id: c
+  text: Eles convertem todo aplicativo de desktop em uma API web.
+- id: d
+  text: Eles ajudam makers a rascunhar soluções usando linguagem natural.
+explanation:
+  correct: Os recursos de Copilot e IA generativa ajudam makers a começar mais rápido com prompts em linguagem natural
+    e a iterar nos rascunhos. Os makers ainda revisam lógica, segurança e precisão.
+  wrong:
+    a: Funções de segurança e permissões de dados continuam necessárias. Os recursos de IA não removem os controles
+      de autorização.
+    b: Os componentes gerados são rascunhos. As equipes ainda precisam testar o comportamento, validar regras de
+      dados e aprovar lançamentos.
+    c: A IA generativa não transforma automaticamente programas de desktop arbitrários em APIs web compatíveis.

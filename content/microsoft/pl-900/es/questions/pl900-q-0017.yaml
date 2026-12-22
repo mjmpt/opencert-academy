@@ -1,0 +1,23 @@
+id: pl900-q-0017
+exam: pl-900
+lang: es
+scenario: Un analista compara el almacenamiento de solicitudes de servicio en una tabla SQL independiente
+  con Microsoft Dataverse. El equipo quiere seguridad basada en roles, formularios, vistas y validación
+  reutilizable sin crear primero una capa de aplicación personalizada.
+question: ¿Cuál es la ventaja principal de Dataverse en este escenario?
+options:
+- id: a
+  text: Impide definir relaciones entre entidades
+- id: b
+  text: Solo almacena los datos de la aplicación en equipos locales
+- id: c
+  text: Incluye metadatos, seguridad y lógica de negocio
+- id: d
+  text: Elimina la necesidad de planificar tipos o estructura de tablas
+explanation:
+  correct: Además de almacenar filas, Dataverse ofrece metadatos integrados, relaciones, formularios,
+    vistas, seguridad basada en roles y lógica del servidor para aplicaciones de Power Platform.
+  wrong:
+    a: Dataverse admite relaciones entre tablas. Esa capacidad forma parte del modelo de datos descrito.
+    b: Dataverse no limita el almacenamiento de datos de la aplicación a equipos locales.
+    d: El creador sigue definiendo la estructura y los tipos de datos. Dataverse no elimina esa planificación.

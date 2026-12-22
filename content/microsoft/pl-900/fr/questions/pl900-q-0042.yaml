@@ -1,0 +1,25 @@
+id: pl900-q-0042
+exam: pl-900
+lang: fr
+scenario: Un analyste demande à l'assistance IA de modifier un flux de facturation en production pour
+  ignorer les numéros de fournisseurs en double. Le résumé de conception semble plausible.
+question: Quelle approche de test valide le mieux la modification assistée par l'IA avant sa mise en production
+  ?
+options:
+- id: a
+  text: Tester d'abord les cas normaux, les doublons et les erreurs.
+- id: b
+  text: Supprimer l'historique d'exécution précédent avant de vérifier.
+- id: c
+  text: Considérer le texte du résumé comme une vérification complète.
+- id: d
+  text: Tester une seule facture valide en production.
+explanation:
+  correct: Les modifications de conditions générées par l'IA peuvent manquer des cas limites. La validation
+    des parcours normaux, en double, incomplets et en échec dans un environnement hors production confirme
+    le comportement sans risque.
+  wrong:
+    b: L'historique d'exécution est un élément utile pour l'audit et le dépannage. Il ne faut pas le supprimer.
+    c: Un résumé en langage naturel ne garantit pas que les expressions ou conditions s'exécuteront correctement.
+    d: Tester une seule facture sans problème en production risque de manquer les défauts liés aux doublons
+      et d'affecter les données financières réelles.

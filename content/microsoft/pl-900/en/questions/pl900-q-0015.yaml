@@ -1,0 +1,47 @@
+id: pl900-q-0015
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-1.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A small operations team has limited maker experience and wants to speed up drafting initial data tables, app layouts, and workflow steps from plain-language descriptions while keeping human review before release.
+question: Which statement best describes the business value of Copilot and generative AI features in Power Platform?
+options:
+- id: a
+  text: They eliminate security roles and permissions.
+- id: b
+  text: They replace testing and change approval steps.
+- id: c
+  text: They convert every desktop app into a web API.
+- id: d
+  text: They help makers draft solutions in plain language.
+answer:
+- d
+explanation:
+  correct: Copilot and generative AI features help makers start faster from natural-language prompts and iterate on drafts, while makers still review logic, security, and accuracy.
+  wrong:
+    a: Security roles and data permissions remain required. AI features do not remove authorization controls.
+    b: Generated components are drafts. Teams still need to test behavior, validate data rules, and approve releases.
+    c: Generative AI does not automatically turn arbitrary desktop programs into supported web APIs.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the value of Copilot and generative AI features in Microsoft Power Platform
+- url: https://learn.microsoft.com/en-us/power-apps/maker/canvas-apps/getting-started
+  title: Complete guide to building canvas applications (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Use AI-powered Copilot to build apps through natural language conversations
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

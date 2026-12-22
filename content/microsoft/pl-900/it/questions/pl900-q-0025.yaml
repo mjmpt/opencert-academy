@@ -1,0 +1,26 @@
+id: pl900-q-0025
+exam: pl-900
+lang: it
+scenario: I tecnici sul campo hanno bisogno di una schermata per tablet con marchio personalizzato, acquisizione
+  da fotocamera e un layout guidato, collegata a un elenco SharePoint esistente senza spostarne i dati
+  in Dataverse.
+question: Quale tipo di app Power Apps è adatto a questo requisito?
+options:
+- id: a
+  text: App basata su modello
+- id: b
+  text: Sito Power Pages
+- id: c
+  text: App canvas
+- id: d
+  text: Flusso desktop
+explanation:
+  correct: Le app canvas partono da una superficie di progettazione vuota. I maker controllano il layout
+    delle schermate, la navigazione e i controlli e possono collegarsi a origini supportate, come SharePoint.
+  wrong:
+    a: Le app basate su modello richiedono un modello di dati Dataverse e generano l’interfaccia da tabelle,
+      moduli e visualizzazioni.
+    b: Power Pages è destinato a siti web rivolti agli utenti esterni, non a un’app interna per i tablet
+      dei tecnici.
+    d: Un flusso desktop automatizza azioni nell’interfaccia di un computer, ma non fornisce un’interfaccia
+      per tablet con marchio personalizzato.

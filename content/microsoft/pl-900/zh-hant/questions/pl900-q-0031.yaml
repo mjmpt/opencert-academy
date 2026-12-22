@@ -1,0 +1,20 @@
+id: pl900-q-0031
+exam: pl-900
+lang: zh-hant
+scenario: 理賠經理希望使用模型導向應用程式檢閱理賠、理賠員和賠付。製作者沒有從零開始建立每個資料表、關聯、表單和檢視表，而是先使用 AI 產生的計畫。
+question: 為甚麼模型導向應用程式的 AI 輔助方法仍然從資料模型開始？
+options:
+- id: a
+  text: 表單、檢視表和功能表從 Dataverse 派生。
+- id: b
+  text: 它們不能顯示功能表、圖表或儀表板。
+- id: c
+  text: 它們將所有記錄儲存在瀏覽器 Cookie 中。
+- id: d
+  text: AI 只能產生自訂 CSS 樣式表。
+explanation:
+  correct: 模型導向應用程式圍繞 Dataverse 資料模型建置。先產生並驗證資料表和關聯，平台才能呈現對應的表單和檢視表。
+  wrong:
+    b: 模型導向應用程式原生支援站點地圖、導航功能表、圖表和儀表板。
+    c: 資料儲存在 Dataverse 中，而不是用戶端瀏覽器 Cookie 中。
+    d: 模型導向應用程式側重於由架構驅動的組件，而不是任意自訂 CSS 文件。

@@ -1,0 +1,27 @@
+id: pl900-q-0036
+exam: pl-900
+lang: fr
+scenario: Une équipe des achats automatise les demandes d'achat dépassant le plafond de dépenses d'un
+  service. Le flux doit attendre qu'un responsable approuve ou refuse explicitement la demande, puis enregistrer
+  la décision dans l'enregistrement de suivi.
+question: Quelle capacité du flux le créateur doit-il configurer pour cette étape de décision ?
+options:
+- id: a
+  text: Envoyer un courriel d'information unidirectionnel et marquer immédiatement la demande comme approuvée.
+- id: b
+  text: Publier un rappel dans un canal public sans recueillir de réponse.
+- id: c
+  text: Exécuter un minuteur planifié qui approuve automatiquement chaque demande en attente après une
+    heure.
+- id: d
+  text: Utiliser une action d'approbation Power Automate et acheminer le flux selon le résultat renvoyé.
+explanation:
+  correct: Une action d'approbation envoie une demande de décision formelle, attend la réponse de l'approbateur
+    et permet aux actions suivantes d'enregistrer correctement l'approbation ou le refus.
+  wrong:
+    a: Une notification informe quelqu'un, mais ne recueille pas de décision et ne constitue pas un résultat
+      d'approbation.
+    b: Une publication dans un canal public ne permet pas de suivre les réponses de façon structurée et
+      peut exposer inutilement les détails de la demande.
+    c: L'approbation automatique après un délai contourne le contrôle financier et ignore la revue obligatoire
+      du responsable.

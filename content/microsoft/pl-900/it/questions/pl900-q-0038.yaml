@@ -1,0 +1,27 @@
+id: pl900-q-0038
+exam: pl-900
+lang: it
+scenario: I fornitori inviano fatture PDF a una cassetta postale condivisa. Il team finanziario vuole
+  estrarre campi strutturati dai documenti in arrivo con l’automazione dei documenti, inoltrare le eccezioni
+  in Teams e inserire solo le registrazioni approvate in un ERP desktop legacy senza API.
+question: Quale progettazione separa meglio le responsabilità in Power Automate?
+options:
+- id: a
+  text: Inserimento diretto nell’ERP senza inoltro delle eccezioni.
+- id: b
+  text: Solo un flusso desktop per gestire e-mail, PDF e Teams.
+- id: c
+  text: Una visualizzazione Dataverse per analizzare i PDF e aggiornare l’ERP.
+- id: d
+  text: Flussi cloud per acquisizione e Teams, flusso desktop per l’ERP.
+explanation:
+  correct: L’uso dei flussi cloud per l’acquisizione tramite connettori, l’automazione dei documenti e
+    le approvazioni umane riduce l’automazione fragile dell’interfaccia. Il flusso desktop resta riservato
+    all’interfaccia dell’ERP legacy.
+  wrong:
+    a: Omettere la gestione delle eccezioni rischia di inserire nell’ERP record finanziari incompleti
+      o errati.
+    b: Automatizzare e-mail, estrazione dei documenti e Teams tramite l’interfaccia desktop aggiunge fragilità,
+      mentre sono disponibili connettori cloud.
+    c: Le visualizzazioni mostrano solo righe di tabelle. Non possono analizzare PDF né usare un’applicazione
+      desktop.

@@ -1,0 +1,24 @@
+id: pl900-q-0039
+exam: pl-900
+lang: fr
+scenario: Un nouveau créateur ajoute à un flux de cloud Power Automate un déclencheur SharePoint pour
+  les nouveaux éléments, puis tente immédiatement d'enregistrer le flux avant d'ajouter une étape de suivi.
+  L'enregistrement est refusé.
+question: Quels éléments minimaux un flux de cloud doit-il contenir pour pouvoir être enregistré ?
+options:
+- id: a
+  text: Au moins deux étapes d'approbation et un flux de bureau
+- id: b
+  text: Au moins un déclencheur et une action
+- id: c
+  text: Trois actions de connecteur sans déclencheur
+- id: d
+  text: Une table Dataverse et un site Power Pages
+explanation:
+  correct: Un déclencheur démarre le flux de cloud et les actions effectuent le travail. Power Automate
+    exige au moins un déclencheur et une action avant l'enregistrement.
+  wrong:
+    a: Les approbations et flux de bureau sont des fonctionnalités facultatives, pas des éléments minimaux
+      obligatoires pour enregistrer un flux.
+    c: Un flux ne peut pas s'exécuter sans déclencheur définissant ce qui le démarre.
+    d: Les flux de cloud peuvent utiliser de nombreux connecteurs sans exiger Dataverse ni Power Pages.

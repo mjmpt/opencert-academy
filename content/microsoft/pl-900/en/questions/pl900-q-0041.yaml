@@ -1,0 +1,47 @@
+id: pl900-q-0041
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: 'A maker types a plain-language request into Power Automate AI assistance: notify the operations team in Teams when a high-priority SharePoint ticket is created. The assistant generates a draft flow with a trigger, condition, and Teams action.'
+question: What is the maker's next required step before turning the flow on for live tickets?
+options:
+- id: a
+  text: Verify connections, site, rules, and channel.
+- id: b
+  text: Remove the trigger so conditions loop forever.
+- id: c
+  text: Enable the flow without opening parameters.
+- id: d
+  text: Share the flow with anonymous external users.
+answer:
+- a
+explanation:
+  correct: AI drafts propose structure, but the maker must configure and inspect connection references, list identifiers, priority condition logic, and the target Teams channel.
+  wrong:
+    b: Every cloud flow needs a valid trigger to start execution.
+    c: Unverified parameters and missing connections cause runtime failures or alerts sent to the wrong place.
+    d: Granting anonymous edit rights exposes organizational workflows and violates access governance.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create and modify cloud flows
+- url: https://learn.microsoft.com/en-us/power-automate/work-with-triggers-actions
+  title: Work with triggers and actions (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - A trigger is an event that starts a cloud flow
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

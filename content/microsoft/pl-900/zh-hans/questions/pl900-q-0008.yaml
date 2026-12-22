@@ -1,0 +1,20 @@
+id: pl900-q-0008
+exam: pl-900
+lang: zh-hans
+scenario: 案件团队通过窗体、视图和仪表板审查相关记录。哪种应用类型最适合？
+question: 哪项最符合要求？
+options:
+- id: a
+  text: 手动绘制导航的画布应用
+- id: b
+  text: 模型驱动应用
+- id: c
+  text: Power Pages 网站
+- id: d
+  text: 桌面流
+explanation:
+  correct: 模型驱动应用使用 Dataverse 表和组件处理相关记录。
+  wrong:
+    a: 画布应用也能完成此事，但以数据和组件为核心的体验更符合模型驱动应用的特点。
+    c: Power Pages 提供网站体验。
+    d: 桌面流自动执行计算机界面任务，不是案件管理应用。

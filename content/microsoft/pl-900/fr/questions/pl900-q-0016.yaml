@@ -1,0 +1,27 @@
+id: pl900-q-0016
+exam: pl-900
+lang: fr
+scenario: Un centre de services informatiques universitaire répond chaque semaine à des centaines de questions
+  variées en langage naturel sur la réinitialisation de mots de passe, la configuration du VPN et les
+  horaires des laboratoires. Le centre veut aussi permettre aux utilisateurs de lancer des demandes de
+  ticket approuvées dans la même expérience de conversation.
+question: Quel service Power Platform est conçu pour fournir cette expérience conversationnelle ?
+options:
+- id: a
+  text: Copilot Studio
+- id: b
+  text: Power Pages
+- id: c
+  text: Flux de bureau Power Automate
+- id: d
+  text: Règles métier Dataverse
+explanation:
+  correct: Copilot Studio crée des agents qui traitent des questions conversationnelles à partir de sources
+    de connaissances approuvées et appellent des outils configurés pour effectuer des actions.
+  wrong:
+    b: Power Pages crée des portails et des formulaires web externes. À lui seul, il n'offre pas l'orchestration
+      d'un agent conversationnel.
+    c: Les flux de bureau automatisent les interfaces utilisateur héritées sur un poste de travail, au
+      lieu de gérer des conversations interactives.
+    d: Les règles métier Dataverse valident ou mettent à jour des champs de table. Elles ne gèrent ni
+      les conversations à plusieurs tours ni les appels d'outils.

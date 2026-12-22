@@ -1,0 +1,25 @@
+id: pl900-q-0032
+exam: pl-900
+lang: es
+scenario: Un asistente de IA prepara una aplicación basada en modelos para incorporación de personal con
+  tablas Employee y Task. Una persona de prueba que solo debe ver las tareas de su departamento puede
+  abrir registros de toda la empresa.
+question: ¿Qué debe configurar el creador para corregir esta exposición antes del lanzamiento?
+options:
+- id: a
+  text: Configurar roles de seguridad con privilegios mínimos
+- id: b
+  text: Quitar la tabla Task del panel
+- id: c
+  text: Cambiar el título del formulario para ocultar los departamentos
+- id: d
+  text: Eliminar los registros de ejemplo antes de la puesta en marcha
+explanation:
+  correct: Los borradores de IA no aplican automáticamente los límites de datos de la organización. Los
+    roles de seguridad de Dataverse controlan qué registros puede leer o modificar cada usuario y deben
+    probarse con cuentas reales.
+  wrong:
+    b: Quitar una tabla del panel no impide que un usuario acceda a sus registros por otros componentes
+      o rutas.
+    c: Cambiar el título solo modifica una etiqueta de interfaz. No controla el acceso a los registros.
+    d: Eliminar los registros de ejemplo no corrige los permisos que exponen otros registros de la empresa.

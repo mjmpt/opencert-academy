@@ -1,0 +1,20 @@
+id: pl900-q-0033
+exam: pl-900
+lang: zh-hans
+scenario: 备考者在 PL-900 学习指南中读到一条内容，介绍通过新的 vibe 体验创建 AI 驱动的应用。
+question: 哪项描述最符合 Power Apps vibe 体验的设计方式？
+options:
+- id: a
+  text: 本地部署的备份硬件设备
+- id: b
+  text: 离线电子表格宏转换器
+- id: c
+  text: 结合计划、数据模型和应用的提示驱动工作区
+- id: d
+  text: 手动网络防火墙规则编辑器
+explanation:
+  correct: Vibe 体验将计划、数据模型和应用创建整合在一个工作区。制作者可以描述需求、审查计划并优化生成的应用。
+  wrong:
+    a: 它是一种基于云的 AI 应用创建体验，不是本地备份设备。
+    b: 它面向 AI 生成的业务应用和数据模型，不是离线电子表格宏。
+    d: 网络防火墙配置与 Power Apps 应用创作无关。

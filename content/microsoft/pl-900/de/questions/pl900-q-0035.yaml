@@ -1,0 +1,23 @@
+id: pl900-q-0035
+exam: pl-900
+lang: de
+scenario: Ein Buchhaltungsmitarbeiter kopiert Rechnungsbeträge aus einer Cloudtabelle in ein älteres Windows-Abrechnungsprogramm
+  ohne API oder Power Platform-Connector.
+question: Welcher Power Automate-Flow automatisiert die Interaktion mit dieser Desktopoberfläche?
+options:
+- id: a
+  text: Scheduled cloud flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse business rule
+explanation:
+  correct: Desktop flows automatisieren wiederkehrende Interaktionen mit Desktopanwendungen, wenn kein unterstützter
+    Cloud-Connector oder keine API verfügbar ist.
+  wrong:
+    a: Scheduled cloud flows rufen zeitgesteuert Dienst-Connectors auf und klicken keine Steuerelemente einer lokalen
+      Windows-App an.
+    b: Instant cloud flows führen Cloudaktionen nach Benutzeraufruf aus und klicken keine lokale Desktopoberfläche.
+    d: Dataverse business rules wenden Logik auf Tabellenzeilen an und steuern keine ältere Desktopsoftware.

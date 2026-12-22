@@ -1,0 +1,47 @@
+id: pl900-q-0020
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maker uses an AI prompt to generate new Dataverse tables, columns, and relationships for a clinic appointment solution. The generated schema includes patient names, appointment dates, and a room text column.
+question: What should the maker do before deploying the AI-generated schema for clinic staff?
+options:
+- id: a
+  text: Publish generated tables straight to production.
+- id: b
+  text: Disable security roles so staff can read everything.
+- id: c
+  text: Delete relationships and store fields in one table.
+- id: d
+  text: Review types, relationships, and required fields.
+answer:
+- d
+explanation:
+  correct: AI-generated schemas are starting drafts. The maker must confirm column data types, lookup relationships, required fields, and sensitive data handling with the process owner.
+  wrong:
+    a: Publishing unreviewed schemas risks missing relationships, wrong types, or exposed sensitive fields.
+    b: Disabling security violates least privilege, especially for clinic data involving patient information.
+    c: Flattening all entities into one table introduces duplicate text values and makes updates error-prone.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create and edit tables, columns, and relationships
+- url: https://learn.microsoft.com/en-us/powerapps/maker/common-data-service/data-platform-intro
+  title: What is Microsoft Dataverse? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Tables within Dataverse can take advantage of rich server-side logic and validation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

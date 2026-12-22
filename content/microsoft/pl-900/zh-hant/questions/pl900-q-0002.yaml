@@ -1,0 +1,20 @@
+id: pl900-q-0002
+exam: pl-900
+lang: zh-hant
+scenario: 客戶必須透過公開 Web 體驗提交請求。哪項服務專為此類網站設計？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: 模型導向應用程式
+- id: b
+  text: Power Pages
+- id: c
+  text: 桌面流程
+- id: d
+  text: Dataverse 檢視表
+explanation:
+  correct: Power Pages 支援面向外部使用者互動的業務網站。
+  wrong:
+    a: 模型導向應用程式圍繞 Dataverse 資料和相關組件建置。
+    c: 桌面流程可自動執行電腦介面任務。
+    d: 檢視表可組織記錄，但不能提供公開網站。

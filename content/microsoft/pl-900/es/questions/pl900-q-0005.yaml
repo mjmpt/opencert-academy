@@ -1,0 +1,24 @@
+id: pl900-q-0005
+exam: pl-900
+lang: es
+scenario: Un usuario puede crear aplicaciones, pero no puede leer registros de Dataverse. ¿Cuál es la
+  explicación más probable?
+question: ¿Qué opción explica mejor el resultado?
+options:
+- id: a
+  text: Los entornos de producción bloquean el acceso a los datos para todos los creadores
+- id: b
+  text: El usuario debe agregarse a cada vista
+- id: c
+  text: El acceso de Environment Maker no concede automáticamente permisos sobre los datos de Dataverse
+- id: d
+  text: Se necesita un conector para acceder a Dataverse
+explanation:
+  correct: Los roles de entorno y los roles de seguridad de Dataverse tienen ámbitos distintos. El acceso
+    a los datos debe concederse por separado.
+  wrong:
+    a: El tipo de entorno no bloquea de forma automática a todos los creadores. El acceso depende de los
+      permisos y roles asignados.
+    b: Agregar a alguien a una vista no concede los permisos de lectura de los registros subyacentes.
+    d: Dataverse es un origen de datos de Power Platform. No hace falta un conector para conceder permisos
+      de lectura a sus registros.

@@ -1,0 +1,47 @@
+id: pl900-q-0035
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: An accounting clerk copies invoice totals from a cloud spreadsheet into a legacy Windows billing program that has no API or Power Platform connector.
+question: Which Power Automate flow type is built to automate interaction with that desktop user interface?
+options:
+- id: a
+  text: Scheduled cloud flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse business rule
+answer:
+- c
+explanation:
+  correct: Desktop flows automate repetitive UI interactions with desktop applications when a supported cloud connector or API is not available.
+  wrong:
+    a: Scheduled cloud flows call service connectors on a timer and cannot click controls inside a local Windows app.
+    b: Instant cloud flows run cloud actions when triggered by a user button, not local desktop UI clicks.
+    d: Dataverse business rules apply logic to table records rather than driving legacy desktop software.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for cloud and desktop flows
+- url: https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
+  title: Introduction to desktop flows (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - desktop flows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

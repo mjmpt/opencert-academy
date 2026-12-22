@@ -1,0 +1,24 @@
+id: pl900-q-0036
+exam: pl-900
+lang: de
+scenario: Ein Einkaufsteam automatisiert Bestellungen über dem Ausgabenlimit der Abteilung. Der Flow muss warten,
+  bis eine Führungskraft ausdrücklich genehmigt oder ablehnt, und die Entscheidung anschließend im Nachverfolgungsdatensatz
+  speichern.
+question: Welche Flow-Funktion sollte der Maker für diesen Entscheidungsschritt konfigurieren?
+options:
+- id: a
+  text: Eine einseitige FYI-E-Mail senden und den Antrag sofort als genehmigt markieren.
+- id: b
+  text: Eine Erinnerung in einem öffentlichen Kanal posten, ohne eine Antwort zu erfassen.
+- id: c
+  text: Einen geplanten Timer ausführen, der alle offenen Anträge nach einer Stunde automatisch genehmigt.
+- id: d
+  text: Eine Power Automate-Genehmigungsaktion verwenden und anhand des Ergebnisses verzweigen.
+explanation:
+  correct: Eine Genehmigungsaktion sendet eine formelle Entscheidungsanfrage, wartet auf die Antwort und ermöglicht
+    den folgenden Aktionen, Genehmigung oder Ablehnung korrekt zu protokollieren.
+  wrong:
+    a: Eine Benachrichtigung informiert nur. Sie erfasst keine Entscheidung und stellt keine Genehmigung dar.
+    b: Ein Beitrag in einem öffentlichen Kanal erfasst keine strukturierte Antwort und kann Antragsdetails unnötig
+      offenlegen.
+    c: Eine automatische Genehmigung nach Ablauf der Zeit umgeht die Finanzkontrolle und die geforderte Prüfung.

@@ -1,0 +1,20 @@
+id: pl900-q-0030
+exam: pl-900
+lang: es
+scenario: Después de que Copilot crea una tabla para préstamos de equipos y una aplicación de lienzo, la coordinadora nota que la tabla Dataverse no tiene las columnas Return Date y Condition.
+question: ¿Qué acción usa Copilot para agregar los campos faltantes mientras se revisa la tabla generada?
+options:
+- id: a
+  text: Agregar controles de entrada a la aplicación de lienzo y dejar sin cambios la tabla Dataverse.
+- id: b
+  text: Usar la opción Change del panel de Copilot para agregar columnas y luego revisar la tabla.
+- id: c
+  text: Configurar una vista de Dataverse para crear las columnas faltantes.
+- id: d
+  text: Usar un flujo de nube para crear las columnas después de enviar cada registro.
+explanation:
+  correct: El panel de Copilot puede agregar o cambiar columnas de la tabla a partir de una solicitud en lenguaje natural. El creador debe revisar el esquema y los datos de ejemplo antes de guardar.
+  wrong:
+    a: Los controles de lienzo pueden recopilar entradas, pero no agregan columnas persistentes a la tabla Dataverse.
+    c: Una vista puede presentar registros y columnas existentes, pero no cambia el esquema de una tabla.
+    d: Un flujo de nube puede procesar registros, pero la solicitud es cambiar el esquema en el espacio de creación.

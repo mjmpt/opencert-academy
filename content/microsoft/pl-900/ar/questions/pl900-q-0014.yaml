@@ -1,0 +1,20 @@
+id: pl900-q-0014
+exam: pl-900
+lang: ar
+scenario: يريد فريق تشغيل التجزئة تدفقا في Power Automate يقرأ عناصر الحوادث الجديدة من SharePoint ويرسل ملخصات إلى Microsoft Teams دون كتابة تكامل HTTP مخصص.
+question: ما إمكانية Power Platform التي تتيح للتدفق استدعاء عمليات في الخدمتين؟
+options:
+- id: a
+  text: طرق عرض Dataverse
+- id: b
+  text: نماذج الجداول
+- id: c
+  text: Pipelines
+- id: d
+  text: Connectors
+explanation:
+  correct: تعمل Connectors كجسر يتيح للتطبيقات والتدفقات استخدام المشغّلات والإجراءات المدعومة من الخدمات الخارجية وخدمات Microsoft مثل SharePoint وTeams.
+  wrong:
+    a: تفلتر طرق عرض Dataverse صفوف الجدول وتعرضها. ولا تربط التدفق بالخدمات الخارجية.
+    b: توفر نماذج الجداول واجهات مستخدم لعرض السجلات أو تحريرها داخل تطبيق، لا تكامل الخدمات.
+    c: تنقل Pipelines الحلول المعبأة بين البيئات لإدارة دورة حياة التطبيقات. ولا تستدعي عمليات SharePoint أو Teams وقت التشغيل.

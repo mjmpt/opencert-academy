@@ -1,0 +1,24 @@
+id: pl900-q-0042
+exam: pl-900
+lang: de
+scenario: Ein Analyst bittet ein KI-Tool, einen produktiven Rechnungsflow so zu ändern, dass doppelte Lieferantennummern
+  übersprungen werden. Die Änderung klingt in der Designerzusammenfassung plausibel.
+question: Welcher Testansatz validiert die KI-gestützte Änderung vor der Veröffentlichung am besten?
+options:
+- id: a
+  text: Zuerst normale, doppelte und Fehlerfälle testen.
+- id: b
+  text: Den bisherigen Ausführungsverlauf vor der Prüfung löschen.
+- id: c
+  text: Den Zusammenfassungstext als vollständige Prüfung ansehen.
+- id: d
+  text: Eine gültige Rechnung in der Produktion testen.
+explanation:
+  correct: Von KI erstellte Bedingungsänderungen können Sonderfälle übersehen. Normale, doppelte, unvollständige
+    und fehlerhafte Pfade in einer Nichtproduktionsumgebung zu prüfen, bestätigt das Verhalten sicher.
+  wrong:
+    b: Der Ausführungsverlauf ist ein wichtiger Nachweis zur Prüfung und Problembehandlung und sollte nicht gelöscht
+      werden.
+    c: Eine natürlichsprachige Zusammenfassung garantiert nicht, dass Ausdrücke oder Bedingungen korrekt ausgeführt
+      werden.
+    d: Nur den Erfolgsfall in der Produktion zu testen, kann Duplikatfehler übersehen und Live-Finanzdaten beeinträchtigen.

@@ -1,0 +1,47 @@
+id: pl900-q-0005
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A user can create apps but cannot read Dataverse records. What is the likely explanation?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Production environments block all makers from data
+- id: b
+  text: The user must be added to every view
+- id: c
+  text: Environment Maker access does not automatically grant Dataverse data permissions
+- id: d
+  text: A connector is required for Dataverse access
+answer:
+- c
+explanation:
+  correct: Environment roles and Dataverse security roles have different scopes. Data access must be granted separately.
+  wrong:
+    a: The production type alone does not explain missing record permissions.
+    b: Views organize presentation and do not grant record permissions.
+    d: Dataverse apps do not require an external connector to access Dataverse data.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe the Microsoft Power Platform security model
+- url: https://learn.microsoft.com/en-us/power-platform/admin/database-security
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - minimum required access
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

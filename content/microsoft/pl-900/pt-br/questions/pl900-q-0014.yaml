@@ -1,0 +1,24 @@
+id: pl900-q-0014
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de operações de varejo quer que um flow do Power Automate leia novos incidentes no SharePoint
+  e envie resumos ao Microsoft Teams sem escrever código de integração HTTP personalizado.
+question: Qual recurso do Power Platform permite ao flow chamar operações nos dois serviços?
+options:
+- id: a
+  text: Exibições do Dataverse
+- id: b
+  text: Formulários de tabela
+- id: c
+  text: Pipelines
+- id: d
+  text: Connectors
+explanation:
+  correct: Connectors fazem a ponte para que aplicativos e flows usem gatilhos e ações compatíveis de serviços externos
+    e Microsoft, como SharePoint e Teams.
+  wrong:
+    a: Exibições do Dataverse filtram e mostram linhas de uma tabela. Elas não conectam flows a serviços externos.
+    b: Formulários de tabela fornecem interfaces para exibir ou editar registros em um aplicativo, não para integrar
+      serviços.
+    c: Pipelines movem soluções empacotadas entre ambientes para ALM. Eles não chamam operações do SharePoint ou
+      Teams em tempo de execução.

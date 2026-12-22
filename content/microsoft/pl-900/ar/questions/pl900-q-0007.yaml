@@ -1,0 +1,20 @@
+id: pl900-q-0007
+exam: pl-900
+lang: ar
+scenario: يحتاج موظفو المستودع إلى شاشة هاتف بتسلسل مخصص لإدخال حالة العنصر وكميته. ما نوع التطبيق المناسب؟
+question: أي خيار يلائم المتطلب؟
+options:
+- id: a
+  text: Canvas app
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages site
+- id: d
+  text: Copilot Studio agent
+explanation:
+  correct: يتيح Canvas app للصانع تخصيص الشاشات وعناصر التحكم حول سير العمل.
+  wrong:
+    b: يركز Model-driven app على بيانات Dataverse ومكونات السجلات المرتبطة.
+    c: يوفر Power Pages تجربة موقع ويب.
+    d: ينشئ Copilot Studio وكلاء حواريين.

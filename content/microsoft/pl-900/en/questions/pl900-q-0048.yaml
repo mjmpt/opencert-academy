@@ -1,0 +1,47 @@
+id: pl900-q-0048
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An HR agent has a configured tool that can submit a formal PTO cancellation request in the payroll system. During testing, a vague user message triggers the tool before the user confirms the dates.
+question: Which defensive control addresses this problem before publishing?
+options:
+- id: a
+  text: Remove knowledge sources to speed up actions.
+- id: b
+  text: Require confirmation and test refusal paths.
+- id: c
+  text: Publish broadly so users test it live.
+- id: d
+  text: Expand permissions to edit locked periods.
+answer:
+- b
+explanation:
+  correct: Action-taking tools need narrow permission scopes, required input validation, user confirmation before consequential changes, and testing for incomplete or declined paths.
+  wrong:
+    a: Removing knowledge sources does not stop an unconfirmed tool call from firing.
+    c: Broader live release exposes real payroll records to premature cancellations.
+    d: Expanding tool permissions increases the damage of an accidental submission.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how tools, including MCP servers, are used in agents
+- url: https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/tools-add-mcp-server
+  title: Add an MCP server to your agent as a tool (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Review the list of tools that appear
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

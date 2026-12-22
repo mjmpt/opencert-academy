@@ -1,0 +1,29 @@
+id: pl900-q-0047
+exam: pl-900
+lang: fr
+scenario: Une équipe informatique prévoit de connecter un serveur Model Context Protocol (MCP) comme outil
+  d'un agent Copilot Studio, afin que l'agent puisse consulter l'état des tickets et lancer des diagnostics.
+question: Quelle étape de gouvernance la documentation Microsoft exige-t-elle avant d'utiliser ce serveur
+  MCP ?
+options:
+- id: a
+  text: Connecter n'importe quel serveur MCP public sans vérifier son opérateur.
+- id: b
+  text: Ne pas examiner les outils exposés par le serveur tant que les utilisateurs ne signalent pas d'action
+    inattendue.
+- id: c
+  text: Utiliser uniquement un serveur MCP fiable et examiner la liste des outils qu'il expose.
+- id: d
+  text: Accorder au serveur des droits d'administrateur sur tout le tenant afin que les futurs outils
+    ne tombent jamais en panne.
+explanation:
+  correct: Les créateurs doivent connecter uniquement des serveurs MCP fiables, vérifier leur opérateur
+    et leur mode d'authentification, puis examiner soigneusement la liste d'outils exposés à chaque connexion
+    ou mise à jour.
+  wrong:
+    a: Des serveurs externes non fiables peuvent exposer des opérations malveillantes, peu fiables ou
+      non autorisées.
+    b: L'examen préalable des outils permet d'éviter d'exposer aux utilisateurs des actions d'écriture
+      ou de suppression non souhaitées.
+    d: Le principe du moindre privilège s'applique aux connexions d'outils MCP. Des droits d'administrateur
+      étendus sur tout le tenant augmentent le risque.

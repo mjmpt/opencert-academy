@@ -1,0 +1,25 @@
+id: pl900-q-0031
+exam: pl-900
+lang: it
+scenario: Un responsabile dei sinistri vuole un’app basata su modello per esaminare richieste di indennizzo,
+  periti e pagamenti. Invece di creare da zero ogni tabella, relazione, modulo e visualizzazione, il maker
+  parte da un piano generato dall’IA.
+question: Perché l’approccio assistito dall’IA parte comunque dal modello dei dati per un’app basata su
+  modello?
+options:
+- id: a
+  text: Moduli, visualizzazioni e menu derivano da Dataverse.
+- id: b
+  text: Non possono mostrare menu, grafici o dashboard.
+- id: c
+  text: Archiviano tutti i record nei cookie del browser.
+- id: d
+  text: L’IA genera solo fogli di stile CSS personalizzati.
+explanation:
+  correct: Un’app basata su modello è strutturata attorno al modello dati Dataverse. Generare e convalidare
+    prima tabelle e relazioni consente alla piattaforma di creare moduli e visualizzazioni corrispondenti.
+  wrong:
+    b: Le app basate su modello includono nativamente mappe del sito, menu di navigazione, grafici e dashboard.
+    c: I dati sono archiviati in Dataverse, non nei cookie del browser dell’utente.
+    d: Le app basate su modello si concentrano su componenti basati sullo schema, non su file CSS personalizzati
+      arbitrari.

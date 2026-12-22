@@ -1,0 +1,26 @@
+id: pl900-q-0038
+exam: pl-900
+lang: es
+scenario: Los proveedores envían facturas PDF a un buzón compartido. Finanzas quiere extraer campos estructurados
+  de los documentos recibidos, dirigir las excepciones a Teams y registrar solo las entradas aprobadas
+  en un ERP de escritorio heredado sin API.
+question: ¿Qué diseño separa mejor las responsabilidades en Power Automate?
+options:
+- id: a
+  text: Registrar directamente en el ERP y desactivar el enrutamiento de excepciones
+- id: b
+  text: Usar solo un flujo de escritorio para administrar el correo, los PDF y Teams
+- id: c
+  text: Usar una vista de Dataverse para analizar los PDF y actualizar el ERP
+- id: d
+  text: Usar flujos de nube para recibir y dirigir a Teams, y un flujo de escritorio para el ERP
+explanation:
+  correct: Los flujos de nube pueden gestionar la recepción mediante conectores, la automatización de
+    documentos y las aprobaciones. El flujo de escritorio se reserva para la interfaz del ERP heredado.
+  wrong:
+    a: Desactivar el enrutamiento de excepciones elimina la revisión necesaria y automatiza la entrada
+      antes de aprobarla.
+    b: Un flujo de escritorio no es la opción más adecuada para la recepción basada en conectores y el
+      enrutamiento de excepciones a Teams.
+    c: Una vista presenta registros de Dataverse. No analiza facturas PDF ni controla una interfaz de
+      ERP.

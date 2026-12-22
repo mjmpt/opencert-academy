@@ -1,0 +1,27 @@
+id: pl900-q-0023
+exam: pl-900
+lang: fr
+scenario: Un administrateur constate qu'un flux d'approbation automatisé n'a publié aucune mise à jour
+  depuis deux heures. La direction demande également quels environnements consomment le plus de ressources
+  dans le tenant.
+question: Quelle combinaison de sources de surveillance répond correctement aux deux questions ?
+options:
+- id: a
+  text: Couleurs du thème de l'application et favoris du navigateur d'un utilisateur
+- id: b
+  text: Diagramme de schéma de table et valeurs de choix de colonne
+- id: c
+  text: Historique d'exécution du flux et analyses d'utilisation des environnements
+- id: d
+  text: Nom d'affichage de la solution et transcription d'une conversation avec un créateur
+explanation:
+  correct: L'historique d'exécution du flux montre les résultats de chaque exécution et les détails d'erreur
+    pour le dépannage, tandis que les analyses de l'environnement et du tenant indiquent l'inventaire,
+    la capacité et les tendances d'utilisation.
+  wrong:
+    a: Les paramètres de thème et les favoris ne contiennent ni journaux d'échec à l'exécution ni mesures
+      d'utilisation du tenant.
+    b: Les métadonnées de schéma décrivent la structure des données, pas les exécutions des flux en direct
+      ni la consommation de capacité.
+    d: Les noms d'affichage et les transcriptions de conversation ne fournissent pas de diagnostics d'exécution
+      ni de données de télémétrie faisant autorité.

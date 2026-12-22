@@ -1,0 +1,27 @@
+id: pl900-q-0014
+exam: pl-900
+lang: fr
+scenario: Une équipe d'exploitation de magasins veut qu'un flux Power Automate lise les nouveaux incidents
+  dans SharePoint et envoie des résumés à Microsoft Teams, sans écrire de code d'intégration HTTP personnalisé.
+question: Quelle capacité Power Platform permet au flux d'appeler des opérations dans les deux services
+  ?
+options:
+- id: a
+  text: Vues Dataverse
+- id: b
+  text: Formulaires de table
+- id: c
+  text: Pipelines
+- id: d
+  text: Connecteurs
+explanation:
+  correct: Les connecteurs font le lien entre les applications et les flux et les déclencheurs ou actions
+    pris en charge par des services Microsoft ou externes, comme SharePoint et Teams.
+  wrong:
+    a: Les vues Dataverse filtrent et affichent les lignes d'une table. Elles ne connectent pas les flux
+      aux services externes.
+    b: Les formulaires de table fournissent des interfaces pour afficher ou modifier des enregistrements
+      dans une application, et non des intégrations de services.
+    c: Les pipelines déplacent des solutions empaquetées entre environnements dans le cadre de la gestion
+      du cycle de vie des applications. Ils n'appellent pas des opérations SharePoint ou Teams pendant
+      l'exécution.

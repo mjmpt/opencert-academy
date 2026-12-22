@@ -1,0 +1,24 @@
+id: pl900-q-0041
+exam: pl-900
+lang: pt-br
+scenario: 'Um maker escreve em linguagem natural no assistente de IA do Power Automate: avisar a equipe de operações
+  no Teams quando um tíquete SharePoint de alta prioridade for criado. O assistente gera um rascunho com gatilho,
+  condição e ação do Teams.'
+question: Qual é a próxima etapa obrigatória antes de ativar o flow para tíquetes reais?
+options:
+- id: a
+  text: Verificar conexões, site, regras e canal.
+- id: b
+  text: Remover o gatilho para que as condições sejam repetidas indefinidamente.
+- id: c
+  text: Ativar o flow sem abrir os parâmetros.
+- id: d
+  text: Compartilhar o flow com usuários externos anônimos.
+explanation:
+  correct: Rascunhos de IA propõem uma estrutura, mas o maker precisa configurar e inspecionar referências de conexão,
+    identificadores da lista, lógica da condição de prioridade e canal de destino do Teams.
+  wrong:
+    b: Todo Cloud flow precisa de um gatilho válido para iniciar a execução.
+    c: Parâmetros não verificados ou conexões ausentes causam falhas em tempo de execução ou enviam alertas para
+      o local errado.
+    d: Conceder direitos de edição anônimos expõe fluxos de trabalho da organização e viola a governança de acesso.

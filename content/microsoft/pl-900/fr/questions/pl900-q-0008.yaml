@@ -1,0 +1,24 @@
+id: pl900-q-0008
+exam: pl-900
+lang: fr
+scenario: Une équipe de gestion de dossiers examine des enregistrements associés dans des formulaires,
+  des vues et des tableaux de bord. Quel type d'application convient le mieux ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Application canevas avec navigation dessinée manuellement
+- id: b
+  text: Application pilotée par modèle
+- id: c
+  text: Site Power Pages
+- id: d
+  text: Flux de bureau
+explanation:
+  correct: Les applications pilotées par modèle utilisent les tables et composants Dataverse pour traiter
+    des enregistrements liés.
+  wrong:
+    a: Une application canevas peut le faire, mais l'expérience décrite, organisée autour des données
+      et des composants, correspond aux applications pilotées par modèle.
+    c: Power Pages fournit une expérience de site web.
+    d: Un flux de bureau automatise une interface informatique et ne constitue pas une application de
+      gestion de dossiers.

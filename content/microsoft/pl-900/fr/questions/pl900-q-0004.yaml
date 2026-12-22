@@ -1,0 +1,22 @@
+id: pl900-q-0004
+exam: pl-900
+lang: fr
+scenario: Un coordinateur a besoin d'une liste des demandes ouvertes triées par ancienneté. Quel composant
+  le créateur doit-il configurer ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Règle métier
+- id: b
+  text: Relation
+- id: c
+  text: Vue
+- id: d
+  text: Connecteur
+explanation:
+  correct: Une vue peut sélectionner et présenter les enregistrements et les colonnes utiles à une tâche
+    de suivi.
+  wrong:
+    a: Une règle métier applique une logique de données ou de validation.
+    b: Une relation relie des lignes entre des tables.
+    d: Un connecteur intègre un autre service.

@@ -1,0 +1,20 @@
+id: pl900-q-0047
+exam: pl-900
+lang: zh-hant
+scenario: IT 團隊計畫將 Model Context Protocol (MCP) 伺服器連線為 Copilot Studio 代理的工具，以便查詢工單狀態並觸發診斷檢查。
+question: Microsoft 文件要求在使用 MCP 伺服器之前執行哪項治理步驟？
+options:
+- id: a
+  text: 連線任何公開列出的 MCP 伺服器，不檢查營運者。
+- id: b
+  text: 使用者報告意外動作後再檢閱伺服器工具清單。
+- id: c
+  text: 只使用可信的 MCP 伺服器，並檢閱其公開的工具清單。
+- id: d
+  text: 授予伺服器整個租戶的管理員權限，避免將來工具故障。
+explanation:
+  correct: 製作者應只連線可信的 MCP 伺服器，確認營運者和身分驗證方式，並在連線或更新伺服器時仔細檢閱公開工具清單。
+  wrong:
+    a: 不可信的外部伺服器可能提供惡意、不可靠或未經授權的動作。
+    b: 提前檢查可用工具可以避免向使用者暴露非預期的寫入或刪除動作。
+    d: MCP 工具連線也適用最小權限原則；租戶範圍的管理員權限會增加風險。

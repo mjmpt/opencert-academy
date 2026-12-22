@@ -1,0 +1,21 @@
+id: pl900-q-0010
+exam: pl-900
+lang: it
+scenario: Un report settimanale deve essere eseguito ogni lunedì senza che una persona lo avvii. Quale
+  tipo di flusso è adatto?
+question: Quale opzione soddisfa meglio il requisito?
+options:
+- id: a
+  text: Flusso desktop avviato da un utente
+- id: b
+  text: Flusso cloud istantaneo
+- id: c
+  text: Trigger di posta elettronica non correlato
+- id: d
+  text: Flusso cloud pianificato
+explanation:
+  correct: Un flusso cloud pianificato viene eseguito a un’ora o con una ricorrenza definite.
+  wrong:
+    a: Un flusso desktop avviato da una persona non corrisponde al requisito del report pianificato.
+    b: Un flusso istantaneo richiede che una persona lo avvii.
+    c: Un messaggio di posta elettronica non correlato non rappresenta la pianificazione settimanale richiesta.

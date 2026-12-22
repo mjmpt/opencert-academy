@@ -1,0 +1,24 @@
+id: pl900-q-0022
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe do setor público revisa um novo Canvas app de despesas de funcionários antes do lançamento.
+  Os funcionários que usam leitores de tela e navegação por teclado precisam entender cada controle e enviar uma
+  solicitação corretamente.
+question: Qual prática do maker oferece suporte direto à acessibilidade do aplicativo?
+options:
+- id: a
+  text: Depender apenas da cor, sem rótulos de texto.
+- id: b
+  text: Fornecer rótulos claros, navegação e testes com tecnologias assistivas.
+- id: c
+  text: Bloquear o aplicativo em uma resolução fixa de tela.
+- id: d
+  text: Armazenar dados pessoais em controles de tela ocultos.
+explanation:
+  correct: Rótulos claros, contraste legível, navegação lógica pelo teclado e testes com tecnologia assistiva tornam
+    a interface utilizável por pessoas com habilidades e formas de entrada diferentes.
+  wrong:
+    a: Depender apenas da cor e omitir rótulos dificulta o uso por pessoas com diferenças de visão de cores ou leitores
+      de tela.
+    c: Limitar o aplicativo a uma resolução pode prejudicar quem amplia a tela ou usa dispositivos diferentes.
+    d: Coletar dados pessoais desnecessários cria risco à privacidade e não melhora a acessibilidade.

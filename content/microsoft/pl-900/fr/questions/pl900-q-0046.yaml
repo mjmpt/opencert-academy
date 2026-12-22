@@ -1,0 +1,27 @@
+id: pl900-q-0046
+exam: pl-900
+lang: fr
+scenario: Une équipe juridique crée un agent interne sur les politiques de déplacement. Un créateur propose
+  d'ajouter à ses connaissances un dossier d'archives entier non révisé, contenant des mémos de brouillon
+  et des politiques expirées de 2022.
+question: Quel risque entraîne l'ajout de ces archives non révisées ?
+options:
+- id: a
+  text: L'agent cessera d'accepter les messages dans Microsoft Teams.
+- id: b
+  text: L'agent pourrait ancrer ses réponses dans des brouillons obsolètes ou du contenu non autorisé.
+- id: c
+  text: Les sources de connaissances suppriment automatiquement les anciens documents de SharePoint.
+- id: d
+  text: L'ajout de documents désactive les instructions de l'agent.
+explanation:
+  correct: Limiter les sources de connaissances aux documents approuvés, actuels et faisant autorité réduit
+    les réponses affirmatives fondées sur des brouillons remplacés ou des informations destinées à un
+    autre public.
+  wrong:
+    a: Des sources trop larges dégradent la qualité et la sécurité des réponses, mais ne font pas planter
+      le canal Teams.
+    c: La connexion à une source de connaissances lit son contenu. Elle ne supprime pas les fichiers d'archive
+      d'origine.
+    d: Les instructions de l'agent continuent de s'appliquer, même si des connaissances mal délimitées
+      nuisent à la fiabilité des réponses.

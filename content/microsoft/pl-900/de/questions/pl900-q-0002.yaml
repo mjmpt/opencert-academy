@@ -1,0 +1,21 @@
+id: pl900-q-0002
+exam: pl-900
+lang: de
+scenario: Kunden müssen Anträge über eine öffentliche Weboberfläche einreichen. Welcher Dienst eignet sich für diese
+  Website?
+question: Welche Option passt am besten zur Anforderung?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse-Ansicht
+explanation:
+  correct: Power Pages unterstützt Geschäftswebsites für externe Interaktionen.
+  wrong:
+    a: Eine Model-driven app basiert auf Dataverse-Daten und zugehörigen Komponenten.
+    c: Ein Desktop flow automatisiert Aufgaben in einer Computeroberfläche.
+    d: Eine Ansicht ordnet Datensätze, stellt aber keine öffentliche Website bereit.

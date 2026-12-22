@@ -1,0 +1,47 @@
+id: pl900-q-0018
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A logistics maker has a Carrier table and a Shipment table in Dataverse. Today, users type carrier names as free text on each shipment, causing spelling mismatches like 'FastShip' and 'Fast Ship' in monthly reports.
+question: Which column change should the maker implement on the Shipment table to prevent duplicate spellings?
+options:
+- id: a
+  text: Change the text field to multi-line text.
+- id: b
+  text: Add a date column for entry timestamps.
+- id: c
+  text: Use a lookup column to the Carrier table.
+- id: d
+  text: Copy carrier contact details onto every row.
+answer:
+- c
+explanation:
+  correct: A lookup column creates a relationship linking each shipment row to one authoritative record in the Carrier table, eliminating inconsistent free-text names.
+  wrong:
+    a: A multi-line text column still accepts arbitrary spelling variations and increases data drift.
+    b: A date column captures a timestamp, not a reference to an approved carrier record.
+    d: Copying carrier fields onto each shipment repeats data that can drift when carrier details change.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe tables, columns, and relationships
+- url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entity-relationships
+  title: Create and edit table relationships (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - One-to-many relationships
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

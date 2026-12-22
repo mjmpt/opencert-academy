@@ -1,0 +1,21 @@
+id: pl900-q-0012
+exam: pl-900
+lang: pt-br
+scenario: O número de sessões do agente é alto, mas os usuários relatam respostas desatualizadas após uma atualização
+  de política. O que o responsável deve fazer?
+question: Qual é a próxima ação mais adequada?
+options:
+- id: a
+  text: Atualizar o conhecimento aprovado e executar novamente avaliações representativas
+- id: b
+  text: Tratar o volume de sessões como prova de que as respostas estão corretas
+- id: c
+  text: Adicionar todos os documentos do tenant
+- id: d
+  text: Desativar a avaliação porque os usuários estão ativos
+explanation:
+  correct: Mantenha o conhecimento atualizado e avalie o comportamento das respostas depois de alterar as fontes.
+  wrong:
+    b: O volume de adoção não mede a precisão nem a atualidade das respostas.
+    c: Adicionar todos os documentos pode expor informações sem relação com o assunto ou sem aprovação.
+    d: A avaliação ajuda a detectar alterações de qualidade após a publicação.

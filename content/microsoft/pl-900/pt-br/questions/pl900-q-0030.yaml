@@ -1,0 +1,22 @@
+id: pl900-q-0030
+exam: pl-900
+lang: pt-br
+scenario: Depois que o Copilot cria um rascunho de tabela para retirada de equipamentos e um Canvas app, a coordenadora
+  percebe que faltam as colunas Return Date e Condition na tabela do Dataverse.
+question: Qual ação usa o Copilot para adicionar os campos ausentes e manter a tabela gerada sob revisão?
+options:
+- id: a
+  text: Adicionar controles de entrada ao Canvas app e deixar a tabela do Dataverse inalterada.
+- id: b
+  text: Usar a opção Change no painel do Copilot para adicionar colunas e depois revisar a tabela.
+- id: c
+  text: Configurar uma View do Dataverse para criar as colunas ausentes.
+- id: d
+  text: Usar um cloud flow para criar as colunas depois de cada envio de registro.
+explanation:
+  correct: O painel do Copilot pode adicionar ou alterar colunas da tabela a partir de uma solicitação em linguagem
+    natural. O maker deve revisar o esquema gerado e os dados de exemplo antes de salvar.
+  wrong:
+    a: Controles de Canvas app coletam entradas, mas não adicionam colunas persistentes à tabela do Dataverse.
+    c: Uma View pode apresentar registros e colunas existentes, mas não altera o esquema de uma tabela.
+    d: Um cloud flow pode agir sobre registros, mas aqui o pedido é mudar o esquema no espaço de criação.

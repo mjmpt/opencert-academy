@@ -1,0 +1,25 @@
+id: pl900-q-0009
+exam: pl-900
+lang: es
+scenario: Una nueva respuesta de Forms debe iniciar de inmediato un flujo de trabajo que cree un registro
+  de seguimiento. ¿Qué patrón de flujo se ajusta?
+question: ¿Qué tipo de flujo debe elegir el creador?
+options:
+- id: a
+  text: Flujo de nube automatizado
+- id: b
+  text: Flujo de nube programado
+- id: c
+  text: Flujo de nube instantáneo
+- id: d
+  text: Flujo de escritorio
+explanation:
+  correct: Un flujo de nube automatizado se inicia cuando ocurre un evento de un servicio, como una respuesta
+    nueva de un formulario.
+  wrong:
+    b: Un flujo programado se inicia según una hora o recurrencia. El requisito indica que debe responder
+      a un evento nuevo.
+    c: Un flujo instantáneo comienza cuando una persona lo invoca. No se inicia automáticamente al recibir
+      la respuesta.
+    d: Un flujo de escritorio automatiza la interfaz de una aplicación de escritorio. No es el patrón
+      apropiado para el evento de Forms.

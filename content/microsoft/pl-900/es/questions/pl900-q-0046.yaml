@@ -1,0 +1,24 @@
+id: pl900-q-0046
+exam: pl-900
+lang: es
+scenario: Un equipo de operaciones jurídicas crea un agente interno sobre políticas de viajes. Un creador
+  propone agregar como origen de conocimiento una carpeta de archivo sin revisar, con memorandos preliminares
+  y políticas vencidas de 2022.
+question: ¿Qué riesgo introduce ese archivo sin revisar?
+options:
+- id: a
+  text: El agente dejará de aceptar mensajes en Microsoft Teams
+- id: b
+  text: El agente podría basar sus respuestas en borradores antiguos o contenido no autorizado
+- id: c
+  text: Los orígenes de conocimiento eliminan automáticamente los documentos antiguos de SharePoint
+- id: d
+  text: Agregar más documentos impide que el agente use instrucciones
+explanation:
+  correct: Limitar los orígenes de conocimiento a material vigente, autorizado y aprobado reduce las respuestas
+    basadas en borradores sustituidos o contenido fuera del público previsto.
+  wrong:
+    a: Agregar documentos no desactiva por sí solo la recepción de mensajes en Teams.
+    c: Agregar una fuente no ordena a SharePoint eliminar ni sustituir documentos antiguos.
+    d: Los orígenes de conocimiento no eliminan la capacidad del agente para seguir las instrucciones
+      configuradas.

@@ -1,0 +1,24 @@
+id: pl900-q-0047
+exam: pl-900
+lang: de
+scenario: Ein IT-Team plant, einen Model Context Protocol (MCP)-Server als Tool mit einem Copilot Studio-Agenten
+  zu verbinden. Der Agent soll den Ticketstatus abrufen und Diagnosetests auslösen.
+question: Welche Governance-Maßnahme verlangt die Microsoft-Dokumentation, bevor das Team dem MCP-Server vertraut?
+options:
+- id: a
+  text: Einen öffentlich gelisteten MCP-Server ohne Prüfung des Betreibers verbinden.
+- id: b
+  text: Die Werkzeugliste erst prüfen, wenn Benutzer unerwartete Aktionen melden.
+- id: c
+  text: Nur einem vertrauenswürdigen MCP-Server verwenden und seine Werkzeugliste prüfen.
+- id: d
+  text: Dem Server tenantweite Administratorrechte geben, damit spätere Tools nicht fehlschlagen.
+explanation:
+  correct: Maker sollten nur vertrauenswürdige MCP-Server verbinden, Betreiber und Authentifizierung prüfen und
+    die bereitgestellte Werkzeugliste bei jeder Verbindung oder Aktualisierung sorgfältig kontrollieren.
+  wrong:
+    a: Nicht vertrauenswürdige externe Server können bösartige, unzuverlässige oder nicht genehmigte Vorgänge offenlegen.
+    b: Die verfügbaren Tools vorab zu prüfen verhindert, dass unbeabsichtigte Schreib- oder Löschaktionen Benutzern
+      bereitgestellt werden.
+    d: Für MCP-Toolverbindungen gilt das Prinzip der geringsten Berechtigung. Tenantweite Administratorrechte vergrößern
+      das Risiko.

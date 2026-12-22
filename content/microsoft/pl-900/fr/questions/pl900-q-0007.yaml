@@ -1,0 +1,23 @@
+id: pl900-q-0007
+exam: pl-900
+lang: fr
+scenario: Le personnel d'entrepôt a besoin d'un écran de téléphone avec une séquence personnalisée pour
+  saisir l'état et la quantité d'un article. Quel type d'application convient ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Application canevas
+- id: b
+  text: Application pilotée par modèle
+- id: c
+  text: Site Power Pages
+- id: d
+  text: Agent Copilot Studio
+explanation:
+  correct: Une application canevas permet au créateur d'adapter les écrans et les contrôles à un flux
+    de travail.
+  wrong:
+    b: Une application pilotée par modèle met l'accent sur les données Dataverse et les composants liés
+      aux enregistrements.
+    c: Power Pages fournit des expériences de site web.
+    d: Copilot Studio crée des agents conversationnels.

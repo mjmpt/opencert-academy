@@ -1,0 +1,23 @@
+id: pl900-q-0031
+exam: pl-900
+lang: de
+scenario: Eine Schadenmanagerin möchte eine Model-driven app zur Prüfung von Ansprüchen, Sachbearbeitern und Auszahlungen.
+  Statt jede Tabelle, Beziehung, jedes Formular und jede Ansicht neu zu erstellen, beginnt der Maker mit einem KI-generierten
+  Plan.
+question: Warum beginnt der KI-gestützte Ansatz bei einer Model-driven app weiterhin mit dem Datenmodell?
+options:
+- id: a
+  text: Formulare, Ansichten und Menüs werden aus Dataverse abgeleitet.
+- id: b
+  text: Sie können keine Menüs, Diagramme oder Dashboards anzeigen.
+- id: c
+  text: Sie speichern alle Datensätze in Browsercookies.
+- id: d
+  text: KI erzeugt ausschließlich benutzerdefinierte CSS-Stylesheets.
+explanation:
+  correct: Eine Model-driven app ist um ihr Dataverse-Datenmodell aufgebaut. Wenn Tabellen und Beziehungen zuerst
+    erstellt und geprüft werden, kann die Plattform passende Formulare und Ansichten rendern.
+  wrong:
+    b: Model-driven apps enthalten nativ Sitemaps, Navigationsmenüs, Diagramme und Dashboards.
+    c: Daten werden in Dataverse gespeichert, nicht in Browsercookies des Clients.
+    d: Model-driven apps setzen auf schemagesteuerte Komponenten statt auf beliebige CSS-Dateien.

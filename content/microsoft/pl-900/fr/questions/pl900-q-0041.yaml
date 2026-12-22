@@ -1,0 +1,26 @@
+id: pl900-q-0041
+exam: pl-900
+lang: fr
+scenario: 'Un créateur saisit une demande en langage naturel dans l''assistance IA de Power Automate :
+  prévenir l''équipe des opérations dans Teams lorsqu''un ticket SharePoint hautement prioritaire est
+  créé. L''assistant génère une ébauche de flux avec un déclencheur, une condition et une action Teams.'
+question: Quelle est la prochaine étape requise pour le créateur avant d'activer le flux pour les tickets
+  réels ?
+options:
+- id: a
+  text: Vérifier les connexions, le site, les règles et le canal.
+- id: b
+  text: Retirer le déclencheur afin que les conditions bouclent indéfiniment.
+- id: c
+  text: Activer le flux sans ouvrir ses paramètres.
+- id: d
+  text: Partager le flux avec des utilisateurs externes anonymes.
+explanation:
+  correct: Les ébauches d'IA proposent une structure, mais le créateur doit configurer et examiner les
+    références de connexion, les identifiants de liste, la logique de priorité et le canal Teams cible.
+  wrong:
+    b: Chaque flux de cloud doit avoir un déclencheur valide pour commencer son exécution.
+    c: Des paramètres non vérifiés et des connexions manquantes provoquent des erreurs d'exécution ou
+      envoient des alertes au mauvais endroit.
+    d: Autoriser des modifications anonymes expose les flux de travail de l'organisation et enfreint la
+      gouvernance des accès.

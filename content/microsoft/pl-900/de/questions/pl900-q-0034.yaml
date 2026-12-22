@@ -1,0 +1,25 @@
+id: pl900-q-0034
+exam: pl-900
+lang: de
+scenario: Am 22. Dezember 2026 muss ein Team eine mit der Power Apps Vibe-Vorschau erstellte Reiseantrags-App erhalten.
+  Das Team möchte sie nach dem 31. Dezember weiterverwenden.
+question: Welche Maßnahme entspricht dem aktuellen Produktlebenszyklus?
+options:
+- id: a
+  text: Die App in Vibe bis zum 31. Dezember weiter bearbeiten.
+- id: b
+  text: Bis zum 1. Januar warten, wenn der Zugriff auf Vibe wieder verfügbar ist.
+- id: c
+  text: Die ursprüngliche Vibe-App unverändert als dauerhafte App veröffentlichen.
+- id: d
+  text: Die App bis zum 31. Dezember migrieren oder herunterladen und anschließend den Ersatz testen.
+explanation:
+  correct: Microsoft erklärt, dass die Bearbeitung in Vibe vom 1. bis 31. Dezember 2026 nicht mehr möglich ist und
+    der Zugriff nach dem 31. Dezember endet. Das Team kann die App fristgerecht migrieren oder herunterladen und
+    den Ersatz vor der weiteren Nutzung testen.
+  wrong:
+    a: Die Bearbeitung in Vibe ist im Zeitraum vom 1. bis 31. Dezember 2026 nicht mehr verfügbar.
+    b: Microsoft erklärt, dass der Zugriff auf Vibe-Apps nach dem 31. Dezember 2026 endet und im Januar nicht wieder
+      aufgenommen wird.
+    c: Power Apps Vibe wird eingestellt. Die ursprüngliche App kann daher nicht als dauerhafte Vibe-App behandelt
+      werden.

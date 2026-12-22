@@ -1,0 +1,20 @@
+id: pl900-q-0019
+exam: pl-900
+lang: zh-hant
+scenario: 三個不同的 Power Apps 應用程式會更新同一個 Dataverse Work Order 資料表。營運經理要求：只要工作訂單狀態改為 Deferred，無論透過哪個應用程式提交更改，都必須提供延期原因。
+question: 製作者應在哪裡實施此要求，才能讓三個應用程式一致執行？
+options:
+- id: a
+  text: 在某個畫布應用程式螢幕的按鈕可見性公式中
+- id: b
+  text: 在活動工作訂單檢視表的顯示排序中
+- id: c
+  text: 在用於匯出月度指標的個人試算表中
+- id: d
+  text: 在該資料表的 Dataverse 伺服器端業務邏輯中
+explanation:
+  correct: Dataverse 資料表層級 業務邏輯會對寫入該表的記錄一致執行，避免在多個應用程式螢幕中重複規則。
+  wrong:
+    a: 只在一個畫布應用程式螢幕上設定邏輯，無法保護透過另外兩個應用程式更新的記錄。
+    b: 檢視表控制顯示哪些記錄和資料行以及排序方式，不會驗證資料行值。
+    c: 離線試算表不會在使用者寫入 Dataverse 記錄時實施驗證。

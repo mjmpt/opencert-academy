@@ -1,0 +1,22 @@
+id: pl900-q-0005
+exam: pl-900
+lang: pt-br
+scenario: Um usuário pode criar aplicativos, mas não consegue ler registros do Dataverse. Qual é a explicação mais
+  provável?
+question: Qual explicação é a mais adequada?
+options:
+- id: a
+  text: Ambientes de produção bloqueiam todos os makers de acessar dados
+- id: b
+  text: O usuário precisa ser adicionado a cada exibição
+- id: c
+  text: A função Environment Maker não concede automaticamente permissões aos dados do Dataverse
+- id: d
+  text: É necessário um connector para acessar o Dataverse
+explanation:
+  correct: As funções do ambiente e as funções de segurança do Dataverse têm escopos diferentes. O acesso aos dados
+    deve ser concedido separadamente.
+  wrong:
+    a: O tipo de ambiente, por si só, não explica a falta de permissão para os registros.
+    b: Exibições organizam a apresentação e não concedem permissão aos registros.
+    d: Aplicativos do Dataverse não precisam de um connector externo para acessar dados do Dataverse.

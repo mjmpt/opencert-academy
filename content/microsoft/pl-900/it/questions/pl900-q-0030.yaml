@@ -1,0 +1,26 @@
+id: pl900-q-0030
+exam: pl-900
+lang: it
+scenario: Dopo che Copilot ha preparato una tabella per il ritiro delle attrezzature e un’app canvas,
+  il coordinatore nota che nella tabella Dataverse mancano una colonna Return Date e una colonna di scelta
+  Condition.
+question: Quale azione usa Copilot per aggiungere i campi mancanti mantenendo la tabella generata in fase
+  di revisione?
+options:
+- id: a
+  text: Aggiungere controlli di input all’app canvas e lasciare invariata la tabella Dataverse.
+- id: b
+  text: Usare l’opzione Change nel riquadro di Copilot per aggiungere colonne, quindi rivedere la tabella.
+- id: c
+  text: Configurare una visualizzazione Dataverse per creare le colonne mancanti.
+- id: d
+  text: Usare un flusso cloud per creare le colonne dopo l’invio di ogni record.
+explanation:
+  correct: Il riquadro di Copilot può aggiungere o modificare colonne della tabella a partire da una richiesta
+    in linguaggio naturale. Prima di salvare, il maker deve rivedere lo schema generato e i dati di esempio.
+  wrong:
+    a: I controlli canvas raccolgono input, ma non aggiungono colonne permanenti alla tabella Dataverse.
+    c: Una visualizzazione può mostrare record selezionati e colonne esistenti, ma non modifica lo schema
+      di una tabella.
+    d: Un flusso cloud può agire sui record, ma qui la richiesta riguarda la modifica dello schema della
+      tabella nell’area di creazione.

@@ -1,0 +1,47 @@
+id: pl900-q-0003
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: easy
+origin: ai-draft
+lang: en
+scenario: One building can have many requests, and each request belongs to one building. Which data element represents this?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Connector action
+- id: b
+  text: Filtered view
+- id: c
+  text: Form label
+- id: d
+  text: One-to-many table relationship
+answer:
+- d
+explanation:
+  correct: A one-to-many relationship represents one building associated with multiple request rows.
+  wrong:
+    a: A connector integrates services and is not the table relationship.
+    b: A view filters presentation and does not define the association.
+    c: A form presents or edits a row but does not define the relationship.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe tables, columns, and relationships
+- url: https://learn.microsoft.com/en-us/power-apps/maker/data-platform/create-edit-entity-relationships
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - One-to-many relationships
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

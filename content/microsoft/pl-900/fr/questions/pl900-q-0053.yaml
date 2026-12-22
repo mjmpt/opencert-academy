@@ -1,0 +1,26 @@
+id: pl900-q-0053
+exam: pl-900
+lang: fr
+scenario: Lors d'une évaluation, un agent informatique échoue à un cas de test qui attend l'appel d'un
+  outil de vérification de l'état du mot de passe. L'agent répond à la place par un texte générique provenant
+  d'un article de FAQ.
+question: Quel axe de diagnostic aiderait le mieux le créateur à corriger l'échec ?
+options:
+- id: a
+  text: Prolonger la conservation des sessions à 360 jours.
+- id: b
+  text: Suivre l'activité pour vérifier le choix de l'outil.
+- id: c
+  text: Remplacer les tests par une instruction simple.
+- id: d
+  text: Publier la version en échec pour la soumettre au trafic.
+explanation:
+  correct: Le suivi de l'outil de connaissances ou d'action sélectionné indique pourquoi le choix de capacité
+    a ignoré l'outil d'état de mot de passe. Le créateur peut alors clarifier les instructions ou descriptions
+    d'outil.
+  wrong:
+    a: Une conservation plus longue garde l'historique, mais n'explique ni ne corrige le mauvais choix
+      d'outil.
+    c: Supprimer les cas de test qui échouent masque le défaut au lieu de corriger le comportement de
+      l'agent.
+    d: Déployer un agent dont l'échec est connu envoie des réponses défectueuses aux employés.

@@ -1,0 +1,20 @@
+id: pl900-q-0043
+exam: pl-900
+lang: zh-hans
+scenario: 一位使用 Power Automate for desktop 的制作者需要读取本地 Excel 工作簿中的行，并运行 PowerShell 片段来重命名导出的 PDF，但不确定准确语法。
+question: 桌面流中的 AI 助手如何加快创作？
+options:
+- id: a
+  text: 回答问题并起草脚本。
+- id: b
+  text: 绕过本地操作系统身份验证规则。
+- id: c
+  text: 将 Windows 应用迁移到 Dataverse。
+- id: d
+  text: 取消脚本权限审查。
+explanation:
+  correct: 桌面流中的 AI 功能可提供操作指导、建议步骤，并根据自然语言生成脚本片段，供制作者检查和测试。
+  wrong:
+    b: AI 助手仍在已授权边界内运行，不会绕过操作系统身份验证。
+    c: Dataverse 存储结构化数据，不存储编译后的 Windows 应用二进制文件。
+    d: 生成的脚本可能修改或删除文件，运行前必须验证路径和权限。

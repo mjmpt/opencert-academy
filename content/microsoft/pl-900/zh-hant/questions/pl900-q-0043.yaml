@@ -1,0 +1,20 @@
+id: pl900-q-0043
+exam: pl-900
+lang: zh-hant
+scenario: 一位使用 Power Automate for desktop 的製作者需要讀取本機 Excel 活頁簿中的資料列，並執行 PowerShell 片段來重新命名匯出的 PDF，但不確定準確語法。
+question: 桌面流程中的 AI 助理如何加快創作？
+options:
+- id: a
+  text: 回答問題並起草腳本。
+- id: b
+  text: 繞過本機作業系統身分驗證規則。
+- id: c
+  text: 將 Windows 應用程式遷移到 Dataverse。
+- id: d
+  text: 取消腳本權限檢閱。
+explanation:
+  correct: 桌面流程中的 AI 功能可提供動作指導、建議步驟，並根據自然語言產生腳本片段，供製作者檢查和測試。
+  wrong:
+    b: AI 助理仍在已授權邊界內執行，不會繞過作業系統身分驗證。
+    c: Dataverse 儲存結構化資料，不儲存編譯後的 Windows 應用程式二進制文件。
+    d: 產生的腳本可能修改或刪除文件，執行前必須驗證路徑和權限。

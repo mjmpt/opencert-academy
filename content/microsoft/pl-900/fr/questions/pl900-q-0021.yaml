@@ -1,0 +1,27 @@
+id: pl900-q-0021
+exam: pl-900
+lang: fr
+scenario: Une équipe financière crée et modifie actuellement des applications de facturation en production
+  dans l'environnement par défaut du tenant. Hier, une modification de test a interrompu les paiements
+  réels aux fournisseurs pendant les heures de bureau.
+question: Quelle pratique de gouvernance empêche le plus directement que des essais perturbent les opérations
+  en production ?
+options:
+- id: a
+  text: Accorder à tout le monde les droits d'administrateur système.
+- id: b
+  text: Utiliser des environnements distincts de développement, de test et de production.
+- id: c
+  text: Désactiver l'historique d'exécution des flux pour masquer les erreurs de test.
+- id: d
+  text: Ajouter le mot Production aux noms des applications en service.
+explanation:
+  correct: Des environnements dédiés isolent les ressources, les données et les accès selon l'étape du
+    cycle de vie, afin que les essais des créateurs restent séparés des charges de travail de production.
+  wrong:
+    a: Des droits d'administration étendus augmentent le risque de modifications accidentelles ou non
+      autorisées dans l'environnement en service.
+    c: Masquer l'historique d'exécution supprime des éléments utiles au dépannage sans empêcher les pannes
+      de production.
+    d: Renommer une application n'isole pas ses données, ses connexions ou ses autorisations des autres
+      créateurs.

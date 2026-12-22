@@ -1,0 +1,22 @@
+id: pl900-q-0008
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de atendimento a casos revisa registros relacionados por meio de formulários, exibições e dashboards.
+  Qual tipo de aplicativo é mais adequado?
+question: Qual tipo de aplicativo combina melhor com o trabalho descrito?
+options:
+- id: a
+  text: Canvas app com navegação desenhada manualmente
+- id: b
+  text: Model-driven app
+- id: c
+  text: Site do Power Pages
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Model-driven apps usam tabelas e componentes do Dataverse para trabalhar com registros relacionados.
+  wrong:
+    a: Um Canvas app pode fazer isso, mas a experiência descrita, orientada por componentes e dados, combina melhor
+      com Model-driven apps.
+    c: Power Pages fornece uma experiência de site.
+    d: Um Desktop flow automatiza uma interface de computador e não é um aplicativo de gerenciamento de casos.

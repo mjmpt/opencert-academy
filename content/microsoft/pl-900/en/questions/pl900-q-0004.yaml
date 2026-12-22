@@ -1,0 +1,47 @@
+id: pl900-q-0004
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A coordinator needs a list of open requests sorted by age. Which component should the maker configure?
+question: Which option best fits the requirement?
+options:
+- id: a
+  text: Business rule
+- id: b
+  text: Relationship
+- id: c
+  text: View
+- id: d
+  text: Connector
+answer:
+- c
+explanation:
+  correct: A view can select and present records and columns for a review task.
+  wrong:
+    a: A business rule applies data logic or validation.
+    b: A relationship links rows across tables.
+    d: A connector integrates with another service.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: '2026-12-19'
+  expect:
+  - Describe table forms and views
+- url: https://learn.microsoft.com/en-us/power-apps/maker/model-driven-apps/define-data-model-driven-app
+  title: Microsoft Learn product documentation
+  checked: '2026-12-19'
+  expect:
+  - views of data housed within tables
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

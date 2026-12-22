@@ -1,0 +1,47 @@
+id: pl900-q-0043
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-4.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: A maker building a desktop flow in Power Automate for desktop needs to read rows from a local Excel workbook and run a PowerShell snippet to rename exported PDFs, but is unsure of the exact syntax.
+question: How can AI assistance in desktop flows help speed up authoring?
+options:
+- id: a
+  text: By answering questions and drafting scripts.
+- id: b
+  text: By bypassing local OS authentication rules.
+- id: c
+  text: By migrating Windows apps into Dataverse.
+- id: d
+  text: By removing script permission reviews.
+answer:
+- a
+explanation:
+  correct: AI features in desktop flows assist makers with how-to guidance, suggested steps, and natural-language generation of script snippets that the maker can inspect and test.
+  wrong:
+    b: AI assistance operates within authorized boundaries and does not bypass OS authentication.
+    c: Dataverse stores structured data, not compiled Windows application binaries.
+    d: Generated scripts can modify or delete files, so makers must verify paths and permissions before running them.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe how to use AI to create and modify desktop flows
+- url: https://learn.microsoft.com/en-us/power-automate/desktop-flows/introduction
+  title: Introduction to desktop flows (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - desktop flows
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

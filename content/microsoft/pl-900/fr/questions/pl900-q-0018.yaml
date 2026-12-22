@@ -1,0 +1,29 @@
+id: pl900-q-0018
+exam: pl-900
+lang: fr
+scenario: Un créateur chargé de la logistique dispose d'une table Transporteur et d'une table Expédition
+  dans Dataverse. Aujourd'hui, les utilisateurs saisissent le nom du transporteur en texte libre sur chaque
+  expédition, ce qui entraîne des variantes comme « RapideColis » et « Rapide Colis » dans les rapports
+  mensuels.
+question: Quel changement de colonne le créateur doit-il appliquer à la table Expédition pour éviter les
+  variantes d'orthographe ?
+options:
+- id: a
+  text: Remplacer le champ texte par un texte multiligne.
+- id: b
+  text: Ajouter une colonne de date pour les horodatages de saisie.
+- id: c
+  text: Utiliser une colonne de recherche vers la table Transporteur.
+- id: d
+  text: Copier les coordonnées du transporteur dans chaque ligne.
+explanation:
+  correct: Une colonne de recherche crée une relation qui relie chaque ligne d'expédition à un enregistrement
+    de référence unique dans la table Transporteur, ce qui élimine les noms saisis en texte libre de façon
+    incohérente.
+  wrong:
+    a: Une colonne de texte multiligne accepte toujours des variantes d'orthographe arbitraires et accentue
+      la dérive des données.
+    b: Une colonne de date enregistre un horodatage, pas une référence à un enregistrement de transporteur
+      approuvé.
+    d: Copier les champs du transporteur répète des données qui peuvent diverger lorsque ses coordonnées
+      changent.

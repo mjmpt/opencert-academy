@@ -1,0 +1,26 @@
+id: pl900-q-0052
+exam: pl-900
+lang: fr
+scenario: Avant de publier une nouvelle version d'un agent sur les politiques financières, le propriétaire
+  veut une méthode reproductible pour évaluer la précision des réponses aux questions courantes, ambiguës
+  et hors périmètre, plutôt que de saisir quelques vérifications ponctuelles dans une conversation.
+question: Quelle capacité Copilot Studio permet d'effectuer des contrôles de qualité reproductibles avant
+  la publication ?
+options:
+- id: a
+  text: Exécuter des cas de test structurés d'évaluation d'agent avec les résultats attendus
+- id: b
+  text: Exporter le graphique du nombre de sessions de l'agent dans une présentation
+- id: c
+  text: Désactiver temporairement les sources de connaissances pendant les heures de pointe
+- id: d
+  text: Modifier la couleur de l'icône de l'agent dans les paramètres du canal
+explanation:
+  correct: L'évaluation d'agent permet aux propriétaires de définir des cas de test reproductibles et
+    des résultats attendus pour vérifier systématiquement l'ancrage, la clarté et le traitement des questions
+    hors périmètre avant la publication.
+  wrong:
+    b: Le nombre de sessions passé résume le trafic historique, mais ne teste pas une version candidate.
+    c: La désactivation des sources retire l'ancrage au lieu de vérifier la qualité des réponses.
+    d: Les modifications d'identité visuelle ne mesurent ni la précision des réponses ni le respect des
+      politiques.

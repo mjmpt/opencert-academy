@@ -1,0 +1,24 @@
+id: pl900-q-0051
+exam: pl-900
+lang: es
+scenario: Un agente se publica en Microsoft Teams y en una página web interna. El total de sesiones se
+  mantiene estable, pero el personal de la página web envía muchas más valoraciones negativas que los
+  usuarios de Teams.
+question: ¿Cómo debe investigar el propietario el problema con los datos de supervisión?
+options:
+- id: a
+  text: Promediar ambos canales e ignorar los comentarios
+- id: b
+  text: Comparar los canales e inspeccionar los chats con valoraciones bajas
+- id: c
+  text: Desactivar las valoraciones negativas en la configuración
+- id: d
+  text: Cambiar el nombre y volver a publicar sin leer los registros
+explanation:
+  correct: Revisar los análisis por canal junto con las reacciones negativas y las transcripciones ayuda
+    a determinar si el problema depende del público, la autenticación o las consultas de un canal.
+  wrong:
+    a: Un promedio puede ocultar un problema concentrado en un canal y los comentarios ayudan a explicar
+      las valoraciones.
+    c: Desactivar las valoraciones elimina una señal útil sin resolver la causa de las respuestas negativas.
+    d: Cambiar el nombre no identifica por qué un canal recibe valoraciones negativas.

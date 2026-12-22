@@ -1,0 +1,26 @@
+id: pl900-q-0035
+exam: pl-900
+lang: es
+scenario: Una persona de contabilidad copia los totales de facturas de una hoja de cálculo en la nube
+  a un programa de facturación heredado de Windows que no tiene API ni conector de Power Platform.
+question: ¿Qué tipo de flujo de Power Automate está diseñado para automatizar la interacción con esa interfaz
+  de escritorio?
+options:
+- id: a
+  text: Flujo de nube programado
+- id: b
+  text: Flujo de nube instantáneo
+- id: c
+  text: Flujo de escritorio
+- id: d
+  text: Regla de negocio de Dataverse
+explanation:
+  correct: Los flujos de escritorio automatizan interacciones repetitivas con aplicaciones de escritorio
+    cuando no hay una API o un conector de nube compatible.
+  wrong:
+    a: Un flujo de nube programado inicia acciones en una recurrencia, pero no automatiza directamente
+      la interfaz del programa de escritorio heredado.
+    b: Un flujo de nube instantáneo comienza cuando una persona lo invoca. No automatiza por sí solo la
+      interfaz de Windows.
+    d: Una regla de negocio de Dataverse aplica lógica a datos. No controla la interfaz del programa de
+      facturación.

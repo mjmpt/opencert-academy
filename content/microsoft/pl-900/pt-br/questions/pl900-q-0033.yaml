@@ -1,0 +1,22 @@
+id: pl900-q-0033
+exam: pl-900
+lang: pt-br
+scenario: Durante a preparação para o exame, uma pessoa lê no guia PL-900 o tópico sobre criar aplicativos com tecnologia
+  de IA usando a nova experiência vibe.
+question: Qual descrição corresponde melhor à forma como a experiência vibe do Power Apps foi projetada?
+options:
+- id: a
+  text: Um dispositivo de hardware de backup local
+- id: b
+  text: Um conversor offline de macros de planilha
+- id: c
+  text: Um espaço orientado por prompts que combina planos, modelos de dados e aplicativos
+- id: d
+  text: Um editor manual de regras de firewall de rede
+explanation:
+  correct: A experiência vibe combinava planos, modelos de dados e criação de aplicativos em um único espaço. O
+    maker podia descrever uma necessidade, revisar um plano e refinar o aplicativo gerado.
+  wrong:
+    a: É uma experiência de criação de aplicativos com IA na nuvem, não um dispositivo de backup local.
+    b: O foco era criar aplicativos empresariais e modelos de dados com IA, não converter macros de planilha offline.
+    d: Configurar firewall de rede não tem relação com a criação de aplicativos no Power Apps.

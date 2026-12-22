@@ -1,0 +1,26 @@
+id: pl900-q-0024
+exam: pl-900
+lang: fr
+scenario: Un service regroupe ses applications, tables et flux dans une solution Power Platform. Il souhaite
+  disposer d'une méthode reproductible, contrôlée par l'administrateur, pour faire passer les modifications
+  testées du développement au test puis à la production, sans exportation manuelle de fichiers ZIP.
+question: Quelle capacité Power Platform prend en charge ce parcours de déploiement par étapes ?
+options:
+- id: a
+  text: Colonnes de recherche Dataverse
+- id: b
+  text: Groupes de connecteurs DLP
+- id: c
+  text: Galeries d'application canevas
+- id: d
+  text: Pipelines Power Platform
+explanation:
+  correct: Les pipelines fournissent un parcours de déploiement ALM intégré qui fait passer les solutions
+    empaquetées entre des étapes d'environnement configurées sous une gouvernance centralisée.
+  wrong:
+    a: Les colonnes de recherche relient des enregistrements associés dans les tables Dataverse. Elles
+      ne déploient pas de solutions.
+    b: Les stratégies DLP limitent les connecteurs que les créateurs peuvent combiner. Elles n'orchestrent
+      pas les promotions entre environnements.
+    c: Les galeries affichent des listes d'éléments sur un écran d'application canevas. Elles ne participent
+      pas à la gestion des mises en production.

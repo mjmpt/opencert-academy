@@ -1,0 +1,25 @@
+id: pl900-q-0001
+exam: pl-900
+lang: es
+scenario: Un equipo de servicio necesita una interfaz para registrar tareas y una alerta automática cuando
+  falla una inspección. ¿Qué combinación se ajusta al requisito?
+question: ¿Qué opción responde mejor a la necesidad?
+options:
+- id: a
+  text: Power Apps y Power Automate
+- id: b
+  text: Power Pages y Dataverse
+- id: c
+  text: Copilot Studio y Power Pages
+- id: d
+  text: Dataverse y una vista
+explanation:
+  correct: Power Apps puede ofrecer la interfaz de tareas y Power Automate puede ejecutar la acción de
+    seguimiento.
+  wrong:
+    b: Power Pages está orientado a sitios web y Dataverse organiza datos. Esta combinación no cubre por
+      sí sola la interfaz interna y la alerta automática.
+    c: Copilot Studio crea agentes conversacionales y Power Pages ofrece sitios web. No es la combinación
+      más directa para registrar tareas y activar una alerta de inspección.
+    d: Dataverse almacena los registros y una vista los presenta. Ninguno de los dos inicia por sí solo
+      la automatización requerida.

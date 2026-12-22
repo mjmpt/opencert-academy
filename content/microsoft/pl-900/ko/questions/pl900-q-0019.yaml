@@ -1,0 +1,21 @@
+id: pl900-q-0019
+exam: pl-900
+lang: ko
+scenario: 서로 다른 Power Apps 세 개가 같은 Dataverse Work Order 테이블을 업데이트합니다. 운영 관리자는 어느 앱에서 변경하든 작업 상태가 Deferred로 바뀌면 사유를
+  입력하도록 요구합니다.
+question: 세 앱 모두에 일관되게 적용되도록 이 요구사항을 어디에서 강제해야 하나요?
+options:
+- id: a
+  text: 한 Canvas app 화면의 단추 표시 수식
+- id: b
+  text: 진행 중인 작업 보기의 정렬 순서
+- id: c
+  text: 월간 지표를 내보내는 개인 스프레드시트
+- id: d
+  text: 테이블의 서버 측 Dataverse business logic
+explanation:
+  correct: 테이블 수준의 Dataverse business logic은 해당 테이블에 기록되는 모든 레코드에 일관되게 적용되므로 앱 화면마다 규칙을 중복할 필요가 없습니다.
+  wrong:
+    a: 한 Canvas app 화면에만 둔 논리는 다른 두 앱에서 업데이트하는 레코드를 보호하지 않습니다.
+    b: View는 표시할 레코드와 열, 정렬 방식을 제어합니다. 필드 값을 검증하지 않습니다.
+    c: 오프라인 스프레드시트는 사용자가 Dataverse에 기록할 때 유효성 검사를 강제하지 않습니다.

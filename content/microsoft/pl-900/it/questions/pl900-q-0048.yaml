@@ -1,0 +1,25 @@
+id: pl900-q-0048
+exam: pl-900
+lang: it
+scenario: Un agente delle risorse umane ha uno strumento configurato per inviare una richiesta formale
+  di annullamento delle ferie nel sistema paghe. Durante i test, un messaggio ambiguo dell’utente attiva
+  lo strumento prima che l’utente confermi le date.
+question: Quale controllo preventivo affronta il problema prima della pubblicazione?
+options:
+- id: a
+  text: Rimuovere le origini di conoscenza per velocizzare le azioni.
+- id: b
+  text: Richiedere conferma e testare i percorsi di rifiuto.
+- id: c
+  text: Pubblicare ampiamente affinché gli utenti lo provino dal vivo.
+- id: d
+  text: Ampliare le autorizzazioni per modificare periodi bloccati.
+explanation:
+  correct: Gli strumenti che eseguono azioni richiedono ambiti di autorizzazione ristretti, convalida
+    degli input obbligatori, conferma dell’utente prima di modifiche importanti e test dei percorsi con
+    dati incompleti o con rifiuto.
+  wrong:
+    a: La rimozione delle origini di conoscenza non impedisce l’attivazione di una chiamata non confermata
+      allo strumento.
+    c: Un rilascio dal vivo più ampio espone record paghe reali ad annullamenti prematuri.
+    d: Ampliare le autorizzazioni dello strumento aumenta il danno possibile in caso di invio accidentale.

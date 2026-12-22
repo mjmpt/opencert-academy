@@ -1,0 +1,20 @@
+id: pl900-q-0038
+exam: pl-900
+lang: zh-hans
+scenario: 供应商将 PDF 发票发送到共享邮箱。财务团队希望使用文档自动化提取结构化字段，在 Teams 中路由异常，并且只将已批准条目输入到没有 API 的旧版桌面 ERP。
+question: 哪种设计最能在 Power Automate 中区分各项职责？
+options:
+- id: a
+  text: 直接录入 ERP 并禁用异常路由。
+- id: b
+  text: 只使用桌面流处理邮件、PDF 和 Teams。
+- id: c
+  text: 使用 Dataverse 视图解析 PDF 并更新 ERP。
+- id: d
+  text: 使用云流处理接收和 Teams，使用桌面流操作 ERP。
+explanation:
+  correct: 通过云流处理连接器接收、文档自动化和人工审批，可减少易碎的 UI 自动化；桌面流仅用于旧版 ERP 界面。
+  wrong:
+    a: 跳过异常处理可能会将不完整或错误的财务记录写入 ERP。
+    b: 当云连接器可用时，用桌面 UI 自动化处理邮件、文档提取和 Teams 会增加不必要的脆弱性。
+    c: 视图只显示表行，不能解析 PDF 或操作桌面应用程序。

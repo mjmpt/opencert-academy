@@ -1,0 +1,24 @@
+id: pl900-q-0035
+exam: pl-900
+lang: pt-br
+scenario: Um auxiliar de contabilidade copia totais de faturas de uma planilha na nuvem para um programa legado
+  de cobrança do Windows que não tem API nem connector do Power Platform.
+question: Qual tipo de flow do Power Automate foi criado para automatizar a interação com essa interface de desktop?
+options:
+- id: a
+  text: Scheduled cloud flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse business rule
+explanation:
+  correct: Desktop flows automatizam interações repetitivas de interface com aplicativos desktop quando não há uma
+    API ou connector de nuvem compatível.
+  wrong:
+    a: Scheduled cloud flows chamam connectors de serviço em um horário e não clicam em controles de um aplicativo
+      local do Windows.
+    b: Instant cloud flows executam ações na nuvem após um botão acionado por alguém, não cliques na interface local.
+    d: Dataverse business rules aplicam lógica aos registros de tabela, em vez de controlar um software desktop
+      legado.

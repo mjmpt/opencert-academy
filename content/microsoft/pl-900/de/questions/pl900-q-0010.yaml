@@ -1,0 +1,20 @@
+id: pl900-q-0010
+exam: pl-900
+lang: de
+scenario: Ein Wochenbericht soll jeden Montag ohne manuellen Start ausgeführt werden. Welches Flow-Muster passt?
+question: Welche Option erfüllt die Anforderung am besten?
+options:
+- id: a
+  text: Von einem Benutzer gestarteter Desktop flow
+- id: b
+  text: Instant cloud flow
+- id: c
+  text: Ein nicht zugehöriger E-Mail-Trigger
+- id: d
+  text: Scheduled cloud flow
+explanation:
+  correct: Ein Scheduled cloud flow wird zu einer festgelegten Zeit oder Wiederholung ausgeführt.
+  wrong:
+    a: Ein von einem Benutzer gestarteter Desktop flow ist kein geplantes Cloudberichtsmuster.
+    b: Ein Instant flow muss von einer Person gestartet werden.
+    c: Eine nicht zugehörige E-Mail erfüllt die wöchentliche Zeitplananforderung nicht.

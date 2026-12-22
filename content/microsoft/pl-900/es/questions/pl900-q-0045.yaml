@@ -1,0 +1,25 @@
+id: pl900-q-0045
+exam: pl-900
+lang: es
+scenario: Un equipo de instalaciones quiere que el personal informe de sillas rotas mediante un formulario
+  fijo de cinco campos, con los mismos pasos para todos y sin preguntas de seguimiento.
+question: ¿Por qué una aplicación o un formulario estándar puede ser mejor que un agente de Copilot Studio
+  en este caso?
+options:
+- id: a
+  text: Los agentes no pueden ejecutarse en Microsoft Teams
+- id: b
+  text: Los formularios no pueden escribir en Dataverse ni en SharePoint
+- id: c
+  text: La entrada fija es más sencilla sin una conversación adicional
+- id: d
+  text: Los agentes solo funcionan en sitios públicos anónimos
+explanation:
+  correct: Los agentes son más útiles para preguntas variadas en lenguaje natural y conversaciones guiadas.
+    Para una entrada de datos fija, una aplicación o un formulario estándar suele ser más claro y fácil
+    de mantener.
+  wrong:
+    a: Los agentes de Copilot Studio pueden publicarse en canales como Microsoft Teams. Esa no es la razón
+      para preferir un formulario fijo.
+    b: Los formularios pueden trabajar con fuentes de datos admitidas, incluidas Dataverse y SharePoint.
+    d: Los agentes no se limitan a sitios públicos anónimos; pueden usarse en canales internos compatibles.

@@ -1,0 +1,23 @@
+id: pl900-q-0052
+exam: pl-900
+lang: pt-br
+scenario: Antes de lançar uma nova versão de um agente de políticas financeiras, o responsável quer uma forma repetível
+  de avaliar como o agente trata perguntas rotineiras, ambíguas e fora do escopo, em vez de digitar alguns testes
+  improvisados no chat.
+question: Qual recurso do Copilot Studio oferece verificações de qualidade repetíveis antes do lançamento?
+options:
+- id: a
+  text: Executar casos de avaliação estruturados com resultados esperados
+- id: b
+  text: Exportar para uma apresentação o gráfico de sessões do agente
+- id: c
+  text: Desativar temporariamente fontes de conhecimento nos horários de pico
+- id: d
+  text: Alterar a cor do ícone do agente nas configurações do canal
+explanation:
+  correct: A avaliação de agente permite definir casos de teste repetíveis e resultados esperados para avaliar sistematicamente
+    fundamentação, clareza e tratamento de perguntas fora do escopo antes do lançamento.
+  wrong:
+    b: Contagens históricas de sessões resumem tráfego anterior, mas não testam uma versão candidata.
+    c: Desativar fontes de conhecimento remove fundamentação em vez de verificar a qualidade das respostas.
+    d: Alterações visuais de identidade não medem a precisão das respostas nem a conformidade com políticas.

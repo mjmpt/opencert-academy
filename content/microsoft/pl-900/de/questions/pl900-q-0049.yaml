@@ -1,0 +1,23 @@
+id: pl900-q-0049
+exam: pl-900
+lang: de
+scenario: Ein Maker aktualisiert im Copilot Studio die Anweisungen und Wissenslinks eines IT-Support-Agenten. Beschäftigte
+  sehen in Microsoft Teams weiterhin die alten Antworten.
+question: Warum sehen die Beschäftigten das aktualisierte Verhalten wahrscheinlich noch nicht?
+options:
+- id: a
+  text: Nicht gespeicherte Entwürfe laufen nach fünf Minuten ab.
+- id: b
+  text: Teams kann keine aktualisierten Wissensquellen anzeigen.
+- id: c
+  text: Änderungen bleiben Entwürfe, bis sie in Kanälen veröffentlicht werden.
+- id: d
+  text: Benutzer müssen Power Apps lokal neu installieren.
+explanation:
+  correct: Entwurfsänderungen in Copilot Studio bleiben vom Live-Agenten getrennt. Benutzer in veröffentlichten
+    Kanälen wie Microsoft Teams sehen Aktualisierungen erst nach einer erneuten Veröffentlichung durch den Maker.
+  wrong:
+    a: Gespeicherte Entwurfsänderungen bleiben in Copilot Studio erhalten und müssen nicht exportiert werden.
+    b: Teams verwendet aktualisierte Anweisungen und Wissensquellen, sobald die neue Agentenversion veröffentlicht
+      ist.
+    d: Eine Neuinstallation von Power Apps hat keine Wirkung auf einen in Teams veröffentlichten Copilot Studio-Agenten.

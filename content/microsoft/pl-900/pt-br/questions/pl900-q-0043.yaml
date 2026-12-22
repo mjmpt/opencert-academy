@@ -1,0 +1,23 @@
+id: pl900-q-0043
+exam: pl-900
+lang: pt-br
+scenario: Um maker que cria um Desktop flow no Power Automate para desktop precisa ler linhas de uma pasta de trabalho
+  Excel local e executar um trecho de PowerShell para renomear PDFs exportados, mas não sabe a sintaxe exata.
+question: Como a assistência de IA em Desktop flows pode acelerar a criação?
+options:
+- id: a
+  text: Respondendo a perguntas e criando rascunhos de scripts.
+- id: b
+  text: Ignorando as regras de autenticação do sistema operacional local.
+- id: c
+  text: Migrando aplicativos Windows para o Dataverse.
+- id: d
+  text: Removendo revisões de permissão de script.
+explanation:
+  correct: Os recursos de IA em Desktop flows oferecem orientação, sugerem etapas e geram trechos de script em linguagem
+    natural que o maker pode inspecionar e testar.
+  wrong:
+    b: A assistência de IA opera dentro dos limites autorizados e não ignora a autenticação do sistema operacional.
+    c: Dataverse armazena dados estruturados, não binários de aplicativos Windows compilados.
+    d: Scripts gerados podem modificar ou excluir arquivos; o maker deve verificar caminhos e permissões antes de
+      executá-los.

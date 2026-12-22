@@ -1,0 +1,27 @@
+id: pl900-q-0054
+exam: pl-900
+lang: it
+scenario: Due settimane dopo il lancio, il responsabile delle risorse umane aggiorna il PDF sulle politiche
+  di congedo usato come origine di conoscenza e perfeziona le istruzioni dell’agente per l’escalation.
+question: Che cosa dovrebbe fare il responsabile per verificare che l’agente soddisfi ancora le aspettative
+  di qualità?
+options:
+- id: a
+  text: Presumere che le risposte siano migliorate senza eseguire test.
+- id: b
+  text: Ripetere la suite con tipi diversi di richieste.
+- id: c
+  text: Eliminare la suite di test dopo il primo lancio.
+- id: d
+  text: Disabilitare l’escalation per mantenere le chat all’interno dell’agente.
+explanation:
+  correct: L’aggiornamento delle origini di conoscenza o delle istruzioni può modificare le risposte in
+    molti scenari. Ripetere la suite di valutazione conferma il comportamento atteso prima di pubblicare
+    l’aggiornamento.
+  wrong:
+    a: Gli aggiornamenti delle conoscenze possono modificare i fatti recuperati e interagire in modo imprevisto
+      con istruzioni riviste.
+    c: Le suite di valutazione sono risorse continue per i test di regressione, non liste di controllo
+      da usare solo al lancio.
+    d: Rimuovere i percorsi di escalation intrappola gli utenti quando l’agente riceve richieste non supportate
+      o sensibili.

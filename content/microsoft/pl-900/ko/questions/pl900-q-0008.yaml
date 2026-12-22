@@ -1,0 +1,20 @@
+id: pl900-q-0008
+exam: pl-900
+lang: ko
+scenario: 사례 담당 팀은 Form, View, Dashboard를 통해 서로 관련된 레코드를 검토합니다. 어떤 앱 유형이 가장 적합한가요?
+question: 설명된 작업에 가장 적합한 앱 유형은 무엇인가요?
+options:
+- id: a
+  text: 수동으로 탐색을 그린 Canvas app
+- id: b
+  text: Model-driven app
+- id: c
+  text: Power Pages 사이트
+- id: d
+  text: Desktop flow
+explanation:
+  correct: Model-driven app은 Dataverse 테이블과 구성 요소를 사용해 관련 레코드 작업을 지원합니다.
+  wrong:
+    a: Canvas app도 이 작업을 할 수 있지만, 설명된 데이터 중심 구성 요소 환경에는 Model-driven app이 더 적합합니다.
+    c: Power Pages는 웹 사이트 환경을 제공합니다.
+    d: Desktop flow는 컴퓨터 사용자 인터페이스를 자동화하며 사례 관리 앱이 아닙니다.

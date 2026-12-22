@@ -1,0 +1,47 @@
+id: pl900-q-0023
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.2
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: An administrator notices that an automated approval flow stopped posting updates two hours ago. Leadership also asks which environments consume the most resources across the tenant.
+question: Which combination of monitoring sources answers both questions accurately?
+options:
+- id: a
+  text: App theme colors and a user's browser bookmarks
+- id: b
+  text: Table schema diagram and column choice values
+- id: c
+  text: Flow run history and environment usage analytics
+- id: d
+  text: Solution display name and maker chat transcript
+answer:
+- c
+explanation:
+  correct: Flow run history shows individual execution results and error details for troubleshooting, while environment and tenant analytics report inventory, capacity, and usage trends.
+  wrong:
+    a: Theme settings and bookmarks contain no runtime failure logs or tenant usage metrics.
+    b: Schema metadata describes data structure rather than live flow executions or capacity consumption.
+    d: Display names and chat transcripts do not provide authoritative execution diagnostics or usage telemetry.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the monitoring and analytics capabilities of the Microsoft Power Platform
+- url: https://learn.microsoft.com/en-us/power-platform/admin/environments-overview
+  title: Power Platform environments overview (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Environment Maker role can create resources
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

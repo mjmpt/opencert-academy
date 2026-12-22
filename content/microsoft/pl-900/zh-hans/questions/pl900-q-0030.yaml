@@ -1,0 +1,20 @@
+id: pl900-q-0030
+exam: pl-900
+lang: zh-hans
+scenario: Copilot 起草设备借用表和画布应用后，协调员发现 Dataverse 表缺少 Return Date 列和 Condition 选项列。
+question: 制作者应如何使用 Copilot 添加缺失字段，同时继续审查生成的表？
+options:
+- id: a
+  text: 向画布应用添加输入控件，保持 Dataverse 表不变。
+- id: b
+  text: 使用 Copilot 窗格的 Change 选项添加列，然后审查表。
+- id: c
+  text: 配置 Dataverse 视图来创建缺失列。
+- id: d
+  text: 使用云流在每次提交记录后创建列。
+explanation:
+  correct: Copilot 窗格可以根据自然语言请求添加或修改表列。制作者仍应在保存前审查生成的架构和示例数据。
+  wrong:
+    a: 画布控件可以收集输入，但不会向 Dataverse 表添加持久列。
+    c: 视图可以显示选定记录和现有列，但不会更改表架构。
+    d: 云流可以处理记录，但这里需要在创作工作区中修改表架构。

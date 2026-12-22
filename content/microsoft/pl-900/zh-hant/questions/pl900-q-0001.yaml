@@ -1,0 +1,20 @@
+id: pl900-q-0001
+exam: pl-900
+lang: zh-hant
+scenario: 服務團隊需要一個任務介面，並且檢查失敗後要自動發出警報。哪種組合符合要求？
+question: 哪項最符合要求？
+options:
+- id: a
+  text: Power Apps 和 Power Automate
+- id: b
+  text: Power Pages 和 Dataverse
+- id: c
+  text: Copilot Studio 和 Power Pages
+- id: d
+  text: Dataverse 和檢視表
+explanation:
+  correct: Power Apps 可提供任務介面，Power Automate 可執行後續動作。
+  wrong:
+    b: Power Pages 提供網站，Dataverse 儲存資料，但單獨看它們並不能組成所需的兩項功能。
+    c: Copilot Studio 用於建立對話式代理，Power Pages 用於建立網站。
+    d: Dataverse 儲存記錄，檢視表用於呈現記錄。它們沒有同時提供所需的兩項功能。

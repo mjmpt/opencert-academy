@@ -1,0 +1,25 @@
+id: pl900-q-0034
+exam: pl-900
+lang: es
+scenario: El 22 de diciembre de 2026, un equipo necesita conservar una aplicación de solicitudes de viaje
+  creada con la vista previa de Power Apps vibe. Quiere usarla después del 31 de diciembre.
+question: ¿Qué acción se ajusta al ciclo de vida actual del producto?
+options:
+- id: a
+  text: Continuar editando la aplicación en Vibe hasta el 31 de diciembre
+- id: b
+  text: Esperar hasta el 1 de enero, cuando se reanude el acceso a Vibe
+- id: c
+  text: Publicar la aplicación original de Vibe sin cambios como aplicación permanente
+- id: d
+  text: Migrarla o descargarla antes del 31 de diciembre y probar el reemplazo
+explanation:
+  correct: Microsoft indica que la edición en Vibe no está disponible del 1 al 31 de diciembre de 2026
+    y que el acceso termina después del 31 de diciembre. El equipo puede migrar o descargar la aplicación
+    antes de la fecha límite y probar el reemplazo antes de depender de él.
+  wrong:
+    a: La edición en Vibe ya no está disponible durante el periodo del 1 al 31 de diciembre de 2026.
+    b: Microsoft indica que el acceso a las aplicaciones de Vibe termina después del 31 de diciembre de
+      2026. No se reanuda en enero.
+    c: Power Apps Vibe se retira, por lo que la aplicación original no puede tratarse como una aplicación
+      permanente de Vibe.

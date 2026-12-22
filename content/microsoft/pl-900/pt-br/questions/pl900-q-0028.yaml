@@ -1,0 +1,25 @@
+id: pl900-q-0028
+exam: pl-900
+lang: pt-br
+scenario: Uma equipe de engenharia de front-end já cria aplicativos web com React e TypeScript usando Visual Studio
+  Code e Git, mas quer hospedá-los sob a governança do Power Platform, com entrada do Microsoft Entra e políticas
+  de connectors existentes.
+question: Qual recurso do Power Apps atende a esse cenário de desenvolvimento code-first?
+options:
+- id: a
+  text: Dataverse business rules
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: Scheduled cloud flows
+- id: d
+  text: Conjuntos de avaliação de agente
+explanation:
+  correct: Power Apps code apps permitem aos desenvolvedores criar interfaces web personalizadas em IDEs e frameworks
+    code-first padrão e executá-las sob a autenticação, os connectors e a governança do Power Platform.
+  wrong:
+    a: Business rules definem lógica sem código para registros do Dataverse, em vez de hospedar aplicativos web
+      personalizados em React.
+    c: Scheduled cloud flows executam tarefas em segundo plano de forma recorrente, em vez de hospedar uma estrutura
+      web de front-end.
+    d: Conjuntos de avaliação de agente testam respostas de agentes do Copilot Studio, não aplicativos web personalizados.

@@ -1,0 +1,26 @@
+id: pl900-q-0020
+exam: pl-900
+lang: es
+scenario: Un creador usa una solicitud de IA para generar tablas, columnas y relaciones de Dataverse para
+  una solución de citas clínicas. El esquema generado incluye nombres de pacientes, fechas de cita y una
+  columna de texto para la sala.
+question: ¿Qué debe hacer el creador antes de implementar el esquema generado para el personal clínico?
+options:
+- id: a
+  text: Publicar directamente en producción las tablas generadas
+- id: b
+  text: Desactivar los roles de seguridad para que todo el personal pueda leer los datos
+- id: c
+  text: Eliminar las relaciones y almacenar todos los campos en una sola tabla
+- id: d
+  text: Revisar los tipos, las relaciones y los campos obligatorios
+explanation:
+  correct: Los esquemas generados por IA son borradores iniciales. El creador debe confirmar los tipos
+    de columna, las relaciones de búsqueda, los campos obligatorios y el tratamiento de datos sensibles
+    con el propietario del proceso.
+  wrong:
+    a: El contenido generado debe revisarse y probarse antes de desplegarse en producción.
+    b: Desactivar los roles de seguridad expondría datos clínicos en lugar de limitar el acceso según
+      las responsabilidades.
+    c: Eliminar relaciones y combinar todos los campos en una tabla puede debilitar el modelo de datos
+      en vez de validarlo.

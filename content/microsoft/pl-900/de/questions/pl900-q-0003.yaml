@@ -1,0 +1,21 @@
+id: pl900-q-0003
+exam: pl-900
+lang: de
+scenario: Ein Gebäude kann viele Anträge haben, und jeder Antrag gehört genau zu einem Gebäude. Welches Datenelement
+  bildet das ab?
+question: Welche Option passt am besten zur Anforderung?
+options:
+- id: a
+  text: Connector-Aktion
+- id: b
+  text: Gefilterte Ansicht
+- id: c
+  text: Formularbeschriftung
+- id: d
+  text: 1:n-Beziehung zwischen Tabellen
+explanation:
+  correct: Eine 1:n-Beziehung stellt ein Gebäude dar, dem mehrere Antragszeilen zugeordnet sind.
+  wrong:
+    a: Ein Connector integriert Dienste und ist keine Tabellenbeziehung.
+    b: Eine Ansicht filtert die Darstellung und definiert nicht die Zuordnung.
+    c: Ein Formular stellt eine Zeile dar oder bearbeitet sie, definiert aber keine Beziehung.

@@ -1,0 +1,47 @@
+id: pl900-q-0028
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-3.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: A front-end engineering team already builds web applications in React and TypeScript using Visual Studio Code and Git, but wants to host the app under Power Platform governance, Microsoft Entra sign-in, and existing connector policies.
+question: Which Power Apps capability targets this code-first developer scenario?
+options:
+- id: a
+  text: Dataverse business rules
+- id: b
+  text: Power Apps code apps
+- id: c
+  text: Scheduled cloud flows
+- id: d
+  text: Agent evaluation suites
+answer:
+- b
+explanation:
+  correct: Power Apps code apps let developers build custom web front ends in standard code-first IDEs and frameworks while running inside Power Platform authentication, connectors, and governance.
+  wrong:
+    a: Business rules define no-code record logic inside Dataverse rather than hosting custom React web apps.
+    c: Scheduled cloud flows run background jobs on a recurrence rather than hosting a front-end web framework.
+    d: Agent evaluation suites test Copilot Studio agent responses, not custom developer web applications.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe use cases for and capabilities of code apps
+- url: https://learn.microsoft.com/en-us/power-apps/developer/code-apps/overview
+  title: 'Power Apps Code Apps: Features and Requirements (Microsoft Learn)'
+  checked: 2026-12-22
+  expect:
+  - Power Apps
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

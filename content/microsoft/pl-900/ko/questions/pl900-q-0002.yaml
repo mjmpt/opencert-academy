@@ -1,0 +1,20 @@
+id: pl900-q-0002
+exam: pl-900
+lang: ko
+scenario: 고객이 공개 웹 환경에서 서비스 요청을 제출해야 합니다. 이 사이트를 만드는 데 적합한 서비스는 무엇인가요?
+question: 요구사항에 가장 적합한 선택지는 무엇인가요?
+options:
+- id: a
+  text: Model-driven app
+- id: b
+  text: Power Pages
+- id: c
+  text: Desktop flow
+- id: d
+  text: Dataverse 보기
+explanation:
+  correct: Power Pages는 외부 사용자와 상호작용하는 비즈니스 웹 사이트를 지원합니다.
+  wrong:
+    a: Model-driven app은 Dataverse 데이터와 관련 구성 요소를 중심으로 만들어집니다.
+    c: Desktop flow는 컴퓨터 사용자 인터페이스 작업을 자동화합니다.
+    d: 보기는 레코드를 구성하며 공개 웹 사이트를 제공하지 않습니다.

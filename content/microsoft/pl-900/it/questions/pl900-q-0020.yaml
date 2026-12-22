@@ -1,0 +1,28 @@
+id: pl900-q-0020
+exam: pl-900
+lang: it
+scenario: Un maker usa una richiesta IA per generare nuove tabelle, colonne e relazioni Dataverse per
+  una soluzione di gestione degli appuntamenti di una clinica. Lo schema generato include nomi dei pazienti,
+  date degli appuntamenti e una colonna di testo per la stanza.
+question: Che cosa dovrebbe fare il maker prima di distribuire lo schema generato dall’IA al personale
+  della clinica?
+options:
+- id: a
+  text: Pubblicare le tabelle generate direttamente in produzione.
+- id: b
+  text: Disabilitare i ruoli di sicurezza affinché tutto il personale possa leggere ogni dato.
+- id: c
+  text: Eliminare le relazioni e archiviare i campi in un’unica tabella.
+- id: d
+  text: Verificare i tipi di dati, le relazioni e i campi obbligatori.
+explanation:
+  correct: Gli schemi generati dall’IA sono bozze iniziali. Il maker deve verificare i tipi di dati delle
+    colonne, le relazioni di ricerca, i campi obbligatori e il trattamento dei dati sensibili insieme
+    al responsabile del processo.
+  wrong:
+    a: La pubblicazione di schemi non revisionati rischia di introdurre relazioni mancanti, tipi errati
+      o campi sensibili esposti.
+    b: Disabilitare la sicurezza viola il principio del privilegio minimo, soprattutto per i dati clinici
+      che includono informazioni sui pazienti.
+    c: Appiattire tutte le entità in un’unica tabella introduce valori di testo duplicati e rende gli
+      aggiornamenti soggetti a errori.

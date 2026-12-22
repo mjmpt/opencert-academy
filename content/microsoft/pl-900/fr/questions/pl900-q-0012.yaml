@@ -1,0 +1,22 @@
+id: pl900-q-0012
+exam: pl-900
+lang: fr
+scenario: Les sessions de l'agent sont nombreuses, mais les utilisateurs signalent des réponses obsolètes
+  après la mise à jour d'une politique. Que doit faire le propriétaire ?
+question: Quelle option répond le mieux au besoin ?
+options:
+- id: a
+  text: Mettre à jour les connaissances approuvées et relancer des évaluations représentatives
+- id: b
+  text: Considérer le volume des sessions comme preuve que les réponses sont correctes
+- id: c
+  text: Ajouter tous les documents du tenant
+- id: d
+  text: Désactiver l'évaluation parce que les utilisateurs sont actifs
+explanation:
+  correct: Maintenez les connaissances à jour et évaluez le comportement des réponses après la modification
+    des sources.
+  wrong:
+    b: Le volume d'adoption ne mesure ni l'exactitude ni l'actualité des réponses.
+    c: L'ajout de tous les documents peut exposer des informations sans rapport ou non approuvées.
+    d: L'évaluation aide à détecter les changements de qualité après la mise en service.

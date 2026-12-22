@@ -1,0 +1,42 @@
+id: pl900-q-0052
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-5.2
+type: single
+difficulty_target: medium
+origin: ai-draft
+lang: en
+scenario: Before releasing a new version of a finance policy agent, the owner wants a repeatable way to score how accurately the agent handles routine, ambiguous, and out-of-scope questions instead of typing a few ad hoc checks in chat.
+question: Which Copilot Studio capability supports repeatable pre-release quality checks?
+options:
+- id: a
+  text: Running structured agent evaluation test cases with expected outcomes
+- id: b
+  text: Exporting the agent's session count chart to a slide deck
+- id: c
+  text: Disabling knowledge sources temporarily during peak hours
+- id: d
+  text: Changing the agent icon color in the channel settings
+answer:
+- a
+explanation:
+  correct: Agent evaluation lets owners define repeatable test cases and expected outcomes to systematically assess answer grounding, clarity, and out-of-scope handling before release.
+  wrong:
+    b: Past session counts summarize historical traffic rather than testing a candidate release.
+    c: Disabling knowledge sources removes grounding instead of verifying answer quality.
+    d: Visual branding changes do not measure response accuracy or policy compliance.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe agent evaluation
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft

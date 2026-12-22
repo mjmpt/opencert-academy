@@ -1,0 +1,16 @@
+id: pl900-q-0045
+exam: pl-900
+lang: ja
+scenario: "設備管理チームは、従業員が毎回同じ手順で固定の 5 項目からなるフォームを使い、追加の質問なしで壊れた椅子を報告できるようにしたいと考えています。"
+question: "このケースで Copilot Studio エージェントより標準のアプリやフォームの方が適している可能性があるのはなぜですか。"
+options:
+  - { id: a, text: "エージェントは Microsoft Teams 内で実行できないため。" }
+  - { id: b, text: "フォームは Dataverse や SharePoint に書き込めないため。" }
+  - { id: c, text: "固定入力はチャットの手間がない方がシンプルなため。" }
+  - { id: d, text: "エージェントは匿名の公開サイトでのみ動作するため。" }
+explanation:
+  correct: "エージェントは、多様な自然言語の質問や対話型の案内で最も価値を発揮します。決まりきった定型データの入力には、標準のアプリやフォームの方が分かりやすく保守もしやすくなります。"
+  wrong:
+    a: "Copilot Studio は Microsoft Teams へのエージェントの公開をサポートしています。"
+    b: "Power Apps のフォームは Dataverse や SharePoint などのサポートされたソースにネイティブ接続できます。"
+    d: "Copilot Studio のエージェントは、認証済みアクセスを持つ社内従業員向けにも広く利用されます。"

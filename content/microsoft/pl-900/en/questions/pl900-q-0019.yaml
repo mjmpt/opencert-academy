@@ -1,0 +1,47 @@
+id: pl900-q-0019
+exam: pl-900
+exam_version: skills measured as of December 18, 2026
+objective_ids:
+- pl900-2.1
+type: single
+difficulty_target: hard
+origin: ai-draft
+lang: en
+scenario: Three different Power Apps update the same Dataverse Work Order table. The operations manager requires that whenever a work order's status changes to Deferred, a deferral reason must be supplied regardless of which app submits the change.
+question: Where should the maker enforce this requirement so it applies consistently across all three apps?
+options:
+- id: a
+  text: In a single canvas app screen's button visibility formula
+- id: b
+  text: In the display sort order of the active work orders view
+- id: c
+  text: In a personal spreadsheet used to export monthly metrics
+- id: d
+  text: As server-side Dataverse business logic on the table
+answer:
+- d
+explanation:
+  correct: Table-level Dataverse business logic runs consistently for records written to the table, avoiding duplicated rules across separate app screens.
+  wrong:
+    a: Logic placed only on one canvas app screen will not protect records updated from the other two apps.
+    b: A view controls which records and columns appear and how they sort. It does not validate field values.
+    c: An offline spreadsheet does not enforce validation when users write records to Dataverse.
+sources:
+- url: https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/pl-900
+  title: Study guide for Exam PL-900 (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Describe the options for business logic in Dataverse, including Power Fx
+- url: https://learn.microsoft.com/en-us/powerapps/maker/common-data-service/data-platform-intro
+  title: What is Microsoft Dataverse? (Microsoft Learn)
+  checked: 2026-12-22
+  expect:
+  - Manage reusable business logic and rules
+review:
+  expert:
+    by: ''
+    date: ''
+  second:
+    by: ''
+    date: ''
+status: draft
